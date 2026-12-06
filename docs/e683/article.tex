@@ -24,7 +24,7 @@
 
 % The Lean file is cited at the commit this note describes, not at main, which moves on: the merge
 % of PR #10 into main of EulerArchivesProofs.
-\newcommand{\leancommit}{a5d5100}
+\newcommand{\leancommit}{e659750}
 \newcommand{\lean}[2]{\href{https://github.com/Commutator-IO/EulerArchivesProofs/blob/\leancommit/Euler/#1/#2.lean}{\texttt{Euler/#1/#2.lean}}}
 % A declaration name, breakable after its underscores.
 \makeatletter\g@addto@macro\UrlBreaks{\do\_}\makeatother
@@ -53,7 +53,7 @@ of the form $x^2 + 7$
 (Euler works out two of them), and on the ground of the quotients that follow Euler says
 that no higher power of two has this form. This is the equation that Ramanujan proposed in 1913
 and Nagell solved in 1948. The note reads what Euler computes and what he states, puts his method
-into modern terms, proves that for every solution the exponent minus two is the numerator of a convergent, as Euler asserts, and
+into modern terms, proves, also in Lean, that for every solution the exponent minus two is the numerator of a convergent, as Euler asserts, and
 says which parts are checked by machine. That result is a necessary condition only: it does not
 exclude further solutions. Euler rests his statement of completeness on the size of a few partial quotients, and calls
 it a safe conclusion, not a proof.
@@ -103,7 +103,7 @@ recomputations.
 The search is incomplete, and the note makes no claim of priority.
 \item Appendix~\ref{sec:table} runs Euler's test of §.~17 on the exact quotients.
 \end{itemize}
-The note, the transcription it reads and the Lean file it cites were written by Claude Opus~5.5
+The note, the transcription it reads and the Lean files it cites were written by Claude Opus~5.5
 (Anthropic) under the author's direction. The author checked twelve passages of the transcription,
 those the note relies on, against the scan, and the transcription was compared with the reprint in
 the \emph{Opera Omnia}~\cite{oo}.
@@ -397,7 +397,7 @@ Skolem had just treated the same equation~\cite{cls}.
 
 The checks are of two kinds: Lean proofs, which are of identities and finite statements, and
 Python recomputations, which are numerical checks and not proofs. Neither proves the
-Ramanujan--Nagell theorem or the two propositions above.
+Ramanujan--Nagell theorem; the Lean proofs cover the two propositions above.
 
 \paragraph{Lean.} The Lean file \lean{NumberTheory}{E683} in
 \href{https://github.com/Commutator-IO/EulerArchivesProofs}{EulerArchivesProofs}, built on
@@ -426,11 +426,26 @@ kernel for each exponent), which covers $m = 215$, Euler's $\lambda = 213$; and 
 statement of §.~4 that no $x$ strictly between $11$ and $181$ works
 (\decl{no_solution_between}).
 \end{itemize}
+A second file, \lean{NumberTheory}{E683Convergents}, proves the two propositions of this note.
+\begin{itemize}
+\item Proposition~\ref{prop:factor}, in integer form (\decl{sq_add_seven_eq_two_pow}): if
+$x^2 + 7 = 2^m$, then $m \ge 3$ and $2|B_{m-2}| = 1$. The proof is an elementary descent,
+dividing by $\alpha$ or $\bar\alpha$ according to $x$ modulo~$4$, and does not use that
+$\mathbb Z[\alpha]$ is a principal ideal domain.
+\item Proposition~\ref{prop:convergent} (\decl{exists_convergent_eq}, annotated
+\verb|@[euler "E683, 8"]|): for $\lambda \ge 7$ with $B_\lambda = \pm\frac12$, the fraction
+$\lambda/i$, $i$ the integer nearest to $\lambda\Ph/\pi$, is a convergent of $\pi/\Ph$ in lowest
+terms. It uses Legendre's criterion as stated in Mathlib (\decl{Real.exists_rat_eq_convergent})
+and the bound $\Ph > \pi/3$ in place of a numerical value of~$\Ph$. Joined with the first,
+it gives that $m - 2$ is the numerator of a convergent for every solution with $m \ge 9$
+(\decl{exists_convergent_of_sq_add_seven}).
+\end{itemize}
+The inequality~\eqref{eq:quotient} on the next partial quotient, the cases $\lambda \le 6$ and the
+table of Appendix~\ref{sec:table} are not formalised.
 The Ramanujan--Nagell theorem itself is not in Mathlib and is not proved in the file; a complete
-formal proof in Lean~4 has been given by Banwait~\cite{banwait}. The file proves neither
-Propositions~\ref{prop:factor} and~\ref{prop:convergent} of this note nor anything about the
-continued fraction of the irrational number $\pi/\Phi$ (Euler's two integer fractions are its
-decimal approximations). The links point to commit \texttt{\leancommit} of the repository.
+formal proof in Lean~4 has been given by Banwait~\cite{banwait}. Apart from Proposition~\ref{prop:convergent}, nothing is proved about the continued fraction of
+the irrational number $\pi/\Phi$ (Euler's two integer fractions are its decimal
+approximations). The links point to commit \texttt{\leancommit} of the repository.
 
 \paragraph{Python.} The following were recomputed in exact integer arithmetic, or with $400$
 digits of precision for the angles, during the transcription and for this note.
