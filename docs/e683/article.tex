@@ -22,10 +22,9 @@
 \theoremstyle{remark}
 \newtheorem*{remark}{Remark}
 
-% The Lean file is cited at the commit this note describes, not at main, which moves on.
-% TODO: the file is still on the branch proofs-e683; once it is merged, repoint \leancommit to the
-% merge commit on main.
-\newcommand{\leancommit}{proofs-e683}
+% The Lean file is cited at the commit this note describes, not at main, which moves on: the merge
+% of PR #10 into main of EulerArchivesProofs.
+\newcommand{\leancommit}{a5d5100}
 \newcommand{\lean}[2]{\href{https://github.com/Commutator-IO/EulerArchivesProofs/blob/\leancommit/Euler/#1/#2.lean}{\texttt{Euler/#1/#2.lean}}}
 % A declaration name, breakable after its underscores.
 \makeatletter\g@addto@macro\UrlBreaks{\do\_}\makeatother
@@ -94,8 +93,8 @@ that no further case exists is true, by Nagell's theorem, but his argument for i
 partial quotients he computed.
 \item Section~\ref{sec:checked} lists what was checked by machine: Lean statements and Python
 recomputations.
-\item Section~\ref{sec:lit} is reserved for the earlier literature on E683 and this equation.
-It is not yet complete, and the note makes no claim of priority.
+\item Section~\ref{sec:lit} reports what we found, and did not find, on E683 in the literature.
+The search is incomplete, and the note makes no claim of priority.
 \end{itemize}
 
 \section{Euler's method in E683}\label{sec:method}
@@ -334,12 +333,9 @@ Mathlib~\cite{mathlib}, formalises the arithmetic statements of the memoir. As i
 of that repository, every statement read on a page carries the annotation
 \verb|@[euler "E683, p"]|, and the file opens with what the pages state, what it proves, and where
 the two differ.
-% TODO: the declaration names below are those of the file as written on the branch proofs-e683 on
-% 6 December 2026, before it was pushed; check them against the pushed file and repoint
-% \leancommit to the merge commit on main.
 \begin{itemize}
 \item The composition identity of §.~1 and the formulas for $N^2, N^3, N^4$, in any commutative
-ring (\decl{norm_mul}, \decl{pow_two_three_four}, \decl{exists_pow_eq}), and the remark of §.~3
+ring (\decl{mul_eq_sq_add_sq}, \decl{pow_two_three_four}, \decl{exists_pow_eq}), and the remark of §.~3
 on $N^{\lambda+2}$ (\decl{pow_add_two}).
 \item Euler's $A_\lambda$, $B_\lambda$ as an integer recursion \decl{powPair}, with $(a +
 b\zeta)^\lambda = A_\lambda + B_\lambda\zeta$ whenever $\zeta^2 = -n$ (\decl{pow_eq_powPair}),
@@ -357,12 +353,11 @@ kernel for each exponent), which covers the power $2^{213}$ of Euler's example; 
 statement of §.~4 that no $x$ strictly between $11$ and $181$ works
 (\decl{no_solution_between}).
 \end{itemize}
-The Ramanujan--Nagell theorem itself is not in Mathlib and is not proved in the file; nor are
-Propositions~\ref{prop:factor} and~\ref{prop:convergent} of this note, nor anything about the
+The Ramanujan--Nagell theorem itself is not in Mathlib and is not proved in the file; a complete
+formal proof in Lean~4 has been given by Banwait~\cite{banwait}. The file proves neither
+Propositions~\ref{prop:factor} and~\ref{prop:convergent} of this note nor anything about the
 continued fraction of the irrational number $\pi/\Phi$ (Euler's two integer fractions are its
-decimal approximations).
-The file was not yet on the repository's main branch when this note was written; the link points
-to the branch \texttt{proofs-e683}.
+decimal approximations). The links point to commit \texttt{\leancommit} of the repository.
 
 \paragraph{Python.} The following were recomputed in exact integer arithmetic, or with $400$
 digits of precision for the angles, during the transcription and for this note.
@@ -387,15 +382,33 @@ the integers he draws from them are right.
 
 \section{Earlier literature}\label{sec:lit}
 
-% TODO: complete this section from the literature search on E683 (scratchpad lit2/number-theory.md,
-% section E683), citing only the sources that search verified. Until then, no claim of priority.
-\textbf{[To be completed.]} A search of the literature on E683 and on its relation to the
-Ramanujan--Nagell equation is under way, and this section will report it. Until it is done, this
-note claims no priority for any observation in it. One source has been read for this draft: the
-commentary on Question~464 in the 2000 edition of Ramanujan's \emph{Collected
+We have looked for earlier accounts of what E683 says about $2^\lambda = x^2 + 7$. The search
+is incomplete, and nothing below is a claim of priority. It covered the following sources, each
+of which we opened.
+\begin{itemize}
+\item Dickson's \emph{History}~\cite[vol.~II, ch.~XX, pp.~539--540]{dickson} summarises E683: if
+$N = a^2 + nb^2$, then $N^\lambda$ has the form $x^2 + ny^2$, and Euler asks for the least $x$ or
+the least $y$; with $a = \sqrt N\cos\phi$, $b\sqrt n = \sqrt N\sin\phi$, the number $B$ is least
+when $\lambda$ is close to $k\pi/\phi$. We have found no mention there of the case $N = 2$,
+$n = 7$, of the list of powers of two, or of the claim of §.~17.
+\item The commentary by Berndt on Question~464 in the 2000 edition of Ramanujan's \emph{Collected
 Papers}~\cite{ramanujan-cp} traces the history of the equation from Ramanujan's question through
 Ljunggren's restatement of 1943, Nagell's proof of 1948, the proof of Skolem, Chowla and Lewis of
-1959 and later work; it does not mention Euler or E683.
+1959 and later work. It does not mention Euler.
+\item The OEIS entry A038198~\cite{oeis} (the numbers $k$ with $k^2 + 7$ a power of~$2$) refers
+to Ramanujan's question and to later books; it does not mention Euler.
+\item The survey of Le and Soydan on the generalised Lebesgue--Ramanujan--Nagell
+equation~\cite{lesoydan} begins the history of $x^2 + 7 = 2^n$ with Ramanujan in 1913, Ljunggren
+and Nagell. The name of Euler does not occur in it.
+\item Banwait's formal proof of the theorem in Lean~4~\cite{banwait} starts from Ramanujan's
+question and Nagell's proof. The name of Euler does not occur in it.
+\end{itemize}
+One source that must be consulted before any claim is made has not been: the volume of the
+\emph{Opera Omnia} that reprints E683~\cite{oo}, edited by Fueter in 1941. Its footnotes may
+comment on §§.~4 and~17, and we have not been able to see a copy. Until it and the later
+literature on the equation have been read, the most this note says is that we have found no
+mention of Euler's list of the five powers, or of his statement that there are no others, in the
+sources above.
 
 \section{Conclusion}
 
@@ -412,7 +425,7 @@ later partial quotients stay small enough.
 
 The transcription has not yet been checked against the scan by a human reader.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \bibitem{e683} L.~Euler, De singulari genere quaestionum Diophantearum et methodo maxime recondita
 eas resolvendi (E683), \emph{Nova Acta Academiae Scientiarum Imperialis Petropolitanae}~9
 (1795), 3--18; presented 13 January 1777.
@@ -435,6 +448,16 @@ in~\cite{ramanujan-cp}).
 P.~V.~Seshu Aiyar and B.~M.~Wilson, Cambridge University Press, 1927; reprinted with a preface and a
 commentary by B.~C.~Berndt, AMS Chelsea Publishing, Providence, 2000, ISBN 0-8218-2076-1:
 Question~464 in the list of questions, and its commentary.
+\bibitem{dickson} L.~E.~Dickson, \emph{History of the Theory of Numbers}, vol.~II:
+\emph{Diophantine Analysis}, Carnegie Institution of Washington, Publication~256, Washington, 1920;
+scan at \url{https://archive.org/details/historyoftheoryo02dickuoft}.
+\bibitem{oeis} OEIS Foundation, The On-Line Encyclopedia of Integer Sequences, sequence A038198,
+\url{https://oeis.org/A038198}.
+\bibitem{lesoydan} M.~Le and G.~Soydan, A brief survey on the generalized
+Lebesgue--Ramanujan--Nagell equation, preprint, 2020,
+\href{https://arxiv.org/abs/2001.09617}{arXiv:2001.09617}.
+\bibitem{banwait} B.~S.~Banwait, A formal proof of the Ramanujan--Nagell theorem in Lean~4,
+preprint, 2026, \href{https://arxiv.org/abs/2604.09808}{arXiv:2604.09808}.
 \end{thebibliography}
 
 \end{document}
