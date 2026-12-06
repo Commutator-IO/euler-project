@@ -39,6 +39,7 @@
 \author{Michel Hua\thanks{This text, the transcription it reads and the Lean proofs it cites were written by Claude Opus~5.5 (Anthropic) under the author's direction.}}
 \date{6 December 2026}
 
+\setlength{\emergencystretch}{3em}
 \begin{document}
 \maketitle
 
@@ -47,21 +48,23 @@
 (Eneström number E683), Euler looks for the powers $N^\lambda$ of a number $N = a^2 + nb^2$ that
 take the form $x^2 + ny^2$ with $y$ (or $x$) as small as possible. His method is to expand
 $\pi/\Phi$, where $\tan\Phi = b\sqrt n / a$, in a continued fraction and to try the numerators of
-its convergents as exponents. His second example is $N = 2$, $n = 7$. It produces the exponents
-$3, 4, 5, 7, 15$ of the five powers of two of the form $x^2 + 7$, and on that ground Euler says
+its convergents as exponents. His second example is $N = 2$, $n = 7$. The numerators of its first
+five fractions give the exponents $3, 4, 5, 7, 15$ of the five powers of two of the form $x^2 + 7$
+(Euler works out two of them), and on the ground of the quotients that follow Euler says
 that no higher power of two has this form. This is the equation that Ramanujan proposed in 1913
 and Nagell solved in 1948. The note reads what Euler computes and what he states, puts his method
-into modern terms, proves that every solution must come from a convergent, as Euler asserts, and
-says which parts are checked by machine. Euler's statement of completeness is backed by an argument
-from the size of a few partial quotients. It is not a proof, and he does not call it one.
+into modern terms, proves that the exponent of every solution is the numerator of a convergent, as Euler asserts, and
+says which parts are checked by machine. That result is a necessary condition only: it does not
+exclude further solutions. Euler rests his statement of completeness on the size of a few partial quotients, and calls
+it a safe conclusion, not a proof.
 \end{abstract}
 
 \section{Introduction}
 
 In 1913 Ramanujan sent to the \emph{Journal of the Indian Mathematical Society} a question
 (no.~464) stating that $2^n - 7$ is a perfect square for $n = 3, 4, 5, 7, 15$, and asking for
-other values~\cite{ramanujan,ramanujan-cp}. The published solution, by Sanjana and Trivedi, did
-not settle the question~\cite{ramanujan-cp}. Nagell proved in 1948 that there are no others: the
+other values~\cite{ramanujan,ramanujan-cp}. A solution by Sanjana and Trivedi was printed in the
+same volume~\cite{ramanujan}. Nagell proved in 1948 that there are no others: the
 equation
 \begin{equation}\label{eq:rn}
 x^2 + 7 = 2^m, \qquad x, m \ge 1,
@@ -82,7 +85,7 @@ its first printing in the repository
 numbers below are those of that printing, \emph{Nova Acta Academiae Scientiarum Imperialis
 Petropolitanae}~9 (1795), pp.~3--18.
 
-This note does four things.
+The note has four parts.
 \begin{itemize}
 \item Section~\ref{sec:method} gives Euler's method in modern notation, with his first example,
 $3^\lambda = A^2 + 2B^2$.
@@ -96,6 +99,10 @@ recomputations.
 \item Section~\ref{sec:lit} reports what we found, and did not find, on E683 in the literature.
 The search is incomplete, and the note makes no claim of priority.
 \end{itemize}
+The note, the transcription it reads and the Lean file it cites were written by Claude Opus~5.5
+(Anthropic) under the author's direction. The author checked twelve passages of the transcription,
+those the note relies on, against the scan, and the transcription was compared with the reprint in
+the \emph{Opera Omnia}~\cite{oo}.
 
 \section{Euler's method in E683}\label{sec:method}
 
@@ -164,8 +171,10 @@ and $3^5 = 1^2 + 2\cdot11^2$ (§.~21).
 
 The reading of the angle limits Euler's quotients. For $n = 2$ the first six quotients of the
 exact $\pi/\arctan\sqrt2$ are Euler's, $3, 3, 2, 6, 1, 4$; the seventh is $7$, not~$8$. The
-fractions he lists up to $\frac{832}{253}$ are therefore convergents of the exact number, and
-the next two, $\frac{6827}{2076}$ and $\frac{89583}{27241}$, are not. He makes no use of them.
+fractions he lists up to $\frac{832}{253}$ are therefore convergents of the exact number. The
+next one, $\frac{6827}{2076}$, is still a convergent, because his single $8$ does the work of the
+exact $7, 1$ and skips $\frac{5995}{1823}$; the one after, $\frac{89583}{27241}$, is not. He makes
+no use of them.
 
 \section{The case \texorpdfstring{$N = 2$, $n = 7$}{N = 2, n = 7}}\label{sec:seven}
 
@@ -187,8 +196,8 @@ with $2A_\lambda$ and $2B_\lambda$ odd integers. In this normalisation the solut
 2^m$ correspond to $B_\lambda = \pm\frac12$, with $m = \lambda + 2$ and $x = |2A_\lambda|$. Euler
 uses the correspondence explicitly: he finds $2^5 = (5\frac12)^2 + 7(\frac12)^2$ and multiplies by
 four to get $2^7 = 11^2 + 7$ (§.~15). The angle is $\tan\Ph = \sqrt7$, $\Ph = 69^\circ\,17'\,
-42.67''$; the exact value is $249462.680\ldots''$, so his reading is right to the hundredth of a
-second.
+42.67''$; the exact value is $249462.680\ldots''$, so his reading is truncated, one unit short in the
+hundredths of a second.
 
 \paragraph{The continued fraction (§.~15, p.~12).} Euclid's algorithm on $64800000/24946267$ gives
 him the quotients
@@ -234,18 +243,18 @@ concludes (§.~18) that $A$ has $33$ figures and $B$, though relatively small, $
 cannot be read from the tables, and higher powers can be expected to give even larger~$B$.
 \end{statement}
 
-So Euler does state that the list $x = 1, 3, 5, 11, 181$ (in his terms, the powers $2^3, 2^4,
-2^5, 2^7, 2^{15}$) is complete. He states it as a safe conclusion from the size of the partial
-quotients, not as a theorem with a proof, and he gives no argument beyond the quotients he has
-computed. The figure counts are right: exactly,
+Euler thus gives the completeness of the list $x = 1, 3, 5, 11, 181$ as a safe conclusion, not
+as a proof. His figure counts are right: exactly,
 \begin{align*}
 2A_{213} &= 229468725958319158219369801888235,\\
 |2B_{213}| &= 188846628782145871836074906593,
 \end{align*}
 so $|A_{213}|$ and $|B_{213}|$ have $33$ and $29$ digits before the decimal point. The printed sums
-for $\log A$ and $\log B$ keep the $+10$ of the tabular logarithms, and his $\log B$ is a little
-off, because the sine of so small an angle is taken from the tables to too few figures (noted in
-the transcription). The count of figures is not affected.
+for $\log A$ and $\log B$ keep the $+10$ of the tabular logarithms. His $\log B$ is $0.0021$ too
+large, and the cause is the angle, not the tables: the $0.01''$ by which $\Ph$ is short, multiplied
+by $213$, makes $213\Ph$ fall $7'\,31.29''$ short of $360^\circ$ instead of the exact
+$7'\,29.12''$, and the logarithm of the sine of so small an angle moves with it. The count of
+figures is not affected.
 
 \subsection{Euler's claims set beside the theorem}
 
@@ -274,8 +283,8 @@ shows that none does.
 
 \begin{proposition}\label{prop:convergent}
 Let $\Ph = \arctan\sqrt7$, let $\lambda \ge 7$ with $B_\lambda = \pm\frac12$, and let $i$ be the
-integer nearest to $\lambda\Ph/\pi$. Then the fraction $\lambda/i$, reduced to lowest terms, is a
-convergent $p_k/q_k$ of $\pi/\Ph$, and
+integer nearest to $\lambda\Ph/\pi$. Then $\lambda/i$ is a convergent $p_k/q_k$ of $\pi/\Ph$,
+with $\lambda = p_k$ and $i = q_k$, and
 \begin{equation}\label{eq:quotient}
 (a_{k+1} + 2)\,q_k > \frac{2^{p_k/2 + 2}\,\Ph}{\pi\sqrt7},
 \end{equation}
@@ -283,7 +292,9 @@ where $a_{k+1}$ is the partial quotient that follows $p_k/q_k$.
 \end{proposition}
 
 \begin{proof}
-Put $\theta = \lambda\Ph - i\pi$, so $|\theta| \le \pi/2$. By~\eqref{eq:AB} with $N = 2$, $n = 7$,
+The number $\Ph/\pi$ is irrational: otherwise $\alpha/\bar\alpha = e^{2i\Ph}$ would be a root of
+unity in $\mathbb Q(\sqrt{-7})$, that is $\pm1$, and it is not. So the continued fraction of
+$\pi/\Ph$ is infinite. Put $\theta = \lambda\Ph - i\pi$, so $|\theta| \le \pi/2$. By~\eqref{eq:AB} with $N = 2$, $n = 7$,
 $|\sin\theta| = |\sin\lambda\Ph| = \sqrt7/2^{\lambda/2+1}$. Since $|\theta| \le
 \frac\pi2|\sin\theta|$ on $[-\frac\pi2, \frac\pi2]$,
 \[
@@ -292,21 +303,36 @@ $|\sin\theta| = |\sin\lambda\Ph| = \sqrt7/2^{\lambda/2+1}$. Since $|\theta| \le
 \]
 As $i \le \lambda\Ph/\pi + \frac12$, the right-hand side is less than $1/(2i^2)$ as soon as
 $\sqrt7(\lambda\Ph + \pi/2) < 2^{\lambda/2+1}\Ph$, which holds for $\lambda = 7$ ($26.6 < 27.4$)
-and then for every larger $\lambda$, the right side growing by a factor $\sqrt2$ at each step and
-the left by $\sqrt7\,\Ph < 3.3$. By Legendre's criterion (if $|x - p/q| < 1/(2q^2)$ then $p/q$ is
+and then for every larger $\lambda$: going from $\lambda$ to $\lambda + 1$ adds $\sqrt7\,\Ph <
+3.3$ to the left side and multiplies the right side by $\sqrt2$, which adds at least
+$(\sqrt2 - 1) \cdot 27.4 > 11$. By Legendre's criterion (if $|x - p/q| < 1/(2q^2)$ then $p/q$ is
 a convergent of~$x$), the reduced fraction $p_k/q_k$ of $\lambda/i$ is a convergent. Write $\lambda
-= dp_k$, $i = dq_k$. For any convergent, $|\pi/\Ph - p_k/q_k| > 1/\bigl(q_k(q_{k+1} + q_k)\bigr)$,
+= dp_k$, $i = dq_k$, so that $p_k\Ph - q_k\pi = \theta/d$.
+
+We show $d = 1$. The numbers $2A_\mu$ and $2B_\mu$ are odd for every $\mu \ge 1$: they have the
+same parity, and if both were even, $\alpha^\mu$ would lie in $\mathbb Z[\sqrt{-7}] = \mathbb Z +
+2\mathbb Z[\alpha]$, so $\alpha^\mu \equiv c \pmod 2$ for an integer~$c$; as $\alpha$ divides
+both $\alpha^\mu$ and~$2$, it would divide~$c$, so $c$ would be even and $\bar\alpha$ would divide
+$\alpha^\mu$, which it does not. Hence $|B_{p_k}| \ge \frac12$. On the other hand, by~\eqref{eq:AB}
+and $|\sin x| \le |x|$,
+\[
+|B_{p_k}| = \frac{2^{p_k/2}\,|\sin(\theta/d)|}{\sqrt7} \le \frac{2^{p_k/2}\,|\theta|}{d\sqrt7}
+\le \frac{\pi}{d\,2^{(d-1)p_k/2 + 2}},
+\]
+which for $d \ge 2$ is at most $\pi/2^{3.5} < \frac12$. So $d = 1$.
+
+For any convergent, $|\pi/\Ph - p_k/q_k| > 1/\bigl(q_k(q_{k+1} + q_k)\bigr)$,
 and $q_{k+1} \le (a_{k+1} + 1)q_k$. Combining with the bound above,
 \[
 \frac{1}{(a_{k+1}+2)\,q_k^2} < \frac{\pi\sqrt7}{2^{\lambda/2+2}\,d\,q_k\,\Ph},
 \]
-which gives~\eqref{eq:quotient}, since $d \ge 1$ and $\lambda \ge p_k$.
+which, with $d = 1$ and $\lambda = p_k$, is~\eqref{eq:quotient}.
 \end{proof}
 
 For $\lambda \le 6$ the solutions are $\lambda = 1, 2, 3, 5$, the numerators of $\frac10$,
-$\frac21$, $\frac31$, $\frac52$. So for this equation Euler's statement of §.~8 is right: every
-case with $B = \pm\frac12$ is found among his fractions. For the five solutions the fraction
-$\lambda/i$ is already in lowest terms.
+$\frac21$, $\frac31$, $\frac52$. (For $\lambda = 1$ the nearest integer $i$ is $0$, and the fraction is $\frac10$.) So for this
+equation Euler's statement of §.~8 is right: the exponent of every case with $B = \pm\frac12$ is
+the numerator of a convergent of $\pi/\Ph$. Euler printed the first eight of them.
 
 The inequality~\eqref{eq:quotient} is the modern form of Euler's argument in §.~17. A solution
 beyond $\lambda = 13$ would need a partial quotient of size about $2^{p_k/2}/p_k$ right after the
@@ -315,17 +341,27 @@ is~$16$. For $\frac{213}{82}$ it asks for $a_{k+1} > 8 \cdot 10^{29}$, and the q
 Euler's \q{satis tuto} is the observation that the quotients he computed are nowhere near so
 large. The argument cannot be completed this way: there are infinitely many quotients, Euler
 computed fifteen, and only the first eight of those are exact. We know of no result on the
-partial quotients of $\pi/\arctan\sqrt7$ that would exclude the remaining cases.
+partial quotients of $\pi/\arctan\sqrt7$ that would exclude the remaining cases; no bound on the
+partial quotients is known even for~$\pi$. What can be bounded is the quantity
+$|\lambda\Ph - i\pi|$ itself: up to a constant factor it is a linear form in the logarithms of
+$\alpha/\bar\alpha$ and of~$-1$, and lower bounds for such forms (Baker's method) exclude solutions
+beyond an explicit, very large~$\lambda$, the remaining range being searched by computer. This is
+the route taken for generalised forms of the equation~\cite{lesoydan}; it is not carried out
+here.
 
 Nagell's proof~\cite{nagell1948,nagell1961} takes another route. As summarised in the
 review of~\cite{nagell1961} in zbMATH (Zbl~0103.03001), he reduces, as in
 Proposition~\ref{prop:factor}, to an equation $\alpha^y - \bar\alpha^y = \pm\sqrt{-7}$ once the
-case of even $m$ ($x = 3$) is set aside, works modulo $\bar\alpha^2$ to get a congruence on
+case of even $m$ ($x = 3$) is set aside; besides $y = 1$, which gives $x = 1$, he works modulo $\bar\alpha^2$ to get a congruence on
 binomial sums, deduces $y \equiv 3, 5, 13 \pmod{42}$, and treats those classes directly. Nagell's
 argument is algebraic and uses no approximation
 of~$\Ph$.
 
 \section{What is checked by machine}\label{sec:checked}
+
+The checks are of two kinds: Lean proofs, which are of identities and finite statements, and
+Python recomputations, which are numerical checks and not proofs. Neither proves the
+Ramanujan--Nagell theorem or the two propositions above.
 
 \paragraph{Lean.} The Lean file \lean{NumberTheory}{E683} in
 \href{https://github.com/Commutator-IO/EulerArchivesProofs}{EulerArchivesProofs}, built on
@@ -341,15 +377,16 @@ on $N^{\lambda+2}$ (\decl{pow_add_two}).
 b\zeta)^\lambda = A_\lambda + B_\lambda\zeta$ whenever $\zeta^2 = -n$ (\decl{pow_eq_powPair}),
 $A_\lambda^2 + nB_\lambda^2 = N^\lambda$ (\decl{powPair_norm}), and the polar form~\eqref{eq:AB}
 with $\Phi = \arg(a + b\sqrt{-n})$ (\decl{powPair_polar}).
-\item The Euclidean quotients and convergents of §§.~11, 12, 15 and~23, with the misprints of
-§§.~11, 16 and~22 in corrected form (\decl{quotients_three}, \decl{quotient_misprint},
+\item The Euclidean quotients and convergents of §§.~11, 12 and~15 (the principal fractions
+of §.~23 among them, but not its secondary ones), with the misprints of §§.~11, 16 and~22 in
+corrected form (\decl{quotients_three}, \decl{quotient_misprint},
 \decl{quotients_two}, \decl{index_sixteen}, \decl{secondary_misprint}), and every decomposition
 of the worked examples (\decl{three_pow_twenty_three}, \decl{two_pow_thirteen}, \dots).
 \item For $\lambda = 213$, the exact $A$ and $B$ and Euler's counts of $33$ and $29$ figures
 (\decl{lambda_213}, \decl{lambda_213_figures}).
 \item For $x^2 + 7 = 2^m$: the five solutions (\decl{solutions_sound}); that they are the only ones
 with $m < 256$ (\decl{two_pow_eq_sq_add_seven_iff}, by an integer square root computed in the
-kernel for each exponent), which covers the power $2^{213}$ of Euler's example; and Euler's
+kernel for each exponent), which covers $m = 215$, Euler's $\lambda = 213$; and Euler's
 statement of §.~4 that no $x$ strictly between $11$ and $181$ works
 (\decl{no_solution_between}).
 \end{itemize}
@@ -367,8 +404,10 @@ digits of precision for the angles, during the transcription and for this note.
 $3^5 = 1 + 2\cdot11^2$, $2^{15} = 181^2 + 7$, $2^{11} = 5^2 + 7\cdot17^2$.
 \item Euclid's algorithm on Euler's two fractions $64800000/19704819$ and $64800000/24946267$, and
 all the convergents he prints. The table of §.~11 has a misprinted quotient ($9$ for~$2$), and the
-secondary fraction $\frac{85}{38}$ of §.~22 should be $\frac{125}{38}$; both are marked in the
-transcription.
+secondary fraction $\frac{85}{38}$ of §.~22 should be $\frac{125}{38}$. In the second table of
+§.~23 the lowered fraction under $\frac52$ should be $\frac21$, and $\frac83$ belongs under
+$\frac{13}{5}$; this does not change the exponents $\lambda = 1, 4, 9$ he draws from it. All three
+are marked in the transcription.
 \item The exact continued fractions of $\pi/\arctan\sqrt2$ and $\pi/\arctan\sqrt7$, compared with
 Euler's (Section~\ref{sec:method} and~\ref{sec:seven}).
 \item The exact $A_{213}$ and $B_{213}$, and their numbers of digits.
@@ -377,10 +416,11 @@ $m = 3, 4, 5, 7, 15$.
 \item The inequality used in the proof of Proposition~\ref{prop:convergent} for $7 \le \lambda <
 2000$, and the bound~\eqref{eq:quotient} at $\frac{13}{5}$ and $\frac{213}{82}$.
 \end{itemize}
-Euler's seven-figure logarithms are sometimes a few units off in the last places (§§.~13, 17);
-the integers he draws from them are right.
+Euler's seven-figure logarithms are sometimes off in the last places: by $49$ units in the
+seventh decimal in §.~13, and by about $2100$ units in §.~17, where the angle is the cause. The
+integers he draws from them are right.
 
-\section{Earlier literature}\label{sec:lit}
+\section{What we searched in the earlier literature}\label{sec:lit}
 
 We have looked for earlier accounts of what E683 says about $2^\lambda = x^2 + 7$. The search
 is incomplete, and nothing below is a claim of priority. It covered the following sources, each
@@ -391,10 +431,9 @@ $N = a^2 + nb^2$, then $N^\lambda$ has the form $x^2 + ny^2$, and Euler asks for
 the least $y$; with $a = \sqrt N\cos\phi$, $b\sqrt n = \sqrt N\sin\phi$, the number $B$ is least
 when $\lambda$ is close to $k\pi/\phi$. We have found no mention there of the case $N = 2$,
 $n = 7$, of the list of powers of two, or of the claim of §.~17.
-\item The commentary by Berndt on Question~464 in the 2000 edition of Ramanujan's \emph{Collected
-Papers}~\cite{ramanujan-cp} traces the history of the equation from Ramanujan's question through
-Ljunggren's restatement of 1943, Nagell's proof of 1948, the proof of Skolem, Chowla and Lewis of
-1959 and later work. It does not mention Euler.
+\item The 1927 edition of Ramanujan's \emph{Collected Papers}~\cite{ramanujan-cp} gives
+Question~464 and the reference to the solution of Sanjana and Trivedi, with no further comment.
+Berndt's commentary in the 2000 edition has not been read.
 \item The OEIS entry A038198~\cite{oeis} (the numbers $k$ with $k^2 + 7$ a power of~$2$) refers
 to Ramanujan's question and to later books; it does not mention Euler.
 \item The survey of Le and Soydan on the generalised Lebesgue--Ramanujan--Nagell
@@ -404,9 +443,9 @@ and Nagell. The name of Euler does not occur in it.
 question and Nagell's proof. The name of Euler does not occur in it.
 \end{itemize}
 The reprint of E683 in the \emph{Opera Omnia}~\cite{oo}, edited by Fueter in 1941, was read
-at pp.~221--234. It has a single note by the editor, at §.~5 (\q{Numerus $n$ positivus esse
-oportet}), and two logarithms of §.~13 corrected in notes; it puts right without comment the
-misprints of §§.~11, 16 and~22. It says nothing on §§.~4 and~17. So, in the sources above, we have
+at pp.~221--234. It has three footnotes: one by Fueter at §.~5 (\q{Numerus $n$ positivus esse
+oportet}), and two at §.~13, signed with the initials A.~M., which correct two logarithms. It puts
+right without comment the misprints of §§.~11, 16 and~22, and the table of §.~23. It says nothing on §§.~4 and~17. So, in the sources above, we have
 found no mention of Euler's list of the five powers, or of his statement that there are no
 others; the later literature on the equation has not been searched exhaustively.
 
@@ -416,14 +455,15 @@ In E683 Euler finds the powers of $N = a^2 + nb^2$ of the form $x^2 + ny^2$ with
 approximating $\pi/\arctan(b\sqrt n/a)$ with continued fractions. For $N = 2$, $n = 7$ the first
 five convergents give the exponents of the five powers of two of the form $x^2 + 7$, and Euler
 states that there are no others. His statement is true; it is the Ramanujan--Nagell theorem,
-first proved by Nagell in 1948. His grounds are the sizes of the partial quotients that follow
-$\frac{13}{5}$ and $\frac{213}{82}$, which he calls a safe conclusion and not a proof. His
+first proved by Nagell in 1948. He bases this on the sizes of the partial quotients that follow $\frac{13}{5}$ and
+$\frac{213}{82}$. His
 assertion that the method finds every case with $B = 1$ is true for this equation, and the
 reasoning he gives in §.~17 becomes, in modern terms, the inequality~\eqref{eq:quotient}. What
 the method does not give, and what Nagell supplied by an algebraic argument, is a reason why the
 later partial quotients stay small enough.
 
-The transcription has not yet been checked against the scan by a human reader.
+Twelve passages of the transcription, those this note relies on, have been checked against the
+scan by the author; the rest has not.
 
 \begin{thebibliography}{99}
 \bibitem{e683} L.~Euler, De singulari genere quaestionum Diophantearum et methodo maxime recondita
@@ -449,7 +489,7 @@ in~\cite{ramanujan-cp}).
 \bibitem{ramanujan-cp} \emph{Collected Papers of Srinivasa Ramanujan}, ed.\ G.~H.~Hardy,
 P.~V.~Seshu Aiyar and B.~M.~Wilson, Cambridge University Press, 1927; reprinted with a preface and a
 commentary by B.~C.~Berndt, AMS Chelsea Publishing, Providence, 2000, ISBN 0-8218-2076-1:
-Question~464 in the list of questions, and its commentary.
+Question~464 in the list of questions (p.~327 of the 1927 edition), and its commentary.
 \bibitem{dickson} L.~E.~Dickson, \emph{History of the Theory of Numbers}, vol.~II:
 \emph{Diophantine Analysis}, Carnegie Institution of Washington, Publication~256, Washington, 1920;
 scan at \url{https://archive.org/details/historyoftheoryo02dickuoft}.
