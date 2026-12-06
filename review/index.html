@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Relecture</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#222;--mute:#777;--line:#ddd;--ok:#2e7d4f;--ko:#b3412e;--hl:#fff3c4}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--ink);height:100vh;display:grid;grid-template-columns:260px 1fr 1fr}
+nav{border-right:1px solid var(--line);overflow:auto;padding:10px}
+nav h1{font-size:15px;margin:4px 0 2px}nav .sub{color:var(--mute);font-size:12px;margin-bottom:10px}
+nav button{display:flex;gap:8px;width:100%;text-align:left;border:0;background:none;padding:6px 8px;border-radius:6px;cursor:pointer;font:inherit}
+nav button.cur{background:#ece8df}nav .st{width:14px;flex:none}
+.done{color:var(--ok)}.diff{color:var(--ko)}
+#scan{border:0;width:100%;height:100vh;border-right:1px solid var(--line)}
+main{overflow:auto;padding:14px 18px}
+h2{font-size:16px;margin:0 0 4px}.meta{color:var(--mute);font-size:12px;margin-bottom:10px}
+.q{font-size:15px;margin:0 0 12px}
+pre{background:#fff;border:1px solid var(--line);border-radius:6px;padding:8px;font:12.5px/1.5 ui-monospace,monospace;white-space:pre-wrap;margin:0 0 12px}
+pre .n{color:var(--mute);user-select:none;display:inline-block;width:3.2em}pre .a{background:var(--hl)}
+.btns{display:flex;gap:8px;margin-bottom:8px}.btns button{padding:6px 14px;border-radius:6px;border:1px solid var(--line);background:#fff;cursor:pointer;font:inherit}
+.btns button.on.ok{background:var(--ok);color:#fff;border-color:var(--ok)}.btns button.on.ko{background:var(--ko);color:#fff;border-color:var(--ko)}
+textarea{width:100%;min-height:90px;font:inherit;padding:8px;border:1px solid var(--line);border-radius:6px}
+.saved{color:var(--mute);font-size:12px;height:16px}.nav2{display:flex;gap:8px;margin-top:10px}
+</style></head><body>
+<nav><h1 id="w"></h1><div class="sub" id="t"></div><div id="list"></div><div class="sub" id="count"></div></nav>
+<iframe id="scan" title="Scan"></iframe>
+<main id="m"></main>
+<script>
+let S, cur = 0;
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+async function init(){
+  const works = await (await fetch('/api/works')).json();
+  const w = new URLSearchParams(location.search).get('w') || works[0];
+  S = await (await fetch('/api/' + w)).json();
+  $('w').textContent = S.work; $('t').textContent = S.title;
+  cur = Math.max(0, S.items.findIndex(i => !S.answers[i.id]?.verdict));
+  draw();
+}
+function draw(){
+  $('list').innerHTML = S.items.map((it, k) => {
+    const v = S.answers[it.id]?.verdict;
+    return `<button class="${k===cur?'cur':''}" onclick="go(${k})"><span class="st ${v==='ok'?'done':v==='diff'?'diff':''}">${v==='ok'?'✓':v==='diff'?'≠':'·'}</span>${(it.pages||[it.page]).length>1?'pp. '+it.pages[0]+'–'+it.pages.at(-1):'p. '+it.page}, ${it.section}</button>`;
+  }).join('');
+  const n = S.items.filter(i => S.answers[i.id]?.verdict).length;
+  $('count').textContent = `${n} / ${S.items.length} relues`;
+  const it = S.items[cur], a = S.answers[it.id] || {};
+  const pg = it.pages || [it.page], lab = pg.length > 1 ? `pp. ${pg[0]}–${pg[pg.length-1]}` : `p. ${pg[0]}`;
+  const pdf = it.page - S.firstPrintedPage + 1, src = `/scan/${S.work}.pdf#page=${pdf}`;
+  if ($('scan').dataset.src !== src){ $('scan').src = 'about:blank'; setTimeout(() => $('scan').src = src, 30); $('scan').dataset.src = src; }
+  $('m').innerHTML = `<h2>${lab} (PDF ${pg[0]-S.firstPrintedPage+1}${pg.length>1?'–'+(pg.at(-1)-S.firstPrintedPage+1):''}, ouvert à la page du passage surligné), ${it.section}</h2>
+    <div class="meta">${S.tex}${it.line ? ', ligne ' + it.line : ' — ancre introuvable'}</div>
+    <p class="q">${esc(it.question)}</p>
+    <pre>${it.excerpt.map(([n, l]) => `<span class="${n===it.line?'a':''}"><span class="n">${n}</span>${esc(l)}</span>`).join('\n')}</pre>
+    <div class="btns"><button class="ok ${a.verdict==='ok'?'on':''}" onclick="set('ok')">Conforme</button>
+    <button class="ko ${a.verdict==='diff'?'on':''}" onclick="set('diff')">Diffère</button></div>
+    <textarea id="note" placeholder="Ce que dit le scan, si différent">${esc(a.note||'')}</textarea>
+    <div class="saved" id="saved"></div>
+    <div class="nav2"><button onclick="go(cur-1)">← Précédente</button><button onclick="go(cur+1)">Suivante →</button></div>`;
+  $('note').oninput = () => { clearTimeout(window._t); window._t = setTimeout(() => save({note: $('note').value}), 500); };
+}
+async function save(p){
+  const id = S.items[cur].id;
+  S.answers[id] = {...(S.answers[id]||{}), ...p, at: new Date().toISOString()};
+  await fetch(`/api/${S.work}/answers`, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(S.answers)});
+  $('saved') && ($('saved').textContent = 'Enregistré');
+}
+async function set(v){ await save({verdict: v, note: $('note').value}); draw(); }
+function go(k){ if (k >= 0 && k < S.items.length){ cur = k; draw(); } }
+document.addEventListener('keydown', e => { if (e.target.tagName === 'TEXTAREA') return;
+  if (e.key === 'ArrowRight' || e.key === 'j') go(cur+1); if (e.key === 'ArrowLeft' || e.key === 'k') go(cur-1);
+  if (e.key === 'o') set('ok'); if (e.key === 'd') set('diff'); });
+init();
+</script></body></html>

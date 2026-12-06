@@ -23,7 +23,7 @@
 | [597](transcripts/E597/E597.tex) | De seriebus potestatum reciprocis methodo nova et facillima summandis | Opusc. Anal. 2 (1785) | 257–274 | Opus 5.5, 2026-12-06 | 6 | 6 |
 | [610](transcripts/E610/E610.tex) | Novae demonstrationes circa divisores numerorum formae xx + nyy | Nova Acta Acad. Petrop. 1 (1787) | 47–74 (48–51 missing from the scan) | Opus 5.5, 2026-12-06 | 13 | 3 |
 | [642](transcripts/E642/E642.tex) | De singulari ratione differentiandi et integrandi, quae in summis serierum occurrit | Nova Acta Acad. Petrop. 6 (1790) | 3–15 | Opus 5.5, 2026-12-06 | 12 | 5 |
-| [683](transcripts/E683/E683.tex) | De singulari genere quaestionum Diophantearum et methodo maxime recondita eas resolvendi | Nova Acta Acad. Petrop. 9 (1795) | 3–18 | Opus 5.5, 2026-12-06 | 3 | 0 |
+| [683](transcripts/E683/E683.tex) | De singulari genere quaestionum Diophantearum et methodo maxime recondita eas resolvendi | Nova Acta Acad. Petrop. 9 (1795) | 3–18 | Opus 5.5, 2026-12-06; 12 passages checked by a reader against the scan | 3 | 0 |
 | [685](transcripts/E685/E685.tex) | Exercitatio analytica, ubi imprimis seriei maxime generalis summatio traditur | Nova Acta Acad. Petrop. 9 (1795) | 41–53 | Opus 5.5, 2026-12-06 | 6 | 0 |
 | [696](transcripts/E696/E696.tex) | De casibus quibus hanc formulam x^4 + kxxyy + y^4 ad quadratum reducere licet | Nova Acta Acad. Petrop. 10 (1797) | 27–40 | Opus 5.5, 2026-12-06 | 7 | 7 |
 | [705](transcripts/E705/E705.tex) | Investigatio quarundam serierum, quae ad rationem peripheriae circuli ad diametrum vero proxime definiendam maxime sunt accommodatae | Nova Acta Acad. Petrop. 11 (1798) | 133–149 | Opus 5.5, 2026-12-06 | 6 | 8 |
