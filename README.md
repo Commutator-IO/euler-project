@@ -13,6 +13,8 @@ Pacific). Each work is cited by its Eneström number (E26).
 - `docs/article/article.tex`: an account of the works transcribed and of their Lean proofs in
   [EulerArchivesProofs](https://github.com/Commutator-IO/EulerArchivesProofs): what each work
   states, how it is proved, and where Euler is wrong or the formal statement differs.
+- `docs/e683/article.tex`: a draft note on E683 (1777), Euler's continued-fraction method and the
+  equation 2^n = x^2 + 7, set beside the Ramanujan–Nagell theorem.
 - `scripts/fetch.sh <n>`: fetches the scan of E<n> into `archives/`, which is ignored: the scans
   are read for transcription and never committed.
 - `.claude/skills/transcribe-euler/`: the conventions, as a skill (`/transcribe-euler 26`).
