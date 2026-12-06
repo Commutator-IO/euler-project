@@ -10,6 +10,9 @@ Pacific). Each work is cited by its Eneström number (E26).
   normalised.
 - `preamble/euler.sty`: the macros.
 - `INDEX.md`: the works transcribed.
+- `docs/article/article.tex`: an account of the works transcribed and of their Lean proofs in
+  [EulerArchivesProofs](https://github.com/Commutator-IO/EulerArchivesProofs): what each work
+  states, how it is proved, and where Euler is wrong or the formal statement differs.
 - `scripts/fetch.sh <n>`: fetches the scan of E<n> into `archives/`, which is ignored: the scans
   are read for transcription and never committed.
 - `.claude/skills/transcribe-euler/`: the conventions, as a skill (`/transcribe-euler 26`).

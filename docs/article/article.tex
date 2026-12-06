@@ -1,0 +1,538 @@
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+% XCharter and DejaVu Sans Mono, loaded by their files from tectonic's distribution, so that the
+% PDF does not depend on the fonts of the machine.
+\setmainfont{XCharter}[Extension=.otf, UprightFont=*-Roman, BoldFont=*-Bold, ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic]
+\setmonofont{DejaVuSansMono}[Extension=.ttf, BoldFont=*-Bold, ItalicFont=*-Oblique, BoldItalicFont=*-BoldOblique, Scale=0.82]
+\usepackage{polyglossia}\setmainlanguage{english}\setotherlanguages{latin,french}
+\usepackage{microtype}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{setspace}\setstretch{1.1}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tikz}
+\usepackage[most]{tcolorbox}
+
+\newtcolorbox{statement}[1][]{enhanced, breakable, colback=white, colframe=black!55, boxrule=0.6pt, arc=0pt,
+  left=6pt, right=6pt, top=3pt, bottom=3pt, before skip=8pt, after skip=8pt,
+  title={#1}, coltitle=black, colbacktitle=black!6, fonttitle=\small\bfseries}
+\theoremstyle{plain}
+\newtheorem*{claim}{Claim}
+
+% The Lean files are cited at the commit this article describes, not at main, which moves on.
+\newcommand{\leancommit}{66630db}
+\newcommand{\lean}[2]{\href{https://github.com/Commutator-IO/EulerArchivesProofs/blob/\leancommit/Euler/#1/#2.lean}{\texttt{Euler/#1/#2.lean}}}
+% A declaration name, breakable after its underscores.
+\makeatletter\g@addto@macro\UrlBreaks{\do\_}\makeatother
+\newcommand{\decl}[1]{\nolinkurl{#1}}
+\newcommand{\tr}[1]{\href{https://github.com/Commutator-IO/euler-project/blob/main/transcripts/#1/#1.tex}{\texttt{transcripts/#1/#1.tex}}}
+\newcommand{\q}[1]{«\,#1\,»}
+\newcommand{\la}[1]{\textlatin{\emph{#1}}}
+\newcommand{\files}[2]{\par\smallskip\noindent{\small Transcription: \tr{#1}. Lean: #2.}\par\medskip}
+
+\title{Seven works of Euler, read from the original printings\\ and checked in Lean}
+\author{Michel Hua\thanks{The transcriptions, the Lean proofs and this text were written by Claude Opus~5.5 (Anthropic) under the author's direction.}}
+\date{6 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Seven papers of Leonhard Euler, written between 1736 and 1744, were transcribed into \LaTeX{}
+from the scans of their first printings, and every statement that could be proved at reasonable
+cost was proved in Lean~4 with Mathlib. This note goes through them in order. For each it says
+what the pages state, gives the idea of the proof with enough detail to follow it on paper, and
+lists where the formal statement had to differ from the printed one. Euler is right almost
+everywhere. Two of his perfect-number exponents are wrong (41 and 47). One theorem is false
+without the clause that closes it. The bridges paper asserts a sufficiency that it does not prove
+and that needs connectedness. Several equalities between divergent quantities have to be restated
+before they can be proved. The transcriptions and the proofs are machine work (Claude Opus~5.5).
+The Lean proofs are checked by the Lean kernel. No reader has yet compared the transcriptions with
+the scans.
+\end{abstract}
+
+\tableofcontents
+
+\section{What was done, and what it means}
+
+\paragraph{The transcriptions.} The Euler Archive keeps scans of the first printings of Euler's
+works, each under its Eneström number~\cite{enestrom}. The repository
+\href{https://github.com/Commutator-IO/euler-project}{euler-project} has one \LaTeX{} file per work.
+The file keeps the text as printed (Latin for six of the works, French for E63), puts the
+mathematics into TeX and carries a short critical apparatus: \verb|\sic| for a misprint kept as
+printed, \verb|\uncertain| and \verb|\ill| for a doubtful or illegible reading, \verb|\note| for a
+remark. The header of each file gives the source, the pass that read it and what was normalised.
+Each work was read once, page by page, by Claude Opus~5.5 on 6~December 2026. Every series,
+table and worked example of the printing was recomputed during that pass, and that is how most
+of the misprints below were found. No human reader has yet checked a transcription against its
+scan.
+
+\begin{center}\small
+\begin{tabular}{@{}r>{\raggedright\arraybackslash}p{5.2cm}lcc@{}}
+\toprule
+E & Title (shortened) & Printing & \texttt{\textbackslash sic} & Lean \\
+\midrule
+26 & \la{Observationes de theoremate quodam Fermatiano} & Comm.\ Petrop.\ 6 (1738) & 1 & 29 \\
+36 & \la{Solutio problematis arithmetici de inveniendo numero} & Comm.\ Petrop.\ 7 (1740) & 4 & 37 \\
+41 & \la{De summis serierum reciprocarum} & Comm.\ Petrop.\ 7 (1740) & 10 & 25 \\
+53 & \la{Solutio problematis ad geometriam situs pertinentis} & Comm.\ Petrop.\ 8 (1741) & 2 & 22 \\
+54 & \la{Theorematum quorundam ad numeros primos spectantium demonstratio} & Comm.\ Petrop.\ 8 (1741) & 1 & 14 \\
+63 & \textfrench{\emph{Démonstration de la somme de cette suite}} & J.\ litt.\ d'All.\ 2 (1743) & 5 & 35 \\
+72 & \la{Variae observationes circa series infinitas} & Comm.\ Petrop.\ 9 (1744) & 11 & 19 \\
+\midrule
+ & & & 34 & 181 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent The last column counts the Lean statements that carry a page of the printing; the files
+hold 273 theorems in all, the others being lemmas.
+
+\paragraph{The proofs.} The repository
+\href{https://github.com/Commutator-IO/EulerArchivesProofs}{EulerArchivesProofs} has one Lean file
+per work, built on Mathlib~\cite{mathlib}. Every statement read on a page carries an annotation
+\verb|@[euler "E26, 105"]|: the work, then the page of the first printing. Each file opens with three
+paragraphs: \emph{what the pages state}, \emph{what this file proves}, \emph{where they differ}.
+Continuous integration builds every file with warnings treated as errors, so a \verb|sorry|
+fails the build. It also checks that no proof uses an axiom beyond the three standard ones
+(\verb|propext|, \verb|Classical.choice|, \verb|Quot.sound|). \verb|native_decide| is not used.
+The links in this note point to commit \texttt{\leancommit}.
+
+\paragraph{What a proof here says.} A Lean proof shows that the statement, as transcribed and then
+formalised, is true. It does not show that the transcription is what the page says, nor that the
+formalisation is what Euler meant. Each of those two steps was taken with care, and each is
+described in the file headers, but neither is checked by a machine. When the printed statement
+is false, or needs a hypothesis Euler left out, the file proves the corrected statement and, when
+that costs little, a counterexample to the printed one. The sections below say each time which
+case applies.
+
+\paragraph{Three conventions.} A series that converges only conditionally, such as Leibniz's
+$1 - \frac13 + \frac15 - \cdots$, is stated as the limit of its partial sums, in the order Euler
+writes them. Mathlib's \verb|HasSum| means unconditional convergence, and that fails for such a
+series. An infinite product over the primes is stated as the limit of the products over the primes
+below~$N$. An equality between two divergent quantities, which Euler writes freely
+(\q{$= l\infty$}), is replaced by a statement about every finite stage plus a statement of
+divergence.
+
+% ---------------------------------------------------------------------------------------------
+\section{E26 (1738): Fermat's numbers, and divisors of \texorpdfstring{$2^n \pm 1$}{2^n ± 1}}
+
+\files{E026}{\lean{NumberTheory}{E026}}
+
+\paragraph{The pages.} This is Euler's first paper in number theory. It begins with easy
+divisibilities: $a+1$ divides $a^{2m+1}+1$, and $a^p+1$ divides $a^{p(2m+1)}+1$. Then come
+particular ones: $17 \mid 30^2+1$, $41 \mid 50^2+1$, $73 \mid 10^4+1$, $257 \mid 6^{128}+1$. Pages
+104--105 contain the result the paper is known for. Fermat had conjectured that every
+$2^{2^m}+1$ is prime, but
+\[
+  2^{32} + 1 = 4\,294\,967\,297 = 641 \times 6\,700\,417 .
+\]
+Page~105 turns to $2^n - 1$. If $n = 4m-1$ and $8m-1$ is prime, then $8m-1$ divides $2^n - 1$.
+So the exponents $11, 23, 83, 131, 179, 191, 239$ give composite numbers. A list of particular
+divisors follows ($223 \mid 2^{37}-1$, $1103 \mid 2^{29}-1$, \dots). Page~106 gives the exponents
+$1, 2, 3, 5, 7, 13, 17, 19, 31, 41, 47$ for which $2^{n-1}(2^n-1)$ should be perfect. Page~107
+states six theorems on the remainders of powers.
+
+\paragraph{The proofs.} The particular divisibilities are computations, closed by \verb|decide| or
+\verb|norm_num|. The rule of p.~105 is a statement about the quadratic character of~$2$. Let
+$p = 8m - 1$ be prime. Then $p \equiv 7 \pmod 8$, so $2$ is a square modulo~$p$. By Euler's
+criterion, $2^{(p-1)/2} = 2^{4m-1} \equiv 1 \pmod p$, which means $p \mid 2^n - 1$. The refinement
+of p.~106 is the same argument with the value of $\left(\frac{2}{p}\right)$ in each class
+modulo~$8$: if $2m+1$ is prime, it divides $2^m+1$ when $m \equiv 1, 2 \pmod 4$ and $2^m-1$ when
+$m \equiv 0, 3 \pmod 4$. The theorem of p.~106 is Fermat's little theorem in the form: if $n+1$ is
+prime and divides neither $a$ nor $b$, then $n+1 \mid a^n - b^n$. In Lean it is proved in
+$\mathbb{Z}/(n+1)$.
+
+Theorems I--III of p.~107 follow from Euler's totient theorem. Theorems IV--VI concern
+$3^n \pm 1$, $3^n \pm 2^n$ and $6^n \pm 1$ for a prime $2n+1$. Each reduces to the value of a
+Legendre symbol: $\left(\frac{3}{p}\right)$ by quadratic reciprocity, then
+$\left(\frac{6}{p}\right) = \left(\frac{2}{p}\right)\left(\frac{3}{p}\right)$. For example
+$\left(\frac{3}{p}\right) = 1$ exactly when $p \equiv \pm 1 \pmod{12}$. With $p = 2n+1$ this
+means $n \equiv 0$ or $5 \pmod 6$, and then $3^n \equiv 1 \pmod p$. That is Euler's Theorem~IV
+(\decl{theorem_IV_sub}).
+
+\begin{statement}[Where Euler is wrong]
+\begin{enumerate}
+\item \emph{The exponents 41 and 47} (p.~106) do not give perfect numbers. $2^{41}-1$ is divisible
+by $13367$ and $2^{47}-1$ by $2351$, so neither is prime and $2^{40}(2^{41}-1)$ is not perfect
+(\decl{not_prime_two_pow_forty_one_sub_one}, \decl{not_prime_two_pow_forty_seven_sub_one},
+\decl{not_perfect_two_pow_forty_mul}). The exponent $1$ gives the number $1$, which is not
+perfect either; this is not formalised.
+\item \emph{Theorem~III.} Let $p, q, r, \dots$ be distinct primes and $A$ the least common
+multiple of $p-1, q-1, r-1, \dots$. Euler says that $a^A$ divided by $pqr\cdots$ leaves $0$ or~$1$,
+\la{nisi a diuidi possit per aliquem horum numerorum}. The closing clause is needed. If $a$ is prime
+to all the primes, the remainder is $1$ (\decl{theorem_III}). If $a$ is divisible by some of them
+but not all, the remainder can be anything: with the primes $2, 3$ and $a = 2$ we get $A = 2$ and
+$2^2 = 4 \bmod 6 = 4$ (\decl{theorem_III_needs_clause}).
+\end{enumerate}
+\end{statement}
+
+% ---------------------------------------------------------------------------------------------
+\section{E36 (1740): a number with given remainders}
+
+\files{E036}{\lean{NumberTheory}{E036}}
+
+\paragraph{The pages.} Find $z$ that leaves the remainder $p$ when divided by $a$ and the remainder
+$q$ when divided by $b$. This is the Chinese remainder problem, and Euler solves it with the
+Euclidean algorithm. Write $a = \alpha b + c$, $b = \beta c + d$, $c = \gamma d + e$, and so on.
+Put $v = p - q$ and stop at the first remainder that divides~$v$. The answer is
+\[
+  z = q \pm b \, P \, Q, \qquad Q = \frac{v}{\text{(that remainder)}},
+\]
+where $P$ is the last term of the series $1,\ \alpha,\ \alpha\beta + 1,\ \alpha\beta\gamma + \alpha
++ \gamma,\ \dots$. Each term of the series is the preceding one times the next quotient, plus the
+one before. The signs alternate $+, -, +, \dots$. This is the rule of §.~10 (pp.~52--53). The
+paper then works examples and gives the criterion of solvability (§.~15: a solution exists exactly
+when $\gcd(a,b)$ divides~$v$). It rewrites the rule as an alternating series (§.~16), handles
+several divisors by reducing two at a time (§§.~21--27), and ends with the chronological rule that
+finds the year from the solar cycle, the lunar cycle and the indiction (§.~28).
+
+\paragraph{An example.} Section~12 asks for $z$ with $z \equiv 87 \pmod{103}$ and
+$z \equiv 25 \pmod{57}$, so $v = 62$. The divisions give
+\[
+  103 = 1 \cdot 57 + 46,\quad 57 = 1 \cdot 46 + 11,\quad 46 = 4 \cdot 11 + 2,
+\]
+and $2$ divides $62$, so we stop with $Q = 31$. The series of quotients $1, 1, 4$ gives
+$P = 1, 1, 2, 9$, the sign is $-$, and $z = 25 - 57 \cdot 9 \cdot 31 = 25 - 57 \cdot 279$. Adding
+multiples of $103 \cdot 57 = 5871$ gives the least positive solution, $1735$.
+
+\paragraph{The proof.} Let the remainders be $r_0 = a$, $r_1 = b$ and
+$r_j = \alpha_j r_{j+1} + r_{j+2}$. Define two sequences with Euler's recursion:
+$P_0 = 1$, $P_1 = \alpha_0$, and $M_0 = 0$, $M_1 = 1$, each continued by
+$X_{k+2} = \alpha_{k+1} X_{k+1} + X_k$. These are the numerators and denominators of the
+continued fraction of $a/b$. Everything rests on one identity (\decl{key}):
+\[
+  (-1)^k\, b\, P_k - r_{k+1} = (-1)^k\, a\, M_k .
+\]
+For $k = 0$ it reads $b - b = 0$. For $k = 1$ it reads $-\alpha_0 b - r_2 = -a$, which is the
+first division. The step from $k$ and $k+1$ to $k+2$ is the recursion applied to all three
+sequences at once. Now suppose $v = Q\, r_{k+1}$. Multiply the identity by $Q$ and add $q$:
+\[
+  z := q + (-1)^k\, b\, P_k\, Q = p + (-1)^k\, M_k\, Q\, a .
+\]
+The left side is $q$ plus a multiple of $b$, and the right side is $p$ plus a multiple of $a$, so
+$z$ solves the problem (\decl{rule}). Euler substitutes step by step. The Lean proof does
+the induction once, for an arbitrary stop. The quotients and remainders may be any integers, so
+the negative remainder Euler uses in §.~27 ($693 = 41 \cdot 17 - 4$) is covered. Every worked
+example is then obtained by applying \decl{rule} to Euler's own chain of divisions. The least
+solution and the form of all solutions follow from the uniqueness modulo $ab$, which Mathlib has
+for coprime moduli. The year rule of §.~28,
+\[
+  \text{year} \equiv 4845\,p + 4200\,q + 6916\,r + 3267 \pmod{7980},
+\]
+works because $4845 \equiv 1 \pmod{28}$ and $\equiv 0$ modulo $19$ and $15$, and similarly for the
+other two coefficients. It holds for every year (\verb|omega|).
+
+\begin{statement}[Where they differ]
+On p.~58 the first expression for $z$ in the example $z \equiv 1 \pmod{16}$,
+$z \equiv 7 \pmod 9$ lacks the term $q = 7$. As printed it gives $-54$, not Euler's $-47$
+(\decl{ex_sixteen_misprint}). The file proves the corrected value. On p.~50 one line of the scheme
+reads $n$ for~$m$. The general solutions with a free integer (the first table of p.~51) are not
+formalised; their particular values (p.~52) are.
+\end{statement}
+
+% ---------------------------------------------------------------------------------------------
+\section{E41 (1740): the sums of the reciprocal powers}
+
+\files{E041}{\lean{Analysis}{E041}}
+
+\paragraph{The pages.} This is the paper in which Euler publishes $1 + \frac14 + \frac19 + \cdots
+= \frac{\pi^2}{6}$, the Basel problem. His argument treats the series of $\sin s$ as a polynomial
+of infinite degree whose roots are the arcs with a given sine~$y$. He reads the sums of powers of
+the reciprocal roots off the coefficients, using Newton's identities. With $y = 1$ the roots are
+$\frac{\pi}{2}, \frac{\pi}{2}, -\frac{3\pi}{2}, -\frac{3\pi}{2}, \frac{5\pi}{2}, \dots$, and he
+gets Leibniz's series $1 - \frac13 + \frac15 - \cdots = \frac{\pi}{4}$, then
+$1 + \frac19 + \frac1{25} + \cdots = \frac{\pi^2}{8}$, hence $\zeta(2) = \frac{\pi^2}{6}$
+(§§.~10--11). With $y = 0$ he gets the product
+\[
+  \sin s = s \prod_{k \ge 1} \Bigl(1 - \frac{s^2}{k^2 \pi^2}\Bigr)
+\]
+(§.~16), and from it the table of §.~18:
+$\zeta(2), \dots, \zeta(12) = \frac{\pi^2}{6}, \frac{\pi^4}{90}, \frac{\pi^6}{945}, \frac{\pi^8}{9450},
+\frac{\pi^{10}}{93555}, \frac{691\,\pi^{12}}{6825 \cdot 93555}$. He also gives the alternating
+sums over the odd numbers up to the seventh power, for example $1 - \frac1{3^5} + \frac1{5^5} -
+\cdots = \frac{5\pi^5}{1536}$, and two series for $y = 1/\sqrt2$ and $y = \sqrt3/2$.
+
+\paragraph{The proofs.} Euler's method, factoring a power series by its roots and applying Newton's identities to
+infinitely many roots, is not formalised; it is the weak point of the 1740 argument. The file proves his \emph{values} instead, from what Mathlib already has. The even
+values come from the general formula
+$\zeta(2r) = (-1)^{r+1} \frac{2^{2r-1} B_{2r}}{(2r)!} \pi^{2r}$, with the Bernoulli numbers
+$B_6 = \frac1{42}$, \dots, $B_{12} = -\frac{691}{2730}$ computed in the file from their recursion.
+The sums over the odd numbers are obtained by removing the even terms, which make up $2^{-2r}$ of
+the total. The alternating sums of odd powers come from the Fourier series of the Bernoulli
+polynomials, evaluated at $x = \frac14$, with $B_5(\frac14) = -\frac{25}{1024}$ and
+$B_7(\frac14) = \frac{427}{16384}$. The sine product is Mathlib's, stated as the limit of the
+partial products. Euler's auxiliary letters ($R = \frac12$, $S = \frac13$, $T = \frac5{24}$, \dots)
+are checked by \verb|norm_num| on his own recursions.
+
+\begin{statement}[Where they differ]
+Every value Euler gives is right. Leibniz's series converges only conditionally and is stated as a
+limit of partial sums, as are the two expressions of $\pi$ in §.~19 that contain it. Left out: the
+two first-power series of §§.~14--15, $\frac{\pi}{2\sqrt2} = 1 + \frac13 - \frac15 - \frac17 +
+\cdots$ and $\frac{2\pi}{3\sqrt3} = 1 + \frac12 - \frac14 - \frac15 + \cdots$. They are
+conditionally convergent, Mathlib has no ready sum for them, and the route through the partial
+fractions of $1/\sin$ is longer work. Two misprints were found: $\frac{1}{3^5}$ for $\frac1{3^6}$
+in §.~19, and a sign in the letter $S$ of §.~8.
+\end{statement}
+
+% ---------------------------------------------------------------------------------------------
+\section{E53 (1741): the bridges of Königsberg}
+
+\files{E053}{\lean{Combinatorics}{E053}}
+
+\paragraph{The pages.} Can one walk through Königsberg crossing each of its seven bridges exactly
+once? Euler names the four regions $A, B, C, D$ and writes a walk as the sequence of regions it
+passes through. A walk over $n$ bridges is then a word of $n+1$ letters. He counts how many times
+each letter must occur, and finds that the counts add up to more than $n+1$.
+
+\begin{center}
+\begin{tikzpicture}[reg/.style={circle, draw, minimum size=6.5mm, inner sep=0pt}, lbl/.style={fill=white, inner sep=1pt, font=\scriptsize}, x=1.7cm, y=1.6cm]
+  \node[reg] (C) at (0,2) {$C$};
+  \node[reg] (A) at (0,1) {$A$};
+  \node[reg] (B) at (0,0) {$B$};
+  \node[reg] (D) at (2.2,1) {$D$};
+  \draw (A) to[bend left=40] node[lbl] {$c$} (C);
+  \draw (A) to[bend right=40] node[lbl] {$d$} (C);
+  \draw (A) to[bend left=40] node[lbl] {$a$} (B);
+  \draw (A) to[bend right=40] node[lbl] {$b$} (B);
+  \draw (A) -- node[lbl] {$e$} (D);
+  \draw (B) -- node[lbl] {$f$} (D);
+  \draw (C) -- node[lbl] {$g$} (D);
+\end{tikzpicture}
+
+\small Fig.~1 of E53 as a multigraph: $5$ bridges lead to $A$ and $3$ to each of $B$, $C$, $D$.
+\end{center}
+
+\paragraph{The counting.} Fix a region $X$ and a walk that crosses each bridge exactly once. Every
+occurrence of $X$ in the word, except at the start or the end, is entered by one bridge and left by
+another. Every bridge leading to $X$ is crossed exactly once, so it is used at exactly one
+occurrence of $X$. Counting pairs (occurrence, bridge used there) in two ways gives
+\[
+  2 \cdot \#X = \deg X + [\text{the walk starts at } X] + [\text{the walk ends at } X],
+\]
+where $\deg X$ is the number of bridges leading to $X$ (\decl{two_mul_count}). Euler's §§.~8--12
+are the cases of this identity. If $\deg X$ is odd, exactly one of the brackets is $1$, so
+$\#X = (\deg X + 1)/2$. If $\deg X$ is even, either both brackets are $0$ or both are $1$, so
+$\#X = \deg X / 2$, or $\deg X/2 + 1$ when the walk starts (and ends) at $X$. Summing over the
+regions, the word has $n + 1$ letters. Hence Euler's rule: write the \q{halves}
+$\lceil \deg X / 2 \rceil$ against the regions; a walk is possible only if they add up to $n+1$
+(start in an odd region) or $n$ (start in an even one). For Königsberg the degrees are $5, 3, 3, 3$,
+the halves $3, 2, 2, 2$ add up to $9$, and $9 > 8 = 7 + 1$ (\decl{konigsberg_no_route}).
+
+From the same identity: the degrees add up to twice the number of bridges (§.~16), so there are an
+even number of odd regions, and a walk exists only if there are $0$ or $2$ of them
+(\decl{odd_count_eq_zero_or_two}). For Euler's second figure, with fifteen bridges, his route
+\texttt{EaFbBcFdAeFfCgAhCiDkAmEnApBoElD} is checked to cross each bridge exactly once
+(\decl{fig3_route}), and every such route starts in $D$ or~$E$ (\decl{fig3_start}). These concrete
+facts are checked by \verb|decide|.
+
+\paragraph{Why lists rather than Mathlib's graphs.} Königsberg has two bridges between $A$ and $B$
+and two between $A$ and $C$. Mathlib's Eulerian walks are defined for simple graphs, where two
+vertices are joined by at most one edge, so they cannot describe it. The file defines a figure as a
+list of bridges, each a pair of regions, and a walk as a list of steps.
+
+\begin{statement}[Where they differ]
+Euler proves only that his condition is \emph{necessary}. In §§.~13 and 18--20 he says that when it
+holds, \la{tum transitus fieri potest}. He does not prove it: §.~21 only sketches how to find the
+walk. The converse is Hierholzer's theorem~\cite{hierholzer}, published in 1873, and it is not
+formalised here. As Euler states it, the converse also needs the figure to be \emph{connected}.
+Two separate pairs of regions, each pair joined by two bridges, have every degree even and no
+route (\decl{twoIslands_no_route}).
+\end{statement}
+
+% ---------------------------------------------------------------------------------------------
+\section{E54 (1741): a proof of Fermat's little theorem}
+
+\files{E054}{\lean{NumberTheory}{E054}}
+
+\paragraph{The pages.} Euler proves that for a prime $p$ not dividing $a$, $p$ divides
+$a^{p-1} - 1$. Fermat had stated this without proof. Euler starts with $a = 2$ and gives two proofs.
+Writing $p = 2q + 1$, the first expands $(1+1)^{2q}$ and pairs the terms after the first:
+\[
+  2^{2q} - 1 = \sum_{j=1}^{q} \Bigl[\binom{2q}{2j-1} + \binom{2q}{2j}\Bigr] = \sum_{j=1}^{q} \binom{p}{2j}.
+\]
+Each $\binom{p}{2j}$ with $0 < 2j < p$ is divisible by $p$, because $p$ appears in the numerator
+of $p!/((2j)!\,(p-2j)!)$ and no factor of the denominator can cancel it. The second proof is the
+same idea applied to $(1+1)^p = \sum_k \binom{p}{k}$, which gives $p \mid 2^p - 2$. Euler then
+handles $a = 3$ through $(1+2)^p$, and finally does induction: if $p \mid a^p - a$, then
+$p \mid (a+1)^p - (a+1)$, by the binomial expansion once more.
+
+\paragraph{The proofs} follow Euler's two proofs literally. The pairing is Pascal's rule, and the
+divisibility of $\binom{p}{k}$ is Mathlib's \decl{Nat.Prime.dvd_choose_self}
+(\decl{two_pow_sub_one_eq_sum_choose}). The general step $(x+y)^p \equiv x^p + y^p \pmod p$ is
+proved in $\mathbb{Z}/p$. Mathlib already has Fermat's little theorem, but it is not used: the
+point of the file is Euler's route.
+
+\begin{statement}[Where they differ]
+The induction starts at $a = 0$ (where $0^p - 0 = 0$) rather than at Euler's $a = 2$, which gives
+every $a \ge 0$. Euler's own start is proved separately (\decl{dvd_two_add_pow_sub}). Nothing Euler
+states is wrong.
+\end{statement}
+
+% ---------------------------------------------------------------------------------------------
+\section{E63 (1743): the Basel sum by integration}
+
+\files{E063}{\lean{Analysis}{E063}}
+
+\paragraph{The source.} E63 was printed in a French journal, the \textfrench{\emph{Journal littéraire
+d'Allemagne, de Suisse et du Nord}}, in 1743, and was then forgotten until Paul Stäckel reprinted
+it in 1907~\cite{staeckel}. The scan in the Euler Archive is of the reprint, which marks the pages of
+1743; those are the page numbers used here.
+
+\paragraph{The first method.} Let $s$ be the arc whose sine is $x$, so $ds = dx/\sqrt{1-x^2}$ and
+$s = \pi/2$ at $x = 1$. On one side, $\int_0^1 s\, ds = \frac{s^2}{2}\big|_{x=1} = \frac{\pi^2}{8}$.
+On the other side, expand $s$ as a series in $x$,
+\[
+  s = x + \frac{1}{2} \cdot \frac{x^3}{3} + \frac{1 \cdot 3}{2 \cdot 4} \cdot \frac{x^5}{5} + \cdots,
+\]
+and integrate term by term against $ds = dx/\sqrt{1-x^2}$. The integrals
+$I_n = \int_0^1 x^n\, dx/\sqrt{1-x^2}$ satisfy the reduction
+\[
+  I_{n+2} = \frac{n+1}{n+2}\, I_n,
+\]
+so $I_1 = 1$, $I_3 = \frac23$, $I_5 = \frac{2 \cdot 4}{3 \cdot 5}$, and so on. The coefficient of
+$x^{2k+1}$ multiplied by $I_{2k+1}$ is exactly $\frac{1}{(2k+1)^2}$, because the products of odd and
+even numbers cancel. So $\frac{\pi^2}{8} = 1 + \frac19 + \frac1{25} + \cdots$. The odd squares
+make up three quarters of $\zeta(2)$, which gives $\zeta(2) = \frac{\pi^2}{6}$.
+
+\paragraph{The second method.} Euler shows that $y = s^2/2$ satisfies the differential equation
+$(1-x^2)\, y'' - x\, y' = 1$. From it he reads off the coefficients of
+$y = \alpha x^2 + \beta x^4 + \gamma x^6 + \cdots$: $\alpha = \frac12$,
+$\beta = \frac{2 \cdot 2}{3 \cdot 4}\alpha$, $\gamma = \frac{4 \cdot 4}{5 \cdot 6}\beta$, and so on.
+Integrating $y\, ds$ in the same way, with the even integrals
+$I_{2k} = \frac{1 \cdot 3 \cdots (2k-1)}{2 \cdot 4 \cdots 2k} \cdot \frac{\pi}{2}$, gives
+$\frac{\pi^3}{48} = \frac{\pi}{2}\bigl(\frac{1}{2^2} + \frac{1}{4^2} + \cdots\bigr)$, which is
+again $\zeta(2) = \frac{\pi^2}{6}$.
+
+\paragraph{The proofs.} In Lean the integrals are taken in Euler's own variable, the arc: with
+$x = \sin s$, $I_n = \int_0^{\pi/2} \sin^n s\, ds$. The file proves the reduction formula, both tables
+of values, and the two identities on which the methods rest: coefficient times integral equals
+$\frac{1}{(2k+1)^2}$ in the first method and $\frac{\pi/2}{(2k+2)^2}$ in the second. It proves the
+left-hand sides $\frac{\pi^2}{8}$ and $\frac{\pi^3}{48}$, the differential equation on $(-1, 1)$,
+the recursion for $\alpha, \beta, \gamma, \dots$, and both of Euler's final deductions as
+implications. The table of p.~126 gives
+\[
+  \sum_{n \ge 1} \frac{1}{n^{2r}} = \frac{2^{2r-1}}{(2r+1)!}\, c_r\, \pi^{2r}, \qquad
+  c_r = \tfrac12, \tfrac16, \tfrac16, \tfrac{3}{10}, \tfrac56, \tfrac{691}{210}, \tfrac{35}{2}, \dots,
+  \tfrac{76977927}{2},
+\]
+for $2r = 2$ to $26$. It is proved row by row. The key is that $c_r = (2r+1)\,|B_{2r}|$, which
+turns Euler's table into the Bernoulli formula, with $B_{14}, \dots, B_{26}$ computed in the file.
+
+\begin{statement}[Where they differ]
+The step common to both methods is to expand $\arcsin x$ (resp.\ $\arcsin^2 x/2$) as a power series
+and integrate it term by term up to $x = 1$. This step is not formalised, because Mathlib has
+neither series. Each term is computed exactly as Euler computes it, but the sums $\frac{\pi^2}{8}$
+and $\frac{\pi^2}{6}$ themselves come from Mathlib. Every value Euler gives is right. Four misprints
+in formulas are corrected (for example $\pi^3/6$ for $\pi^2/6$ in the final sum). The scan cannot
+tell whether they are the 1743 printer's or Stäckel's.
+\end{statement}
+
+% ---------------------------------------------------------------------------------------------
+\section{E72 (1744): products over the primes}
+
+\files{E072}{\lean{NumberTheory}{E072}}
+
+\paragraph{The pages.} Nineteen theorems on series over the perfect powers and over the primes. The
+first is a theorem of Goldbach:
+\[
+  \frac13 + \frac17 + \frac18 + \frac1{15} + \frac1{24} + \frac1{26} + \cdots = 1,
+\]
+where the denominators plus one run through the perfect powers $4, 8, 9, 16, 25, 27, \dots$, each
+counted once. Theorem~8 is the Euler product:
+\[
+  \prod_{p} \frac{p^n}{p^n - 1} = 1 + \frac{1}{2^n} + \frac1{3^n} + \cdots,
+\]
+written out as $\frac{2^n}{2^n-1} \cdot \frac{3^n}{3^n-1} \cdot \frac{5^n}{5^n-1} \cdots$.
+It has the corollaries $\prod_p \frac{p^2}{p^2-1} = \frac{\pi^2}{6}$ and
+$\prod_p \frac{p^2}{p^2+1} = \frac{\pi^2}{15}$, and Theorem~9 gives
+$\prod_p \frac{p^2+1}{p^2-1} = \frac52$. Theorem~7 says that the product of $\frac{p}{p-1}$ equals
+the harmonic series, both being infinite. Theorem~19 concludes that the sum of the reciprocals of
+the primes is infinite, \q{the logarithm} of the harmonic series, $= l\,l\,\infty$.
+
+\paragraph{Goldbach's theorem.} Euler's proof subtracts divergent series from each other. The Lean
+proof (\decl{goldbach}) follows the standard route instead. Expand each term as a geometric series,
+$\frac{1}{m-1} = \sum_{k \ge 1} m^{-k}$, so that the left side becomes $\sum m^{-k}$ over the pairs
+$(m, k)$ with $m$ a perfect power and $k \ge 1$. Every integer $\ge 2$ is uniquely a power $c^e$ of
+a base $c$ that is not itself a perfect power. Through this writing, the pairs $(m, k)$ correspond
+one-to-one to the pairs $(a, j)$ with $a \ge 2$, $j \ge 2$ and $m^k = a^j$. Hence
+\[
+  \sum_{(m,k)} m^{-k} = \sum_{a \ge 2} \sum_{j \ge 2} a^{-j} = \sum_{a \ge 2} \frac{1}{a(a-1)} = 1,
+\]
+the last sum telescoping. All terms are positive, so the rearrangement is legitimate.
+
+\paragraph{The Euler product, and Theorem~7 restated.} Theorem~8 is proved from Mathlib's Euler
+product. It is stated both as a convergent product and as the limit of the products over the primes
+below~$N$, which is the order in which Euler writes it. Its corollaries follow from
+$\zeta(2) = \frac{\pi^2}{6}$ and $\zeta(4) = \frac{\pi^4}{90}$, for example
+$\prod_p \frac{p^2+1}{p^2-1} = \frac{\zeta(2)^2}{\zeta(4)} = \frac52$. Over the odd primes the
+factor $\frac53$ for $p = 2$ is removed, which leaves $\frac32$. Theorem~7 equates two infinite
+quantities and cannot be proved as written. The file proves a finite version
+(\decl{hasSum_smoothNumbers}): for every $N$,
+\[
+  \prod_{p < N} \frac{p}{p-1} = \sum_{\substack{m \ge 1 \\ \text{all prime factors of } m \text{ are } < N}} \frac1m ,
+\]
+and the right side contains $1 + \frac12 + \cdots + \frac1{N-1}$, so the product tends to infinity
+(\decl{tendsto_prod_atTop}). Euler's \q{$= l\infty$} and \q{$= l\,l\,\infty$} become statements of
+divergence. Mertens' asymptotics, which give them a precise meaning, are not in Mathlib.
+
+\begin{statement}[Where they differ, and what is left out]
+Euler's values are right throughout, but the proofs of Theorems~11--18 need much more than this
+file. They rest on the Euler product of $L(s, \chi_4)$ at $s = 1$, or on series such as
+$1 - \frac12 - \frac13 + \frac14 - \frac15 + \frac16 - \cdots = 0$ (Theorem~18, with the Liouville
+function), whose convergence is as deep as the prime number theorem. Theorems~2--6 are true as
+stated but left out, apart from the geometric sums they use. Theorem~2 would need the bijection of
+Goldbach's theorem restricted to even and odd powers. Theorems~3--5 rearrange Leibniz's series. The
+second half of Theorem~10 is left out as well. Eleven misprints were found; those in statements
+formalised here are corrected.
+\end{statement}
+
+% ---------------------------------------------------------------------------------------------
+\section{What the formalisation found}
+
+\paragraph{Euler's mistakes} are few, and are of three kinds.
+\begin{itemize}
+\item \emph{A wrong fact:} the exponents $41$ and $47$ in the list of perfect numbers (E26).
+\item \emph{A missing hypothesis:} the closing clause of Theorem~III in E26, which is
+needed, and the connectedness that the converse in E53 needs. Neither is visible until one
+tries to state the result for all inputs.
+\item \emph{A statement that is not one:} equalities between divergent quantities (E72,
+Theorems~7 and~19). They had to be replaced by finite statements and statements of divergence
+before anything could be proved. This is not an error in Euler's terms, but it marks the places
+where his reasoning goes beyond what his own definitions support.
+\end{itemize}
+
+\paragraph{Misprints.} The transcriptions keep $34$ misprints, each marked with \verb|\sic|, and
+they were found by recomputing every formula during the reading. The Lean proofs caught one more
+error, in the transcription's own note: in E36 the misprinted expression gives $-54$, and the
+note first said $-48$; it is corrected.
+
+\paragraph{What is left.} The arguments Euler is famous for, factoring $\sin s$ by its roots (E41),
+integrating a series term by term (E63) and manipulating divergent series (E72), are the parts that
+are hardest to formalise. In each case the file proves Euler's values by another route and says
+so. The open items, each listed in its file: the first-power series of E41 §§.~14--15; Hierholzer's
+theorem for E53; the power series of $\arcsin$ and $\arcsin^2$ with term-by-term integration for
+E63; and Theorems~2--6, the second half of~10, and 11--18 of E72.
+
+\paragraph{The rest of Euler.} Euler wrote more than eight hundred works. The
+plan to transcribe the remaining papers in number theory and series is in
+\href{https://github.com/Commutator-IO/euler-project/issues/1}{euler-project issue~1}.
+
+\begin{thebibliography}{9}
+\bibitem{enestrom} G.~Eneström, \emph{Verzeichnis der Schriften Leonhard Eulers}, Jahresbericht der
+Deutschen Mathematiker-Vereinigung, Ergänzungsband~4, Teubner, Leipzig, 1910--1913.
+\bibitem{hierholzer} C.~Hierholzer, Ueber die Möglichkeit, einen Linienzug ohne Wiederholung und
+ohne Unterbrechung zu umfahren, \emph{Mathematische Annalen} 6 (1873), 30--32.
+\bibitem{mathlib} The mathlib Community, The Lean mathematical library, in \emph{Proceedings of the
+9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)}, 367--381,
+\href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}.
+\bibitem{staeckel} P.~Stäckel, Eine vergessene Abhandlung Leonhard Eulers über die Summe der
+reziproken Quadrate der natürlichen Zahlen, \emph{Bibliotheca Mathematica}, 3.~Folge, 8
+(1907/08), 37--60.
+\bibitem{archive} The Euler Archive, University of the Pacific,
+\url{https://scholarlycommons.pacific.edu/euler-works/}.
+\end{thebibliography}
+
+\end{document}
