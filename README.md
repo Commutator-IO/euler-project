@@ -1,0 +1,24 @@
+# Euler project
+
+Transcriptions into LaTeX of Leonhard Euler's works, from the scans of their original printings
+kept by the [Euler Archive](https://scholarlycommons.pacific.edu/euler-works/) (University of the
+Pacific). Each work is cited by its Eneström number (E26).
+
+- `transcripts/E026/E026.tex`: one file per work, the text as printed (Latin, French or German),
+  the mathematics in TeX, with a short critical apparatus (`\ill`, `\uncertain`, `\supplied`,
+  `\sic`, `\note`). The header of each file gives the source, the pass that read it and what was
+  normalised.
+- `preamble/euler.sty`: the macros.
+- `INDEX.md`: the works transcribed.
+- `scripts/fetch.sh <n>`: fetches the scan of E<n> into `archives/`, which is ignored: the scans
+  are read for transcription and never committed.
+- `.claude/skills/transcribe-euler/`: the conventions, as a skill (`/transcribe-euler 26`).
+
+Machine transcriptions (Claude), first pass, not yet checked against the scans by a reader.
+
+```bash
+cd transcripts/E026 && tectonic E026.tex
+```
+
+The transcriptions are dedicated to the public domain (CC0 1.0, `LICENSE`); Euler's texts are in
+the public domain.

@@ -1,0 +1,29 @@
+name: Compile
+
+# Every transcription compiles with tectonic, with no error.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tectonic
+        run: |
+          mkdir -p ~/tectonic-bin
+          curl -sfL https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic%400.17.0/tectonic-0.17.0-x86_64-unknown-linux-gnu.tar.gz | tar -xz -C ~/tectonic-bin
+          echo ~/tectonic-bin >> "$GITHUB_PATH"
+      - name: Compile every transcription
+        run: |
+          status=0
+          for f in transcripts/*/*.tex; do
+            (cd "$(dirname "$f")" && tectonic -X compile "$(basename "$f")" > /dev/null) || { echo "::error file=$f::does not compile"; status=1; }
+          done
+          exit $status
