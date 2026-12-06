@@ -9,5 +9,6 @@
 | [54](transcripts/E054/E054.tex) | Theorematum quorundam ad numeros primos spectantium demonstratio | Comm. Acad. Petrop. 8 (1741) | 141–146 | Opus 5.5, 2026-12-06 | 1 | 2 |
 | [63](transcripts/E063/E063.tex) | Démonstration de la somme de cette suite 1 + 1/4 + 1/9 + 1/16 + … | Journal littéraire d'Allemagne 2 (1743), read in Stäckel's reprint (Bibl. Math. 8, 1907) | 115–127 | Opus 5.5, 2026-12-06 | 5 | 2 |
 | [72](transcripts/E072/E072.tex) | Variae observationes circa series infinitas | Comm. Acad. Petrop. 9 (1744) | 160–188 | Opus 5.5, 2026-12-06 | 11 | 11 |
+| [866](transcripts/E866/E866.tex) | Lettre à d'Alembert, Berlin, 15 février 1748 | Stäckel, « Ein Brief Eulers an d'Alembert », Bibl. Math. (3) 11 (1911) | 223–226 | Opus 5.5, 2026-12-06 | 0 | 1 |
 
 First passes, by a machine; none is yet checked against the scan by a reader.
