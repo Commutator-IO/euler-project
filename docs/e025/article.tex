@@ -1,0 +1,321 @@
+\documentclass[11pt]{article}
+\usepackage{iftex}
+\ifPDFTeX
+% pdfLaTeX (Hexagon compiles with it): Charter in Type 1, Latin Modern for the monospace.
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{XCharter}
+\usepackage[latin,english]{babel}
+\else
+\usepackage{fontspec}
+% XCharter and DejaVu Sans Mono, loaded by their files from tectonic's distribution, so that the
+% PDF does not depend on the fonts of the machine.
+\setmainfont{XCharter}[Extension=.otf, UprightFont=*-Roman, BoldFont=*-Bold, ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic]
+\setmonofont{DejaVuSansMono}[Extension=.ttf, BoldFont=*-Bold, ItalicFont=*-Oblique, BoldItalicFont=*-BoldOblique, Scale=0.82]
+\usepackage{polyglossia}\setmainlanguage{english}\setotherlanguages{latin}
+\fi
+\usepackage{microtype}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{setspace}\setstretch{1.1}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage[most]{tcolorbox}
+
+\newtcolorbox{statement}[1][]{enhanced, breakable, colback=white, colframe=black!55, boxrule=0.6pt, arc=0pt,
+  left=6pt, right=6pt, top=3pt, bottom=3pt, before skip=8pt, after skip=8pt,
+  title={#1}, coltitle=black, colbacktitle=black!6, fonttitle=\small\bfseries}
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+% The Lean file is cited at the commit this note describes, not at main, which moves on
+% (commit 0a84408 of main of EulerArchivesProofs, CI build green on 2026-12-13).
+\newcommand{\leancommit}{0a84408}
+\newcommand{\lean}[2]{\href{https://github.com/Commutator-IO/EulerArchivesProofs/blob/\leancommit/Euler/#1/#2.lean}{\texttt{Euler/#1/#2.lean}}}
+% A declaration name, breakable after its underscores.
+\makeatletter\g@addto@macro\UrlBreaks{\do\_}\makeatother
+\newcommand{\decl}[1]{\nolinkurl{#1}}
+\newcommand{\q}[1]{«\,#1\,»}
+\newcommand{\la}[1]{\textlatin{\emph{#1}}}
+% Euler's integral piece  x^{-r} \int x^{r} dx (1-x^n)/(1-x).
+\newcommand{\piece}[1]{x^{-#1}\!\int x^{#1}dx\,\tfrac{1-x^n}{1-x}}
+\newcommand{\TODO}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
+
+\title{A slip in Euler's partial fractions\\ (E25, \emph{Methodus generalis summandi progressiones}, 1738)}
+\author{Michel Hua\\[2pt]\small Commutator, Paris, France\\\small\href{mailto:michel@commutator.io}{michel@commutator.io}\thanks{ORCID 0009-0002-8304-0683. This text, the transcription it reads and the Lean proofs it cites were written by Claude Opus~5.5 (Anthropic) under the author's direction.}}
+\date{Draft, 13 December 2026}
+
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent In §.~11 of E25, \la{Methodus generalis summandi progressiones} (\emph{Commentarii
+academiae scientiarum Petropolitanae}~6, 1738), Euler sums the progression with general term
+$x^n/\bigl((an + b)(cn + e)(fn + g)\bigr)$ and writes the result as a sum of three integrals, one
+for each factor. He then states, as something that \q{appears at the same time}, the formula for
+four factors. The three-factor formula is right. The four-factor formula, beyond two misprints,
+keeps the first powers $a, c, f, h$ as coefficients where the squares $a^2, c^2, f^2, h^2$ are
+needed. The note reads the page, gives the general rule (the coefficient is $p^{m-2}$ for $m$
+factors) with its short proof, a numerical counterexample to the printed formula, and a Lean
+proof of the corrected formula and of the counterexample. The slip does not reach the later
+sections of the memoir. An English translation of 2020 corrects the two misprints without comment
+and keeps the slip.
+\par\medskip\noindent\textit{2020 Mathematics Subject Classification.} 01A50; 40A25, 26C15.\par
+\noindent\textit{Keywords.} Euler, E25, summation of series, partial fractions, history of
+analysis, Lean.
+\end{abstract}
+
+\section{Context}\label{sec:context}
+
+E25, \la{Methodus generalis summandi progressiones}~\cite{e25,archive}, was printed in the
+\emph{Commentarii academiae scientiarum Petropolitanae}~6 (for 1732/33, published 1738),
+pp.~68--97, and reprinted in the \emph{Opera Omnia}, Series~I, vol.~14, pp.~42--72~\cite{oo}. Its
+aim is to find the \q{summatory term} $s$ of a progression from its general term, that is, the
+sum of the first $n$ terms as a function of~$n$. For general terms of the form $x^n/A$, with $A$
+a polynomial in $n$ that splits into linear factors, Euler's device is to multiply the partial
+sum by a power of $x$ and differentiate, once for each factor, until the denominators disappear
+and the series becomes geometric; integrating back gives $s$ as an iterated integral (§§.~9--11).
+
+The basic case is one factor (§.~9). For $p, q$ constants and $x$ the variable,
+\begin{equation}\label{eq:piece}
+x^{-q/p}\!\int_0^x t^{q/p}\,\frac{1 - t^n}{1 - t}\,dt
+= \sum_{j=1}^{n} \frac{x^j}{j + q/p}
+= p\sum_{j=1}^{n} \frac{x^j}{pj + q},
+\end{equation}
+since $\frac{1 - t^n}{1 - t} = 1 + t + \dots + t^{n-1}$. Euler writes the left side as
+$x^{-q/p}\int x^{q/p}dx\,(\frac{1 - x^n}{1 - x})$, the integral being taken so that it vanishes
+at $x = 0$; we abbreviate it~$\piece{q/p}$. Each such piece is the summatory term of
+$x^n/(n + q/p)$. So, once the iterated integral of a product of $m$ factors is resolved into
+single pieces, the coefficient of each piece is the coefficient of $1/(n + q_i/p_i)$ in the
+partial-fraction decomposition of $1/\prod_i (p_i n + q_i)$. That is all the algebra the page
+of interest needs; the rest of this note is about that algebra.
+
+The memoir was transcribed for this note from the scan of the first printing in the Euler
+Archive~\cite{archive}. Page numbers below are those of that printing. The \emph{Opera Omnia}
+volume was not consulted (Section~\ref{sec:oo}).
+
+\section{The page}\label{sec:page}
+
+In §.~10 (pp.~76--79) Euler treats two factors and finds, at $x$ general,
+\[
+s = \frac{x^{\frac ba - \frac ec}\int x^{\frac ec}dx\,(\frac{1 - x^n}{1 - x})
+- \int x^{\frac ba}dx\,(\frac{1 - x^n}{1 - x})}{(bc - ae)\,x^{\frac ba}}
+= \frac{\piece{e/c} - \piece{b/a}}{bc - ae},
+\]
+which agrees with
+$\frac{1}{(an+b)(cn+e)} = \frac{1}{bc - ae}\bigl(\frac{1}{n + e/c} - \frac{1}{n + b/a}\bigr)$.
+
+\paragraph{Three factors (§.~11, pp.~79--80).} For the general term
+$x^n/\bigl((an + b)(cn + e)(fn + g)\bigr)$ two more differentiations give
+\[
+s = \frac{1}{acf\,x^{\frac ba}}\int x^{\frac ba - \frac ec - 1}dx\int x^{\frac ec - \frac gf - 1}dx
+\int x^{\frac gf}dx\,\Bigl(\frac{1 - x^n}{1 - x}\Bigr),
+\]
+and then, \q{so that not several integral signs stand one after another},
+\begin{equation}\label{eq:three}
+s = \frac{f\,\piece{g/f}}{(bf - ag)(ef - cg)} + \frac{c\,\piece{e/c}}{(bc - ae)(cg - ef)}
++ \frac{a\,\piece{b/a}}{(ae - bc)(ag - bf)} .
+\end{equation}
+This is right (Section~\ref{sec:rule}). One misprint precedes it: the exponent of the innermost
+integral in the line before the iterated integral is printed $\frac fg$ for $\frac gf$; it is
+correct in the following lines.
+
+\paragraph{Four factors (p.~80).} Euler goes on (Figure~\ref{fig:p80}): \q{Ex hoc simul apparet,
+si plures fuerint factores in termino generali, quam formam habitura sit summa} (from this it
+appears at the same time what form the sum will have if there are more factors in the general
+term). For $x^n/\bigl((an + b)(cn + e)(fn + g)(hn + k)\bigr)$ he writes the iterated integral
+with the factor $1/(acfh\,x^{b/a})$, which is right, and then the expansion, read on the scan as
+\begin{equation}\label{eq:four-printed}
+\begin{aligned}
+s ={}& \frac{a\,\piece{b/a}}{(ae - bc)(ag - bf)(ak - bh)}
++ \frac{c\,\piece{e/c}}{(bc - ae)(cg - ef)(ck - eh)}\\
+&+ \frac{f\,\piece{g/f}}{(bf - ag)(ef - cg)(fk - \underline{gk})}
++ \frac{\underline{k\,x^{k/h}}\!\int x^{k/h}dx\,(\frac{1 - x^n}{1 - x})}{(bh - ak)(eh - ck)(gh - fk)} .
+\end{aligned}
+\end{equation}
+The letter $h$ of the fourth factor is cut in this fount like a~$b$; it is read $h$ throughout,
+as the iterated integral and the denominators require.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.78\textwidth]{fig-p80.png}
+\caption{E25, p.~80 of the 1738 printing: the end of the three-factor formula~\eqref{eq:three}
+and the four-factor formula~\eqref{eq:four-printed}. Facsimile from the scan of the Euler
+Archive~\cite{archive}, cleaned.}\label{fig:p80}
+\end{figure}
+
+The two underlined places are misprints of the ordinary kind. In the third denominator
+$fk - gk$ stands for $fk - gh$: every other difference on the page has the form
+$p_iq_j - q_ip_j$, and $fk - gk = (f - g)k$ is not of it. In the last numerator $k\,x^{k/h}$
+stands for $h\,x^{-k/h}$, the pattern of the three other terms. With these two corrections the
+formula still differs from the right one in its four coefficients, which should be $a^2$, $c^2$,
+$f^2$, $h^2$. This is the slip, and it is of another kind: no compositor's error turns $a^2$ into
+$a$ four times, and the passage from three to four factors is announced as evident.
+
+\section{The rule and the slip}\label{sec:rule}
+
+\begin{proposition}\label{prop:rule}
+Let $p_1, \dots, p_m$ be nonzero and $q_1, \dots, q_m$ be numbers (in any field) with
+$D_{ij} = p_iq_j - q_ip_j \ne 0$ for $i \ne j$, and $m \ge 2$. Then, for every $n$ with
+$p_in + q_i \ne 0$,
+\begin{equation}\label{eq:rule}
+\frac{1}{\prod_{i=1}^m (p_in + q_i)}
+= \sum_{i=1}^m \frac{p_i^{m-2}}{\prod_{j \ne i} D_{ij}}\cdot\frac{1}{n + q_i/p_i}
+= \sum_{i=1}^m \frac{p_i^{m-1}}{\prod_{j \ne i} D_{ij}}\cdot\frac{1}{p_in + q_i} .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The roots $r_i = -q_i/p_i$ of the denominator are distinct, since $r_i = r_j$ means $D_{ij} = 0$.
+So $1/\prod_j (p_jt + q_j) = \sum_i C_i/(t - r_i)$ with
+\[
+C_i = \frac{1}{p_i\prod_{j \ne i}(p_jr_i + q_j)}
+= \frac{1}{p_i\prod_{j \ne i}(p_iq_j - p_jq_i)/p_i}
+= \frac{p_i^{m-2}}{\prod_{j \ne i} D_{ij}},
+\]
+the usual formula for the coefficient at a simple pole (or, equivalently, Lagrange interpolation
+of the constant~$1$ at the nodes~$r_i$). This is the first form of~\eqref{eq:rule}; the second
+follows from $\frac{1}{n + q_i/p_i} = \frac{p_i}{p_in + q_i}$.
+\end{proof}
+
+For the factors $(a, b), (c, e), (f, g), (h, k)$ in Euler's order, $D_{ij}$ gives exactly his
+denominators: $ae - bc$, $ag - bf$, $ak - bh$ for the first factor, $bc - ae$, $cg - ef$,
+$ck - eh$ for the second, and so on. By~\eqref{eq:piece}, Euler's summatory term is
+$s = \sum_{j=1}^n x^j/\prod_i(p_ij + q_i)$, and applying~\eqref{eq:rule} term by term,
+\[
+s = \sum_{i=1}^m \frac{p_i^{m-2}}{\prod_{j \ne i} D_{ij}}\;\piece{q_i/p_i}.
+\]
+For $m = 2$ the coefficients are $1$, as in §.~10; for $m = 3$ they are $a, c, f$, as
+in~\eqref{eq:three}; for $m = 4$ they are $a^2, c^2, f^2, h^2$. Euler kept the exponent of
+$m = 3$. With the coefficients $1/(n + q_i/p_i)$ in Euler's shape the exponent is $m - 2$; with
+the polynomial denominators $1/(p_in + q_i)$ it is $m - 1$, so that the numerators in that form
+are $a^3, c^3, f^3, h^3$ (the Lean statement \decl{four_factors_poly} below).
+
+A check Euler could have made without computing: for $m \ge 2$ the left side of~\eqref{eq:rule}
+is $O(n^{-m})$ as $n \to \infty$, so the coefficients of the $1/(n + q_i/p_i)$ must sum to zero.
+With the printed first powers they do not in general.
+
+\paragraph{A counterexample.} Take
+\[
+(n, a, b, c, e, f, g, h, k) = (3, 2, 1, 3, 5, 1, 4, 5, 2).
+\]
+The factors are $an + b = 7$, $cn + e = 14$, $fn + g = 7$, $hn + k = 17$, and the six
+differences $ae - bc = 7$, $ag - bf = 7$, $ak - bh = -1$, $cg - ef = 7$, $ck - eh = -19$,
+$fk - gh = -18$ are all nonzero. The left side is $1/(7 \cdot 14 \cdot 7 \cdot 17) = 1/11662$.
+The right side of~\eqref{eq:four-printed}, with the two misprints corrected and the printed first
+powers, is $-13627/1994202$; with the squares it is $1/11662$. (Two factors are equal here,
+$an + b = fn + g = 7$ at $n = 3$, but the identity is between rational functions of~$n$ and only
+the conditions of Proposition~\ref{prop:rule} matter.) The three-factor formula~\eqref{eq:three},
+checked in the same way and symbolically, holds.
+
+\paragraph{The slip does not propagate.} Nothing later in the memoir uses the expanded
+four-factor formula. In §.~12 (p.~81) Euler treats equal factors, $x^n/(an + b)^3$, by putting
+$c = f = a$, $e = g = b$ in the iterated integral of §.~11, not in the expansion (whose
+denominators would vanish), and obtains forms with powers of $\log x$; the general term
+$x^n/(an + b)^m$ is handled the same way. §.~13 (p.~84) refers back to §.~11 only for the remark
+that all such progressions are summed algebraically or by logarithms. The same holds of the
+special case $x = 1$ written after the four-factor formula on p.~80, which concerns three factors.
+
+\section{The translation, the \emph{Opera Omnia}, and the Lean check}\label{sec:oo}
+
+\paragraph{The English translation.} A.~Aycock's English translation for the Euler-Kreis
+Mainz~\cite{aycock}, linked from the Euler Archive record of E25~\cite{archive} (PDF dated
+29 February 2020 in its metadata), was read at §.~11 (its p.~15). It prints the four-factor
+formula with $fk - gh$ in the third denominator and $hx^{-k/h}$ in the last numerator, and with
+the coefficients $a, c, f, h$; it has no note at this place. It also prints the exponent
+$\frac gf$ where the first printing has $\frac fg$. So it corrects the misprints silently and keeps
+the slip. Its title note gives the \emph{Opera Omnia} reprint as its reference, so the
+corrections may come from that edition; this was not checked.
+
+\paragraph{The \emph{Opera Omnia}.} The reprint in \emph{Opera Omnia} I.14 (1924), pp.~42--72,
+was \emph{not} consulted for this draft. We do not know whether its editors corrected the
+coefficients or noted the slip in a footnote.
+\TODO{read OO I.14, the pages of §.~11 and report the
+printed four-factor formula and any editors' footnote; name the volume's editors from its title
+page.}
+Until then, no statement is made about what the literature says of this page: the slip was not
+found in the sources searched, which are the first printing, the 2020 translation, and the
+Euler Archive record.
+% [CITATION NEEDED] any secondary literature on E25 §11 (e.g. histories of partial fractions or of
+% Euler's summation methods) -- none searched yet.
+
+\paragraph{Lean.} The file \lean{Analysis}{E025} in
+\href{https://github.com/Commutator-IO/EulerArchivesProofs}{EulerArchivesProofs}, built on
+Mathlib~\cite{mathlib}, proves the algebraic identities behind the page over any field; the
+integrals themselves are not formalised. Statements read on a page carry the annotation
+\verb|@[euler "E25, 80"]|. The main declarations are:
+\begin{itemize}
+\item \decl{add_div_eq} and \decl{euler_shape}: the passage between $1/(n + q/p)$ and
+$p/(pn + q)$;
+\item \decl{three_factors_poly} and \decl{three_factors}: formula~\eqref{eq:three}, as printed,
+in both shapes;
+\item \decl{four_factors_poly} and \decl{four_factors}: the corrected four-factor formula, with
+numerators $a^3, \dots$ in the polynomial shape and $a^2, \dots$ in Euler's;
+\item \decl{fourPrinted} and \decl{four_factors_printed_false}: the printed right side (misprints
+corrected, first powers kept) and the counterexample above.
+\end{itemize}
+The corrected formula reads, in Lean,
+{\footnotesize\begin{verbatim}
+theorem four_factors (n a b c e f g h k : K) (ha : a ≠ 0) ...
+    (hfh : f * k - g * h ≠ 0) :
+    1 / ((a * n + b) * (c * n + e) * (f * n + g) * (h * n + k)) =
+      a ^ 2 / ((a * e - b * c) * (a * g - b * f) * (a * k - b * h)) * (1 / (n + b / a)) +
+      c ^ 2 / ((b * c - a * e) * (c * g - e * f) * (c * k - e * h)) * (1 / (n + e / c)) +
+      f ^ 2 / ((b * f - a * g) * (e * f - c * g) * (f * k - g * h)) * (1 / (n + g / f)) +
+      h ^ 2 / ((b * h - a * k) * (e * h - c * k) * (g * h - f * k)) * (1 / (n + k / h))
+\end{verbatim}}
+with hypotheses that the four leading coefficients, the four factors and the six differences are
+nonzero, and the counterexample as
+{\footnotesize\begin{verbatim}
+theorem four_factors_printed_false :
+    ¬ ∀ n a b c e f g h k : ℚ,
+      1 / ((a * n + b) * (c * n + e) * (f * n + g) * (h * n + k)) =
+        fourPrinted n a b c e f g h k
+\end{verbatim}}
+proved by evaluating at $(3, 2, 1, 3, 5, 1, 4, 5, 2)$ with \texttt{norm\_num}. The identities are
+proved by clearing denominators and \texttt{ring}. The general rule~\eqref{eq:rule} for
+arbitrary~$m$ is not formalised. The links point to commit \texttt{\leancommit}, whose
+continuous-integration build passed.
+
+\paragraph{Computer algebra.} The difference between the two sides of~\eqref{eq:three}, and of
+the four-factor formula with squares, was also simplified to zero symbolically, and the
+counterexample recomputed in exact rational arithmetic.
+\TODO{the sympy run could not be repeated when this draft was written (sympy not installed);
+the exact-rational recomputation of the counterexample was repeated.}
+
+\section{Conclusion}
+
+On p.~80 of E25 Euler extends his three-factor summation formula to four factors \q{at the same
+time}, and keeps the first powers of the leading coefficients where the squares are needed. The
+general coefficient is $p_i^{m-2}/\prod_{j \ne i}(p_iq_j - q_ip_j)$ in his shape, a fact of one
+line by residues. The slip sits beside two ordinary misprints on the same line, is not used
+later, and is kept in the 2020 English translation. This draft has not yet compared the page with
+the \emph{Opera Omnia}. The passages of the transcription that the note relies on (pp.~76--81)
+have been read against the scan by the model; they have not yet been checked by the author.
+\TODO{author's check of pp.~76--81 against the scan.}
+
+{\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{e25} L.~Euler, Methodus generalis summandi progressiones (E25), \emph{Commentarii
+academiae scientiarum Petropolitanae}~6 (1732/33, publ.\ 1738), 68--97.
+\bibitem{oo} L.~Euler, \emph{Opera Omnia}, Series~I, vol.~14, 1924; E25 at pp.~42--72 (as given
+by the Euler Archive; not consulted). % TODO editors, publisher
+\bibitem{archive} The Euler Archive, University of the Pacific, record of E25,
+\url{https://scholarlycommons.pacific.edu/euler-works/25/}.
+\bibitem{aycock} L.~Euler, A general method of summing progressions, translated by A.~Aycock for
+the project \q{Euler-Kreis Mainz}, PDF, 36~pp., 2020,
+\url{http://download.uni-mainz.de/mathematik/Algebraische\%20Geometrie/Euler-Kreis\%20Mainz/E25_Englisch.pdf}.
+\bibitem{mathlib} The mathlib Community, The Lean mathematical library, in \emph{Proceedings of the
+9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)}, 367--381,
+\href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}.
+\end{thebibliography}
+}
+
+\end{document}
