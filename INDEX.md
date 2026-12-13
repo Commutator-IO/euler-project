@@ -12,7 +12,17 @@
 | [8](transcripts/E008/E008.tex) | Solutio problematis de invenienda curva, quam format lamina utcunque elastica in singulis punctis a potentiis quibuscunque sollicitata | Comm. Acad. Petrop. 3 (1732) | 70–84 | Opus 5.5, 2026-12-13 | 5 | 30 |
 | [9](transcripts/E009/E009.tex) | De linea brevissima in superficie quacunque duo quaelibet puncta iungente | Comm. Acad. Petrop. 3 (1732) | 110–124 | Opus 5.5, 2026-12-13 | 8 | 1 |
 | [11](transcripts/E011/E011.tex) | Constructio aequationum quarundam differentialium, quae indeterminatarum separationem non admittunt | Nova Acta Erud. (1733) | 369–373 | Opus 5.5, 2026-12-13 | 1 | 1 |
+| [12](transcripts/E012/E012.tex) | De innumerabilibus curvis tautochronis in vacuo | Comm. Acad. Petrop. 4 (1735) | 49–67 | Opus 5.5, 2026-12-13 | 10 | 1 |
+| [13](transcripts/E013/E013.tex) | Curva tautochrona in fluido resistentiam faciente secundum quadrata celeritatum | Comm. Acad. Petrop. 4 (1735) | 67–89 | Opus 5.5, 2026-12-13 | 8 | 1 |
+| [14](transcripts/E014/E014.tex) | Solutio problematis astronomici ex datis tribus stellae fixae altitudinibus et temporum differentiis invenire elevationem poli et declinationem stellae | Comm. Acad. Petrop. 4 (1735) | 98–101 | Opus 5.5, 2026-12-13 | 6 | 0 |
+| [21](transcripts/E021/E021.tex) | Quomodo data quacunque curva inveniri oporteat aliam quae cum data quodammodo iuncta ad tautochronismum producendum sit idonea | Comm. Acad. Petrop. 5 (1738) | 143–159 | Opus 5.5, 2026-12-13 | 7 | 1 |
+| [22](transcripts/E022/E022.tex) | De communicatione motus in collisione corporum | Comm. Acad. Petrop. 5 (1738) | 159–168 | Opus 5.5, 2026-12-13 | 1 | 0 |
+| [23](transcripts/E023/E023.tex) | De curvis rectificabilibus algebraicis atque traiectoriis reciprocis algebraicis | Comm. Acad. Petrop. 5 (1738) | 169–174 | Opus 5.5, 2026-12-13 | 4 | 0 |
+| [24](transcripts/E024/E024.tex) | Solutio singularis casus circa tautochronismum | Comm. Acad. Petrop. 6 (1738) | 28–36 | Opus 5.5, 2026-12-13 | 3 | 4 |
+| [25](transcripts/E025/E025.tex) | Methodus generalis summandi progressiones | Comm. Acad. Petrop. 6 (1738) | 68–97 | Opus 5.5, 2026-12-13 | 20 | 17 |
 | [26](transcripts/E026/E026.tex) | Observationes de theoremate quodam Fermatiano aliisque ad numeros primos spectantibus | Comm. Acad. Petrop. 6 (1738) | 103–107 | Opus 5.5, 2026-12-06 | 1 | 3 |
+| [27](transcripts/E027/E027.tex) | Problematis isoperimetrici in latissimo sensu accepti solutio generalis | Comm. Acad. Petrop. 6 (1738), scan lacks p. 136 | 123–155 | Opus 5.5, 2026-12-13 | 12 | 6 |
+| [34](transcripts/E034/E034.tex) | Dissertatio de igne, in qua eius natura et proprietates explicantur | Recueil des pièces qui ont remporté les prix, t. IV (1752 reprint) | 5–21 | Opus 5.5, 2026-12-13 | 0 | 2 |
 | [36](transcripts/E036/E036.tex) | Solutio problematis arithmetici de inveniendo numero, qui per datos numeros divisus relinquat data residua | Comm. Acad. Petrop. 7 (1740) | 46–66 | Opus 5.5, 2026-12-06 | 4 | 2 |
 | [41](transcripts/E041/E041.tex) | De summis serierum reciprocarum | Comm. Acad. Petrop. 7 (1740) | 123–134 | Opus 5.5, 2026-12-06 | 10 | 3 |
 | [53](transcripts/E053/E053.tex) | Solutio problematis ad geometriam situs pertinentis | Comm. Acad. Petrop. 8 (1741) | 128–140 | Opus 5.5, 2026-12-06 | 2 | 3 |
