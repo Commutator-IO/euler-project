@@ -7,12 +7,16 @@
 \usepackage{lmodern}
 \usepackage{XCharter}
 \usepackage[latin,english]{babel}
-% The Lean excerpts (verbatim) contain these four characters, which T1 lacks.
+% The Lean excerpt (verbatim) contains these characters, which T1 lacks.
 \usepackage{newunicodechar}
 \newunicodechar{≠}{\ensuremath{\neq}}
 \newunicodechar{¬}{\ensuremath{\neg}}
 \newunicodechar{∀}{\ensuremath{\forall}}
 \newunicodechar{ℚ}{\ensuremath{\mathbb{Q}}}
+\newunicodechar{₁}{\ensuremath{_1}}
+\newunicodechar{₂}{\ensuremath{_2}}
+\newunicodechar{₃}{\ensuremath{_3}}
+\newunicodechar{₄}{\ensuremath{_4}}
 \else
 \usepackage{fontspec}
 % XCharter and DejaVu Sans Mono, loaded by their files from tectonic's distribution, so that the
@@ -231,8 +235,8 @@ checked in the same way and symbolically, holds.
 $c = f = a$, $e = g = b$ in the iterated integral of §.~11, not in the expansion (whose
 denominators would vanish), and obtains forms with powers of $\log x$; the general term
 $x^n/(an + b)^m$ is handled the same way. §.~13 (p.~84) refers back to §.~11 only for the remark
-that all such progressions are summed algebraically or by logarithms. The same holds of the
-special case $x = 1$ written after the four-factor formula on p.~80 is unaffected too: it concerns three factors.
+that all such progressions are summed algebraically or by logarithms. The special case $x = 1$
+written after the four-factor formula on p.~80 is unaffected too: it concerns three factors.
 
 \section{The translation, the \emph{Opera Omnia}, and the Lean check}\label{sec:oo}
 
@@ -269,28 +273,28 @@ numerators $a^3, \dots$ in the polynomial shape and $a^2, \dots$ in Euler's;
 \item \decl{fourPrinted} and \decl{four_factors_printed_false}: the printed right side (misprints
 corrected, first powers kept) and the counterexample above.
 \end{itemize}
-The corrected formula reads, in Lean,
-{\footnotesize\begin{verbatim}
-theorem four_factors (n a b c e f g h k : K) (ha : a ≠ 0) ...
+The statement of the corrected formula, in full, is
+\begingroup\footnotesize
+\begin{verbatim}
+theorem four_factors (n a b c e f g h k : K) (ha : a ≠ 0) (hc : c ≠ 0) (hf : f ≠ 0)
+    (hh : h ≠ 0) (h₁ : a * n + b ≠ 0) (h₂ : c * n + e ≠ 0) (h₃ : f * n + g ≠ 0)
+    (h₄ : h * n + k ≠ 0) (hac : a * e - b * c ≠ 0) (haf : a * g - b * f ≠ 0)
+    (hah : a * k - b * h ≠ 0) (hcf : c * g - e * f ≠ 0) (hch : c * k - e * h ≠ 0)
     (hfh : f * k - g * h ≠ 0) :
     1 / ((a * n + b) * (c * n + e) * (f * n + g) * (h * n + k)) =
       a ^ 2 / ((a * e - b * c) * (a * g - b * f) * (a * k - b * h)) * (1 / (n + b / a)) +
       c ^ 2 / ((b * c - a * e) * (c * g - e * f) * (c * k - e * h)) * (1 / (n + e / c)) +
       f ^ 2 / ((b * f - a * g) * (e * f - c * g) * (f * k - g * h)) * (1 / (n + g / f)) +
       h ^ 2 / ((b * h - a * k) * (e * h - c * k) * (g * h - f * k)) * (1 / (n + k / h))
-\end{verbatim}}
-with hypotheses that the four leading coefficients, the four factors and the six differences are
-nonzero, and the counterexample as
-{\footnotesize\begin{verbatim}
-theorem four_factors_printed_false :
-    ¬ ∀ n a b c e f g h k : ℚ,
-      1 / ((a * n + b) * (c * n + e) * (f * n + g) * (h * n + k)) =
-        fourPrinted n a b c e f g h k
-\end{verbatim}}
-proved by evaluating at $(3, 2, 1, 3, 5, 1, 4, 5, 2)$ with \texttt{norm\_num}. The identities are
-proved by clearing denominators and \texttt{ring}. The general rule~\eqref{eq:rule} for
+\end{verbatim}
+\endgroup
+\noindent where \texttt{K} is any field. Its coefficients can be compared term by term with
+those of~\eqref{eq:four-correct}; the passage from this identity to the integral form is
+\eqref{eq:piece}, which is not formalised. The identities are proved by clearing denominators and
+\texttt{ring}; the counterexample \decl{four_factors_printed_false} is proved by evaluating at
+$(3, 2, 1, 3, 5, 1, 4, 5, 2)$ with \texttt{norm\_num}. The general rule~\eqref{eq:rule} for
 arbitrary~$m$ is not formalised. The links point to commit \texttt{\leancommit}, whose
-continuous-integration build passed.
+continuous-integration build passed and which contains no \texttt{sorry} and no axiom.
 
 \paragraph{Computer algebra.} The difference between the two sides of~\eqref{eq:three}, and of
 the four-factor formula with squares, was also simplified to zero symbolically, and the
