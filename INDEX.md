@@ -22,7 +22,7 @@
 | [25](transcripts/E025/E025.tex) | Methodus generalis summandi progressiones | Comm. Acad. Petrop. 6 (1738) | 68–97 | Opus 5.5, 2026-12-13 | 20 | 17 |
 | [26](transcripts/E026/E026.tex) | Observationes de theoremate quodam Fermatiano aliisque ad numeros primos spectantibus | Comm. Acad. Petrop. 6 (1738) | 103–107 | Opus 5.5, 2026-12-06 | 1 | 3 |
 | [27](transcripts/E027/E027.tex) | Problematis isoperimetrici in latissimo sensu accepti solutio generalis | Comm. Acad. Petrop. 6 (1738), scan lacks p. 136 | 123–155 | Opus 5.5, 2026-12-13 | 12 | 6 |
-| [34](transcripts/E034/E034.tex) | Dissertatio de igne, in qua eius natura et proprietates explicantur | Recueil des pièces qui ont remporté les prix, t. IV (1752 reprint) | 5–21 | Opus 5.5, 2026-12-13 | 0 | 2 |
+| [34](transcripts/E034/E034.tex) | Dissertatio de igne, in qua eius natura et proprietates explicantur | Recueil des pièces qui ont remporté les prix, t. IV (reprint) | 5–21 | Opus 5.5, 2026-12-13 | 0 | 2 |
 | [36](transcripts/E036/E036.tex) | Solutio problematis arithmetici de inveniendo numero, qui per datos numeros divisus relinquat data residua | Comm. Acad. Petrop. 7 (1740) | 46–66 | Opus 5.5, 2026-12-06 | 4 | 2 |
 | [41](transcripts/E041/E041.tex) | De summis serierum reciprocarum | Comm. Acad. Petrop. 7 (1740) | 123–134 | Opus 5.5, 2026-12-06 | 10 | 3 |
 | [53](transcripts/E053/E053.tex) | Solutio problematis ad geometriam situs pertinentis | Comm. Acad. Petrop. 8 (1741) | 128–140 | Opus 5.5, 2026-12-06 | 2 | 3 |
