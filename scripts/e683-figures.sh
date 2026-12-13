@@ -1,6 +1,6 @@
 #!/bin/sh
 # Rebuilds the two facsimiles of docs/e683/article.tex from archives/E683.pdf
-# (the Euler Archive scan, PDF page = printed page - 2). The PNGs are not committed.
+# (the Euler Archive scan, PDF page = printed page - 2). The PNGs are committed, so that CI can compile the note without fetching the scan.
 set -e
 cd "$(dirname "$0")/.."
 D=docs/e683; T=$(mktemp -d)
