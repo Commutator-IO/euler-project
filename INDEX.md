@@ -2,6 +2,16 @@
 
 | E | Title | Source | Pages | Pass | Misprints kept (`\sic`) | Doubtful |
 |---|---|---|---|---|---|---|
+| [1](transcripts/E001/E001.tex) | Constructio linearum isochronarum in medio quocunque resistente | Acta Erud. (1726) | 361–363 | Opus 5.5, 2026-12-13 | 0 | 0 |
+| [2](transcripts/E002/E002.tex) | Dissertatio physica de sono | Basel 1727, read in a later reprint | 208–226 | Opus 5.5, 2026-12-13 | 1 | 2 |
+| [3](transcripts/E003/E003.tex) | Methodus inveniendi traiectorias reciprocas algebraicas | Acta Erud. (1727) | 408–412 | Opus 5.5, 2026-12-13 | 2 | 4 |
+| [4](transcripts/E004/E004.tex) | Meditationes super problemate nautico, de implantatione malorum | Pièces de prix de l'Acad. roy. des sciences 1727 (1728) | 1–48 | Opus 5.5, 2026-12-13 | 16 | 3 |
+| [5](transcripts/E005/E005.tex) | Problematis traiectoriarum reciprocarum solutio | Comm. Acad. Petrop. 2 (1729) | 90–111 | Opus 5.5, 2026-12-13 | 3 | 10 |
+| [6](transcripts/E006/E006.tex) | Dissertatio de novo quodam curvarum tautochronarum genere | Comm. Acad. Petrop. 2 (1729) | 126–138 | Opus 5.5, 2026-12-13 | 3 | 2 |
+| [7](transcripts/E007/E007.tex) | Tentamen explicationis phaenomenorum aeris | Comm. Acad. Petrop. 2 (1729) | 347–368 | Opus 5.5, 2026-12-13 | 12 | 2 |
+| [8](transcripts/E008/E008.tex) | Solutio problematis de invenienda curva, quam format lamina utcunque elastica in singulis punctis a potentiis quibuscunque sollicitata | Comm. Acad. Petrop. 3 (1732) | 70–84 | Opus 5.5, 2026-12-13 | 5 | 30 |
+| [9](transcripts/E009/E009.tex) | De linea brevissima in superficie quacunque duo quaelibet puncta iungente | Comm. Acad. Petrop. 3 (1732) | 110–124 | Opus 5.5, 2026-12-13 | 8 | 1 |
+| [11](transcripts/E011/E011.tex) | Constructio aequationum quarundam differentialium, quae indeterminatarum separationem non admittunt | Nova Acta Erud. (1733) | 369–373 | Opus 5.5, 2026-12-13 | 1 | 1 |
 | [26](transcripts/E026/E026.tex) | Observationes de theoremate quodam Fermatiano aliisque ad numeros primos spectantibus | Comm. Acad. Petrop. 6 (1738) | 103–107 | Opus 5.5, 2026-12-06 | 1 | 3 |
 | [36](transcripts/E036/E036.tex) | Solutio problematis arithmetici de inveniendo numero, qui per datos numeros divisus relinquat data residua | Comm. Acad. Petrop. 7 (1740) | 46–66 | Opus 5.5, 2026-12-06 | 4 | 2 |
 | [41](transcripts/E041/E041.tex) | De summis serierum reciprocarum | Comm. Acad. Petrop. 7 (1740) | 123–134 | Opus 5.5, 2026-12-06 | 10 | 3 |
