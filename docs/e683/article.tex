@@ -35,7 +35,7 @@
 \newtheorem*{remark}{Remark}
 
 % The Lean file is cited at the commit this note describes, not at main, which moves on: the merge
-% of PR #10 into main of EulerArchivesProofs.
+% of PR #12 into main of EulerArchivesProofs (CI build green).
 \newcommand{\leancommit}{e659750}
 \newcommand{\lean}[2]{\href{https://github.com/Commutator-IO/EulerArchivesProofs/blob/\leancommit/Euler/#1/#2.lean}{\texttt{Euler/#1/#2.lean}}}
 % A declaration name, breakable after its underscores.
@@ -64,10 +64,10 @@ its first five fractions, plus two, are the exponents $3, 4, 5, 7, 15$ of the fi
 of the form $x^2 + 7$
 (Euler works out two of them), and on the ground of the quotients that follow Euler says
 that no higher power of two has this form. This is the equation that Ramanujan proposed in 1913
-and Nagell solved in 1948. The note reads what Euler computes and what he states, puts his method
-into modern terms, proves, also in Lean, that for every solution the exponent minus two is the numerator of a convergent, as Euler asserts, and
-says which parts are checked by machine. That result is a necessary condition only: it does not
-exclude further solutions. Euler rests his statement of completeness on the size of a few partial quotients, and calls
+and Nagell solved in 1948. We read what Euler computes and what he states, and put his method
+into modern terms. We prove, also in Lean, that for every solution the exponent minus two is the
+numerator of a convergent, as Euler asserts, and we say which parts are checked by machine. This
+is a necessary condition only and does not exclude further solutions. Euler rests his statement of completeness on the size of a few partial quotients, and calls
 it a safe conclusion, not a proof.
 \par\medskip\noindent\textit{2020 Mathematics Subject Classification.} 11D61; 01A50, 11A55.\par
 \noindent\textit{Keywords.} Euler, E683, Ramanujan--Nagell equation, continued fractions,
@@ -413,7 +413,9 @@ writes the equation as $\frac14(x^2 + 7) = 2^y$, so that $y = m - 2$, notes that
 only for $y = 2$, $x = 3$, and supposes $y$ odd and at least~$3$ (the case $y = 1$ is $x = 1$).
 Unique factorisation in $\mathbb Q(\sqrt{-7})$ gives, as in Proposition~\ref{prop:factor},
 $\alpha^y - \bar\alpha^y = \pm\sqrt{-7}$. The steps that follow are his
-\cite[pp.~185--187]{nagell1961}; we add the short justifications he leaves to the reader.
+\cite[pp.~185--187]{nagell1961}; we add the short justifications he leaves to the reader. (He
+wrote this English version, he says, because Chowla, Lewis and Skolem had just treated the same
+equation~\cite{cls}.)
 \begin{itemize}
 \item \emph{The sign.} Since $\alpha^2 - 1 = \bar\alpha^3$, we have $\alpha^2 \equiv 1
 \pmod{\bar\alpha^2}$, so $\alpha^y \equiv \alpha$ for odd $y$, while $\bar\alpha^y \equiv 0$
@@ -433,21 +435,21 @@ replaced by~$y_0$. Comparing with the same identity for $y_0$ gives $y \equiv y_
 against $7 \nmid h$. So $y = y_0$.
 \end{itemize}
 Hence $y = 3, 5, 13$, that is $x = 5, 11, 181$. Nagell's argument is algebraic and uses
-no approximation of~$\Ph$. Whether Euler could have found such a proof is a matter of judgement, not of record. He
-had the means: in E683 he already computes with $\alpha = \frac12(1 + \sqrt{-7})$ (§.~14), and
+no approximation of~$\Ph$. Nothing on record says whether Euler could have found such a proof,
+but he had the means: in E683 he already computes with $\alpha = \frac12(1 + \sqrt{-7})$ (§.~14), and
 in his \emph{Algebra} he makes $ax^2 + cy^2$ a cube by setting $x\sqrt a + y\sqrt{-c}$ equal to
 the cube of $p\sqrt a + q\sqrt{-c}$ \cite[part~II, ch.~XII, §§~187--188]{algebra}, the step of
 Proposition~\ref{prop:factor}, which he never justified in general and which is valid here
 because $\mathbb Z[\alpha]$ is a principal ideal domain. What he did not do was to look at
-$\alpha^\lambda - \bar\alpha^\lambda$ modulo~$7$ instead of through the angle~$\Ph$. He wrote the English version, he says, because Chowla, Lewis and
-Skolem had just treated the same equation~\cite{cls}.
+$\alpha^\lambda - \bar\alpha^\lambda$ modulo~$7$ instead of through the angle~$\Ph$.
 
 \section{What is checked by machine}\label{sec:checked}
 
 The checks are of two kinds: Lean proofs, which are of identities and finite statements, and
 Python recomputations, which are numerical checks and not proofs. Neither proves the
-Ramanujan--Nagell theorem; the Lean proofs cover the two propositions above. The note thus gives one result in three forms: Euler's prose, the modern
-statement with Nagell's proof, and a Lean file. Duminil-Copin and Sander make the same
+Ramanujan--Nagell theorem; the Lean proofs cover the two propositions above. One result thus
+appears here in three forms: Euler's prose, the modern statement with Nagell's proof, and a Lean
+file. Duminil-Copin and Sander make the same
 comparison for the theorem of Galois (Galois's manuscript, lecture notes, a Lean proof from
 mathlib), as three balances between rigour and intelligibility~\cite[ch.~4]{dcs}.
 
@@ -543,7 +545,7 @@ factoring $(2^m - x)(2^m + x) = 7$. For odd $n = 2m + 1$ it puts $y = 2^m$, redu
 question to $x^2 - 2y^2 + 7 = 0$, solves this with the continued fraction of $\sqrt2$ and
 Lagrange's method, and keeps the solutions in which $y$ is a power of~$2$. It ends with a
 calculation showing that no $n \le 75$ gives a further solution. Like Euler's, it is a list and a
-finite check, not a proof of completeness, and it does not mention Euler.
+finite check with no proof of completeness, and it does not mention Euler.
 Berndt's commentary in the 2000 reprint (pp.~394--395) tells the later history: Ljunggren's
 problem of 1943, Nagell's solution of 1948, the proof of Skolem, Chowla and Lewis in
 1959~\cite{cls}, and the equivalent equation solved by Browkin and Schinzel in 1956. It does not
@@ -559,8 +561,9 @@ question and Nagell's proof. The name of Euler does not occur in it.
 The reprint of E683 in the \emph{Opera Omnia}~\cite{oo}, edited by Fueter in 1941, was read
 at pp.~221--234. It has three footnotes: one by Fueter at §.~5 (\q{Numerus $n$ positivus esse
 oportet}), and two at §.~13, signed with the initials A.~M., which correct two logarithms. It puts
-right without comment the misprints of §§.~11, 16 and~22, and the table of §.~23. It says nothing on §§.~4 and~17. So, in the sources above, we have
-found no mention of Euler's list of the five powers, or of his statement that there are no
+right without comment the misprints of §§.~11, 16 and~22, and rearranges the table of §.~23,
+where the moved fraction is printed in square brackets, $[\frac83]$. It says nothing
+on §§.~4 and~17. In the sources above, then, we have found no mention of Euler's list of the five powers, or of his statement that there are no
 others. This covers only the sources listed; the later literature on the equation has not been
 searched exhaustively. Our account of Ljunggren's problem of 1943 and of the papers of 1948 and
 1959 rests on Nagell's paper of 1961 and on Berndt's commentary: those three papers were not
@@ -571,10 +574,9 @@ seen.
 In E683 Euler finds the powers of $N = a^2 + nb^2$ of the form $x^2 + ny^2$ with $y$ small by
 approximating $\pi/\arctan(b\sqrt n/a)$ with continued fractions. For $N = 2$, $n = 7$ the first
 five convergents give the exponents of the five powers of two of the form $x^2 + 7$, and Euler
-states that there are no others. His statement is true; it is the Ramanujan--Nagell theorem,
-first proved by Nagell in 1948. He bases this on the sizes of the partial quotients that follow $\frac{13}{5}$ and
-$\frac{213}{82}$. His
-assertion that the method finds every case with $B = 1$ is true for this equation, and the
+states that there are no others, basing this on the sizes of the partial quotients that follow
+$\frac{13}{5}$ and $\frac{213}{82}$. The statement is true: it is the Ramanujan--Nagell theorem,
+first proved by Nagell in 1948. His assertion that the method finds every case with $B = 1$ is true for this equation, and the
 reasoning he gives in §.~17 becomes, in modern terms, the inequality~\eqref{eq:quotient}. What
 the method does not give, and what Nagell supplied by an algebraic argument, is a reason why the
 later partial quotients stay small enough.
@@ -611,10 +613,9 @@ $281352$ & $108313$ & $3$ & $2.7\cdot10^{42342}$\\
 Only $\frac{13}{5}$ passes, and it gives $2^{15} = 181^2 + 7$. With Proposition~\ref{prop:convergent},
 the table excludes every solution with $7 \le \lambda \le 281352$ other than $\lambda = 13$, that is
 every $m$ up to $281354$ beyond the five known ones. This is Euler's \q{satis tuto} carried out on
-nine exact quotients instead of two approximate ones. It is a numerical computation, not a
-certified one, and like Euler's it stops at a bound: the bound grows exponentially with the
-number of quotients computed, but never reaches infinity. Nagell's proof is what closes the
-question.
+nine exact quotients instead of two approximate ones. The computation is numerical and has not
+been certified. Like Euler's, it stops at a bound, which grows exponentially with the number of
+quotients computed but stays finite; only Nagell's proof closes the question.
 
 {\small
 \begin{thebibliography}{99}
@@ -641,8 +642,10 @@ commentary on Ramanujan's \emph{Collected Papers}; not seen).
 \bibitem{nagell1961} T.~Nagell, The diophantine equation $x^2 + 7 = 2^n$, \emph{Arkiv för
 Matematik}~4 (1961), 185--187,
 \href{https://doi.org/10.1007/BF02592006}{doi:10.1007/BF02592006}.
-\bibitem{cls} Th.~Skolem, S.~D.~Chowla and D.~J.~Lewis, \emph{Proc.\ Amer.\ Math.\ Soc.}~10
-(1959), 663--669 (not seen).
+\bibitem{cls} Th.~Skolem, S.~D.~Chowla and D.~J.~Lewis, The diophantine equation
+$2^{n+2} - 7 = x^2$ and related problems, \emph{Proc.\ Amer.\ Math.\ Soc.}~10 (1959), 663--669,
+\href{https://doi.org/10.1090/S0002-9939-1959-0109137-4}{doi:10.1090/S0002-9939-1959-0109137-4}
+(not seen).
 \bibitem{ramanujan} S.~Ramanujan, Question~464, \emph{Journal of the Indian Mathematical
 Society}~5 (1913), 120; solution by K.~J.~Sanjana and T.~P.~Trivedi, ibid., 227--228; scan of
 vol.~5, no.~6 at \url{https://archive.org/details/tdl.28419-the-journal-of-the-indian-mathematical-society}.
