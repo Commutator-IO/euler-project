@@ -31,6 +31,7 @@
 | [43](transcripts/E043/E043.tex) | De progressionibus harmonicis observationes | Comm. Acad. Petrop. 7 (1740) | 150–161 | Opus 5.5, 2026-12-13 | 9 | 2 |
 | [44](transcripts/E044/E044.tex) | De infinitis curvis eiusdem generis seu methodus inveniendi aequationes pro infinitis curvis eiusdem generis | Comm. Acad. Petrop. 7 (1740) | 174–189, 180–183 | Opus 5.5, 2026-12-13 | 11 | 2 |
 | [45](transcripts/E045/E045.tex) | Additamentum ad dissertationem de infinitis curvis eiusdem generis | Comm. Acad. Petrop. 7 (1740) | 184–200 | Opus 5.5, 2026-12-13 | 6 | 0 |
+| [47](transcripts/E047/E047.tex) | Inventio summae cuiusque seriei ex dato termino generali | Comm. Acad. Petrop. 8 (1741) | 9–22 | Opus 5.5, 2026-12-14 | 6 | 3 |
 | [48](transcripts/E048/E048.tex) | Investigatio binarum curvarum, quarum arcus eidem abscissae respondentes summam algebraicam constituant | Comm. Acad. Petrop. 8 (1741) | 23–29 | Opus 5.5, 2026-12-13 | 1 | 0 |
 | [49](transcripts/E049/E049.tex) | De oscillationibus fili flexilis quotcunque pondusculis onusti | Comm. Acad. Petrop. 8 (1741) | 30–47 | Opus 5.5, 2026-12-13 | 13 | 3 |
 | [53](transcripts/E053/E053.tex) | Solutio problematis ad geometriam situs pertinentis | Comm. Acad. Petrop. 8 (1741) | 128–140 | Opus 5.5, 2026-12-06 | 2 | 3 |
