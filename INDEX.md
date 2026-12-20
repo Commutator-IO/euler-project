@@ -15,6 +15,8 @@
 | [12](transcripts/E012/E012.tex) | De innumerabilibus curvis tautochronis in vacuo | Comm. Acad. Petrop. 4 (1735) | 49–67 | Opus 5.5, 2026-12-13 | 10 | 1 |
 | [13](transcripts/E013/E013.tex) | Curva tautochrona in fluido resistentiam faciente secundum quadrata celeritatum | Comm. Acad. Petrop. 4 (1735) | 67–89 | Opus 5.5, 2026-12-13 | 8 | 1 |
 | [14](transcripts/E014/E014.tex) | Solutio problematis astronomici ex datis tribus stellae fixae altitudinibus et temporum differentiis invenire elevationem poli et declinationem stellae | Comm. Acad. Petrop. 4 (1735) | 98–101 | Opus 5.5, 2026-12-13 | 6 | 0 |
+| [19](transcripts/E019/E019.tex) | De progressionibus transcendentibus seu quarum termini generales algebraice dari nequeunt | Comm. Acad. Petrop. 5 (1738) | 36–57 | Opus 5.5, 2026-12-20 | 8 | 2 |
+| [20](transcripts/E020/E020.tex) | De summatione innumerabilium progressionum | Comm. Acad. Petrop. 5 (1738) | 91–105 | Opus 5.5, 2026-12-20 | 17 | 3 |
 | [21](transcripts/E021/E021.tex) | Quomodo data quacunque curva inveniri oporteat aliam quae cum data quodammodo iuncta ad tautochronismum producendum sit idonea | Comm. Acad. Petrop. 5 (1738) | 143–159 | Opus 5.5, 2026-12-13 | 7 | 1 |
 | [22](transcripts/E022/E022.tex) | De communicatione motus in collisione corporum | Comm. Acad. Petrop. 5 (1738) | 159–168 | Opus 5.5, 2026-12-13 | 1 | 0 |
 | [23](transcripts/E023/E023.tex) | De curvis rectificabilibus algebraicis atque traiectoriis reciprocis algebraicis | Comm. Acad. Petrop. 5 (1738) | 169–174 | Opus 5.5, 2026-12-13 | 4 | 0 |
@@ -31,6 +33,7 @@
 | [43](transcripts/E043/E043.tex) | De progressionibus harmonicis observationes | Comm. Acad. Petrop. 7 (1740) | 150–161 | Opus 5.5, 2026-12-13 | 9 | 2 |
 | [44](transcripts/E044/E044.tex) | De infinitis curvis eiusdem generis seu methodus inveniendi aequationes pro infinitis curvis eiusdem generis | Comm. Acad. Petrop. 7 (1740) | 174–189, 180–183 | Opus 5.5, 2026-12-13 | 11 | 2 |
 | [45](transcripts/E045/E045.tex) | Additamentum ad dissertationem de infinitis curvis eiusdem generis | Comm. Acad. Petrop. 7 (1740) | 184–200 | Opus 5.5, 2026-12-13 | 6 | 0 |
+| [46](transcripts/E046/E046.tex) | Methodus universalis serierum convergentium summas quam proxime inveniendi | Comm. Acad. Petrop. 8 (1741) | 3–9 | Opus 5.5, 2026-12-20 | 7 | 3 |
 | [47](transcripts/E047/E047.tex) | Inventio summae cuiusque seriei ex dato termino generali | Comm. Acad. Petrop. 8 (1741) | 9–22 | Opus 5.5, 2026-12-14 | 6 | 3 |
 | [48](transcripts/E048/E048.tex) | Investigatio binarum curvarum, quarum arcus eidem abscissae respondentes summam algebraicam constituant | Comm. Acad. Petrop. 8 (1741) | 23–29 | Opus 5.5, 2026-12-13 | 1 | 0 |
 | [49](transcripts/E049/E049.tex) | De oscillationibus fili flexilis quotcunque pondusculis onusti | Comm. Acad. Petrop. 8 (1741) | 30–47 | Opus 5.5, 2026-12-13 | 13 | 3 |
