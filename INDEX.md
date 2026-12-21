@@ -11,6 +11,7 @@
 | [7](transcripts/E007/E007.tex) | Tentamen explicationis phaenomenorum aeris | Comm. Acad. Petrop. 2 (1729) | 347–368 | Opus 5.5, 2026-12-13 | 12 | 2 |
 | [8](transcripts/E008/E008.tex) | Solutio problematis de invenienda curva, quam format lamina utcunque elastica in singulis punctis a potentiis quibuscunque sollicitata | Comm. Acad. Petrop. 3 (1732) | 70–84 | Opus 5.5, 2026-12-13 | 5 | 30 |
 | [9](transcripts/E009/E009.tex) | De linea brevissima in superficie quacunque duo quaelibet puncta iungente | Comm. Acad. Petrop. 3 (1732) | 110–124 | Opus 5.5, 2026-12-13 | 8 | 1 |
+| [10](transcripts/E010/E010.tex) | Nova methodus innumerabiles aequationes differentiales secundi gradus reducendi ad aequationes differentiales primi gradus | Comm. Acad. Petrop. 3 (1732) | 124–137 | Opus 5.6, 2026-12-22 | 17 | 2 |
 | [11](transcripts/E011/E011.tex) | Constructio aequationum quarundam differentialium, quae indeterminatarum separationem non admittunt | Nova Acta Erud. (1733) | 369–373 | Opus 5.5, 2026-12-13 | 1 | 1 |
 | [12](transcripts/E012/E012.tex) | De innumerabilibus curvis tautochronis in vacuo | Comm. Acad. Petrop. 4 (1735) | 49–67 | Opus 5.5, 2026-12-13 | 10 | 1 |
 | [13](transcripts/E013/E013.tex) | Curva tautochrona in fluido resistentiam faciente secundum quadrata celeritatum | Comm. Acad. Petrop. 4 (1735) | 67–89 | Opus 5.5, 2026-12-13 | 8 | 1 |
@@ -24,6 +25,10 @@
 | [25](transcripts/E025/E025.tex) | Methodus generalis summandi progressiones | Comm. Acad. Petrop. 6 (1738) | 68–97 | Opus 5.5, 2026-12-13 | 20 | 17 |
 | [26](transcripts/E026/E026.tex) | Observationes de theoremate quodam Fermatiano aliisque ad numeros primos spectantibus | Comm. Acad. Petrop. 6 (1738) | 103–107 | Opus 5.5, 2026-12-06 | 1 | 3 |
 | [27](transcripts/E027/E027.tex) | Problematis isoperimetrici in latissimo sensu accepti solutio generalis | Comm. Acad. Petrop. 6 (1738), scan lacks p. 136 | 123–155 | Opus 5.5, 2026-12-13 | 12 | 6 |
+| [28](transcripts/E028/E028.tex) | Specimen de constructione aequationum differentialium sine indeterminatarum separatione | Comm. Acad. Petrop. 6 (1738) | 168–174 | Opus 5.6, 2026-12-22 | 5 | 1 |
+| [29](transcripts/E029/E029.tex) | De solutione problematum diophanteorum per numeros integros | Comm. Acad. Petrop. 6 (1738) | 175–188 | Opus 5.6, 2026-12-22 | 10 | 3 |
+| [30](transcripts/E030/E030.tex) | De formis radicum aequationum cuiusque ordinis coniectatio | Comm. Acad. Petrop. 6 (1738) | 216–231 | Opus 5.6, 2026-12-22 | 13 | 2 |
+| [31](transcripts/E031/E031.tex) | Constructio aequationis differentialis ax^n dx = dy + y² dx | Comm. Acad. Petrop. 6 (1738) | 231–246 | Opus 5.6, 2026-12-22 | 19 | 2 |
 | [34](transcripts/E034/E034.tex) | Dissertatio de igne, in qua eius natura et proprietates explicantur | Recueil des pièces qui ont remporté les prix, t. IV (reprint) | 5–21 | Opus 5.5, 2026-12-13 | 0 | 2 |
 | [36](transcripts/E036/E036.tex) | Solutio problematis arithmetici de inveniendo numero, qui per datos numeros divisus relinquat data residua | Comm. Acad. Petrop. 7 (1740) | 46–66 | Opus 5.5, 2026-12-06 | 4 | 2 |
 | [39](transcripts/E039/E039.tex) | Solutio problematum quorundam astronomicorum | Comm. Acad. Petrop. 7 (1740) | 97–98 | Opus 5.5, 2026-12-13 | 0 | 4 |

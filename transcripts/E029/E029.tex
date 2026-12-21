@@ -1,0 +1,433 @@
+% Transcription — Leonhard Euler, E29, « De solutione problematum diophanteorum per numeros
+% integros », Commentarii academiae scientiarum Petropolitanae 6 (written 1733, publ. 1738),
+% pp. 175–188; Opera Omnia I.2, pp. 6–17 (Euler Archive page, checked 2026-12-22).
+% From the scan of the original printing: Euler Archive,
+% https://scholarlycommons.pacific.edu/euler-works/29/ (archives/E029.pdf, 14 PDF pages, one printed
+% page each; p. 180, PDF page 6, is scanned upside down).
+% Pass: Opus 5.6 (claude-opus-5-6), 2026-12-22 — first pass, unchecked against the scan by a human.
+% Normalised: long s; the printer's -+ as +; words broken across lines and pages joined; the
+% printer's V( ) for the root set as \surd( ); the curled beta as \beta; the raised italic o used as
+% a figure in formulas set as 0; otherwise as printed (the title has « Diophantaeorum »).
+% Checked: by computation (exact integers and fractions in Python): the 60 rows of the table of
+% § 17, read twice on the scan (150, 450 dpi), all right and all least (continued fractions; also by
+% exhaustive search for p < 100000, so every row but a = 61), no non-square a from 2 to 68 missing;
+% the terms and recurrences of §§ 6 (misprints put right), 7, 20, 21 and the formulas of § 14 on 500 random rational
+% cases each; that p is least in the first three cases of § 14, for e up to 300; the calculation for
+% 31pp+1 in § 16, step by step; the two series and both error bounds of § 18; the series of § 19 and
+% § 21, and that they miss no solution with x < 10000 (triangular) or x < 1000000 (pentagonal);
+% the statements of § 22 for 2l-4 = 16, 36, 64. By hand: the elimination of § 4, the integrality
+% statements of §§ 5 and 8, the series of §§ 11 and 12 as cases of § 7.
+% Printer's misprints kept with sic, each with a note: quadricem, c.alpha+gamma, a^2 zeta^2 (p. 177);
+% 2apq for 2apqn, 2bp^3 for 2abp^3, racibus (p. 178); bq/2 for bp/2, a whole line set twice (p. 181);
+% § 19 for § 16, 13ff for 31ff (p. 183).
+% Slips of Euler's own argument (in notes, no sic): § 5, x is not always an integer when bp is even
+% (§ 8 has it right); § 13, the least p does not always give all x from one of them; § 22, squares
+% other than 0 and 1 do occur for 2l-4 = 64 (the 34-gonal number of side 4 is 196 = 14^2).
+% Pell and Fermat: named once, § 15 (p. 182), as having long ago used the method; § 16 refers for
+% it to the works of Wallis. Nothing else is said of them.
+% Doubtful: the semicolon after x (p. 182), an exponent 2 (p. 186), the l of a denominator (p. 187).
+% On the 1-bit scan several u look like n (« nnmerus » p. 186, « qnadratum » p. 187): read as u.
+% « ex duabus praecedentibus » (p. 181) is as printed. No figures.
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\enestrom{29}
+\worktitle{De solutione problematum diophanteorum per numeros integros}
+\source{Commentarii academiae scientiarum Petropolitanae 6 (1738)}
+\pages{175}{188}
+\newcommand{\rA}{\mathrm{A}}
+\newcommand{\rB}{\mathrm{B}}
+\newcommand{\rE}{\mathrm{E}}
+\newcommand{\rF}{\mathrm{F}}
+\begin{document}
+
+\page[1]{175}
+
+\begin{center}
+{\large DE SOLVTIONE PROBLEMATVM DIOPHANTAEORVM PER NVMEROS INTEGROS.}\\[2pt]
+AVCTORE\\
+\textit{Leonh.\ Eulero.}
+\end{center}
+
+\begin{center}§.~1.\end{center}
+
+QVoties in problematis Diophantaeis soluendis peruenitur ad formulam, in qua plus vna indeterminata
+non inest, maxime requiruntur numeri integri, qui loco indeterminatae positi quaesito satisfaciant.
+Hoc vero quando fieri non potest, numeris fractis acquiescere oportet. Obseruatum autem est, si in
+illa formula indeterminatae maxima dimensio fuerit quadratum et ipsa formula debeat esse numerus
+quadratus, plerumque infinitos numeros integros problema soluere, qui inter se certa lege
+cohaereant, et seriem quandam constituant. Sed si formula vel debeat esse cubus aliaue altior
+potentia, vel si indeterminata plures duabus habeat dimensiones, plus effici non potest, quam vt
+saltem numeri fracti eruantur.
+
+§.~2. Ita autem huiusmodi problematum omnium ratio est comparata, vt vnum numerum satisfacientem
+diuinatione inueniri oporteat, ex quo deinceps infiniti alii reperiri queant. Neque enim ad primum
+detegendum regula potest tradi, cum casu possint occurrere,
+\page[2]{176}qui omnino nullam solutionem admittunt, cuiusmodi est $3x^2+2$, quae formula nunquam
+fieri potest quadratum. Quamobrem in sequentibus semper ponemus, vnicum tantum casum esse cognitum,
+quo conditioni problematis satisfiat, atque regulam dabimus, qua ex illo innumerabiles alii elici
+possint.
+
+§.~3. Proposita igitur sit haec formula $ax^2+bx+c$, quae debeat esse numerus quadratus. Sintque
+$a,b$ et $c$ numeri integri, et requirantur quoque numeri integri loco $x$ substituendi. Datus autem
+sit numerus $n$, qui loco $x$ positus reddat formulam $ax^2+bx+c$ quadratum. Erit ergo $an^2+bn+c$
+numerus quadratus, cuius radix sit $m$. Iam ad alium numerum satisfacientem ex hoc dato $n$
+inueniendum, pono eum esse $\alpha n+\beta+\gamma\surd(an^2+bn+c)$, huncque valorem loco $x$
+substitutum reddere $ax^2+bx+c$ quadratum, cuius radix sit
+$\delta n+\varepsilon+\zeta\surd(an^2+bn+c)$. Perspicuum enim est illum numerum loco $x$
+substituendum fore rationalem ob $an^2+bn+c$ quadratum, numeros autem integros hoc modo reperiri si
+modo sit $n$ numerus integer, mox apparebit.
+
+§.~4. Substituatur igitur $\alpha n+\beta+\gamma\surd(an^2+bn+c)$ loco $x$ in $ax^2+bx+c$, hocque
+facto prodibit
+\[\left.\begin{array}{@{}l@{}l@{}l@{}l@{}}
+a\alpha^2n^2&{}+2a\alpha\beta n&{}+a\beta^2&{}+2a\alpha\gamma n\\
+a^2\gamma^2n^2&{}+ab\gamma^2n&{}+ac\gamma^2&{}+2a\beta\gamma\\
+&{}+b\alpha n&{}+b\beta&{}+b\gamma\\
+&&{}+c&
+\end{array}\right\}\surd(an^2+bn+c)\]
+\page[3]{177}Sed quia huius radicem \sic{quadricem}\note{Printer's error for \textup{quadratam}.}
+ponimus $\delta n+\varepsilon+\zeta\surd(an^2+bn+c)$, erit hinc etiam $ax^2+bx+c$ aequalis sequenti
+quantitati.
+\[\left.\begin{array}{@{}l@{}l@{}l@{}l@{}}
+\delta^2n^2&{}+2\delta\varepsilon n&{}+\varepsilon^2&{}+2\delta\zeta n\\
+a\zeta^2n^2&{}+b\zeta^2n&{}+c\zeta^2&{}+2\varepsilon\zeta
+\end{array}\right\}\surd(an^2+bn+c).\]
+His duabus formis inter se aequatis, habebuntur sequentes aequationes.\note{In the two displays the
+brace belongs to the last column only: those terms multiply the root, the others stand alone.}
+\begin{gather*}
+a\alpha^2+a^2\gamma^2=\delta^2+a\zeta^2,\quad 2a\alpha\beta+ab\gamma^2+b\alpha=2\delta\varepsilon+b\zeta^2,\\
+a\beta^2+ac\gamma^2+b\beta+c=\varepsilon^2+c\zeta^2,\quad 2a\alpha\gamma=2\delta\zeta\\
+2a\beta\gamma+b\gamma=2\varepsilon\zeta.
+\end{gather*}
+Ex quibus elicitur $\delta=\frac{\text{\sic{$c\alpha+\gamma$}}}{\zeta}$\note{Printer's error for
+$a\alpha\gamma$, from $2a\alpha\gamma=2\delta\zeta$; the first letter could also be a damaged $a$.}
+et $\varepsilon=\frac{2a\beta\gamma+b\gamma}{2\zeta}$, et valor ipsius $\delta$ in prima aequatione
+substitutus dat, \sic{$a^2$}$\zeta^2+a\gamma^2\zeta^2=a\alpha^2\gamma^2+\zeta^4$,\note{The first
+term should be $\alpha^2\zeta^2$; printer's error, $a$ for $\alpha$. With $\alpha$ the equation is
+$(\zeta^2-\alpha^2)(\zeta^2-a\gamma^2)=0$, as Euler says next.} quae in duas resoluitur
+$\zeta^2=\alpha^2$, et $\zeta^2=a\gamma^2$. Harum autem posterior, nisi sit $a$ quadratum, locum
+habere nequit. Habebimus ergo $\zeta=\alpha$, et secunda aequatio factis substitutionibus hisce
+similiter in has resoluetur $a\gamma^2=\alpha^2$, et $\beta=\frac{b(\alpha-1)}{2a}$, quarum iterum
+posterior tantum locum habet. His inuentis tertia tandem aequatio dabit
+$\alpha=\surd(a\gamma^2+1)$: inueniri igitur debet valor pro $\gamma$, quo $a\gamma^2+1$ fiat
+quadratum.
+
+§.~5. Sit $p$ iste numerus, qui loco $\gamma$ substitutus reddat $a\gamma^2+1$ quadratum, et huius
+radix ponatur $q$; ita vt sit $q=\surd(ap^2+1)$, erit $\alpha=q$, $\gamma=p$,
+$\beta=\frac{b(q-1)}{2a}$, $\delta=ap$, $\varepsilon=\frac{bp}{2}$ et $\zeta=q$. Ex his colligitur
+sequens Theorema:
+
+\begin{quote}
+\textit{Si $ax^2+bx+c$ est quadratum casu quo $x=n$, erit quoque quadratum casu, quo
+$x=qn+\frac{bq-b}{2a}+p\surd(an^2+bn+c)$; eiusque quadrati radix erit
+$apn+\frac{bp}{2}+q\surd(an^2+bn+c)$.}
+\end{quote}
+
+\noindent\page[4]{178}Si ergo modo $bp$ per $2$ diuidi potest, radix quadrati erit numerus integer,
+et propterea quoque valor ipsius $x$ erit integer, seu $bq-b$ diuidi poterit per $2a$.\note{A slip
+in the argument, not a misprint: the second conclusion does not follow. For $3x^2+2x$ with $n=0$,
+$m=0$, $p=1$, $q=2$, the number $bp=2$ is even and the root is $1$, but $x=\frac{1}{3}$. In §~8
+Euler rightly makes the divisibility of $b(q-1)$ by $2a$ a separate condition.}
+
+§.~6. Quemadmodum autem ex $n$ valore ipsius $x$ dato inuentus est alius $qn+\frac{bq-b}{2a}+pm$
+posito $m$ loco $\surd(an^2+bn+c)$; ita hac quantitate tanquam $n$ tractata, quo casu loco $m$ sumi
+debebit $apn+\frac{bp}{2}+qm$, eruetur denuo alius valor, qui loco $x$ substitutus quaesito
+satisfacit, scilicet hic: $\underset{+\,n}{2ap^2n}+bp^2+2pqm$, quadrati vero hinc orti radix erit
+\sic{$2apq$}${}+bpq+\underset{+\,m}{2ap^2m}$.\note{The first term should be $2apqn$: the printer
+dropped the $n$. Here, as in the term $2ap^2n$ before, the second line ($+n$, $+m$) is printed under
+the first and is to be added.} Consideretur iam illa quantitas vt $n$ et haec vt $m$ habebitur
+quartus valor ipsius $x$ satisfaciens hic:
+\begin{gather*}
+4ap^2qn+2bp^2q+4ap^3m\\
+{}+qn+\tfrac{b(q-1)}{2a}+3pm
+\end{gather*}
+Et radix quadrati respondentis erit,\note{The term printed $2bp^3$ should be $2abp^3$ (compare $2bpq^2-\frac{bp}{2}$ in §~7, IV, with
+$q^2=ap^2+1$): a dropped letter, the printer's or the copy's.}
+\begin{gather*}
+4a^2p^3n+\text{\sic{$2bp^3$}}+4ap^2qm\\
+{}+3apn+\tfrac{3pb}{2}+qm
+\end{gather*}
+
+§.~7. Valores ipsius $x$ satisfacientes, vna cum \sic{racibus}\note{Printer's error for
+\textup{radicibus}, at the line break.} quadratorum respondentium ergo ita se habebunt vt sequitur:
+
+\page[5]{179}
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}r@{ }l|l@{}}
+&\hfil Valores ipsius $x$&\hfil Valores $\surd(ax^2+bx+c)$\\
+I.&\hfil$n$&\hfil$m$\\
+II.&$qn+pm+\frac{b(q-1)}{2a}$&$apn+qm+\frac{bp}{2}$\\
+III.&$2q^2n+2pqm+\frac{b(q^2-1)}{a}$&$2apqn+2q^2m+bpq$\\
+&$\quad{}-n$&\hfil${}-m$\\
+IV.&$4q^3n+4pq^2m+\frac{b(4q^3-3q-1)}{2a}$&$4apq^2n+4q^3m+2bpq^2$\\
+&$\quad{}-3qn-pm$&${}-apn-3qm-\frac{bp}{2}$\\
+V.&$8q^4n+8pq^3m+\frac{4bq^2(q^2-1)}{a}$&$8apq^3n+8q^4m+4bpq^3$\\
+&$\quad{}-8q^2n-4pqm$&${}-4apqn-8q^2m-2bpq$\\
+&$\quad{}+n$&\hfil${}+m$\\
+&\hfil etc.\ etc.&\hfil etc.\\[4pt]
+&\hfil Huius progressionis haec&\hfil Huius progressionis haec\\
+&\hfil est lex.&\hfil est lex.\\
+&term.\ quicunque\quad A&\hfil E\\
+&hunc sequens\quad B&\hfil F\\
+&\hfil$2q\rB-\rA+\frac{b(q-1)}{a}$&\hfil$2q\rF-\rE$
+\end{tabular}
+\end{center}
+
+\noindent Hae igitur progressiones, quousque libuerit exiguo labore continuantur.
+
+§.~8. Perspicitur ex his formis alternos adminimum terminos efficere $ax^2+bx+c$ numerum quadratum
+integrum; atque omnia omnino quadrata fieri numeros integros si fuerit $bp$ numerus par. Omnes autem
+ipsius $x$ valores erunt numeri integri, si $b(q-1)$ diuidi poterit per $2a$; sin vero hoc non
+fuerit, saltem alterni ipsius $x$ valores erunt numeri integri, nam $qq-1$ i.~e.\ $ap^2$ semper
+diuidi poterit per $a$, si quidem, vt ponimus $p$ et $q$ sint numeri integri.
+Prae\page[6]{180}terea notandum est in terminis istis etiam $m$ negatiue accipi posse, qua ratione
+numerus solutionum quandoque duplicatur.
+
+§.~9. Intelligitur etiam, si $a$ sit numerus quadratus, solutionem in numeris integris exhiberi non
+posse, nisi forte $ax^2+bx+c$ vel ipsum est quadratum vel numero quadrato fieri potest aequale. Hanc
+ob rem exclusimus supra eos casus, quibus $a$ erat quadratum, quia hic tantum de numeris integris
+problema soluentibus praecepta tradere instituimus. Nam si $a$ est quadratum; nullus numerus integer
+potest exhiberi, qui loco $p$ positus efficiat $ap^2+1$ quadratum, praeter $0$. Hoc vero casu omnes
+valores ipsius $x$ manent $n$, nullusque ergo alius, nisi is qui diuinatione est inuentus, eruitur.
+
+§.~10. Quoties autem $a$ non est numerus quadratus, semper numerus integer potest assignari, qui
+loco $p$ positus efficiat $ap^2+1$ quadratum.\note{Stated without proof.} Quamobrem his casibus, si
+unicum casum elicuerimus, quo $ax^2+bx+c$ fit quadratum; simul quoque casus infinitos exhibere
+poterimus, qui $ax^2+bx+c$ in quadratum transmutent. Proposita igitur formula $ax^2+bx+c$ hoc erit
+agendum: primo coniectura detegi debebit valor ipsius $x$ in integris, qui reddat $ax^2+bx+c$
+quadratum. Deinde etiam quaeri debet valor ipsius $p$, quo $ap^2+1$ etiam fiat quadratum. Hisque
+inuentis ope progressionum inuentarum casus infiniti innotescent.
+
+\page[7]{181}§.~11. Si $c$ est quadratum, nempe $=dd$; statim apparet casus, quo $ax^2+bx+d^2$ est
+quadratum, is enim est si $x=0$. Ponamus ergo $n=0$, eritque $m=d$, et valores ipsius $x$
+satisfacientes constituent hanc seriem: $0$, $dp+\frac{b(q-1)}{2a}$,
+$2dpq+\frac{b(q^2-1)}{a}$\text{ - - - - - - - - }$\rA$, $\rB$, $2q\rB-\rA+\frac{b(q-1)}{a}$.
+Quadratorum autem, quae hinc generantur, radices erunt: $d$,
+$dq+\frac{\text{\sic{$bq$}}}{2}$,\note{Printer's error for $\frac{bp}{2}$, as in §~7 and as printed
+in §~19.} $d(2q^2-1)+bpq$,\text{ - - - - - - - - - }$\rE$, $\rF$, $2q\rF-\rE$. Harum serierum lex, vt
+et priorum (§.~7.) perspicua est, sunt enim omnes recurrentes, seu quiuis terminus ex duabus
+praecedentibus est compositus.
+
+§.~12. Si $b=0$ et $d=1$, vt habeatur haec forma $ax^2+1$, ad quam, vt ex praecedentibus apparet,
+generalis $ax^2+bx+c$ maximam partem reducitur. Huius ergo valores ipsius $x$ respondentes in hac
+serie progrediuntur: $0$, $p$, $2pq$, $4pq^2-p$,\text{ - - - - - }$\rA$, $\rB$, $2q\rB-\rA$, Radices
+vero quadratorum productorum erunt sequentes; $1$, $q$, $2q^2-1$, $4q^3-3q$,\text{ - - - - - }
+\sic{fit quadratum constat, huiusmodi numeri infiniti habe-}\note{Printer's error: this line is
+printed twice, here by mistake and again two lines below in its place. Without it the series reads
+$4q^3-3q$, \textup{- - - - -} $\mathrm{E}$, $\mathrm{F}$, $2q\mathrm{F}-\mathrm{E}$.} $\rE$, $\rF$,
+$2q\rF-\rE$. Si ergo vnicus casus $p$, quo $ap^2+1$ fit quadratum constat, huiusmodi numeri infiniti
+habebuntur, qui in tractatione generalis formulae $ax^2+bx+c$ loco $p$ et $q$ collocari possunt.
+
+§.~13. Quo autem haec methodus ad quosuis casus possit accommodari, videamus primo, quos numeros pro
+quolibet ipsius $a$ valore literis $p$ et $q$ tribui oporteat. Debet autem $p$ talis esse numerus
+qui $ap^2+1$ reddat quadratum, huiusque radix erit $q$. Perspicuum \page[8]{182}quidem est, si vnicus
+pro $p$ habeatur valor idoneus, simul quoque infinitos haberi: attamen hic vnicum duntaxat eumque
+minimum praeter $0$ adhiberi conuenit. Nam reliqui sequentes, qui sunt $2pq$, $4pq^2-p$, etc.\
+solutionum numerum non multiplicant, cum valores tantum sequentes ipsius $x$ in §.~7. praebeant.
+Minimus autem ipsius $p$ valor dabit omnes numeros ipsius $x$\uncertain{;} satisfacientes, quod
+maiores non faciunt.\note{Taken literally this is too much, and the slip is Euler's: from one given
+$n$ the least $p$ need not give every $x$. For $2x^2+49$ with $n=0$, $m=7$, $p=2$, $q=3$ the series
+is $0, 14, 84,\dots$ and misses $x=4$ (root $9$) and $x=6$ (root $11$), also with $m$ negative.}
+
+§.~14. Intelligatur igitur, quod si fuerit $a=e^2-1$, minimum ipsius $p$ valorem fore $1$, ipsiusque
+$q$, $e$. Deinde si fuerit $a=e^2+1$, tum esse $p=2e$, et $q=2e^2+1$. Atque si sit $a=e^2\pm2$, erit
+$p=e$, et $q=e^2\pm1$. Huiusmodi casus infiniti alii possunt definiri, quorum ingens numerus hoc
+continetur theoremate: si sit $a=\alpha^2e^{2b}\pm2\alpha e^{b-1}$, erit $p=e$, et
+$q=\alpha e^{b+1}\pm1$ vbi pro $\alpha$ etiam numeri fracti accipi possunt, dummodo illi per
+$e^{b-1}$ multiplicati in integros transmutentur. Simili modo etiam si sit
+$a=(\alpha e^b+\beta e^\mu)^2+2\alpha e^{b-1}+2\beta e^{\mu-1}$, erit $p=e$, et
+$q=\alpha e^{b+1}+\beta e^{\mu+1}+1$. Atque etiam si sit
+$a=\frac{1}{4}\alpha^2k^2e^{2b}\pm\alpha e^{b-1}$, erit $p=ke$, et
+$q=\frac{1}{2}\alpha k^2e^{b+1}\pm1$.
+
+§.~15. Quoties igitur $a$ est numerus, qui in istis formulis contineatur, statim apparet valor
+ipsius $p$ et $q$. At si $a$ huiusmodi fuerit numerus, qui nullo modo ad illas formulas potest
+reduci, peculiaris ad inuenienda $p$ et $q$ adhibenda est methodus, qua olim iam vsi sunt
+\textit{Pellius} et \textit{Fermatius}.\note{The only mention of Pell and Fermat in the paper. For
+the description of the method Euler refers in the next section to the works of Wallis.} Haecque
+methodus est vniuersalis, et aeque succedit, quemcunque numerum denotet $a$. Praeterea etiam ideo
+hic potissi\page[9]{183}mum est commendanda, quod minimum ipsius $p$ valorem, qui hoc loco
+requiritur, exhibeat.
+
+§.~\sic{19}.\note{Printer's error for §~16: the section stands between §~15 and §~17, and a second
+§~19 follows on p.~185.} Methodus haec extat descripta in operibus \textit{Wallisii}, et hanc ob rem
+eam hic fusius non expono. Operandi tamen modum in vnico exemplo ostendisse iuuabit, cuius inspectio
+ad quaeque alia soluenda perducet. Oporteat nimirum determinari minimum ipsius $p$ valorem, quo
+$31p^2+1$ fit quadratum. Ad hoc efficiendum sequens instituitur calculus.\note{In the line for
+$e$, $13f^2$ is a printer's error for $31f^2$, the figures transposed.}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}l@{\quad}l@{\quad}l@{}}
+\multicolumn{3}{@{}l@{}}{$\surd(31p^2+1)=q$. Ergo $q>5p$, ponatur itaque $q=5p+a$}\\
+$6p^2+1=10ap+a^2$,&$p=\frac{5a+\surd(31a^2-6)}{6}$,&$p=a+b$\\
+$5a^2=2ab+6b^2+1$,&$a=\frac{b+\surd(31b^2+5)}{5}$,&$a=b+c$\\
+$3b^2=8bc+5c^2-1$,&$b=\frac{4c+\surd(31c^2-3)}{3}$,&$b=3c+d$\\
+$2c^2=10cd+3d^2+1$,&$c=\frac{5d+\surd(31d^2+2)}{2}$,&$c=5d+e$\\
+$3d^2=10de+2e^2-1$,&$d=\frac{5e+\surd(31e^2-3)}{3}$,&$d=3e+f$\\
+$5e^2=8ef+3f^2+1$,&$e=\frac{4f+\surd(\text{\sic{$13f^2$}}+5)}{5}$,&$e=2f-g$\\
+$f^2=12fg-5g^2+1$,&$f=6g+\surd(31g^2+1)$&
+\end{tabular}
+\end{center}
+
+\noindent Tamdiu scilicet hae operationes continuantur, quoad in media columna perueniatur ad
+$\surd(31g^2+1)$ eiusdem formae, quam habuit proposita $\surd(31p^2+1)$. Perspicuum iam est si
+ponatur $g=0$ fore $f=1$. Hincque retrogrediendo habebitur: $e=2$, $d=7$, $c=37$, $b=118$, $a=155$,
+$p=273$, atque $q=1520$.
+
+§.~17. Quo autem non tanto opus sit labore ad valores ipsarum $p$ et $q$ inueniendos pro dato numero
+$a$, sequentem tabulam annexere visum est, in qua pro singulis valoribus ipsius $a$ exhibentur minimi
+numeri, qui loco $p$ substituti reddant $ap^2+1$ quadratum.
+
+\page[10]{184}
+% TABLE-BEGIN
+\begin{center}
+\begin{tabular}[t]{rrr|}
+$a$.&$p$.&$q$.\\\hline
+2.&2.&3.\\
+3.&1.&2.\\
+5.&4.&9.\\
+6.&2.&5.\\
+7.&3.&8.\\
+8.&1.&3.\\
+10.&6.&19.\\
+11.&3.&10.\\
+12.&2.&7.\\
+13.&180.&649.\\
+14.&4.&15.\\
+15.&1.&4.\\
+17.&8.&33.\\
+18.&4.&17.\\
+19.&39.&170.\\
+20.&2.&9.\\
+21.&12.&55.\\
+22.&42.&197.\\
+23.&5.&24.\\
+24.&1.&5.\\
+26.&10.&51.\\
+27.&5.&26.\\
+28.&24.&127.\\
+29.&1820.&9801.\\
+30.&2.&11.\\
+31.&273.&1520.\\
+32.&3.&17.\\
+33.&4.&23.\\
+34.&6.&35.\\
+35.&1.&6.
+\end{tabular}%
+\begin{tabular}[t]{rrr}
+$a$.&$p$.&$q$.\\\hline
+37.&12.&73\\
+38.&6.&37\\
+39.&4.&25\\
+40.&3.&19\\
+41.&320.&2049\\
+42.&2.&13\\
+43.&531.&3482\\
+44.&30.&199\\
+45.&24.&161\\
+46.&3588.&24335\\
+47.&7.&48\\
+48.&1.&7\\
+50.&14.&99\\
+51.&7.&50\\
+52.&90.&649\\
+53.&9100.&66249\\
+54.&66.&485\\
+55.&12.&89\\
+56.&2.&15\\
+57.&20.&151\\
+58.&2574.&19603\\
+59.&69.&530\\
+60.&4.&31\\
+61.&226153980.&1766319049\\
+62.&8.&63\\
+63.&1.&8\\
+65.&16.&129\\
+66.&8.&65\\
+67.&5967.&48842\\
+68.&4.&33
+\end{tabular}
+\end{center}
+% TABLE-END
+
+\page[11]{185}§.~18. Hic statim occurrit modus perfacilis extrahendi quam proxime radicem quadratam
+ex numero quocunque non quadrato $a$. Quia enim est $ap^2+1=q^2$ erit
+$\surd a=\frac{\surd(q^2-1)}{p}$, et, si $q$ sit numerus valde magnus, erit $\surd a=\frac{q}{p}$
+quam proxime. Sed loco $p$ possunt poni singuli termini seriei $0$, $p$, $2pq$,
+$4pq^2-p$,\text{ - - - - - }$\rA$, $\rB$, $2q\rB-\rA$, et loco $q$ singuli termini respondentes seriei
+huius $1$, $q$, $2q^2-1$, $4q^3-3q$\text{ - - - - - }$\rE$, $\rF$, $2q\rF-\rE$ (§.~12.). Sit huius
+seriei terminus indicis $i=\mathrm{Q}$, et illius terminus, cuius index etiam $i$ est $=\mathrm{P}$,
+erit $\surd a=\frac{\mathrm{Q}}{\mathrm{P}}$. Quia vero, quo magis continuantur hae series, maiores
+quoque fiunt termini Q; eo propior reperietur $\surd a$ sumendis terminis serierum a primo longius
+distantibus. Sit exempli gratia $a=6$, erit $p=2$ et $q=5$, seriesque sibi inuicem subscribantur vt
+sequitur, posteriore loco superiore posita:
+\[\frac{1,\ 5,\ 49,\ 485,\ 4801,\ 47525,\ 470449,\ 4656965,\ \text{etc.}}
+{0,\ 2,\ 20,\ 198,\ 1960,\ 19402,\ 192060,\ 1901198,\ \text{etc.}}\]
+Sumtis igitur vltimis terminis, erit $\frac{4656965}{1901198}$ ita propinquum radici quadratae ex
+$6$, vt plus eam non excedat, quam hac fractione $\frac{1}{2\cdot(1901198)^2\surd6}$. Simili modo
+patet radicem quadratam ex $61$ fore proxime aequalem $\frac{1766319049}{226153980}$. Quae quidem
+radix vera aliquantulum maior est, sed excessus est minor quam
+$\frac{1}{2(226153980)^2\surd61}$.\note{\textup{Vera} is to be taken as an ablative (greater than the
+true root): the fraction is in excess, by less than the bound given.}
+
+§.~19. Quaerantur omnes numeri triangulares, qui sint simul quadrati; debebit $\frac{x^2+x}{2}$ esse
+quadratum. Quadratum igitur quoque erit $2x^2+2x$, ex quo fit, collatione cum formula $ax^2+bx+d^2$
+(§.~11.) instituta $a=2$, $b=2$, $d=0$. Sed quia est $a=2$, erit ex ta\page[12]{186}bula superiore
+$p=2$ et $q=3$. Vnde loco $x$ substitui debebunt sequentes valores $0$, $1$, $8$, $49$, $288$,
+$1681$, $9800$, etc.\ quo $\frac{x^2+x}{2}$ fiat quadratum. Quadratorum autem hinc ortorum radices
+tenebunt hanc seriem, $0$, $1$, $6$, $35$, $204$, $1189$, $6930$, etc. Vel quadrata, quorum radices
+continentur in hac serie, erunt numeri triangulares. Seriei quidem huius posterioris termini fiunt
+duplo maiores, si formentur ex serie generali $d$, $dq+\frac{bp}{2}$, $d(2q^2-1)+bpq$ etc.\ sed quia
+hi termini sunt radices ex $2x^2+2x$, debebunt diuidi per $2$, quo habeantur radices ex
+$\frac{x^2+x}{2}$.
+
+§.~20. Numeri polygonales $l$ laterum exprimuntur hac formula generali
+$\frac{(l-2)x^2-(l-4)x}{2}$, in qua $x$ denotat radicem numeri polygonalis. Quo ergo huiusmodi
+numerus polygonalis fit quadratum, oportet $2(\mathrm{l}-2)x^{\text{\uncertain{$\scriptstyle2$}}}-2(l-4)x$
+esse quadratum.\note{The exponent looks more like a $3$ on the scan; the sense requires $2$.} Statim
+autem vnus casus apparet, quo quaesito satisfit, scilicet si $x=0$; fit enim ipsa formula $=0$.
+Quamobrem habebimus $n=0$ et $m=0$, et formula cum generali $ax^2+bx+c$ comparata prodit $a=2(l-2)$
+et $b=-2(l-4)$, atque $c=0$. Fiat igitur $2(l-2)p^2+1=q^2$, erunt ipsius $x$ valores, quibus
+$2(l-2)x^2-2(l-4)x$ seu huius pars quarta $\frac{(l-2)x^2-(l-4)x}{2}$ i.~e.\ ipse numerus polygonalis
+fit quadratum, sequentes, $0$, $\frac{-(l-4)}{2(l-2)}(q-1)$,
+$\frac{-(l-4)}{(l-2)}(q^2-1)$\text{ - - - - - - }$\rA$, $\rB$, $2q\rB-\rA-\frac{(l-4)}{l-2}(q-1)$. Qui
+quidem numeri omnes, si $l>4$, sunt negatiui, attamen affirmatiui habebuntur valores ipsius $x$ sumto
+$q$ negatiuo, tum enim alterni termini erunt affirmatiui. Deinde \page[13]{187}etiam si inuentus sit
+numerus negatiuus pro $x$, qui sit $-k$, poterit numerus affirmatiuus dari, qui eundem numerum
+polygonalem producat, erit nempe $x=k+\frac{l-4}{\text{\uncertain{$\scriptstyle l$}}-2}$, sed nisi sit
+$\frac{l-4}{l-2}$ numerus integer, hi numeri affirmatiui fiunt fracti, quos hic excludimus. Hanc ob
+rem alternis terminis superioris seriei posito $-q$ loco $q$ contenti esse debemus. Radices vero
+quadratorum $2(l-2)x^2-2(l-4)x$ his casibus resultantium tenebunt hanc progressionem, $0$, $(l-4)p$,
+$2(l-4)pq$,\text{ - - - - - - - }$\rE$, $\rF$, $2q\rF-\rE$.
+
+§.~21. Quo autem non alii numeri, nisi affirmatiui et integri reperiantur, alium casum, quo
+$2(l-2)x^2-2(l-4)x$ fit quadratum, erui oportet, qui erit, si $x=1$; prodibit enim $4$. Hanc ob rem
+ponatur $n=1$ et $m=2$, quo facto habebuntur pro $x$ valores sequentes: $1$,
+$q+2p-\frac{(l-4)}{2(l-2)}(q-1)$, $2q^2-1+4pq-\frac{(l-4)}{l-2}(q^2-1)$,\text{ - - - - - }$\rA$, $\rB$,
+$2q\rB-\rA-\frac{(l-4)}{l-2}(q-1)$. Radices autem quadratae ex $\frac{(l-2)x^2-(l-4)x}{2}$
+progredientur in hac serie, $1$, $\frac{lp}{2}+q$, $lpq+2q^2-1$,\text{ - - - - - - - }$\rE$, $\rF$,
+$2q\rF-\rE$. Quo autem omnes ipsius $x$ valores sint numeri integri, non quidem loco $q$ minimum
+valorem, sed eum, qui reddat $\frac{l-4}{2(l-2)}(q-1)$ numerum integrum seligi conuenit, id quod
+semper fieri poterit. Vt si quaerantur numeri pentagonales quadrati, erit $l=5$, et $a=6$, atque $q$
+erit numerus ex hac serie $1$, $5$, $49$, etc.\ et ipsius $p$ valores respondentes erunt $0$, $2$,
+$20$, etc. Quo igitur $\frac{(l-4)}{2(l-2)}(q-1)=\frac{1}{6}(q-1)$ sit numerus integer, sumi debet
+$q=49$, et $p=20$. Radices ergo numerorum pen\page[14]{188}tagonalium, qui sunt quadrati, erunt, $1$,
+$81$, $7921$,\text{ - - - - - - }$\rA$, $\rB$, $98\,\rB-\rA-16$, qui numeri etiam in superiore serie
+(§.~20.) continentur, si accipiatur $q=-5$, erunt enim termini alterni affirmatiui. Horum autem
+numerorum pentagonalium radices quadratae erunt $1$, $99$, $9701$,\text{ - - - - - }$\rE$, $\rF$,
+$98\,\rF-\rE$.
+
+§.~22. Quia est $2(l-2)p^2+1=q^2$, manifestum est ex praecedentibus, si fuerit $2l-4$ quadratum,
+nullum numerum integrum loco $p$ substitui posse. Hanc ob rem vel omnes numeri polygonales erunt
+quadrati, vel tantum nonnulli. Prius euenit, si $l=4$; nam omnes numeri tetragonales sunt simul
+quadrati. Posterius vero si sit $2l-4=16$ seu $36$, seu $64$ etc.\ his enim casibus alii non erunt
+quadrati, nisi $0$ et $1$.\note{A slip of Euler's own, not a misprint. It is true for $2l-4=16$ and
+$36$ ($l=10$, $20$), but false for $64$: then $l=34$, the form is $16x^2-15x$, and $x=4$ gives
+$196=14^2$. That no $p$ exists shows only that the series of §~7 yields nothing new, not that there
+are no other solutions.} Si $2l-4=16$, erit $l=10$, ideoque numeri polygonales erunt decagonales,
+quorum forma est $4x^2-3x$. Nullusque numerus decagonalis est quadratus praeter $0$ et $1$ in
+integris.
+
+\end{document}
