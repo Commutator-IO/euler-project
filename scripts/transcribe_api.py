@@ -504,7 +504,9 @@ def cmd_assemble(args, led):
         add_to_index(n, cat[n], source, tex, problems)
         done += 1
         wide = len(re.findall("Overfull .hbox", log))
+        lost = len(set(re.findall(r":(\d+): Missing character", log)))
         print(f"{d.name}: done" + (f", {wide} overfull lines" if wide else "") +
+              (f", characters missing from the font in {lost} lines" if lost else "") +
               (f", {len(problems)} points to settle (see its header)" if problems else ""))
     print(f"{done} works added to transcripts/ and INDEX.md. Read them before committing.")
 
