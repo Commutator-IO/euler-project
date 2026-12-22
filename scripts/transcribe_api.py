@@ -2,7 +2,7 @@
 """Transcribe untranscribed works of Euler with the Claude API, in batches (half price), under a hard spending cap.
 
     pip install anthropic pillow         # also needed: pdftoppm (poppler), curl, tectonic
-    export ANTHROPIC_API_KEY=...         # a key of the Console organization that holds the credits
+    export EULER_API_KEY=...             # a key of the Console organization that holds the credits
     scripts/transcribe_api.py plan   --model ID --price IN OUT               # free: what would be sent, and its bound
     scripts/transcribe_api.py submit --model ID --price IN OUT --limit 3     # PAID: asks before sending
     scripts/transcribe_api.py collect                                        # fetch the results, record the real cost
@@ -21,14 +21,17 @@ collected the reservation is replaced by the cost computed from the usage the AP
 is unknown keeps its reservation. The ledger knows only what this script sends: other use of the same account is not
 counted, so also leave auto-reload off in the Console. `new-period` starts the count again for a new month's credit.
 
-Everything is kept in archives/api/ (git-ignored). Page images go to the Claude API and nowhere else.
+The ledger and the answers are in api-state/, which is tracked: in a container that does not last, commit and push it
+after every submit and collect, or the cap forgets what was spent. The page images stay in archives/api/ (git-ignored)
+and go to the Claude API and nowhere else. The key has its own variable so that no other program picks it up.
 """
-import argparse, base64, datetime, fcntl, json, math, re, shutil, subprocess, sys
+import argparse, base64, datetime, fcntl, json, math, os, re, shutil, subprocess, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 ARCH, WORK = ROOT / "archives", ROOT / "archives" / "api"
-LEDGER = WORK / "ledger.json"
+STATE = ROOT / "api-state"
+LEDGER = STATE / "ledger.json"
 HARD_MAX = 200.0        # no --cap may pass this
 DEFAULT_CAP = 190.0
 BATCH = 0.5             # batch price / list price
@@ -101,7 +104,20 @@ def load():
     return {"period": str(datetime.date.today()), "batches": []}
 
 
+def connect(**options):
+    import anthropic
+    key = os.environ.get("EULER_API_KEY")
+    if not key:
+        die("EULER_API_KEY is not set")
+    # a session of another program may have set its own ANTHROPIC_* variables, which the SDK would read
+    for name in [v for v in os.environ if v.startswith("ANTHROPIC_")]:
+        del os.environ[name]
+    base = os.environ.get("EULER_API_URL", "https://api.anthropic.com")
+    return anthropic.Anthropic(api_key=key, base_url=base, **options)
+
+
 def save(led):
+    STATE.mkdir(exist_ok=True)
     tmp = LEDGER.with_suffix(".tmp")
     tmp.write_text(json.dumps(led, indent=1))
     tmp.replace(LEDGER)
@@ -172,7 +188,7 @@ def chunks(total):
 
 
 def rfile(n, stage, i):
-    return WORK / f"E{n:03d}" / f"{stage}{i:02d}.json"
+    return STATE / f"E{n:03d}" / f"{stage}{i:02d}.json"
 
 
 def result(n, stage, i):
@@ -299,7 +315,7 @@ def cmd_submit(args, led):
         return print("Nothing sent.")
     if spent + reserved + cost > min(args.cap, HARD_MAX):
         die("the cap would be passed; nothing sent")
-    client = anthropic.Anthropic(max_retries=0)  # a blind retry could create, and bill, a second batch
+    client = connect(max_retries=0)  # a blind retry could create, and bill, a second batch
     rec = {"id": None, "period": led["period"], "created": datetime.datetime.now().isoformat(timespec="seconds"),
            "price": args.price, "reserved": cost, "cost": None, "requests": [r["custom_id"] for r in reqs]}
     led["batches"].append(rec)
@@ -339,8 +355,7 @@ def parse(stage, msg):
 
 
 def cmd_collect(args, led):
-    import anthropic
-    client = anthropic.Anthropic()
+    client = connect()
     for b in led["batches"]:
         if b["cost"] is not None or not b["id"]:
             continue
@@ -356,7 +371,9 @@ def cmd_collect(args, led):
             cost += usage_cost(res.result.message.usage, b["price"])
             e, stage, i = res.custom_id.split("-")
             r = parse(stage, res.result.message)
-            rfile(int(e[1:]), stage, int(i)).write_text(json.dumps(r, ensure_ascii=False, indent=1))
+            out = rfile(int(e[1:]), stage, int(i))
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(json.dumps(r, ensure_ascii=False, indent=1))
             ok += r["ok"]
             if not r["ok"]:
                 print(f"{res.custom_id}: unusable answer ({r['stop']})")
@@ -445,7 +462,7 @@ def cmd_assemble(args, led):
     if not shutil.which(args.tectonic):
         die("tectonic not found (--tectonic PATH)")
     cat, done = catalogue(), 0
-    for d in sorted(WORK.glob("E[0-9]*")):
+    for d in sorted(STATE.glob("E[0-9]*")):
         n = int(d.name[1:])
         target = ROOT / "transcripts" / d.name
         if target.exists() or not list(d.glob("v*.json")):
@@ -465,10 +482,11 @@ def cmd_assemble(args, led):
         run = subprocess.run([args.tectonic, "--untrusted", src.name], cwd=target, capture_output=True, text=True)
         log = run.stdout + run.stderr
         if run.returncode:
-            shutil.copy(src, d / "failed.tex")
-            (d / "failed.log").write_text(log)
+            (WORK / d.name).mkdir(exist_ok=True)
+            shutil.copy(src, WORK / d.name / "failed.tex")
+            (WORK / d.name / "failed.log").write_text(log)
             shutil.rmtree(target)
-            print(f"{d.name}: does not compile, kept in {d.relative_to(ROOT)}/failed.tex")
+            print(f"{d.name}: does not compile, kept in archives/api/{d.name}/failed.tex")
             continue
         add_to_index(n, cat[n], source, tex, problems)
         done += 1
