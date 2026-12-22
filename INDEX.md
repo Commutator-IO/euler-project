@@ -154,6 +154,7 @@
 | [288](transcripts/E288/E288.tex) | Cogitationes de aggeribus construendis | Novi commentarii academiae scientiarum Petropolitanae 9, (1762/3) (1764) | 352–378 | Claude (API), 2026-12-22 | 25 | 7 |
 | [291](transcripts/E291/E291.tex) | Recherches sur la connoissance mécanique des corps | Mémoires de l'académie des sciences de Berlin 14 (1758) | 131–153 | Claude (API), 2026-12-22 | 17 | 3 |
 | [293](transcripts/E293/E293.tex) | Remarques générales sur le mouvement diurne des planètes | Mémoires de l'académie des sciences de Berlin [14] (1758) | 194–218 | Claude (API), 2026-12-22 | 13 | 6 |
+| [294](transcripts/E294/E294.tex) | Remarques de M. Euler sur quelques passages qui se trouvent dans le troisieme volume des Opuscules Mathématiques de M. d'Alembert | Journal encyclopédique 2, 3 (1765) | 114–127 | Claude (API), 2026-12-22 | 7 | 5 |
 | [298](transcripts/E298/E298.tex) | De insigni promotione methodi tangentium inversae | Novi Comm. Acad. Petrop. 10 (1766) | 135–155 | Claude (API), 2026-12-22 | 11 | 5 |
 | [299](transcripts/E299/E299.tex) | Dilucidationes de tautochronis in medio resistente | Novi Comm. Acad. Petrop. 10 (1766) | 156–178 | Claude (API), 2026-12-22 | 21 | 7 |
 | [300](transcripts/E300/E300.tex) | Demonstratio theorematis Bernoulliani quod ex evolutione curvae cuiuscinque rectangulae in infinitum continuata tandem cycloides naxcantur | Novi Commentarii Acad. Petrop. 10 (1766) | 179–198 | Claude (API), 2026-12-22 | 7 | 9 |
