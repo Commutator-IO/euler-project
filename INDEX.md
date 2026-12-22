@@ -34,7 +34,7 @@
 | [36](transcripts/E036/E036.tex) | Solutio problematis arithmetici de inveniendo numero, qui per datos numeros divisus relinquat data residua | Comm. Acad. Petrop. 7 (1740) | 46–66 | Opus 5.5, 2026-12-06 | 4 | 2 |
 | [37](transcripts/E037/E037.tex) | De motu planetarum et orbitarum determinatione | Comm. Acad. Petrop. 7 (1740) | 67–85 | Opus 5.6, 2026-12-22 | 20 | 1 |
 | [38](transcripts/E038/E038.tex) | Orbitae solaris determinatio | Comm. Acad. Petrop. 7 (1740) | 86–96 | Opus 5.6, 2026-12-22 | 19 | 0 |
-| [39](transcripts/E039/E039.tex) | Solutio problematum quorundam astronomicorum | Comm. Acad. Petrop. 7 (1740) | 97–98 | Opus 5.5, 2026-12-13 | 0 | 4 |
+| [39](transcripts/E039/E039.tex) | Solutio problematum quorundam astronomicorum | Comm. Acad. Petrop. 7 (1740) | 97–98 | Opus 5.5, 2026-12-13 | 1 | 3 |
 | [40](transcripts/E040/E040.tex) | De minimis oscillationibus corporum tam rigidorum quam flexibilium. Methodus nova et facilis | Comm. Acad. Petrop. 7 (1740) | 99–122 | Opus 5.5, 2026-12-13 | 5 | 2 |
 | [41](transcripts/E041/E041.tex) | De summis serierum reciprocarum | Comm. Acad. Petrop. 7 (1740) | 123–134 | Opus 5.5, 2026-12-06 | 10 | 3 |
 | [42](transcripts/E042/E042.tex) | De linea celerrimi descensus in medio quocunque resistente | Comm. Acad. Petrop. 7 (1740) | 135–149 | Opus 5.5, 2026-12-13 | 13 | 5 |
