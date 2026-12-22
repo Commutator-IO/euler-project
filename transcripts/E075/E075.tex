@@ -1,0 +1,610 @@
+% Transcription — Leonhard Euler, E75, « Solutio problematis in Novorum Actorum Eruditorum mense novembri
+% A. 1743 propositi », Nova acta eruditorum 1744 (June, part I; written 1744, publ. 1744), pp. 315–336;
+% Opera Omnia I.27, pp. 29–49 (Euler Archive page, checked 2026-12-22). The Archive notes that, according to
+% Eneström, Euler told Goldbach on 25 April 1744 that he had finished this work.
+% From the scan of the original printing: Euler Archive,
+% https://scholarlycommons.pacific.edu/euler-works/75/ (archives/E075.pdf, 12 PDF pages, each a rotated
+% double page: PDF p. 1 = pp. 314–315, … PDF p. 12 = pp. 336–337; pp. 315–336 all present and in order,
+% checked on the running heads; pp. 314 and 337 and the head of p. 315 belong to other articles and are
+% not transcribed). MISSING from the scan: the plate Tab. II with Figs. 1–5, so the figures are not described.
+% Pass: Opus 5.6 (claude-opus-5-6), 2026-12-22 — first pass, unchecked against the scan by a human.
+% Normalised: long s; the printer's -+ as +; words broken across lines and pages joined; the two cuts of
+% beta (one like a gothic B, §§ 5, 6, 21, 27; the usual one from § 33) both set as \beta; exponents set by
+% the printer above or beside their letter for want of room (§§ 33–43) set as exponents, among them the
+% 3/2 of § 43, printed level with the line; the longer formulas displayed; the radical set as a bare sign,
+% as printed. Otherwise as printed.
+% Notation: « sin φ^3 » is the cube of the sine; « A tāg t » is the arc whose tangent is t; l is the
+% hyperbolic logarithm; P in a series is the whole coefficient of the preceding term.
+% Checked: by computer algebra (sympy) the recurrences of §§ 6, 7, 15, 16, 27, 32 for general m, the
+% factor 1+tt (first five terms), the curves of §§ 10–13 and, for § 14, the orders 6 and 7 (order of the
+% curve, place of A, asymptote at C or passage through D); by computation (mpmath, 25 digits) the
+% integrals of §§ 28–30, the curves of §§ 28–30 in the differential equation of § 3, and the area ACM
+% itself against the angle ADM for them and for § 12; T, z and the equation in x and y of § 22; the
+% reduction of § 35 and the series of § 37 (at one non-integer choice of the letters); the integrals of
+% § 43 against the series (m = 0,3; 0,6; and 1,7 for V; t = 0,5; 2; 2,5); the tractrix of §§ 46–48 at one
+% point (m = 2); ln 10 in § 46. By hand: the derivations of §§ 2–5, 9, 17, 18, 20, 21, 24–26, 36, 38–42. The
+% remark of § 44 that m can be brought below 1 holds (sympy: if z solves the equation for m, then
+% mtz + (1+tt)dz/dt solves it for m+1, and -(m+1)tz + (1+tt)dz/dt for m-1).
+% Not checked: Newton's species 44 (§ 11); the claim of § 14 that no other algebraic curves exist beyond a
+% rough argument; that all integrals of § 31 need only the arctangent (checked for m = 1, 2, 3 only);
+% the ratios of infinite integrals of §§ 39–41 otherwise than as formal series; the figures; the
+% proposer's text of November 1743.
+% Printer's misprints kept with sic, each with a note: p. 317 (t with a lowered 2), p. 325 (t^3 for t^5),
+% p. 332 (mu lowered), p. 335 (italic v for nu). Printer or author, not decided: p. 321 (§ 13, « casu quarto »
+% for « quinto »).
+% Supplied: the exponent 6, missing on p. 330; a point between factors, p. 331.
+% No wrong formula of Euler's own was found. One omission: §§ 17–18 state the ratio AD : CD for all the
+% curves without exception, but the other root of bb = ab+cc also occurs, for one curve of each family
+% (theta = 0 in §§ 28–30); see the note in § 18.
+% Doubtful: a broken numerator on p. 334 (§ 41), confirmed by § 32. The mu on p. 330 is smeared, but is
+% repeated in § 34. Stray specks abound; those over letters (p. 325, z) are not accents.
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\enestrom{75}
+\worktitle{Solutio problematis in Novorum Actorum Eruditorum mense novembri A. 1743 propositi}
+\source{Nova acta eruditorum (1744)}
+\pages{315}{336}
+\newcommand{\Atag}{A\,\text{t\=ag}\,}
+\newcommand{\tagb}{\text{t\=ag}\,}
+\newcommand{\si}{\mathit{sin}\,}
+\newcommand{\co}{\mathit{cos}\,}
+\newcommand{\etc}{\text{\&c.}}
+\newcommand{\dd}{\displaystyle}
+\setlength{\jot}{7pt}
+\begin{document}
+
+\page[1]{315}
+
+\begin{center}
+\textit{SOLUTIO PROBLEMATIS, IN NOV.\ ACTORUM Erud.\ Mense Novembri A.~1743 propositi,}\\[2pt]
+\textit{Autore LEONH.\ EULERO.}
+\end{center}
+
+1. Quamvis hoc Problema ad methodum tangentium inversam, jam pridem satis pertractatam \& excultam,
+pertinere videatur; tamen ob plurimas insignes proprietates, quæ de Curvis, Problemati
+satisfacientibus, in ipsa propositione sunt commemoratæ, dignum profecto haberi debet, ad quod
+solvendum Geometræ studium atque operam impendant. Est enim plane singularis indolis, quod non solum
+innumerabiles Curvæ algebraicæ solutioni inserviant, sed etiam quilibet linearum ordo unicam curvam
+satisfacientem suppeditet. Circa reliquas Curvas satisfacientes notabile quoque est, quod eæ ad duas
+classes referantur, quarum altera constructionem ope quadraturæ circuli postulat, altera vero per
+nullas solitas quadraturas perfici queat. Hujusmodi autem Problemata inprimis sunt attentione digna,
+propterea quod eorum solutio plerumque cum non contemnenda finium analyseos amplificatione soleat esse
+conjuncta. Problema igitur, cujus solutionem hic exponam, huc redit: \textit{Invenire lineam curvam}
+$AMB$,\note{Margin: « TAB.~II Fig.~1. » The plate is not in the scan.} \textit{in cujus axe} $AB$
+\textit{duo dentur ejusmodi puncta} $C$ \textit{\&} $D$, \textit{ut, ductis inde ad quodvis peripheriæ
+punctum} $M$ \textit{rectis} $CM$ \textit{\&} $DM$, \textit{areæ} $ACM$ \textit{ex puncto} $C$
+\textit{resectæ perpetuo sint proportionales angulis} $ADM$, \textit{ad alterum punctum} $D$
+\textit{formatis.}
+
+2. Ad hoc Problema solvendum ponatur distantia punctorum $CD=a$, ac, demisso ex puncto $M$ ad axem $AB$
+perpendiculo $MP$, vocentur coordinatæ $DP=x$, $PM=y$. Pona\page[2]{316}tur $\dfrac{x}{y}=t$, erit $t$
+cotangens, seu $\dfrac1t$ tangens anguli $ADM$ posito sinu toto $=1$. Hinc ipse angulus erit
+$=\dd\int\frac{-dt}{1+tt}$. Deinde, si ponatur $AP=p$, erit area $APM=\int y\,dp$, ad quam si addatur
+triangulum $CPM=\frac12(x-a)y$, habebitur area $ACM=\int y\,dp+\frac12xy-\frac12ay$. Cum vero sit
+$p+x=$ const.\ $AD$, erit $dp+dx=0$, ideoque $dp=-dx$. Quoniam igitur area $ACM$ debet esse
+proportionalis angulo $ADM$, ponatur ad homogeneitatem conservandam $ACM=\frac12cc\cdot ADM$. quod in
+symbolis dat:
+\[\int y\,dp+\tfrac12xy-\tfrac12ay=\tfrac12cc\int\frac{-dt}{1+tt},\]
+quæ differentiata dabit ob $dp=-dx$ hanc æquationem:
+\[-y\,dx+x\,dy-a\,dy=\frac{-cc\,dt}{1+tt}.\]
+
+3. Variatis ergo signis, habebimus hanc æquationem, in qua solutio Problematis continebitur:
+\[y\,dx-x\,dy+a\,dy=\frac{cc\,dt}{1+tt};\]
+in qua, etsi tres insunt variabiles, $x$, $y$, \& $t$, tamen ope æquationis ante assumtæ
+$\dfrac xy=t$, una pro lubitu eliminabitur. Commodissime autem ejicietur $x$, ope æquationis $x=ty$,
+quæ dat $dx=t\,dy+y\,dt$, unde emerget hæc æquatio:
+\[a\,dy+yy\,dt=\frac{cc\,dt}{1+tt}.\]
+Quæ cum ad formam famosæ æquationis \textit{Riccatianæ} sit referenda, omnia quoque artificia, quæ in
+illius resolutione sunt adhibita, hic in usum vocari debent.
+
+4. Integratio atque constructio hujus æquationis potissimum pendet a ratione, quam constantes $a$ \& $c$
+inter se tenent. \page[2]{317}Facile autem, qui in æquatione \textit{Riccatiana} resolvenda
+elaboraverit, agnoscet, in æquatione hic inventa innumerabiles curvas tam algebraicas, quam
+transcendentes, contineri. Quo autem illas primum facilius eruere queam, transformo æquationem
+differentialem inventam in aliam differentialem secundi gradus, ponendo $y=\dfrac{a\,dz}{z\,dt}$, \&
+sumto elemento $dt$ constante, superior æquatio transmutabitur in hanc:
+\[aa\,ddz=\frac{ccz\,dt^2}{1+tt}\ \text{ seu }\ aa\,ddz(1+tt)=ccz\,dt^2.\]
+
+5. Hæc æquatio jam istud habet commodum, ut variabilis $z$ unica tantum dimensio in ea occurrat, quæ
+conditio perquam est idonea ad valorem ipsius $z$ per seriem infinitam eruendum, id quod sequenti modo
+efficio. Ponatur:
+\[z=f+gt+\alpha t^2+\beta t^3+\gamma t^4+\delta t^5+\varepsilon t^6+\zeta t^7+\etc\]
+eritque bis differentiando
+\[\frac{ddz}{dt^2}=2\alpha+6\beta t+12\gamma t^2+20\delta t^3+30\varepsilon t^4+42\zeta t^5+\etc\]
+Cum igitur sit $ccz=\dfrac{aa\,ddz}{dt^2}+\dfrac{aatt\,ddz}{dt^2}$, erit
+\begin{align*}
+&ccf+ccgt+cc\alpha t^2+cc\beta t^3+cc\gamma t^4+cc\delta t^5+\etc=\\
+&2aa\alpha+6aa\beta t+12aa\gamma t^2+20aa\delta t^3+30aa\varepsilon t^4+42aa\zeta t^5+\etc\\
+&\qquad\qquad+2aa\alpha\text{\sic{$t_2$}}+6aa\beta t^3+12aa\gamma t^4+20aa\delta t^5+\etc
+\end{align*}
+ubi\note{In the last line the exponent of $2aa\alpha t^2$ is set below the line; read $t^2$.}
+coefficientes $\alpha$, $\beta$, $\gamma$, \&c.\ ita determinari debent, ut æqualitas utrinque
+producatur.
+
+6. Coæquando autem terminos homogeneos, sequentes inveniuntur valores:
+\begin{align*}
+\alpha&=\frac{cc}{2aa}f\\
+\beta&=\frac{cc}{6aa}g
+\end{align*}
+\noindent\page[3]{318}\hspace*{\fill}$\dd\gamma=\frac{(cc-2aa)\alpha}{12aa}
+=\frac{cc(cc-1\cdot2aa)}{1\cdot2\cdot3\cdot4a^4}f$\hspace*{\fill}
+\begin{align*}
+\delta&=\frac{(cc-6aa)\beta}{20aa}=\frac{cc(cc-2\cdot3aa)}{1\cdot2\cdot3\cdot4\cdot5a^4}g\\
+\varepsilon&=\frac{(cc-12aa)\gamma}{30aa}
+=\frac{cc(cc-1\cdot2aa)(cc-3\cdot4aa)}{1\cdot2\cdot3\cdot4\cdot5\cdot6a^6}f\\
+\zeta&=\frac{(cc-20aa)\delta}{42aa}
+=\frac{cc(cc-2\cdot3aa)(cc-4\cdot5aa)}{1\cdot2\cdot3\cdot4\cdot5\cdot6\cdot7a^6}g\\
+&\hspace{18em}\etc
+\end{align*}
+His igitur valoribus in æquatione assumta
+\[z=f+gt+\alpha t^2+\beta t^3+\gamma t^4+\delta t^5+\varepsilon t^6+\zeta t^7+\etc\]
+substitutis, obtinebitur æquatio integralis completa æquationis differentio-differentialis
+\[aa\,ddz(1+tt)=ccz\,dt^2,\]
+id quod indicant binæ constantes arbitrariæ $f$ \& $g$, quæ per duplicem
+integrationem ingressæ sunt censendæ.
+
+7. Inventa est ergo sequens æquatio generalis, solutionem propositi Problematis complectens:
+\[z=\left\{\begin{aligned}
+&f+\frac{cc}{1\cdot2aa}ft^2+\frac{cc(cc-1\cdot2aa)}{1\cdot2\cdot3\cdot4a^4}ft^4
++\frac{cc(cc-1\cdot2aa)(cc-3\cdot4aa)}{1\cdot2\cdot3\cdot4\cdot5\cdot6a^6}ft^6+\etc\\
+&+gt+\frac{cc}{1\cdot2\cdot3aa}gt^3+\frac{cc(cc-2\cdot3aa)}{1\cdot2\cdot3\cdot4\cdot5a^4}gt^5
++\frac{cc(cc-2\cdot3aa)(cc-4\cdot5aa)}{1\cdot2\cdot3\cdot4\cdot5\cdot6\cdot7a^6}gt^7+\etc
+\end{aligned}\right.\]
+ex qua si formetur $y=\dfrac{a\,dz}{z\,dt}$, \& $x=ty$, orietur æquatio generalis algebraica inter $x$
+\& $y$, omnes lineas curvas Problemati satisfacientes comprehendens, quæ autem cum terminis numero
+infinitis constet, re vera curvas transcendentes æque complectitur, atque algebraicas. Quodsi autem vel
+$f$, vel $g$, ponatur $=0$, binæ æquationes resultabunt particulares hæ:\page[3]{319}
+\begin{align*}
+\text{I. }z={}&1+\frac{cc}{1\cdot2aa}t^2+\frac{cc(cc-1\cdot2aa)}{1\cdot2\cdot3\cdot4a^4}t^4
++\frac{cc(cc-1\cdot2aa)(cc-3\cdot4aa)}{1\cdot2\cdot3\cdot4\cdot5\cdot6a^6}t^6+\etc\\
+\text{II. }z={}&t+\frac{cc}{2\cdot3aa}t^3+\frac{cc(cc-2\cdot3aa)}{2\cdot3\cdot4\cdot5a^4}t^5
++\frac{cc(cc-2\cdot3aa)(cc-4\cdot5aa)}{2\cdot3\cdot4\cdot5\cdot6\cdot7a^6}t^7+\etc
+\end{align*}
+
+8. Hæ æquationes etsi in infinitum progrediuntur, tamen certis casibus numerus terminorum fit finitus,
+ulterioribus terminis evanescentibus omnibus. Perspicuum enim est, si cujuspiam termini coefficiens
+fiat $=0$, tum sequentes terminos omnes simul evanituros. His igitur casibus æquationes istæ suggerent
+curvas algebraicas quæsito satisfacientes; hocque adeo eveniet, si $cc$ ad $aa$ ita fuerit comparatum,
+ut coefficiens cujuspiam termini evanescat; ex quo curvæ algebraicæ obtinebuntur sequentibus casibus:
+si
+\begin{align*}
+&1.\quad cc=0\\[-4pt]
+&2.\quad cc=1\cdot2aa\\[-4pt]
+&3.\quad cc=2\cdot3aa\\[-4pt]
+&4.\quad cc=3\cdot4aa\\[-4pt]
+&5.\quad cc=4\cdot5aa\\[-4pt]
+&6.\quad cc=5\cdot6aa\\[-4pt]
+&\qquad\text{\& ita porro.}
+\end{align*}
+
+9. Primo quidem casu, quo $cc=0$, fit vel $z=1$, vel $z=t$. Ex priori oritur $y=0$, qua æquatione
+indicatur linea recta cum axe $AB$ congruens; ex posteriori fit $y=\dfrac at$ \& $x=a$, quæ æquatio
+pariter est pro linea recta, quæ vero axem $AB$ in puncto $C$ normaliter trajiciet. Quin, posito $cc=0$,
+etiam æquatio generalis fit finita, eritque $z=f+gt$; hinc $y=\dfrac{ag}{f+gt}$ \& ob $t=\dfrac xy$ erit
+$y=\dfrac{agy}{fy+gx}$ seu $ag$ \page[4]{320}$=fy+gx$, quæ est pro linea recta quacunque, axem $AB$ in
+puncto $C$ secante. Facillime autem patet, quemadmodum hujusmodi linea recta satisfaciat. Area enim
+$ACM$ perpetuo erit $=0$, ac propterea æqualis angulo $CDM$ per $\frac12cc=0$ multiplicato. Jam itaque
+adepti sumus lineam algebraicam ex primo ordine, rectam scilicet, quæ Problema resolvit.
+
+10. Ponamus nunc pro casu secundo $cc=1\cdot2aa$, seu $c=a\surd2$, atque æquatio I induet hanc formam
+finitam $z=1+tt$, unde oritur $y=\dfrac{2at}{1+tt}=\dfrac{2axy}{xx+yy}$ ob $t=\dfrac xy$. Hinc fluit
+ista æquatio $xx+yy=2ax$;\note{Margin: « TAB.~II Fig.~2. »} quæ est pro circulo, qui quemadmodum
+satisfaciat, ex elementis planum est. Cadet enim punctum $C$ in hujus circuli centrum, \& $D$ in ejus
+peripheriam, radio existente $=CD=a$; ubi cum angulus $CDM$ sit semissis anguli $ACM$, erit quoque
+sectori $ACM$ proportionalis. Præterea vero, cum sit area $ACM=\frac12a\cdot AM$, \& angulus
+$CDM=\frac12AM:a$, fiet area $ACM=$ ang.\ $CDM\cdot aa=$ ang.\ $CDM\cdot\frac12cc$. Circulus igitur est
+linea secundi ordinis satisfaciens.
+
+11. Sit pro tertio casu $cc=6aa$, atque æquatio secunda dabit $z=t+t^3$, unde fit
+\[y=\frac{a(1+3tt)}{t+t^3}=\frac{a(y^3+3xxy)}{x(xx+yy)},\ \text{ seu }\ x^3+xyy=ayy+3axx,\]
+quæ præbet lineam tertii ordinis, ad cujus naturam investigandam spectetur æquatio:
+\[yy=\frac{(3a-x)xx}{x-a}.\]
+Hæc igitur curva $AM$\note{Margin: « Fig.~3. »} ab axe $ACD$ in duas partes æquales dividitur; in $D$
+habebit punctum conjugatum, \& normalis ad axem ex puncto $C$ educta $CE$ erit curvæ asymptotos,
+vertexque curvæ cadet in $A$, ut sit $DA=3CD$. Hæc curva a \textit{Neutono} in Enumeratione linearum
+tertii ordinis vocatur conchoidalis, atque ad speciem 44 refertur. Erit ergo quoque in hac curva area
+$ACM$ angulo $ADM$ proportionalis.
+
+\page[4]{321}12. Sit porro pro casu quarto $cc=12aa$, atque æquatio I dabit
+$z=1+6tt+5t^4=(1+tt)(1+5tt)$, unde fit
+\[y=\frac{a(12t+20t^3)}{(1+tt)(1+5tt)}=\frac{4ay(3xyy+5x^3)}{(xx+yy)(yy+5xx)},\]
+hincque $(xx+yy)(yy+5xx)=12axyy+20ax^3$,\note{Margin: « TAB.~II Fig.~4. »} quæ est æquatio pro linea
+quarti ordinis $AMD$, cujus diameter erit linea $ACD$, eritque $AD=4CD$. Ceterum hæc curva est in se
+rediens, punctumque $D$ in ejus perimetro collocatur.
+
+13. Simili modo, si pro casu \sic{quarto}\note{Read \emph{quinto}: $cc=4\cdot5aa$ is the fifth case in
+§~8, and the fourth was treated in §~12.} ponatur $cc=20aa$, æquatio II dabit
+$z=t+\frac{10}3t^3+\frac73t^5=\frac13t(1+tt)(3+7tt)$, unde fit
+$y=\dfrac{3a+30att+35at^4}{t(1+tt)(3+7tt)}$, ex qua ponendo $t=\dfrac xy$ nascitur sequens æquatio pro
+linea quinti ordinis:
+\[x(yy+xx)(3yy+7xx)=3ay^4+30axxyy+35ax^4.\]
+Hæc curva, ut ea, quæ ex tertio ordine est inventa, habebit punctum conjugatum in $D$, in $C$ vero
+asymptoton ad axem normalem, at verticem in $A$, ut sit $DA=5CD$.
+
+14. Ex his jam intelligitur, si ponatur $cc=30aa$, prodituram esse lineam ordinis sexti in se redeuntem,
+in qua sit $AD=6CD$; tum vero, posito $cc=42aa$, linea prodibit septimi ordinis, in qua sit $AD=7CD$, \&
+applicata in $C$ in asymptoton abibit. Atque hoc modo ulterius progrediendo ex singulis sequentibus
+linearum ordinibus una curva satisfaciens elicietur. Ex ordinibus quidem paribus curva illa erit in se
+rediens, ex imparibus vero asymptoton habebit ad axem in puncto $C$ normalem. Et, quoniam hoc pacto
+omnes curvæ algebraicæ reperiuntur, simul patet, ex quolibet linearum ordine plures una linea
+satisfaciente non dari.
+
+15. Apparet ergo, curvas algebraicas exhiberi posse, quoties $\dfrac{cc}{aa}$ fuerit numerus pronicus,
+seu $\dfrac{cc}{2aa}$ numerus trigonalis. Quo autem facilius singulis casibus æquationes algebraicæ
+\page[5]{322}inveniri queant, ponamus, esse $\dfrac{cc}{aa}=(2n-1)2n$, sicque casus ad æquationem I
+pertinebit, unde orietur:
+\[z=1+\frac{2n(2n-1)}{1\cdot2}tt+\frac{(2n-2)(2n+1)}{3\cdot4}Pt^4+\frac{(2n-4)(2n+3)}{5\cdot6}Pt^6+\etc\]
+ubi notandum, $P$ significare ubique coefficientem termini præcedentis totum. Quæ expressio cum semper
+factorem habeat $1+tt$, erit:
+\begin{align*}
+z=(1+tt)\Big(1&+\frac{(2n-2)(2n+1)}{1\cdot2}tt+\frac{(2n-4)(2n+3)}{3\cdot4}Pt^4\\
+&+\frac{(2n-6)(2n+5)}{5\cdot6}Pt^6+\etc\Big)
+\end{align*}
+
+16. Simili modo ex æquatione II si ponatur $\dfrac{cc}{aa}=2n(2n+1)$ erit:
+\[z=t+\frac{2n(2n+1)}{2\cdot3}t^3+\frac{(2n-2)(2n+3)}{4\cdot5}Pt^5+\frac{(2n-4)(2n+5)}{6\cdot7}Pt^7+\etc\]
+\&, quia hæc expressio pariter per $1+tt$ est divisibilis, erit
+\begin{align*}
+z=(1+tt)\Big(t&+\frac{(2n-2)(2n+3)}{2\cdot3}t^3+\frac{(2n-4)(2n+5)}{4\cdot5}Pt^5\\
+&+\frac{(2n-6)(2n+7)}{6\cdot7}Pt^7+\etc\Big)
+\end{align*}
+ubi, ut ante, $P$ coefficientem totum termini præcedentis denotat. Ex his ergo formulis ex quovis ordine
+linearum facile erit curvam satisfacientem invenire. Si enim sit $\dfrac{cc}{aa}=2n(2n-1)$, curva erit
+linea ordinis $2n$, \&, si sit $\dfrac{cc}{aa}=2n(2n+1)$, curva \page[5]{323}erit ex linearum ordine
+$2n+1$. Perpetuo scilicet, si statuatur $\dfrac{cc}{aa}=m(m+1)$, curva algebraica exhiberi poterit
+pertinens ad linearum ordinem $m+1$.
+
+17. Quod deinde ratio inter partes axis $AD$ \& $CD$ pendeat a ratione $cc:aa$, hæc est proprietas non
+solum ad curvas algebraicas, sed etiam ad omnes omnino curvas problemati satisfacientes, patens. Quodsi
+enim generaliter fuerit $cc=naa$, erit quoque $AD:CD=1+\surd(1+4n):2$. Nam concipiatur punctum $M$
+proxime ad $A$ admoveri, \&, quia curva ad $A$ normaliter axi insistere considerari potest, ponatur arcus
+minimus $AM=s$, erit area $ACM=\frac12AC\cdot s$; angulus vero $ADM$ erit $=\dfrac{s}{AD}$. Cum igitur sit
+$ACM=\frac12cc\cdot ADM$, fiet $AC\cdot AD=cc=n\cdot CD^2$, \& $CD:AC=AD:n\cdot CD$. Vel ob $AC=AD-CD$
+erit $AD^2=AD\cdot CD+n\cdot CD^2$, seu $\dfrac{AD}{CD}=\frac12+\surd(\frac14+n)$. Sin autem curva axi
+in $A$ oblique insistat, tum $s$ in data ratione minui debebit, sicque eadem, quæ ante, ratio resultabit.
+In curvis itaque algebraicis, cum $4n+1$ fiat numerus quadratus, ratio inter $AD$ \& $CD$ semper
+rationaliter exprimetur, \& quidem ipso numero ordinis indicabitur.
+
+18. Hæc eadem proprietas colligitur ex æquatione $a\,dy+yy\,dt=\dfrac{cc\,dt}{1+tt}$. Ponatur enim
+applicata $y$ evanescens, atque anguli $ADM$, qui hoc casu pariter evanescit, tangens sit $=s$, fiet
+$\dfrac{y}{AD}=s$, \& $t=\frac1s$; ac, posita $DA=b$, erit $y=bs$. His valoribus substitutis, habebitur
+$ab\,ds-bb\,ds=-\dfrac{cc\,ds}{1+ss}$, quæ ob $s=0$ abit in $bb=ab+cc$, \& dat
+$b=\frac12a+\surd(\frac14aa+cc)$.\note{The other root, $b=\frac12a-\surd(\frac14aa+cc)$, is passed over
+here and in §~17. It is negative, so that $A$ falls on the other side of $D$, and it does occur, for one
+curve in each family: with $cc=m(m+1)aa$, $b=-ma$. Thus $\theta=0$ in §~28 gives $DM=-a$, not $2a$, for
+$\varphi=0$ (checked numerically for $m=1,2,3$). All the other curves have the ratio stated.} Quare, si
+sit $cc=naa$, erit $\dfrac{AD}{CD}=\dfrac{1+\surd(1+4n)}{2}$: \page[6]{324}uti ante invenimus; ita, ut, si
+detur ratio inter $cc$ \& $aa$, simul punctum $A$ innotescat, ubi curva axem intersecabit.
+
+19. Cum igitur curvas algebraicas, quæ Problemati satisfaciunt, exhibuerim; progredior ad alteram
+curvarum classem, quæ ita transcendentes esse in propositione indicantur, ut per quadraturam circuli
+construi queant. Primum autem observo, has curvas ex iisdem conditionibus valoris $cc$ inveniri, ex
+quibus modo curvas algebraicas erui, seu hæ curvæ obtinebuntur ponendo, ut ante, $cc=m(m+1)a^2$,
+existente $m$ numero quocunque integro. Quanquam enim, si statuatur $cc=m(m+1)aa$, valor algebraicus pro
+$z$ invenitur, qui propterea æquationi $aa\,ddz(1+tt)=ccz\,dt^2$ satisfacit, tamen is non integrale
+completum constituit, sed præterea dantur infiniti alii valores, qui pro $z$ substituti æquationem æque
+resolvunt.
+
+20. Quod quo clarius perspiciatur, consideremus tantum casum $cc=2aa$, pro quo invenimus $z=1+tt$, qui
+autem valor tantum ex æquatione I §.~7 est ortus; æquatio igitur II pro eodem casu alium præbebit æque
+satisfacientem, qui erit
+\[z=t+\tfrac13t^3-\frac{1}{3\cdot5}t^5+\frac{1}{5\cdot7}t^7-\frac{1}{7\cdot9}t^9+\frac{1}{9\cdot11}t^{11}-\etc\]
+Atque æquatio generalis, loco citato exhibita, præbebit
+\[z=f(1+tt)+g\Big(t+\frac{1}{1\cdot3}t^3-\frac{1}{3\cdot5}t^5+\frac{1}{5\cdot7}t^7-\frac{1}{7\cdot9}t^9+\etc\Big)\]
+hæcque est integralis completa æquationis $aa\,ddz(1+tt)=2aaz\,dt^2$, seu hujus $ddz(1+tt)=2z\,dt^2$,
+quæ idcirco non solum circulum, facto $g=0$, sed etiam infinitas alias lineas curvas, complectitur.
+
+21. Reliquæ istæ lineæ curvæ, æquationem $ddz(1+tt)=2z\,dt^2$ resolventes, ex expressione generali
+infinita inveniri possunt. Cum enim sit
+\[z=f(1+tt)+g\Big(t+\frac{1}{1\cdot3}t^3-\frac{1}{3\cdot5}t^5+\frac{1}{5\cdot7}t^7-\]
+\noindent\page[6]{325}$\dd\frac{1}{7\cdot9}t^9+\etc\Big)$ ponatur
+$T=t+\dfrac{1}{1\cdot3}t^3-\dfrac{1}{3\cdot5}t^5+\dfrac{1}{5\cdot7}t^7-\etc$ ut sit $z=f(1+tt)+gT$.
+Resolvantur singuli termini seriei, qua $T$ definitur, in binos hoc modo:
+\[T=t+\tfrac12\left\{\begin{aligned}
+&+t^3-\tfrac13t^5+\tfrac15t^7-\tfrac17t^9+\etc\\
+&-\tfrac13t^3+\tfrac15t^5-\tfrac17t^7+\tfrac19t^9-\etc
+\end{aligned}\right.\]
+Erit ergo $T=t+\frac12t^3-\frac12(1+tt)(\frac13t^3-\frac15t^5+\frac17t^7-\frac19t^9+\etc)$
+
+22. Cum jam sit arcus, cujus tangens $=t$, seu
+$\Atag t=t-\frac13t^3+\frac15\text{\sic{$t^3$}}-\frac17t^7+\frac19t^9-\etc$\note{The second $t^3$ is a
+misprint for $t^5$.} erit $T=t+\frac12t^3-\frac12(1+tt)(t-\Atag t)$, sive
+$T=\frac12t+\frac12(1+tt)\,\Atag t$, \& $z=f(1+tt)+gt+g(1+tt)\,\Atag t$, valore ipsius $g$ duplicato.
+Hinc fit $dz=2ft\,dt+2g\,dt+2gt\,dt\,\Atag t$, \&
+\[y=\frac{a\,dz}{z\,dt}=\frac{2a(g+ft+gt\,\Atag t)}{f(1+tt)+gt+g(1+tt)\,\Atag t},\]
+atque
+\[x=ty=\frac{2at(g+ft+gt\,\Atag t)}{f(1+tt)+gt+g(1+tt)\,\Atag t},\]
+vel ob $t=\dfrac xy$ erit
+\[f(yy+xx)+gxy+g(yy+xx)\,\Atag\frac xy=2agy+2afx+2agx\,\Atag\frac xy,\]
+quæ est æquatio pro omnibus curvis, quæ Problemati satisfaciunt casu $cc=2aa$.
+
+23. Uti hæc æquatio integralis pro casu $cc=2aa$ eruta est ex summatione seriei infinitæ, generaliter
+valorem ipsius $z$ exprimentis; ita simili modo pro reliquis casibus, quibus $cc$ curvas algebraicas
+præbuit, æquationes, finita forma constantes, reperiri possunt. Pendebit autem perpetuo summatio seriei
+infinitæ a quadratura circuli, qua concessa, omnes prorsus curvæ, quibus Problema resolvitur casibus
+$cc=m(m+1)aa$, construi poterunt.
+
+24. Hac autem ratione mox in calculos inextricabiles illaberemur. Quam ob causam aliam methodum exponam
+hanc \page[7]{326}alteram curvarum satisfacientium classem evolvendi. Sit igitur $cc=m(m+1)aa$, atque
+vocetur $T$ valor algebraicus, quem ante pro $z$ invenimus; erit igitur $T$ functio algebraica ipsius $t$,
+quæ loco $z$ substituta æquationem $(1+tt)\,ddz=m(m+1)z\,dt^2$ identicam reddit. Ponatur nunc valor
+ipsius $z$ generalis $=Tu$, erit $ddz=u\,ddT+2du\,dT+T\,ddu$, qui in æquatione substitutus dat
+$u(1+tt)\,ddT+2(1+tt)\,du\,dT+T(1+tt)\,ddu=m(m+1)Tu\,dt^2$.
+
+25. Cum autem valor $T$ pro $z$ substitutus satisfaciat, erit $(1+tt)\,ddT=m(m+1)T\,dt^2$, ideoque
+$m(m+1)Tu\,dt^2=u(1+tt)\,ddT$, unde illa æquatio induet hanc formam simplicem:
+\[2du\,dT+T\,ddu=0,\ \text{ seu }\ \frac{2dT}{T}+\frac{ddu}{du}=0,\]
+cujus integralis est $TT\,du=C\,dt$; porroque integrando fit $u=C\dd\int\frac{dt}{TT}$, ideoque
+$z=CT\dd\int\frac{dt}{TT}$. Pendet ergo valor ipsius $z$ completus ab integratione formulæ
+$\dd\int\frac{dt}{TT}$. Quæ quemadmodum per quadraturam circuli absolvi debeat, mox docebo.
+
+26. Quoniam invenimus $z=CT\dd\int\frac{dt}{TT}$, erit $dz=C\,dT\dd\int\frac{dt}{TT}+\frac{C\,dt}{T}$.
+Unde, cum sit $y=\dfrac{a\,dz}{z\,dt}$, fiet
+\[y=\frac{a\,dT}{T\,dt}+\frac{a}{TT\int\frac{dt}{TT}},\quad\text{\&}\quad
+x=\frac{at\,dT}{T\,dt}+\frac{at}{TT\int\frac{dt}{TT}}.\]
+Concessa ergo integratione $\dd\int\frac{dt}{TT}$ curva quæsita facile construi poterit.
+
+27. Si $m$ fuerit numerus impar, puta $m=2n-1$, ha\page[7]{327}bebit valor ipsius $z$ algebraicus, quem
+ponimus $T$, hujusmodi valorem ex §.~15:
+$T=(1+tt)(1+\alpha tt+\beta t^4+\gamma t^6+\delta t^8+\etc)$, existente
+\begin{align*}
+\alpha&=\frac{(m-1)(m+2)}{1\cdot2}\\
+\beta&=\frac{(m-3)(m+4)}{3\cdot4}\alpha\\
+\gamma&=\frac{(m-5)(m+6)}{5\cdot6}\beta\\
+\delta&=\frac{(m-7)(m+8)}{7\cdot8}\gamma\ \etc
+\end{align*}
+Sin autem sit $m$ numerus par $=2n$, erit ex §.~16.\
+$T=(1+tt)(t+\alpha t^3+\beta t^5+\gamma t^7+\delta t^9+\etc)$, existente
+\begin{align*}
+\alpha&=\frac{(m-2)(m+3)}{2\cdot3}\\
+\beta&=\frac{(m-4)(m+5)}{4\cdot5}\alpha\\
+\gamma&=\frac{(m-6)(m+7)}{6\cdot7}\beta\\
+\delta&=\frac{(m-8)(m+9)}{8\cdot9}\gamma\ \etc
+\end{align*}
+
+28. Ad integrale ergo $\dd\int\frac{dt}{TT}$ inveniendum, incipiamus a casibus simplicissimis, sitque
+primo $m=1$, seu $cc=2aa$, eritque $T=1+tt$, $\dfrac{dT}{T\,dt}=\dfrac{2t}{1+tt}$, \&
+\[\int\frac{dt}{TT}=\int\frac{dt}{(1+tt)^2}=\text{Const.}+\frac{\frac12t}{1+tt}+\tfrac12\,\Atag t.\]
+Ponatur $\Atag t=90^\circ-\varphi$, ut exprimat $\varphi$ angulum $ADM$, erit
+$t=\mathit{cot}\,\varphi=\dfrac{\co\varphi}{\si\varphi}$, \& $1+tt=\dfrac{1}{\si\varphi^2}$. Hinc fiet
+$\dfrac{dT}{T\,dt}=2\,\si\varphi\,\co\varphi=$
+\page[8]{328}$\si2\varphi$, \&
+\[\int\frac{dt}{TT}=\text{Const.}+\tfrac14\,\si2\varphi+45^\circ-\tfrac12\varphi.\]
+Sit Const.\ $+45^\circ=\frac12\theta$, erit
+$\dd\int\frac{dt}{TT}=\tfrac12\theta-\tfrac12\varphi+\tfrac14\,\si2\varphi$, \&
+$TT=\dfrac{1}{\si\varphi^4}$. Unde
+$TT\dd\int\frac{dt}{TT}=\frac{2(\theta-\varphi)+\si2\varphi}{4\,\si\varphi^4}$. Atque ex his colligitur
+\begin{align*}
+\frac ya&=\si2\varphi+\frac{4\,\si\varphi^4}{2(\theta-\varphi)+\si2\varphi}\ \text{ \& }\\
+\frac xa&=2\,\co\varphi^2+\frac{4\,\si\varphi^3\cdot\co\varphi}{2(\theta-\varphi)+\si2\varphi}\ \text{ atque:}\\
+\frac{DM}{a}&=2\,\co\varphi+\frac{4\,\si\varphi^3}{2(\theta-\varphi)+\si2\varphi}.
+\end{align*}
+Ex longitudine autem $DM$ cum angulo $ADM=\varphi$ curva facillime construitur.
+
+29. Ponamus nunc $m=2$, seu $cc=6aa$, erit $T=t(1+tt)=t+t^3$; \&
+$\dfrac{dT}{T\,dt}=\dfrac{1+3tt}{t(1+tt)}$, atque
+\[\int\frac{dt}{TT}=\int\frac{dt}{tt(1+tt)^2}=\text{Const.}-\frac1t-\frac{\frac12t}{1+tt}-\tfrac32\,\Atag t.\]
+Sit iterum $\Atag t=90-\varphi$; erit $t=\dfrac{\co\varphi}{\si\varphi}$;
+$1+tt=\dfrac{1}{\si\varphi^2}$; \&
+\[T=\frac{\co\varphi}{\si\varphi^3};\quad
+\frac{dT}{T\,dt}=\frac{\si\varphi^3+3\,\si\varphi\,\co\varphi^2}{\co\varphi},\]
+atque
+\begin{align*}
+\int\frac{dt}{TT}&=\text{Const.}-\frac{\si\varphi}{\co\varphi}-\tfrac12\,\si\varphi\,\co\varphi
+-\tfrac32\cdot90^\circ+\tfrac32\varphi\\
+&=\tfrac32(\theta+\varphi)-\frac{\si\varphi}{\co\varphi}-\tfrac12\,\si\varphi\,\co\varphi.
+\end{align*}
+Unde fit
+\[\frac ya=\left\{\begin{aligned}
+&\frac{\si\varphi^3+3\,\si\varphi\,\co\varphi^2}{\co\varphi}\\
+&+\frac{2\,\si\varphi^6}{3(\theta+\varphi)\,\co\varphi^2-2\,\si\varphi\,\co\varphi-\si\varphi\,\co\varphi^3}
+\end{aligned}\right.\]
+\noindent\page[8]{329}\hspace*{\fill}$\dd\frac xa=\si\varphi^2+3\,\co\varphi^2
++\frac{2\,\si\varphi^5}{3(\theta+\varphi)\,\co\varphi-2\,\si\varphi-\si\varphi\,\co\varphi^2}$\hspace*{\fill}
+\[\text{\& }\ \frac{DM}{a}=\left\{\begin{aligned}
+&\frac{\si\varphi^2+3\,\co\varphi^2}{\co\varphi}+\\
+&\frac{2\,\si\varphi^5}{3(\theta+\varphi)\,\co\varphi^2-2\,\si\varphi\,\co\varphi-\si\varphi\,\co\varphi^3}
+\end{aligned}\right.\]
+
+30. Ponatur ulterius $m=3$, seu $cc=12aa$, erit $T=(1+tt)(1+5tt)=1+6tt+5t^4$, unde fit
+$\dfrac{dT}{T\,dt}=\dfrac{12t+20t^3}{(1+tt)(1+5tt)}$, atque
+\[\int\frac{dt}{TT}=\int\frac{dt}{(1+tt)^2(1+5tt)^2}
+=\text{Const.}+\frac{t}{32(1+tt)}+\frac{25t}{32(1+5tt)}+\tfrac{3}{16}\,\Atag t.\]
+Posito nunc $\Atag t=90^\circ-\varphi$: erit $t=\dfrac{\co\varphi}{\si\varphi}$;
+$1+tt=\dfrac{1}{\si\varphi^2}$; $1+5tt=\dfrac{1+4\,\co\varphi^2}{\si\varphi^2}$;
+$3+5tt=\dfrac{3+2\,\co\varphi^2}{\si\varphi^2}$. Ergo habebitur
+\begin{align*}
+&\frac{dT}{T\,dt}=\frac{4\,\si\varphi\,\co\varphi(3+2\,\co\varphi^2)}{1+4\,\co\varphi^2};\\
+&\int\frac{dt}{TT}=\tfrac{3}{16}(\theta-\varphi)+\tfrac{1}{32}\,\si\varphi\,\co\varphi
++\frac{25\,\si\varphi\,\co\varphi}{32(1+4\,\co\varphi^2)};\ \text{ hincque}\\
+&\frac{DM}{a}=\frac{4\,\co\varphi(3+2\,\co\varphi^2)}{1+4\,\co\varphi^2}
++32\,\si\varphi^7:(6(\theta-\varphi)(1+4\,\co\varphi^2)^2\\
+&\qquad\qquad+\si\varphi\,\co\varphi(1+4\,\co\varphi^2)^2+25\,\si\varphi\,\co\varphi(1+4\,\co\varphi^2)).
+\end{align*}
+
+31. Ex his tribus casibus pertractatis luculenter jam intelligitur, in reliquis quoque casibus
+integrationem $\dd\int\frac{dt}{TT}$ concessa sola circuli quadratura absolvi posse, neque opus esse
+existimo, ut ulterius hanc investigationem prosequar. Hinc itaque colligo, si fuerit $cc=m(m+1)aa$,
+curvas Problemati satisfacientes vel esse algebraicas, \& quidem ordinis $m+1$; vel esse transcendentes
+ope quadraturæ circuli construibiles.
+
+\page[9]{330}32. Supersunt reliqui Problematis casus investigandi, quibus non est $cc=m(m+1)aa$, vel
+quando $m$ significat numerum quemcunque non integrum, sive fractum, sive irrationalem. Atque his quidem
+casibus formulæ, supra pro $z$ inventæ, perpetuo in infinitum excurrunt. Interim tamen, si ponatur
+\[T=1+\frac{m(m+1)}{1\cdot2}tt+\frac{(m-1)(m+2)}{3\cdot4}Pt^4
++\frac{(m-3)(m+4)}{5\cdot6}Pt^{\text{\supplied{$\scriptstyle6$}}}+\etc\]
+\begin{align*}
+\text{seu }T=(1+tt)\Big(1&+\frac{(m-1)(m+2)}{1\cdot2}tt+\frac{(m-3)(m+4)}{3\cdot4}Pt^4\\
+&+\frac{(m-5)(m+6)}{5\cdot6}Pt^6+\etc\Big)
+\end{align*}
+\[\text{\& }V=t+\frac{m(m+1)}{2\cdot3}t^3+\frac{(m-2)(m+3)}{4\cdot5}Pt^5+\frac{(m-4)(m+5)}{6\cdot7}Pt^7+\etc\]
+\begin{align*}
+\text{seu }V=(1+tt)\Big(t&+\frac{(m-2)(m+3)}{2\cdot3}t^3+\frac{(m-4)(m+5)}{4\cdot5}Pt^5\\
+&+\frac{(m-6)(m+7)}{6\cdot7}Pt^7+\etc\Big)
+\end{align*}
+erit $z=fT+gV$.\note{In the first series the exponent of the last term is missing, and a blank left for
+it.} Quare, si istæ expressiones infinitæ utcunque ad formas finitas perduci possent, quæsito foret
+satisfactum.
+
+33. Cum igitur totum negotium ad summationem serierum reducatur, exponam hic singularem methodum, cujus
+ope jam olim æquationis \textit{Riccatianæ} constructionem generalem exhibui, \& quæ etiam in præsenti
+negotio magnam afferet utilitatem. Considero scilicet hanc expressionem
+\[\int\frac{u^{\alpha-1}\,du}{(1-uu)^{\mu}}\int u^{\beta-1}\,du(1+kuu)^{\nu},\]
+cujus integrale utique per quadraturas exhiberi poterit. At post integrationem pono $u=1$, quo variabilis
+$u$ ex calculo egrediatur, \& quantitatem sic resultantem \page[9]{331}voco $=Q$, quæ ergo pariter per
+quadraturas assignari potest. Nunc exponentes $\alpha$, $\beta$, $\mu$, $\nu$, cum coefficiente $k$ ita
+definiri debebunt, ut ex quantitate $Q$ superiores expressiones $T$ \& $V$ determinentur.
+
+34. Cum igitur sit $Q=\dd\int\frac{u^{\alpha-1}\,du}{(1-uu)^{\mu}}\int u^{\beta-1}\,du(1+kuu)^{\nu}$
+posito post integrationem $u=1$, istum ipsius $Q$ valorem quoque per seriem infinitam exprimamus. Primo
+igitur est
+\[(1+kuu)^{\nu}=1+\frac{\nu}{1}ku^2+\frac{\nu\cdot\nu-1}{1\cdot2}k^2u^4
++\frac{\nu\cdot\nu-1\cdot\nu-2}{1\cdot2\cdot3}k^3u^6+\etc\]
+ideoque erit
+\begin{align*}
+\int u^{\beta-1}\,du(1+kuu)^{\nu}={}&\frac{u^{\beta}}{\beta}+\frac{\nu\cdot k}{1\cdot(\beta+2)}u^{\beta+2}
++\frac{\nu\cdot\nu-1\cdot k^2}{1\cdot2(\beta+4)}u^{\beta+4}\\
+&+\frac{\nu\cdot\nu-1\cdot\nu-2\cdot k^3}{1\cdot2\text{\supplied{$\cdot$}}3(\beta+6)}u^{\beta+6}+\etc
+\end{align*}
+Hinc $Q$ exprimetur per sequentem seriem formularum integralium simplicium:
+\begin{align*}
+Q={}&\frac1\beta\int\frac{u^{\alpha+\beta-1}\,du}{(1-uu)^{\mu}}
++\frac{\nu\cdot k}{1(\beta+2)}\int\frac{u^{\alpha+\beta+1}\,du}{(1-uu)^{\mu}}\\
+&+\frac{\nu\cdot\nu-1\cdot k^2}{1\cdot2(\beta+4)}\int\frac{u^{\alpha+\beta+3}\,du}{(1-uu)^{\mu}}+\etc
+\end{align*}
+
+35. Formulæ istæ autem ita sunt comparatæ, ut cujusvis integratio pendeat ab integratione præcedentis;
+est enim generaliter
+\[\int\frac{u^{\delta+2}\,du}{(1-uu)^{\mu}}=\frac{-u^{\delta+1}}{(\delta-2\mu+3)(1-uu)^{\mu-1}}
++\frac{\delta+1}{\delta-2\mu+3}\int\frac{u^{\delta}\,du}{(1-uu)^{\mu}}\]
+\page[10]{332}quod differentianti statim patebit. Quoniam autem eum tantum casum hic spectamus, quo $u=1$,
+fieret membrum algebraicum $=\infty$, si $\mu>1$. Quare, ne hoc incommodum eveniat, necesse est, ut sit
+$\mu<1$, ut membrum algebraicum evanescat, fietque nostro casu
+\[\int\frac{u^{\delta+2}\,du}{(1-uu)^{\mu}}
+=\frac{\delta+1}{\delta-2\mu+3}\int\frac{u^{\delta}\,du}{(1-uu)^{\mu}}.\]
+
+36. Concessa ergo primi membri integratione, sequentia omnia facile integrabuntur pro casu $u=1$. Ponatur
+ergo $\dd\int\frac{u^{\alpha+\beta-1}\,du}{(1-uu)^{\mu}}=B$, si quidem post integrationem ponatur $u=1$;
+atque integralia singulorum membrorum ita se habebunt:
+\begin{align*}
+\int\frac{u^{\alpha+\beta-1}\,du}{(1-uu)^{\mu}}&=B\\
+\int\frac{u^{\alpha+\beta+1}\,du}{(1-uu)^{\mu}}&=\frac{\alpha+\beta}{\alpha+\beta-2\mu+2}B\\
+\int\frac{u^{\alpha+\beta+3}\,du}{\text{\sic{$(1-uu)_{\mu}$}}}
+&=\frac{(\alpha+\beta)(\alpha+\beta+2)}{(\alpha+\beta-2\mu+2)(\alpha+\beta-2\mu+4)}B\\
+\int\frac{u^{\alpha+\beta+5}\,du}{(1-uu)^{\mu}}
+&=\frac{(\alpha+\beta)(\alpha+\beta+2)(\alpha+\beta+4)}{(\alpha+\beta-2\mu+2)(\alpha+\beta-2\mu+4)(\alpha+\beta-2\mu+6)}B\\
+&\qquad\etc
+\end{align*}
+
+37. His\note{In the third formula of §~36 the exponent $\mu$ is set below the line; read $(1-uu)^{\mu}$.}
+igitur valoribus substitutis, tandem obtinebitur
+\[Q=\frac B\beta+\frac{\nu(\alpha+\beta)}{1(\alpha+\beta-2\mu+2)(\beta+2)}kB
++\frac{\nu(\nu-1)(\alpha+\beta)(\alpha+\beta+2)}{1\cdot2(\alpha+\beta-2\mu+2)(\alpha+\beta-2\mu+4)(\beta+4)}k^2B+\etc\]
+vel, si $P$ denotet ubique coefficientem termini præcedentis, erit\page[10]{333}
+\begin{align*}
+\frac{\beta Q}{B}={}&1+\frac{\nu(\alpha+\beta)\beta}{1(\alpha+\beta-2\mu+2)(\beta+2)}k
++\frac{(\nu-1)(\alpha+\beta+2)(\beta+2)}{2(\alpha+\beta-2\mu+4)(\beta+4)}Pk^2\\
+&+\frac{(\nu-2)(\alpha+\beta+4)(\beta+4)}{3(\alpha+\beta-2\mu+6)(\beta+6)}Pk^3+\etc
+\end{align*}
+Hæc expressio jam aliquot modis ad formam serierum $T$ \& $V$ propius reduci potest. Primo scilicet poni
+debet $k=tt$; quanquam enim $k$ ut constans est spectata, tamen nihil impedit, quo minus ipsi, postquam
+integratio formulæ $Q$ eo, quo præceptum est, modo fuerit peracta, valor variabilis tribuatur.
+
+38. Cum igitur in seriebus $T$ \& $V$ coefficientes binis factoribus crescant, in nostra serie idem erit
+efficiendum. Obtinebitur hoc primum, si ponatur $\beta=2$; eritque
+\[\frac{2Q}{B}=1+\frac{2\nu(\alpha+2)}{4(\alpha-2\mu+4)}tt+\frac{(2\nu-2)(\alpha+4)}{6(\alpha-2\mu+6)}Pt^4+\etc\]
+quæ vero ad formas propositas reduci nequit. Commodissime vero hæc reductio nostro scopo inserviet, qua
+fit $k=tt$ \& $\alpha=2$, eritque
+\[\frac{\beta Q}{B}=1+\frac{2\nu\cdot\beta}{2(\beta-2\mu+4)}tt+\frac{(2\nu-2)(\beta+2)}{4(\beta-2\mu+6)}Pt^4
++\frac{(2\nu-4)(\beta+4)}{6(\beta-2\mu+8)}Pt^6+\etc\]
+
+39. Comparemus hanc seriem cum prima, cujus summationem quærimus, quæ ex §.~32 est:
+\[T=1+\frac{(m+1)m}{1\cdot2}tt+\frac{(m-1)(m+2)}{3\cdot4}Pt^4+\frac{(m-3)(m+4)}{5\cdot6}Pt^6+\etc\]
+Fiat ergo $\beta=m$; $\nu=\dfrac{m+1}{2}$; \& $\beta-2\mu+4=m-2\mu+4=1$: erit $\mu=\dfrac{m+3}{2}$. Quare,
+cum hoc casu fiat $T=\dfrac{mQ}{B}$, erit\page[11]{334}
+\[T=m\int\frac{u\,du}{(1-uu)^{\frac{m+3}{2}}}\int u^{m-1}\,du(1+ttuu)^{\frac{m+1}{2}}:
+\int\frac{u^{m+1}\,du}{(1-uu)^{\frac{m+3}{2}}}.\]
+
+40. Si sumatur altera series, qua $T$ exprimitur, erit
+\[\frac{T}{1+tt}=1+\frac{(m-1)(m+2)}{1\cdot2}tt+\frac{(m-3)(m+4)}{3\cdot4}Pt^4+\etc\]
+quæ ex superiori oritur sumendo $k=tt$; $\alpha=2$; $\nu=\frac{m-1}{2}$; $\beta=m+2$, \&
+$\beta-2\mu+4=m-2\mu+6=1$, unde fit $\mu=\frac{m+5}{2}$. Hinc itaque erit
+\[\frac{T}{1+tt}=(m+2)\int\frac{u\,du}{(1-uu)^{\frac{m+5}{2}}}\int u^{m+1}\,du(1+ttuu)^{\frac{m-1}{2}}:
+\int\frac{u^{m+3}\,du}{(1-uu)^{\frac{m+5}{2}}}.\]
+
+41. Ad valorem ipsius $V$ inveniendum, cum sit:
+\[\frac Vt=1+\frac{m(m+1)}{2\cdot3}tt
++\frac{(m-\text{\uncertain{$2$}})(\text{\uncertain{$m+3$}})}{4\cdot5}Pt^4+\etc\]
+fieri debet ut hactenus\note{The type of the last numerator is broken: only the tops of $2$, $m+$ and $3$
+are printed. The reading is that of §~32.} $k=tt$ \& $\alpha=2$; eritque $\nu=\frac m2$, $\beta=m+1$,
+$\beta-2\mu+4=m-2\mu+5=3$, \& $\mu=\frac{m+2}{2}$. Unde obtinebitur:
+\[V=(m+1)t\int\frac{u\,du}{(1-uu)^{\frac{m+2}{2}}}\int u^m\,du(1+ttuu)^{\frac m2}:
+\int\frac{u^{m+2}\,du}{(1-uu)^{\frac{m+2}{2}}};\]
+\page[11]{335}ubi quidem incommodum accidit, quod $\mu>1$, unde utrumque integrale evadit infinitum.
+
+42. Huic autem incommodo medela afferetur, si pro $Q$ alia forma integralis accipiatur. Statuatur igitur
+\[Q=\int\frac{v^{\alpha-1}\,dv}{(1+vv)^{\mu}}\Big(1+\frac{ttvv}{1+vv}\Big)^{\frac{\nu}{2}}\]
+posito post integrationem $v=\infty$, sitque eodem casu
+$\dd\int\frac{v^{\alpha-1}\,dv}{(1+vv)^{\mu}}=B$. Jam ergo fiet
+\begin{align*}
+Q=\int\frac{v^{\alpha-1}\,dv}{(1+vv)^{\mu}}\Big(1&+\frac\nu2\cdot\frac{ttvv}{1+vv}
++\frac{\nu(\nu-2)}{2\cdot4}\cdot\frac{t^4v^4}{(1+vv)^2}\\
+&+\frac{\nu(\nu-2)(\nu-4)}{2\cdot4\cdot6}\cdot\frac{t^6v^6}{(1+vv)^3}+\etc\Big).
+\end{align*}
+At est:
+\[\int\frac{v^{\delta+1}\,dv}{(1+vv)^{\mu+1}}=\frac{-1}{2\mu}\cdot\frac{v^{\delta}}{(1+vv)^{\mu}}
++\frac{\delta}{2\mu}\cdot\int\frac{v^{\delta-1}\,dv}{(1+vv)^{\mu}}.\]
+Quare, cum hic eum tantum casum perpendamus, quo $v=\infty$, evanescit membrum algebraicum, dummodo sit
+$\delta<2\mu$; proinde erit
+\[\int\frac{v^{\delta+1}\,dv}{(1+vv)^{\mu+1}}=\frac{\delta}{2\mu}\int\frac{v^{\delta-1}\,dv}{(1+vv)^{\mu}}.\]
+
+43. His ergo præmissis, erit:
+\[\frac QB=1+\frac{\nu\cdot\alpha}{2\cdot2\mu}tt+\frac{(\nu-2)(\alpha+2)}{4(2\mu+2)}Pt^4+\etc\]
+Facto ergo $\text{\sic{$v$}}=m+1$;\note{Read $\nu=m+1$: the exponent, not the variable of integration.
+The printer took an italic $v$; a few lines below, in $\nu=m$, the letter is right.} $\alpha=m$ \&
+$\mu=\frac12$ erit
+\[T=\frac QB=\int\frac{v^{m-1}\,dv}{\surd(1+vv)}\Big(1+\frac{ttvv}{1+vv}\Big)^{\frac{m+1}{2}}:
+\int\frac{v^{m-1}\,dv}{\surd(1+vv)}\]
+posito post integrationem $v=\infty$, hæcque expressio nullo laborat incommodo, dummodo sit $m<1$.\
+simulque $m>0$. Simili modo si ponatur $\nu=m$; $\alpha=m+1$, \& $\mu=\frac32$ fiet
+$\dfrac Vt=\dfrac QB$, ideoque erit
+\[V=t\int\frac{v^m\,dv}{(1+vv)^{\frac32}}\Big(1+\frac{ttvv}{1+vv}\Big)^{\frac m2}:
+\int\frac{v^m\,dv}{(1+vv)^{\frac32}}.\]
+posito post integrationem $v=\infty$; hocque valet, si $m$ contineatur intra limites $2$ \& $0$.
+
+\page[12]{336}44. Cum igitur ex æquatione $(1+tt)\,ddz=m(m+1)z\,dt^2$ sit $z=fT+gV$, habebitur, loco $T$
+\& $V$ valores inventos substituendo, verus valor pro $z$ in $t$ expressus, unde porro reperietur
+$y=\dfrac{a\,dz}{z\,dt}$ \& $x=\dfrac{at\,dz}{z\,dt}$; sicque curva quæsita construetur. Quod autem $m$
+unitate minus esse debeat, solutioni non admodum nocet, quoniam, uti in æquatione \textit{Riccatiana} usu
+venit, ex casibus his, quibus $m<1$ reliqui omnes deduci possunt.
+
+\begin{center}\textit{Problematis Constructio generalis mechanica.}\end{center}
+
+45. Etsi Problemati proposito abunde equidem satisfecisse mihi videor; tamen, quia posterior classis
+curvarum transcendentium ex calculo vix ac ne vix quidem cognosci potest, coronidis loco hic adjiciam
+constructionem generalem omnium curvarum, Problema resolventium, quæ, etsi est mechanica, a motu quippe
+tractorio petita, tamen ad delineationem curvarum quæsitarum ingens subsidium afferet.
+
+46. Construatur primum curva $acb$\note{Margin: « TAB.~II Fig.~1 \& 5. »} super axe $cp$ hac lege, ut,
+posito angulo $ADM=\varphi$, capiatur abscissa $cp=-2c\,l\,\tagb\frac12\varphi$, \& applicata
+$pm=-a\,l\sin\varphi$. Ubi notandum est, logarithmos tangentis anguli $\frac12\varphi$, \& sinus anguli
+$\varphi$, sumi debere hyperbolicos. Unde, si vulgares tabulas adhibere velimus, a logarithmis in tabula
+exstantibus subtrahi debet logarithmus sinus totius, atque logarithmus residuus multiplicari per numerum
+constantem 2,302585093. Qui numerus si vocetur $=n$, erit tabulas vulgares usurpando
+$cp=2nc(\textit{log.}\text{ sin.\ tot.}-\textit{log.}\,\tagb\frac12\varphi)$ \&
+$pm=na(\textit{log.}\text{ sin.\ tot.}-\textit{log.}\text{ sin.}\,\varphi)$.
+
+47. Postquam curva $acb$ hoc modo erit descripta, sumatur filum longitudinis $CD=a$, ejusque alter
+terminus $m$ secundum ductum curvæ $acb$ ita promoveatur, ut alter terminus $n$ describat curvam
+tractoriam $fneg$, quod infinitis modis fieri potest; ab arbitrio enim nostro pendet, ubi filo positionem
+ad curvam normalem tribuere velimus. Quin etiam tractoria ad convexam curvæ $acb$ partem describi potest.
+
+48. His factis, pro angulo $ADM=\varphi$ pro lubitu assumto capiatur curvæ $acb$ punctum $m$ ex hoc angulo
+$\varphi$ natum, ex quo ducatur tractoriæ tangens $mn$, eaque producta in $q$, bisecetur angulus $pmq$,
+sitque semissis $=\psi$. Tum erit recta $DM=c\,\tagb\psi$; seu fiat ut sinus totus ad tangentem anguli
+$pmr=\psi$, ita recta constans $c$ ad rectam $DM$. Pro quovis ergo angulo $ADM$ hoc modo invenitur linea
+$DM$, sicque curvæ quæsitæ $AMB$ singula puncta $M$ assignabuntur.
+
+\begin{center}$*\qquad*\qquad*$\end{center}
+
+\end{document}

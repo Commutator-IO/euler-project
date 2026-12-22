@@ -1,0 +1,408 @@
+% Transcription — Leonhard Euler, E73, « Solutio problematis geometrici circa lunulas a circulis
+% formatas », Commentarii academiae scientiarum Petropolitanae 9 (written 1737, publ. 1744),
+% pp. 207–221; Opera Omnia I.26, pp. 1–14 (Euler Archive page, checked 2026-12-22; Fuss index 317).
+% The Archive's summary: a problem of Daniel Bernoulli's that Euler learned of through Goldbach. The
+% text itself (§ 1) says that Goldbach proposed it and that Bernoulli's Exercitationes mention it.
+% From the scan of the original printing: Euler Archive,
+% https://scholarlycommons.pacific.edu/euler-works/73/ (archives/E073.pdf, 17 PDF pages: PDF pp. 1–15 =
+% pp. 207–221, the order checked on the running heads; the two extra pages, PDF pp. 16 and 17, are the
+% plates Tab. VIII and Tab. IX, each with Figs. 1–4, both marked « p. 207 »).
+% Pass: Opus 5.6 (claude-opus-5-6), 2026-12-22 — first pass, unchecked against the scan by a human.
+% Normalised: long s; the printer's -+ as +; words broken across lines and pages joined; the printer's
+% beta (cut like a gothic B) set as \beta; the capitals in formulas and point names roman, the small
+% letters italic, as printed; the radical set as a bare sign, as printed; the longer formulas, in the
+% running text on the page, displayed. Otherwise as printed.
+% Notation: « A sin. b/c » is the arc whose sine is b/c. In §§ 28, 29 the point h is an italic h that
+% looks much like a b; read as h from the plate and the sense.
+% Checked: by computer algebra (sympy) the multiple-angle equations of § 7 for N = 2, 3, 4 (and 3:2, 4:3
+% by combining them), P^2-p^2, its quotient and q^2 in § 13 (hence § 14), all of §§ 17 and 18, the locus
+% of § 24, the values of §§ 25–28 (angle ACB = 45 degrees; sqrt(3/2-sqrt 2) = 1-1/sqrt 2). By numerical
+% construction of the figure (floating point): on several random examples (C^2:c^2 = 2, 3, 4, 3/2, 4/3)
+% that the construction of §§ 13–14 gives Ab = aB and equal areas OAb, OaB; the same for the right-angled
+% case of §§ 27–29 with A in h, i, k and one other point, with the lengths stated in § 29; the angle at Z.
+% By hand: §§ 5, 6, 8–12, 16, 19–23. There are no decimals in the work.
+% Not checked: Bernoulli's Exercitationes and his solution (§§ 1, 19, 23); the claim at the end of § 21
+% that parallel lines can be had in no other way (Euler does not discuss the other parallel case,
+% B sqrt(C^2-B^2) = b sqrt(c^2-b^2), i.e. Z = 180 degrees; one instance of it, C^2:c^2 = 3:2 with sectors
+% over 180 degrees, was tried on a grid of positions and gave no lines lying within the lunes, which
+% decides nothing in general); the exactness of the plates.
+% Printer's misprints kept with sic, each with a note: p. 209 (trilineam; ab for db; AB for DB), p. 211
+% (C^3 for C^2; B^2 for B^3), p. 213 (sector set twice; the radical lost and c for C), p. 214 (§. 24 for
+% § 14), p. 215 (coniuugi; B for b; gitur), p. 216 (b for b^2), p. 217 (p^2 for b^2; a word lost), p. 218 (ed
+% for cd; cnad; alpha for A; occurat; 2 for B in a denominator), p. 220 (areae for area).
+% Printer or author, not decided: + for - in both equations of § 17, p. 215 (twice, but the next line, on
+% p. 216, has the right sign).
+% Slips that seem Euler's own: (1) § 26, « sector abc minor fiat quadrante »: the sector is a
+% quadrant exactly (§§ 25, 27), and the other sign of the root gives 270 degrees; it should be « less than a
+% semicircle ». (2) § 18, of the two roots for tang. Z/2 Euler takes the one that gives the supplement of the
+% angle AZa as defined in § 16 and drawn in Fig. 1; it does no harm to §§ 19 and 24.
+% Supplied (missing on the page): a closing parenthesis on p. 214 and two on p. 216.
+% Scan: tilted pages, gutter shadow, an ink blot repeated on most pages; bold strokes in the margins are not
+% part of the text.
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\enestrom{73}
+\worktitle{Solutio problematis geometrici circa lunulas a circulis formatas}
+\source{Commentarii academiae scientiarum Petropolitanae 9 (1744)}
+\pages{207}{221}
+% Capitals in mathematics roman, as printed.
+\DeclareMathSymbol{A}{\mathalpha}{operators}{`A}
+\DeclareMathSymbol{B}{\mathalpha}{operators}{`B}
+\DeclareMathSymbol{C}{\mathalpha}{operators}{`C}
+\DeclareMathSymbol{D}{\mathalpha}{operators}{`D}
+\DeclareMathSymbol{E}{\mathalpha}{operators}{`E}
+\DeclareMathSymbol{H}{\mathalpha}{operators}{`H}
+\DeclareMathSymbol{M}{\mathalpha}{operators}{`M}
+\DeclareMathSymbol{N}{\mathalpha}{operators}{`N}
+\DeclareMathSymbol{O}{\mathalpha}{operators}{`O}
+\DeclareMathSymbol{P}{\mathalpha}{operators}{`P}
+\DeclareMathSymbol{Q}{\mathalpha}{operators}{`Q}
+\DeclareMathSymbol{S}{\mathalpha}{operators}{`S}
+\DeclareMathSymbol{Z}{\mathalpha}{operators}{`Z}
+\newcommand{\As}{A\,\mathrm{sin.}\,}
+\newcommand{\ang}{\wedge}
+\setlength{\jot}{7pt}
+\begin{document}
+
+\page[1]{207}
+
+\begin{center}
+\textsc{Solvtio problematis geometrici circa lvnvlas a circvlis formatas.}\\[2pt]
+\textsc{Avctore} \textit{Leonh.\ Eulero.}
+\end{center}
+
+\begin{center}§.~1.\end{center}
+
+IN exercitationibus Mathematicis Celeb.\ \textit{Dan.\ Bernoulli}\note{Margin: « Tabb. VIII. et IX. »}
+Venetiis editis mentio fit problematis cuiusdam, quod Vir Celeb.\ \textit{Goldbachus} quondam
+proposuisset, quo postulabatur vt in duabus lunulis oppositis a duobus circulis se mutuo
+intersecantibus formatis duae rectae aequales ita applicentur, vt a lunulis partes aequales abscindant.
+Subiuncta vero est ibi etiam solutio huius problematis facilis quidem, sed tantum particularis, cum
+eidem innumerabiles aliae solutiones satisfacere possint. Praeterea autem solutio, quae ibi est data, non
+solum Geometrico modo sine analysi exhibetur, sed etiam analysis ad id soluendum minus idonea
+censetur. Quod analysios incommodum, etiamsi in pluribus problematis Geometricis allegari soleat, tamen
+mihi quidem non tam analysi, quam analystae imputandum videtur. In hoc certe problemate clare ostendam,
+analysin ad id soluendum non solum non esse ineptam, sed etiam methodo Geometricae
+\page[2]{208}longe esse praeferendam, cum eius ope generalem huius problematis solutionem sim
+traditurus, quod geometrica via vix praestari poterit.
+
+\figureplace{Tab.~VIII and Tab.~IX, each with Figs.~1--4, on two plates (PDF pp.~16 and 17), headed
+« Comment.\ Acad.\ Sc.\ Tom.\ IX.\ Tab.\ VIII.\ p.~207. » and « Tab.\ IX.\ p.~207. »}
+
+§.~2. Sint igitur duo circuli $aObmS$ et $AOBMS$\note{Margin: « Figura 1. »} centris $c$ et $C$
+descripti, qui se mutuo in $O$ et $S$ secent, lunulasque oppositas $ObmSAO$ et $OBMSaO$ formantes, in
+quibus secundum problema ita applicari debent rectae aequales $Ab$, $aB$, vt a lunulis areas aequales
+$OAb$ et $OaB$ abscindant. Ad hoc ergo problema soluendum requiruntur primo ipsi circuli, deinde situs
+eorum mutuus ratione intersectionis, et tertio modus applicandi rectas aequales $Ab$ et $aB$, vt areae
+$OAb$ et $OaB$ fiant inter se aequales. Ponamus autem figuram nostram conditionibus problematis
+satisfacere; eritque tum $Ab=aB$ atque trilineum $OAb=$ trilineo $OaB$; plures enim aequationes problema
+nondum suppeditat.
+
+\figureplace{Tab.~VIII, Fig.~1: two circles, centres $c$ and $C$, cutting in $O$ and $S$; the chords
+$ab$, $AB$ with their perpendiculars $cd$, $CD$; the equal lines $Ab$, $aB$ produced to meet in $Z$; the
+perpendiculars $Ae$, $aE$.}
+
+§.~3. Cum areae $OAb$ et $OaB$, quae aequales esse debent praeter rectas $Ab$ et $aB$ diuersorum
+circulorum arcubus includantur, difficulter eae ad expressiones algebraicas reuocarentur. Quare ad hoc
+incommodum euitandum ducta recta $Aa$ adiiciatur ad vtramque aream idem trilineum $AOa$, quo facto esse
+oportebit trilineum $AbOa=$ trilineo $aBOA$, qua aequatione vice prioris vtemur, cum vtrumque trilineum
+praeter rectas vnico arcu circulari claudatur. Tale autem trilineum si analytice exprimatur, expressio
+duabus constabit partibus, quarum altera erit algebraica, altera vero arcum circularem inuoluet, quae cum
+esse debeant inter se aequales, necesse est vt seorsim partes algebraicae inter se aequentur, atque etiam
+partes a circuli quadratura pendentes. Requiritur enim \page[3]{209}algebraica problematis solutio, quae
+non obtineretur, si quantitas algebraica arcui circulari aequaretur.
+
+§.~4. Aequatur autem \sic{trilineam}\note{Read « trilineum ».} $bOaA$ sectori $cbOa$ demto rectilineo
+spatio $bcaA$; atque trilineum $BOAa$ aequale est sectori $CBOA$ demto spatio rectilineo $BCAa$. Quamobrem
+cum sit sector $cbOa-$ spatio $bcaA=$ sectori $CBOA-$ spatio $BCAa$, necesse est vt sit sector $cbOa=$
+sectori $CBOA$; et spatium $bcaA=$ spatio $BCAa$. Quo igitur areae $OAb$ et $OaB$ fiant aequales, atque
+problema Geometrice construi queat, duplex aequatio erit resoluenda, quarum prima est vt sit sector
+$bcOa=$ sectori $CBOA$ atque spatium $bcaA=$ spatio $BCAa$, cum quibus aequationibus si tertia
+coniungatur, qua esse debet $Ab=aB$, problemati erit satis factum.
+
+§.~5. Quo igitur istae conditiones obtineantur, ponatur radius circuli $ca=cb=c$; atque radius $CA=CB=C$.
+Deinde ductis chordis $ab$ et $AB$, in easque ex centris demissis perpendiculis $cd$ et $CD$ sit
+$ad=\text{\sic{$ab$}}=b$ atque $AD=\text{\sic{$AB$}}=B$.\note{Read $ad=db=b$ and $AD=DB=B$: $b$ and $B$ are
+the halves of the chords, as in the next sentence and in §~11.} His positis erit sinus dimidii anguli
+$bca=\frac{b}{c}$, atque sinus dimidii anguli $BCA=\frac{B}{C}$ posito toto $=1$. Hinc porro erit arcus
+$bOa=2c.\,\As\frac{b}{c}$, vbi $\As\frac{b}{c}$ denotat arcum cuius sinus est $\frac{b}{c}$ in circulo
+radii 1; parique modo erit arcus $BOA=2C.\,\As\frac{B}{C}$; atque ex his orietur sector
+$bOac=c^2.\,\As\frac{b}{c}$, et sector $BOAC=C^2.\,\As\frac{B}{C}$. Quamobrem ob aequalitatem sectorum
+horum habebimus sequentem aequationem $c^2.\,\As\frac{b}{c}=C^2.\,\As\frac{B}{C}$.
+
+\page[4]{210}§.~6. Cum ergo debeat esse $\As\frac{b}{c}:\As\frac{B}{C}=C^2:c^2$, atque diuersi arcus
+circulares algebraice assignari nequeant, nisi rationem teneant rationalem, ante omnia requiritur vt ratio
+$C^2:c^2$ sit rationalis. Sit igitur $C^2:c^2=N:n$ denotantibus $N$ et $n$ numeros integros, eritque
+$n\As\frac{b}{c}=N\As\frac{B}{C}$; atque porro debebit esse sinus arcus $n.\,\As\frac{b}{c}=$ sin.\ arcus
+$N.\,\As\frac{B}{C}$. Ex inuentione autem sinuum arcuum multiplorum constat esse sinum
+\begin{align*}
+\text{arcus }n\As\frac{b}{c}={}&\frac{nb(c^2-b^2)^{\frac{n-1}{2}}}{1\cdot c^n}
+-\frac{n(n-1)(n-2)b^3(c^2-b^2)^{\frac{n-3}{2}}}{1\cdot 2\cdot 3\;c^n}\\
+&+\frac{n(n-1)(n-2)(n-3)(n-4)b^5(c^2-b^2)^{\frac{n-5}{2}}}{1\cdot 2\cdot 3\cdot 4\cdot 5\;c^n}-\text{etc.}
+\end{align*}
+similique modo sinus arcus $N.\,\As\frac{B}{C}$ exprimetur. Quamobrem sequens habebitur aequatio
+algebraica
+\begin{align*}
+&\frac{nb(c^2-b^2)^{\frac{n-1}{2}}}{1\cdot c^n}
+-\frac{n(n-1)(n-2)b^3(c^2-b^2)^{\frac{n-3}{2}}}{1\cdot 2\cdot 3\;c^n}\\
+&\quad+\frac{n(n-1)(n-2)(n-3)(n-4)b^5(c^2-b^2)^{\frac{n-5}{2}}}{1\cdot 2\cdot 3\cdot 4\cdot 5\;c^n}
+-\text{etc.}=\\
+&\frac{NB(C^2-B^2)^{\frac{N-1}{2}}}{1\cdot C^N}
+-\frac{N(N-1)(N-2)B^3(C^2-B^2)^{\frac{N-3}{2}}}{1\cdot 2\cdot 3\;C^N}\\
+&\quad+\frac{N(N-1)(N-2)(N-3)(N-4)B^5(C^2-B^2)^{\frac{N-5}{2}}}{1\cdot 2\cdot 3\cdot 4\cdot 5\;C^N}
+-\text{etc.}
+\end{align*}
+quae aequatio ob $N$ et $n$ numeros integros semper finito constabit terminorum numero, ex eaque licebit
+pro \page[5]{211}data ratione inter $C^2$ et $c^2$ relationem quam $B$ et $b$ inter se tenere debent,
+definire.
+
+\enlargethispage{3pt}% avoids an overfull page
+§.~7. Determinabo autem in subsidium sequentium operationum relationem inter $B$ et $b$ pro casibus
+quibusdam simplicioribus; sitque primo $C^2:c^2=2:1$ seu $C=c\surd 2$, vnde ob $N=2$ et $n=1$ sequens
+prodibit aequatio $\dfrac{b}{c}=\dfrac{2B\surd(C^2-B^2)}{\text{\sic{$C^3$}}}$\note{Read $C^2$, as the
+general formula with $N=2$ and the following equation require.} seu $bc=B\surd(C^2-B^2)$. Secundo sit
+$C=c\surd 3$, seu $N=3$ et $n=1$, eritque $\dfrac{b}{c}=\dfrac{3B(C^2-B^2)}{C^3}-\dfrac{B^3}{C^3}$ siue
+$3bCc=3BC^2-4B^3$. Tertio sit $C=2c$ seu $N=4$ et $n=1$, fiet
+\[\frac{b}{c}=\frac{4B(C^2-B^2)^{\frac{3}{2}}}{C^4}-\frac{4B^3\surd(C^2-B^2)}{C^4}\]
+seu $4bcC^2=(4BC^2-8B^3)\surd(C^2-B^2)$. Quarto sit $C^2:c^2=3:2$ seu $N=3$ et $n=2$, erit
+$\dfrac{2b\surd(c^2-b^2)}{c^2}=\dfrac{3BC^2-\text{\sic{$4B^2$}}}{C^3}$.\note{Read $4B^3$, as in the second
+case.} Quinto si fuerit $C^2:c^2=4:3$ erit
+$\dfrac{3bc^2-4b^3}{c^3}=\dfrac{(4BC^2-8B^3)\surd(C^2-B^2)}{C^4}$. Hique casus sufficiant ad exempla, quae
+afferemus, adornanda.
+
+§.~8. Cum igitur primae conditioni, qua sectores inter se debent esse aequales, sit satisfactum determinata
+relatione chordarum ex data circulorum relatione, ad reliquas conditiones progrediamur, quarum secunda
+requirit vt quadrilaterum $bAac$ aequale sit quadrilatero $BaAC$; vnde sequens emergit aequatio
+$\triangle bac-\triangle baA=\triangle BAC-\triangle BAa$, quae quo analytice exprimatur demittantur ex
+punctis $A$ et $a$ in chordas $ab$ et $AB$ perpendicula $Ae$ et $aE$, sitque $Ae=p$ et $aE=P$, ex quibus
+illa aequatio per symbola ita exprimitur $b\surd(cc-bb)-bp=B\surd(C^2-B^2)$\page[6]{212}${}-BP$, ex qua relatio
+perpendiculorum $Ae$ et $aE$ determinatur, ita vt dato altero alterum quoque innotescat.
+
+§.~9. Tertia conditio requirit, vt sit recta $Ab$ aequalis rectae $aB$, ad quod obtinendum pono $de=q$,
+atque $DE=Q$; vt sit $be=b+q$; $ae=b-q$ atque $BE=B+Q$ et $AE=B-Q$. Hinc orietur $Ab^2=p^2+b^2+2bq+q^2$; et
+$aB^2=P^2+B^2+2BQ+Q^2$, quare sequens habebitur aequatio $p^2+b^2+2bq+q^2=P^2+B^2+2BQ+Q^2$, ex qua relatio
+inter $Q$ et $q$ determinatur. Hae aequationes autem nondum ad coniunctionem circulorum respiciunt, sed
+eaedem prodiissent, si vterque circulus seorsim fuisset consideratus.
+
+§.~10. Coniungendi autem circulos modus hoc determinatur, quod triangula $baA$ et $BAa$ commune habent latus
+$Aa$; erit igitur ex vtroque $Aa^2=p^2+b^2-2bq+qq=P^2+B^2-2BQ+Q^2$. Haec autem aequatio, si ab illa quae ante
+est inuenta subtrahatur, dat $4bq=4BQ$, atque si addatur prodit $2p^2+2b^2+2q^2=2P^2+2B^2+2Q^2$. Loco ergo
+duarum inuentarum postremarum aequationum substitui possunt hae simpliciores $bq=BQ$ atque
+$p^2+b^2+q^2=P^2+B^2+Q^2$.
+
+§.~11. Vocatis ergo vt fecimus $ca=cb=c$; $CA=CB=C$; $da=db=b$; $DA=DB=B$; $Ae=p$; $de=q$; $aE=P$ et $DE=Q$;
+problema per sequentes quatuor aequationes soluetur
+
+\page[7]{213}
+\begin{align*}
+\text{I.}\quad&C^2\As\tfrac{B}{C}=c^2\As\tfrac{b}{c}\\
+\text{II.}\quad&B\surd(C^2-B^2)-BP=b\surd(c^2-b^2)-bp\\
+\text{III.}\quad&BQ=bq\\
+\text{IV.}\quad&P^2+B^2+Q^2=p^2+b^2+q^2.
+\end{align*}
+Si autem ex tertia et quarta aequatione determinentur $Q$ et $q$, earum loco sequentes poterunt substitui
+$Q=b\surd\Bigl(1+\dfrac{P^2-p^2}{B^2-b^2}\Bigr)$ et $q=B\surd\Bigl(1+\dfrac{P^2-p^2}{B^2-b^2}\Bigr)$.
+
+§.~12 Ad problema ergo soluendum ante omnia opus est, vt in duobus circulis inaequalibus aequales sectores
+formentur, quod semper fieri potest, si areae circulorum inter se rationem habuerint vt numerus ad numerum.
+Hoc autem ope diuisionis angulorum facile praestabitur; Sumto enim sectore $BCA$ pro arbitrio, sector
+\sic{sector}\note{The word is set twice, at the end of a line and at the beginning of the next.} $bca$
+obtinebitur sumendo angulo $bca$ tanto, vt $\ang bca:\ang BCA=AC^2:ac^2$. Cum enim sit
+$\As\frac{b}{c}:\As\frac{B}{C}=C^2:c^2=AC^2:ac^2$; atque $\As\frac{b}{c}$ exprimat dimidium angulum $acb$,
+pariterque $\As\frac{B}{C}$ dimidium angulum $ACB$, erit $\ang bca:\ang BCA=AC^2:ac^2$.
+
+§.~13. Constitutis ergo in duobus circulis sectoribus aequalibus, sumatur super chorda alterius circuli
+arbitraria altitudo, scilicet super chorda $ab$ altitudo $Ae=p$; ex qua quidem nondum constat punctum $e$ ex
+quo punctum $A$ innotesceret. At cum sit $de=q=B\surd\Bigl(1+\dfrac{P^2-p^2}{B^2-b^2}\Bigr)$; atque
+$B\surd(C^2-B^2)-BP=b\surd(c^2-b^2)-bp$; erit $P=\surd(C^2-B^2)-\dfrac{b\surd(c^2-b^2)}{B}+\dfrac{bp}{B}$ atque
+\begin{align*}
+P^2-p^2={}&C^2-B^2+\frac{b^2c^2}{B^2}-\frac{b^4}{B^2}+\frac{b^2p^2}{B^2}
++\frac{\text{\sic{$2bp(c^2-B^2)$}}}{B}-\frac{2b^2p\surd(c^2-b^2)}{B^2}\\
+&-\frac{2b\surd(C^2-B^2)(c^2-b^2)}{B}-p^2.
+\end{align*}
+\page[8]{214}\note{Page 214 begins with the last line of this formula. In the sixth term read
+$2bp\surd(C^2-B^2)$: the radical is lost and $c$ is set for $C$; the next formula has the term
+right.}
+Ex quibus elicitur
+\begin{align*}
+&\frac{P^2-p^2}{B^2-b^2}=-\frac{p^2}{B^2}\\
+&+\frac{B^2C^2+b^2c^2-b^4-B^4+2Bbp\surd(C^2-B^2)-2b^2p\surd(c^2-b^2)
+-2Bb\surd(C^2-B^2)(c^2-b^2\text{\supplied{$)$}}}{B^2(B^2-b^2)};
+\end{align*}
+\note{On the page the term $-\frac{p^2}{B^2}$ follows the long fraction, on the next line; it is put first here
+only to fit the width.}
+atque
+\begin{align*}
+q^2={}&\frac{B^2C^2+b^2c^2-B^2b^2-b^4}{B^2-b^2}-p^2\\
+&+\frac{2Bbp\surd(C^2-B^2)-2b^2p\surd(c^2-b^2)-2Bb\surd(C^2-B^2)(c^2-b^2)}{B^2-b^2}.
+\end{align*}
+Ex qua aequatione sumto pro lubitu puncto $e$ cognoscetur punctum $A$, quo dato alter circulus $ABMS$ facile
+describetur. Namque super $Aa$ constituatur triangulum $ABa$ sumendo $AB=2B$ et $aB=Ab$, tumque super $AB$
+fiat triangulum isosceles $ACB$ sumendo $AC=BC=C$ et centro $C$ radio $AC=BC=C$ describatur circulus $ABMS$,
+quo facto abscindent rectae $Ab$ et $aB$, quae per constructionem sunt aequales, a lunulis $ObmSA$ et $OBMSa$
+areas aequales $OAb$ et $OaB$, vt problema postulat.
+
+§.~\sic{24}.\note{Read §.~14.} Cum igitur sumto pro lubitu interuallo $de=q$, ipsi respondeat applicata $eA=p$;
+innumerabilia dabuntur puncta $A$, ex quibus positio alterius circuli determinabitur, quo ipso quaestioni
+infinitis modis satisfiet. Omnia autem haec puncta $A$ in curua quadam continua erunt posita, cuius natura
+sequenti aequatione est exposita
+\begin{align*}
+p^2+q^2={}&\frac{2Bbp\surd(C^2-B^2)-2b^2p\surd(c^2-b^2)}{B^2-b^2}\\
+&+\frac{B^2C^2+b^2c^2-B^2b^2-b^4-2Bb\surd(C^2-B^2)(c^2-b^2)}{B^2-b^2}
+\end{align*}
+Ex qua aequatione intelligitur locum omnium punctorum $A$ esse circulum cuius centrum in recta $cd$, si opus
+est producta sit situm. Perspicitur ergo duos circulos, \page[9]{215}in quibus duo sectores aequales habentur,
+innumerabilibus modis ita \sic{coniuugi}\note{Read « coniungi »; an $n$ turned upside down.} posse, vt problemati satisfiat.
+
+§.~15. Haec est igitur generalis problematis solutio, ex qua postquam circuitus ille, in cuius peripheria sita
+sunt omnia puncta $A$ fuerit descriptus, facilis quoque problematis constructio consequitur. Quo autem omnes
+modi hoc problema soluendi clarius ob oculos ponantur, ex solutione vniuersali particulares adornabimus, quas
+deducemus ex quantitate anguli, quo rectae $bA$ et $Ba$ in se mutuo inclinant. Obseruaui enim hunc angulum a
+solis circulis et sectoribus pendere, neque a variatione intersectionis mutari.
+
+§.~16. Producantur itaque rectae $bA$, $Ba$, donec sibi occurrant in $Z$; et analytice exprimatur quantitas
+anguli $Z$, quod fiet dum tangens ipsius quaeritur. Haec autem tangens sequenti modo obtinebitur. Ex triangulo
+$baA$ habetur primo tang.\ $bAe=\dfrac{\text{\sic{$B$}}+q}{p}$;\note{Read $b+q$, since $be=b+q$ (§~9).} et tang.\
+$aAe=\dfrac{b-q}{p}$ ex quibus reperitur tang.\ $bAa=\dfrac{2bp}{p^2+q^2-b^2}$; quare tangens anguli $ZAa$ erit
+$=\dfrac{2bp}{b^2-p^2-q^2}$. Simili modo erit tangens anguli $ZaA=\dfrac{2BP}{B^2-P^2-Q^2}$. Tangens
+\sic{gitur}\note{Read « igitur ».} summae horum angulorum reperietur
+\[=\frac{2bp(B^2-P^2-Q^2)+2BP(b^2-p^2-q^2)}{(B^2-P^2-Q^2)(b^2-p^2-q^2)-4BbPp};\]
+cuius negatiuo tangens anguli $Z$ aequatur.
+
+§.~17. Cum vero sit $Q=b\surd\Bigl(1+\dfrac{P^2-p^2}{B^2-b^2}\Bigr)$ erit
+$B^2-P^2-Q^2=B^2-b^2-\dfrac{B^2P^2\mathbin{\text{\sic{$+$}}}b^2p^2}{B^2-b^2}$; atque ob
+$q=B\surd\Bigl(1+\dfrac{P^2-p^2}{B^2-b^2}\Bigr)$, erit
+$b^2-p^2-q^2=b^2-B^2-\dfrac{B^2P^2\mathbin{\text{\sic{$+$}}}b^2p^2}{B^2-b^2}$.\note{In both equations read
+$B^2P^2-b^2p^2$. The next line (p.~216) has the right sign. Printer's or author's slip, not decided.} Ex
+\page[10]{216}quibus reperitur
+\begin{align*}
+&2bp(B^2-P^2-Q^2)+2BP(b^2-p^2-q^2)\\
+&\quad=2(B^2-\text{\sic{$b$}})(bp-BP)-\frac{2(B^2P^2-b^2p^2)(bp+BP)}{B^2-b^2}\\
+&\quad=-\frac{2(BP-bp)[(B^2-b^2)^2+(BP+bp)^2]}{B^2-b^2}.
+\end{align*}
+\note{Read $B^2-b^2$ in the first factor.}
+Deinde erit
+\begin{align*}
+&(B^2-P^2-Q^2)(b^2-p^2-q^2\text{\supplied{$)$}}-4BbPp=\frac{(B^2P^2-b^2p^2)^2}{(B^2-b^2)^2}-(B^2-b^2)^2-4BbPp\\
+&\quad=\frac{(B^2P^2-b^2p^2)^2-(B^2-b^2)^4-4BbPp(B^2-b^2)^2}{(B^2-b^2)^2}\\
+&\quad=\frac{[(BP+bp)^2+(B^2-b^2)^2][(BP-bp)^2-(B^2-b^2)^2]}{(B^2-b^2)^2}.
+\end{align*}
+
+§.~18. His ergo valoribus in expressione inuenta substitutis prodibit tangens anguli $AZa$
+\[=\frac{2(B^2-b^2)(BP-bp)[(BP+bp)^2+(B^2-b^2)^2]}{[(BP+bp)^2+(B^2-b^2)^2][(BP-bp)^2-(B^2-b^2)^2]}
+=\frac{2(B^2-b^2)(BP-bp)}{(BP-bp)^2-(B^2-b^2)^2}.\]
+Ex qua expressione intelligitur tangentem semissis anguli ad $Z$ fore
+$=\dfrac{B^2-b^2}{BP-bp}$.\note{The tangent of $Z$ gives two values for that of $\frac{1}{2}Z$, this one and
+$-\frac{BP-bp}{B^2-b^2}$. When the lines meet, as in §~16 and Fig.~1, beyond $A$ and beyond $a$, the angle
+$AZa$ belongs to the second (up to sign), and Euler's value gives its supplement, that is, the angle the lines
+make on the other side (checked numerically on constructed examples). The choice seems Euler's own; it changes
+nothing in §~19 (parallel lines) or §~24 (right angle).} Cum vero sit $B\surd(C^2-B^2)-BP=b\surd(c^2-b^2)-bp$, erit
+tang.\ ang.\ $\frac{1}{2}Z=\dfrac{B^2-b^2}{B\surd(C^2-B^2)-b\surd(c^2-b^2\text{\supplied{$)$}}}$ ex qua expressione
+intelligitur quantitatem anguli $Z$ per solas quantitates $C$, $c$, $B$, $b$ determinari, neque a litteris
+variabilibus $P$, $p$, $Q$, et $q$ pendere.
+
+§.~19. Ponatur angulus $Z=0$, quo rectae $Ab$ et $aB$ partes aequales a lunulis abscindentes fiant inter se
+parallelae, qui est casus, quem \textit{Celeb.\ Daniel Bernoulli} solum dedit solutum; Hoc ergo posito fiet
+tang.\ $\frac{1}{2}Z=0$, ideoque erit $B^2-b^2=0$ et $B=b$. Cum autem sit $B=b$ ex aequatione $BQ=bq$ sequitur fore
+$Q=q$; atque aequatio $P^2+B^2+Q^2=p^2+b^2+q^2$ suppeditabit $P^2=p^2$; ex qua sequitur fore vel $P=p$ vel $P=-p$.
+Aequalitas autem $P=p$ ad institutum nostrum est inutilis; ex ea enim sequeretur fore $C=c$, adeoque circuli forent
+aequales, qui casus in problema non cadit. Quod autem \page[11]{217}futurum esset $C=c$ declarat haec aequatio
+$B\surd(C^2-B^2)-BP=b\surd(c^2-\text{\sic{$p^2$}})-bp$.\note{Read $c^2-b^2$, as in equation II of §~11.}
+
+§.~20. Sit igitur $P=-p$, quo posito aequatio $B\surd(C^2-B^2)-BP=b\surd(c^2-b^2)-bp$ transibit in hanc
+$2p=\surd(c^2-b^2)-\surd(C^2-B^2)$, vnde elicitur $p=\dfrac{\surd(c^2-b^2)-\surd(C^2-B^2)}{2}$ et
+$P=\dfrac{\surd(C^2-B^2)-\surd(c^2-b^2)}{2}$. Erit ergo $p$ quantitas constans neque a $q$ pendebit, et hanc ob rem
+locus puncti $A$ erit linea recta parallela chordae $ba$ et ab ea distans interuallo
+$\dfrac{\surd(c^2-b^2)-\surd(C^2-B^2)}{2}$, quae expressio si fuerit affirmatiua hoc interuallum a chorda $ab$
+versus dextram est capiendum, sin autem fuerit negatiua versus sinistram; si quidem figura ita delineatur, vti in
+tabula repraesentatur.
+
+§.~21. Cum praeterea sit $B=b$, non solum \sic{circulorum} inter se debebunt esse aequales,\note{A word is lost:
+« sectores circulorum »; compare the opening of §~25.} sed etiam chordas $AB$, $ab$ aequales esse oportet. Quare
+si ambo circuli super hac chorda communi describantur, vt in fig.~2.\note{Margin: « Figura 2. »} vbi
+$\alpha\beta$ est chorda communis, et $c$ et $C$ circulorum centra, erit lunula $M\alpha m\beta$ quadrabilis. Ob
+aequales enim sectores $c\alpha m\beta$ et $C\alpha M\beta$ erit lunula $M\alpha m\beta=$ spatio $C\alpha c\beta$.
+Quae proprietas cum sit communis omnium lunularum quadrabilium, perspicuum est ope cuiusuis lunulae quadrabilis
+problema propositum solui posse, ita vt lineae partes aequales abscindentes inter se fiant parallelae; atque etiam
+intelligere licet alio modo problemati in hoc sensu satisfieri non posse.
+
+\figureplace{Tab.~VIII, Fig.~2: two circles, centres $c$ and $C$, on the common chord $\alpha\beta$; the lune
+$M\alpha m\beta$; $\delta$ the middle of the chord.}
+
+\page[12]{218}§.~22. Data ergo quacunque lunula quadrabili $M\alpha m\beta$,\note{Margin: « Fig. 2. et 3. »} problema
+sequenti modo resoluetur. Describatur circulus $bmnOaS$ aequalis circulo $\alpha m\beta c$, in eoque applicetur chorda
+$ab=\alpha\beta$, in eamque ex centro $c$ demittatur perpendiculum \sic{$ed$}\note{Read $cd$.} producendum si opus. Iam
+cum linea recta, in qua omnia puncta $A$ sunt sita, sit parallela chordae $ab$ ab eaque interuallo
+$p=\dfrac{\surd(c^2-b^2)-\surd(C^2-B^2)}{2}$ distet, erit $p=\dfrac{c\delta-C\delta}{2}=\dfrac{-Cc}{2}$. Ex altera
+igitur parte centri in recta \sic{$cnad$}\note{In Fig.~3 this line carries the points $c$, $d$, $f$, $n$, and not $a$;
+perhaps $cnd$ was meant.} capiatur $df=\frac{1}{2}Cc$, et per $f$ ducatur recta ipsi $ba$ parallela infinita
+$mf\text{\sic{$\alpha$}}B$,\note{Read $mfAB$, as in Fig.~3.} quae erit locus omnium punctorum $A$.
+
+\figureplace{Tab.~VIII, Fig.~3: two circles, centres $c$ and $C$, cutting in $O$ and $S$; the parallel lines $ab$ and
+$mfAB$; the line $cdfn$; the parallelogram $AbaB$.}
+
+§.~23. Sumto ergo in hac recta vbiuis puncto $A$ saltem intra circulum $aOb$, quo recta $Ab$ tota in circulo hoc sit
+sita. Deinde ex $a$ ipsi $Ab$ ducatur parallela et aequalis $aB$, quae rectae $mA$ \sic{occurat}\note{Read « occurrat ».} in $B$ ita vt sit $AB=ab$,
+et figura $AbaB$ parallelogrammum. Alter igitur circulus ita describi debet, vt per puncta $A$ et $B$ transeat, id
+quod facile perficitur cum radius eius $C\alpha=C\beta$ sit datus. Ex vna ergo lunula quadrabili data infinitis modis
+duo circuli lunulam formantes ita componi possunt, vt rectae aequales areas abscindentes sint inter se parallelae.
+Atque in hac constructione continetur solutio problematis \textit{Cel.\ Dan.\ Bernoulli} loco cit.\ data.
+
+§.~24. Ponamus nunc angulum ad $Z$ esse rectum, adeoque $\frac{1}{2}Z$ semirectum, cuius tangens sinui toti 1
+aequatur. Erit igitur $B^2-b^2=B\surd(C^2-B^2)-b\surd(c^2-b^2)$, atque $B^2-b^2=BP-bp$, ex qua fit
+$P=\dfrac{bp}{B}+\dfrac{B^2-b^2}{\text{\sic{$2$}}}$\note{Read $B$ in the denominator, as the preceding equation and the
+next one require.} atque $\dfrac{P^2-p^2}{B^2-b^2}=\dfrac{-p^2}{B^2}+\dfrac{2bp}{B^2}+\dfrac{B^2-b^2}{B^2}$, vnde erit
+$q^2=2B^2-{}$\page[13]{219}$(b-p)^2$ seu $q^2+(b-p)^2=2B^2$. Locus ergo punctorum $A$ erit circulus radio
+$=B\surd 2=\dfrac{AB}{\surd 2}$ descriptus, cuius centrum in recta $cd$ si opus est producta erit situm, atque a $d$
+versus dextram distabit interuallo $b=bd=\frac{1}{2}ab$.
+
+§.~25. Ad hunc vero casum requiritur, vt sectores circulorum non solum sint aequales, sed insuper etiam vt sit
+$B^2-b^2=B\surd(C^2-B^2)-b\surd(c^2-b^2)$. Quae aequalitas quo cum sectorum aequalitate coniungatur, conueniet ad
+exempla descendere, et primo quidem sit $C=c\surd 2$, erit $bc=B\surd(C^2-B^2)=B\surd(2c^2-B^2)$ et
+$c^4-bbcc=(c^2-B^2)^2$; vnde fiet $c\surd(c^2-b^2)=c^2-B^2$ et $B^2=c^2-c\surd(c^2-b^2)$. Quocirca habebitur
+$c^2-b^2-c\surd(c^2-b^2)=bc-b\surd(c^2-b^2)$ seu $b^2+bc-cc=(b-c)\surd(c^2-b^2)$ quae quadrata dat $2b^4=bbcc$ seu
+$b=\dfrac{-c}{\surd 2}$ et $\surd(c^2-b^2)=\dfrac{c}{\surd 2}$. Erit ergo angulus $bca$ rectus et proinde angulus
+$ACB$ semirectus; quia hic circulus duplo maior ponitur quam ille.
+
+§.~26. Prodiit hic valor ipsius $b$ negatiuus, quo $\surd(c^2-b^2)$ affirmatiuum obtineat valorem, atque sector $abc$
+minor fiat \sic{quadrante}.\note{The sector is exactly a quadrant ($bca$ is a right angle, §§~25 and 27). With $b$
+positive, $\surd(c^2-b^2)$ would be negative and the sector three quadrants; what the positive root secures is a
+sector less than a semicircle. The slip seems Euler's own.} Eadem vero prodiisset expressio, si angulus ad $Z$ tribus
+rectis aequalis positus fuisset; tum enim orta esset ista aequatio $B^2-b^2=b\surd(c^2-b^2)-B\surd(C^2-B^2)$, quae
+reducta idem dat quod ante inuenimus, praeterquam quod hinc prodit $b=\dfrac{+c}{\surd 2}$. Vtraque vero determinatio
+eodem redit, nam cum hic sit $b$ negatiuum, alia differentia non resultat, nisi quod centrum circuli puncta $A$
+continentis ex altera parte ipsius $d$ sit capiendum, id quod etiam altera solutio postulat.
+
+\page[14]{220}§.~27. Describantur ergo duo circuli,\note{Margin: « Figura 4. »} quorum alter altero sit duplo maior,
+atque in minore abscindatur quadrans $abc$; in maiore vero octans $ACB$, qui duo ergo sectores inter se erunt
+aequales. Ductis nunc in chordis\note{So printed; « in chordas » is expected, as in §~8.} $ab$, $AB$ ex centris $c$ et $C$ perpendiculis $cd$, $CD$; erit $ac=c$;
+$AC=C=c\surd 2$, $ad=bd=b=\dfrac{c}{\surd 2}$, et $cd=\dfrac{c}{\surd 2}$;
+$AD=B=c\surd\Bigl(1-\dfrac{1}{\surd 2}\Bigr)$ et $CD=c\surd\Bigl(1+\dfrac{1}{\surd 2}\Bigr)$. Si nunc $CD$ producatur in
+$H$, vt sit $DH=AD$, erit $AH=B\surd 2$, ideoque radius circuli, qui est locus omnium punctorum $A$; prout ante
+explicuimus. Ex his vero sequenti modo problema propositum ita resoluetur, vt rectae abscindentes sint inter se
+normales.
+
+\figureplace{Tab.~VIII, Fig.~4: the greater circle with the octant $ACB$, the perpendicular $CD$ produced to $H$ and the
+line $AH$; beside it the smaller circle with the quadrant $acb$ and the perpendicular $cd$.}
+
+§.~28. Describatur nunc minor circulus $abc$,\note{Margin: « Tabula IX. Figura 1. et Tabula VIII. Figura 4. »} et in
+$cd$ producta sumatur $dg=b=bd$, et centro $g$ radio $gh=AH=B\surd 2=c\surd(2-\surd 2)$ describatur circulus $ihkA$, qui
+erit locus omnium punctorum $A$. Secabit is autem $cd$ in $h$ et chordam $ab$ in $i$ et $k$, vt sit
+$dh=c\surd(2-\surd 2)-\dfrac{c}{\surd 2}$, et $di=dk=c\surd\bigl(\frac{3}{2}-\surd 2\bigr)=c-\dfrac{c}{\surd 2}=bc-bd$.
+Sumto nunc in hac circuli peripheria puncto quocunque $A$, ductaque $Ab$, ad eam ex $a$ normalis et ipsi $Ab$ aequalis
+ducatur $aB$. Deinde radio $CA=CB=c\surd 2$ describatur circulus $BOAC$, quo facto erit \sic{areae}\note{Read « area ».}
+$OAb=$ areae $OaB$.
+
+\figureplace{Tab.~IX, Fig.~1: the smaller circle, centre $c$, with the chord $ab$; the circle, centre $g$, that is the
+locus of $A$, cutting $cd$ in $h$ and $ab$ in $i$ and $k$; the greater circle, centre $C$, through $A$ and $B$.}
+
+\page[15]{221}§.~29. Si punctum $A$ capiatur in ipso puncto $h$,\note{Margin: « Tabula IX. Figura 2. »} circuli se ita
+intersecabunt vt fig.~2.\ repraesentat, eritque $OAb=OaB$. Sin autem punctum $A$ capiatur in $i$ vt in fig.~3.\
+repraesentatur,\note{Margin: « Figura 3. »} erit $aB$ ad $ab$ normalis et maioris circuli centrum $C$ in $Ba$ producta
+erit situm, eritque $aC=Aa=c$ et $BC=ab$. Si denique punctum $A$ in $k$ capiatur, prodibit fig.~4.\note{Margin:
+« Figura 4. »} in qua iterum $aB$ ad $ab$ est normalis, et centrum maioris circuli $C$ in $ba$ producta erit situm.
+Habebitur autem $aC=aB=c$; et $AC=BC=ab$; vnde duorum postremorum casuum constructio facillime consequitur.
+
+\figureplace{Tab.~IX, Figs.~2--4: the two circles when $A$ is taken in $h$, in $i$ and in $k$.}
+
+\end{document}

@@ -1,0 +1,367 @@
+% Transcription — Leonhard Euler, E70, « De constructione aequationum », Commentarii academiae
+% scientiarum Petropolitanae 9 (written 1737, publ. 1744), pp. 85–97; Opera Omnia I.22, pp. 150–161
+% (Euler Archive page, checked 2026-12-22).
+% From the scan of the original printing: Euler Archive,
+% https://scholarlycommons.pacific.edu/euler-works/70/ (archives/E070.pdf, 13 PDF pages: PDF p. n =
+% p. 84+n; the order checked on the running heads and the catchwords). The page number of p. 86 is
+% misprinted 82. The top of p. 85 (eight lines) is the end of the preceding paper, not transcribed.
+% Pass: Opus 5.6 (claude-opus-5-6), 2026-12-22 — first pass, unchecked against the scan by a human.
+% Normalised: long s; the printer's -+ as +; words broken across lines and pages joined; the printer's
+% beta (cut like a gothic B or a 6) set as \beta; the capitals of the formulas roman, as printed; the
+% gothic-looking h set as h; the longer formulas, in the running text on the page, displayed; letters
+% and parentheses with worn type (« ita » p. 88, « difficillimarum » p. 86, several closing
+% parentheses pp. 93–95) read as whole; one parenthesis blotted. Otherwise as printed.
+% Checked by computation: sympy, the condition d(e^(ax)Xp) = e^(ax)X(x - alpha)dx of §§ 7 and 8 and
+% its second-degree form in §§ 9 and 10, lX in §§ 8 and 9, f and g of § 10; mpmath (20–25 digits, along
+% one arbitrary path a(s), x(s), with one set of constants each), the modular equations of §§ 7, 8, 10
+% (both forms) and 12; the final construction of § 13 for five pairs lambda, mu (two of them with both
+% negative), at one value of u, which covers § 14 for i = 1, k = 2 and for i = k = 1.
+% Checked by hand: §§ 4–6; K and C; the separation at the end of § 8; the reductions of §§ 11 and 13
+% (z = e^(int t da), y, u and the exponents).
+% Not checked: the historical statements of § 2 and the papers they refer to (E52 and « de infinitis
+% curuis » were not compared); the case of § 11 where z is given and x sought; the Opera Omnia text.
+% The Riccati equation and E31: § 14 ends with the construction of (1+2i)dy = y^2 du - h^2 u^((-4i-4)/(2i+1)) du.
+% With y = -(2i+1)Y it is ax^n dx = dY + Y^2 dx, n = -4(i+1)/(2i+1), a = h^2/(2i+1)^2, and the integral
+% here, int (h^2-x^2)^i (e^(ax)+e^(-ax)) dx from 0 to h, is (x = hu) that of E31, § 17, WITHOUT its wrong term
+% n(n+4). So E70 has the right construction, by another method; it neither repeats nor mentions the
+% error of E31, §§ 13–14, and does not cite that paper by name. Checked numerically for n = 2, -3, -8/3:
+% E70 and the corrected E31 give the same y and satisfy the equation, E31 as printed does not. The
+% only words near the matter are in § 2 (« Initio quidem seriebus infinitis ... sum vsus ... Tum vero hanc
+% viam non satis genuinam iudicans, in methodum directam inquisiui ») and at the end of § 14.
+% Printer's misprints (sic with a note): p. 90, an x lost, sumantnr; p. 91, dx/x for dX/X twice, an x lost,
+% fn-gm for fn+gm; p. 92, pregrediendum; p. 93, c and da lost at the end of a line; p. 94, a superfluous
+% parenthesis, differentialis for differentiales, mu for eta, f for g; p. 97, k for 2k.
+% Printer or author, not decided: lambda-mu-2 for lambda+mu+2, twice on p. 93; ddz for ddz/da, p. 94.
+% None of them passes into the sequel.
+% Slip that seems Euler's own (a note, no sic): end of § 13, p. 96, m+n and m-n are said to have to be
+% positive; it is enough that they exceed -2, which is his own condition of p. 95 (lambda+1, mu+1 > 0).
+% Supplied (blank or missing on the page): a delta p. 92, a minus p. 93. Doubtful: pono (p. 89); a or
+% alpha in two places (pp. 91, 93); the last 3 of an exponent (p. 97).
+% Scan: gutter shadow, specks and pen strokes over the text (pp. 87–90, 92, 94, 96); no figures.
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\enestrom{70}
+\worktitle{De constructione aequationum}
+\source{Commentarii academiae scientiarum Petropolitanae 9 (1744)}
+\pages{85}{97}
+\newcommand{\rA}{\mathrm{A}}
+\newcommand{\rC}{\mathrm{C}}
+\newcommand{\rE}{\mathrm{E}}
+\newcommand{\rF}{\mathrm{F}}
+\newcommand{\rK}{\mathrm{K}}
+\newcommand{\rP}{\mathrm{P}}
+\newcommand{\rQ}{\mathrm{Q}}
+\newcommand{\rR}{\mathrm{R}}
+\newcommand{\rS}{\mathrm{S}}
+\newcommand{\rT}{\mathrm{T}}
+\newcommand{\rV}{\mathrm{V}}
+\newcommand{\rX}{\mathrm{X}}
+\setlength{\jot}{7pt}
+\begin{document}
+
+\page[1]{85}
+
+\begin{center}
+DE CONSTRVCTIONE AEQVATIONVM.\\[2pt]
+\textsc{Avctore} \textit{Leonh.\ Eulero.}
+\end{center}
+
+\begin{center}§.~1.\end{center}
+
+QVoties in resolutione problematum ad aequationes differentiales peruenitur, ante omnia inquirendum
+est, an istae aequationes integrationem admittant; perfectissime enim problema resolui censendum est,
+quod ad constructionem aequationis algebraicae deducitur. At si aequatio, quod saepissime euenit, in
+formam algebraicam nullo modo transmutari potest, tum vel quadraturis vel rectificationibus curuarum,
+quarum constructio habetur, ad problemata resoluenda vti oportet. Ad \page[2]{86}hoc vero efficiendum
+necesse est, vt aequatio solutionem problematis continens, et primi tantum gradus sit differentialis,
+et praeterea separationem variabilium admittat; si quidem regulis receptis atque iam satis cognitis vti
+velimus, Hoc enim istae regulae laborant defectu, vt earum ope neque aequationes differentiales
+altiorum graduum, neque differentiales primi gradus, quarum separatio non constat, construi queant.
+Hancobrem nisi aequatio ad differentialem primi gradus reduci, simulque separatio variabilium detegi
+potest, frustra per illas regulas constructio aequationis inuestigatur.
+
+§.~2. Dedi autem ego iam aliquoties specimina methodi cuiusdam peculiaris multo latius patentis, cuius
+ope non solum plures aequationes differentiales separationem variabilium non admittentes construxi, sed
+etiam aequationes differentiales secundi gradus, quae nequidem ad differentiales primi gradus reduci
+poterant. Initio quidem seriebus infinitis, in quas aequationes propositas transmutaueram, sum vsus,
+earumque summas ad quadraturas reduxi. Tum vero hanc viam non satis genuinam iudicans, in methodum
+directam inquisiui, qua ad easdem constructiones pertingere possem. In quo etiam negotio operam non
+inutiliter collocaui; incidi enim in methodum aequationes modulares eruendi, quarum ope ad
+constructiones difficillimarum aequationum via paratur. Methodum quidem hanc fusius iam exposui, sed
+illius vsum eximium in construendis aequationibus illo tempore monstrare non vacabat. Interim tamen
+nuperrime dedi specimen illarum aequationum, quae ope re\page[3]{87}ctificationis ellipsis construi
+possunt. Nunc vero, quo vsus huius methodi plenius perspiciatur, casus nonnullos peruoluam speciales,
+ex quibus plurimarum aequationum constructiones consequantur. Principia autem ex dissertatione de
+infinitis curuis eiusdem generis, quam praecedente anno praelegi, petam.
+
+§.~3 Cum igitur totum negotium ad inuentionem aequationum modularium recidat, sit $z=\int\rP\,dx$, et
+P functio quaecunque ex $x$ et $a$ aliisque constantibus conflata, in qua quidem integratione ipsius
+$\rP\,dx$ solum $x$ vt variabilis tractetur. Quaeritur autem si integrale $\int\rP\,dx$ differentietur
+ponendo praeter $x$ etiam $a$ variabile, quale differentiale sit proditurum. Inueniri igitur debet
+aequatio differentialis vel primi, si fieri potest, vel altioris cuiusdam gradus, in qua $a$ aeque insit
+tanquam variabilis ac $x$ vel $z$. Huiusmodi ergo aequatio, quam cum \textit{Hermanno} modularem
+vocaui, tres continebit variabiles $z$, $x$, et $a$; quae autem in aequationem duarum variabilium
+abibit, si vel ipsi $z$ vel $x$ determinatus vel ab $a$ pendens valor tribuatur. Talis vero aequatio
+quamcunque habuerit formam, et cuiuscunque sit gradus differentialis, semper ope aequationis
+$z=\int\rP\,dx$ construi poterit. Nam si pro dato quoque ipsius $a$ valore $\int\rP\,dx$ exhibeatur,
+quod per quadraturas fieri potest, et $z$ vel $x$ illi valori assignato aequale capiatur,
+determinabitur altera ipsarum $z$ vel $x$ per $a$, eiusque ideo quantitas innotescit. Quocirca hac
+ratione pro dato alterius indeterminatae valore, alterius quantitas poterit reperiri, in quo ipsa
+aequationis cuiusuis constructio consistit.
+
+\page[4]{88}§.~4. Aequatio autem modularis erit vel differentialis primi gradus vel secundi vel tertii
+vel altioris cuiusdam, prout functio P fuerit comparata. Ad quod dignoscendum et ipsam aequationem
+modularem inueniendam, oportet sequentes quantitates ex P definire. Primo scilicet differentietur P
+posito $x$ constante et $a$ variabili, hocque differentiale per $da$ diuisum sit Q. Tum eodem modo Q
+differentietur posito $a$ tantum variabili, et differentiale per $da$ diuidatur; quod prodit ponatur
+R. Porro simili modo differentiando R et per $da$ diuidendo orietur noua quantitas S, ex hacque
+vlterius T, V etc. Omnes ergo hae quantitates Q, R, S, T etc.\ ex data functione P erunt cognitae. His
+iam inuentis positoque $a$ iterum constante, si fuerit $\int\rQ\,dx=\alpha\int\rP\,dx+\rK$, vbi
+$\alpha$ vtcunque datum esse potest per $a$ et constantes, K vero denotat functionem quamcunque ex $a$,
+$x$ et constantibus conflatam; tum aequatio modularis erit differentialis primi gradus, quae ex illa
+obtinetur, si loco $\int\rP\,dx$ substituatur $z$ et $\frac{dz-\rP\,dx}{da}$ loco $\int\rQ\,dx$. Erit
+ergo aequatio modularis haec $\frac{dz-\rP\,dx}{da}=\alpha z+\rK$. Haec vero quantitas K, quia
+quantitate constante quacunque potest augeri vel minui, ita est accipienda, vt euanescat posito $x=0$,
+si quidem integrale ipsius $\rP\,dx$ ita accipi debeat, vt euanescat posito $x=0$; quod in sequentibus
+perpetuo est obseruandum. Loco K ergo semper scribi poterit $\rK-\rC$, estque C quantitas, quae prodit,
+si in K ponatur $x=0$.
+
+§.~5. Si $\int\rQ\,dx$ non pendeat a $\int\rP\,dx$, ideoque aequatio huius formae
+$\int\rQ\,dx=\alpha\int\rP\,dx+\rK$ inueniri nequeat, videndum est, num sit
+$\int\rR\,dx=\alpha\int\rQ\,dx+\beta\int\rP\,dx+\rK$ \page[5]{89}vbi iterum $\alpha$ et $\beta$ per
+$a$ et constantes, K vero per $x$, $a$ et constantes dari ponitur. Si talis formae aequatio poterit
+formari, tum aequatio modularis erit differentialis secundi gradus, reperieturque per has formulas,
+\[\int\rP\,dx=z,\quad\int\rQ\,dx=\frac{dz-\rP\,dx}{da},\quad
+\int\rR\,dx=\frac{d\big(\frac{dz-\rP\,dx}{da}\big)-\rQ\,dx}{da}.\]
+Simili modo si vlterius progrediamur ad aequationes, in quibus $\int\rS\,dx$, $\int\rT\,dx$ etc.\
+insunt, tum aequatio modularis differentialis erit altiorum graduum, atque reipsa inuenietur tum ex
+istis formulis tum ex sequentibus, quae sunt:
+\[\int\rS\,dx=\frac{d\Bigg(\dfrac{d\big(\frac{dz-\rP\,dx}{da}\big)-\rQ\,dx}{da}\Bigg)-\rR\,dx}{da}\]
+et $\int\rT\,dx$ aequatur differentiali huius quantitatis ipso $\rS\,dx$ minuto et per $da$ diuiso.
+Hocque modo vlterius est progrediendum, si aequatio modularis ad differentialia altiorum graduum
+ascendat.
+
+§.~6. His praemissis praeceptis considerabo hanc aequationem specialem $z=\int e^{ax}\rX\,dx$, vbi X
+functionem quamcunque ipsius $x$ et constantium ab $a$ non pendentem significet. Atque primo quidem
+inuestigabo, qualem valorem X habere debeat, vt aequatio modularis fiat tantum differentialis primi
+gradus; simulque cuiusmodi aequationes ope formulae $z=\int e^{ax}\rX\,dx$ construi possint. Est vero
+$e$ numerus, cuius logarithmus est vnitas, atque integrale ipsius $e^{ax}\rX\,dx$ ita sumi
+\uncertain{pono},\note{The middle of the word is badly cut and could also be read \textup{porro}; the
+construction asks for a verb.} vt euanescat posito $x=0$. Cum igitur sit $\rP=e^{ax}\rX$, et X ab $a$
+non pendeat, erit $e^{ax}\rX x\,da$ eius differentiale posito $x$ constante, \page[6]{90}ideoque
+$\rQ=e^{ax}\rX x$. Quo ergo aequatio modularis sit differentialis primi gradus, oportet sit
+$\text{\sic{$\int e^{ax}\rX\,dx$}}=\alpha\int e^{ax}\rX\,dx+\rK-\rC$.\note{Printer's misprint: read
+$\int e^{ax}\rX x\,dx$, that is $\int\rQ\,dx$, as in the differentials that follow.} Ponamus
+$\rK=e^{ax}\rX p$ et \sic{sumantnr}\note{Printer's misprint: read \textup{sumantur}.} differentialia
+posito $a$ constante habebitur
+\[e^{ax}\rX x\,dx=\alpha e^{ax}\rX\,dx+e^{ax}\rX\,dp+e^{ax}p\,d\rX+e^{ax}a\rX p\,dx\]
+seu $\rX x\,dx=\alpha\rX\,dx+\rX\,dp+p\,d\rX+a\rX p\,dx$. Vnde oritur
+$\dfrac{d\rX}{\rX}=\dfrac{x\,dx-\alpha\,dx-dp-ap\,dx}{p}$, vbi pro $p$ talis valor in $x$ accipi debet,
+vt X ab $a$ omnino non pendens prodeat; at $\alpha$ vtcunque ab $a$ pendens effici potest.
+
+§.~7. Inuentis autem hinc idoneis valoribus pro X erit aequatio modularis
+$dz-e^{ax}\rX\,dx=\alpha z\,da+(e^{ax}\rX p-\rC)da$. Ponamus primo esse $p$ constans $=m$, erit
+$\dfrac{d\rX}{\rX}=\dfrac{x\,dx-(\alpha+ma)dx}{m}$, fiatque $\alpha+ma=b$ seu $\alpha=b-ma$, ita vt $b$
+et $m$ ab $a$ non pendeant; erit $\dfrac{d\rX}{\rX}=\dfrac{x\,dx-b\,dx}{m}$ et
+$l\rX=\dfrac{x^2-2bx}{2m}$ atque $\rX=e^{\frac{x^2-2bx}{2m}}$; constans vero C erit $=m$. Quamobrem ex
+aequatione $z=\int e^{\frac{x^2-2bx+2max}{2m}}dx$ oritur ista aequatio modularis
+\[dz=(b-ma)z\,da-m\,da+e^{\frac{x^2-2bx+2max}{2m}}(dx+m\,da).\]
+Haec ergo aequatio, cuicunque functioni ipsius $a$ quantitas $x$ aequalis ponatur, vt duae tantum
+variabiles $z$ et $a$ supersint, semper construi potest; quod quidem aliunde iam patet, quia altera
+variabilis $z$ vnicam habet dimensionem. At si ipsi $z$ datus per $a$ et constantes valor tribuatur,
+habebitur aequatio inter variabiles $a$ et $x$ tantum, quae consueto more minus tractabilis videtur:
+inte\page[7]{91}rim tamen hoc modo construi poterit, pro quouis ipsius $a$ valore construatur curua,
+cuius applicata abscissae $x$ respondens sit $=e^{\frac{x^2-2bx+2max}{2m}}$ in hacque curua sumatur area
+aequalis eidem ipsius $a$ functioni, cui $z$ est aequalis, erit abscissa hoc modo determinata verus
+valor ipsius $x$.
+
+§.~8. Prodierunt haec ex positione $p=m$, atque $m$ et $b$ erant quantitates constantes $a$ non
+inuoluentes. Ponamus autem porro $p=\beta+\gamma x$, erit
+\[\text{\sic{$\frac{dx}{x}$}}=\frac{x\,dx-\alpha\,dx-\gamma\,dx-\beta a\,dx-\text{\sic{$\gamma a\,dx$}}}{\beta+\gamma x},\]
+\note{Two misprints: read $\frac{d\mathrm{X}}{\mathrm{X}}$, here and in the next formula, and
+$\gamma ax\,dx$ for the last term, since $ap\,dx=\beta a\,dx+\gamma ax\,dx$; the values of $\beta$,
+$\gamma$ and $\alpha$ below suppose it.} quae expressio, quo $a$ ex ea excedat ponatur
+$\text{\sic{$\dfrac{dx}{x}$}}=\dfrac{fx\,dx-g\,dx}{mx+n}$ vbi $f$, $g$, $m$ et $n$ non inuoluant $a$,
+erit $\beta=\dfrac{n}{f+ma}$, $\gamma=\dfrac{m}{f+ma}$ et
+$\alpha=\dfrac{g-m-n\text{\uncertain{$a$}}}{f+ma}$,\note{The letter is blurred and might be taken for
+$\alpha$; the sense requires $a$, as in the modular equation below.} atque $p=\dfrac{n+mx}{f+ma}$. Hinc
+oritur $l\rX=\dfrac{fx}{m}-\dfrac{\text{\sic{$fn-gm$}}}{m^2}l(mx+n)$\note{Printer's misprint: read
+$fn+gm$; the exponents of the next formulas, $\frac{-fn-gm}{m^2}$ and $\frac{m^2-fn-gm}{m^2}$, have the
+right sign.} atque $\rX=e^{\frac{fx}{m}}(mx+n)^{\frac{-fn-gm}{m^2}}$, et
+$\rK=e^{ax+\frac{fx}{m}}(mx+n)^{\frac{m^2-fn-gm}{m^2}}:(f+ma)$, ideoque
+$\rC=\dfrac{n^{\frac{m^2-fn-gm}{m^2}}}{f+ma}$. Ponatur $f=0$, quod sine detrimento vniuersalitatis
+fieri potest, erit $z=\int e^{ax}(mx+n)^{\frac{-g}{m}}dx$; vnde sequens orietur aequatio modularis
+\[dz=\frac{(g-m-na)z\,da}{ma}+\frac{e^{ax}(mx+n)^{\frac{-g}{m}}(ma\,dx+n\,da+mx\,da)}{ma}
+-\frac{n^{\frac{m-g}{m}}da}{ma}.\]
+Detur quomodocunque $z$ per $a$ ita vt sit
+\page[8]{92}\[dz+\frac{n^{\frac{m-g}{m}}da-(g-m-na)z\,da}{ma}=\frac{\rA\,da}{ma},\]
+habebitur constructio huius aequationis $\rA\,da=e^{ax}(mx+n)^{\frac{-g}{m}}(ma\,dx+n\,da+mx\,da)$, quae
+quidem facta substitutione $x=\dfrac{y-na}{ma}$ facile separatur.
+
+§.~9. Cum igitur hae aequationes, quae ex aequationibus modularibus differentialibus primi gradus
+eliciuntur, receptas regulas constructionum non superent, \sic{pregrediendum}\note{Printer's misprint:
+read \textup{progrediendum}.} est ad aequationes modulares differentiales secundi gradus. Retinebo vero
+priorem formam $z=\int e^{ax}\rX\,dx$ et inuestigabo, cuiusmodi functionem ipsius $x$ esse oporteat X,
+quo aequatio modularis ad differentio-differentialia ascendat. Erit vero $\rP=e^{ax}\rX$,
+$\rQ=e^{ax}\rX x$, et $\rR=e^{ax}\rX x^2$. quare pono
+$\int e^{ax}\rX x^2\,dx=\alpha\int e^{ax}\rX x\,dx+\beta\int e^{ax}\rX\,dx+\rK-\rC$. Sumatur
+$\rK=e^{ax}\rX p$, habebitur sumtis differentialibus
+$\rX x^2\,dx=\alpha\rX x\,dx+\beta\rX\,dx+\rX\,dp+p\,d\rX+a\rX p\,dx$, vnde fit
+$\dfrac{d\rX}{\rX}=\dfrac{x^2dx-\alpha x\,dx-\beta\,dx-dp-ap\,dx}{p}$. Ponatur
+$p=\dfrac{(x-\gamma)(x-\delta)}{a}$ erit
+\[\frac{d\rX}{\rX}=\frac{-dp}{p}+\frac{a(\gamma+\delta-\alpha)x\,dx-a(\gamma\delta+\beta)dx}{(x-\gamma)(x-\delta)}.\]
+Sit $a\gamma+a\delta-\alpha a=f$ seu $\alpha=\gamma+\delta-\frac{f}{a}$ et
+$\beta=\frac{g}{a}-\gamma\delta$, existentibus $\gamma$, $\delta$, et $f$, $g$, quantitatibus ab $a$ non
+pendentibus. Erit ergo
+$\dfrac{d\rX}{\rX}=\dfrac{-dp}{p}+\dfrac{fx\,dx-g\,dx}{(x-\gamma)(x-\delta)}$ atque
+\[l\rX-lc=\frac{\gamma f-g-\gamma+\delta}{\gamma-\delta}\,l(x-\gamma)
++\frac{\delta f-g-\delta+\gamma}{\delta-\gamma}\,l(x-\delta)\]
+seu
+\[\rX=c(x-\gamma)^{\frac{\gamma f-g-\gamma+\text{\supplied{$\scriptstyle\delta$}}}{\gamma-\delta}}
+(x-\delta)^{\frac{\delta f-g-\delta+\gamma}{\delta-\gamma}}\]
+\note{The $\delta$ that ends the first exponent, at the edge of the page, did not print; it is supplied
+from the logarithm just above.}
+
+\page[9]{93}§.~10. Ponatur $\dfrac{\gamma f-g-\gamma+\delta}{\gamma-\delta}=\lambda$ et
+$\dfrac{\delta f-g-\delta+\gamma}{\delta-\gamma}=\mu$ erit $f=\lambda+\mu+2$ et
+$g=\gamma\mu+\delta\lambda+\gamma+\delta$. Hinc erit $\rX=c(x-\gamma)^\lambda(x-\delta)^\mu$,
+$\alpha=\gamma+\delta-\dfrac{\text{\sic{$\lambda-\mu-2$}}}{a}$\note{Read $\lambda+\mu+2$, the value of
+$f$ just found: with it the condition of §~9 is satisfied, with the printed one it is not (computed).
+The same wrong expression returns in the modular equation below, beside the right one in the
+term in $dz$; whether the slip is the printer's or the author's (who may have meant
+$\frac{-\lambda-\mu-2}{a}$) the scan does not decide.} et
+$\beta=\dfrac{\gamma\mu+\delta\lambda+\gamma+\delta}{a}-\gamma\delta$, atque
+$\rK=c\dfrac{e^{ax}(x-\gamma)^{\lambda+1}(x-\delta)^{\mu+1}}{a}$ et
+$\rC=\dfrac{c(-\gamma)^{\lambda+1}(-\delta)^{\mu+1}}{a}$. Quocirca fiet
+$z=\int e^{ax}(x-\gamma)^\lambda(x-\delta)^\mu c\,dx$, quae dabit sequentem aequationem modularem
+\begin{align*}
+d\Big(&\frac{dz-e^{ax}(x-\gamma)^\lambda(x-\delta)^\mu c\,dx}{da}\Big)
+=e^{ax}(x-\gamma)^\lambda(x-\delta)^\mu cx\,dx+(\gamma+\delta)dz-\frac{(\lambda+\mu+2)dz}{a}\\
+&-\Big(\gamma+\delta-\frac{\text{\sic{$\lambda-\mu-2$}}}{a}\Big)e^{ax}(x-\gamma)^\lambda(x-\delta)^\mu c\,dx
++\frac{(\gamma\mu+\delta\lambda+\gamma+\delta)z\,da}{a}\\
+&-\gamma\delta z\,da+\frac{e^{\text{\uncertain{$\scriptstyle a$}}x}(x-\gamma)^{\lambda+1}(x-\delta)^{\mu+1}c\,da}{a}
+-\text{\sic{$\dfrac{(-\gamma)^{\lambda+1}(\text{\supplied{$-$}}\delta)^{\mu+1}}{a}$}}
+\end{align*}
+\note{Read $\lambda+\mu+2$ in the second line. The last term, at the end of a line, has lost its factors
+$c\,da$: read $\frac{c(-\gamma)^{\lambda+1}(-\delta)^{\mu+1}da}{a}$, that is $\mathrm{C}\,da$; the place
+of the minus before $\delta$ is blank. So corrected, the equation is right (checked numerically). The $a$
+of the exponent $ax$ in the third line looks like an $\alpha$.}
+Siue quod eodem redit $z=\int e^{ax}(\varepsilon x+\eta)^\lambda(\zeta x+\theta)^\mu dx$ dat istam
+aequationem modularem.
+\begin{align*}
+d\Big(&\frac{dz-e^{ax}(\varepsilon x+\eta)^\lambda(\zeta x+\theta)^\mu dx}{da}\Big)
+=e^{ax}(\varepsilon x+\eta)^\lambda(\zeta x+\theta)^\mu x\,dx\\
+&-\Big(\frac{\eta}{\varepsilon}+\frac{\theta}{\zeta}+\frac{\lambda+\mu+2}{a}\Big)
+\big(dz-e^{ax}(\varepsilon x+\eta)^\lambda(\zeta x+\theta)^\mu dx\big)\\
+&-\Big(\frac{\eta(\mu+1)}{\varepsilon a}+\frac{\theta(\lambda+1)}{\zeta a}
++\frac{\eta\theta}{\varepsilon\zeta}\Big)z\,da
++e^{ax}(\varepsilon x+\eta)^{\lambda+1}(\zeta x+\theta)^{\mu+1}\frac{da}{\varepsilon\zeta a}\\
+&-\frac{\eta^{\lambda+1}\theta^{\mu+1}da}{\varepsilon\zeta a},
+\end{align*}
+in qua litterae $\varepsilon$, $\zeta$, $\eta$, $\theta$, $\lambda$, $\mu$ denotant quantitates
+constantes ab $a$ non pendentes.
+
+§.~11. Tribuatur ipsi $x$ valor vel constans vel ab $a$ quomodocunque pendens, et sumto $da$ constante
+loco omnium terminorum, in quibus non inest $z$ scribatur $\rA\,da$ \page[10]{94}denotante A functionem
+resultantem ipsius $a$ et constantium. Quo facto abibit aequatio modularis in sequentem aequationem
+duas tantum variabiles $z$ et $a$ inuoluentem:
+\[\text{\sic{$ddz$}}+\Big(\frac{\eta}{\varepsilon}+\frac{\theta}{\zeta}+\frac{\lambda+\mu+2}{a}\Big)dz
++\Big(\frac{\eta(\mu+1)}{\varepsilon a}+\frac{\theta(\lambda+1)}{\zeta a}
++\frac{\eta\theta}{\varepsilon\zeta}\Big)z\,da=\rA\,da,\]
+\note{Read $\frac{ddz}{da}$, as in the next equation: $da$ being constant,
+$d\big(\frac{dz}{da}\big)=\frac{ddz}{da}$.} seu
+$\dfrac{ddz}{da}+\Big(b+\dfrac{c}{a}\Big)dz+\Big(f+\dfrac{g}{a}\Big)z\,da=\rA\,da$ positis
+$\frac{\eta}{\varepsilon}+\frac{\theta}{\zeta}=b$, $\lambda+\mu+2=c$,
+$\frac{\eta\theta}{\varepsilon\zeta}=f$, et
+$\frac{\eta(\mu+1)}{\varepsilon}+\frac{\theta(\lambda+1)}{\zeta}=g$. Haec ergo aequatio
+differentio-differentialis ope aequationis
+$z=\int e^{ax}(\varepsilon x+\eta)^\lambda\text{\sic{$)$}}(\zeta x+\theta)^\mu dx$\note{The second closing
+parenthesis is superfluous.} poterit construi. Simili modo si ipsi $z$ tribuatur valor vel constans vel
+ab $a$ pendens, aequatio modularis abibit in aequationem differentio differentialem inter $x$ et $a$
+multo magis implicatam, cuius nihilo minus constructio potest exhiberi.
+
+§.~12. Quo autem obtineamus aequationes \sic{differentialis}\note{Printer's misprint: read
+\textup{differentiales}.} primi gradus, quae hoc modo construi queant, oportet, vt aequationes ita
+erutae ad differentiales primi gradus reduci queant. Id quod succederet si talis ipsius $x$ valor posset
+assignari, vt A euanescat, hoc vero admodum difficulter potest praestari, nisi plures litterarum
+arbitrariarum definire velimus. Assumo ergo aequationem fundamentalem magis compositam hanc
+\[z=\rE\int e^{ax}(\eta+\varepsilon x)^\lambda(\theta+\zeta x)^\mu dx
++\rF\int e^{-ax}(\eta-\varepsilon x)^\lambda(\theta-\zeta x)^\mu dx,\]
+vbi E, F, $\varepsilon$, $\zeta$, $\eta$, $\theta$, $\lambda$, $\mu$ sint quantitates constantes ab $a$
+non pendentes. Posito vero vt ante
+$b=\frac{\theta}{\zeta}+\text{\sic{$\frac{\mu}{\varepsilon}$}}$, $c=\lambda+\mu+2$,
+$f=\frac{\eta\theta}{\varepsilon\zeta}$ et
+$\text{\sic{$f$}}=\frac{\eta(\mu+1)}{\varepsilon}+\frac{\theta(\lambda+1)}{\zeta}$,\note{Two misprints:
+read $\frac{\eta}{\varepsilon}$ in $b$, and $g$ for the second $f$, as in §~11 (« vt ante »).}
+inuenietur ex hac aequatione sequens modularis:
+\page[11]{95}\begin{align*}
+d\Big(&\frac{dz-\rE e^{ax}(\eta+\varepsilon x)^\lambda(\theta+\zeta x)^\mu dx
+-\rF e^{-ax}(\eta-\varepsilon x)^\lambda(\theta-\zeta x)^\mu dx}{da}\Big)\\
+={}&\rE e^{ax}(\eta+\varepsilon x)^\lambda(\theta+\zeta x)^\mu x\,dx
+-\rF e^{-ax}(\eta-\varepsilon x)^\lambda(\theta-\zeta x)^\mu x\,dx\\
+&-\Big(b+\frac{c}{a}\Big)\big(dz-\rE e^{ax}(\eta+\varepsilon x)^\lambda(\theta+\zeta x)^\mu dx
+-\rF e^{-ax}(\eta-\varepsilon x)^\lambda(\theta-\zeta x)^\mu dx\big)\\
+&-\Big(f+\frac{g}{a}\Big)z\,da
++\frac{\rE e^{ax}(\eta+\varepsilon x)^{\lambda+1}(\theta+\zeta x)^{\mu+1}da}{\varepsilon\zeta a}\\
+&-\frac{\rF e^{-ax}(\eta-\varepsilon x)^{\lambda+1}(\theta-\zeta x)^{\mu+1}da}{\varepsilon\zeta a}
+-\frac{(\rE-\rF)\eta^{\lambda+1}\theta^{\mu+1}da}{\varepsilon\zeta a}.
+\end{align*}
+
+§.~13. Quo nunc talis valor pro $x$ substituendus inueniatur, vt omnes termini praeter eos in quibus
+inest $z$ euanescant, facio $\rE=\rF=1$, quo terminus vltimus euanescat. Deinde pono
+$\frac{\eta}{\varepsilon}+\frac{\theta}{\zeta}=0$ seu $b=0$, atque facio $x=\frac{-\eta}{\varepsilon}$,
+vt ambo termini penultimi euanescant, ad quod quidem requiritur vt $\lambda+1$ et $\mu+1$ sint numeri
+affirmatiui. Quia itaque $x$ constantem habet valorem, omnes termini in quibus inest $dx$ euanescent.
+Fiat breuitatis gratia $\varepsilon=-1$, $\zeta=1$, et $\eta=\theta=h$, erit $b=0$
+$c=\lambda+\mu+2$, $f=-h^2$, et $g=\lambda h-\mu h=h(\lambda-\mu)$. atque aequatio fundamentalis abibit
+in hanc:
+\[z=\int e^{ax}(h-x)^\lambda(h+x)^\mu dx+\int e^{-ax}(h+x)^\lambda(h-x)^\mu dx\]
+In qua si sumatur $x=h$ et $a$ tanquam variabilis tractetur prodibit sequens aequatio inter $z$ et $a$,
+si $da$ constans ponatur: $\frac{ddz}{da}+\frac{c\,dz}{a}+\big(f+\frac{g}{a}\big)z\,da=0$, quae in
+aequationem differentialem primi gradus transmutabitur facto $z=e^{\int t\,da}$, prodibit enim
+$dt+t^2\,da+\frac{ct\,da}{a}+\big(f+\frac{g}{a}\big)da=0$ Ponatur $ta^c=y$ seu $t=a^{-c}y$ habebitur
+$dy+{}$\page[12]{96}$\dfrac{y^2\,da}{a^c}+(fa^c+ga^{c-1})da=0$. Fiat porro $a^{1-c}=u$; erit
+$\dfrac{da}{a^c}=\dfrac{du}{1-c}$ adeoque
+\[dy+\frac{y^2\,du}{1-c}+\frac{f}{1-c}u^{\frac{2c}{1-c}}du+\frac{g}{1-c}u^{\frac{2c-1}{1-c}}du=0,\]
+seu
+\[(\lambda+\mu+1)dy=y^2\,du-h^2u^{\frac{-2\lambda-2\mu-4}{\lambda+\mu+1}}du
++h(\lambda-\mu)u^{\frac{-2\lambda-2\mu-3}{\lambda+\mu+1}}du.\]
+Ponatur $\lambda+\mu=m$, $\lambda-\mu=n$, habebitur ista aequatio
+$(m+1)dy=y^2\,du-h^2u^{\frac{-2m-4}{m+1}}du+nhu^{\frac{-2m-3}{m+1}}du$ quae construi potest ex
+aequatione
+\[z=\int e^{ax}(h-x)^{\frac{m+n}{2}}(h+x)^{\frac{m-n}{2}}dx
++\int e^{-ax}(h+x)^{\frac{m+n}{2}}(h-x)^{\frac{m-n}{2}}dx.\]
+Nam si post integrationem ita institutam, vt posito $x=0$, $z$ euanescat, capiatur $x=h$, et pro $a$
+substituatur $u^{\frac{-1}{m+1}}$ habebitur functio ipsius $u$ quae sit V, erit
+$y=\dfrac{-(m+1)d\rV}{\rV\,du}$ qui est verus valor ipsius $y$ in aequatione inuenta. Notandum vero est
+$m+n$ et $m-n$ numeros affirmatiuos esse debere.\note{This asks too much, and seems a slip of Euler's
+own: by his condition of p.~95 it is $\lambda+1$ and $\mu+1$, that is $m+n+2$ and $m-n+2$, that must be
+positive. For $\lambda=-\frac{1}{4}$, $\mu=-\frac{1}{10}$, and for $\lambda=\mu=-\frac{1}{4}$, the
+construction gives a right $y$ (checked numerically). The restriction matters for Riccati's equation
+$ax^n\,dx=dy+y^2\,dx$ of §~14: taken to the letter it would exclude every exponent
+$n>0$ or $n<-4$, for which $i$ lies between $-1$ and $0$.}
+
+§.~14. Si tam $\frac{m+n}{2}$ quam $\frac{m-n}{2}$ fuerint numeri integri affirmatiui, tum valor ipsius
+$z$ per integrationem poterit exhiberi, et proinde valor ipsius V reipsa assignari. His igitur casibus
+aequatio proposita $(m+1)dy=y^2\,du-h^2u^{\frac{-2m-4}{m+1}}du+nhu^{\frac{-2m-3}{m+1}}du$ more consueto
+poterit integrari, eiusque integrale exhiberi. Ponatur ergo $m=i+k$, et $n=i-k$ denotantibus $i$ et $k$
+nume\page[13]{97}ris integris affirmatiuis, et habebimus hanc aequationem
+\[(1+i+k)dy=y^2\,du-h^2u^{\frac{\text{\sic{$\scriptstyle-2i-k-4$}}}{i+k+1}}du
++(i-k)hu^{\frac{-2i-2k-\text{\uncertain{$\scriptstyle3$}}}{i+k+1}}du;\]
+\note{Printer's misprint: read $-2i-2k-4$, that is $-2m-4$. In the last exponent the digit after
+$-2i-2k$ is damaged; $3$, that is $-2m-3$, is what the equation requires.} quae non solum modo supra
+exposito construi, sed etiam consueto more separari et integrari poterit. Nam in aequatione
+$z=\int e^{ax}(h-x)^i(h+x)^k dx+\int e^{-ax}(h+x)^i(h-x)^k dx$ post integrationem, quae actu succedet,
+ita institutam, vt posito $x=0$ euanescat $z$, ponatur $x=h$ et pro $a$ substituatur hic valor
+$u^{\frac{-1}{i+k+1}}$; quo facto $z$ aequabitur functioni cuidam ipsius $u$, quae sit V; inuento vero V
+erit $y=\dfrac{-(i+k+1)d\rV}{\rV\,du}$. Si fiat insuper $k=i$ prodibit aequatio a Com.\
+\textit{Riccato} quondam proposita $(1+2i)dy=y^2\,du-h^2u^{\frac{-4i-4}{2i+1}}du$, cuius adeo
+constructio vniuersalis est exhibita.\note{With $y=-(2i+1)Y$ this is $ax^n\,dx=dY+Y^2\,dx$, for
+$n=\frac{-4i-4}{2i+1}$ and $a=\frac{h^2}{(2i+1)^2}$, the equation of E31. The integral
+$\int(h^2-x^2)^i(e^{ax}+e^{-ax})dx$ is, up to a
+constant factor and the change $x=hu$, that of E31, §~17, without the term $n(n+4)$, which came there from
+a wrong integral (E31, §§~13--14); Euler does not mention it. Computed for $n=2$, $-3$, $-\frac{8}{3}$:
+the present construction satisfies the equation, that of E31 as printed does not. With $x$ from $0$ to
+$h$, $i$ must exceed $-1$, that is $n>0$ or $n<-2$, the range of E31.}
+
+\end{document}

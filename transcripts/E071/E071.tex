@@ -1,0 +1,870 @@
+% Transcription — Leonhard Euler, E71, « De fractionibus continuis dissertatio », Commentarii academiae
+% scientiarum Petropolitanae 9 (written 1737, publ. 1744), pp. 98–137; Opera Omnia I.14, pp. 187–216
+% (Euler Archive page, checked 2026-12-22; it also names the English translation by M. F. and B. F. Wyman,
+% Math. Systems Theory 18 (1985), pp. 295–328, not consulted).
+% From the scan of the original printing: Euler Archive,
+% https://scholarlycommons.pacific.edu/euler-works/71/ (archives/E071.pdf, 40 PDF pages: PDF p. n = p. n+97;
+% order and numbers checked on the running heads; p. 136 is misnumbered 186).
+% Pass: Opus 5.6 (claude-opus-5-6), 2026-12-22 — first pass, unchecked against the scan by a human.
+% Normalised: long s; the printer's -+ as +; words broken across lines and pages joined, and a few words
+% run together or spaced apart by the printer; the printer's beta (cut like a gothic B) set as \beta; the
+% radical set as a bare sign, as printed; product stops as \cdot. Otherwise as printed.
+% Layout: the printer sets a continued fraction as a staircase, each numerator beside the plus sign and the
+% rule under it; here they are set as nested fractions, with the same terms and the same stopping place. In
+% §§ 21 and 22 two of them are flat rows of small fractions (note). Text beside a display is set in it or below.
+% Checked: by computation (Python fractions, mpmath to 40 digits, sympy) every numerical continued fraction,
+% convergent and intermediate fraction of §§ 15–19 (355/113, pi, the calendar, the roots of 2, 3 and 5) and the
+% decimals of §§ 18, 21, 22; the expansions of e (200 quotients, exact bounds), of the square and cube roots of
+% e, of e^2 and (e+1)/(e-1); in letters the series of § 8, the transformation of p. 108, the quadratics of § 20;
+% on random integers the interpolations of §§ 23, 26 and 27, numerically § 24; § 28 for n = 1, 2, 3 (y from the
+% finite fraction satisfies the Riccati equation, numerically at three points each); the values of §§ 29, 30;
+% s = t/(u sqrt(nz)) of § 32 for five n; the equation in q and r of § 32 and its limits of § 33 for five n.
+% § 4: Brouncker's fraction (to 4 decimals only, it converges slowly) and Wallis's theorem at a = 4 and 5.
+% By hand: the convergents in letters of §§ 6–14, § 11, the differential steps of § 32, §§ 34, 35.
+% Not checked: § 28 for general n; that the Riccati equation is integrable in no other cases (§ 34); the
+% length of the year and the statements on Brouncker, Wallis and Metius; the Opera Omnia text.
+% Misprints kept with sic, each with a note: p. 100 (videlicet cut in two), p. 102 (comma for stop), p. 103
+% (turned u), p. 104 (continentur), p. 106 (le for be), p. 108 (epsilon for delta; § 11 twice), p. 110
+% (fuerint, pertinnat), p. 112 (nostrum, auccommodandam), p. 114 (49'' for 49', three times), p. 117 (§ 19
+% twice), p. 123 (Arithmeticum), p. 131 (e^a for e^(2p/a)), p. 133 ((1+n)2a for (1+2n)a), p. 134 (n du for
+% nz du), p. 135 (exponent -2/2 for -2/n).
+% Printer or author, not decided: p. 122, last decimals of (e^2-1)/2, 51 for 47; p. 135, « q = inf. for
+% r = inf. » when n is not > 2 (false; it is r = 0).
+% Slip that seems Euler's own: p. 115, that no period shorter than 400 years gives a better correction of the
+% calendar; 8 leap years in 33, his own convergent, is nearer (note). It goes with § 15, where the
+% intermediate fractions are said to satisfy « aeque »; they are nearest on one side only (note).
+% Supplied (blank or missing on the page): a letter p. 105, a parenthesis p. 128, a parenthesis and a 1
+% p. 134. Doubtful: a worn plus p. 127, a broken q p. 131.
+% Scan: 1-bit; small type of the fractions often worn; stray specks near points and commas.
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\enestrom{71}
+\worktitle{De fractionibus continuis dissertatio}
+\source{Commentarii academiae scientiarum Petropolitanae 9 (1744)}
+\pages{98}{137}
+\newcommand{\etc}{\text{etc.}}
+\newcommand{\eetc}{\;\text{etc.}}
+\newcommand{\rA}{\mathrm{A}}
+\newcommand{\rB}{\mathrm{B}}
+\newcommand{\rC}{\mathrm{C}}
+\newcommand{\rD}{\mathrm{D}}
+\newcommand{\rE}{\mathrm{E}}
+\newcommand{\rF}{\mathrm{F}}
+\newcommand{\rG}{\mathrm{G}}
+\newcommand{\rP}{\mathrm{P}}
+\newcommand{\rQ}{\mathrm{Q}}
+\setlength{\jot}{7pt}
+\allowdisplaybreaks
+\emergencystretch=2em
+\begin{document}
+
+\page[1]{98}
+
+\begin{center}
+\textsc{De}\\[2pt]
+{\large\textsc{Fractionibvs continvis.}}\\[2pt]
+\textit{Dissertatio.}\\[2pt]
+\textsc{Avctore}\\
+\textit{Leonh.\ Euler.}
+\end{center}
+
+\begin{center}§.~1.\end{center}
+
+VArii in Analysin recepti sunt modi quantitates, quae alias difficulter assignari queant, commode
+exprimendi. Quantitates scilicet irrationales et transcendentes, cuiusmodi sunt logarithmi, arcus
+circulares, aliarumque curuarum quadraturae, per series infinitas exhiberi solent, quae, cum terminis
+constent cognitis, valores illarum quantitatum satis distincte indicant. Series autem istae duplicis
+sunt generis, ad quorum prius pertinent illae series, quarum termini additione subtractioneue sunt
+connexi; ad posterius vero referri possunt eae, quarum termini multiplicatione coniunguntur. Sic
+vtroque modo area circuli, cuius diameter est $=1$, exprimi solet; priore nimirum area circuli
+aequalis dicitur $1-\frac13+\frac15-\frac17+\frac19-\text{etc.}$ in infinitum; posteriore vero modo
+eadem area aequatur huic expressioni
+$\frac{2\cdot4\cdot4\cdot6\cdot6\cdot8\cdot8\cdot10\cdot10}{3\cdot3\cdot5\cdot5\cdot7\cdot7\cdot9\cdot9\cdot11}$
+etc.\ in infinitum. Quarum serierum illae reliquis merito praeferuntur, quae maxime conuergant, et
+paucissimis sumendis terminis valorem quantitatis quaesitae proxime praebeant.
+
+§.~2. His duobus serierum generibus non immerito superaddendum videtur tertium, cuius termini continua
+\page[2]{99}diuisione inter se connectuntur, quas series propterea fractiones continuas appellare
+conueniet. Minus quidem vsitatum est hoc serierum genus duobus reliquis; sed non solum aeque distincte
+valorem quantitatis, quam exprimit, ob oculos ponit, verum etiam perquam est aptum ad valorem illum
+proxime inueniendum. Tam parum autem hoc serierum genus etiamnum est excultum, vt praeter vnam vel
+alteram huius generis seriem iam cognitam, nequidem methodus habeatur vel huiusmodi serierum veros
+valores inueniendi vel datas quantitates transcendentes in tales expressiones conuertendi. Cum igitur
+iam pridem in his fractionibus continuis examinandis laborauerim, atque plura cum ad earum vsum tum
+inuentionem pertinentia non parui momenti obseruauerim, ea hic exponere constitui, quo aliis viam
+easdem tractandi planiorem efficerem. Quamuis enim nondum ad completam huius doctrinae theoriam
+pertigerim, tamen haec, quae magno labore elicui, insigne adiumentum allatura esse confido, ad istam
+doctrinam magis perficiendam.
+
+§.~3. Quo igitur, quid nomine fractionum continuarum intelligam, clarius percipiatur, amplissimum
+earum exemplum ante omnia exhibeo:
+\[
+a+\cfrac{\alpha}{b+\cfrac{\beta}{c+\cfrac{\gamma}{d+\cfrac{\delta}{e+\cfrac{\varepsilon}{f+\etc}}}}}
+\]
+\page[3]{100}ex quo scribendi modo quilibet significationem huius expressionis facile cognoscet.
+Quantitas scilicet haec constat duobus membris numero integro $a$ et fractione cuius numerator est
+$\alpha$, denominator vero iterum ex duobus compositus est membris integro nimirum $b$ et fractione
+cuius numerator est $\beta$, denominator vero rursum duobus consistit membris integro
+\sic{vide, licet}\note{Read \emph{videlicet}.} $c$ et fractione vt ante; sicque porro in infinitum.
+Duplices hic occurrunt quantitates, quas etiam litteris ex latino et graeco alphabeto desumtis
+distinxi; Harum quantitatum eas, quas etiam graecis litteris denotaui numeratores appellabo, quia
+fractionum sequentium numeratores reuera constituunt; reliquas vero quantitates latinis litteris
+expressas ad distinctionem omnes denominatores vocabimus; omnes enim praeter primam reuera sunt partes
+denominatorum.
+
+§.~4. Primus, qui, quantum mihi constat, huiusmodi fractionem continuam protulit, erat Vicecomes
+\textit{Brouncker}, qui post communicatam secum \textit{Wallisii} quadraturam circuli, eandem
+expressionem ita commutauit, vt asseueraret, aream circuli se habere ad quadratum diametri vti $1$ ad
+\[
+1+\cfrac{1}{2+\cfrac{9}{2+\cfrac{25}{2+\cfrac{49}{2+\cfrac{81}{2+\etc}}}}}
+\]
+\page[4]{101}vbi numeratores sunt quadrata numerorum imparium, denominatores vero $2$. Qua autem via
+\textit{Brounckerus} in hanc expressionem inciderit, non constat, atque merito foret dolendum, si eius
+methodus periisset; cum non sit dubitandum, quin eadem methodo plura praeclara in hoc genere exhiberi
+possent. \textit{Wallisius} quidem, dum hanc fractionem recenset, ipse demonstrationem concinnare est
+conatus, quae autem minus est genuina, atque penitus ab auctoris methodo diuersa esse videtur.
+\textit{Wallisius} autem hanc totam inuentionem deriuat ex sequente theoremate quod sit:
+\[
+a^2=(a-1)+\cfrac{1}{2(a-1)+\cfrac{9}{2(a-1)+\cfrac{25}{2(a-1)\eetc}}}\;\Bigg|\;
+(a+1)+\cfrac{1}{2(a+1)+\cfrac{9}{2(a+1)+\cfrac{25}{2(a+1)\eetc}}}
+\]
+\note{The upright stroke separates two factors: $a^2$ is the product of the two continued
+fractions.}cuius veritatem per inductionem satis confirmat, sed, quod caput est, analysin non affert,
+qua ad hoc theorema sit peruentum.
+
+§.~5. Commode autem atque facile ex data huiusmodi fractione continua valor eius vero proximus potest
+determinari, quin et limites definire licet, intra quos verus valor contineatur, vt, si quadratura
+quaepiam vel alia quantitas transcendens hoc modo fuerit expressa, facili negotio ea ipsa proxime
+assignari queat. Ostendam hoc ex generali fractionum continuarum forma:
+\page[5]{102}
+\[
+a+\cfrac{\alpha}{b+\cfrac{\beta}{c+\cfrac{\gamma}{d+\cfrac{\delta}{e+\etc}}}}
+\]
+in qua omnes quantitates ingredientes affirmatiuas pono. Apparet autem valorem vero propinquum
+obtineri, si fractio continua alicubi abrumpatur, atque eo propiorem valorem inuentum iri, quo longius
+fractio continuetur\sic{,}\note{Read a full stop.} Ita sumendo tantum $a$ habebitur valor minor vero,
+cum annexa fractio tota negligatur. Sumendo autem $a+\frac{\alpha}{b}$, valor habebitur maior vero,
+quia in fractione denominator $b$ est iusto minor. Sin autem sumatur
+\[
+a+\cfrac{\alpha}{b+\cfrac{\beta}{c}}
+\]
+habebitur iterum valor iusto minor ob fractionem $\frac{\beta}{c}$, indeque denominatorem
+$b+\frac{\beta}{c}$ nimis magnum. Atque hoc modo fractionem continuam successiue abrumpendo alternatiue
+valores iusto maiores et minores prodibunt; vnde quamtumuis prope ad verum fractionis continuae valorem
+accedere licebit.
+
+§.~6. Sequens igitur habebitur expressionum series:
+\[
+a,\quad a+\cfrac{\alpha}{b},\quad a+\cfrac{\alpha}{b+\cfrac{\beta}{c}},\quad a+\cfrac{\alpha}{b+\cfrac{\beta}{c+\cfrac{\gamma}{d}}},\quad\etc
+\]
+\page[6]{103}quarum, quae sunt ordine impares, vt prima, tertia, quinta, etc.\ minores sunt vero
+fractionis continuae valore: pares autem erunt maiores eodem. Quare cum terminus tertius maior sit
+primo, quintus maior tertio et ita porro; termini impares crescendo tandem verum fractionis continuae
+valorem attingent; termini pares vero, qui continuo decrescunt, decrescendo tandem ad verum fractionis
+continuae valorem descendent. Si autem hae expressiones in fractiones simplices transmutentur, sequens
+prodibit earundem \sic{expressionnm}\note{Read \emph{expressionum}: a turned $u$.} series:
+\[
+\frac{a}{1};\quad \frac{ab+\alpha}{b};\quad \frac{abc+\alpha c+\beta a}{bc+\beta};\quad
+\frac{abcd+\alpha cd+\beta ad+\gamma ab+\alpha\gamma}{bcd+\beta d+\gamma b}
+\]
+quae si attentius inspiciatur, facile colligetur lex, qua isti termini progrediuntur; cuiusque ope sine
+operosa fractionum illarum compositarum reductione has fractiones, quousque libuerit, continuare licet.
+Nimis quidem hae fractiones statim fiunt prolixae; sed in exemplis quibus hae litterae numeris
+exprimuntur, perquam commode haec series continuatur.
+
+§.~7. Lex autem progressionis harum fractionum ex sequente schemate clare percipietur:
+\[
+\begin{array}{ccccc}
+a & b & c & d & e\\[4pt]
+\dfrac10; & \dfrac a1; & \dfrac{ab+\alpha}{b}; & \dfrac{abc+\alpha c+\beta a}{bc+\beta}; &
+\dfrac{abcd+\alpha cd+\beta ad+\gamma ab+\alpha\gamma}{bcd+\beta d+\gamma b}\\[8pt]
+\alpha & \beta & \gamma & \delta & \varepsilon
+\end{array}
+\]
+Scilicet his fractionibus supra scripti sunt denominatores fractionis continuae, infra vero numeratores
+tanquam indices; ipsis autem fractionibus praefixa est fractio $\frac10$; quippe quae ex ipsa lege mox
+declaranda in hunc locum per\page[7]{104}tinet. Lex iam progressionis in hoc consistit vt cuiusque
+fractionis numerator per indicem supra scriptum multiplicatus vna cum numeratore praecedentis fractionis
+per suum infra scriptum indicem multiplicato praebeat numeratorem sequentis fractionis: Atque eodem modo
+cuiusque fractionis denominator per indicem suum supra positum multiplicatus vna cum denominatore
+praecedentis fractionis per indicem suum infra scriptum multiplicato praebeat denominatorem fractionis
+sequentis. Lex quidem haec ex ipsa inspectione harum fractionum, si vlterius
+\sic{continentur}\note{Read \emph{continuentur}.}, facile obseruatur; sed eadem etiam ex ipsa fractionum
+continuarum natura deduci potest: quam demonstrationem autem hic apponere superfluum iudico.
+
+§.~8. Si istarum fractionum differentiae capiantur, subtrahendo quamque a praecedente, sequens orietur
+series:
+\[
+\frac10-\frac{\alpha}{1\cdot b}+\frac{\alpha\beta}{b(bc+\beta)}
+-\frac{\alpha\beta\gamma}{(bc+\beta)(bcd+\beta d+\gamma b)}+\etc
+\]
+cuius numeratorum progressio per se est manifesta, denominatores vero ex binis denominatoribus
+praecedentibus formantur. Cum igitur superioris seriei vltimus terminus, qui verum fractionis continuae
+valorem exhibet, componatur ex primo, quem reiecto $\frac10$ sumamus $a$, et omnibus differentiis, erit
+verus fractionis continuae propositae valor $=$:
+\[
+a+\frac{\alpha}{1\cdot b}-\frac{\alpha\beta}{b(bc+\beta)}
++\frac{\alpha\beta\gamma}{(bc+\beta)(bcd+\beta d+\gamma b)}
+-\frac{\alpha\beta\gamma\delta}{(bcd+\beta d+\gamma b)(bcde}\,,\ \etc
+\]
+\note{The last denominator is broken off on the page; its second factor is
+$bcde+\beta de+\gamma be+\delta bc+\beta\delta$, as in the next series.}Habemus adeo seriem infinitam
+primi generis, cuius termini additione et subtractione inter se coniunguntur, valori fractionis
+continuae propositae aequalem; haecque series \page[8]{105}valde conuergit, atque ad valorem illum
+proxime inueniendum admodum est apta. Si bini termini coniungantur alternationis signorum euitandae
+causa, reperietur eadem fractio continua aequalis sequenti seriei:
+\[
+a+\frac{\alpha c}{1(bc+\beta)}
++\frac{\alpha\beta\gamma e}{(bc+\beta)(bcde+\beta de+\gamma be+\delta bc+\beta\delta)}+\etc
+\]
+cuius numeratorum et denominatorum lex ex superiore sponte se prodit. Vehementer autem haec series
+conuergit, atque eius ope citissime vero proxima summa inueniri potest.
+
+§.~9. Quo magis igitur haec series vltima inuenta conuergit, eo magis etiam ipsa fractio continua
+conuergere censenda est; quia datus terminorum seriei numerus dato fractionum numero fractionis
+continuae respondet. Perspicuum ergo est fractionem continuam eo magis conuergere, quo minores sint eius
+numeratores $\alpha$, $\beta$, $\gamma$, etc.\ maioresque denominatores $a$, $b$, $c$, etc. Omnes autem
+hos numeros tam numeratores quam denominatores integros ponere licet; nam si essent fracti per notam
+fractionum reductionem in integros transmutari possent, singularum scilicet fractionum numeratores et
+denominatores per eundem numerum multiplicando. Positis ergo omnibus numeris tam $\alpha$, $\beta$,
+$\gamma$, etc.\ quam $a$, $b$, $c$, etc.\ integris fractio continua maxime conuerget, si omnes
+numeratores $\alpha$, $\beta$, $\gamma$, etc.\ aequentur vnitat\supplied{i}; deinde vero conuergentia eo
+erit maior, quo maiores fuerint denominatores $a$, $b$, $c$, $d$, etc. Vnitate scilicet numeratores
+minores esse nequeunt, si enim alicubi numerator esset $=0$; ibidem fractio continua abrumperetur,
+foretque fractio finita. Idem quoque accidit, si denominatorum ali\page[9]{106}quis fiat $=\infty$,
+ibidem enim pariter fractio continua abrumpetur atque in fractionem finitam transibit.
+
+§.~10. Si igitur sequens proposita sit fractio continua, cuius omnes numeratores sint vnitates:
+\[
+a+\cfrac{1}{b+\cfrac{1}{c+\cfrac{1}{d+\cfrac{1}{e+\cfrac{1}{f+\etc}}}}}
+\]
+ad eius valorem appropinquabunt fractiones sequentis seriei
+\[
+\begin{array}{ccccc}
+a & b & c & d & e\\[4pt]
+\dfrac10; & \dfrac a1; & \dfrac{ab+1}{b}; & \dfrac{abc+c+a}{bc+1}; &
+\dfrac{abcd+cd+ad+ab+1}{bcd+d+b}
+\end{array}
+\]
+quae series ope vnicae indicum $a$, $b$, $c$, $d$, etc.\ progressionis continuatur. Scilicet cuiusque
+fractionis tam numerator quam denominator per indicem multiplicatus et praecedentis fractionis
+numeratore et denominatore respectiue auctus, dabit numeratorem et denominatorem sequentis fractionis.
+Valor deinde huius fractionis continuae aequabitur summae sequentis seriei:
+\[
+a+\frac{1}{1\cdot b}-\frac{1}{b(bc+1)}+\frac{1}{(bc+1)(bcd+d+b)}-\frac{1}{(bcd+d+b)(bcde}\ \etc
+\]
+vel summae huius, in quam ista transmutatur
+\[
+a+\frac{c}{(bc+1)}+\frac{e}{(bc+1)(bcde+de+\text{\sic{$le$}}+bc+1)}+\etc
+\]
+\note{Read $be$: the $b$ is broken or an $l$ was set.}\page[10]{107}cuius seriei denominatores formantur
+ex alternis denominatoribus seriei fractionum superioris; ideoque facile continuantur.
+
+§.~11. Si in tali fractione continua, cuius numeratores omnes sunt vnitates, denominatores fuerint
+numeri fracti, expediet talem fractionem continuam in aliam transformare, in qua tam numeratores quam
+denominatores sint numeri integri. Ita si huiusmodi proposita esset fractio continua.
+\[
+a+\cfrac{1}{\frac{b}{\rB}+\cfrac{1}{\frac{c}{\rC}+\cfrac{1}{\frac{d}{\rD}+\cfrac{1}{\frac{e}{\rE}+\cfrac{1}{\etc}}}}}
+\]
+haec tollendis fractionibus particularibus transmutabitur in sequentem formam:
+\[
+a+\cfrac{\rB}{b+\cfrac{\rB\rC}{c+\cfrac{\rC\rD}{d+\cfrac{\rD\rE}{e+\etc}}}}
+\]
+Simili modo vicissim quaeuis fractio continua in aliam transmutari potest, cuius omnes numeratores sint
+vnitates, denominatores vero numeri fracti, erit scilicet:
+\page[11]{108}
+\[
+a+\cfrac{\alpha}{b+\cfrac{\beta}{c+\cfrac{\gamma}{d+\cfrac{\text{\sic{$\varepsilon$}}}{e+\cfrac{\zeta}{\etc}}}}}=
+a+\cfrac{1}{\frac{b}{\alpha}+\cfrac{1}{\frac{\alpha c}{\beta}+\cfrac{1}{\frac{\beta d}{\alpha\gamma}+\cfrac{1}{\frac{\alpha\gamma e}{\beta\delta}+\cfrac{1}{\frac{\beta\delta f}{\alpha\gamma\zeta}+\cfrac{1}{\etc}}}}}}
+\]
+\note{On the left read $\delta$ for $\varepsilon$: with $\delta$ (and $\zeta$ after it, on both sides)
+the two fractions are equal.}quae posterior forma ex priore facile formatur.
+
+§.~\sic{11}.\note{The number 11 is used twice.} Cum igitur data fractione continua eius valor vel verus
+ipse, si quidem fractio abrumpatur, vel vero proximus per fractionem ordinariam exhiberi queat; vicissim
+quoque fractio ordinaria in fractionem continuam transformari poterit. Quae transmutatio quomodo sit
+instituenda in fractionibus continuis, quarum numeratores omnes sint vnitates; denominatores vero numeri
+integri, primum ostendam. Omnis autem fractio finita, cuius numerator et denominator sunt numeri integri
+finiti in huiusmodi fractionem continuam transformatur, quae alicubi abrumpitur; fractio autem cuius
+numerator et denominator sunt numeri infinite magni, cuiusmodi dantur pro quantitatibus irrationalibus
+et transcendentibus, in fractionem vere continuam et in infinitum excurrentem transibit. Ad talem
+fractionem continuam inueniendam sufficiet denominatores tantum assignasse, cum numeratores omnes
+vnitates esse ponamus. Hi vero inuenientur inter numeratorem et denominatorem fractionis propositae
+eandem operationem instituendo, quae ad maximum earum commu\page[12]{109}nem diuisorem inuestigandum
+institui solet. Numerator scilicet per denominatorem diuidatur, et per residuum ipse denominator, et ita
+porro semper per residuum praecedens diuisor. Quoti vero ex hac continuata diuisione orti erunt
+denominatores fractionis continuae quaesiti.
+
+§.~12. Sic si haec proposita sit fractio $\frac{\rA}{\rB}$ in fractionem continuam transmutanda, cuius
+omnes numeratores sint vnitates; diuido A per B, sitque quotus $a$ et residuum C, per hoc residuum C
+diuidatur praecedens diuisor B, sitque quotus $b$ residuumque D, per quod C diuidatur et ita porro donec
+ad residuum $=0$, quotumque infinite magnum perueniatur. Operatio autem haec sequenti modo repraesentatur.
+\[
+\begin{array}{r|c|c|c|c|c|l}
+\rB & \multicolumn{1}{c|}{\rA} & \multicolumn{1}{l}{a}\\ \cline{2-2}
+\multicolumn{1}{r}{} & \rC & \rB & \multicolumn{1}{l}{b}\\ \cline{3-3}
+\multicolumn{2}{r}{} & \multicolumn{1}{c|}{\rD} & \rC & \multicolumn{1}{l}{c}\\ \cline{4-4}
+\multicolumn{3}{r}{} & \multicolumn{1}{c|}{\rE} & \rD & \multicolumn{1}{l}{d}\\ \cline{5-5}
+\multicolumn{4}{r}{} & \multicolumn{1}{c|}{\rF} & \rE & e\\ \cline{6-6}
+\multicolumn{5}{r}{} & \multicolumn{2}{l}{\;\rG\eetc}
+\end{array}
+\]
+Hac igitur operatione inueniuntur quoti, $a$, $b$, $c$, $d$, $e$, etc.\ quibus cognitis erit
+\[
+\frac{\rA}{\rB}=a+\cfrac{1}{b+\cfrac{1}{c+\cfrac{1}{d+\cfrac{1}{e+\etc}}}}
+\]
+\page[13]{110}si enim sit residuum $\rG=0$, erit $e=\frac{\rE}{\rF}$ atque
+$\frac1e=\frac{\rF}{\rE}$ hincque porro $d+\frac1e=d+\frac{\rF}{\rE}=\frac{\rD}{\rE}$; ac
+$\dfrac{1}{d+\frac1e}=\frac{\rE}{\rD}$;
+\[
+c+\cfrac{1}{d+\cfrac{1}{e}}=c+\frac{\rE}{\rD}=\frac{\rC}{\rD}.
+\]
+Hocque modo vsque ad initium ascendendo fractio continua reperietur $=\frac{\rA}{\rB}$.
+
+§.~13. Si in fractione $\frac{\rA}{\rB}$ fuerit $\rA<\rB$ tum primus quotus $a$ erit $=0$, residuumque
+primum $=\rA$, ita vt tum B per A diuidi debeat. Hoc ergo casu erit
+\[
+\frac{\rA}{\rB}=\cfrac{1}{b+\cfrac{1}{c+\cfrac{1}{d+\cfrac{1}{e+\etc}}}}
+\]
+Casu autem quo $\rA<\rB$ vnicus in fractione continua prodibit terminus, si ratio inter A et B
+\sic{fuerint}\note{Read \emph{fuerit}.} multipla; duobus autem consistet fractio continua
+denominatoribus, si ratio $\rA:\rB$ \sic{pertinnat}\note{Read \emph{pertineat}.} ad genus rationum
+superparticularium, plures vero aderunt denominatores, si ratio $\rA:\rB$ ad genus superpartientium
+referatur. Reuera autem fractio continua in infinitum excurret, si ratio A ad B non fuerit vt numeri ad
+numerum, sed vel irrationalis vel transcendens. Ad huiusmodi autem expressiones in fractiones continuas
+transmutandas, oportet vt numeris rationalibus sint expositae saltem vero proxime,
+quem\page[14]{111}admodum hoc fieri solet per fractiones decimales. Tales igitur expressiones si
+habeantur, modo praescripto fractiones continuae formabuntur.
+
+§.~14. Cum autem fractio vel alia expressio in huius modi fractionem continuam fuerit conuersa, tum eius
+expressionis valor proximus modo §.~10.\ exposito poterit assignari. Vti si inuenta fuerit haec
+expressio.
+\[
+\frac{\rA}{\rB}=a+\cfrac{1}{b+\cfrac{1}{c+\cfrac{1}{d+\cfrac{1}{e+\etc}}}}
+\]
+atque ex denominatoribus $a$, $b$, $c$, $d$, etc.\ formetur sequens fractionum series
+\[
+\begin{array}{cccccc}
+a & b & c & d & e\\[4pt]
+\dfrac10; & \dfrac a1; & \dfrac{ab+1}{b}; & \dfrac{abc+c+a}{bc+1}; &
+\dfrac{abcd+cd+ad+ab+1}{bcd+d+b} & \etc
+\end{array}
+\]
+hae fractiones proxime aequales erunt expressioni $\frac{\rA}{\rB}$, eoque minus distabunt, quo
+remotiores fuerint a prima. Ita autem quaelibet harum fractionum erit comparata, vt alia per numeros non
+maiores exhiberi nequeat, quae propius ad valorem $\frac{\rA}{\rB}$ accederet. Hoc itaque modo sequens
+problema commode soluetur: \textit{Datam fractionem ex magnis numeris constantem in simpliciorem
+conuertere, quae ad illam propius accedat, quam fieri potest numeris non maioribus.} Problema hoc
+Wallisius magno studio pertractauit, solutionem vero dedit vehementer operosam atque difficilem.
+
+\page[15]{112}
+
+§.~15. Ad methodum \sic{nostrum}\note{Read \emph{nostram}.} ad solutionem huius problematis
+\sic{auccommodandam}\note{Read \emph{accommodandam}.}, sit proposita fractio $\frac{355}{113}$, quae
+secundum \textit{Metium} rationem peripheriae ad diametrum proxime exprimit; quaeramus igitur fractiones
+minoribus numeris constantes ab ista fractione tam parum discrepantes, quam fieri potest. Diuido ergo
+$355$ per $113$ atque inuenio
+\[
+\frac{355}{113}=3+\cfrac{1}{7+\frac1{16}}
+\]
+vnde formo sequentes fractiones:
+\[
+\begin{array}{cccc}
+3, & 7, & 16,\\[4pt]
+\dfrac10, & \dfrac31, & \dfrac{22}{7}; & \dfrac{355}{113}
+\end{array}
+\]
+fractiones ergo $\frac31$ et $\frac{22}{7}$ propius ad fractionem $\frac{355}{113}$ accedunt, quam vllae
+aliae numeris non maioribus compositae; erit autem altera $\frac{22}{7}$ maior, altera $\frac31$ minor
+quam proposita, vti iam supra in genere annotauimus. Has fractiones principales appellare liceat, nam
+praeter has assignari possunt aliae minus principales quaesito aeque satisfacientes; scilicet vti
+fractio $\frac{22}{7}$ ex praecedentibus cum indice $7$ est formata, ita minus principales eodem modo
+formabuntur, loco $7$ minores numeros singulos substituendo.\note{These intermediate fractions are the
+nearest only among the fractions lying on the same side of the value, not among all: thus $\frac41$ and
+$\frac72$ in §~16 are farther from $\pi$ than $\frac31$.}
+
+§.~16. Si autem ratio peripheriae ad diametrum exactior accipiatur, diuisioque continua vti est
+praeceptum instituatur, sequens quotorum series prodibit $3$, $7$, $15$, \page[16]{113}$1$, $292$, $1$,
+$1$, $1$, $2$, $1$, $3$, $1$, $14$ etc.\ ex quibus sequenti modo fractiones simpliciores eruentur.
+\[
+\begin{array}{cccccc@{\quad}l}
+3, & 7, & 15, & 1, & 292, & 1,\\[4pt]
+\dfrac10, & \dfrac31; & \dfrac{22}{7}; & \dfrac{333}{106}; & \dfrac{355}{113}; &
+\dfrac{103993}{33102} & \textit{principales.}\\[10pt]
+\hline\\[-6pt]
+& \dfrac21, & \dfrac{19}{6}; & \dfrac{311}{99}; & & \dfrac{103638}{32989} & \textit{minus principales.}\\[10pt]
+& \dfrac11; & \dfrac{16}{5}; & \dfrac{289}{92}; & & \dfrac{103283}{32876}\\[10pt]
+& & \dfrac{13}{4}; & \dfrac{267}{85}; & & \dfrac{102928}{32763}\\[10pt]
+& & \dfrac{10}{3}; & \dfrac{245}{78}; & & \etc\\[10pt]
+& & \dfrac{7}{2}; & \dfrac{223}{71}\\[10pt]
+& & \dfrac{4}{1}; & \dfrac{201}{64}\\[8pt]
+& & & \etc
+\end{array}
+\]
+Hoc igitur pacto duplices fractiones nacti sumus, quarum aliae nimis sunt magnae, aliae nimis paruae;
+nimis magnae scilicet sunt, quae sub indicibus $3$, $15$, $292$, etc.\ continentur, reliquae nimis sunt
+paruae. Atque hinc facile integram tabulam \textit{Wallisianam} condere licet, quae omnes complectitur
+rationes ad veram peripheriae ad diametrum rationem propius accedentes, quam fieri potest numeris non
+maioribus.
+
+\page[17]{114}
+
+§.~17. Hac etiam methodo definire licebit rationem constitutionis annorum bissextilium, quo annorum
+initia perpetuo in eandem tempestatem incidant. Pendet haec determinatio a quantitate anni tropici, quam
+iuxta accuratissimas obseruationes ponam
+$365^{\text{\textit{d.}}}\,5^{\text{\textit{h.}}}\,49$\sic{$''$}\note{Read $49'$ (minutes) here and in
+the next two places; the ratio $21600:5237$ is that of $24$ hours to $5^h\,49'\,8''$.} $8''$. Excessus
+ergo supra $365$ dies erit $5.^{\text{\textit{h.}}}$, $49$\sic{$''$} $8''$, qui si aequaretur quartae
+diei parti, tuto semper quartus quisque annus bissextilis constitueretur; sed cum iste excessus minor
+sit $6$ horis, numerus annorum bissextilium minor debet accipi; quod cognoscetur ex ratione
+$24$ \textit{h.}\ ad $5$ \textit{h.}\ $49$\sic{$''$}, $8''$ seu ex fractione $\frac{21600}{5237}$, ex
+qua sequitur in interuallo $21600$ annorum tantum $5237$ annos bissextiles constitui oportere. Cum autem
+haec periodus nimis sit magna, minores obtinebimus periodos, fractiones minoribus numeris constantes
+inuestigando, quae proxime fractioni $\frac{21600}{5237}$ sint aequales. In hunc finem sequentem
+diuisionem instituo.
+\[
+\begin{array}{r|r|r|r|l}
+5237 & 21600 & \multicolumn{1}{l}{4}\\
+\multicolumn{1}{r|}{} & 20948 & \multicolumn{1}{l}{}\\ \cline{2-3}
+\multicolumn{1}{r}{} & 652 & 5237 & \multicolumn{1}{l}{8}\\
+\multicolumn{1}{r}{} & \multicolumn{1}{r|}{} & 5216 & \multicolumn{1}{l}{}\\ \cline{3-4}
+\multicolumn{2}{r}{} & \multicolumn{1}{r|}{21} & 652 & 31\\
+\multicolumn{2}{r}{} & \multicolumn{1}{r|}{} & 651 & \\ \cline{4-5}
+\multicolumn{3}{r}{} & \multicolumn{1}{r|}{1} & \multicolumn{1}{l}{21\ \big|\ 21}
+\end{array}
+\]
+Iam ex quotis inuentis $4$, $8$, $31$, $21$, qui erunt denominatores fractionis continuae, sequentes
+formentur fractiones
+\[
+\begin{array}{ccccc}
+4, & 8, & 31, & 21\\[4pt]
+\dfrac10, & \dfrac41; & \dfrac{33}{8}; & \dfrac{1027}{249}; & \dfrac{21600}{5237}.
+\end{array}
+\]
+\page[18]{115}Harum fractionum secunda $\frac41$ statim dat rationem calendarii Iuliani, quo quartus
+quisque annus ponitur bissextilis. Propius ergo scopus attingeretur, si annis $33$ tantum $8$ anni
+bissextiles collocarentur; ex fractione tertia. Cum autem expediat pro annorum periodo numerum pariter
+parem habere, sumamus fractiones minus principales quartae respondentes, quae habeant numeratores per
+$4$ diuisibiles; quae erunt.
+\[
+\tfrac{136}{33};\quad\tfrac{268}{65};\quad\tfrac{400}{97};\quad\tfrac{532}{129};\quad\tfrac{664}{161};\quad\etc
+\]
+quarum tertia $\frac{400}{97}$ ad computum calendarii est commodissima. Apparet autem ex ea, interuallo
+annorum $400$ tantum $97$ annos bissextiles constitui debere; seu tres annos hoc interuallo, qui in
+calendario Iuliano bissextiles essent, in communes esse transmutandos; id quod etiam Constitutio
+Gregoriana praecipit. Ex quo intelligitur minore annorum interuallo accuratiorem correctionem adhiberi
+non posse.\note{Not so: $8$ leap years in $33$, his own third fraction (or $32$ in $132$, a period
+divisible by $4$), come nearer. From $\frac{5237}{21600}$ the fraction $\frac{8}{33}$ differs by
+$\frac{7}{237600}=0.0000295$, but $\frac{97}{400}$ by $\frac{1}{21600}=0.0000463$. What holds is that
+$\frac{97}{400}$ is the nearest among the fractions of no larger terms lying on its own side of the value.} Accuratissime autem cum sole calendarium conciliabitur, si interuallo $21600$ annorum denuo
+vnus annus, qui secundum constitutionem Gregorianam bissextilis esse deberet, in communem transmutetur.
+
+§.~18. Quaeramus iam fractiones, quae ad $\surd2$ tam prope accedant, vt aliae minoribus numeris
+constantes propius accedere nequeant. Est vero $\surd2=1,41421356=\frac{141421356}{100000000}$, quae
+fractio, si diuisione continua iuxta modum praescriptum tractetur, dabit hos quotos, $1$, $2$, $2$, $2$,
+$2$, $2$, $2$, $2$, etc.\ ex quibus sequentes formabuntur fractiones quaesito satisfacientes, tam
+principales quam minus principales
+\page[19]{116}
+\[
+\begin{array}{cccccccc}
+1, & 2, & 2, & 2, & 2, & 2, & 2, & 2\\[4pt]
+\dfrac10, & \dfrac11, & \dfrac32, & \dfrac75, & \dfrac{17}{12}, & \dfrac{41}{29}, & \dfrac{99}{70}, &
+\dfrac{239}{169}\\[10pt]
+& & \dfrac21; & \dfrac43; & \dfrac{10}{7}; & \dfrac{24}{17}; & \dfrac{58}{41}; & \dfrac{140}{99}\\[10pt]
+\vee & \wedge & \vee & \wedge & \vee & \wedge & \vee & \wedge
+\end{array}
+\]
+quarum fractionum alternae signo $\vee$\note{The printer has no special signs: he uses the radical sign,
+upright and turned upside down.} notatae maiores sunt quam $\surd2$, reliquae vero signum $\wedge$
+habentes minores quam $\surd2$.
+
+§~19. Notatu digna est haec proprietas ipsius $\surd2$, quod omnes quotos praeter primum habeat
+aequales binario, ita vt sit
+\[
+\surd2=1+\cfrac{1}{2+\cfrac{1}{2+\cfrac{1}{2+\cfrac{1}{2+\etc}}}}
+\]
+Simili modo vero etiam si $\surd3$ euoluatur, reperiuntur quoti $1$, $1$, $2$, $1$, $2$, $1$, $2$, $1$,
+$2$, $1$ etc.\ ita vt sit
+\[
+\surd3=1+\cfrac{1}{1+\cfrac{1}{2+\cfrac{1}{1+\cfrac{1}{2+\cfrac{1}{1+\cfrac{1}{2+\etc}}}}}}
+\]
+\page[20]{117}Quamuis enim non constet ex ipsa diuisione, vtrum quoti hac lege vlterius progrediantur,
+tamen id non solum probabile videtur, sed etiam sequenti modo demonstrari potest, quo valores huiusmodi
+fractionum continuarum, in quibus denominatores vel sunt omnes aequales vel alterni vel terni etc.\ a
+posteriori inuestigare docebimus.
+
+§.~\sic{19}.\note{The number 19 is used twice.} Sit igitur proposita sequens fractio continua
+\[
+a+\cfrac{1}{b+\cfrac{1}{b+\cfrac{1}{b+\cfrac{1}{b+\etc}}}}\qquad\text{quae ponatur }=x
+\]
+erit
+\[
+x-a=\cfrac{1}{b+\cfrac{1}{b+\cfrac{1}{b+\cfrac{1}{b+\etc}}}}=\frac{1}{b+x-a}
+\]
+hinc erit:
+\[
+x^2-2ax+bx+a^2-ab=1
+\]
+atque
+\[
+x=a-\tfrac b2+\surd(1+\tfrac{bb}{4}).
+\]
+Quare si fuerit $b=2$ et $a=1$, erit
+\[
+x=1+\cfrac{1}{2+\cfrac{1}{2+\cfrac{1}{2+\cfrac{1}{2+\etc}}}}=\surd2
+\]
+\page[21]{118}si ergo ponatur $b=2a$ erit
+\[
+\surd(a^2+1)=a+\cfrac{1}{2a+\cfrac{1}{2a+\cfrac{1}{2a+\cfrac{1}{2a\eetc}}}}
+\]
+vnde ex omnibus numeris, qui vnitate quadratum excedunt expedite per approximationem radix quadrata
+extrahi potest; vti posito $a=2$ sequentes fractiones ad $\surd5$ proxime inueniendam inseruient.
+\[
+\begin{array}{cccccccc}
+2, & 4, & 4, & 4, & 4, & 4, & 4\\[4pt]
+\dfrac10; & \dfrac21; & \dfrac94; & \dfrac{38}{17}; & \dfrac{161}{72}; & \dfrac{682}{305}; &
+\dfrac{2889}{1292}; & \etc\\[10pt]
+& \dfrac11; & \dfrac73; & \dfrac{29}{13}; & \dfrac{123}{55}; & \dfrac{521}{233}; & \dfrac{2207}{987}\\[10pt]
+& & \dfrac52; & \dfrac{20}{9}; & \dfrac{85}{38}; & \dfrac{360}{161}; & \dfrac{1525}{682};\\[10pt]
+& & \dfrac31; & \dfrac{11}{5}; & \dfrac{47}{21}; & \dfrac{199}{89}; & \dfrac{843}{377};
+\end{array}
+\]
+
+§.~20. Sit nunc proposita sequens fractio continua
+\[
+a+\cfrac{1}{b+\cfrac{1}{c+\cfrac{1}{b+\cfrac{1}{c+\cfrac{1}{b+\cfrac{1}{c\eetc}}}}}}
+\]
+\page[22]{119}quae ponatur $=x$ atque valor ipsius $x$ reperietur sequente modo
+\[
+x-a=\cfrac{1}{b+\cfrac{1}{c+\cfrac{1}{b+\cfrac{1}{c+\cfrac{1}{b\eetc}}}}}=\cfrac{1}{b+\cfrac{1}{c+x-a}}
+\]
+hinc ergo erit $x-a=\frac{x+c-a}{bx+bc-ab+1}$, seu
+\[
+bxx+bcx-2abx=abc-a^2b+c.
+\]
+Si ergo fuerit $c=2a$ erit
+\[
+bxx=aab+2a\ \text{ atque }\ x=\surd(a^2+\tfrac{2a}{b})
+\]
+simili modo si ponatur
+\[
+x=a+\cfrac{1}{b+\cfrac{1}{c+\cfrac{1}{d+\cfrac{1}{b+\cfrac{1}{c+\cfrac{1}{d\eetc}}}}}}
+\]
+erit
+\[
+x-a=\cfrac{1}{b+\cfrac{1}{c+\cfrac{1}{d+x-a}}}
+\]
+\page[23]{120}vnde sequitur
+\begin{align*}
+(bc+1)x^2&+(bcd+b+d-c-2abc-2a)x-abcd+a^2bc-ab\\
+&-ad+aa-cd+ac-1=0.
+\end{align*}
+Atque hoc modo omnes huiusmodi fractiones continuas, quarum denominatores vel omnes vel alterni vel
+terni vel quaterni etc.\ sunt inter se aequales, summare licet. Semper autem summa seu valor $x$ est
+radix ex aequatione quadrata.
+
+§.~21. Antequam ad alias fractiones continuas, in quibus denominatores progressiones arithmeticas
+constituunt, summandas progrediamur; quantitates quasdam transcendentes euoluamus, quae in fractiones
+continuas conuersae dent denominatores in progressione arithmetica progredientes, quo ex his via euadat
+planior eiusmodi fractiones continuas summandi. Hoc igitur logarithmis aliisque expressionibus
+transcendentibus tentans deprehendi in eiusmodi fractiones continuas deduci, si numerus cuius
+logarithmus hyperbolicus est vnitas, eiusque potestates quaeque considerentur. Posito igitur hoc numero
+$=e$, erit $e=2,71828182845904$, qua expressione in fractionem continuam conuersa erit
+\[
+e=2+\cfrac{1}{1+\cfrac{1}{2+\cfrac{1}{1+\cfrac{1}{1+\cfrac{1}{4+\cfrac{1}{1+\cfrac{1}{1+\cfrac{1}{6+\cfrac{1}{1\eetc}}}}}}}}}
+\]
+\page[24]{121}cuius denominatores terni constituunt progressionem arithmeticam $2$, $4$, $6$, $8$ etc.\
+reliqui sunt vnitates. Quae lex etsi ex sola obseruatione est deprehensa, tamen probabile videtur eam in
+infinitum valere, quod quidem infra certo confirmabitur. Simili modo si $\surd e=1,6487212707$ in
+fractionem continuam conuertatur erit
+\[
+\surd e=1+\cfrac{1}{1+\cfrac{1}{1+\cfrac{1}{1+\cfrac{1}{5+\cfrac{1}{1+\cfrac{1}{1+\cfrac{1}{9+\cfrac{1}{1+\cfrac{1}{1+\cfrac{1}{13\eetc}}}}}}}}}}
+\]
+\note{On the page a flat staircase of small fractions, $1+\frac11+\frac11+\ldots$, each a step below the
+one before; so also for $\frac{e^2-1}{2}$ in §~22. The type of the two denominators after 5 and of the
+two after 9 is worn; $1$ is the only value that the number $1,6487212707$ gives.}cuius progressionis lex
+similis est praecedentis. Similiaque obseruare licet in aliis fractionibus continuis, in quas potestates
+ipsius $e$ transmutantur.
+
+§.~22. Simili modo consideraui radicem cubicam ex numero $e$ cuius logarithmus hyperbolicus est $1$,
+inuenique
+\[
+\frac{\overset{3}{\surd}e-1}{2}=0,1978062125=\cfrac{1}{5+\cfrac{1}{18+\cfrac{1}{30+\cfrac{1}{42+\cfrac{1}{54+\cfrac{1}{\etc}}}}}}
+\]
+\page[25]{122}in cuius fractionis continuae denominatoribus praeter primum progressio arithmetica
+obseruatur. Simile accidit, si potestates exponentium integrorum ipsius $e$ considerentur et in
+fractiones continuas transformentur. Sic considerans quadratum reperi
+\[
+\frac{e^2-1}{2}=3,\text{\sic{$19452804951$}}=3+\cfrac{1}{5+\cfrac{1}{7+\cfrac{1}{9+\cfrac{1}{11+\cfrac{1}{13+\cfrac{1}{15\eetc}}}}}}
+\]
+\note{The value is $3,19452804946532\ldots$, so read $3,19452804947$. The printed decimals give the
+denominators $3$, $5$, $7$, $9$, $11$, $12$, $1$, $26\ldots$, the right ones $3$, $5$, $7$, $9$, $11$,
+$13$, $17\ldots$}Deinde etiam ex ipso numero $e$, ex quo formata fractio continua interruptam habuit
+progressionem arithmeticam denominatorum, obseruaui paucis mutandis huiusmodi fractionem continuam ab
+interruptione liberam formari posse. Prodiit enim
+\[
+\frac{e+1}{e-1}=2+\cfrac{1}{6+\cfrac{1}{10+\cfrac{1}{14+\cfrac{1}{18+\cfrac{1}{22+\cfrac{1}{26+\etc}}}}}}
+\]
+in qua regularis inest progressio arithmetica differentia $4$ progrediens
+
+\page[26]{123}
+
+§.~23. Cum igitur obseruassem tantam conuenientiam inter fractiones continuas, in quibus denominatores
+modo interruptam modo non interruptam constituant progressionem \sic{Arithmeticum}\note{Read
+\emph{Arithmeticam}.}; in eam incidi cogitationem, num forte fractio continua, in qua interrupta sit
+denominatorum progressio, in aliam non interruptam transformari possit. Consideraui igitur progressionem
+quamcunque $a$, $b$, $c$, $d$, $e$, etc.\ interque binos contiguos vbique hos duos numeros $m$, $n$
+interpolaui, vt prodiret sequens fractio continua
+\[
+a+\cfrac{1}{m+\cfrac{1}{n+\cfrac{1}{b+\cfrac{1}{m+\cfrac{1}{n+\cfrac{1}{c+\cfrac{1}{m+\cfrac{1}{n+\cfrac{1}{d\eetc}}}}}}}}}
+\]
+hancque inueni aequalem sequenti fractioni continuae, in qua denominatores sine interruptione
+progrediantur.
+{\small
+\[
+\frac{1}{mn+1}\Biggl((mn+1)a+n+\cfrac{1}{(mn+1)b+m+n+\cfrac{1}{(mn+1)c+m+n+\cfrac{1}{(mn+1)d+m+n+\cfrac{1}{\etc}}}}\Biggr)
+\]}%
+\page[27]{124}Demonstratio huius conuenientiae in hoc consistit, quod fractiones ordinariae, quibus ad
+valorem vtriusque acceditur, inter se conueniant: prout tentanti patebit.
+
+§.~24. Si quantitates interpolatae $m$, $n$ inuertantur ordine, fractio continua posterior discrimen
+tantum in primo termino patietur ex quo sequens satis elegans theorema conficitur, quo erit
+\[
+a+\cfrac{1}{m+\cfrac{1}{n+\cfrac{1}{b+\cfrac{1}{m+\cfrac{1}{n+\cfrac{1}{c\eetc}}}}}}-\Biggl(a+\cfrac{1}{n+\cfrac{1}{m+\cfrac{1}{b+\cfrac{1}{n+\cfrac{1}{m+\cfrac{1}{c\eetc}}}}}}\Biggr)=\frac{n-m}{mn+1}
+\]
+Quicunque ergo numeri loco $a$, $b$, $c$, $d$, etc.\ substituantur differentia inter duas fractiones
+continuas semper erit cognita atque constans scilicet $=\frac{n-m}{mn+1}$.
+
+§.~25. Ex eadem inuenta aequalitate inter fractiones continuas superiores, interruptam scilicet et non
+interruptam, sequens consequitur aequalitas diuidendo vnitatem per vtramque et addendo vtrinque eandem
+quantitatem A
+\page[28]{125}
+\begin{align*}
+&
+\rA+\cfrac{1}{a+\cfrac{1}{m+\cfrac{1}{n+\cfrac{1}{b+\cfrac{1}{m+\cfrac{1}{n+\cfrac{1}{c\eetc}}}}}}}\\
+&\quad=\rA+\cfrac{mn+1}{(mn+1)a+n+\cfrac{1}{(mn+1)b+m+n+\cfrac{1}{(mn+1)c+m+n\eetc}}}
+\end{align*}
+Huius ergo aequationis ope quamuis fractionem continuam, interruptam habentem progressionem
+denominatorum binis quantitatibus $m$ et $n$ conuertere licebit in aliam, in qua denominatores sine
+interruptione progrediantur. Si ergo vt in fractionibus superioribus habuimus ponatur $m=n=1$, sequens
+prodibit aequatio
+\[
+\rA+\cfrac{1}{a+\cfrac{1}{1+\cfrac{1}{1+\cfrac{1}{b+\cfrac{1}{1+\cfrac{1}{1\eetc}}}}}}=\rA+\cfrac{2}{2a+1+\cfrac{1}{2b+2+\cfrac{1}{2c+2+\cfrac{1}{\etc}}}}
+\]
+Cum igitur ex §.~21.\ sit
+\[
+\frac{1}{e-2}=1+\cfrac{1}{2+\cfrac{1}{1+\cfrac{1}{1+\cfrac{1}{4\eetc}}}}
+\]
+\page[29]{126}erit ponendo $\rA=1$, $a=2$, $b=4$, vt sequitur
+\[
+\frac{1}{e-2}=1+\cfrac{2}{5+\cfrac{1}{10+\cfrac{1}{14+\cfrac{1}{18+\cfrac{1}{22\eetc}}}}}
+\]
+hincque erit vnitatem per vtrumque diuidendo
+\[
+e=2+\cfrac{1}{1+\cfrac{2}{5+\cfrac{1}{10+\cfrac{1}{14+\cfrac{1}{18+\cfrac{1}{22+\cfrac{1}{26+\etc}}}}}}}
+\]
+Simili modo ex eodem paragrapho reperietur
+\[
+\surd e=1+\cfrac{1}{1+\cfrac{1}{1+\cfrac{1}{1+\cfrac{1}{5+\cfrac{1}{1+\cfrac{1}{1+\cfrac{1}{9\eetc}}}}}}}=1+\cfrac{2}{3+\cfrac{1}{12+\cfrac{1}{20+\cfrac{1}{28\eetc}}}}
+\]
+\page[30]{127}Haeque fractiones continuae nunc inuentae tantopere conuergunt, vt facili negotio valores
+ipsorum $e$ et $\surd e$ quantumuis prope reperiri queant.
+
+§.~26. Vicissim vero etiam hinc fractio continua in qua denominatores ordine non interrupto progrediuntur,
+transmutari poterit in aliam, in qua denominatores interrupti sint duobus constantibus numeris $m$ et
+$n$: ita inueni fore
+\[
+a+\cfrac{1}{b+\cfrac{1}{c+\cfrac{1}{d+\cfrac{1}{e\,\text{\uncertain{$+$}}\,\etc}}}}=
+a-n+\cfrac{mn+1}{m+\cfrac{1}{n+\cfrac{1}{\frac{b-m-n}{mn+1}+\cfrac{1}{m+\cfrac{1}{n+\cfrac{1}{\frac{c-m-n}{mn+1}+\cfrac{1}{m\eetc}}}}}}}
+\]
+Vel tollendo fractiones in his denominatoribus, si opus visum fuerit, erit
+\[
+a+\cfrac{1}{b+\cfrac{1}{c+\cfrac{1}{d\eetc}}}=
+a-n+\cfrac{mn+1}{m+\cfrac{1}{n+\cfrac{mn+1}{b-m-n+\cfrac{mn+1}{m+\cfrac{1}{n+\cfrac{mn+1}{c-m-n+\cfrac{mn+1}{m+\cfrac{1}{n\eetc}}}}}}}}
+\]
+\page[31]{128}si ergo ponatur $m=n=1$, habebitur
+\[
+a+\cfrac{1}{b+\cfrac{1}{c+\cfrac{1}{d\eetc}}}=
+a-1+\cfrac{2}{1+\cfrac{1}{1+\cfrac{1}{\tfrac12b-1+\cfrac{1}{1+\cfrac{1}{1+\cfrac{1}{\tfrac12c-1+\cfrac{1}{1+\cfrac{1}{1+\cfrac{1}{\tfrac12d-1+\cfrac{1}{\etc}}}}}}}}}}
+\]
+
+§.~27. Quemadmodum hic fractiones continuas, quarum denominatores ita interrupto ordine progrediuntur,
+vt inter binos quosque contiguos duae interpositae sint quantitates constantes, considerauimus, ita
+eadem reductio extendi potest ad quatuor vel sex vel octo etc.\ quantitates constantes interpolatas.
+Numerus autem impar quantitatum constantum interpolari nequit. Sic si inter quantitatum $a$, $b$, $c$,
+$d$, etc.\ binas quasque contiguas interpolentur hae quatuor $m$, $n$, $p$, $q$, ponaturque breuitatis
+gratia $mnpq+mn+mq+pq+1=\rP$; et $mnp+npq+m+n+p+q=\rQ$ erit
+\[
+a+\cfrac{1}{m+\cfrac{1}{n+\cfrac{1}{p+\cfrac{1}{q+\cfrac{1}{b+\cfrac{1}{m\eetc}}}}}}=
+\frac1\rP\Biggl(\rP a+npq+n+q+\cfrac{1}{\rP b+\rQ+\cfrac{1}{\rP c+\rQ+\cfrac{1}{\rP d+\rQ+\etc}}}\text{\supplied{$\Bigg)$}}
+\]
+\page[32]{129}Atque si fuerit $m=n=p=q=1$, habebitur
+\[
+a+\cfrac{1}{1+\cfrac{1}{1+\cfrac{1}{1+\cfrac{1}{1+\cfrac{1}{b+\cfrac{1}{1+\cfrac{1}{1\eetc}}}}}}}=\frac15\Biggl(5a+3+\cfrac{1}{5b+6+\cfrac{1}{5c+6+\cfrac{1}{5d+6+\etc}}}\Biggr)
+\]
+Ex quibus noua fractionum continuarum conuersio nascitur.
+
+§.~28. Cum autem in praecedentibus, vbi numerum $e$ cuius logarithmus est $=1$, eiusque potestates in
+fractiones continuas conuerti, progressionem arithmeticam denominatorum tantum obseruauerim, neque
+praeter probabilitatem de huius progressionis continuatione in infinitum quicquam affirmare valuerim; in
+id potissimum incubui, vt in huius progressionis necessitatem inquirerem, eamque firmiter demonstrarem.
+Hocque etiam feliciter sum consecutus ex peculiari modo, quo integrationem huius aequationis
+$a\,dy+y^2dx=x^{\frac{-4n}{2n+1}}dx$ reduxi ad integrationem huius $a\,dq+q^2dp=dp$ Posito enim
+$p=(2n+1)x^{\frac{1}{2n+1}}$ inueni esse
+\page[33]{130}
+\[
+q=\frac ap+\cfrac{1}{\frac{3a}{p}+\cfrac{1}{\frac{5a}{p}+\cfrac{1}{\frac{7a}{p}+\cfrac{1}{\ddots
++\cfrac{1}{\frac{(2n-1)a}{p}+\cfrac{1}{x^{\frac{2n}{2n+1}}y}}}}}}
+\]
+Vnde cum $q$ per $p$ dari queat, sitque $p=(2n+1)x^{\frac{1}{2n+1}}$, formari potest aequatio finita inter
+$x$ et $y$, quae integralis erit aequationis $a\,dy+y^2dx=x^{\frac{-4n}{2n+1}}dx$, quoties $n$ est
+numerus integer affirmatiuus.
+
+§.~29. Si ergo $n$ ponatur numerus infinitus expressio inuenta erit fractio continua in infinitum
+excurrens, cuius denominatores constituent progressionem arithmeticam. Quamobrem habebitur sequens
+aequatio
+\[
+q=\frac ap+\cfrac{1}{\frac{3a}{p}+\cfrac{1}{\frac{5a}{p}+\cfrac{1}{\frac{7a}{p}+\cfrac{1}{\frac{9a}{p}+\etc}}}}
+\]
+\page[34]{131}atque $q$ seu valor huius fractionis continuae ex ista aequatione $a\,dq+q^2dp=dp$
+definietur. Erit vero $\frac{a\,dq}{1-qq}=dp$ atque $\frac a2\,l\,\frac{1+q}{1-q}=p+\rC$. quae constans
+ex eo debet determinari, quod posito $p=0$ fiat $q=\infty$. Quamobrem erit
+$\frac a2\,l\,\frac{\text{\uncertain{$q$}}+1}{q-1}=p$, atque
+$\frac{q+1}{q-1}=\text{\sic{$e^{a}$}}$\note{Read $e^{\frac{2p}{a}}$, as in the next formula; only a
+smudged $a$ is printed.} vnde fiet
+\[
+q=\frac{e^{\frac{2p}{a}}+1}{e^{\frac{2p}{a}}-1},
+\]
+qui est valor fractionis continuae inuentae. Deinde vero cum sit $e^{\frac{2p}{a}}=1+\frac{2}{q-1}$
+habebitur
+\[
+e^{\frac{2p}{a}}=1+\cfrac{2}{\frac{a-p}{p}+\cfrac{1}{\frac{3a}{p}+\cfrac{1}{\frac{5a}{p}+\cfrac{1}{\frac{7a}{p}+\etc}}}}
+\]
+
+§.~30. Si ponatur $\frac{a}{2p}=s$, seu $a=2ps$ erit
+\[
+e^{\frac1s}=1+\cfrac{2}{2s-1+\cfrac{1}{6s+\cfrac{1}{10s+\cfrac{1}{14s+\etc}}}}
+\]
+\page[35]{132}Atque ex priore inuenta aequatione erit
+\[
+\frac{e^{\frac1s}+1}{e^{\frac1s}-1}=2s+\cfrac{1}{6s+\cfrac{1}{10s+\cfrac{1}{14s+\cfrac{1}{18s+\etc}}}}
+\]
+Si denominatores huius interpolentur binis vnitatibus habebitur
+\[
+\frac{e^{\frac1s}+1}{e^{\frac1s}-1}=2s-1+\cfrac{2}{1+\cfrac{1}{1+\cfrac{1}{3s-1+\cfrac{1}{1+\cfrac{1}{1+\cfrac{1}{5s-1+\cfrac{1}{1\eetc}}}}}}}
+\]
+Ex qua oritur sequens fractio continua
+\[
+e^{\frac1s}=1+\cfrac{1}{s-1+\cfrac{1}{1+\cfrac{1}{1+\cfrac{1}{3s-1+\cfrac{1}{1+\cfrac{1}{1+\cfrac{1}{5s-1+\cfrac{1}{1\eetc}}}}}}}}
+\]
+\page[36]{133}Ex his vero formulis fluunt omnes supra inuentae, quibus potestates quasdam ipsius $e$ per
+fractiones continuas expressimus; ex quo necessitas progressionis ante tantum obseruatae intelligitur.
+
+§.~31. Iam ergo nacti sumus fractionem continuam, cuius denominatores progressionem arithmeticam
+constituunt, cuiusque valorem exhibere licuit. Cum autem haec progressio sit species tantum arithmeticae,
+generalem contemplatus sum progressionem arithmeticam atque fractionem continuam, cuius denominatores eam
+progressionem constituant, sequenti modo ad summam reuocaui. Sit scilicet sequens fractio continua, cuius
+valorem, quem quaero, pono $=s$, ita vt sit
+\[
+s=a+\cfrac{1}{(1+n)a+\cfrac{1}{(1+2n)a+\cfrac{1}{(1+3n)a+\cfrac{1}{(1+4n)a+\cfrac{1}{\etc}}}}}
+\]
+ex qua quo valorem ipsius $s$ eruam, ab approximatione ad eum ordior. Erit itaque per methodum supra
+traditam
+\[
+\begin{array}{cccc}
+a, & (1+n)a, & \text{\sic{$(1+n)2a$}}, & (1+3n)a\\[4pt]
+\dfrac10; & \dfrac a1; & \dfrac{(1+n)a^2+1}{(1+n)a}; &
+\dfrac{(1+n)(1+2n)a^3+(2+2n)a}{(1+n)(1+2n)a^2+1}
+\end{array}
+\]
+\note{Read $(1+2n)a$: the 2 is out of its place; the next fraction is right.}quae fractiones continuo
+magis ad valorem verum ipsius $s$ accedunt; atque fractio infinitesima verum ipsius $s$ valorem dabit.
+
+\page[37]{134}
+
+§.~32. Si hae fractiones vlterius continuentur facile obseruabitur lex, qua formatae sunt; ex eaque
+concludetur fractionem infinitesimam post numeratoris et denominatoris diuisionem per primum
+denominatoris terminum fore
+\[
+\frac{a+\frac{1}{1\cdot na}+\frac{1}{1\cdot2\cdot1(1+n)n^2a^3}
++\frac{1}{1\cdot2\cdot3\cdot1(1+n)(1+2n\text{\supplied{$)$}}n^3a^5}+\etc}
+{1+\frac{1}{1(1+n)na^2}+\frac{1}{1\cdot2(1+n)(1+2n)n^2a^4}+\frac{1}{1\cdot2\cdot3(1+n)(1+2n)(1+3n)n^3a^6}\ \etc}
+\]
+cui adeo $s$ aequatur. Posito ergo $a=\frac{1}{\surd nz}$ erit
+\[
+s=\frac{1}{\surd nz}\cdot
+\frac{1+\frac{z}{1\cdot1}+\frac{z^2}{1\cdot2\cdot1(\text{\supplied{$1$}}+n)}+\frac{z^3}{1\cdot2\cdot3\cdot1(1+n)(1+2n)}+\etc}
+{1+\frac{z}{1(1+n)}+\frac{z^2}{1\cdot2\cdot1(1+n)(1+2n)}+\frac{z^3}{1\cdot2\cdot3(1+n)(1+2n)(1+3n)}+\etc}
+\]
+qui valor quo obtineatur, ponatur
+\begin{align*}
+t&=1+\frac{z}{1\cdot1}+\frac{z^2}{1\cdot2\cdot1(1+n)}+\frac{z^3}{1\cdot2\cdot3\cdot1(1+n)(1+2n)}+\etc\\
+\text{et }u&=1+\frac{z}{1(1+n)}+\frac{z^2}{1\cdot2(1+n)(1+2n)}+\frac{z^3}{1\cdot2\cdot3(1+n)(1+2n)(1+3n)}+\etc
+\end{align*}
+ita vt futurum sit $s=\frac{t}{u\surd nz}$. Ex inspectione autem harum duarum serierum intelligitur fore
+$dt=u\,dz$; atque simili modo deprehendetur esse $u\,dz+\text{\sic{$n\,du$}}=t\,dz$.\note{Read
+$nz\,du$, as three lines below.} Ponatur $t=vu$, quo sit $s=\frac{v}{\surd nz}$; erit
+$v\,du+u\,dv=u\,dz$; atque $u\,dz+nz\,du=uv\,dz$; ex quibus sequitur
+$\frac{du}{u}=\frac{dz-dv}{v}=\frac{v\,dz-dz}{nz}$, hincque sequens aequatio inter $z$ et $v$ tantum
+consistens $nz\,dv-v\,dz+v^2dz=nz\,dz$; quae substituto $v=z^{\frac1n}q$ et $z=r^n$, abibit in hanc
+\[
+dq+q^2dr=nr^{n-2}dr.
+\]
+\page[38]{135}Ex qua aequatione, si $q$ determinetur per $r$ ponaturque
+$r=n^{\frac{-1}{n}}\text{\sic{$a^{\frac{-2}{2}}$}}$\note{Read $a^{\frac{-2}{n}}$, since
+$r^n=z=\frac{1}{na^2}$; so for $n=2$ in §~35, $r=\frac{1}{a\surd2}$.}, erit valor quaesitus $s=arq$.
+
+§.~33. Assignatio ergo valoris fractionis continuae propositae, quem posui $s$, existente
+\[
+s=a+\cfrac{1}{(1+n)a+\cfrac{1}{(1+2n)a+\cfrac{1}{(1+3n)a+\cfrac{1}{(1+4n)a\eetc}}}}
+\]
+perducta est ad resolutionem huius aequationis $dq+q^2dr=nr^{n-2}dr$; ita autem huius aequationis
+integrale accipi debet, vt facto $a=\infty$ fiat $s=\infty$, vel posito $a=0$ fiat $s=1$. Vnde sequens
+pro introducenda constante in integrando regula nascitur, vt casu quo non est $n>2$ fiat $q=\infty$
+posito $r=\text{\sic{$\infty$}}$.\note{This cannot stand: with $r=\infty$, that is $a=0$ and $s=1$, one
+has $q=\frac{1}{ar}=r^{\frac{n-2}{2}}\surd n$, which is $\surd2$ for $n=2$ and $0$ for $n<2$. It is for
+$r=0$, that is $a=\infty$, that $q=\infty$ (as $\frac1r$), and §~35 takes the constant so for $n=2$.
+Whether $r=0$ was meant, or the clause on $n$ is itself at fault, the page does not decide.} Ponimus
+autem $n$ esse numerum affirmatiuum, quo fractio continua oriatur, qualem hactenus considerauimus
+denominatores affirmatiuos habentem.
+
+§.~34. Constat autem aequationem inuentam $dq+qq\,dr=nr^{n-2}dr$ congruere cum aequatione olim a
+\textit{Com.\ Riccati} proposita; iisque propterea tantum casibus esse integrabilem, quibus $n$ est
+numerus huius formae $\frac{2}{2m+1}$ denotante $m$ integrum, eumque affirmatiuum, quo pro $n$ obtineamus
+numeros affirmatiuos. Ob hos igitur casus sequentis fractionis continuae
+\page[39]{136}\note{Numbered 186 on the page.}
+\[
+a+\cfrac{1}{\frac{(2m+3)a}{2m+1}+\cfrac{1}{\frac{(2m+5)a}{2m+1}+\cfrac{1}{\frac{(2m+7)a}{2m+1}+\etc}}}
+\]
+valor semper per expressionem finitam exhiberi poterit. Quod quidem per se facile constat, nam facto
+$m=0$, habemus hanc fractionem continuam
+\[
+a+\cfrac{1}{3a+\cfrac{1}{5a+\cfrac{1}{7a+\cfrac{1}{9a+\etc}}}}
+\]
+cuius valorem iam supra inuenimus. Ad hanc vero reduci potest illa generalis posito enim $a=(2m+1)b$
+habebitur
+\[
+(2m+1)b+\cfrac{1}{(2m+3)b+\cfrac{1}{(2m+5)b+\cfrac{1}{\etc}}}
+\]
+quae in ista iam cognita toties continetur, quoties $m$ fuerit numerus integer affirmatiuus.
+
+§.~35. Apparet igitur per hanc ipsam fractionum continuarum resolutionem integrationem aequationis
+$dq+q^2dr=nr^{n-2}dr$ deduci ad integrationem huius aequationis $dq+q^2dr=2dr$, siquidem $n$ fuerit
+$=\frac{2}{2m+1}$ deno\page[40]{137}tante $m$ numerum integrum affirmatiuum. Quam ipsam reductionem iam
+supra §.~28 eodem modo, quo ex hoc fonte perfici potest, exposui. Quo autem intelligatur, quomodo hac
+ratione verus huiusmodi fractionum continuarum valor reperiatur, considerabo casum $n=2$ seu $m=0$, quo
+orietur
+\[
+s=a+\cfrac{1}{3a+\cfrac{1}{5a+\cfrac{1}{7a+\cfrac{1}{\etc}}}}
+\]
+Reperietur vero $s$ ex hac aequatione $dq+q^2dr=2dr$, quae debito modo integrata dat
+$r=\frac{1}{2\surd2}\,l\,\frac{q+\surd2}{q-\surd2}$ ex qua prodibit
+$q=\dfrac{(e^{2r\surd2}+1)\surd2}{e^{2r\surd2}-1}$. Est vero $r=\dfrac{1}{a\surd2}$ atque
+$s=arq=\frac{q}{\surd2}$, vnde proueniet valor ipsius
+\[
+s=\frac{e^{\frac2a}+1}{e^{\frac2a}-1},
+\]
+prorsus vt iam supra inuenimus (§.~28.).\note{The value itself is found in §~29, p.~131 (with
+$\frac ap$ for $a$); §~28 has the reduction.}
+
+\end{document}
