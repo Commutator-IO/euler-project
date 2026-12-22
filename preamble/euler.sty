@@ -28,11 +28,19 @@
 % argument: \page[2]{104}.
 \newcommand{\page}[2][]{\leavevmode\marginpar{\footnotesize\color{gray!60!black}p.\,#2}}
 
-% The critical apparatus, as in the Grothendieck edition.
-\newcommand{\ill}{\textcolor{red!60!black}{[\,\ldots\,]}}            % a word that cannot be read
-\newcommand{\uncertain}[1]{\uline{#1}}                                % a doubtful reading
-\newcommand{\supplied}[1]{\textcolor{blue!50!black}{[#1]}}           % supplied by the edition
-\newcommand{\sic}[1]{#1\textsuperscript{\textcolor{gray}{\,sic}}}     % kept as printed, though wrong
+% The critical apparatus, as in the Grothendieck edition. The macros also work inside a formula, where the argument
+% may be given with its own $...$ or without.
+\makeatletter
+\newcommand{\euler@mark}[2]{% #1: macro that marks its argument, #2: the argument
+  \relax\ifmmode\in@{$}{#2}\ifin@\text{#1{#2}}\else\text{#1{$#2$}}\fi\else#1{#2}\fi}
+\newcommand{\euler@sic}[1]{#1\textsuperscript{\textcolor{gray}{\,sic}}}
+\newcommand{\euler@supplied}[1]{\textcolor{blue!50!black}{[#1]}}
+\newcommand{\ill}{\ifmmode\text{\euler@ill}\else\euler@ill\fi}        % a word that cannot be read
+\newcommand{\euler@ill}{\textcolor{red!60!black}{[\,\ldots\,]}}
+\newcommand{\uncertain}[1]{\euler@mark{\uline}{#1}}                   % a doubtful reading
+\newcommand{\supplied}[1]{\euler@mark{\euler@supplied}{#1}}           % supplied by the edition
+\newcommand{\sic}[1]{\euler@mark{\euler@sic}{#1}}                     % kept as printed, though wrong
+\makeatother
 \newcommand{\note}[1]{\footnote{\textit{#1}}}                       % the edition's note
 \newcommand{\figureplace}[1]{\par\smallskip{\centering\small\color{gray!60!black}[Figure: #1]\par}\smallskip}
 

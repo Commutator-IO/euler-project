@@ -61,7 +61,8 @@ RULES = r"""You transcribe printed works of Leonhard Euler (1726-1862) from page
 - A misprint is kept as \sic{...}, with a short English \note{...} only if the correction is certain. Inside
   mathematics wrap these text macros: \text{\sic{$5$}}.
 - Figures and plates: \figureplace{Fig. 2: a few words}. Headings: \begin{center}{\large ...}\end{center}.
-- Only amsmath, amssymb and the macros named here. No preamble, no \documentclass, no \begin{document}, no \input.
+- Only amsmath, amssymb and the macros named here; functions they lack as \operatorname{tang}. Count the closing
+  braces of nested fractions. No preamble, no \documentclass, no \begin{document}, no \input.
 """
 
 T_TASK = r"""{entry}
