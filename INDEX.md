@@ -128,6 +128,7 @@
 | [211](transcripts/E211/E211.tex) | Problema, ad cujus solutionem Geometræ invitantur; Theorema, ad cujus demonstrationem Geometræ invitantur | Nova acta eruditorum 1754 | 40 | Claude, 2026-12-22 | 0 | 0 |
 | [213](transcripts/E213/E213.tex) | Remarques sur les memoires precedens de M. Bernoulli | Mémoires de l'académie des sciences de Berlin [9] (1755) | 196–222 | Claude (API), 2026-12-22 | 10 | 1 |
 | [216](transcripts/E216/E216.tex) | Examen d'une controverse sur la loi de réfraction des rayons de différentes couleurs par rapport à la diversité des milieux transparens par lesquels ils sont transmis | Mémoires de l’académie des sciences de Berlin 9 (1755) | 294–309 | Claude (API), 2026-12-22 | 7 | 3 |
+| [218](transcripts/E218/E218.tex) | Brief von L. Euler an E. Pontoppidan vom 11. Mai 1754 | Bullet. d. sc. mathem. 32 (1879) | 26–32 | Claude (API), 2026-12-22 | 0 | 0 |
 | [220](transcripts/E220/E220.tex) | Réflexions sur un problème de geométrie traité par quelques geométres et qui est néanmoins impossible | Mémoires de l'académie des sciences de Berlin [10] (1756) | 173–199 | Claude (API), 2026-12-22 | 6 | 4 |
 | [221](transcripts/E221/E221.tex) | Recherches physiques sur la diverse réfrangibilité des rayons de lumière | Mémoires de l'académie des sciences de Berlin [10] (1756) | 200–226 | Claude (API), 2026-12-22 | 5 | 1 |
 | [224](transcripts/E224/E224.tex) | Avertissement | Mém. Acad. Berlin 10 (1756) | 346 | Claude, 2026-12-22 | 2 | 0 |
