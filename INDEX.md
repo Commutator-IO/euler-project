@@ -16,6 +16,7 @@
 | [12](transcripts/E012/E012.tex) | De innumerabilibus curvis tautochronis in vacuo | Comm. Acad. Petrop. 4 (1735) | 49–67 | Opus 5.5, 2026-12-13 | 10 | 1 |
 | [13](transcripts/E013/E013.tex) | Curva tautochrona in fluido resistentiam faciente secundum quadrata celeritatum | Comm. Acad. Petrop. 4 (1735) | 67–89 | Opus 5.5, 2026-12-13 | 8 | 1 |
 | [14](transcripts/E014/E014.tex) | Solutio problematis astronomici ex datis tribus stellae fixae altitudinibus et temporum differentiis invenire elevationem poli et declinationem stellae | Comm. Acad. Petrop. 4 (1735) | 98–101 | Opus 5.5, 2026-12-13 | 6 | 0 |
+| [18](transcripts/E018/E018.tex) | De Indorum anno solari astronomico | T. S. Bayer, Historia Regni Graecorum Bactriani (1738) | 201–213 | Opus 5.6, 2026-12-22 | 7 | 4 |
 | [19](transcripts/E019/E019.tex) | De progressionibus transcendentibus seu quarum termini generales algebraice dari nequeunt | Comm. Acad. Petrop. 5 (1738) | 36–57 | Opus 5.5, 2026-12-20 | 8 | 2 |
 | [20](transcripts/E020/E020.tex) | De summatione innumerabilium progressionum | Comm. Acad. Petrop. 5 (1738) | 91–105 | Opus 5.5, 2026-12-20 | 17 | 3 |
 | [21](transcripts/E021/E021.tex) | Quomodo data quacunque curva inveniri oporteat aliam quae cum data quodammodo iuncta ad tautochronismum producendum sit idonea | Comm. Acad. Petrop. 5 (1738) | 143–159 | Opus 5.5, 2026-12-13 | 7 | 1 |
@@ -31,6 +32,8 @@
 | [31](transcripts/E031/E031.tex) | Constructio aequationis differentialis ax^n dx = dy + y² dx | Comm. Acad. Petrop. 6 (1738) | 231–246 | Opus 5.6, 2026-12-22 | 19 | 2 |
 | [34](transcripts/E034/E034.tex) | Dissertatio de igne, in qua eius natura et proprietates explicantur | Recueil des pièces qui ont remporté les prix, t. IV (reprint) | 5–21 | Opus 5.5, 2026-12-13 | 0 | 2 |
 | [36](transcripts/E036/E036.tex) | Solutio problematis arithmetici de inveniendo numero, qui per datos numeros divisus relinquat data residua | Comm. Acad. Petrop. 7 (1740) | 46–66 | Opus 5.5, 2026-12-06 | 4 | 2 |
+| [37](transcripts/E037/E037.tex) | De motu planetarum et orbitarum determinatione | Comm. Acad. Petrop. 7 (1740) | 67–85 | Opus 5.6, 2026-12-22 | 20 | 1 |
+| [38](transcripts/E038/E038.tex) | Orbitae solaris determinatio | Comm. Acad. Petrop. 7 (1740) | 86–96 | Opus 5.6, 2026-12-22 | 19 | 0 |
 | [39](transcripts/E039/E039.tex) | Solutio problematum quorundam astronomicorum | Comm. Acad. Petrop. 7 (1740) | 97–98 | Opus 5.5, 2026-12-13 | 0 | 4 |
 | [40](transcripts/E040/E040.tex) | De minimis oscillationibus corporum tam rigidorum quam flexibilium. Methodus nova et facilis | Comm. Acad. Petrop. 7 (1740) | 99–122 | Opus 5.5, 2026-12-13 | 5 | 2 |
 | [41](transcripts/E041/E041.tex) | De summis serierum reciprocarum | Comm. Acad. Petrop. 7 (1740) | 123–134 | Opus 5.5, 2026-12-06 | 10 | 3 |
@@ -42,6 +45,9 @@
 | [47](transcripts/E047/E047.tex) | Inventio summae cuiusque seriei ex dato termino generali | Comm. Acad. Petrop. 8 (1741) | 9–22 | Opus 5.5, 2026-12-14 | 6 | 3 |
 | [48](transcripts/E048/E048.tex) | Investigatio binarum curvarum, quarum arcus eidem abscissae respondentes summam algebraicam constituant | Comm. Acad. Petrop. 8 (1741) | 23–29 | Opus 5.5, 2026-12-13 | 1 | 0 |
 | [49](transcripts/E049/E049.tex) | De oscillationibus fili flexilis quotcunque pondusculis onusti | Comm. Acad. Petrop. 8 (1741) | 30–47 | Opus 5.5, 2026-12-13 | 13 | 3 |
+| [50](transcripts/E050/E050.tex) | Methodus computandi aequationem meridiei | Comm. Acad. Petrop. 8 (1741) | 48–65 | Opus 5.6, 2026-12-22 | 8 | 0 |
+| [51](transcripts/E051/E051.tex) | De constructione aequationum ope motus tractorii aliisque ad methodum tangentium inversam pertinentibus | Comm. Acad. Petrop. 8 (1741) | 66–85 | Opus 5.6, 2026-12-22 | 31 | 1 |
+| [52](transcripts/E052/E052.tex) | Solutio problematum rectificationem ellipsis requirentium | Comm. Acad. Petrop. 8 (1741) | 86–98 | Opus 5.6, 2026-12-22 | 21 | 2 |
 | [53](transcripts/E053/E053.tex) | Solutio problematis ad geometriam situs pertinentis | Comm. Acad. Petrop. 8 (1741) | 128–140 | Opus 5.5, 2026-12-06 | 2 | 3 |
 | [54](transcripts/E054/E054.tex) | Theorematum quorundam ad numeros primos spectantium demonstratio | Comm. Acad. Petrop. 8 (1741) | 141–146 | Opus 5.5, 2026-12-06 | 1 | 2 |
 | [55](transcripts/E055/E055.tex) | Methodus universalis series summandi ulterius promota | Comm. Acad. Petrop. 8 (1741) | 147–158 | Opus 5.5, 2026-12-06 | 13 | 8 |
