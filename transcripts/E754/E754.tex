@@ -1,0 +1,277 @@
+% Transcription — Leonhard Euler, E754, « Problème de géométrie résolu par l'analyse de Diophante », Mémoires de
+% l'Académie Impériale des Sciences de St. Pétersbourg 7 (presented 4 March 1782, as printed under the title; publ.
+% 1820), pp. 3–9; Opera Omnia I.5, pp. 28–34 (Euler Archive page, checked 2026-12-22). In French. On the same problem
+% as E713 and E732: the triangle whose medians are rational.
+% From the scan of the original printing: Euler Archive,
+% https://scholarlycommons.pacific.edu/euler-works/754/ (archives/E754.pdf, 7 PDF pages: PDF p. n = p. n+2).
+% Pass: Claude, 2026-12-22 — first pass, unchecked against the scan by a human.
+% Normalised: the printer's -+ as +; words broken across lines and pages joined; wide-spaced letters of headings set
+% close. No long s. The spelling and accents are uneven (première / premiere, soyent, reduit, consequent, voila,
+% abrêger) and kept so.
+% Checked by exact computation: every identity (sympy), both examples, the six triples of §. 13 (all right, and the
+% rows of each pair belong to each other as sides and medians); all triangles with half-sides below 700.
+% Euler's own claims that do not hold:
+% (1) p. 3, §. 1: that this solution has « la plus grande généralité ». It is one family with one free ratio a : b,
+%     and it misses triangles: for a given x, y, z the ratio a : b is fixed by (p+q)/(y-z) = 3a/b, so that all orders
+%     and signs can be tried. Of the twelve coprime triples x, y, z below 700 that are sides of a triangle, it does not
+%     give 113, 243, 290 (medians 523, 367, 244), nor 327, 386, 409; 233, 255, 442; 244, 367, 523; 208, 659, 683.
+%     The triples of §. 13 it does give (a : b = 2:3, 1:2, 1:6, 2:1, 3:1, 1:9).
+% (2) As in E732, the numbers need not be the sides of a triangle, which Euler does not say: for a = 3, b = 2 they
+%     are as 1926, 3985, 6101. Of the 143 ratios a : b with a, b < 16, 34 give no triangle.
+% Misprints kept with sic, each with a note: p. 4 (fuisant; +32 for -32), p. 5 (simplifiés), p. 6 (sosution), p. 7
+% (trouvés; portant). Signs that are lost on the scan or have not printed are given in brackets (p. 4).
+% Not checked: the Opera Omnia text, E451, and the English translation listed by the Euler Archive.
+% Scan: 1-bit, 200 dpi; dark inner margin, specks, a dotted horizontal line across some pages.
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\enestrom{754}
+\worktitle{Problème de géométrie résolu par l'analyse de Diophante}
+\source{Mémoires de l'Académie Impériale des Sciences de St. Pétersbourg 7 (1820)}
+\pages{3}{9}
+% Capitals upright in formulas, as printed.
+\makeatletter
+\@tfor\eu@l:=ABCDEFGHIJKLMNOPQRSTUVWXYZ\do{%
+  \expandafter\DeclareMathSymbol\expandafter{\eu@l}{\mathalpha}{operators}{\expandafter`\eu@l}}
+\makeatother
+\newcommand{\su}[1]{\text{\supplied{$#1$}}}
+\allowdisplaybreaks
+\emergencystretch=3em
+\begin{document}
+
+\page[1]{3}
+
+\begin{center}
+{\large PROBLÈME DE GÉOMÉTRIE}\\[3pt]
+RÉSOLU\\[3pt]
+PAR L'ANALYSE DE DIOPHANTE.\\[4pt]
+PAR\\[2pt]
+\emph{M. L. EULER.}\\[2pt]
+\rule{5cm}{0.4pt}\\
+{\small Présenté à la Conférence le 4 Mars 1782.}\\[-4pt]
+\rule{5cm}{0.4pt}
+
+\medskip
+§.~1.
+\end{center}
+
+Le sujet du problème dont il s'agit dans ce mémoire, est tiré de la Trigonométrie rationnelle. On demande les trois
+côtés $x$, $y$, $z$, d'un triangle dont les lignes tirées des angles par le centre de gravité du triangle soyent toutes
+trois exprimées en nombres rationnels; c'est-à-dire: on demande trois nombres $x$, $y$, $z$, tels que
+\begin{align*}
+2xx+2yy-zz&=\square\\
+2yy+2zz-xx&=\square\\
+2zz+2xx-yy&=\square.
+\end{align*}
+J'ai déjà donné, à différentes reprises, des solutions de ce problème, sans qu'aucune m'ait entièrement satisfait.
+Celle que je présente ici réunit, à beaucoup d'élégance, la plus grande généralité.\note{It is not the general
+solution: the formulas of §.~10 give one family, with one free ratio $a:b$. They do not give, for example, the triangle
+$113$, $243$, $290$, for which the three square roots are $523$, $367$, $244$. Nor do they always give a triangle: for
+$a=3$, $b=2$ the numbers $x$, $y$, $z$ are as $1926$, $3985$, $6101$.} Mais avant d'entrer en matière il sera bon de
+faciliter la solution par le Lemme suivant:
+
+\page[2]{4}
+
+\begin{center}LEMME.\end{center}
+
+§.~2. Deux nombres de la forme:
+\[A^2+2PAB+B^2\text{ et }A^2+2QAB+B^2,\]
+seront toujours quarrés, lorsque
+\[A=4(P+Q)\text{ et }B=(P-Q)^2-4.\]
+
+\begin{center}\emph{Démonstration.}\end{center}
+
+Multiplions l'une de ces formes par l'autre, et nous aurons le produit suivant:
+\[A^4+2(P+Q\su{)}A^3B+2(2PQ+1)A^2B^2+2(P+Q)AB^3+B^4.\]
+Soit la racîne de cette quantité quarrée
+\[A^2+(P+Q)AB-B^2,\]
+et puisque le quarré est
+\[A^4+2(P+Q)A^3B+[\su{(}P+Q)^2-2]A^2B^2-2(P+Q)AB^3+B^4,\]
+en comparant cette forme avec la précédente on voit que, pour que l'une soit égale à l'autre, il faut que
+\[((P-Q)^2-4)A=4(P+Q)B,\]
+donc $A=4(P+Q)$ et $B=(P-Q)^2-4$.
+
+Substituant ces valeurs dans l'une ou l'autre des deux formes du lemme, elle devient un quarré. Par exemple la
+premiere, en y \sic{fuisant}\note{Read \emph{faisant}.} ces substitutions, deviendra:
+\begin{gather*}
+16(P+Q)^2+2P[4(P+Q)(P-Q)^2-16(P+Q)]\\
+{}+(P-Q)^4-8(P-Q)^2+16,
+\end{gather*}
+où il faut remarquer\note{In the second formula read $-32$ for $+32$: it is the term $-2P\cdot16(P+Q)$ above. With it
+the formula is right.} que
+\begin{align*}
+(P-Q)^4+8P(P+Q)(P-Q)^2&=(P-Q)^2(3P+Q)^2,\\
+16(P+Q)^2\mathbin{\text{\sic{$+$}}}32P(P+Q)-8(P-Q)\su{^2}&=-8(P-Q\su{)}(3P+Q).
+\end{align*}
+De cette façon la forme se reduit à
+\[((P-Q)(3P+Q)-4)^2.\]
+Or le produit des deux formes du lemme étant un quarré et la premiere l'étant aussi, il est clair que l'autre forme
+doit être \page[3]{5}nécessairement de même un quarré. Aussi la racine se trouvera-t'-elle, par des procédés
+semblables, être $(Q-P)(3Q+P)-4$.
+
+\begin{center}\emph{Corollaire.}\end{center}
+
+§.~3. À l'égard des valeurs de $A$ et $B$ il faut remarquer: $1^\circ$) qu'à cause de la permutabilité évidente de ces
+deux quantités, on pourra aussi faire:
+\[A=(P-Q)^2-4\text{ et }B=4(P+Q);\]
+$2^\circ$) que ces valeurs peuvent être \sic{simplifiés}\note{Read \emph{simplifiées}.} dans certains cas. Car puisque
+$(P-Q)^2=(P+Q)^2-4PQ$; en mettant cette valeur dans l'expression de $B$, on aura $B=(P+Q)^2-4(PQ+1)$, de sorte que,
+toutes les fois que $PQ+1=n(P+Q)$, on pourra diviser $A$ et $B$ par le même nombre $P+Q$, et on aura $A=4$ et
+$B=P+Q-4n$. Quant aux racines des deux formes proposées, savoir
+\[(P-Q)(3P+Q)-4\text{ et }(Q-P)(3Q+P)-4,\]
+comme la premiere peut être représentée par
+\[(P+Q)(P-Q)+2P(P-Q)-4,\]
+et que $2P(P-Q)-4=2P(P+Q)-4(PQ+1)$, à cause de $PQ+1=n(P+Q)$ on pourra diviser par $P+Q$, de sorte que la racine de la
+premiere forme $=3P-Q-4n$, et, à cause de la permutabilité de $P$ et $Q$ la racine de l'autre forme sera $3Q-P-4n$.
+
+\begin{center}\emph{Solution du Problème proposé.}\end{center}
+
+§.~4. Soit
+\begin{align*}
+2xx+2yy-zz&=pp\\
+2xx+2zz-yy&=qq\\
+2yy+2zz-xx&=rr
+\end{align*}
+et en mettant $xx+yy+zz=s$, on aura
+\[pp+3zz=qq+3yy=rr+3xx=2s.\]
+Ensuite on trouve aussi que
+
+\page[4]{6}
+\begin{align*}
+2pp+2qq-rr&=9xx\\
+2pp+2rr-qq&=9yy\\
+2qq+2rr-pp&=9zz.
+\end{align*}
+Quoique ces propriétés ne contribuent en aucune manière à la \sic{sosution}\note{Read \emph{solution}.} du Problème,
+elles méritoient bien d'être remarquées ici en passant. Quant à la solution même, elle se déduit des opérations
+suivantes:
+
+§.~5. Prenons la différence de la premiere et seconde de nos trois équations fondamentales, qui sera
+\[pp-qq=3(yy-zz),\]
+ou bien, en facteurs on aura
+\[(p+q)(p-q)=3(y+z)(y-z).\]
+Soit
+\begin{align*}
+p+q&=\tfrac{3a}{b}(y-z)\\
+p-q&=\tfrac ba(y+z)
+\end{align*}
+et la somme des quarrés sera
+\[(p+q)^2+(p-q)^2=2pp+2qq=\tfrac{9aa}{bb}(y-z)^2+\tfrac{bb}{aa}(y+z)^2.\]
+Or les équations fondamentales donnent
+\begin{align*}
+2pp+2qq&=8xx+2yy+2zz\text{, ou bien}\\
+2pp+2qq&=8xx+(y+z)^2+(y-z)^2,
+\end{align*}
+d'où l'on tire cette équation entre $x$, $y$, $z$:
+\[\tfrac{9aa}{bb}(y-z)^2+\tfrac{bb}{aa}(y+z)^2=8xx+(y+z)^2+(y-z)^2,\]
+qui peut aussi être représentée ainsi:
+\[8xx=\tfrac{9aa-bb}{bb}(y-z)^2+\tfrac{bb-aa}{aa}(y+z)^2.\]
+
+§.~6. La troisième équation fondamentale $2yy+2zz-xx=rr$ se transforme aisément en celle-ci:
+\[(y+z)^2+(y-z)^2-xx=rr,\]
+qui multipliée par 8 devient
+\[8rr=8(y+z)^2+8(y-z)^2-8xx\]
+\page[5]{7}équation qui, si l'on met à la place de $8xx$ la valeur trouvée au précédent §, sera
+\[8rr=\tfrac{9(bb-aa)}{bb}(y-z)^2+\tfrac{9aa-bb}{aa}(y+z)^2.\]
+
+§.~7. Mettons maintenant
+\begin{align*}
+y+z&=a(c+d);\\
+y-z&=b(c-d);
+\end{align*}
+et les deux expressions \sic{trouvés}\note{Read \emph{trouvées}.} pour $8xx$ et $8rr$ prendront les formes suivantes:
+\begin{align*}
+2xx&=2aa(cc+dd)+cd(bb-5aa);\\
+2rr&=2bb(cc+dd)+cd(9aa-5bb);
+\end{align*}
+qui, divisées l'une par $2aa$ et l'autre par $2bb$, donneront:
+\begin{align*}
+\frac{xx}{aa}&=cc+dd+\frac{bb-5aa}{2aa}\cdot cd;\\
+\frac{rr}{bb}&=cc+dd+\frac{9aa-5bb}{2bb}\cdot cd.
+\end{align*}
+
+§.~8. En comparant ces deux expressions avec les formes du lemme, nous verrons que $A=c$, $B=d$,
+\[P=\frac{bb-5aa}{4aa}\text{ et }Q=\frac{9aa-5bb}{4bb}.\]
+De ces valeurs on déduit aisément:
+\begin{align*}
+n(P+Q)&=\frac{n(b^4-10aabb+9a^4)}{4aabb};\\
+PQ+1&=-\frac54\,\frac{(b^4-10aabb+9a^4)}{4aabb};\\
+\text{donc }n&=-\tfrac54.
+\end{align*}
+
+§.~9. Or en vertu du corollaire §.~3. il y a $A=4$ et $B=P+Q-4n$, donc $c=4$ et $d=\frac{(9aa+bb)(aa+bb)}{4aabb}$,
+\sic{portant}\note{Read \emph{partant}.}
+\begin{align*}
+y+z&=\frac{a(16aabb+(9aa+bb)(aa+bb))}{4aabb};\\
+y-z&=\frac{b(16aabb-(9aa+bb)(aa+bb))}{4aabb};
+\end{align*}
+Et puisque, en vertu du même corollaire,
+\[\frac xa=3P-Q-4n\text{ et }\frac rb=3Q-P-4n,\]
+\page[6]{8}nous aurons aussi
+\begin{align*}
+x&=\frac{a((9aa+bb)(aa+bb)-2(9a^4-b^4))}{4aabb};\\
+r&=\frac{b[(9aa+bb)(aa+bb)+2(9a^4-b^4)]}{4aabb}.
+\end{align*}
+Enfin on aura
+\begin{align*}
+p+q&=\tfrac{3a}{b}(y-z);\\
+p-q&=\tfrac ba(y+z).
+\end{align*}
+
+§.~10. Mettons pour abrêger
+\begin{align*}
+C&=16aabb;\\
+D&=(9aa+bb)(aa+bb);\\
+F&=2(9a^4-b^4);
+\end{align*}
+et en supprimant le diviseur commun $4aabb$, nous aurons
+\[\begin{array}{r@{\;=\;}l||r@{\;=\;}l}
+x&a(D-F)\quad&\quad r&b(D+F)\\
+y+z&a(C+D)&p+q&3a(C-D)\\
+y-z&b(C-D)&p-q&b(C+D).
+\end{array}\]
+
+\begin{center}Exemple 1.\end{center}
+
+§.~11. Soit $a=1$ et $b=2$, et on aura $C=64$, $D=65$, $F=-14$; donc
+\[\begin{array}{r@{\;=\;}l||r@{\;=\;}l}
+x&79\quad&\quad r&102\\
+y+z&129&p+q&-3\\
+y-z&-2&p-q&258
+\end{array}\]
+par consequent on aura
+\[\renewcommand{\arraystretch}{1.25}\begin{array}{r@{\;=\;}l||r@{\;=\;}l}
+x&79\quad&\quad p&\frac{255}{2}\\
+y&\frac{127}{2}&q&\frac{261}{2}\\
+z&\frac{131}{2}&r&102.
+\end{array}\]
+
+\begin{center}Exemple 2.\end{center}
+
+§.~12. Soit $a=2$ et $b=1$, de sorte que $C=64$, $D=185$ et $F=286$, donc
+
+\page[7]{9}
+\[\begin{array}{r@{\;=\;}l||r@{\;=\;}l}
+x&-202\quad&\quad r&+471\\
+y+z&+498&p+q&-726\\
+y-z&-121&p-q&+249.
+\end{array}\]
+On aura donc
+\[\renewcommand{\arraystretch}{1.25}\begin{array}{r@{\;=\;}l||r@{\;=\;}l}
+x&202\quad&\quad p&\frac{477}{2}\\
+y&\frac{377}{2}&q&\frac{975}{2}\\
+z&\frac{619}{2}&r&471.
+\end{array}\]
+
+§.~13. Si l'on veut avoir des solutions en nombres entiers, il est évident qu'on n'a qu'à multiplier par 2 tous les six
+nombres de chacun des deux exemples précédens. En voila encore quelques solutions:
+\[\begin{array}{ccc}
+68&87&85\\
+158&127&131\\ \hline
+159&325&314\\
+619&377&404\\ \hline
+477&277&446\\
+569&881&640.
+\end{array}\]
+
+\begin{center}\rule{3cm}{0.4pt}\end{center}
+\end{document}

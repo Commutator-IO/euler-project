@@ -1,0 +1,188 @@
+% Transcription — Leonhard Euler, E520, « Essai d'une théorie de la résistance qu'éprouve la proue d'un vaisseau dans
+% son mouvement », Mémoires de l'académie royale des sciences de Paris 1778 (publ. 1781), pp. 597–602; Opera Omnia
+% II.21, pp. 223–229 (Euler Archive page, checked 2026-12-22). Read on 24 February 1781 (margin of p. 597).
+% From the scan of the original printing: Euler Archive,
+% https://scholarlycommons.pacific.edu/euler-works/520/ (archives/E520.pdf, 6 PDF pages: PDF p. n = p. n+596; order
+% and numbers checked on the running heads).
+% Pass: Claude, 2026-12-22 — first pass, unchecked against the scan by a human.
+% Normalised: long s; the printer's -+ as +; words broken across lines and pages joined; the italic capitals of the
+% points as printed; the exponent 2 after sin. alpha is that of the sine. Otherwise as printed.
+% Checked: the sum of the forces of p. 599 and its two extreme cases; the geometry of the normal (pp. 601, 602) and
+% the two integrals of p. 602; with sympy, the application to the pyramidal prow, over both halves.
+% Not checked: the figures (not in the scan); the experiments and the memoir on the friction of fluids referred to;
+% the weight of 140 marcs for the cubic foot of water; the Opera Omnia text.
+% Misprints kept with sic, each with a note: p. 601 (ZE for ZL, Yx for YX, Zn for ZM), p. 602 (the root missing in ZN;
+% in the last formula aa + bb twice for aabb, and 1/b for a number).
+% That number: with the denominators put right, the last formula of the memoir is exact for the whole prow if it is
+% 1/3. The printed b may be a 6 of the manuscript misread: 1/6 is what comes for this term from one half of the prow
+% only, while the other two terms are those of both halves; that would be a slip of Euler's own. It cannot be
+% settled from the print. See the note there.
+% A remark: the friction is reckoned along the horizontal lines of the surface (factor q : sqrt(pp+qq)), as
+% on the upright faces of the first part; on a face with q = 0 it gives no friction at all, and the bottom of the first prow
+% (p = q = 0), whose friction is counted on p. 599, escapes it.
+% Figures: Fig. 1-4, not in the scan: not described.
+% Scan: 1-bit, 200 dpi; good; the small exponents of p. 602 were read at 300 dpi and enlarged.
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\babelprovide[import]{french}
+\enestrom{520}
+\worktitle{Essai d'une théorie de la résistance qu'éprouve la proue d'un vaisseau dans son mouvement}
+\source{Mémoires de l'académie royale des sciences de Paris 1778 (1781)}
+\pages{597}{602}
+\renewcommand{\note}[1]{\footnote{\foreignlanguage{english}{\textit{#1}}}} % the notes are in English
+\newcommand{\fsin}{\mathrm{sin.}\,}
+\newcommand{\fcos}{\mathrm{cos.}\,}
+\newcommand{\pd}{\partial}
+\newcommand{\surdsign}{\surd}
+\allowdisplaybreaks
+\emergencystretch=2em
+\begin{document}
+\selectlanguage{french}
+
+\page[1]{597}
+
+\begin{center}
+{\Large\textit{ESSAI D'UNE THÉORIE}}\\[2pt]
+{\large\textit{De la Résistance qu'éprouve la Proue d'un Vaisseau dans son mouvement.}}\\[4pt]
+Par M. \textsc{Léonard Euler}.\note{In the margin: « Lû le 24 Févr.\ 1781. »}
+\end{center}
+
+\textsc{Comme} la Théorie ordinaire est uniquement fondée sur l'effet du choc de l'eau contre la proue, quoique son
+frottement sur la surface du Vaisseau doive produire un effet très-considérable, comme j'ai fait voir dans un Mémoire,
+inséré au \textit{Volume VI} des \textit{Nouveaux Commentaires}, sous le titre: \textit{Tentamen Theoriæ de frictione
+fluidorum}, il n'est pas surprenant que cette théorie donne toujours la résistance trop petite, \& qu'elle s'écarte
+d'autant plus de la vérité, que l'obliquité du choc est grande. Je crois donc qu'en tenant compte de l'effet du choc de
+l'eau, \& de celui de son frottement, on s'approchera beaucoup plus de la vraie théorie; car on verra, par l'expression
+pour la résistance que je vais déduire de ces deux effets réunis, que lorsque le choc de l'eau est à peu-près
+perpendiculaire, la résistance sera aussi à peu-près comme le carré du sinus d'incidence, \& que dans le choc oblique,
+elle approche de plus en plus de la raison du simple sinus, comme elle a été conclue par les expériences faites par
+M.\textsuperscript{rs} d'Alembert, le Marquis de Condorcet \& l'abbé Bossut.
+
+Pour combiner cette double source de la résistance, je vais considérer une proue angulaire, dont la section faite à
+fleur d'eau soit le triangle isocèle $ABB$,\note{In the margin: « Fig.\ 1. » The figures are not in the scan.} auquel
+toutes les autres sections horizontales soient égales. Soit $AC$ l'axe de la proue qui partage la largeur $BB$ en deux
+également au point $C$; \& en mettant cet axe $AC=a$, les côtés $AB=b$, l'angle $BAC=\alpha$, \& la profondeur ou
+flottaison $Aa=Bb=Cc=c$, on aura $BC=b\,\fsin\alpha$.
+
+\page[2]{598}Que la proue se meuve dans la direction $CA$ avec une vîtesse égale $v$, où $v$ marque l'espace parcouru
+en une seconde de temps, \& en mettant $g$ pour la hauteur par laquelle un corps tombe dans le même temps, la hauteur
+qui répond à la vîtesse $v$, sera exprimée par $\dfrac{vv}{4g}$; ainsi, si l'eau choquoit perpendiculairement, avec
+cette vîtesse $v$, sur la face $ABba$, dont l'aire est $bc$, la force du choc seroit égale au poids d'un volume d'eau
+égal à $\dfrac{bcvv}{4g}$. Mais puisque le choc se fait sous un angle $\alpha$, sa force sera exprimée par
+$\dfrac{bcvv\,\fsin\alpha^2}{4g}$, \& sa direction $MN$ perpendiculaire à la face $AB$; de-là il naît une force selon
+la direction $AC$ égale à $bc\,\fsin\alpha\cdot\dfrac{vv\,\fsin\alpha^2}{4g}$, où $bc$ sinus $\alpha$ exprime la
+moitié de la plus grande largeur $BB$. Le double de cette force
+$2bc\,\fsin\alpha\cdot\dfrac{vv\,\fsin\alpha^2}{4g}$, donnera la partie de la résistance causée par le seul choc de
+l'eau sur la proue, \& cette expression convient avec la théorie ordinaire.
+
+Pour déterminer l'effet du frottement, je remarque d'abord qu'on ne sauroit douter que le frottement ne soit égal à une
+partie aliquote de toute la pression que l'eau exerce sur la surface entière de la proue: or cette pression est
+produite par une double cause, dont l'une est la propre pesanteur de l'eau, \& qui sur la face $ABab$ est égale à
+$\frac12bcc$; l'autre partie est la pression que le choc exerce sur la même face, qui est, comme j'ai fait voir,
+$\dfrac{bcvv\,\fsin\alpha^2}{4g}$. En prenant donc la fraction $\lambda$ pour la partie de la pression égale au
+frottement, la force qui en résulte sera $\frac12\lambda bcc+\dfrac{\lambda bcvv\,\fsin\alpha^2}{4g}$, dont la
+direction est la droite $AB$, ce qui donne pour la direction $AC$ la force
+$\frac12\lambda bcc\,\fcos\alpha+\dfrac{\lambda bcvv\,\fsin\alpha^2\,\fcos\alpha}{4g}$, dont le double donne l'effet du
+frottement sur l'une \& l'autre face.
+
+\page[3]{599}Enfin la base de la proue, dont l'aire est $ab\,\fsin\alpha$ \& la profondeur $C$, éprouve la pression
+$abc\,\fsin\alpha$; d'où il naît un frottement dans la direction même du mouvement, égal à $\lambda abc\,\fsin\alpha$;
+la somme de toutes les forces qu'éprouve la proue entière, tant du choc que du frottement de l'eau, contraires au
+mouvement du Vaisseau, sera donc
+\[\frac{bc\,\fsin\alpha}{2g}\cdot vv(\fsin\alpha^2+\lambda\,\fsin\alpha\,\fcos\alpha)
++\lambda bc(c\,\fcos\alpha+a\,\fsin\alpha).\]
+
+Pour faciliter l'application de cette formule aux expériences, on pourra mettre $v=\dfrac st$, où $s$ marque l'espace
+parcouru par le Vaisseau, \& $t$ le temps exprimé en secondes; \& puisque le poids moteur doit être égal à la
+résistance, pour produire ce mouvement, en le désignant par la lettre $P$, on aura cette équation,
+\[P=\frac{bc\,\fsin\alpha}{2g}\cdot\frac{ss}{tt}(\fsin\alpha^2+\lambda\,\fsin\alpha\,\fcos\alpha)
++\lambda bc(c\,\fcos\alpha+a\,\fsin\alpha),\]
+où $P$ doit être exprimé par un volume d'eau du même poids; de sorte qu'en mettant 140 marcs pour le poids d'un pied
+cube d'eau, on aura à peu-près
+\[\frac{P}{140}=\frac{bc\,\fsin\alpha}{2g}\cdot\frac{ss}{tt}(\fsin\alpha^2+\lambda\,\fsin\alpha\,\fcos\alpha)
++\lambda bc(c\,\fcos\alpha+a\,\fsin\alpha).\]
+En supposant le choc direct, de sorte qu'on puisse regarder l'angle $\alpha$ sensiblement égal à 90 degrés, \& son
+cosinus évanouissant, il y aura
+$\dfrac{P}{140}=\dfrac{bc\,\fsin\alpha^3}{2g}\cdot\dfrac{ss}{tt}+\lambda abc\,\fsin\alpha$; \& en négligeant le dernier
+terme, qui sera très-petit par rapport à l'autre, toutes les fois que la vîtesse $\dfrac st$ est considérable, la
+résistance, rapportée à la plus grande largeur de la proue, sera
+$bc\,\fsin\alpha\cdot\dfrac{ss}{2gtt}\cdot\fsin\alpha^2$, \& par conséquent proportionnelle au carré du sinus
+d'incidence, tout comme \page[4]{600}dans l'hypothèse commune. Mais en supposant l'angle d'incidence très-petit, \&
+$\fcos\alpha=1$, à peu-près, on aura
+\[\frac{P}{140}=\frac{bc\,\fsin\alpha}{2g}\cdot\frac{ss}{tt}(\fsin\alpha^2+\lambda\,\fsin\alpha)
++\lambda bc(c+a\,\fsin\alpha);\]
+d'où l'on voit, qu'à cause de la petitesse de $\fsin\alpha$, cette résistance approche à la raison du simple sinus; au
+moins s'écartera-t-elle beaucoup plus de la raison du carré, tout comme on a vu par les expériences. L'expression qui
+vient d'être trouvée pour la résistance, se rapporte donc uniquement à la figure de la proue du Vaisseau, \& j'ai même
+supposé que la pression de l'eau contre la poupe, contre-balance parfaitement celle qui agit sur la proue, tout comme
+il arrive dans l'état de repos: mais il est clair, que plus le mouvement d'un Vaisseau est rapide, plus l'eau aura de
+la peine à le suivre, \& partant la pression sur la poupe pourra devenir considérablement plus petite que celle que la
+proue soutient; il en doit résulter une augmentation de la résistance d'autant plus grande, que le mouvement est plus
+rapide. Outre cela, la poupe éprouvera aussi un frottement de la part de l'eau qui glisse sur sa surface: or il semble
+trop difficile de déterminer cet effet par aucune théorie; je me contente donc d'avoir assigné la résistance que l'eau
+exerce sur la seule proue.
+
+Tout reviendroit ici à connoître la juste valeur de la lettre $\lambda$, \& il me semble qu'on pourroit la déterminer
+assez exactement, moyennant quelques expériences faites de la manière que je vais indiquer.
+
+Soit $AA$, $BB$, un grand vase rempli d'eau,\note{In the margin: « Fig.\ 2. »} \& muni en bas d'un petit tuyau ouvert
+$bc$, auquel on puisse ajuster le tuyau $CE$, moyennant le col $BC$, qui, sans laisser sortir l'eau, doit glisser aussi
+légèrement qu'il est possible sur le petit tuyau $bc$ du vase; \& il est clair que l'eau, en coulant par le grand tuyau
+$BE$, exercera, pour l'entraîner \& pour le détacher du vase, une force qui pourra aisément surpasser le petit
+frottement du col $BC$ sur l'orifice $bc$. Qu'on attache à ce tuyau un fil qui, en passant sur la poulie $F$, porte un
+poids $p$, \page[5]{601}capable de retenir le tuyau, \& de vaincre la force de l'eau, ce poids se trouvera facilement
+par quelques expériences, \& diminué de l'effet du frottement du grand tuyau sur le petit, il donnera la fraction
+$\lambda$, puisque tant la pression de l'eau dans le tuyau, que sa surface intérieure, peut être exactement assignée:
+pour faciliter cette recherche, on tiendra le vase toujours rempli d'eau, afin que le mouvement soit uniforme
+aussi-bien que la pression.
+
+Après avoir établi ici les vrais principes, d'où il faut tirer la détermination de la résistance qu'éprouve la proue
+d'un Vaisseau, sans entrer dans la discussion de ce que la poupe y peut contribuer, je vais terminer ce petit Mémoire
+par l'application de ces principes à une proue de figure quelconque, déterminée par une équation entre trois variables.
+
+Soit la ligne $AB$ sur la surface de l'eau, l'axe de la proue\note{In the margin: « Fig.\ 3. »} \& la direction de son
+mouvement, dont la vîtesse $=v$; soient les trois ordonnées $AX=x$, $XY=y$, $YZ=z$, \& l'équation pour la figure de la
+proue $\pd z=p\pd x+q\pd y$; considérons la section verticale de la proue $EZ$, faite perpendiculairement à $YX$; soit
+\sic{$ZE$}\note{Read $ZL$, the normal of the curve $EZ$, whose foot is the point $L$ of what follows.} perpendiculaire
+sur $EZ$, \& on aura la sous-normale $YL=\dfrac{z\pd z}{\pd x}=pz$; donc, si $LN$ est parallèle à
+\sic{$Yx$},\note{Read $YX$.} ou perpendiculaire à la section, chaque droite $NZ$ sera aussi perpendiculaire à $EZ$.
+Concevons de la même manière une section verticale $FZ$, faite selon $XY$, \& perpendiculaire à $AX$, de sorte que
+\sic{$Zn$}\note{Read $ZM$.} soit perpendiculaire sur $FZ$, \& la sous-normale $YM$ sera
+$=-\dfrac{z\pd z}{\pd y}=-qz$; \& en tirant la droite $MN$, perpendiculaire à ce plan, toutes les droites $ZN$ seront
+aussi perpendiculaires à la courbe $FZ$.
+
+En complétant donc le parallélogramme $MYLN$, la droite $ZN$, perpendiculaire sur les courbes $EZ$ \& $FZ$, sera aussi
+perpendiculaire à la surface de la proue au point Z, \& partant $MN=YL=pz$, \& $LN=YM=-qz$; donc
+$ZL=\surdsign(YZ^2+YL^2)=z\surdsign(1+pp)$; il y aura donc dans le triangle rectangle $ZLN$, la droite
+\page[6]{602}$ZN=\text{\sic{$z(1+pp+qq)$}}$,\note{The root is missing: read $z\sqrt{1+pp+qq}$, as the value of
+$\cos\varphi$ below requires.} selon laquelle la pression de l'eau agit sur la proue.
+
+Soit l'angle $MNZ=\varphi$, \& on aura $\fcos\varphi=\dfrac{p}{\surdsign(1+pp+qq)}$ \& l'angle, sous lequel la
+direction de la course est inclinée sur la proue en $\mathrm{Z}=90^{\mathrm d}-\varphi$. La force de l'eau selon $ZN$,
+sera $\dfrac{vv}{4g}\,\fcos\varphi^2=\dfrac{vv}{4g}\cdot\dfrac{pp}{1+pp+qq}$, \& l'élément de la proue, qui répond à
+l'élément $\pd x\pd y$, sera $\pd x\pd y\surdsign(1+pp+qq)$; d'où l'on tire la résistance qui naît du choc de l'eau
+$=\dfrac{vv}{4g}\displaystyle\iint\dfrac{p^3\pd x\pd y}{1+pp+qq}$.
+
+Soit ensuite la pression en Z, égale à $\pi$, \& on aura $\pi=z+\dfrac{vv\,\fcos\varphi^2}{4g}$; \& puisque la friction
+$=\lambda\pi$, son effet contraire au mouvement sera $\dfrac{\lambda\pi q}{\surdsign(pp+qq)}$, \& l'effet total de la
+friction sera exprimé par
+\[\lambda\iint\frac{q\pd x\pd y\surdsign(1+pp+qq)}{\surdsign(pp+qq)}
+\Bigl(z+\frac{vv}{4g}\cdot\frac{pp}{1+pp+qq}\Bigr),\]
+qui, ajoutée à l'effet du choc, donne la résistance totale de la proue en question.
+
+Si l'on veut appliquer cette expression à une proue pyramidale $ABCD$,\note{In the margin: « Fig.\ 4. »} dont la
+longueur $AB=a$, la demi-largeur $BD=b$, \& la profondeur $CD=c$, on a l'équation $\dfrac zc=\dfrac xa-\dfrac yb$, \&
+partant $p=\dfrac ca$, \& $q=-\dfrac cb$. Donc, puisque $p$ \& $q$ sont des constantes, l'expression pour la résistance
+totale sera
+\begin{multline*}
+\frac{vv}{4g}\cdot\frac{b^3c^3}{\text{\sic{$aa+bb$}}+aacc+bbcc}\\
++\frac{\lambda ac\surdsign(aabb+aacc+bbcc)}{\surdsign(aa+bb)}
+\Bigl(\text{\sic{$\frac1b$}}+\frac{vv}{4g}\cdot\frac{bbc}{\text{\sic{$aa+bb$}}+aacc+bbcc}\Bigr)
+\end{multline*}
+\note{Read $aabb$ for $aa+bb$ in both denominators, as in the root. The first term in the bracket must be a number, not
+$1/b$. Integrated over both halves of the prow, with $q$ taken positive, the formulas above give exactly the printed
+expression with $\frac13$ in this place (the integral of $z$ is $\frac13abc$, the volume of the prow). Perhaps the
+manuscript had $\frac16$, which was read as $\frac1b$; that would be the value for one half of the prow, while the
+other terms are for both.}
+
+\end{document}

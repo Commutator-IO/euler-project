@@ -1,0 +1,331 @@
+% Transcription — Leonhard Euler, E783, « De curvis algebraicis, quarum omnes arcus per arcus circulares metiri
+% liceat », Mémoires de l'Académie Impériale des Sciences de St. Pétersbourg 11 (presented 20 August 1781, publ.
+% 1830), pp. 114–124 (no. XII of the volume); Opera Omnia I.21, pp. 262–273 (Euler Archive page, checked 2026-12-22).
+% From the scan of the posthumous printing of 1830, the first: Euler Archive,
+% https://scholarlycommons.pacific.edu/euler-works/783/ (archives/E783.pdf, 11 PDF pages: PDF p. n = p. n+113;
+% order and numbers checked on the page numbers). Euler was dead 47 years when it was printed; no author's name
+% stands at its head.
+% Pass: Claude, 2026-12-22 — first pass, unchecked against the scan by a human.
+% Normalised: the printer's -+ as +; words broken across lines and pages joined; the signature lines at the foot of
+% the pages left out; full stops doubled by specks dropped; letterspaced words set in italics. The sign of the
+% amplitude in Section 8, an 8 open at the top, is set as a small 8. Otherwise as printed.
+% Figures 2–5 are cited in the margin; the plate is not in the scan.
+% The theorem withdrawn in Sections 1 and 2 is Theorem II of E590 (Opuscula analytica 2, pp. 82–87): see the note.
+% Checked with mpmath (20 digits): arc = omega, radius of curvature, and the curve of the Supplement the same as the
+% first, for n = 2, 3, 3/2, 8/7, at 9 to 13 points each; all the numbers of Sections 13–17. By hand: the integrals,
+% and that the curve is algebraic exactly when n is rational. With sympy: the equation of the curve n = 2, of the
+% sixth order and irreducible.
+% Slip that seems Euler's own: p. 120, t = 2,7321 for 2,5425; four later numbers of Section 16 are wrong with it.
+% Misprints kept with sic, each with a note: p. 115 (a square missing), p. 116 (a word missing, magnum), p. 117
+% (= for a minus or an equation cut short, Z for z), p. 118 (a square too many), p. 119 (a word missing), p. 120 (a
+% word missing), p. 123 (quandranti, theta for beta).
+% Not checked: the order of the curves for n other than 2; the Opera Omnia text.
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\enestrom{783}
+\worktitle{De curvis algebraicis, quarum omnes arcus per arcus circulares metiri liceat}
+\source{Mémoires de l'Académie Impériale des Sciences de St. Pétersbourg 11 (1830)}
+\pages{114}{124}
+\newcommand{\head}[1]{\begin{center}#1\end{center}}
+\DeclareMathOperator{\tg}{tag}
+\DeclareMathOperator{\Atag}{A\,tag}
+\newcommand{\am}{\text{\footnotesize 8}}
+\allowdisplaybreaks
+\emergencystretch=3em
+\begin{document}
+
+\page[1]{114}
+
+\begin{center}
+XII.\\[4pt]
+DE\\[2pt]
+{\Large CURVIS ALGEBRAICIS}\\[2pt]
+QUARUM OMNES ARCUS PER ARCUS CIRCULARES\\ METIRI LICEAT.\\[6pt]
+\rule{6cm}{0.6pt}\\
+{\small Conventui exhibita die 20.\ Aug.\ 1781.}\\[-4pt]
+\rule{6cm}{0.6pt}
+\end{center}
+
+§. 1. Non dubitavi ante aliquot annos istam propositionem tanquam insigne theorema in medium proferre: quod praeter
+circulum nulla detur curva algebraica, cujus arcubus omnibus aequales arcus circulares assignari
+queant.\note{This is Theorem II of E590, « Theoremata quaedam analytica, quorum demonstratio adhuc desideratur »
+(Opuscula analytica 2, 1785, pp.~76--90; written in 1775 according to the Euler Archive), p.~82: « Praeter circulum
+nulla datur curua algebraica, cuius singuli arcus per arcus circulares simpliciter exprimi queant. » What follows
+fits it too: E590 gives reasons and no proof (Sections 10--17), the chief of them that no such curve had yet been
+found. The printing of E590 is later than the present paper of 1781, so that « in medium proferre » presumably means that
+it was laid before the Academy; E590 was printed without a word of this withdrawal. E780, Section 1, recalls the same theorem.}
+Plures etiam adduxi rationes satis probabiles, quae me in hac opinione confirmabant, quanquam probe perspexi eas a
+perfecta demonstratione adhuc plurimum distare. Praecipua autem ratio mihi erat, quod, postquam in hoc argumento
+plurimum elaborassem, nullam tamen hujusmodi curvam elicere potuerim.
+
+§. 2. Quamobrem, cum nuper in simili argumento occupatus in genere binas curvas algebraicas investigassem, quae
+communi rectificatione gauderent, indeque infinitas curvas algebraicas investigassem, quarum longitudo per arcus
+parabolicos metiri liceret, tum vero etiam infinitas curvas algebraicas, cum Ellipsi eadem rectificatione gaudentes,
+maxime obstupui, quod, etiamsi ellipsin in circulum converterem, nihilominus curvae inventae a circulo essent
+diversae. Sententiam igitur meam hic solenniter retractans methodum facilem exponam cujus ope innumerabiles curvae
+algebraicae inveniri possunt, quarum omnes arcus circularibus sunt aequales.\note{The withdrawal is right: the curves
+below do what is claimed, see the notes to Sections 6 and 12. The companion of the theorem, that no algebraic curve
+has its arcs equal to logarithms (E590, Theorem III, recalled in E780, Section 1), is not withdrawn here; it is
+false as well, see the note to it in the transcription of E590.}
+
+\page[2]{115}
+
+§. 3. Proposito igitur circulo centro $c$, radio $ca$ descripto, concipiamus curvam AZ ita comparatam ut ejus arcus
+indefinitus AZ semper aequalis sit arcui indefinito illius circuli $az$, quo vocato $az=\omega$ sit quoque arcus
+$\mathrm{AZ}=\omega$.\note{In the margin: Fig. 2. 3. The plate is not in the scan.} Hanc jam curvam ad centrum quoddam
+fixum C refero, ejusque naturam per aequationem inter distantiam $\mathrm{CZ}=z$ et angulum $\mathrm{ACZ}=\phi$
+investigabo, ut quaesito satisfiat. Cum igitur hinc sit arcus $\mathrm{AZ}=\int\surd\overline{\partial
+z^2+zz\partial\phi^2}$ fieri debet $\partial\omega^2=\partial z^2+zz\partial\phi^2$, unde deducitur
+$\partial\phi=\frac{\text{\sic{$\surd\overline{\partial\omega-\partial z^2}$}}}{z}$,\note{Read
+$\partial\omega^2-\partial z^2$, as three lines below.} ubi ergo totum negotium huc redit ut ejusmodi relatio inter
+$z$ et $\omega$ exquiratur, quae integrale hujus formulae
+$\phi=\int\frac{\surd\overline{\partial\omega^2-\partial z^2}}{z}$ per arcum circularem simpliciter exprimat.
+
+§. 4. Observavi autem hoc satis commode praestari posse si statuamus distantiam $\mathrm{CZ}=b+\cos\omega$, quem in
+finem sumo intervallum $cb=b$, ac demisso ex $z$ perpendiculo $zp$ fiet $cp=\cos\omega$, sicque distantia CZ semper
+aequalis capi debet intervallo $bp$. Unde patet pro initio A nostrae curvae fore distantiam $\mathrm{CA}=ba=b+1$. Cum
+igitur hinc fiat $\partial z=-\partial\omega\sin\omega$ formula differentialis pro $\partial\phi$ data, posito
+$z=b+\cos\omega$, induet hanc formam satis concinnam $\partial\phi=\frac{\partial\omega\cos\omega}{b+\cos\omega}$
+cujus ergo integrale arcui circulari aequale esse debet.
+
+§. 5. Ista autem formula sponte in has partes discerpitur:
+$\partial\phi=\partial\omega-\frac{b\partial\omega}{b+\cos\omega}$, quarum prima per se est elementum circuli. Pro
+altera parte ponamus $\tg\frac12\omega=t$, fietque $\partial\omega=\frac{2\partial t}{1+tt}$; tum vero fit
+$\sin\frac12\omega=\frac{t}{\surd\overline{1+tt}}$ et $\cos\frac12\omega=\frac{1}{\surd\overline{1+tt}}$, unde
+colligitur:
+\[\cos\omega=\cos\tfrac12\omega^2-\sin\tfrac12\omega^2=\tfrac{1-tt}{1+tt}.\]
+Erit ergo $b+\cos\omega=\frac{b+1+(b-1)tt}{1+tt}$, sicque erit
+$\frac{b\partial\omega}{b+\cos\omega}=\frac{2b\partial t}{(b+1)+(b-1)tt}$ cujus integratio semper ad arcum circularem
+reducitur dummodo fuerit $b>1$.
+
+\page[3]{116}
+
+§. 6. Ad hoc integrale inveniendum notetur esse in genere
+\[\int\tfrac{\partial t}{f+gtt}=\tfrac{1}{\surd fg}\Atag\tfrac{t\surd g}{\surd f},\]
+unde pro nostro casu erit angulus $\phi=\omega-\frac{2b}{\surd\overline{bb-1}}\Atag t\surd\frac{b-1}{b+1}$. At vero ut
+horum angulorum differentia geometrice assignari queat necesse est ut coëfficiens $\frac{2b}{\surd\overline{bb-1}}$
+sit numerus rationalis; atque adeo jam evidens est, quoties hoc contigerit, semper prodituram esse curvam algebraicam
+AZ cum circulo proposito arcus aequales habentem.\note{Both halves are true. With
+$n=\frac{b}{\surd\overline{bb-1}}$ and $u=t\surd\frac{b-1}{b+1}$ the point of the curve is
+$x+iy=(b+\cos\omega)\,e^{i\omega}\bigl(\frac{1-iu}{1+iu}\bigr)^{n}$, where $e^{i\omega}=\frac{1+it}{1-it}$; the last
+power is an algebraic function of $t$ exactly when $n$ is rational. That the arc is $\omega$ was also computed for
+$n=2,3,\frac32,\frac87$.}
+
+§. 7. Cum sit $z=b+\cos\omega$ plures egregiae proprietates hujus curvae se offerunt, quas probe notari conveniet;
+namque si ad Z ducatur tangens ZT et vocetur angulus $\mathrm{CZT}=\psi$, erit
+$\sin\psi=\frac{z\partial\phi}{\partial\omega}$; ergo, ob $\partial\phi=\frac{\partial\omega\cos\omega}{b+\cos\omega}$
+erit $\sin\psi=\cos\omega$, ita ut angulus CZT semper aequetur $90^\circ-\omega$, ideoque, ob $\mathrm{AZ}=\omega$
+semper erit $\psi=\frac{\pi}{2}-\omega$, denotante $\frac{\pi}{2}$ angulum rectum. Hinc si ex C in tangentem demittatur
+perpendiculum CT, erit
+\[\mathrm{CT}=z\sin\psi=z\cos\omega=(b+\cos\omega)\cos\omega.\]
+Posito autem hoc perpendiculo $\mathrm{CT}=p$, constat semper esse radium osculi curvae $=\frac{z\partial z}{\partial
+p}$. Cum igitur sit
+\[z\partial z=-\partial\omega\sin\omega\,(b+\cos\omega)\text{ et }
+\partial p=-\partial\omega\sin\omega\,(b+2\cos\omega),\]
+erit radius osculi curvae in Z, quem vocemus $r=\frac{b+\cos\omega}{b+2\cos\omega}$ qui ergo in initio, ubi $\omega=0$
+erit $r=\frac{b+1}{b+2}$, ideoque minor quam in circulo. At vero pro arcu $\omega=\frac{\pi}{2}$ erit $r=1$, ideoque
+radio circuli aequalis. Sumto autem $\omega=\pi$ erit $r=\frac{b-1}{b-2}$. Unde patet, nisi sit $b>2$ hunc radium
+osculi fieri negativum, sive in plagam contrariam vergere, ideoque interea curvam punctum flexus contrarii esse passam,
+quod eveniet, ubi $\cos\omega=-\frac{b}{2}$, quod \sic{ergo $\omega=90^\circ$}\note{A word is missing: ergo inter
+$\omega=90^\circ$.} et $\omega=180^\circ$ cadet. Hocque loco radius osculi erit infinite \sic{magnum}.\note{Read
+magnus.} Praeterea cum sit $\partial\phi=\frac{\partial\omega\cos\omega}{b+\cos\omega}$, manifestum est
+\page[4]{117}curvam supra axem ascendere, sive angulum $\mathrm{ACZ}=\phi$ augeri ab $\omega=0$ ad $\omega=90^\circ$
+hinc autem istum angulum iterum decrescere atque adeo curvam axem AC secare antequam fiat $\omega=180^\circ$ quia tum
+angulus $\phi$ fiet negativus. Quia enim posito $\omega=180^\circ$ fit $t=\infty$ ideoque $\Atag
+t\surd\frac{b-1}{b+1}=90^\circ$, ideoque
+\[\text{\sic{$\phi=\omega=180^\circ$}}\bigl(1-\tfrac{b}{\surd\overline{bb-1}}\bigr),\text{ ubi }
+\tfrac{b}{\surd\overline{bb-1}}>1.\note{The second member is $\phi$ alone, not $\omega$, which is $180^\circ$ here:
+read $\phi=180^\circ(1-\ldots)$.}\]
+
+§. 8. Ex radio osculi invento $r=\frac{b+\cos\omega}{b+2\cos\omega}$ etiam commode assignari potest amplitudo curvae
+$\mathrm{AZ}=\omega$. Si enim amplitudo ponatur $\am$,\note{The sign printed is an 8 open at the top, a letter and not
+the number.} erit $\partial\am=\frac{\partial\omega}{r}=\frac{\partial\omega(b+2\cos\omega)}{b+\cos\omega}$, hoc est
+erit
+\[\partial\am=\partial\omega+\tfrac{\partial\omega\cos\omega}{b+\cos\omega}=\partial\omega+\partial\phi,\]
+sicque amplitudo $\am$ semper aequatur summae angulorum $\omega$ et $\phi$, quamdiu scilicet angulus $\phi$ supra axem
+cadit. Si enim infra axem cadat negative accipi debet. Cum autem amplitudo curvae continuo augeatur quamdiu curva AZ
+versus eandem partem est concava. Postquam autem coepit in partem contrariam vergere, quod evenit, ubi punctum flexus
+contrarii datur (jam notavimus tale punctum occurrere ubi $b+2\cos\omega=0$, seu, ubi $\cos\omega=-\frac{b}{2}$) tum,
+cum sit $z=b+\cos\omega$, fiet $z=\frac12b$ ita ut punctum flexus contrarii semper incidat in distantiam
+$\mathrm{CZ}=\frac12b$; unde colligimus, curvam ab initio A, ubi \sic{$\mathrm Z$}\note{Read $z$, the distance CZ.}
+$=b+1$ concavitatem axi obvertere donec fiat distantia $z=\frac12b$, et quamdiu distantia minor fuerit quam $\frac12b$,
+concavitatem in partem contrariam vergi, id quod evenire nequit, nisi fuerit $b<2$, quia $b-1$ minima distantia curvae
+a centro C, quamobrem si fuerit $b>2$ tota curva nusquam habebit punctum flexus contrarii.
+
+§. 9. Cum autem nostrae curvae algebraicae fieri nequeant, nisi haec formula $\frac{b}{\surd\overline{bb-1}}$ aequetur
+numero rationali, quem ponamus $n$, hinc vicissim colligitur $b=\frac{n}{\surd\overline{nn-1}}$. Tum igitur erit
+angulus ACZ
+\page[5]{118}
+\[=\phi=\omega-2n\Atag t\surd\tfrac{b-1}{b+1},\]
+ubi est $t=\tg\frac12\omega$. Hic igitur erit:
+\[\tfrac{b-1}{b+1}=\tfrac{n-\surd\overline{nn-1}}{n+\surd\overline{nn-1}}=\tfrac{1}{(n+\surd\overline{nn-1})^2}\]
+sicque erit $t\surd\frac{b-1}{b+1}=\frac{t}{n+\surd\overline{nn-1}}$. Quia igitur necessario sumi debet $n>1$ manifestum
+est istam tangentem $t\surd\frac{b-1}{b+1}$ semper minorem esse quam $t$. Ponamus ergo brevitatis gratia
+$t\surd\frac{b-1}{b+1}=u$, et vocemus angulum cujus tangens est $u=\theta$, habebimus hanc formulam
+$\phi=\omega-2n\theta$, unde deducitur sequens
+
+\head{\textit{Constructio geometrica curvarum quaesitarum.}}
+
+§. 10. Monstrabimus igitur, quomodo pro quovis circuli puncto $z$ punctum ei respondens Z in qualibet curva quaesita
+definiri queat. Sumto nimirum pro $n$ numero quocunque rationali unitate majore, capiatur
+$b=\frac{n}{\surd\overline{nn-1}}=cb$; tum vero ex arcu $az=\omega$ habebitur $t=\tg\frac12\omega$, hincque etiam
+innotescet
+\[u=t\surd\tfrac{b-1}{b+1}=\text{\sic{$\tfrac{t}{(n+\surd\overline{nn-1})^2}$}}.\note{Read
+$\frac{t}{n+\surd\overline{nn-1}}$, without the square, as in Section 9.}\]
+Nunc abscindatur in circulo arcus cujus
+tangens est $u$ qui ponatur $=\theta$ et quia $n$ est numerus rationalis geometrice assignabitur $=2n\theta$; quo facto
+construatur angulus ACZ aequalis differentiae angulorum $\omega$ et $2n\theta$, ut scilicet fiat
+$\phi=\omega-2n\theta$ quo facto sumatur distantia $\mathrm{CZ}=b+\cos\omega=bp$ hocque modo pro singulis circuli
+punctis $z$ determinabuntur puncta correspondentia Z curvae quaesitae.
+
+§. 11. Hinc patet, quando arcus $az=\omega$ evanescit, tum punctum Z incidere in ipsum punctum A existente
+$\mathrm{CA}=ba$. At vero sumto arcu $az=180^\circ=\pi$, quia tum fit $t=\tg\frac12\pi=\infty$, erit etiam $u=\infty$,
+unde $\theta=90^\circ$. Pro hoc ergo casu fiet angulus $\phi=180^\circ-2n\cdot90^\circ=\pi(1-n)$. Quare cum semper sit
+$n>1$, angulus $\phi$ ad alteram axis partem cadet, eritque hic \page[6]{119}angulus $=\pi(n-1)$. Distantia vero puncti
+respondentis a centro C erit $b-1$, quae est minima distantia ad quam nostra curva versus centrum accedere potest.
+Sufficiet autem hoc modo tractum curvae tantum a distantia maxima $b+1$, usque ad minimam $b-1$ descripsisse propterea
+quod ultra hos terminos curva utrinque aequaliter porrigitur, unde intelligitur, tam distantiam maximam, quam minimam
+fore curvae diametros. Denique etiam ultro patet, longitudinem curvae a \sic{distantia}\note{A word is missing: a
+distantia maxima.} ad sequentem minimam semiperipheriae circuli propositi aequari. Et quia angulus inter maximam et
+minimam distantiam qui est $(n-1)\pi$ cum peripheria circuli est commensurabilis sequitur numerum diametrorum semper
+esse debere finitum.
+
+§. 12. Hinc etiam intelligitur quomodo aequationem inter coordinatas $\mathrm{CP}=x$ et $\mathrm{PZ}=y$ erui oporteat.
+Cum enim sit $\tg\phi=\frac yx$ et $\tg\frac12\phi=\surd\frac{z-x}{z+x}$, cui aequari debet
+$\tg(\frac12\omega-n\theta)$. Quia vero posuimus $\tg\frac12\omega=t$, erit $\cos\omega=\frac{1-tt}{1+tt}$, unde ob
+$z=b+\frac{1-tt}{1+tt}$ elicitur $tt=\frac{b+1-z}{z-b+1}$ hincque
+$uu=\frac{b-1}{b+1}tt=\frac{bb-1-(b-1)z}{(b+1)z-bb+1}$, sicque $t$ et $\omega$ per functiones ipsius $z$, ideoque etiam
+$\tg n\theta$ per talem functionem exprimetur, unde etiam tangens anguli $\frac12\omega-n\theta$ per functionem solius
+$z$ definietur. Hinc sumtis quadratis formula $\frac{z-x}{z+x}$ aequatur functioni rationali ipsius $z$, quae aequatio
+denique ob $z=\surd\overline{xx+yy}$ sumendis quadratis ad aequationem rationalem inter $x$ et $y$ reducitur, quae autem
+plerumque ad plurimas dimensiones assurgit, siquidem pro casu simplicissimo quo $n=2$ ad sextum ordinem
+ascendit.\note{The order is right. For $n=2$ put $e^{i\omega}=w$; then
+$x+iy=\frac{(w+\surd3)^3}{2(3w+\surd3)}$, and with $s=xx+yy$ the equation of the curve is
+$27s^3-162xss+(351xx+108yy)s-324xs+108s-4=0$, which does not split into factors. For $n$ not an integer the square of
+$\tg n\theta$ is in general no rational function of $z$, but still an algebraic one.}
+
+\head{\textit{Descriptio curvae simplicissimae}\\ quo $n=2$.}
+
+§. 13. Hic ergo ob $n=2$ erit $b=\frac{2}{\surd3}=\sec30^\circ$ ideoque proxime $b=1,1547$. Maxima igitur curvae
+distantia a centro C,\note{In the margin: Fig. 4.} \page[7]{120}seu quasi apsis summa erit $\mathrm{CA}=b+1=2,1547$ ad
+quam curva est normalis, ibique radius osculi erit $r=\frac{b+1}{b+2}=0,6830$. Minima distantia erit $b-1=0,1547$ quae
+a maxima distabit angulo $-180^\circ$, ideoque in axem AC continuatum cadet, quae sit CI, ubi curva iterum ad axem erit
+normalis. At vero radius osculi in I erit $\frac{b-1}{b-2}=-0,1830$. Longitudo autem curvae ab abside summa A ad imam I
+protensae aequabitur semiperipheriae circuli radio 1 descripti.
+
+§. 14. Pro aliis curvae punctis memorabilibus definiendis sumto arcu $\mathrm{AZ}=\omega$ erit distantia
+$\mathrm{CZ}=b+\cos\omega$. Pro angulo autem $\mathrm{ACZ}=\phi$ habebimus $\tg\frac12\phi=\tg(\frac12\omega-2\theta)$,
+ubi posito $\tg\frac12\omega=t$ erit $\tg\theta=u=t\surd\frac{b-1}{b+1}=0,2679\,t$, et vicissim
+$t=u\surd\frac{b+1}{b-1}=3,7321\cdot u$. Cum igitur sit $\tg\theta=u$ erit $\tg2\theta=\frac{2u}{1-uu}$, unde fit
+$\tg(\frac12\omega-2\theta)=\frac{t(1-uu)-2u}{1-uu+2tu}=\tg\frac12\phi$.
+
+§. 15. Sumamus nunc arcum $\mathrm{AE}=90^\circ=\frac12\pi$ eritque distantia $\mathrm{CE}=b$ et angulus
+$\psi=90^\circ-\omega=0$ unde patet rectam CE \sic{curvam E}\note{A word is missing: curvam in E.} tangere, ibique
+radium osculi fore $=1$. Pro angulo ACE investigando habemus $t=1$ et $u=0,2679=\tg\theta$. Erit ergo angulus
+$\theta=15^\circ,0'$, ideoque $\frac12\phi=15^\circ,0'$, hocque modo erit angulus $\mathrm{ACE}=30^\circ$.
+
+§. 16. Hinc igitur curva ad axem appropinquabit eumque mox secabit in F, ubi ergo, cum fiat $\phi=0$ erit
+$t(1-uu)=2u$ sive $3,7321(1-uu)=2$, unde reperitur $uu=0,4641$, hincque $t=\text{\sic{$2,7321$}}$.\note{This is a slip
+of calculation, and seems Euler's own, since all that follows is computed from it. From $uu=0,4641$ comes $u=0,6812$ and
+$t=3,7321\cdot u=2,5425$. Hence $\frac12\omega=68^\circ,32'$ and $\omega=137^\circ,4'$ (exactly $\cos\omega=1-\surd3$),
+the angle with the axis is $47^\circ,4'$, the distance $\mathrm{CF}=1-\frac{1}{\surd3}=0,4226$, and the radius of
+curvature $-\frac{1+\surd3}{2}=-1,3660$. For $\omega=139^\circ,48'$ the angle $\phi$ is not $0$ but
+$-5^\circ,3'$.} Erit ergo $\frac12\omega=69^\circ,54'$, ideoque $\omega=139^\circ,48'$. Unde patet curvam hic ad axem
+sub angulo $49^\circ,48'$, esse inclinatam, distantiam vero fore $\mathrm{CF}=b-\sin(49^\circ,48')=0,3909$. Radius
+osculi hoc loco erit $=-1,0483$. Hic ergo curva jam in contrariam partem est inflexa ideoque punctum flexus contrarii
+praecessit punctum F.
+
+\page[8]{121}
+
+§. 17. Ad hoc ergo punctum, quod sit in G inveniendum jam supra notavimus id incidere ubi distantia
+$\mathrm{CG}=\frac12b=0,5773$, ita ut $\cos\omega=-\frac12b$ ideoque $\omega=125^\circ,16'$. Quare hoc loco curva ad
+rectam CG inclinatur sub angulo $35^\circ,16'$. Quia porro est $\frac12\omega=62^\circ;38'$, erit $t=1,9319$, hincque
+porro $u=0,5176$, quae est tangens anguli $\theta$ qui consequenter erit $27^\circ,22'$ ergo $\frac12\phi=7^\circ,54'$,
+consequenter angulus $\mathrm{FCG}=15^\circ,48'$. Ex his autem principalibus curvae punctis tractus curvae facile satis
+exacte describi poterit, unde cum recta AI simul curvae sit diameter tota curva habet hanc figuram.
+
+\head{\textit{Supplementum.}}
+
+§. 18. Solutio sequentis problematis non parum elegantis omnes curvas methodo praecedente inventas multo facilius et
+commodius largietur.
+
+\head{\textit{Problema.}}
+
+\textit{Invenire curvam EZ ad punctum fixum C relatam, cujus quilibet arcus EZ ad angulum EZC ubique eandem teneat
+rationem.}\note{In the margin: Fig. 5.}
+
+\head{\textit{Solutio.}}
+
+§. 19. Hic igitur statim patet, arcum curvae EZ, quia angulo EZC est proportionalis aequalem fore arcui circulari
+eundem angulum metientis, ideoque si hae curvae fuerint algebraicae eas scopo nostro esse satisfacturas. Ad eas
+inveniendas ponamus angulum $\mathrm{ECZ}=\phi$ et distantiam $\mathrm{CZ}=z$ ut habeamus pro situ proximo
+$\mathrm{ZS}=z\partial\phi$ et $z\mathrm S=\partial z$. Ponamus nunc angulum $\mathrm{EZC}=\omega$, arcum vero
+$\mathrm{EZ}=a\omega$ et quia omnes curvae similes ad idem punctum C relatae aeque satisfaciunt sumere licebit $a=1$, ut
+sit arcus $\mathrm{EZ}=\omega$, ejusque ergo elementum $\mathrm Zz=\partial\omega$ et nunc triangulum
+$\mathrm Zz\,\mathrm S$ statim praebet has duas aequationes:
+\[\partial z=\partial\omega\cos\omega\text{ et }z\partial\phi=\partial\omega\sin\omega.\]
+
+\page[9]{122}
+
+§. 20. Prior harum aequationum integrata statim dat $z=b+\sin\omega$, unde ex altera fit
+$\partial\phi=\frac{\partial\omega\sin\omega}{b+\sin\omega}$. Hinc statim manifestum est, in puncto E, ubi arcus EZ
+evanescit fore etiam angulum $\omega=0$, ideoque distantiam $\mathrm{CE}=b$, et hanc rectam CE fore curvae tangentem in
+ipso initio E.
+
+§. 21. Pro elemento ergo angulari $\partial\phi$ habemus
+\[\partial\phi=\partial\omega-\tfrac{b\partial\omega}{b+\sin\omega},\text{ ideoque }
+\phi=\omega-\int\tfrac{b\partial\omega}{b+\sin\omega},\]
+ad quam formulam integrandam ponamus $\tg\frac12\omega=t$ unde fit
+\[\sin\omega=\tfrac{2t}{1+tt}\text{ et }\partial\omega=\tfrac{2\partial t}{1+tt},\]
+unde oritur formula $\frac{b\partial\omega}{b+\sin\omega}=\frac{2b\partial t}{b(1+tt)+2t}$. Ponamus
+$\frac1b=\cos\beta$ ut oriatur $\frac{b\partial\omega}{b+\sin\omega}=\frac{2\partial t}{1+tt+2t\cos\beta}$, cujus
+formulae integrale semper exprimet arcum circuli, si modo fuerit $b>1$ et $\frac1b$ per cosinum cujuspiam anguli referri
+queat. Constat autem hujus formulae integrale fore $=\frac{2}{\sin\beta}\Atag\frac{t\sin\beta}{1+t\cos\beta}$, ita ut
+jam nacti simus hanc aequationem: $\phi=\omega-\frac{2}{\sin\beta}\Atag\frac{t\sin\beta}{1+t\cos\beta}$; unde patet,
+quoties $\sin\beta$ fuerit numerus rationalis, istum angulum semper geometrice assignari posse, ideoque curvam nostram
+fore algebraicam, et quia angulum $\beta$ infinitis modis accipere licet, simul reperiri innumerabiles curvas algebraicas
+scopo nostro satisfacientes, quippe quarum omnes arcus per arcus circulares mensurantur. Evidens autem est has curvas
+cum iis quas ante invenimus perfecte convenire, quia hic tantum aliud principium est assumtum in E.
+
+§. 22. Quoniam igitur $\sin\beta$ debet esse numerus rationalis, ponamus $\frac{1}{\sin\beta}=n$, ita ut $n$ sit numerus
+quicunque unitate major sive integer sive fractus, ac posito br.\ gratia:
+\[\Atag\tfrac{t\sin\beta}{1+t\cos\beta}=\theta\text{ erit }\phi=\omega-2n\theta;\]
+qui ergo angulus in principio, ubi $\omega=0$, etiam evanescit. Erit \page[10]{123}igitur
+$\frac12\phi=\frac12\omega-n\theta$, ac positis coordinatis orthogonalibus $\mathrm{CP}=x$ et $\mathrm{PZ}=y$ erit
+$\tg\phi=\frac yx$ et $\tg\frac12\phi=\frac{y}{z+x}=\surd\frac{z-x}{z+x}$. Cum porro sit
+$z=b+\sin\omega=b+\frac{2t}{1+tt}$, patet etiam $t$ aequari functioni ipsius $z$, hincque etiam $\tg\theta$, ita ut hinc
+pro quovis casu aequatio inter coordinatas orthogonales $x$ et $y$ erui queat.
+
+§. 23. Investigemus nunc praecipua puncta hujus curvae, ac primo quidem capiamus arcum
+$\mathrm{EA}=90^\circ=\frac{\pi}{2}$, eritque angulus $\omega$ rectus et distantia CA ad curvam erit normalis, simulque
+erit curvae diameter, circa quam curva utrinque pari tractu protenditur. Hic igitur erit $\tg\frac12\omega=t=1$, ideoque
+$\tg\theta=\frac{\sin\beta}{1+\cos\beta}=\tg\frac12\beta$, ita ut $\theta=\frac12\beta$, unde invento hoc angulo $\beta$,
+cujus cosinus est $\frac1b$ erit angulus $\mathrm{ECA}=\frac{\pi}{2}-n\beta$. Ipsa autem distantia CA erit $b+1$, quae
+erit maxima, ad quam curva pertingere potest.
+
+§. 24. Consideremus nunc portionem hujus curvae a puncto E retro protensam, ac sumamus arcum EI
+\sic{quandranti}\note{Read quadranti.} aequalem, unde statui oportebit $\omega=-\frac{\pi}{2}$ atque in hoc puncto I
+erit distantia $\mathrm{CI}=b-1$, quae est omnium minima ad quam curva descendere potest, hicque iterum erit CI ad curvam
+normalis, pariterque ejus diameter, unde sufficiet curvam tantum ab A per E usque ad I descripsisse.
+
+§. 25. Hoc igitur casu ob $t=-1$, erit $\theta=\Atag\frac{-\sin\beta}{1-\cos\beta}$, sicque iste angulus $\theta$ erit
+negativus, ejusque tangens \sic{$\frac{\sin\theta}{1-\cos\theta}$},\note{Read
+$\frac{\sin\beta}{1-\cos\beta}$, the sign left aside, as the next words show.} quae expressio est cotangens anguli
+$\frac12\beta$, sicque erit $-\theta=\frac{\pi}{2}-\frac12\beta$, unde prodit angulus
+$\mathrm{ECI}=\phi=-\frac{\pi}{2}+2n(\frac{\pi}{2}-\frac12\beta)=(n-\frac12)\pi-n\beta$, quamobrem angulus inter
+distantiam maximam $\mathrm{CA}=b+1$ et minimam $\mathrm{CI}=b-1$ interceptus erit $\mathrm{ACI}=(n-1)\pi$, prorsus uti
+supra est inventus.
+
+\page[11]{124}
+
+§. 26. Consideremus denique casum quo arcus EZ semiperipheriae aequalis accipitur sive $\omega=\pi$, ubi ergo distantia
+curvam iterum tanget; tum igitur erit $t=\infty$ et $\tg\theta=\tg\beta$ ideoque $\theta=\beta$, sicque erit angulus
+$\phi=\pi-2n\beta$, qui est duplo major quam angulus ECA, prorsus ut indoles diametri postulat. Ceterum hic notasse
+juvabit, omnes formulas hic inventas ad praecedentes reduci posse, si loco $t$ scribatur $\frac{1-t}{1+t}$, simulque
+angulus $\phi$ minuatur angulo $\mathrm{ECA}=\frac{\pi}{2}-n\beta$.\note{With this change $\phi$ comes out with the
+opposite sign: $\phi-\mathrm{ECA}=-(\omega'-2n\theta')$, where $\omega'=\frac{\pi}{2}-\omega$ is the arc counted from A;
+the arcs are now counted from A towards E.}
+
+\begin{center}\rule{4cm}{0.6pt}\end{center}
+
+\end{document}

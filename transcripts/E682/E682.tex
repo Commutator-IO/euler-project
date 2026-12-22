@@ -1,0 +1,217 @@
+% Transcription — Leonhard Euler, E682, « Von dem Drucke eines mit einem Gewichte beschwerten Tisches auf eine Fläche.
+% Aus den Papieren des sel. Leonhard Eulers gezogen, von Jakob Bernoulli », Archiv der reinen und angewandten Mathematik,
+% ed. C. F. Hindenburg, Band 1, Heft 1 (written 1783, publ. 1794), pp. 74–80, with a plate; Opera Omnia II.9, pp. 407–412
+% (Euler Archive page, checked 2026-12-22; it gives « auf einer Flaeche » in the title, the print has « eine »).
+% AUTHORSHIP OF THE WORDS. This is not a paper sent to the press by Euler but an extract from one of his notebooks, made
+% by Jakob Bernoulli (1759–1789). Bernoulli says that he gives the first part (the table with three feet, pp. 74–76) in
+% Euler's own words; what is in square brackets in the print is his. The second part (from « Es ist schwer das », p. 76)
+% was in Latin: what is printed is Bernoulli's German translation, not Euler's words. The first paragraph is
+% Bernoulli's; the footnote on p. 74, signed H., is the editor's. All of them are transcribed here.
+% From the scan of the original printing: Euler Archive,
+% https://scholarlycommons.pacific.edu/euler-works/682/ (archives/E682.pdf, 8 PDF pages: PDF p. n = p. n+73 for n = 1
+% to 7, checked on the page heads; PDF p. 8 is the plate, whose lower half holds Figs. 1–5 of this article).
+% Pass: Claude, 2026-12-22 — first pass, unchecked against the scan by a human.
+% Normalised: Fraktur as roman; long s; the small e over a, o, u as umlaut; the printer's -+ as +; words broken across
+% lines and pages joined; the larger type of the problem on pp. 74–75 as \large; the curled beta as \beta. The
+% neighbouring articles, of which strips are to be seen on pp. 74–80 and which fill the upper half of the plate
+% (Hennert), are left out. The square brackets are the print's own. Otherwise as printed, with drucken and drücken side
+% by side.
+% Checked with sympy: the pressures at A, B, C, D of the first group (pp. 79, 80) and the values of q and r; z, alpha,
+% beta, gamma, f, zeta, theta of p. 78; and by hand the rule for three feet.
+% TWO FORMULAS ON p. 80 ARE WRONG, by a slip of the author, the translator or the printer that cannot now be told apart.
+% With AB = a, AD = b, AP = h, PO = g the pressure at C is p(-1 + 2g/b + 2h/a), as the same page says above, that is
+% (1/4)P(2BQ/CB + 2DR/CD - 1). The print has 2CQ/CB + 2CR/CD - 1 = 3 - 2g/b - 2h/a, which is the pressure at A. In the
+% same way the line for D gives 1 + 2h/a - 2g/b, the pressure at B; it should read 2AS/AD + 2CR/DC - 1. The lines for A
+% and B are right. Example: O over a/4, b/4: the first group gives A, B, C, D = 1/2, 1/4, 0, 1/4 of P; the second gives
+% 1/2, 1/4, 1/2, 1/4, which is more than P. The figure was looked at to be sure of the places of P, Q, R, S.
+% Not said in the text: for g/b + h/a < 1/2 the pressure at C comes out negative, the foot C leaves the ground, and the
+% table stands on the three others.
+% Not checked: the Opera Omnia text; Euler's notebook; the facts of the editor's footnote.
+% Misprints kept with sic, each with a note: p. 75 (perdendiculäre), p. 76 (A for AB), p. 78 (einem for einen), p. 79
+% (« ziehe, wie »).
+% Scan: 1-bit, with dark gutters that touch some letters at the ends of lines; nothing is lost.
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\babelprovide[import]{german}
+\enestrom{682}
+\worktitle{Von dem Drucke eines mit einem Gewichte beschwerten Tisches auf eine Fläche}
+\source{Archiv der reinen und angewandten Mathematik 1 (1794), extract by Jakob Bernoulli}
+\pages{74}{80}
+% All latin letters upright in formulas, as printed (Antiqua within Fraktur).
+\makeatletter
+\@tfor\eu@l:=ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz\do{%
+  \expandafter\DeclareMathSymbol\expandafter{\eu@l}{\mathalpha}{operators}{\expandafter`\eu@l}}
+\makeatother
+\newcommand{\sn}{\mathop{\text{sin.}}\nolimits}
+\newcommand{\cs}{\mathop{\text{cos.}}\nolimits}
+\setlength{\jot}{6pt}
+\setlength{\lineskip}{3pt}
+\setlength{\lineskiplimit}{2pt}
+\allowdisplaybreaks
+\emergencystretch=3em
+\DeclareSymbolFont{capgreek}{OT1}{cmr}{m}{n}
+\DeclareMathSymbol{\Delta}{\mathord}{capgreek}{1}
+\newcommand{\tg}{\mathop{\text{tang.}}\nolimits}
+\newcommand{\dint}{\int\!\!\!\int}
+\renewcommand{\note}[1]{\footnote{\foreignlanguage{english}{\textit{#1}}}} % the notes are in English
+\begin{document}
+\selectlanguage{german}
+
+\page[1]{74}
+
+\begin{center}
+V.\\[6pt]
+{\large Von dem Drucke eines mit einem Gewichte beschwerten Tisches auf eine Fläche. Aus den Papieren des sel.\ Leonhard
+Eulers gezogen, von Jakob Bernoulli~*).}
+\end{center}
+
+Indem ich eines der Bücher durchblätterte, wo L. Euler seine Anmerkungen über verschiedene mathematische Gegenstände
+aufzuzeichnen pflegte, welche ihm dann meistentheils Stoff zu seinen zahlreichen und treflichen Abhandlungen an die Hand
+gaben; stieß ich unter andern auf folgende Aufgabe, die, so viel ich weiß, niemals bekannt gemacht worden, und die mir
+dennoch interessant genug vorgekommen ist, um sie dem mathematischen Publicum nicht vorzuenthalten. Ich werde sie daher,
+nebst der hinlänglich ausgeführten Auflösung, mit des Verfassers eigenen Worten hersetzen:
+
+{\large Wenn ein Tisch mit drey Füßen auf einer horizontalen Fläche aufsteht, und derselbe nach Belieben mit einem
+gegebenen Gewichte beschweret
+\page[2]{75}%
+wird, so ist die Frage, wie stark ein jeder Fuß auf die Fläche drücke?\par}
+
+\medskip
+{\small\noindent *) Mitgetheilt von dessen Bruder, Herrn Johann Bernoulli, Director bey der königl.\ Akad.\ der
+Wissensch.\ zu Berlin. Jakob Bernoulli, ein Sohn des 1790 als Prof.\ der Mathematik zu Basel verstorbenen Johann
+Bernoulli's, war 1759 zu Basel gebohren, und ward 1780 Licentiat der Rechte. Zweymal hat er versucht, Lehrstellen in seiner
+Vaterstadt zu erhalten; aber das Loos, welches dorten dafür entscheidet, war ihm nicht günstig. Er gieng daher 1786 nach
+St.\ Petersburg, als Adjunct bey der dortigen Akademie der Wissenschaften, und ward bald darauf derselben Mitglied. Er
+starb, zu frühzeitig für die Wissenschaft, die sich viel von ihm versprechen konnte, den 3 Jul.\ 1789. beym Baden in der
+Neva, an einem Schlagflusse. Seine Lebensbeschreibung: Noua Acta Acad. Sc. Imp. Petrop. T.
+VII.\note{Footnote of p. 74, by the editor (H., that is C. F. Hindenburg).}\hfill H.\par}
+
+\medskip
+Es seyen (Fig. 1) auf der Horizontal-Fläche, A, B, C, die drey Punkte, wo die Füße des Tisches aufstehen, und aus dem Centro
+gravitatis, sowohl des Tisches selbst, als des darauf gelegten Gewichts, werde auf diese Fläche eine
+\sic{perdendiculäre}\note{Read \emph{perpendiculäre}.} Linie gezogen, welche auf das Punkt O falle; ferner sey P das ganze
+Gewicht des Tisches, daher denn sogleich klar, daß alle drey Füße zusammen mit einer gleichen Kraft P drucken müssen; wie
+stark aber ein jeder Fuß insbesondere drucke, kann also bestimmt werden. Man ziehe aus dem Puncte O nach den drey Puncten
+A, B, C, die geraden Linien OA, OB, OC, und mache nun folgende Proportionen:
+
+I. Wie sich verhält der Inhalt des ganzen Dreyecks ABC, zu dem ganzen Gewichte P, also verhält sich der Inhalt des Dreyecks
+BOC, zu dem Druck in A.
+
+II. Und eben so verhält sich das Dreyeck AOC, zu dem Druck in B.
+
+III. Und endlich verhält sich eben so das Dreyeck AOB, zu dem Druck in C. Daher wird seyn der Druck in
+$A=\dfrac{\Delta BOC}{\Delta ABC}.P$, der Druck in $B=\dfrac{\Delta AOC}{\Delta ABC}.P$, und den Druck in
+$C=\dfrac{\Delta AOB}{\Delta ABC}.P$.
+
+[Euler setzt zwar den Beweis nicht hinzu, allein er zeigt sich von selbst, indem man die senkrechten Linien AD und OE auf BC
+(verlängert, wo nöthig) zieht, und BC als die Axe ansieht, in Ansehung welcher das Gewicht P zur Kraft in A sich verhalten
+muß, umgekehrt wie ihre Entfernungen von der Axe, also $=AD:OE$, oder die Kraft, der Druck in A, muß
+seyn${}=\dfrac{OE}{AD}.\,P$.
+\page[3]{76}%
+Nun verhalten sich aber die Dreyecke ABC und OBC, wie ihre Höhen $AD:OE$, also ist der Druck in
+$A=\dfrac{\Delta OBC}{\Delta ABC}.P$, und auf eine ähnliche Weise wird der Druck für die Punkte B und C bestimmt werden].
+
+Wenn dahero [fährt Euler fort] das Punkt O so steht, daß die drey Dreyecke AOB, AOC und BOC einander gleich seyen, so drucken
+alle drey Füße gleich stark auf die Fläche; dieses geschiehet nun, wenn das Punkt O just in das Centrum gravitatis des
+Dreyecks fällt; fällt dasselbe aber in ein anderes Punkt, so drucken auch die drey Füße ungleich auf die Fläche. Hieraus ist
+klar, daß, je näher das Punkt O gegen die Seite AB fällt, der Druck in C so viel kleiner werde; und endlich gar
+verschwinde, wenn das Punkt O just in \sic{A}\note{Read \emph{AB}: the pressure at C vanishes all along the side AB, and the
+two feet A and B then bear the weight; with O in A, the foot A would bear it alone.} fällt, und die beyden Füße A und B müssen
+allein das ganze Gewicht tragen.
+
+[Etwas weiter hinten, im angeführten Buche, behandelt Euler die gleiche Aufgabe weit allgemeiner; und ich will den Aufsatz,
+welcher lateinisch geschrieben ist, in einer Uebersetzung hier beyfügen].
+
+Es ist schwer das, was oben von dem Drucke eines mit drey Füßen auf einer Fläche stehenden Tisches gesagt worden ist, auf vier
+Füße auszustrecken; denn wenn die Enden aller Füße nicht vollkommen in der gleichen Fläche sind, oder wenn der Boden nicht
+vollkommen eben ist, so wird der Tisch immer nur auf drey Füßen stehen, und der vierte wird so zu sagen überflüßig seyn. Aber
+wenn der Boden vollkommen eben ist, und die Spitzen aller Füße vollkommen in einer und derselben Ebene sich befinden, so wird
+die Frage von dem Drucke eines jeden Fußes zwar sehr schwer, doch kann sie folgendermaßen aufgelöst werden.
+
+Wir wollen uns vorstellen, daß der Boden etwas nachgebe, und daß jeder Fuß einen gewissen Eindruck
+\page[4]{77}%
+hinein macht: so werden folglich alle vier Füße auf diesen Boden drücken, und der Druck eines jeden wird mit der Tiefe, zu
+welcher er hineindringt, im Verhältnisse stehen.
+
+Laßt uns also setzen, der Fuß A (Fig. 2) gehe zur Tiefe $A\alpha$, der Fuß B zur Tiefe $B\beta$, der Fuß C zur Tiefe
+$C\gamma$, und der Fuß D zur Tiefe $D\delta$ hinein; so werden die Punkte $\alpha$, $\beta$, $\gamma$, $\delta$, nothwendig in
+der gleichen Fläche seyn. Weil aber der Druck eines jeden Fußes diesen kleinen Linien $A\alpha$, $B\beta$, $C\gamma$,
+$D\delta$ proportional ist, so werden eben diese den Druck vorstellenden Linien so beschaffen seyn, daß die Punkte $\alpha$,
+$\beta$, $\gamma$, $\delta$ in der gleichen Fläche sich befinden. Dieser Grundsatz kann nun auf so viele Füße, als man will,
+ausgedehnt werden, und sogar auf eine jede stete vollkommen ebene Grundfeste, von welcher Figur sie auch immer sey. Und so kann
+die ganze Sache mit Hülfe des folgenden Grundsatzes abgethan werden.
+
+Der Körper habe die ebene Grundfeste ABCD (Fig. 3), und in jedem Punkte M derselben werde der Druck durch die kleine
+perpendiculare Linie $M\mu$ vorgestellt, so müssen alle diese Punkte $\mu$ sich in der gleichen Fläche befinden. Wenn daher die
+mittlere Richtung aller Kräfte, womit der Körper auf den Boden gedrücket wird, auf den Punkt O fällt, und der ganze
+Druck${}=P$ gesetzt wird, so muß die Summe aller elementaren Drückungen${}=P$ seyn: alsdann aber, weil das Moment des
+gänzlichen Druckes P in Ansehung einer willkührlich angenommenen Axe FG ist${}=P.OP$ [indem OP senkrecht auf FG ist], so muß
+die Summe aller elementaren Momente $M\mu.\,MN$ diesem Momente gleich seyn; und dieselbe Gleichheit muß für jede andere Axe FH
+auch statt haben: Nun aber kann aus zwo solchen Gleichungen die Lage der Fläche, in welcher sich alle Punkte $\mu$ befinden,
+bestimmt
+\page[5]{78}%
+werden, woraus dann der Druck für \sic{einem}\note{Read \emph{einen}.} jeden Punkt der Grundfeste bekannt seyn wird.
+
+Damit also dieses desto bequemer durch die Rechnung herausgefunden werde, so nehme man die bestimmte Axe AB (Fig. 4), auf
+welche aus M der Senkel MN herabgelassen werde, und dann nenne man die Coordinaten $AN=x$, $NM=y$, und $M\mu=z$, welche
+letztere den Druck für den Punkt M vorstellt. Ferner sey FG die Linie, in welcher die Fläche, welche alle Punkte $\mu$
+begreift, die Fläche der Tafel durchschneidet, und der Neigungswinkel sey${}=\theta$. Man setze auch $AF=f$, und den Winkel
+$AFG=\zeta$; so hat man $FN=f+x$, und, [wenn NL senkrecht auf FG gezogen wird], $FL=(f+x)\cs\zeta$; $NL=(f+x)\sn\zeta$. [Man
+ziehe auch MV senkrecht auf FG, und NT auf MV], so ist der Winkel $NMT=\zeta$, und also $MT=y\cs\zeta$; $NT=y\sn\zeta$; dann
+ferner $MV=(f+x)\sn\zeta,+y\cs\zeta$, daraus man herleitet $z=(f+x)\sn\zeta\tg\theta+y\cs\zeta\tg\theta$, welches wir der Kürze
+wegen so setzen werden: $z=\alpha+\beta x+\gamma y$. Es ist also $\alpha=f\sn\zeta\tg\theta$; $\beta=\sn\zeta\tg\theta$;
+$\gamma=\cs\zeta\tg\theta$. Aus diesen Buchstaben $\alpha$, $\beta$, $\gamma$ findet man also: 1)
+$\text{cot.}\,\zeta=\dfrac{\gamma}{\beta}$; 2) $\tg\theta=\dfrac{\beta}{\sn\zeta}$; 3) $f=\dfrac{\alpha}{\beta}$. Weil also z
+immer dadurch bestimmt wird, daß man hat $z=\alpha+\beta x+\gamma y$, so werden hingegen die Buchstaben $\alpha$, $\beta$,
+$\gamma$ selbst aus den Umständen folgendermaßen angegeben. Man betrachte das Element der Grundfeste in dem Punkte M, welches
+$dx.dy$ seyn, und von der Kraft z gedruckt werden wird; daher entsteht der Druck auf die ganze
+Grundfeste${}=\dint zdxdy$, welches doppelte Integrale durch die ganze Grundfeste erstreckt werden muß, so daß man hat
+$\dint zdxdy=P$.
+
+\page[6]{79}
+
+Da nun das Moment des ganzen Druckes P in Ansehung der Axe AB ist${}=P.OP$, und die Summe aller elementaren
+Momente${}=\dint zydxdy$, so wird, wenn man dieses Integrale wieder über die ganze Grundfeste ausdehnt,
+$P.OP=\dint zydxdy$. Eben so wird man für die Axe AQ finden $P.OQ=\dint zxdxdy$. Aus diesen drey Gleichungen werden nun die
+drey Buchstaben $\alpha$, $\beta$, $\gamma$, bestimmt, [indem für z sein Werth gesetzt wird, und die Gleichung zwischen x und y
+gegeben ist, so daß alle Integralia keine Schwierigkeit haben], und daraus wird der Druck für jeden Punkt M der Grundfeste, [so
+wie auch die Winkel $\zeta$, $\theta$, und die Linie f] bekannt.
+
+Der Körper oder Tisch habe also z.~E. vier rechtwinklicht geordnete Füße A, B, C, D (Fig. 5); der ganze Druck falle in O, so
+daß $AP=h$; $PO=g$. Weil nun die Drückungen in den Punkten A, B, C, D sich in einer Fläche enden müssen, so setze man den Druck
+in $A=p+q$, in $B=p+r$, in $C=p-q$, und in $D=p-r$, deren Summe${}=4p=P$. Nun ist das Moment in Ansehung der Axe AB für die
+ganze Kraft${}=Pg$, für die Kräfte aber aller Füße zusammen $=b(2p-q-r)=Pg=4pg$. [$AD=BC$ wird $=b$, und $AB=CD=a$ gesetzt].
+Für die Axe AD aber findet man die Momente $Ph=a(2p-q+r)=4ph$; daraus \sic{ziehe, wie}\note{So in the print; the words want
+something like \emph{daraus ziehen wir}.} $q+r=2p-\dfrac{4pg}{b}$, und $q-r=2p-\dfrac{4hp}{a}$; also
+$q=2p-\dfrac{2pg}{b}-\dfrac{2ph}{a}$, und $r=\dfrac{2ph}{a}-\dfrac{2pg}{b}$. Weil also der ganze Druck $P=4p$, so werden sich
+die Drückungen für jeden Punkt A, B, C, D, also verhalten: der Druck in
+\page[7]{80}%
+$A=3p-\dfrac{2pg}{b}-\dfrac{2ph}{a}=p\Bigl(3-\dfrac{2g}{b}-\dfrac{2h}{a}\Bigr)$; der Druck in
+$C=p\Bigl(-1+\dfrac{2g}{b}+\dfrac{2h}{a}\Bigr)$; der Druck in $B=p\Bigl(1+\dfrac{2h}{a}-\dfrac{2g}{b}\Bigr)$; der Druck in
+$D=p\Bigl(1-\dfrac{2h}{a}+\dfrac{2g}{b}\Bigr)$.\note{For \upshape$\frac gb+\frac ha<\frac12$\itshape\ the pressure at C comes
+out negative; the foot C then leaves the ground and the table stands on the three others. The text does not say so.}
+
+Diese Kräfte können auch kürzlich so vorgestellt werden:
+\begin{align*}
+\text{Der Druck in }A&=\frac14P\Bigl(\frac{2OR}{AD}+\frac{2BP}{AB}-1\Bigr)\\
+&=\frac14P\Bigl(\frac{2CQ}{BC}+\frac{2BP}{AB}-1\Bigr);\\
+\text{Der Druck in }B&=\frac14P\Bigl(\frac{2AP}{AB}+\frac{2DS}{BC}-1\Bigr);\\
+\text{Der Druck in }C&=\frac14P\Bigl(\frac{2CQ}{CB}+\frac{2CR}{CD}-1\Bigr);\\
+\text{Der Druck in }D&=\frac14P\Bigl(\frac{2DS}{AD}+\frac{2DR}{DC}-1\Bigr).
+\end{align*}
+
+Wenn\note{The lines for C and D are wrong. That for C equals \upshape$p(3-\frac{2g}{b}-\frac{2h}{a})$,\itshape\ the pressure
+at A, and that for D equals the pressure at B. To agree with the formulas above they should have
+\upshape$\frac{2BQ}{CB}+\frac{2DR}{CD}-1$\itshape\ for C and \upshape$\frac{2AS}{AD}+\frac{2CR}{DC}-1$\itshape\ for D. Whether
+the slip is Euler's, Bernoulli's or the printer's cannot be told from the print.} also der Punkt O in die Mitte des Rechteckes
+fällt, so werden, weil $\dfrac{CQ}{BC}=\dfrac12$, etc. alle Drückungen gleich, und eine jede${}=\dfrac14P$.
+
+\page[8]{plate}
+\figureplace{Lower half of the plate, signed « Euler Druck auf eine Fläche » and « Hindenb. Archiv d. Math. Heft I ». Fig.
+1: the triangle ABC with the point O in it, the lines OA, OB, OC, and AD, OE perpendicular to BC. Fig. 2: the four short
+lines $A\alpha$, $B\beta$, $C\gamma$, $D\delta$. Fig. 3: a closed curve ABCD with M, $\mu$, O; the axis FG with the feet N
+and P of the perpendiculars; the second axis FH. Fig. 4: the axis FANPB, the line FVLG, M over N, $M\mu$, MTV, NT, NL, and the
+rectangle AQOP. Fig. 5: the rectangle ABCD (A, B below; D, C above) with O in it; the line POR parallel to AD, P on AB, R on DC,
+and SOQ parallel to AB, S on AD, Q on BC}
+
+\end{document}
