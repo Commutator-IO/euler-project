@@ -17,6 +17,9 @@ Pacific). Each work is cited by its Eneström number (E26).
   equation 2^n = x^2 + 7, set beside the Ramanujan–Nagell theorem.
 - `scripts/fetch.sh <n>`: fetches the scan of E<n> into `archives/`, which is ignored: the scans
   are read for transcription and never committed.
+- `scripts/transcribe_api.py`: transcribes the remaining works with the Claude API, in batches, under
+  a spending cap checked at the worst case before anything is sent; `--help` explains it. Its
+  output has had two machine readings and no check of the mathematics.
 - `.claude/skills/transcribe-euler/`: the conventions, as a skill (`/transcribe-euler 26`).
 
 Machine transcriptions (Claude), first pass, not yet checked against the scans by a reader.
