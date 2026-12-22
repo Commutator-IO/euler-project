@@ -1,0 +1,607 @@
+% Transcription — Leonhard Euler, E98, « Theorematum quorundam arithmeticorum demonstrationes »,
+% Commentarii academiae scientiarum Petropolitanae 10 (written 1738, publ. 1747), pp. 125–146;
+% Opera Omnia I.2, pp. 38–58 (Euler Archive page, checked 2026-12-22; it adds that, according to Eneström,
+% additions to this work were presented to the St. Petersburg Academy on 16 August 1738). The journal has
+% « quorumdam » in the title and the running heads.
+% From the scan of the original printing: Euler Archive,
+% https://scholarlycommons.pacific.edu/euler-works/98/ (archives/E098.pdf, 22 PDF pages: PDF p. n = p. n+124;
+% order and numbers checked on the running heads).
+% Pass: Opus 5.6 (claude-opus-5-6), 2026-12-22 — first pass, unchecked against the scan by a human.
+% Normalised: long s; the printer's -+ as +; words broken across lines and pages joined; the printer's beta
+% (cut like a gothic B) set as \beta; the radical set as a bare sign, as printed; exponents standing a little
+% high or low set level; a full stop inside a closing bracket (p. 133) dropped. Otherwise as printed.
+% Checked: with sympy the algebraic identities and substitutions of the proofs of Lemma 2 and Theorems 1–6
+% and 8–10, and of their corollaries; the parity and coprimality steps by hand. By
+% search in exact integers: the ten forms of p. 134 and those of Theorems 4 and 8 for 0 < a <= 600, |b| < 600
+% coprime; Theorems 5 and 6 for |m| <= 60, a and b <= 40, their corollaries in smaller ranges; Theorem 9 and
+% its corollaries for k from -20 to 20 and some larger k, coefficients and variables to 10 (the forms of the
+% Scholion to 16); Theorem 7 and its corollaries to 10^6; Theorem 10 and its corollaries for fractions with
+% terms to 600. The range of a search is no proof. The descent of Theorem 10 was seen to go down for
+% p, q, t, u <= 300 only.
+% Not checked: the statement of p. 126 that infinitely many fractions x make x(x+1)/2 a fourth power (three
+% values of 8y^4+1 square were found, y = 1, 6/7, 13/239); Theorem 10, Coroll. 1, which Euler gives without
+% proof (search only); what is said of Fermat and Frenicle; the Opera Omnia text and the translations.
+% Misprints kept with sic, each with a note: p. 127 (qq for pq, 25 for 2s, a for b), p. 130 (numers), p. 137
+% (q^4 for p^4, a^2 for a^4), p. 138 (a minus for plus, p^6 for p^4 twice), p. 139 (minus-or-plus for minus,
+% 4 not raised), p. 140 (est for esse), p. 141 (a minus missing, imparer), p. 142 (2rr for 4rr, y^4 for y^2),
+% p. 143 (4 for y, alpha^2 for alpha^3, a comma, K for k), p. 144 (ab for alpha beta, praecendentibus),
+% p. 146 (2qq for 3qq, Coll.). Printer's work: the lines beside each wrong formula have it right or need it so.
+% Slips that seem Euler's own (notes on the page): statements too wide, because a case where a square is zero
+% is forgotten. (1) 2ab(aa+bb) is a square when a = b: p. 134 Coroll. 5 and form IX, p. 135 Coroll. 1, p. 136
+% Coroll. 3; Theorem 3 itself makes the exception. (2) The same in general form when aa = mbb: Theorem 6 and
+% its Coroll. (p. 139), Theorem 9 Coroll. 5 and form V (p. 144). (3) Theorem 5 Corollaries 3 and 4 (p. 138)
+% when c = 0. (4) Theorem 9, Corollaries 1, 2 and 3 (pp. 143, 144) are false for k = 4 (and k = 4t^4), since
+% x^4-4ky^4 is then zero for x = 2ty; this is not one of the exceptions met before.
+% Gaps in proofs, the results being right: Theorem 1 Coroll. 6 (a and b both odd not treated); Theorem 5
+% (factors said coprime may share 2); Theorem 10 (the descent may end in the excepted cases).
+% Scan: 1-bit; show-through and specks on many pages, stray points near commas.
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\enestrom{98}
+\worktitle{Theorematum quorundam arithmeticorum demonstrationes}
+\source{Commentarii academiae scientiarum Petropolitanae 10 (1747)}
+\pages{125}{146}
+\newcommand{\head}[1]{\begin{center}{\large #1}\end{center}}
+\newcommand{\cor}[1]{\textit{Coroll.}~#1.}
+\allowdisplaybreaks
+\emergencystretch=2em
+\begin{document}
+
+\page[1]{125}
+
+\begin{center}
+{\large\textsc{Theorematvm}}\\[2pt]
+\textsc{Qvorvmdam arithmeticorvm}\\[2pt]
+{\Large\textsc{Demonstrationes.}}\\[4pt]
+\textit{Avctore}\\
+\textit{L. Eulero.}
+\end{center}
+
+THeoremata arithmetica, cuiusmodi Fermatius aliique plurima detexerunt, eo maiore attentione sunt digna,
+quo magis eorum veritas est abscondita, et demonstratu difficilis. Fermatius quidem satis magnam talium
+theorematum copiam reliquit, nusquam autem demonstrationes exposuit, etiamsi firmiter asserat, sibi de
+eorum veritate certissime constare. Maxime igitur dolendum est eius scripta adeo periisse, vt etiamnum
+omnes demonstrationes ignorentur. Similis quoque est ratio propositionum in vulgus notarum, quibus neque
+summam neque differentiam duorum biquadratorum quadratum constituere posse asseritur; quamuis enim de earum
+veritate nemo dubitet, tamen nusquam extat demonstratio, quantum mihi quidem constat, rigida, praeter
+libellum quemdam a Freniclio olim editum, cuius Titulus est \textit{Traité des triangles rectangles en
+nombres.} Demonstrat autem hic Autor inter alia in nullo triangulo rectangulo, cuius latera rationalibus
+exprimuntur numeris, aream posse esse quadratum, vnde facile veritas memoratarum propositionum de summa et
+differentia duorum biquadratorum deducitur. Sed ista demonstratio tantopere proprietatibus triangulorum est
+inuoluta, \page[2]{126}vt nisi summa attentio adhibeatur, vix perspicue intelligi possit. Hanc ob rem operae
+pretium fore arbitror, si harum propositionum demonstrationes a triangulis rectangulis abstraxero, easque
+analytice et clare proposuero. Eo maiorem autem hoc meum institutum afferet vtilitatem, quo plura alia
+theoremata multo difficiliora ex iis elici possunt. Huc scilicet pertinet Theorema illud celebre Fermatii,
+quo statuit, nullum numerum trigonalem esse posse biquadratum praeter vnitatem, cuius demonstrationem ex
+illis formare mihi contigit. Eo difficilior autem ista demonstratio videtur, cum propositio exceptioni sit
+obnoxia, atque tantum ad numeros integros pertineat; numeris enim fractis infinitis modis effici potest, vt
+$\frac{x(x+1)}{2}$ fiat biquadratum. Ad hoc igitur aliaque nonnulla theoremata demonstranda necesse erit
+lemmata quaedam praemittere, quibus sequentes demonstrationes innituntur. ante autem monuisse oportet,
+perpetuo omnes litteras mihi numeros integros designare.
+
+\head{Lemma 1.}
+
+Factum ex duobus pluribusue numeris inter se primis nec quadratum nec cubus nec vlla alia potestas esse
+potest, nisi singuli factores sint quadrata vel cubi vel eiusmodi aliae potestates.
+
+Demonstratio huius Lemmatis facilis est atque ab Euclide iam est tradita, ita vt superfluum foret eam hic
+exponere.
+
+\head{Lemma 2.}
+
+Si $a^2+b^2$ fuerit quadratum, atque $a$ et $b$ sint numeri inter se primi, erit $a=pp-qq$; et $b=2pq$,
+existentibus $p$ et $q$ numeris inter se primis altero pari altero impari.\note{That is, $a$ being the odd
+one of the two numbers, as Coroll.~2 makes clear.}
+
+\page[3]{127}
+\head{Demonstratio.}
+
+Quia est $a^2+b^2$ quadratum, ponatur eius radix $=a+\frac{bq}{p}$, vbi fractionem $\frac qp$ in minimis
+terminis pono expressam ita vt $p$ et $q$ sint numeri inter se primi. Facta autem aequatione erit
+$a^2+b^2=a^2+\frac{2abq}{p}+\frac{bbqq}{pp}$. Vnde fit $a:b=pp-qq:2pq$. Numeri autem $pp-qq$ et $2pq$ inter
+se vel primi sunt, vel communem habent diuisorem 2. Illo igitur casu, quo $pp-qq$ et $2pq$ sunt numeri inter
+se primi, quod accidit, si numerorum $p$ et $q$ alter fuerit par alter impar, necesse est vt sit
+$\mathrm{a}=pp-qq$ et $b=2pq$: quia $a$ et $b$ numeri ponuntur inter se primi. Casu autem quo numeri $pp-qq$
+et $2pq$ communem diuisorem habent 2; quod erit, si numerorum $p$ et $q$ vterque fuerit impar; (vterque enim
+par esse nequit, quia inter se ponuntur primi), erit $a=\frac{pp-qq}{2}$ et $b=\text{\sic{$qq$}}$.\note{Read
+$b=pq$.} Ponatur autem $p+q=2r$ et $p-q=\text{\sic{$25$}}$,\note{Read $2s$: a figure 5 for the letter.}
+erunt $r$ et $s$ numeri inter se primi, eorumque alter par alter impar. vnde fit $a=2rs$ et $b=rr-ss$; quae
+expressio, quia cum priore congruit, indicat si $aa+bb$ fuerit quadratum, et numeri $a$ et $b$ sint inter se
+primi, alterum eorum esse differentiam duorum quadratorum inter se primorum, quorum alter par est alter
+impar, alterum vero numerum aequari duplici facto ex radicibus istorum quadratorum. Hoc est esse $a=pp-qq$
+et $\text{\sic{$a$}}=2pq$,\note{Read $b=2pq$.} existentibus $p$ et $q$ numeris inter se primis altero pari
+altero impari. Q. E. D.
+
+\cor{1} Si ergo summa duorum quadratorum inter se primorum fuerit quadratum, alterum quadratum par sit
+necesse est, alterum vero impar: ex quo sequitur summam duorum quadratorum imparium non posse esse
+quadratum.
+
+\page[4]{128}\cor{2} Si ergo $aa+bb$ est quadratum numerorum $a$ et $b$, alter puta $a$ erit impar alter $b$
+vero par. Impar vero $a$ erit $=pp-qq$, et par $b=2pq$.
+
+\cor{3} Quia porro numerorum $p$ et $q$ alter est par alter impar, erit $b$ numerus pariter par seu per 4
+diuisibilis. Deinde si nec $p$ nec $q$ fuerit per 3 diuisibilis, necesse est vt vel $p-q$ vel $p+q$
+diuisionem per 3 admittat. Vnde sequitur alterum numerorum $a$ et $b$, quorum quadratorum summa facit
+quadratum, esse per 3 diuisibilem.
+
+\cor{4} Cum sit $a=pp-qq$ et $b=2pq$ si $aa+bb$ constituat quadratum, facile intelligitur numeros $p$ et $q$
+minores esse quam $a$ et $b$. Quoniam enim est $a=(p+q)(p-q)$ erit $a>p+q$ nisi $p-q$ sit $=1$; atque ob
+$b=2pq$ erit $b$ maior, quam $p$ vel $q$. Potiore ergo ratione numeri $a$ et $b$ maiores erunt quam numeri
+$p$ et $q$. Fieret quidem $a=0$ si foret $p=q$, sed hic casus locum non habet, quia $p$ et $q$ ponuntur
+numeri inter se primi, eorumque alter par alter impar.
+
+\head{Scholion.}
+
+In demonstratione huius lemmatis ex analogia $a:b=pp-qq:2pq$ ideo sequitur esse $a=pp-qq$ et $b=2pq$, quia
+$a$ et $b$ sunt numeri inter se primi, pariter que numeri $pp-qq$ et $2pq$. Si enim fuerit $a:b=c:d$, atque
+tam numeri $a$ et $b$ quam numeri $c$ et $d$ sint primi inter se, necesse est vt sit $a=c$ et $b=d$; prout
+facile ex natura proportionum constat.
+
+\page[5]{129}
+\head{Lemma 3.}
+
+Si fuerit $aa-bb$ quadratum, existentibus $a$ et $b$ numeris inter se primis; erit $a=pp+qq$ et vel
+$b=pp-qq$ vel $b=2pq$, vbi numeri $p$ et $q$ sunt inter se primi, eorumque alter par alter impar.
+
+\head{Demonstratio.}
+
+Quia $aa-bb$ est quadratum, ponatur $a^2-b^2=c^2$, eritque $a^2=b^2+c^2$, atque $b$ et $c$ numeri inter se
+primi. Cum igitur per coroll.\ 1 lemmatis praecedentis numerorum $b$ et $c$ alter par sit alter impar,
+necesse est vt $a$ sit numerus impar; $b$ vero vel par erit vel impar.
+
+Sit primo $b$ impar et $c$ par; erit per lemma praecedens $b=pp-qq$ et $c=2pq$, existentibus $p$ et $q$
+numeris inter se primis altero pari altero impari. Hinc autem fit $a=pp+qq$. At si $b$ fuerit par et $c$
+impar; erit $b=2pq$ et $c=pp-qq$, vnde denuo fit $a=pp+qq$. Quocirca si $aa-bb$ fuerit quadratum, erit
+$a=pp+qq$, atque vel $b=pp-qq$ vel $b=2pq$ Q. E. D.
+
+\cor{1} Si ergo differentia duorum quadratorum est numerus quadratus, maius quadratum debet esse numerus
+impar, si quidem illa quadrata inter se fuerint numeri primi.
+
+\cor{2} simili porro modo intelligitur numeros $p$ et $q$ minores esse quam numeros $a$ et $b$, cum sit
+$a=pp+qq$ atque $b$ vel $=pp-qq$ vel $=2pq$.
+
+\cor{3} si fuerit $aa-bb=cc$, vnus numerorum $a$, $b$, $c$ semper per 5 diuisibilis existit. Nam cum sit
+$a=pp+qq$, $b=pp-qq$ et $c=2pq$; vel alter numerorum $p$ et $q$ per 5 diuisibilis est vel neuter; illo autem
+casu fit \page[6]{130}$c$ diuisibile per 5. Hoc vero casu erunt $pp$ et $qq$ numeri eiusmodi formae
+$5n\pm1$. ergo vel $pp-qq$ vel $pp+qq$ per 5 diuisibile erit.
+
+\head{Theorema 1.}
+
+Summa duorum biquadratorum vt $a^4+b^4$ non potest esse quadratum, nisi alterum biquadratum euanescat.
+
+\head{Demonstratio.}
+
+In theoremate hoc demonstrando ita versabor, vt ostendam si vno casu fuerit $a^4+b^4$ quadratum, quantumuis
+etiam magni fuerint numeri $a$ et $b$, tum continuo minores numeros loco $a$ et $b$ assignari posse, atque
+tandem ad minimos numeros integros perueniri oportere. Cum autem in minimis numeris tales non dentur, quorum
+biquadratorum summa quadratum constitueret, concludendum erit nec inter maximos numeros tales extare. Ponamus
+ergo $a^4+b^4$ esse quadratum, atque $a$ et $b$ inter se esse numeros primos; nisi enim primi forent, per
+diuisionem ad primos reduci possent. Sit $a$ \sic{numers}\note{Read \emph{numerus}.} impar, $b$ vero par,
+quia necessario alter par alter impar esse debet. Erit ergo $aa=pp-qq$ et $bb=2pq$, numerique $p$ et $q$
+inter se erunt primi, eorumque alter par alter impar. Cum autem sit $aa=pp-qq$, necesse est vt $p$ sit
+numerus impar, quia alias $pp-qq$ quadratum esse non posset. Erit ergo $p$ numerus impar et $q$ numerus par.
+Quia porro $2pq$ quadratum esse debet, necesse est, vt tam $p$ quam $2q$ sit quadratum, quia $p$ et $2q$
+sunt numeri inter se primi. Vt vero $pp-qq$ sit quadratum, necesse est, vt sit $p=mm+nn$ et $q=2mn$;
+existentibus iterum $m$ et $n$ numeris in\supplied{t}er se primis eorumque altero pari altero impari. Sed
+quoniam \page[7]{131}$2q$ quadratum est, erit $4mn$ seu $mn$ quadratum; vnde tam $m$ quam $n$ quadrata
+erunt. Posito ergo $m=xx$ et $n=yy$, erit $p=m^2+n^2=x^4+y^4$. quod quadratum pariter esse deberet. Hinc
+ergo sequitur si $a^4+b^4$ foret quadratum, tum quoque $x^4+y^4$ fore quadratum, manifestum autem est
+numeros $x$ et $y$ longe minores fore quam $a$ et $b$. Pari igitur via ex biquadratis $x^4+y^4$ denuo minora
+orientur, quorum summa esset quadratum, atque pergendo ad minima tandem biquadrata in integris perueniretur.
+Cum ergo non dentur minima biquadrata, quorum summa efficeret quadratum, palam est nec in maximis numeris
+talia dari. Si autem in vno biquadratorum pari alterum sit $=0$, in omnibus reliquis paribus alterum
+euanescet, ita vt hinc nulli noui casus oriantur. Q. E. D.
+
+\cor{1} Cum igitur summa duorum biquadratorum non posset esse quadratum, multo minus duo biquadrata
+coniuncta biquadratum efficere poterunt.
+
+\cor{2} Quamquam demonstratio haec tantum ad numeros integros pertinet, tamen etiam per eam conficitur, ne
+in fractis quidem duo biquadrata exhiberi posse, quorum summa esset quadratum. Nam si
+$\frac{a^4}{m^4}+\frac{b^4}{n^4}$ foret quadratum, tum quoque in integris esset $a^4n^4+b^4m^4$ quadratum,
+quod fieri nequit, per ipsam demonstrationem.
+
+\cor{3} Ex eadem demonstratione colligere licet, non dari eiusmodi numeros $p$ et $q$, vt $p$, $2q$ et
+$pp-qq$ sint quadrata, si enim tales existerent, tum haberentur valores pro $a$ et $b$, qui redderent
+$a^4+b^4$ quadratum, foret namque $a=\surd(pp-qq)$ et $b=\surd 2pq$.
+
+\cor{4} Positis ergo $p=xx$ et $2q=4yy$ erit $pp-qq=x^4-4y^4$. Fieri ergo omnino nequit, vt $x^4-4y^4$ sit
+\page[8]{132}quadratum. Neque igitur $4x^4-y^4$ quadratum esse poterit, foret enim quadratum $16x^4-4y^4$,
+qui casus ob $16x^4$ biquadratum ad priorem recidit.
+
+\cor{5} Sequitur hinc etiam $ab(a^2+b^2)$ quadratum nunquam esse posse. Ob factores enim $a$, $b$, $a^2+b^2$
+inter se primos, singulos quadrata esse oporteret, quod fieri nequit.
+
+\cor{6} Similiter tales etiam numeri inter se primi $a$ et $b$ non dabuntur, qui producerent $2ab(aa-bb)$
+quadratum. Sequitur hoc ex coroll.\ 3. vbi monstratum est non dari numeros $p$, et $q$, vt essent $p$, $2q$,
+$pp-qq$ quadrata.\note{This covers one of $a$, $b$ even, by Coroll.~3 or, for $4x^4-y^4$, by Coroll.~4. If
+both are odd the three coprime factors are $a$, $b$ and $2(aa-bb)$, and one needs that $2x^4-2y^4$ is no
+square, which is Theorem~4 below; or put $a=p+q$, $b=p-q$, which gives $4\cdot2pq(pp-qq)$ with one of $p$,
+$q$ even. The result is right, zero excepted ($a=b$).} Haec omnia autem quoque valent pro numeris inter se
+non primis atque adeo fractis, per coroll.\ 2.
+
+\head{Theorema 2.}
+
+Differentia duorum biquadratorum vt $a^4-b^4$ non potest esse quadratum, nisi sit vel $b=0$ vel $b=a$.
+
+\head{Demonstratio.}
+
+Theorema hoc pari modo demonstrabo quo praecedens. Sint igitur biquadrata iam ad minimos terminos reducta,
+atque ponamus $a^4-b^4$ esse quadratum: erit $a$ numerus impar, $b$ vero vel par erit vel impar.
+
+\textit{Casus I.} Sit primo $b$ numerus par, erit $a^2=pp+qq$ et $b^2=2pq$, existentibus $p$ et $q$ inter se
+primis, eorumque altero $p$ pari altero $q$ impari. Ob $b^2=2pq$ debebunt ergo $2p$ et $q$ esse quadrata.
+Quia porro $pp+qq$ ipsi $a^2$ aequatur, erit $q=mm-nn$ et $p=2mn$, existentibus $m$ et $n$ numeris inter se
+primis. Cum autem $2p$ sit quadratum, erit $4mn$ hoc est $mn$ quadratum; adeoque $m$ \page[9]{133}et $n$
+sigillatim quadrata. Factis ergo $m=x^2$ et $n=y^2$ fiet $q=x^4-y^4$, vbi cum numerorum $m$ et $n$ alter sit
+par alter impar, erit quoque numerorum $x$ et $y$ alter par alter impar. At ob $q$ quadratum, quadratum erit
+$x^4-y^4$, vbi $x$ erit numerus impar, $y$ vero par. Quo circa si fuerit $a^4-b^4$ quadratum, quadratum
+quoque erit $x^4-y^4$, existentibus $x$ et $y$ longe minoribus quam $a$ et $b$. Cum ergo in minimis numeris
+non dentur duo biquadrata, differentiam quadratam habentia, nec in maximis dabuntur, saltem casu quo minus
+biquadratum est numerus par Q. E. Vnum.
+
+\textit{Casus II.} sit nunc $b$ numerus impar, eritque $a^2=pp+qq$ et $bb=pp-qq$; existentibus $p$ et $q$
+numeris inter se primis, eorumque altero pari altero impari. Quia vero $pp-qq$ est quadratum, erit $p$
+numerus impar, et propterea $q$ par. Ductis autem $a^2$ et $b^2$ in se inuicem, prodibit $a^2b^2=p^4-q^4$,
+quae expressio per casum primum quadratum esse ideoque ipsi $a^2b^2$ aequari non potest. Differentia ergo
+duorum biquadratorum nullo modo esse potest quadratum, nisi vel ambo sint aequalia, vel minus $=0$. Q. E.
+Alterum Dem.
+
+\cor{1} Cum sit $a^2=pp+qq$ et $b^2=2pq$ itemque $q=mm-nn$ et $p=2mn$; atque porro $m=x^2$ et $n=y^2$; erit
+$a^2=(x^4+y^4)^2$ et $b^2=4x^2y^2(x^4-y^4)$. Ex quo habebitur $a=x^4+y^4$ et $b=2xy\surd(x^4-y^4)$
+
+\cor{2} Si ergo in numeris exiguis $x$ et $y$ darentur tales, quorum biquadratorum differentia constitueret
+quadratum; tum ex iis statim multo maiores numeri eadem proprietate gaudentes $a$ et $b$ inueniri possent.
+
+\page[10]{134}\cor{3} Hinc clarius perspicitur ex casu quo biquadrata vel sunt aequalia, vel alterum $=0$,
+nouos casus non praebere, facto enim vel $x=y$ vel $y=0$, fit simul $b=0$, vnde vis demonstrationis eo magis
+percipitur.
+
+\cor{4} Ex demonstratione porro sequitur non dari numeros $p$ et $q$ eius indolis, vt essent $2p$, $q$ et
+$pp+qq$ quadrata. Posito ergo $2p=4xx$ et $q=yy$, non poterit esse quadratum ista forma $4x^4+y^4$.
+
+\cor{5} Ex his formulis quoque sequitur, nec $ab(aa-bb)$ nec $2ab(aa+bb)$ vnquam fieri posse
+quadrata,\note{Too wide: $2ab(aa+bb)=4a^4$, a square, when $a=b$. This is the exception $a=b$ which Euler
+makes in Theorem~3, where the case of $a$ and $b$ both odd is proved; here only one of them odd is covered,
+as he says himself in Coroll.~2 of that theorem. The same holds for form IX below. No other exception was
+found for $a$, $b$ below 600.} id quod non solum valet, si $a$ et $b$ sint numeri inter se primi, sed etiam
+si compositi atque adeo fracti. Fractiones enim eiusmodi facile ad integros, atque integri ad numeros inter
+se primos reducuntur.
+
+\cor{6} In his igitur duabus propositionibus euictum est, sequentes nouem expressiones nunquam fieri posse
+quadrata
+\[
+\begin{array}{rl||rl}
+\text{I.} & a^4+b^4 \quad&\quad \text{VI.} & a^4-b^4\\
+\text{II.} & a^4-4b^4 \quad&\quad \text{VII.} & 4a^4+b^4\\
+\text{III.} & 4a^4-b^4 \quad&\quad \text{VIII.} & ab(aa-bb)\\
+\text{IV.} & ab(aa+bb) \quad&\quad \text{IX.} & 2ab(aa+bb)\\
+\text{V.} & 2ab(aa-bb) \quad&\quad \text{X.} & 2a^4\pm2b^4
+\end{array}
+\]
+decimam expressionem ideo adieci, quia eius veritas mox demonstrabitur.
+
+\head{Theorema 3.}
+
+Summa duorum biquadratorum bis sumta, vt $2a^4+2b^4$ quadratum esse nequit, nisi sit $a=b$.
+
+\page[11]{135}
+\head{Demonstratio.}
+
+Pono primo $a$ et $b$ numeros esse inter se primos, nam nisi tales essent, formula per diuisionem eo reduci
+posset. Facile autem perspicitur, vtrumque numerum $a$ et $b$ esse debere imparem, si enim alter par esset,
+tum fieret $2a^4+2b^4$ numerus impariter par, qui quadratum esse nequit. Porro haec forma congruit cum ista
+$(aa+bb)^2+(aa-bb)^2$, quam ideo demonstrari oportet quadratum esse non posse, nisi sit $a=b$. At ob $a$ et
+$b$ numeros impares, erunt $a^2+b^2$ et $a^2-b^2$ numeri pares, ille quidem impariter, hic vero pariter par.
+Peruentum ergo est ad hanc formam $\left(\frac{aa+bb}{2}\right)^2+\left(\frac{aa-bb}{2}\right)^2$, in qua
+$\frac{aa+bb}{2}$ et $\frac{aa-bb}{2}$ sint numeri inter se primi, ille impar, iste vero par; quamobrem si
+forma proposita esset quadratum, foret $\frac{aa+bb}{2}=pp-qq$ et $\frac{aa-bb}{2}=2pq$, vnde reperitur
+$a^2=pp+2pq-qq$ et $b^2=p^2-2pq-qq$. quarum expressionum differentia est $4pq=aa-bb$; ideoque erit
+$a+b=\frac{2mp}{n}$ et $a-b=\frac{2nq}{m}$; vnde $a=\frac{mp}{n}+\frac{nq}{m}$ et
+$b=\frac{mp}{n}-\frac{nq}{m}$. Facta autem hac substitutione erit $\frac{mm}{nn}pp+\frac{nn}{mm}qq=pp-qq$
+atque $\frac{pp}{qq}=\frac{nn(mm+nn)}{mm(nn-mm)}=\frac{nn(n^4-m^4)}{mm(nn-mm)^2}$. Oporteret ergo esse
+quadratum $n^4-m^4$, quod per praecedens theorema fieri nequit Q. E. D.
+
+\cor{1} Si ergo $a$ et $b$ fuerint numeri impares, etiam $2ab(aa+bb)$ nequit esse quadratum;\note{Unless
+$a=b$, as in the theorem: $a=b=1$ gives 4. The exception is forgotten here and in Coroll.~3.} deberent enim
+$a$, $b$ et $2aa+2bb$ esse quadrata; quod per hoc theorema fieri nequit.
+
+\cor{2} Demonstratio ergo etiam formari potuisset ex formula nona $2ab(aa+bb)$, sed ibi numerorum $a$ et $b$
+\page[12]{136}alter positus erat par, alter impar, quod etiam si nihil impediret, tamen praestabat
+peculiarem dare demonstrationem.
+
+\cor{3} Hac igitur demonstratione ipsa formulae nonae veritas magis confirmatur, cum hinc iam constet
+$2ab(aa+bb)$ quadratum esse non posse, etiam si numeri $a$ et $b$ ambo sint impares.
+
+\cor{4} Breuius vero etiam veritas huius theorematis ostendi potest, ex forma $(a^2+b^2)^2+(a^2-b^2)^2$; quae
+ideo quadratum esse nequit, quia $(a^2+b^2)^2-(a^2-b^2)^2$ est quadratum.\note{The minus of the last bracket is doubled on
+the page.} Fieri autem nequit, vt summa duorum quadratorum sit quadratum, si eorundem
+quadratorum differentia fuerit quadratum. Si enim tam $pp+qq$, quam $pp-qq$ foret quadratum, quadratum esset
+$p^4-q^4$, quod fieri nequit.
+
+\cor{5} Simili modo $a^4-6aabb+b^4$ quadratum esse nequit. Est enim $a^4-6aabb+b^4=(aa-bb)^2-4aabb$, quae
+est differentia eiusmodi quadratorum, quorum summa facit quadratum.
+
+\cor{6} Atque pari modo $a^4+6a^2b^2+b^4$ quadratum esse nequit, quia est $=(a^2+b^2)^2+4aabb$, quorum
+quadratorum summa quadratum esse nequit, quia eorundem differentia $(a^2+b^2)^2-4aabb$ est quadratum.
+
+\head{Theorema 4.}
+
+Duplum differentiae duorum biquadratorum, vt $2a^4-2b^4$ quadratum esse nequit, nisi sit $a=b$.
+
+\page[13]{137}
+\head{Demonstratio.}
+
+Ponamus $a$ et $b$ numeros inter se primos et $2a^4-2b^4$ esse quadratum, erunt $a$ et $b$ numeri impares.
+Foret ergo $2(a-b)(a+b)(aa+bb)$ quadratum, ideoque etiam eius pars decima sexta, seu
+$\left(\frac{a-b}{2}\right)\left(\frac{a+b}{2}\right)\left(\frac{aa+bb}{2}\right)$; qui factores cum sint
+inter se primi, singuli esse deberent quadrata. Sit ergo $\frac{a-b}{2}=pp$ et $\frac{a+b}{2}=qq$, erit
+$a=pp+qq$ et $b=qq-pp$. vnde fit $\frac{aa+bb}{2}=p^4+q^4$. cum igitur
+$\text{\sic{$q^4+q^4$}}$\note{Read $p^4+q^4$, as in the line before.} quadratum esse nequeant, etiam
+$\frac{aa+bb}{2}$, ideoque $\text{\sic{$2a^2-2b^4$}}$\note{Read $2a^4-2b^4$.} quadratum esse nequit. Q. E. D.
+
+\head{Theorema 5.}
+
+Neque $ma^4-m^3b^4$ neque $2ma^4-2m^3b^4$ potest esse quadratum.\note{Zero excepted (as when $m=1$, $a=b$),
+and $b=0$. No other exception was found for $m$ to 60, positive or negative, $a$ and $b$ to 40.}
+
+\head{Demonstratio.}
+
+Ponamus $a$ et $b$ esse numeros inter se primos, atque $m$ numerum esse nec quadratum nec per quadratum
+diuisibilem: si enim $m$ esset diuisibilis per quadratum, tum factor quadratus per diuisionem tolli posset.
+Ponatur porro $m$ esse numerum tam ad $a$ quam $b$ primum, erunt ob $ma^4-m^3b^4=m(aa-mbb)(aa+mbb)$ toti
+factores inter se primi,\note{Not if $a$, $b$ and $m$ are all odd: the last two factors are then both even.
+The conclusion drawn, that $m$ would be a square, still holds, since $m$ is prime to both; for the second
+formula Euler allows for the common factor 2.} ideoque singuli esse deberent quadrata. Facto ergo $m=pp$,
+deberet $(aa-ppbb)(aa+ppbb)$ esse quadratum, quod fieri nequit. Simili modo ob
+$2ma^4-2m^3b^4=2m(aa-mbb)(aa+mbb)$, atque factores inter se vel primos vel binarium pro communi mensura
+habentes, erit vel $2m$ vel $m$ quadratum: priori vero casu facto $2m=4pp$, oporteret esse $a^4-4p^4b^4$
+quadratum, quod \page[14]{138}pariter fieri nequit. Sin autem $m=pp$, tum foret $2a^4-2p^4b^4$ quadratum,
+quod per theorema praecedens fieri nequit. At si $m$ non fuerit primus respectu ipsius $a$; ponamus $m=rs$
+atque $a=rc$, vbi notandum est $r$ et $s$ numeros esse inter se primos, quia $m$ nullum factorem quadratum
+habere ponitur. Quadrata ergo esse deberent istae formae $r^5sc^4-r^3s^3b^4$ et $2r^5sc^4-2r^3s^3b^4$ seu
+$r^3sc^4-rs^3b^4$ et $2r^3sc^4-2rs^3b^4$.
+
+Ob factores autem harum formularum inter se primos vel $rs$ vel $2rs$ deberent esse quadrata, adeoque $r$ et
+$s$ vel $2s$ singulatim, vnde formulae orirentur, quas quadrata esse non posse iam est ostensum. Q. E. D.
+
+\cor{1} Huiusmodi igitur formae $mn(m^2a^4-n^2b^4)$ et $2mn(m^2a^4-n^2b^4)$ quadrata esse non possunt,
+quicunque etiam numeri loco $m$, $n$, $a$ et $b$ accipiantur.
+
+\cor{2} Si igitur $maa+nbb$ fuerit quadratum, nec $m^2naa-mn^2bb$ nec $2m^2naa-2mn^2bb$ quadrata esse
+poterunt. Atque si $maa-nbb$ fuerit quadratum, nec $m^2naa+mn^2bb$ nec
+$\text{\sic{$2m^2naa-2mn^2bb$}}$\note{Read $2m^2naa+2mn^2bb$, the double of the form before. As printed the
+statement is false: $m=2$, $n=a=b=1$ make $maa-nbb=1$ and $2m^2naa-2mn^2bb=4$.} quadrata esse poterunt.
+
+\cor{3} Ponamus $maa+nbb=cc$; erit $m=\frac{cc-nbb}{aa}$, quadratum ergo esse neque $n(cc-nbb)(cc-2nbb)$
+neque $2n(cc-nbb)(cc-2nbb)$ poterit. Atque si fuerit $m=\frac{cc+nbb}{aa}$; tum neutra istarum formularum
+$n(cc+nbb)(cc+2nbb)$ et $2n(cc+nbb)(cc+2nbb)$ poterit esse quadratum.\note{Unless $c=0$, when the four forms
+become $2n^3b^4$ and $4n^3b^4$: squares for $n=2$ and $n=1$, for example. The products of Coroll.~1 are then
+zero, and prove nothing.}
+
+\cor{4} Si ponatur $c=\pm pp+nqq$ et $b=2pq$, sequentes obtinebuntur formulae
+$n(\text{\sic{$p^6$}}\pm6nppqq+n^2q^4)$ et $2n(\text{\sic{$p^6$}}\pm6nppqq+n^2q^4)$, quae nullo modo quadrata
+effici poterunt.\note{Read $p^4$ both times: $c=pp+nqq$ in the first pair of Coroll.~3 gives
+$n(p^4-6nppqq+n^2q^4)$ after a square factor is left out, and $c=-pp+nqq$ in the second pair gives the same
+with $+6$; the signs go crosswise. The case $c=0$, $pp=nqq$, must again be excepted: $n=p=q=1$ makes
+$2n(p^4+6nppqq+n^2q^4)=16$.}
+
+\page[15]{139}
+\head{Theorema 6.}
+
+Neque $ma^4+m^3b^4$ neque $2ma^4+2m^3b^4$ potest esse quadratum.\note{The second statement is too wide:
+$2ma^4+2m^3b^4=4a^4\cdot m$ is a square when $aa=mbb$, for instance 4 for $m=a=b=1$, the case excepted in
+Theorem~3. In the proof it is the case $q=0$, where $p^4-q^4$ is a square. No other exception was found for
+$m$ to 60, $a$ and $b$ to 40 (besides $b=0$ or $a=0$).}
+
+\head{Demonstratio.}
+
+Dico primo, si fuerit $\text{\sic{$mp^2\mp mq^2$}}$\note{Read $mp^2-mq^2$, as below: the upper sign alone
+gives the products $m^2(p^4-q^4)$ and $2m^2(p^4-q^4)$.} quadratum, tum nec $mp^2+mq^2$ nec $2mp^2+2mqq$
+quadratum vllo modo esse posse: fieret enim vel $m^2(p^4-q^4)$ vel $2m^2(p^4-q^4)$ quadratum contra iam
+demonstrata. Faciamus autem $mp^2-mq^2$ quadratum ponendo radicem eius $=\frac{(p-q)a}{b}$, erit
+$mp+mq=\frac{a^2p-a^2q}{bb}$, vnde reperitur $q=\frac{p(aa-mbb)}{a^2+mbb}$. Sit igitur $p=a^2+mb^2$, erit
+$q=aa-mb^2$, adeoque $p^2+q^2=2a^4+\text{\sic{$2m^2b4$}}$.\note{Read $2m^2b^4$: the exponent is set on the
+line.} Quadratum ergo esse non poterit primo $mp^2+mq^2=2ma^4+2m^3b^4$; deinde $2mp^2+2mq^2=4ma^4+4m^3b^4$.
+Ex his colligitur neque $ma^4+m^3b^4$ neque $2ma^4+2m^3b^4$ quadratum esse posse. Q. E. D.
+
+\textit{Coroll.} In his igitur duobus theorematis euictum est, nullos numeros in istis formis
+$ma^4\pm m^3b^4$ et $2ma^4\pm2m^3b^4$ posse esse quadratos. In his autem formulis praecedentes omnes
+continentur.
+
+\begin{center}{\large Theorema 7.}\\[2pt] FERMATIANUM.\end{center}
+
+Nullus numerus trigonalis in integris potest esse biquadratum praeter vnitatem.
+
+\head{Demonstratio.}
+
+Omnis numerus trigonalis hac forma $\frac{x(x+1)}{2}$ continetur. Demonstrandum ergo hanc formulam
+$\frac{x(x+1)}{2}$ nunquam esse posse biquadratum: siquidem loco $x$ numeri integri substituantur, excepto
+casu $x=1$. Notandum au\page[16]{140}tem est vel $x$ esse numerum parem vel imparem; priori igitur casu
+$\frac x2(x+1)$, posteriori vero $x\left(\frac{x+1}{2}\right)$ esse debere biquadratum; in quorum factorum
+vtroque bini factores sunt inter se primi, ideoque vterque esse deberet biquadratum. Sit igitur priori casu
+$\frac x2=m^4$ seu $x=2m^4$, debebitque $x+1=2m^4+1$ esse biquadratum. Posteriori vero casu sit
+$\frac{x+1}{2}=m^4$, vt sit $x=2m^4-1$, quod itidem oportet, \sic{est}\note{Read \emph{esse}.} biquadratum.
+Hanc ob rem biquadratum esse deberet $2m^4\pm1$. Ponatur $2m^4\pm1=n^4$, erit $4m^4=2n^4\mp2$, deberet ergo
+$2n^4\mp2$ esse $4m^4$ hoc est quadratum. Supra autem demonstratum est $2a^4\pm2b^4$, adeoque etiam
+$2n^4\pm2$ nunquam quadratum esse posse praeter casum $n=1$. Posito autem $n=1$ fit $m$ vel $=0$ vel $=1$;
+atque $x$ vel $=0$ vel $=1$. Nullus igitur numerus integer datur, qui loco $x$ substitutus redderet
+$\frac{x(x+1)}{2}$ biquadratum, praeter casus $x=0$ et $x=1$.\note{And the negative numbers $-1$ and $-2$,
+which give the same 0 and 1.} Quamobrem in integris nullus extat numerus trigonalis, qui esset biquadratus
+praeter vnitatem et cyphram Q. E. D.
+
+\cor{1} Si ponatur $\frac{xx+x}{2}=y^4$, erit $4xx+4x+1=8y^4+1=(2x+1)^2$. Ex quo sequitur numeris integris
+loco $y$ substituendis hanc formam $8y^4+1$ nunquam esse posse quadratum, praeter casus $y=0$ et $y=1$.
+
+\cor{2} Si ponatur $8y^4+1=z^2$, fiet $16y^4=2z^2-2$. Quocirca $2z^2-2$ nunquam esse potest biquadratum;
+quicunque numerus integer loco $z$ substituatur, praeter casus $z=1$ et $z=3$.
+
+\head{Theorema 8.}
+
+Summa trium biquadratorum, quorum duo sunt aequalia inter se, seu istiusmodi forma $a^4+2b^4$ quadratum esse
+nequit, nisi sit $b=0$.
+
+\page[17]{141}
+\head{Demonstratio.}
+
+Ponamus $a^4+2b^4$ esse quadratum, eiusque radicem $a^2+\frac mnb^2$; vbi tam $a$ et $b$ quam $m$ et $n$
+numeri erunt inter se primi. Facta autem aequatione erit $2n^2b^2=2mna^2+m^2b^2$, atque
+$\frac{b^2}{a^2}=\frac{2mn}{\text{\scriptsize\sic{$2n^2m^2$}}}$;\note{Read $2n^2-m^2$ in the denominator: the
+minus is missing.} quae fractio vel simplicissimam iam habet, vel diuisione per 2 ad simplicissimam erit
+reducibilis. Ponamus primo $2mn$ et $2n^2-m^2$ numeros esse inter se primos, quod euenit, si $m$ sit numerus
+impar; eritque $b^2=2mn$ et $a^2=2n^2-m^2$; hic duo euoluendi sunt casus, quorum alter est si $n$ est numerus
+impar, alter si $n$ est par; illo casu, quo $n$ est impar, manifestum est ob $m$ etiam imparem $2mn$ fieri
+non posse quadratum. hoc vero casu, quo $n$ est numerus par, fieri nequit $a^2=2n^2-m^2$ seu
+$a^2+m^2=2n^2$, ob $a$ et $m$ numeros \sic{imparer},\note{Read \emph{impares}.} et $2n^2$ numerum pariter
+parem. Habeant igitur $2mn$ et $2n^2-m^2$ communem diuisorem 2, quod accidit si $m$ sit numerus par, puta
+$\mathrm{m}=2k$, eritque $n$ numerus impar; habebitur ergo
+$\frac{b^2}{a^2}=\frac{4kn}{2nn-4kk}=\frac{2kn}{nn-2kk}$, vbi $2kn$ et $nn-2kk$ numeri erunt inter se primi.
+Hinc igitur ob $b^2$ et $a^2$ pariter inter se primos erit $b^2=2kn$ et $a^2=n^2-2kk$. At hic $2kn$ fieri
+nequit quadratum, nisi sit $k$ numerus par. Sit ergo $k$ numerus par, atque tam $n$ quam $2k$ debebunt esse
+quadrata; Fiat igitur $n=cc$ et $2k=4dd$, vbi erit $c$ numerus impar, hocque facto habebitur $a^2=c^4-8d^4$.
+Quo igitur inuestigemus an $c^4-8d^4$ possit esse quadratum, ponamus eius radicem esse $c^2-\frac{2p}{q}dd$.
+eritque $2q^2d^2=pqc^2-ppd^2$; seu $\frac{dd}{cc}=\frac{pq}{pp+2qq}$; vbi iterum tam $c$ et $d$ quam $p$ et
+$q$ sunt numeri inter se primi. Hic denuo duo casus sunt notandi, siue $p$ sit numerus impar
+\page[18]{142}siue par. Sit ergo primo $p$ numerus impar; habebitur ob $pq$ et $pp+2qq$ numeros inter se
+primos, $dd=pq$ et $cc=pp+2qq$; Necesse ergo est vt tam $p$ quam $q$ sit quadratum. quamobrem pono $p=x^2$ et
+$q=y^2$, prodibitque $cc=x^4+2y^4$; quare si $a^4+2b^4$ esset quadratum, tum quoque foret $x^4+2y^4$
+quadratum, numerique $x$ et $y$ vehementer erunt minores, quam $a$ et $b$; ex iisque denuo minores inueniri
+possent, quod in integris fieri nequit. Pro secundo casu, quo $p$ est numerus par, ponamus $p=2r$, eritque
+$\frac{dd}{cc}=\frac{2qr}{\text{\scriptsize\sic{$2rr+2qq$}}}=\frac{qr}{2rr+qq}$;\note{Read $4rr+2qq$ in the
+first denominator; the reduced fraction is right.} et ob $q$ imparem erunt $qr$ et $2rr+qq$ numeri inter se
+primi. Erit ergo $dd=qr$ et $cc=2rr+qq$, quare numerorum $q$ et $r$ vterque debet esse quadratus; positis
+itaque $q=xx$ et $r=yy$, fiet $cc=2y^4+x^4$; vnde patet, si $a^4+2b^4$ esset quadratum, tum quoque in numeris
+longe minoribus fore similem formam $x^4+2y^4$ quadratum. Quo circa $a^4+2b^4$ quadratum esse nequit, nisi
+sit $b=0$. Q. E. D.
+
+\cor{1} Quoniam inuenimus $\frac{b^2}{a^2}=\frac{2mn}{2n^2-m^2}$ posito $a^4+2b^4$ quadrato; sequitur
+$2mn(2n^2-m^2)$ quadratum esse non posse; quicunque etiam numeri loco $m$ et $n$ substituantur.
+
+\cor{2} Factis ergo $m=x^2$ et $n=y^2$, quadratum non erit haec forma $4y^4-2x^4$. Simili modo posito
+$2m=4x^2$ et $n=yy$, quadratum non erit haec forma $2y^4-4x^4$. Atque facto $m=x^2$ et
+$2n=\text{\sic{$4y^4$}}$,\note{Read $4y^2$: then $2mn(2n^2-m^2)=4x^2y^2(8y^4-x^4)$.} haec formula $8y^4-x^4$
+quadratum esse nequit.
+
+\cor{3} Si generaliter fiat $m=\alpha x^2$, et $n=\beta y^2$, prodibit haec formula
+$2\alpha\beta(2\beta^2y^4-\alpha^2x^4)$ seu $4\alpha\beta^3y^4-2\alpha^3\beta x^4$, quae nullo modo quadratum
+esse poterit.
+
+\page[19]{143}
+\head{Theorema 9.}
+
+Si haec forma $a^4+kb^4$ quadratum esse non potest, tum etiam haec forma
+$2k\alpha\beta^3\text{\sic{$4^4$}}-2\alpha^3\beta x^4$ nullo pacto quadratum
+effici poterit.\note{Read $y^4$ for $4^4$.}
+
+\head{Demonstratio.}
+
+Ponamus formam propositam $a^4+kb^4$ esse quadratum, eiusque radicem $=a^2+\frac mnb^2$ erit
+$kn^2b^2=2mna^2+m^2b^2$ atque $\frac{b^2}{a^2}=\frac{2mn}{kn^2-m^2}$. Quia ergo $a^4+kb^4$ quadratum esse
+nequit, tum etiam $\frac{2mn}{kn^2-m^2}$ seu $2mn(kn^2-m^2)$ quadratum esse non poterit. Fiat
+$m=\alpha x^2$ et $n=\beta y^2$, prodibit $2\alpha\beta(k\beta^2y^4-\alpha^2x^4)$ seu
+$2k\alpha\beta^3y^4-2\alpha^3\beta x^4$. quae formula propterea quadratum esse non potest; quicunque numeri
+siue affirmatiui siue negatiui loco $\alpha$ et $\beta$ substituantur. Q. E. D.
+
+\cor{1} Fiat siue $\alpha$ siue $\beta$ negatiuum vt\sic{,}\note{The comma belongs before \emph{vt}.} prodeat
+haec forma $2\alpha^3\beta x^4-2k\alpha\beta^3y^4$, atque ponatur $2\alpha^3\beta=p^2$, erit
+$\beta=\frac{p^2}{\text{\scriptsize\sic{$2\alpha^2$}}}$,\note{Read $2\alpha^3$ in the denominator, as
+$2\alpha^3\beta=p^2$ requires; the next formula is right.} vnde illa forma transit in hanc
+$p^2x^4-\frac{kp^6}{4\alpha^8}y^4$. Quadratum ergo esse nequit haec formula $x^4-4ky^4$ posito $4y^4$ pro
+$\frac{p^4}{4\alpha^8}y^4$. Ex hac ergo formula vlterius sequitur hanc expressionem
+$2\alpha^3\beta x^4+8\text{\sic{K}}\alpha\beta^3y^4$ quadratum fieri non posse.\note{Read $k$. The conclusion is false for $k=4$, though
+$a^4+4b^4$ is never a square (Theorem~2, Coroll.~4; $a$, $b$ not zero): $\alpha=\beta=1$, $x=2$, $y=1$ give
+$2\cdot16+32=64$. For $k=4$ the middle form is $x^4-16y^4$, which is zero for $x=2y$; it cannot then be put
+for $a^4+kb^4$ in the theorem, whose proof fails when the root $a^2+\frac mnb^2$ is zero. The same happens
+for every $k=4t^4$, and spoils Coroll.~2 and Coroll.~3 too. For the other $k$ tried, from $-20$ to 20, no
+exception was found.}
+
+\cor{2} Ponatur in formula inuenta $2k\alpha\beta^3y^4-2\alpha^3\beta x^4$, $2k\alpha\beta^3=pp$, vt sit
+$\alpha=\frac{pp}{2k\beta^3}$: transibit illa in hanc $p^2y^4-\frac{p^6}{4k^3\beta^8}x^4$, ex qua sequitur
+$a^4-4kb^4$ quadratum esse non posse; vnde vt ante $2\alpha^3\beta x^4+8k\alpha\beta^3y^4$ quadratum esse non
+poterit.
+
+\page[20]{144}\cor{3} Si ergo $a^4+kb^4$ quadratum esse nequit, tum nec haec formula
+$2k\alpha\beta^3y^4-2\alpha^3\beta x^4$ nec haec $\alpha^3\beta x^4+k\alpha\beta^3y^4$ quadratum esse
+poterit:\note{The second form is a square for $k=4$, $\alpha=2$, $\beta=x=y=1$: $8+8=16$. See the note on
+Coroll.~1.} quae posterior ex corollariis praecedentibus sequitur scribendo $2\alpha$ loco $\alpha$.
+
+\cor{4} Cum igitur $a^4+b^4$ non possit esse quadratum, sequentes binae formulae
+$\alpha^3\beta x^4+\alpha\beta^3y^4$ et $2\alpha\beta^3y^4-2\alpha^3\beta x^4$ quadrata esse omnino non
+poterunt.
+
+\cor{5} Atque quia $a^4-b^4$ quadratum esse non potest, orientur hae duae nouae formulae
+$\alpha^3\beta x^4-\alpha\beta^3y^4$ et $2\alpha^3\beta x^4+2\alpha\beta^3y^4$, quae nullo modo quadrata
+reddi possunt.\note{The second is a square when $\alpha xx=\beta yy$, for instance 4 for
+$\alpha=\beta=x=y=1$; it is the exception $a=b$ of Theorem~2 and Theorem~3. The same holds for form V of the
+Scholion.}
+
+\cor{6} Quoniam denique $a^4+2b^4$ quadratum esse nequit, istae quoque formulae
+$\alpha^3\beta x^4+\text{\sic{$2ab^3y^4$}}$\note{Read $2\alpha\beta^3y^4$: italic letters for Greek.} et
+$4\alpha\beta^3y^4-2\alpha^3\beta x^4$ non poterunt effici quadrata.
+
+\head{Scholion.}
+
+Ex iis igitur, quae hactenus demonstraui, prodierunt sex sequentes formulae generaliores, quae nullo modo in
+quadrata transmutari possunt.
+\[
+\begin{array}{rl||rl}
+\text{I.} & \alpha^3\beta x^4+\alpha\beta^3y^4 \quad&\quad \text{IV.} & 2\alpha^3\beta x^4-2\alpha\beta^3y^4\\
+\text{II.} & \alpha^3\beta x^4-\alpha\beta^3y^4 \quad&\quad \text{V.} & 2\alpha^3\beta x^4+2\alpha\beta^3y^4\\
+\text{III.} & \alpha^3\beta x^4+2\alpha\beta^3y^4 \quad&\quad \text{VI.} & 2\alpha^3\beta x^4-4\alpha\beta^3y^4
+\end{array}
+\]
+
+Atque in his sex formulis omnes continentur, quas in \sic{praecendentibus}\note{Read \emph{praecedentibus}.}
+formulis tractauimus. Ex his autem formulis possent, vt iam ante feci, formulae trinomiales elici, quas aeque
+certum esset, quadrata neutiquam reddi posse; sed iis exhibendis supersedeo, ad alia nonnulla theoremata
+progressurus, quae circa cubos versantur, atque ex istis formulis expediri nequeunt.
+
+\page[21]{145}
+\head{Theorema 10.}
+
+Nullus Cubus, ne quidem numeris fractis exceptis, vnitate auctus quadratum efficere potest, praeter vnicum
+casum, quo cubus est 8.\note{The cubes 0 and $-1$, which give 1 and 0, are left out of account.}
+
+\head{Demonstratio.}
+
+Propositio ergo huc redit, vt $\frac{a^3}{b^3}+1$ nunquam esse possit quadratum, praeter casum quo
+$\frac ab=2$. Quocirca demonstrandum erit hanc formulam $a^3b+b^4$ nunquam fieri posse quadratum, nisi sit
+$a=2b$.
+
+Haec autem expressio resoluitur in istos tres factores $b(a+b)(aa-ab+bb)$ qui primo quadratum constituere
+possunt si esse posset $b(a+b)=a^2-ab+bb$, vnde prodit $a=2b$, qui erit casus, quem excepimus. Pono autem, vt
+vlterius pergam, $a+b=c$, seu $a=c-b$, qua facta substitutione habebitur $bc(cc-3bc+3bb)$, quam demonstrandum
+est quadratum esse non posse, nisi sit $c=3b$; sunt autem $b$ et $c$ numeri inter se primi. Hic autem duo
+occurrunt casus considerandi prout $c$ vel multiplum est ternarii vel secus: illo enim casu factores $c$ et
+$cc-3bc+3bb$ communem diuisorem habebunt 3, hoc vero omnes tres inter se erunt primi. Sit primo $c$ non
+diuisibile per 3, necesse erit, vt singuli illi tres factores sint quadrata, scilicet, $b$, et $c$, et
+$cc-3bc+3bb$ seorsim. Fiat ergo $cc-3bc+3bb=\left(\frac mnb-c\right)^2$, erit
+$\frac bc=\frac{3nn-2mn}{3nn-mm}$ vel $\frac bc=\frac{2mn-3nn}{mm-3nn}$, cuius fractionis termini erunt primi
+inter se, nisi $m$ sit multiplum ternarii; sit ergo $m$ per 3 non diuisibile, erit vel $c=3nn-mm$ vel
+$c=mm-3nn$; et vel $b=3nn-2mn$, vel $b=2mn-3nn$. At cum $3nn-mm$ quadratum esse nequeat, ponatur $c=mm-3nn$,
+quod quadratum fiat radicis \page[22]{146}$m-\frac pqn$. hincque oritur $\frac mn=\frac{3qq+pp}{2pq}$, atque
+$\frac{b}{nn}=\frac{2m}{n}-3=\frac{3qq-3pq+pp}{pq}$. Quadratum ergo esset haec formula $pq(3qq-3pq+pp)$, quae
+omnino similis est propositae $bc(3bb-3bc+cc)$ et ex multo minoribus numeris constat.\note{A step is
+missing: the smaller numbers may be those of an excepted case, $c=3b$, or $c=b$ (that is $a=0$), where the
+form is a square, and the descent then ends without contradiction. But $(q,p)=(1,3)$ or $(1,1)$ gives
+$\frac mn=2$, hence $b=c$ again, and the values $u=t$, $u=3t$ of the second case below give $k=0$, hence
+$b=c$ too; so no new solution comes from them, and the theorem stands.} At sit $m$ multiplum ternarii, puta
+$m=3k$, erit $\frac bc=\frac{nn-2kn}{nn-3kk}$; vnde erit vel $c=nn-3kk$ vel $c=3kk-nn$; quia autem $3kk-nn$
+quadratum esse nequit, ponatur $c=nn-3kk$, eiusque radix $n-\frac pqk$, vnde fiet
+$\frac nk=\frac{3qq+pp}{2pq}$; seu
+$\frac kn=\frac{2pq}{\text{\scriptsize\sic{$2qq+pp$}}}$;\note{Read $3qq+pp$ in the denominator, as in the
+fraction it inverts.} atque $\frac{b}{nn}=1-\frac{2k}{n}=\frac{pp+3qq-4pq}{3qq+pp}$. Quadratum ergo esse
+deberet $(pp+3qq)(p-q)(p-3q)$. ponatur $p-q=t$ et $p-3q=u$, erit $q=\frac{t-u}{2}$ et $p=\frac{3t-u}{2}$,
+illaque formula abit in hanc $tu(3tt-3tu+uu)$ quae iterum similis est priori $bc(3bb-3bc+cc)$. Restat ergo
+posterior casus, quo est $c$ multiplum ternarii, puta $c=3d$; atque quadratum esse debet $bd(bb-3bd+3dd)$,
+quae cum iterum similis sit priori, manifestum est vtroque casu euenire non posse, vt formula proposita sit
+quadratum. Quamobrem praeter cubum 8, alius ne in fractis quidem datur, qui cum vnitate faciat quadratum. Q.
+E. D.
+
+\sic{\textit{Coll.}} 1.\note{Read \emph{Coroll.}} Simili modo demonstrari potest nullum cubum vnitate minutum
+esse posse quadratum;\note{Except 1, which gives 0. In the same way $y=0$, $x=0$ and $x=y$ are left aside in
+Coroll.~2, and the triangular number 0.} hocque ne quidem in fractis.
+
+\cor{2} Hinc sequitur nec $x^6+y^6$ nec $x^6-y^6$ esse posse quadrata: atque nullum numerum trigonalem esse
+cubum praeter vnitatem.
+
+\end{document}

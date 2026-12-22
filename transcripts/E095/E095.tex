@@ -1,0 +1,431 @@
+% Transcription — Leonhard Euler, E95, « De aequationibus differentialibus, quae certis tantum casibus
+% integrationem admittunt », Commentarii academiae scientiarum Petropolitanae 10 (written 1738,
+% publ. 1747), pp. 40–55; Opera Omnia I.22, pp. 162–180 (Euler Archive page, checked 2026-12-22).
+% From the scan of the original printing: Euler Archive,
+% https://scholarlycommons.pacific.edu/euler-works/95/ (archives/E095.pdf, 16 PDF pages: PDF p. n =
+% p. 39+n; the order checked on the running heads and the catchwords, in agreement with the metadata).
+% Pass: Opus 5.6 (claude-opus-5-6), 2026-12-22 — first pass, unchecked against the scan by a human.
+% Normalised: long s; the printer's -+ as +; words broken across lines and pages joined; the printer's
+% beta (cut like a gothic B or a 6) set as \beta; the italic h (close to a b) set as h; the capitals of
+% the formulas roman, as printed; a few d, n, in of formulas printed in roman set in italic; exponents
+% slipping down to the line (the +1 on p. 47, an n on p. 49) raised; the S of the exponent of e, p. 45,
+% printed small, set as S; integrand fractions of p. 45 closed up; the numerator of dS on p. 50, printed
+% on two lines, set on one; fractions broken over two lines joined; longer formulas, in the running
+% text on the page, displayed; worn digits read as whole where the sequence leaves no doubt (2 and 3 in
+% the coefficients C, D, E of pp. 42 and 43, 4 and 3 on p. 53). Otherwise as printed.
+% Checked: with sympy, the terminating series of §§ 4–6 by substitution (i = 0 to 3, one rational set
+% of constants), the two values of f and c in § 7, dS in § 15; numerically at one point each, § 10 and
+% the two general equations of § 15. With mpmath (30 digits, one point x, one set of constants), the
+% solution built from the series put into Euler's own equation: §§ 12, 13, 14 (f = b - nb), 16 (c = a),
+% i = 0, 1, 2, both signs, and the equations with
+% one term of §§ 12–14 (integer -3 to 3, without 0; with t for tt those of § 12 fail); §§ 17 (Riccati, any p and p = 0), 18, 19, 20 with all their special equations,
+% i = 0 to 3, both signs; § 21 (two terms); § 22, both cases and the last equation. The complete
+% integral of § 8 for the cases of § 12.
+% Checked by hand: §§ 8, 9, 11; the general equation in t of § 14; the coefficients of the first
+% equation of § 17; the values of g, c, beta and alpha in §§ 17–20.
+% Not checked: the historical remarks of § 1; the Opera Omnia text (not seen).
+% Riccati's equation: §§ 1, 2 and 17. Euler names no earlier paper of his own. The exponents of § 17,
+% -4i/(2i+1) and (-4i-4)/(2i+1), are those of E31, § 16; E70, § 14, has the second. The wrong integral of
+% E31, §§ 13–14, plays no part here and is not mentioned.
+% Printer's misprints (sic with a note): p. 43, a parenthesis lost; p. 44, latere for
+% late patere; p. 45, a superfluous +; p. 46, a term
+% after « =0 »; p. 47, a y lost, dx for dt; p. 48, a parenthesis lost, an a lost, a/c for c/a; p. 51, a
+% superfluous c, a superfluous parenthesis; p. 54, a parenthesis lost; p. 55, preter.
+% Printer or author, not decided: t for tt twice on p. 48; the minus before the last fraction of p. 50.
+% None of these passes into the sequel. No slip of substance that would be Euler's own was found.
+% Supplied: a + and a « =0 » on p. 50. Doubtful: v (p. 45), c and a minus (p. 51).
+% Scan: gutter shadow, a horizontal scan line across most pages, pen strokes and specks; no figures.
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\enestrom{95}
+\worktitle{De aequationibus differentialibus, quae certis tantum casibus integrationem admittunt}
+\source{Commentarii academiae scientiarum Petropolitanae 10 (1747)}
+\pages{40}{55}
+\newcommand{\rA}{\mathrm{A}}
+\newcommand{\rB}{\mathrm{B}}
+\newcommand{\rC}{\mathrm{C}}
+\newcommand{\rD}{\mathrm{D}}
+\newcommand{\rE}{\mathrm{E}}
+\newcommand{\rP}{\mathrm{P}}
+\newcommand{\rQ}{\mathrm{Q}}
+\newcommand{\rR}{\mathrm{R}}
+\newcommand{\rS}{\mathrm{S}}
+\newcommand{\rT}{\mathrm{T}}
+\newcommand{\rX}{\mathrm{X}}
+\setlength{\jot}{7pt}
+\begin{document}
+
+\page[1]{40}
+
+\begin{center}
+DE AEQVATIONIBVS DIFFERENTIALIBVS\\
+QVAE CERTIS TANTVM CASIBVS INTEGRATIONEM ADMITTVNT.\\[2pt]
+\textit{AVCTORE}\\
+\textit{L.~Eulero.}
+\end{center}
+
+\begin{center}§.~1.\end{center}
+
+Cum ad aequationes differentiales, quae generaliter integrari nequeunt methodis adhuc vsitatis,
+peruenitur; non parum augmenti analysis accipere censenda est, si casus saltem particulares
+assignentur, quibus integratio locum inueniat. Dum enim integratio casuum ab integratione generalis
+aequationis non pendet, eo magis erit abscondita atque inuentu difficilis, quo minus per generaliores
+integrandi methodos perfici poterit. Talis aequatio iam ante complures annos a \textit{Comite Riccato}
+est producta, atque a nonnullis insignibus geometris multum agitata, ex qua satis perspicere licet,
+quam difficulter casus integrabiles per alias methodos tractarentur, nisi reductione difficiliorum
+casuum ad simpliciores vti vellemus. Casus scilicet isti integrabiles ita sunt inuenti, vt idonea facta
+substitutione casus simplicissimus, cuius integratio in promtu est, in alium transmutetur eadem forma
+generali contentum, hicque denuo in alium et ita porro in infinitum, quo facto horum casuum omnium
+integratio ex simplicissimo consequitur.
+
+\page[2]{41}§.~2. Proponam hic autem aliam methodum latius patentem, qua non solum in aequatione illa
+\textit{Riccatiana}, sed etiam in plurimis aliis generalem integrationem pariter respuentibus, casus
+integrabiles erui poterunt. Methodus vero mea in hoc consistit, vt integrationem aequationis generalis
+per seriem absoluam, quae in casibus certis abrumpatur; hoc enim facto horum ipsorum casuum integralia
+finitis aequationibus exprimentur. Sed cum quaelibet aequatio plurimis modis per seriem integrari
+possit; difficillimum plerumque est in eiusmodi seriem incidere, quae certis casibus abrumpatur; ita
+aequationem illam \textit{Riccatianam} per varias substitutiones in aliam formam transmutari oportet,
+antequam integratio per seriem eiusmodi absolui queat, quae casibus integrabilibus abrumpatur.
+
+§.~3. Talis autem praeparatio, quae ad seriem idoneam manuducat, alio modo fieri nequit, nisi vt
+aequatio proposita in aequationem differentialem secundi vel altioris cuiusdam gradus transmutetur, in
+qua altera variabilis vbique vnam tantum obtineat dimensionem; huiusmodi enim aequatio facile et
+commode per seriem integrari potest. At hoc solum non sufficit ad propositum nostrum; series enim
+praeterea haec ita debet esse comparata, vt certis casibus abrumpi queat, quod euenit, si facto
+coefficiente vniuscuiusque termini $=0$, sequentium terminorum omnium coefficientes simul euanescant.
+Cum igitur haec praeparatio tantis laboret difficultatibus, expediet negotium a posteriori aggredi,
+atque primo aequationem differentialem secundi gradus generalissimam contemplari, cuius integratio per
+seriem absoluta hac gaudeat praerogatiua, vt infinitis casibus fiat finita; quibus adeo casibus
+aequatio assumta integrari \page[3]{42}poterit. Hoc facto aequationem istam differentialem secundi
+gradus ad differentialem primi gradus reducam, eamque in varias formas transmutabo, quo plurimas imo
+infinitas obtineam aequationes differentiales primi gradus, quae iisdem casibus sint integrabiles. Hinc
+autem non solum perspicuum erit, aequationes inuentas illis casibus esse integrabiles, sed
+retrogrediendo etiam ipsa aequatio integralis assignari poterit.
+
+§.~4. Huiusmodi autem aequatio differentialis secundi gradus, quae requisitis illis satisfaciat, atque
+latissime pateat, est haec:
+\[(a+bx^n)x^2ddv+(c+fx^n)x\,dx\,dv+(g+hx^n)v\,dx^2=0,\]
+in qua variabilis $x$ elementum $dx$ positum est constans. Ex hac autem aequatione valor ipsius $v$
+duplici modo per seriem definiri potest, quorum alter est, si ponatur
+$v=\rA x^m+\rB x^{m+n}+\rC x^{m+2n}+\rD x^{m+3n}+\rE x^{m+4n}+$ etc. Hinc enim valoribus loco $v$, $dv$
+et $ddv$ substitutis, et terminis homogeneis factis $=0$, sequentes prodibunt coefficientium A, B, C, D
+etc.\ et exponentis $m$ determinationes. Primo enim debet esse $g+cm+am(m-1)=0$, vnde ne ad irrationalia
+perveniamus, $m$ potius tamquam numerum cognitum spectemus ex eoque $g$ determinemus, eritque
+$g=-cm-am(m-1)$. Deinde vero habebimus hoc valore loco $g$ vbique substituto
+\begin{align*}
+\rB&=\frac{-\rA(h+fm+bm(m-1))}{cn+an(2m+n-1)}\\
+\rC&=\frac{-\rB(h+f(m+n)+b(m+n)(m+n-1))}{2cn+2an(2m+2n-1)}\\
+\rD&=\frac{-\rC(h+f(m+2n)+b(m+2n)(m+2n-1))}{3cn+3an(2m+3n-1)}\\
+\rE&=\frac{-\rD(h+f(m+3n)+b(m+3n)(m+3n-1))}{4cn+4an(2m+4n-1)}\quad\text{etc.}
+\end{align*}
+\page[4]{43}Erit ergo A quantitas constans arbitraria, a qua sequentes coefficientes omnes pendent.
+
+§.~5. Ex his coefficientium valoribus inuentis intelligitur, si vnicus coefficiens euanuerit, sequentes
+omnes simul euanescere, ita, vt his casibus valor ipsius $v$ fiat finitus, atque idcirco aequatio
+assumta
+\[(a+bx^n)x^2ddv+(c+fx^n)x\,dx\,dv+(g+hx^n)v\,dx^2=0\]
+integrationem admitat. Si enim fuerit $h+fm+bm(m-1)=0$, tum erit $v=\rA x^m$; sin autem sit
+$h+f(m+n)+b(m+n)(m+n-1)=0$, tum erit $v=\rA x^m+\rB x^{m+n}$, atque si $h+f(m+2n)+b(m+2n)(m+2n-1)=0$;
+erit $v=\rA x^m+\rB x^{m+n}+\rC x^{m+2n}$. Semper igitur aequatio proposita integrationem admittet,
+quoties fuerit $h+f(m+in)+b(m+in)(m+in-1)=0$; seu $h=-f(m+in)-b(m+in)(m+in-1)$ denotante $i$ numerum
+quemcunque integrum affirmatiuum cyphra non excepta. Interim tamen ii excipiendi sunt casus quibus
+denominatores euanescunt, ita ista integratio non succedit, si fuerit $c=-a(2m+(i+1)n-1)$, si quidem hoc
+casu $i$ minor fuerit quam illo.\note{The series beginning with $x^m$ then fails, as Euler says, but the
+equation keeps a finite solution. If the vanishing denominator is that of the coefficient of $x^{m+jn}$,
+the number $m+jn$ is the other root of $g+cm+am(m-1)=0$, and the series beginning with $x^{m+jn}$ stops
+at the same term $x^{m+in}$ (computed for $i=3$, $j=2$). The second series behaves in the same way. So the ``semper'' of §§~12--14 and 16 needs
+no exception on this account.}
+
+§.~6. Alter modus ex nostra aequatione valorem ipsius $v$ per seriem eruendi, in hoc constat, vt ponatur
+$v=\rA x^k+\rB x^{k-n}+\rC x^{k-2n}+\rD x^{k-3n}+\rE x^{k-4n}+$ etc. Hinc enim pro $v$, $dv$ et $ddv$
+debitis valoribus surrogandis reperietur; $h+fk+bk(k-1)=0$, quare ponamus $h=-fk-bk(k-1)$. Porro vero
+erit
+\begin{align*}
+\rB&=\frac{\rA(g+ck+ak(k-1))}{nf+nb(2k-n-1)}\\
+\rC&=\frac{\rB(g+c(k-n)+a(k-n)(k-n-1))}{2fn+2bn(2k-2n-1)}\\
+\rD&=\frac{\rC(g+c(k-2n)+a(k-2n)(k-2n-1))}{3fn+3bn(2k-3n-1)}\\
+\rE&=\frac{\rD(g+c(k-3n)+a(k-3n)\text{\sic{$(k-3n-1)$}}}{4fn+4bn(2k-4n-1)}\quad\text{etc.}
+\end{align*}
+\note{In the numerator of E the last closing parenthesis is missing: read $(k-3n-1))$.}
+\page[5]{44}Quoties ergo fuerit $g=-c(k-in)-a(k-in)(k-in-1)$ denotante vt ante $i$ numerum quemcunque
+integrum affirmatiuum, toties aequatio proposita erit integrabilis. Namque si $i=0$ erit $v=\rA x^k$, si
+$i=1$ erit $v=\rA x^k+\rB x^{k-n}$; si $i=2$ erit $v=\rA x^k+\rB x^{k-n}+\rC x^{k-2n}$ et ita porro.
+
+§.~7. Aequatio ergo nostra generalis
+\[(a+bx^n)x^2ddv+(c+fx^n)x\,dx\,dv+(g+hx^n)v\,dx^2=0\]
+in qua est $g=-cm-am(m-1)$ atque $h=-fk-bk(k-1)$, quibus definitionibus nulla vis amplitudini aequationis
+infertur, cum loco arbitrariarum quantitatum $g$ et $h$ duae nouae arbitrariae $m$ et $k$ introducantur.
+Haec, inquam, aequatio integrationem admittit, quoties fuerit
+\begin{align*}
+\text{vel }f&=\frac{(m+in)(m+in-1)-k(k-1)}{k-m-in}\,b=(1-k-m-in)b,\\
+\text{vel }c&=\frac{(k-in)(k-in-1)-m(m-1)}{m-k+in}\,a=(1-k-m+in)a
+\end{align*}
+Duplici ergo modo infiniti casus assignari possunt, quibus aequatio proposita integrabilis existit; atque
+insuper his singulis casibus ipsa integralia seu valores ipsius $v$ per $x$ algebraice exprimi poterunt,
+quaerendo valores coefficientium B, C, D, etc.\ quippe quorum numerus istis casibus fiet finitus.
+
+§.~8. Quamuis autem hoc modo casuum erutorum integralia algebraica inueniantur, tamen non est putandum
+haec integralia aeque \sic{latere},\note{No doubt a misprint for \textup{late patere}; compare
+``latius patentem'' in §~2 and ``latissime pateat'' in §~4.} ac aequationes differentiales ex quibus sunt ortae. Quemadmodum enim
+integrale ipsius $dx$ non solum est $x$ sed etiam $x+a$, ita haec integralia algebraica, quae hoc modo
+inueniuntur, sunt tantum casus particulares plenorum integralium, qui oriuntur si constans quaepiam
+arbitraria vel nihilo vel infinito aequalis ponatur. Interim tamen in his omnibus casibus,
+qui\page[6]{45}bus integrale speciale inuenitur, ope ipsius huius integralis specialis generale et
+plenarium integrale facile inueniri potest. Sit enim aequatio differentio differentialis
+$\rP\,ddv+\rQ\,dx\,dv+\rR v\,dx^2=0\text{\sic{$+$}}$\note{The plus sign is superfluous.} vbi P, Q, R sint
+functiones quaecunque ipsius $x$, cuius iam inuentum sit integrale particulare per huiusmodi viam
+scilicet $v=\rX$ hoc est functioni cuidam ipsius $x$. Iam ad aequationem integralem completam eruendam
+pono $v=\rX z$ erit $dv=z\,d\rX+\rX\,dz$ atque $ddv=z\,dd\rX+2\,d\rX\,dz+\rX\,ddz$, quibus substitutis
+aequatio proposita abibit in hanc
+\begin{align*}
+&{}+\rP z\,dd\rX+2\rP\,d\rX\,dz+\rP\rX\,ddz=0.\\
+&{}+\rQ z\,d\rX\,dx+\rQ\rX\,dx\,dz\\
+&{}+\rR z\rX\,dx^2
+\end{align*}
+sed cum X sit valor, qui pro $v$ substitutus satisfacit erit $\rP\,dd\rX+\rQ\,d\rX\,dx+\rR\rX\,dx^2=0$,
+Quo circa deletis his terminis restabit $2\rP\,d\rX\,dz+\rQ\rX\,dx\,dz+\rP\rX\,ddz=0$ seu
+$\frac{2\,d\rX}{\rX}+\frac{\rQ\,dx}{\rP}+\frac{ddz}{dz}=0$; in qua cum P et Q sint functiones ipsius
+$x$, ponatur $\int\frac{\rQ\,dx}{\rP}=\rS$ eritque integrando $\rX^2\,dz=\rC e^{-\rS}\,dx$; atque
+$z=\rC\int\dfrac{e^{-\rS}\,dx}{\rX^2}$ denotante $e$ numerum cuius logarithmus hyperbolicus est 1.
+Aequationis ergo $\rP\,ddv+\rQ\,dx\,dv+\rR\text{\uncertain{$v$}}\,dx^2=0$,\note{The letter looks rather
+like a $u$; the sense requires $v$.} cui satisfacit $v=\rX$ completum integrale erit
+\[v=\rC\rX\int\frac{e^{-\int\frac{\rQ\,dx}{\rP}}\,dx}{\rX^2}\]
+
+§.~9. Cum igitur constet quibusnam casibus aequatio nostra differentio-differentialis
+$(a+bx^n)x^2ddv+(c+fx^n)x\,dx\,dv+(g+hx^n)v\,dx^2=0$ integrationem admittat, atque simul etiam horum
+casuum integralia completa inueniri queant; inquiramus in aequationes differen\page[7]{46}tiales primi
+gradus, quae ex ista resultent, atque ideo iisdem casibus integrabiles existant. Aequatio autem proposita
+facile in aequationem differentialem primi gradus transmutatur ponendo $v=e^{\int z\,dx}$, ita vt sit
+$z=\frac{dv}{v\,dx}$. vnde cognito valore ipsius $v$, simul valor ipsius $z$ innotescit. Erit vero
+$dv=e^{\int z\,dx}z\,dx$ et $ddv=e^{\int z\,dx}(dx\,dz+z^2\,dx^2)$ quibus valoribus substitutis aequatio
+nostra transibit in hanc.
+\[(a+bx^n)x^2\,dz+(c+fx^n)xz\,dx+(a+bx^n)x^2z^2\,dx+(g+hx^n)dx=0.\]
+Haec ergo aequatio differentialis primi gradus, factis $g=-cm-am(m-1)$ et $h=-fk-bk(k-1)$ semper est
+integrabilis, si fuerit
+\begin{align*}
+\text{vel }f&=\frac{(m+in)(m+in-1)-k(k-1)}{k-m-in}\,b=(1-k-m-in)b\\
+\text{vel }c&=\frac{(k-in)(k-in-1)-m(m-1)}{m-k+in}\,a=(1-k-m+in)a
+\end{align*}
+quibus casibus etiam ex valore ipsius $v$ inuento, valor ipsius $z$ tam completus quam incompletus ope
+aequationis $z=\frac{dv}{v\,dx}$, inuenietur.
+
+§.~10. Quo autem clarius appareat, quales aequationes simpliciores in hac generali contineantur, in aliam
+formam aequationem inuentam transmutemus, in qua tres tantum insint termini huius formae
+$\rP\,dz+\rQ z^2\,dx+\rR\,dx=0$ denotantibus P, Q, et, R, functiones ipsius $x$. Haec vero reductio
+pluribus modis fieri potest, quorum primus est, si ponatur $z=\rT y$, vbi T est functio ipsius $x$
+etiamnum incognita. Facta ergo hac substitutione erit
+\begin{align*}
+(a+bx^n)\rT x^2\,dy&+(a+bx^n)yx^2\,d\rT+(a+bx^n)\rT^2x^2y^2\,dx\\
+&+(g+hx^n)dx\text{\sic{$=0+$}}(c+fx^n)\rT yx\,dx
+\end{align*}
+\note{The last term belongs to the left side, before ``$=0$''; no doubt it stood on a line of its own,
+as in the display of §~8.}%
+in qua ponatur $(c+fx^n)\rT\,dx+(a+bx^n)x\,d\rT=0$ quo terminus, qui $y$ continet, euanescat; habebitur
+ergo \page[8]{47}$\dfrac{(c+fx^n)dx}{(a+bx^n)x}+\dfrac{d\rT}{\rT}=0$, vnde valorem ipsius T erui oportet.
+Reducetur autem haec aequatio ad istam
+\[\frac{c\,dx}{ax}+\frac{(af-bc)x^{n-1}\,dx}{a(a+bx^n)}+\frac{d\rT}{\rT}=0,\]
+cuius integrale est $\frac{c}{a}\,lx+\frac{af-bc}{abn}\,l(a+bx^n)+l\rT=\rC$ atque
+$\rT=\dfrac{(a+bx^n)^{\frac{bc-af}{abn}}}{x^{\frac{c}{a}}}$. Posito ergo
+$z=\text{\sic{$\dfrac{(a+bx^n)^{\frac{bc-af}{abn}}}{x^{\frac{c}{a}}}$}}$\note{Printer's misprint: the
+factor $y$ is missing, since $z=\mathrm{T}y$.} aequatio nostra abibit in hanc
+\[dy+\frac{(a+bx^n)^{\frac{bc-af}{anb}}y^2\,dx}{x^{\frac{c}{a}}}
++\frac{(g+hx^n)x^{\frac{c}{a}-2}\,dx}{(a+bx^n)^{\frac{bc-af}{abn}+1}}=0\]
+quae propterea iisdem casibus, quibus superiores aequationes, integrationem admittit.
+
+§.~11. Hinc iam specialiores formemus aequationes ponendo primo $bc=af$ vt sit
+\[dy+x^{\frac{-c}{a}}y^2\,dx+\frac{(g+hx^n)x^{\frac{c}{a}-2}\,dx}{a+bx^n}=0\]
+Ponatur porro $x^{\frac{a-c}{a}}=t$ seu $x=t^{\frac{a}{a-c}}$ habebitur
+\[dy+\frac{ay^2\,\text{\sic{$dx$}}}{a-c}+\frac{a(g+ht^{\frac{na}{a-c}})dt}{(a-c)(a+bt^{\frac{an}{a-c}})tt}=0.\]
+\note{Printer's misprint: read $dt$.}%
+Haec ergo aequatio, si fuerit $g=-cm-am(m-1)$ et $h=-\frac{b}{a}(ck+ak(k-1))$ semper integrationem
+admittet, quoties erit vel $c=(1-k-m-in)a$ vel $c=(1-k-m+in)a$ hoc est quoties erit
+$\frac{c+a(k+m-1)}{an}$ numerus integer siue affirmatiuus siue negatiuus.
+
+\page[9]{48}§.~12. Si insuper fuerit $c=0$, habebitur loco $g$ et $h$ actu substitutis suis valoribus
+\[dy+y^2\,dt=\frac{(am(m-1)+bk(k-1)t^n)dt}{(a+bt^n)tt}\]
+quae aequatio integrabilis erit, quoties fuerit vel $\frac{1-k-m}{n}$ vel $\frac{k+m-1}{n}$ numerus integer
+affirmatiuus; hoc est quoties fuerit $\frac{k+m-1}{n}$ numerus integer siue affirmatiuus siue negatiuus.
+Haec ergo aequatio
+$dy+y^2\,dt=\text{\sic{$\dfrac{am(m-1)dt}{a+bt^n)t}$}}$ integrabilis erit, si fuerit vel $\frac{m-1}{n}$
+vel $\frac{m}{n}$ numerus integer siue affirmatiuus siue negatiuus. Atque haec aequatio
+$dy+y^2\,dt=\dfrac{bk(k-1)t^n\,dt}{(a+bt^n)\text{\sic{$t$}}}$ integrabilis\note{In both equations read
+$tt$ for the last $t$ of the denominator, as in the equation from which they come ($k$ or $m$ being $0$
+or $1$); in the first the opening parenthesis is missing as well. Whether the double omission is the
+printer's or the author's the scan does not decide.} erit, si vel $\frac{k-1}{n}$ vel $\frac{k}{n}$ fuerit
+numerus integer siue affirmatiuus siue negatiuus.
+
+§.~13. At si fuerit $c=a$, habebitur ista aequatio
+\[dy+\frac{y^2\,dx}{x}=\frac{(mma+kkbx^n)dx}{\text{\sic{$(+bx^n)$}}x}\]
+\note{Printer's misprint: read $(a+bx^n)$.}%
+quae semper integrationem admittet quoties fuerit $\frac{k+m}{n}$ numerus integer siue affirmatiuus siue
+negatiuus. Quare haec aequatio $dy+\dfrac{y^2\,dx}{x}=\dfrac{m^2a\,dx}{(a+bx^n)x}$ integrabilis erit,
+quoties $\frac{m}{n}$ fuerit numerus integer; haec vero aequatio
+$dy+\dfrac{y^2\,dx}{x}=\dfrac{k^2bx^{n-1}\,dx}{a+bx^n}$ quoties $\frac{k}{n}$ fuerit numerus integer.
+
+§.~14. Resumamus aequationem generalem
+\[dy+\frac{(a+bx^n)^{\frac{bc-af}{abn}}y^2\,dx}{\text{\sic{$x^{\frac{a}{c}}$}}}
++\frac{(g+hx^n)x^{\frac{c}{a}-2}\,dx}{(a+bx^n)^{\frac{bc-af}{abn}+1}}=0,\]
+\note{Printer's misprint: read $x^{\frac{c}{a}}$, as in §~10. The $x$ and the lower letter of the
+exponent are blotted.}%
+et pona\page[10]{49}mus $c=-a(n-1)$, fiatque $(a+bx^n)^{\frac{b-f}{bn}}=t$, vt sit
+$x^n=\dfrac{t^{\frac{bn}{b-f}}-a}{b}$; prodibit ista aequatio
+\[dy+\frac{y^2\,dt}{b-f}+\frac{b(bg-ah+ht^{\frac{bn}{b-f}})t^{\frac{bn}{b-f}-2}\,dt}{(b-f)(t^{\frac{bn}{b-f}}-a)^2}=0,\]
+in qua est $g=am(n-m)$ et $h=-fk-bk(k-1)$. Haec vero aequatio toties integrabilis euadit, quoties fuerit
+vel $\frac{k+m-n}{n}$ numerus integer affirmatiuus seu $i$ vel $\frac{f+b(m+k-1)}{bn}$ numerus integer
+negatiuus. Si insuper fuerit $f=b-nb$, orietur ista aequatio
+\[dy+\frac{y^2\,dt}{nb}+\frac{b(am(n-m)-ak(n-k)+k(n-k)t)dt}{nt(t-a)^2}=0,\]
+quae semper integrationem admittet dummodo $\frac{k+m}{n}$ fuerit numerus integer siue affirmatiuus siue
+negatiuus. Hinc posito $k=n$, ista aequatio
+$dy+\dfrac{y^2\,dt}{nb}+\dfrac{abm(n-m)dt}{nt(t-a)^2}=0$, integrationem admittet, si fuerit $\frac{m}{n}$
+numerus integer. At facto $m=n$, haec aequatio $dy+\dfrac{y^2\,dt}{nb}+\dfrac{bk(n-k)dt}{nt(t-a)}=0$,
+integrabilis erit, quando fuerit $\frac{k}{n}$ numerus integer siue affirmatiuus siue negatiuus.
+
+§.~15. Reuertamur ad aequationem primitiuam inter $x$ et $z$ inuentam
+\[(a+bx^n)x^2\,dz+(c+fx^n)xz\,dx+(a+bx^n)x^2z^2\,dx+(g+hx^n)dx=0,\]
+quae posito $g=-cm-am(m-1)$ et $h=-fk-bk(k-1)$ integrabilis est, si fuerit vel $f=(1-k-m-in)b$, vel
+$c=(1-k-m+in)a$. Alio autem modo eam transformemus in aequationem tribus tantum terminis constantem.
+Ponamus scilicet $z=\rT y+\rS$, denotantibus T et S fun\page[11]{50}ctionibus ipsius $x$; erit
+$dz=\rT\,dy+y\,d\rT+d\rS$ his substitutis prodibit ista aequatio
+\[\begin{array}{@{}l@{}l@{}l@{}}
+(a+bx^n)\rT x^2\,dy&{}+(a+bx^n)x^2y\,d\rT+(a+bx^n)x^2\rT^2y^2\,dx&{}+(a+bx^n)x^2\,d\rS=0\\[3pt]
+&{}+(c+fx^n)\rT xy\,dx&{}+(c+fx^n)x\rS\,dx\\[3pt]
+&{}+2(a+bx^n)x^2\rT\rS y\,dx&{}+(a+bx^n)x^2\rS^2\,dx\\[3pt]
+&&{}+(g+hx^n)dx
+\end{array}\]
+ex qua, quo terminus $y$ continens egrediatur, ponatur $(a+bx^n)x\,d\rT+2(a+bx^n)x\rT\rS\,dx+(c+fx^n)\rT\,dx=0$,
+seu $\dfrac{d\rT}{\rT}+2\rS\,dx+\dfrac{(c+fx^n)dx}{(a+bx^n)x}=0$. Ponamus ante omnia $\rT=x^p$, quo post
+diuisionem per $(a+bx^n)\rT xx$ coefficiens ipsius $y^2\,dx$ fiat simplex potestas ipsius $x$; erit
+$\dfrac{p}{x}+2\rS+\dfrac{c+fx^n}{x(a+bx^n)}=0$ atque $\rS=\dfrac{-c-ap-(f+bp)x^n}{2x(a+bx^n)}$. Hinc fiet
+\[d\rS=\frac{a(c+ap)dx-a(n-1)(f+bp)x^n\,dx+b(f+bp)x^{2n}\,dx+b(n+1)(c+ap)x^n\,dx}{2xx(a+bx^n)^2}\]
+Atque his valoribus substitutis obtinebitur ista aequatio
+\begin{align*}
+&(a+bx^n)x^{p+2}\,dy+(a+bx^n)x^{2p+2}y^2\,dx+\frac{p(p+2)(a+bx^n)dx}{4}\\
+&{}+\frac{(c+2g)dx+(f+2h)x^n\,dx}{2}
+\text{\supplied{$+$}}\frac{-cc\,dx+2n(bc-af)x^n\,dx-2cfx^n\,dx-ffx^{2n}\,dx}{4(a+bx^n)}=0
+\end{align*}
+quae per $(a+bx^n)x^{p+2}$ diuisa reducitur ad hanc
+\begin{align*}
+dy+x^py^2\,dx+\frac{p(p+2)dx}{4x^{p+2}}&+\frac{(c+2g)dx+(f+2h)x^n\,dx}{2(a+bx^n)x^{p+2}}\\
+&\text{\sic{$-$}}\,\frac{(c+fx^n)^2\,dx+2n(bc-af)x^n\,dx}{4(a+bx^n)^2x^{p+2}}\ \text{\supplied{$=0$}}
+\end{align*}
+\note{The minus can bear only on $(c+fx^n)^2\,dx$: read
+$\frac{-(c+fx^n)^2\,dx+2n(bc-af)x^n\,dx}{4(a+bx^n)^2x^{p+2}}$ with a plus before it, in agreement with the
+preceding equation (computed). The equation of §~17 has the right sign.}%
+Quae aequatio ita est comparata, vt posito $g=-cm-am(m-1)$ et $h=-fk-bk(k-1)$, \page[12]{51}semper sit
+integrabilis, si fuerit vel $\dfrac{-(k+m-1)b-f}{bn}$ vel
+$\dfrac{(k+m-1)a\text{\sic{$c$}}+\text{\uncertain{$c$}}}{an}$\note{The first $c$ is superfluous: read
+$(k+m-1)a+c$, as in §§~16 and 17. The last $c$, at the edge of the page, is badly printed.} numerus
+integer affirmatiuus.
+
+§.~16. Ponamus primo $bc-af=0$ seu $f=\frac{bc}{a}$; et aequatio inuenta transibit in hanc
+\[dy+x^py^2\,dx+\frac{(p+1)^2\,dx}{4x^{p+2}}-\frac{(a-c)^2\,dx}{4a^2x^{p+2}}
++\frac{(g+hx^n)dx}{(a+bx^n)x^{p+2}}=0,\]
+quae si sit $g=-cm-am(m-1)$ et $h=-\frac{b}{a}(ck+ak(k-1))$, integrabilis existit, si
+$\frac{(k+m-1)a+c}{an}$ fuerit numerus integer siue affirmatiuus siue negatiuus. Ponamus porro $c=a$, quo
+prodeat ista aequatio
+\[dy+x^py^2\,dx+\frac{(p+1)^2\,dx}{4x^{p+2}}=\frac{(amm+bkkx^n)dx}{(a+bx^n)x^{p+2}},\]
+quae integrabilis erit si $\frac{k+m}{n}$ fuerit numerus integer.
+
+§.~17. Ponamus in aequatione generali vltimo §.~15.\ inuenta $b=0$, quo meri termini simplices prodeant,
+habebitur ista aequatio
+\begin{align*}
+dy+x^py^2\,dx&+\frac{(p+1)^2\,dx}{4x^{p+2}}-\frac{(a-c)^2\,dx}{4aax^{p+2}}+\frac{g\,dx}{ax^{p+2}}\\
+&+\frac{(af-naf+2ah-cf)x^n\,dx}{2a^2x^{p+2}}-\frac{ffx^{2n}\,dx}{4aax^{p+2}}=0,
+\end{align*}
+quae posito $g=\text{\uncertain{$-$}}cm-am(m-1)$\note{The sign is broken and could be a worn plus; $-cm$
+is the value used everywhere else.} et $h=-fk$ integrabilis existit, si vel $\frac{(k+m-1)a+c}{an}$ fuerit
+numerus integer affirmatiuus, vel si sit $f=0$; qui quidem casus per se constat. Ponamus
+$a^2(p+1)^2-(a-c)^2+4ag=\alpha a^2$, atque $af-naf-2afk-cf=\beta af$. erit
+$g=\dfrac{\alpha a^2+(a-c)^2-a^2(p+1)^2}{4a}$ et $c=a-na-2ak-\beta a\text{\sic{$)$}}$;\note{The
+parenthesis is superfluous.} vnde erit $g=\dfrac{\alpha a+a(n+2k+\beta)^2-a(p+1)^2}{4}$;
+\page[13]{52}quibus substitutis erit
+\[dy+x^py^2\,dx+\frac{\alpha\,dx}{4x^{p+2}}+\frac{\beta fx^n\,dx}{2ax^{p+2}}-\frac{ffx^{2n}\,dx}{4aax^{p+2}}=0,\]
+estque ob valorem ipsius $g$ iam ante definitum $n+2k+\beta=2m+\surd((p+1)^2-\alpha)$, at aequatio
+integrationem admittet, si fuerit $\frac{m-n-k-\beta}{n}$ seu
+$\frac{-n-\beta\pm\surd((p+1)^2-\alpha)}{2n}$ numerus integer affirmatiuus. Sit $\alpha=0$ et $\beta=0$
+habebitur ista aequatio $dy+x^py^2\,dx=\dfrac{ffx^{2n-p-2}\,dx}{4aa}$ quae toties integrationem admittit,
+quoties fuerit $\frac{-n\pm(p+1)}{2n}$ numerus integer affirmatiuus. Sit ergo $i=\frac{-n\pm(p+1)}{2n}$
+erit $n=\frac{\pm(p+1)}{2i+1}$; atque aequatio
+\[dy+x^py^2\,dx=\frac{ffx^{\frac{\pm2(p+1)}{2i+1}-p-2}\,dx}{4aa}\]
+semper erit integrabilis. Haec autem aequatio ipsa est Riccatiana; nam posito $p=0$ prodit\note{The exponents are $\frac{-4i}{2i+1}$ and $\frac{-4i-4}{2i+1}$, those of E31, §~16, where they are
+said to be ``illi ipsi casus integrabiles vel separabiles, ab aliis iam eruti''; E70, §~14, has the
+second. The solutions given by the series satisfy the equation for $i=0,1,2,3$ and both signs (computed).}
+\[dy+y^2\,dx=\frac{ffx^{\frac{\pm2-4i-2}{2i+1}}\,dx}{4aa}.\]
+
+§.~18. Ponamus tantum $\alpha=0$, habebimus hanc aequationem
+\[dy+x^py^2\,dx=\frac{ffx^{2n-p-2}\,dx}{4aa}-\frac{\beta fx^{n-p-2}\,dx}{2a},\]
+quae integrabilis erit, si fuerit $\frac{\pm(p+1)-n-\beta}{2n}$ numerus integer affirmatiuus puta $i$.
+Facto autem $\pm(p+1)-n-\beta=2ni$ erit $\beta=\pm(p+1)-n(2i+1)$. Quamobrem haec aequatio
+\[dy+x^py^2\,dx=\frac{ffx^{2n-p-2}\,dx}{4aa}+\frac{(nf(2i+1)\pm f(p+1))x^{n-p-2}\,dx}{2a}\]
+semper est integrabilis. Hinc sequuntur sequentes aequationes simpliciores
+\page[14]{53}\begin{align*}
+dy+y^2\,dx&=\frac{ffxx\,dx}{4aa}+\frac{f(4i+2\pm1)dx}{2a}\\
+dy+y^2\,dx&=\frac{ff\,dx}{4aa}+\frac{f(2i+1\pm1)dx}{2ax}\\
+dy+\frac{y^2\,dx}{x}&=\frac{ffx\,dx}{4aa}+\frac{f(2i+1)dx}{2a}
+\end{align*}
+quae omnes sunt integrabiles. Quare haec aequatio $dy+\rA y^2\,du=\rB uu\,du+\rC\,du$ integrabilis
+existit, quando $\frac{\rC\surd\rA}{\surd\rB}$ fuerit numerus integer affirmatiuus impar, namque
+$4i+2\pm1$ omnes numeros impares complectitur in se.
+
+§.~19. Ponamus in superiore aequatione tantum $\beta=0$; et prodibit ista aequatio
+\[dy+x^py^2\,dx=\frac{ffx^{2n}\,dx}{4aax^{p+2}}-\frac{\alpha\,dx}{4x^{p+2}},\]
+quae integrabilis erit, quoties fuerit $\dfrac{-n\pm\surd((p+1)^2-\alpha)}{2n}$ numerus integer
+affirmatiuus, qui sit $i$, erit ergo $n(2i+1)=\surd((p+1)^2-\alpha)$ atque
+$\alpha=(p+1)^2-n^2(2i+1)^2$. Quamobrem haec aequatio
+\[dy+x^py^2\,dx=\frac{ffx^{2n-p-2}\,dx}{4aa}+\frac{(n^2(2i+1)^2-(p+1)^2)dx}{4x^{p+2}}\]
+semper integrabilis erit. Si sit $p=0$, erit ista aequatio
+$dy+y^2\,dx=\frac{ff}{4aa}x^{2n-2}\,dx+\frac{(n^2(2i+1)^2-1)dx}{4xx}$ pariter semper integrabilis. Hinc
+ponendo $\frac{ff}{4aa}=\rA$, quia $f$ et $a$ sunt quantitates arbitrariae, integrabiles erunt sequentes
+aequationes
+\begin{align*}
+dy+y^2\,dx&=\rA\,dx+\frac{i(i+1)dx}{xx}\\
+dy+y^2\,dx&=\rA x^2\,dx+\frac{(4i+3)(4i+1)dx}{4xx}\\
+dy+y^2\,dx&=\rA x^4\,dx+\frac{(3i+2)(3i+1)dx}{xx}
+\end{align*}
+atque huius generis innumerabiles aliae.
+
+\page[15]{54}§.~20. Fiat in aequatione
+$dy+x^py^2\,dx=\dfrac{dx(ffx^{2n}-2a\beta fx^n-\alpha a^2)}{4a^2x^{p+2}}$ §.~17.\ inuenta
+$\alpha=-\beta^2$, quo sit $dy+x^py^2\,dx=\dfrac{(fx^n-\beta a)^2\,dx}{4a^2x^{p+2}}$ quae aequatio toties
+integrabilis erit, quoties fuerit
+$\frac{-n-\beta\pm\text{\sic{$\scriptstyle\surd((p+1)^2+\beta^2$}}}{2n}$\note{The closing parenthesis is
+missing: read $\surd((p+1)^2+\beta^2)$.} numerus integer affirmatiuus puta $=i$. Erit ergo
+$(2i+1)n+\beta=\surd((p+1)^2+\beta^2)$ atque $\beta=\frac{(p+1)^2-n^2(2i+1)^2}{2n(2i+1)}$. quoties ergo
+$\beta$ huiusmodi habuerit valorem, aequatio
+$dy+x^py^2\,dx=\dfrac{(fx^n-\beta a)^2\,dx}{4a^2x^{p+2}}$ integrationem admittet. Posito igitur $p=0$ ista
+aequatio $dy+y^2\,dx=\frac{dx}{xx}\big(\frac{n^2(2i+1)^2-1}{4n(2i+1)}+\frac{f}{2a}x^n\big)^2$ integrabilis
+erit. At si $p=-1$ prodibit ista aequatio
+$dy+\frac{y^2\,dx}{x}=\frac{dx}{x}\big(\frac{n(2i+1)}{4}+\frac{f}{2a}x^n\big)^2$ integrabilis. Sit autem
+$x^{p+1}=t$, erit $x^p\,dx=\frac{dt}{p+1}$; $x^n=t^{\frac{n}{p+1}}$; et
+$\dfrac{dx}{x^{p+2}}=\dfrac{dt}{(p+1)tt}$, habebitur ergo ista aequatio
+\[(p+1)dy+y^2\,dt=\frac{(ft^{\frac{n}{p+1}}-\beta a)^2\,dt}{4a^2tt}\]
+quae integrabilis erit, si fuerit $\beta=\frac{(p+1)^2-n^2(2i+1)^2}{2n(2i+1)}$.
+
+§.~21. Multo quidem plura consectaria ex nostra aequatione generali non parum elegantia deduci possent;
+sed ampliorem euolutionem aliis, quos haec iuuant, relinquo. Interim notari conuenit praeter hanc
+methodum, quam sum secutus, alias dari innumeras, quarum ope aequationes differentiales, quae certis
+duntaxat casibus integrabiles euadunt, inueniri possunt, sed operatio nimis fit laboriosa. Ita si
+consideretur haec aequatio
+\[(a+bx^n+cx^{2n})x^2ddv+(f+gx^n+hx^{2n})x\,dx\,dv+(p+qx^n+rx^{2n})v\,dx^2=0,\]
+\page[16]{55}ponaturque $v=\rA x^m+\rB x^{m+n}+\rC x^{m+2n}+$ etc.\ hos coefficientes quidem definire
+licebit, sed binos contiguos euanescere oportet, quo sequentes omnes euanescant. Scilicet quo fiat
+$v=\rA x^m$ necesse est vt sit $p+fm+am(m-1)=0$; simulque $q+gm+bm(m-1)=0$ et $r+hm+cm(m-1)=0$. Quo autem
+fiat $v=\rA x^m+\rB x^{m+n}$, requiritur vt sit primo
+$\rB=-\dfrac{\rA(q+gm+bm(m-1))}{nf+na(2m+n-1)}$, secundo $p+fm+am(m-1)=0$; tertio
+$r+h(m+n)+c(m+n)(m+n-1)=0$ et quarto
+\[n^2(h+c(2m+n-1))(f+a(2m+n-1))+(q+gm+bm(m-1))(q+g(m+n)+b(m+n)(m+n-1))=0.\]
+Ex quo satis liquet, vlterius progrediendo laborem in immensum excrescere.
+
+§.~22. Vnicum tamen coronidis loco exemplum simplicius afferam, quo feci $b=0$, $c=0$, $f=0$ et $g=0$,
+positoque $v=e^{\int z\,dx}$ posui $z=y-\frac{h}{2a}x^{2n-1}$, quo facto sequens prouenit aequatio
+\[dy+y^2\,dx=\frac{hh}{4aa}x^{4n-2}\,dx+\frac{x^{2n-2}\,dx}{2a}(h(2n-1)-2r)-\frac{q}{a}x^{n-2}\,dx
++\frac{m(m-1)dx}{xx};\]
+quae per duos casus expositos integrabilis est, primo si fuerit $q=0$ et $r=-mh$, secundo si fuerit
+$q=n\surd ah(1-n-2m)$ et $r=-h(m+n)$, \sic{preter}\note{Printer's misprint: read \textup{praeter}.} hos vero
+casus infiniti dantur alii, quibus ista aequatio pariter integrabilis existit, sed ad eos determinandos
+resolutiones aequationum plurium dimensionum requiruntur. Posito $r=\frac{h(2n-1)}{2}$ per secundum casum
+ista aequatio
+\[dy+y^2\,dx=\frac{hh}{4aa}x^{4n-2}\,dx\pm\frac{n}{a}x^{n-2}\,dx\surd3ahn+\frac{(16nn-1)dx}{4xx}\]
+integrabilis erit.
+
+\end{document}

@@ -1,0 +1,687 @@
+% Transcription — Leonhard Euler, E83, « Sur quelques proprietés des sections coniques, qui conviennent à une
+% infinité d'autres lignes courbes », Mémoires de l'académie des sciences de Berlin 1 (written 1742, publ.
+% 1746), pp. 71–98; Opera Omnia I.27, pp. 51–73 (Euler Archive page, checked 2026-12-22; it also lists two
+% English files, E083en.pdf and E083syn.pdf, not consulted). The page says « Traduit du Latin »: the French is
+% a translation; the translator is not named.
+% From the scan of the original printing: Euler Archive,
+% https://scholarlycommons.pacific.edu/euler-works/83/ (archives/E083.pdf, 31 PDF pages: PDF p. n = p. n+70 for
+% n = 1–28, order and numbers checked on the running heads; PDF pp. 29–31 are the plates Tab. VI, VII, VIII,
+% each marked « ad p. 98 », described at the end of the text).
+% Pass: Opus 5.6 (claude-opus-5-6), 2026-12-22 — first pass, unchecked against the scan by a human.
+% Normalised: long s; the printer's -+ as +; words broken across lines and pages joined, and words run together
+% by the printer spaced; his two forms of beta (one cut like a 6), of theta and of Y set as one; the italic 0
+% and 1 as figures; the radical as a bare sign, as printed; product stops as \cdot. A few long formulas of the
+% running text are displayed. Otherwise as printed: the spelling and accents are uneven (équation / equation,
+% paralléle / parallele, etre / être) and kept so. The apparatus shows « & » as printed.
+% Checked: by computation (sympy; mpmath to 30 digits). One diameter: the general functions of §§ V and XVI–XVIII
+% are unchanged by the oblique reflection in the diameter, for any m, n, p, q. Parabola: §§ VII–IX. § X: the
+% series equation on one example T. § XII: the cotangent 2q-p. §§ XX–XXV: the conditions for the terms of 3, 4 and
+% 5 dimensions, and the invariance of the pairs Z, V; the hyperbola of §§ XXIII–XXIV, in letters, and its chords
+% numerically for one curve; the other two roots of § XXIV. § XXVII: C and gamma in letters, delta by the analogy.
+% §§ XXXI–XXXVII: the area cc and both parallelisms, numerically at two points each, for Z = az, az^3, az+z^3,
+% az/(1-zz) and tan z, and for the explicit formulas of the section after XXXVI (n = 3). By hand: the remaining
+% steps, among them the differentials of §§ XXXI–XXXV and § XIX.
+% Not checked: that the solutions are complete (that no other algebraic curve has the property, §§ VIII, IX,
+% XIII, XX); that no other Z gives a simpler equation (p. 98); the class of Newton (§ XXIII); the letter of
+% Clairaut; the Opera Omnia text.
+% Misprints kept with sic, each with a note: p. 73 (T for F), p. 77 (tour), p. 78 (4a for 4aa), p. 81 (ACT for
+% ACF), p. 82 (Ft for t; three minus signs for plus; q for y), p. 84 (g for q), p. 85 (t for 1; X^5 for X^3),
+% p. 86 (lequels; q for g, twice), p. 87 (comma for plus; beta for b; beta for B), p. 88 (CFA for FCA, twice; a
+% minus dropped; a square dropped; 24 for 2A; a for A; C for K; zeta for 3; « à » for « a à »), p. 89 (24 for 2A; beta for 6; a for
+% alpha; alpha for &; theta^3 for theta^2), p. 90 (a plus dropped), p. 91 (2/3 for 2/beta; gamma for its square; 2
+% for 4), p. 92 (CM for Cm; M for m), p. 93 (H for tt; a sign), p. 94 (MM for MT; Z for z, twice; P+Q for P-Q),
+% p. 95 (Z for z, twice), p. 96 (a parenthesis; dz for dZ, twice; Z for z), p. 97 (simble; XXXII for XXXVII).
+% Slips of sense, not the printer's: p. 98, two factors missing in the denominator of yy (Euler's own, or the
+% copy's); p. 88, « diametres » for « asymtotes » (Euler's or the translator's); p. 76, « laissés à l'ecart » (note
+% only). As the text is a translation, none can be laid to Euler with certainty.
+% Supplied: a letter t p. 82, « en » p. 92. Doubtful: a comma p. 78 (perhaps a speck).
+% Scan: the images are only 600 x 808 pixels a page (about 100 dpi); enlarging adds nothing. Accents (é / è) and
+% points are often at the limit of legibility: é is given where the direction cannot be seen.
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\enestrom{83}
+\worktitle{Sur quelques proprietés des sections coniques, qui conviennent à une infinité d'autres lignes courbes}
+\source{Mémoires de l'académie des sciences de Berlin 1 (1746)}
+\pages{71}{98}
+% \m: letters printed upright inside formulas (points, functions).
+\newcommand{\m}[1]{\mathrm{#1}}
+\newcommand{\etc}{\text{\&c.}}
+\allowdisplaybreaks
+\emergencystretch=3em
+\begin{document}
+
+\page[1]{71}
+
+\begin{center}
+\textsc{Sur}\\[2pt]
+\textsc{quelques proprietés}\\[2pt]
+\textsc{des}\\[2pt]
+{\large\textsc{Sections Coniques,}}\\[2pt]
+\textsc{qui conviennent à une infinité d'autres lignes courbes.}\\[4pt]
+Par M\textsuperscript{r}. \textit{EULER.}\\[2pt]
+{\small Traduit du Latin.}
+\end{center}
+
+\textsc{Les Sections} Coniques ont plusieurs proprietés qui ne conviennent qu'à elles seules; mais elles
+en ont aussi plusieurs qui leur sont communes avec une infinité d'autres Courbes. C'est ainsi que l'Axe
+qui coupe en deux toutes les ordonnées Orthogonales, \& le centre, qui est placé au point du milieu de la
+Courbe, conviennent à un nombre innombrable d'autres lignes courbes, tant Algebriques que transcendantes;
+comme en est convaincu quiconque examine la nature des lignes courbes. Mais les Geometres ont encore fait
+voir que d'autres proprietés, qui du premier coup d'oeil paroissent propres aux Sections coniques, sont
+aussi communes aux autres lignes courbes. Il est manifeste que les proprietés par lesquelles les Sections
+coniques \page[2]{72}sont tout à fait déterminées, leur sont tellement propres, qu'elles ne peuvent
+convenir à aucune autre ligne courbe: mais on rencontre outre cela d'autres proprietés, desquelles il est
+difficile de décider, si elles sont propres aux Sections coniques ou non. Pour nous demêler de cet
+embarras, il faut rechercher par la voye de l'analyse toutes les lignes courbes, qui puissent avoir une
+certaine proprieté proposée, \& si nous trouvons que les Sections coniques soient les seules Courbes qui
+y satisfassent, nous serons alors certains que cette proprieté est un attribut propre des Sections
+coniques. Les Geométres ont déja donné par ci par là les solutions de plusieurs questions de cette nature;
+solutions qui ont donné des accroissemens trés considerables à l'Art d'inventer. Nous nous proposons donc
+d'ajouter ici quelques autres questions semblables, tirées de la nature des diametres obliquangles, qui
+convient principalement aux Sections coniques.
+
+II. \textsc{Considerons} donc cette proprieté de la Parabole, par laquelle il est constant que toute ligne
+droite paralléle à l'axe est en même tems un diametre obliquangle, qui coupe en deux toutes les droites
+paralléles entr'elles tirées sous un certain angle au dedans de la Parabole.\note{In the margin:
+\emph{Fig.~1.}} En effet soit AMF\textit{m} une Parabole, dont l'axe soit AD, \& qu'on lui tire une
+paralléle quelconque FI,\note{The engraved figure has G at the end of this line; the text calls it FG or
+FEG elsewhere, and FI again below and in §.~VII.} qui rencontre la Parabole en F, on sait que cette droite
+coupe en deux en E toutes les cordes M\textit{m} paralléles à la tangente de la courbe en F. Nous
+definissons bien la position de ces droites coupées en deux, de maniere que nous les disons paralléles à
+la tangente en F, mais cette condition est déja comprise dans la nature de la bisection. Car si dans une
+courbe quelconque la droite FG coupe en deux toutes les cordes M\textit{m} inclinées à FI sous l'angle
+donné GE\textit{m}, il est nécessaire que la tangente de la courbe en F soit paralléle aux ordonnées
+mê\page[3]{73}mes; car la plus petite ordonnée \& qui evanouït en tombant sur le point
+\sic{T}\note{Read F: the chord vanishes at the end F of the diameter, not at T, where it meets the axis.}
+sera congruente avec la tangente. Pour découvrir à présent comment cette proprieté est propre à la
+Parabole, resolvons le Probléme suivant.
+
+III. \textit{TROUVER la Courbe AMF\textup{m} rapportée à l'axe AD, qui à la distance DE donnée de l'axe
+ait le diametre FEG paralléle à l'axe AD, qui coupe en deux toutes les ordonnées M\textup{m} tirées avec
+l'axe à l'angle donné T.}
+
+\textsc{Soit la} distance du diametre à l'axe donnée $\m{DE}=a$, \& le sinus de l'angle MTA pareillement
+donné $=m$, le cosinus sera $=n$, $=\surd(1-mm)$ en posant le sinus entier $=1$. Si à present dans un
+point quelconque T de l'axe AD prolongé à l'indéfini, on méne sous l'angle donné la droite TM\textit{m},
+elle coupera la courbe qu'on cherche en deux points M \& \textit{m}; ou bien la double valeur de la droite
+TM répondra au point T, dont chacune exposera la distance du point T au point d'intersection M ou
+\textit{m}. C'est pourquoi si nous posons $\m{AT}=t$, \& $\m{TM}=z$, la relation entre $z$ \& $t$
+s'exprimera par une équation, qui pour chaque valeur de $t$ fournira une double valeur pour $z$; \& ainsi
+cette équation sera quarrée de la sorte, $zz=2\m{P}z-\m{Q}$, les fonctions quelconques de $t$ etant
+marquées par P \& Q. Cette equation au lieu de la valeur donnée $t$ fournit donc une double valeur pour
+$z$, par où est indiquée la double intersection de la droite T\textit{m} \& de la courbe.
+
+IV. \textsc{Or} TM \& T\textit{m} etant deux racines de $z$, suivant cette équation
+$zz-2\m{P}z+\m{Q}=0$, on aura $\m{TM}+\m{T}m=2\m{P}$, \& par conséquent $\dfrac{\m{TM}+\m{T}m}{2}=\m{P}$.
+Et parce que E est le point du milieu entre les points M \& \textit{m}, cela sera
+$\dfrac{\m{TM}+\m{T}m}{2}=\m{TE}$, \& de là $\m{P}=\m{TE}$. Mais à cause de $\m{DE}=a$ \& sin.\
+$\m{DTE}=m$, \page[4]{74}il en naîtra $\dfrac{a}{\m{TE}}=m$, ou $\m{TE}=\m{P}=\dfrac{a}{m}$, d'où
+l'equation entre $z$ \& $t$ sera $zz=\dfrac{2az}{m}-\m{Q}$, Q etant pris pour une fonction quelconque de
+$t$. Posons à présent que l'equation entre les coordonnées pour la courbe requise AM\textit{m} soit
+l'abscisse $\m{AP}=x$, \& l'appliquée $\m{PM}=y$; $y:z$ sera $=m$, \& $\dfrac{t+x}{z}=n$, d'où vient
+$z=\dfrac{y}{m}$; \& $t=nz-x=\dfrac{ny}{m}-x$. La courbe AM\textit{m} aura donc la proprieté prescrite, si
+$\dfrac{yy-2ay}{mm}$ est égal à une fonction quelconque de $\dfrac{ny}{m}-x$.
+
+V. \textsc{Si donc nous} posons $ny-mx=\m{X}$ \& $yy-2ay=\m{Y}$, \& que nous en formions l'équation
+générale entre X \& Y rationelle, savoir,
+\[
+0=\alpha+\beta\m{X}+\gamma\m{Y}+\delta\m{X}^2+\varepsilon\m{XY}+\zeta\m{Y}^2+\eta\m{X}^3
++\theta\m{X}^2\m{Y}+\etc
+\]
+dans cette équation générale seront contenuës toutes les équations possibles entre X \& Y, \& il en
+résultera Y $=$ à une fonction quelconque de X, en sorte que $yy-2ay$ sera tout à fait $=$ à une fonction
+quelconque de $ny-mx$, comme le requiert nôtre solution. C'est pourquoi pour satisfaire pleinement au
+Problême proposé, qu'on forme une équation quelconque entre les deux variables X \& Y, \& qu'alors on mette
+$ny-mx$ à la place de X, \& $yy-2ay$ à la place de Y, ce qui etant fait on aura une équation entre $x$ \&
+$y$ pour la courbe AM\textit{m}, qui aura cette proprieté, que la paralléle FG menée à l'axe AD dans la
+distance $\m{DE}=a$ sera le diametre obli\page[5]{75}quangle de la courbe, qui coupera en deux toutes les
+cordes M\textit{m}, qui font avec lui l'angle \textit{m}EG, dont le sinus est $=m$, le cosinus $=n$.
+
+VI. \textsc{Il y} a donc un nombre innombrable de lignes courbes, qui ont la proprieté qui etoit prescrite
+dans le Problême, savoir que dans une distance donnée de l'axe AD, le diametre paralléle à l'axe coupe en
+deux toutes les cordes paralléles à la tangente en F. Or non seulement cette proprieté convient à la
+Parabole, mais dans la Parabole toute ligne droite paralléle à l'axe est en même tems le diametre, au lieu
+que dans les courbes trouvées une seule droite paralléle à l'axe a cette proprieté. C'est pourquoi pour
+approcher davantage de la nature de la Parabole, examinons s'il y a outre la Parabole d'autres courbes,
+dans lesquelles deux ou plusieurs lignes droites paralléles à l'axe soient diametres. Et pour nous en
+demêler plus aisément, cherchons, si entre les courbes trouvées, outre la Parabole il y en a quelqu'autre,
+dans laquelle l'axe A\textit{d} soit au moins le diametre orthogonal. Pour cet effet soit proposé le
+Probleme suivant.
+
+VII. \textit{ENTRE toutes les courbes AM\textup{m}, qui sont partagées par l'axe AD en deux parties
+semblables \& égales, determiner celles qui à une distance donnée de part \& d'autre de l'axe AD ont deux
+diametres obliquangles, comme FI, qui coupent en deux toutes les chordes M\textup{m} menées à l'angle donné
+avec l'axe AD.}
+
+\textsc{Puisque l'axe} AD divise la courbe en deux parties semblables \& egales, il est evident, si la
+droite FG paralléle à l'axe AD est le diametre, qu'alors dans l'autre partie de la courbe à la meme
+distance de l'axe il doit y avoir un diametre paralléle à l'axe. Mais pour que l'axe AD soit un semblable
+diametre orthogonal, il est nécessaire que dans l'équation entre $x$ \& $y$; la variable $y$ ait de part \&
+d'autre un nombre pair de dimensions, \& jamais impair. On doit donc exclurre de l'équation générale
+trouvée pour la solution du \page[6]{76}Problême précedent tous les cas dans lesquels les exposans de $y$
+se rencontrent impairs. Mais comme X est $=ny-mx$ \& $\m{Y}=yy-2ay$, $y$ a de part \& d'autre une dimension
+unique, \& par conséquent impaire. On pourra donc des deux variables X \& Y former une nouvelle variable Z,
+dans laquelle ne se rencontrera aucune puissance impaire de $y$, qui sera
+$\m{Z}=\m{Y}+\dfrac{2a\m{X}}{n}=yy-\dfrac{2max}{n}$. On satisfera donc aussi au Problême précedent par
+l'equation générale entre Y \& Z, savoir:
+\[
+0=\alpha+\beta\m{Y}+\gamma\m{Z}+\delta\m{Y}^2+\varepsilon\m{YZ}+\zeta\m{Z}^2+\eta\m{Y}^3
++\theta\m{Y}^2\m{Z}+\etc
+\]
+Y dénotant $=yy-2ay$ \& $\m{Z}=yy-\dfrac{2max}{n}$, \& elle comprendra pareillement en soi toutes les
+Courbes qui y satisfont.
+
+VIII. \textsc{Or il} paroit premierement que dans tous les termes qui ne contiennent pas Y, il ne se
+rencontre point de puissances impaires de $y$, \& que par conséquent ces termes, savoir $\alpha$,
+$\gamma\m{Z}$, $\zeta\m{Z}^2$, $k\m{Z}^3$ \&c.\ doivent etre laissés à l'ecart\note{The words say the
+opposite of what the argument needs if they mean « be set aside »: these are the very terms that are
+\emph{kept} in the equation of p.~77. The sense must be that nothing need be done about them. Perhaps the
+translator's; printed so.} dans le cas dont il s'agit. Mais le terme Y doit etre exclus, comme emportant
+$y^1$,\note{The exponent is a small slanted stroke, the printer's italic 1: the first power of $y$.}
+laquelle puissance ne peut etre otée par aucun des termes suivans, \& la même raison donne l'exclusion aux
+termes $\m{YZ}$, $\m{YZ}^2$, $\m{YZ}^3$ \&c. De plus, si l'on admet le terme $\m{Y}^2$ à cause de la
+puissance $y^3$ qu'il contient, on sera obligé d'admettre en même tems $\m{Y}^3$ par lequel on puisse oter
+$y^3$. Mais $\m{Y}^3$ contient encore $y^5$ qu'on ne peut oter sans $\m{Y}^4$, \& ainsi de suite, une
+puissance quelconque de Y contenant toujours la puissance impaire de $y$, qui n'etoit pas dans les
+précedentes, \& qui par conséquent devroit être détruite par les suivantes, d'où naitroit une progression à
+l'infini. Il en faut dire autant des termes $\m{Y}^2\m{Z}$, $\m{Y}^3\m{Z}^2$ \&c.\ dont aucun ne sauroit
+etre employé, sans en admettre une infinité de suivans. On ne satisfera donc à la de\page[7]{77}mande que
+par cette équation $0=\alpha+\gamma\m{Z}+\zeta\m{Z}^2+k\m{Z}^3$ \&c.\ qui ne contienne point du
+\sic{tour}\note{Read \emph{tout}.} Y. Et par cette equation Z sera $=$ à une constante, c'est à dire,
+$yy-\dfrac{2max}{n}=\m{C}$, qui appartient tellement à la Parabole, qu'elle exclut entierement toutes les
+autres Courbes.
+
+IX. \textsc{Outre la} Parabole Apollonienne, il n'y a donc point d'autre Courbe composée de deux parties
+semblables \& égales, qui ait au moins un diametre paralléle à l'axe, en sorte que cette proprieté ne
+convient qu'à la seule Parabole. Mais en vertu de l'equation $yy-\dfrac{2max}{n}=0$ (car nous pouvons faire
+la constante C egale à \textit{Zero}) il paroit que non seulement à la distance donnée $a$, mais qu'à toute
+distance absolument de l'axe, on trouve le diametre paralléle à l'axe. Car si nous posons
+$\dfrac{2ma}{n}=c$, en sorte que $yy-cx=0$, qui est l'equation pour une Parabole quelconque, si à une
+distance quelconque $=a$, on mene une paralléle à l'axe, elle sera le diametre, \& coupera en deux toutes
+les cordes, qui constituent avec l'axe un angle, dont la tangente soit $=\dfrac{m}{n}=\dfrac{c}{2a}$.
+Excepté donc l'axe qui partage la Courbe en deux parties egales \& semblables, il ne sauroit y avoir aucun
+diametre obliquangle paralléle à l'axe, que toute droite paralléle à l'axe ne soit en même tems diametre.
+Mais cela doit etre restraint aux seules Courbes Algebriques, car les transcendantes ne sont pas excluës
+par cette progression de termes $\m{Y}$, $\m{Y}^2$, $\m{Y}^3$ \&c.\ à l'infini; en sorte que ce nonobstant,
+on peut produire plusieurs Courbes transcendentes, qui ont plusieurs diametres paralleles entr'eux.
+
+\page[8]{78}X. \textsc{Notre dessein} ne nous permet pas de proceder ici à l'examen de ces Courbes
+transcendentes, car nous n'avons en vuë dans ce Mémoire que les Courbes Algébriques. Cependant, afin qu'il
+paroisse plus clairement, qu'il existe actuellement de semblables Courbes transcendantes, qui satisfont à
+la question présente, nous fournirons une équation générale, qui renferme en soi toutes ces Courbes
+transcendantes. Posé $\m{Y}=yy-2ay$, qu'on cherche la valeur de T par cette équation differentielle d'un
+degré\uncertain{,} infini, en posant l'element $d\m{Y}$ constant.
+\[
+0=\frac{d\m{T}}{d\m{Y}}+\frac{\text{\sic{$4a$}}\,\m{Y}d^3\m{T}}{1\cdot2\cdot3\cdot d\m{Y}^3}
++\frac{16a^4\m{Y}^2d^5\m{T}}{1\cdot2\cdot3\cdot4\cdot5\,d\m{Y}^5}
++\frac{64a^6\m{Y}^3d^7\m{T}}{1\cdot2\,\ldots\,7\,d\m{Y}^7}+\etc
+\]
+\note{Read $4a^2$, as the law of the terms requires: they are $(2a)^{2k}\m{Y}^kd^{2k+1}\m{T}$ over
+$1\cdot2\cdots(2k+1)\,d\m{Y}^{2k+1}$. The equation says that $\m{T}(yy-2ay)$, expanded by powers of $2ay$,
+has no odd part; its variable Y then stands in the place of $yy$. Example: $\m{T}=\cos\pi\surd(1+\m{Y}/aa)$
+satisfies it with $4a^2$, not with $4a$.}Alors T qui sera fonction de Y sera une semblable fonction de $y$,
+dans laquelle ne se rencontreront aucunes dimensions impaires de $y$. C'est pourquoi, si l'on prend W
+fonction quelconque tant de T que de $\m{Z}=yy-\dfrac{2max}{n}$, l'equation $\m{W}=0$ exprimera toutes les
+Courbes qui ont la proprieté proposée; savoir, qu'outre l'axe AD diametre orthogonal, elles auront de part
+\& d'autre à une distance donnée $=a$ de cette axe des diametres obliquangles paralléles à l'axe.
+
+XI. \textsc{Au reste} il est à propos de faire attention ici à cette loi générale de la nature, que toute
+Courbe qui a deux diametres paralléles entr'eux, aura une infinité de semblables diametres, egalement
+distans l'un de l'autre.\note{In the margin: \emph{Fig.~4.}} En effet, que la courbe
+\textit{m}ABC\textit{n} ait deux diametres A\textit{a}, B\textit{b}, paralléles entr'eux, dont A\textit{a}
+coupe en deux les cordes M\textit{m} paralleles à la tangente en A, \& B\textit{b} coupe pareillement MN,
+\textit{mn} paralléles à la tangente en B. Des termes M \& \textit{m} d'une corde quelconque M\textit{m}
+divisée en deux par le diametre A\textit{a}, qu'on tire les cordes MN \& \textit{mn} paralléles à la
+tangente en B, on \page[9]{79}aura $\m{MQ}=\m{NQ}$ \& $m\m{T}=n\m{T}$. Qu'on tire la corde N\textit{n}, et
+elle fera un angle donné avec les diametres A\textit{a} ou B\textit{b}, à cause de tous les angles donnés
+du quarré\note{A quadrilateral, not a square; so also on p.~90.} MN\textit{nm}; ensuite en tirant PSR
+paralléle à MN, \textit{mn}, cette nouvelle corde N\textit{n} sera partagée en deux en R, \& le point R
+sera toujours posé sur la ligne droite C\textit{c} paralléle à A\textit{a} \& B\textit{b}, \& sa distance
+du diametre B\textit{b} sera égale à la distance du diametre B à l'egard du diametre A\textit{a}. Cette
+droite C\textit{c} coupera donc en deux toutes les cordes N\textit{n}, \& sera par conséquent le diamétre.
+
+XII. \textsc{Or l'angle} NR\textit{c} sera tellement determiné par les angles donnés MQ\textit{b} \&
+\textit{m}P\textit{a}, que cot.\ $m\m{P}a+{}$cot.\ $\m{NR}c$ sera $=2$ cot.\ $\m{MQ}b$; \& par conséquent
+cot.\ $\m{NR}c=2$ cot.\ $\m{MQ}b-{}$cot.\ $m\m{P}a$: Donc les cotangentes des angles
+\textit{m}P\textit{a}, MQ\textit{b}, NR\textit{c} constituënt une proportion Arithmetique. Mais comme nous
+avons demontré par les deux diametres A\textit{a}, B\textit{b} le troisieme C\textit{c}, de même par deux
+contiguës quelconques on démontrera le suivant; par où l'on comprend, que si une courbe a deux diametres
+paralléles entr'eux, elle aura une infinité de diamétres distans entr'eux à intervalles egaux. Que si la
+cotangente de l'angle \textit{m}P\textit{a}, sous lequel le premier diametre coupe en deux les cordes, est
+dite $=p$, \& la cotangente de l'angle MQ\textit{b}, sous lequel le second diametre, coupe en deux les
+cordes B\textit{b}\note{The words B\textit{b} belong to « le second diametre »; printed so.} $=q$, la
+cotangente de l'angle NR\textit{c}, sous lequel le troisieme diametre coupe en deux les cordes sera
+$=2q-p$, \& la cotangente de l'angle, sous lequel le quatriéme diametre suivant coupe en deux les cordes
+$=3q-2p$, la cotangente pour le cinquieme diametre $=4q-3p$, \& ainsi de suite; en sorte que les cotangentes
+de tous les angles, sous lesquels les diametres qui se suivent par ordre coupent leurs cordes en deux,
+constituënt une progression arithmetique. Ainsi les Courbes transcendantes, dans lesquelles nous trouvons
+trois diametres, dont \page[10]{80}celui du milieu est orthogonal, auront en même tems une infinité de
+diametres.
+
+XIII. \textsc{De la nous} pourrons à présent démontrer avec la plus grande rigueur Geometrique, que la
+Parabole est la seule courbe, dans laquelle toutes les droites sans exception, qui sont paralléles à l'axe,
+soient en même tems des diametres. Car pour attribuer cette proprieté à une courbe, il suffit qu'elle ait
+deux diametres qui s'approchent infiniment; alors, en vertu des démonstrations precedentes, il faut que
+toutes les droites qui leur sont paralléles soient des diametres. Or nous avons posé ci dessus §.~X. la
+distance de deux diametres qui se suivent immediatement $=a$, c'est pourquoi cette distance $a$ doit etre
+posée evanouïssante. Ce qui etant fait, il naitra de l'equation (§.~X.) $0=\dfrac{d\m{T}}{d\m{Y}}$, \& par
+conséquent T $=$ à une constante. Si donc $\m{W}=0$ exprime l'equation générale pour toutes les courbes,
+dont toutes les droites paralléles à l'axe sont des diametres, W sera une fonction quelconque de T ou d'une
+quantité constante, \& de $\m{Z}=yy-\dfrac{2max}{n}$. On tirera donc de cette equation Z $=$ à une
+constante, \& ainsi $yy-\dfrac{2max}{n}=\m{C}$, laquelle équation ne renferme en soi aucune autre Courbe que
+la Parabole.
+
+XIV. \textsc{Aprés avoir} expedié ce qui concerne les diametres paralléles entr'eux, à la consideration
+desquels la Nature de la Parabole nous avoit invité, examinons les diametres qui concourrent en un point,
+pour connoitre plus à fonds la nature de l'Ellipse \& de l'Hyperbole, courbes dans lesquelles toutes les
+droites menées par \page[11]{81}leur centre sont des diametres. Car en formant notre raisonnement de la même
+maniere, nous comprendrons si cette proprieté ne se trouve dans aucunes autres Courbes, \& à quel egard elle
+est commune à ces Sections coniques avec les autres Courbes. Il n'y a à la verité aucun doute, que ce ne
+soit là un attribut propre des Sections coniques, que toutes les droites sans exception, qui sont menées par
+le centre, sont en même tems des diametres; mais peut-etre existe-t-il d'autres Courbes, qui si elles n'ont
+pas une infinité de diametres qui concourent au même point, en ont pourtant deux ou trois auxquels cela
+arrive. Pour le découvrir, nous proposons le Problême suivant à resoudre.
+
+XV. \textit{TROUVER toutes les Courbes AM\textup{m} rapportées à l'axe AC avec cette condition, qu'en menant
+du point donné C la droite CF, qui fasse avec l'axe l'angle donné ACF, cette droite coupe en deux en E
+toutes les cordes M\textup{m} paralléles à la tangente en F.}\note{The figure is Fig.~2 (Tab.~VI); the text
+does not cite it.}
+
+\textsc{D'abord il} est manifeste, que si toutes les cordes que la droite CF coupe en deux, sont paralléles
+entr'elles, la tangente au point F doit aussi leur etre paralléle. Comme donc l'angle ETC est constant,
+posons le sinus de l'angle $\m{ETC}=m$; le cosinus $=n=\surd(1-mm)$; de plus que le sinus de l'angle
+\sic{ACT}\note{Read ACF (or TCE, as on the next page): T lies on the axis CA.} soit $=p$, le cosinus
+$=q=\surd(1-pp)$, le sinus de l'angle CE\textit{m}, sous lequel le diametre CF coupe en deux les cordes
+M\textit{m} sera $=mq+np$, \& le cosinus $=nq-mp$. Puisque le point T est variable, posons $\m{CT}=t$, \& en
+menant de T sous l'angle donné CTE la droite TM\textit{m}, elle coupera la Courbe en deux points M \&
+\textit{m}; \& ainsi la valeur de la droite TM, qui soit $=z$, aura une double valeur, l'une pour TM, l'autre
+pour T\textit{m}. C'est pourquoi $z$ sera determiné \page[12]{82}par $t$ par une équation quarrée, qui soit
+$zz=2\m{P}z-\m{Q}$, prenant P \& Q pour fonctions de \sic{F$t$};\note{Read \emph{de $t$}; the F has no
+meaning here.} \& par conséquent TM sera $=\m{P}-\surd(\m{PP}-\m{Q})$ \&
+$\m{T}m=\m{P}+\surd(\m{PP}-\m{Q})$.
+
+XVI. \textsc{Ainsi} $\m{TM}+\m{T}m$ sera $=2\m{P}$, \& parce que E est le point du milieu de la corde
+M\textit{m}, TE deviendra $=\m{P}$. Mais à cause des angles donnés dans le triangle CTE, on aura
+\[
+\begin{array}{r@{\;:\;}l@{\;=\;}r@{\;:\;}l}
+\m{CT}&\m{TE}&\text{sin A. }\m{CET}&\text{sin A. }\m{TCE}\\
+t&\m{P}&mq+np&p
+\end{array}
+\]
+d'où nous trouvons $\m{P}=\dfrac{pt}{mq+np}$; \& de là nous aurons entre $z$ \& $t$ cette equation:
+$zz=\dfrac{2ptz}{mq+np}-\m{Q}$, Q demeurant une fonction quelconque de $t$. Pour connoitre à présent la
+Courbe, posons ($\m{CP}=x$) $\m{PM}=y$, on aura $\dfrac{y}{z}=\dfrac{\m{PM}}{\m{TM}}=m$, \& par conséquent
+$z=\dfrac{y}{m}$ \& $\m{PT}=t-x=nz=\dfrac{ny}{m}$, ensorte que soit \supplied{$t$} $=\dfrac{mx+ny}{m}$. D'où
+résulte pour la Courbe demandée cette équation $\dfrac{yy}{mm}=\dfrac{2p(mx+ny)y}{mm(mq+np)}-\m{Q}$, Q
+dénotant une fonction quelconque de
+$t=\text{\sic{$\dfrac{mx-ny}{m}$}}$.\note{Read $\frac{mx+ny}{m}$, as printed correctly three lines above. The
+same wrong sign stands in the two values of $x-\frac{ny}{m}$ at the foot of this page; p.~83 has
+$\m{X}=x+\frac{ny}{m}$. With the minus sign the line CF is not a diameter.} C'est pourquoi on aura
+$\dfrac{2pmxy+(np-mq)yy}{mm(mq+np)}$, ou $yy+\dfrac{2mpx\text{\sic{$q$}}}{np-mq}$\note{Read $2mpxy$, as on
+p.~83.} pour fonction quelconque de \sic{$x-\dfrac{ny}{m}$}. Ou si l'on dit
+\sic{$x-\dfrac{ny}{m}$}\note{Here and just before read $x+\frac{ny}{m}$.} $=\m{X}$ \&
+$yy+{}$\page[13]{83}$\dfrac{2mpxy}{np-mq}=\m{Y}$, \& que W soit fonction quelconque de X \& Y, l'équation
+$\m{W}=0$ exprimera la nature de toutes les Courbes, qui satisfont à ce qu'on demande.
+
+XVII. \textsc{Cette solution} est encore extrémement eloignée de notre but, car elle ne contient que les
+Courbes, qui renferment un seul diametre obliquangle, ensorte que l'intersection C est tout à fait
+arbitraire, comme dependant de la position de l'axe AC qui est arbitraire. Mais nous ne laisserons pas de
+nous approcher davantage de l'éxécution de notre dessein par le moyen de cette solution, si entre ces Courbes
+innombrables, nous choisissons celles que l'axe AC divise en deux parties semblables \& egales, ou dans
+lesquelles l'axe AC est en même tems le diametre orthogonal. Il est donc requis pour cet effet que dans
+l'équation ci dessus trouvée, les puissances de $y$ ayent par tout des exposans pairs, \& qu'ainsi les
+puissances impaires de $y$ se détruisent. Puis donc que l'equation générale trouvée, en posant
+$\m{X}=x+\dfrac{ny}{m}$ \& $\m{Y}=yy+\dfrac{2mpxy}{np-mq}$ revient à ceci
+$0=\alpha+\beta\m{X}+\gamma\m{Y}+\delta\m{X}^2+\varepsilon\m{XY}+\zeta\m{Y}^2+\eta\m{X}^3+\etc$ les
+coefficientes doivent etre determinées de maniere que les puissances impaires de $y$ evanouïssent.
+
+XVIII. Et d'abord il paroit que $\beta$ doit etre $=0$, parce que le terme $\dfrac{ny}{m}$ ne pourroit etre
+oté par aucun des suivans, comme d'un autre coté l'on voit que $\gamma$ \& $\delta$ peuvent etre determinés
+en sorte que des termes $\alpha+\gamma\m{Y}+\delta\m{X}^2$ sortent les dimensions impaires de
+\page[14]{84}$y$: qu'on pose $\gamma=np-mq$ \& $\delta=-\dfrac{mmp}{n}$, on aura
+$(np-mq)\m{Y}-\dfrac{mmp}{n}\m{X}^2=-mqyy-\dfrac{mmpxx}{n}$. Si donc on pose
+$\m{Z}=nqyy+mpxx=mp\m{X}^2-\dfrac{n(np-mq)}{m}\m{Y}$, alors Z sera une fonction, dans laquelle $y$ a
+seulement des dimensions paires. C'est pourquoi si W est mis pour fonction quelconque de $\m{Z}=nqyy+mpxx$
+\& $\m{X}=mx+ny$, alors l'equation $\m{W}=0$ satisfera également comme la précedente, \& outre cela elle sera
+plus propre à rejetter les dimensions impaires de $y$.
+
+XIX. \textsc{En posant} donc $\m{X}=mx+ny$ \& $\m{Z}=mpxx+n\text{\sic{$g$}}yy$,\note{Read $nqyy$.}
+l'equation pour les Courbes, dans lesquelles la droite CF est diametre, sera
+$0=\alpha+\beta\m{X}+\gamma\m{Z}+\delta\m{X}^2+\varepsilon\m{XZ}+\zeta\m{Z}^2+\eta\m{X}^3+\etc$ Si donc
+tous les termes dans lesquels X se trouvent evanouïssent, la variable $y$ aura partout des dimensions paires,
+\& la Courbe qui en résulte sera en même tems divisée par l'axe AC en deux parties semblables \& égales. Alors
+Z sera $=\m{C}$ ou $aa=mpxx+nqyy$, laquelle equation contient les Sections Coniques decrites autour du centre
+C \& sur l'axe principal AC. En posant donc $bb$ à la place de $\dfrac{aa}{nq}$, on aura
+$yy=bb-\dfrac{mp}{nq}xx$. Soit à présent l'equation pour les Sections coniques $yy=bb-kxx$ générale, \& il
+paroit qu'elle a en effet autant d'etenduë que celle-ci. En menant donc du centre de la Section conique une
+droite quelconque CF faisant un angle avec l'axe FCA, dont la tangente soit $=\dfrac{p}{q}$; cette droite
+coupera en deux toutes les cordes M\textit{m}, \page[15]{85}qui etant prolongées font avec l'axe AC l'angle
+MTC, dont la tangente est $=\dfrac{m}{n}=\m{K}\cdot\dfrac{q}{p}$.\note{The capital K, here and in §.~XXI, is
+the $k$ of the equation.} Ainsi la tangente de l'angle CE\textit{m}, sous lequel les cordes M\textit{m} sont
+coupées en deux par le diametre CF sera $=\dfrac{pp+kqq}{(1-k)pq}$. D'où l'on voit que la tangente
+$\dfrac{p}{q}$ n'etant pas déterminée par soi-même, mais pouvant etre prise arbitrairement, toute droite CF
+tirée du centre est un diametre; \& si $k=\text{\sic{$t$}}$,\note{Read $k=1$; the printer has set an italic
+$t$ for his italic 1.} toute cette droite sera un diametre orthogonal, \& la courbe un cercle, comme la chose
+est évidente par elle même.
+
+XX. \textsc{Nous pourrons} encore découvrir d'autres Courbes, dans lesquelles AC soit le diametre orthogonal,
+si nous déterminons les coefficientes des termes, dans lesquels X se trouve, de maniere que $y$ n'ait nulle
+part des dimensions impaires. Or il paroit d'abord que X ni $\m{X}^2$ ne sauroient s'y trouver, parce que $y$
+\& $xy$ ne sauroient etre otés par aucun des termes suivans; car afin que $y$ n'entrât pas dans X, il faudroit
+que $n$ fut $=0$, \& afin que le terme $xy$ ne fut pas dans XX, $mn$ devroit etre $=0$. Mais les termes
+$\m{X}^3$ \& XZ fournissent des termes homogenes, d'où les termes $y^3$ \& $xxy$ pourront etre rejettés, si
+$np$ est $=3mq$. Et afin que des termes $\m{X}^5$, $\m{X}^{\text{\sic{$5$}}}\m{Z}$,\note{Read
+$\m{X}^3\m{Z}$, of five dimensions like the other two.} \& $\m{XZ}^2$, qui sont homogenes, on puisse rejetter
+les dimensions impaires, il faut ou que $\dfrac{np}{mq}$ soit $=3$, ou
+$\dfrac{np}{mq}=5+2\surd5$.\note{The condition is $(t-3)(tt-10t+5)=0$ for $t=\frac{np}{mq}$, so that
+$5-2\surd5$ serves as well. The plus sign is plain on the page; a $\pm$ may have been meant.} De la même
+maniere il doit toujours y avoir une certaine relation entre les tangentes $\dfrac{m}{n}$ \& $\dfrac{p}{q}$,
+afin de pouvoir satisfaire à ce qu'on demande; \& si cette relation ne se trouve pas, il \page[16]{86}est
+impossible de produire d'autres Courbes qui y satisfassent outre les Sections coniques.
+
+XXI. \textsc{Pour} déveloper donc les cas particuliers, dans lesquels $\dfrac{m}{n}$ a une certaine relation
+avec $\dfrac{p}{q}$, posons afin d'abréger $\dfrac{m}{n}=g$ \& $\dfrac{mp}{nq}=k$, afin que X soit $=gx+y$ \&
+$\m{Z}=\m{K}xx+yy$. Qu'on prenne à présent les termes homogenes, dans \sic{lequels}\note{Read
+\emph{lesquels}.} $x$ \& $y$ ont trois dimensions, qui sont $\alpha\m{X}^3+\beta\m{XZ}$; substitution faite,
+ils donneront ces termes,
+\[
+\begin{array}{l}+\alpha g^3\\+\beta gk\end{array}\!x^3\quad
+\begin{array}{l}+3\alpha g^2\\+\beta k\end{array}\!x^2y\quad
+\begin{array}{l}+3\alpha g\\+\beta g\end{array}\!xy^2\quad
+\begin{array}{l}+\alpha\\+\beta\end{array}\!y^3
+\]
+dans lesquels les termes, qui contiennent les dimensions impaires de $y$, doivent evanouïr. $\alpha+\beta$
+sera par conséquent $=0$ \& $3\alpha g^2+\beta k=0$; d'où $\beta=-\alpha$, \&
+$k=3g\text{\sic{$q$}}$\note{Read $3gg$.} ou $\dfrac{mp}{nq}=\dfrac{3mm}{nn}$, \& de là
+$\dfrac{p}{q}=\dfrac{3m}{n}$. Or alors $\alpha\m{X}^3+\beta\m{XZ}$ se change en
+$2\alpha(gxyy-\text{\sic{$q^3$}}x^3)$\note{Read $g^3x^3$, as the next formula shows.} ou
+$2\alpha\Bigl(\dfrac{m}{n}xyy-\dfrac{m^3x^3}{n^3}\Bigr)$.
+
+XXII. \textsc{Si donc} la tangente de l'angle ACF qui est $\dfrac{p}{q}$ est trois fois plus grande que la
+tangente de l'angle CTE, qui est $\dfrac{m}{n}$, alors on pourra produire des Courbes innombrables
+AM\textit{m}, dans lesquelles AC est le diametre orthogonal, \& CF le diametre obliquangle. De plus qu'on
+pose la tangente de l'angle $\m{ACE}=\theta$ \page[17]{87}on aura $\dfrac{p}{q}=\theta$ \&
+$\dfrac{m}{n}=\frac13\theta$, \& la tangente de l'angle CEM sera $=\dfrac{4\theta}{3-\theta\theta}$. Alors en
+prenant $\m{Z}=yy+\frac13\theta\theta xx$, \& $\m{V}=\frac13\theta xyy-\frac1{27}\theta^3x^3$, que W denote
+une fonction quelconque de Z \& V, \& l'equation $\m{W}=0$ exprimera toujours la Courbe, qui possede la
+proprieté susdite. Or il est manifeste, AC etant le diametre orthogonal, que la droite menée par C à l'autre
+partie de AC, qui fera par embas avec AC un angle, dont la tangente soit $=\theta$, sera un diametre
+obliquangle, de même que CF menée par en haut. Donc les Courbes auxquelles cette proprieté convient, seront
+comprises dans l'equation générale: $0=\alpha+\beta\m{Z}\text{\sic{,}}\gamma\m{V}+\delta\m{Z}^2
++\varepsilon\m{ZV}+\zeta\m{V}^2+\eta\m{Z}^3+\etc$\note{For the comma read $+$: $\beta\m{Z}+\gamma\m{V}$.}
+
+XXIII. \textsc{Ainsi entre} une infinité de Courbes de cette nature nous avons les lignes du troisieme ordre,
+qui sont comprises dans cette equation:
+$a^3=byy+\frac13\theta\theta\text{\sic{$\beta$}}xx+\frac13\theta xyy-\frac1{27}\theta^3x^3$,\note{Read
+$\frac13\theta\theta bxx$, as in the next formula.} ou
+$yy=\dfrac{a^3-\frac13\theta\theta bxx+\frac1{27}\theta^3x^3}{b+\frac13\theta x}$. Ces Courbes sont contenües
+dans les Hyperboles redundantes de Newton, qui ont un seul diametre orthogonal. L'equation générale pour
+celles-ci est $yy=\dfrac{\m{A}v^3+\text{\sic{$\beta$}}v^2+\m{C}v+\m{D}}{v}$,\note{Read $\m{B}v^2$.} en
+prenant le commencement de l'abscisse dans le point de l'axe, où l'asymtote aux appliquées $y$ lui devient
+parallele. Entre ces Courbes donc celles qui satisferont à ce qu'on demande sont celles où C sera
+$\dfrac{\m{BB}}{4\m{A}}$. Car alors, en prenant $v=\dfrac{-\m{B}}{6\m{A}}$, on aura dans l'axe le point C,
+duquel si l'on mene \page[18]{88}à l'axe la droite CF, faisant avec l'axe l'angle \sic{CFA},\note{Read FCA,
+the angle at C; so again in §.~XXIV.} dont la tangente soit $=3\surd\m{A}$, cette droite sera le diametre
+obliquangle, coupant en deux les cordes M\textit{m}, qui font avec l'axe CA un angle, dont la tangente
+$=\surd\m{A}$, \& la tangente de l'angle, sous lequel ces cordes rencontrent le diametre sera
+$=\dfrac{4\surd\m{A}}{\text{\sic{$1\;3\,\m{A}$}}}$.\note{Read $1-3\m{A}$: the minus sign has dropped out and
+its place is blank. The value follows from $\frac{4\theta}{3-\theta\theta}$ with $\theta=3\surd\m{A}$.}
+
+XXIV. \textsc{Soit donc} MM\textit{mm} une semblable Hyperbole redundante, ayant l'axe AP, qui est en même
+tems le diametre orthogonal,\note{In the margin: \emph{Fig.~6.}} en sorte qu'en prenant l'abscisse
+$\m{AP}=v$, \& en posant l'appliquée $\m{PM}=y$, $yy$ soit
+$=\dfrac{\m{A}v^3+\m{B}v^2+\m{C}v+\m{D}}{v}=\dfrac{\text{\sic{$(2\m{A}v+\m{B})$}}}{4\m{A}}
++\dfrac{\m{D}}{v}$,\note{Read $(2\m{A}v+\m{B})^2$.} C etant $=\dfrac{\m{B}^2}{4\m{A}}$, la droite LAL normale
+à l'axe sera une asymtote de la Courbe, \& les deux autres asymtotes HDG se croiseront dans le point D de
+l'axe, de maniere que AD soit $=\dfrac{\m{B}}{\text{\sic{24}}}$;\note{Read $2\m{A}$: the asymptotes
+$y=\pm\frac{2\m{A}v+\m{B}}{2\surd\m{A}}$ meet where $v=-\frac{\m{B}}{2\m{A}}$. The printer has misread the A
+as a 4, again on p.~89. AD and AC are given here as lengths; the abscissas are $-\frac{\m{B}}{2\m{A}}$ and
+$-\frac{\m{B}}{6\m{A}}$.} la tangente de l'angle \sic{HD\textit{a}}\note{Read HDA.} sera $=\surd\m{A}$, \&
+toute la Courbe sera composée de trois parties en forme d'Hyperbole MBM, \textit{mkm}, \&
+\textit{m}\sic{C}\textit{m}.\note{Read K for C: the figure has K on each of the two branches on the right of
+the asymptote LAL, while C is a point of the axis.} A present qu'on prenne $\m{AC}=\dfrac{\m{B}}{6\m{A}}$, \&
+qu'on mene au dessus \& au dessous les droites CF, CF, en sorte que la tangente de l'angle \sic{CFA} soit
+$=\text{\sic{$\zeta$}}\surd\m{A}$\note{Read $3\surd\m{A}$, as in §.~XXIII.} ces deux droites du diametre
+couperont en deux toutes les cordes M\textit{m}, qui etant prolongées font avec l'axe l'angle MTA, dont la
+tangente $=\surd\m{A}$; lesquelles droites M\textit{m} coupées en deux seront donc paralléles à l'un des
+\sic{diametres}.\note{Read \emph{asymtotes}. The chords, inclined at the tangent $\surd\m{A}$, are parallel
+to one of the asymptotes HDG, whose tangent is $\surd\m{A}$, and not to a diameter, whose tangent is
+$3\surd\m{A}$; the figure too draws them parallel to HDG. A slip of sense, the author's or the translator's
+rather than the printer's.} Au reste cette Courbe peut recevoir plusieurs figures differentes, suivant qu'on
+determine la valeur de B, pourvu que A soit un nombre affirmatif. Il n'y \sic{à}\note{Read \emph{a à}.} la \page[19]{89}verité dans la
+figure qu'une seule intersection de la Courbe avec l'axe en B; mais il peut arriver que la Courbe coupe l'axe
+en trois points, \& cela arrive en effet, si en posant $\m{AB}=a$, on prend
+$v=\dfrac{-a}{2}-\dfrac{\m{B}}{\text{\sic{24}}}\pm\surd\Bigl(-\dfrac{\m{B}a}{2\m{A}}
+-\dfrac{3aa}{4}\Bigr)$.\note{Read $\frac{\m{B}}{2\m{A}}$, as above. These are the other two values of $v$ that
+make $y=0$ when $v=a$ is one.}
+
+XXV. \textsc{Les memes} valeurs (§.~XXII) $\m{Z}=yy+\frac13\theta\theta xx$ \&
+$\m{V}=\frac13\theta xyy-\frac1{27}\theta^3x^3$, peuvent faire trouver des Courbes innombrables d'ordres
+supérieurs, qui outre le diametre orthogonal, ayent deux ou plusieurs diametres obliquangles. Mais comme la
+formule V se trouve par $\alpha\m{X}^3+\beta\m{XZ}$ (§.~XXI.) en faisant evanouïr les puissances impaires de
+$y$; pareillement on peut faire la même chose dans des dimensions superieures. En effet en prenant
+$\m{V}=\alpha\m{X}^4+\beta\m{X}^2\m{Z}$, \& en posant pour abreger $\dfrac{m}{n}=g$ \&
+$\dfrac{mp}{nq}=k$, on aura
+\[
+\begin{array}{l}+\alpha g^4\\+\beta g^2k\\{}\end{array}\!x^4\quad
+\begin{array}{l}+4\alpha g^3\\+2\beta gk\\{}\end{array}\!x^3y\quad
+\begin{array}{l}+\text{\sic{$\beta$}}\alpha g^2\\+\beta k\\+\beta gg\end{array}\!x^2y^2\quad
+\begin{array}{l}+4\alpha g\\+2\beta g\\{}\end{array}\!xy^3\quad
+\begin{array}{l}+\alpha\\+\beta\\{}\end{array}\!y^4
+\]
+\note{In the third column read $+6\alpha g^2$: the printer took the 6 for his second form of $\beta$, which
+is much like it.}Donc $2\alpha g^2+\beta k$ sera $=0$, \& $2\alpha+\beta=0$: d'où
+$\beta=-2\text{\sic{$a$}}$\note{Read $-2\alpha$.} \& $k=gg$, ou $\dfrac{mp}{nq}=\dfrac{mm}{nn}$. Donc
+$\dfrac{m}{n}=\dfrac{p}{q}$, \& si l'on pose comme auparavant $\dfrac{p}{q}=\theta$, cela fera
+$\dfrac{m}{n}=\theta$: $g=\theta$; $\text{\sic{$\alpha$}}k=\theta\theta$;\note{Read \emph{\& $k$}: the
+$\alpha$ stands for an \&.} \& ainsi V sera
+$=-\alpha\theta^4x^4+2\alpha\text{\sic{$\theta^3$}}x^2y^2-\alpha y^4$,\note{Read $\theta^2$.} ou
+$\m{V}=-\alpha(\theta^2xx-yy)^2$. C'est pourquoi si W est pris pour une fonction quelconque de
+$\m{Z}=\theta^2xx+yy$ \& $\m{V}=(\theta^2xx-yy)^2$, \& qu'on pose $\m{W}=0$, la Courbe, outre le diametre
+orthogonal CA, aura les diametres obliquangles menés par C, qui font avec CA un angle, \page[20]{90}dont la
+tangente $=\theta$; \& ces diametres couperont en deux les cordes M\textit{m} inclinées à l'axe CA sous
+l'angle, dont la tangente $=\theta$. Entre ces Courbes la plus simple est celle qui est exprimée par cette
+équation $\alpha^4=\text{\sic{$\theta^4x^4y^4$}}$.\note{Read $\theta^4x^4+y^4$, which is
+$\frac12(\m{Z}^2+\m{V})$, and $a^4$ for $\alpha^4$. As printed the equation is only a pair of common
+hyperbolas, $xy=\text{const.}$ (which have the property, being conics).} Au reste toutes ces Courbes, outre
+le diametre orthogonal CA ont aussi un diametre orthogonal qui y insiste normalement en C; ce qui se comprend
+par ce que dans ces equations non seulement $y$, mais encore $x$, ont partout des dimensions paires.
+
+XXVI. \textsc{En se} servant de la même maniere on peut aller plus loin, \& par l'élimination des puissances
+impaires de $y$ qu'on rejette des membres homogenes des puissances superieures, on trouve d'autres fonctions
+pour V, qui requerront d'autres raisons entre $\dfrac{m}{n}$ \& $\dfrac{p}{q}$. Nous ne nous y arrêterons
+pourtant pas davantage, mais nous rapporterons une proprieté d'une trés grande etenduë à l'egard des
+diametres, qui peut etre accommodée à toutes les Courbes qu'on trouvera par cette voye. Voici de quoi il est
+question.\note{In the margin: \emph{Fig.~5.}} Si la Courbe ABC a deux diametres AO, BO, qui s'entrecoupent au
+point O, cette même Courbe aura plusieurs diametres, qui concourront au point O, \& quelquefois à l'infini, à
+moins que les diametres suivans ne coincident avec les précedens. Pour expliquer ceci, que la Courbe ait deux
+diametres AO, \& BO, dont AO coupe en deux les cordes M\textit{m} sous l'angle \textit{m}PO, \& BO coupe de
+même les cordes MN sous l'angle MQO. Des termes M \& \textit{m} d'une corde quelconque M\textit{m} coupée en
+deux par le diametre AO, qu'on mene des ordonnées à l'autre diametre BO, qui soient MN \& \textit{mn}, coupées
+en deux par le diametre BO en Q \& \textit{q}. En menant donc la corde N\textit{n}, tous les angles seront
+donnés dans le quarré MN\textit{nm}, \& si de P on \page[21]{91}mene PR paralléle à MN, \textit{mn}, cette
+ligne coupera la corde N\textit{n} en R. Or en tirant ORC, les angles BOC \& NRC seront aussi donnés, d'où il
+s'ensuit que la droite OC sera encore un diametre, qui coupera en deux les cordes N\textit{n} menées à l'angle
+donné NRO.
+
+XXVII. \textsc{Pour comprendre} plus distinctement ce qui vient d'etre dit, que la tangente de l'angle
+\textit{m}PO soit $=\alpha$; la tangente de l'angle $\m{AOB}=\m{B}$, \& la tangente de l'angle
+$\m{MQO}=\beta$. Il en résultera la cotangente de l'angle
+$\m{BOC}=\dfrac{1}{\m{B}}+\text{\sic{$\frac23$}}$,\note{Read $\frac{2}{\beta}$; the value of C that follows is
+right.} \& par conséquent la tangente de l'angle BOC, qui soit
+$=\m{C}=\dfrac{\beta\m{B}}{\beta+2\m{B}}$, \& si l'on dit la tangente de l'angle $\m{NRO}=\gamma$, $\gamma$
+sera
+\[
+=\frac{\alpha\beta^2(1+\m{BB})}{2\alpha\beta+4\alpha\m{B}-2\alpha\beta\m{B}^2-\beta^2-4\beta\m{B}-4\m{BB}
+-\beta\beta\m{BB}}.
+\]
+De là, si les tangentes suivantes des angles dans le même ordre sont posées D \& $\delta$, D sera
+$=\dfrac{\gamma\m{C}}{\gamma+2\m{C}}$ \&
+\[
+\delta=\frac{\beta\text{\sic{$\gamma$}}(1+\m{CC})}{2\beta\gamma+\text{\sic{$2$}}\beta\m{C}
+-2\beta\gamma\m{C}^2-\gamma^2-4\gamma\m{C}-4\m{CC}-\gamma\gamma\m{CC}}.
+\]
+\note{Read $\beta\gamma^2$ in the numerator and $4\beta\m{C}$ in the denominator: the formula is that of
+$\gamma$ with $\beta$, $\gamma$, C for $\alpha$, $\beta$, B.}Et ainsi de suite on trouvera des diametres à
+l'infini, à moins qu'ils ne coïncident exactement avec le premier.
+
+XXVIII. \textsc{A ces problemes} sur les diametres ou paralléles entr'eux, ou concourans à un point donné,
+j'en joindrai un autre qui y a de l'affinité, \& dont l'habile M\textsuperscript{r}.\ \textit{Clairaut} fait mention dans une des
+Lettres qu'il m'a fait l'honneur de m'ecrire. L'origine de ce Probleme vient de la proprieté qu'a l'Ellipse,
+par laquelle les Parallélogrammes inscrits dans l'Ellipse autour des deux diametres conjugués, comprennent
+partout la même aire. Or comme toutes \page[22]{92}les droites tirées dans les autres Courbes d'un point fixe,
+comme d'un centre, ne sont pas des diametres, nous ne ferons pas attention dans cette recherche à la condition,
+qui concerne les diametres, \& nous proposerons seulement le Problême de la maniere suivante.
+
+\textit{TROUVER une Courbe AM\textup{am}B qui ait deux diametres orthogonaux ACB \& \textup{a}C
+perpendiculaires entr'eux; que le centre de cette Courbe soit par conséquent en C, \& que comme l'Ellipse elle
+ait cette proprieté, qu'en menant du centre C un rayon quelconque CM, \& en même tems un autre rayon
+\sic{CM}\note{Read C\textup{m}.} paralléle à la tangente MT au point M, l'aire du triangle soit MC\textup{m}
+constante par tout; etant égale à l'aire du triangle AC\textup{a}.}\note{In the margin: \emph{Fig.~3.}}
+
+XXIX. \textsc{Pour résoudre} ce Problême, posons, aprés avoir fait tomber une perpendiculaire MP du point M sur
+l'axe AC, l'abscisse $\m{CP}=x$ \& l'appliquée $\m{PM}=y$; l'equation pour la Courbe, qui soit $\m{W}=0$, devra
+d'abord etre telle, que $x$ \& $y$ ayent de part \& d'autre des dimensions paires, en sorte que soit que l'on
+pose $x$, soit $y$, ou l'une \& l'autre, l'equation négative\note{The word « négative » is out of its place:
+the sense is « soit que l'on pose $x$, soit $y$, ou l'une \& l'autre négative, l'equation demeure toujours la
+même ».} demeure toujours la même. W sera donc une fonction quelconque de $xx$ \& $yy$; car cette condition est
+requise par la proprieté prescrite, en vertu de laquelle, tant la droite AC que \textit{a}C doivent etre des
+diametres orthogonaux de la Courbe. A present que du point \sic{M}\note{Read \textup{m}.} on tire pareillement
+sur l'axe AB la perpendiculaire \textit{mp}, \& que l'on dise $\m{C}p=t$ \& $pm=u$, il faut à cause de la
+continuité de la Courbe que la même equation se trouve entre $t$ \& $u$, qui est entre $x$ \& $y$; ou que si
+dans l'equation $\m{W}=0$, à la place de $xx$ on pose $tt$, la valeur de $yy$ se change \supplied{en} $uu$.
+
+XXX. \textsc{Qu'on prenne} une nouvelle variable $z$, par laquelle on détermine les valeurs $xx$ \& $yy$, en
+sorte qu'en rejettant $z$, il en naisse l'equation pour la Courbe $\m{W}=0$. Que l'on conçoive de
+\page[23]{93}plus une telle quantité $z$, qu'en la faisant negative, $xx$ se change en $tt$, \& $yy$ en $uu$,
+car alors il est manifeste qu'en rejettant $z$, l'equation entre $tt$ \& $uu$ doit se trouver, de même
+qu'entre $xx$ \& $yy$, comme la loi de la continuité le requiert. Soient donc P \& R fonctions paires de $z$,
+qui demeurent les mêmes, en posant $-z$ à la place de $+z$; \& que Q \& S soient fonctions des dimensions
+impaires de $z$, qui se changent en leurs negatives, si l'on pose $-z$ à la place de $+z$. Si donc l'on pose
+$xx=\m{P}+\m{Q}$, \& $yy=\m{R}+\m{S}$: en faisant $z$ negatif, on aura
+$\text{\sic{H}}=\m{P}-\m{Q}$\note{Read $tt$; the printer has taken the two letters for an H.} \&
+$uu=\m{R}-\m{S}$. Par ces dénominations on parvient donc à découvrir, premiérement que les parties de la
+Courbe AM\textit{a} \& \textit{am}B constituënt la même Courbe continuë, \& ensuite que tant AC que
+\textit{a}C sont des diametres orthogonaux.
+
+XXXI. \textsc{De plus} puisque la droite C\textit{m} doit etre paralléle à la tangente MT, à cause de la
+soutangente $\m{PT}=-\dfrac{y\,dx}{dy}$, cela sera $\m{PT}:\m{PM}=\m{C}p:pm$, ou
+$\text{\sic{$dx$}}:dy=t:u$,\note{Read $-dx:dy=t:u$; the next equation has the right sign.} d'où naît
+$u\,dx+t\,dy=0$. Enfin comme l'aire du triangle MC\textit{m} doit etre constante, qu'on cherche cette aire, qui
+est $=\frac12\,\m{CM}\cdot\m{C}m\cdot\text{sin A. }\m{MC}m$. Mais
+$\text{sin A. }\m{MC}m=\text{sin A }(\m{MCP}+m\m{C}p)=\dfrac{\m{PM}\cdot\m{C}p+\m{CP}\cdot pm}{\m{CM}\cdot\m{C}m}$;
+d'où l'aire du triangle MC\textit{m} sera $=\dfrac{ty+ux}{2}$; par conséquent la valeur de $\dfrac{ty+ux}{2}$
+doit etre constante, \& ainsi sa differentielle sera égale à Zero, en sorte que
+$y\,dt+t\,dy+u\,dx+x\,du=0$. Or $u\,dx+t\,dy$ etant $=0$, cela fera $y\,dt+x\,du=0$; par laquelle
+\page[24]{94}équation, on comprend que la tangente \textit{mt} sera paralléle au rayon CM, \& qu'ainsi les
+rayons CM \& C\textit{m} doivent etre reciproquement paralléles à leurs tangentes \sic{MM}\note{Read MT.} \&
+\textit{mt}.
+
+XXXII. \textsc{Posons} $ty+ux=2cc$, \& comme $x$ est $=\surd(\m{P}+\m{Q})$ $y=\surd(\m{R}+\m{S})$;
+$t=\surd(\m{P}-\m{Q})$ \& $u=\surd(\m{R}-\m{S})$, substitutions faites on aura
+$\surd(\m{P}+\m{Q})(\m{R}-\m{S})+\surd(\m{P}-\m{Q})(\m{R}+\m{S})=2cc$. Que V denote une fonction quelconque
+impaire de \sic{Z},\note{Read $z$, here and in the next line; the printer has the capital for the small letter
+also in §§.~XXXIII, XXXIV and XXXV, marked there. From §.~XXXIII on Z is another quantity, an odd function of
+$z$.} \& qu'on pose $\surd(\m{P}+\m{Q})(\m{R}-\m{S})=cc+\m{V}$; en faisant \sic{Z} negatif,
+$\surd(\m{P}+\m{Q})(\m{R}-\m{S})$ se changera en $\surd(\m{P}-\m{Q})(\m{R}+\m{S})$ en sorte que
+$\surd(\m{P}-\m{Q})(\m{R}+\m{S})$ soit $=cc-\m{V}$, comme le requiert la nature de la condition. On peut donc
+en inférer $\m{R}+\m{S}=\dfrac{(cc-\m{V})^2}{\m{P}-\m{Q}}$ \&
+$\m{R}-\m{S}=\dfrac{(cc+\m{V})^2}{\m{P}+\m{Q}}$. Ainsi $x$ sera $=\surd(\m{P}+\m{Q})$;
+$t=\surd(\m{P}-\m{Q})$; $y=\dfrac{cc-\m{V}}{\surd(\m{P}-\m{Q})}$ \&
+$u=\dfrac{cc+\m{V}}{\surd(\m{P}+\m{Q})}$. De là naît $dx=\dfrac{d\m{P}+d\m{Q}}{2\surd(\m{P}+\m{Q})}$ \&
+$dy=\dfrac{-d\m{V}}{\surd(\m{P}-\m{Q})}
+-\dfrac{(cc-\m{V})(d\m{P}-d\m{Q})}{2(\m{P}-\m{Q})\surd(\m{P}-\m{Q})}$: \& en conséquence
+\[
+u\,dx+t\,dy=\frac{(cc+\m{V})(d\m{P}+d\m{Q})}{2(\m{P}+\m{Q})}-d\m{V}
+-\frac{(cc-\m{V})(d\m{P}-d\m{Q})}{2\,\text{\sic{$(\m{P}+\m{Q}$}}}.
+\]
+\note{Read $2(\m{P}-\m{Q})$ in the last denominator, where the closing parenthesis is also wanting. $d\m{V}$ is
+set level with the last numerator, the rule beginning under the parenthesis after it.}Comme donc $u\,dx+t\,dy$
+doit etre $=0$: 0 sera
+$=(\m{PP}-\m{QQ})\,d\m{V}-\m{V}(\m{P}d\m{P}-\m{Q}d\m{Q})-cc(\m{P}d\m{Q}-\m{Q}d\m{P})$.
+
+\page[25]{95}XXXIII. \textsc{Qu'on divise} cette équation par $(\m{PP}-\m{QQ})^{\frac32}$,\note{The exponent
+$\frac32$ is set on the line, after the parenthesis, here and in the formulas of this section.} \& cela fera
+$\dfrac{d\m{V}}{\surd(\m{PP}-\m{QQ})}
+-\dfrac{\m{V}(\m{P}d\m{P}-\m{Q}d\m{Q})}{(\m{P}^2-\m{Q}^2)^{\frac32}}
+=\dfrac{cc(\m{P}d\m{Q}-\m{Q}d\m{P})}{(\m{P}^2-\m{Q}^2)^{\frac32}}$; qui aprés l'intégration donne
+$\dfrac{\m{V}}{\surd(\m{PP}-\m{QQ})}
+=\displaystyle\int\frac{cc(\m{P}d\m{Q}-\m{Q}d\m{P})}{(\m{PP}-\m{QQ})^{\frac32}}$. Posons $\m{Q}=\m{P}z$, puisque P
+est une fonction paire, $\m{P}z$ deviendra une fonction impaire, telle que doit etre Q, \& par conséquent à
+cause de $d\m{Q}=\m{P}dz+zd\m{P}$, on aura
+$\dfrac{\m{V}}{\m{P}\surd(1-zz)}=\displaystyle\int\frac{cc\,dz}{\m{P}(1-zz)^{\frac32}}$, qui doit etre une
+formule intégrable, si nous voulons découvrir les Courbes Algébriques. Soit donc
+$\displaystyle\int\frac{cc\,dz}{\m{P}(1-zz)^{\frac32}}=\frac{\m{Z}}{\surd(1-zz)}$, afin que V devienne
+$=\m{PZ}$, d'où il paroit que Z doit etre une fonction impaire de \sic{Z},\note{Read $z$.} afin que V devienne
+une fonction impaire, comme nous l'avons supposé. Or de là naît
+$\dfrac{cc\,dz}{\m{P}}=(1-zz)\,d\m{Z}+\m{Z}z\,dz$ \& $\m{P}=\dfrac{cc\,dz}{(1-zz)d\m{Z}+\m{Z}z\,dz}$.
+
+XXXIV. \textsc{En prenant} donc Z pour une fonction quelconque impaire de \sic{Z},\note{Read $z$.} soit
+$\m{P}=\dfrac{cc\,dz}{(1-zz)d\m{Z}+\m{Z}z\,dz}$; qui est une fonction paire, donc
+$\m{Q}=\m{P}z=\dfrac{cc\,z\,dz}{(1-zz)d\m{Z}+\m{Z}z\,dz}$; \&
+$\m{V}=\m{PZ}=\dfrac{cc\,\m{Z}\,dz}{(1-zz)d\m{Z}+\m{Z}z\,dz}$. On arrivera donc par ces voyes à la solution
+complette du Problême; \& $x$ \& $y$ seront determinés de la maniere suivante par $z$ \& sa fonction impaire Z
+prise arbitrairement; en sorte que $xx$ soit $=\dfrac{cc(1+z)\,dz}{(1-zz)d\m{Z}+\m{Z}z\,dz}$; \&
+\page[26]{96}$yy=\dfrac{cc(1-z)\,\text{\sic{$(1+z)(d\m{Z}-\m{Z}dz)^2$}}}{((1-zz)\,d\m{Z}+\m{Z}z\,dz)\,dz}$.\note{Read
+$((1+z)\,d\m{Z}-\m{Z}dz)^2$, as in §.~XXXV.} Or de $z$ \& Z faits negatifs résultent pour $tt$ \& $uu$ les
+mêmes valeurs qui leur conviennent en vertu de ce qui precede,
+$tt=\dfrac{cc(1-z)\,dz}{(1-zz)\,\text{\sic{$dz$}}+\m{Z}z\,dz}$\note{Read $(1-zz)\,d\m{Z}$.} \&
+$uu=\dfrac{cc(1+z)((1-z)\,d\m{Z}+\m{Z}dz)^2}{((1-zz)\,d\m{Z}+\m{Z}z\,dz)\,dz}$. On déduira donc de là un nombre
+innombrable de Courbes doüées des proprietés proposées, qui premierement ayent autour des axes principaux
+\textit{a}C \& AC des parties semblables \& égales, \& qui ensuite en menant par le centre C les deux rayons CM
+\& C\textit{m}, aux tangentes de la Courbe en M \& \textit{m} reciproquement paralléles, donnent pour aire du
+triangle $\m{MC}m=cc$.
+
+XXXV. \textsc{On trouvera} donc l'equation pour la Courbe entre $x$ \& $y$, si l'on rejette la variable
+\sic{Z}\note{Read $z$, by which Z also is given.} de ces deux equations;
+$xx=\dfrac{cc(1+z)\,dz}{(1-zz)\,\text{\sic{$dz$}}+\m{Z}z\,dz}$\note{Read $(1-zz)\,d\m{Z}$.} \&
+$yy=\dfrac{cc(1-z)((1+z)\,d\m{Z}-\m{Z}dz)^2}{((1-zz)\,d\m{Z}+\m{Z}z\,dz)\,dz}$; \& en divisant l'une par l'autre
+nous aurons $\dfrac{yy}{xx}=\dfrac{(1-z)((1+z)\,d\m{Z}-\m{Z}dz)^2}{(1+z)\,dz^2}$ \&
+$\dfrac{y}{x}=\dfrac{((1+z)\,d\m{Z}-\m{Z}dz)\surd(1-zz)}{(1+z)\,dz}$, \& le produit donnera
+$yx=\dfrac{cc((1+z)\,d\m{Z}-\m{Z}dz)\surd(1-zz)}{(1-zz)\,d\m{Z}+\m{Z}z\,dz}$. Mais si nous \page[27]{97}ne
+desirons pas l'équation entre $x$ \& $y$, les mêmes formules trouvées donnent une construction commode, car en
+prenant une valeur quelconque pour Z, par où $z$ sera en même tems determiné, on trouvera les valeurs pour $xx$
+\& $yy$, \& elles determineront un point de la Courbe. On pourra aussi batir là dessus une Construction
+Geométrique, si l'on pose une Courbe, dont les coordonnées soient $z$ \& Z, \& qui ait cette proprieté, qu'en
+faisant $z$ negatif, l'autre Z le devienne aussi; car la raison entre $d\m{Z}$ \& $dz$ sera définie par la
+tangente de cette Courbe.
+
+XXXVI. \textsc{Puisque} Z doit etre une telle fonction de $z$ qu'elle se change en $-\m{Z}$, en mettant $-z$ à
+la place de $z$, posons pour le cas le plus \sic{simble}\note{Read \emph{simple}.} $\m{Z}=\alpha z$; \& cela
+fera $xx=\dfrac{cc(1+z)}{\alpha}$ \& $yy=\alpha cc(1-z)$; d'où $1+z=\dfrac{\alpha xx}{cc}$ \&
+$1-z=2-\dfrac{\alpha xx}{cc}$. Donc $yy=2\alpha cc-\alpha\alpha xx$, qui est l'équation pour l'ellipse, laquelle
+Courbe satisfait manifestement à ce qui etoit demandé.
+
+\sic{XXXII}.\note{Read XXXVII.} \textsc{Posons} à present $\m{Z}=\alpha z^n$, $n$ etant un nombre impair, afin
+que Z devienne fonction impaire de $z$, $\dfrac{d\m{Z}}{dz}$ sera $=\alpha nz^{n-1}$ \&
+$(1-zz)\,d\m{Z}+\m{Z}z\,dz=(\alpha nz^{n-1}-\alpha(n-1)z^{n+1})\,dz=\alpha z^{n-1}dz(n-(n-1)zz)$ \&
+$(1+z)\,d\m{Z}-\m{Z}dz=\alpha z^{n-1}dz\,(n+(n-1)z)$, desquels on trouve
+$xx=\dfrac{cc(1+z)}{\alpha z^{n-1}(n-(n-1)zz)}$ \page[28]{98}\&
+$yy=\dfrac{\alpha cc(1-z)z^{n-1}(n+(n-1)z)^2}{n-(n-1)zz}$. Donc
+$xxyy=c^4(1-zz)\dfrac{(n+(n-1)z)^2}{(n-(n-1)zz)^2}$; d'où en rejettant $z$ resulte une equation Algebrique de
+plusieurs dimensions. Que si l'on pose $\m{Z}=\dfrac{\alpha z}{1-zz}$, $xx$ sera
+$=\dfrac{cc(1+z)(1-zz)}{\alpha(1+2zz)}$ \&
+$yy=\dfrac{\alpha cc(1-z+2zz)^2}{\text{\sic{$1+2zz$}}}$.\note{Read $(1-z)(1-zz)(1+2zz)$ in the denominator,
+which is what the general formula of §.~XXXV gives for this Z. With the printed value the area of
+MC\textup{m} is not constant ($0.993\,cc$ at $z=0.2$, $0.935\,cc$ at $z=0.45$) and C\textup{m} is not parallel to
+the tangent; with the corrected one both conditions hold exactly. Two whole factors are missing, so this looks
+like a slip in the working or in the copy rather than a misprint. The value of $xx$ is right.} On peut de la
+même maniere substituer un nombre innombrable de fonctions de $z$ à la place de Z, qui fourniront toujours des
+équations pour les Courbes, qui satisfont à ce qui est demandé; \& je n'en ai point trouvé entr'elles, qui
+conduisit à une équation plus simple entre $x$ \& $y$, quoiqu'elles soient toutes faciles à construire.
+
+\bigskip
+\figureplace{Tab.~VI, « ad p.~98 » (PDF p.~29), signed F.~H.~Frisch sc.\ Fig.~3: the oval AM\textit{am}B on the
+axis TACB\textit{t}, centre C, the radii CM, C\textit{m}, the chord M\textit{m}, the line A\textit{a}, the
+ordinates PM, \textit{pm} and the tangents MT, \textit{mt}. Fig.~1: the curve AMF\textit{m}, the axis TAPD, the
+diameter FEG parallel to it, the chord TME\textit{m}, the perpendicular ED. Fig.~2: the curve AMF\textit{m}, the
+axis TAPC, the diameter CEF through the centre C, the chord TME\textit{m}, the ordinate PM}
+\figureplace{Tab.~VII, « ad p.~98 » (PDF p.~30), signed F.~H.~F. Fig.~4: the curve \textit{m}AMBNC\textit{n} with
+the three parallel diameters A\textit{a}, B\textit{b}, C\textit{c}, the chords M\textit{m}, MN, \textit{mn},
+N\textit{n} and the line PSR. Fig.~5: the curve \textit{m}AMBNC\textit{n} with the three diameters OA, OB, OC
+meeting in O, the same chords and the line PSR}
+\figureplace{Tab.~VIII, « ad p.~98 » (PDF p.~31), signed F.~H.~Frisch sc.\ Fig.~6: the redundant hyperbola of
+§.~XXIV, with its branches MBM and M\textit{m}K\textit{m} (twice), the asymptotes LAL, HDG, HDG, the oblique
+diameters CF, CF through K, and the chords TM\textit{m} bisected in E}
+
+\end{document}

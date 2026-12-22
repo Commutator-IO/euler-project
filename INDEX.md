@@ -54,6 +54,7 @@
 | [56](transcripts/E056/E056.tex) | Curvarum maximi minimive proprietate gaudentium inventio nova et facilis | Comm. Acad. Petrop. 8 (1741) | 159–190 | Opus 5.5, 2026-12-13 | 17 | 3 |
 | [57](transcripts/E057/E057.tex) | Inquisitio physica in causam fluxus ac refluxus maris | Pièces qui ont remporté le prix de l'Académie royale des sciences 1740 (1741) | 235–350 | Opus 5.5, 2026-12-13 | 21 | 1 |
 | [63](transcripts/E063/E063.tex) | Démonstration de la somme de cette suite 1 + 1/4 + 1/9 + 1/16 + … | Journal littéraire d'Allemagne 2 (1743), read in Stäckel's reprint (Bibl. Math. 8, 1907) | 115–127 | Opus 5.5, 2026-12-06 | 5 | 2 |
+| [64](transcripts/E064/E064.tex) | Leonhardus Eulerus mathematicus acutissimus ad auctorem | Johannis Bernoulli Opera omnia 4 (1742) | 389 | Opus 5.6, 2026-12-22 | 0 | 0 |
 | [69](transcripts/E069/E069.tex) | De communicatione motus in collisione corporum sese non directe percutientium | Comm. Acad. Petrop. 9 (1744) | 50–76 | Opus 5.6, 2026-12-22 | 24 | 2 |
 | [70](transcripts/E070/E070.tex) | De constructione aequationum | Comm. Acad. Petrop. 9 (1744) | 85–97 | Opus 5.6, 2026-12-22 | 16 | 4 |
 | [71](transcripts/E071/E071.tex) | De fractionibus continuis dissertatio | Comm. Acad. Petrop. 9 (1744) | 98–137 | Opus 5.6, 2026-12-22 | 22 | 2 |
@@ -61,6 +62,13 @@
 | [73](transcripts/E073/E073.tex) | Solutio problematis geometrici circa lunulas a circulis formatas | Comm. Acad. Petrop. 9 (1744) | 207–221 | Opus 5.6, 2026-12-22 | 23 | 0 |
 | [74](transcripts/E074/E074.tex) | De variis modis circuli quadraturam numeris proxime exprimendi | Comm. Acad. Petrop. 9 (1744) | 222–236 | Opus 5.6, 2026-12-22 | 11 | 1 |
 | [75](transcripts/E075/E075.tex) | Solutio problematis in Novorum Actorum Eruditorum mense novembri A. 1743 propositi | Nova Acta Eruditorum (1744) | 315–336 | Opus 5.6, 2026-12-22 | 5 | 2 |
+| [79](transcripts/E079/E079.tex) | Problema geometricum propositum publice ab Anonymo Geometra | Nova Acta Eruditorum (1745) | 523 | Opus 5.6, 2026-12-22 | 0 | 0 |
+| [82](transcripts/E082/E082.tex) | De la force de percussion et de sa véritable mesure | Mém. Acad. Sci. Berlin 1 (1746) | 21–53 | Opus 5.6, 2026-12-22 | 24 | 1 |
+| [83](transcripts/E083/E083.tex) | Sur quelques proprietés des sections coniques, qui conviennent à une infinité d'autres lignes courbes | Mém. Acad. Sci. Berlin 1 (1746) | 71–98 | Opus 5.6, 2026-12-22 | 54 | 1 |
+| [84](transcripts/E084/E084.tex) | Leonhardi Euleri animadversio ad libri praecedentis sec. 83 et seq. de curvis elasticis | Nova Acta Eruditorum (1746) | 92–95 | Opus 5.6, 2026-12-22 | 2 | 0 |
+| [85](transcripts/E085/E085.tex) | Solutio problematis catoptrici in his actis A. 1745 Mense Septembri P. I pag. 523 propositi | Nova Acta Eruditorum (1746) | 230–233 | Opus 5.6, 2026-12-22 | 0 | 0 |
+| [95](transcripts/E095/E095.tex) | De aequationibus differentialibus, quae certis tantum casibus integrationem admittunt | Comm. Acad. Petrop. 10 (1747) | 40–55 | Opus 5.6, 2026-12-22 | 15 | 3 |
+| [98](transcripts/E098/E098.tex) | Theorematum quorundam arithmeticorum demonstrationes | Comm. Acad. Petrop. 10 (1747) | 125–146 | Opus 5.6, 2026-12-22 | 24 | 0 |
 | [125](transcripts/E125/E125.tex) | Consideratio progressionis cuiusdam ad circuli quadraturam inveniendam idoneae | Comm. Acad. Petrop. 11 (1750) | 116–127 | Opus 5.5, 2026-12-06 | 1 | 2 |
 | [369](transcripts/E369/E369.tex) | Quomodo numeri praemagni sint explorandi, utrum sint primi nec ne | Novi Comm. Acad. Petrop. 13 (1769) | 67–88 | Opus 5.5, 2026-12-06 | 2 | 1 |
 | [405](transcripts/E405/E405.tex) | Solutio problematis, quo duo quaeruntur numeri, quorum productum tam summa quam differentia eorum sive auctum sive minutum fiat quadratum | Novi Comm. Acad. Petrop. 15 (1771) | 29–50 | Opus 5.5, 2026-12-06 | 18 | 9 |
