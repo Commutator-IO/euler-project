@@ -1,0 +1,449 @@
+% Transcription — Leonhard Euler, E147, « Sur une contradiction apparente dans la doctrine des lignes courbes »,
+% Mémoires de l'académie des sciences de Berlin 4 (written 1747, publ. 1750), pp. 219–233; Opera Omnia I.26,
+% pp. 33–45 (Euler Archive page, checked 2026-12-22; it also lists two English files, E147en1.pdf and
+% E147en2.pdf, not consulted).
+% From the scan of the original printing: Euler Archive,
+% https://scholarlycommons.pacific.edu/euler-works/147/ (archives/E147.pdf, 15 PDF pages: PDF p. n = p. n+218;
+% order and numbers checked on the running heads).
+% Pass: Claude, 2026-12-22 — first pass, unchecked against the scan by a human.
+% Normalised: long s; the printer's -+ as +; words broken across lines and pages joined, and words run together
+% by the printer spaced; exponents printed above the line (y with n over it) set as ordinary exponents; the
+% printer's beta (cut like a 6) set as \beta; the italic 0 and 1 as figures; his italic h, closed like a b, read
+% as h (§ XXI–XXII). A few accents set as an apostrophe before or after a capital (A' ces) kept. Otherwise as printed: the
+% spelling and accents are uneven (équation / equation, premiere / prémiére) and kept so. The marginal titles are
+% in notes.
+% Checked by computation (sympy, exact): the elimination and the rank of the systems of §§ XIII, XIV; all the
+% formulas of §§ XVI–XVIII; the cubics of §§ XXI, XXII and their splitting for m = 0, n = 0, m = n, m = -n, and by
+% hand that no other member of the pencil splits; the number of independent conditions imposed by the common
+% points of one pair of cubics, of quartics and of quintics (8, 13, 19).
+% Not checked: the Opera Omnia text and the translations.
+% Misprints kept with sic, each with a note: p. 219 (« ce » missing), p. 220 (1 missing), p. 222 (pas for par),
+% p. 225 (full stop for comma), p. 228 (au for ou; « a x e » for « axe »; « le » missing; zeta for beta, twice), p. 229
+% (que for qui; zeta for beta; c for e), p. 230 (nauroit; c for a), p. 231 (autre; marque for manque). Supplied: a
+% parenthesis p. 230.
+% Slips that seem Euler's own (notes on the page):
+% (1) § XIII, p. 226: of the second system « la somme de la premiere & troisieme produit la seconde » is false: the
+%     sum is 3x-4y+8z = 15, the second equation is 3x-5y+7z = 9. The three are dependent all the same: the second
+%     and the third together make twice the first, that is the first equation of the preceding system.
+% (2) § XXII, p. 232: with the ordinates counted upwards in the square as printed, m = n gives the line ceg and the
+%     ellipse abdfhi, m = -n the line aei and the ellipse bcfdgh: Euler has them the other way, which is right only
+%     if y is counted downwards. Harmless.
+% (3) § XXIII, p. 233: the common points of two quartics (if 16) count always for 13, of two quintics (if 25) always
+%     for 19, never for « 12, ou encore moins », nor « 18 » (Max Noether's theorem). And a quintic through 19 of the 25 points
+%     need not pass through the other 6: counterexample in the note.
+% Scan: page images of 600 x 769 pixels only (about 100 dpi), so that enlarging adds nothing; the direction of some
+% accents (é / è) is at the limit of legibility: é is given where it cannot be seen.
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\enestrom{147}
+\worktitle{Sur une contradiction apparente dans la doctrine des lignes courbes}
+\source{Mémoires de l'académie des sciences de Berlin 4 (1750)}
+\pages{219}{233}
+% Capitals upright in formulas, as printed.
+\makeatletter
+\@tfor\eu@l:=ABCDEFGHIJKLMNOPQRSTUVWXYZ\do{%
+  \expandafter\DeclareMathSymbol\expandafter{\eu@l}{\mathalpha}{operators}{\expandafter`\eu@l}}
+\makeatother
+\newcommand{\me}{\textsuperscript{me}}
+\newcommand{\etc}{\text{\&c.}}
+\newcommand{\pts}{\frac{nn+3n}{2}}
+\newcommand{\margin}[1]{\note{In the margin: \emph{#1}}}
+\setlength{\jot}{6pt}
+\setlength{\lineskip}{3pt}
+\setlength{\lineskiplimit}{2pt}
+\emergencystretch=3em
+\begin{document}
+
+\page[1]{219}
+
+\begin{center}
+{\large\textsc{Sur une contradiction apparente}}\\[2pt]
+\textsc{dans la doctrine des lignes courbes.}\\[4pt]
+\textsc{par M. Euler.}\\[6pt]
+I.
+\end{center}
+
+On croit généralement que la Geometrie se distingue des autres sciences, parce que tout \sic{qu'on} y
+avance\note{Read \emph{tout ce qu'on y avance}.} est fondé sur des démonstrations les plus rigoureuses, \& qu'il
+ne s'y trouve rien, qui puisse donner occasion à des controverses. En effet, puisque dans la Geometrie on n'admet
+d'autres propositions, que celles qui sont parfaitement démontrées, on ne sauroit comprendre, comment on pourroit
+tomber en dispute. Encore moins sera-t-il possible, que deux propositions solidement prouvées soient en
+contradiction entr'elles, vu que les verités, bien loin d'être contraires, se trouvent toujours dans la plus
+parfaite harmonie entr'elles. Et quoiqu'il arrive souvent dans les autres sciences, que deux verités se
+paroissent contredire, on est pourtant bien assuré, que ce n'est qu'une contradiction apparente, qui tire pour la
+plus part son origine des idées moins precises, ou du deffaut d'une connoissance suffisante des choses, auxquelles
+il faut avoir égard. Par cette raison on sera d'autant plus porté à croire, que dans la Geometrie de pareilles
+contradictions apparentes ne trouvent aucun lieu, puisqu'on est bien eloigné de se contenter des idées vagues,
+\& non suffisamment déterminées.
+
+\page[2]{220}II. Neanmoins je m'en vai mettre devant les yeux deux propositions de la Geometrie, dont toutes les
+deux sont rigoureusement démontrées, qui paroissent conduire à une contradiction ouverte. Cette difficulté se
+rencontre dans la doctrine des lignes courbes, où pour les lignes courbes d'un certain ordre on sait combien de
+points il en faut pour la détermination. Ainsi une ligne du troisieme ordre peut être décrite par 9 points donnés,
+ou 9 points déterminent tellement une ligne du troisieme ordre, qu'il n'y a qu'elle seule qui puisse être tirée par
+ces neuf points. Mais il est aussi demontré que deux lignes du 3\me{} ordre se peuvent couper en neuf points; donc,
+il peut arriver que deux lignes du troisieme ordre passent par neuf points donnés, d'où il s'ensuit que neuf points
+ne sont pas suffisants pour déterminer une ligne du 3\me{} ordre, ce qui est contraire à ce qu'on vient d'avancer.
+Avant que d'expliquer \& de déveloper cette contradiction apparente, il sera convenable de la mettre dans tout son
+jour, pour en mieux faire sentir l'importance. Pour cet effet je commencerai par l'explication de ces deux
+propositions mêmes, qui semblent renfermer cette contradiction.
+
+III.\margin{Propos. I.} Comme une ligne du premier ordre, ou une droite, se peut tirer par deux points donnés
+quelconques, ainsi une ligne du second ordre, ou section conique, sera tirée par 5 points, une ligne du troisieme
+ordre par 9 points, une du quatrieme ordre par 14 points, \& en général une ligne de l'ordre indiqué par le nombre
+$n$, pourra être tirée par $\pts$ points. Car l'equation générale des lignes de cet ordre:
+\[
+Ay^{n}+(B+Cx)y^{n-1}+(D+Ex+Fx^2)y^{n-2}+(G+Hx+Ix^2+Kx^3)y^{n-3}+\etc=0
+\]
+contient $\pts\text{\sic{$+$}}$,\note{Read $\frac{nn+3n}{2}+1$: the figure 1 has fallen out. It stands in the same
+expression on p.~225.} coëfficients arbitraires A, B, C, D, \&c. Or chaque point donné, par lequel la courbe doit
+passer, fournit des valeurs données pour les coordonnées $x$ \& $y$, qui étant substituées donneront
+\page[3]{221}une équation. Donc $\pts$ points donnés conduisent à autant d'equations, par lesquelles tous les
+coëfficiens A, B, C, \&c. seront determinés, \& par consequent la courbe même. Car quoique les coëfficients soient
+d'un de plus, que les équations tirées de $\pts$ points, puisqu'il ne s'agit ici que du rapport mutuel entre les
+coëfficients, il n'en faut que $\pts$ équations pour déterminer tous ces rapports.
+
+IV.\margin{Propos. II.} Deux lignes droites, ou du premier ordre, ne peuvent se couper mutuellement qu'en un point;
+deux sections coniques, ou deux lignes du second ordre, ne peuvent se couper en plus qu'en quatre points. Deux
+lignes du troisieme ordre se peuvent couper en 9 points; deux lignes du quatrieme ordre en 16 points, \& ainsi de
+suite. Et comme une ligne de l'ordre $m$, peut-être coupée, par une ligne droite en $m$ points, par une ligne du
+second ordre en $2m$ points, par une ligne du troisieme ordre en $3m$ points; ainsi on soutient en général qu'une
+ligne de l'ordre $m$ peut-être coupée par une ligne de l'ordre $n$ en $mn$ points. Cette proposition se doit
+entendre, que le nombre des intersections de deux lignes courbes, dont l'une est de l'ordre $m$, \& l'autre de
+l'ordre $n$, ne peut être plus grand que $mn$, bien qu'il soit souvent plus petit: quelques points d'intersection
+ou s'eloignant à l'infini, ou devenant imaginaires. La démonstration, de cette proposition n'est pas si aisée, \&
+j'en parlerai plus amplement dans la suite de ce discours.\note{That is, in the following memoir, E148.}
+
+V. La verité de ces deux propositions étant reconnue, je rapporterai premierement les conséquences qu'on en tire,
+\& qui paroissent être contradictoires. Ensuite je ferai voir le defaut, qui se trouve dans ces conséquences, qui
+consiste dans une fort subtile précipitation du raisonnement, laquelle n'etant pas si facile à découvrir, nous doit
+rendre extrémement circonspects, principalement dans les autres \page[4]{222}sciences, afin que nous ne nous
+laissions pas séduire \sic{pas}\note{Read \emph{par}.} de semblables contradictions apparentes. Car, si dans la
+Geometrie nous sommes assujettis à des difficultés si remarquables, où il est pourtant permis de ramener toutes les
+idées presque au plus haut degré de justesse, combien plus pourrons-nous être embarrassés dans les autres sciences,
+où il n'est pas possible de parvenir à des idées assés precises, \& oú il est infiniment plus difficile de se
+garantir de pareilles fautes dans le raisonnement? Enfin je mettrai dans tout son jour la maniere dont il faut
+entendre ces deux propositions, en y appliquant une certaine restriction necessaire, laquelle étant remarquée,
+toutes les contradictions, quelques solides qu'elles ayent pu paroitre, évanouïront tout d'un coup, \& on
+s'appercevra de la plus belle harmonie entre ces deux propositions.
+
+VI.\margin{I. Difficulté.} La premiere contradiction semble d'abord se rencontrer dans la proprieté des lignes du
+troisieme ordre, selon qu'on a égard ou à l'une ou à l'autre des deux propositions générales rapportées. Voicy les
+conséquences qu'on en tire:
+
+\begin{quote}
+I. \textit{Puisqu'il faut, selon la premiere proposition, 9 points pour déterminer une ligne du troisieme ordre;
+par 9 points donnés on ne peut tirer qu'une ligne du troisieme ordre.}
+
+II. \textit{Or, selon la seconde proposition, deux lignes du troisiéme ordre se peuvent couper en 9 points; donc on
+pourra marquer 9 points, par lesquels peuvent passer deux lignes du troisieme ordre.}
+\end{quote}
+
+\noindent Ces deux conséquences se contredisent ouvertement; car dans la premiere on soutient, que 9 points étant
+donnés, on ne sauroit décrire qu'une ligne du troisieme ordre qui passât par chacun de ces 9 points. Neanmoins la
+seconde conséquence nous fait voir, qu'il y a une infinité de cas, où par neuf points donnés on puisse faire passer
+deux lignes du troisieme ordre.
+
+VII.\margin{II. Difficulté.} La contradiction devient encore plus sensible dans les lignes du quatrieme \& de plus
+hauts ordres. Pour le quatrieme ordre les conséquences contradictoires sont.
+
+\begin{quote}
+\page[5]{223}I. \textit{Par la premiere proposition, il faut 14 points pour déterminer une ligne du quatrieme
+ordre: \& partant 14 points étant donnés, on ne pourra decrire qu'une ligne de cet ordre, qui passe par tous ces
+points.}
+
+II. \textit{Mais la seconde proposition nous apprend, que deux lignes du quatrieme ordre se peuvent couper
+mutuellement en 16 points: par conséquent dans ces cas il sera possible de faire passer deux lignes du quatrieme
+ordre par 16 points donnés.}
+\end{quote}
+
+\noindent La contradiction de ces deux conséquences est manifeste, car s'il n'étoit pas possible de décrire plus
+d'une ligne du quatrieme ordre par 14 points donnés; à plus forte raison on ne sauroit décrire deux lignes de cet
+ordre, qui passassent toutes les deux par les mêmes 16 points:
+
+VIII.\margin{III. Difficulté.} Pour les lignes du cinquieme ordre, nos deux propositions générales nous fournissent
+ces deux conséquences encore plus contraires entr'elles.
+
+\begin{quote}
+I. \textit{La premiere proposition nous enseignant que 20 points suffisent pour determiner une ligne du 5\me{}
+ordre, il s'en suit que par 20 points donnés on ne sauroit décrire qu'une seule ligne du 5\me{} ordre.}
+
+II. \textit{Or la seconde proposition nous assure, que deux lignes du 5\me{} ordre se peuvent couper mutuellement en
+25 points. Donc il sera possible de marquer 25 points, par lesquels on sera en état de faire passer deux lignes du
+5\me{} ordre.}
+\end{quote}
+
+\noindent Il y a par conséquent des cas, ou 25 points donnés ne sont pas suffisants pour déterminer la ligne du
+5\me{} ordre, \& pourtant la premiere conséquence nous veut persuader qu'il ne faut que 20 points pour determiner
+une ligne du cinquieme ordre. Et il est clair que dans les courbes de plus hauts ordres, la difference entre les
+nombres des points, qui devroient suffire à la détermination, devient encore plus grande.
+
+IX. Ces contradictions étant tout à fait manifestes, il faut absolument, ou que l'une des deux propositions
+générales soit fausse, ou que les conséquences, qu'on en a tirées, ne soient pas justes. Pour la seconde
+proposition, quoiqu'on n'en trouve nulle part, à ce que je \page[6]{224}sache, une démonstration assés rigoureuse,
+elle est pourtant trés certaine, comme je le montrerai cy-apres; \& les conséquences, qui en ont été tirées, sont si
+claires qu'il ne reste pas le moindre doute de ce coté là. Car si par exemple deux lignes du quatrieme ordre
+s'entrecoupent en 16 points, on sera absolument forcé d'accorder, qu'il est possible de marquer 16 points, par
+lesquels on puisse faire passer non seulement une, mais deux lignes du quatrieme ordre. Donc tant la seconde
+proposition, que les conséquences, qu'on en a tirées, étant tout à fait averées, nous sommes obligés de conclure,
+que c'est dans la premiere proposition, ou dans la maniere d'en tirer les conséquences marquées
+N\textsuperscript{ro}.~I, qu'il faut chercher quelque paralogisme.
+
+X. Les conséquences, qu'on a tirées de la prémiere proposition, sont également bien fondées: car si 9 points
+déterminent une ligne du troisieme ordre, il s'ensuit, que par 9 points donnés on ne sauroit tirer qu'une ligne de
+cet ordre: de même que par deux points donnés on ne peut tirer qu'une ligne droite, \& par cinq points donnés une
+seule section conique. Donc, si l'equation générale pour les lignes de l'ordre $n$ est déterminée par $\pts$
+points, par lesquels elle doit passer, il ne sera pas possible, que plus d'une ligne de cet ordre passe par autant
+de points donnés, que cette formule $\pts$ contient d'unités. Ce n'est pas donc dans les conséquences, qu'on vient
+de déduire de la prémiére proposition, qu'il faut chercher la source de ces contradictions: \& par conséquent il ne
+reste que la prémiére proposition même, sur laquelle puisse tomber le soupçon d'un paralogisme, quelque fondée
+qu'elle paroisse d'ailleurs.
+
+XI. En effet, en réflêchissant bien sur l'état de la prémiére proposition, nous remarquerons qu'il peut y avoir des
+cas, où $\pts$ points donnés ne sont pas suffisans pour déterminer la courbe de l'ordre $n$, qui peut être tirée
+par ces points: ou, ce qui re\page[7]{225}vient au même que $\pts$ équations ne suffisent pas pour déterminer autant
+de coëfficients, ou pour déterminer le rapport entre $\pts+1$ coëfficients: quoique ces coëfficients entrent dans
+chacune des équations, \& qu'ils n'y occupent qu'une seule dimension. D'ailleurs c'est le cas le plus simple, où
+plusieurs inconnuës doivent être déterminées par autant d'équations, puisque par l'elimination successive de ces
+quantités inconnuës, on demeure toujours au premier degré, de sorte qu'on ne trouve jamais pour chaque inconnuë plus
+d'une valeur, qui par conséquent sera toujours réelle. Circonstance qui paroit d'autant plus confirmer la verité de
+la premiere proposition, \& l'affranchir de toute exception.
+
+XII. Cependant on ne doutera plus, qu'on ne doive appliquer à cette premiére proposition une certaine restriction,
+sans laquelle elle ne sauroit être vraie en général; dés qu'on aura égard aux réfléxions suivantes.
+
+Prémierement\margin{I.} donc je dis, pour commencer des cas les plus simples, qu'il peut
+arriver\sic{.}\note{Read a comma.} que deux équations ne sont pas suffisantes pour déterminer les valeurs de deux
+inconnuës, quoique toutes les deux entrent dans chacune de ces deux équations, \& n'y occupent qu'une seule
+dimension. Car on n'a qu'à regarder ces deux équations $3x-2y=5$ \& $4y=6x-10$ \& on verra d'abord, qu'il n'est pas
+possible d'en déterminer les deux inconnuës $x$ \& $y$: puisqu'en eliminant l'une $x$, l'autre s'en va d'elle même,
+\& on obtient une équation identique, dont on n'est en état de determiner rien. La raison de cet accident saute
+d'abord aux yeux, puisque la seconde équation se change en $6x-4y=10$, qui n'etant que la premiere $3x-2y=5$
+doublée, n'en differe point. C'est pourquoi, quand on dit que pour déterminer deux quantités inconnuës, il suffit
+d'avoir deux équations, il faut joindre à cette proposition cette restriction, que ces deux équations soient
+differentes entr'elles, ou que l'une ne soit pas déjà comprise dans l'autre \& ce n'est qu'avec cette restriction,
+que ladite proposition puisse être admise.
+
+\page[8]{226}XIII.\margin{II. Réfléxion.} En second lieu, on reconnoitra aisément, que trois équations peuvent ne
+suffire pas à determiner trois quantités inconnues. Car s'il arrive le même cas, que dans la réfléxion precedente,
+qu'une des trois équations soit comprise dans une des deux autres, auquel cas les trois équations ne valent que
+deux; alors il sera impossible d'en déterminer les trois inconnuës. Comme si l'on avoit ces trois équations:
+\begin{align*}
+4x-6y+10z&=16\\
+3x-5y+\phantom{1}7z&=\phantom{1}9\\
+2x-3y+\phantom{1}5z&=\phantom{1}8
+\end{align*}
+il est clair que la premiere ne differant de la 3\me, ne contribuë rien à la détermination des trois inconnuës
+$x$, $y$ \& $z$. Mais il y a aussi des cas, où une des trois équations est contenuë dans les deux autres
+conjointement, comme si l'on avoit ces trois équations:
+\begin{align*}
+2x-3y+5z&=8\\
+3x-5y+7z&=9\\
+x-\phantom{3}y+3z&=7
+\end{align*}
+où la somme de la premiere \& troisieme produit la seconde.\note{So printed, but not true: the sum of the first and
+the third is $3x-4y+8z=15$. The three equations are dependent all the same, as Euler needs: the second and the third
+together make $4x-6y+10z=16$, twice the first. The slip seems Euler's own; it would come from thinking of
+$4x-6y+10z=16$, the first equation of the preceding system, which is the sum of the other two here.} Dans ce cas on
+peut obmettre telle de ces trois équations qu'on voudra, \& il est de même que s'il n'y avoit que deux équations.
+Ainsi quand on dit, que pour déterminer trois inconnuës, il suffit d'avoir trois équations, il y faut ajouter cette
+restriction, que ces trois équations different tellement entr'elles, qu'aucune ne soit déjà comprise dans les
+autres.
+
+XIV.\margin{III. Réfléxion.} Il en est de même de quatre équations, qui ne sont suffisantes à determiner quatre
+quantités inconnues, qu'au cas qu'elles soient toutes differentes entr'elles, ou qu'aucune ne soit déjà renfermée
+dans les autres. Car si une est déjà comprise dans les trois autres, ces quatre équations doivent être regardées,
+comme s'il n'y avoit que trois. Il peut même arriver, que deux équations soient déjà comprises dans les deux autres,
+\& alors il n'y aura que deux équations, qui restent dans le calcul, \& par conséquent deux inconnuës
+reste\page[9]{227}ront indéterminées. Comme si l'on étoit parvenu à ces quatre équations:
+\begin{align*}
+5x+\phantom{1}7y-\phantom{1}4z+\phantom{1}3v-24&=0\\
+2x-\phantom{1}3y+\phantom{1}5z-\phantom{1}6v-20&=0\\
+x+13y-14z+15v+16&=0\\
+3x+10y-\phantom{1}9z+\phantom{1}9v-\phantom{1}4&=0
+\end{align*}
+elles ne vaudroient que deux. Car ayant tiré de la troisieme la valeur de $x=-13y+14z-15v-16$, \& l'ayant
+substituée dans la seconde pour avoir: $y=\frac{33z-36v-52}{29}$ \&
+$x=\frac{-23z+v33+212}{29}$,\note{In the print the first minus sign stands at the end of a line, after the sign of
+equality, and the fraction at the head of the next; it belongs to the term $23z$ only. By $v33$ understand $33v$.}
+ces deux valeurs de $x$ \& $y$ étant substituées dans la premiere \& quatrieme équation conduiront à des équations
+identiques, de sorte que les quantités $z$ \& $v$ resteront indéterminées.
+
+XV.\margin{IV. Réfléxion.} La même circonstance peut avoir lieu en quelque nombre d'equations qu'on voudra, de sorte
+que quand même on auroit autant d'equations, qu'il y a d'inconnuës, elles ne pourroient pas être suffisantes à les
+déterminer toutes. Car une des quantités inconnuës restera indéterminée, si une des équations proposées est
+renfermée dans les autres. De plus, deux ou plusieurs quantités inconnuës resteront indéterminées, s'il y a parmi
+les équations deux ou plusieurs, qui sont déjà renfermées dans les autres, \& qui par conséquent ne contribuënt rien
+à la détermination des inconnuës. C'est pourquoi quand on soutient, que pour déterminer $n$ quantités inconnuës, il
+suffit d'avoir $n$ équations, qui expriment leur rapport mutuel, il y faut ajouter cette restriction, que toutes les
+équations soient differentes entr'elles, ou qu'il n'y en ait aucune qui soit déjà renfermée dans les autres.
+
+XVI. Apres ces réfléxions on conviendra aisément, que pour la détermination de la ligne courbe d'un certain degré le
+nombre des points, qui selon la premiere proposition paroit suffisant, peut en \page[10]{228}certains cas devenir
+insuffisant, puisque cette détermination se réduit à la détermination d'un certain nombre de coëfficients par autant
+d'équations, qui, à ce que nous venons de voir, peuvent quelquefois devenir insuffisantes à ce dessein. Pour
+connoitre ces cas, je considererai premierement l'équation générale pour les lignes droites \sic{au}\note{Read
+\emph{ou}.} du premier ordre: $\alpha y+\text{\sic{$\zeta$}}x+\gamma=0$,\note{Read $\beta$, as in the two equations
+below. So again after them, and on p.~229: the $\zeta$ of the smaller type, much like the printer's $\beta$, for
+$\beta$.} \& soient proposés deux points, par lesquels doive passer une ligne de cet ordre. Ayant choisi une ligne
+droite quelconque pour \sic{$a\,x\,e$},\note{Read \emph{axe}: the word is set in italic letters, spaced like an
+algebraic product.} soient $a$ \& $b$ les coordonnées pour \sic{premier}\note{Read \emph{pour le premier}.} point
+\& $c\,d$, pour l'autre: ou pour le premier point on aura $x=a$; $y=b$; \& pour l'autre $x=c$; $y=d$; d'où nous
+tirerons ces deux équations:
+\[
+\alpha b+\beta a+\gamma=0.\quad \alpha d+\beta c+\gamma=0
+\]
+de la difference desquelles nous aurons: $\frac{\alpha}{\beta}=\frac{c-a}{b-d}$. Le rapport donc entre $\alpha$ \&
+\sic{$\zeta$}\note{Read $\beta$.} sera toujours déterminé, à moins qu'il ne soit $c=a$ \& $d=b$, auquel cas les deux
+points tombent l'un sur l'autre. Donc deux points déterminent une ligne droite, pourvu qu'ils ne soient pas
+coïncidents. Restriction qui s'entend de soi même dans la description de toutes les autres lignes courbes, parce que
+deux points qui tombent l'un sur l'autre, ne sont reputés que comme un seul.
+
+XVII. L'équation générale pour les lignes du second degré étant:
+\[
+\alpha x^2+\beta xy+\gamma y^2+\delta x+\varepsilon y+\zeta=0
+\]
+que 5 points soient proposés, par lesquels on doive décrire une ligne du second ordre. Pour abréger le calcul, qu'on
+prenne une ligne droite, qui passe par deux de ces points, pour axe, \& une autre ligne tirée par un de ces deux
+points, \& un troisieme, réprésente l'inclinaison des appliquées, puisqu'il est indifferent de les supposer
+perpendiculaires à l'axe, ou non. Cela supposé, soient les valeurs de $x$ \& $y$ pour ces 5 points donnés;
+\[
+\begin{array}{r@{\;}c|c|c|c|c}
+ & \text{I} & \text{II} & \text{III} & \text{IV} & \text{V}\\
+x= & 0 & a & 0 & c & e\\
+y= & 0 & 0 & b & d & f
+\end{array}
+\]
+\page[11]{229}De là nous aurons les 5 équations suivantes:
+\[
+\begin{array}{l@{\qquad}r@{\;}l}
+\text{I.}&\zeta&=0\\
+\text{II.}&\alpha a^2+\delta a+\zeta&=0\\
+\text{III.}&\gamma b^2+\varepsilon b+\zeta&=0\\
+\text{IV.}&\alpha c^2+\beta cd+\gamma d^2+\delta c+\varepsilon d+\zeta&=0\\
+\text{V.}&\alpha e^2+\beta ef+\gamma f^2+\delta e+\varepsilon f+\zeta&=0
+\end{array}
+\]
+Des trois premieres nous avons d'abord:
+\[
+\zeta=0;\ \delta=-\alpha a;\ \text{\&}\ \varepsilon=-\gamma b.
+\]
+ces valeurs étant substituées dans les deux dernieres donnent ces équations
+\begin{align*}
+\alpha c^2+\beta cd+\gamma d^2-\alpha ac-\gamma bd&=0\\
+\alpha e^2+\beta ef+\gamma f^2-\alpha ae-\gamma bf&=0
+\end{align*}
+\sic{que}\note{Read \emph{qui}.} détermineront la courbe cherchée, à moins qu'elles ne soient pas équivalentes. Or
+ce cas arrivera, quand les deux valeurs de \sic{$\zeta$},\note{Read $\beta$.} qu'on en tire seront les mêmes
+\[
+\beta=\frac{\alpha c(a-c)+\gamma d(b-d)}{cd}=\frac{\alpha e(a-\text{\sic{$c$}})+\gamma f(b-f)}{ef}
+\]
+c.~à.~d.\note{Read $\alpha e(a-e)$ in the last numerator, as the next line has it.} si
+$\frac{a-c}{d}=\frac{a-e}{f}$ \& $\frac{b-d}{c}=\frac{b-f}{e}$; ou si $a=\frac{cf-de}{f-d}$ \&
+$b=\frac{de-cf}{e-c}$. Par là on voit, que les cinq points donnés peuvent être tellement disposés, que la ligne du
+second ordre n'en est pas déterminée, \& puisque un coëfficient demeure indéterminé, il s'ensuit que par ces cinq
+points donnés on pourra faire passer une infinité de lignes du second ordre.
+
+XVIII. Si nous considerons de plus prés ce cas, où les cinq points donnés peuvent être insuffisants pour déterminer
+la ligne du second ordre, nous remarquerons aisément que cela arrive, quand quatre de ces cinq points donnés sont
+disposés dans une ligne droi\page[12]{230}te. Cela deviendra assés clair, si des équations
+$\frac{a-c}{d}=\frac{a-e}{f}$ \& $\frac{b-d}{c}=\frac{b-f}{e}$ nous tirons les valeurs
+$f=\frac{d(a-e)}{a-c}=b-\frac{e(b-d\text{\supplied{)}}}{c}$ ce qui donne $(c-e)(ad-ab+bc)=0$. Lorsque $e=c$, il y
+aura aussi $f=d$, \& deux points tombent l'un sur l'autre; lequel cas s'exclut de lui même. Soit donc $ad-ab+bc=0$
+ou $d=b-\frac{bc}{a}$, \& on trouvera $f=b-\frac{be}{\text{\sic{$c$}}}$;\note{Read $f=b-\frac{be}{a}$: the points
+$(a,0)$, $(0,b)$, $(c,d)$, $(e,f)$ are then on the line $\frac xa+\frac yb=1$.} on n'a à present qu'à regarder ces
+formules geometriquement, pour s'assurer, que quatre points sont situés en ligne droite. Il \sic{nauroit}\note{Read
+\emph{n'auroit}.} pas été difficile de deviner d'abord ce cas, car puisque le second ordre renferme aussi deux lignes
+droites situées d'une maniere quelconque, on reconnoit, que si trois des cinq points donnés sont en ligne droite,
+celle-cy fera part de la ligne du second ordre, \& l'autre droite conjuguée sera déterminée par les deux autres
+points. Donc, si quatre points sont situés en ligne droité, celle-cy fera part de la ligne cherchée, mais l'autre
+partie, ou l'autre ligne droite passera par le cinquieme point, \& n'ayant pas d'autres déterminations, on la pourra
+tirer comme on voudra. Si tous les cinq points donnés étoient situés en ligne droite, cette même droite avec toute
+autre quelconque satisferoit à la question; donc, ce cas sera encore moins déterminé que le précedent.
+
+XIX. L'equation générale pour les lignes du troisieme ordre étant:
+\[
+\alpha x^3+\beta x^2y+\gamma xy^2+\delta y^3+\varepsilon x^2+\zeta xy+\eta y^2+\theta x+\iota y+\varkappa=0
+\]
+il faut definir neuf coëfficients par le dixiême, pour que l'equation ou la ligne de cet ordre soit determinée. Donc
+si neuf points sont donnés, par lesquels cette ligne doit passer, chacun fournissant une équation, la ligne sera
+déterminée, pourvu que ces neuf équations soient toutes differentes entr'elles, \& qu'il n'y en ait aucune, qui soit
+\page[13]{231}déjà comprise dans les autres. Or on comprendra aisément, qu'il y a une infinité de cas, où non
+seulement une, mais aussi deux, ou plusieurs des neuf équations peuvent déjà être renfermées dans les autres: \& par
+conséquent dans ces cas la courbe ne sera point déterminée par les 9 points proposés, mais on y pourra encore
+ajouter le dixieme, \& même l'onzieme, ou le douzieme, afin que la détermination devienne complette. Il est cependant
+fort difficile de définir ces cas généralement, comme j'ai fait pour les lignes du second ordre, puisque le calcul à
+cause du grand nombre des points, \& des coëfficients, deviendroit trop compliqué. Neanmoins il n'est pas difficile
+de découvrir plusieurs cas particuliers, où ce defaut dans la détermination a lieu; desquels on ne conclurra pas
+difficilement, que le nombre de tels cas peut être infiniment grand, ce qui suffit pour mon dessein.
+
+XX. On sait que l'équation générale du troisieme ordre comprend, outre les lignes courbes de cet ordre; aussi ou
+trois lignes droites, ou une ligne droite jointe à une section conique. Donc si des neuf points donnés quatre sont
+disposés en ligne droite, puisque dans les lignes courbes de cet ordre il n'y a pas quatre points en ligne droite,
+cette ligne droite tirée par ces quatre points constituera une partie de la figure cherchée, \& les cinq
+\sic{autre}\note{Read \emph{autres}.} points détermineront l'autre partie, qui sera ou une section conique, ou deux
+droites; \& ici peut déjà avoir lieu le cas précedent de \sic{marque}\note{Read \emph{manque}.} de détermination. Mais
+supposons que 5 points soient situés en ligne droite, qui constituera une partie de la figure, \& il est clair que
+les autres 4 points ne sont pas suffisants pour déterminer l'autre partie. Dans ce cas donc on aura besoin de dix
+points pour déterminer la figure: or si des points proposés il y en a 6 situés en ligne droite, il en faut encore 5,
+\& partant en tout 11 points pour déterminer entierement la question. Et de là il est evident, qu'il peut arriver,
+que quelque grand nombre que ce soit de points, ne soit pas suffisant pour la détermination d'une ligne du troisieme
+ordre, qui doit passer par tous ces points.
+
+XXI. Comme ces cas n'ont lieu que dans les lignes droites qui sont comprises dans l'équation générale des lignes du
+troisieme \page[14]{232}ordre, on doutera peut être, si la même chose peut arriver dans les lignes courbes de
+troisieme ordre, ou si neuf points peuvent être insuffisants pour déterminer une ligne courbe propre à cet ordre.
+Pour prouver cela je ne considererai qu'un cas, où les neuf points donnés sont disposés en quarré
+$a\,b\,c\,d\,e\,f\,g\,h\,i$:\note{In the print the square stands at the right of these lines, with a point under
+each letter.}
+\[
+\begin{array}{ccc}
+\underset{\textstyle.}{a}&\underset{\textstyle.}{b}&\underset{\textstyle.}{c}\\
+\underset{\textstyle.}{d}&\underset{\textstyle.}{e}&\underset{\textstyle.}{f}\\
+\underset{\textstyle.}{g}&\underset{\textstyle.}{h}&\underset{\textstyle.}{i}
+\end{array}
+\]
+que l'axe soit tiré par les points $d\,e\,f$, \& que le point $e$ soit le commencement des abscisses. Nommant
+l'intervalle de deux points $=a$, nous aurons pour l'abscisse $x=0$, trois valeurs pour l'appliquée $y$, qui sont
+$0$, $+a$, \& $-a$; \& ces mêmes trois valeurs répondront aussi à l'abcisse $x=a$, \& à $x=-a$. A' ces valeurs
+répondra cette équation
+\[
+my(yy-aa)=nx(xx-aa)
+\]
+où le rapport des coëfficients $m$ \& $n$ peut être quelconque, de sorte qu'une infinité de lignes du troisieme ordre
+peut être indiquée, qui passent toutes par ces points donnés.
+
+XXII. Il est bien vrai que cette équation renferme aussi des lignes droites, \& des sections coniques: car si $n=0$,
+on aura trois lignes droites $ac$, $df$ \& $gi$: si $m=0$, on aura trois lignes droites $ag$, $bh$ \& $ci$: si $m=n$,
+on aura une droite $a\,e\,i$, \& une ellipse tirée par les points $b\,c\,f\,d\,g\,h$: \& si $m=-n$, la ligne du
+troisieme ordre sera composée d'une ligne droite $c\,e\,g$ \& d'une ellipse qui passe par les points
+$a\,b\,d\,f\,h\,i$.\note{This holds if the ordinates are counted downwards. If they are counted upwards, the square
+standing as printed, $m=n$ gives $(y-x)(xx+xy+yy-aa)=0$, that is the line $c\,e\,g$ and the ellipse through
+$a,b,d,f,h,i$; and $m=-n$ the line $a\,e\,i$ and the ellipse through $b,c,f,d,g,h$. Nothing depends on it.} Mais dans
+tous les autres rapports, qu'on pose entre $m$ \& $n$, on aura toujours une vraie ligne courbe, qui passe par les
+neuf points donnés. Et de là on comprendra aisément que toutes les fois, que deux lignes du troisieme ordre, se
+coupent en 9 points, ces points seront tels, qu'ils ne déterminent pas tout à fait la ligne du troisieme ordre, \&
+que dans l'équation générale, aprés qu'on l'aura appliquée à ces neuf points, il restera un coëfficient indéterminé.
+Dans ces cas donc, il n'y aura pas seulement deux lignes du troisieme ordre, mais une infinité de lignes de cet
+ordre, qui peuvent toutes être décrites par ces neuf points.
+
+\page[15]{233}XXIII. Quand deux lignes du quatrieme ordre s'entrecoupent en 16 points, puisque 14 points, lorsqu'ils
+conduisent à des équations toutes differentes entr'elles, sont suffisants pour déterminer une ligne de cet ordre; ces
+16 points seront toujours tels, que trois ou plusieurs des équations, qui en résultent, sont déjà comprises dans les
+autres. De sorte que ces 16 points ne déterminent plus que s'il n'y en avoit que 13, ou 12, ou encore
+moins,\note{Sixteen common points of two quartics always count for 13, never for less: every quartic through them
+belongs to the pencil of the two (a case of Max Noether's theorem), so that of the 15 coefficients two remain. In the
+same way the 25 common points of two quintics, below, always count for 19, never for 18, and 6 of them, not 7, are
+superfluous.} \& partant pour déterminer la courbe entierement, on pourra encore à ces 16 points ajouter un ou deux
+points. La même chose arrivera si deux lignes du cinquieme ordre se coupent l'une l'autre en 25 points, qui n'etant
+pas suffisants à determiner la courbe, ils ne vaudront plus que 19, ou même 18, de sorte que 6 ou 7 points sont
+superflus: \& partant ces 25 points seront toujours tellement disposés, que dés que la courbe passe par 19 de ces
+points, elle passera d'elle même aussi par les autres, ou il sera impossible qu'elle passe par 19 points, sans passer
+en même tems par tous les 25.\note{True only if the 19 points are well chosen. Take the 25 points $(x,y)$ with $x$
+and $y$ among $0,1,2,3,4$, common to the two quintics $x(x-1)(x-2)(x-3)(x-4)=0$ and $y(y-1)(y-2)(y-3)(y-4)=0$ and to all
+those of their pencil. The quintic $(y-1)(y-2)(y-3)(y-4)(x+y-9)=0$ passes through the 20 of them for which $y$ is not
+$0$, hence through any 19 of these, and through none of the 5 others.} Ces réfléxions étant bien comprises, on
+résoudra aisément toutes les autres difficultés, qui pourroient naitre de la comparaison des deux propositions
+générales, que j'ai rapportées dans le commencement de ce discours.
+
+\end{document}

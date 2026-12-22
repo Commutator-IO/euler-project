@@ -1,0 +1,370 @@
+% Transcription — Leonhard Euler, E99, « Solutio problematis cuiusdam a Celeberrimo Daniele Bernoullio
+% propositi », Commentarii academiae scientiarum Petropolitanae 10 (written 1738, publ. 1747), pp. 164–180;
+% Opera Omnia I.25, pp. 84–97 (Euler Archive page, checked 2026-12-22; it adds that the problem was put by
+% Daniel Bernoulli in a letter of 24 May 1738 and solved by Euler by 30 July 1738). The journal's title has
+% « a Celeb. Dan. Bernoullio ».
+% From the scan of the original printing: Euler Archive,
+% https://scholarlycommons.pacific.edu/euler-works/99/ (archives/E099.pdf, 17 PDF pages: PDF p. n = p. n+163;
+% order and numbers checked on the running heads; no page missing). No figures.
+% Pass: Claude, 2026-12-22 — first pass, unchecked against the scan by a human.
+% Normalised: long s; the printer's -+ as +; words broken across lines and pages joined; the radical set as a
+% bare sign, as printed, with the index m of the m-th root above it; a plus with a line under it set as \pm;
+% exponents standing high or low set level. Otherwise as printed.
+% Checked: by hand, the derivatives P and Q of Z, both integrations, the equations between r and s and between
+% x and y, the cases m = 1, -2, the algebraic cases of p. 171 (by Chebyshev's criterion), the agreement with
+% Bernoulli's formula, and §§ 14–17; with sympy, P, Q and Z_qq = m(m+1)Z/qq. Numerically (scipy), the two
+% claims below.
+% Not checked: the letters cited; which sign of p. 180 gives the maximum and which the minimum; Opera Omnia.
+% Misprints kept with sic, notes where useful: p. 166 (exhis, minmum, varietatae, cuiuscunqne), p. 169 (1m for
+% 2m), p. 170 (comma for a bracket), p. 172 (parodoxon), p. 174 (setisfaciet, pluresqne), p. 175 (qnod,
+% quasita, mimimumue), p. 176 (pnnctum), p. 177 (an exponent without its denominator 2), p. 178 (quasitae,
+% constautibus, aeqnatio).
+% Slips that seem Euler's own (notes on the page):
+% (1) p. 172, § 10: that for negative m the curves found make the integral a maximum. It holds for
+%     -1 < m < 0 only. Since Z_qq = m(m+1)Z/qq > 0 for m < -1, the elastica of the example m = -2 cannot give a
+%     maximum: ends and end tangents fixed, neighbouring curves have a greater integral of ds/rr (computed).
+% (2) pp. 174–176, 179: that the constants may be fixed by prescribing points (three or four), the curve then
+%     being best among all curves through them. The end terms left by the integration by parts, Q times the
+%     variation of p, vanish only if the end tangents are prescribed too (or Q = 0 there, as at the cusps of
+%     the cycloid). An arc of cycloid through four points is not the minimum among curves through them (computed).
+% P. 179: in y = a+2b/u+c/uu the first small u is cut like an n; set u, as the next formula needs.
+% Scan: 1-bit; show-through and specks at the inner margins, stray points near commas.
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\enestrom{99}
+\worktitle{Solutio problematis cuiusdam a Celeberrimo Daniele Bernoullio propositi}
+\source{Commentarii academiae scientiarum Petropolitanae 10 (1747)}
+\pages{164}{180}
+\newcommand{\rt}{\overset{m}{\surd}}
+\newcommand{\tint}{\textstyle\int}
+\allowdisplaybreaks
+\emergencystretch=3em
+\begin{document}
+
+\page[1]{164}
+
+\begin{center}
+{\Large\textsc{Solvtio problematis}}\\[2pt]
+\textsc{cvivsdam}\\[2pt]
+\textsc{a Celeb. Dan. Bernovllio}\\[2pt]
+{\small\textsc{propositi}}\\[4pt]
+\textit{A. L. Euler.}
+\end{center}
+
+§. 1. In postremis litteris, quas Cel. Daniel Bernoulli ad me dedit Basilea d. 24. Maji huius anni, mentionem
+fecit alicuius problematis, in quod occasione alicuius Problematis mechanici incidisset. Quaerebat autem inter
+omnes curuas isoperimetricas iisdem terminis contentas eam in qua $\tint r^m ds$ haberet maximum minimumue
+valorem; denotantibus $s$ arcum curuae, $r$ vero eius radium osculi. Nunciat vero Vir Celeb. simul, se duplicem
+solutionem esse nactum, ad quarum alteram ponendo elementum arcus $ds$, ad alteram autem ponendo elementum
+abscissae $dx$ constans peruenisset: at ambas hasce solutiones ita esse comparatas, vt inter se non conspirare
+videantur. Casu quidem quo $m=1$ hanc mihi perscripsit aequationem a se inuentam,
+$ds=\frac{2rdr}{\surd(g+4nr-4rr)}$ qua curuae natura exprimatur. Sin autem inter omnes omnino curuas quaereretur
+ea, in qua esset $\tint rds$ minimum, se inuenisse scribit, fore $r=0$, cum tamen ego iam ante Ipsi scripsissem
+cycloidem huic quaestioni satisfacere eamque solam. Hanc ob rem me rogauit, vt problema hoc pariter aggrederer,
+solutionemque quam fuero consecutus, secum communicarem.
+
+§. 2. Ac primo quidem intuitu istud problema in amplissimo problemate isoperimetrico, cuius plures
+solu\page[2]{165}tiones a Viris acutissimis Bernoulliis, Hermanno ac Tayloro sunt traditae, contineri videtur:
+Sed qui ipsam huius problematis solutionem aggredietur, ex methodis istis, quas nominati Viri reliquerunt, vix
+quicquam vtilitatis assequetur; cuius rei ratio est, quod in formula $\tint r^m ds$, quae minima esse debet,
+differentialia secundi gradus insint, ob radium osculi $r$; memoratae vero methodi ad alias formulas non sint
+accommodatae, nisi quae ex differentialibus primi gradus respectu coordinatarum orthogonalium consistant; omnem
+enim formulam, quae maxima minimaue esse debet, ante ad huiusmodi coordinatas orthogonales reduci oportet, quam
+resolutio suscipiatur. Mihi vero solutio huius problematis statim non difficilis est visa; cum ante biennium
+circiter nouam atque peculiarem methodum essem adeptus, omnia huius generis problemata resoluendi, quae ad
+differentialia primi generis non erat adstricta; sed ad cuiuscunque gradus differentialia patebat. Quam
+methodum meam etiamsi iam protulerim, tamen non incongruum visum est, eam ad problema hoc a Celeb. Bernoullio
+propositum accommodare, eiusque beneficio solutionem desideratam eruere, cum vt Viri Clarissimi desiderato
+satisfacerem, tum etiam, vt methodi meae vis et praestantia euidentius perspiciatur.
+
+§. 3. Problema autem propositum in duas partes distribui conueniet, in quarum priore inter omnes omnino curuas
+iisdem terminis contentas eam inuestigabo, in qua $\tint r^m ds$ minimum omnium obtineat valorem: quae
+quaestio, etiamsi a Celeb. Bernoullio non videatur esse proposita, tamen praecipue hic tractari meretur. Nam
+quae curua inter omnes prorsus curuas iisdem terminis contentas \page[3]{166}desiderata maximi minimiue
+proprietate gaudet, eadem etiam hac praedita erit proprietate inter omnes curuas aequelongas. In altera autem
+problematis parte infinitas curuas intra eosdem terminos sitas contemplabor, quae omnes inter se longitudine
+sint aequales, atque \sic{exhis} solum curuis eam determinabo, in qua $\tint r^m ds$ minimum valorem sit
+habiturum, quae quidem quaestio cum proposita penitus congruit. In priore igitur problemate inter datos terminos
+absolute ea curua inuestigatur, in qua sit $\tint r^m ds$ \sic{minmum}, in posteriore vero inter eosdem
+terminos curua datae longitudinis desideratur, quae inter omnes alias eiusdem longitudinis et iisdem terminis
+contentas hac gaudeat praerogatiua, vt $\tint r^m ds$ minimam obtineat quantitatem. Ex quo perspicuum est
+priori quaestioni vnicam satisfacere posse curuam, posteriori vero innumerabiles, pro infinita longitudinis
+\sic{varietatae}, quae curuae quaesitae praescribi potest.
+
+§. 4. Fundamentum, quo vtriusque problematis solutio nititur, ex methodo mea iam exposita huc redit: Si positis
+abscissa $=x$; applicata $=y$, inter omnes curuas iisdem terminis comprehensas ea requiratur, in qua formula
+quaecunque integralis maximum minimumue induere debeat valorem; tum, \sic{cuiuscunqne} gradus differentialia in
+ea formula integrali insint, dummodo integralia non implicantur, ponatur $dy=pdx$; $dp=qdx$; $dq=rdx$; $dr=sdx$;
+etc. Quo facto formula illa integralis ad eiusmodi formam reducetur $\tint\mathrm{Z}dx$, in qua $\mathrm Z$ erit
+functio quantitatum $x$; $y$; $p$; $q$; $r$; $s$ etc. Deinde quantitas $\mathrm Z$ differentietur; sitque
+$d\mathrm Z=\mathrm Mdx+\mathrm Ndy+\mathrm Pdp+\mathrm Qdq+\mathrm Rdr+\mathrm Sds+$ etc. Hinc formetur valor
+quidam $\mathrm V$ sumendo
+$\mathrm V=\mathrm N-\frac{d\mathrm P}{dx}+\frac{dd\mathrm Q}{dx^2}-\frac{d^3\mathrm R}{dx^3}
++\frac{d^4\mathrm S}{dx^4}-$ etc. posito $dx$ constante. Hoc denique pacto pro \page[4]{167}formula integrali
+proposita inuento eiusmodi valore $\mathrm V$ ponatur $\mathrm V=0$ haecque aequatio praebebit naturam curuae
+quaesitae. At si non inter omnes omnino curuas, sed inter eas tantum, in quibus vna pluresue formulae integrales
+aequalem obtinent valorem ea desideretur, in qua alia quaepiam formula integralis maximum minimumue habitura sit
+valorem, tum singulae formulae integrales praescripto modo tractentur, atque vniuscuiusque valor respondens
+$\mathrm V$ eruatur, hocque facto singuli isti valores $\mathrm V$ per quantitates constantes quascunque
+multiplicati coniungantur, nihiloque aequales ponantur: ex qua aequatione natura curuae quaesitae elicietur.
+
+§. 5. His praemissis quaestionem priorem, quam ex problemate proposito formaui aggredior, atque inter omnes
+curuas iisdem terminis contentas eam definiam, in qua sit $\tint r^m ds$ minimum. In hanc finem sumta recta
+quacunque pro axe, sit abscissa $=x$, et applicata $=y$; erit $ds=\surd(dx^2+dy^2)$, atque posito $dx$ constante
+habebitur $r=\frac{ds^3}{dxddy}$. Cum autem fieri debeat $dy=pdx$; et $dp=qdx$; erit $ds=dx\surd(1+pp)$ et
+$ddy=qdx^2$, vnde prodit
+\[r=\frac{(1+pp)^{\frac32}}{q},\]
+ac formula integralis, quae minima esse debet, fiet
+\[=\int\frac{(1+pp)^{\frac{3m+1}{2}}dx}{q^m}.\quad\text{Habebitur ergo}\quad
+\mathrm Z=\frac{(1+pp)^{\frac{3m+1}{2}}}{q^m}\]
+hincque porro
+\[d\mathrm Z=\frac{(3m+1)(1+pp)^{\frac{3m-1}{2}}pdp}{q^m}-\frac{m(1+pp)^{\frac{3m+1}{2}}dq}{q^{m+1}},\]
+quae expressio cum superiore vniuersali com\page[5]{168}parata dat $\mathrm M=0$; $\mathrm N=0$;
+\[\mathrm P=\frac{(3m+1)(1+pp)^{\frac{3m-1}{2}}p}{q^m};\quad
+\mathrm Q=\frac{-m(1+pp)^{\frac{3m+1}{2}}}{q^{m+1}};\]
+$\mathrm R=0$; $\mathrm S=0$; etc. Quocirca habebitur
+$\mathrm V=\frac{-d\mathrm P}{dx}+\frac{dd\mathrm Q}{dx^2}$; atque pro curua quaesita prodibit ista aequatio:
+$0=\frac{-d\mathrm P}{dx}+\frac{dd\mathrm Q}{dx^2}$; quae integrata dat
+$\mathrm Adx=-\mathrm Pdx+d\mathrm Q$.
+
+§. 6. Antequam autem loco $\mathrm P$ et $\mathrm Q$ debitos valores substituam, secundam integrationem perficere
+tentabo, in subsidium vocando aequationes $dp=qdx$ et $d\mathrm Z=\mathrm Pdp+\mathrm Qdq$. Substituto vero
+$\frac{dp}{q}$ loco $dx$, aequatio inuenta transit in hanc. $\mathrm Adp=-\mathrm Pdp+qd\mathrm Q$, haecque denuo
+ob $\mathrm Pdp=d\mathrm Z-\mathrm Qdq$ in istam: $\mathrm Adp=-d\mathrm Z+\mathrm Qdq+qd\mathrm Q$ cuius
+integralis est $\mathrm Ap+\mathrm B=-\mathrm Z+\mathrm Qq$. Nunc tandem substitutionibus vtar, obtineboque
+propter
+\[\mathrm Z=\frac{(1+pp)^{\frac{3m+1}{2}}}{q^m}\quad\text{et}\quad
+\mathrm Qq=\frac{-m(1+pp)^{\frac{3m+1}{2}}}{q^m}\]
+mutatis signis constantium $\mathrm A$ et $\mathrm B$ hanc aequationem
+\[\mathrm Ap+\mathrm B=\frac{(m+1)(1+pp)^{\frac{3m+1}{2}}}{q^m}\]
+quae ducta in $dx$ ob $y=\tint pdx$ et integrata suppeditabit istam aequationem
+\[\mathrm Ay+\mathrm Bx=(m+1)\int\frac{(1+pp)^{\frac{3m+1}{2}}dx}{q^m}=(m+1)\tint r^m ds,\]
+ex qua perspicitur eam curuam esse habituram $\tint r^m ds$ minimum, in qua sit
+$\tint r^m ds=\mathrm Ay+\mathrm Bx$.\note{The factor $m+1$ is here taken into the constants.} Quoniam autem axe
+vtcunque mutato $r$ et $s$ non mutantur, ita axis accipiatur vt $\mathrm Ay+\mathrm Bx$ abeat vel in solam
+abscissam vel solam applicatam: quod cum fieri liceat sine vlla restrictione vel $\mathrm A$ vel $\mathrm B$
+\page[6]{169}poni poterit $=0$. Quamobrem pro curua quaesita habebitur vel ista aequatio
+$\mathrm Ax=(m+1)\tint r^m ds$ vel $\mathrm Ay=(m+1)\tint r^m ds$.
+
+§. 7. Quo homogeneitas quantitatum obseruetur ponam $\mathrm A=a^m$, atque ista vtar aequatione
+$a^m x=(m+1)\tint r^m ds$, ex qua penitius in curuae naturam inquiram. Optime autem curuae satisfacientis
+indoles cognoscetur ex aequatione inter duas variabiles tantum, cuiusmodi aequationem duplici modo exhiberi
+licet, altero inter variabiles $r$ et $s$, per quam aequationem natura ipsius curuae sine vllo ad quempiam axem
+respectu habito designatur; altero modo autem inter variabiles $x$ et $y$ aequatio indicabitur quae tum ad curuae
+constructionem tum ad cognitionem qualis sit, est maxime accommodata. Priore modo aequatio inter $r$ et $s$
+reperietur, dum $x$ ex aequatione $a^m x=(m+1)\tint r^m ds$ vel ex eius differentiali $a^m dx=(m+1)r^m ds$
+eliminabitur; id quod hoc modo praestabitur: cum $\frac{dx}{ds}$ posito sinu toto $=1$ sit sinus arcus, cuius
+differentiale est $\frac{ds}{r}$, erit $\frac{dx}{ds}=$ sin.\ arcus $\tint\frac{ds}{r}$, quo valore substituto ista
+habebitur aequatio $a^m$ sin.\ arcus $\tint\frac{ds}{r}=(m+1)r^m$ ac loco $\dfrac{a^m}{m+1}$ scripto $c^m$, erit
+$\tint\frac{ds}{r}=$ arcui cuius sinus est
+\[\frac{r^m}{c^m}=\int\frac{mr^{m-1}dr}{\surd(c^{2m}-r^{2m})}.\]
+Sumtis ergo differentialibus erit
+\[ds=\frac{mr^m dr}{\surd(\text{\sic{$c^{1m}$}}-r^{2m})}\]
+atque\note{Under the radical read $c^{2m}$.} capiendo integralia habebitur pro curua quaesita ista aequatio
+\[s=m\int\frac{r^m dr}{\surd(c^{2m}-r^{2m})}\]
+qua arcus ex dato radio osculi determinatur.
+
+\page[7]{170}§. 8. Ad aequationem autem inter coordinatas orthogonales $x$ et $y$ eliciendam adhibeo aequationem
+supra inuentam, in qua etiamnum $p$ et $q$ continentur, quae huc redit
+\[\mathrm A^m q^m=(1+pp)^{\frac{3m+1}{2}}.\]
+Haec autem porro reducitur ad hanc
+\[\mathrm Aq=(1+pp)^{\frac{3m+1}{2m}},\]
+quarum quidem vtraque ad curuam construendam sufficere posset, cum duae tantum insint variabiles $p$ et $q$. Quia
+autem est $qdx=dp$, habebitur
+\[\mathrm Adp=(1+pp)^{\frac{3m+1}{2m}}dx\quad\text{seu}\quad dx=\frac{adp}{(1+pp)^{\frac{3m+1}{2m}}}.\]
+Deinde\note{The capital $\mathrm A$ of the lines above becomes $a$ from here on.} ob $dy=pdx$, erit
+\[dy=\frac{apdp}{(1+pp)^{\frac{3m+1}{2m}}}\]
+vnde integrando obtinetur
+\[y=\frac{-ma}{(m+1)(1+pp)^{\frac{m+1}{2m}}}+b;\]
+hincque
+\[\frac{ma}{(m+1)(b-y)}=(1+pp\text{\sic{,}}^{\frac{m+1}{2m}}.\]
+Fiat\note{In the last formula the comma stands for the closing bracket.} $\frac{ma}{m+1}=-c$, et ponatur $b=0$,
+quia hoc pacto amplitudo aequationis nihil restringitur, habebiturque
+\[\frac cy=(1+pp)^{\frac{m+1}{2m}},\quad\text{atque}\quad
+1+pp=\frac{c^{\frac{2m}{m+1}}}{y^{\frac{2m}{m+1}}};\]
+ex quo fit
+\[p=\frac{\surd\bigl(c^{\frac{2m}{m+1}}-y^{\frac{2m}{m+1}}\bigr)}{y^{\frac{m}{m+1}}}.\]
+Cum nunc sit $dx=\frac{dy}{p}$ orietur aequatio pro curua quaesita inter coordinatas $x$ et $y$ ista
+\[x=\int\frac{y^{\frac{m}{m+1}}dy}{\surd\bigl(c^{\frac{2m}{m+1}}-y^{\frac{2m}{m+1}}\bigr)}\]
+atque in ea erit
+\[\tint r^m ds=\frac{(m+1)^m}{m^m}c^m x.\]
+\page[8]{171}Curua igitur quaesita erit algebraica, quoties fuerit vel $m=\frac{1}{2i}$ vel
+$m=\frac{-1}{2i+1}$, denotante $i$ numerum integrum affirmatiuum quemcunque.
+
+§. 9. Casus hic nonnulli particulares seorsim considerari merentur, quorum primus esto si $m=-1$, seu quo curua
+desideratur, in qua $\tint\frac{ds}{r}$ sit maximum minimumue. Hoc autem casu ob $m+1=0$ in omnibus aequationibus
+inuentis accidit incommodum, vt iudicium difficile videatur. At attentius rem consideranti patebit, hunc casum ne
+quidem ad quaestionem de maximis et minimis pertinere, cum $\frac{ds}{r}$ integrationem admittat, existente
+$\tint\frac{ds}{r}$ arcu circuli cuius sinus est $\frac{dx}{ds}$; adeo vt $\tint\frac{ds}{r}$ non ad totam curuam
+pertineat, sed ex positione extremi curuae elementi respectu axis assumti pendeat. Alter casus est quo $m=0$, seu
+quo curua quaesita minima esse debet inter suos terminos. Hic facillime cognoscetur ex aequatione
+\[\mathrm A^m q^m=(1+pp)^{\frac{3m+1}{2}}\]
+quae posito $m=0$ praebet $p=$ const.\ vnde intelligitur huic casui lineam rectam satisfacere. Denique attendamus ad
+casum $m=1$, quo curua quaeritur, quae inter omnes alias habeat $\tint rds$ minimum. Pro hac autem curua reperitur
+ista aequatio $x=\tint\frac{dy\surd y}{\surd(c-y)}=\tint\frac{ydy}{\surd(cy-yy)}$, ex qua manifestum est curuam
+satisfacientem esse cycloidem, cuius cuspis in altero termino dato collocatur; et basis in ipsum axem incidit. Fiet
+autem $\tint rds=2cx$; vnde intelligitur quaestioni maxime satisfieri, si eiusmodi cyclois eligatur, cuius binae
+cuspides in ambos terminos praescriptos incidant.
+
+§. 10. Atque hactenus quidem minimi valoris tantum mentio est facta, qui expressioni $\tint r^m ds$ sit
+concilian\page[9]{172}dus, cum tamen methodus adhibita etiam maximum, si quod habetur, indicet. Si enim $m$, vti
+feci, tanquam numerus affirmatiuus consideretur, $\tint r^m ds$ maximum habebit valorem, si sit $r=\infty$, lineaque
+quaesita recta, qui casus maximi cum sponte innotescat illo inueniendo supersedendum censui, etiamsi is quoque ex
+aequatione inuenta
+\[\mathrm Ap+\mathrm B=\frac{(m+1)(1+pp)^{\frac{3m+1}{2}}}{q^m}\]
+fluat, faciendo $\mathrm A$ et $\mathrm B$ infinite magna, quo casu fit $p=$ constanti. Contra vero accidit, si $m$
+fuerit numerus nihilo minor, huicque quaestioni recta semper ita satisfacit, vt sit $\tint r^m ds$ minimum, quippe
+$=0$; curuae igitur, quas pro his casibus aequationes inuentae suppeditant ita sunt comparatae, ut in iis sit
+$\tint r^m ds$ maximum.\note{This holds for $-1<m<0$ only. The second derivative of $\mathrm Z$ with respect to $q$
+is $\frac{m(m+1)\mathrm Z}{qq}$, which is positive for $m<-1$ (with $q$ positive), and a maximum would need it
+negative. So in the example which follows, $m=-2$, the elastica gives no maximum. For instance, on the solution with
+$q=(1+pp)^{\frac54}$, $p=-0.4$ at $x=0$, taken from $x=0$ to $x=1$, $\int\frac{ds}{r^2}=1$; adding
+$\varepsilon x^3(1-x)^3$ to $y$, which changes neither the ends nor the tangents there, the integral becomes
+$1.0020$ for $\varepsilon=\pm0.2$ and more than $1.012$ for $\varepsilon=\pm0.5$. The elastica makes $\int\frac{ds}{r^2}$ a
+minimum among neighbouring curves with the same ends and end tangents.} Ita si ponatur $m=-2$ curua reperietur quae
+inter omnes iisdem terminis contentas sit habitura $\tint\frac{ds}{r^2}$ maximum non minimum. Curua autem ista hac
+continebitur aequatione $x=\tint\frac{y^2dy}{\surd(c^4-y^4)}$, ex qua intelligitur curuam satisfacientem esse
+elasticam ad axem orthogonalem, seu cuius tangentes in punctis flexus contrarii sint inter se parallelae, atque
+normales ad axem, in quo abscissae $x$ capiuntur. Erit autem $\tint\frac{ds}{r^2}=\frac{4x}{c^2}$.
+
+§. 11. In his autem lineis curuis, quae problemati satisfacere sunt inuentae, \sic{parodoxon} euenit, quod in aliis
+huius generis problematis vsu venire non solet. Cum enim axis, in quo abscissae capiuntur, respectu duorum
+praescriptorum terminorum, per quos curua transire debet, positione aliter non determinetur, nisi quod per alterum
+terminum transire debeat; infinitis modis parameter curuae accipi\note{Before this word, at the edge of the line,
+stands a damaged letter or sort, like a small \emph{e} or \emph{s}, which belongs to nothing.} poterit, ita vt curua
+per alterum terminum trans\page[10]{173}eat, id quod fiet axi debitam positionem tribuendo. Quamobrem solutio inuenta
+innumerabiles continet curuas problemati satisfacientes, cum tamen vnica satisfacere videatur; namque vel in his
+omnibus curuis $\tint r^m ds$ eundem valorem obtinet, quod tamen non accidit, vel secus, quo casu ea, in qua
+$\tint r^m ds$ erit vel maximum vel minimum problemati sola satisfacere censenda est. Ita casu $m=1$, pro quo cyclois
+est inuenta, cuius cuspis in altero termino sit positus, parameter cycloidis seu magnitudo circuli generatoris non
+definitur, quaecunque enim cyclois assumatur, ea ita poterit constitui, vt quoque per alterum terminum transeat. At
+facile colligire licet, ex quo minore circulo cyclois generetur, eo minorem quoque fore $\tint rds$; ita vt huic
+quaestioni stricte acceptae ea cyclois maxime satisfaciat, quae a circulo minimo seu infinite paruo sit nata; cuiusmodi
+curua, etsi a recta differre non videatur tamen maxime discrepat; eo quod longitudine est diuersa, atque vbique
+radium osculi habet infinite paruum.
+
+§. 12. Cum igitur solutio huius problematis, prout id quidem est propositum, innumeras praebeat curuas, concludendum
+est, ipsum problema non satis esse determinatum, eique insuper vnam conditionem adiungi posse, qua etiam quantitas
+parametri seu quantitatis constantis $c$, quae in aequatione pro curua inuenta
+\[x=\int\frac{y^{\frac{m}{m+1}}dy}{\surd\bigl(c^{\frac{2m}{m+1}}-y^{\frac{2m}{m+1}}\bigr)}\]
+inest, determinetur. Eiusmodi autem conditio duplex adiungi poterit, quarum altera ex amplitudine curvae non
+incongrue desumetur; aestimatur autem amplitudo curuae ex angulo, quem tangentes curuae in terminis praescriptis, per
+quos \page[11]{174}curua transire debet, inuicem constituunt. Ex quo solutio inuenta huic problemati satisfaciet, quo
+inter omnes curuas eiusdem amplitudinis per data duo puncta transeuntes, ea requiritur, quae habeat $\tint r^m ds$
+maximum minimumue. Vel loco amplitudinis curuae in problemate proposito tertium quodpiam punctum praescribi potest,
+per quod curua quaesita simul transeat; hac enim conditione adiecta pariter quantitas indefinita $c$ determinabitur.
+Problema igitur ita proponatur, vt inter omnes curuas per tria data puncta transeuntes ea definiatur, in qua esset
+$\tint r^m ds$ maximum vel minimum.\note{Points alone do determine the constants, but the curve so found is not in
+general the best among all curves through them. Integrating by parts the variation of $\int\mathrm Zdx$ leaves at each
+end the term $\mathrm Q\,\delta p$, which vanishes only if the tangent there is given, or if $\mathrm Q=0$, as at the
+cusps of the cycloid. The same holds of the four points of §§.~13--17. See the note on p.~176 for an example.}
+Vtrouis autem modo problema proponatur, ex solutione vnica curua reperietur quae omnium maxime \sic{setisfaciet}.
+Quemadmodum igitur, si in formula integrali, quae maxima minimaue esse debet, differentialia primi tantum gradus
+insunt, duo tantum puncta praescribere licet, per quae curua quaesita transeat, ita si formula illa integralis
+differentialia secundi gradus contineat, tria puncta, per quae curua quaesita ducatur, dari oportet. Ex quo colligitur
+si differentialia tertii ordinis in illam formulam ingrediantur, tum problema non fore determinatum, nisi quatuor
+puncta sint praescripta, per quae curua quaesita transeat, et ita porro. Quo altiora enim differentialia in aequationem
+quampiam ingrediuntur, eo latius ea patet, \sic{pluresqne} restrictiones admittit, propter plures integrationes,
+quarum singulae nouam constantem indefinitam inducunt. Atque ex his natura huiusmodi problematum quibus curuae maxima
+minimaue quadam proprietate gaudentes requiruntur, clarius perspicitur, quam ante solutionem actu transactam fieri
+potuisset.
+
+\page[12]{175}§. 13. Haec autem attentius considerantibus planum fiet, numerum punctorum, quae ad curuam aequatione
+contentam determinandam requiruntur, pendere a gradu differentialium, quibus aequatio primitiua
+$0=\mathrm N-\frac{d\mathrm P}{dx}+\frac{dd\mathrm Q}{dx^2}-\frac{d^3\mathrm R}{dx^3}+$ etc.\ erit affecta, eliminatis
+quantitatibus in subsidium vocatis, $p$, $q$, $r$, etc.\ vt tantum $x$ et $y$ cum suis differentialibus insint. Ita si
+haec aequatio statim fuerit algebraica, tvm dato axe initioque abscissarum, ne vnicum quidem punctum praescribi potest,
+per \sic{qnod} curua \sic{quasita} transeat, sed curua inuenta inter omnes omnino curuas ad eundem axem relatas nulla
+insuper conditione adiuncta, praescriptam proprietatem maximi minimiue habebit. Sic si $\tint(ay-xx)ydx$ maximum
+\sic{mimimumue} esse debeat, reperietur curua hac aequatione expressa $2ay=xx$, quae quaesito inter omnes omnino curuas
+ad eundem axem relatas maxime satisfacit. Aequatio autem generalis
+$0=\mathrm N-\frac{d\mathrm P}{dx}+\frac{dd\mathrm Q}{dx^2}-$ etc.\ neque differentialis primi gradus vnquam fieri
+potest; neque tertii gradus differentialis, neque quinti, neque vllius gradus imparis. Quoties autem prodit aequatio
+differentialis secundi gradus, quod in omnibus fere problematis adhuc tractatis vsu venit, tum duo puncta pro lubitu
+assignari possunt, per quae curua quaesita transeat. His igitur casibus curua inuenitur, quae inter omnes alias per
+eadem duo puncta ductas praescripta maximi minimiue proprietate est praedita. Cum autem ad aequationem differentialem
+quarti ordinis peruenitur, tum curua inuenta quaeque habebit formulam $\tint\mathrm Zdx$ maximam minimamue non inter
+omnes omnino curuas, sed inter omnes tantum, quae cum inuenta quatuor puncta habent communia. Simili modo aequatio
+differentialis sexti gra\page[13]{176}dus sex puncta data ad curuam determinandam requiret, et ita porro. Quod autem in
+nostro casu curuam tribus tantum punctis determinari dixi, cum tamen ea ex aequatione differentiali quarti gradus sit
+orta, inde venit, quod datum curuae \sic{pnnctum} in vno datorum punctorum collocauerim: quae conditio non necessaria
+si omittatur, tum aequatio inuenta ad definitam curuam restringetur, si quatuor puncta, per quae transeat,
+praescribantur. Ita cyclois per quatuor data puncta descripta prae omnibus aliis curuis per eadem puncta transeuntibus
+hanc habebit praerogatiuam, vt in ea $\tint rds$ minimum obtineat valorem.\note{Not so, for the reason given in the
+note on p.~174. On the cycloid for which $q=(1+pp)^2$, with $p=-0.4$ at $x=0$, taken from $x=0$ to $x=1$, one has
+$\int rds=1$. Adding $\varepsilon x(x-\frac13)(x-\frac23)(x-1)$ to $y$ keeps the four points whose abscissae are $0$,
+$\frac13$, $\frac23$, $1$, and gives $0.9898$ for $\varepsilon=0.05$ and $1.0123$ for $\varepsilon=-0.05$. If the end
+tangents are kept as well, the cycloid does give a minimum among neighbouring curves.}
+
+§. 14. Missis autem his, quae ad generalem problematis Isoperimetrici indolem potius, quam ad meum institutum pertinet,
+ad alteram quaestionem soluendam progrediar, quae est ipsa a Cel.\ Bernoullio proposita. Quaeritur autem in ea curua,
+quae inter omnes alias eiusdem longitudinis habeat $\tint r^m ds$ maximum minimumue. Hic igitur habentur duae formulae
+integrales $\tint ds$ et $\tint r^m ds$, quarum vtrique valor ipsius $\mathrm V$ respondens est inuestigandus; quippe quo
+facto duo isti valores vel eorum multipli quique inuicem additi et $=0$ positi naturam curuae quaesitae exhibebunt.
+Adhibitis autem substitutionibus $dy=pdx$; $dp=qdx$, formulae illae abibunt in has $\tint dx\surd(1+pp)$ et
+\[\int\frac{(1+pp)^{\frac{3m+1}{2}}dx}{q^m};\]
+quarum illi respondet iste valor ipsius
+\[\mathrm V;\ \frac{-dp}{(1+pp)^{\frac32}dx}\]
+pro altera autem erit vt ante $\mathrm V=$
+\page[14]{177}$\dfrac{-d\mathrm P}{dx}+\dfrac{dd\mathrm Q}{dx^2}$ existente
+\[\mathrm P=\frac{(3m+1)(1+pp)^{\frac{3m-1}{2}}}{q^m}\,p\quad\text{et}\quad
+\mathrm Q=\frac{-m(1+pp)^{\text{\sic{$\scriptstyle 3m+1$}}}}{q^{m+1}}.\]
+Quamobrem\note{The exponent in $\mathrm Q$ lacks its denominator: read $\frac{3m+1}{2}$, as on p.~168.} pro curua
+quaesita orietur ista aequatio
+\[\frac{\mathrm Adp}{(1+pp)^{\frac32}}=d\mathrm P-\frac{dd\mathrm Q}{dx};\]
+quae integrata dat $\frac{\mathrm Ap}{\surd(1+pp)}+\mathrm B=\mathrm P-\frac{d\mathrm Q}{dx}$. Multiplicetur vtrinque
+per $dp$ seu $qdx$, et prodibit
+$\frac{\mathrm Apdp}{\surd(1+pp)}+\mathrm Bdp=\mathrm Pdp-qd\mathrm Q=\mathrm Pdp+\mathrm Qdq-\mathrm Qdq-qd\mathrm Q$;
+quae denuo integrata dat $\mathrm A\surd(1+pp)+\mathrm Bp+\mathrm C=\mathrm Z-\mathrm Qq$; existente
+\[\mathrm Z=\frac{(1+pp)^{\frac{3m+1}{2}}}{q^m}.\]
+Restitutis igitur loco $\mathrm Z$ et $\mathrm Q$ suis valoribus, orietur haec aequatio
+\[\mathrm A\surd(1+pp)+\mathrm Bp+\mathrm C=\frac{(m+1)(1+pp)^{\frac{3m+1}{2}}}{q^m},\]
+quae per $dx$ multiplicata, eliminatis $p$ et $q$ abit in hanc $\mathrm Ads+\mathrm Bdy+\mathrm Cdx=(m+1)r^m ds$; in
+qua vt supra notaui, sine vlla restrictione vel $\mathrm B$ vel $\mathrm C$ nihilo aequale poni potest.
+
+§. 15. Ponam igitur $\mathrm B=0$, at primo quaeram aequationem inter $r$ et $s$, ex hac aequatione
+$\mathrm Ads+\mathrm Cdx=(m+1)r^m ds$. Ex superioribus autem patet esse $\frac{dx}{ds}=$ sinui arcus
+$\tint\frac{ds}{r}$, vnde loco $dx$ suo substituto valore orietur $\mathrm A+\mathrm C$.\ sin.\ Arcus
+$\tint\frac{ds}{r}=(m+1)r^m$, vnde erit $\tint\frac{ds}{r}=$ Arcui, cuius sinus est
+$\dfrac{(m+1)r^m-\mathrm A}{\mathrm C}$ seu \page[15]{178}cuius sinus est $\dfrac{r^m\pm a^m}{c^m}$. Hinc ergo sumtis
+differentialibus emerget haec aequatio
+\[\frac{ds}{r}=\frac{mr^{m-1}dr}{\surd(c^{2m}-(r^m\pm a^m)^2)},\]
+ex hacque porro ista
+\[s=m\int\frac{r^m dr}{\surd(c^{2m}-(r^m\pm a^m)^2)}.\]
+Casu igitur quo inter omnes curuas eiusdem longitudinis per quatuor data puncta transeuntes quaeritur ea, in qua sit
+$\tint rds$ minimum maximumue, habebitur pro curua quaesita ista aequatio
+\[s=\int\frac{rdr}{\surd(c^2-r^2\pm2ar-aa)},\]
+quae apprime convenit cum Bernoulliana mecum communicata ista $ds=\frac{2rdr}{\surd(g+4nr-4rr)}$, est namque
+$\frac g4=c^2-a^2$ et $n=\pm2a$.
+
+§. 16. Constructio autem curuae \sic{quasitae} commodissime ex aequatione
+\[\mathrm A\surd(1+pp)+\mathrm Bp+\mathrm C=\frac{(m+1)(1+pp)^{\frac{3m+1}{2}}}{q^m}\]
+deducetur, quae posito $\mathrm B=0$, mutatisque \sic{constautibus} abit in hanc:
+\[q=\frac{(1+pp)^{\frac{3m+1}{2m}}}{\rt(\mathrm A\surd(1+pp)+\mathrm C)}.\]
+Multiplicetur per $dx$, et ob $qdx=dp$ habebitur
+\[dx=\frac{dp\,\rt(\mathrm A\surd(1+pp)+\mathrm C)}{(1+pp)^{\frac{3m+1}{2m}}}\quad\text{atque}\quad
+dy=\frac{pdp\,\rt(\mathrm A\surd(1+pp)+\mathrm C)}{(1+pp)^{\frac{3m+1}{2m}}};\]
+quae posterior \sic{aeqnatio} \page[16]{179}facto $\surd(1+pp)=u$ transmutatur in istam
+\[dy=\frac{du\,\rt(\mathrm Au+\mathrm C)}{u^{\frac{2m+1}{m}}}\]
+tractatu faciliorem. Ex his autem aequationibus curua per quadraturas facile construitur. Aequatio vero differentialis
+primi gradus inter $x$ et $y$ ex istis aequationibus generalibus ob $m$ numerum indefinitum formari nequit, at aequatio
+differentialis secundi gradus ob $dp=\frac{ddy}{dx}$; et $\surd(1+pp)=\frac{ds}{dx}$ obtinebitur ista
+\[ds^{\frac{3m+1}{m}}=dxddy\,\rt(\mathrm Ads+\mathrm Cdx)\]
+ad curuam cognoscendam parum idonea. Interim tamen casus est notandus, quo etiam fit $\mathrm C=0$; tum enim aequatio
+$\mathrm Ads=(m+1)r^m ds$ praebet $r=$ const., quae est proprietas circuli. Circulus igitur inter omnes alias curuas
+eiusdem longitudinis, et per eadem quatuor puncta ductas habebit $\tint r^m ds$ maximum minimumue.
+
+§. 17. Considerabo autem praecipue casum quo $m=1$, in quo inter omnes curuas eiusdem longitudinis per quatuor data
+puncta transeuntes ea quaeritur, in qua sit $\tint rds$ maximum minimumue. Isto autem casu aequatio superior
+\[dy=\frac{du\,\rt(\mathrm Au+\mathrm C)}{u^{\frac{2m+1}{m}}}\]
+abit in hanc $dy=\frac{\mathrm Adu}{u^2}+\frac{\mathrm Cdu}{u^3}$ cuius integralis est $y=a+\frac{2b}{u}+\frac{c}{uu}$
+constantibus mutatis; vnde fit $u^2=\frac{2bu+c}{y-a}$ atque
+$u=\surd(1+pp)=\frac{b\pm\surd(bb-ac+cy)}{y-a}$, ex qua elicitur \page[17]{180}
+\[p=\frac{\surd(2bb-ac-aa+2ay+cy-yy\pm2b\surd(bb-ac+cy))}{y-a}=\frac{dy}{dx}.\]
+Fiat $a=0$; quia applicatam $y$ augere licet quacunque constante, sine vlla restrictione, et habebitur
+\[dx=\frac{ydy}{\surd(2bb+cy-yy\pm2b\surd(bb+cy))}\]
+pro aequatione qua curuae natura exprimitur. Signorum autem ambiguorum $\pm$ alterum dabit eam curuam, in qua
+$\tint rds$ est maximum, alterum in qua minimum. Perspicuum autem est, si fiat $b=0$, tum aequationem exhibituram esse
+cycloidem, quae iam ante est inuenta, et satisfacit sola, quando conditio aequalitatis curuarum omittitur.
+
+\end{document}

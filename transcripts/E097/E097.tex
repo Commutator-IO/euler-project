@@ -1,0 +1,444 @@
+% Transcription — Leonhard Euler, E97, « De attractione corporum sphaeroidico-ellipticorum », Commentarii
+% academiae scientiarum Petropolitanae 10 (written 1738, publ. 1747), pp. 102–115; Opera Omnia II.6,
+% pp. 175–188 (Euler Archive page, checked 2026-12-22).
+% From the scan of the original printing: Euler Archive,
+% https://scholarlycommons.pacific.edu/euler-works/97/ (archives/E097.pdf, 14 PDF pages: PDF p. n = p. n+101;
+% order and numbers checked on the running heads; p. 103 has SPHEROIDICO and p. 110 ATTRACTIONEM there).
+% Pass: Claude, 2026-12-22 — first pass, unchecked against the scan by a human.
+% Normalised: long s; the printer's -+ as +; words broken across lines and pages joined; exponents standing low
+% set as exponents; the full stop between factors as \cdot; brackets that did not print (pp. 105–107, 109)
+% restored without a mark, except the missing bracket of p. 104; stray points beside commas and stops dropped.
+% Figures: the text cites Tab. XI, Fig. 1, 2, 3 and 4. The plate is NOT in this scan; the places are marked
+% and what the figures show is taken from the text only.
+% Checked: with sympy, the integrals and the reduction of p. 104, the two forms of the series of p. 105 as far
+% as x^6 (the rows beyond by their law), the sum of the series of p. 106, the whole table of p. 107 to the
+% third power of aa-bb, the expansion and integral of p. 109 to the third power of mm-nn, both tables and the
+% reduced form of p. 111 (pp. 105, 107 and 109 at exact rational values of a, b, c and of m, n). With mpmath the
+% series of p. 110 and p. 111 for m = n+dz against the known closed integrals for the attraction of an oblate
+% spheroid at pole and equator; the ratio 509 : 508 of p. 111; the equations of p. 114 and the numbers of
+% pp. 114 and 115.
+% Not checked: the data taken from Newton (1000/41, 10000 : 104, 167/82, 1077 : 104, 230 : 229) against the
+% Principia; the Opera Omnia text; the figures.
+% Misprints kept with sic, each with a note: p. 103 (elipsis), p. 104 (a bracket, a sign), p. 105 (ect.),
+% p. 106 (a^7 for a^8 twice, ar for dr, a bracket too many), p. 107 (atractio), p. 109 (a minus for plus,
+% valorum), p. 114 (a bracket missing).
+% Doubtful: p. 106 (exponent 3), p. 107 (exponent 3), p. 109 (exponent 3), p. 114 (12, for which 82 is right).
+% Small type is worn on p. 109: 3, 8, 16, 32 and 9 in the coefficients are read with the help of the
+% arithmetic, which leaves no choice.
+% SLIPS THAT SEEM EULER'S OWN (notes on the page; read again at 300 dpi):
+% (1) p. 114, the figure of the planet. Two terms have the wrong sign: in the product the term 12kdz^2/35
+%     must be +, 12dz^2/35 must be -, and on transposing, 8ndz/5 passes with the wrong sign. The result is
+%     dz = 5n/(4(k-2)), AB : PQ = 4k-3 : 4k-8, not 5n/(4(k+2)), 4k+13 : 4k+8. For the earth (k = 289) this is
+%     1153 : 1148, nearly 230.6 : 229.6, against Euler's 234 : 233; a numerical solution of the same condition
+%     with the exact attractions gives 231.4 : 230.4. So Euler's own principle gives nearly Newton's 230 : 229,
+%     and the difference from Newton that he reports comes from the slip. The printed second term and all the
+%     numbers of the corollaries follow from the wrong equation, so it is not the printer's.
+% (2) p. 114, Coroll. 2: 104·625·289/410 = 45817, not 17666; the ratio 14136 : 14135 follows from 17666.
+% (3) p. 110, Coroll. 2: the coefficient of dz^3/n^2 is 8/315 = 24/945, not 199/945.
+% (4) p. 111, Coroll.: for n : m = 100 : 101 the ratio is nearly 505 : 504 (504.7 : 503.7), not 509 : 508.
+% (5) p. 108: the rule for the coefficients holds from the first to the second only.
+% Literature on the slip of p. 114: Todhunter, A History of the Mathematical Theories of Attraction (1873), art. 229,
+% describes this memoir, says « I have not verified all the work in this memoir » and calls the ellipticity found
+% « sensibly the same as Newton's »; he does not notice the slip. The Opera Omnia (II.6) has not been seen.
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\enestrom{97}
+\worktitle{De attractione corporum sphaeroidico-ellipticorum}
+\source{Commentarii academiae scientiarum Petropolitanae 10 (1747)}
+\pages{102}{115}
+\newcommand{\head}[1]{\begin{center}{\large #1}\end{center}}
+\newcommand{\sg}[1]{\mathrm{#1}}
+\newcommand{\etc}{\text{ etc.}}
+\newcommand{\rt}{\surd}
+\newcommand{\R}{bb+cc}
+\newcommand{\D}{aa-bb}
+\allowdisplaybreaks
+\emergencystretch=3em
+\begin{document}
+
+\page[1]{102}
+
+\begin{center}
+\textsc{de}\\
+{\large\textsc{Attractione corporvm}}\\[2pt]
+{\Large\textsc{Sphaeroidico-ellipticorvm.}}\\[4pt]
+\textit{\textsc{Avctore}}\\
+\textit{L. Eulero.}
+\end{center}
+
+\head{Problema I.}
+
+\figureplace{Tab.~XI, Fig.~1 (plate not in the scan): the ellipse $AEBF$ of centre $C$, with the point $O$ on
+the vertical through $C$ and the strips $MmmM$, $NnnN$}
+
+SIt in plano horizontali seu plano chartae ellipsis,\note{In the margin: « Tab. XI. Fig.~1. »} cuius singulae
+particulae vniformiter attrahant in ratione reciproca duplicata distantiarum; Ellipsis vero huius axes sint
+$\sg{AB}$, $\sg{EF}$ centrumque $\sg C$, atque in recta verticali per $\sg C$ ducta $\sg{CO}$, positum sit
+punctum $\sg O$; de quo quaeritur quanta vi id ab ellipsi attrahatur.
+
+\head{Solutio.}
+
+Primo perspicuum est, quia singulae ellipsis particulae aequali vi attractiua praeditae ponuntur, et punctum
+$\sg O$, quippe in verticali $\sg{CO}$ positum, centro ellipsis imminet, id ab omnibus viribus coniunctim ad
+centrum $\sg C$ tractum iri. Quamobrem vires quibus ad singulas ellipsis particulas attrahitur, resoluendae
+sunt in laterales, quarum alterae in $\sg{OC}$ incidant, alterae directiones habeant horizontales, quae
+posteriores negligi possunt, cum omnes se mutuo destruant, ita vt ad problema soluendum sufficiat, vires eas
+considerare, quarum directiones in verticalem $\sg{OC}$ cadant.
+
+Ponatur iam semiaxis $\sg{AC}=a$; semiaxis $\sg{CF}=b$; et distantia $\sg{CO}=c$. Axi $\sg{EF}$ ducatur
+ordinata parallela \page[2]{103}$\sg{MM}$, eique proxima $mm$; eodemque interuallo ex altera parte ordinatae
+$\sg{NN}$ et $nn$ vt habeantur ellipsis elementa $\sg Mmm\sg M$, $\sg Nnn\sg N$, ad quae quanta vi punctum
+$\sg O$ in directione $\sg{OC}$ trahatur, inuestigemus. Sit igitur $\sg{CP}=\sg{CQ}=x$; $\sg Pp=dx$; erit ex
+natura ellipsis $\sg{PM}=\sg{QN}=\frac ba\rt(aa-xx)$. In elemento $\sg Mmm\sg M$ consideretur quaeuis particula
+$\sg Xz$ existente $\sg{PX}=z$ et $\sg Xx=dz$; eritque ipsa particula $\sg Xz=dxdz$; cuius a puncto $\sg O$
+distantia est $\rt(c^2+x^2+z^2)$. Vis igitur qua punctum $\sg O$ ad hanc particulam trahetur erit vt
+$\frac{dxdz}{c^2+x^2+z^2}$; ex qua obtinebitur vis lateralis, qua $\sg O$ in directione $\sg{OC}$ trahitur si
+fiat vt $\rt(cc+xx+zz)$ ad $c$ ita vis $\frac{dxdz}{c^2+x^2+z^2}$ ad quaesitum quae ergo erit
+$=\dfrac{cdxdz}{(cc+xx+zz)^{\frac32}}$; quae integrata posito $x$ constante dabit vim in directione $\sg{OC}$,
+qua $\sg O$ ab elemento $\sg Pp\sg{ZX}$ trahitur, integrale vero est
+$\frac{czdx}{(cc+xx)\rt(c^2+x^2+z^2)}$. Ponatur $z=\sg{PM}=\frac ba\rt(a^2-x^2)$ habebitur vis, qua $\sg O$ ab
+elemento $\sg Ppm\sg M$ ad $\sg C$ vrgetur, eritque
+$=\frac{bcdx\rt(aa-xx)}{(cc+xx)\rt(aacc+aabb+aaxx-bbxx)}$. Vis ergo, qua punctum $\sg O$ ad $\sg C$ vrgebitur,
+ab vtroque elemento $\sg Mmm\sg M$ et $\sg Nnn\sg N$ coniunctim, erit
+$=\frac{4bcdx\rt(a^2-x^2)}{(cc+xx)\rt(aa(\R)+(\D)xx)}$. Huius ergo integrale ita sumtum vt euanescat posito
+$x=0$, dabit vim qua punctum $\sg O$ ad $\sg C$ attrahitur ab \sic{elipsis}\note{Read « ellipsis ».} portione
+$\sg{MENNFM}$. Atque si tum ponatur $x=a$, prodibit vis attractiua ex tota ellipsi orta, quae postulatur.
+
+Formula autem proposita differentialis ita est comparata, vt ad rationalitatem reduci et proinde integrari
+nequeat, nisi sit $a=b$, quo quidem casu, scilicet quando ellipsis abit in circulum, formula differentialis
+satis manet \page[3]{104}perplexa, vt difficulter inde attractio, quae alias facile considerandis elementis
+circularibus ipsi $\sg C$ concentricis eruitur, inueniri queat. Ingens autem in hoc negotio subsidium adhiberi
+posse obseruaui, si non integrale indefinitum formulae propositae, sed statim id integrale posito $x=a$
+inuestigetur. Quod quo commode perfici queat, sequentes integrationes sunt praemittendae, quae ad hypothesin
+$x=a$ sunt accommodatae; vbi $\pi:1$ denotat rationem peripheriae ad diametrum
+\begin{align*}
+\textstyle\int dx\rt(a^2-x^2)&=\tfrac{\pi a^2}{4}\\
+\textstyle\int x^2dx\rt(a^2-\text{\sic{$x^2$}}&=\tfrac14\cdot\tfrac{\pi a^4}{4}\\
+\textstyle\int x^4dx\rt(a^2-x^2)&=\tfrac{1\cdot3}{4\cdot6}\cdot\tfrac{\pi a^6}{4}\\
+\textstyle\int x^6dx\rt(a^2-x^2)&=\tfrac{1\cdot3\cdot5}{4\cdot6\cdot8}\cdot\tfrac{\pi a^8}{4}
+\end{align*}
+Inventio\note{In the second line the closing bracket is missing in the print.} harum expressionum hoc nititur
+fundamento, quod sit
+\[\textstyle\int x^{m+2}dx\rt(aa-xx)=\dfrac{-x^{m+1}(aa-xx)^{\frac32}}{m+4}+\dfrac{(m+1)a^2}{m+4}\int
+x^mdx\rt(aa-xx)\]
+generaliter quidem, vti differentialia sumenti patebit. Casu ergo quo $x=a$ erit
+$\int x^{m+2}dx\rt(aa-xx)=\frac{(m+1)a^2}{m+4}\int x^mdx\rt(aa-xx)$. Vt nunc formulas has adhibere queamus,
+resoluendus est factor ipsius $dx\rt(aa-xx)$ in seriem, cuius termini teneant potestates ipsius $x$ parium
+exponentium. Atque primo quidem est
+$\frac{4bc}{cc\,\text{\sic{$-$}}\,xx}=\frac{4b}{c}-\frac{4bxx}{c^3}+\frac{4bx^4}{c^5}-\frac{4bx^6}{c^7}
++\frac{4bx^8}{c^9}-\etc$\note{Read $cc+xx$ in the denominator, as the series and the formula to be resolved
+require.} atque
+\[\frac{1}{\rt(aa(\R)+(\D)xx)}=\frac{1}{a\rt(\R)}-\frac{1(\D)xx}{2a^3(\R)^{\frac32}}
++\frac{1\cdot3(\D)^2x^4}{2\cdot4a^5(\R)^{\frac52}}-\etc\]
+His seriebus in se ductis prodibit
+\[\frac{4bcdx\rt(aa-xx)}{(cc+xx)\rt(aa(\R)+(\D)xx)}=\]
+\page[4]{105}
+{\small\[
+4bdx\rt(aa-xx)\left\{\begin{array}{@{}r@{\;}r@{\;}r@{\;}r@{}}
+\dfrac{1}{ac\rt(\R)}&-\dfrac{xx}{ac^3\rt(\R)}&+\dfrac{x^4}{ac^5\rt(\R)}&-\dfrac{x^6}{ac^7\rt(\R)}+\etc\\[10pt]
+&-\dfrac{1(\D)xx}{2a^3c(\R)^{\frac32}}&+\dfrac{1(\D)x^4}{2a^3c^3(\R)^{\frac32}}
+&-\dfrac{1(\D)x^6}{2a^3c^5(\R)^{\frac32}}+\etc\\[10pt]
+&&+\dfrac{1\cdot3(\D)^2x^4}{2\cdot4a^5c(\R)^{\frac52}}
+&-\dfrac{1\cdot3(\D)^2x^6}{2\cdot4a^5c^3(\R)^{\frac52}}\etc\\[10pt]
+&&&-\dfrac{1\cdot3\cdot5(\D)^3x^6}{2\cdot4\cdot6a^7c(\R)^{\frac72}}\etc
+\end{array}\right.\]}
+Siue sequente forma succinctiori adhibita, habebitur
+{\small\[
+4bdx\rt(aa-xx)\left\{\begin{array}{@{}l@{}}
++\dfrac{1}{ac\rt(\R)}\Bigl(1-\dfrac{xx}{cc}+\dfrac{x^4}{c^4}-\dfrac{x^6}{c^6}+\dfrac{x^8}{c^8}
+-\text{\sic{ect.}}\Bigr)\\[10pt]
++\dfrac{1(\D)c}{2a^3(\R)^{\frac32}}\Bigl(-\dfrac{xx}{cc}+\dfrac{x^4}{c^4}-\dfrac{x^6}{c^6}+\dfrac{x^8}{c^8}
+-\etc\Bigr)\\[10pt]
++\dfrac{1\cdot3(\D)^2c^3}{2\cdot4a^5(\R)^{\frac52}}\Bigl(+\dfrac{x^4}{c^4}-\dfrac{x^6}{c^6}+\dfrac{x^8}{c^8}
+-\etc\Bigr)\\[10pt]
++\dfrac{1\cdot3\cdot5(\D)^3c^5}{2\cdot4\cdot6a^7(\R)^{\frac72}}\Bigl(-\dfrac{x^6}{c^6}+\dfrac{x^8}{c^8}
+-\etc\Bigr)\\[10pt]
++\dfrac{1\cdot3\cdot5\cdot7(\D)^4c^7}{2\cdot4\cdot6\cdot8a^9(\R)^{\frac92}}\Bigl(+\dfrac{x^8}{c^8}
+-\dfrac{x^{10}}{c^{10}}+\etc\Bigr)\\[10pt]
++\dfrac{1\cdot3\cdot5\cdot7\cdot9(\D)^5c^9}{2\cdot4\cdot6\cdot8\cdot10a^{11}(\R)^{\frac{11}2}}
+\Bigl(-\dfrac{x^{10}}{c^{10}}+\etc
+\end{array}\right.\]}
+Si\note{« ect. » in the first line for « etc. »; the bracket opened in the last line is not closed in the
+print.} nunc huius expressionis singuli termini seorsim integrentur per formulas datas pro hypothesi $x=a$,
+attractio quaesita habebitur; at commode hic accidit, vt post integrationem singulae series summationem
+admittant; quod quo melius pateat consideremus cuiusque seriei integrale seorsim, eritque integrale huius
+$4bdx\rt(aa-xx)\bigl(1-\frac{xx}{cc}+\frac{x^4}{c^4}-\frac{x^6}{c^6}+\frac{x^8}{c^8}-\etc\bigr)$ quod reperietur
+$=\pi\bigl(a^2b-\frac14\frac{a^4b}{cc}+\frac{1\cdot3}{4\cdot6}\cdot\frac{a^6b}{c^4}
+-\frac{1\cdot3\cdot5a^8b}{4\cdot6\cdot8c^6}+\frac{1\cdot3\cdot5\cdot7a^{10}b}{4\cdot6\cdot8\cdot10c^8}
+-\etc\bigr)$ Simili modo erit
+$\int4bdx\rt(aa-xx)\cdot\bigl(-\frac{xx}{cc}+\frac{x^4}{c^4}-\frac{x^6}{c^6}+\etc\bigr)$
+\page[5]{106}$=\pi\bigl(-\frac{1a^4b}{4c^2}+\frac{1\cdot3a^6b}{4\cdot6c^4}
+-\frac{1\cdot3\cdot5\,\text{\sic{$a^7$}}b}{4\cdot6\cdot8c^6}+\etc\bigr)$ atque
+$\int4bdx\rt(aa-xx)\cdot\bigl(\frac{x^4}{c^4}-\frac{x^6}{c^6}+\frac{x^8}{c^8}-\etc\bigr)
+=\pi\bigl(\frac{1\cdot3a^6b}{4\cdot6c^4}-\frac{1\cdot3\cdot5\,\text{\sic{$a^7$}}b}{4\cdot6\cdot8c^6}
++\etc\bigr)$,\note{Read $a^8b$ in both places, as on p.~105.} etc. Vnde intelligitur si vnica serierum harum
+sit summabilis etiam omnium summas exhiberi posse. Considero igitur primam, cui hanc do formam
+$\pi bcc\bigl(\frac{aa}{cc}-\frac{1a^4}{4c^4}+\frac{1\cdot3a^6}{4\cdot6c^6}
+-\frac{1\cdot3\cdot5a^8}{4\cdot6\cdot8c^8}+\etc\bigr)$ positoque $\frac ac=r$, pono
+$r^2-\frac14r^4+\frac{1\cdot3}{4\cdot6}r^6-\frac{1\cdot3\cdot5}{4\cdot6\cdot8}r^8+\etc=s$. hinc erit
+differentiando $\frac{ds}{\text{\sic{$ar$}}}=2r-1r^3+\frac{1\cdot3}4r^5
+-\frac{1\cdot3\cdot5}{4\cdot6}r^7+\etc$\note{Read $\frac{ds}{dr}$.} atque
+$\frac{ds}{r^3}=\frac{2dr}{r^2}-1dr+\frac{1\cdot3}4r^2dr-\frac{1\cdot3\cdot5}{4\cdot6}r^4dr+\etc$ et integrando
+$\int\frac{ds}{r^3}=-\frac2r-r+\frac14r^{\text{\uncertain{3}}}-\frac{1\cdot3}{4\cdot6}r^5+\etc
+=-\frac2r-\frac sr$ Ex aequatione ergo $\int\frac{ds}{r^3}+\frac{2+s}r=0$ oritur
+$\frac{ds}r+rds-2dr-sdr=0$ seu $ds-\frac{srdr}{1+rr}=\frac{2rdr}{1+rr}$, quae per $\rt(1+rr)$ diuidendo abit in
+$\dfrac{ds}{\rt(1+rr)}-\dfrac{srdr}{(1+rr)^{\frac32}}=\dfrac{2rdr}{(1+rr)^{\frac32}}$, cuius integrale est
+$\dfrac{s}{\rt(1+rr)}=\sg C-\dfrac{2}{\rt(1+rr)}=2-\frac{2}{\rt(1+rr)}\text{\sic{)}}$\note{The last bracket is
+one too many.} quia facto $r=0$ fit $s=0$. Erit igitur
+$s=2\rt(1+rr)-2=\frac{2\rt(aa+cc)-2c}{c}=\frac{aa}{cc}-\frac{1a^4}{4c^4}+\frac{1\cdot3a^6}{4\cdot6c^6}-\etc$
+Consequenter habebitur $\pi\bigl(aab-\frac{1a^4b}{4c^2}+\frac{1\cdot3a^6b}{4\cdot6c^4}
+-\frac{1\cdot3\cdot5a^8b}{4\cdot6\cdot8c^6}+\etc\bigr)=2\pi bc(\rt(aa+cc)-c)$. Quocirca superiores integrationes
+erunt
+\begin{align*}
+&\textstyle\int4bdx\rt(aa-xx)\cdot\bigl(1-\frac{xx}{cc}+\frac{x^4}{c^4}-\etc\bigr)=\pi(2bc\rt(aa+cc)-2bcc)\\
+&\textstyle\int4bdx\rt(aa-xx)\cdot\bigl(-\frac{xx}{cc}+\frac{x^4}{c^4}-\etc\bigr)
+=\pi(2bc\rt(aa+cc)-2bcc-aab)\\
+&\textstyle\int4bdx\rt(aa-xx)\bigl(\frac{x^4}{c^4}-\frac{x^6}{c^6}+\etc\bigr)
+=\pi\bigl(2bc\rt(aa+cc)-2bcc-aab+\frac{1a^4b}{4cc}\bigr)\\
+&\textstyle\int4bdx\rt(aa-xx)\bigl(-\frac{x^6}{c^6}+\frac{x^8}{c^8}-\etc\bigr)
+=\pi\bigl(2bc\rt(aa+cc)-2bcc-aab+\frac{1a^4b}{4cc}-\frac{1\cdot3a^6b}{4\cdot6c^4}\bigr)\\
+&\qquad\qquad\text{etc.}
+\end{align*}
+Pro singularum ergo serierum superioris formulae differentialis integralibus nacti sumus expressiones finitas.
+Tantum igitur super est, vt eas substituamus, quo facto pro \page[6]{107}integrali formula
+$\frac{4bcdx\rt(aa-xx)}{(cc+xx)\rt(aa(\R)+(\D)xx)}$ atque ideo pro quantitate attractionis quaesitae puncti
+$\sg O$ ad centrum ellipsis $\sg{AEBFA}$ sequens orietur valor.
+\[\pi\Bigl(\frac{2b\rt(aa+cc)}{a\rt(\R)}-\frac{2bc}{a\rt(\R)}
++\frac{bcc(\D)\rt(aa+cc)}{a^3(\R)^{\frac32}}-\frac{bc^3(\D)}{a^3(\R)^{\frac32}}
+-\frac{bc(\D)}{2a(\R)^{\frac32}}+\etc\]
+Vel cum ad applicationem ad computum expediat ipsas series retinere, quo singulorum terminorum integralia
+algebraice exhiberi queant, praecipue casibus quibus $a$ et $b$ non multum a se inuicem differunt, pono
+$\rt(aa+cc)=\rt(\R+aa-bb)$ eritque
+\[\rt(aa+cc)=\rt(\R)+\frac{1(\D)}{2\rt(\R)}-\frac{1\cdot1(\D)^2}{2\cdot4(\R)^{\frac32}}
++\frac{1\cdot1\cdot3(\D)^3}{2\cdot4\cdot6(\R)^{\frac52}}\text{ \&c.}\]
+Quo substituto prodibit \sic{atractio}\note{Read « attractio ».} quaesita $=$
+{\small\[
+\pi\left\{\begin{array}{@{}r@{\;}r@{\;}r@{\;}r@{}}
+\dfrac{2b}{a}&+\dfrac{b(\D)}{a(\R)}&-\dfrac{1b(\D)^2}{4a(\R)^2}
+&+\dfrac{1\cdot3b(\D)^{\text{\uncertain{3}}}}{4\cdot6a(\R)^3}\\[10pt]
+\dfrac{-2bc}{a\rt(\R)}&+\dfrac{bcc(\D)}{a^3(\R)}&+\dfrac{1bc^2(\D)^2}{2a^3(\R)^2}
+&-\dfrac{1\cdot1bc^2(\D)^3}{2\cdot4a^3(\R)^3}\\[10pt]
+&-\dfrac{bc^3(\D)}{a^3(\R)^{\frac32}}&+\dfrac{3bc^4(\D)^2}{4a^5(\R)^2}
+&+\dfrac{1\cdot3bc^4(\D)^3}{2\cdot4a^5(\R)^3}\\[10pt]
+&-\dfrac{bc(\D)}{2a(\R)^{\frac32}}&-\dfrac{3bc^5(\D)^2}{4a^5(\R)^{\frac52}}
+&+\dfrac{3\cdot5bc^6(\D)^3}{4\cdot6a^7(\R)^3}\\[10pt]
+&&-\dfrac{1\cdot3bc^3(\D)^2}{2\cdot4a^3(\R)^{\frac52}}
+&-\dfrac{3\cdot5bc^7(\D)^3}{4\cdot6a^7(\R)^{\frac72}}\\[10pt]
+&&+\dfrac{1\cdot1\cdot3bc(\D)^2}{4\cdot2\cdot4a(\R)^{\frac52}}
+&-\dfrac{1\cdot3\cdot5bc^5(\D)^3}{2\cdot4\cdot6a^5(\R)^{\frac72}}\\[10pt]
+&&&+\dfrac{1\cdot1\cdot3\cdot5bc^3(\D)^3}{4\cdot2\cdot4\cdot6a^3(\R)^{\frac72}}\\[10pt]
+&&&-\dfrac{1\cdot3\cdot1\cdot3\cdot5bc(\D)^3}{4\cdot6\cdot2\cdot4\cdot6a(\R)^{\frac72}}
+\end{array}\right.\]}
+
+\page[7]{108}Huius progressionis altera terminorum pars est rationalis altera irrationalis, et quemadmodum
+singuli progrediantur exceptis vnciis facile patet. Vnciae autem rationalium ita formantur quaeque ex
+superiore, vt factor ad dextram reiiciatur, et ad sinistram praecedens apponatur, sic ex
+$\frac{1\cdot3}{4\cdot6}$ reiiciendo $\frac36$ fit $\frac14$ et praecedens, qui prodit minuendo tam numeratorem
+quam denominatorem binario, et est $\frac{-1}2$ appositus, dat $\frac{-1\cdot1}{2\cdot4}$ vnciam
+sequentem.\note{The rule gives the second coefficient of a column from the first, but not the third from the
+second: from $\frac{-1\cdot1}{2\cdot4}$ it would call for the factor $\frac{-3}{0}$, while the coefficient,
+rightly printed in the table, is $\frac{1\cdot3}{2\cdot4}$. A rule that holds throughout: in the column of
+$(aa-bb)^3$ the factors struck out on the right are $-\frac36$, $-\frac14$, $\frac12$, and those put on at the
+left $\frac12$, $\frac34$, $\frac56$.} Vnciae vero irrationalium ex superioribus formantur sola appositione ad
+sinistram. Qua lege obseruata, quousque libuerit hanc expressionem continuare licebit; termini autem, quos hic
+apposuimus abunde sufficiunt, si differentia inter axes sit satis exigua, seu ellipsis circulo propinqua; pro
+quibus casibus potissimum hoc problemate vtemur. Q.~E.~I.
+
+\head{Corollarium}
+
+Casu ergo, quo ellipsis abit in circulum, cuius semidiameter est $=b$, seu quo fit $a=b$, ob omnes terminos
+praeter primos euanescentes, attractio puncti $\sg O$ ad centrum circuli $\sg C$ erit
+$=\pi\bigl(2-\frac{2c}{\rt(bb+cc)}\bigr)$, prorsus vt altero modo, quo elementa circularia considerantur,
+facilius reperitur.
+
+\head{Problema II.}
+
+\figureplace{Fig.~2 (plate not in the scan): the ellipse $AEBF$ turning about its smaller axis $EF$, with the
+ordinate $PM$}
+
+Si sphaeroides generetur conuersione ellipsis $\sg{AEBF}$\note{In the margin: « Fig.~2. »} circa suum axem
+minorem $\sg{EF}$ eiusque particulae omnes aequali vi attractiua praeditae fuerint, quae distantiarum quadratis
+reciproce sit proportionalis, inuenire vim attractiuam corporis in polo $\sg E$ siti, versus centrum
+sphaeroidis.
+
+\page[8]{109}
+\head{Solutio.}
+
+Posito semiaxe minore $\sg{CE}=n$, maiore $\sg{AC}=m$; et abscissa $\sg{EP}=x$, erit
+$\sg{PM}=\frac mn\rt(2nx-xx)$. Concipiatur sectio huius sphaeroidis ad axem $\sg{EP}$ normalis et per $\sg P$
+transiens, erit ea circulus cuius radius erit $\sg{PM}=\frac mn\rt(2nx-xx)$; a quo corpusculum in $\sg E$ distat
+interuallo $\sg{EP}=x$. Facta ergo coroll. praec. applicatione erit ob $c=x$ et $b=\frac mn\rt(2nx-xx)$,
+attractio corporis in $\sg E$ ad hunc circulum $=\pi\bigl(2-\frac{2nx}{\rt(2mmnx+nnxx-mmxx)}\bigr)$. Atque ad
+discum rotundum elemento $\sg Ppm\sg M$ genitum $=2\pi\bigl(dx-\frac{nxdx}{\rt(2mmnx-(mm-nn)xx)}\bigr)$, cuius
+integrale dabit attractionem portionis sphaeroidis \textit{ab} $\sg{EPM}$ genitae; quod vt commode exprimatur
+pono $(2m^2nx-(mm-nn)xx)^{\frac{-1}2}=
+\frac{1}{m\rt2nx}+\frac{1(mm-nn)\rt x}{4m^3n\rt2n}+\frac{1\cdot3(m^2-n^2)^2x\rt x}{4\cdot8m^5n^2\rt2n}
++\frac{1\cdot3\cdot5(m^2-n^2)^3x^2\rt x}{4\cdot8\cdot12m^7n^3\rt2n}\;\text{\sic{$-$}}\etc$\note{Read
+$+\text{ etc.}$: all the terms of this series are positive.} Vnde integrale erit
+$2\pi\bigl(x-\frac{2nx^{\frac32}}{3m\rt2n}-\frac{1(mm-nn)x^2\rt2nx}{4\cdot5m^3n}
+-\frac{1\cdot3(m^2-n^2)^2x^3\rt2nx}{4\cdot8\cdot7m^5n^2}-\etc\bigr)$ Hincque ponendo $x=2n$ prodibit totalis
+attractio ad sphaeroides
+$2\pi\bigl(2n-\frac{4nn}{3m}-\frac{1\cdot(mm-nn)8n^2}{4\cdot5m^3}
+-\frac{1\cdot3(m^2-n^2)^216n^2}{4\cdot8\cdot7m^5}-\frac{1\cdot3\cdot5(mm-nn)^332n^2}{4\cdot8\cdot12\cdot9\cdot
+m^7}-\etc\bigr)=4\pi n-8\pi nn\bigl(\frac1{3m}+\frac{1(mm-nn)}{2\cdot5m^3}
++\frac{1\cdot3(mm-nn)^2}{2\cdot4\cdot7m^5}
++\frac{1\cdot3\cdot5(mm-nn)^{\text{\uncertain{3}}}}{2\cdot4\cdot6\cdot9m^7}+\etc$ quae series vehementer conuergit
+et cito verum \sic{valorum}\note{Read « valorem ».} exhibet nisi sphaeroides multum a sphaera discrepet.
+Q.~E.~I.
+
+\head{Corollarium 1.}
+
+Si sphaeroides abeat in globum cuius radius $=n$, fiet $m=n$ atque attractio in quoque eius superficiei puncto
+erit $=\frac{4\pi n}3$ euanescentibus reliquis terminis omnibus; \page[9]{110}Attractiones ergo diuersarum
+sphaerarum homogenearum in ipsis superficiebus sunt vt diametri.
+
+\head{Corollarium 2.}
+
+Si sphaeroides sit admodum propinquum sphaerae vt differentia $m-n$ sit quasi infinite parua, ponatur
+$m=n+dz$; erit attractio in polis huius sphaeroidis
+$=4\pi\bigl(\frac n3+\frac{4dz}{15}-\frac{4dz^2}{42n}+\frac{199dz^3}{945n^2}-\etc\bigr)$.\note{The first three
+terms are right; the coefficient of $\frac{dz^3}{n^2}$ from the series of Problem~II is
+$\frac{8}{315}=\frac{24}{945}$, not $\frac{199}{945}$.} Qui termini abunde sufficiunt, si $dz$ respectu $n$
+fuerit valde paruum.
+
+\head{Problema III.}
+
+\figureplace{Fig.~3 (plate not in the scan): the same ellipse, with the ordinate $PM$ normal to $AB$}
+
+In praecedente sphaeroide, quae generatur conuersione ellipsis $\sg{AEBF}$\note{In the margin: « Fig.~3. »}
+circa axem $\sg{EF}$, inuenire attractionem, qua corpus sub aequatore in $\sg A$ situm ad centrum $\sg C$
+vrgetur.
+
+\head{Solutio.}
+
+Maneat vt ante $\sg{AC}=m$; $\sg{CE}=n$ sitque abscissa $\sg{AP}=x$ erit $\sg{PM}=\frac nm\rt(2mx-xx)$. Per
+$\sg P$ concipiatur sectio facta ad $\sg{AB}$ normalis quae erit ellipsis, cuius alter semiaxis erit
+$=\frac nm\rt(2mx-xx)$ alter vero $=\rt(2mx-xx)$; ad hanc ergo ellipsin quanta vi corpus in $\sg A$ positum
+attrahatur, determinari oportet; id quod subsidio primi problematis efficietur. Erit autem facta applicatione
+$\sg c=x$; $b=\rt(2mx-xx)$ et $a=\frac nm\rt(2mx-xx)$ atque $\rt(bb+cc)=\rt2mx$; et
+$aa-bb=-\frac{(mm-nn)(2mx-xx)}{mm}$, quibus valoribus substitutis sequens prodibit expressio pro attractione
+quaesita in $\sg A$. a sectione elliptica per $\sg{MM}$ facta. $=$
+\page[10]{111}
+{\small\[
+\pi\left\{\begin{array}{@{}l@{}}
+\dfrac{2m}n-\dfrac{\rt2mx}n-\dfrac{(mm-nn)}{mn}-\dfrac{(mm-nn)^2x}{2mmn^3}\\[10pt]
++\dfrac{(mm-nn)}{4m^2n^3\rt2m}((2mm-nn)x\rt x+2mnn\rt x)\\[10pt]
++\dfrac{(mm-nn)^2}{16m^5n^5}((3m^4-2mmnn-n^4)x^2+4mn^2(m^2+n^2)x-4m^2n^4)\\[10pt]
+-\dfrac{3(mm-nn)^2}{128m^5n^5\rt2m}((8m^4-4mmnn-n^4)x^2\rt x+4mn^2(2m^2+n^2)x\rt x-4m^2n^4\rt x)\etc
+\end{array}\right.\]}
+Quae expressio multiplicata per $dx$ dabit attractionem corpusculi in $\sg A$ siti ad discum ellipticum
+crassitiei $dx$. Huius ergo integrale si ponatur $x=2m$ dabit attractionem puncti $\sg A$ ad totam sphaeroidem;
+quae attractio sequentem habebit valorem
+{\small\[
+\pi\left\{\begin{array}{@{}l@{}}
+\dfrac{4mm}n-\dfrac{2(mm-nn)}n\\[10pt]
+\dfrac{-8mm}{3n}-\dfrac{(mm-nn)^2}{n^3}\\[10pt]
+\qquad+\dfrac{4(mm-nn)}{n^3}\bigl(\frac15mm+\frac1{15}nn\bigr)\\[10pt]
+\qquad+\dfrac{(m^2-n^2)^2}{2m^2n^5}\bigl(m^4+\frac13m^2n^2-\frac13n^4\bigr)\\[10pt]
+\qquad-\dfrac{3(m^2-n^2)^2}{m^2n^5}\bigl(\frac17m^4+\frac1{7\cdot5}m^2n^2-\frac1{7\cdot5\cdot3}n^4\bigr)
+\end{array}\right.\]}
+qui reductus in sequentem formam abit
+\[\pi\Bigl(\frac{4mm}{3n}-\frac{(mm-nn)}{5n^3}\bigl(mm+\tfrac{11}3nn\bigr)
++\frac{(mm-nn)^2}{14m^2n^5}\bigl(m^4+\tfrac{17}{15}m^2n^2-\tfrac{29}{15}n^4\bigr)\etc\Bigr)\]
+\begin{center}Q.~E.~I.\end{center}
+
+\head{Corollarium}
+
+Si differentia inter $m$ et $n$ sit minima ita vt sit $m=n+dz$ erit grauitas sub aequatore in nostra sphaeroide
+$=4\pi\bigl(\frac n3+\frac{dz}5-\frac{3dz^2}{35n}\bigr)$, cum contra grauitas sub polo inuenta sit
+$=4\pi\bigl(\frac n3+\frac{4dz}{15}-\frac{2dz^2}{21n}\bigr)$, ita vt grauitas sub polo maior sit parte
+$4\pi\bigl(\frac{dz}{15}-\frac{dz^2}{105n}\bigr)$. Si sit $n:m=100:101$ fiet grauitas sub polo ad grauitatem sub
+aequatore vt 509 ad 508.\note{From the formulas just given the ratio is $504.7:503.7$, that is nearly 505 to
+504; the exact attractions of the spheroid give the same.}
+
+\page[11]{112}
+\head{Problema IV.}
+
+Si planeta constans ex materia vniformi, cuius singulae particulae attrahant in ratione reciproca duplicata
+distantiarum, habeat motum vertiginis circa axem, indeque grauitas vera sub aequatore a vi centrifuga
+diminuatur parte sua $\frac1k$; inuenire eius planetae rationem inter axes per polos et aequatorem ductos.
+
+\head{Solutio.}
+
+\figureplace{Fig.~4 (plate not in the scan): the ellipse $APBQ$ of the planet, with poles $P$, $Q$ and centre
+$C$}
+
+Ponamus decrementum grauitatis a vi centrifuga ortum tam esse exiguum ratione ipsius grauitatis, vt figura
+planetae non multum a sphaera discrepet. Si enim nulla esset vis centrifuga dubium non est, quin planeta ipsam
+sphaericam figuram induere debeat. Cum ergo figura planetae tantillum a sphaerica discrepet, ea pro sphaeroide
+elliptica tuto haberi poterit, cuius ellipsis generantis axes non multum a se inuicem discrepent. Erit vero
+planeta solidum rotundum circa axem per polos ductum; ita vt eius figura concipi queat, tanquam sphaerois
+elliptica, cuius poli cum polis planetae congruant. Sit ergo planetae figura quam quaerimus sphaerois
+elliptica\note{In the margin: « Fig.~4. »} genita conuersione ellipsis $\sg{APBQ}$ circa axem $\sg{PQ}$ ita vt
+$\sg P$ et $\sg Q$ futuri sunt poli planetae et $\sg{PC}$ semiaxis planetae; et $\sg{AC}$ semidiameter
+aequatoris. Ponatur $\sg{PC}=n$ et $\sg{AC}=m$; et quia differentia inter hos semiaxes est valde parua sit
+$m=n+dz$. Sit grauitas sub polo $\sg P=g$, et sub aequatore si nullum haberet motum vertiginis $=\gamma$, erit
+per coroll. praec.
+$g:\gamma=\frac n3+\frac{4dz}{15}-\frac{2dz^2}{21n}:\frac n3+\frac{dz}5-\frac{3dz^2}{35n}
+=n+\frac{4dz}5-\frac{2dz^2}{7n}:n+\frac{3dz}5-\frac{9dz^2}{35n}$. Figura autem planetae ita debet esse comparata,
+vt eam planeta \page[12]{113}conseruare posset, etiamsi totus fluidus foret; quod eueniet si omnes pressiones
+versus centrum tam ex vi grauitatis quam vi centrifuga ortae sese in aequilibrio teneant. Si ergo concipiatur
+tubus reflexus $\sg{ACP}$ a polo per centrum ad aequatorem pertingens; atque aqua repletus, pondus aquae in
+tubo $\sg{AC}$ contentae aequale esse debebit ponderi aquae in tubo $\sg{PC}$ contentae, siquidem tubus vbique
+eandem habeat amplitudinem. Nam si pressio aquae in altero crure praeualeret, tum aqua ex altero efflueret,
+figuramque planetae immutaret. Pressio vero aquae in vtroque tubo contentae habebitur, si singularum
+particularum pondera colligantur; quo facto vtrobique eadem summa emergere debebit. Ad quod praestandum notari
+debet in eodem crure grauitates seu nisus ad centrum esse distantiis a centro proportionales, si quidem figura a
+sphaerica non multum differat; et simili modo vim centrifugam eandem retinere rationem. Quamobrem aquae in
+canali $\sg{AC}$ vera pressio obtinebitur si eius pondus a grauitate ortum, diminuatur sui parte $\frac1k$. Ad
+vtramque ergo pressionem inueniendam consideretur in tubo $\sg{AC}$ aquae particula $\sg Xx=dx$, posita
+$\sg{CX}=x$; cuius pondus si in $\sg A$ esset posita foret $\gamma dx$; quod ergo se habebit ad pondus eiusdem
+particulae in suo loco $\sg X$ versantis vt $\sg{CA}$ $(m)$ ad $\sg{CX}(x)$. ita vt pondus huius particulae
+futurum sit $=\frac{\gamma xdx}m$; cuius integrale $\frac{\gamma xx}{2m}$ dabit pondus columnae $\sg{CX}$ et
+posito $x=m$ habebitur pondus totius columnae $\sg{AC}=\frac{\gamma m}2$ a sola grauitate ortum. Simili modo
+pondus columnae $\sg{PC}$ erit $=\frac{gn}2$. At inuentum pondus columnae $\sg{AC}$ ob vim centrifugam
+minuendum est sui parte $\frac1k$, ita vt vera pressio columnae $\sg{AC}$ deorsum futura sit
+$=\frac{\gamma m}2\bigl(\frac{k-1}k\bigr)$ quae aequalis esse \page[13]{114}debet pressioni columnae
+$\sg{PC}=\frac{gn}2$; vnde sequens obtinetur aequatio $\gamma mk-\gamma m=gnk$. Cum vero sit $m=n+dz$; et
+$g:\gamma=n+\frac{4dz}5-\frac{2dz^2}{7n}:n+\frac{3dz}5-\frac{9dz^2}{35n}$ erit substituendo
+$nnk+\frac{4nkdz}5-\frac{2kdz^2}7=(n+dz)(k-1)\bigl(n+\frac{3dz}5-\text{\sic{$\frac{9dz^2}{35n}$}}
+=n^2k+\frac{8nkdz}5-\frac{12kdz^2}{35}-n^2-\frac{8ndz}5+\frac{12dz^2}{35}$\note{The last bracket of the product
+is not closed in the print. In the product the terms in $dz^2$ have the wrong signs: since
+$\frac35-\frac9{35}=\frac{12}{35}$, they are $+\frac{12kdz^2}{35}$ and $-\frac{12dz^2}{35}$.} vnde sequens
+concinnatur aequatio $\frac{4nkdz}5-\frac{2kdz^2}{35}=n^2-\frac{8ndz}5+\frac{12dz^2}{35}$\note{A slip of
+Euler's, not of the printer, since all that follows depends on it: carried to the other side,
+$-\frac{8ndz}{5}$ must become $+\frac{8ndz}{5}$. The right equation is
+$\frac{4nkdz}5+\frac{22kdz^2}{35}=n^2+\frac{8ndz}5+\frac{12dz^2}{35}$, whence, to the first order,
+$dz=\frac{5n}{4(k-2)}$ and $\mathrm{AB}:\mathrm{PQ}=4k-3:4k-8$.} ex qua eruitur
+$dz=\frac{5n}{4(k+2)}+\frac{25n(k+6)}{8(k+2)(28k^2+107k+\text{\uncertain{12}})}$,\note{The number read 12 is
+clogged. The equation as Euler has it gives $28k^2+107k+82$, by one step of approximation from
+$\frac{5n}{4(k+2)}$.} qui posterior terminus ob $k$ valde magnum facile negligitur. Erit itaque
+$\sg{AB}:\sg{PQ}=4k+13:4k+8$. Q.~E.~I.
+
+\head{Corollarium 1.}
+
+In terra ergo nostra, vbi vis centrifuga sub aequatore est pars $\frac1{289}$ ipsius grauitatis, fiet
+$\sg K=289$; ideoque per regulam inuentam erit diameter aequatoris ad axem terrae vt 1169 ad 1164 hoc est
+proxime vt 234 ad 233. pro qua ratione Newton inuenit ut 230 ad 229.\note{With the sign put right
+($4k-3:4k-8$) the ratio is 1153 to 1148, nearly 230.6 to 229.6, so that Euler's method agrees with Newton. The
+same condition of equal columns, solved numerically with the exact attractions of the spheroid, gives 231.4 to
+230.4.}
+
+\head{Corollarium 2.}
+
+In superficie solis ponit Newton pondus corporis cuiusque $\frac{1000}{41}$ quod in terra esset 1. Deinde cum
+sol vertatur circa axem suum diebus circiter 25. eiusque diameter sit ad diametrum terrae 10000 ad 104 erit vis
+centrifuga sub aequatore solis $=\frac{10000}{104}\cdot\frac1{625}\cdot\frac1{289}$ ideoque erit
+$\sg K=\frac{104\cdot625\cdot289}{410}=17666$. In sole ergo erit diameter aequatoris ad eius axem vt 14136 ad
+14135.\note{The fraction is $45817$, not 17666; from it Euler's rule would give nearly 36656 to 36655. The ratio
+printed is the one that follows from 17666.}
+
+\page[14]{115}
+\head{Corollarium 3.}
+
+In Ioue ponit Newton pondus corporis, quod in terra 1 esset $=\frac{167}{82}$. Deinde cum Iupiter conuertatur
+horis $9:56'$ eiusque diameter sit ad diametrum terrae vt 1077 ad 104 erit vis centrifuga sub aequatore Iouis
+$=\frac{1077}{104}\cdot\frac{29}5\cdot\frac1{289}$. Ergo pro Ioue fit
+$\sg K=\frac{167\cdot104\cdot5\cdot289}{82\cdot29\cdot1077}=9\frac45$. Vnde inuenitur diameter aequatoris Iouis
+ad eius axem vt 261 ad 236 hoc est proxime vt $10:9$.\note{By $4k+13:4k+8$; the value $9\frac45$ is right. With
+the right sign, $4k-3:4k-8$ gives 181 to 156, but $k$ is here too small for the first order to serve: the same
+condition with the exact attractions gives nearly 8 to 7.}
+
+In his autem ponuntur corpora solis et planetarum horum ex materia uniformi composita.
+
+\end{document}

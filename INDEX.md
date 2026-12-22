@@ -62,14 +62,34 @@
 | [73](transcripts/E073/E073.tex) | Solutio problematis geometrici circa lunulas a circulis formatas | Comm. Acad. Petrop. 9 (1744) | 207–221 | Opus 5.6, 2026-12-22 | 23 | 0 |
 | [74](transcripts/E074/E074.tex) | De variis modis circuli quadraturam numeris proxime exprimendi | Comm. Acad. Petrop. 9 (1744) | 222–236 | Opus 5.6, 2026-12-22 | 11 | 1 |
 | [75](transcripts/E075/E075.tex) | Solutio problematis in Novorum Actorum Eruditorum mense novembri A. 1743 propositi | Nova Acta Eruditorum (1744) | 315–336 | Opus 5.6, 2026-12-22 | 5 | 2 |
+| [78](transcripts/E078/E078.tex) | Dissertation sur la meilleure construction du cabestan | Pièces qui ont remporté le prix de l'Acad. roy. des sciences en 1741 (1745); p. 87 from the Seville copy | 29–87 | Claude, 2026-12-22 | 10 | 0 |
 | [79](transcripts/E079/E079.tex) | Problema geometricum propositum publice ab Anonymo Geometra | Nova Acta Eruditorum (1745) | 523 | Opus 5.6, 2026-12-22 | 0 | 0 |
 | [82](transcripts/E082/E082.tex) | De la force de percussion et de sa véritable mesure | Mém. Acad. Sci. Berlin 1 (1746) | 21–53 | Opus 5.6, 2026-12-22 | 24 | 1 |
 | [83](transcripts/E083/E083.tex) | Sur quelques proprietés des sections coniques, qui conviennent à une infinité d'autres lignes courbes | Mém. Acad. Sci. Berlin 1 (1746) | 71–98 | Opus 5.6, 2026-12-22 | 54 | 1 |
 | [84](transcripts/E084/E084.tex) | Leonhardi Euleri animadversio ad libri praecedentis sec. 83 et seq. de curvis elasticis | Nova Acta Eruditorum (1746) | 92–95 | Opus 5.6, 2026-12-22 | 2 | 0 |
 | [85](transcripts/E085/E085.tex) | Solutio problematis catoptrici in his actis A. 1745 Mense Septembri P. I pag. 523 propositi | Nova Acta Eruditorum (1746) | 230–233 | Opus 5.6, 2026-12-22 | 0 | 0 |
+| [90](transcripts/E090/E090.tex) | Enodatio quaestionis utrum materiae facultas cogitandi tribui possit necne | Opuscula varii argumenti 1 (1746) | 277–286 | Claude, 2026-12-22 | 0 | 1 |
+| [91](transcripts/E091/E091.tex) | Recherches physiques sur la nature des moindres parties de la matière | Opuscula varii argumenti 1 (1746) | 287–300 | Claude, 2026-12-22 | 5 | 9 |
+| [93](transcripts/E093/E093.tex) | Disquisitio de bilancibus | Comm. Acad. Petrop. 10 (1747) | 3–18 | Claude, 2026-12-22 | 7 | 0 |
 | [95](transcripts/E095/E095.tex) | De aequationibus differentialibus, quae certis tantum casibus integrationem admittunt | Comm. Acad. Petrop. 10 (1747) | 40–55 | Opus 5.6, 2026-12-22 | 15 | 3 |
+| [97](transcripts/E097/E097.tex) | De attractione corporum sphaeroidico-ellipticorum | Comm. Acad. Petrop. 10 (1747) | 102–115 | Claude, 2026-12-22 | 12 | 4 |
 | [98](transcripts/E098/E098.tex) | Theorematum quorundam arithmeticorum demonstrationes | Comm. Acad. Petrop. 10 (1747) | 125–146 | Opus 5.6, 2026-12-22 | 24 | 0 |
+| [99](transcripts/E099/E099.tex) | Solutio problematis cuiusdam a celeberrimo Daniele Bernoullio propositi | Comm. Acad. Petrop. 10 (1747) | 164–180 | Claude, 2026-12-22 | 17 | 0 |
+| [100](transcripts/E100/E100.tex) | De numeris amicabilibus | Nova Acta Erud. (1747) | 267–269 | Claude, 2026-12-22 | 6 | 0 |
+| [107](transcripts/E107/E107.tex) | Extract of a letter to the Rev. Mr. Cha. Wetstein, concerning the discoveries of the Russians on the north-east coast of Asia | Phil. Trans. 44 (1748) | 421–423 | Claude, 2026-12-22 | 1 | 1 |
+| [114](transcripts/E114/E114.tex) | Méthode de trouver le vrai lieu géocentrique de la lune par l'observation de l'occultation d'une étoile fixe | Mém. Acad. Berlin 3 (1749) | 174–177 | Claude, 2026-12-22 | 4 | 0 |
+| [115](transcripts/E115/E115.tex) | Méthode de déterminer la longitude des lieux par l'observation d'occultations des étoiles fixes par la lune | Mém. Acad. Berlin 3 (1749) | 178–179 | Claude, 2026-12-22 | 2 | 0 |
+| [119](transcripts/E119/E119.tex) | De vibratione chordarum exercitatio | Nova Acta Erud. (1749) | 512–527 | Claude, 2026-12-22 | 8 | 1 |
 | [125](transcripts/E125/E125.tex) | Consideratio progressionis cuiusdam ad circuli quadraturam inveniendam idoneae | Comm. Acad. Petrop. 11 (1750) | 116–127 | Opus 5.5, 2026-12-06 | 1 | 2 |
+| [132](transcripts/E132/E132.tex) | Methodus viri celeberrimi Leonhardi Euleri determinandi gradus meridiani pariter ac paralleli telluris (by de Winsham) | Comm. Acad. Petrop. 12 (1750) | 224–231 | Claude, 2026-12-22 | 2 | 0 |
+| [133](transcripts/E133/E133.tex) | De superficie conorum scalenorum aliorumque corporum conicorum | Novi Comm. Acad. Petrop. 1 (1750) | 3–19 | Claude, 2026-12-22 | 10 | 2 |
+| [135](transcripts/E135/E135.tex) | Variae demonstrationes geometriae | Novi Comm. Acad. Petrop. 1 (1750) | 49–66 | Claude, 2026-12-22 | 7 | 0 |
+| [141](transcripts/E141/E141.tex) | Sur l'accord des deux dernières éclipses du soleil et de la lune avec mes tables, pour trouver les vrais momens des pléni-lunes et novi-lunes | Mém. Acad. Berlin 4 (1750) | 86–98 | Claude, 2026-12-22 | 26 | 0 |
+| [147](transcripts/E147/E147.tex) | Sur une contradiction apparente dans la doctrine des lignes courbes | Mém. Acad. Berlin 4 (1750) | 219–233 | Claude, 2026-12-22 | 16 | 0 |
+| [148](transcripts/E148/E148.tex) | Démonstration sur le nombre des points, où deux lignes des ordres quelconques peuvent se couper | Mém. Acad. Berlin 4 (1750) | 234–248 | Claude, 2026-12-22 | 22 | 1 |
+| [149](transcripts/E149/E149.tex) | Réflexions sur l'espace et le tems | Mém. Acad. Berlin 4 (1750) | 324–333 | Claude, 2026-12-22 | 2 | 0 |
+| [153](transcripts/E153/E153.tex) | Demonstratio gemina theorematis Neutoniani, quo traditur relatio inter coefficientes cuiusvis aequationis algebraicae et summas potestatum radicum eiusdem | Opuscula varii argumenti 2 (1750) | 108–120 | Claude, 2026-12-22 | 10 | 2 |
+| [183](transcripts/E183/E183.tex) | Part of a letter to the Rev. Mr. Caspar Wetstein, concerning the gradual approach of the Earth to the Sun | Phil. Trans. (1752) | 203–205 | Claude, 2026-12-22 | 0 | 0 |
 | [369](transcripts/E369/E369.tex) | Quomodo numeri praemagni sint explorandi, utrum sint primi nec ne | Novi Comm. Acad. Petrop. 13 (1769) | 67–88 | Opus 5.5, 2026-12-06 | 2 | 1 |
 | [405](transcripts/E405/E405.tex) | Solutio problematis, quo duo quaeruntur numeri, quorum productum tam summa quam differentia eorum sive auctum sive minutum fiat quadratum | Novi Comm. Acad. Petrop. 15 (1771) | 29–50 | Opus 5.5, 2026-12-06 | 18 | 9 |
 | [453](transcripts/E453/E453.tex) | Insignes proprietates serierum sub hoc termino generali contentarum x = ½(a+b/√k)(p+q√k)^n + ½(a−b/√k)(p−q√k)^n | Novi Comm. Acad. Petrop. 18 (1774) | 198–217 | Opus 5.5, 2026-12-06 | 11 | 9 |
