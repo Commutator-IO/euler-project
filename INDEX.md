@@ -260,6 +260,7 @@
 | [523](transcripts/E523/E523.tex) | De tribus numeris quadratis, quorum tam summa quam summa productorum ex binis sit quadratum | Acta Acad. Petrop. 1779: I (1782) | 30–39 | Claude (API), 2026-12-22 | 8 | 0 |
 | [524](transcripts/E524/E524.tex) | Trigonometria sphaerica universa, ex primis principiis breviter et dilucide derivata | Acta Acad. Petrop. 1779: I (1782) | 72–86 | Claude (API), 2026-12-22 | 5 | 3 |
 | [525](transcripts/E525/E525.tex) | De motu oscillatorio mixto plurium pendulorum ex eodem corpore mobili suspensorum | Acta Acad. Petrop. 1779: I (1782) | 89–102 | Claude (API), 2026-12-22 | 8 | 2 |
+| [528](transcripts/E528/E528.tex) | Annotatio in praecendentem dissertationem. | Acta Acad. Petrop. 1779: I (1782) | 201–202 | Claude (API), 2026-12-22 | 0 | 0 |
 | [532](transcripts/E532/E532.tex) | De serie Lambertina plurimisque eius insignibus proprietatibus | Acta Acad. Petrop. 1779: II (1783) | 29–51 | Claude (API), 2026-12-22 | 13 | 4 |
 | [533](transcripts/E533/E533.tex) | De motu oscillatorio pendulorum ex filo tenso dependentium | Acta Acad. Petrop. 1779: II (1783) | 95–105 | Claude (API), 2026-12-22 | 6 | 0 |
 | [534](transcripts/E534/E534.tex) | Dilucidationes super aliquot casus aequilibrii difficiliores | Acta Acad. Petrop. 1779: II (1783) | 106–115 | Claude (API), 2026-12-22 | 3 | 0 |
@@ -295,6 +296,7 @@
 | [584](transcripts/E584/E584.tex) | De insignibus proprietatibus unciarum binomii ad uncias quorumvis polynomiorum extensis | Acta Acad. Petrop. 1781: II (1785) | 76–89 | Claude (API), 2026-12-22 | 10 | 4 |
 | [586](transcripts/E586/E586.tex) | Considerationes super theoremate Fermatiano de resolutione numerorum in numeros polygonales | Opusc. anal. 2 (1785) | 3–15 | Opus 5.5, 2026-12-06 | 2 | 2 |
 | [590](transcripts/E590/E590.tex) | Theoremata quaedam analytica, quorum demonstratio adhuc desideratur | Opuscula analytica 2 (1785) | 76–90 | Claude, 2026-12-22 | 5 | 3 |
+| [591](transcripts/E591/E591.tex) | De relatione inter ternas pluresve quantitates instituenda | Opuscula analytica 2 (1785) | 91–101 | Claude (API), 2026-12-22 | 2 | 7 |
 | [597](transcripts/E597/E597.tex) | De seriebus potestatum reciprocis methodo nova et facillima summandis | Opusc. Anal. 2 (1785) | 257–274 | Opus 5.5, 2026-12-06 | 6 | 6 |
 | [601](transcripts/E601/E601.tex) | De symptomatibus quatuor punctorum, in eodem plano sitorum | Acta academiae scientiarum Petropolitanae 1782: I (1786) | 3–18 | Claude (API), 2026-12-22 | 11 | 1 |
 | [606](transcripts/E606/E606.tex) | Speculationes super formula integrali ∫(x<sup>n</sup>dx)/√(aa–2bx+cxx), ubi simul egregiae observationes circa fractiones continuas occurrunt | Acta Acad. Petrop. 1782: II (1786) | 62–84 | Claude (API), 2026-12-22 | 8 | 9 |
@@ -391,6 +393,7 @@
 | [717](transcripts/E717/E717.tex) | Solutio problematis mechanici | Nova Acta Acad. Petrop. 13 (1802) | 64–69 | Claude, 2026-12-22 | 4 | 0 |
 | [718](transcripts/E718/E718.tex) | Facillima methodus plurimos numeros primos praemagnos inveniendi | Nova Acta Acad. Petrop. 14 (1805) | 3–10 | Claude, 2026-12-22 | 8 | 24 |
 | [719](transcripts/E719/E719.tex) | Methodus generalior numeros quosvis satis grandes perscrutandi utrum sint primi necne? | Nova Acta Acad. Petrop. 14 (1805) | 11–51 | Opus 5.5, 2026-12-06 | 16 | 14 |
+| [720](transcripts/E720/E720.tex) | Observatio singularis circa aequationes differentiales lineares | Nova Acta Acad. Petrop. 14 (1805) | 52–61 | Claude (API), 2026-12-22 | 4 | 3 |
 | [724](transcripts/E724/E724.tex) | Recherches sur quelques intégrations remarquables dans l'analyse des fonctions à deux variables connues sous le nom de différences partielles | Nova Acta Acad. Petrop. 15 (1806) | 3–28 | Claude (API), 2026-12-22 | 35 | 7 |
 | [725](transcripts/E725/E725.tex) | Illustratio paradoxi circa progressionem numerorum idoneorum sive congruorum | Nova Acta Acad. Petrop. 15 (1806) | 29–32 | Claude, 2026-12-22 | 4 | 0 |
 | [726](transcripts/E726/E726.tex) | Demonstratio insignis theorematis numerici circa uncias potestatum binomialium | Nova Acta Acad. Petrop. 15 (1806) | 33–43 | Claude (API), 2026-12-22 | 9 | 4 |
