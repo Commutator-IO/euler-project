@@ -26,6 +26,7 @@ after every submit and collect, or the cap forgets what was spent. The page imag
 and go to the Claude API and nowhere else. The key has its own variable so that no other program picks it up.
 """
 import argparse, base64, datetime, fcntl, json, math, os, re, shutil, subprocess, sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -54,7 +55,8 @@ RULES = r"""You transcribe printed works of Leonhard Euler (1726-1862) from page
   Leave a blank line before it only if a new paragraph begins with the page.
 - Mathematics in TeX as printed: aa stays aa, l for the logarithm stays l, full stops between factors as \cdot,
   but the full stop after a differential sign (\partial . pzz) as a full stop. Roots with \sqrt or \sqrt[n], keeping
-  the printed brackets: \sqrt{(aa+bb)}. Capital letters as plain math letters, whatever their type.
+  the printed brackets: \sqrt{(aa+bb)}. Capitals as plain math letters, roman or italic alike,
+  but Fraktur letters always with \mathfrak: they often stand beside the same roman letter with another meaning.
   Displays in \[...\] or align*. No line may be wider than about 16 cm: break long displays with multline* or aligned.
 - Read every digit and exponent from its shape, not from what the calculation requires: small 3 and 5 are easily
   confused, and where they contradict the calculation the print is transcribed.
@@ -426,7 +428,7 @@ def assemble(n, meta):
         missing = [p for p in range(a, b + 1) if p not in marked and p not in skipped]
         if missing:
             problems.append(f"scan pages neither transcribed nor said to be empty: {missing}")
-        if marked != sorted(set(marked)) or any(not a <= p <= b for p in marked):
+        if marked != sorted(marked) or any(not a <= p <= b for p in marked):
             problems.append(f"page marks out of order in scan pages {a}-{b}: {marked}")
         parts.append(tex)
         langs.append(t["language"][:2].lower())
@@ -475,7 +477,7 @@ def add_to_index(n, meta, source, tex, problems):
 def cmd_assemble(args, led):
     if not shutil.which(args.tectonic):
         die("tectonic not found (--tectonic PATH)")
-    cat, done = catalogue(), 0
+    cat, done, jobs = catalogue(), 0, []
     for d in sorted(STATE.glob("E[0-9]*")):
         n = int(d.name[1:])
         target = ROOT / "transcripts" / d.name
@@ -484,31 +486,40 @@ def cmd_assemble(args, led):
         _, total = scan(n)
         if next_stage(n, total)[0]:
             continue
-        # compiled beside the others, because of ../../preamble; removed again if it fails
         try:
             tex, source, problems = assemble(n, cat[n])
         except ValueError as e:
             print(f"{d.name}: {e}")
             continue
+        jobs.append((n, d.name, target, tex, source, problems))
+
+    def compile_one(job):
+        # compiled beside the others, because of ../../preamble; removed again if it fails
+        _, name, target, tex, _, _ = job
         target.mkdir()
-        src = target / f"{d.name}.tex"
+        src = target / f"{name}.tex"
         src.write_text(tex)
         run = subprocess.run([args.tectonic, "--untrusted", src.name], cwd=target, capture_output=True, text=True)
         log = run.stdout + run.stderr
         if run.returncode:
-            (WORK / d.name).mkdir(exist_ok=True)
-            shutil.copy(src, WORK / d.name / "failed.tex")
-            (WORK / d.name / "failed.log").write_text(log)
+            (WORK / name).mkdir(exist_ok=True)
+            shutil.copy(src, WORK / name / "failed.tex")
+            (WORK / name / "failed.log").write_text(log)
             shutil.rmtree(target)
-            print(f"{d.name}: does not compile, kept in archives/api/{d.name}/failed.tex")
-            continue
-        add_to_index(n, cat[n], source, tex, problems)
-        done += 1
-        wide = len(re.findall("Overfull .hbox", log))
-        lost = len(set(re.findall(r":(\d+): Missing character", log)))
-        print(f"{d.name}: done" + (f", {wide} overfull lines" if wide else "") +
-              (f", characters missing from the font in {lost} lines" if lost else "") +
-              (f", {len(problems)} points to settle (see its header)" if problems else ""))
+        return run.returncode, log
+
+    with ThreadPoolExecutor(os.cpu_count()) as pool:
+        for (n, name, _, tex, source, problems), (code, log) in zip(jobs, pool.map(compile_one, jobs)):
+            if code:
+                print(f"{name}: does not compile, kept in archives/api/{name}/failed.tex")
+                continue
+            add_to_index(n, cat[n], source, tex, problems)
+            done += 1
+            wide = len(set(re.findall(r":(\d+): Overfull .hbox", log)))
+            lost = len(set(re.findall(r":(\d+): Missing character", log)))
+            print(f"{name}: done" + (f", {wide} overfull lines" if wide else "") +
+                  (f", characters missing from the font in {lost} lines" if lost else "") +
+                  (f", {len(problems)} points to settle (see its header)" if problems else ""))
     print(f"{done} works added to transcripts/ and INDEX.md. Read them before committing.")
 
 

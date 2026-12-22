@@ -10,6 +10,15 @@
 % the degree sign typed as such in formulas, which the mathematics fonts do not have
 \catcode`\°=\active
 \protected\def°{\ifmmode\mathord{\text{\textdegree}}\else\textdegree\fi}
+% the signs of the planets, the nodes and the zodiac, which the text font does not have
+\newfontfamily\eulersymbols{FreeSerif.otf}
+\protected\def\eulersign#1{\ifmmode\text{\eulersymbols\char#1}\else{\eulersymbols\char#1}\fi}
+\count255="2609 % U+2609 to U+2653: Sun, nodes, conjunction, opposition, Moon, planets, zodiac
+\loop
+  \catcode\count255=\active
+  \begingroup\lccode`\~=\count255 \lowercase{\endgroup\protected\edef~}{\noexpand\eulersign{\the\count255 }}%
+  \ifnum\count255<"2653 \advance\count255 1
+\repeat
 \RequirePackage[margin=2.5cm]{geometry}
 \RequirePackage{xcolor}
 \RequirePackage[normalem]{ulem}

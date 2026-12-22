@@ -1,0 +1,674 @@
+% Transcription — Leonhard Euler, E406. Catalogue entry: E406 Observationes circa radices aequationum. Auctore L. Eulero. About the formula for the sum of the pth power of the roots of an nth-order algebraic equation. The meaning of this formula if the sequence which occurs in it is continued to infinity, and the solution of trinomial equations. About the correlation between ordinary equations and differential equations. Novi commentarii academiae scientiarum Petropolitanae 15, (1770), 1771, p. 51-74. According to the records, it was presented to the St. Petersburg Academy on January 14, 1771. Abstract: A. a. O., Summarium dissertationum, p. 11-13. A handwritten French translation of this treatise can be found in the library of the observatory in Uccle, near Brussels.
+% From the scan in the Euler Archive, https://scholarlycommons.pacific.edu/euler-works/406/ (archives/E406.pdf, 24 PDF pages).
+% Pass: Claude, 2026-12-22 — by scripts/transcribe_api.py: one reading and one second reading against the scan (1 corrections), unchecked by a human.
+% Normalised: long s, the printer's -+ as +; otherwise as printed.
+% NOT checked: the mathematics (no computation was run), the figures, the Opera Omnia.
+% Remarks of the first reading, themselves unchecked:
+% - p. 53: "manifesum" is printed for "manifestum".
+% - p. 54: in the expression for the sum of fifth powers "5A^2D" is printed for "5AD"; p. 52 has the correct 5AD, and the dimension must be five.
+% - p. 52, 54, 55: the horizontal rules between the formulas are printed; their lengths vary in the original and are given here at full width.
+% - p. 56, Ordo V, third term: the full stop between 1 and 2 in the denominator is not visible in the scan; it is given as in the neighbouring terms.
+% - p. 51: the sign printed before x for the sums is a long s (summa), rendered as \int; the catchword on p. 54 has an ordinary s.
+% - p. 57, Ordo VI, fourth line: the print appears to have 10B^3C^3; the term must be 10B^2C^3 (coefficient of the expansion of the fifth power). Marked \sic.
+% - p. 58, formula for R: the digit in (λ-2)/3 is blotted; read as 2.
+% - p. 58, formula for T: the second letter of OG is indistinct and resembles C; read as G.
+% - p. 58, § VII: "quaetsio" printed (divided quae-tsio) for "quaestio".
+% - p. 62, general equation with M: the first term is printed A without the exponent n; it should be A^n, as in the three preceding series.
+% - p. 63 (scan 13), first display: a superfluous + is printed between the power of A and B^4 in the last term; kept and marked.
+% - p. 64 (scan 14): the small fractional exponents of A in the first display (-5/3, -7/3, -11/3) are blurred in the scan; read as given.
+% - p. 64 (scan 14): in the two long series some full stops between factors are faint or missing in the scan; they are set throughout.
+% - p. 68 (scan 18): the figure 1 in the denominator of the third member of R is almost effaced; read as 1 like the two members above it.
+% - Long displays on pp. 63, 64 and 66 are broken into more lines than in the print.
+% - p. 69, 70: the exponent of B is printed in several places with the variant form of beta; rendered throughout as \beta.
+% - p. 71: in the integral of u^3 y d^3y the last term is printed with du^2; it should be du^3 (homogeneity of differentials).
+% - p. 71: in the integral of uuy du ddy the last sign is printed as minus; integration by parts gives plus, and only so do the integrals of yy du^3 cancel (96 - 144 + 43 + 5 = 0).
+% - p. 71: in the integrated form 5uy^2du is printed for 5uy^2du^2; the following formula in z has du^2.
+% - p. 71: z^8 = 3zz - 3u is printed for z^8 = 4zz - 3u, as given correctly on pp. 72 and 73.
+% - p. 72: +C(u-zz)^3 is printed; the preceding equation gives -C(u-zz)^3, which also agrees with the final equation in (9+C).
+% - p. 72: closing bracket missing in 3(9+Cuuzz.
+% - p. 74: the denominator in qq = 4p^3x/17 is faintly printed and reads as 17; 27 is required by 4p^3+27qq.
+% - p. 74: the last fraction in the equation for ddy appears to have a minus sign before dx^2 in the numerator in addition to the one before the fraction; the calculation requires only one.
+% - p. 74: apparent error of Euler's: the first integral should have 36 in place of 18 in both denominators (consistent with the term dx^2/(36x(1+x))), so that 6dz/sqrt(C+zz) = dx/sqrt(x(1+x)).
+% - p. 74: apparent error of Euler's: from 3dz sqrt2/sqrt(C+zz) = dx/sqrt(x(1+x)) the exponent would be 3 sqrt2, not 3; the factor sqrt2 is dropped in the integration. With the corrected 36 the exponent would be 6.
+% - p. 74: apparent error of Euler's: in the last formula the coefficient of ABz should be 3 divided by the cube root of 4, not 3/4, since the product of the two bracketed quantities is 1/4 and its cube root enters.
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\enestrom{406}
+\worktitle{Observationes circa radices aequationum}
+\source{Novi commentarii academiae scientiarum Petropolitanae 15 (1771)}
+\pages{51}{74}
+\allowdisplaybreaks
+\emergencystretch=3em
+\begin{document}
+
+\page[1]{51}
+\begin{center}{\large OBSERVATIONES\\
+CIRCA RADICES AEQVATIONVM.}\end{center}
+
+\begin{center}Auctore\\
+\textit{L. EVLERO.}\end{center}
+
+\begin{center}{\large I.}\end{center}
+
+Si habeatur aequatio algebraica cuiusuis gradus ad rationalitatem perducta:
+\[x^m=Ax^{m-1}+Bx^{m-2}+Cx^{m-3}+Dx^{m-4}+Ex^{m-5}+\text{etc.}\]
+quam etiam hac forma exhibere licet
+\[1=\frac{A}{x}+\frac{B}{x^2}+\frac{C}{x^3}+\frac{D}{x^4}+\frac{E}{x^5}+\text{etc.}\]
+ac ponatur
+\begin{align*}
+\int x&=\text{summae omnium radicum}\\
+\int x^2&=\text{summae quadratorum earundem radicum}\\
+\int x^3&=\text{summae cuborum}\\
+\int x^4&=\text{summae biquadratorum}\\
+&\quad\text{et ita porro;}
+\end{align*}
+notum est has summas ita a se inuicem et a litteris $A$, $B$, $C$, $D$, $E$ etc. pendere vt sit:
+\begin{align*}
+\int x&=A\\
+\int x^2&=A\int x+2B\\
+\int x^3&=A\int x^2+B\int x+3C\\
+\int x^4&=A\int x^3+B\int x^2+C\int x+4D\\
+\int x^5&=A\int x^4+B\int x^3+C\int x^2+D\int x+5E\\
+&\quad\text{etc.}
+\end{align*}
+
+\page[2]{52}
+\begin{center}{\large II.}\end{center}
+
+Ex hac ergo progressionis lege singulae hae summae potestatum ita se habebunt euolutae:
+\[
+\begin{array}{@{}l@{}l@{}l@{}l@{}l@{}l@{}l@{}}
+\int x=A\\
+\hline
+\int x^2=A^2&{}+2B\\
+\hline
+\int x^3=A^3&{}+3AB&{}+3C\\
+\hline
+\int x^4=A^4&{}+4A^2B&{}+4AC&{}+4D\\
+&&{}+2B^2\\
+\hline
+\int x^5=A^5&{}+5A^3B&{}+5A^2C&{}+5AD&{}+5E\\
+&&{}+5AB^2&{}+5BC\\
+\hline
+\int x^6=A^6&{}+6A^4B&{}+6A^3C&{}+6A^2D&{}+6AE&{}+6F\\
+&&{}+9A^2B^2&{}+12ABC&{}+6BD\\
+&&&{}+2B^3&{}+3CC\\
+\hline
+\int x^7=A^7&{}+7A^5B&{}+7A^4C&{}+7A^3D&{}+7A^2E&{}+7AF&{}+7G\\
+&&{}+14A^3B^2&{}+21A^2BC&{}+14ABD&{}+7BE\\
+&&&{}+7AB^3&{}+7AC^2&{}+7CD\\
+&&&&{}+7B^2C
+\end{array}
+\]
+vlterius has formas non continuandas esse arbitror, cum harum contemplatio sufficiat, ad legem qua singulae formantur explorandam.
+
+\begin{center}{\large III.}\end{center}
+
+Vt ordinem quo in his formis singulae litterae $A$, $B$, $C$, $D$, $E$ etc. inter se componuntur, facilius perspiciamus, litterae $A$
+\page[3]{53}
+tribuamus vnam dimensionem, litterae $B$ duas, litterae $C$ tres, litterae $D$ quatuor et ita porro, atque \sic{manifesum}\note{read manifestum} est in qualibet forma nonnisi eiusmodi occurrere terminos in quibus dimensionum numerus sit exponenti potestatum radicum, quarum summa exhibetur, aequalis. Ita in forma $\int x^7$ singuli termini continent septem dimensiones, atque adeo omnes termini per mutuam combinationem septem dimensiones adimplentes in ea reperiuntur, quod etiam de omnibus formis est tenendum. Imprimis autem obseruari conuenit, alias litterarum $A$, $B$, $C$, $D$ etc. potestates in has formas non ingredi, nisi quarum exponentes sint numeri integri et positiui, vnde pro quauis potestate summatoria omnes termini eam constituentes ex litterarum $A$, $B$, $C$, $D$ etc. combinatione assignantur, quorum quidem numerus semper est finitus etiamsi ipsa aequatio proposita in infinitum excurrat.
+
+\begin{center}{\large IV.}\end{center}
+
+Cum igitur pro quauis potestate ipsi termini, quatenus ex litteris $A$, $B$, $C$, $D$ etc. conflantur, nullam inuoluant difficultatem, totum negotium ad vncias numericas quibus singuli termini sunt affecti, reducitur. Ad indolem autem harum vnciarum explorandam, seposita prima littera $A$ terminos secundum reliquas litteras $B$, $C$, $D$, $E$ etc. ita in ordines disponi conueniet, vt in primo harum litterarum nulla, in secundo ordine singulae tantum, in tertio vero binae, in quarto ternae et ita porro reperiantur, hoc modo:
+\page[4]{54}
+\[
+\begin{array}{@{}l@{}l@{}l@{}l@{}}
+\int x=A\\
+\hline
+\int x^2=A^2&{}+2B\\
+\hline
+\int x^3=A^3&{}+3AB\\
+&{}+3C\\
+\hline
+\int x^4=A^4&{}+4A^2B&{}+2BB\\
+&{}+4AC\\
+&{}+4D\\
+\hline
+\int x^5=A^5&{}+5A^3B&{}+5ABB\\
+&{}+5A^2C&{}+5BC\\
+&{}+\text{\sic{$5A^2D$}}\\
+&{}+5E\\
+\hline
+\int x^6=A^6&{}+6A^4B&{}+9A^2BB&{}+2B^3\\
+&{}+6A^3C&{}+12ABC\\
+&{}+6A^2D&{}+6BD\\
+&{}+6AE&{}+3CC\\
+&{}+6F\\
+\hline
+\int x^7=A^7&{}+7A^5B&{}+14A^3BB&{}+7AB^3\\
+&{}+7A^4C&{}+21A^2BC&{}+7B^2C\\
+&{}+7A^3D&{}+14ABD\\
+&{}+7A^2E&{}+7ACC\\
+&{}+7AF&{}+7BE\\
+&{}+7G&{}+7CD\\
+\hline
+\end{array}
+\]
+\note{In the expression for the fifth powers, $5A^2D$ should read $5AD$.}
+\page[5]{55}
+\[
+\begin{array}{@{}l@{}l@{}l@{}l@{}l@{}}
+\int x^8=A^8&{}+8A^6B&{}+20A^4BB&{}+16A^2B^3&{}+2B^4\\
+&{}+8A^5C&{}+32A^3BC&{}+24AB^2C\\
+&{}+8A^4D&{}+24A^2BD&{}+8B^2D\\
+&{}+8A^3E&{}+12A^2CC&{}+8BC^2\\
+&{}+8A^2F&{}+16ABE\\
+&{}+8AG&{}+16ACD\\
+&{}+8H&{}+8BF\\
+&&{}+8CE\\
+&&{}+4DD.\\
+\hline
+\end{array}
+\]
+
+\begin{center}{\large V.}\end{center}
+
+In cuiusque formae ordine primo et secundo nulla plane occurrit difficultas, nullumque est dubium, quin pro forma $\int x^n$ sit primus terminus $A^n$, secundus vero ordo ex his constet terminis
+\[nA^{n-2}B+nA^{n-3}C+nA^{n-4}D+nA^{n-5}E+\text{etc.}\]
+sequentium vero ordinum ratio minus est manifesta. Hanc autem circumstantiam perpendentes, quod exponens $n$ in omnes quoque sequentes vncias tanquam factor ingrediatur: deinde etiam quod quaelibet litterarum $B$, $C$, $D$, $E$ etc. combinationes, simul permutationum numerum inuoluant, prouti in polynomii potestatibus occurrunt; si in singulis terminis hos binos factores seorsim exhibeamus leui adhibita attentione deprehendemus, in genere has formas ita expressum iri.
+\page[6]{56}
+\[
+\begin{array}{@{}l@{}l@{}l@{}}
+\textit{Ordo I.}&\quad\textit{Ordo II.}&\quad\textit{Ordo III.}\\[1ex]
+\int x^n=A^n&{}+nA^{n-2}B&{}+\dfrac{n(n-3)}{1\cdot 2}A^{n-4}BB\\[2ex]
+&{}+nA^{n-3}C&{}+\dfrac{n(n-4)}{1\cdot 2}A^{n-5}\,2BC\\[2ex]
+&{}+nA^{n-4}D&{}+\dfrac{n(n-5)}{1\cdot 2}A^{n-6}(2BD+CC)\\[2ex]
+&{}+nA^{n-5}E&{}+\dfrac{n(n-6)}{1\cdot 2}A^{n-7}(2BE+2CD)\\[2ex]
+&{}+nA^{n-6}F&{}+\dfrac{n(n-7)}{1\cdot 2}A^{n-8}(2BF+2CE+DD)\\[2ex]
+&{}+nA^{n-7}G&{}+\dfrac{n(n-8)}{1\cdot 2}A^{n-9}(2BG+2CF+2DE)\\[1ex]
+&\qquad\text{etc.}&\qquad\text{etc.}
+\end{array}
+\]
+
+\textit{Ordo IV.}
+\begin{align*}
+&+\frac{n(n-4)(n-5)}{1\cdot 2\cdot 3}A^{n-6}B^3\\
+&+\frac{n(n-5)(n-6)}{1\cdot 2\cdot 3}A^{n-7}\,3B^2C\\
+&+\frac{n(n-6)(n-7)}{1\cdot 2\cdot 3}A^{n-8}(3B^2D+3BC^2)\\
+&+\frac{n(n-7)(n-8)}{1\cdot 2\cdot 3}A^{n-9}(3B^2E+6BCD+C^3)\\
+&+\frac{n(n-8)(n-9)}{1\cdot 2\cdot 3}A^{n-10}(3B^2F+6BCE+3BDD+3CCD)\\
+&\qquad\text{etc.}
+\end{align*}
+
+\textit{Ordo V.}
+\begin{align*}
+&+\frac{n(n-5)(n-6)(n-7)}{1\cdot 2\cdot 3\cdot 4}A^{n-8}B^4\\
+&+\frac{n(n-6)(n-7)(n-8)}{1\cdot 2\cdot 3\cdot 4}A^{n-9}\,4B^3C\\
+&+\frac{n(n-7)(n-8)(n-9)}{1\cdot 2\cdot 3\cdot 4}A^{n-10}(4B^3D+6B^2C^2)\\
+&+\frac{n(n-8)(n-9)(n-10)}{1\cdot 2\cdot 3\cdot 4}A^{n-11}(4B^3E+12B^2CD+4BC^3)\\
+&+\frac{n(n-9)(n-10)(n-11)}{1\cdot 2\cdot 3\cdot 4}A^{n-12}(4B^3F+12B^2CE+6B^2D^2\\
+&\hspace{16em}+12BC^2D+C^4)\\
+&\qquad\text{etc.}
+\end{align*}
+
+\page[7]{57}
+\emph{Ordo VI.}
+\begin{align*}
+&+\frac{n(n-6)(n-7)(n-8)(n-9)}{1\cdot 2\cdot 3\cdot 4\cdot 5}A^{n-10}B^5\\
+&+\frac{n(n-7)(n-8)(n-9)(n-10)}{1\cdot 2\cdot 3\cdot 4\cdot 5}A^{n-11}\,5B^4C\\
+&+\frac{n(n-8)(n-9)(n-10)(n-11)}{1\cdot 2\cdot 3\cdot 4\cdot 5}A^{n-12}(5B^4D+10B^3C^2)\\
+&+\frac{n(n-9)(n-10)(n-11)(n-12)}{1\cdot 2\cdot 3\cdot 4\cdot 5}A^{n-13}(5B^4E+20B^3CD+10B^{\text{\sic{$3$}}}C^3)\\
+&+\frac{n(n-10)(n-11)(n-12)(n-13)}{1\cdot 2\cdot 3\cdot 4\cdot 5}A^{n-14}(5B^4F+20B^3CE+10B^3D^2\\
+&\qquad\qquad\qquad\qquad\qquad\qquad\qquad\qquad +30B^2C^2D+5BC^4)\\
+&\qquad\qquad\qquad\text{etc.}
+\end{align*}
+\note{In the fourth line read $10B^2C^3$.}
+
+\begin{center}{\large VI.}\end{center}
+
+Hinc ordinem quemcunque in genere euoluere licebit, sit enim index ordinis $\lambda+1$ statuanturque membra huius ordinis;
+\begin{align*}
+&+\frac{n(n-\lambda-1)(n-\lambda-2)(n-\lambda-3)....(n-2\lambda+1)}{1\cdot 2\cdot 3\cdot 4\ .....\ \lambda}A^{n-2\lambda}\cdot O\\
+&+\frac{n(n-\lambda-2)(n-\lambda-3)(n-\lambda-4)....(n-2\lambda)}{1\cdot 2\cdot 3\cdot 4\ .....\ \lambda}A^{n-2\lambda-1}\cdot P\\
+&+\frac{n(n-\lambda-3)(n-\lambda-4)(n-\lambda-5)....(n-2\lambda-1)}{1\cdot 2\cdot 3\cdot 4\ .....\ \lambda}A^{n-2\lambda-2}\cdot Q\\
+&+\frac{n(n-\lambda-4)(n-\lambda-5)(n-\lambda-6)....(n-2\lambda-2)}{1\cdot 2\cdot 3\cdot 4\ .....\ \lambda}A^{n-2\lambda-3}\cdot R\\
+&\qquad\qquad\qquad\text{etc.}
+\end{align*}
+atque valores litterarum $O$, $P$, $Q$, $R$ etc. ita se habebunt, ut sit
+\[O+Pz+Qz^2+Rz^3+Sz^4+\text{etc.}=(B+Cz+Dz^2+Ez^3\text{ etc.})^\lambda\]
+vnde euolutione facta colligimus:
+\page[8]{58}
+\begin{align*}
+O&=B^\lambda\\
+P&=\frac{\lambda}{1}\cdot\frac{OC}{B}\\
+Q&=\frac{2\lambda}{2}\cdot\frac{OD}{B}+\frac{\lambda-1}{2}\cdot\frac{PC}{B}\\
+R&=\frac{3\lambda}{3}\cdot\frac{OE}{B}+\frac{2\lambda-1}{3}\cdot\frac{PD}{B}+\frac{\lambda-\text{\uncertain{$2$}}}{3}\cdot\frac{QC}{B}\\
+S&=\frac{4\lambda}{4}\cdot\frac{OF}{B}+\frac{3\lambda-1}{4}\cdot\frac{PE}{B}+\frac{2\lambda-2}{4}\cdot\frac{QD}{B}+\frac{\lambda-3}{4}\cdot\frac{RC}{B}\\
+T&=\frac{5\lambda}{5}\cdot\frac{O\text{\uncertain{$G$}}}{B}+\frac{4\lambda-1}{5}\cdot\frac{PF}{B}+\frac{3\lambda-2}{5}\cdot\frac{QE}{B}+\frac{2\lambda-3}{5}\cdot\frac{RD}{B}+\frac{\lambda-4}{5}\cdot\frac{SC}{B}
+\end{align*}
+siue valoribus iam inuentis substituendis
+\begin{align*}
+O&=B^\lambda\\
+P&=\lambda B^{\lambda-1}C\\
+Q&=\lambda B^{\lambda-1}D+\frac{\lambda(\lambda-1)}{1\cdot 2}B^{\lambda-2}C^2\\
+R&=\lambda B^{\lambda-1}E+\frac{2\lambda(\lambda-1)}{1\cdot 2}B^{\lambda-2}CD+\frac{\lambda(\lambda-1)(\lambda-2)}{1\cdot 2\cdot 3}B^{\lambda-3}C^3\\
+S&=\lambda B^{\lambda-1}F+\frac{\lambda(\lambda-1)}{1\cdot 2}B^{\lambda-2}(2CE+DD)+\frac{3\lambda(\lambda-1)(\lambda-2)}{1\cdot 2\cdot 3}B^{\lambda-3}C^2D\\
+&\qquad\qquad\qquad +\frac{\lambda(\lambda-1)(\lambda-2)(\lambda-3)}{1\cdot 2\cdot 3\cdot 4}B^{\lambda-4}C^4\\
+&\qquad\qquad\text{etc.}
+\end{align*}
+
+\begin{center}{\large VII.}\end{center}
+
+De hac autem forma generali probe est tenendum, ea summam singularum radicum ad dignitatem $n$ eleuatarum neutiquam exprimi, nisi primo exponens $n$ sit numerus integer positiuus, tum vero ex forma generali quae in infinitum excurrit, omnes termini excludantur in quibus littera $A$ exponentem negatiuum esset adeptura. Hinc \sic{quaetsio}\note{read quaestio} oritur maximi momenti, quinam futurus sit valor huius formae generalis, si omnes termini in infinitum retineantur?
+\page[9]{59}
+idque siue exponens $n$ fuerit siue positiuus, siue negatiuus, siue integer siue fractus? Hanc igitur quaestionem quoniam inde speculationes maxime notatu dignae et in doctrina serierum nouam quandam lucem accendentes oriuntur, hic accuratius euoluendam suscepi. Ostendam autem hac forma generali non summam potestatum exponentis $n$, quae ex singulis radicibus formantur, sed potius potestatem similem vnius duntaxat radicis eiusque maximae exprimi.
+
+\begin{center}{\large VIII.}\end{center}
+
+Quo hanc inuestigationem simpliciorem reddam a casu huius aequationis $1=\frac{A}{x}+\frac{B}{xx}$ inchoabo, ita vt litterae $C$, $D$, $E$ etc. omnes euanescant: pro hoc ergo casu forma nostra generalis, in cuius valorem inquirimus, erit
+\begin{multline*}
+A^n+nA^{n-2}B+\frac{n(n-3)}{1\cdot 2}A^{n-4}B^2+\frac{n(n-4)(n-5)}{1\cdot 2\cdot 3}A^{n-6}B^3\\
++\frac{n(n-5)(n-6)(n-7)}{1\cdot 2\cdot 3\cdot 4}A^{n-8}B^4+\text{etc.}
+\end{multline*}
+
+Ponamus primo $n=1$, et sit valor seriei $=s$ vt sit
+\[s=A+\frac{B}{A^1}-\frac{2}{2}\cdot\frac{B^2}{A^3}+\frac{3\cdot 4}{2\cdot 3}\cdot\frac{B^3}{A^5}-\frac{4\cdot 5\cdot 6}{2\cdot 3\cdot 4}\cdot\frac{B^4}{A^7}+\text{etc.}\]
+quae revocatur ad hanc formam;
+\[s=\tfrac{1}{2}A+\tfrac{1}{2}A+\tfrac{1}{2}\cdot\frac{2B}{A}-\frac{1\cdot 1}{2\cdot 4}\cdot\frac{8B^2}{A^3}+\frac{1\cdot 1\cdot 3}{2\cdot 4\cdot 6}\cdot\frac{32B^3}{A^5}-\text{etc.}\]
+cuius seriei summa manifesto est
+\[s=\tfrac{1}{2}A+\sqrt{(\tfrac{1}{4}AA+B)},\]
+quae est aequationis propositae radix maior. Tum vero iam
+\page[10]{60}
+constat illius seriei generalis valorem esse $=(\frac{1}{2}A+\sqrt{(\frac{1}{4}AA+B)})^n$: ex quo nullum amplius superest dubium, quin illa forma generalis potestatem exponentis $n$ vnius tantum radicis aequationis, eiusque maioris exprimat, hoc saltem casu.
+
+\begin{center}{\large IX.}\end{center}
+
+In genere autem eadem conclusio hoc modo confici poterit. Denotet $s^{(n)}$ totam illam expressionem generalem §. V. exhibitam et in infinitum extensam, sintque $s^{(n-1)}$, $s^{(n-2)}$, $s^{(n-3)}$, etc. eiusdem valores, si loco $n$ scribatur $n-1$, $n-2$, $n-3$ etc. atque ex genesi illius expressionis intelligitur fore
+\[s^{(n)}=As^{(n-1)}+Bs^{(n-2)}+Cs^{(n-3)}+Ds^{(n-4)}+\text{etc.}\]
+verum ex ipsa aequatione proposita est quoque
+\[x^m=Ax^{m-1}+Bx^{m-2}+Cx^{m-3}+Dx^{m-4}+\text{etc.}\]
+vnde si hae duae aequationes sequenti modo repraesententur:
+\begin{align*}
+1&=\frac{As^{(n-1)}}{s^{(n)}}+\frac{Bs^{(n-2)}}{s^{(n)}}+\frac{Cs^{(n-3)}}{s^{(n)}}+\frac{Ds^{(n-4)}}{s^{(n)}}+\text{etc. et}\\
+1&=\frac{A}{x}+\frac{B}{x^2}+\frac{C}{x^3}+\frac{D}{x^4}+\text{etc.}
+\end{align*}
+quoniam hoc valet pro omnibus numeris $n$, sequitur fore:
+\[s^{(n)}=xs^{(n-1)}=x^2s^{(n-2)}=x^3s^{(n-3)}=x^4s^{(n-4)}\text{ etc.}\]
+
+Cum igitur posito $n=0$, sit $s^{(0)}=A^0=1$, erit pro $n$ scribendo successiue numeros 1, 2, 3, 4 etc.
+\[s^{(1)}=x;\ s^{(2)}=x^2;\ s^{(3)}=x^3;\ s^{(4)}=x^4;\]
+\page[11]{61}
+Quare euictum est in genere fore $s^{(n)}=x^n$; hic autem pro $x$ sumi debere aequationis propositae radicem maximam, inde patet, quod sumto exponente $n$ infinito, quo casu formae nostrae pars integra ab vniuersa non est censenda discrepare, summa potestatum infinitesimarum ad potestatem infinitesimam radicis maximae solam reducitur.
+
+\begin{center}{\large X.}\end{center}
+
+En ergo theorema notatu dignissimum, vsumque habiturum amplissimum, quod proposita aequatione quacunque huius formae:
+\[1=\frac{A}{x}+\frac{B}{x^2}+\frac{C}{x^3}+\frac{D}{x^4}+\frac{E}{x^5}+\text{etc.}\]
+cuius radix maxima sit $x=m$, expressionis supra §. V. exhibitae et in infinitum continuatae valor sit $m^n$. Quare si sumatur $n=1$, eadem expressio ipsam radicem maximam exprimet; vbi imprimis omni attentione dignum occurrit, quod omnes potestates eiusdem radicis per similes expressiones infinitas exprimantur; quin etiam ponendo $n=0$ ob $\frac{m^0-A^0}{0}=l\frac{m}{A}$, logarithmus hyperbolicus maximae radicis $m$ hoc modo exprimetur:
+\begin{align*}
+lm=lA&+\frac{B}{A^2}-\frac{3B^2}{2A^4}&&+\frac{4\cdot 5B^3}{2\cdot 3A^6}\\
+&+\frac{C}{A^3}-\frac{4\cdot 2BC}{2A^5}&&+\frac{5\cdot 6\cdot 3B^2C}{2\cdot 3A^7}\\
+&+\frac{D}{A^4}-\frac{5(2BD+CC)}{2A^6}&&+\frac{6\cdot 7(3B^2D+3BC^2)}{2\cdot 3A^8}\\
+&+\frac{E}{A^5}-\frac{6(2BE+2CD)}{2A^7}&&+\frac{7\cdot 8(3B^2E+6BCD+C^3)}{2\cdot 3A^9}\\
+&\qquad\qquad\text{etc.}&&\qquad\text{etc.}
+\end{align*}
+
+\page[12]{62}
+\begin{center}{\large XI.}\end{center}
+
+Quoniam ergo hinc cuiusque aequationis radicem maximam non solum ipsam, sed etiam eius quamcunque potestatem per series infinitas commode exprimere licet, hinc primum pulcherrimam illam seriem, quam sagacissimi ingenii vir \emph{Lambertus}, in Actorum Helueticorum volumine IV. pro resolutione aequationum ex tribus tantum terminis constantium tradidit, deducere licet. Quemadmodum enim supra aequatio haec $1=\frac{A}{x}+\frac{B}{x^2}$ dederat
+\[x^n=A^n+nA^{n-2}B+\frac{n(n-3)}{1\cdot 2}A^{n-4}B^2+\frac{n(n-4)(n-5)}{1\cdot 2\cdot 3}A^{n-6}B^3+\text{etc.};\]
+ita haec aequatio $1=\frac{A}{x}+\frac{C}{x^3}$ dabit
+\[x^n=A^n+nA^{n-3}C+\frac{n(n-5)}{1\cdot 2}A^{n-6}C^2+\frac{n(n-7)(n-8)}{1\cdot 2\cdot 3}A^{n-9}C^3+\text{etc.}\]
+haecque aequatio $1=\frac{A}{x}+\frac{D}{x^4}$
+\[x^n=A^n+nA^{n-4}D+\frac{n(n-7)}{1\cdot 2}A^{n-8}D^2+\frac{n(n-10)(n-11)}{1\cdot 2\cdot 3}A^{n-12}D^3+\text{etc.}\]
+ita concludimus pro hac aequatione $1=\frac{A}{x}+\frac{M}{x^m}$ fore
+\begin{multline*}
+x^n=\text{\sic{$A$}}+nA^{n-m}M+\frac{n(n-2m+1)}{1\cdot 2}A^{n-2m}M^2+\frac{n(n-3m+2)(n-3m+1)}{1\cdot 2\cdot 3}\\
+A^{n-3m}M^3+\text{etc.}
+\end{multline*}
+\note{The first term should be $A^n$.}
+Statuamus nunc $x=y^\lambda$ et $x^m=y^\mu$, tum vero pro $M$ scribamus $B$ et $\frac{n}{\lambda}$ loco $n$, atque ob $m=\frac{\mu}{\lambda}$ pro resolutione huius aequationis generalis $1=\frac{A}{y^\lambda}+\frac{B}{y^\mu}$ habebimus:
+\page[13]{63}
+\begin{multline*}
+y^n = A^{\frac{n}{\lambda}} + \frac{n}{\lambda} A^{\frac{n-\mu}{\lambda}} B + \frac{n(n+\lambda-2\mu)}{1\cdot 2\lambda^2} A^{\frac{n-2\mu}{\lambda}} B^2\\
++ \frac{n(n+2\lambda-3\mu)(n+\lambda-3\mu)}{1\cdot 2\cdot 3\lambda^3} A^{\frac{n-3\mu}{\lambda}} B^3\\
++ \frac{n(n+3\lambda-4\mu)(n+2\lambda-4\mu)(n+\lambda-4\mu)}{1\cdot 2\cdot 3\cdot 4\lambda^4} A^{\frac{n-4\mu}{\lambda}} \text{\sic{$+$}} B^4 + \text{etc.}
+\end{multline*}
+\note{The sign $+$ before $B^4$ is superfluous.}
+
+\begin{center}{\large XII.}\end{center}
+
+Si igitur aequationis $1 = \frac{A}{y^\lambda} + \frac{B}{y^\mu}$ radix ipsa desideretur $y$, poni oportet $n = 1$, ac fiet:
+\begin{multline*}
+y = A^{\frac{1}{\lambda}} + \frac{1}{\lambda} A^{\frac{1-\mu}{\lambda}} B + \frac{1+\lambda-2\mu}{2\lambda^2} A^{\frac{1-2\mu}{\lambda}} B^2\\
++ \frac{(1+2\lambda-3\mu)(1+\lambda-3\mu)}{2\cdot 3\lambda^3} A^{\frac{1-3\mu}{\lambda}} B^3\\
++ \frac{(1+3\lambda-4\mu)(1+2\lambda-4\mu)(1+\lambda-4\mu)}{2\cdot 3\cdot 4\lambda^4} A^{\frac{1-4\mu}{\lambda}} B^4 + \text{etc.}
+\end{multline*}
+quae est ipsa series \textit{Lamberti} loco allegato exhibita eoque magis notatu digna videtur, quod coëfficientium lex satis quidem est regularis, verumtamen ita comparata, vt si series ipsa proponatur, nulla pateat via eius summam inuestigandi; quod eo magis est mirum, quod nihilominus huius seriei summa non solum constat, sed adeo algebraice exhiberi potest, cum sit vna radicum huius aequationis $1 = \frac{A}{y^\lambda} + \frac{B}{y^\mu}$, eaque maxima. Deinde vero huius seriei proprietas maximi sine dubio est momenti, quod omnes eius potestates similibus seriebus exprimantur.
+
+\begin{center}{\large XIII.}\end{center}
+
+Indolem harum singularium serierum e re erit in aliquot exemplis perspexisse. Sumamus ergo $\lambda = 3$ et $\mu = 2$
+\page[14]{64}
+vt habeamus hanc aequationem cubicam $y^3 = A + By$, cuius propterea vna radicum erit:
+\begin{multline*}
+y = A^{\frac{1}{3}} + \frac{1}{3}\cdot A^{-\frac{1}{3}} B + 0 A^{-1} B^2 - \frac{2\cdot 1}{2\cdot 3} A^{-\frac{5}{3}} \Bigl(\frac{B}{3}\Bigr)^3 + \frac{4\cdot 1\cdot 2}{2\cdot 3\cdot 4} A^{-\frac{7}{3}} \Bigl(\frac{B}{3}\Bigr)^4\\
+- \frac{6}{2}\cdot -\frac{3}{3}\cdot \frac{0}{4}\cdot \frac{3}{5} A^{-3} \Bigl(\frac{B}{3}\Bigr)^5 - \frac{8}{2}\cdot -\frac{5}{3}\cdot -\frac{2}{4}\cdot \frac{1}{5}\cdot \frac{4}{6} A^{-\frac{11}{3}} \Bigl(\frac{B}{3}\Bigr)^6 \text{ etc.}
+\end{multline*}
+quae expressio quo clarior reddatur sumamus $A = a^3$ et $B = 3b$ vt prodeat huius aequationis $y^3 = 3by + a^3$ radix
+\begin{align*}
+y = a &+ \frac{b}{a} + \frac{4\cdot 1\cdot 2}{2\cdot 3\cdot 4}\cdot \frac{b^4}{a^7} + \frac{10\cdot 7\cdot 4\cdot 1\cdot 2\cdot 5}{2\cdot 3\cdot 4\cdot 5\cdot 6\cdot 7}\cdot \frac{b^7}{a^{13}}\\
+&+ \frac{16\cdot 13\cdot 10\cdot 7\cdot 4\cdot 1\cdot 2\cdot 5\cdot 8}{2\cdot 3\cdot 4\cdot 5\cdot 6\cdot 7\cdot 8\cdot 9\cdot 10}\cdot \frac{b^{10}}{a^{19}} \text{ etc.}\\
+&- \frac{2\cdot 1}{2\cdot 3}\cdot \frac{b^3}{a^5} - \frac{8\cdot 5\cdot 2\cdot 1\cdot 4}{2\cdot 3\cdot 4\cdot 5\cdot 6}\cdot \frac{b^6}{a^{11}} - \frac{14\cdot 11\cdot 8\cdot 5\cdot 2\cdot 1\cdot 4\cdot 7}{2\cdot 3\cdot 4\cdot 5\cdot 6\cdot 7\cdot 8\cdot 9}\cdot \frac{b^9}{a^{17}}\\
+&- \frac{20\cdot 17\cdot 14\cdot 11\cdot 8\cdot 5\cdot 2\cdot 1\cdot 4\cdot 7\cdot 10}{2\cdot 3\cdot 4\cdot 5\cdot 6\cdot 7\cdot 8\cdot 9\cdot 10\cdot 11\cdot 12}\cdot \frac{b^{12}}{a^{23}} - \text{etc.}
+\end{align*}
+quae ita concinnius repraesentatur:
+\begin{align*}
+y = a &+ \frac{b}{a} + \frac{1}{3}\cdot \frac{b^4}{a^7} + \frac{1}{3}\cdot \frac{7\cdot 10}{6\cdot 7}\cdot \frac{b^7}{a^{13}} + \frac{1}{3}\cdot \frac{7\cdot 10}{6\cdot 7}\cdot \frac{13\cdot 16}{9\cdot 10}\cdot \frac{b^{10}}{a^{19}}\\
+&+ \frac{1}{3}\cdot \frac{7\cdot 10}{6\cdot 7}\cdot \frac{13\cdot 16}{9\cdot 10}\cdot \frac{19\cdot 22}{12\cdot 13}\cdot \frac{b^{13}}{a^{25}}\\
+&- \frac{1}{3}\cdot \frac{b^3}{a^5} - \frac{1}{3}\cdot \frac{5\cdot 8}{5\cdot 6}\cdot \frac{b^6}{a^{11}} - \frac{1}{3}\cdot \frac{5\cdot 8}{5\cdot 6}\cdot \frac{11\cdot 14}{8\cdot 9}\cdot \frac{b^9}{a^{17}}\\
+&- \frac{1}{3}\cdot \frac{5\cdot 8}{5\cdot 6}\cdot \frac{11\cdot 14}{8\cdot 9}\cdot \frac{17\cdot 20}{11\cdot 12}\cdot \frac{b^{12}}{a^{23}} \text{ etc.}
+\end{align*}
+
+\begin{center}{\large XIV.}\end{center}
+
+Hae series accuratiorem euolutionem merentur, ponamus ergo pro priore
+\[
+s = x + \frac{1}{3} x^4 + \frac{1}{3}\cdot \frac{7\cdot 10}{6\cdot 7} x^7 + \ldots\ldots M x^{3n+1} + N x^{3n+4} + \text{etc.}
+\]
+et cum esse debeat $\frac{N}{M} = \frac{6n+1}{3n+3}\cdot \frac{6n+4}{3n+4}$ haec conditio adimpletur hac aequatione differentiali secundi gradus
+\[
+dds = 4x^3 dds + 6xxdxds - 2xsdx^2
+\]
+quae commode per $2xds - sdx$ multiplicata integrabilis euadit; reperitur enim integrando:
+\[
+xds^2 - sdxds + Cdx^2 = 4x^4ds^2 - 4x^3sdxds + xxssdx^2
+\]
+vbi cum sumto $x$ infinite paruo fiat $s = x$ et $\frac{ds}{dx} = 1$ euidens est capi debere $C = 0$ ita vt sit
+\page[15]{65}
+\[
+(xds - sdx)ds = 4x^3(xds - sdx)ds + xxssdx^2 = xx(2xds - sdx)^2
+\]
+seu $\frac{ds^2}{ssdx^2} = \frac{ds}{xsdx} + \frac{x}{1-4x^3}$, vnde radicem extrahendo fit
+\[
+\frac{ds}{sdx} = \frac{1}{2x} + \frac{1}{2x}\sqrt{\frac{1}{1-4x^3}} \text{ ita vt habeamus:}
+\]
+\[
+ls = \frac{1}{2} lx + \frac{1}{2}\int \frac{dx}{x\sqrt{(1-4x^3)}} = \frac{1}{2} lx + \frac{1}{3} l \frac{2x\sqrt{x}}{1+\sqrt{(1-4x^3)}}.
+\]
+Hinc ergo erit $s = x\sqrt[3]{\frac{2}{1+\sqrt{(1-4x^3)}}}$.
+
+\begin{center}{\large XV.}\end{center}
+
+Ponamus ergo $\frac{b}{aa} = x$, vt habeamus
+\begin{align*}
+\frac{y}{a} = 1 + x &+ \frac{1}{3} x^4 + \frac{1}{3}\cdot \frac{7\cdot 10}{6\cdot 7} x^7 + \frac{1}{3}\cdot \frac{7\cdot 10}{6\cdot 7}\cdot \frac{13\cdot 16}{9\cdot 10}\cdot x^{10} + \text{etc.}\\
+&- \frac{1}{3} x^3 - \frac{1}{3}\cdot \frac{5\cdot 8}{5\cdot 6} x^6 - \frac{1}{3}\cdot \frac{5\cdot 8}{5\cdot 6}\cdot \frac{11}{8}\cdot \frac{14}{9} x^9 - \text{etc.}
+\end{align*}
+\[
+\text{seu } \frac{y}{a} = s + 1 - \frac{1}{3} x^3 - \frac{1}{3}\cdot \frac{5\cdot 8}{5\cdot 6} x^6 - \frac{1}{3}\cdot \frac{5\cdot 8}{5\cdot 6}\cdot \frac{11\cdot 14}{8\cdot 9} x^9 - \text{etc.}
+\]
+Ponamus summam seriei $1 - \frac{1}{3} x^3 - \frac{1}{3}\cdot \frac{5}{5}\cdot \frac{8}{6}\cdot x^6 - \text{etc.} = t$ ac reperiemus vt ante, quoniam lex progressionis est eadem:
+\[
+ddt = 4x^3 ddt + 6xxdxdt - 2xtdx^2
+\]
+cuius integrale propterea est quoque
+\[
+xdt^2 - tdxdt = 4x^4dt^2 - 4x^3tdxdt + xxttdx^2
+\]
+quia enim sumto $x$ infinite paruo fit $t = 1$ et $\frac{dt}{dx} = 0$ constans addenda etiam euanescit. Porro ergo integrando adipiscimur:
+\[
+t = x\sqrt[3]{\frac{2}{1-\sqrt{(1-4x^3)}}} \text{ fietque } t = 1 \text{ si } x = 0.
+\]
+\page[16]{66}
+Quocirca pro radice aequationis $y^3 = 3by + a^3$ habebimus:
+\begin{multline*}
+\frac{y}{a} = s + t = x\sqrt[3]{\frac{2}{1+\sqrt{(1-4x^3)}}} + x\sqrt[3]{\frac{2}{1-\sqrt{(1-4x^3)}}}\\
+= \sqrt[3]{\frac{1-\sqrt{(1-4x^3)}}{2}} + \sqrt[3]{\frac{1+\sqrt{(1-4x^3)}}{2}}
+\end{multline*}
+existente $x = \frac{b}{aa}$, ideoque
+\[
+y = \sqrt[3]{\frac{a^3-\sqrt{(a^6-4b^3)}}{2}} + \sqrt[3]{\frac{a^3+\sqrt{(a^6-4b^3)}}{2}}
+\]
+quam eandem expressionem regula Cardani suppeditat.
+
+\begin{center}{\large XVI.}\end{center}
+
+Euoluamus aliud exemplum aequationis cubicae, ponendo $\lambda = 1$ et $\mu = 3$, vt sit $y^3 = Ayy + B$ ac posito $\frac{B}{A^3} = x$, nostra forma dat
+\[
+\frac{y}{A} = 1 + x - \frac{4}{2} x^2 + \frac{6\cdot 7}{2\cdot 3} x^3 - \frac{8\cdot 9\cdot 10}{2\cdot 3\cdot 4} x^4 + \frac{10\cdot 11\cdot 12\cdot 13}{2\cdot 3\cdot 4\cdot 5} x^5 - \text{etc.}
+\]
+quae ad hanc legem reducitur continuitatis
+\[
+\frac{y}{A} - \frac{1}{3} = \frac{2}{3} + x - \frac{4}{2} x^2 + \frac{6\cdot 7}{2\cdot 3} x^3 \ldots\ldots \pm M x^n \mp N x^{n+1}
+\]
+vt sit $N = \frac{3(3n-1)(3n+1)}{(2n+1)(2n+2)} M = \frac{27nn-3}{4nn+6n+2} M$. Ponamus $\frac{y}{A} - \frac{1}{3} = s$, et relatio inter $s$ et $x$ exprimetur per hanc aequationem differentialem secundi gradus:
+\[
+4xxdds + 2xdxds + 27x^3dds + 27x^2dxds - 3xsdx^2 = 0
+\]
+quae per $\frac{2ds}{x}$ multiplicata et integrata praebet:
+\[
+4xds^2 + 27xxds^2 - 3ssdx^2 = Cdx^2 \text{ vnde colligitur}
+\]
+\[
+\frac{ds}{\sqrt{(C+3ss)}} = \frac{dx}{\sqrt{(4x+27xx)}}
+\]
+\page[17]{67}
+cuius integratio dat
+\[
+\frac{1}{\sqrt{3}} l(s\sqrt{3} + \sqrt{(C+3ss)}) = \frac{1}{3\sqrt{3}} l\Bigl(\frac{2}{3\sqrt{3}} + 3x\sqrt{3} + \sqrt{(4x+27xx)}\Bigr)
+\]
+vnde porro elicitur haec aequatio algebraica:
+\begin{align*}
+s = {}& A\Bigl(1 + \frac{27x}{2} + 3\sqrt{\Bigl(3x + \frac{81xx}{4}\Bigr)}\Bigr)^{\frac{1}{3}}\\
+&+ B\Bigl(1 + \frac{27}{2} x - 3\sqrt{\Bigl(3x + \frac{81xx}{4}\Bigr)}\Bigr)^{\frac{1}{3}}
+\end{align*}
+quae euoluta vtique praebet
+\[
+s^3 = 3ABs + (A^3+B^3)\Bigl(1 + \frac{27x}{2}\Bigr) + 3(A^3-B^3)\sqrt{\Bigl(3x + \frac{81xx}{4}\Bigr)}
+\]
+aequatio autem assumta inter $s$ et $x$ erat
+\[
+s^3 = \frac{1}{3} s + \frac{2}{27} + x
+\]
+quae in integrali illo completo continetur sumendo
+\[
+A = B = \frac{1}{3}.
+\]
+
+\begin{center}{\large XVII.}\end{center}
+
+Euolutio haec elegantissima aequationum tribus tantum terminis constantium $1 = \frac{A}{y^\lambda} + \frac{B}{y^\mu}$ eo maiorem attentionem meretur, quod nulla via patet directa, ex serie inuenta in genere valorem summae $y$ inuestigandi, etiamsi tandem haec summa maxime concinna aequatione algebraica exhiberi possit. Quod enim casus hic pro aequationibus quadraticis et cubicis expedire licuit, successus huic circumstantiae soli acceptus est referendus, quod harum aequationum resolutio est in potestate; vnde non immerito suspicari licet, si methodus detegeretur huiusmodi series summandi
+\page[18]{68}
+inde eximia subsidia ad resolutionem aequationum cuiuscunque gradus esse redundatura. Simili autem modo euolutio aequationum quaternis terminis constantium exhiberi potest latissime patens, quae autem ita est comparata, vt singuli termini continuo plura membra contineant, quorum tamen ordo satis est perspicuus.
+
+\begin{center}{\large XVIII.}\end{center}
+
+Si enim in genere haec fuerit proposita aequatio quatuor constans terminis:
+\[
+1 = \frac{A}{y^\lambda} + \frac{B}{y^\mu} + \frac{C}{y^\nu}
+\]
+atque ponamus $y^n = P + Q + R + S + T$ etc. hae partes $P$, $Q$, $R$, $S$, $T$ etc. sequenti modo determinantur:
+\begin{align*}
+P &= A^{\frac{n}{\lambda}}\\
+Q &= \frac{n}{\lambda} A^{\frac{n-\mu}{\lambda}} B + \frac{n}{\lambda} A^{\frac{n-\nu}{\lambda}} C\\
+R &= \left\{\begin{aligned}
+&+ \frac{n(n+\lambda-2\mu)}{1\cdot 2\lambda^2} A^{\frac{n-2\mu}{\lambda}} BB\\
+&+ \frac{2n(n+\lambda-\mu-\nu)}{1\cdot 2\lambda^2} A^{\frac{n-\mu-\nu}{\lambda}} BC\\
+&+ \frac{n(n+\lambda-2\nu)}{1\cdot 2\lambda^2} A^{\frac{n-2\nu}{\lambda}} CC
+\end{aligned}\right.
+\end{align*}
+\page[19]{69}
+\[
+S=\left\{
+\renewcommand{\arraystretch}{2}
+\begin{array}{l}
++\frac{n(n+\lambda-3\mu)(n+2\lambda-3\mu)}{1\cdot 2\cdot 3\lambda^3}A^{\frac{n-3\mu}{\lambda}}B^3\\
++\frac{3n(n+\lambda-2\mu-\nu)(n+2\lambda-2\mu-\nu)}{1\cdot 2\cdot 3\lambda^3}A^{\frac{n-2\mu-\nu}{\lambda}}B^2C\\
++\frac{3n(n+\lambda-\mu-2\nu)(n+2\lambda-\mu-2\nu)}{1\cdot 2\cdot 3\lambda^3}A^{\frac{n-\mu-2\nu}{\lambda}}BC^2\\
++\frac{n(n+\lambda-3\nu)(n+2\lambda-3\nu)}{1\cdot 2\cdot 3\lambda^3}A^{\frac{n-3\nu}{\lambda}}C^3
+\end{array}\right.
+\]
+\[
+T=\left\{
+\renewcommand{\arraystretch}{2}
+\begin{array}{l}
++\frac{n(n+\lambda-4\mu)(n+2\lambda-4\mu)(n+3\lambda-4\mu)}{1\cdot 2\cdot 3\cdot 4\lambda^4}A^{\frac{n-4\mu}{\lambda}}B^4\\
++\frac{4n(n+\lambda-3\mu-\nu)(n+2\lambda-3\mu-\nu)(n+3\lambda-3\mu-\nu)}{1\cdot 2\cdot 3\cdot 4\lambda^4}A^{\frac{n-3\mu-\nu}{\lambda}}B^3C\\
++\frac{6n(n+\lambda-2\mu-2\nu)(n+2\lambda-2\mu-2\nu)(n+3\lambda-2\mu-2\nu)}{1\cdot 2\cdot 3\cdot 4\lambda^4}A^{\frac{n-2\mu-2\nu}{\lambda}}B^2C^2\\
++\frac{4n(n+\lambda-\mu-3\nu)(n+2\lambda-\mu-3\nu)(n+3\lambda-\mu-3\nu)}{1\cdot 2\cdot 3\cdot 4\lambda^4}A^{\frac{n-\mu-3\nu}{\lambda}}BC^3\\
++\frac{n(n+\lambda-4\nu)(n+2\lambda-4\nu)(n+3\lambda-4\nu)}{1\cdot 2\cdot 3\cdot 4\lambda^4}A^{\frac{n-4\nu}{\lambda}}C^4.
+\end{array}\right.
+\]
+
+\begin{center}{\large XIX.}\end{center}
+
+Hinc iam quotcunque aequatio contineat terminos
+\[
+1=\frac{A}{y^\lambda}+\frac{B}{y^\mu}+\frac{C}{y^\nu}+\frac{D}{y^\xi}+\text{ etc.}
+\]
+in genere valor potestatis indefinitae $y^n$ assignari poterit, aequabitur enim seriei ex infinito terminorum numero conflatae, qui ex omnibus quantitatum $B$, $C$, $D$ etc. combinationibus nascuntur. Sufficiet igitur in genere terminum huic combinationi $B^\beta\, C^\gamma\, D^\delta$ etc. respondentem definiuisse, vbi pro $\beta$, $\gamma$, $\delta$ etc. successiue omnes numeri integri positiui
+\page[20]{70}
+a cyphra 0, 1, 2, 3 etc. in infinitum substitui sunt intelligendi. Ad hunc autem terminum inueniendum primo indagari debet numerus combinationum formae $B^\beta\, C^\gamma\, D^\delta$ etc. quem statuamus $=N$ et posita exponentium summa $\beta+\gamma+\delta+\text{etc.}=p$ notum est fore
+\[
+N=\frac{1\cdot 2\cdot 3\cdot\,\cdots\cdots\cdots\cdots\,\cdot p}{1\cdot 2\cdots\beta\cdot 1\cdot 2\cdots\gamma\cdot 1\cdot 2\cdots\delta\text{ etc.}}
+\]
+deinde ponamus breuitatis gratia $\beta\mu+\gamma\nu+\delta\xi+\text{etc.}=q$ atque terminus quaesitus formae $B^\beta\, C^\gamma\, D^\delta$ etc. conueniens erit
+\[
+N\cdot\frac{n}{\lambda}\cdot\frac{n+\lambda-q}{2\lambda}\cdot\frac{n+2\lambda-q}{3\lambda}\cdot\frac{n+3\lambda-q}{4\lambda}\cdots\frac{n+(p-1)\lambda-q}{p\lambda}A^{\frac{n-q}{\lambda}}B^\beta C^\gamma D^\delta\text{ etc.}
+\]
+Omnes ergo hi termini iunctim sumti verum valorem potestatis $y^n$ determinabunt.
+
+\begin{center}{\large XX.}\end{center}
+
+\begin{center}\textit{Euolutio aequationis} $1=\frac{A}{y}+By^3$.\end{center}
+
+Vt exemplum aequationis biquadraticae proferam, hanc aequationem, quae istam formam dat $By^4=y-A$ euolvendam suscipio. Cum igitur sit $\lambda=1$ et $\mu=-3$ hanc adipiscimur seriem,
+\begin{multline*}
+y=A+A^4B+\frac{8}{2}A^7B^2+\frac{11\cdot 12}{2\cdot 3}A^{10}B^3+\frac{14\cdot 15\cdot 16}{2\cdot 3\cdot 4}A^{13}B^4\\
++\frac{17\cdot 18\cdot 19\cdot 20}{2\cdot 3\cdot 4\cdot 5}A^{16}B^5\text{ etc.}
+\end{multline*}
+
+In hac serie quilibet terminus ita pendet a praecedente, vt quisque terminus per praecedentem diuisus praebeat quotum huius formae $4\frac{(4n-3)(4n-2)(4n-1)}{3n(3n-1)(3n+1)}A^3B$, ex quo summatio huius seriei perducitur ad aequationem differentialem
+\page[21]{71}
+tertii gradus, quae facto $A=\frac{3}{4}u$ et $B=\frac{1}{4}$ vt aequatio proposita sit $y^4=4y-3u$ ita se habebit
+\[
+32(1-u^3)d^3y-144uududdy-86udu^2dy+5ydu^3=0
+\]
+sumto scilicet elemento $du$ constante. Quemadmodum autem illa aequatio in hac contineatur, non perspicitur.
+
+\begin{center}{\large XXI.}\end{center}
+
+Obseruo autem hanc aequationem integrabilem reddi si multiplicetur per $y$, singuli enim termini quatenus fieri potest integrati praebent vt sequitur:
+\[
+\int yd^3y=yddy-\frac{1}{2}dy^2\ [\text{per }32]
+\]
+\begin{multline*}
+\int u^3yd^3y=u^3yddy-\frac{1}{2}u^3dy^2-3uuydudy+3uy^2du^2+\frac{9}{2}\int uududy^2\\
+-3\int yydu^{\text{\sic{$2$}}}\ [\text{per }-32]
+\end{multline*}
+\note{the last term should have $du^3$}
+\[
+\int uuyduddy=uuydudy-uyydu^2-\int uududy^2\mathrel{\text{\sic{$-$}}}\int yydu^3\ [\text{per}-144]
+\]
+\note{the last sign should be $+$}
+\[
+\int udu^2ydy=\frac{1}{2}uy^2du^2-\frac{1}{2}\int yydu^3\ [\text{per }-86]
+\]
+\[
+\int yydu^3=\int yydu^3\ [\text{per }5]
+\]
+vnde nascitur haec forma integrata
+\[
+16(1-u^3)(2yddy-dy^2)-48uuydudy+5uy^2\text{\sic{$du$}}=Cdu^2
+\]
+\note{for $du^2$}
+quae ponendo $y=zz$, ob $yy=z^4$, $ydy=2z^3dz$ et $yddy+dy^2=yddy+4zzdz^2=2z^3ddz+6zzdz^2$ ideoque $2yddy=4z^3ddz+4zzdz^2$ seu $2yddy-dy^2=4z^3ddz$ induit hanc formam
+\[
+64(1-u^3)z^3ddz-96uuz^3dudz+5uz^4du^2=Cdu^2
+\]
+\[
+\text{vel }64(1-u^3)ddz-96uududz+5uzdu^2=\frac{Cdu^2}{z^3}
+\]
+quae ergo hanc aequationem integralem $z^8=\text{\sic{$3$}}zz-3u$ \note{for $4zz$}
+\page[22]{72}
+in se complectitur; idque casu quo constans $C=-9$, propterea quod est $y=\frac{3}{4}u+\frac{3^4}{4^5}u^4+\frac{3^7}{4^8}u^7+$ etc. ideoque sumto $u$ infinite paruo $z=\frac{1}{2}\sqrt{3u}$.
+
+\begin{center}{\large XXII.}\end{center}
+
+Cum nulla via pateat, hanc aequationem differentialem secundi gradus vlterius reducendi, operae pretium erit inuestigare, quomodo et quatenus ea cum aequatione finita $z^8=4zz-3u$ conueniat. In hunc finem repraesentemus aequationem differentialem hac forma:
+\[
+Lz^3ddz+Mz^3dudz+Nz^4du^2=Cdu^2
+\]
+vt sit $L=64(1-u^3)$; $M=-96uu$; et $N=5u$ at aequatio finita differentiata dat
+\[
+8z^7dz=8zdz-3du\text{ seu }8dz(u-zz)=zdu
+\]
+vnde fit porro differentiando:
+\[
+8ddz(u-zz)=16zdz^2-7dudz=\frac{9z^3-7uz}{8(u-zz)^2}du^2.
+\]
+Cum ergo sit
+\[
+\frac{dz}{du}=\frac{z}{8(u-zz)}\text{ et }\frac{ddz}{du^2}=\frac{9z^3-7uz}{64(u-zz)^3}
+\]
+prodibit facta substitutione haec aequatio
+\[
+\frac{(1-u^3)z^4(9zz-7u)}{(u-zz)^3}-\frac{12uuz^4}{u-zz}+5uz^4=C\text{ seu}
+\]
+\[
+(1-u^3)z^4(9zz-7u)-(7uu+5uzz)z^4(u-zz)^2\mathbin{\text{\sic{$+$}}}C(u-zz)^3=0
+\]
+\note{the sign before $C$ should be $-$}
+quae euoluta et ope aequationis $z^8=4zz-3u$ ad potestates ipsius $z$ octaua minores depressa perducit ad hanc:
+\[
+(9+C)z^6-3(9+C)uz^4+3\text{\sic{$(9+C$}}uuzz-(9+C)u^3=0
+\]
+\note{closing bracket missing after $C$ in the third term}
+cui valor $C=-9$ manifesto satisfacit.
+
+\page[23]{73}
+\begin{center}{\large XXIII.}\end{center}
+
+Plus autem hinc concludere non licet, quam aequationem hanc $z^8=4zz-3u$ contineri in hac aequatione differentio-differentiali:
+\[
+64(1-u^3)z^3ddz-96uuz^3dudz+5uz^4du^2=Cdu^2
+\]
+casu quo $C=-9$, interim tamen ne hoc quidem casu integrale completum exhibere licet, in quod praeterea duae quantitates constantes ingrediantur. Multo minus autem in genere quicunque valor ipsi $C$ tribuatur, integrationem sperare poterimus cum ne casu quidem $C=0$, methodis cognitis integrationem admittat. Ex quo intelligimus si aequationes algebraicae, quarum radices hic ad series infinitas perduximus, tertium gradum superent, serierum inde natarum summas nullius methodi adhuc cognitae ope inuestigari posse.
+
+\begin{center}{\large XXIV.}\end{center}
+
+Coronidis loco adiungam problema inuersum, quo proposita huiusmodi aequatione cubica $y^3+py+q=0$, inuestigari oporteat aequationem differentialem secundi ordinis huius formae $ddy+Qdy+Ry=0$, in qua illa contineatur: quae inuestigatio semper succedit; differentiatione enim bis instituta, indeque hic loco $dy$ et $ddy$ valoribus substitutis, vt termini prodeant solam quantitatem $y$ eiusque potestates continentes, quas ope aequationis $y^3+py+q=0$ infra tertiam deprimere licebit: quo facto seorsim ad nihilum redigantur partes cum ab
+\page[24]{74}
+$y$ liberae, tum vero ipsam $y$ eiusque quadratum $yy$ continentes, vbi commode eueniet, vt simul ac binis conditionibus fuerit satisfactum, tertia sponte adimpleatur. Hoc autem modo calculum instituendo reperietur:
+\[
+Q=\frac{18ppqdp^2-2(8p^3-27qq)dpdq-54pqdq^2}{(3qdp-2pdq)(4p^3+27qq)}+\frac{2pddq-3qddp}{3qdp-2pdq}
+\]
+\[
+R=\frac{6p(dq^3+pdp^2dq-qdp^3)}{(3qdp-2pdq)(4p^3+27qq)}+\frac{dqddp-dpddq}{3qdp-2pdq}
+\]
+
+Haec autem aequatio per $\frac{4p^3+27qq}{(3qdp-2pdq)^2}(2pdy-ydp)$ multiplicata integrabilis redditur, indeque porro pro $y$ aequatio cubica latius patens quam proposita elicietur.
+
+\begin{center}{\large XXV.}\end{center}
+
+Aequatio differentialis secundi gradus magis fit concinna si ponatur $qq=\frac{4p^3x}{\text{\sic{$17$}}}$, \note{for $27$} fiet enim
+\begin{multline*}
+ddy-dy\left(\frac{ddx}{dx}+\frac{dp}{p}-\frac{dx}{2x}-\frac{dx}{2(1+x)}\right)+y\left(\frac{dpddx}{2pdx}-\frac{ddp}{2p}+\frac{3dp^2}{4pp}\right.\\
+\left.-\frac{dpdx}{4px}-\frac{dpdx}{4p(1+x)}-\frac{\text{\sic{$-$}}dx^2}{36x(1+x)}\right)=0
+\end{multline*}
+\note{the minus sign in the last numerator is superfluous}
+quae per $\frac{x(1+x)}{ppdx^2}(2pdy-ydp)$ multiplicata et integrata praebet
+\[
+\frac{x(1+x)}{pdx^2}\left(dy-\frac{ydp}{2p}\right)^2=\frac{C}{18}+\frac{yy}{18p}
+\]
+et ponendo $y=z\sqrt{p}$ hinc reperitur
+\[
+\frac{3dz\sqrt{2}}{\sqrt{(C+zz)}}=\frac{dx}{\sqrt{x(1+x)}}
+\]
+quae denuo integrata dat:
+\[
+(z+\sqrt{(C+zz)})^3=D\left(\frac{1}{2}+x+\sqrt{x(1+x)}\right)
+\]
+unde tandem eruitur:
+\[
+z=\frac{y}{\sqrt{p}}=A\left(\frac{1}{2}+x+\sqrt{x(1+x)}\right)^{\frac{1}{3}}+B\left(\frac{1}{2}+x-\sqrt{x(1+x)}\right)^{\frac{1}{3}}
+\]
+ac cubo sumendo
+\[
+z^3=\frac{3}{4}ABz+(A^3+B^3)\left(\frac{1}{2}+x\right)+(A^3-B^3)\sqrt{x(1+x)}.
+\]
+
+\end{document}
