@@ -1,0 +1,319 @@
+\documentclass[11pt]{article}
+\usepackage{iftex}
+\ifPDFTeX
+% pdfLaTeX (Hexagon compiles with it): Charter in Type 1, Latin Modern for the monospace.
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{XCharter}
+\usepackage[latin,english]{babel}
+% The Lean excerpt (verbatim) contains these characters, which T1 lacks.
+\usepackage{newunicodechar}
+\newunicodechar{≠}{\ensuremath{\neq}}
+\newunicodechar{¬}{\ensuremath{\neg}}
+\newunicodechar{∀}{\ensuremath{\forall}}
+\newunicodechar{ℤ}{\ensuremath{\mathbb{Z}}}
+\newunicodechar{α}{\ensuremath{\alpha}}
+\newunicodechar{β}{\ensuremath{\beta}}
+\newunicodechar{→}{\ensuremath{\to}}
+\newunicodechar{↔}{\ensuremath{\leftrightarrow}}
+\else
+\usepackage{fontspec}
+% XCharter and DejaVu Sans Mono, loaded by their files from tectonic's distribution, so that the
+% PDF does not depend on the fonts of the machine.
+\setmainfont{XCharter}[Extension=.otf, UprightFont=*-Roman, BoldFont=*-Bold, ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic]
+\setmonofont{DejaVuSansMono}[Extension=.ttf, BoldFont=*-Bold, ItalicFont=*-Oblique, BoldItalicFont=*-BoldOblique, Scale=0.82]
+\usepackage{polyglossia}\setmainlanguage{english}\setotherlanguages{latin}
+\fi
+\usepackage{microtype}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{setspace}\setstretch{1.1}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage[most]{tcolorbox}
+
+\newtcolorbox{statement}[1][]{enhanced, breakable, colback=white, colframe=black!55, boxrule=0.6pt, arc=0pt,
+  left=6pt, right=6pt, top=3pt, bottom=3pt, before skip=8pt, after skip=8pt,
+  title={#1}, coltitle=black, colbacktitle=black!6, fonttitle=\small\bfseries}
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}[proposition]{Theorem}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+% The Lean file is cited at the commit this note describes, not at main, which moves on.
+\newcommand{\leancommit}{5bc5eb2}
+\newcommand{\lean}[2]{\href{https://github.com/Commutator-IO/EulerArchivesProofs/blob/\leancommit/Euler/#1/#2.lean}{\texttt{Euler/#1/#2.lean}}}
+% A declaration name, breakable after its underscores.
+\makeatletter\g@addto@macro\UrlBreaks{\do\_}\makeatother
+\newcommand{\decl}[1]{\nolinkurl{#1}}
+\newcommand{\q}[1]{«\,#1\,»}
+\newcommand{\la}[1]{\textlatin{\emph{#1}}}
+\newcommand{\TODO}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
+
+\title{A forgotten zero in Euler's memoir on fourth powers\\ (E98, \emph{Theorematum quorundam arithmeticorum demonstrationes}, 1747)}
+\author{Michel Hua\\[2pt]\small Independent researcher, Paris, France\thanks{ORCID 0009-0002-8304-0683. This text, the transcription it reads and the Lean proofs it cites were written by Claude (Anthropic) under the author's direction.}}
+\date{Draft, 22 December 2026}
+
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent In E98 (printed 1747) Euler proves that several forms of the fourth degree are never
+squares. Theorem~9 is general: from the hypothesis that $a^4 + kb^4$ is never a square, it and
+its Corollaries~1--3 deduce the same for other forms, among them
+$\alpha^3\beta x^4 + k\alpha\beta^3y^4$. That last deduction fails for $k = 4$. The hypothesis
+holds, as Euler himself shows nine pages earlier, but $8 + 8 = 16$ is a value of the form. We show
+that the deduction is right for every other~$k$, except $k = 4t^4$, and we give a direct proof by
+a single identity. The gap is a square equal to zero, which the proof of Theorem~9 cannot
+take as its starting point. Euler applies the corollaries only to $k = 1$, $-1$ and~$2$, so none of
+his later results depends on the case $k = 4$. The corrected statement is proved in Lean.
+\par\medskip\noindent\textit{2020 Mathematics Subject Classification.} 01A50; 11D25, 11G05.\par
+\noindent\textit{Keywords.} Euler, E98, fourth powers, infinite descent, quartic Diophantine
+equations, history of number theory, Lean.
+\end{abstract}
+
+\section{The page}\label{sec:page}
+
+\la{Theorematum quorundam arithmeticorum demonstrationes}~\cite{e98,archive} appeared in the
+\emph{Commentarii academiae scientiarum Petropolitanae}~10 (for 1738, printed 1747), pp.~125--146.
+It proves by descent that neither a sum nor a difference of two fourth powers is a square, apart
+from trivial cases, and draws from this a long list of forms that \q{can never become squares}.
+Page numbers below are those of the first printing, read on the scan of the Euler
+Archive~\cite{archive}.
+
+On p.~143 (Figure~\ref{fig:p143}) the method becomes general, with a coefficient~$k$.
+
+\begin{statement}[E98, Theorem 9 (p. 143) and Corollaries 1--3 (pp. 143--144)]
+\textbf{Theorem 9.} If the form $a^4 + kb^4$ cannot be a square, then the form
+$2k\alpha\beta^3y^4 - 2\alpha^3\beta x^4$ cannot be made a square in any way.
+
+\smallskip\noindent\textbf{Corollary 1.} Then $x^4 - 4ky^4$ cannot be a square; from this it
+follows further that $2\alpha^3\beta x^4 + 8k\alpha\beta^3y^4$ cannot become a square.
+
+\smallskip\noindent\textbf{Corollary 2.} The same two conclusions, reached in another way.
+
+\smallskip\noindent\textbf{Corollary 3.} So, if $a^4 + kb^4$ cannot be a square, neither
+$2k\alpha\beta^3y^4 - 2\alpha^3\beta x^4$ nor $\alpha^3\beta x^4 + k\alpha\beta^3y^4$ can be a
+square; the latter follows on writing $2\alpha$ for~$\alpha$.
+\end{statement}
+
+\noindent (Our translation, with the misprints corrected: the theorem has $4^4$ for $y^4$, and
+Corollary~1 has $2\alpha^2$ for $2\alpha^3$ in a denominator and a capital $K$ for~$k$.)
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.66\textwidth]{fig-p143.png}
+\caption{E98, p.~143 of the 1747 printing: Theorem~9 with its Corollaries 1 and~2. The letter
+that looks like a cut~$6$ is~$\beta$. Facsimile from the scan of the Euler
+Archive~\cite{archive}.}\label{fig:p143}
+\end{figure}
+
+Euler leaves some conventions unsaid. The letters stand for integers other than zero, since
+$a^4 + kb^4$ is a square for $b = 0$. The value~$0$ needs more care. It is a square, and the form
+of Theorem~9 takes it: for $k = 1$ and all letters equal to~$1$ its value is $2 - 2 = 0$. We read
+the conclusions as speaking of squares other than zero, the reading most favourable to Euler. It
+does not save the corollaries.
+
+\section{The counterexample}\label{sec:counter}
+
+Take $k = 4$. The form $a^4 + 4b^4$ is never a square: this is Theorem~2, Corollary~4, of the
+same memoir (p.~134), where Euler writes it $4x^4 + y^4$, and it is number~VII in his list on that page.
+So the hypothesis of Theorem~9 holds. But with $\alpha = 2$ and $\beta = x = y = 1$,
+\[
+\alpha^3\beta x^4 + 4\alpha\beta^3y^4 = 8 + 8 = 4^2,
+\]
+against Corollary~3; and with $\alpha = \beta = y = 1$ and $x = 2$,
+\[
+2\alpha^3\beta x^4 + 32\alpha\beta^3y^4 = 32 + 32 = 8^2,
+\]
+against Corollaries 1 and~2.
+
+\paragraph{Where the argument breaks.} Euler applies Theorem~9 twice. The first application
+yields that $x^4 - 4ky^4$ is not a square. The second takes this as a new hypothesis, with $-4k$
+in place of~$k$, and yields the form $2\alpha^3\beta x^4 + 8k\alpha\beta^3y^4$. What the first
+step establishes, however, is that $x^4 - 4ky^4$ is not a square \emph{other than zero}. For
+$k = 4$ it is $x^4 - 16y^4$, which vanishes for $x = 2y$, and the second step does not survive
+this.
+
+One can watch it fail. The proof of Theorem~9 supposes $a^4 + kb^4$ to be the square of
+$a^2 + \frac mnb^2$, which gives
+\[
+\frac{b^2}{a^2} = \frac{2mn}{kn^2 - m^2},
+\]
+and takes the right side, or $2mn(kn^2 - m^2)$, to be a square only if $a^4 + kb^4$ is one. Put $-16$ for
+$k$, and $a = 2$, $b = 1$. The root is zero, $\frac mn = -4$, and with $m = -4$, $n = 1$ the
+product $2mn(-16n^2 - m^2)$ is $(-8)(-32) = 256 = 16^2$. The zero square, which looks harmless,
+has turned into a square that is not zero.
+
+\section{The corrected statement}\label{sec:rule}
+
+\begin{theorem}\label{thm:main}
+Let $k$ be an integer such that $a^4 + kb^4$ is not a square for any nonzero integers $a$, $b$.
+The following are equivalent:
+\begin{enumerate}
+\item for all nonzero integers $\alpha, \beta, x, y$, the number
+$\alpha^3\beta x^4 + k\alpha\beta^3y^4$ is not a square other than zero;
+\item $k$ is not of the form $4t^4$ with $t$ an integer.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Note first that $k \neq 0$, since $1^4 + 0\cdot1^4$ is a square.
+
+Suppose $k = 4t^4$; then $t \neq 0$. For $\alpha = 2$, $\beta = y = 1$ and $x = t$ the form is
+$8t^4 + 8t^4 = (4t^2)^2$, so (1) fails.
+
+Conversely, suppose that $\alpha^3\beta x^4 + k\alpha\beta^3y^4 = z^2$ with
+$\alpha, \beta, x, y, z$ all nonzero. Put $U = \alpha^2x^4$ and $V = k\beta^2y^4$, so that
+$z^2 = \alpha\beta(U + V)$. The identity
+\begin{equation}\label{eq:id}
+(U - V)^4 + 16\,UV\,(U + V)^2 = (U^2 + 6UV + V^2)^2
+\end{equation}
+holds because, with $s = (U + V)^2$ and $p = 4UV$, it reads $(s - p)^2 + 4ps = (s + p)^2$. Now put
+$a = U - V$ and $b = 2xyz$. Then
+$kb^4 = 16k\,x^4y^4\,\alpha^2\beta^2(U + V)^2 = 16\,UV\,(U + V)^2$, and \eqref{eq:id} says that
+$a^4 + kb^4$ is a square. As $b \neq 0$, the hypothesis forces $a = 0$, that is
+$\alpha^2x^4 = k\beta^2y^4$. Then $z^2 = 2\alpha\beta U$, so $2\alpha\beta$ is the square of
+a rational number and is positive. Let
+\[
+r = \frac{\alpha x^2}{\beta y^2} = \alpha\beta\Bigl(\frac{x}{\beta y}\Bigr)^2 > 0 .
+\]
+We have $r^2 = k$, so $r$ is an integer; and $2r$ is the square of a rational number, hence of an
+even integer $2t$. So $r = 2t^2$ and $k = 4t^4$.
+\end{proof}
+
+The exceptions do occur: $a^4 + 4t^4b^4 = a^4 + 4(tb)^4$ is never a square for $t \neq 0$, by
+Euler's own result for $k = 4$. The theorem applies to Corollaries 1 and~2 as well. At $2\alpha$
+in place of $\alpha$, the form $2\alpha^3\beta x^4 + 8k\alpha\beta^3y^4$ becomes $16$ times the form of
+Corollary~3; conversely, four times the first form is a value of the second:
+\[
+4\,(2\alpha^3\beta x^4 + 8k\alpha\beta^3y^4) = (2\alpha)^3\beta x^4 + k\,(2\alpha)\,\beta^3(2y)^4 .
+\]
+The first conclusion of Corollary~1, on $x^4 - 4ky^4$, is right for every~$k$ if the square zero is
+set aside, since
+\[
+(x^4 - 4ky^4)^2 + k(2xy)^4 = (x^4 + 4ky^4)^2 .
+\]
+
+\begin{remark}
+In present-day terms, a nonzero square value of $\alpha^3\beta x^4 + k\alpha\beta^3y^4$ gives a rational point
+$P$ with $X = \alpha x^2/(\beta y^2)$ and $Y \neq 0$ on the elliptic curve $Y^2 = X^3 + kX$, and
+the pair $(a, b)$ in the proof comes from the duplication formula: the first coordinate of $2P$ is
+\[
+\Bigl(\frac{X^2 - k}{2Y}\Bigr)^2 = \Bigl(\frac ab\Bigr)^2 .
+\]
+The case $a = 0$ is the case $2P = (0, 0)$, in which $P$ has order~$4$. That such a point exists
+only for $k = 4t^4$, where it is $(2t^2, \pm4t^3)$, is a standard fact on the torsion of these
+curves~\cite[Prop.~X.6.1]{silverman}. Euler's exception is this point.
+\end{remark}
+
+\section{What depends on it}\label{sec:after}
+
+Nothing later in the memoir uses $k = 4$. Corollaries 4, 5 and~6 (p.~144) take $k = 1$, $-1$
+and~$2$, none of them of the form $4t^4$, and the six general forms of the Scholion on the same page
+are those of these three cases.
+
+The case $k = -1$ has a simpler oversight of its own. The hypothesis there is that $a^4 - b^4$ is not a square, which is
+true for $a \neq b$ only, and one of the two forms deduced, $2\alpha^3\beta x^4 + 2\alpha\beta^3y^4$,
+has the value~$4$ when all the letters are~$1$. The same happens with $2ab(a^2 + b^2)$ in Theorem~2, Corollary~5
+(p.~134), for $a = b$. Here Euler knew the exception: Theorem~3, at the foot of the same page,
+says that $2a^4 + 2b^4$ is not a square \q{unless $a = b$}. The case $k = 4$ is of another kind,
+because its hypothesis is true without exception; the zero enters only at the intermediate step.
+
+\section{The literature}\label{sec:lit}
+
+The corollaries were reprinted and translated several times. The following repeat them
+without a remark on this point.
+\begin{itemize}
+\item The \emph{Commentationes arithmeticae collectae} of 1849~\cite{ca}, vol.~1, where E98 is the
+memoir on pp.~24--34 and Theorem~9 is on p.~32.
+\item The \emph{Opera Omnia}, Series~I, vol.~2, edited by F.~Rudio (1915)~\cite{oo}, p.~55.
+\item The German translation by A.~Aycock (2012)~\cite{aycock}, the Portuguese one by
+M.~M.~da~C.~Cardoso (2018)~\cite{cardoso} and the English one by P.~R.~Bialek
+(2020)~\cite{bialek}. The last states Corollary~3 under another hypothesis, that $x^4 - 4ky^4$
+cannot be a square. With zero counted as a square, the corollary is then true, since $k = 4t^4$ is
+excluded; but the first printing has $a^4 + kb^4$.
+\end{itemize}
+We found no mention of the slip in the preface of the \emph{Opera Omnia} volume, nor in Dickson's
+\emph{History}~\cite{dickson}, vol.~II, ch.~XXII, on equations of degree four.
+Two likely places for a remark have not been seen: the chapter on E98 in C.~E.~Sandifer's
+\emph{The Early Mathematics of Leonhard Euler}~\cite{sandifer}, and A.~Weil's \emph{Number
+Theory}~\cite{weil}. We therefore do not claim that the slip has gone unnoticed.
+\TODO{read Sandifer's chapter on E98 and Weil before submission}
+
+\section{The Lean check}\label{sec:lean}
+
+The file \lean{NumberTheory}{E098} in
+\href{https://github.com/Commutator-IO/EulerArchivesProofs}{EulerArchivesProofs}, built on
+Mathlib~\cite{mathlib}, contains:
+\begin{itemize}
+\item \decl{theorem_nine}: Theorem~9, for squares other than zero;
+\item \decl{corollary_one_first}, \decl{corollary_one} and \decl{corollary_three}: the
+corollaries, the last two under the condition that $4k$ is not a fourth power, which is the same as
+$k \neq 4t^4$;
+\item \decl{four_never}: $a^4 + 4b^4$ is never a square, proved by descent;
+\item \decl{corollaries_fail} and \decl{corollaries_fail_family}: the counterexamples for $k = 4$
+and for $k = 4t^4$;
+\item \decl{corollary_three_iff}: Theorem~\ref{thm:main}.
+\end{itemize}
+The last statement reads as follows, where \texttt{Never k} is the hypothesis that
+$a^4 + kb^4$ is not a square for nonzero $a$ and~$b$:
+\begingroup\footnotesize
+\begin{verbatim}
+theorem corollary_three_iff {k : ℤ} (h : Never k) :
+    (∀ α β x y : ℤ, α ≠ 0 → β ≠ 0 → x ≠ 0 → y ≠ 0 →
+      α ^ 3 * β * x ^ 4 + k * α * β ^ 3 * y ^ 4 ≠ 0 →
+      ¬ IsSquare (α ^ 3 * β * x ^ 4 + k * α * β ^ 3 * y ^ 4)) ↔ ∀ t : ℤ, k ≠ 4 * t ^ 4
+\end{verbatim}
+\endgroup
+\noindent The Lean proof follows Euler's route through $x^4 - 4ky^4$; the shorter proof given
+above, by identity~\eqref{eq:id}, is not the one formalised. The links point to commit
+\texttt{\leancommit}. The file contains no \texttt{sorry} and adds no axiom.
+
+\section{Closing remark}
+
+Elsewhere in the memoir Euler is careful about trivial squares: he sets aside $b = 0$ and, in
+Theorem~3, $a = b$. In Theorem~9 the variables no longer come with such a warning, and the general~$k$
+hides that $x^4 - 4ky^4$ can vanish. The repair costs one excluded family, and the excluded
+case is the one in which doubling a point on $Y^2 = X^3 + kX$ gives $(0, 0)$.
+
+\TODO{human check of pp.~134, 143 and 144 against the scan, to be stated here once done}
+
+{\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}
+\bibitem{e98} L.~Euler, Theorematum quorundam arithmeticorum demonstrationes (E98),
+\emph{Commentarii academiae scientiarum Petropolitanae}~10 (1738, printed 1747), 125--146.
+\bibitem{archive} The Euler Archive, University of the Pacific, record of E98,
+\url{https://scholarlycommons.pacific.edu/euler-works/98/}.
+\bibitem{ca} L.~Euler, \emph{Commentationes arithmeticae collectae}, ed.\ P.~H.~Fuss and N.~Fuss,
+vol.~1, Academia scientiarum, St.~Petersburg, 1849; E98 at pp.~24--34.
+\bibitem{oo} L.~Euler, \emph{Commentationes arithmeticae}, vol.~1, ed.\ F.~Rudio, \emph{Opera
+Omnia}, Series~I, vol.~2, Teubner, Leipzig and Berlin, 1915; E98 at pp.~38--58.
+\bibitem{aycock} L.~Euler, Beweise bestimmter zahlentheoretischer Theoreme, translated by
+A.~Aycock, typeset by A.~Diener, 2012,
+\href{https://arxiv.org/abs/1202.3808}{arXiv:1202.3808}.
+\bibitem{cardoso} L.~Euler, Demonstrações de alguns teoremas aritméticos, translated by
+M.~Marcelo da C.~Cardoso, PDF, 26~pp., 2018, Euler Archive~\cite{archive}.
+\bibitem{bialek} L.~Euler, Proofs of certain arithmetic theorems, translated by P.~R.~Bialek,
+PDF, 20~pp., 2020, Euler Archive~\cite{archive}.
+\bibitem{dickson} L.~E.~Dickson, \emph{History of the Theory of Numbers}, vol.~II,
+\emph{Diophantine Analysis}, Carnegie Institution of Washington, 1920.
+\bibitem{silverman} J.~H.~Silverman, \emph{The Arithmetic of Elliptic Curves}, 2nd ed., Graduate
+Texts in Mathematics~106, Springer, 2009.
+\bibitem{sandifer} C.~E.~Sandifer, \emph{The Early Mathematics of Leonhard Euler}, Spectrum,
+Mathematical Association of America, 2007; chapter on E98 (not consulted).
+\bibitem{weil} A.~Weil, \emph{Number Theory: An Approach through History from Hammurapi to
+Legendre}, Birkhäuser, Boston, 1984 (not consulted).
+\bibitem{mathlib} The mathlib Community, The Lean mathematical library, in \emph{Proceedings of the
+9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)}, 367--381,
+\href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}.
+\end{thebibliography}
+}
+
+\end{document}
