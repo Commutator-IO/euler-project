@@ -42,7 +42,7 @@ MAX_IMG_TOKENS = 4784   # the API scales larger images down to this
 MAX_OUT = {"t": 40000, "v": 24000}
 MAX_BYTES = 200_000_000  # base64 per batch; the API's limit is 256 MB
 SKIP = {627}            # the Archive's scan of E627 is another work
-SIDEWAYS = {562, 588, 591, 720, 721}  # scans of two printed pages, lying on their side: turned a quarter anticlockwise
+SIDEWAYS = {218, 562, 588, 591, 720, 721}  # scans of two printed pages, lying on their side: turned a quarter anticlockwise
 
 RULES = r"""You transcribe printed works of Leonhard Euler (1726-1862) from page images into LaTeX.
 
