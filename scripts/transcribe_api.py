@@ -51,8 +51,13 @@ RULES = r"""You transcribe printed works of Leonhard Euler (1726-1862) from page
 - Keep the spelling, u/v and i/j, capitals, abbreviations, punctuation and paragraphs as printed. Normalise only:
   long s to s, the printer's -+ to +, words broken across lines or pages joined.
 - Begin each printed page with \page[N]{P}: N is the scan number given before the image, P the printed page number.
-- Mathematics in TeX as printed: aa stays aa, l for the logarithm stays l, full stops between factors as \cdot.
+  Leave a blank line before it only if a new paragraph begins with the page.
+- Mathematics in TeX as printed: aa stays aa, l for the logarithm stays l, full stops between factors as \cdot,
+  but the full stop after a differential sign (\partial . pzz) as a full stop. Roots with \sqrt or \sqrt[n], keeping
+  the printed brackets: \sqrt{(aa+bb)}. Capital letters as plain math letters, whatever their type.
   Displays in \[...\] or align*. No line may be wider than about 16 cm: break long displays with multline* or aligned.
+- Read every digit and exponent from its shape, not from what the calculation requires: small 3 and 5 are easily
+  confused, and where they contradict the calculation the print is transcribed.
 - A misprint is kept as \sic{...}, with a short English \note{...} only if the correction is certain. Inside
   mathematics wrap these text macros: \text{\sic{$5$}}.
 - Figures and plates: \figureplace{Fig. 2: a few words}. Headings: \begin{center}{\large ...}\end{center}.
@@ -67,12 +72,14 @@ follows, and leave out at the start the end of a word begun before.
 
 Answer exactly in this form:
 <language>la, fr, de, it or en</language>
-<source>short form of the periodical or book with its year of publication, from the catalogue entry only</source>
+<source>periodical or book, volume and year of publication, from the catalogue entry only, in the form
+Nova Acta Acad. Petrop. 6 (1790)</source>
 <skipped>scan pages among {a} to {b} that hold nothing of this work, comma-separated, or empty</skipped>
 <latex>
 the transcription
 </latex>
-<remarks>one per line: misprints, doubtful places, missing pages, apparent errors of Euler's own with the reason</remarks>
+<remarks>one per line: misprints, doubtful places, missing pages, apparent errors of Euler's own with the reason;
+nothing on where this part begins or ends</remarks>
 """
 
 V_TASK = r"""Below is a first transcription of scan pages {a} to {b} of E{n}. Read it against the images, character by
@@ -395,6 +402,12 @@ def tex_escape(s):
     return re.sub(r"([&%#_$])", r"\\\1", s)
 
 
+def join_pages(body):
+    """Take out the blank line before a page mark where the sentence runs on, which would begin a paragraph."""
+    mark = r"(\\page\[\d+\]\{[^{}]*\})"
+    return re.sub(rf"\n\s*\n{mark}\s*(?=[a-z$]|\\\[|\\begin\{{(?:align|multline|gather)|\\sic\{{[a-z])", r"\n\1\n", body)
+
+
 def assemble(n, meta):
     """Return (tex, number of corrections applied, problems)."""
     _, total = scan(n)
@@ -418,7 +431,7 @@ def assemble(n, meta):
         langs.append(t["language"][:2].lower())
         source = source or t["source"]
         remarks += [x.strip("- ") for x in t["remarks"].splitlines() if x.strip()]
-    body = "\n\n".join(parts)
+    body = join_pages("\n\n".join(parts))
     bad = FORBIDDEN.search(body)
     if bad:
         raise ValueError(f"command not allowed in a transcription: {bad.group(0)}")
@@ -426,7 +439,7 @@ def assemble(n, meta):
     printed = re.findall(r"\\page\[\d+\]\{([^{}]*)\}", body) or ["?"]
     meta["first"], meta["last"] = printed[0], printed[-1]
     head = [f"Transcription — Leonhard Euler, E{n}. Catalogue entry: {entry(n)}",
-            f"From the scan of the original printing: Euler Archive, "
+            f"From the scan in the Euler Archive, "
             f"https://scholarlycommons.pacific.edu/euler-works/{n}/ (archives/E{n:03d}.pdf, {total} PDF pages).",
             f"Pass: Claude, {datetime.date.today()} — by scripts/transcribe_api.py: one reading and one second reading "
             f"against the scan ({applied} corrections), unchecked by a human.",
