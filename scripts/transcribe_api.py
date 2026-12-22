@@ -42,6 +42,7 @@ MAX_IMG_TOKENS = 4784   # the API scales larger images down to this
 MAX_OUT = {"t": 40000, "v": 24000}
 MAX_BYTES = 200_000_000  # base64 per batch; the API's limit is 256 MB
 SKIP = {627}            # the Archive's scan of E627 is another work
+SIDEWAYS = {562, 588, 591, 720, 721}  # scans of two printed pages, lying on their side: turned a quarter anticlockwise
 
 RULES = r"""You transcribe printed works of Leonhard Euler (1726-1862) from page images into LaTeX.
 
@@ -184,6 +185,10 @@ def image(n, p):
         f.parent.mkdir(parents=True, exist_ok=True)
         subprocess.run(["pdftoppm", "-gray", "-png", "-singlefile", "-scale-to", str(EDGE), "-f", str(p), "-l", str(p),
                         ARCH / f"E{n:03d}.pdf", f.with_suffix("")], check=True)
+        if n in SIDEWAYS:
+            with Image.open(f) as im:
+                turned = im.transpose(Image.Transpose.ROTATE_90)
+            turned.save(f)
     with Image.open(f) as im:
         w, h = im.size
     tokens = min(MAX_IMG_TOKENS, math.ceil(w / 28) * math.ceil(h / 28))
