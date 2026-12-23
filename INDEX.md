@@ -128,6 +128,7 @@
 | [193](transcripts/E193/E193.tex) | De perturbatione motus planetarum ab eorum figura non sphaerica oriunda | Novi Comm. Acad. Petrop. 3 (1753) | 235–253 (238–239, 244–245 not in the scan) | Claude, 2026-12-24 | 22 | 4 |
 | [195](transcripts/E195/E195.tex) | De motu tautochrono pendulorum compositorum | Novi Commentarii Acad. Petrop. 3 (1753) | 286–Tab. V | Claude (API), 2026-12-22 | 13 | 2 |
 | [196](transcripts/E196/E196.tex) | Emendatio laternae magicae ac microscopii solaris | Novi Commentarii Acad. Petrop. 3 (1750/1), 1753 | 363–Tab. VIII | Claude (API), 2026-12-22 | 15 | 2 |
+| [197](transcripts/E197/E197.tex) | Harmonie entre les principes généraux de repos et de mouvement de M. de Maupertuis | Mém. Acad. Berlin 7 (1753) | 169–198 | Claude, 2026-12-24 | 28 | 6 |
 | [198](transcripts/E198/E198.tex) | Sur le principe de la moindre action | Dissertatio de principio minimae actionis (1753) | 199–218 | Claude (API), 2026-12-22 | 8 | 2 |
 | [199](transcripts/E199/E199.tex) | Examen de la dissertation de M. le Professeur Koenig, insérée dans les actes de Leipzig, pour le mois de mars 1751 | Dissertatio de principio minimae actionis (1753) | 219–245 | Claude (API), 2026-12-22 | 16 | 0 |
 | [200](transcripts/E200/E200.tex) | Essay d'une démonstration métaphysique du principe général de l'equilibre | Mémoires de l'académie des sciences de Berlin 7 (1753) | 246–254 | Claude (API), 2026-12-22 | 5 | 0 |
