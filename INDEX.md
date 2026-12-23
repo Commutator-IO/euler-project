@@ -275,6 +275,7 @@
 | [509](transcripts/E509/E509.tex) | Examen insignis paradoxi in theoria columnarum occurentis | Acta Acad. Petrop. 1778: I (1780) | 146–162 | Claude (API), 2026-12-22 | 4 | 2 |
 | [511](transcripts/E511/E511.tex) | Réflexions sur les inégalités dans le mouvement de la terre, causées par l'action de Venus | Acta Acad. Petrop. 1778: I (1780) | 297–307 | Claude (API), 2026-12-22 | 4 | 3 |
 | [512](transcripts/E512/E512.tex) | Investigatio perturbationum quae in motu terrae ab actione Veneris producunter: cum tabula perturbationum istarum | Acta Acad. Petrop. 1778: I (1780) | 308–316 | Claude (API), 2026-12-22 | 13 | 3 |
+| [513](transcripts/E513/E513.tex) | De curvis triangularibus | Acta Acad. Petrop. 1778: II (1781) | 3–30 | Claude, 2026-12-24 | 26 | 4 |
 | [514](transcripts/E514/E514.tex) | De mensura angulorum solidorum | Acta Acad. Petrop. 1778: II (1781) | 31–54 | Claude (API), 2026-12-22 | 16 | 3 |
 | [515](transcripts/E515/E515.tex) | De casibus quibusdam maxime memorabilibus in analysi indeterminata, ubi imprimis insignis usus calculi angulorum in analysi Diophantea ostenditur | Acta Acad. Petrop. 1778: II (1781) | 85–110 | Claude (API), 2026-12-22 | 6 | 2 |
 | [516](transcripts/E516/E516.tex) | De motu oscillatorio duorum corporum ex filo super trochleas traducto suspensorum | Acta Acad. Petrop. 1778: II (1781) | 137–149 | Claude (API), 2026-12-22 | 9 | 3 |
@@ -343,6 +344,7 @@
 | [599](transcripts/E599/E599.tex) | Solutio quaestionis ad calculum probabilitatis pertinentis: Quantum duo coniuges persolvere debeant, ut suis haeredibus post utriusque mortem certa argenti summa persolvatur | Opuscula analytica 2 (1785) | 315–330 | Claude, 2026-12-23 | 14 | 1 |
 | [600](transcripts/E600/E600.tex) | Solutio quarundam quaestionum difficiliorum in calculo probabilium | Opuscula analytica 2 (1785) | 331–346 | Claude, 2026-12-23 | 14 | 3 |
 | [601](transcripts/E601/E601.tex) | De symptomatibus quatuor punctorum, in eodem plano sitorum | Acta academiae scientiarum Petropolitanae 1782: I (1786) | 3–18 | Claude (API), 2026-12-22 | 11 | 1 |
+| [604](transcripts/E604/E604.tex) | De traiectoriis reciprocis tam rectangulis quam obliquangulis | Acta Acad. Petrop. 1782: II (1786) | 3–33 | Claude, 2026-12-24 | 26 | 1 |
 | [605](transcripts/E605/E605.tex) | De miris proprietatibus curvae elasticae sub aequatione y = ∫ xx dx / √(1 − x⁴) contentae | Acta Acad. Petrop. 1782: II (1786) | 34–61 | Claude, 2026-12-24 | 16 | 3 |
 | [606](transcripts/E606/E606.tex) | Speculationes super formula integrali ∫(x<sup>n</sup>dx)/√(aa–2bx+cxx), ubi simul egregiae observationes circa fractiones continuas occurrunt | Acta Acad. Petrop. 1782: II (1786) | 62–84 | Claude (API), 2026-12-22 | 8 | 9 |
 | [608](transcripts/E608/E608.tex) | Accuratior evolutio formularum pro filorum flexibilium aequilibrio et motu inventarum | Acta Acad. Petrop. 1782: II (1786) | 148–169 | Claude (API), 2026-12-22 | 25 | 3 |
@@ -441,6 +443,7 @@
 | [712](transcripts/E712/E712.tex) | De corporibus cylindricis incurvatis | Nova Acta Acad. Petrop. 12 (1801) | 91–100 | Claude (API), 2026-12-22 | 5 | 2 |
 | [713](transcripts/E713/E713.tex) | Investigatio trianguli in quo distantiae angulorum ab eius centro gravitatis rationaliter exprimantur | Nova Acta Acad. Petrop. 12 (1801) | 101–113 | Claude (API), 2026-12-22 | 11 | 4 |
 | [714](transcripts/E714/E714.tex) | Exempla quarundam memorabilium aequationum differentialium, quas adeo algebraice integrare licet, etiamsi nulla via pateat variabiles a se invicem separandi | Nova Acta Acad. Petrop. 13 (1802) | 3–13 | Claude (API), 2026-12-22 | 13 | 8 |
+| [715](transcripts/E715/E715.tex) | De variis modis numeros praegrandes examinandi, utrum sint primi nec ne? | Nova Acta Acad. Petrop. 13 (1802) | 14–44 | Claude, 2026-12-24 | 17 | 22 |
 | [716](transcripts/E716/E716.tex) | Resolutio formulae diophanteae ab(maa+nbb)=cd(mcc+ndd) per numeros rationales | Nova Acta Acad. Petrop. 13 (1802) | 45–63 | Claude (API), 2026-12-22 | 22 | 9 |
 | [717](transcripts/E717/E717.tex) | Solutio problematis mechanici | Nova Acta Acad. Petrop. 13 (1802) | 64–69 | Claude, 2026-12-22 | 4 | 0 |
 | [718](transcripts/E718/E718.tex) | Facillima methodus plurimos numeros primos praemagnos inveniendi | Nova Acta Acad. Petrop. 14 (1805) | 3–10 | Claude, 2026-12-22 | 8 | 24 |
