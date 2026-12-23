@@ -281,6 +281,7 @@
 | [534](transcripts/E534/E534.tex) | Dilucidationes super aliquot casus aequilibrii difficiliores | Acta Acad. Petrop. 1779: II (1783) | 106–115 | Claude (API), 2026-12-22 | 3 | 0 |
 | [535](transcripts/E535/E535.tex) | Determinatio omnium motuum, quos chorda tensa et uniformiter crassa recipere potest | Acta Acad. Petrop. 1779: II (1783) | 116–125 | Claude (API), 2026-12-22 | 1 | 2 |
 | [537](transcripts/E537/E537.tex) | De figura curvae elasticae contra obiectiones quasdam Illustris d'Alembert | Acta Acad. Petrop. 1779: II (1783) | 188–192 | Claude, 2026-12-22 | 5 | 0 |
+| [538](transcripts/E538/E538.tex) | Cautiones necessariae in determinatione motus planetarum observandae | Acta Acad. Petrop. 1779: II (1783) | 295–334 | Claude, 2026-12-24 | 36 | 18 |
 | [540](transcripts/E540/E540.tex) | Nova methodus fractiones quascumque rationales in fractiones simplices resolvendi | Acta Acad. Petrop. 1780: I (1783) | 32–46 | Opus 5.5, 2026-12-06 | 7 | 5 |
 | [541](transcripts/E541/E541.tex) | Evolutio producti infiniti (1−x)(1−xx)(1−x³)(1−x⁴)(1−x⁵)(1−x⁶) etc. in seriem simplicem | Acta Acad. Petrop. 1780: I (1783) | 47–55 | Claude, 2026-12-22 | 2 | 3 |
 | [542](transcripts/E542/E542.tex) | De mirabilis proprietatibus numerorum pentagonalium | Acta Acad. Petrop. 1780: I (1783) | 56–75 | Claude (API), 2026-12-22 | 7 | 5 |
