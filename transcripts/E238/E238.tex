@@ -1,0 +1,678 @@
+% Transcription — Leonhard Euler, E238, « Sur la force des colonnes », Mémoires de l'académie des sciences de Berlin 13
+% (written 1757, publ. 1759), pp. 252–282; Opera Omnia II.17, pp. 89–118 (Euler Archive page).
+% From the scan of the original printing: Euler Archive,
+% https://scholarlycommons.pacific.edu/euler-works/238/ (archives/E238.pdf, 31 PDF pages: PDF p. n = p. n+251;
+% order and numbers checked on the running heads; the plate with Fig. 1-3 is not in the scan).
+% Pass: Claude, 2026-12-24 — first pass, unchecked against the scan by a human.
+% Normalised: long s; « cs », « sn » as cos, sin; words broken across lines and pages joined; the radical set as a bare
+% sign, as printed; the printer's old form of beta as beta; formulas longer than the line broken otherwise; the fraction
+% bar missing in m/4 (p. 278) supplied.
+% Checked with sympy or numerically: §§ VIII, XVI, XVII; the integrals of §§ XX, XXI, XXIII (coefficients to D), XXIV,
+% XXV, XXXII; the four examples and every number in them (the weights for the moments (1+x)^4, (1+x)^(4/3) also by direct
+% integration of the differential equation); §§ XXXIII–XXXV; §§ XXXVI–XLII; the table of p. 282 (n^(5/4), n^3).
+% Reading: every page read twice against the scan, the second time side by side with the page image. Pp. 252–263 had been
+% typed after the images had been read, not with them open; they were therefore read a third time, line by line, against
+% enlarged images of each page (three strips a page), formulas included: 1 page break moved (p. 260), 1 stop altered
+% (p. 256), 11 worn letters newly marked. In the same pass pp. 269 and 278: 6 worn letters marked.
+% Not checked: the Opera Omnia text; the formula of § III against § 39 of the supplement (E65); the figures.
+% Misprints kept with sic, each with a note: p. 254 (certitmde), p. 257 (marquéee; dessons), p. 259 (ou for on; pousse-),
+% p. 260 (CA for CP; examinera), p. 262 (là; celle for cette), p. 263 (ds^2 for ds), p. 264 (fraction inverted;
+% colomne), pp. 266, 267 (11n for 11 lambda), p. 268 (b for beta), p. 269 (2 for 1), p. 271 (XXX for XXXI; peut-être), p. 272
+% (réél; 1 missing, twice), p. 275 (XXVI for XXXVI; bracket not closed), p. 279 (a for n; cos missing; omega omega for pi
+% omega; 4m for 8m), p. 282 (3,9528 for 3,9482; 17,3828 for 17,7828).
+% Suspected slips of Euler's own, the page images looked at again, print and derivation in the notes: (1) p. 261 (and § XVIII)
+% prints the factor sqrt(1+theta theta), = 1+theta^2/2; the exact elastica P = 4K^2 Ekk/aa gives 1+theta^2/8 for a = length
+% of the column, 1-3 theta^2/8 for a = chord (computed for angles 0,05 to 0,2: 0,1248 to 0,1221; -0,374 to -0,364).
+% (2) p. 280 prints the diminution (pi pi - 8)Q/(2 pi pi) = 0,0947 Q, right for the equation of § XXXVII; that equation omits
+% the horizontal reaction at the top; with it the diminution is Q/2 (derived in the note; Galerkin computation for Q = 0,01:
+% 0,5000 Q). (3) p. 270, 4,0505 and 16,4065 for 4,0506 and 16,4070.
+% Uncertain (worn, blotted or broken; read by the sense): e of « assez » (p. 254), u of « que » (p. 255), l of « la » and the
+% stop after « soutient », semicolon or comma with a speck (p. 256), n of « principe » (p. 257), f of « autrefois » (p. 259),
+% x (p. 260), k (p. 261), n of « l'on », like a u (p. 262), x, 0, l, a, x, a (p. 263), alpha or a (p. 264), n twice (p. 269),
+% the 8 of 8/3 (p. 270, from lambda = 2/3), a four times (p. 278).
+% « uniquement » (p. 259) and « exactement » (p. 261) are broken over the line without a hyphen; joined. The comma after
+% « peu près » (p. 280) stands raised, like an apostrophe.
+% Scan: page images of 600 x 743 pixels only (72 dpi), so that enlarging adds nothing; the direction of some accents (é / è)
+% is at the limit of legibility.
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\enestrom{238}
+\worktitle{Sur la force des colonnes}
+\source{Mémoires de l'académie des sciences de Berlin 13 (1759)}
+\pages{252}{282}
+% Capitals upright in formulas, as printed.
+\makeatletter
+\@tfor\eu@l:=ABCDEFGHIJKLMNOPQRSTUVWXYZ\do{%
+  \expandafter\DeclareMathSymbol\expandafter{\eu@l}{\mathalpha}{operators}{\expandafter`\eu@l}}
+\makeatother
+\newcommand{\sect}[1]{\par\smallskip #1.\ \,}
+\newcommand{\exem}[1]{\begin{center}#1 \textsc{Exemple.}\end{center}}
+\newcommand{\marg}[1]{\note{In the margin: « #1 »}}
+\newcommand{\rad}{\surd}
+\newcommand{\rc}{\stackrel{3}{\rad}}
+\DeclareMathOperator{\tang}{tang}
+\allowdisplaybreaks
+\setlength{\lineskip}{3pt plus .5pt minus .5pt}
+\setlength{\lineskiplimit}{2pt}
+\emergencystretch=3em
+\raggedbottom
+\begin{document}
+
+\page[1]{252}
+
+\begin{center}
+\textsc{Sur}\\[2pt]
+{\Large\textsc{la force des colonnes.}}\\[4pt]
+\textsc{par M. Euler.}
+\end{center}
+
+\sect{I} Quand je dévelopai dans le supplément de mon Traité sur les Isopérimetres\note{The first appendix, « De curvis
+elasticis », of the \textup{Methodus inveniendi lineas curvas} (E65, 1744).} les courbes des lames élastiques, j'en ai tiré
+une régle pour juger de la force des colonnes, qui me parut dabord fort remarquable. Il s'agit de déterminer le poids qu'une
+colonne peut soutenir, sans être sujette à se plier. La Régle que j'ai trouvée, regarde les colonnes, qui sont également
+fortes par toute leur longueur; \& si l'on nomme la hauteur d'une telle colonne $=a$, \& le moment de son ressort $=Ekk$,
+dont j'ai expliqué tant la signification, que les moyens pour en trouver la juste valeur en chaque cas; le poids que cette
+colonne est capable de soutenir sans se plier, est $=\pi\pi\cdot\dfrac{Ekk}{aa}$, où $\pi$ marque la circonference d'un
+cercle dont le diametre est $=1$: d'où l'on voit que ce poids suit la raison renversée du quarré de la hauteur de la
+colonne. Mais pour faire usage de cette régle, il est bon que je rapporte ici ce qu'il faut entendre par l'expression $Ekk$,
+que je viens de nommer \textit{Moment du Ressort}.
+
+\sect{II} D'abord je dois remarquer, que ce moment n'est pas uniquement attaché aux corps élastiques, parmi lesquels on
+pourroit douter avec raison, si les colonnes y étoient comprises. Il regarde proprement la force, dont un corps quelconque
+s'oppose à l'inflexion, \& il est tout à fait indifférent, si le corps après l'inflexion est doué d'une force de se retablir
+ou non? Par cette raison on pourroit plutôt nommer ce moment celui de roideur, puisqu'il a effectivement \page[2]{253}lieu
+dans tous les corps qui s'opposent à l'inflexion, soit qu'ils soient élastiques ou non. Ces recherches peuvent donc être
+appliquées à toutes les colonnes, dont la force dépend de leur roideur, \& qui sont capables de soutenir des fardeaux, entant
+qu'elles résistent à l'inflexion. Si cette idée paroit moins convenir aux colonnes de pierre ou de marbre, elle sera sans
+contredit appliquable à celles de bois; \& c'est sous cette vuë, que je me propose d'examiner leur force.
+
+\sect{III} Pour déterminer ledit moment de ressort, ou plutot de roideur, exprimé par la formule $Ekk$, qui convient à une
+colonne quelconque, que je suppose ici comme également épaisse par toute sa longueur; soit ABCD la colonne proposée, non
+seulement posée verticalement, mais aussi fermement enchassée au fond AB, qu'elle ne puisse abandonner cette situation
+verticale, qu'en se pliant. Maintenant qu'on lui applique en haut une force horizontale CF, qui soit $=F$, \& qui plie tant
+soit peu la colonne, en la forçant dans la situation AB$cd$. Qu'on mesure exactement tant la hauteur de la colonne AC, que
+l'espace $D\delta$, par lequel la force a fait avancer le haut de la colonne, \& l'expression
+$F\cdot AC^2\left(\dfrac{AC}{3D\delta}-\dfrac12\right)$ donnera le moment de roideur $Ekk$. Or puisque $D\delta$ est
+extrèmement petit par rapport à AC, on peut supposer sans erreur $Ekk=\dfrac{F\cdot AC^3}{3D\delta}$. La raison de cette
+détermination se trouve exposée dans le §. 39. du supplément allegué.
+
+\sect{IV} Cette quantité $Ekk$ exprimant le moment de roideur dans chaque endroit de la colonne, elle dépend uniquement de
+l'épaisseur de la colonne, \& de la roideur de la matiere, dont elle est composée. Donc l'épaisseur \& la matiere demeurant
+les mêmes, l'expérience rapportée fournira toujours la même valeur pour $Ekk$, quelle que soit la hauteur de la colonne AC, \&
+la force F. D'où l'on voit, que si la force F demeure la même, l'espace de $D\delta$ doit se trouver
+pro\page[3]{254}portionnel au cube de la hauteur de la colonne: mais si la force F varie, la hauteur AC demeurant la même,
+l'espace $D\delta$ sera proportionnel à la force F: or en général si tant la hauteur de la colonne que la force varie,
+l'espace $D\delta$ sera proportionnel à $F\cdot AC^3$. On pourra donc varier à l'infini les expériences pour découvrir la
+valeur $Ekk$, \& en faisant plusieurs telles expériences, on s'assurera avec d'autant plus de \sic{certitmde}\note{Read
+\textup{certitude}.} de la véritable quantité du moment de roideur $Ekk$.
+
+\sect{V} Après avoir déterminé ce moment de roideur $Ekk$ pour une certaine épaisseur \& matiere, il seroit bon de faire de
+semblables expériences pour en connoitre la valeur, si tant l'épaisseur que la matiere de la colonne étoit différente. Or pour
+l'épaisseur, à moins qu'elle ne soit ronde ou circulaire, il la faut considerer dans un double sens; ou bien il y faut
+distinguer la largeur \& l'épaisseur proprement ainsi nommée. Si la colonne a la forme d'un prisme rectangulaire, la
+dimension exprimée dans la figure par la ligne AB sera l'épaisseur, suivant laquelle la force tend à rompre la colonne: \& si
+le rectangle AB$ab$ marque la base de la colonne, la dimension A$a$ en sera la largeur. Pour celle-cy il est ass\uncertain{e}z évident,
+que le moment de roideur lui est proportionnel; mais pour l'épaisseur, puisqu'elle s'oppose davantage à l'inflexion, il
+semble que le moment de roideur en suive la raison doublée, ou même triplée: d'où l'on pourroit conclure, que si la colonne
+est un cylindre, son moment de roideur seroit proportionnel au cube, ou peut être plutôt au quarré quarré du diamètre de sa
+base.
+
+\sect{VI} Cependant il seroit à souhaiter, qu'on fit plusieurs expériences sur plusieurs figures différentes, \& qu'on les
+pliât par la force F en plusieurs sens différens, pour connoitre plus exactement, combien tant la largeur que l'épaisseur
+contribuent à augmenter le moment de roideur. On pourroit ensuite étendre ces recherches à plusieurs matieres différentes, \&
+ensuite par le secours de quelque Théorie on découvrira peut être une régle, par laquelle on sera en état de déterminer
+d'abord le moment de roideur d'une colonne proposée quel\page[4]{255}conque, tant par rapport à la matiere dont elle est
+composée, q\uncertain{u}e par rapport à sa largeur \& épaisseur. Alors, quand même la colonne ne seroit pas cylindrique ou prismatique,
+mais que son épaisseur seroit variable, on en pourroit assigner pour chaque endroit le vrai moment de roideur.
+
+\sect{VII} Connoissant ce moment de roideur, il est facile de déterminer la courbure, que l'action d'une force quelconque doit
+produire: car une force n'y agissant qu'en vertu de son moment rapporté à l'endroit où se fait la courbure, si nous posons ce
+moment de force $=Pf$, le moment de roideur étant $=Ekk$, le rayon de courbure imprimée au corps au même endroit, sera
+$=\dfrac{Ekk}{Pf}$. C'est la raison, que le moment de roideur est le produit d'une force par le quarré d'une ligne, \& qu'il
+est semblable aux expressions qui marquent le moment d'inertie des corps. Donc réciproquement, si le rayon de courbure est
+posé $=r$, le moment de force requis à produire cette courbure est $=\dfrac{Ekk}{r}$; \& c'est sur ce principe qu'est fondée
+toute la Théorie, qui sert à déterminer l'inflexion de tous les corps tant élastiques que simplement roides: car, tant qu'on
+ne regarde que l'inflexion, sans se soucier si le corps après la cessation de la force se retablit ou non, l'élasticité
+n'entre point en considération.
+
+\sect{VIII} Ayant établi ce principe, il est aisé d'en déduire la regle que je viens d'exposer, pour déterminer par des
+expériences le moment de roideur. Car, posons pour un point quelconque M de la colonne cy-dessus les coordonnées $BP=x$, \&
+$PM=y$, \& considérant que l'appliquée PM est quasi infiniment petite, le rayon de courbure en M est $=\dfrac{dx^2}{ddy}$
+prenant l'élément $dx$ pour constant. Donc le moment de la force $CF=F$, à cause de $AC=a$, étant $=F(a-x)$
+\page[5]{256}pour le point M, nous aurons $\dfrac{dx^2}{ddy}=\dfrac{Ekk}{F(a-x)}$, posant $Ekk$ pour le moment de roideur
+par toute l'étendue de la colonne. De là nous tirons $\dfrac{ddy}{dx}=\dfrac{F(a-x)dx}{Ekk}$, \& en intégrant
+$\dfrac{dy}{dx}=\dfrac{F(2ax-xx)}{2Ekk}$, sans y ajouter de constante, puisque par l'hypothese il faut que $\dfrac{dy}{dx}$
+évanouïsse au point A. La seconde intégration donne $y=\dfrac{F(3axx-x^3)}{6Ekk}$: donc posant $x=a$, puisque $y$ devient
+$=D\delta$, nous aurons $D\delta=\dfrac{Fa^3}{3Ekk}$, d'où découle \uncertain{l}a régle donnée
+$Ekk=\dfrac{Fa^3}{3D\delta}=\dfrac{F\cdot AC^3}{3D\delta}$, savoir pour les cas où $D\delta$ est extrèmement petit par
+rapport à AC.
+
+\sect{IX} Nous voyons donc que, quelque petite que soit la force F, qui est supposée agir horizontalement, elle doit toujours
+produire quelque inflexion, puisque l'espace $D\delta$ est proportionnel à la force F même. Mais il n'en est pas de même
+lorsque la force agit verticalement, ou que la colonne a à soutenir un poids, dont elle est pressée par en haut. Or d'abord il
+semble, qu'une telle force, quelque grande qu'elle soit, ne sauroit plier la colonne: puisqu'il n'y auroit point de raison,
+pourquoi la colonne se plieroit dans un sens plutôt que dans un autre. Mais la moindre inégalité dans les parties de la
+colonne, ou le moindre effort qu'elle éprouve par quelque côté, fournit bientôt la raison suffisante, pour la faire plier dans
+un certain sens. Cependant je dis, que tant que la force, ou le fardeau, que la colonne soutient\uncertain{;} ne surpasse point la
+quantité $\pi\pi\cdot\dfrac{Ekk}{aa}$, il n'y a point à craindre que la co\page[6]{257}lonne subisse la moindre inflexion:
+mais un fardeau plus pesant ne manquera pas de la faire plier, \& cela d'autant plus, plus le fardeau surpasse la quantité
+\sic{marquéee}\note{Read \textup{marquée}.} $\pi\pi\cdot\dfrac{Ekk}{aa}$.
+
+\sect{X} Cette différence entre l'action d'une force horizontale \& verticale ne paroitra pas peu paradoxe: \& il semble que,
+si une grande force fait plier une colonne, une moindre devroit toujours produire un semblable effet, quoiqu'il fut peut-être
+imperceptible. Cela semble exiger le principe de continuité: car, quel que soit le rapport entre la force \& l'inflexion
+produite, il est difficile à concevoir, comment des forces, qui se trouvent au \sic{dessons}\note{Read \textup{dessous}.}
+d'une certaine quantité, ne puissent produire absolument aucune inflexion, tandis que de plus grandes en produisent
+incontestablement. Mais ce raisonnement n'est que précipité, puisqu'on pourroit produire une infinité de cas semblables dans
+les lignes courbes, où nonobstant le principe de continuité il arrive, qu'il ne répond aucune appliquée aux abscisses, tant
+qu'elles sont au dessous d'un certain terme, lequel étant passé les appliquées deviennent réelles.
+
+\sect{XI} Donc, pour expliquer ce paradoxe, on n'a qu'à dire, que tant que le poids soutenu par la colonne est moindre que la
+quantité $\pi\pi\cdot\dfrac{Ekk}{aa}$, l'inflexion est imaginaire, \& qu'elle devient $=0$, lorsque le poids atteint cette
+limite, \& que passant cette limite l'inflexion devienne réelle \& croisse avec la force. Comme cela est conforme aux
+principes du calcul, lequel étant fondé sur le principe de continuité, ne sauroit rien donner de contraire à ce principe; on
+est sans doute obligé d'acquiescer à cette explication, \& on peut établir pour pri\uncertain{n}cipe général, que les résultats du calcul
+fournissent toujours les plus sures régles, que nous devons suivre dans nos raisonnemens sur le principe de continuité. Or on
+ne sauroit restraindre cette maxime à la seule Géometrie, ou aux spéculations purement théoriques. Après \page[7]{258}que je
+viens de montrer, qu'un cas semblable a actuellement lieu dans les colonnes, qui ne sont plus du ressort d'une Théorie
+purement spéculative.
+
+\sect{XII} La formule $\pi\pi\cdot\dfrac{Ekk}{aa}$ nous fournit des conséquences aussi importantes que curieuses sur la force
+des colonnes. D'abord nous voyons, que plus une colonne est haute, \& moins est elle capable de soutenir, ce qui se trouve
+suffisamment constaté par l'expérience: mais nous voyons de plus, que la force qu'une colonne peut soutenir, est
+réciproquement comme le quarré de sa hauteur. Donc deux colonnes cylindriques de la même matiere \& d'une égale épaisseur \&
+dont l'une soit deux fois plus haute que l'autre, étant proposées, on peut prononcer, que la plus longue ne supportera que le
+quart du poids, que la plus courte est capable de soutenir. Ensuite, si le moment de roideur est proportionnel au cube du
+diametre, les colonnes étant cylindriques, \& qu'une colonne dont la hauteur est $=a$, \& le diametre $=d$, puisse soutenir un
+poids $=p$; une autre colonne de la même matiere, dont la hauteur $=A$, \& le diametre $=D$, soutiendra le poids $=P$, en
+sorte qu'il soit
+\[p:P=\frac{d^3}{aa}:\frac{D^3}{AA},\ \text{\&}\ \text{partant}\ P=\frac{aaD^3}{AAd^3}\cdot p.\]
+D'où l'on peut comparer ensemble les forces de différentes colonnes tant par rapport à leur hauteur qu'à leur épaisseur.
+
+\sect{XIII} Pour juger mieux du poids absolu, qu'une colonne cylindrique peut soutenir, supposons qu'une force égale à ce
+poids $\pi\pi\cdot\dfrac{Ekk}{aa}$ soit appliquée horizontalement en haut à la même colonne, après l'avoir affermie en bas,
+en sorte qu'elle ne puisse pas être renversée, \& nous aurons pour le cas de l'expérience dévelopé cy-dessus §. VIII.
+$F=\pi\pi\cdot\dfrac{Ekk}{aa}$: or, cette valeur y étant substituée, nous \page[8]{259}aurons
+$D\delta=\dfrac{\pi\pi}{3}\cdot a$: donc, puisque $\pi\pi$ est à peu près $=10$, il y auroit
+$D\delta=3\frac13a=3\frac13\cdot AC$; ce qui est sans doute impossible. Mais il faut observer, que dans ce calcul nous avons
+supposé l'inflexion quasi infiniment petite, \& qu'il ne peut pas par conséquent être appliqué au cas présent, pour lequel si
+l'on achevoit le calcul selon toute la rigueur, \sic{ou}\note{Read \textup{on}.} trouveroit l'espace $D\delta$ beaucoup plus
+petit. Cependant il est assez évident, que cette force étant appliquée horizontalement à la colonne, y produiroit une
+inflexion énorme, d'où l'on peut juger, combien grande doit être la force qu'une colonne est capable de soutenir verticalement.
+
+\sect{XIV} Après ces réflexions je passe à la démonstration de cette régle, ou plutôt à l'analyse qui y conduit: car, puisque
+celle dont je me suis servi autre\uncertain{f}ois, est principalement appliquée aux lames élastiques, où j'ai eu à examiner plusieurs
+autres objets à la fois, il sera bon de donner ici une analyse qui y soit uniquement attachée, afin qu'on soit d'autant plus
+assuré, que la considération du ressort ne change rien dans la courbe qu'une colonne forme en se pliant. Je restraindrai cette
+recherche d'abord, comme j'ai fait autrefois, uniquement aux colonnes cylindriques, ou qui ayent par toute leur longueur le
+même moment de roideur; \& ensuite je tâcherai de \sic{pousse-}\note{Read \textup{pousser}: a hyphen at the end of the line
+in the place of the last letter.} ces mêmes recherches aux colonnes dont l'épaisseur est variable. Or on verra que ce problème
+étant généralement proposé surpasse les bornes de l'analyse, ce qui m'oblige de n'en déveloper que quelques cas particuliers,
+mais qui ne laisseront pas cependant de répandre beaucoup de lumiere sur cette matiere, \& qui fourniront des réflexions assez
+importantes, tant sur le sujet même dont il s'agit, que sur l'analyse en général.
+
+\sect{XV} Concevons donc une colonne cylindrique chargée d'un poids si grand, qui la fasse plier tant soit peu, \& soit AMC la
+figure\marg{Fig. 2.} infiniment peu courbe, qu'elle aura prise. Posons la hauteur de la \page[9]{260}colonne $=a$, qui ne
+différera pas de la corde AC, que je suppose verticale, le poids du fardeau, dont elle est chargée en $D=P$, \& le moment de
+roideur en chaque endroit $M=Ekk$. Maintenant la colonne est supposée reposer librement sur son piédestal par la base AB, sans
+y être affermie comme auparavant, où il s'agissoit de découvrir son moment de roideur, où un tel affermissement étoit
+nécessaire. La ligne verticale CA exprime donc la direction de la force P, qui produit cette inflexion: laquelle étant
+supposée infiniment petite, on pourra négliger le propre poids de la colonne, puisqu'il ne sauroit presque rien contribuer à
+l'inflexion: du moins je fais ici abstraction de son effet, pour rendre la question plus simple: me proposant d'examiner dans
+la suite, combien le propre poids de la colonne influe sur sa force.
+
+\sect{XVI} Prenant maintenant sur la verticale une abscisse quelconque $\text{\sic{$CA$}}=x$,\note{Read $CP$, as in
+\textup{§§.~XVII} and \textup{XIX}: CA is the whole height $a$.} à laquelle réponde l'appliquée $PM=y$, qui étant infiniment
+petite, l'abscisse $x$ \sic{examinera}\note{Read \textup{exprimera}.} en même tems l'arc CM; \& partant prenant l'élément $dx$
+constant le rayon de courbe en M sera $=\dfrac{-dx^2}{ddy}$, puisque la courbe tourne sa concavité vers l'axe CA. Or la force P
+agissant dans la direction CA, son moment pour produire cette courbe en M sera $=Py$: donc, en vertu du principe établi
+cy-dessus (§. 7.) nous aurons $\dfrac{-d\uncertain{x}^2}{ddy}=\dfrac{Ekk}{Py}$, ou bien $\dfrac{Ekk}{P}ddy+ydx^2=0$. Multiplions par $2dy$
+\& l'intégrale sera $\dfrac{Ekk}{P}dy^2+yydx^2=Cdx^2$; ou $dx=\dfrac{dy\rad Ekk}{\rad P(C-yy)}$: pour déterminer la constante
+C, soit $\theta$ la tangente de l'angle infiniment petit PCM, \& posant $y=0$, il faut qu'il devienne
+$\dfrac{dy}{dx}=\theta$, donc $1=\dfrac{\theta\rad Ekk}{\rad CP}$, de sorte que $CP=Ekk\theta\theta$. Par conséquent
+\page[10]{261}ayant $dx=\dfrac{dy\rad Ekk}{\rad(Ekk\theta\theta-Pyy)}$, l'intégration fournit:
+$x=\rad\dfrac{Ekk}{P}\cdot A\sin\dfrac{y\rad P}{\theta\rad Ekk}$, où il ne faut pas ajoûter de constante puisque l'abscisse
+$x$ doit évanouïr en posant $y=0$.
+
+\sect{XVII} Par le renversement de cette équation nous tirons
+$\dfrac{y}{\theta}\rad\dfrac{P}{Ekk}=\sin x\rad\dfrac{P}{Ekk}$. Mais la nature de la question demande, qu'il devienne encore
+$y=0$, en prenant $x=CA=a$, il faut donc que l'angle $a\rad\dfrac{P}{Ekk}$ soit égal à deux droits, \& partant posant le
+rapport du diametre à la circonférence $=1:\pi$, nous aurons $a\rad\dfrac{P}{Ekk}=\pi$, \& par conséquent
+$P=\pi\pi\cdot\dfrac{Ekk}{aa}$. D'où nous apprenons que, pour faire plier infiniment peu la colonne, il faut que le poids dont
+elle est chargée soit $=\pi\pi\cdot\dfrac{Ek\uncertain{k}}{aa}$: \& de là il s'ensuit, que tant que le fardeau est moindre, la
+colonne ne sera assujettie à aucune inflexion, pas même infiniment petite. Or si l'on dévelope plus exactement le calcul, sans
+négliger la petite différence entre l'abscisse $CP=x$, \& l'arc CM, on trouvera que pour que la tangente de l'angle PCM
+devienne $=\theta$, il faut que le poids P soit $=\pi\pi\cdot\dfrac{Ekk}{aa}\rad(1+\theta\theta)$,\note{The page prints, clearly, $=\pi\pi\cdot\frac{Ekk}{aa}\rad(1+\theta\theta)$, and the
+same again in \textup{§.~XVIII}; for $\theta$ small this is $\pi\pi\cdot\frac{Ekk}{aa}(1+\frac12\theta\theta)$. The exact curve
+gives another coefficient. Let $\theta$ be the tangent of the angle $\omega$ at C, $\kappa=\sin\frac12\omega$, and $a$ the
+length of the arc CMA; then $P=4K^2\cdot\frac{Ekk}{aa}$, where $K=\frac{\pi}{2}(1+\frac14\kappa^2+\ldots)$ is the complete
+elliptic integral, and $\kappa^2=\frac14\theta\theta$ nearly, so that $P=\pi\pi\cdot\frac{Ekk}{aa}(1+\frac18\theta\theta)$. If
+$a$ is the chord CA, shorter in the ratio $1-\frac14\theta\theta$, the factor is $1-\frac38\theta\theta$. The solution of the
+paradox needs only that P grows with $\theta$ in the same column, which is so.} cependant cette expression n'a lieu que tandis que $\theta$ est extrèmement
+petit.
+
+\sect{XVIII} Voilà donc le denoüement complet du paradoxe rapporté cy-dessus: car puisqu'une inflexion qui répond à l'angle
+PCM, dont la tangente est supposée $=\theta$, demande un fardeau, dont le poids est
+$P=\pi\pi\cdot\dfrac{Ekk}{aa}\rad(1+\theta\theta)$, il est évident, que cette force \page[11]{262}doit être plus grande que
+$\pi\pi\cdot\dfrac{Ekk}{aa}$, de sorte que, tant qu'elle est plus petite, elle ne sauroit produire aucune inflexion, ou bien,
+si $P<\pi\pi\cdot\dfrac{Ekk}{aa}$, l'o\uncertain{n}\note{The letter is closed below and looks like a \textup{u}.} voit que la quantité $\theta$, qui détermine la grandeur de l'inflexion,
+deviendroit imaginaire, comme j'ai remarqué cy-dessus. Au reste on voit, que la courbe CMA est \sic{là}\note{Read \textup{la}.}
+trochoïde infiniment allongée, ou bien la ligne des \textit{sinus}; quoique notre dessein n'exige pas la connoissance de cette
+courbe. Cependant il auroit été impossible de parvenir à notre conclusion, sans le secours de l'équation qui exprime la nature
+de cette courbe.
+
+\sect{XIX} Il ne sera pas plus difficile de parvenir à une équation pour ces courbes, lorsque la colonne n'a pas partout la
+même épaisseur, mais qu'elle varie d'une maniere quelconque; on la pourra considérer comme une certaine fonction de l'arc CM,
+ou bien de l'abscisse $CP=x$. Soit donc le moment de roideur en $M=EkkX$, où X marque une fonction quelconque de $x$; \& au
+lieu de l'équation trouvée pour le cas précédent, nous aurons celle-cy:
+\[\frac{-dx^2}{ddy}=\frac{EkkX}{Py},\ \text{ou bien}\ \frac{Ekk}{P}\cdot Xddy+ydx^2=0,\]
+qui posant $y=e^{\int udx}$ se change en celle-cy:
+\[du+uudx+\frac{Pdx}{EkkX}=0.\]
+Or on sait qu'il est impossible de resoudre \sic{celle}\note{Read \textup{cette}.} équation en général, ce qui m'oblige de
+borner mes recherches à des cas particuliers, dont la résolution est connue: qui sont, lorsque X est une puissance de $x$, ou
+bien de $\alpha+\beta x$ dont l'exposant est compris dans cette serie;
+\[0;\ 4;\ \frac43;\ \frac83;\ \frac85;\ \frac{12}{5};\ \frac{12}{7};\ \frac{16}{7};\ \frac{16}{9};\ \text{\&c.}\]
+
+\page[12]{263}\sect{XX} Supposons donc premièrement $X=\left(\alpha+\dfrac{\beta x}{a}\right)^4$, de sorte que le moment de
+roideur en M soit $=Ekk\left(\alpha+\dfrac{\beta\uncertain{x}}{a}\right)^4$, \& l'équation pour la courbe:
+\[\frac{Ekk}{P}\left(\alpha+\frac{\beta x}{a}\right)^4ddy+ydx^2=0.\]
+Posons pour abréger $\alpha+\dfrac{\beta x}{a}=s$, \& $\dfrac{Paa}{\beta\beta Ekk}=nn$, \& nous aurons:
+$s^4ddy+nnyds^2=\uncertain{0}$, où l'élément $ds$ est constant. Soit $y=be^{\int uds}$ pour obtenir cette équation:
+\[du+uuds+\frac{nn\text{\sic{$ds^2$}}}{s^4}=0,\]
+dont\note{In the last term of the equation read $ds$ for $ds^2$.} l'intégrale complette est
+$u=\dfrac1s-\dfrac{n}{ss}\cot.\left(\zeta+\dfrac ns\right)$, où $\zeta$ est la constante arbitraire. Maintenant ayant
+$\int uds=ls+\uncertain{l}\sin\left(\zeta+\dfrac ns\right)$, on obtiendra $y=bs\sin\left(\zeta+\dfrac ns\right)$, ou bien
+$y=\dfrac ba(\alpha a+\beta x)\sin\left(\zeta+\dfrac{na}{\alpha\uncertain{a}+\beta\uncertain{x}}\right)$.
+
+\sect{XXI} Puisque posant $x=0$, \& $x=a$, il faut que $y$ évanouïsse, nous en déterminerons d'abord la constante
+$\zeta=-\dfrac n\alpha$, de sorte que
+$y=\dfrac ba(\alpha a+\beta x)\sin\dfrac{-n\beta x}{\alpha(\alpha\uncertain{a}+\beta x)}$: où il faut remarquer qu'il est indifférent de
+prendre $n$ positivement ou négativement, puisque dans l'équation différentio-différentielle il ne se trouve que le quarré
+$nn$: d'ailleurs on pourroit aussi donner à $b$ une valeur négative. Mais, pourque $y$ évanouïsse en posant $x=a$, il est clair
+qu'il \page[13]{264}doit être $\dfrac{n\beta a}{\alpha(\alpha a+\beta a)}=\pi=\dfrac{n\beta}{\alpha(\alpha+\beta)}$, donc
+$n=\dfrac{\pi\alpha(\alpha+\beta)}{\beta}$. Or notre supposition donne
+$P=\text{\sic{$\dfrac{aa}{nn\beta\beta}$}}\cdot Ekk$,\note{Read $\frac{nn\beta\beta}{aa}$, by the definition of $nn$ in
+\textup{§.~XX}; the next formula follows from it.} \& partant
+\[P=\frac{\pi\pi\alpha\alpha(\alpha+\beta)^2}{aa}\cdot Ekk,\]
+le moment de roideur en M étant $=Ekk\left(\alpha+\dfrac{\beta x}{a}\right)^4$. Donc une telle colonne demeurera ferme tant que
+le fardeau qu'elle soutient, est moindre que $\dfrac{\pi\pi\alpha\alpha(\alpha+\beta)^2}{aa}\cdot Ekk$: si $\alpha=1$, \&
+$\beta=0$, nous avons le cas, où la colonne est par toute sa longueur également épaisse.
+
+\sect{XXII} Cette formule nous donne à connoitre, que si $\alpha=0$, ou $\beta=-\uncertain{\alpha}$,
+il devient $P=0$: dans le premier cas le moment de roideur évanouït en haut, \& dans l'autre en bas; d'où nous voyons qu'une
+colonne pointue tant en haut qu'en bas n'a aucune force. Mais supposons l'épaisseur en haut telle, qu'il lui réponde le moment
+de roideur $Ekk$; \& nous aurons $\alpha=1$, \& le moment de roideur en bas sera $=Ekk(\alpha+\beta)^4=Ekk(1+\beta)^4$; \&
+partant plus grand: or la charge de cette colonne étant $=\dfrac{\pi\pi(1+\beta)^2}{aa}\cdot Ekk$ on voit que cet élargissement
+en bas contribue considérablement à augmenter la force de la colonne. Si le diamètre de la base d'en haut est $=f$, \& de celle
+d'en bas $=h$, à cause de $f^3:h^3=1:(1+\beta)^4$; nous aurons $(1+\beta)^2=\dfrac{h\rad h}{f\rad f}$, \& partant s'il y avoit
+$h=2f$, la force de la \sic{colomne}\note{Read \textup{colonne}.} seroit $2\rad2$, ou bien 3 fois plus grande, que si
+l'épaisseur étoit partout égale à celle d'en haut.
+
+\page[14]{265}\sect{XXIII} Laissons $\alpha+\dfrac{\beta x}{a}=s$, \& $\dfrac{Paa}{\beta\beta\cdot Ekk}=nn$; \& soit plus
+généralement le moment de roideur en $M=Ekk\cdot s^{4\lambda}$ ce qui nous fournit cette équation:
+$s^{4\lambda}ddy+nnyds^2=0$, où $\lambda$ soit un tel nombre, qui rende l'équation intégrable. Or, pour découvrir cette
+intégrale, mettons $-mm$ pour $nn$, puisque sans cela nous tomberions en des expressions imaginaires: \& posons
+$y=e^{-m:(2\lambda-1)s^{2\lambda-1}}z$, pour avoir cette équation transformée:
+\[ddz+\frac{2mdsdz}{s^{2\lambda}}-\frac{2\lambda mzds^2}{s^{2\lambda+1}}=0\]
+pour laquelle supposons:
+\[z=As^\lambda+Bs^{3\lambda-1}+Cs^{5\lambda-2}+Ds^{7\lambda-3}+Es^{9\lambda-4}+\text{\&c.}\]
+\& la substitution fournira les déterminations suivantes
+\begin{align*}
+&B=-\frac{\lambda(\lambda-1)A}{2(2\lambda-1)m};\quad
+C=+\frac{\lambda(\lambda-1)(3\lambda-1)(3\lambda-2)A}{2\cdot4(2\lambda-1)^2mm}\\
+&D=-\frac{\lambda(\lambda-1)(3\lambda-1)(3\lambda-2)(5\lambda-2)(5\lambda-3)A}{2\cdot4\cdot6(2\lambda-1)^3m^3}\ \text{\&c.}
+\end{align*}
+
+\sect{XXIV} Puisque $m=n\rad-1$, tant l'expression exponentielle $e^{\frac{-m}{2\lambda-1}s^{-2\lambda+1}}$ que les coëfficiens
+B, D, F, \&c. seront imaginaires. Donc, posant pour abréger $(2\lambda-1)s^{2\lambda-1}=v$, nous aurons
+$e^{\frac{-n\rad-1}{v}}=\cos\dfrac nv-\rad-1\cdot\sin\dfrac nv$. Ensuite soit
+\page[15]{266}
+\[\frac{\lambda(\lambda-1)}{2(2\lambda-1)}=\mathfrak A;\quad\frac{(3\lambda-1)(3\lambda-2)}{4(2\lambda-1)}=\mathfrak B;\quad
+\frac{(5\lambda-2)(5\lambda-3)}{6(2\lambda-1)}=\mathfrak C;\]
+\& notre intégrale sera:
+\begin{multline*}
+y=A\left(\cos\frac nv-\rad-1\cdot\sin\frac nv\right)\\
+\left(s^\lambda+\frac{\mathfrak A\rad-1}{n}s^{3\lambda-1}-\frac{\mathfrak{AB}}{nn}s^{5\lambda-2}
+-\frac{\mathfrak{ABC}\rad-1}{n^3}s^{7\lambda-3}\ \text{\&c.}\right)
+\end{multline*}
+Or, puisque nous pouvons prendre avec autant de raison $n$ négatif, il y aura également:
+\begin{multline*}
+y=A'\left(\cos\frac nv+\rad-1\cdot\sin\frac nv\right)\\
+\left(s^\lambda-\frac{\mathfrak A\rad-1}{n}s^{3\lambda-1}-\frac{\mathfrak{AB}}{nn}s^{5\lambda-2}
++\frac{\mathfrak{ABC}\rad-1}{n^3}s^{7\lambda-3}\ \text{\&c.}\right)
+\end{multline*}
+Mais il est aisé de voir, que si chacune de ces deux formules satisfait separement à l'équation différentio-différentielle
+proposée, leur somme lui doit satisfaire également. Donc leur somme fournira l'intégrale complette de notre équation,
+puisqu'elle renferme deux constantes arbitraires $A$ \& $A'$.
+
+\sect{XXV} Mais, pour délivrer cette expression des imaginaires, il faut donner aux constantes $A$ \& $A'$ des valeurs
+imaginaires: soit donc $A=M+N\rad-1$, \& $A'=M-N\rad-1$, par ce moyen la somme des deux expressions trouvées, \& partant
+l'intégrale complette, sera exprimée en sorte:
+\[y=\begin{aligned}
+&+2\left(M\cos\frac nv+N\sin\frac nv\right)\left(s^\lambda-\frac{\mathfrak{AB}}{nn}s^{5\lambda-2}
++\frac{\mathfrak{ABCD}}{n^4}s^{9\lambda-4}-\text{\&c.}\right)\\
+&-2\left(N\cos\frac nv-M\sin\frac nv\right)\left(\frac{\mathfrak A}{n}s^{3\lambda-1}-\frac{\mathfrak{ABC}}{n^3}s^{7\lambda-3}
++\frac{\mathfrak{ABCDE}}{n^5}s^{11\lambda-5}-\text{\&c.}\right)
+\end{aligned}\]
+Soit $M=\frac12b\sin\zeta$, \& $N=\frac12b\cos\zeta$, pour avoir\note{In the last exponent of the second line below read
+$11\lambda-5$, as in the formula before; the same misprint returns in the value of Q.}
+\[y=\begin{aligned}
+&b\sin\left(\zeta+\frac nv\right)\left(s^\lambda-\frac{\mathfrak{AB}}{nn}s^{5\lambda-2}
++\frac{\mathfrak{ABCD}}{n^4}s^{9\lambda-4}-\text{\&c.}\right)\\
+&-b\cos\left(\zeta+\frac nv\right)\left(\frac{\mathfrak A}{n}s^{3\lambda-1}-\frac{\mathfrak{ABC}}{n^3}s^{7\lambda-3}
++\frac{\mathfrak{ABCDE}}{n^5}s^{\text{\sic{$11n$}}-5}-\text{\&c.}\right)
+\end{aligned}\]
+\page[16]{267}Qu'on pose de plus pour abréger:
+\begin{gather*}
+s^\lambda-\frac{\mathfrak{AB}}{nn}s^{5\lambda-2}+\frac{\mathfrak{ABCD}}{n^4}s^{9\lambda-4}-\text{\&c.}=R\\
+\frac{\mathfrak A}{n}s^{3\lambda-1}-\frac{\mathfrak{ABC}}{n^3}s^{7\lambda-3}
++\frac{\mathfrak{ABCDE}}{n^5}s^{\text{\sic{$11n$}}-5}-\text{\&c.}=Q,
+\end{gather*}
+\& qu'on introduise l'angle $\phi$, dont $\tang\phi=\dfrac QR$, \& on aura enfin
+\[y=b\rad(RR+QQ)\cdot\sin\left(\zeta+\frac nv-\phi\right).\]
+
+\sect{XXVI} Maintenant la solution de notre problème, par lequel nous cherchons la force P capable de faire plier la colonne,
+dont la hauteur $AC=a$, \& le moment de roideur dans un endroit quelconque
+$M=Ekk\left(\alpha+\dfrac{\beta x}{a}\right)^{4\lambda}$ nommant $CP=x$, s'achevera en sorte. Premièrement on pose $x=0$, ou
+$s=\alpha$, \& ayant déterminé pour ce cas les quantités $v$ \& $\phi$, on déterminera l'angle constant
+$\zeta=\phi-\dfrac nv$. Ensuite on mettra $x=a$, \& $s=\alpha+\beta$, \& après avoir conformément déterminé les quantités $v$
+\& $\phi$, il faut que l'angle $\zeta+\dfrac nv-\phi$ devienne $=\pi$, d'où l'on tirera la valeur de $n$; \& de là enfin la
+force cherchée $P=\dfrac{nn\beta\beta}{aa}\cdot Ekk$. Si l'on pose $\lambda=0$, ce qui est le cas des colonnes également
+épaisses, on a $v=-\dfrac1s$; $\mathfrak A=0$, $\mathfrak B=0$, \&c. donc $R=1$ \& $Q=0$, par conséquent $\phi=0$, \&
+$\zeta+\dfrac nv-\phi=\zeta-ns$. Donc $\zeta-n\alpha=0$ \& $\zeta-n(\alpha+\beta)=\pi$, \& partant $-n\beta=\pi$:
+\page[17]{268}d'où il s'ensuit comme cy-dessus la force $P=\dfrac{\pi\pi}{aa}\cdot Ekk$. Si $\lambda=1$, on aura le cas déjà
+dévelopé, où le moment de roideur étoit $=Ekk\left(\alpha+\dfrac{\beta x}{a}\right)^4$, \& pour quelques autres ajoûtons les
+exemples suivans
+
+\exem{1}
+
+\sect{XXVII} La hauteur de la colonne AC étant $=a$, \& le moment de roideur en
+$M=Ekk\left(\alpha+\dfrac{\beta x}{a}\right)^4$, à cause de $\lambda=1$, nous aurons $v=s$; $\mathfrak A=0$, $\mathfrak B=0$,
+\&c. donc $R=s$ \& $Q=0$, \& partant $\tang\phi=\dfrac QR=0$, ou $\phi=0$. Notre angle $\zeta+\dfrac nv-\phi$ sera donc
+$=\zeta+\dfrac ns$, \& partant $\zeta=-\dfrac n\alpha$. Faisons maintenant $s=\alpha+\beta$, \& posons
+$-\dfrac n\alpha+\dfrac{n}{\alpha+\beta}=\pi=-\dfrac{n\text{\sic{$b$}}}{\alpha(\alpha+\beta)}$;\note{Read $n\beta$.} d'où nous
+tirons $n\beta=-\pi\alpha(\alpha+\beta)$. Par conséquent la force capable de faire plier la colonne sera
+$P=\dfrac{\pi\pi\alpha^2(\alpha+\beta)^2}{aa}\cdot Ekk$ tout comme nous l'avons trouvée cy-dessus.
+
+\exem{2}
+
+\sect{XXVIII} Soit $\lambda=\frac13$, \& la hauteur de la colonne étant $AC=a$, le moment de roideur en M sera
+$=Ekk\left(\alpha+\dfrac{\beta x}{a}\right)^{\frac43}$. Pour ce cas nous aurons
+$v=-\frac13s^{-\frac13}=\dfrac{-1}{3\rc s}$, \& $\mathfrak A=\frac13$, $\mathfrak B=0$, donc $R=s^{\frac13}$ \&
+$Q=\dfrac{1}{3n}$, \& partant $\tang\phi=\dfrac{1}{3n\rc s}$, ou \page[18]{269}bien $\phi=A\tang\dfrac{1}{3n\rc s}$.
+Maintenant notre angle étant $\zeta+\dfrac nv-\phi=\zeta-3n\rc s-A\tang.\dfrac{1}{3n\rc s}$, si nous posons $x=0$, ou
+$s=\alpha$ pour le point C, nous aurons l'angle constant $\zeta=3n\rc\alpha+A\tang.\dfrac{1}{3n\rc\alpha}$. Soit à présent
+pour l'autre bout A, $s=\alpha+\beta$, \& notre angle doit devenir $=\pi$, ce qui donne\note{In the last fraction of the
+formula read 1 for the numerator 2, as in the following ones.}
+\[3n\rc\alpha+A\tang.\frac{1}{3n\rc\alpha}-3n\rc(\alpha+\beta)-A\operatorname{tg}.
+\frac{\text{\sic{$2$}}}{3\uncertain{n}\rc(\alpha+\beta)}=\pi,\]
+d'où l'on doit déterminer la valeur du nombre $n$, \& alors le poids cherché P, qui est capable de faire plier la colonne, sera
+$P=\dfrac{nn\beta\beta}{aa}\cdot Ekk$. Puisqu'il est difficile de trouver en général la valeur de $n$, soit $\alpha=1$, \&
+$\beta$ extrèmement petit, \& puisque alors $\rc(\alpha+\beta)=1+\frac13\beta$, \&
+\[A\tang\frac{1}{3n\rc\alpha}-A\tang\frac{1}{3\uncertain{n}\rc(\alpha+\beta)}
+=A\tang.\frac{3n\rc(\alpha+\beta)-3n\rc\alpha}{1+9nn\rc\alpha(\alpha+\beta)},\]
+nous aurons: $-n\beta+A\tang\dfrac{n\beta}{1+9nn}=\pi=-\dfrac{9n^3\beta}{1+9nn}$, d'où l'on voit que le nombre $n$ est
+extrèmement grand: \& partant assez près $-n\beta=\pi+\dfrac{\beta\beta}{9\pi}$, de sorte que
+$P=\left(\pi+\dfrac{\beta\beta}{9\pi}\right)^2\cdot\dfrac{Ekk}{aa}$. Mais, en poursuivant plus exactement les approximations,
+on aura $P=\pi\pi\left(1+\dfrac\beta3\right)^2\cdot\dfrac{Ekk}{aa}$, ou
+$P=\pi\pi\left(1+\dfrac23\beta\right)\cdot\dfrac{Ekk}{aa}$, le moment de roideur étant en $C=Ekk$, \& en
+$A=\left(1+\dfrac43\beta\right)\cdot Ekk$.
+
+\page[19]{270}\sect{XXIX} Puisque nous voyons, que si $\beta$ est un nombre fort petit par rapport à $\alpha$, le nombre $n$
+devient très grand, les arcs seront à peu près égaux à leur tangentes, \& partant nous aurons
+\[3n\rc\alpha-3n\rc(\alpha+\beta)+\frac{1}{3n\rc\alpha}-\frac{1}{3n\rc(\alpha+\beta)}=\pi,\]
+d'où nous tirons assez près $n=\dfrac{-\pi}{3\rc(\alpha+\beta)-3\rc\alpha}$, \& partant
+$P=\dfrac{\pi\pi\beta\beta}{9[\rc(\alpha+\beta)-\rc\alpha]^2}\cdot\dfrac{Ekk}{aa}$. Or, si $\beta$ étoit plus grand, cette
+formule tromperoit: cependant l'erreur ne sera pas considérable, tant que $\beta$ n'excede pas considérablement $\alpha$. Pour
+prouver cela, soit $\beta=\alpha$, \& selon cette régle on auroit
+$n=\dfrac{-\pi}{3\rc2\alpha-3\rc\alpha}=-\dfrac{4{,}0289}{\rc\alpha}$. Or faisant le calcul on trouve
+$n=-\dfrac{4{,}0505}{\rc\alpha}$,\note{The root is 4{,}05056, its square 16{,}40704; 16{,}4065 is the square of 4{,}0505.} \&
+$P=16{,}4065\alpha\rc\alpha\cdot\dfrac{Ekk}{aa}$. Donc si $\alpha=1$, \& le moment de roideur en
+$M=\left(1+\dfrac xa\right)^{\frac43}\cdot Ekk$, le poids, que cette colonne peut soutenir sera $P=16{,}4065\cdot\dfrac{Ekk}{aa}$.
+Or, si le moment de roideur étoit $=\left(1+\dfrac xa\right)^4\cdot Ekk$, ce poids se trouve
+$P=39{,}47844\cdot\dfrac{Ekk}{aa}$: mais pour le cas du moment de roideur constant $=Ekk$, on a $P=9{,}86961\cdot\dfrac{Ekk}{aa}$.
+
+\exem{3.}
+
+\sect{XXX} Soit $\lambda=\frac23$, ou la hauteur de la colonne étant $AC=a$, le moment de roideur en
+$M=\left(\alpha+\dfrac{\beta x}{a}\right)^{\frac{\uncertain{8}}{3}}\cdot Ekk$, \& pour ce cas nous \page[20]{271}aurons
+$v=\frac13\rc s$, $\mathfrak A=-\frac13$, $\mathfrak B=0$, donc $R=\rc ss$; \& $Q=-\dfrac{1}{3n}s$, \& partant
+$\tang\phi=-\dfrac{\rc s}{3n}$, par conséquent notre angle $=\zeta+\dfrac{3n}{\rc s}+A\tang\dfrac{\rc s}{3n}$. Soit
+$s=\alpha$, \& nous aurons $\zeta=-\dfrac{3n}{\rc\alpha}-A\tang\dfrac{\rc\alpha}{3n}$. De plus posant $s=\alpha+\beta$, il faut
+qu'il devienne:
+\[-\frac{3n}{\rc\alpha}+\frac{3n}{\rc(\alpha+\beta)}-A\tang\frac{\rc\alpha}{3n}+A\tang.\frac{\rc(\alpha+\beta)}{3n}=\pi,\]
+où il est encore évident, que si $\beta$ est fort petit par rapport à $\alpha$, le nombre $n$ sera fort grand, \& partant il y
+aura fort exactement $nn=+\dfrac{\pi\pi\rc\alpha\alpha(\alpha+\beta)^2}{9[\rc(\alpha+\beta)-\rc\alpha]^2}$, donc le poids que la
+colonne est capable de soutenir sera:
+$P=\dfrac{\pi\pi\beta\beta\rc\alpha\alpha(\alpha+\beta)^2}{9[\rc(\alpha+\beta)-\rc\alpha]^2}\cdot\dfrac{Ekk}{aa}$. Mais, quand
+$\beta$ surpasse $\alpha$, il faut déterminer plus exactement le nombre $n$.
+
+\exem{4}
+
+\sect{\sic{XXX}} \note{Read \textup{XXXI}: the number XXX has just stood before, and XXXII follows.} Les autres cas où notre
+équation \sic{peut-être}\note{Read \textup{peut être}, two words.} resoluë, conduiroient à des formules trop compliquées. Mais
+il y a encore un cas bien remarquable, quand $\lambda=\frac12$, où le moment de roideur en
+$M=\left(\alpha+\dfrac{\beta x}{a}\right)^2\cdot Ekk$; puisqu'alors notre équation différentio-différentielle posant
+$\alpha+\dfrac{\beta x}{a}=s$ devient homogene $ssddy+nnyds^2=0$, à laquelle doit satisfaire une certaine puissance de $s$.
+Posons donc $y=s^\mu$, \& l'exposant $\mu$ se déterminera par cette équation $\mu(\mu-1)+nn=0$, d'où l'on tire
+$\mu=\frac12\pm\rad(\frac14-nn)$, \page[21]{272}\& cette double valeur nous fournit l'intégrale complette:
+\[y=As^{\frac12+\rad(\frac14-nn)}+Bs^{\frac12-\rad(\frac14-nn)}.\]
+Ici il est clair, que si $\rad(\frac14-nn)$ est \sic{réél},\note{Read \textup{réel}.} ou $nn<\frac14$, il est impossible que
+$y$ évanouïsse dans les deux cas $s=\alpha$, \& $s=\alpha+\beta$. D'où il s'ensuit que si $nn<\frac14$, une force
+$P=nn\beta\beta\cdot\dfrac{Ekk}{aa}$, n'est pas capable de faire plier la colonne. Il en est encore de même si $nn=\frac14$,
+auquel cas l'intégrale est $y=(A+Bls)\rad s$.
+
+\sect{XXXII} Soit donc $nn>\frac14$ \& $\rad(nn-\frac14)=\nu$, ou $nn=\nu\nu+\frac14$, \& notre intégrale étant
+$y=\left(As^{+\nu\rad-1}+Bs^{-\nu\rad-1}\right)\rad s$, les exposans imaginaires se réduisent en cette forme:
+\[y=[(A+B)\cos.\nu ls+(A-B)\rad-1\cdot\sin\nu ls]\rad s,\]
+\& changeant les constantes nous aurons: $y=b\sin(\zeta+\nu ls)\cdot\rad s$. Or la position $s=\alpha$ donne
+$\zeta=-\nu l\alpha$, \& posant $s=\alpha+\beta$, il faut qu'il soit
+$-\nu l\alpha+\nu l(\alpha+\beta)=\pi=\nu l\left(1+\dfrac\beta\alpha\right)$, donc
+$\nu=\dfrac{\pi}{l(1+\frac\beta\alpha)}$ \&
+$nn=\frac14+\dfrac{\pi\pi}{[l(\text{\sic{$+\frac\beta\alpha$}})]^2}$,\note{Read $l(1+\frac\beta\alpha)$, here and in the next
+formula: the 1 is missing.} \& cette valeur de $nn$ étant la force cherchée sera
+\[P=\left(\frac14+\frac{\pi\pi}{[l(\text{\sic{$+\frac\beta\alpha$}})]^2}\right)\beta\beta\cdot\frac{Ekk}{aa},\]
+ou toute force moindre que celle-cy ne produira aucune inflexion.
+
+\page[22]{273}\sect{XXXIII} Ces cas peuvent suffire pour juger de la force des colonnes non cylindriques, pourvu que leur
+figure ne s'écarte pas très considérablement de celles qui répondent aux cas dévelopés. Si la figure ne différe pas beaucoup
+d'un cylindre, tous ces cas aboutissent au même resultat: car soit le moment de roideur en haut en $C=Ekk$, \& celui d'en bas en
+$A=mmEkk$, où $m$ soit un nombre peu différent de l'unité; \& nous aurons dans tous nos exemples $\alpha=1$. Or si la figure
+répond au premier exemple, nous aurons $(1+\beta)^4=mm$, donc $(1+\beta)^2=m$. Donc cette colonne pourra soutenir sans se plier
+un poids $P=\pi\pi m\cdot\dfrac{Ekk}{aa}=9{,}86961m\cdot\dfrac{Ekk}{aa}$. Mais, si elle convient avec le second exemple, à cause
+de $(1+\beta)^{\frac43}=mm$ \& $1+\beta=m^{\frac32}$, ce poids sera
+\[P=\frac{\pi\pi(m^{\frac32}-1)^2}{9(\rad m-1)^2}\frac{Ekk}{aa}=\tfrac19\pi\pi(m+\rad m+1)^2\cdot\frac{Ekk}{aa};\]
+\& partant, si $m=1+\omega$, de sorte que $\omega$ soit fort petit, on aura $P=\pi\pi(1+\omega)\cdot\dfrac{Ekk}{aa}$: ce même
+accord se trouve aussi dans les autres exemples. Mais, si $m$ n'est pas si près de l'unité, le premier exemple demeure dans son
+entier, mais le quatrième donne $P=(m-1)^2\left(\dfrac14+\dfrac{\pi\pi}{(lm)^2}\right)\cdot\dfrac{Ekk}{aa}$, à cause de
+$1+\beta=m$.
+
+\sect{XXXIV} Si la colonne a la figure d'un cone tronqué, \& que le diametre de la base d'en haut soit $=f$, \& de celle d'en
+bas $=h$, le diametre de son épaisseur en M sera $=f+\dfrac{(h-f)x}{a}$. Donc, posant le moment de roideur en haut $=Ekk$, si
+le moment de roideur étoit comme le quarré-quarré du diametre de l'épaisseur, nous aurions le cas du premier exemple, \& le
+poids, que la colonne peut \page[23]{274}soutenir sans se plier seroit $P=\dfrac{\pi\pi hh}{ff}\cdot\dfrac{Ekk}{aa}$. Mais, si
+le moment de roideur étoit comme le cube du diametre de l'épaisseur, le moment de roideur en M sera
+$=Ekk\left(1+\dfrac{(h-f)x}{fa}\right)^3$, auquel cas notre calcul ne peut pas être appliqué. Mais, si $h$ différe fort peu de
+$f$, puisqu'il y aura fort à peu près
+\[\left(1+\frac{(h-f)x}{fa}\right)^3=1+\frac{3(h-f)x}{fa}=\left(1+\frac{3(h-f)x}{4fa}\right)^4.\]
+Le premier exemple, à cause de $\alpha=1$, \& $\beta=\dfrac{3(h-f)}{4f}$, donne le poids, que cette colonne peut encore soutenir
+sans se plier $P=\dfrac{\pi\pi(3h+f)^2}{16ff}\cdot\dfrac{Ekk}{aa}$. Or ce cas étant pareillement appliqué au quatrième exemple,
+où l'on auroit $\beta=\dfrac{3(h-f)}{2f}$, on trouveroit ce poids
+$P=\dfrac{9(h-f)^2}{4ff}\left(\dfrac14+\dfrac{\pi\pi}{(l\frac{3h-f}{2f})^2}\right)\cdot\dfrac{Ekk}{aa}$. la lettre $a$
+marquant la hauteur de la colonne.
+
+\sect{XXXV} Quoique ces deux expressions deviennent d'accord si la différence $h-f$ est extrèmement petite, elles s'écartent
+sensiblement, lorsque cette différence $h-f$ est considérable, la derniere donnant une valeur plus petite pour P. Cependant,
+comme la véritable formule $\left(1+\dfrac{(h-f)x}{fa}\right)^3$, tient un milieu entre celles qui repondent à nos deux
+exemples, il est certain que la valeur de P tirée du premier exemple est trop grande, \& l'autre trop petite, de sorte qu'en
+prenant en chaque cas un milieu, on approchera fort de la vé\page[24]{275}rité.\note{Page 274 ends with « la vé- » and the catchword « rité »; page 275 begins with the whole word « vérité ».} Ainsi, s'il étoit $h=2f$ la premiere formule
+donneroit $P=30{,}22568\cdot\dfrac{Ekk}{aa}$, \& la seconde $P=27{,}01186\cdot\dfrac{Ekk}{aa}$, donc prenant un milieu il y aura
+fort à peu près $P=28\frac12\cdot\dfrac{Ekk}{aa}$.\note{The mean of the two numbers is 28,62. A numerical integration of the
+equation for the cube itself, $h=2f$, gives 29,02, between the two as Euler says.} Or la pratique ne demande jamais un tel degré
+de précision.
+
+\sect{\sic{XXVI}} \note{Read \textup{XXXVI}.} Examinons enfin aussi, combien le propre poids d'une colonne contribue à la plier:
+dans cette recherche je considérerai la colonne comme cylindrique, dont la hauteur soit, comme jusqu'ici, $AC=a$, \& soit Q le
+poids de toute la colonne, P étant celui du fardeau dont elle est chargée. Rapportons l'inflexion qui en naît à celle de l'axe
+de la colonne, puisqu'il passe par les centres de gravité de toutes les sections. Soit donc CMA la figure de cet axe
+courbé,\marg{Fig. 3.} dont la courbure soit infiniment petite, \& le moment de roideur partout $=Ekk$. Nommant maintenant
+$CP=x$ \& $PM=y$, le rayon de courbure en M sera $=-\dfrac{dx^2}{ddy}$, prenant $dx$ pour constant; \& le moment de la force P
+pour produire cette inflexion sera $=Py$, auquel il faut ajoûter le moment qui résulte du poids de la partie CM. Or la longueur
+CM étant $=x$, le poids de la partie CM sera $=\dfrac{Qx}{a}$: lequel doit être conçu ramassé au centre de gravité de la partie
+CM, mais cette considération meneroit à un calcul trop ennuyant.
+
+\sect{XXXVII} Envisageons pour un moment le point M comme fixe, par rapport auquel le point Y soit variable, \& nommons
+$CX=CY=X$ \& $XY=Y$. Maintenant, quel que soit le moment du poids de l'arc CY sur le point M, son différentiel sera égal au
+poids de l'élément $Yy=\dfrac{QdX}{a}$ par $y-Y$, c'est à dire\note{Between the two expressions the integration is to be
+understood; and the bracket of the second is not closed in the print.}
+\[=\frac{QdX}{a}(y-Y)=\frac Qa(yX-\int Y\text{\sic{$dX$}}.\]
+\page[25]{276}Avançons à présent le point Y jusqu'en M, \& à cause de $X=x$ \& $Y=y$, le moment du poids de la partie, qui
+répond à l'arc CM sera $=\dfrac Qa(xy-\int ydx)=\dfrac Qa\int xdy$, qui étant ajoûté au moment déjà trouvé $Py$, donne le
+moment total $=Py+\dfrac Qa\int xdy$, d'où nous tirons pour la courbe cette équation:
+\[Ekk=-\frac{dx^2}{addy}(Pay+Q\int xdy),\]
+ou bien $Ekkaddy+Paydx^2+Qdx^2\int xdy=0$, laquelle étant encore différentiée pour la dégager de l'intégral $\int xdy$ donne
+$Ekkad^3y+Padx^2dy+Qxdx^2dy=0$.
+
+\sect{XXXVIII} Posons pour abréger $1+\dfrac{Qx}{Pa}=s$, \& l'élément $ds$ sera maintenant constant. Donc, à cause de
+$dx=\dfrac{Pads}{Q}$, notre équation prendra cette forme:
+\[\frac{QQ}{P^3}\cdot\frac{Ekk}{aa}d^3y+sds^2dy=0.\]
+Soit $dy=uds$, \& à cause de $d^3y=dsddu$ nous aurons
+\[\frac{QQ}{P^3}\cdot\frac{Ekk}{aa}ddu+usds^2=0,\]
+laquelle se peut bien réduire à une équation simplement différentielle en posant $u=e^{\int vds}$, \& on parviendra à celle-cy:
+\[dv+vvds+\frac{P^3aa}{Q^2Ekk}\cdot sds=0,\]
+qui est un tel cas de l'équation de Riccati, qu'on s'est donné jusqu'ici en vain la peine de l'intégrer: \& partant on n'en
+attendra pas ici le dénouëment.
+
+\page[26]{277}\sect{XXXIX} Cependant, quand le poids Q est très petit par rapport au poids P, ce qui arrivera presque toujours,
+puisqu'une colonne peut toujours porter un poids, qui surpasse plusieurs fois son propre poids, avant que de plier: dans ces cas
+il ne sera pas difficile d'approcher de la solution. Car, puisque $s=1+\dfrac{Qx}{Pa}$ différe fort peu de l'unité, \& que cette
+quantité est presque constante; cette considération nous fournit l'approximation suivante. Posons pour abréger:
+$\dfrac{Paa}{Ekk}=nn$ \& $\dfrac QP=m$, nombre très petit, \& notre équation donnant
+$\int xdy=-\dfrac{ay}{m}-\dfrac{a^3ddy}{mnndx^2}$, ce sera une condition à remplir dans les intégrations suivantes, que
+$\int xdy$ évanouïsse en posant $x=0$. Or différentiant encore nous aurons:
+\[(a+mx)dy+\frac{a^3d^3y}{nndx^2}=0,\]
+\& faisant $dy=udx$ celle-cy:
+\[(a+mx)u+\frac{a^3ddu}{nndx^2}=0.\]
+
+\sect{XL} S'il étoit $m=0$, l'intégrale complette seroit $u=\alpha\sin\left(\zeta+\dfrac{nx}{a}\right)$. Mais, puisque $m$ est
+très petit, on pourra envisager $1+\dfrac{mx}{a}$ comme étant $=\left(1-\dfrac{mx}{4a}\right)^{-4}$, desorte qu'on ait
+\[nnudx^2+aaddu\left(1-\frac{mx}{4a}\right)^4=0,\]
+dont l'intégrale complette est
+\[u=C\left(1-\frac{mx}{4a}\right)\sin\left(\zeta+\frac{16an}{m(4a-mx)}\right)=\frac{dy}{dx},\]
+\page[27]{278}\& partant
+\[\frac{du}{dx}=\frac{ddy}{dx^2}=-\frac{Cm}{4\uncertain{a}}\sin\left(\zeta+\frac{16an}{m(4\uncertain{a}-mx)}\right)
++\frac{4nC}{4\uncertain{a}-mx}\cos\left(\zeta+\frac{16an}{m(4\uncertain{a}-mx)}\right).\]
+Mais en intégrant
+\[y=\frac{C}{4a}\int(4a-mx)dx\sin\left(\zeta+\frac{16an}{m(4a-mx)}\right),\]
+ce qu'il faut déterminer par approximation.
+
+\sect{XLI} D'abord, puisque $m$ est très petit, on aura
+$\dfrac{16na}{m(4a-mx)}=\dfrac{4n}{m}+\dfrac{nx}{a}+\dfrac{mnxx}{4aa}$. Donc posant $\zeta+\dfrac{4n}{m}=\theta$;
+\[u=C\left(1-\frac{mx}{4a}\right)\sin\left(\theta+\frac{nx}{a}+\frac{mnxx}{4aa}\right),\ \text{ou}\]
+\[u=C\left(1-\frac{mx}{4a}\right)\sin\left(\theta+\frac{nx}{a}\right)
++\frac{mnCxx}{4aa}\cos\left(\theta+\frac{nx}{a}\right)=\frac{dy}{dx}\]
+\& en différentiant
+\begin{multline*}
+\frac{du}{dx}=\frac{ddy}{dx^2}=-\frac{mC}{4a}\sin\left(\theta+\frac{nx}{a}\right)
++\frac{nC}{a}\left(1+\frac{mx}{4a}\right)\cos\left(\theta+\frac{nx}{a}\right)\\
+-\frac{mnnCxx}{4a^3}\sin\left(\theta+\frac{nx}{a}\right).
+\end{multline*}
+Mais, puisque $y$ évanouït au cas $x=0$, il faut que $\dfrac{ddy}{dx^2}$ évanouïsse aussi: ce qui donne
+\[-\frac m4\sin\theta+n\cos\theta=0,\ \text{donc}\ \tang\theta=\frac{4n}{m}.\]
+\page[28]{279}Ensuite nous trouverons:\note{In the last term but one of the formula read $\frac{Ca}{n}\cos\theta$, so that $y$
+vanishes with $x$.}
+\begin{multline*}
+y=\int udx=-\frac{Ca}{n}\cos\left(\theta+\frac{nx}{a}\right)+\frac{3mCx}{4n}\cos\left(\theta+\frac{nx}{a}\right)
+-\frac{3mCa}{4nn}\sin\left(\theta+\frac{nx}{a}\right)\\
++\frac{mCxx}{4a}\sin\left(\theta+\frac{nx}{a}\right)+\frac{Ca}{\text{\sic{$a$}}}\cos\theta+\frac{3mCa}{4nn}\sin\theta,
+\end{multline*}
+ayant ajoûté une telle constante, que $y$ évanouïsse quand on met $x=0$.
+
+\sect{XLII} Maintenant, posant $x=a$, il faut qu'il devienne encore $y=0$, d'où l'on parvient à cette équation:\note{In the first
+term read $-\frac1n\cos(\theta+n)$.}
+\begin{multline*}
+0=-\frac1n\text{\sic{$(\theta+n)$}}+\frac1n\cos\theta+\frac{3m}{4n}\cos(\theta+n)-\frac{3m}{4nn}\sin(\theta+n)\\
++\frac{3m}{4nn}\sin\theta+\frac m4\sin(\theta+n),
+\end{multline*}
+d'où il s'agit de trouver la valeur de $n$. Pour cet effet cherchons encore la valeur de $\tang\theta$, qui sera:
+\[\tang\theta=\frac{4n\cos n-4n-3mn\cos n+3m\sin n-mnn\sin n}{4n\sin n-3mn\sin n-3m\cos n+3m+mnn\cos n}=\frac{4n}{m},\]
+d'où l'on trouve, en négligeant les termes, où $m$ monte à la seconde dimension:
+\[4n\sin n-3mn\sin n-4m\cos n+4m+mnn\cos n=0.\]
+Puisque nous savons que, s'il étoit $m=0$, il seroit $n=\pi$, posons $n=\pi-\omega$, de sorte que $\sin n=\omega$, \&
+$\cos n=-1$, \& notre équation devenant:
+$4\pi\omega-3m\text{\sic{$\omega\omega$}}+\text{\sic{$4m$}}-m\pi\pi=0$ donne\note{Read
+$4\pi\omega-3m\pi\omega+8m-m\pi\pi=0$: $-4m\cos n+4m$ becomes $8m$, and the value of $\omega$ that follows supposes it.}
+$\omega=\dfrac{(\pi\pi-8)m}{4\pi}$; donc $n=\pi-\dfrac{(\pi\pi-8)m}{4\pi}$.
+
+\page[29]{280}Par conséquent le poids P qui commence à faire plier la colonne sera:\note{The page prints the diminution $\frac{(\pi\pi-8)Q}{2\pi\pi}$, that is $0{,}0947\,Q$, « environ
+la dixième partie » of Q. It follows rightly from the equation of \textup{§.~XXXVII}, as a numerical integration confirms. But
+that equation has at the foot A, where $y=0$, the moment $\frac Qa\int xdy$, which is not 0, though the column rests there freely
+(\textup{§.~XV}); a horizontal force H at C, which holds the top on the vertical, must be added, with the moment $Hx$. The
+equation is then $Ekk\,\frac{d^3y}{dx^3}+(P+\frac{Qx}{a})\frac{dy}{dx}+H=0$, with $y$ and $ddy$ both 0 at C and at A. Multiplied
+by $dy$ and integrated from C to A, H falls out: $Ekk\int\frac{ddy^2}{dx^3}=P\int\frac{dy^2}{dx}+\frac Qa\int\frac{xdy^2}{dx}$;
+and for $y=\sin\frac{\pi x}{a}$, which is enough for small Q, $P=\pi\pi\cdot\frac{Ekk}{aa}-\frac12Q$. The diminution is thus
+half the weight of the column.}
+\[P=\left(\pi\pi-\frac{Q}{2P}(\pi\pi-8)\right)\cdot\frac{Ekk}{aa}=\pi\pi\cdot\frac{Ekk}{aa}-\frac{(\pi\pi-8)Q}{2\pi\pi}.\]
+
+\sect{XLIII} Par là nous apprenons, que le poids que la colonne est capable de soutenir, est un peu diminué par le propre poids de
+la colonne, celui-cy contribuant quelque chose à la faire plier. Cependant cet effet est très petit, \& puisque $\pi\pi=10$ fort à
+peu près, il ne vaut qu'environ la dixième partie du poids entier de la colonne. Ayant donc fait voir que ce poids est fort petit
+par rapport à celui qui est capable de faire plier la colonne, il est certain que dans l'estime de la force des colonnes on peut
+hardiment négliger leur propre poids, pourvu qu'elles ne soient faites d'une matiere extrèmement fragile, ou qu'elles ne soient
+très hautes par rapport à leur épaisseur. Au reste, pour ce qui regarde les colonnes, ou cylindriques, ou qui ont la figure d'un
+cone tronqué, la matiere étant la même, tant la Théorie que quelques expériences faites sur la roideur des corps, nous assurent
+que le moment de roideur en chaque endroit est assez exactement proportionnel au quarré-quarré du diametre de l'épaisseur, ou au
+quarré de la section faite au même endroit.
+
+\sect{XLIV} De ce que je viens d'exposer, on peut tirer les conséquences suivantes sur la force des colonnes. D'abord on peut
+supposer, qu'on ait une colonne cylindrique quelque petite qu'elle soit, faite de la même matiere, \& qu'on ait déterminé par
+quelques expériences le poids qu'elle est capable de soutenir sans se plier. Soit $a$ la hauteur de cette colonne $d$ le diametre
+de l'une de ses bases, \& $p$ le poids qu'elle peut soutenir. Maintenant ayant une autre colonne cylindrique faite de la même
+matiere, dont la hauteur soit $=A$, \& le diametre de l'une de ses bases $=D$; on trouvera le poids qu'elle peut soutenir
+$P=\dfrac{aaD^4}{AAd^4}\cdot p$. Mais si la colonne a la figure d'un cone \page[30]{281}tronqué de la hauteur $=A$, \& que le
+diametre de sa base d'en haut soit $=D$, \& de celle d'en bas $=E$, le poids qu'elle sera capable de soutenir sera
+$P=\dfrac{aaDDEE}{AAd^4}p$. Si l'on veut juger des colonnes faites d'une autre matiere, il faut se procurer un modele de la même
+matiere, pour servir de fondement à ces conclusions.
+
+\sect{XLV} Considérons deux colonnes parfaitement semblables, \& faites de la même matiere, les mesures de la premiere étant à
+celles de l'autre comme $1:n$, \& il est clair, que les poids soutenus par ces colonnes seroient entr'eux comme $1:nn$, ou bien
+une colonne, dont la hauteur seroit double, \& partant aussi le diametre de son épaisseur, ne seroit capable de porter qu'un poids
+quadruple, quoique son poids soit 8 fois plus grand. Or, si les batimens soutenus par les colonnes sont semblables, il faudroit que
+les colonnes, dont la hauteur est double, portassent un poids huit fois plus grand, \& en général les poids soutenus par les
+colonnes devroient être proportionnels aux cubes de leurs hauteurs. A' cet égard donc, on peut dire que les colonnes plus hautes
+sont moins fortes; entant qu'on les construit sur le même modele, comme les Architectes ont coutume de faire. Et partant si les
+poids que les colonnes doivent soutenir, suivent la raison cubique de leur hauteur, leur épaisseur doit être augmentée dans une
+plus grande raison que leur hauteur, \& on ne sauroit plus les former sur le même modele.
+
+\sect{XLVI} Car, posant la hauteur d'une petite colonne $=a$, le diametre de son épaisseur $=d$, \& le poids qu'elle est capable
+de soutenir $=p$; s'il faut construire une colonne de la hauteur $na$, qui doive porter le poids $=n^3p$, le diametre de
+l'épaisseur de cette colonne ne doit pas être pris $=nd$, mais il faut qu'il soit $=nd\stackrel{4}{\rad}n$; d'où l'on tire cette
+table\note{In the table read 3{,}9482 for $3a$, and 17{,}7828 for $10a$, by $n^{5/4}$. The others are right, but for a unit in the last
+place at $4a$ (5{,}6569) and $11a$ (20{,}0328).}
+
+\page[31]{282}
+\begin{center}
+\begin{tabular}{r|r|r||r|r|r}
+\multicolumn{1}{c|}{hauteur}&\multicolumn{1}{c|}{diametre}&\multicolumn{1}{c||}{poids}
+&\multicolumn{1}{c|}{hauteur}&\multicolumn{1}{c|}{diametre}&\multicolumn{1}{c}{poids}\\
+\multicolumn{1}{c|}{de la colonne}&\multicolumn{1}{c|}{de l'épaisseur}&\multicolumn{1}{c||}{soutenu}
+&\multicolumn{1}{c|}{de la colonne}&\multicolumn{1}{c|}{de l'épaisseur}&\multicolumn{1}{c}{soutenu}\\[4pt]
+$a$&$1{,}0000d$&$p$&$7a$&$11{,}3860d$&$343p$\\
+$2a$&$2{,}3784d$&$8p$&$8a$&$13{,}4543d$&$512p$\\
+$3a$&\sic{$3{,}9528d$}&$27p$&$9a$&$15{,}5885d$&$729p$\\
+$4a$&$5{,}6568d$&$64p$&$10a$&\sic{$17{,}3828d$}&$1000p$\\
+$5a$&$7{,}4767d$&$125p$&$11a$&$20{,}0327d$&$1331p$\\
+$6a$&$9{,}3905d$&$216p$&$12a$&$22{,}3345d$&$1728p$
+\end{tabular}
+\end{center}
+
+\sect{XLVII} Peut-être que ces proportions serviroient mieux à établir les ordres \& les régles pour la construction des
+colonnes, si nous en exceptions ce qui regarde uniquement leurs ornemens. Mais, puisque le poids à soutenir n'est pas toujours
+proportionnel au cube de la hauteur des colonnes, il conviendra de donner à notre régle une plus grande étendue. Soit la hauteur
+d'une colonne, qui nous sert de modele $=a$, le diametre de son épaisseur $=d$, \& le poids, qu'elle est capable de soutenir
+$=p$, \& qu'il faille construire une colonne de la même matiere, dont la hauteur soit $=na$, \& qui doive soutenir un poids
+$=mp$. Alors il faudra que le diametre de l'épaisseur de cette colonne soit $=d\stackrel{4}{\rad}mnn$; \& de là on tirera aisément
+pour tous les cas la juste épaisseur des colonnes qu'on veut employer; dont le diametre doit suivre la raison composée de la
+racine quarrée de sa hauteur, \& de la racine quarré-quarrée du poids qu'elle doit soutenir.
+
+\end{document}
