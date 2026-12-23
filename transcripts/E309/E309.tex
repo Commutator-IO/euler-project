@@ -1,0 +1,910 @@
+% Transcription — Leonhard Euler, E309, « Solution d'une question curieuse qui ne paroit soumise à aucune analyse »,
+% Mémoires de l'académie des sciences de Berlin 15 (written 1758, publ. 1766), pp. 310–337; Opera Omnia I.7,
+% pp. 26–56 (Euler Archive page, checked 2026-12-23; it says that the memoir was presented in 1759; it lists an English file,
+% E309en.pdf, not consulted). The Archive's title has « que ne paroit », the printing « qui ne paroit ».
+% From the scan of the original printing: Euler Archive,
+% https://scholarlycommons.pacific.edu/euler-works/309/ (archives/E309.pdf, 28 PDF pages: PDF p. n = p. n+309;
+% order and numbers checked on the running heads).
+% Pass: Claude, 2026-12-24 — first pass, unchecked against the scan by a human.
+% Normalised: long s; words broken across lines and pages joined, « méthodedont » (p. 324) spaced; the rows of dots
+% keep the printed number of dots, evenly spaced; the letters and figures of the boards ranged to the right. The three boards
+% that stand beside the text (pp. 332, 334) follow the paragraph here. Otherwise as printed, uneven spelling and
+% accents (réüssira / réussir, echecs / échiquier) included.
+% Checked by computation: every board (is each number there once, is each step a knight's move, does the route return,
+% are the differences or sums of opposite squares as stated), and every one of the routes written in figures, on the board it
+% belongs to; the lists of squares joined to a given square, and of the last squares they give; that the routes of
+% §§ 28–29 give the four boards of § 30, and those of § 39 the boards 2–8 of § 40. By exhaustive search: no route on
+% 3x3, 4x4, 3x5, 3x6; on 5x5 every route begins or ends at a corner, from a corner it can end on every square of the
+% same colour, and the routes of § 40 are all there are (8, and the 8 reflected in the diagonal); no returning route on 4x5,
+% 4x6, 4x7. Not checked: that every rectangle with an even number of squares and sides of at least 5 has a returning
+% route (§ 43); the Opera Omnia text and the translation.
+% Misprints kept with sic, each with a note: p. 311 (45 for 43), p. 315 (61 for 60), p. 316 (causes), p. 321 (33 for 38),
+% p. 325 (29 for 26; § 37 for 27), p. 326 (a 1 too many), p. 327 (47 for 37), p. 329 (un), p. 333 (celle, 4 for 5), p. 334
+% (à for a; 15 wanting), p. 336 (longeur), p. 337 (three numbers of the last board).
+% Slip of Euler's own: p. 336, § 42, that a rectangle three squares wide has routes « pourtant sans rentrer » is too wide:
+% there is a returning route on 3x10, given in the note.
+% Doubtful: figures worn or half gone in the boards, read by what is left of them and by the route, are marked.
+% Scan: page images of 600 x 743 pixels only (about 100 dpi); the direction of some accents is at the limit of
+% legibility.
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\enestrom{309}
+\worktitle{Solution d'une question curieuse qui ne paroit soumise à aucune analyse}
+\source{Mémoires de l'académie des sciences de Berlin 15 (1766)}
+\pages{310}{337}
+\makeatletter
+% A row of n spaced dots, a place to break the line being left before and after it.
+\newcount\eu@n
+\newcommand{\dd}[1]{\ \leavevmode\hbox{\eu@n=#1 \loop\ifnum\eu@n>0 .\ifnum\eu@n>1 \kern.38em\fi\advance\eu@n-1 \repeat}\ }
+\makeatother
+\newcommand{\num}[1]{\begin{center}#1.\end{center}\noindent}
+\newcommand{\ligne}[1]{\begin{center}#1\end{center}}
+\newcommand{\lignes}[1]{\begin{center}\begin{tabular}{@{}rl@{}}#1\end{tabular}\end{center}}
+\newcommand{\ligness}[1]{\begin{center}\begin{tabular}{@{}ll@{\qquad}ll@{}}#1\end{tabular}\end{center}}
+% Boards: \R ends a line.
+\newcommand{\R}{\\\hline}
+\newcommand{\p}{\rlap{\kern-.5pt\raisebox{1.2ex}{.}}}
+\newcommand{\brd}[2]{\begingroup\footnotesize\setlength{\tabcolsep}{2.6pt}\renewcommand{\arraystretch}{1.25}%
+  \begin{tabular}{|*{#1}{r|}}\hline#2\end{tabular}\endgroup}
+\newcommand{\board}[2]{\begin{center}\brd{#1}{#2}\end{center}}
+\newcommand{\boardab}[1]{\begin{center}$\alpha$\,\brd{8}{#1}\,$\beta$\end{center}}
+\newcommand{\boards}[1]{\begin{center}#1\end{center}}
+\newcommand{\V}{\multicolumn{1}{r}{}}
+\renewcommand{\H}[1]{\multicolumn{1}{|r}{#1}}
+\newcommand{\I}[1]{\multicolumn{1}{|r|}{#1}}
+\newcommand{\cross}[3]{\begingroup\footnotesize\setlength{\tabcolsep}{2.6pt}\renewcommand{\arraystretch}{1.25}%
+  \begin{tabular}{*{#1}{r}}\cline{#3}#2\end{tabular}\endgroup}
+\emergencystretch=3em
+\begin{document}
+
+\page[1]{310}
+
+\begin{center}
+{\Large\textsc{Solution}}\\[2pt]
+{\small\textsc{d'une}}\\[2pt]
+{\large\textsc{question curieuse qui ne paroit}}\\[2pt]
+{\small\textsc{soumise à aucune analyse,}}\\[4pt]
+\textsc{par M. Euler.}
+\end{center}
+
+\num{1}Je me trouvai un jour dans une compagnie, où, à l'occasion du jeu d'echecs quelqu'un proposa cette question:
+\textit{de parcourir avec un cavalier toutes les cases d'un échiquier, sans parvenir jamais deux fois à la même, \&
+en commençant par une case donnée.} On mettoit pour cette fin des jettons sur toutes les 64 cases de l'échiquier, à
+l'exception de celle où le Cavalier devoit commencer sa route; \& de chaque case où le Cavalier passoit conformément
+à sa marche, on ôtoit le jetton, de sorte qu'il s'agissoit d'enlever de cette façon successivement tous les jettons.
+Il faloit donc éviter d'un côté, que le cavalier ne revint jamais à une case vuide, \& d'un autre côté il faloit
+diriger en sorte sa course, qu'il parcourut enfin toutes les cases.
+
+2. Ceux qui croyoient cette question assez aisée firent plusieurs essais inutiles sans pouvoir atteindre au but;
+après quoi celui qui avoit proposé la question, ayant commencé par une case donnée, a sçu si bien diriger la route,
+qu'il a heureusement enlevé tous les jettons. Cependant la multitude des cases ne permettoit pas qu'on ait pû
+imprimer à la mémoire la route qu'il avoit suivie; \& ce n'étoit qu'après plusieurs essais, que j'ai enfin rencontré
+une telle route, qui satisfit à la question; encore ne valoit-elle que pour une certaine case initiale. Je ne me
+souviens plus, si on lui a laissé la liberté de la choisir lui-même; mais il a très positivement assuré qu'il étoit
+en état de l'éxécuter, quelle que soit la case où l'on voulut qu'il commençat.
+
+\page[2]{311}3. Pour éclaircir mieux cette question, j'ajouterai ici une route, où, en commençant par un coin de
+l'échiquier, on parcourt toutes les cases:
+
+\board{8}{
+42&59&44& 9&40&21&46& 7\R
+61&10&41&58&45& 8&39&20\R
+12&\sic{45}&60&55&22&57& 6&47\R
+53&62&11&30&25&28&19&38\R
+32&13&54&27&56&23&48& 5\R
+63&52&31&24&29&26&37&18\R
+14&33& 2&51&16&35& 4&49\R
+ 1&64&15&34& 3&50&17&36\R}
+
+J'ai marqué ici les cases\note{In the third line of the board, second square, read 43: 45 stands already in the
+second line, and 43 nowhere.} par l'ordre des nombres, suivant lequel elles sont successivement parcourues. Ainsi le
+cavalier ayant été posé dans la case 1 saute en 2, de là en 3, \& depuis en 4, 5, 6, \&c. jusqu'à ce que venant enfin
+dans la case 64 il aura passé toutes les cases. Il est évident, que cette route satisfait également, quand on veut
+commencer par quelqu'un des autres angles.
+
+4. En retournant par la même route on pourra aussi commencer par la case 64, \& de là en passant successivement par
+les cases 63, 62, 61, \&c. on parviendra enfin, après avoir parcouru toutes les cases, à celle du coin 1. Mais cette
+route ne servira de rien, quand on doit commencer par quelque autre case: \& alors on sera obligé de chercher par des
+essais une nouvelle route, dont le commencement soit dans la case donnée. Or on reconnoitra aisément, qu'une telle
+solution du probleme proposé seroit trop pénible, \& ne conviendroit pas au but en vue; ou il s'agit de trouver
+promtement la route, qu'il faut suivre. D'ailleurs une telle recherche ne merite aucune attention, à moins qu'elle ne
+soit fondée sur quelques principes; ou qu'on ne la puisse soumettre à quelque espece d'Analyse, qui en dirige les
+opérations\supplied{.}
+
+\uncertain{5.} Ce n'est aussi que dans cette vue que j'ose proposer mes recherches sur cette question: auxquelles j'ai
+été conduit par une idée \page[3]{312}toute particuliere, que Mr.~Bertrand de Geneve m'a fournie; car, quoiqu'elle soit
+legere en elle-même, \& tout à fait étrangere à la Géométrie, elle doit être regardée comme très remarquable, dès
+qu'on aura trouvé moyen d'y appliquer l'Analyse. Or je ferai voir qu'elle est susceptible d'une analyse tout
+particuliere, qui doit mériter d'autant plus d'attention, que cette analyse demande des raisonnemens peu usités
+ailleurs. On convient aisément de l'excellence de l'Analyse, mais on la croit communément bornée à de certaines
+recherches, qu'on rapporte aux Mathématiques; \& partant il sera toujours fort important d'en faire usage dans des
+matieres qui lui semblent refuser tout accès: puisqu'il est certain qu'elle renferme l'art de raisonner dans le plus
+haut degré. On ne sauroit donc étendre les bornes de l'Analyse, sans qu'on ait raison de s'en promettre de très grands
+avantages.
+
+6. Or d'abord je remarque, qu'on pourroit satisfaire à la question, si l'on trouvoit une telle route, où la derniere
+case marquée par 64 seroit éloignée de la premiere 1 d'un saut de cavalier, de sorte qu'il pourroit sauter de la
+derniere sur la premiere. Car, ayant trouvé une telle route rentrante en elle-même, on pourra commencer par quelque
+case que ce soit, \& de là continuer la course suivant l'ordre des nombres jusqu'à la case marquée par 64, d'où, en
+sautant à celle qui est marquée par 1, il acheveroit la course jusqu'à retourner à celle d'où il étoit parti. Or voilà
+une telle route rentrante en elle-même,
+
+\board{8}{
+42&57&44& 9&40&21&46& 7\R
+55&10&41&58&45& 8&39&20\R
+12&43&56&61&22&59& 6&47\R
+63&54&11&30&25&28&19&38\R
+32&13&62&27&60&23&48& 5\R
+53&64&31&24&29&26&37&18\R
+14&33& 2&51&16&35& 4&49\R
+ 1&52&15&34& 3&50&17&36\R}
+
+\page[4]{313}7. Ayant donc bien imprimé à la mémoire une telle route, on sera en état de satisfaire à la question en
+commençant par une case quelconque. Car, soit par exemple la case marquée par 25, d'où le cavalier doit partir, \& on
+n'aura qu'à le faire marcher successivement par les cases 26, 27, 28 \dd{5} jusqu'à 64, d'où passant à la case 1, il
+poursuivra sa route par les cases 2, 3, 4, jusqu'à ce qu'il soit parvenu à celle qui est marquée par 24: \& ainsi il
+aura parcouru toutes les cases de l'échiquier. J'indiquerai cette route en représentant les nombres qui marquent les
+cases, en sorte
+\ligne{25 \dd{7} 64. 1 \dd{7} 24,}
+\& il est évident qu'on réüssira également en commençant par toute autre case: ainsi cette disposition
+\ligne{46 \dd{6} 64. 1 \dd{6} 45}
+servira, quand on doit commencer par la case 46.
+
+8. Il est aussi évident que la même disposition fournit, pour chaque case où l'on doit commencer, une double route:
+puisqu'on peut également passer de la case marquée contre l'ordre des nombres jusqu'à celle qui contient 1, \& de là
+sautant en 64 continuer la course par les cases 63, 62, 61, \&c. jusqu'à ce qu'on parvienne à celle où l'on a commencé.
+Que le nombre 40 indique la case d'où il faut partir, \& on aura ces deux routes à poursuivre:
+\lignes{& 40. 41 \dd{6} 64. 1. 2 \dd{6} 39,\\
+\& & 40. 39 \dd{6} 1. 64. 63 \dd{6} 41,}
+où la premiere finit par la case 39, \& l'autre par 41. Toute autre disposition rentrante en elle-même fournira les
+mêmes avantages, \& il suffit d'en savoir une seule par-coeur: mais on comprendra aisément, que ce seroit un ouvrage
+extrèmement embarrassant, que de trouver en tâtonnant par plusieurs essais une telle disposition, \& qu'on risqueroit
+de n'y réussir peut-être jamais.
+
+\page[5]{314}9. Je m'en vai donc expliquer une méthode certaine, qui nous conduira infailliblement au but proposé, \&
+par le moyen de laquelle on sera en état de découvrir autant de routes satisfaisantes qu'on voudra: car, quoique le
+nombre de ces routes ne soit pas infini, il sera toujours si grand, qu'on ne le sauroit jamais épuiser. Mais il faut ici
+distinguer deux especes de routes, l'une qui parcourt simplement toutes les cases de l'échiquier sans que le cavalier
+puisse sauter de la derniere à la premiere; l'autre espece est celle des routes rentrantes en elles-mêmes, où le
+cavalier, après avoir parcouru toutes les cases, peut sauter de la derniere à la premiere. J'ai donné un exemple de la
+premiere espece dans le §.~3. \& un de la seconde dans le §.~6. l'on peut regarder l'un \& l'autre comme trouvé par
+hazard en tâtonnant; mais la méthode que j'expliquerai, servira à en trouver autant qu'on voudra, tant de l'une que de
+l'autre espece.
+
+10. Comme il est beaucoup plus difficile de trouver par les seuls essais une route de la seconde espece, je commencerai
+par donner une méthode, par le moyen de laquelle on pourra, après avoir trouvé une route de la premiere espece, en
+découvrir non seulement une, mais plusieurs de la seconde espece. Pour cet effet, je remarque d'abord qu'on peut en
+plusieurs manieres changer la derniere case, celle du commencement demeurant la même. Considérons la route rapportée
+§.~3. \& qu'on marque les cases auxquelles le cavalier pourroit passer de la derniere marquée par 64; or on verra que ces
+cases sont 63, 31, \& 51; dont la premiere, qui renferme le saut dejà employé à 64, n'est d'aucun usage. Mais, puisqu'on
+peut passer de la case 31 à la case 64, qu'on fasse ce saut après être parvenu de la case 1 par les cases 2, 3, 4, \&c.
+à celle de 31, \& depuis qu'on poursuive la route par les cases 64, 63, 62, \&c. jusqu'à ce qu'on parvienne à la case 32
+qui sera à présent la derniere: cette nouvelle route, sera représentée en sorte
+\ligne{1. 2 \dd{5} 31. 64. 63. \dd{5} 32.}
+
+\page[6]{315}11. De même, le saut de 64 à 51 nous donne à connoitre, qu'on peut passer de la case 51 à 64: \& de là en
+poursuivant la route par les cases 63, 62, \&c. la derniere sera celle qui est marquée par 52: cette route entiere sera
+donc représentée en sorte:
+\ligne{1. 2 \dd{6} 51. 64. 63 \dd{6} 52.}
+Maintenant, puisque cette derniere case 52 fournit un saut à la premiere, cette route se rapporte à la seconde espece,
+\& est rentrante en elle-même: \& c'est précisément la route décrite au §.~6. Quand on ne seroit pas encore parvenu à
+une route rentrante, on pourroit de nouveau transformer celle que nous venons de trouver au §. précédent:
+\ligne{1 \dd{6} 31. 64 \dd{6} 32.}
+où la derniere étant 32, le cavalier en peut sauter aux cases 43, 11, 31, 33, ainsi on n'aura qu'à renverser la partie de
+cette route comprise entre l'un de ces nombres \& le dernier 32.
+
+12. Le nombre 43 fournira donc cette nouvelle route
+\ligne{1 \dd{4} 31. 64 \dd{4} 43. 32 \dd{4} 42;}
+où la case angulaire 42 est la derniere. Le second nombre 11 donnera cette route:
+\ligne{1 \dd{4} 11. 32 \dd{4} 64. 31 \dd{4} 12,}
+où la case marquée de 12 est à présent la derniere. Le troisieme nombre 31 rend la route principale, d'où nous avons
+tiré ces nouvelles savoir
+\ligne{1 \dd{5} 31. 32 \dd{5} 64,}
+\& le quatrieme nombre 33 ne change rien dans la route que nous traitons. La route précédente, qui finissoit par 12,
+puisque le cavalier peut sauter de 12 à ces cases 59, 41, 11, \& 13, fournira ces transformées.
+\ligne{1 \dd{4} 11. 32 \dd{4} 59. 12 \dd{4} 31. 64 \dd{4} \sic{61},\\
+1 \dd{4} 11. 32 \dd{4} 41. 12 \dd{4} 31. 64 \dd{4} 42,}
+\page[7]{316}\& celle-là,\note{The first of these two routes ends at 60, not 61, as the words that follow suppose: read 60 for 61.} puisque 60 conduit aux \sic{causes}\note{Read \emph{cases}.} 61, 59, 9, 45, 25, 27, 13, \& 53,
+nous ménera à plusieurs nouvelles routes, où les dernieres cases seront 10, 46, 26, 28, 14, \& 54.
+
+13. Voilà donc une source bien riche, d'où l'on peut puiser quantité de nouvelles routes, en ayant une fois trouvé une
+seule: \& le nombre des transformations devient encore plus grand, quand on renverse l'ordre de la premiere route en
+sorte
+\ligne{64 \dd{9} 1,}
+où la derniere case tenant à 52 fournit cette transformée
+\ligne{64 \dd{5} 52. 1 \dd{5} 51}
+\& puisque 51 donne un saut à 64, cette route est rentrante en elle-même, mais elle n'est que la renversée de celle de
+dessus. Or 51 étant lié avec 64, 52, 54, 56, 26, \& 50, fournit ces transformées
+\ligne{64 \dd{4} 54. 51 \dd{4} 1. 52. 53\\
+64 \dd{4} 56. 51 \dd{4} 1. 52 \dd{2} 55\\
+64 \dd{4} 52. 1 \dd{4} 26. 51 \dd{3} 27,}
+\& de celles-ci, si l'on veut, on peut encore trouver quantité d'autres: parmi lesquelles on ne manquera pas d'en
+découvrir qui sont rentrantes en elles-mêmes.
+
+14. Or, en ayant déjà trouvé une, qui est rentrante en elle-même, comme est celle du §.~6. il n'est pas difficile d'en
+tirer plusieurs autres de même nature: on n'a qu'à arranger les cases en sorte que, tant la premiere que la derniere, se
+trouve éloignée des bandes, puisqu'alors l'une \& l'autre permet 8 sauts. Ainsi, si nous rangeons les nombres de la route
+§.~6. en sorte
+\ligne{31 \dd{6} 64. 1 \dd{6} 30,}
+\page[8]{317}la derniere case 30 étant jointe à celles-ci: 45, 59, 23, 29, 31, 13, 43, 41, fournit ces transformées
+\lignes{I.& 31 \dd{4} 45. 30 \dd{3} 1. 64 \dd{4} 46,\\
+II.& 31 \dd{4} 59. 30 \dd{3} 1. 64 \dd{4} 60,\\
+III.& 31 \dd{4} 64. 1 \dd{3} 23. 30 \dd{4} 24,\\
+IV.& 31 \dd{4} 64. 1 \dd{3} 13. 30 \dd{4} 14,\\
+V.& 31 \dd{4} 43. 30 \dd{3} 1. 64 \dd{4} 44,\\
+VI.& 31 \dd{4} 41. 30 \dd{3} 1. 64 \dd{4} 42,}
+où la II. \& la IV. sont rentrantes en elles-mêmes: \& tant de celles-ci que des autres on pourra trouver par des
+transformations ultérieures plusieurs autres. Comme la III donne
+\ligne{31 \dd{4} 64. 1 \dd{4} 13. 24 \dd{4} 30. 23 \dd{4} 14\\
+31 \dd{2} 33. 24 \dd{3} 30. 23 \dd{4} 1. 64 \dd{4} 34\\
+31 \dd{4} 64. 1 \dd{4} 15. 24 \dd{4} 30. 23 \dd{4} 16}
+
+15. Mais, quand on n'a pas encore une route de la premiere espece, voyons comment il faut s'y prendre pour en trouver
+une sans se livrer au seul hazard. En commençant par une case quelconque, qu'on continue à volonté les sauts du cavalier
+aussi loin qu'on pourra, \& qu'on mette dans les cases qui sont restées vuides, des lettres qui leur servent de signe,
+comme dans cette figure:
+
+\board{8}{
+34&21&54& 9&32&19&48& 7\R
+55&10&33&20&53& 8&31&18\R
+22&\uncertain{35}&62&$a$&40&49& 6&47\R
+11&56&41&50&59&52&17&30\R
+36&23&58&61&42&39&46& 5\R
+57&12&25&38&51&60&29&16\R
+24&37& 2&43&14&27& 4&45\R
+ 1&$b$&13&26& 3&44&15&28\R}
+
+\page[9]{318}Ici j'ai pu continuer la route jusqu'à la case marquée par 62, \& dans les lettres $a$ \& $b$.
+
+16. Maintenant, ayant 62 cases parcourues par le cavalier, je les représente de cette maniere
+\ligne{1 \dd{10} 62,}
+\& regardant la case 62 comme la derniere, je cherche des transformées, qui finissent par d'autres cases, d'où il y ait un
+passage sur l'une des cases $a$ ou $b$. Or la case 62 communique avec celles-ci 9, 53, 59, 61, 23, 11, 55, \& 21, d'où
+nous tirons ces transformées:
+\lignes{I.& 1 \dd{4} 9. 62 \dd{4} 10, d'où l'on passe en $a$\\
+II.& 1 \dd{8} 53. 62 \dd{3} 54, d'où l'on passe en $a$\\
+III.& 1 \dd{6} 59. 62 \dd{2} 60\\
+IV.& 1 \dd{6} 23. 62 \dd{4} 24\\
+V.& 1 \dd{4} 11. 62 \dd{7} 12\\
+VI.& 1 \dd{6} 55. 62 \dd{4} 56, d'où l'on passe en $a$\\
+VII.& 1 \dd{6} 21. 62 \dd{5} 22.}
+Donc les routes I, II, \& VI, s'étendent déjà jusqu'à la case $a$, \& il n'y reste plus vuide que la seule case $b$, \&
+pour la lier avec les autres on n'a qu'à transformer une de ces trois routes par la même méthode. On opéreroit
+semblablement s'il étoit resté plusieurs cases vuides.
+
+17. Prenons la premiere transformée
+\ligne{1 \dd{6} 9. 62 \dd{6} 10. $a$,}
+dont la derniere case $a$ conduit à 32, 8, 52, 42, 58, 56, 10, \& 54, parmi lesquelles 58 fournit cette transformée
+\ligne{1 \dd{4} 9. 62 \dd{4} 58. $a$. 10 \dd{3} 57}
+dont la derniere 57 conduit à la case $b$, de sorte qu'à présent le cavalier aura parcouru toutes les cases, ayant
+commencé sa course en 1, \& fini en $b$.
+\ligne{1 \dd{4} 9. 62 \dd{3} 58. $a$. 10 \dd{4} 57. $b$.}
+\page[10]{319}Mais cette route n'est pas rentrante en elle-même. Pour lui procurer cet avantage, cherchons de
+nouvelles transformées, la derniere $b$ conduisant à ces cases: 57, 25, 43: dont 25 donne cette transformée
+\ligne{1 \dd{4} 9. 62 \dd{4} 58. $a$. 10 \dd{4} 25. $b$. 57 \dd{4} 26,}
+où la derniere conduit à 37, 25, \& 51, \& 27. Or aucune ne fournit une route de la seconde espece. Prenons donc 43.
+\ligne{1 \dd{4} 9. 62 \dd{3} 58. $a$. 10 \dd{4} 43. $b$ 57 \dd{4} 44,}
+dont la derniere 44 conduit à 43, 51, 29, \& 45\uncertain{:} dont aucune ne donne immédiatement une route rentrante en
+elle-même.
+
+18. Il faudra donc passer à de nouvelles transformées, \& pour que cela se puisse faire plus aisément, il sera bon de
+présenter la route trouvée de la premiere espece par l'ordre naturel des nombres.
+
+\board{8}{
+40&27&60& 9&38&25&54& 7\R
+61&\uncertain{16}&39&26&59& 8&37&24\R
+28&41&10&15&46&55& 6&53\R
+17&62&47&56&13&58&23&36\R
+42&29&14&\uncertain{11}&48&45&52& 5\R
+63&18&31&44&57&12&35&22\R
+30&43& 2&49&20&33& 4&51\R
+ 1&64&19&32& 3&50&21&34\R}
+
+\noindent où la route étant représentée en sorte
+\ligne{1 \dd{10} 64,}
+\& la derniere 64 conduisant à 63, 31, 49, on aura deux transformées:
+\lignes{I.& 1 \dd{6} 31. 64 \dd{6} 32,\\
+II.& 1 \dd{6} 49. 64 \dd{6} 50,}
+car la case 63 ne change rien dans la proposée.
+
+\page[11]{320}19. Puisqu'il n'y a que deux cases qui aboutissent à la premiere 1, renversons ces deux transformées pour
+avoir:
+\lignes{I.& 32 \dd{4} 64. 31 \dd{4} 1,\\
+II.& 50 \dd{4} 64. 49 \dd{4} 1,}
+\& maintenant, la derniere 1 conduisant à 2 \& 18, nous en tirons ces deux nouvelles:
+\lignes{A.& 32 \dd{5} 64. 31 \dd{5} 18. 1 \dd{5} 17,\\
+B.& 50 \dd{5} 64. 49 \dd{5} 18. 1 \dd{5} 17,}
+où la derniere 17 conduisant à 16, 10, 14, 18, nous obtiendrons
+\lignes{C.& 32 \dd{4} 64. 31 \dd{4} 18. 1 \dd{4} 10. 17 \dd{4} 11,\\
+D.& 50 \dd{4} 64. 49 \dd{4} 18. 1 \dd{4} 10. 17 \dd{4} 11,\\
+E.& 32 \dd{4} 64. 31 \dd{4} 18. 1 \dd{4} 14. 17 \dd{4} 15,\\
+F.& 50 \dd{4} 64. 49 \dd{4} 18. 1 \dd{4} 14. 17 \dd{4} 15.}
+La derniere 11 conduit à 46, 58, 12, 20, 2, 18, 62, 10, \& donne
+\lignes{G.& 32 \dd{3} 46. 11 \dd{3} 17. 10 \dd{3} 1. 18 \dd{2} 31. 64 \dd{3} 47,\\
+H.& 50 \dd{3} 64. 49 \dd{3} 46. 11 \dd{3} 17. 10 \dd{3} 1. 18 \dd{3} 45,\\
+I.& 32 \dd{3} 58. 11 \dd{3} 17. 10 \dd{3} 1. 18 \dd{2} 31. 64 \dd{3} 59,\\
+K.& 50 \dd{3} 58. 11 \dd{3} 17. 10 \dd{3} 1. 18 \dd{2} 49. 64 \dd{3} 59,\\
+L.& 32 \dd{3} 64. 31 \dd{3} 20. 11 \dd{2} 17. 10 \dd{3} 1. 18. 19,\\
+M.& 50 \dd{3} 64. 49 \dd{3} 20. 11 \dd{2} 17. 10 \dd{3} 1. 18. 19,\\
+N.& 32 \dd{3} 64. 31 \dd{3} 18. 1. 2. 11 \dd{3} 17. 10 \dd{2} 3,\\
+O.& 50 \dd{3} 64. 49 \dd{3} 18. 1. 2. 11 \dd{3} 17. 10 \dd{2} 3,\\
+P.& 32 \dd{3} 62. 11 \dd{3} 17. 10 \dd{3} 1. 18 \dd{2} 31. 64. 63,\\
+Q.& 50 \dd{3} 62. 11 \dd{3} 17. 10 \dd{3} 1. 18 \dd{2} 49. 64. 63.}
+
+\page[12]{321}20. Or E \& F dont la derniere 15 conduit à \sic{33},\note{Read 38: it is 38 that is joined to 15 on the board of § 18, and $g$ and $h$ are formed with it.} 8, 58, 48, 14, 62, 16, 60, donneront ces transformées:
+\lignes{$g$.& 32 \dd{2} 38. 15 \dd{3} 17. 14 \dd{3} 1. 18 \dd{3} 31. 64 \dd{2} 39,\\
+$h$.& 50 \dd{2} 64. 49 \dd{4} 38. 15 \dd{2} 17. 14 \dd{3} 1. 18 \dd{3} 37,\\
+$i$.& 32 \dd{2} 64. 31 \dd{4} 18. 1 \dd{3} 8. 15 \dd{3} 17. 14 \dd{2} 9,\\
+$k$.& 50 \dd{2} 64. 49 \dd{4} 18. 1 \dd{3} 8. 15 \dd{3} 17. 14 \dd{2} 9,\\
+$l$.& 32 \dd{2} 58. 15 \dd{3} 17. 14 \dd{3} 1. 18 \dd{3} 31. 64 \dd{2} 59,\\
+$m$.& 50 \dd{2} 58. 15 \dd{3} 17. 14 \dd{3} 1. 18 \dd{3} 49. 64 \dd{2} 59,\\
+$n$.& 32 \dd{2} 48. 15 \dd{3} 17. 14 \dd{3} 1. 18 \dd{3} 31. 64 \dd{2} 49,\\
+$o$.& 50 \dd{2} 64. 49. 48. 15 \dd{2} 17. 14 \dd{2} 1. 18 \dd{5} 47,\\
+$p$.& 32 \dd{2} 62. 15 \dd{3} 17. 14 \dd{3} 1. 18 \dd{3} 31. 64. 63,\\
+$q$.& 50 \dd{2} 62. 15 \dd{3} 17. 14 \dd{3} 1. 18 \dd{3} 49. 64. 63,\\
+$r$.& 32 \dd{2} 60. 15 \dd{3} 17. 14 \dd{3} 1. 18 \dd{3} 31. 64 \dd{2} 61,\\
+$s$.& 50 \dd{2} 60. 15 \dd{3} 17. 14 \dd{3} 1. 18 \dd{3} 49. 64 \dd{2} 61,}
+Mais, parmi toutes ces transformées, il ne s'en trouve pas encore une qui soit rentrante en elle-même, mais leurs
+transformées ultérieures en fourniront assez.
+
+21. Prenons la route indiquée par la lettre G, où la derniere case 47 communiquant avec celles-ci: 26, 46, 48, 44, 18,
+42, 28, 16, les dernieres cases qu'on aura par ces transformations, seront: 27, 11, 47, 45, 19, 43, 29, 17, dont 43
+communique avec la premiere 32, \& donne par conséquent cette route rentrante,
+\ligne{32 \dd{2} 42. 47 \dd{2} 64. 31 \dd{2} 18. 1 \dd{2} 10. 17 \dd{2} 11. 46 \dd{2} 43,}
+laquelle pourra donc être représentée en sorte
+\ligne{1 \dd{2} 10. 17 \dd{2} 11. 46 \dd{2} 43. 32 \dd{2} 42. 47 \dd{2} 64. 31 \dd{2} 18,}
+\page[13]{322}\& marquant les cases par l'ordre naturel des nombres, on aura cette route rentrante.
+
+\board{8}{
+30&55&46& 9&28&57&40& 7\R
+47&12&29&56&45& 8&27&58\R
+54&31&10&13&18&41& 6&39\R
+11&48&33&42&15&44&59&26\R
+32&53&14&17&34&19&38& 5\R
+49&64&51&20&43&16&25&60\R
+52&21& 2&35&62&23& 4&37\R
+ 1&50&63&22& 3&36&61&24\R}
+
+22. La route indiquée par la lettre H ayant 45 pour sa derniere case, les cases
+\lignes{& communiquantes sont: 6, 36, 22, 4, 20, 44, 56, 46,\\
+& \& les dernieres seront: 5, 37, 23, 3, 21, 45, 57, 11,}
+où 57 communique avec la premiere 50, d'où résulte cette route rentrante:
+\ligne{50 \dd{2} 56. 45 \dd{2} 18. 1 \dd{2} 10. 17 \dd{2} 11. 46 \dd{2} 49. 64 \dd{2} 57,}
+qui pourra aussi être représentée en sorte:
+\ligne{1 \dd{2} 10. 17 \dd{2} 11. 46 \dd{2} 49. 64 \dd{2} 57. 50 \dd{2} 56. 45 \dd{2} 18,}
+
+\board{8}{
+42&55&\uncertain{26}& 9&44&57&34& 7\R
+25&\uncertain{12}&43&56&\uncertain{27}& 8&45&58\R
+54&41&10&13&18&35& 6&33\R
+11&24&19&36&15&28&59&\uncertain{46}\R
+\uncertain{40}&53&14&17&20&37&32& 5\R
+23&64&51&38&29&16&47&60\R
+52&39& 2&21&62&49& 4&31\R
+ 1&22&63&50& 3&30&61&48\R}
+
+\noindent qui ne differe pas beaucoup de la précédente.
+
+\page[14]{323}23. Les routes indiquées par I \& K ayant la derniere case 59, on aura
+\lignes{& les cases communiquantes: 54, 6, 58, 56, 10, 60,\\
+& les dernieres pour I seront: 55, 5, 11, 57, 9, 59,\\
+& or les dernieres pour K: 55, 5, 11, 57, 9, 59,}
+d'où nous tirons encore deux rentrantes, puisque 57 communique tant avec 32 que 50: savoir
+\ligne{32 \dd{2} 56. 59 \dd{2} 64. 31 \dd{2} 18. 1 \dd{2} 10. 17 \dd{2} 11. 58. 57,\\
+50 \dd{2} 56. 59 \dd{2} 64. 49 \dd{2} 18. 1 \dd{2} 10. 17 \dd{2} 11. 58. 57,}
+qui pourront être représentées en sorte:
+\ligne{1 \dd{2} 10. 17 \dd{2} 11. 58. 57. 32 \dd{2} 56. 59 \dd{2} 64. 31 \dd{2} 18,\\
+1 \dd{2} 10. 17 \dd{2} 11. 58. 57. 50 \dd{2} 56. 59 \dd{2} 64. 49 \dd{2} 18,}
+De même, les routes L \& M finissant par 19, on aura
+\lignes{les cases communiquantes avec 19 - - & 30. 18. 44. 20,\\
+de là les dernieres pour L - - - - & 29. 19. 45. 11,\\
+- - - - - - pour M - - - - & 29. 19. 43. 11,}
+où il n'y a aucune rentrante. Les routes N \& O finissant par 3, on aura par rapport à cette derniere:
+\lignes{les cases communiquantes - - - - & 2, 44, 12, 4,\\
+alors la derniere devient pour N - - & 11, 45, 13, 3,\\
+- - - - - - - pour O - - & 11, 43, 13, 3,}
+où il n'y en a point non plus.
+
+24. S'il valoit la peine, on pourroit, en poursuivant ces transformations, trouver plusieurs autres routes rentrantes en
+elles-mêmes, \& on ne manqueroit pas de découvrir des moyens pour abréger les opérations, en achevant deux ou plusieurs
+à la fois, afin qu'on arrive plutôt au but proposé. Aussi n'est-ce pas mon dessein d'assigner toutes \page[15]{324}les
+routes possibles, qui soient rentrantes en elles-mêmes, ce qui seroit un ouvrage aussi pénible qu'inutile; \& je me
+contente d'avoir donné une méthode sure pour trouver autant de routes qu'on voudra; méthode dont l'application n'est
+pas difficile en chaque cas. Mais on peut ajouter à la question principale encore des conditions, qui la rendent plus
+curieuse, comme si l'on exigeoit, que les nombres qui se trouvent dans des cases opposées ayent la même différence, qui
+doit être 32 comme la moitié du nombre de toutes les cases. Or chaque case en a une, qui lui est opposée, de sorte que la
+ligne droite tirée par les centres de ces deux cases divise le quarré en deux parties égales. On demande donc que les
+nombres 33, 34, 35, 36 \dd{4} 64, se trouvent à l'opposite des nombres 1, 2, 3, 4 \dd{4} 32.
+
+25. Pour trouver de telles routes diagonales, on n'a qu'à commencer par écrire les nombres 1, 2, 3, 4, \&c. conformément
+à la marche du cavalier, \& à mesure qu'on écrit ces nombres, mettre les nombres 33, 34, 35, 36, \&c. dans les cases
+opposées, \& poursuivre cet arrangement, tant qu'on pourra: comme on peut le voir par la figure ci-jointe
+
+\board{8}{
+10&29&48&35& 8&31&46&33\R
+49&36& 9&30&47&34& 7&58\p\R
+28&11&A&C&$f$&45&32&19\p\R
+37&50&B&D&$e$& 6&59&44\R
+12&27&38&E&$d$&$b$&18& 5\R
+51\p&64&13&F&$c$&$a$&43&60\R
+26\p&39& 2&15&62&41& 4&17\R
+ 1&14&63&40& 3&16&61&42\R}
+
+Ici j'ai pu continuer la suite des nombres 1, 2, 3, jusqu'à 19, \& celle des nombres 33, 34, 35, jusqu'à 51. Mais en
+rétrogradant je suis passé de 1 par 64, 63 jusqu'à 58, \& de 33 j'ai pu reculer jusqu'à 26. Douze cases sont restées
+vuides que j'ai remplies des lettres A, $a$, B, $b$, C, $c$, D, $d$, E, $e$, F, $f$, disposées par des cases opposées.
+
+\page[16]{325}26. Nous avons donc deux séries séparées de cases, qui se suivent selon la marche du cavalier:
+\ligne{58 \dd{4} 64. 1 \dd{5} 19,\\
+\sic{29} \dd{12} 51.}
+La case 19 aboutissant\note{In the second line read 26: this series runs from 26 to 51, as § 25 says and as the next
+formulas have it.} à 6, nous aurons ces transformées, qui pourront être continuées plus loin:
+\ligne{58 \dd{3} 64. 1 \dd{3} 6. 19 \dd{3} 7, $f$, B, $d$, C,\\
+26 \dd{7} 38. 51 \dd{4} 39, F, $b$, D, $c$,}
+Maintenant, la case C communiquant aux cases de la premiere suite, 8, 6, $d$, ne fournit pas de nouvelles
+transformations. Mais retranchons les deux dernieres, \& puisqu'il suffit de transformer une seule suite, parce que
+l'autre en est déterminée, prenons la premiere
+\ligne{58 \dd{3} 64. 1 \dd{3} 6. 19 \dd{3} 7, $f$, B,}
+où B aboutissant à 12 donne cette transformée à continuer
+\ligne{58 \dd{4} 64. 1 \dd{3} 6. 19 \dd{3} 12. B. $f$. 7 \dd{3} 11. D. $c$.}
+Or $c$ étant communicable à 16, on aura
+\ligne{58 \dd{2} 64. 1 \dd{2} 6. 19 \dd{2} 16. $c$. D. 11 \dd{2} 7. $f$. B. 12 \dd{2} 15. $a$. E,}
+\& l'autre suite sera
+\ligne{26 \dd{7} 38. 51 \dd{2} 48. C. $d$. 43 \dd{2} 39. F. $b$. 44 \dd{2} 47. A. $e$,}
+où toutes les cases sont comprises.
+
+\sic{37.}\note{Read 27: the next section is 28, and § 30 cites this one as § 27. The number 37 comes again on p.~332.}
+Maintenant il faut lier ces deux suites ensemble, en sorte que la fin de l'une aboutisse au commencement de l'autre.
+Pour cet effet transformons la premiere dont la fin E communique avec la case 62, \& la fin devenant alors 63 sera
+cohérente avec le commencement de l'autre 26. Cette transformation donne donc:
+\ligne{58 \dd{2} 62. E. $a$. 15 \dd{2} 12. B. $f$. 7 \dd{2} 11. D. $c$. 16 \dd{2} 19. 6 \dd{2} 1. 64 \dd{2} 63\\
+26 \dd{2} 30. $e$. A. 47 \dd{2} 44. $b$. F. 39 \dd{2} 43. $d$. C. 48 \dd{2} 51. 38 \dd{5} 31}
+\page[17]{326}\& on a en même tems une route rentrante en elle-même, \& douée de la condition prescrite:
+
+\board{8}{
+14&59&42&35&16&31&54&33\R
+41&36&15&58&55&34&17&30\R
+60&13&56&43&18&53&32& 7\R
+37&40&19&12&57& 6&29&52\R
+20&61&38&25&44&51& 8& 5\R
+39&64&21&50&11&24&45&28\R
+62&49& 2&23&26&47& 4& 9\R
+ 1&22&63&48& 3&10&27&46\R}
+
+28. Ayant trouvé une seule route de cette nature, il est aisé de la transformer en plusieurs manieres différentes en lui
+conservant la même propriété. Car, de quelque maniere qu'on partage la suite rentrante des nombres 1 \dd{6} 64 en deux
+moitiés, l'une contient toujours les cases opposites de l'autre; comme on peut voir par ces bisections:
+\[\begin{array}{r|r|r|r|}
+\text{1 \dd{3} 32}&\text{2 \dd{4} 33}&\text{3 \dd{5} 34}&\text{4 \dd{6} 35}\\
+\text{33 \dd{3} 64}&\text{34 \dd{3} 64. 1}&\text{35 \dd{3} 64. 1. 2}&\text{36 \dd{2} 64. 1 \dd{2} 3}
+\end{array}\]
+où les deux moitiés sont toujours cohérentes. Maintenant, on n'a qu'à prendre une telle bisection à volonté, \&
+transformer les deux moitiés semblablement, jusqu'à ce qu'elles redeviennent cohérentes. Ainsi, prenons la moitié 3
+\dd{5} 34 dont le bout 34 communiquant à 7 donne la transformée 3 \dd{3} 7. 34 \dd{3} 8, \& par renversement 8 \dd{3} 34.
+7 \dd{3} 3, dont le bout 3 communiquant à 24 donne
+\ligne{8 \dd{4} 24. 3 \dd{5} 7. 34 \dd{5} 25,}
+\& l'autre moitié sera
+\ligne{40 \dd{4} 56. 35 \dd{4} 39. 2. 1. 64. \sic{1} \dd{2} 57,}
+\page[18]{327}qui sont cohérentes\note{In the last formula the second 1 is too many: the figures run down from 64 to 57.} par leurs bouts 25, 40, \& 8, 57. Nous pourrons donc représenter en sorte cette nouvelle
+route:
+\ligne{1. 2. 39 \dd{4} 35. 56 \dd{4} 40. 25 \dd{4} 32,\\
+33. 34. 7 \dd{4} 3. 24 \dd{4} 8. 57 \dd{4} 64.}
+
+29. La même moitié 3 \dd{4} 34, puisque le premier bout 3 communique à 24, donne par la transformation:
+\ligne{23 \dd{4} 3. 24 \dd{4} 34,}
+\& 34 communiquant à 7 donne
+\ligne{23 \dd{4} 7. 34 \dd{4} 24. 3 \dd{5} 6,}
+\& l'autre moitié sera
+\ligne{55 \dd{4} 39. 2. 1. 64 \dd{2} 56. 35 \dd{4} 38,}
+qui est cohérente. Par conséquent nous aurons une route représentée par ces deux moitiés:
+\ligne{1. 2. 39 \dd{3} 55. 6 \dd{3} 3. 24 \dd{3} 32,\\
+33. 34. 7 \dd{3} 23. 38 \dd{3} 35. 56 \dd{3} 64.}
+La moitié 4 \dd{5} 35, à cause de la communication du bout 35 avec 18, donne
+\ligne{4 \dd{5} 18. 35 \dd{6} 19,}
+qui est déjà cohérente avec
+\ligne{36 \dd{4} 50. 3 \dd{2} 1. 64 \dd{2} 51,}
+d'où nous tirons cette route:
+\ligne{1 \dd{2} 3. 50 \dd{4} 36. 19 \dd{4} 32\\
+33 \dd{2} 35. 18 \dd{4} 4. 51 \dd{4} 64,}
+\& d'autres transformations de la même moitié donnent
+\ligne{1 \dd{3} 3. 50 \dd{3} 43. 36. 19 \dd{3} 23. 10 \dd{3} 5. 24 \dd{3} 32\\
+33 \dd{3} 35. 18 \dd{3} 11. 4. 51 \dd{3} 55. 42 \dd{2} \sic{47}. 56 \dd{3} 64.}
+
+\page[19]{328}30. Voilà donc\note{In the last line of § 29 read 37 for 47: it is the square opposite to 5 of the line above, and 37 is joined to 56 while 47 is not. The four boards below are the four routes of §§ 28 and 29 in their order.} 4 autres routes, qui ont la même propriété que celle du §.~27.
+
+\boards{\brd{8}{
+50&59&22& 7&48&31&10&33\R
+23& 6&49&58& 9&34&47&30\R
+60&51& 8&21&46&11&32&35\R
+ 5&24&45&52&57&36&29&12\R
+44&61& 4&25&20&13&56&37\R
+ 3&64&43&14&53&40&19&28\R
+62&15& 2&41&26&17&38&55\R
+ 1&42&63&16&39&54&27&18\R}\qquad
+\brd{8}{
+42&59& 6&55&44&31&18&33\R
+ 5&54&43&58&19&34&45&30\R
+60&41&56& 7&46&17&32&35\R
+53& 4&47&40&57&20&29&16\R
+48&61&52&25& 8&15&36&21\R
+ 3&64&49&14&39&24& 9&28\R
+62&13& 2&51&26&11&22&37\R
+ 1&50&63&12&23&38&27&10\R}}
+
+\boards{\brd{8}{
+40&59&12&35&38&31&54&33\R
+13&18&39&58&55&34&37&30\R
+60&41&56&11&36&53&32&47\R
+17&14&19&42&57&48&29&52\R
+20&61&16&25&10&51&46&49\R
+15&64&21& 4&43&24& 9&28\R
+62& 5& 2&23&26& 7&50&45\R
+ 1&22&63& 6& 3&44&27& 8\R}\qquad
+\brd{8}{
+40&59&50&35&38&31&48&33\R
+51&12&39&58&49&34&37&30\R
+60&41&56&11&36&47&32&21\R
+55&52&13&42&57&22&29&46\R
+14&61&54&25&10&45&20&23\R
+53&64&15& 4&43&24& 9&28\R
+62& 5& 2&17&26& 7&44&19\R
+ 1&16&63& 6& 3&18&27& 8\R}}
+
+31. A cette condition des cases opposées on peut encore ajouter celle-ci, que la premiere moitié des nombres 1 \dd{5} 32
+\page[20]{329}remplisse seule la moitié du quarré, en partageant le quarré par \sic{un}\note{Read \emph{une}.} ligne
+parallele à un côté
+
+\boardab{
+&&&&&&&\R
+&&&&&&&\R
+&&&&&&&\R
+&&&&&&&33\R
+ 1&$a$&$b$&28& 7&14&19&16\R
+24&27& 8&$c$&20&17& 6&13\R
+ 9& 2&25&22&11& 4&15&18\R
+26&23&10& 3&$d$&21&12& 5\R}
+
+\noindent en sorte que les nombres 1 \dd{5} 32 se trouvent tous au dessous de la ligne $\alpha\beta$, \& les autres 33 \dd{4} 64 au
+dessus. Il faut donc que l'unité se trouve près de la ligne $\alpha\beta$, afin qu'elle puisse communiquer avec le nombre
+64 qui se trouve au dessus.
+
+32. Commençons donc par mettre l'unité à une telle case quelconque, \& en vertu de l'opposition la case du nombre 33 sera
+aussi déterminée: \& il faudra faire en sorte qu'elle communique avec celle qui contiendra le nombre 32 au dessous de la
+ligne $\alpha\beta$. En essayant une telle disposition je suis parvenu jusqu'au nombre 28, \& j'ai écrit dans les cases
+vuides les lettres $a$, $b$, $c$, $d$, pour l'arrangement desquelles je fais les transformations suivantes. La suite 1
+\dd{5} 28, puisque 28 aboutit à 27, 25, 11, 17, donne ces transformées:
+\lignes{I.& 1 \dd{4} 25. 28 \dd{4} 26;\\
+II.& 1 \dd{4} 11. 28 \dd{4} 12;\\
+\& III.& 1 \dd{4} 17. 28 \dd{4} 18;}
+dont aucune ne s'étend à une des cases vuides. Mais après plusieurs transformations on parvient à celle-ci, qui comprend
+toutes les cases,
+\ligne{1 \dd{3} 8. 23 \dd{2} 21. 18 \dd{2} 20. $b$. 24 \dd{2} 28. 17 \dd{2} 9. $a$. $c$. $d$.}
+\page[21]{330}qui se transforme enfin en celle-ci:
+\ligne{1 \dd{4} 8. 23 \dd{2} 21. 18 \dd{2} 20. $b$. 24 \dd{2} 28. 17 \dd{2} 15. $d$. $c$. $a$. 9 \dd{3} 14,}
+dont la fin 14 communique avec le commencement 33 de l'autre moitié au dessus de la ligne $\alpha\beta$: \& la fin de
+celle-ci 64 communiquera d'elle-même avec la case 1.
+
+33. Voici donc cette route représentée en son entier
+
+\boardab{
+37&62&43&56&35&60&41&50\R
+44&55&36&61&42&49&34&59\R
+63&38&53&46&57&40&51&48\R
+54&45&64&39&52&47&58&33\R
+ 1&26&15&20& 7&32&13&22\R
+16&19& 8&25&14&21& 6&31\R
+27& 2&\uncertain{17}&10&29& 4&23&12\R
+18& 9&28& 3&24&11&30& 5\R}
+
+\noindent \& il est non seulement aisé d'en trouver par la même méthode plusieurs autres, mais on peut aussi transformer celle-ci en
+plusieurs manieres: dont voici quelques unes:
+\ligne{7 \dd{4} 1. 8 \dd{5} 32\\
+7 \dd{4} 1. 8 \dd{3} 25. 32 \dd{4} 26\\
+15 \dd{3} 10. 7 \dd{3} 1. 8. 9. 16 \dd{3} 21. 24 \dd{4} 32. 23. 22,}
+qu'on peut encore renverser, de même que la primitive, en la représentant en sorte
+\ligne{32 \dd{7} 1}
+\page[22]{331}34. Voilà donc encore quelques routes de cette espece:
+
+\boards{$\alpha$\,\brd{8}{
+35&62&43&56&37&60&41&50\R
+44&55&36&61&42&49&38&59\R
+63&34&53&46&57&40&51&48\R
+54&45&64&33&52&47&58&39\R
+ 7&26&15&20& 1&32&13&22\R
+16&19& 8&25&14&21& 2&31\R
+27& 6&17&10&29& 4&23&12\R
+18& 9&28& 5&24&11&30& 3\R}\,$\beta$\quad
+$\alpha$\,\brd{8}{
+35&60&43&56&37&62&41&50\R
+44&55&36&61&42&49&38&63\R
+59&34&53&46&57&40&51&48\R
+54&45&58&33&52&47&64&39\R
+ 7&32&15&20& 1&26&13&22\R
+16&19& 8&25&14&21& 2&27\R
+31& 6&17&10&29& 4&23&12\R
+18&\uncertain{9}&30& 5&24&11&28& 3\R}\,$\beta$}
+
+\boards{$\alpha$\,\brd{8}{
+41&60&37&54&43&58&47&50\R
+36&63&42&59&38&49&44&57\R
+61&40&53&34&55&46&51&48\R
+64&35&62&39&52&33&56&45\R
+13&24& 1&20& 7&30& 3&32\R
+16&19&14&23& 2&21& 8&29\R
+25&12&17& 6&27&10&31& 4\R
+18&15&26&11&22& 5&28& 9\R}\,$\beta$\quad
+$\alpha$\,\brd{8}{
+62&37&56&41&60&35&54&47\R
+57&42&61&36&55&48&51&34\R
+38&63&44&59&40&53&46&49\R
+43&58&39&64&45&50&33&52\R
+20& 1&18&13&32& 7&26&11\R
+17&14&21& 8&27&12&31& 6\R
+ 2&19&16&23& 4&29&\uncertain{10}&25\R
+15&22& 3&28& 9&24& 5&30\R}\,$\beta$}
+
+35. Jusqu'ici j'ai considéré la question telle qu'elle avoit été proposée pour l'échiquier ordinaire divisé en 64 cases.
+Or comme ce nombre est trop grand, pour qu'on puisse concevoir toutes les variétés qui y peuvent avoir lieu, il sera bon de
+considérer aussi quelques figures plus simples, qui contiennent un moindre nombre de cases que le cavalier d'echec doive
+parcourir. Or d'abord il est évident, que, ni un quarré de 4, ni un de 9 cases n'y est propre: mais on verra
+\page[23]{332}qu'on ne sauroit réussir non plus dans un quarré de 16 cases. Car, de quelque maniere qu'on s'y prenne, il
+restera toujours une case angulaire vuide; \& on s'appercevra bientôt, que toutes les transformations qu'on puisse faire,
+ne sont pas capables de la remplir. Il est clair qu'on devroit commencer, \& finir par un coin: \& partant deux des
+quatre cases du milieu seront d'abord remplies, \& les deux autres devroient être gardées jusqu'à la fin, ce qui ne se
+peut pas.
+
+\board{4}{
+ 1& 8&13&10\R
+14&11& 4& 7\R
+ 5& 2& 9&12\R
+  &15& 6& 3\R}
+
+36. Le premier quarré donc que le cavalier puisse parcourir est celui de 25 cases, qu'on pourra remplir moyennant les
+mêmes regles, en cas qu'on ne réussisse point au premier essai. Or la marche du cavalier produit toujours cette propriété,
+que les nombres pairs \& impairs se suivent alternativement, comme on peut voir par toutes les figures rapportées
+jusqu'ici. D'où il est évident, que la derniere case contenant 25 ne sauroit jamais communiquer avec la premiere 1: \&
+partant il est impossible de trouver une route rentrante en elle-même dans le quarré de 25, ni dans aucune autre figure,
+qui contient un nombre impair de cases. On comprend de là aussi, qu'on ne sauroit jamais commencer par une case qui
+contient un nombre pair; car, de quelque maniere qu'on transforme cette route, les nombres pairs tomberont toujours dans
+les mêmes cases, \& les cases angulaires contiendront des nombres impairs. Dans ce quarré de 25 il est aussi clair, qu'il
+faut absolument ou commencer ou finir par une case angulaire.
+
+\board{5}{
+ 7&12&17&22& 5\R
+18&23&\uncertain{6}&11&16\R
+13& 8&25& 4&21\R
+24&19& 2&15&10\R
+ 1&14&\uncertain{9}&20& 3\R}
+
+37. Mais voyons aussi les transformations, qu'on peut tirer de cette route 1 \dd{4} 25 trouvée du quarré de 25 cases.
+\page[24]{333}Or la derniere communiquant aux cases 20, 10, 16, 22, 12, 18, 24, 14, fournit ces transformées:
+\ligness{I.& 1 \dd{3} 20. 25 \dd{3} 21;& II.& 1 \dd{3} 10. 25 \dd{3} 11;\\
+III.& 1 \dd{3} 16. 25 \dd{3} 17;& IV.& 1 \dd{3} 22. 25 \dd{3} 23;\\
+V.& 1 \dd{3} 12. 25 \dd{3} 13;& VI.& 1 \dd{3} 18. 25 \dd{3} 19;\\
+VII.& 1 \dd{10} 25;& VIII.& 1 \dd{3} 14. 25 \dd{3} 15.}
+Donc, commençant par la case angulaire, on peut finir par quelcune de ces cases 21, 11, 17, 23, 13, 19, 25, 15. Mais la
+premiere donne encore ces transformées,
+\ligness{$a$.& 1 \dd{2} 6. 21 \dd{2} 25. 20 \dd{2} 7;& $b$.& 1. 2. 21 \dd{3} 25. 20 \dd{3} 3,}
+\& les autres \sic{celle}-ci:\note{Read \emph{celles-ci}.}
+\ligness{$c$.& 1. 2. 11 \dd{2} 25. 10 \dd{2} 3;& $d$.& 1 \dd{2} 8. 11 \dd{2} 25. 10. 9,\\
+$e$.& 1 \dd{2} 4. 17 \dd{2} 25. 16 \dd{2} 5;& $f$.& 1 \dd{2} 8. 17 \dd{2} 25. 16 \dd{2} 9,\\
+$g$.& 1 \dd{2} 4. 23 \dd{2} 25. 22 \dd{2} \sic{4};& $h$.& 1. 2. 23 \dd{2} 25. 22 \dd{4} 3,\\
+$i$.& 1 \dd{2} 6. 13 \dd{2} 25, 12 \dd{2} 7;& $k$.& 1. 2. 13 \dd{2} 25. 12 \dd{4} 3,\\
+$l$.& 1 \dd{2} 6. 19 \dd{2} 25. 18 \dd{2} 7;& $m$.& 1 \dd{2} 4. 19 \dd{2} 25. 18 \dd{2} 5,\\
+$n$.& 1 \dd{2} 6. 15 \dd{2} 25. 14 \dd{2} 7;& $o$.& 1 \dd{2} 8. 15 \dd{2} 25. 14 \dd{2} 9,}
+où les dernieres cases sont 3, 5, 7, 9.\note{In $g$ read 5 for the last figure: the case 4 stands already in the route, and
+the text allows only 3, 5, 7, 9.}
+
+38. Puisque les cases angulaires 3, 5, 7, ne communiquent qu'à deux autres, elles ne fournissent point par notre méthode
+de nouvelles transformées. Considérons donc celles qui finissent par 9, \& nous tirerons ces transformées,
+\ligness{$p$.& 1 \dd{2} 4. 9. 10. 25 \dd{2} 11. 8 \dd{2} 5;& $q$.& 1 \dd{2} 8. 11 \dd{2} 24. 9. 10. 25,\\
+$r$.& 1 \dd{2} 4. 9 \dd{2} 16. 25 \dd{2} 17. 8 \dd{2} 5;& $s$.& 1 \dd{2} 8. 17 \dd{2} 24. 9 \dd{2} 16. 25,\\
+$t$.& 1 \dd{2} 4. 9 \dd{2} 14. 25 \dd{2} 15. 8 \dd{2} 5;& $u$.& 1 \dd{2} 8. 15 \dd{2} 24. 9 \dd{2} 14. 25.}
+Maintenant ces nouvelles routes qui finissent par 25, nous conduisent à d'autres transformées: \& nous parviendrons à
+plusieurs autres \page[25]{334}routes qui finissent par quelqu'une des cases qui sont marquées des nombres impairs: d'où
+l'on voit qu'en commençant par la case angulaire 1, on peut finir par quelque case marquée d'un nombre impair qu'on
+voudra; \& cela en plusieurs manieres différentes. Ensuite, chaque route pouvant être renversée, le nombre de toutes les
+routes possibles deviendra extrèmement grand.
+
+39. Ici on peut encore ajouter cette condition, que les nombres qui se trouvent en deux cases opposées, fassent partout la
+même somme, savoir 26. Il faut donc que la premiere \& derniere cases se trouvent en des angles opposés; \& pour trouver
+une telle route, on n'\sic{à}\note{Read \emph{n'a}.} qu'à commencer à remplir le quarré, \& mettre à l'opposite de chaque
+nombre son complément à 26; \& continuer aussi loin qu'on pourra. Mais, puisqu'on sait que la case du milieu doit contenir
+13, on ne sauroit presque manquer: \& alors, en conservant la même propriété, on en peut tirer plusieurs formes
+différentes: dont voici quelques unes.
+
+\board{5}{
+23&18& 5&10&25\R
+ 6&11&24&19&14\R
+17&22&13& 4& 9\R
+12& 7& 2&15&20\R
+ 1&16&21& 8& 3\R}
+
+\lignes{I.& 1 \dd{4} 4. 11 \dd{3} 5. 14. \underline{13}. 12. 21 \dd{3} 15. 22 \dd{3} 25,\\
+II.& 1 \dd{4} 4. 7 \dd{2} 5. 14 \dd{2} 18. \underline{13}. 8 \dd{2} 12. 21 \dd{2} 19. 22 \dd{3} 25,\\
+III.& 1 \dd{4} 4. 21 \dd{4} 14. \underline{13}. 12 \dd{6} 5. 22 \dd{3} 25,\\
+IV.& 1 \dd{4} 5. 14 \dd{4} 20. \underline{13}. 6 \dd{6} 12. 21 \dd{3} 25,\\
+V.& 1 \dd{2} 4. 11. 12. 21 \dd{2} 16. \underline{13}. 10 \dd{4} 5. \sic{14. 22} \dd{3} 25,\\
+VI.& 1 \dd{2} 4. 7 \dd{3} 12. 21. 20. \underline{13} 6. 5. 14 \dd{3} 19. 22 \dd{3} 25,\\
+VII.& 1 \dd{2} 4. 21. 12 \dd{5} 6. \underline{13}. 20 \dd{4} 14. 5. 22 \dd{3} 25.}
+
+40. Dans\note{In V read 5. 14. 15. 22: the case 15 is wanting, and stands so on the fifth board of p.~335.} toutes ces variations, tant les quatre premiers nombres 1 \dd{3} 4, que les quatre derniers 22 \dd{3} 25, avec
+celui du milieu 13, demeurent invariables, de sorte que les variations ne s'étendent que sur les autres. D'où il semble
+aussi, que la route trouvée \page[26]{335}avec les 7 variations épuisent entierement cette espece: voici donc toutes ces 8
+routes représentées à la fois.
+
+\boards{\brd{5}{
+23&18& 5&10&25\R
+ 6&11&24&19&14\R
+17&22&13& 4& 9\R
+12& 7& 2&15&20\R
+ 1&16&21& 8& 3\R}\quad
+\brd{5}{
+23&18&11& 6&25\R
+10& 5&24&17&12\R
+19&22&13& 4& 7\R
+14& 9& 2&21&16\R
+ 1&20&15& 8& 3\R}\quad
+\brd{5}{
+23&12& 7&16&25\R
+ 6&17&24&21& 8\R
+11&22&13& 4&15\R
+18& 5& 2& 9&20\R
+ 1&10&19&14& 3\R}\quad
+\brd{5}{
+23& 8&21&16&25\R
+20&15&24& 7&12\R
+ 9&22&13& 4&17\R
+14&19& 2&11&\uncertain{6}\R
+ 1&10& 5&18& 3\R}}
+
+\boards{\brd{5}{
+23&10&19&14&25\R
+18& 5&24& 9&20\R
+11&22&13& 4&15\R
+ 6&17& 2&21& 8\R
+ 1&12& 7&16& 3\R}\quad
+\brd{5}{
+23&20&15& 8&25\R
+14& 9&24&21&16\R
+19&22&13& 4& 7\R
+10& 5& 2&17&12\R
+ 1&18&11& 6& 3\R}\quad
+\brd{5}{
+23&16&21& 8&25\R
+12& 7&24&15&20\R
+17&22&13& 4& 9\R
+ 6&11& 2&19&14\R
+ 1&18& 5&10& 3\R}\quad
+\brd{5}{
+23&10& 5&18&25\R
+14&19&24&11& 6\R
+ 9&22&13& 4&17\R
+20&15& 2& 7&12\R
+ 1& 8&21&16& 3\R}}
+
+41. Les routes trouvées ci-dessus pour un quarré de 25 cases se peuvent ainsi disposer qu'elles remplissent un quarré de
+100 cases, en sorte que la route devienne rentrante en elle-même. Voici un tel quarré de 100 cases.
+
+\board{10}{
+30&41&46&37&32&53&60&67&72&55\R
+47&36&31&40&45&68&\uncertain{73}&54&61&66\R
+42&29&38&33&50&59&52&63&56&71\R
+35&48&27&44&39&74&69&58&65&62\R
+28&43&34&49&26&51&64&75&70&57\R
+ 7&20&25&14& 1&76&99&84&93&78\R
+12&15& 8&19&24&89&94&77&98&85\R
+21& 6&13& 2& 9&\uncertain{100}&83&\uncertain{88}&\uncertain{79}&92\R
+16&11& 4&23&18&95&90&81&86&97\R
+ 5&22&17&10& 3&82&87&96&91&80\R}
+
+\noindent où les nombres sont disposés en quatre quartiers, dont chacun contient la même route.
+
+\page[27]{336}42. Avant que de finir, j'ajouterai encore quelques autres figures, \& parmi les rectangulaires, la plus
+simple que le cavalier puisse parcourir, est de 12 cases, la largeur contenant 3, \& la \sic{longeur}\note{Read \emph{longueur}.} 4, dont voici quelques
+routes:
+
+\boards{\brd{4}{
+10& 7& 2& 5\R
+ 1& 4& 9&12\R
+ 8&11& 6& 3\R}\quad
+\brd{4}{
+ 3& 6&11& 8\R
+12& 9& 2& 5\R
+ 1& 4& 7&10\R}\quad
+\brd{4}{
+ 3& 6& 9&12\R
+ 8&11& 2& 5\R
+ 1& 4& 7&10\R}\quad
+\brd{4}{
+12& 9& 6& 3\R
+ 1& 4&11& 8\R
+10& 7& 2& 5\R}}
+
+Mais on voit aisément, que des routes rentrantes ne sauroient ici avoir lieu. Si la largeur contient trois cases, \& la
+longueur 5 ou 6, il est impossible de les parcourir: mais, donnant à la longueur 7 ou plusieurs cases, on pourra réussir,
+pourtant sans rentrer:\note{This is not so for every length: a rectangle of 3 by 10 has a route that returns into itself. Such is, by lines from the top, 1, 28, 25, 18, 5, 20, 23, 14, 11, 8; 26, 17, 30, 3, 24, 15, 6, 9, 22, 13; 29, 2, 27, 16, 19, 4, 21, 12, 7, 10.}
+
+\boards{\brd{7}{
+ 3& 8& 5&18&15&10&13\R
+ 6&19& 2& 9&12&21&16\R
+ 1& 4& 7&20&17&14&11\R}\qquad
+\brd{7}{
+15&18&21& 2& 5& 8&11\R
+20& 1&16&13&10& 3& 6\R
+17&14&19& 4& 7&12& 9\R}}
+
+Or, si nous donnons 4 cases à la largeur, \& 5 ou plusieurs à la longueur, on aura ces routes:
+
+\boards{\brd{5}{
+14& 7&20& 3&16\R
+19& 2&15& 8&11\R
+ 6&13&10&17& 4\R
+ 1&18& 5&12& 9\R}\quad
+\brd{6}{
+16& 7&22& 3&18&11\R
+23& 2&17&12&21& 4\R
+ 8&15& 6&19&10&13\R
+ 1&24& 9&14& 5&20\R}\quad
+\brd{7}{
+20& 7&26&13&18& 5&24\R
+27&14&19& 6&25&12&17\R
+ 8&21& 2&15&10&23& 4\R
+ 1&28& 9&22& 3&16&11\R}}
+
+43. Jusqu'ici les routes rentrantes en elles-mêmes ne peuvent pas avoir lieu; mais, donnant 5 cases à la largeur, \& 6 à
+la longueur, on pourra aussi remplir cette condition, de même que dans tous les autres rectangles, dont le nombre des cases
+est pair, pourvu qu'il n'y ait pas moins de 5 cases dans un côté. En voici des exemples:
+
+\boards{\brd{6}{
+ 3&20&13&24& 5&18\R
+12&29& 4&19&14&25\R
+21& 2&23& 8&17& 6\R
+28&11&30&15&26& 9\R
+ 1&22&27&10& 7&16\R}\qquad
+\brd{6}{
+30&21& 6&15&28&19\R
+ 7&16&29&20& 5&14\R
+22&31& 8&35&18&27\R
+ 9&36&17&26&13& 4\R
+32&23& 2&11&34&25\R
+ 1&10&33&24& 3&12\R}}
+
+\page[28]{337}où cette autre figure est un quarré de 36 cases, \& la route est non seulement rentrante en elle-même, mais
+les nombres dans les cases opposées ont partout la même différence de 18.
+
+44. Mais, sans se borner aux figures rectangulaires, on peut former à volonté quantité d'autres figures, où le cavalier peut
+passer par toutes les cases: dont j'ajouterai quelques unes, qui sont plus simples, \& qui admettent même des routes
+rentrantes en elles-mêmes.\note{In the last of the four figures three numbers are wrong: 10 and 7 stand twice, 11 and 28
+nowhere. Read 28 for 10 in the fourth line, 11 for 17 in the fifth, 17 for 7 in the last; the route is then complete and
+returns into itself.}
+
+\boards{\cross{4}{
+\V&\H{10}&\I{7}&\V\\\cline{1-4}
+\H{12}&\H{5}&\H{2}&\I{9}\\\cline{1-4}
+\H{3}&\H{8}&\H{11}&\I{6}\\\cline{1-4}
+\V&\H{1}&\I{4}&\V\\\cline{2-3}}{2-3}\qquad
+\cross{6}{
+\V&\V&\H{14}&\I{19}&\V&\V\\\cline{3-4}
+\V&\V&\H{7}&\I{12}&\V&\V\\\cline{1-6}
+\H{6}&\H{13}&\H{20}&\H{15}&\H{18}&\I{11}\\\cline{1-6}
+\H{1}&\H{8}&\H{5}&\H{10}&\H{3}&\I{16}\\\cline{1-6}
+\V&\V&\H{2}&\I{17}&\V&\V\\\cline{3-4}
+\V&\V&\H{9}&\I{4}&\V&\V\\\cline{3-4}}{3-4}}
+
+\boards{\cross{6}{
+\V&\H{1}&\H{14}&\H{7}&\I{22}&\V\\\cline{1-6}
+\H{15}&\H{8}&\H{21}&\H{32}&\H{13}&\I{24}\\\cline{1-6}
+\H{2}&\H{31}&\H{26}&\H{23}&\H{6}&\I{19}\\\cline{1-6}
+\H{9}&\H{16}&\H{29}&\H{20}&\H{25}&\I{12}\\\cline{1-6}
+\H{30}&\H{3}&\H{10}&\H{27}&\H{18}&\I{5}\\\cline{1-6}
+\V&\H{28}&\H{17}&\H{4}&\I{11}&\V\\\cline{2-5}}{2-5}\qquad
+\cross{6}{
+\V&\H{1}&\H{20}&\H{7}&\I{26}&\V\\\cline{1-6}
+\H{21}&\H{8}&\H{27}&\H{32}&\H{19}&\I{14}\\\cline{1-6}
+\H{2}&\H{29}&\H{12}&\H{15}&\H{6}&\I{25}\\\cline{1-6}
+\H{9}&\H{22}&\H{31}&\H{\sic{10}}&\H{13}&\I{18}\\\cline{1-6}
+\H{30}&\H{3}&\H{16}&\H{\sic{17}}&\H{24}&\I{5}\\\cline{1-6}
+\V&\H{10}&\H{23}&\H{4}&\I{\sic{7}}&\V\\\cline{2-5}}{2-5}}
+
+\end{document}

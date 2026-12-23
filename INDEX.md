@@ -182,6 +182,7 @@
 | [303](transcripts/E303/E303.tex) | Tentamen de sono campanarum | Novi Comm. Acad. Petrop. 10 (1766) | 261–281 | Claude (API), 2026-12-22 | 11 | 19 |
 | [304](transcripts/E304/E304.tex) | Considerationes de motu corporum coelestium | Novi Comm. Acad. Petrop. 10 (1766) | 544–558 | Claude (API), 2026-12-22 | 11 | 10 |
 | [307](transcripts/E307/E307.tex) | Continuation des recherches sur la propatation du son | Mém. Acad. Sci. Berlin 15 (1766) | 241–Pl. 8 | Claude (API), 2026-12-22 | 13 | 8 |
+| [309](transcripts/E309/E309.tex) | Solution d'une question curieuse qui ne paroit soumise à aucune analyse | Mém. Acad. Berlin 15 (1766) | 310–337 | Claude, 2026-12-24 | 17 | 20 |
 | [310](transcripts/E310/E310.tex) | Nouvelle méthode d'éliminer les quantités inconnues des équations | Mémoires de l'académie des sciences de Berlin [20], (1764), 1766 | 91–104 | Claude (API), 2026-12-22 | 12 | 9 |
 | [311](transcripts/E311/E311.tex) | Recherches sur les microscopes simples et les moyens de les perfectionner | Mémoires de l'académie des sciences de Berlin 20 (1766) | 105–116 | Claude (API), 2026-12-22 | 2 | 3 |
 | [312](transcripts/E312/E312.tex) | Recherches sur les microscopes à trois verres et les moyens de les perfectionner | Mém. Acad. Berlin 20 (1766) | 117–143 | Claude, 2026-12-24 | 17 | 26 |
@@ -564,15 +565,18 @@
 | [815](transcripts/E815/E815.tex) | Problematis ex theoria maximorum et minimorum solutio | Opera postuma 1 (1862) | 403–407 | Claude, 2026-12-22 | 3 | 0 |
 | [816](transcripts/E816/E816.tex) | Considérations sur quelques formules intégrales, dont les valeurs peuvent être exprimées, en certains cas, par la quadrature du cercle | Opera postuma 1 (1862) | 408–438 | Claude, 2026-12-24 | 29 | 1 |
 | [817](transcripts/E817/E817.tex) | De lineis curvis, quarum rectificatio per datam quadraturam mensuratur | Opera postuma 1 (1862) | 439–451 | Claude (API), 2026-12-22 | 3 | 5 |
+| [820](transcripts/E820/E820.tex) | Sex litterae ad Nicolaum Bernoullium II, Basileensem J. U. D. datae 1742 ad 1745 | Opera postuma 1 (1862) | 519–549 | Claude, 2026-12-24 | 27 | 0 |
 | [821](transcripts/E821/E821.tex) | Duae litterae ad Fredericum II, Regem Borussorum, datae annis 1749 et 1763 | Opera postuma 1 (1862) | 550–554 | Claude, 2026-12-22 | 6 | 0 |
 | [824](transcripts/E824/E824.tex) | Vera vires existimandi ratio | Opera postuma 2 (1862) | 39–42 | Claude, 2026-12-22 | 1 | 4 |
 | [825](transcripts/E825/E825.tex) | De motu corporum circa punctum fixum mobilium | Opera Postuma 2 (1862) | 43–62 | Claude (API), 2026-12-22 | 2 | 2 |
 | [826](transcripts/E826/E826.tex) | De motu corporum super superficiebus mobilibus | Opera Postuma 2 (1862) | 63–73 | Claude (API), 2026-12-22 | 3 | 19 |
 | [827](transcripts/E827/E827.tex) | De motu corporum in tubo rectilineo mobili circa axem fixum, per ipsum tubum transeuntem | Opera Postuma 2 (1862) | 74–84 | Claude (API), 2026-12-22 | 1 | 9 |
+| [828](transcripts/E828/E828.tex) | Dissertation sur le mouvement des corps enfermés dans un tube droit, mobile autour d’un axe fixe | Opera postuma 2 (1862) | 85–113 | Claude, 2026-12-24 | 17 | 7 |
 | [829](transcripts/E829/E829.tex) | De motu corporum in tubis circa punctum fixum mobilibus | Opera Postuma 2 (1862) | 114–124 | Claude (API), 2026-12-22 | 6 | 4 |
 | [830](transcripts/E830/E830.tex) | Recensio litterarum a Cl. D. Bernoullio Basilea die 26 Oct. 1735 ad me datarum, una cum annotationibus meis | Opera postuma 2 (1862) | 125–128 | Claude, 2026-12-22 | 0 | 0 |
 | [831](transcripts/E831/E831.tex) | De oscillationibus annulorum elasticorum | Opera postuma 2 (1862) | 129–131 | Claude, 2026-12-22 | 0 | 1 |
 | [832](transcripts/E832/E832.tex) | Von der Kraft der Rammen, Pfähle einzuschlagen | Opera Postuma 2 (1862) | 132–145 | Claude (API), 2026-12-22 | 5 | 25 |
+| [833](transcripts/E833/E833.tex) | Détermination de l’effet d’une machine hydraulique inventée par Mr. Segner, Prof. à Gottingue | Opera postuma 2 (1862) | 146–173 | Claude, 2026-12-24 | 32 | 19 |
 | [835](transcripts/E835/E835.tex) | Solutio duorum problematum, Astronomiam mechanicam spectantium | Opera Postuma 2 (1862) | 317–332 | Claude (API), 2026-12-22 | 5 | 88 |
 | [836](transcripts/E836/E836.tex) | Nouvelles Tables astronomiques pour calculer la place du soliel | Opera Postuma 2 (1862) | 335–353 | Claude (API), 2026-12-22 | 9 | 195 |
 | [837](transcripts/E837/E837.tex) | De emendatione tabularum lunarium per observationes eclipsium lunae | Opera Postuma 2 (1862) | 354–364 | Claude (API), 2026-12-22 | 4 | 109 |
