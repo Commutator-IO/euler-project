@@ -186,6 +186,7 @@
 | [329](transcripts/E329/E329.tex) | De phaenomenis coeli per segmenta sphaerica diaphana spectati | Novi Comm. Acad. Petrop. 11 (1767) | 185–204 | Claude (API), 2026-12-22 | 2 | 6 |
 | [330](transcripts/E330/E330.tex) | De figura dentium rotarum | Novi Comm. Acad. Petrop. 11 (1767) | 207–231 (215 missing from the scan) | Claude, 2026-12-24 | 13 | 2 |
 | [332](transcripts/E332/E332.tex) | Recherches sur le mouvement des rivières | Mémoires de l'académie des sciences de Berlin 16 (1767) | 101–118 | Claude (API), 2026-12-22 | 8 | 6 |
+| [333](transcripts/E333/E333.tex) | Recherches sur la courbure des surfaces | Mém. Acad. Berlin 16 (1767) | 119–143 | Claude, 2026-12-24 | 20 | 1 |
 | [334](transcripts/E334/E334.tex) | Recherches générales sur la mortalité et la multiplication du genre humain | Mémoires de l'académie des sciences de Berlin 16 (1767) | 144–164 | Claude (API), 2026-12-22 | 12 | 7 |
 | [335](transcripts/E335/E335.tex) | Sur les rentes viagères | Mémoires de l'académie des sciences de Berlin [16] (1767) | 165–175 | Claude (API), 2026-12-22 | 3 | 5 |
 | [337](transcripts/E337/E337.tex) | Probleme. Un corps étant attiré en raison réciproque quarrée des distances vers deux points fixes donnés trouver les cas où la courbe décrite par ce corps sera algébrique | Mémoires de l'académie des sciences de Berlin 16 (1767) | 228–249 | Claude (API), 2026-12-22 | 20 | 4 |
@@ -256,6 +257,7 @@
 | [487](transcripts/E487/E487.tex) | Réflexions sur quelques nouvelles expériences optiques, communiquées à l'Académie des Sciences, par Mr. Wilson | Acta Acad. Petrop. 1777: I (1778) | 71–77 | Claude, 2026-12-22 | 6 | 0 |
 | [488](transcripts/E488/E488.tex) | Observationes in praecedentem dissertationem illustris Bernoulli | Acta Acad. Petrop. 1777: I (1778) | 24–33 | Claude (API), 2026-12-22 | 10 | 8 |
 | [489](transcripts/E489/E489.tex) | De formulis exponentialibus replicatis | Acta Acad. Petrop. 1777: I (1778) | 38–60 | Claude (API), 2026-12-22 | 23 | 12 |
+| [490](transcripts/E490/E490.tex) | De repraesentatione superficiei sphaericae super plano | Acta Acad. Petrop. 1777: I (1778) | 107–132 | Claude, 2026-12-24 | 40 | 3 |
 | [491](transcripts/E491/E491.tex) | De proiectione geographica superficiei sphaericae | Acta Acad. Petrop. 1777: I (1778) | 133–142 | Claude (API), 2026-12-22 | 16 | 4 |
 | [492](transcripts/E492/E492.tex) | De proiectione geographica Deslisliana in mappa generali imperii russici usitata | Acta Acad. Petrop. 1777: I (1778) | 143–153 | Claude (API), 2026-12-22 | 10 | 5 |
 | [493](transcripts/E493/E493.tex) | Vera theoria refractionis et dispersionis radiorum rationibus et experimentis confirmata | Acta Acad. Petrop. 1777: I (1778) | 174–189 | Claude (API), 2026-12-22 | 13 | 19 |
@@ -392,6 +394,7 @@
 | [662](transcripts/E662/E662.tex) | De vero valore formulae integralis ∫∂x∙(log(1/x))<sup>n</sup> a termino x=0 usque ad terminum x=1 extensae | Nova Acta Acad. Petrop. 8 (1794) | 15–31 | Claude (API), 2026-12-22 | 14 | 3 |
 | [664](transcripts/E664/E664.tex) | Exercitatio analytica | Nova Acta Acad. Petrop. 8 (1794) | 69–72 | Claude, 2026-12-22 | 1 | 0 |
 | [665](transcripts/E665/E665.tex) | Evolutio problematis cuius solutio analytica est difficillima dum synthetica per se est obvia | Nova Acta Acad. Petrop. 8 (1794) | 73–86 | Claude (API), 2026-12-22 | 5 | 0 |
+| [666](transcripts/E666/E666.tex) | Problema geometricum ob singularia symptomata imprimis memorabile | Nova Acta Acad. Petrop. 8 (1794) | 87–115 | Claude, 2026-12-24 | 22 | 0 |
 | [667](transcripts/E667/E667.tex) | De curvis hyperbolicis quae intra suas assymtotas spatium finitum includunt | Nova Acta Acad. Petrop. 8 (1794) | 116–139 | Claude (API), 2026-12-22 | 11 | 0 |
 | [668](transcripts/E668/E668.tex) | De integratione formulae ∫∂x√(1+x<sup>4</sup>)/(1–x<sup>4</sup>) aliarumque eiusdem generis per logarithmos et arcus circulares |  | 36–48 | Claude (API), 2026-12-22 | 4 | 1 |
 | [669](transcripts/E669/E669.tex) | Memorabile genus formularum differentialium maxime irrationalium quas tamen ad rationalitatem perducere licet |  | 48–59 | Claude (API), 2026-12-22 | 7 | 1 |
