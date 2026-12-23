@@ -273,6 +273,7 @@
 | [475](transcripts/E475/E475.tex) | Speculationes analyticae |  | 59–79 | Claude (API), 2026-12-22 | 20 | 19 |
 | [476](transcripts/E476/E476.tex) | Observationes circa novum et singulare progressionum genus | Novi commentarii academiae scientiarum Petropolitanae 20 (1776) | 123–139 | Claude (API), 2026-12-22 | 8 | 3 |
 | [478](transcripts/E478/E478.tex) | Formulae generales pro translatione quacunque corporum rigidorum | Novi Commentarii Acad. Petrop. 20 (1776) | 189–207 | Claude (API), 2026-12-22 | 13 | 1 |
+| [479](transcripts/E479/E479.tex) | Nova methodus motum corporum rigidorum determinandi | Novi Comm. Acad. Petrop. 20 (1776) | 208–238 | Claude, 2026-12-24 | 43 | 12 |
 | [480](transcripts/E480/E480.tex) | Regula facilis pro diiudicanda firmitate pontis aliusve corporis similis excognita firmitate moduli | Novi commentarii academiae scientiarum Petropolitanae 20 (1776) | 271–285 | Claude (API), 2026-12-22 | 8 | 1 |
 | [481](transcripts/E481/E481.tex) | De gemina methodo tam aequilibrium quam motum corporum flexibilium determinandi et utriusque egregio consensu | Novi Comment. Acad. Petrop. 20 (1776) | 286–303 | Claude (API), 2026-12-22 | 18 | 8 |
 | [483](transcripts/E483/E483.tex) | De traiectu citissimo stellae per duos circulos almicantarath datos pro qualibet elevatione poli | Novi Comm. Acad. Petrop. 20 (1776) | 503–508 | Claude, 2026-12-22 | 4 | 0 |
@@ -297,6 +298,7 @@
 | [507](transcripts/E507/E507.tex) | De infinities infinitis gradibus tam infinite magnorum quam infinite parvorum | Acta Acad. Petrop. 1778: I (1780) | 102–118 | Claude (API), 2026-12-22 | 4 | 3 |
 | [508](transcripts/E508/E508.tex) | Determinatio onerum, quae columnae gestare valent | Acta Acad. Petrop. 1778: I (1780) | 121–145 | Claude (API), 2026-12-22 | 9 | 7 |
 | [509](transcripts/E509/E509.tex) | Examen insignis paradoxi in theoria columnarum occurentis | Acta Acad. Petrop. 1778: I (1780) | 146–162 | Claude (API), 2026-12-22 | 4 | 2 |
+| [510](transcripts/E510/E510.tex) | De altitudine columnarum sub proprio pondere corruentium | Acta Acad. Petrop. 1778: I (1780) | 163–193 | Claude, 2026-12-24 | 19 | 5 |
 | [511](transcripts/E511/E511.tex) | Réflexions sur les inégalités dans le mouvement de la terre, causées par l'action de Venus | Acta Acad. Petrop. 1778: I (1780) | 297–307 | Claude (API), 2026-12-22 | 4 | 3 |
 | [512](transcripts/E512/E512.tex) | Investigatio perturbationum quae in motu terrae ab actione Veneris producunter: cum tabula perturbationum istarum | Acta Acad. Petrop. 1778: I (1780) | 308–316 | Claude (API), 2026-12-22 | 13 | 3 |
 | [513](transcripts/E513/E513.tex) | De curvis triangularibus | Acta Acad. Petrop. 1778: II (1781) | 3–30 | Claude, 2026-12-24 | 26 | 4 |
@@ -344,6 +346,7 @@
 | [564](transcripts/E564/E564.tex) | Speculationes circa quasdam insignes proprietates numerorum | Acta Acad. Petrop. 1780: II (1784) | 18–30 | Claude (API), 2026-12-22 | 8 | 1 |
 | [565](transcripts/E565/E565.tex) | De plurimis quantitatibus transcendentibus, quas nullo modo per formulas integrales exprimere licet | Acta Acad. Petrop. 1780: II (1784) | 31–37 | Claude, 2026-12-22 | 2 | 1 |
 | [566](transcripts/E566/E566.tex) | De inductione ad plenam certitudinem evehenda | Acta Acad. Petrop. 1780: II (1784) | 38–48 | Claude (API), 2026-12-22 | 3 | 1 |
+| [568](transcripts/E568/E568.tex) | De motu penduli circa axem cylindricum, fulcro datae figurae incumbentem, mobilis. Remota frictione | Acta Acad. Petrop. 1780: II (1784) | 133–163 | Claude, 2026-12-24 | 26 | 10 |
 | [569](transcripts/E569/E569.tex) | De motu penduli circa axem cylindricum, fulcro datae figurae incumbentem, mobilis. Habita frictionis ratione | Acta Acad. Petrop. 1780: II (1784) | 164–174 | Claude (API), 2026-12-22 | 7 | 4 |
 | [570](transcripts/E570/E570.tex) | De inventione longitudinis locorum ex observata lunae distantia a quadam stella fixa cognita | Acta Acad. Petrop. 1780: II (1783) | 301–307 | Claude, 2026-12-22 | 3 | 0 |
 | [571](transcripts/E571/E571.tex) | De eclipsibus solaribus in superficie terrae per proiectionem repraesentandis | Acta Acad. Petrop. 1780: II (1784) | 308–323 | Claude, 2026-12-24 | 12 | 2 |
@@ -592,6 +595,7 @@
 | [858](transcripts/E858/E858.tex) | Lettres inédites d'Euler à d'Alembert | Bullett. di bibliogr. d. sc. matem. 19 (1886) | 136–148 | Claude (API), 2026-12-22 | 15 | 5 |
 | [861](transcripts/E861/E861.tex) | Extracts of letters to Johann I Bernoulli, 1739–1740 | Bibliotheca Mathematica 1897 | 43–48 | Claude, 2026-12-22 | 0 | 0 |
 | [862](transcripts/E862/E862.tex) | Extracts of letters to Johann I Bernoulli, 1728–1729 | Bibliotheca Mathematica 1899 | 20, 23–24, 46 | Claude, 2026-12-22 | 0 | 0 |
+| [864](transcripts/E864/E864.tex) | Three letters from Euler to Daniel Bernoulli, 1734-1740 | Bibliotheca Mathematica (3) 7 (1907) | 134–141, 145–153 | Claude, 2026-12-24 | 9 | 0 |
 | [865](transcripts/E865/E865.tex) | Several lines of a letter to the Royal Society, 21 October / 1 November 1768 | Church, Royal Society (1908) | 16 | Claude, 2026-12-22 | 0 | 0 |
 | [866](transcripts/E866/E866.tex) | Lettre à d'Alembert, Berlin, 15 février 1748 | Stäckel, « Ein Brief Eulers an d'Alembert », Bibl. Math. (3) 11 (1911) | 223–226 | Opus 5.5, 2026-12-06 | 0 | 1 |
 
