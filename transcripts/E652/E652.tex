@@ -1,0 +1,552 @@
+% Transcription — Leonhard Euler, E652, « De termino generali serierum hypergeometricarum »,
+% Nova Acta Academiae Scientiarum Imperialis Petropolitanae 7 (publ. 1793), pp. 42–63 (presented 19 August 1776);
+% Opera Omnia I.16A, pp. 139–162 (Euler Archive page, read 2026-12-23).
+% From the scan of the original printing: Euler Archive,
+% https://scholarlycommons.pacific.edu/euler-works/652/ (archives/E652.pdf, 41 PDF pages, one printed page each;
+% PDF p. n = printed p. 41+n). The article is PDF pp. 1–22, complete; PDF pp. 23–41 (printed pp. 64–82) are the next
+% article of the volume (De iterata integratione formularum integralium) and are left out.
+% Pass: Claude, 2026-12-24 — first pass, unchecked against the scan by a human.
+% Normalised: long s; words broken across lines and pages joined; the small fractions of the running text set in the
+% usual sizes. Kept: both signs v/u as printed (vnde, unde), Delta : n, the d of the print (a round d) as \partial.
+% There is no § 12: the text passes from § 11 to § 13.
+% Checked (mpmath, 20 figures): the infinite product for Delta:n, for (n,a,b) = (1/2,1,1), (1/3,2,3),
+% (sqrt 2, 1.7, 0.6), (3,1,1) and three values of alpha each, against b^n Gamma(a/b+n)/Gamma(a/b): the error after 4000
+% factors is of the order 1/4000 or less every time; the quotient P/Q of p. 55 against its product; the finite formulas
+% for Delta:1/2 (p. 56) and Delta:1/3 (p. 59) for (a,b) = (1,1), (1,2), (2.3,0.9); the two examples for 1/2, the example
+% for 1/3 (Delta:1/3 = 0.8929795116) with P, Q, P' and the reduction of p. 60; the closing formula of p. 63 for n = 0.37,
+% a = 1.4, b = 0.8, c = 2.1. All agree. The algebra between them was followed by hand.
+% Not checked: the Opera Omnia; Euler's earlier papers and Wallis, to which the text refers.
+% Slips that seem Euler's own (notes on the page):
+% (1) p. 62: the second series (c) is said to be divided by the first (a), but the quotients written, and all that
+%     follows, are the first divided by the second. Only the wording is wrong.
+% (2) pp. 47, 52: that the formulas I, II, III ... come nearer to the truth at every step holds from some point on, not
+%     always from the start: with a = b = 1, n = 1/2, alpha = 0.76 the relative errors of II, III, IV, V are
+%     -0.00021, 0.00023, 0.00036, 0.00040.
+% Misprints kept with sic: p. 45 (n for i), pp. 47–48 (point for the sign of equality, three times), p. 50 (a parenthesis
+% too many), p. 56 (nonnulis).
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\enestrom{652}
+\worktitle{De termino generali serierum hypergeometricarum}
+\source{Nova Acta Acad. Petrop. 7 (1793)}
+\pages{42}{63}
+\newcommand{\head}[1]{\begin{center}{\large #1}\end{center}}
+\newcommand{\num}[1]{\S.~#1.\ }
+\newcommand{\D}{\Delta:}
+\newcommand{\rt}[1]{\sqrt[3]{#1}}
+\allowdisplaybreaks
+\emergencystretch=2em
+\begin{document}
+
+\page[1]{42}
+
+\begin{center}
+DE\\[2pt]
+{\Large TERMINO GENERALI}\\[2pt]
+{\large SERIERVM HYPERGEOMETRICARVM.}\\[8pt]
+Auctore\\[2pt]
+\textit{L. EVLERO.}\\[6pt]
+\rule{5cm}{0.4pt}\\
+\textit{Conuent. exhib. die} 19 \textit{Aug.} 1776.\\[-4pt]
+\rule{5cm}{0.4pt}
+\end{center}
+
+\begin{center}\S.~1.\end{center}
+
+Series hypergeometricas hic cum Wallisio appello, quarum termini secundum factores continuo multiplicatos procedunt, dum
+ipsi factores progressionem arithmeticam constituunt, cuiusmodi est notissima series: 1, 2, 6, 24, 120, 720 etc.\ cuius
+terminus indici $n$ respondens est $1.\,2.\,3.\,4.....n$. Generaliter igitur ex progressione arithmetica quacunque
+formabitur talis series hypergeometrica:
+\[a,\ a(a+b),\ a(a+b)(a+2b),\ a(a+b)(a+2b)(a+3b),\text{ etc.}\]
+cuius ergo terminus indici $n$ respondens, qui constat $n$ factoribus, erit
+\[a(a+b)(a+2b)(a+3b).....[a+(n-1)b];\]
+vnde quoties $n$ fuerit numerus integer positiuus, terminus ipsi respondens per huiusmodi factores facillime assignatur,
+ita vt, si index $n$ exprimat abscissam cuiuspiam lineae curuae, cuius applicatae per terminos ipsius seriei exprimantur;
+nullum plane est dubium, quin etiam abscissis per numeros fractos vel etiam \page[2]{43}surdos expressis determinatae
+respondeant applicatae, quarum autem quantitatem hinc neutiquam definire licet, sed ad hoc requiritur eiusmodi expressio
+ex quantitatibus $a$, $b$ et $n$ formata, quae semper valorem determinatum exhibeat, siue index $n$ fuerit numerus integer,
+siue fractus, siue adeo surdus.
+
+\num{2}Huiusmodi series hypergeometricas iam saepius sum perscrutatus, vbi potissimum ex doctrina interpolationum seriei
+Wallisianae 1, 2, 6, 24, 120 etc.\ terminum indici indefinito $n$ respondentem ita exprimi posse inueni, vt sit
+\[=\frac{1^{1-n}.\,2^n}{1+n}\cdot\frac{2^{1-n}.\,3^n}{2+n}\cdot\frac{3^{1-n}.\,4^n}{3+n}\cdot\frac{4^{1-n}.\,5^n}{4+n}\cdot
+\frac{5^{1-n}.\,6^n}{5+n}\text{ etc.}\]
+quae quidem expressio in infinitum excurrit, verum tamen semper valorem determinatum exprimit, quicunque valor indici $n$
+tribuatur. Simili modo pro serie generali supra allata terminum generalem, siue indici indefinito $n$ respondentem,
+sequenti producto in infinitum excurrente repraesentari ostendi:
+\[\frac{a^n.\,a^{1-n}(a+b)^n}{a+nb}\cdot\frac{(a+b)^{1-n}(a+2b)^n}{a+(n+1)b}\cdot\frac{(a+2b)^{1-n}(a+3b)^n}{a+(n+2)b}
+\text{ etc.}\]
+Ratiocinia autem, quae me tum temporis ad has formulas perduxerunt, ad theoriam interpolationum erant adstricta, neque
+fortasse ita enucleata, vt satis clare intelligi queant; quamobrem constitui istam inuestigationem ex ipsa natura harum
+serierum denuo repetere ac perspicue explicare.
+
+\num{3}Incipiam igitur ab ipsa serie Wallisiana, quandoquidem vim ratiociniorum in casu speciali multo clarius perspicere
+licebit, quam si statim ea ad seriem generalem accommodare vellem. Cum igitur terminus generalis indici $n$ respondens
+tanquam functio ipsius indicis $n$ spectari possit, eum more satis recepto per $\D n$ exprimam, vbi $\Delta$ non
+quantita\page[3]{44}tem, sed characterem functionis denotat. Hinc ergo, quoties $n$ fuerit numerus integer positiuus, erit
+\[\D n=1.\,2.\,3.\,4......n;\]
+ex quo intelligitur, pro terminis sequentibus fore
+\begin{align*}
+\D(n+1)&=(n+1)\,\D n;\\
+\D(n+2)&=(n+1)(n+2)\,\D n;\\
+\D(n+3)&=(n+1)(n+2)(n+3)\,\D n.
+\end{align*}
+Et quoniam in hac continua nouorum factorum accessione ipsa seriei natura contineri est censenda, hae posteriores formulae
+etiam veritati debent esse consentaneae, quicunque valores indici $n$ tribuantur. Ita cum $\D\frac12$ designet terminum
+indici $\frac12$ respondentem, quem per quadraturam circuli exprimi notum est, ex eo sequentes ita assignari poterunt:
+\[\D1+\tfrac12=\tfrac32\,\D\tfrac12;\ \D2\tfrac12=\tfrac32\cdot\tfrac52\cdot\D\tfrac12;\ \D3\tfrac12=\tfrac32\cdot\tfrac52\cdot
+\tfrac72\cdot\D\tfrac12;\text{ etc.}\]
+Hocque modo res se habebit, quicunque alius numerus pro $n$ accipiatur, quamuis fortasse valorem $\D n$ nullo modo per
+mensuras cognitas exprimere liceat.
+
+\num{4}Constituto igitur fundamento, cui tota natura harum serierum innititur, aliud principium stabilire necesse est, in hoc
+consistens, quod huiusmodi series in infinitum continuatae tandem cum progressione geometrica confundantur; propterea quod
+noui factores vlterius accedentes tanquam inter se aequales spectari possunt. Ita si $i$ denotet numerum infinitum, sicque
+$\D i$ terminum ab initio infinite remotum designet, termini eum sequentes ita exhiberi poterunt:
+\begin{align*}
+\D(i+1)&=(i+1)\,\D i=i\,\D i;\\
+\D(i+2)&=(i+1)(i+2)\,\D i=ii\,\D i;\\
+\D(i+3)&=(i+1)(i+2)(i+3)\,\D i=i^3\,\D i;
+\end{align*}
+\page[4]{45}sicque in genere statui poterit $\D(i+n)=i^n\,\D i$. Haec quidem primo aspectu paradoxa videri possunt, quoniam
+formula $\D i$ iam habet valorem infinite magnum; verum vbi tantum de ratione inter duas pluresue huiusmodi expressiones
+agitur, vtique loco $i+1$ et $i+2$ scribere licebit $i$. Quin etiam vice versa loco $i$ scribere licebit $i+1$, vel $i+2$,
+vel in genere $i+\alpha$, denotante $\alpha$ numerum quemcunque finitum, unde etiam generaliter statui poterit
+\[\D(i+n)=(i+\alpha)^n\,\D i\]
+
+\num{5}Cum igitur in genere sit
+\[\D i=1.\,2.\,3.\,4.....i,\]
+si $i$ denotet numerum infinitum, etiamsi fortasse fractum, ista expressio nihilominus tanquam determinata spectari poterit;
+tum autem, vt vidimus, erit
+\[\D(i+n)=(i+\alpha)^n\,\D\text{\sic{$n$}}.\]
+Eodem\note{In the formula above read $\D i$, as at the end of \S.~4.} autem modo a formula $\D n$ pariter in infinitum
+progrediamur, et cum sit
+\begin{align*}
+\D(n+1)&=(n+1)\,\D n\text{ et}\\
+\D(n+2)&=(n+1)(n+2)\,\D n;\text{ erit}\\
+\D(n+i)&=(n+1)(n+2)(n+3).....(n+i)\,\D n;
+\end{align*}
+vbi factorum, quibus formula $\D n$ multiplicatur, numerus est $i$; at vero expressio supra pro $\D(i+n)$ data, si loco
+$\D i$ eius valor naturalis scribatur, erit
+\[\D(i+n)=1.\,2.\,3.\,4......i(i+\alpha)^n\]
+vbi factorum, quibus formula $(i+\alpha)^n$ multiplicatur, numerus pariter est $=i$.
+
+\num{6}Cum igitur manifesto debeat esse $\D(n+i)=\D(i+n)$, si altera formularum inuentarum per alteram diuidatur, et
+fractiones, quia numerus factorum vtrinque est \page[5]{46}idem, seorsim exprimantur, quotus vtique unitati aequalis prodire
+debet, scilicet erit
+\[1=\frac1{n+1}\cdot\frac2{n+2}\cdot\frac3{n+3}\cdot\frac4{n+4}....\frac i{n+i}\cdot\frac{(i+\alpha)^n}{\D n}.\]
+Ex hac igitur aequatione deriuare licet verum valorem formulae $\D n$, qui adeo semper subsistere debet, siue index $n$ sit
+numerus integer, siue secus; habebimus scilicet
+\[\D n=\frac1{n+1}\cdot\frac2{n+2}\cdot\frac3{n+3}\cdot\frac4{n+4}....\frac i{n+i}\cdot(i+\alpha)^n.\]
+quae expressio, quomodo nostrum negotium conficiat, in aliquot casibus, vbi loco $n$ numeros integros, saltem minores,
+assumimus, ostendisse iuuabit.
+
+I. Sit igitur $n=1$, eritque hinc
+\[\D1=\tfrac12\cdot\tfrac23\cdot\tfrac34\cdot\tfrac45....\tfrac i{1+i}(i+\alpha);\]
+vbi deletis factoribus se destruentibus prodibit $\D1=\frac1{1+i}(i+\alpha)$; vbi manifesto est $\frac{i+\alpha}{1+i}=1$, ob
+$i$ numerum infinitum, quicunque etiam valor pro $\alpha$ assumatur.
+
+II. Sit $n=2$, et nostra expressio dabit
+\[\D2=\tfrac13\cdot\tfrac24\cdot\tfrac35\cdot\tfrac46\cdot\tfrac57\cdot\tfrac68....\tfrac i{2+i}(i+\alpha)^2;\]
+vbi deletis terminis se destruentibus, in numeratore tantum duo primi, in denominatore autem duo vltimi relinquuntur, ita vt
+prodeat $\D2=\frac{1.\,2(i+\alpha)^2}{(1+i)(2+i)}$; vbi manifesto fit $\frac{(i+\alpha)^2}{(1+i)(2+i)}=1$, ita vt sit
+$\D2=1.\,2$.
+
+III. Sit $n=3$, et nostra expressio dabit
+\[\D3=\tfrac14\cdot\tfrac25\cdot\tfrac36\cdot\tfrac47\cdot\tfrac58\cdot\tfrac69\cdot\tfrac7{10}...\tfrac i{3+i}(i+\alpha)^3;\]
+vbi in numeratore tantum tres priores, in denominatore vero tantum tres posteriores factores relinquuntur, ita vt sit
+\[\D3=\frac{1.\,2.\,3(i+\alpha)^3}{(1+i)(2+i)(3+i)},\text{ ideoque }\D3=1.\,2.\,3.\]
+\page[6]{47}Hoc igitur modo veritas expressionis demonstrari potest pro omnibus numeris integris loco $n$ assumtis, hincque
+simul ratio intelligitur, cur numerus ille arbitrarius $\alpha$ tuto in calculum introduci potuerit, quia hic tantum ratio
+inter bina infinita in computum ingreditur.
+
+\num{7}Verum si loco $n$ numeros non integros assumeremus, ex hac forma nihil plane pro valore $\D n$ cognosci posset, quia
+tam in numeratore quam denominatore innumerabiles factores relinquerentur, inter quos adeo innumeri forent ipsi infiniti.
+Quo igitur huic incommodo occurramus, quanquam $i$ in se denotat numerum infinitum, nihilominus eius loco successiue numeros
+naturales 1, 2, 3, 4 etc.\ scribamus, et nanciscemur sequentes formulas:
+\begin{align*}
+\text{I. }&\D n=\tfrac1{n+1}(1+\alpha)^n.\\
+\text{II. }&\D n=\tfrac1{n+1}\cdot\tfrac2{n+2}(2+\alpha)^n.\\
+\text{III. }&\D n=\tfrac1{n+1}\cdot\tfrac2{n+2}\cdot\tfrac3{n+3}(3+\alpha)^n.\\
+\text{IV. }&\D n=\tfrac1{n+1}\cdot\tfrac2{n+2}\cdot\tfrac3{n+3}\cdot\tfrac4{n+4}(4+\alpha)^n.\\
+&\qquad\text{etc.}\qquad\qquad\text{etc.}
+\end{align*}
+vbi euidens est has formulas continuo propius ad veritatem accedere debere, quo ulterius continuentur,\note{True from some
+point on; for particular $\alpha$ the first steps may go the other way, as with $n=\frac12$, $\alpha=0{,}76$, where II is
+nearer than III, and III nearer than IV and V.} quandoquidem iis in infinitum continuatis tandem ad verum valorem ipsius
+$\D n$ perueniri oportet.
+
+\num{8}Quia quaelibet harum formularum antecedentem inuoluit, siue totam, siue ex parte, diuidamus quamlibet per suam
+praecedentem ac obtinebimus
+\begin{gather*}
+\frac{\text{II}}{\text{I}}\mathbin{\text{\sic{$\cdot$}}}\frac2{n+2}\cdot\frac{(2+\alpha)^n}{(1+\alpha)^n}
+\end{gather*}
+\page[7]{48}
+\begin{gather*}
+\frac{\text{III}}{\text{II}}\mathbin{\text{\sic{$\cdot$}}}\frac3{n+3}\cdot\frac{(3+\alpha)^n}{(2+\alpha)^n}\\
+\frac{\text{IV}}{\text{III}}\mathbin{\text{\sic{$\cdot$}}}\frac4{n+4}\cdot\frac{(4+\alpha)^n}{(3+\alpha)^n}\\
+\text{etc.}
+\end{gather*}
+Hoc\note{In these three lines the first point should be the sign $=$, as it is in the like formulas of \S.~16.} igitur modo
+valores praecedentes in sequentes inuoluamus, et cum sit I.
+\[\D n=\frac1{n+1}(1+\alpha)^n,\]
+pro numero II habebimus
+\[\D n=\frac1{n+1}(1+\alpha)^n\,\frac2{n+2}\cdot\frac{(2+\alpha)^n}{(1+\alpha)^n}.\]
+Ex hoc porro pro numero III prodit
+\[\D n=\frac1{n+1}(1+\alpha)^n\,\frac2{n+2}\cdot\frac{(2+\alpha)^n}{(1+\alpha)^n}\cdot\frac3{n+3}\cdot
+\frac{(3+\alpha)^n}{(2+\alpha)^n}.\]
+Ex hoc pari modo pro numero IV prodibit
+\[\D n=\frac1{n+1}(1+\alpha)^n\,\frac2{n+2}\cdot\frac{(2+\alpha)^n}{(1+\alpha)^n}\cdot\frac3{n+3}\cdot
+\frac{(3+\alpha)^n}{(2+\alpha)^n}\cdot\frac4{n+4}\cdot\frac{(4+\alpha)^n}{(3+\alpha)^n}.\]
+
+\num{9}Quodsi ergo has expressiones in infinitum continuemus, tandem ipsam veritatem assequemur; verum quia ratio primi
+membri a sequentibus recedit, id facile ad vniformitatem perducere licebit, dum scilicet per $\alpha^n$ diuiditur, tum vero
+tota expressio per $\alpha^n$ multiplicatur; sicque perueniemus ad sequens productum in infinitum excurrens, quo verus valor
+functionis $\D n$ exprimetur, erit nimirum
+\[\D n=\alpha^n\,\frac1{n+1}\Bigl(\frac{1+\alpha}\alpha\Bigr)^n\frac2{n+2}\Bigl(\frac{2+\alpha}{1+\alpha}\Bigr)^n
+\frac3{n+3}\Bigl(\frac{3+\alpha}{2+\alpha}\Bigr)^n\frac4{n+4}\Bigl(\frac{4+\alpha}{3+\alpha}\Bigr)^n\text{ etc.}\]
+\page[8]{49}quae ergo expressio manifesto determinatum valorem indicat, quicunque numerus, siue integer, siue fractus, pro
+$n$ accipiatur, propterea quod hi factores continuo propius ad unitatem accedunt, id quod clarissime patebit ex forma
+factoris infinitesimi, quae est
+\[\frac i{n+i}\cdot\Bigl(\frac{i+\alpha}{i-1+\alpha}\Bigr)^n\]
+cuius valor, ob $i=\infty$, manifesto est $=1$, quandoquidem prae $i$ abiiciuntur adiecta $n$, $\alpha$ et $\alpha-1$.
+
+\num{10}Haec forma iam egregie conuenit cum ea, quam initio commemorauimus, quippe quae, si potestates exponentis $n$
+coniungantur, reducitur ad hanc formam:
+\[\D n=\frac1{n+1}\Bigl(\frac21\Bigr)^n\cdot\frac2{n+2}\Bigl(\frac32\Bigr)^n\cdot\frac3{n+3}\Bigl(\frac43\Bigr)^n.
+\text{ etc.}\]
+ad quam modo inuenta redigitur, sumendo $\alpha=1$. Ex quo intelligitur, formulam, quam nunc inuenimus, multo generaliorem
+esse, dum loco $\alpha$ alios quosuis numeros accipere licet. Interim tamen nullum est dubium, quin ambae formulae pro omnibus
+valoribus ipsius $n$ eosdem valores exhibeant. Id saltem ex supra factis euolutionibus, pro numeris integris, satis est
+euictum, dum verbi gratia prodiit $\D3=1.\,2.\,3$, quicquid etiam pro $\alpha$ acciperetur.
+
+\num{11}Quod autem quantitas litterae $\alpha$ plane non afficiat valorem ipsius $\D n$, id primo inde intelligi potest, quod
+omnes potestates ipsius $\alpha$, vsque ad infinitesimam, se mutuo tollunt; tum vero etiam hoc modo ostendi potest, si loco
+$\alpha$ scribatur alius quicunque valor $\beta$, tum pariter fore
+\[\D n=\beta^n\,\frac1{n+1}\Bigl(\frac{1+\beta}\beta\Bigr)^n\cdot\frac2{n+2}\Bigl(\frac{2+\beta}{1+\beta}\Bigr)^n\cdot
+\frac3{n+3}\Bigl(\frac{3+\beta}{2+\beta}\Bigr)^n\text{ etc.}\]
+\page[9]{50}Quotus ex diuisione illius per hanc ortus prodit
+\[1=\Bigl(\frac\alpha\beta\Bigr)^n\Bigl[\frac{(\alpha+1)\,\beta\text{\sic{$)$}}}{\alpha(\beta+1)}\Bigr]^n\cdot
+\Bigl[\frac{(\alpha+2)(\beta+1)}{(\alpha+1)(\beta+2)}\Bigr]^n\text{ etc.}\]
+vnde si radix potestatis $n$ extrahatur, prodit
+\[1=\frac\alpha\beta\cdot\frac{(\alpha+1)\beta}{\alpha(\beta+1)}\cdot\frac{(\alpha+2)(\beta+1)}{(\alpha+1)(\beta+2)}\cdot
+\frac{(\alpha+3)(\beta+2)}{(\alpha+2)(\beta+3)}\text{ etc.}\]
+quae fractio in infinitum continuata manifesto reducitur ad $\frac{\alpha+i}{\beta+i}$, cuius valor, ob $i$ infinitum, vtique
+est unitas; sicque demonstratum est hos ambos valores ipsius $\D n$ esse inter se aequales. Eadem autem demonstratio quoque
+valebit pro sequenti euolutione, vbi omnes series hypergeometricas in genere sumus contemplaturi.
+
+\head{Explicatio Analyseos pro serie hypergeometrica generali.}
+
+\num{13}Consideremus\note{There is no \S.~12 in the print.} nunc simili modo hanc seriem hypergeometricam generalem:
+\[a,\ a(a+b),\ a(a+b)(a+2b),\ a(a+b)(a+2b)(a+3b),\text{ etc.}\]
+cuius terminus indici $n$ respondens, qui scilicet componitur ex $n$ factoribus, ponatur
+\[a(a+b)(a+2b)(a+3b)....[a+(n-1)b]=\D n,\]
+quandoquidem, ob litteras $a$ et $b$ constantes, spectari poterit tanquam functio quantitatis variabilis $n$. Hinc igitur ex
+indole formationis erit
+\begin{align*}
+\D(n+1)&=\D n(a+nb);\\
+\D(n+2)&=\D n(a+nb)[a+(n+1)b];\\
+\D(n+3)&=\D n(a+nb)[a+(n+1)b][a+(n+2)b];
+\end{align*}
+atque adeo, si $i$ denotet numerum infinitum, erit
+\[\D(n+i)=\D n(a+nb)[a+(n+1)b]....[a+(n+i-1)b]\]
+
+\num{14}Ex indole autem ipsius formae est
+\begin{gather*}\D i=a(a+b)(a+2b)......[a+(i-1)b],\end{gather*}
+\page[10]{51}vnde pro sequentibus fiet
+\begin{align*}
+\D(i+1)&=\D i(a+ib)\\
+\D(i+2)&=\D i(a+ib)[a+(i+1)b]\\
+\D(i+3)&=\D i(a+ib)[a+(i+1)b][a+(i+2)b]\\
+&\text{etc.}\qquad\qquad\qquad\text{etc.}
+\end{align*}
+vbi factores de nouo accedentes tanquam aequales inter se spectari possunt, ita vt sit
+\[\D(i+3)=\D i(a+ib)^3,\]
+vnde pro numero indefinito $n$ habebimus
+\[\D(i+n)=\D i(a+ib)^n\]
+atque adeo, quoniam aequo iure loco $a+ib$ sumere potuissemus $a+b+ib$, vel etiam $a+2b+ib$, generaliter statuere poterimus
+\[\D(i+n)=\D i(\alpha+ib)^n\]
+denotante $\alpha$ quantitatem quamcunque finitam, prae $ib$ euanescentem.
+
+\num{15}Quoniam igitur duplicem nacti sumus expressionem pro eadem functione $\D(i+n)$, comparatione instituta inde eliciemus
+\[\D n=\frac{\D i(\alpha+ib)^n}{(a+nb)[a+(n+1)b].....[a+(n+i-1)b]}\]
+vbi in denominatore habebimus $i$ factores. Restituamus igitur loco $\D i$ ipsum productum, quod pariter constat ex $i$
+factoribus, unde resultabit sequens valor:
+\[\D n=\frac a{a+nb}\cdot\frac{a+b}{a+(n+1)b}\cdot\frac{a+2b}{a+(n+2)b}......\frac{a+(i-1)b}{a+(n+i-1)b}(\alpha+ib)^n;\]
+hicque est verus valor ipsius $\D n$, dummodo pro $i$ accipiatur numerus infinite magnus, nullo habito respectu ad indicem
+$n$, siue is sit numerus integer, siue fractus, siue adeo surdus.
+
+\page[11]{52}\num{16}Ex his intelligitur, si loco $i$ finitos accipiamus valores, errorem huius expressionis eo fieri
+minorem, quo maior sumtus fuerit numerus $i$; quae appropinquatio ad veritatem quo clarius perspici queat, loco $i$ ordine
+scribamus numeros 1, 2, 3, 4 etc.\ et expressiones inde ortas designemus signis I, II, III, etc.\ prodibitque
+\begin{align*}
+\text{I. }&\tfrac a{a+nb}(\alpha+b)^n.\\
+\text{II. }&\tfrac a{a+nb}\cdot\tfrac{a+b}{a+(n+1)b}(\alpha+2b)^n.\\
+\text{III. }&\tfrac a{a+nb}\cdot\tfrac{a+b}{a+(n+1)b}\cdot\tfrac{a+2b}{a+(n+2)b}(\alpha+3b)^n.\\
+\text{IV. }&\tfrac a{a+nb}\cdot\tfrac{a+b}{a+(n+1)b}\cdot\tfrac{a+2b}{a+(n+2)b}\cdot\tfrac{a+3b}{a+(n+3)b}(\alpha+4b)^n.\\
+&\qquad\qquad\text{etc.}
+\end{align*}
+Hinc autem porro colligitur
+\begin{align*}
+\frac{\text{II.}}{\text{I.}}&=\frac{a+b}{a+(n+1)b}\Bigl(\frac{\alpha+2b}{\alpha+b}\Bigr)^n;\\
+\frac{\text{III.}}{\text{II.}}&=\frac{a+2b}{a+(n+2)b}\Bigl(\frac{\alpha+3b}{\alpha+2b}\Bigr)^n;\\
+\frac{\text{IV.}}{\text{III.}}&=\frac{a+3b}{a+(n+3)b}\Bigl(\frac{\alpha+4b}{\alpha+3b}\Bigr)^n.\\
+\text{etc.}&\qquad\qquad\text{etc.}
+\end{align*}
+Quodsi ergo hoc modo in infinitum progrediamur, perueniemus ad verum valorem ipsius $\D n$, qui sequentibus factoribus in se
+inuicem ducendis constabit, postquam scilicet primum factorem ad formam sequentium perduxerimus:
+\begin{multline*}
+\D n=\alpha^n\,\frac a{a+nb}\Bigl(\frac{\alpha+b}\alpha\Bigr)^n\cdot\frac{a+b}{a+(n+1)b}
+\Bigl(\frac{\alpha+2b}{\alpha+b}\Bigr)^n\cdot\frac{a+2b}{a+(n+2)b}\Bigl(\frac{\alpha+3b}{\alpha+2b}\Bigr)^n\\
+\frac{a+3b}{a+(n+3)b}\Bigl(\frac{\alpha+4b}{\alpha+3b}\Bigr)^n\text{ etc.}
+\end{multline*}
+
+\page[12]{53}\num{17}Hoc igitur modo nacti sumus pro $\D n$ productum in infinitum excurrens, cuius singuli factores secundum
+legem satis regularem procedunt; vbi imprimis obseruari conuenit, singulos factores totos, siue membra, continuo propius ad
+veritatem accedere, quandoquidem membrum infinitesimum erit
+\[\frac{a+(i-1)b}{a+(n+i-1)b}\Bigl(\frac{\alpha+ib}{\alpha+(i-1)b}\Bigr)^n\]
+quae expressio, deletis partibus quae prae infinito euanescunt, manifesto ad unitatem redigitur. Tum vero iam obseruauimus
+quantitatem $\alpha$ penitus arbitrio nostro relinqui, neque inde valorem $\D n$ affici, unde quouis casu eum ita accipere
+licebit, vt calculus commodior euadat; quamobrem vtique operae pretium erit obseruasse, pro huiusmodi seriebus terminum
+generalem multo uniuersaliori forma repraesentari posse ea, quam initio adduximus, quippe quae ex praesenti nascitur, ponendo
+$\alpha=a$.
+
+\head{Applicatio huius formae generalis ad casum $n=\frac12$.}
+
+\num{18}Facile intelligitur, expressionem infinitam pro $\D n$ inuentam imprimis summum vsum praestare posse, quando termini
+seriei desiderantur, quorum indices sunt numeri fracti, quandoquidem termini indicibus integris respondentes per se sunt
+cogniti. Quaeramus igitur primo eum nostrae seriei terminum, qui indici $n=\frac12$ respondeat, qui ergo per $\D\frac12$
+exprimetur, ita vt sit
+\[\D\tfrac12=\sqrt\alpha\,\frac a{a+\frac12b}\sqrt{\frac{\alpha+b}\alpha}\cdot\frac{a+b}{a+\frac32b}
+\sqrt{\frac{\alpha+2b}{\alpha+b}}\cdot\frac{a+2b}{a+\frac52b}\sqrt{\frac{\alpha+3b}{\alpha+2b}}\text{ etc.}\]
+in infinitum. Inuento autem isto valore simul facile innotescunt omnes termini intermedii a binis contiguis aequidistantes;
+erit enim
+\begin{gather*}\D1\tfrac12=\D\tfrac12(a+\tfrac12b)\end{gather*}
+\page[13]{54}qui terminus inter primum $a$ et secundum $a(a+b)$ medium interiacet; similique modo erit
+\[\D2\tfrac12=\D\tfrac12(a+\tfrac12b)(a+\tfrac32b)\]
+qui inter secundum et tertium medium interiacet. Praeterea vero erit
+\begin{align*}
+\D3\tfrac12&=\D\tfrac12(a+\tfrac12b)(a+\tfrac32b)(a+\tfrac52b)\\
+\D4\tfrac12&=\D\tfrac12(a+\tfrac12b)(a+\tfrac32b)(a+\tfrac52b)(a+\tfrac72b)\\
+&\text{etc.}\qquad\qquad\qquad\text{etc.}
+\end{align*}
+Nunc autem hic quaeri solet, quomodo ista producta in infinitum excurrentia ad expressiones finitas reuocari conueniat,
+quandoquidem illa producta in infinitum extensa tantum inseruire possunt valori ipsius $\D\frac12$ vero proxime inueniendo.
+Imprimis autem desiderari solet species quantitatum transcendentium, ad quam iste valor $\D\frac12$ sit referendus, id quod
+per ea, quae a me passim circa huiusmodi producta infinita sunt exposita, haud difficulter praestari poterit. Ante omnia autem
+necesse est factores radicales e medio tolli, quod fit quadratis sumendis, unde habebimus
+\[(\D\tfrac12)^2=\alpha\,\frac{aa}{(a+\frac12b)^2}\cdot\frac{\alpha+b}\alpha\Bigl(\frac{a+b}{a+\frac32b}\Bigr)^2
+\frac{\alpha+2b}{\alpha+b}\Bigl(\frac{a+2b}{a+\frac52b}\Bigr)^2\frac{\alpha+3b}{\alpha+2b}\text{ etc.}\]
+
+\num{19}Quoniam autem hic littera $\alpha$ ab arbitrio nostro pendet, eam ita accipiamus, vt numerus factorum in singulis
+membris imminuatur, quod fiet sumendo $\alpha=a$; tum enim erit
+\begin{multline*}
+(\D\tfrac12)^2=a\,\frac{a(a+b)}{(a+\frac12b)(a+\frac12b)}\cdot\frac{(a+b)(a+2b)}{(a+\frac32b)(a+\frac32b)}\cdot
+\frac{(a+2b)(a+3b)}{(a+\frac52b)(a+\frac52b)}\\
+\cdot\frac{(a+3b)(a+4b)}{(a+\frac72b)(a+\frac72b)}\cdot\text{ etc.}
+\end{multline*}
+\page[14]{55}Vt autem hinc fractiones partiales ex denominatoribus tollamus, singulos factores tam numeratoris quam
+denominatoris duplicemus, vt prodeat ista forma:
+\[(\D\tfrac12)^2=a\cdot\frac{2a(2a+2b)}{(2a+b)(2a+b)}\cdot\frac{(2a+2b)(2a+4b)}{(2a+3b)(2a+3b)}\cdot
+\frac{(2a+4b)(2a+6b)}{(2a+5b)(2a+5b)}\text{ etc.}\]
+vbi singuli factores cuiusque membri pro membro sequenti augmentum capiunt $=2b$. Nunc autem ista forma facile ad expressiones
+finitas reuocari poterit, per ea quae passim sunt explicata.
+
+\num{20}Si enim litteris P et Q istae formulae integrales designentur:
+\[\mathrm P=\int\frac{x^{p-1}\partial x}{(1-x^n)^{1-\frac mn}}\text{ et }\mathrm Q=\int\frac{x^{q-1}\partial x}
+{(1-x^n)^{1-\frac mn}}\]
+quae scilicet integralia ab $x=0$ ad $x=1$ extendi sunt intelligenda, ostendi fractionem $\frac{\mathrm P}{\mathrm Q}$ in
+sequens productum infinitum conuerti posse:
+\[\frac{\mathrm P}{\mathrm Q}=\frac{q(m+p)}{p(m+q)}\cdot\frac{(q+n)(m+p+n)}{(p+n)(m+q+n)}\cdot
+\frac{(q+2n)(m+p+2n)}{(p+2n)(m+q+2n)}\text{ etc.}\]
+vbi singuli factores cuiusque membri continuo quantitate $=n$ increscunt; unde statim patet, vt ista forma ad eam, quae nobis
+est proposita, redigatur, sumi debere $n=2b$; tum vero sufficit prima membra vtrinque inter se aequari, scilicet
+\[\frac{q(m+p)}{p(m+q)}=\frac{2a(2a+2b)}{(2a+b)(2a+b)}\]
+id quod fit sumendo $q=2a$ et $p=2a+b$, tum vero $m=b$, quibus valoribus substitutis fractio $\frac{\mathrm P}{\mathrm Q}$,
+ducta in $a$, ipsum valorem $(\D\frac12)^2$, quem quaerimus, modo finito exprimet.
+
+\num{21}Facta autem substitutione modo inuenta, ob $\frac mn=\frac12$ fit
+\[\mathrm P=\int\frac{x^{2a+b-1}\partial x}{\sqrt{(1-x^{2b})}}\text{ et }\mathrm Q=\int\frac{x^{2a-1}\partial x}
+{\sqrt{(1-x^{2b})}}\]
+\page[15]{56}quae integralia perpetuo ab $x=0$ ad $x=1$ sunt extendenda, quo facto erit $(\D\frac12)^2=a\,\frac{\mathrm
+P}{\mathrm Q}$, hincque radice extracta erit
+\[\D\tfrac12=\surd\,a\cdot\int\frac{x^{2a+b-1}\partial x}{\sqrt{(1-x^{2b})}}:\int\frac{x^{2a-1}\partial x}
+{\sqrt{(1-x^{2b})}},\]
+ex qua formula statim patebit quouis casu, a quanam quantitatum transcendentium specie valor quaesitus $\D\frac12$ pendeat, id
+quod operae pretium erit \sic{nonnulis} exemplis illustrare.
+
+\head{Exemplum 1.}
+
+\num{22}Sumatur $a=1$ et $b=1$, vt prodeat ipsa series hypergeometrica Wallisiana
+\[1,\ 1.\,2,\ 1.\,2.\,3,\ 1.\,2.\,3.\,4,\ 1.\,2.\,3.\,4.\,5,\text{ etc.}\]
+cuius terminus indici $\frac12$ respondens per $\D\frac12$ designatus requiritur. Per formulam igitur inuentam erit
+\[\D\tfrac12=\surd\int\frac{xx\,\partial x}{\sqrt{1-xx}}:\int\frac{x\,\partial x}{\sqrt{(1-xx)}}.\]
+Constat autem, his integralibus ab $x=0$ ad $x=1$ extensis, esse primo $\int\frac{x\,\partial x}{\sqrt{(1-xx)}}=1$, tum vero
+\[\int\frac{xx\,\partial x}{\sqrt{(1-xx)}}=\tfrac12\int\frac{\partial x}{\sqrt{(1-xx)}}=\frac\pi4,\]
+vnde patet fore
+\[\D\tfrac12=\surd\tfrac\pi4=\tfrac12\surd\,\pi;\]
+reliqui autem termini intermedii huius seriei erunt
+\begin{align*}
+\D1\tfrac12&=\tfrac12\cdot\tfrac32\cdot\surd\,\pi.\\
+\D2\tfrac12&=\tfrac12\cdot\tfrac32\cdot\tfrac52\cdot\surd\,\pi.\\
+\D3\tfrac12&=\tfrac12\cdot\tfrac32\cdot\tfrac52\cdot\tfrac72\cdot\surd\,\pi.\\
+&\text{etc.}\qquad\qquad\text{etc.}
+\end{align*}
+vnde patet terminum ordine praecedentem, qui respondet indici $-\frac12$ fore $\D-\frac12=\surd\,\pi$, prorsus vti iam a Wallisio
+est obseruatum.
+
+\page[16]{57}
+\head{Exemplum 2.}
+
+\num{23}Sumatur $a=1$ et $b=2$, vnde ista progressio.\ hypergeometrica oritur: 1, 1.\,3, 1.\,3.\,5, 1.\,3.\,5.\,7,
+1.\,3.\,5.\,7.\,9 etc. Alius terminus indici $\frac12$ respondens quaeritur, is ergo erit
+$\D\frac12=\surd\int\frac{x^3\partial x}{\sqrt{(1-x^4)}}:\int\frac{x\,\partial x}{\sqrt{(1-x^4)}}$. Quodsi iam hic loco $xx$
+scribamus $y$, habebimus $\int\frac{x^3\partial x}{\sqrt{(1-x^4)}}=\frac12\int\frac{y\,\partial y}{\sqrt{(1-yy)}}$, cuius valor
+ab $y=0$ ad $y=1$ extensus est $=\frac12$; altera vero formula $\int\frac{x\,\partial x}{\sqrt{(1-x^4)}}$ abit in hanc:
+$\frac12\int\frac{\partial y}{\sqrt{(1-yy)}}=\frac12\cdot\frac\pi2$. His ergo valoribus substitutis erit
+$\D\frac12=\surd\frac2\pi$, qui valor etiam a quadratura circuli pendet. Tum autem termini sequentes intermedii erunt:
+\begin{align*}
+\D1\tfrac12&=2\,\surd\tfrac2\pi,\\
+\D2\tfrac12&=2.\,4\,\surd\tfrac2\pi,\\
+\D3\tfrac12&=2.\,4.\,6\,\surd\tfrac2\pi,\\
+\D4\tfrac12&=2.\,4.\,6.\,8\,\surd\tfrac2\pi,\\
+&\text{etc.}\qquad\text{etc.}
+\end{align*}
+hincque patet terminum indici $-\frac12$ respondentem $\D-\frac12$ fore infinitum.
+
+\head{Applicatio pro termino harum serierum inueniendo\\ cuius index $=\frac13$.}
+
+\num{24}Ponamus igitur hic $n=\frac13$, et formula generalis inuenta nobis praebebit
+\[\D\tfrac13=\rt\alpha\cdot\frac a{a+\frac13b}\rt{\frac{\alpha+b}\alpha}\cdot\frac{a+b}{a+\frac43b}
+\rt{\frac{\alpha+2b}{\alpha+b}}\cdot\frac{a+2b}{a+\frac73b}\rt{\frac{\alpha+3b}{\alpha+2b}}\text{ etc.}\]
+Hinc ergo sumendis cubis erit
+\[(\D\tfrac13)^3=\alpha\cdot\frac{a^3}{(a+\frac13b)^3}\cdot\frac{\alpha+b}\alpha\cdot\frac{(a+b)^3}{(a+\frac43b)^3}\cdot
+\frac{\alpha+2b}{\alpha+b}\text{ etc.}\]
+\page[17]{58}Jam ad fractiones tollendas ponamus $b=3c$, fietque
+\[(\D\tfrac13)^3=\alpha\cdot\frac{a^3}{(a+c)^3}\cdot\frac{\alpha+3c}\alpha\cdot\frac{(a+3c)^3}{(a+4c)^3}\cdot
+\frac{\alpha+6c}{\alpha+3c}\cdot\frac{(a+6c)^3}{(a+7c)^3}\cdot\frac{\alpha+9c}{\alpha+6c}\text{ etc.}\]
+vbi $3c$ est incrementum, quod singuli factores accipiunt, dum a quouis membro ad sequens progredimur. Quodsi ergo capiamus
+$\alpha=a$, ad sequentem formam simpliciorem peruenimus:
+\[(\D\tfrac13)^3=a\cdot\tfrac{aa(a+3c)}{(a+c)(a+c)(a+c)}\cdot\tfrac{(a+3c)(a+3c)(a+6c)}{(a+4c)(a+4c)(a+4c)}\cdot
+\tfrac{(a+6c)(a+6c)(a+9c)}{(a+7c)(a+7c)(a+7c)}\text{ etc.}\]
+
+\num{25}Quoniam hic in quouis membro terni occurrunt factores, comparationem cum forma pro $\frac{\mathrm P}{\mathrm Q}$ exhibita
+immediate instituere non licet. Verum hic binas huiusmodi fractiones $\frac{\mathrm P}{\mathrm Q}$ et $\frac{\mathrm
+P'}{\mathrm Q'}$, quarum productum aequatur formae inuentae, in subsidium vocari oportet; et quoniam primum nostrum membrum est
+$=\frac{aa(a+3c)}{(a+c)(a+c)(a+c)}$, bina autem membra ex multiplicatione illa orta quatuor producunt factores, in singulis
+membris tam supra quam infra nouum factorem $f$ adiungamus, vt in duas partes discerpi possint, quae pro primo sint
+$\frac{aa}{(a+c)f}\cdot\frac{f(a+3c)}{(a+c)(a+c)}$, et nunc vtramque partem cum $\frac{q(m+p)}{p(m+q)}$ comparemus. Pro priore
+autem parte statuamus $q=a$ et $p=f$, fietque $m+p=m+f=a$ et $m+q=m+a=a+c$, vnde colligitur $m=c$ et $f=a-c$; tum autem ad
+sequentia membra progrediendo fiet $n=3c$.
+
+\num{26}Quodsi iam singula membra nostrae expressionis in binas huiusmodi partes resoluamus, introducta noua littera $f=a-c$,
+quae pariter in sequentibus membris augmentum $3c$ accipiet, omnes partes priores seorsim consideremus, quarum productum
+aequabitur fractioni $\frac{\mathrm P}{\mathrm Q}$, eritque ex valoribus iam erutis
+\[\mathrm P=\int\frac{x^{a-c-1}\partial x}{\rt{(1-x^{3c})^2}}\text{ et }\mathrm Q=\int\frac{x^{a-1}\partial x}
+{\rt{(1-x^{3c})^2}}.\]
+
+\page[18]{59}\num{27}Pro partibus autem posterioribus in subsidium vocemus fractionem $\frac{\mathrm P'}{\mathrm Q'}$, dum etiam
+litteras minusculas $p$, $q$, et $m$ simili apice notabimus. Hinc igitur comparatio primorum membrorum dabit
+\[\frac{q'(m'+p')}{p'(m'+q')}=\frac{f(a+3c)}{(a+c)(a+c)},\]
+hanc ob rem sumamus
+\[q'=f=a-c\text{ et }p'=a+c\]
+tum autem erit
+\begin{align*}
+m'+p'&=m'+a+c=a+3c\text{ et}\\
+m'+q'&=m'+a-c=a+c
+\end{align*}
+vtrinque autem fit $m'=2c$, tum vero manet vt ante $n=3c$, ex quo nouae istae formulae ita determinabuntur:
+\[\mathrm P'=\int\frac{x^{a+c-1}\partial x}{\rt{(1-x^{3c})}}\text{ et }\mathrm Q'=\int\frac{x^{a-c-1}\partial x}
+{\rt{(1-x^{3c})}}.\]
+
+\num{28}Cum igitur fractio $\frac{\mathrm P}{\mathrm Q}$ exprimat productum omnium partium priorum, at vero $\frac{\mathrm
+P'}{\mathrm Q'}$ productum omnium partium posteriorum, habebimus
+\begin{gather*}
+(\D\tfrac13)^3=a\,\frac{\mathrm P}{\mathrm Q}\cdot\frac{\mathrm P'}{\mathrm Q'},\text{ ideoque}\\
+\D\tfrac13=\rt{\frac{a\,\mathrm P\mathrm P'}{\mathrm Q\mathrm Q'}},
+\end{gather*}
+sicque ad hunc terminum interpolatum $\D\frac13$ definiendum quatuor formulis integralibus opus erit, inter quas in genere nulla
+relatio perspicitur: erit enim facta substitutione
+\[\D\tfrac13=\sqrt[3]{\vphantom{a}}\,a\!\int\!\tfrac{x^{a-c-1}\partial x}{\rt{(1-x^{3c})^2}}\times\!\int\!
+\tfrac{x^{a+c-1}\partial x}{\rt{(1-x^{3c})}}:\sqrt[3]{\vphantom{a}}\!\int\!\tfrac{x^{a-1}\partial x}{\rt{(1-x^{3c})^2}}\times
+\!\int\!\tfrac{x^{a-c-1}\partial x}{\rt{(1-x^{3c})}}\]
+vbi meminisse oportet loco litterae $b$ hic scriptum esse $3c$, ita vt sit $c=\frac13b$. Hanc expressionem exemplo seriei
+Wallisianae illustrasse sufficiat.
+
+\page[19]{60}
+\head{Exemplum.}
+
+\num{29}Sit igitur $a=1$ et $b=1$, ideoque $c=\frac13$, et quatuor formulae integrales erunt:
+\begin{align*}
+\mathrm P&=\int\frac{x^{-\frac13}\partial x}{\rt{(1-x)^2}}\text{ et }\mathrm Q=\int\frac{\partial x}{\rt{(1-x)^2}}\\
+\mathrm P'&=\int\frac{x^{\frac13}\partial x}{\rt{(1-x)}}\text{ et }\mathrm Q'=\int\frac{x^{-\frac13}\partial x}{\rt{(1-x)}}
+\end{align*}
+quae formulae vt ab exponentibus fractis liberentur, statuatur $x=y^3$, eritque
+\begin{align*}
+\mathrm P&=3\int\frac{y\,\partial y}{\rt{(1-y^3)^2}},\quad\mathrm Q=3\int\frac{yy\,\partial y}{\rt{(1-y^3)^2}};\\
+\mathrm P'&=3\int\frac{y^3\,\partial y}{\rt{(1-y^3)}},\quad\mathrm Q'=3\int\frac{y\,\partial y}{\rt{(1-y^3)}};
+\end{align*}
+ex quibus valoribus fit
+\[\D\tfrac13=\rt{\frac{a\,\mathrm P\mathrm P'}{\mathrm Q\mathrm Q'}}\]
+vbi notetur esse
+\[\int\frac{y^3\,\partial y}{\rt{(1-y^3)}}=\tfrac13\int\frac{\partial y}{\rt{(1-y^3)}}.\]
+
+\num{30}Iam singulas istas formulas accuratius euoluamus, ac primo quidem formula $\displaystyle\int\frac{\partial
+y}{\rt{(1-y^3)}}$ ad circulum reduci potest. Posito enim $\displaystyle\frac y{\rt{(1-y^3)}}=z$, formula nostra
+\page[20]{61}fit $\frac{z\,\partial y}y$, tum autem erit
+\[y^3=\frac{z^3}{1+z^3}\text{ et }3\,ly=3\,lz-l(1+z^3)\]
+hincque
+\[\frac{\partial y}y=\frac{\partial z}z-\frac{zz\,\partial z}{1+z^3}=\frac{\partial z}{z(1+z^3)},\]
+sicque formula nostra fiet $=\int\frac{\partial z}{1+z^3}$, cuius integrale ab $y=0$ ad $y=1$, hoc est a $z=0$ ad $z=\infty$,
+est $\displaystyle=\frac\pi{3\sin.\frac13\pi}=\frac{2\pi}{3\surd3}$, sicque erit $\mathrm P'=\frac{2\pi}{3\surd3}$. At pro P
+formula $\displaystyle\int\frac{y\,\partial y}{\rt{(1-y^3)^2}}$ per eandem substitutionem
+$\displaystyle\frac y{\rt{(1-y^3)}}=z$ reducitur ad hanc: $\int\frac{zz\,\uncertain{\partial}y}y=\int\frac{z\,\partial
+z}{1+z^3}$, cuius integrale est $\displaystyle\frac\pi{3\sin.\frac23\pi}=\frac{2\pi}{3\surd3}$, vnde fit $\mathrm
+P=\frac{2\pi}{\surd3}$. Porro vero pro Q est $\displaystyle\int\frac{yy\,\partial y}{\rt{(1-y^3)^2}}=1-\rt{(1-y^3)}$, vnde posito
+$y=1$ fiet $\mathrm Q=3$. Denique formula $\displaystyle\mathrm Q'=3\int\frac{y\,\partial y}{\rt{(1-y^3)}}$ nullo modo ad mensuras
+cognitas se reduci patitur, sed quadraturam singularem inuoluit. Ex his formulis conficitur
+\[\D\tfrac13=\rt{\frac{4\pi\pi}{81.\displaystyle\int\frac{y\,\partial y}{\rt{(1-y^3)}}}},\]
+ex quo valore porro deducuntur sequentes:
+\begin{align*}
+\D1\tfrac13&=\tfrac43\,\D\tfrac13.\\
+\D2\tfrac13&=\tfrac43\ \tfrac73\,\D\tfrac13.
+\end{align*}
+\page[21]{62}
+\begin{align*}
+\D3\tfrac13&=\tfrac43\cdot\tfrac73\cdot\tfrac{10}3\,\D\tfrac13.\\
+&\text{etc.}\qquad\text{etc.}
+\end{align*}
+Hinc autem facile intelligitur quomodo inuestigationem tractari oporteat, si loco $n$ aliae fractiones proponantur.
+
+\head{Conclusio.}
+
+\num{31}Quemadmodum hic pro serie
+\[a,\ a(a+b),\ a(a+b)(a+2b),\ a(a+b)(a+2b)(a+3b),\text{ etc.}\]
+terminum indici indefinito $n$ respondentem $\D n$ ita expressum inuenimus, vt sit:
+\[\D n=\alpha^n\cdot\frac a{a+nb}\Bigl(\frac{\alpha+b}\alpha\Bigr)^n\cdot\frac{a+b}{a+(n+1)b}
+\Bigl(\frac{\alpha+2b}{\alpha+b}\Bigr)^n\text{ etc.}\]
+si loco $a$ alium quemcunque numerum $c$ accipiamus, vt series sit
+\[c,\ c(c+b),\ c(c+b)(c+2b),\ c(c+b)(c+2b)(c+3b)\text{ etc.}\]
+et eius terminum indici $n$ respondentem designemus per $\Gamma:n$, tum erit simili modo
+\[\Gamma:n=\alpha^n\cdot\frac c{c+nb}\Bigl(\frac{\alpha+b}\alpha\Bigr)^n\cdot\frac{c+b}{c+(n+1)b}
+\Bigl(\frac{\alpha+2b}{\alpha+b}\Bigr)^n\text{ etc.}\]
+vbi quidem $\alpha$ alium quemcunque valorem significare posset atque in prima. Quodsi nunc posteriorem seriem per priorem
+diuidamus,\note{The other way about: the quotients that follow are the first series, of the letter $a$, divided by the
+second, of the letter $c$.} nascetur inde sequens series:
+\[\frac ac,\ \frac{a(a+b)}{c(c+b)},\ \frac{a(a+b)(a+2b)}{c(c+b)(c+2b)},\ \frac{a(a+b)(a+2b)(a+3b)}{c(c+b)(c+2b)(c+3b)}
+\text{ etc.}\]
+atque manifestum est terminum indici $n$ respondentem fore $\frac{\D n}{\Gamma:n}$; vnde si vtrinque pro $\alpha$ eundem
+accipiamus numerum, potestates exponentis $n$ omnes se mutuo tollent, ita vt pro hac serie terminus generalis, seu indici $n$
+respondens, sit
+\[=\frac{a(c+nb)}{(a+nb)c}\cdot\frac{(a+b)[c+(n+1)b]}{[a+(n+1)b](c+b)}\cdot\frac{(a+2b)[c+(n+2)b]}{[a+(n+2)b](c+2b)}
+\text{ etc.}\]
+\page[22]{63}vbi ergo interpolatio sine vlla difficultate institui potest. Quin etiam in genere ipse hic terminus generalis per
+fractionem $\frac{\mathrm P}{\mathrm Q}$ commode exprimi poterit, sumendo $q=a$; $p=c$; $m=nb$; ita vt incrementum successiuum,
+quod erat $n$, nunc sit $b$, vnde ambae formulae integrales ita se habebunt:
+\[\mathrm P=\int\frac{x^{c-1}\partial x}{(1-x^b)^{1-n}}\text{ et }\mathrm Q=\int\frac{x^{a-1}\partial x}{(1-x^b)^{1-n}};\]
+sicque his casibus semper terminum generalem per binas formulas integrales, ideoque modo finito ac determinato, exprimere
+licebit, neque interpolatio nouas quadraturas postulat, quemadmodum in casibus supra tractatis vsu venit.
+
+\begin{center}\rule{4cm}{0.4pt}\end{center}
+
+\end{document}

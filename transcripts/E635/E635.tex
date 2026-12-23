@@ -1,0 +1,489 @@
+% Transcription — Leonhard Euler, E635, « Innumera theoremata circa formulas integrales, quorum demonstratio vires
+% analyseos superare videatur », Nova Acta Academiae Scientiarum Imperialis Petropolitanae 5 (publ. 1789),
+% pp. 3–26 (presented 18 March 1776); Opera Omnia I.18, pp. 373–391 (Euler Archive page, read 2026-12-23).
+% From the scan of the original printing: Euler Archive,
+% https://scholarlycommons.pacific.edu/euler-works/635/ (archives/E635.pdf, 22 PDF pages).
+% INCOMPLETE SCAN: PDF p. 1 is printed p. 3 and PDF p. 2 is printed p. 6. Printed pages 4 and 5 are not in the
+% scan (the general theorems, and the first order with its theorems by differentiation and I and II by
+% integration). The gap is marked in the text and not filled. PDF p. n = printed p. n+4 for n = 2 to 22.
+% Pass: Claude, 2026-12-24 — first pass, unchecked against the scan by a human.
+% Normalised: long s; words broken across lines and pages joined; the printer's phi, cut like a capital, set as
+% \Phi; exponents standing a little high or low set level. The marks under the signs < and > on pp. 6 and 10
+% (a small stroke at the lower arm) are taken as part of the printer's plain < and >. Otherwise as printed.
+% Checked numerically (mpmath, 20 figures; n = 3, p = 1.3, f = 2.7, theta = 0.9): the principal form of every
+% order, II to XIV, the four theorems of each by differentiation and all those by integration, the misprints
+% below being put right; the closed values of the integral of P dp (pp. 20, 21, 23, 26). All agree but one:
+% Slip that seems Euler's own: p. 21, order XII. The integral of P dp is given as A tang. e^(pi p/2n); this is
+% pi/4 for p = 0, while the rule of p. 6 (every such integral must vanish for p = 0) and the theorem
+% itself need A tang. e^(pi p/2n) - pi/4. For n = 3, p = 1.3: integral 0.3167444..., printed value 1.1021425...
+% The constants of orders X, XI, XIII and XIV are right.
+% Too wide a statement, p. 6: for negative p the condition is p > -n, not only p - n < 0.
+% Misprints kept with sic, each with a note: p. 8 (= for + in Delta), p. 9 (cube for fourth power), p. 10 (x
+% wanting twice, ad for ab), p. 13 (x^2 for x^n), p. 14 (theta wanting), p. 16 (ab for ad), p. 19 (x for p,
+% twice), p. 21 (a minus sign too many), p. 22 (x wanting twice, ad for ab).
+% Doubtful: the denominators 6 on pp. 9 and 18, broken type. Not checked: the missing pages; the Opera Omnia.
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\enestrom{635}
+\worktitle{Innumera theoremata circa formulas integrales, quorum demonstratio vires analyseos superare videatur}
+\source{Nova Acta Academiae Scientiarum Imperialis Petropolitanae 5 (1789)}
+\pages{3}{26}
+\newcommand{\ordo}[2]{\begin{center}{\large #1}\\[2pt]{\large #2}\end{center}}
+\newcommand{\num}[1]{\par\smallskip{\centering #1\par}\nopagebreak}
+% the limits of integration, as printed in square brackets
+\newcommand{\lims}[2]{\left[\begin{matrix}\text{ab }#1\\ \text{ad }#2\end{matrix}\right]}
+\newcommand{\bo}{\lims{x=0}{x=1}}
+\newcommand{\bi}{\lims{x=0}{x=\infty}}
+\newcommand{\Pdp}{\int \mathrm{P}\,\partial p}
+\newcommand{\dP}{\frac{\partial\,\mathrm{P}}{\partial p}}
+\newcommand{\ddP}{\frac{\partial\,\partial\,\mathrm{P}}{\partial p^2}}
+\newcommand{\nP}[1]{\frac{\partial^{#1}\,\mathrm{P}}{\partial p^{#1}}}
+\newcommand{\idp}{\int\partial p}
+\newcommand{\fsin}{\text{sin.}\,}
+\newcommand{\fcos}{\text{cos.}\,}
+\newcommand{\ftang}{\text{tang.}\,}
+\allowdisplaybreaks
+\emergencystretch=2em
+\begin{document}
+
+\page[1]{3}
+
+\begin{center}
+\textsc{Innvmera}\\[2pt]
+{\Large THEOREMATA}\\[2pt]
+{\large CIRCA FORMVLAS INTEGRALES}\\[2pt]
+{\small QVORVM}\\[2pt]
+{\large DEMONSTRATIO VIRES}\\[2pt]
+{\Large ANALYSEOS}\\[2pt]
+{\large SVPERARE VIDEATVR.}\\[6pt]
+Auctore\\
+\textit{L. EVLERO.}\\[4pt]
+\rule{5cm}{0.4pt}\\
+\textit{Conuent. exhib. die 18 Mart. 1776.}\\[-4pt]
+\rule{5cm}{0.4pt}
+\end{center}
+
+Fundamentum horum Theorematum in eiusmodi formulis integralibus $\int \mathrm{V}\partial x$ est constitutum,
+quarum valor a termino $x=0$ vsque ad certum terminum definitum $x=k$ per expressionem finitam assignari queat.
+Quod si enim istum valorem littera P designemus, ita vt sit $\int \mathrm{V}\partial x\lims{x=0}{x=k}=\mathrm{P}$,
+quoniam ipsa variabilis $x$ in P non amplius inest, ea tanquam functio alius cuiuspiam quantitatis $p$, quae
+simul in functione V contineatur, spectari poterit; tum autem sub iisdem integrationis terminis innumerabiles
+aliae formulae integrales tam per differentiationem quam per integrationem, quemadmodum iam aliquoties fusius
+exposui, deriuari possunt, quae sunt:
+
+\bigskip
+\noindent\ill{}\note{Pages 4 and 5 of the original printing are not in the scan and are wanting here. They held the
+rest of the introduction and the beginning of the first order of theorems; what follows on p.~6 are the last two
+theorems by integration of that first order. What $\Delta$ and $\mathrm P$ stand for in them was said on the
+missing pages.}
+\bigskip
+
+\num{\page[2]{6}III.}
+\[\int\frac{x^p-1-p\,lx-\frac12pp(lx)^2}{\Delta}\cdot\frac{\partial x}{x(lx)^3}\bi=\idp\idp\Pdp.\]
+\num{IV.}
+\[\int\frac{x^p-1-plx-\frac12pp(lx)^2-\frac16p^3(lx)^3}{\Delta}\cdot\frac{\partial x}{x(lx)^4}\bi=\idp\idp\idp\Pdp.\]
+\num{etc.}
+
+Haecque Theoremata aeque subsistunt, siue $p$ sit numerus positiuus, siue negatiuus, siue etiam integer, siue
+fractus, dum ne sit $p-n>0$,\note{For negative $p$ the integral also needs $p>-n$: with $p<-n$ it is infinite at
+the end $x=0$, though $p-n<0$. (The equality $p=n$ is excluded too.)} et integralia $\Pdp$, $\idp\Pdp$,
+$\idp\idp\Pdp$, omniaque hinc deducta ita capiantur, vt euanescant posito $p=0$.
+
+\ordo{ORDO SECVNDVS}{Theorematum ex hac forma principali deductorum:}
+\[\int\frac{x^p}{x^{-n}(1+x^n)^2}\,\frac{\partial x}{x}\bi=\frac{\pi p}{nn\,\fsin\frac pn\pi}.\]
+
+Ponamus hic iterum denominatorem $x^{-n}(1+x^n)^2=\Delta$, sitque
+$\mathrm P=\dfrac{\pi p}{nn\,\fsin\frac pn\pi}$, ita vt P iterum sit functio ipsius $p$, ac primo per
+differentiationem hinc deducentur sequentia Theoremata:
+
+\num{I.}
+\[\int\frac{x^p}{\Delta}\cdot\frac{\partial x\,lx}{x}\bi=\dP.\]
+\num{II.}
+\[\int\frac{x^p}{\Delta}\cdot\frac{\partial x(lx)^2}{x}\bi=\ddP.\]
+\num{\page[3]{7}III.}
+\[\int\frac{x^p}{\Delta}\cdot\frac{\partial x(lx)^3}{x}\bi=\nP3.\]
+\num{IV.}
+\[\int\frac{x^p}{\Delta}\cdot\frac{\partial x(lx)^4}{x}\bi=\nP4.\]
+\num{etc.}
+
+Per integrationem autem inde sequentia Theoremata oriuntur:
+
+\num{I.}
+\[\int\frac{x^p-1}{\Delta}\cdot\frac{\partial x}{xlx}\bi=\Pdp.\]
+\num{II.}
+\[\int\frac{x^p-1-plx}{\Delta}\cdot\frac{\partial x}{x(lx)^2}\bi=\idp\Pdp.\]
+\num{III.}
+\[\int\frac{x^p-1-plx-\frac12pp(lx)^2}{\Delta}\cdot\frac{\partial x}{x(lx)^3}\bi=\idp\idp\Pdp.\]
+\num{IV.}
+\[\int\frac{x^p-1-plx-\frac12pp(lx)^2-\frac16p^3(lx)^3}{\Delta}\cdot\frac{\partial x}{x(lx)^4}\bi=\idp\idp\idp\Pdp.\]
+\num{etc.}
+
+\noindent vbi circa integrationes eadem sunt obseruanda, quae ante fuerant praecepta.
+
+\ordo{\page[4]{8}ORDO TERTIVS}{Theorematum ex hac forma principali deductorum:}
+\[\int\frac{\partial x}{x}\cdot\frac{x^p}{x^n+(f+\frac1f)+x^{-n}}\bi
+=\frac{\pi(f^{\frac pn}-f^{-\frac pn})}{n(f^1-f^{-1})\fsin\frac pn\pi}.\]
+
+Ponamus hic iterum pro denominatore
+\[\Delta=x^n+(f+\tfrac1f)\mathrel{\text{\sic{$=$}}}x^{-n},\]
+\noindent tum\note{Read $\Delta=x^n+(f+\frac1f)+x^{-n}$, as in the principal form.} vero sit
+\[\mathrm P=\frac{\pi(f^{\frac pn}-f^{-\frac pn})}{n(f^1-f^{-1})\fsin\frac pn\pi}
+=\frac{\pi(f^{1+\frac pn}-f^{1-\frac pn})}{n(ff-1)\fsin\frac pn\pi}.\]
+His positis vt ante per differentiationem sequentia Theoremata deducuntur:
+
+\num{I.}
+\[\int\frac{x^p}{\Delta}\cdot\frac{\partial x\,lx}{x}\bi=\dP.\]
+\num{II.}
+\[\int\frac{x^p}{\Delta}\cdot\frac{\partial x(lx)^2}{x}\bi=\ddP.\]
+\num{III.}
+\[\int\frac{x^p}{\Delta}\cdot\frac{\partial x(lx)^3}{x}\bi=\nP3.\]
+\num{IV.}
+\[\int\frac{x^p}{\Delta}\cdot\frac{\partial x(lx)^4}{x}\bi=\nP4.\]
+\num{etc.}
+
+Per integrationem autem eliciuntur sequentia:
+
+\num{\page[5]{9}I.}
+\[\int\frac{x^p-1}{\Delta}\cdot\frac{\partial x}{xlx}\bi=\Pdp.\]
+\num{II.}
+\[\int\frac{x^p-1-plx}{\Delta}\cdot\frac{\partial x}{x(lx)^2}\bi=\idp\Pdp.\]
+\num{III.}
+\[\int\frac{x^p-1-plx-\frac12pp(lx)^2}{\Delta}\cdot\frac{\partial x}{x(lx)^3}\bi=\idp\idp\Pdp.\]
+\num{IV.}
+\[\int\frac{x^p-1-plx-\frac12pp(lx)^2-\uncertain{\tfrac16}p^3(lx)^3}{\Delta}\cdot\frac{\partial x}{x(lx)^{\text{\sic{$3$}}}}\bi
+=\idp\idp\idp\Pdp.\]
+\num{etc.}
+
+Vbi\note{In IV the exponent below should be 4, as in the orders before and after. The denominator 6 of the last
+fraction is broken in the type.} denuo eadem sunt obseruanda, quae supra sunt praecepta.
+
+\ordo{ORDO QVARTVS}{Theorematum ex hac forma principali deductorum:}
+\[\int\frac{\partial x}{x}\cdot\frac{x^p+x^{-p}}{x^n+2\fcos\theta+x^{-n}}\bo
+=\frac{\pi\,\fsin\frac pn\theta}{n\,\fsin\theta\,\fsin\frac pn\pi}.\]
+
+Statuamus hic iterum $\Delta=x^n+2\fcos\theta+x^{-n}$, sitque
+\[\mathrm P=\frac{\pi\,\fsin\frac pn\theta}{n\,\fsin\theta\,\fsin\frac pn\pi},\]
+ita vt P tanquam functio ipsius $p$ spectari possit; vbi probe \page[6]{10}notandum est, hunc valorem integralem
+subsistere non posse, nisi sit $p<n$, ideoque fractio $\frac pn$ vnitate minor, atque sub iisdem conditionibus per
+differentiationem sequentia hinc deducuntur Theoremata:
+
+\num{I.}
+\[\int\frac{x^p-x^{-p}}{\Delta}\cdot\frac{\partial x\,lx}{x}\bo=\dP.\]
+\num{II.}
+\[\int\frac{x^p+x^{-p}}{\Delta}\cdot\frac{\partial x(lx)^2}{x}\left[\begin{matrix}\text{\sic{ab}}\ =0\\
+\text{\sic{ad}}\ =1\end{matrix}\right]=\ddP.\]
+\num{III.\note{In II the letter $x$ is wanting in both limits: read \emph{ab} $x=0$, \emph{ad} $x=1$.}}
+\[\int\frac{x^p-x^{-p}}{\Delta}\cdot\frac{\partial x(lx)^3}{x}\bo=\nP3.\]
+\num{IV.}
+\[\int\frac{x^p+x^{-p}}{\Delta}\cdot\frac{\partial x(lx)^4}{x}\bo=\nP4.\]
+\num{etc.}
+
+Per integrationem autem colliguntur sequentia:
+
+\num{I.}
+\[\int\frac{x^p-x^{-p}}{\Delta}\cdot\frac{\partial x}{xlx}\left[\begin{matrix}\text{\sic{ad} }x=0\\
+\text{ad }x=1\end{matrix}\right]=\Pdp.\]
+\num{II.\note{In I read \emph{ab} $x=0$.}}
+\[\int\frac{x^p+x^{-p}-2}{\Delta}\cdot\frac{\partial x}{x(lx)^2}\bo=\idp\Pdp.\]
+\num{\page[7]{11}III.}
+\[\int\frac{x^p-x^{-p}-2plx}{\Delta}\cdot\frac{\partial x}{x(lx)^3}\bo=\idp\idp\Pdp.\]
+\num{IV.}
+\[\int\frac{x^p+x^{-p}-2-\frac22pp(lx)^2}{\Delta}\cdot\frac{\partial x}{x(lx)^4}\bo=\idp\idp\idp\Pdp.\]
+\num{etc.}
+
+Quod si eadem integralia extendantur ab $x=0$ ad $x=\infty$, eorum valores duplo euadent maiores.
+
+\ordo{ORDO QVINTVS}{Theorematum ex hac forma principali deductorum:}
+\[\int\frac{\partial x}{x}\cdot\frac{x^p+x^{-p}}{x^{-n}(1+x^n)^2}\bo=\frac{\pi p}{nn\,\fsin\frac pn\pi}.\]
+
+Statuamus igitur hic pro denominatore $\Delta=x^{-n}(1+x^n)^2$, sitque
+$\mathrm P=\dfrac{\pi p}{nn\,\fsin\frac pn\pi}$, ita vt P spectari possit tanquam functio ipsius $p$, vbi perpetuo
+fractio $\frac pn$ vnitate minor supponitur, quibus positis per differentiationem sequentia nascuntur Theoremata:
+
+\num{I.}
+\[\int\frac{x^p-x^{-p}}{\Delta}\cdot\frac{\partial x\,lx}{x}\bo=\dP.\]
+\num{II.}
+\[\int\frac{x^p+x^{-p}}{\Delta}\cdot\frac{\partial x(lx)^2}{x}\bo=\ddP.\]
+\num{\page[8]{12}III.}
+\[\int\frac{x^p-x^{-p}}{\Delta}\cdot\frac{\partial x(lx)^3}{x}\bo=\nP3.\]
+\num{IV.}
+\[\int\frac{x^p+x^{-p}}{\Delta}\cdot\frac{\partial x(lx)^4}{x}\bo=\nP4.\]
+
+Per integrationem vero sequentia deducuntur:
+
+\num{I.}
+\[\int\frac{x^p-x^{-p}}{\Delta}\cdot\frac{\partial x}{xlx}\bo=\Pdp.\]
+\num{II.}
+\[\int\frac{x^p+x^{-p}-2}{\Delta}\cdot\frac{\partial x}{x(lx)^2}\bo=\idp\Pdp.\]
+\num{III.}
+\[\int\frac{x^p-x^{-p}-2p(lx)}{\Delta}\cdot\frac{\partial x}{x(lx)^3}\bo=\idp\idp\Pdp.\]
+\num{IV.}
+\[\int\frac{x^p+x^{-p}-2-pp(lx)^2}{\Delta}\cdot\frac{\partial x}{x(lx)^4}\bo=\idp\idp\idp\Pdp\]
+\num{etc.}
+
+At si haec integralia ab $x=0$ ad $x=\infty$ capiantur, eorum valores euadent duplo maiores.
+
+\ordo{\page[9]{13}ORDO SEXTVS}{Theorematum ex forma principali deductorum:}
+\[\int\frac{\partial x}{x}\cdot\frac{x^p+x^{-p}}{\text{\sic{$x^2$}}+(f+\frac1f)+x^{-n}}\bo
+=\frac{\pi(f^{\frac pn}-f^{-\frac pn})}{n(f^1-f^{-1})\fsin\frac pn\pi}.\]
+
+Statuamus\note{In the denominator above read $x^n$, as in the next line.}
+\[\Delta=x^n+(f+\tfrac1f)+x^{-n}=\frac1{x^n}(x^n+f)(x^n+\tfrac1f),\text{ et sit}\]
+\[\mathrm P=\frac{\pi(f^{\frac pn}-f^{-\frac pn})}{n(f^1-f^{-1})\fsin\frac pn\pi},\]
+vbi iterum fractio $\frac pn$ vnitate minor supponitur. His obseruatis per differentiationem colligimus:
+
+\num{I.}
+\[\int\frac{x^p-x^{-p}}{\Delta}\cdot\frac{\partial x\,lx}{x}\bo=\dP.\]
+\num{II.}
+\[\int\frac{x^p+x^{-p}}{\Delta}\cdot\frac{\partial x(lx)^2}{x}\bo=\ddP.\]
+\num{III.}
+\[\int\frac{x^p-x^{-p}}{\Delta}\cdot\frac{\partial x(lx)^3}{x}\bo=\nP3.\]
+\num{IV.}
+\[\int\frac{x^p+x^{-p}}{\Delta}\cdot\frac{\partial x(lx)^4}{x}\bo=\nP4.\]
+\num{etc.}
+
+Per integrationem autem sequentia Theoremata nascuntur:
+
+\num{\page[10]{14}I.}
+\[\int\frac{x^p-x^{-p}}{\Delta}\cdot\frac{\partial x}{xlx}\bo=\Pdp.\]
+\num{II.}
+\[\int\frac{x^p+x^{-p}-2}{\Delta}\cdot\frac{\partial x}{x(lx)^2}\bo=\idp\Pdp.\]
+\num{III.}
+\[\int\frac{x^p-x^{-p}-2plx}{\Delta}\cdot\frac{\partial x}{x(lx)^3}\bo=\idp\idp\Pdp.\]
+\num{IV.}
+\[\int\frac{x^p+x^{-p}-2-pp(lx)^2}{\Delta}\cdot\frac{\partial x}{x(lx)^4}\bo=\idp\idp\idp\Pdp.\]
+
+Quod si haec integralia ab $x=0$ ad $x=\infty$ extendantur, eorum valores erunt duplo maiores. Ceterum hic
+perspicuum est, quantitatem $f$ esse debere positiuam, quia alias potestates $f^{\pm\frac pn}$ fieri possent
+imaginariae.
+
+\ordo{ORDO SEPTIMVS}{Theorematum ex hac forma principali deductorum:}
+\[\int\frac{\partial x}{x}\cdot\frac{\fcos plx}{x^n+2\fcos\theta+x^{-n}}\bo=\frac{\pi}{2n\,\fsin\theta}
+\left(\frac{\text{\sic{$e^{\frac pn}$}}-e^{-\frac pn\theta}}{e^{\frac pn\pi}-e^{-\frac pn\pi}}\right).\]
+
+\page[11]{15}Statuamus\note{In the numerator above read $e^{\frac pn\theta}$; the value of P that follows has it.}
+hic iterum pro denominatore
+\[\Delta=x^n+2\fcos\theta+x^{-n},\]
+sitque
+\[\mathrm P=\frac{\pi}{2n\,\fsin\theta}\cdot\frac{e^{\frac pn\theta}-e^{-\frac pn\theta}}{e^{\frac pn\pi}-e^{-\frac pn\pi}},\]
+quae ergo quantitas iterum vt functio ipsius $p$ spectari potest; vbi autem non amplius necesse est vt fractio
+$\frac pn$ sit vnitate minor. Hinc igitur per differentiationem sequentia deriuantur Theoremata:
+
+\num{I.}
+\[\int\frac{\fsin plx}{\Delta}\cdot\frac{\partial x\,lx}{x}\bo=-\dP.\]
+\num{II.}
+\[\int\frac{\fcos plx}{\Delta}\cdot\frac{\partial x(lx)^2}{x}\bo=-\ddP.\]
+\num{III.}
+\[\int\frac{\fsin plx}{\Delta}\cdot\frac{\partial x(lx)^3}{x}\bo=+\nP3.\]
+\num{IV.}
+\[\int\frac{\fcos plx}{\Delta}\cdot\frac{\partial x(lx)^4}{x}\bo=+\nP4.\]
+\num{etc.}
+
+Per integrationem vero
+
+\num{I.}
+\[\int\frac{\fsin plx}{\Delta}\cdot\frac{\partial x}{xlx}\bo=\Pdp.\]
+\num{\page[12]{16}II.}
+\[\int\frac{1-\fcos plx}{\Delta}\cdot\frac{\partial x}{x(lx)^2}\bo=\idp\Pdp.\]
+\num{III.}
+\[\int\frac{plx-\fsin plx}{\Delta}\cdot\frac{\partial x}{x(lx)^3}\left[\begin{matrix}\text{ab }x=0\\
+\text{\sic{ab} }x=1\end{matrix}\right]=\idp\idp\Pdp.\]
+\num{IV.\note{In III read \emph{ad} $x=1$.}}
+\[\int\frac{\frac12pp(lx)^2-1+\fcos plx}{\Delta}\cdot\frac{\partial x}{x(lx)^4}\bo=\idp\idp\idp\Pdp.\]
+\num{V.}
+\[\int\frac{\frac16p^3(lx)^3-plx+\fsin plx}{\Delta}\cdot\frac{\partial x}{x(lx)^5}\bo=\idp\idp\idp\idp\Pdp.\]
+\num{etc.}
+
+Haec igitur integralia, si ab $x=0$ ad $x=\infty$ extendantur, iterum duplo fiunt maiora.
+
+\ordo{ORDO OCTAVVS}{Theorematum ex hac forma principali deductorum:}
+\[\int\frac{\partial x}{x}\cdot\frac{\fcos plx}{x^{-n}(x^n+1)^2}\bo=\frac{\pi}{nn}\cdot
+\frac{p}{e^{\frac pn\pi}-e^{-\frac pn\pi}}.\]
+
+Statuamus hic pro denominatore $\Delta=x^{-n}(x^n+1)^2$, sitque\page[13]{17}
+\[\mathrm P=\frac{\pi}{nn}\cdot\frac{p}{e^{\frac pn\pi}-e^{-\frac pn\pi}},\]
+atque per differentiationem hinc deducentur sequentia Theoremata:
+
+\num{I.}
+\[\int\frac{\fsin plx}{\Delta}\cdot\frac{\partial x\,lx}{x}\bo=-\dP.\]
+\num{II.}
+\[\int\frac{\fcos plx}{\Delta}\cdot\frac{\partial x(lx)^2}{x}\bo=-\ddP.\]
+\num{III.}
+\[\int\frac{\fsin plx}{\Delta}\cdot\frac{\partial x(lx)^3}{x}\bo=+\nP3.\]
+\num{IV.}
+\[\int\frac{\fcos plx}{\Delta}\cdot\frac{\partial x(lx)^4}{x}\bo=+\nP4.\]
+
+Per integrationem vero elicitur
+
+\num{I.}
+\[\int\frac{\fsin plx}{\Delta}\cdot\frac{\partial x}{xlx}\bo=\Pdp.\]
+\num{II.}
+\[\int\frac{1-\fcos plx}{\Delta}\cdot\frac{\partial x}{x(lx)^2}\bo=\idp\Pdp.\]
+\num{III.}
+\[\int\frac{plx-\fsin plx}{\Delta}\cdot\frac{\partial x}{x(lx)^3}\bo=\idp\idp\Pdp.\]
+\num{\page[14]{18}IV.}
+\[\int\frac{\frac12pp(lx)^2-1+\fcos plx}{\Delta}\cdot\frac{\partial x}{x(lx)^4}\bo=\idp\idp\idp\Pdp.\]
+\num{V.}
+\[\int\frac{\uncertain{\tfrac16}p^3(lx)^3-plx+\fsin plx}{\Delta}\cdot\frac{\partial x}{x(lx)^5}\bo
+=\idp\idp\idp\idp\Pdp.\]
+\num{etc.}
+
+\ordo{ORDO NONVS}{Theorematum ex hac forma principali deductorum:}
+\[\int\frac{\partial x}{x}\cdot\frac{\fcos plx}{x^n+(f+\frac1f)+x^{-n}}\bo
+=\frac{2\pi\,\fsin\frac pn\cdot lf}{n(f-\frac1f)(e^{\frac pn\pi}-e^{-\frac pn\pi})}.\]
+
+Statuatur $\Delta=x^n+(f+\frac1f)+x^{-n}$ sitque
+\[\mathrm P=\frac{2\pi\,\fsin\frac pn\cdot lf}{n(f-\frac1f)(e^{\frac pn\pi}-e^{-\frac pn\pi})}\]
+atque\note{\emph{sin.}\ $\frac pn\cdot lf$ is the sine of the product $\frac pn\,lf$.} hinc per differentiationem
+sequentia prodeunt Theoremata:
+
+\num{I.}
+\[\int\frac{\fsin plx}{\Delta}\cdot\frac{\partial x\,lx}{x}\bo=-\dP.\]
+\num{II.}
+\[\int\frac{\fcos plx}{\Delta}\cdot\frac{\partial x(lx)^2}{x}\bo=-\ddP.\]
+\num{\page[15]{19}III.}
+\[\int\frac{\fsin plx}{\Delta}\cdot\frac{\partial x(lx)^3}{x}\bo=+\frac{\partial^3\,\mathrm P}{\partial\,\text{\sic{$x^3$}}}.\]
+\num{IV.}
+\[\int\frac{\fcos plx}{\Delta}\cdot\frac{\partial x(lx)^4}{x}\bo=+\frac{\partial^4\,\mathrm P}{\partial\,\text{\sic{$x^4$}}}.\]
+\num{etc.\note{In III and IV read $\partial p^3$ and $\partial p^4$.}}
+
+Per integrationem vero
+
+\num{I.}
+\[\int\frac{\fsin plx}{\Delta}\cdot\frac{\partial x}{xlx}\bo=\Pdp.\]
+\num{II.}
+\[\int\frac{1-\fcos plx}{\Delta}\cdot\frac{\partial x}{x(lx)^2}\bo=\idp\Pdp.\]
+\num{III.}
+\[\int\frac{plx-\fsin plx}{\Delta}\cdot\frac{\partial x}{x(lx)^3}\bo=\idp\idp\Pdp.\]
+\num{IV.}
+\[\int\frac{\frac12pp(lx)^2-1+\fcos plx}{\Delta}\cdot\frac{\partial x}{x(lx)^4}\bo=\idp\idp\idp\Pdp.\]
+\num{etc.}
+
+Hic manifestum est quantitatem $f$ negatiuam accipi non posse, quia alias iam ipsa functio P fieret imaginaria.
+
+\page[16]{20}Adiungamus his theoremata simpliciora, quae ex hactenus allatis nascuntur, dum angulus $\theta$
+sumitur rectus, vt sit $\fcos\theta=0$ et $\fsin\theta=1$. Hinc ergo sequentes ordines adiiciamus
+
+\ordo{ORDO DECIMVS}{Theorematum ex hac forma principali deductorum:}
+\[\int\frac{\partial x}{x}\cdot\frac{x^p}{x^n+x^{-n}}\bi=\frac{\pi}{2n\,\fcos\frac{\pi p}{2n}}.\]
+
+Haec forma scilicet nata est ex prima, sumendo $\theta=\frac\pi2$, vnde posito $\Delta=x^n+x^{-n}$ et
+$\mathrm P=\dfrac{\pi}{2n\,\fcos\frac{\pi p}{2n}}$ nascuntur eaedem formulae, quae in ordine primo sunt allatae.
+Hic autem imprimis notari meretur, quod integrale $\Pdp$ per logarithmos exhiberi potest: erit enim
+\[\Pdp=\int\frac{\pi\,\partial p}{2n\,\fcos\frac{\pi p}{2n}}=l\,\ftang(45°+\tfrac{\pi p}{4n})\]
+quod integrale ita est sumtum, vt euanescat facto $p=0$.
+
+\ordo{ORDO VNDECIMVS}{Theorematum ex hac forma principali deductorum:}
+\[\int\frac{\partial x}{x}\cdot\frac{x^p+x^{-p}}{x^n+x^{-n}}\bo=\frac{\pi}{2n\,\fcos\frac{\pi p}{2n}}.\]
+
+Hic scilicet ordo natus est ex quarto, ponendo $\theta=\frac\pi2$; quamobrem statuamus $\Delta=x^n+x^{-n}$ et
+$\mathrm P=\dfrac{\pi}{2n\,\fcos\frac{\pi p}{2n}}$, eademque theoremata inde nascuntur, quae supra pro ordine
+\page[17]{21}quarto sunt allata, vbi ergo iterum commode vsu venit vt sit
+\[\Pdp=l\,\ftang(45°+\tfrac{\pi p}{4n}).\]
+
+\ordo{ORDO XII.}{Theorematum ex hac forma principali deductorum:}
+\[\int\frac{\partial x}{x}\cdot\frac{\fcos plx}{x^n+x^{-n}}\bo=\text{\sic{$-$}}\frac{\pi}{2n}\cdot
+\frac{1}{e^{\frac{p\pi}{2n}}+e^{-\frac{p\pi}{2n}}}.\]
+
+Quod\note{The minus sign above is wrong, and the value of P that follows is without it: for $p=0$ the integral is
+that of a positive quantity.} si ergo statuamus
+\[\Delta=x^n+x^{-n}\text{ et }\mathrm P=\frac{\pi}{2n\bigl(e^{\frac{p\pi}{2n}}+e^{-\frac{p\pi}{2n}}\bigr)},\]
+eadem plane Theoremata hinc oriuntur, quae supra pro casu septimo sunt allata. Hic autem iterum notasse iuuabit
+integrale $\Pdp$ reuera exhiberi posse. Cum enim sit
+\[\Pdp=\int\frac{\pi\,\partial p}{2n\bigl(e^{\frac{p\pi}{2n}}+e^{-\frac{p\pi}{2n}}\bigr)},\]
+ponatur $\frac{\pi p}{2n}=z$, eritque
+\[\Pdp=\int\frac{\partial z}{e^z+e^{-z}}=\int\frac{e^z\partial z}{e^{2z}+1}.\]
+Sit porro $e^z=v$, erit $\partial v=e^z\partial z$, hincque fiet
+\[\Pdp=\int\tfrac{\partial v}{1+vv}=\text{A tang.}\,v;\]
+quare retro substituendo habebimus
+\[\Pdp=\text{A tang.}\,e^{\frac{\pi p}{2n}}.\]
+
+Denique\note{The constant is forgotten. The integral must vanish for $p=0$ (p.~6, and so in the orders X, XI, XIII
+and XIV), hence $\Pdp=\mathrm{A\,tang.}\,e^{\frac{\pi p}{2n}}-\frac\pi4$. With the printed value the theorem
+$\int\frac{\mathrm{sin.}\,plx}{\Delta}\cdot\frac{\partial x}{xlx}=\Pdp$ is false: for $n=3$, $p=1{,}3$ the left side
+is $0{,}31674$, the printed value is $1{,}10214$, and $1{,}10214-\frac\pi4=0{,}31674$.} adhuc referamus formulas illas
+integrales, in quarum denominatore erat $1-x^{2n}$, quas quidem iam olim breuiter tetigi, nunc autem vberius euoluam.
+
+\ordo{\page[18]{22}ORDO XIII.}{Theorematum ex hac forma principali deductorum:}
+\[\int\frac{\partial x}{x}\cdot\frac{x^p-x^{-p}}{x^n-x^{-n}}\bo=\frac{\pi}{2n}\,\ftang\frac{\pi p}{2n}.\]
+
+Hic igitur iterum statuamus
+\[\Delta=x^n-x^{-n}\text{ et }\mathrm P=\tfrac{\pi}{2n}\,\ftang\tfrac{\pi p}{2n},\]
+atque per differentiationem nanciscemur sequentia Theoremata.
+
+\num{I.}
+\[\int\frac{x^p+x^{-p}}{\Delta}\cdot\frac{\partial x\,lx}{x}\bo=\dP.\]
+\num{II.}
+\[\int\frac{x^p-x^{-p}}{\Delta}\cdot\frac{\partial x(lx)^2}{x}\left[\begin{matrix}\text{\sic{ab}}\ =0\\
+\text{\sic{ad}}\ =1\end{matrix}\right]=\ddP.\]
+\num{III.\note{In II the letter $x$ is wanting in both limits, as on p.~10.}}
+\[\int\frac{x^p+x^{-p}}{\Delta}\cdot\frac{\partial x(lx)^3}{x}\bo=\nP3.\]
+\num{IV.}
+\[\int\frac{x^p-x^{-p}}{\Delta}\cdot\frac{\partial x(lx)^4}{x}\bo=\nP4.\]
+\num{etc.}
+
+Integratio autem sequentia suppeditat:
+
+\num{I.}
+\[\int\frac{x^p+x^{-p}-2}{\Delta}\cdot\frac{\partial x}{xlx}\left[\begin{matrix}\text{\sic{ad} }x=0\\
+\text{ad }x=1\end{matrix}\right]=\Pdp.\]
+\num{\page[19]{23}II.\note{In I read \emph{ab} $x=0$.}}
+\[\int\frac{x^p-x^{-p}-2plx}{\Delta}\cdot\frac{\partial x}{x(lx)^2}\bo=\idp\Pdp.\]
+\num{III.}
+\[\int\frac{x^p+x^{-p}-2-\frac22pp(lx)^2}{\Delta}\cdot\frac{\partial x}{x(lx)^3}\bo=\idp\idp\Pdp.\]
+\num{IV.}
+\[\int\frac{x^p-x^{-p}-2plx-\frac26p^3(lx)^3}{\Delta}\cdot\frac{\partial x}{x(lx)^4}\bo=\idp\idp\idp\Pdp.\]
+\num{V.}
+\[\int\frac{x^p+x^{-p}-2-\frac22pp(lx)^2-\frac2{24}p^4(lx)^4}{\Delta}\cdot\frac{\partial x}{x(lx)^5}\bo
+=\idp\idp\idp\idp\Pdp.\]
+\num{etc.}
+
+\noindent vbi iterum notetur formulam integralem $\Pdp$ actu exhiberi posse, erit enim
+\[\Pdp=\int\tfrac{\pi\,\partial p}{2n}\,\ftang\tfrac{\pi p}{2n}=-l\,\fcos\tfrac{\pi p}{2n}=+l\,\text{sec.}\,\tfrac{\pi p}{2n}.\]
+Hic probe notandum est, fractionem $\frac pn$ semper esse debere vnitate minorem.
+
+\ordo{\page[20]{24}ORDO XIV.}{Theorematum ex hac forma generali deductorum:}
+\[\int\frac{\partial x}{x}\cdot\frac{\fsin plx}{x^{-n}-x^{+n}}\bo=\frac{\pi}{4n}\cdot
+\frac{e^{-\frac{p\pi}{2n}}-e^{+\frac{p\pi}{2n}}}{e^{+\frac{p\pi}{2n}}+e^{-\frac{p\pi}{2n}}}.\]
+
+Statuatur igitur vt hactenus $\Delta=x^{-n}-x^n$ et
+\[\mathrm P=\frac{\pi}{4n}\cdot\frac{e^{-\frac{p\pi}{2n}}-e^{+\frac{p\pi}{2n}}}{e^{\frac{p\pi}{2n}}+e^{-\frac{p\pi}{2n}}},\]
+atque differentiatio nobis praebebit sequentia Theoremata:
+
+\num{I.}
+\[\int\frac{\fcos plx}{\Delta}\cdot\frac{\partial x\,lx}{x}\bo=\dP.\]
+\num{II.}
+\[\int\frac{\fsin plx}{\Delta}\cdot\frac{\partial x(lx)^2}{x}\bo=-\ddP.\]
+\num{III.}
+\[\int\frac{\fcos plx}{\Delta}\cdot\frac{\partial x(lx)^3}{x}\bo=-\nP3.\]
+\num{IV.}
+\[\int\frac{\fsin plx}{\Delta}\cdot\frac{\partial x(lx)^4}{x}\bo=+\nP4.\]
+\num{etc.}
+
+\page[21]{25}Per integrationem autem impetramus sequentia:
+
+\num{I.}
+\[\int\frac{1-\fcos plx}{\Delta}\cdot\frac{\partial x}{xlx}\bo=\Pdp.\]
+\num{II.}
+\[\int\frac{plx-\fsin plx}{\Delta}\cdot\frac{\partial x}{x(lx)^2}\bo=\idp\Pdp.\]
+\num{III.}
+\[\int\frac{\frac12pp(lx)^2-1+\fcos plx}{\Delta}\cdot\frac{\partial x}{x(lx)^3}\bo=\idp\idp\Pdp.\]
+\num{IV.}
+\[\int\frac{\frac16p^3(lx)^3-plx+\fsin plx}{\Delta}\cdot\frac{\partial x}{x(lx)^4}\bo=\idp\idp\idp\Pdp.\]
+\num{etc.}
+
+Vbi iterum commode euenit vt $\Pdp$ exhiberi possit, siquidem habemus
+\[\Pdp=\int\frac{\pi\,\partial p}{4n}\cdot
+\frac{e^{-\frac{p\pi}{2n}}-e^{+\frac{p\pi}{2n}}}{e^{\frac{p\pi}{2n}}+e^{-\frac{p\pi}{2n}}}.\]
+
+\page[22]{26}Ponatur enim $\frac{p\pi}{2n}=\Phi$, eritque
+\[\Pdp=\int\tfrac12\partial\Phi\cdot\frac{e^{-\Phi}-e^{+\Phi}}{e^\Phi+e^{-\Phi}},\]
+vbi denominatoris differentiale est $e^\Phi\partial\Phi-e^{-\Phi}\partial\Phi$, vnde concluditur
+\[\Pdp=-l\surd(e^\Phi+e^{-\Phi})+\mathrm C\]
+quae constans C ita assumi debet, vt integrale euanescat posito $\Phi=0$, vnde fit
+\[\Pdp=\tfrac12\,l\,\frac{2}{e^{\frac{p\pi}{2n}}+e^{-\frac{p\pi}{2n}}}.\]
+Hic autem perinde est, vtrum fractio $\frac pn$ maior sit minorue vnitate.
+
+\begin{center}\rule{3cm}{0.4pt}\end{center}
+
+\end{document}

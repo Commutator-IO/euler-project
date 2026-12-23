@@ -194,6 +194,7 @@
 | [380](transcripts/E380/E380.tex) | Considérations sur les nouvelles lunettes d'Angleterre de Mr. Dollond et sur le principe qui en est le fondement | Mémoires de l'académie des sciences de Berlin [18] (1769) | 226–248 | Claude (API), 2026-12-22 | 10 | 3 |
 | [381](transcripts/E381/E381.tex) | Sur les avantages des verres objectifs composés de deux verres simples | Mémoires de l'académie des sciences de Berlin [18] (1769) | 249–Pl. VIII | Claude (API), 2026-12-22 | 1 | 2 |
 | [382](transcripts/E382/E382.tex) | Remarques sur l'effet du frottement dans l'équilibre | Mémoires de l'académie des sciences de Berlin 18 (1769) | 265–278 | Claude (API), 2026-12-22 | 9 | 0 |
+| [390](transcripts/E390/E390.tex) | Considerationes de traiectoriis orthogonalibus | Novi Comm. Acad. Petrop. 14 (1770) | 46–71 | Claude, 2026-12-24 | 12 | 0 |
 | [394](transcripts/E394/E394.tex) | De partitione numerorum in partes tam numero quam specie datas | Novi Comm. Acad. Petrop. 14 (1770) | 168–187 | Claude, 2026-12-23 | 6 | 2 |
 | [399](transcripts/E399/E399.tex) | Réflexions sur les diverses manières dont on peut représenter le mouvement de la lune | Mémoires de l'académie des sciences de Berlin [19] (1770) | 180–193 | Claude (API), 2026-12-22 | 6 | 0 |
 | [401](transcripts/E401/E401.tex) | Nouvelle manière de comparer les observations de la lune avec la théorie | Mém. Acad. Berlin 19 (1770) | 221–Pl. VIII | Claude (API), 2026-12-22 | 6 | 1 |
@@ -342,6 +343,7 @@
 | [632](transcripts/E632/E632.tex) | De innumeris generibus serierum maxime memorabilium, quibus omnium aequationum algebraicarum non solum radices ipsae sed etiam quaecumque earum potestates exprimi possunt | Nova Acta Acad. Petrop. 4 (1789) | 74–95 | Claude (API), 2026-12-22 | 12 | 6 |
 | [633](transcripts/E633/E633.tex) | De binis curvis algebraicis inveniendis, quarum arcus indefinite inter se sint aequales | Nova Acta Acad. Petrop. 4 (1789) | 96–103 | Claude, 2026-12-22 | 1 | 0 |
 | [634](transcripts/E634/E634.tex) | De motu oscillatorio tabulae suspensae et a vento agitatae | Nova Acta Acad. Petrop. 4 (1789) | 131–Tab. III | Claude (API), 2026-12-22 | 11 | 4 |
+| [635](transcripts/E635/E635.tex) | Innumera theoremata circa formulas integrales, quorum demonstratio vires analyseos superare videatur | Nova Acta Acad. Petrop. 5 (1789) | 3–26 (4–5 not in the scan) | Claude, 2026-12-24 | 14 | 3 |
 | [636](transcripts/E636/E636.tex) | De multiplicatione angulorum per factores expedienda | Nova Acta Acad. Petrop. 5 (1789) | 27–51 | Claude (API), 2026-12-22 | 23 | 3 |
 | [637](transcripts/E637/E637.tex) | Nova demonstratio, quod evolutio potestatum binomii Newtoniana etiam pro exponentibus fractis valeat | Nova Acta Acad. Petrop. 5 (1789) | 52–58 | Claude, 2026-12-22 | 1 | 0 |
 | [638](transcripts/E638/E638.tex) | De innumeris curvis algebraicis, quarum longitudinem per arcus parabolicos metiri licet | Nova Acta Acad. Petrop. 5 (1789) | 59–70 | Claude (API), 2026-12-22 | 6 | 4 |
@@ -355,6 +357,7 @@
 | [649](transcripts/E649/E649.tex) | De motu oscillatorio penduli circa axem cylindricum plano horizontali incumbentem | Nova Acta Acad. Petrop. 6 (1790) | 145–Tab. V | Claude (API), 2026-12-22 | 8 | 1 |
 | [650](transcripts/E650/E650.tex) | De formulis differentialibus quae per duas pluresve quantitates datas multiplicatae fiant integrabiles | Nova Acta Acad. Petrop. 7 (1793) | 3–21 | Claude (API), 2026-12-22 | 1 | 2 |
 | [651](transcripts/E651/E651.tex) | Quatuor theoremata maxime notatu digna in calculo integrali | Nova Acta Acad. Petrop. 7 (1793) | 22–41 | Claude (API), 2026-12-22 | 12 | 2 |
+| [652](transcripts/E652/E652.tex) | De termino generali serierum hypergeometricarum | Nova Acta Acad. Petrop. 7 (1793) | 42–63 | Claude, 2026-12-24 | 6 | 1 |
 | [653](transcripts/E653/E653.tex) | De iterata integratione formularum integralium, dum aliquis exponens pro variabili assumitur | Nova Acta Acad. Petrop. 7 (1793) | 64–82 | Claude (API), 2026-12-22 | 5 | 1 |
 | [654](transcripts/E654/E654.tex) | Methodus facilis investigandi radium osculi ex principio maximorum et minimorum petita | Nova Acta Acad. Petrop. 7 (1793) | 83–86 | Claude, 2026-12-22 | 1 | 0 |
 | [655](transcripts/E655/E655.tex) | Observationes generales circa series, quarum termini secundum sinus vel cosinus angulorum multiplorum progrediuntur | Nova Acta Acad. Petrop. 7 (1793) | 87–98 | Claude (API), 2026-12-22 | 7 | 0 |
