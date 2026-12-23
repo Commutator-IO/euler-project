@@ -1,0 +1,887 @@
+% Transcription — Leonhard Euler, E594, « Methodus inveniendi formulas integrales, quae certis casibus datam inter se teneant
+% rationem, ubi simul methodus traditur fractiones continuas summandi », Opuscula analytica 2 (1785), pp. 178–216;
+% Opera Omnia I.18, pp. 209–243. Written 1775 according to the Euler Archive page (read 2026-12-23).
+% From the scan of the original printing: Euler Archive,
+% https://scholarlycommons.pacific.edu/euler-works/594/ (archives/E594.pdf, 20 PDF pages lying on their side, two printed
+% pages on each; complete; the last half-page, p. 217, is the beginning of E595 and is left out).
+% Pass: Claude, 2026-12-24 — first pass, unchecked against the scan by a human.
+% Normalised: long s; continued fractions, printed as a staircase of lines each hung from the last numerator of the line
+% before, set as nested fractions; the printer's -+ and -- as + and -; words broken across lines and pages joined.
+% Otherwise as printed. The catchword of p. 202 announces a paragraph 42; the text goes on with paragraph 32.
+% Checked (by hand, and with 20 digits): the solution of Problem I and its cases; the examples of §§ 9-23; the reductions
+% of § 34 and all the integrals of §§ 35, 36, 42, 45; every continued fraction against its integrals: Brouncker's and § 31
+% for b = 2, 3, 4, 6, 10; § 38; § 40 for b = 1, 2, 3, 5; § 44 for b = 1, sqrt 2, 2, 3; both fractions of § 49. They agree,
+% except as said below.
+% Not checked: the Opera Omnia text; what is said of Brouncker and Wallis.
+% Slips that seem Euler's own (notes on the page):
+% (1) pp. 214-216, §§ 47, 49 (repeated in E595, §§ 26, 28): -A/B is not the value of m-b+1/(2m-b+1/(3m-b+...)). A and B are
+% positive, and so is the fraction. For m = 2, b = 1 the fraction is 1,3130352855 = (ee+1)/(ee-1), and -A/B = -2. Two things
+% are wrong. (a) dv = Qdx/(alpha-beta x-gamma xx) is here Qdx/mx, not Qdx/mxx; with mxx the relation between three terms
+% fails. (b) With Qdx/mx the relation holds for every n, and Q vanishes at both limits; but the value is still negative (-1 for
+% m = 2n, b = n, whatever n). What fails is the last step of § 27, the substitution carried on without end: here the ratio T/T' of
+% terms far off tends to 0, while the continued fraction leaves it out as if it were great.
+% (2) p. 208, § 38: that it is all one whether x = 1/f or x = 1/g is taken. With 1/f the value is 1,2368796917, that of the
+% fraction; with 1/g it is 0,0296555847. The same step fails.
+% (3) p. 211, § 43: the product 1.1/2.2 . 3.3/4.4 . 5.5/6.6 ... tends to 0, not to 2/pi; 2/pi is 1.3/2.2 . 3.5/4.4 . 5.7/6.6 ...,
+% as in § 23.
+% Misprints kept with sic: pp. 182 (two), 191, 192, 199, 204, 206, 208, 210, 211, 214, 216 (two);
+% paragraphs 8, 9 and 31 occur twice, and there is no 48. Letters or brackets left out are supplied on pp. 189, 198.
+% Doubtful, in the small worn type of the fractions: pp. 184 (the sign looks like -; the sense needs +), 192, 204, 207, 210;
+% p. 215 the comma after « nullo ».
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\enestrom{594}
+\worktitle{Methodus inveniendi formulas integrales, quae certis casibus datam inter se teneant rationem}
+\source{Opuscula analytica 2 (1785)}
+\pages{178}{216}
+\newcommand{\head}[1]{\begin{center}{\large #1}\end{center}}
+\newcommand{\etc}{\text{ etc.}}
+\newcommand{\Int}{\textstyle\int}
+\newcommand{\gA}{\mathfrak{A}}\newcommand{\gB}{\mathfrak{B}}
+\newcommand{\rA}{\mathrm{A}}\newcommand{\rB}{\mathrm{B}}\newcommand{\rC}{\mathrm{C}}\newcommand{\rP}{\mathrm{P}}
+\newcommand{\rQ}{\mathrm{Q}}\newcommand{\rR}{\mathrm{R}}\newcommand{\rS}{\mathrm{S}}\newcommand{\rT}{\mathrm{T}}
+\newcommand{\rV}{\mathrm{V}}
+\allowdisplaybreaks
+\emergencystretch=2em
+\begin{document}
+
+\page[1]{178}
+
+\begin{center}
+{\large METHODVS INVENIENDI}\\[2pt]
+{\Large FORMVLAS INTEGRALES,}\\[2pt]
+QVAE\\[2pt]
+CERTIS CASIBVS DATAM INTER SE TENEANT RATIONEM,\\[2pt]
+{\small VBI SIMVL METHODVS TRADITVR FRACTIONES CONTINVAS SVMMANDI.}
+\end{center}
+
+\head{§.\ 1.}
+
+\noindent Quemadmodum in seriebus recurrentibus quilibet terminus ex vno pluribusue praecedentibus secundum legem quandam
+constantem determinatur, ita hic eiusmodi series sum consideraturus, in quibus quilibet terminus ex vno pluribusue
+praecedentibus secundum quampiam legem variabilem determinatur. Quoniam autem in talibus seriebus formula generalis
+singulos terminos exprimens plerumque non est algebraica, sed transcendens, singulos terminos per formulas integrales
+exhiberi conueniet, quae vt valores determinatos praebeant, post integrationem quantitati variabili valorem determinatum
+tribui assumo, ita vt singuli termini prodeant quantitates determinatae; atque nunc quaestio principalis huc redit,
+quemadmodum istae formulae integrales debeant esse comparatae, vt quilibet terminus secundum datam legem ex vno
+pluribusue praecedentibus determinetur.
+
+\page[1]{179}
+§.\ 2. Quod quo clarius perspiciatur, contemplemur seriem notissimam harum formularum integralium:
+\[\Int\frac{dx}{\surd(1-xx)},\ \Int\frac{xxdx}{\surd(1-xx)},\ \Int\frac{x^4dx}{\surd(1-xx)},\ \Int\frac{x^6dx}{\surd(1-xx)},\etc\]
+quae si singulae ita integrentur, vt euanescant posito $x=0$, tum vero variabili $x$ tribuatur valor $=1$, quilibet terminus
+a praecedente ita pendet, vt sit
+\begin{gather*}
+\Int\frac{xxdx}{\surd(1-xx)}=\frac12\Int\frac{dx}{\surd(1-xx)},\\
+\Int\frac{x^4dx}{\surd(1-xx)}=\frac34\cdot\Int\frac{xxdx}{\surd(1-xx)},\\
+\Int\frac{x^6dx}{\surd(1-xx)}=\frac56\cdot\Int\frac{x^4dx}{\surd(1-xx)},
+\end{gather*}
+atque in genere
+\[\int\frac{x^ndx}{\surd(1-xx)}=\frac{n-1}{n}\int\frac{x^{n-2}dx}{\surd(1-xx)}.\]
+Vnde patet, hanc formulam generalem spectari posse tanquam terminum generalem illius seriei, atque quemlibet terminum ex
+praecedente oriri, si iste multiplicetur per $\frac{n-1}{n}$.
+
+§.\ 3. Ad similitudinem igitur huius casus seriem formularum integralium ita in genere constituamus,
+\[\Int dv,\ \Int xdv,\ \Int xxdv,\ \Int x^3dv,\ \Int x^4dv,\etc\]
+ita vt terminus indici $n$ respondens sit $\int x^{n-1}dv$, quae singula integralia ita accipi sumamus, vt euanescant posito
+$x=0$; post integrationem autem quantitati variabili $x$ tribuamus quempiam valorem constantem, veluti $x=1$, vel alio
+cuipiam numero. Quibus positis quaestio huc redit, qualis pro $v$ assumi debeat functio ipsius $x$, vt quilibet terminus per
+vnum, vel duos pluresue praecedentes, secundum legem quandam datam vtcunque variabilem, siue ab indice $n$ pendentem,
+determinetur; vbi quidem imprimis eo erit respiciendum, ad quot dimensiones index $n$ in scala relationis proposita ascendat:
+plerumque autem non vltra primam \page[2]{180}dimensionem assurgere erit opus. Hinc igitur sequentia Problemata pertractemus.
+
+\head{Problema I.}
+
+\textit{Inuenire functionem $\mathrm v$, vt ista relatio inter binos terminos sibi succedentes locum habeat:}
+\[\Int x^ndv=\frac{\alpha n+a}{\beta n+b}\Int x^{n-1}dv.\]
+
+\head{Solutio.}
+
+§.\ 4. Requiritur igitur hic vt sit
+\[(\alpha n+a)\Int x^{n-1}dv=(\beta n+b)\Int x^ndv\]
+si scilicet post integrationem variabili $x$ certus valor tribuatur. Quoniam igitur ista conditio tum demum locum habere
+debet, postquam variabili $x$ iste valor constans fuerit datus, ponamus in genere, dum $x$ est variabilis, hanc aequationem
+locum habere:
+\[(\alpha n+a)\Int x^{n-1}dv=(\beta n+b)\Int x^ndv+\rV,\]
+quantitatem autem $\rV$ ita esse comparatam, vt euanescat postquam variabili ille valor determinatus fuerit assignatus.
+Praeterea vero, quia ambo integralia ita capi assumimus, vt euanescant posito $x=0$, necesse est vt etiam ista quantitas
+$\rV$ eodem quoque casu euanescat.
+
+§.\ 5. Quoniam haec aequalitas subsistere debet pro omnibus indicibus $n$, quos quidem semper vt positiuos spectamus, facile
+intelligitur, quantitatem istam $\rV$ factorem habere debere $x^n$; quo pacto iam isti conditioni satisfit, vt posito $x=0$
+etiam fiat $v=0$. Quamobrem statuamus $\rV=x^n\rQ$, vbi $\rQ$ denotet functionem ipsius $x$ proposito
+\page[2]{181}accommodatam, et quam simul ita comparatam esse desideramus, vt euanescat si ipsi $x$ certus quidam valor
+tribuatur.
+
+§.\ 6. Cum igitur esse debeat
+\[(\alpha n+a)\Int x^{n-1}dv=(\beta n+b)\Int x^ndv+x^n\rQ,\]
+differentietur ista aequatio, ac differentiali per $x^{n-1}$ diuiso peruenietur ad hanc aequationem differentialem:
+\[(\alpha n+a)dv=(\beta n+b)xdv+n\rQ dx+xd\rQ,\]
+quae cum subsistere debeat pro omnibus valoribus ipsius $n$, termini ista littera affecti seorsim se tollere debent, vnde
+nanciscimur has duas aequalitates:
+\[\text{I. }(\alpha-\beta x)dv=\rQ dx\text{ et II. }(a-bx)dv=xd\rQ.\]
+Ex priore fit $dv=\frac{\rQ dx}{\alpha-\beta x}$, ex altera vero $dv=\frac{xd\rQ}{a-bx}$; qui duo valores inter se aequati
+suppeditant hanc aequationem: $\frac{d\rQ}{\rQ}=\frac{dx}{x}\cdot\frac{a-bx}{\alpha-\beta x}$, quae aequatio resoluitur in
+has partes
+\[\frac{d\rQ}{\rQ}=\frac a\alpha\cdot\frac{dx}{x}+\frac{a\beta-b\alpha}{\alpha}\cdot\frac{dx}{\alpha-\beta x},\]
+cuius ergo integrale erit
+\[l\rQ=\frac a\alpha lx-\frac{a\beta-b\alpha}{\alpha\beta}l(\alpha-\beta x)\]
+vnde deducitur
+\[\rQ=\rC x^{\frac a\alpha}\cdot(\alpha-\beta x)^{\frac{b\alpha-a\beta}{\alpha\beta}}.\]
+
+§.\ 7. Ex hoc valore pro $\rQ$ inuento statim patet eum euanescere casu $x=\frac\alpha\beta$, si modo fuerit
+$\frac{b\alpha-a\beta}{\alpha\beta}>0$; sin autem secus eueniat, non patet quomodo haec quantitas vllo casu euanescere queat.
+Inuento autem hoc valore $\rQ$, inde reperietur
+\[dv=\rC x^{\frac a\alpha}dx(\alpha-\beta x)^{\frac{b\alpha-a\beta}{\alpha\beta}-1}\]
+\page[3]{182}hincque nostrae seriei terminus indici $n$ respondens erit
+\[\Int x^{n-1}dv=\rC\Int x^{n+\frac a\alpha-1}dx(\alpha-\beta x)^{\frac{b\alpha-a\beta}{\alpha\beta}-1},\]
+tum vero erit
+\[\rV=\rC x^{n+\frac a\alpha}(\alpha-\beta x)^{\frac{b\alpha-a\beta}{\alpha\beta}}.\]
+Vbi res imprimis eo redit, vt ista quantitas praeter casum $x=0$ insuper alio casu euanescat.
+
+\head{Corollarium 1.}
+
+§.\ 8. Hic duo casus occurrunt, qui peculiarem euolutionem postulant; prior est, quo $\alpha=0$; tum autem inchoandum erit ab
+aequatione $\frac{d\rQ}{\rQ}=-\frac{(\text{\sic{$\alpha$}}-bx)dx}{\beta xx}$,\note{Read $a$: the letter looks like an
+$\alpha$, which is here zero; the integral has $a$.} vnde integrando elicitur $l\rQ=\frac{a}{\beta x}+\frac b\beta lx$,
+\sic{hinque} sumendo $e$ pro numero cuius logarithmus hyperbolicus $=1$, colligitur
+\[\rQ=e^{\frac{a}{\beta x}}\cdot x^{\frac b\beta}\]
+quae formula in nihilum abire nequit, nisi fiat $\frac{a}{\beta x}=-\infty$, ideoque $x=0$, sicque non duo haberentur casus,
+quibus fieret $\rV=0$, cum tamen duo desiderentur. Interim autem hinc fiet
+\[dv=\frac{e^{\frac{a}{\beta x}}x^{\frac b\beta}dx}{\alpha-\beta x}.\]
+
+\head{Corollarium 2.}
+
+§.\ 9. Alter casus peculiarem integrationem postulans erit $\beta=0$; tum autem erit
+$\frac{d\rQ}{\rQ}=\frac{dx(a-bx)}{\alpha x}$, vnde fit $l\rQ=\frac a\alpha lx-\frac{bx}{\alpha}$, ideoque
+$\rQ=x^{\frac a\alpha}\cdot e^{\frac{-bx}{\alpha}}$, quae formula \page[3]{183}casu $x=\infty$ euanescit, si modo fuerit
+$\frac b\alpha$ numerus positiuus, sin autem $\frac b\alpha$ fuerit numerus negatiuus, tum $\rQ$ euanescit casu $x=-\infty$.
+Porro vero hoc casu fiet
+\[dv=\frac{x^{\frac a\alpha}\cdot e^{\frac{-bx}{\alpha}}dx}{\alpha-\beta x}\]
+
+\head{Scholion.}
+
+§.\ \sic{8}. His in genere obseruatis aliquot casus speciales euoluamus, quibus litteris $\alpha$, $\beta$ et $a$, $b$ certos
+valores tribuemus, qui ad casus iam satis cognitos perducant\note{The numbers 8 and 9 stand for the second time here and in
+the following Example.}
+
+\head{Exemplum 1.}
+
+§.\ \sic{9}. \textit{Quaerantur formulae integrales, vt fiat}
+\[\Int x^ndv=\frac{(2n-1)}{2n}\Int x^{n-1}dv.\]
+Cum igitur hic esse debeat
+\[(2n-1)\Int x^{n-1}dv=2n\Int x^ndv,\]
+erit hoc casu $\alpha=2$ et $a=-1$, tum vero $\beta=2$ et $b=0$; hinc fit
+\begin{gather*}
+\frac{d\rQ}{\rQ}=-\frac{dx}{2x(1-x)}=-\frac{dx}{2x}-\frac{dx}{2(1-x)}\text{, inde integrando}\\
+l\rQ=-\frac12lx+\frac12l(1-x)\text{, ideoque}\\
+\rQ=\rC\surd\frac{1-x}{x}\text{, ergo }\rV=x^n\surd\frac{1-x}{x}.
+\end{gather*}
+Porro cum hic sit $dv=\dfrac{\rQ dx}{2(1-x)}$, erit
+\[dv=\frac{dx\surd\frac{1-x}{x}}{2(1-x)}=\frac{\rC dx}{2\surd(x-xx)},\]
+sumto ergo $\rC=2$ erit $dv=\frac{dx}{\surd(x-xx)}$, et formula nostra generalis:
+\page[4]{184}
+\[\Int x^{n-1}dv=\int\frac{x^{n-1}dx}{\surd(x-xx)},\]
+vnde cum sit $\rV=x^n\surd\frac{1-x}{x}$, haec quantitas manifesto euanescit sumto $x=1$, ita vt nostra formula, si post
+integrationem statuatur $x=1$, quaesito satisfaciat. Quod si iam ponamus $x=yy$, ista formula induet hanc formam:
+$2\displaystyle\int\frac{y^{2n-2}dy}{\surd(1-yy)}$. quae, posito post integrationem $y=1$, praebet hanc relationem:
+\[\int\frac{y^{2n}dy}{\surd(1-yy)}=\frac{2n-1}{2n}\int\frac{y^{2n-2}dy}{\surd(1-yy)},\]
+quae continet relationes supra § 2 commemoratas; hinc enim fiet
+\begin{gather*}
+\Int\frac{yydy}{\surd(1-yy)}=\frac12\Int\frac{dy}{\surd(1-yy)},\\
+\Int\frac{y^4dy}{\surd(1-yy)}=\frac34\Int\frac{yydy}{\surd(1-yy)}\text{ et}\\
+\Int\frac{y^6dy}{\surd(1-yy)}=\frac56\Int\frac{y^4dy}{\surd(1-yy)}.
+\end{gather*}
+
+\head{Exemplum 2.}
+
+§.\ 10. \textit{Quaerantur formulae integrales, vt fiat}
+\[\Int x^ndv=\frac{\alpha n-1}{\alpha n}\Int x^{n-1}dv.\]
+Cum igitur hic esse debeat
+\[(\alpha n-1)\Int x^{n-1}dv=\alpha n\Int x^ndv,\]
+erit hoc casu $a=-1$, $\beta=\alpha$ et $b=0$, vnde per formulas supra datas colligitur
+\[\rQ=\rC x^{\frac{-1}{\alpha}}(\alpha-\alpha x)^{\frac{\uncertain{+}1}{\alpha}}=\rC x^{\frac{-1}{\alpha}}(1-x)^{\frac{+1}{\alpha}}\]
+quae quantitas manifesto euanescit posito $x=1$. Tum autem erit
+\page[4]{185}
+\[dv=\frac{x^{\frac{-1}{\alpha}}(1-x)^{\frac{+1}{\alpha}}dx}{(1-x)},\]
+vnde formula nostra generalis erit
+\[\Int x^{n-1}dv=\Int x^{n-\frac1\alpha-1}(1-x)^{+\frac1\alpha-1}dx=\int\frac{x^{n-\frac1\alpha-1}dx}{(1-x)^{1-\frac1\alpha}};\]
+quae concinnior redditur, faciendo $x=y^\alpha$, tum enim ea induet hanc formam:
+$\displaystyle\int\frac{y^{\alpha n-2}dy}{(1-y^\alpha)^{\frac{\alpha-1}{\alpha}}}$, vbi iterum post integrationem statui debet
+$y=1$. Erit hinc
+\[\int\frac{y^{\alpha n+\alpha-2}dy}{(1-y^\alpha)^{\frac{\alpha-1}{\alpha}}}
+=\frac{\alpha n-1}{\alpha n}\int\frac{y^{\alpha n-2}dy}{(1-y^\alpha)^{\frac{\alpha-1}{\alpha}}},\]
+atque hinc orientur sequentes casus speciales:
+\begin{gather*}
+\int\frac{y^{2\alpha-2}dy}{(1-y^\alpha)^{\frac{\alpha-1}{\alpha}}}
+=\frac{\alpha-1}{\alpha}\int\frac{y^{\alpha-2}dy}{(1-y^\alpha)^{\frac{\alpha-1}{\alpha}}}\text{ et}\\
+\int\frac{y^{3\alpha-2}dy}{(1-y^\alpha)^{\frac{\alpha-1}{\alpha}}}
+=\frac{2\alpha-1}{2\alpha}\int\frac{y^{2\alpha-2}dy}{(1-y^\alpha)^{\frac{\alpha-1}{\alpha}}}.
+\end{gather*}
+
+§.\ 11. Hinc igitur si sumatur $\alpha=1$, vt fieri debeat
+\[\Int x^ndv=\frac{n-1}{n}\Int x^{n-1}dv,\]
+formula nostra generalis iam in $y$ expressa erit $\int y^{n-2}dy$, cuius ergo valor est
+$\frac{1}{n-1}y^{n-1}=\frac{1}{n-1}$, vnde tota series nostrarum formularum integralium abibit in hanc:
+\[\frac10,\ \frac11,\ \frac12,\ \frac13,\ \frac14,\ \frac15,\ \frac16,\ \frac17,\etc\]
+
+\page[5]{186}
+§.\ 12. Sumamus etiam $\alpha=\frac12$, et iam non amplius opus erit ad $y$ procedere. Hoc igitur casu erit
+\[\rQ=\frac{(1-x)^2}{xx}\text{ et }dv=\frac{(1-x)dx}{xx}\]
+vnde formula nostra generalis fit
+\[\Int x^{n-1}dv=\Int x^{n-3}(1-x)dx,\]
+cuius ergo valor algebraice expressus erit
+\[\frac{1}{n-2}x^{n-2}-\frac{1}{n-1}x^{n-1}=\frac{1}{(n-1)(n-2)}\]
+vnde series nostrarum formularum euadet
+\[\frac{1}{0\cdot-1},\ \frac{1}{0\cdot1},\ \frac{1}{1\cdot2},\ \frac{1}{2\cdot3},\ \frac{1}{3\cdot4},\ \frac{1}{4\cdot5},\etc\]
+
+\head{Exemplum 3.}
+
+§.\ 13. \textit{Quaerantur formulae integrales, vt sit}
+\[\Int x^ndv=n\Int x^{n-1}dv.\]
+Cum igitur esse debeat
+\begin{gather*}
+n\Int x^{n-1}dv=1\cdot\Int x^ndv\text{, erit}\\
+\alpha=1,\ a=0,\ b=1,\ \beta=0.
+\end{gather*}
+Cum igitur sit $\beta=0$, casus Coroll. 2. hic locum habet, indeque erit $\rQ=e^{-x}$ ideoque $\rV=e^{-x}\cdot x^n$, quae
+quantitas his duobus casibus euanescit: $x=0$ et $x=\infty$. Porro vero erit $dv=e^{-x}dx$, hincque formula nostra generalis
+fiet $\int x^{n-1}dx\cdot e^{-x}$, vnde ipsi seriei termini ab initio sequenti modo se habebunt:
+\[\Int e^{-x}dx,\ \Int e^{-x}xdx,\ \Int e^{-x}xxdx,\ \Int e^{-x}x^3dx\etc\]
+quibus integratis ita vt euanescant posito $x=0$, tum vero posito $x=\infty$, orietur sequens series satis simplex:
+\[1,\ 1,\ 1\cdot2,\ 1\cdot2\cdot3,\ 1\cdot2\cdot3\cdot4,\ 1\cdot2\cdot3\cdot4\cdot5,\etc\]
+\page[5]{187}quae est series hypergeometrica \textit{Wallisii}, cuius ergo terminus generalis est
+\[\Int x^{n-1}e^{-x}dx=1\cdot2\cdot3\cdot4\,.\,.\,.\,.\,(n-1).\]
+
+§.\ 14. Ope ergo huius termini generalis hanc seriem interpolare licebit. Ita si quaeratur terminus medius inter duos primos,
+poni debet $n=\frac32$, ac valor huius termini erit $\int e^{-x}dx\surd x$, cuius autem valor nullo modo algebraice exprimi
+potest. Inueni autem singulari modo hunc ipsum terminum aequari $\frac12\surd\pi$, denotante $\pi$ peripheriam circuli cuius
+diameter $=1$, vnde hic vicissim cognoscimus esse $\int e^{-x}dx\surd x=\frac{\surd\pi}{2}$, posito scilicet post
+integrationem $x=\infty$. Terminus autem hunc praecedens, indici $\frac12$ respondens, erit $=\surd\pi$, cui ergo aequatur
+formula $\displaystyle\int\frac{e^{-x}dx}{\surd x}$. Quod si hic ponamus $e^x=y$, ita vt posito $x=0$ sit $y=1$, at posito
+$x=\infty$ fiat $y=\infty$, tum ergo ista formula $\displaystyle\int\frac{e^{-x}dx}{\surd x}$ abit in hanc
+$\int\frac{dy}{yy\surd ly}$, quae formula si ita integretur vt euanescat posito $y=1$, tum vero fiat $y=\infty$, praebet
+valorem ipsius $\surd\pi$. Si porro fiat $y=\frac1z$, erunt termini integrationis $z=1$, et $z=0$, et formula integralis erit
+\[-\int\frac{dz}{\surd-lz}\begin{bmatrix}\text{a}&z=1\\\text{ad}&z=0\end{bmatrix}=\surd\pi,\]
+siue permutatis terminis integrationis erit
+\[\int\frac{dz}{\surd-lz}\begin{bmatrix}\text{a}&z=0\\\text{ad}&z=1\end{bmatrix}=\surd\pi,\]
+quemadmodum iam olim obseruaui
+
+\page[6]{188}
+\head{Exemplum 4.}
+
+§.\ 15. \textit{Quaerantur formulae integrales, vt sit}
+\begin{gather*}
+\Int x^ndv=\frac1n\Int x^{n-1}dv\text{, \textit{siue}}\\
+\Int x^{n-1}dv=n\Int x^ndv.
+\end{gather*}
+Hic est $\alpha=0$ et $a=1$, $\beta=1$ et $b=0$; qui ergo est casus in Coroll. 1. tractatus, vnde colligitur fore
+$\rQ=e^{\frac1x}$, ideoque $\rV=x^ne^{\frac1x}$, quae formula nequidem euanescit sumto $x=0$, quandoquidem formula
+$e^{\frac10}$ aequiualet infinito infinitesimae potestatis. Hic autem miro modo euenit, vt casus $x=-0$ reddat formulam
+$e^{\frac{-1}{0}}$ subito euanescentem. Scilicet, si $\omega$ denotet quantitatem infinite paruam, erit
+$e^{\frac1\omega}=\infty^\infty$, tum vero repente fiet $e^{\frac{-1}{\omega}}=\dfrac{1}{\infty^\infty}=0$, quam ob causam
+formulam hinc exhibere non licet scopo nostro respondentem. Reperietur quidem $dv=-e^{\frac1x}\frac{dx}{x}$, ita vt formula
+nostra generalis futura sit $-\int x^{n-2}dxe^{\frac1x}$, quae autem nobis nullum vsum praestare potest.
+
+§.\ 16. Quod si hic ponamus $\frac1x=y$, formula ista generalis transit in hanc: $+\displaystyle\int\frac{e^ydy}{y^n}$. At vero
+nunc erit $\rV=\dfrac{e^y}{y^n}$, quae formula euanescit posito $y=-\infty$. Quomodocunque autem hanc expressionem
+transformemus, semper idem incommodum occurret. Interim tamen etiam hunc casum sequenti modo resoluere licebit. Sit enim
+seriei, quam quaerimus, \page[6]{189}primus terminus $=\omega$, ex quo per regulam praescriptam sequentes ordine ita procedent
+\[\begin{array}{ccccccc}
+1&2&3&4&5&&n\\
+\omega,&\frac\omega1,&\frac{\omega}{1\cdot2},&\frac{\omega}{1\cdot2\cdot3},&\frac{\omega}{1\cdot2\cdot3\cdot4},&
+.\,.\,.\,.&\frac{\omega}{1\cdot2\cdot3\,.\,.\,.\,(n-1\supplied{)}}
+\end{array}\]
+Supra autem vidimus huius formulae $1\cdot2\cdot3\cdot4\cdot5\,.\,.\,.\,.\,(n-1)$ valorem exprimi per hoc integrale:
+$\int x^{n-1}e^{-x}dx$, integratione ab $x=0$ ad $x=\infty$ extensa; tantum igitur opus est vt hanc formulam integralem in
+denominatorem transferamus, et seriei quam quaerimus terminus generalis erit
+\[\frac{1}{\int x^{n-1}e^{-x}dx},\]
+vnde satis intelligitur, negotium non per simplicem formulam integralem expediri posse, quod idem quoque tenendum est de
+aliis casibus, quibus quantitas $\rV$ non duobus casibus euanescere potest; tum enim tantum opus est fractionem
+$\frac{\alpha n+a}{\beta n+b}$ inuertere, atque formulam integralem in denominatorem transferre.
+
+\head{Scholion.}
+
+§.\ 17. Nisi sit vel $\alpha=0$ vel $\beta=0$, quos casus iam expediuimus, resolutio nostri problematis semper reduci potest
+ad casum, quo ambae litterae $\alpha$ et $\beta$ sunt aequales vnitati. Cum enim esse debeat
+\[\Int x^ndv=\frac{\alpha n+a}{\beta n+b}\Int x^{n-1}dv,\]
+ponatur $x=\frac{\alpha y}{\beta}$, fietque
+\[\frac\alpha\beta\Int y^ndv=\frac{\alpha n+a}{\beta n+b}\Int y^{n-1}dv,\]
+quae aequatio reducitur ad hanc formam:
+\page[7]{190}
+\[\Int y^ndv=\frac{n+a:\alpha}{n+b:\beta}\Int y^{n-1}dv.\]
+Quod si iam nunc loco $\frac a\alpha$ scribamus $a$, et $b$ loco $\frac b\beta$, resoluenda erit haec formula:
+\[\Int y^ndv=\frac{n+a}{n+b}\Int y^{n-1}dv,\]
+cuius resolutio, si loco $x$ scribamus $y$ et loco litterarum $\alpha$ et $\beta$ vnitatem, ex superiori solutione praebet
+primo
+\[\rQ=\rC y^a(1-y)^{b-a},\]
+quod ergo euanescit posito $y=1$, si modo fuerit $b>a$, tum autem erit ipsa formula
+\[\Int y^{n-1}dv=\rC\Int y^{n+a-1}dy(1-y)^{b-a-1};\]
+sin autem fuerit $b<a$, haec solutio, vti vidimus, locum habere nequit; verum hoc casu pro termino nostrae seriei assumi debet
+haec forma: $\dfrac{1}{\int y^{n-1}dv}$, ita vt tum esse debeat
+\begin{gather*}
+\frac{1}{\int y^ndv}=\frac{n+a}{n+b}\cdot\frac{1}{\int y^{n-1}dv}\text{, siue}\\
+\Int y^ndv=\frac{n+b}{n+a}\Int y^{n-1}dv,
+\end{gather*}
+cuius resolutio permutatis litteris $a$ et $b$ praebet
+\[\rQ=\rC y^b(1-y)^{a-b}\]
+quae iam casu $y=1$ euanescit, si fuerit $a>b$, atque tum erit formula generalis
+\[\Int y^{n-1}dv=\rC\Int y^{n+b-1}dy(1-y)^{a-b-1}.\]
+Siue igitur sit $b>a$ siue $a>b$, solutio nulla amplius laborat difficultate.
+
+§.\ 18. Sin autem fuerit vel $\alpha=0$ vel $\beta=0$, loco alterius etiam scribi poterit vnitas; vnde si esse debeat
+\page[7]{191}
+\[\Int x^ndv=\frac{n+a}{b}\Int x^{n-1}dv,\]
+ob $\alpha=1$ et $\beta=0$ solutio nostra generalis dat
+\[\frac{d\rQ}{\rQ}=\frac{dx}{x}(a-bx)\]
+vnde colligitur $\rQ=\rC x^a\cdot e^{-bx}$, quae formula euanescit posito $x=\infty$, si modo $b$ fuerit numerus positiuus;
+tum autem fit terminus generalis
+\[\Int x^{n-1}dv=\rC\Int x^{n+a-1}dx\cdot e^{\sic{-x}}.\]
+At vero\note{Read $e^{-bx}$ in the formula.} numerus $b$ negatiuus esse nequit, quia alioquin conditio praescripta esset
+incongrua.
+
+§.\ 19. Consideremus etiam alterum casum, quo $\alpha=0$ et $\beta=1$, ideoque conditio praescripta
+\[\Int x^ndv=\frac{a}{n+b}\Int x^{n-1}dv,\]
+vnde fit
+\[\frac{d\rQ}{\rQ}=-\frac{dx}{xx}(a-bx).\]
+Hinc autem pro $\rQ$ orietur valor, qui praeter casum $x=0$ euanescere non posset; quam ob caussam formula generalis statui
+debet $\dfrac{1}{\int x^{n-1}dv}$, ita vt esse debeat
+\[\Int x^ndv=\frac{n+b}{a}\Int x^{n-1}dv\]
+vnde prodit
+\[\frac{d\rQ}{\rQ}=\frac{dx}{x}(b-ax)\text{, ideoque }\rQ=\rC e^{-ax}\cdot x^b,\]
+quae expressio euanescit posito $x=\infty$, quoniam $a$ necessario debet esse numerus positiuus; tum autem erit
+\[dv=\rC e^{-ax}\cdot x^bdx,\]
+\page[8]{192}vnde formula generalis seriei erit
+\[\frac{1}{\rC\int x^{\sic{a}+b-1}dx\cdot e^{-\uncertain{a}x}}\]
+
+\head{Problema II.}
+
+§.\ 20.\note{In the last formula of §.~19 read $x^{n+b-1}$.} \textit{Denotet $\rT$ terminum indici $\mathrm n$ respondentem in serie
+quam considerandam suscepimus, at vero $\rT'$ terminum sequentem, atque proponatur haec conditio adimplenda:}
+\[\rT'=\frac{(\alpha n+a)(\alpha'n+a')}{(\beta n+b)(\beta'n+b')}\rT\]
+
+\head{Solutio.}
+
+Quoniam hic valores geminati occurrunt, huic conditioni commodissime satisfiet, si terminus generalis $\rT$ tanquam productum
+ex duobus factoribus spectetur. Statuatur igitur $\rT=\rR\rS$, sitque terminus sequens $=\rR'\rS'$, et quaerantur formulae
+$\rR$ et $\rS$, vt fiat
+\[\rR'=\frac{\alpha n+a}{\beta n+b}\rR\text{ et }\rS'=\frac{\alpha'n+a'}{\beta'n+b'}\rS,\]
+tum enim sumendo $\rT=\rR\rS$ conditioni praescriptae manifesto satisfiet Hoc igitur modo pro $\rR$ et $\rS$ vel huiusmodi
+formulae: $\int x^{n-1}dv$, vel inuersae $\dfrac{1}{\int x^{n-1}dv}$ reperientur, id quod pro solutione generali sufficit,
+vnde rem exemplo illustremus.
+
+\head{Exemplum.}
+
+§.\ 21. \textit{Quaeratur formula generalis $\rT$, vt fiat}
+\[\rT'=\frac{nn-cc}{nn}\rT.\]
+Resoluamus igitur $\rT$ in duos factores $\rR$ et $\rS$, ac statuamus
+\[\rR'=\frac{n-c}{n}\rR\text{ et }\rS'=\frac{n+c}{n}\rS.\]
+\page[8]{193}Pro priore forma si statuamus $\rR=\int x^{n-1}dv$, ex solutione generali, vbi erit $\alpha=1$, $a=-c$, $\beta=1$
+et $b=0$, fiet
+\[\rQ=\rC x^{-c}(1-x)^c,\]
+quae forma manifesto euanescit posito $x=1$, hincque quia fit
+\[\rV=\rC x^{n-c}(1-x)^c,\]
+haec forma etiam casu $x=0$ euanescit, si modo $n$ fuerit $>c$, id quod tuto assumi potest, quia exponentem $n$ successiue in
+infinitum crescere assumimus, ac plerumque pro $c$ fractiones tantum accipi solent. Hinc ergo erit
+\[\rR=\rC\Int x^{n-c-1}(1-x)^{c-1}dx.\]
+
+§.\ 22. Hinc iam alter valor litterae $\rS$ deduci posset, scribendo tantum $-c$ loco $c$, tum autem non amplius fieret
+$\rQ=0$ posito $x=1$, quamobrem pro $\rS$ formulam inuersam $\dfrac{1}{\int x^{n-1}dv}$ assumi oportet, vt esse debeat
+\[\Int x^ndv=\frac{n}{n+c}\Int x^{n-1}dv,\]
+vbi cum sit $\alpha=1$, $a=0$, $\beta=1$ et $b=c$, reperitur $\rQ=\rC(1-x)^c$, quae forma manifesto fit $=0$ posito $x=1$,
+hinc autem prodit
+\[dv=\rC(1-x)^{c-1}dx,\]
+ergo habebimus
+\[\rS=\frac{1}{\rC\int x^{n-1}(1-x)^{c-1}dx},\]
+consequenter formula nostra generalis quaesita erit
+\[\rT=\frac{\int x^{n-c-1}(1-x)^{c-1}dx}{\int x^{n-1}(1-x)^{c-1}dx}.\]
+
+\page[9]{194}
+§.\ 23. Quod si ergo nostrae seriei per factores procedentis primum terminum ponamus $=\rA$, ipsa series erit
+\[\begin{array}{cccc}
+\text{I.}&\text{II.}&\text{III.}&\text{IV.}\\
+\rA.&\frac{1-cc}{1}\cdot\rA,&\frac{1-cc}{1}\cdot\frac{4-cc}{4}\cdot\rA,&\frac{1-cc}{1}\cdot\frac{4-cc}{4}\cdot\frac{9-cc}{9}\rA,\etc
+\end{array}\]
+vnde si sumamus $c=\frac12$, erit haec series
+\[\rA,\ \frac{1\cdot3}{2\cdot2}\cdot\rA,\ \frac{1\cdot3}{2\cdot2}\cdot\frac{3\cdot5}{4\cdot4}\cdot\rA,\
+\frac{1\cdot3}{2\cdot2}\cdot\frac{3\cdot5}{4\cdot4}\cdot\frac{5\cdot7}{6\cdot6}\cdot\rA,\etc\]
+cuius ergo terminus indici $n$ respondens est
+\[\frac{\int x^{n-\frac32}(1-x)^{-\frac12}dx}{\int x^{n-1}(1-x)^{-\frac12}dx},\]
+qui posito $x=yy$ transit in hanc formam:
+\[\frac{\int y^{2n-2}(1-yy)^{-\frac12}dy}{\int y^{2n-1}(1-yy)^{-\frac12}dy},\]
+vnde patet, terminum primum fore
+\[\rA=\Int\frac{dy}{\surd(1-yy)}:\Int\frac{ydy}{\surd(1-yy)}=\frac\pi2\]
+posito scilicet post integrationem $y=1$.
+
+\head{Problema.}
+
+\textit{Denotet $\rT$ terminum seriei indici $\mathrm n$ respondentem, sintque $\rT'$ et $\rT''$ termini sequentes pro
+indicibus $\mathrm n+1$ et $\mathrm n+2$, si proponatur inter ternos terminos se insequentes talis relatio, vt sit}
+\[(\alpha\mathrm n+\mathrm a)\rT=(\beta\mathrm n+\mathrm b)\rT'+(\gamma\mathrm n+\mathrm c)\rT'';\]
+\textit{inuestigare formulam pro $\rT$, qua terminus generalis huius seriei exprimatur.}
+
+\page[9]{195}
+\head{Solutio.}
+
+§.\ 24. Assumatur pro $\rT$ formula integralis $\int x^{n-1}dv$, huiusque integrale ita capiatur, vt euanescat posito $x=0$,
+eruntque termini sequentes
+\[\rT'=\Int x^ndv\text{ et }\rT''=\Int x^{n+1}dv,\]
+siquidem post integrationem variabili $x$ certus valor determinatus tribuatur. Quamdiu autem haec quantitas $x$ vt variabilis
+spectatur, ponamus esse
+\[(\alpha n+a)\rT=(\beta n+b)\rT'+(\gamma n+c)\rT''+x^n\rQ,\]
+ac perspicuum est $\rQ$ eiusmodi functionem esse debere ipsius $x$, quae euanescat, si loco $x$ valor ille determinatus
+substituatur, quem autem a ciphra diuersum esse oportet, quoniam iam assumsimus, omnes istas formulas in nihilum abire posito
+$x=0$. Quodsi vero, absoluto calculo, huic conditioni nullo modo satisfieri poterit, id erit indicio, problema nostrum hac
+ratione resolui non posse, vt scilicet eius terminus generalis $\rT$ per talem formulam differentialem simplicem
+$\int x^{n-1}dv$ exhibeatur.
+
+§.\ 25. Differentiemus nunc aequationem modo stabilitam, ac diuisione facta per $x^{n-1}$ sequens prodibit aequatio:
+\[(\alpha n+a)dv=(\beta n+b)xdv+(\gamma n+c)xxdv+n\rQ dx+xd\rQ,\]
+quae, quia termini littera $n$ affecti seorsim se destruere debent, discerpetur in binas sequentes aequationes:
+\begin{gather*}
+1°\ \alpha dv=\beta xdv+\gamma xxdv+\rQ dx,\\
+2°\ adv=bxdv+cxxdv+xd\rQ,
+\end{gather*}
+\page[10]{196}ex quarum priore fit
+\[dv=\frac{\rQ dx}{\alpha-\beta x-\gamma xx},\]
+ex altera vero fit
+\[dv=\frac{xd\rQ}{a-bx-cxx},\]
+quorum valorum posterior per priorem diuisus praebet
+\[\frac{d\rQ}{\rQ}=\frac{dx(a-bx-cxx)}{x(\alpha-\beta x-\gamma xx)},\]
+ex cuius ergo integratione valor ipsius $\rQ$ elici debet, quo facto facile patebit, vtrum is certo quodam casu praeter $x=0$
+euanescere possit. Imprimis autem hic notari conuenit, si hoc integrale inuoluat huiusmodi factorem $e^{\frac\lambda x}$, tum
+solutionem quoque successu esse carituram, quandoquidem posito $x=0$ iste factor tantam inuoluet infiniti potestatem, vt,
+etiamsi per $x^n$ multiplicetur, productum etiamnum infinitum maneat.
+
+§.\ 26. Quod si igitur his conditionibus praescriptis satisfacere licuerit, tum inuento valore litterae $\rQ$, quem ponamus
+fieri $=0$ posito $x=f$, habebitur
+\[dv=\frac{\rQ dx}{\alpha-\beta x-\gamma xx},\]
+et formula generalis naturam seriei complectens erit
+\[\rT=\Int x^{n-1}dv=\int\frac{x^{n-1}\rQ dx}{\alpha-\beta x-\gamma xx},\]
+quippe cuius integrale, a termino $x=0$ vsque ad terminum $x=f$ extensum, praebebit valorem termini $\rT$, indici cuicunque $n$
+respondentis.
+
+\page[10]{197}
+\head{Scholion.}
+
+§.\ 27. Inuenta autem tali relatione inter ternos terminos cuiuspiam seriei sibi inuicem succedentes, inde more solito formari
+poterit fractio continua, cuius valorem assignare licebit. Si enim characteres $\rT'$, $\rT''$, $\rT'''$, $\rT^{\mathrm{IV}}$,
+etc.\ denotent ordine omnes terminos post $\rT$ sequentes in infinitum, ex relationibus, quas inter se tenent, sequentes
+formulae deducentur. Ex relatione
+\[(\alpha n+a)\rT=(\beta n+b)\rT'+(\gamma n+c)\rT''\]
+deducitur
+\[(\alpha n+a)\frac{\rT}{\rT'}=\beta n+b+\frac{(\gamma n+c)(\alpha n+\alpha+a)}{(\alpha n+\alpha+a)\rT':\rT''}.\]
+Ex relatione sequente
+\[(\alpha n+\alpha+a)\rT'=(\beta n+\beta+b)\rT''+(\gamma n+\gamma+c)\rT'''\]
+deducitur
+\[(\alpha n+\alpha+a)\frac{\rT'}{\rT''}=\beta n+\beta+b+\frac{(\gamma n+\gamma+c)(\alpha n+2\alpha+a)}{(\alpha n+2\alpha+a)\rT'':\rT'''}.\]
+Simili modo sequentes relationes suppeditabunt:
+\begin{gather*}
+(\alpha n+2\alpha+a)\frac{\rT''}{\rT'''}=\beta n+2\beta+b+\frac{(\gamma n+2\gamma+c)(\alpha n+3\alpha+a)}{(\alpha n+3\alpha+a)\rT''':\rT''''};\\
+(\alpha n+3\alpha+a)\frac{\rT'''}{\rT''''}=(\beta n+3\beta+b)+\frac{(\gamma n+3\gamma+c)(\alpha n+4\alpha+a)}{(\alpha n+4\alpha+a)\rT'''':\rT'''''};
+\end{gather*}
+vnde manifestum est, si in prima formula continuo sequentes valores ordine substituantur, prodituram esse fractionem continuam,
+cuius valor aequalis erit formulae $(\alpha n+a)\frac{\rT}{\rT'}$.\note{A finite number of substitutions is always allowed; that
+the value remains when they go on without end needs a condition on the terms far off, which Euler does not give. In §§.~29 to 45
+the result is right (compared with the fraction to 7 digits or more in each case tried); see the notes on §§.~38 and 47.}
+
+§.\ 28. Quod si ergo loco $n$ successiue scribamus numeros 1, 2, 3, 4, etc., sequens problema circa fractiones continuas
+resoluere poterimus.
+
+\page[11]{198}
+\head{Problema.}
+
+\textit{Proposita fractione continua huius formae:}
+\[\beta+b+\cfrac{(\gamma+c\supplied{)}(2\alpha+a)}{2\beta+b+\cfrac{(2\gamma+c)(3\alpha+a)}{3\beta+b+
+\cfrac{(3\gamma+c\supplied{)}(4\alpha+a)}{4\beta+b+\cfrac{(4\gamma+c)(5\alpha+a)}{5\beta+b+
+\cfrac{(5\gamma+c\supplied{)}(6\alpha+a)}{6\beta+b+\etc}}}}}\]
+\textit{eius valorem inuestigare.}
+
+\head{Solutio.}
+
+Consideretur in genere ista relatio inter ternas quantitates sibi succedentes $\rT$, $\rT'$, $\rT''$, quae sit
+\[(\alpha n+a)\rT=(\beta n+b)\rT'+(\gamma n+c)\rT'',\]
+atque ex praecedente Problemate quaeratur valor ipsius $\rT$, siquidem fieri potest, hoc modo expressus:
+\[\rT=\Int x^{n-1}dv=\int\frac{x^{n-1}\rQ dx}{\alpha-\beta x-\gamma xx},\]
+cuius integrale ab $x=0$ vsque ad $x=f$ extendatur, quae formula inuenta ponatur
+\[\Int\frac{\rQ dx}{\alpha-\beta x-\gamma xx}=\rA\text{ et }\Int\frac{x\rQ dx}{\alpha-\beta x-\gamma xx}=\rB,\]
+ita vt $\rA$ et $\rB$ sint valores ipsius $\rT$, pro casibus $n=1$ et $n=2$, quibus definitis fractionis continuae propositae
+valor per praecedentia erit $=\frac{(\alpha+a)\rA}{\rB}$. Hanc igitur inuestigationem ad sequentia exempla accommodemus.
+
+\page[11]{199}
+\head{Exemplum 1.}
+
+§.\ 29. \textit{Inuestigare valorem fractionis continuae notissimae, quam olim} Brouncherus \textit{pro quadratura circuli
+protulit, quae est}
+\[2+\cfrac{1\cdot1}{2+\cfrac{3\cdot3}{2+\cfrac{5\cdot5}{2+\etc}}}\]
+Quia omnes partes integrae laeuam respicientes sunt constantes $=2$, pro nostra forma generali fiet
+\[\beta+b=2,\ 2\beta+b=2,\ 3\beta+b=2\etc\]
+erit ergo $\beta=0$ et $b=2$; at pro numeratoribus sequentium fractionum, quandoquidem constant binis factoribus, erit pro
+factoribus prioribus
+\[\gamma+c=1,\ 2\gamma+c=3,\ 3\gamma+c=5,\ 4\gamma+c=7,\]
+vnde concluditur $\gamma=2$ et $c=-1$, pro alteris vero erit
+\[2\alpha+a=1,\ 3\alpha+a=3,\ 4\alpha+a=5\etc\]
+vnde $\alpha=2$ et $a=-3$. Ex his autem valoribus colligimus hanc aequationem
+\[\frac{d\rQ}{\rQ}=-\frac{dx(3+2x-xx)}{2x(1-xx)},\]
+quae per $1+x$ depressa praebet
+\[\frac{d\rQ}{\rQ}=-\frac{dx(3-x)}{2x(1-x)},\]
+vnde integrando fit
+\[l\rQ=-\frac32lx+\text{\sic{$(1-x)$}}\text{ et hinc }\rQ=\frac{1-x}{x^{\frac32}},\]
+\page[12]{200}ex quo\note{In the formula for $l\rQ$ read $l(1-x)$.} valore porro sequitur
+\begin{gather*}
+\rA=\int\frac{(1-x)dx}{2x^{\frac32}(1-xx)}=\int\frac{dx}{2x(1+x)\surd x}\\
+\rB=\int\frac{(1-x)dx}{2x^{\frac12}(1-xx)}=\int\frac{dx}{2(1+x)\surd x}.
+\end{gather*}
+
+§.\ 30. In his autem valoribus istud incommodum deprehenditur, quod prius integrale euanescens reddi nequit posito $x=0$. Hoc
+autem incommodum facile remoueri potest, si fractionem continuam supremo membro truncemus et quaeramus valorem istius
+fractionis:
+\[2+\cfrac{3\cdot3}{2+\cfrac{5\cdot5}{2+\etc}}\]
+qui si repertus fuerit $=s$, erit ipsius propositae valor $=b+\frac1s$. Nunc vero, comparatione instituta, fit quidem vt ante
+$\beta=0$ et $b=2$, tum vero $\gamma=2$ et $c=+1$, $\alpha=2$ et $a=-1$, vnde sequitur
+\[\frac{d\rQ}{\rQ}=-\frac{dx(1+2x+xx)}{2x(1-xx)}=-\frac{dx(1+x)}{2x(1-x)},\]
+vnde integrando fit
+\[l\rQ=-\frac12lx+l(1-x)\text{ ideoque }\rQ=\frac{1-x}{\surd x},\]
+ex quo valore iam habebimus
+\begin{gather*}
+\rA=\Int\frac{(1-x)dx}{2(1-xx)\surd x}=\frac12\Int\frac{dx}{(1+x)\surd x}\text{ et}\\
+\rB=\frac12\Int\frac{dx\surd x}{1+x}
+\end{gather*}
+vbi cum sit $\rQ=\frac{1-x}{\surd x}$, eius valor manifesto euanescit posito $x=1$, quamobrem illa integralia a termino $x=0$,
+vsque ad $x=1$ sunt extendenda.
+
+\page[12]{201}
+§.\ 31. Quo nunc haec integralia facilius eruamus, statuamus $x=zz$, ita vt termini integrationis etiamnunc sint $z=0$ et
+$z=1$, eritque
+\begin{gather*}
+\rA=\Int\frac{dz}{1+zz}=\text{A tang. }z=\frac\pi4\text{ et}\\
+\rB=\Int\frac{zzdz}{1+zz}=1-\frac\pi4,
+\end{gather*}
+sicque habebimus $s=\frac{\pi}{4-\pi}$, quocirca ipsius fractionis \textit{Brouncherianae} valor est $1+\frac4\pi$, omnino vti
+olim \textit{Brouncherus} iam inuenerat.
+
+\head{Exemplum 2.}
+
+§.\ \sic{31}.\note{The number 31 stands for the second time.} \textit{Inuestigare valorem huius fractionis continuae}
+Brouncheriana \textit{latius patentis:}
+\[b+\cfrac{1\cdot1}{b+\cfrac{3\cdot3}{b+\cfrac{5\cdot5}{b+\etc}}}\]
+Vt hic incommodum superius euitemus, omittamus membrum supremum et quaeramus
+\[s=b+\cfrac{3\cdot3}{b+\cfrac{5\cdot5}{b+\etc}}\]
+quandoquidem tum erit valor quaesitus $=b+\frac1s$. Nunc igitur erit $\beta=0$ et $b=b$, $\gamma=2$, $c=1$, $\alpha=2$ et
+$a=-1$, vnde fit
+\begin{gather*}
+\frac{d\rQ}{\rQ}=-\frac{dx(1+bx+xx)}{2x(1-xx)}\text{, ac proinde}\\
+l\rQ=-\frac12lx-\frac{b-2}{4}l(1+x)+\frac{b+2}{4}l(1-x),
+\end{gather*}
+\page[13]{202}hincque
+\[\rQ=\frac{(1-x)^{\frac{b+2}{4}}}{(1+x)^{\frac{b-2}{4}}\surd x};\]
+quae formula manifesto fit $=0$ ponendo $x=1$, siquidem $b+2$ fuerit numerus positiuus, vnde fit
+\[dv=\frac{(1-x)^{\frac{b-2}{4}}}{2(1+x)^{\frac{b+2}{4}}\surd x}.\]
+Hinc autem colligetur\note{The factor $dx$ is wanting in the formula for $dv$.}
+\begin{gather*}
+\rA=\frac12\int\frac{(1-x)^{\frac{b-2}{4}}dx}{(1+x)^{\frac{b+2}{4}}\surd x}\text{ et}\\
+\rB=\frac12\int\frac{(1-x)^{\frac{b-2}{4}}dx\surd x}{(1+x)^{\frac{b+2}{4}}},
+\end{gather*}
+siue ponendo $x=zz$ habebimus
+\begin{gather*}
+\rA=\int\frac{(1-zz)^{\frac{b-2}{4}}dz}{(1+zz)^{\frac{b+2}{4}}}\text{ et}\\
+\rB=\int\frac{(1-zz)^{\frac{b-2}{4}}zzdz}{(1+zz)^{\frac{b+2}{4}}},
+\end{gather*}
+quae ambo integralia a $z=0$ vsque ad $z=1$ sunt extendenda. Ex his autem valoribus $\rA$ et $\rB$ erit $s=\frac\rA\rB$; ipsius
+igitur fractionis propositae valor erit $=b+\frac1s=b+\frac\rB\rA$.
+
+\page[13]{203}
+§.\ 32. Quod si hic ponatur $b=2$, prodit casus ante expositus a quadratura circuli pendens, quippe quo casu formula fit
+rationalis. Quando autem exponentes $\frac{b-2}{4}$ et $\frac{b+2}{4}$ non sunt numeri integri, tum litteras $\rA$ et $\rB$
+neque per arcus circulares, neque per logarithmos exprimere licet. Veluti si fuerit $b=4$, erit
+\[\rA=\int\frac{dz\surd(1-zz)}{(1+zz)^{\frac32}},\]
+cuius valor per arcus ellipticos exhiberi posset. At si $b$ fuerit numerus impar, hi valores multo magis euadunt
+transcendentes, ita vt his ipsis litteris $\rA$ et $\rB$ debeamus esse contenti. Contra autem si exponentes illi fiant numeri
+integri, totum negotium per arcus circulares expedire licebit.
+
+§.\ 33. Exponentes autem illi $\frac{b-2}{4}$ et $\frac{b+2}{4}$ erunt numeri integri, quoties fuerit $b$ numerus huius formae:
+\[b=4i+2\]
+tum enim erit
+\begin{gather*}
+\rA=\int\frac{(1-zz)^idz}{(1+zz)^{i+1}}\text{ et}\\
+\rB=\int\frac{(1-zz)^izzdz}{(1+zz)^{i+1}};
+\end{gather*}
+quos ergo casus quomodo euolui oporteat operae pretium erit docere, quoniam \textit{Wallisius} eos iam est contemplatus.
+
+§.\ 34. Quoniam hoc negotium totum redit ad reductionem huiusmodi formularum integralium ad formas
+\page[14]{204}simpliciores, consideremus in genere formam $\rP=\dfrac{z^m}{(1+zz)^n}$, cuius differentiale sub sequentibus
+formis exhiberi potest:
+\begin{gather*}
+1°)\ d\rP=\frac{mz^{m-1}dz}{(1+zz)^n}-\frac{2nz^{m+1}dz}{(1+zz)^{n+1}}\\
+2°)\ d\rP=\frac{mz^{m-1}dz}{(1+zz)^{n+1}}-\frac{(2n-m)z^{m+1}dz}{(1+zz)^{n+1}}\\
+3°)\ d\rP=-\frac{(2n-m)z^{m-1}dz}{(1+zz)^n}\,\text{\sic{$-$}}\,\frac{2nz^{m-1}dz}{(1+zz)^{n+1}}
+\end{gather*}
+vnde hanc triplicem reductionem integralium deducimus:\note{In the third form read $+$ for the second sign; the reduction
+III.\ has it so.}
+\begin{align*}
+\text{I.}&\quad\int\frac{z^{m+1}dz}{(1+zz)^{n+1}}=\frac{m}{2n}\int\frac{z^{m-1}dz}{(1+zz)^n}-\frac{1}{2n}\cdot\frac{z^m}{(1+zz)^n}\\
+\text{II.}&\quad\int\frac{z^{m+1}dz}{(1+zz)^{n+1}}=\frac{m}{2n-m}\int\frac{z^{m-1}dz}{(1+zz)^{n+1}}-\frac{1}{2n-m}\cdot\frac{z^m}{(1+zz)^n}\\
+\text{III.}&\quad\int\frac{z^{m-1}dz}{(1+zz)^{n+1}}=\frac{2n-m}{2n}\int\frac{z^{m-1}dz}{(1+zz)^n}+\frac{1}{2n}\cdot\frac{z^m}{(1+zz)^n}
+\end{align*}
+quarum reductionum ope casibus $b=4i+2$ totum negotium absolui et ad formulam $\frac\pi4$ reduci poterit, siquidem post
+integrationem sumatur $z=1$.
+
+§.\ 35. Sit $i=1$ ideoque $b=6$ eritque
+\[\rA=\Int\frac{(1-zz)dz}{(1+zz)^2}\text{ et }\rB=\Int\frac{(1-zz)zzdz}{(1+zz)^2}.\]
+Nunc igitur reperiemus per reductionem tertiam
+\[\Int\frac{dz}{(1+zz)^2}=\frac12\Int\frac{dz}{1+zz}+\frac12\cdot\frac{z}{1+zz}=\frac\pi8+\frac14.\]
+et per reductionem primam
+\begin{gather*}
+\Int\frac{zzdz}{(1+zz)^2}=\frac12\Int\frac{dz}{1+zz}-\frac12\cdot\frac{z}{1+zz}=\frac\pi8-\frac14\text{, porro}\\
+\Int\frac{\uncertain{z^4dz}}{(1+zz)^2}=\frac32\Int\frac{zzdz}{1+zz}-\frac12\cdot\frac{z^3}{1+zz}=\frac54-\frac{3\pi}{8}.
+\end{gather*}
+\page[14]{205}Ex his iam valoribus colligitur $\rA=\frac12$ et $\rB=\frac\pi2-\frac32$, ideoque $\frac\rB\rA=\pi-3$, quocirca
+orietur ista summatio:
+\[3+\pi=6+\cfrac{1\cdot1}{6+\cfrac{3\cdot3}{6+\cfrac{5\cdot5}{6+\cfrac{7\cdot7}{6+\etc}}}}\]
+
+§.\ 36. Sit nunc $i=2$ et $b=10$, eritque
+\[\rA=\Int\frac{(1-zz)^2dz}{(1+zz)^3}\text{ et }\rB=\Int\frac{zz(1-zz)^2dz}{(1+zz)^3}.\]
+Quo harum integralium valores inuestigemus, sequentes euoluamus formulas:
+\begin{gather*}
+\Int\frac{dz}{(1+zz)^3}=\frac34\Int\frac{dz}{(1+zz)^2}+\frac14\cdot\frac{z}{(1+zz)^2}=\frac{3\pi}{32}+\frac14\\
+\Int\frac{zzdz}{(1+zz)^3}=\frac14\Int\frac{dz}{(1+zz)^2}-\frac14\cdot\frac{z}{(1+zz)^2}=\frac{\pi}{32}\\
+\Int\frac{z^4dz}{(1+zz)^3}=\frac34\cdot\Int\frac{zzdz}{(1+zz)^2}-\frac14\cdot\frac{z^3}{(1+zz)^2}=\frac{3\pi}{32}-\frac14\\
+\Int\frac{z^6dz}{(1+zz)^3}=\frac54\Int\frac{z^4dz}{(1+zz)^2}-\frac14\cdot\frac{z^5}{(1+zz)^2}=\frac32-\frac{15\pi}{32}.
+\end{gather*}
+Ex quibus iam valoribus deducitur $\rA=\frac\pi8$ et $\rB=2-\frac{5\pi}{8}$, ideoque $\frac\rB\rA=\frac{16-5\pi}{\pi}$, vnde
+emergit sequens summatio:
+\[\frac{5\pi+16}{\pi}=10+\cfrac{1\cdot1}{10+\cfrac{3\cdot3}{10+\cfrac{5\cdot5}{10+\etc}}}\]
+
+§.\ 37. Si $b$ esset numerus negatiuus, inuestigatio nulla prorsus laboraret difficultate. Si enim in genere fuerit
+\page[15]{206}
+\[s=-a+\cfrac{\alpha}{-b+\cfrac{\beta}{-c+\cfrac{\gamma}{-d+\cfrac{\delta}{-e+\etc}}}}\]
+semper erit
+\[\text{\sic{$s$}}=a+\cfrac{\alpha}{b+\cfrac{\beta}{c+\cfrac{\gamma}{d+\cfrac{\delta}{e+\etc}}}}\]
+vnde\note{Read $-s$ in the second formula, as the words that follow require.} si habeatur valor istius expressionis, idem
+negatiue sumtus dabit valorem illius.
+
+\head{Exemplum 3.}
+
+§.\ 38. \textit{Proposita sit fractio continua, cuius valorem inuestigari oporteat, ista:}
+\[1+\cfrac{1\cdot1}{3+\cfrac{3\cdot3}{5+\cfrac{5\cdot5}{7+\cfrac{7\cdot7}{9+\etc}}}}\]
+Quo fractiones supra allegatas, omisso membro supremo, sint
+\[3+\cfrac{3\cdot3}{5+\cfrac{5\cdot5}{7+\cfrac{7\cdot7}{9+\etc}}}\]
+eritque $\beta+b=3$, $2\beta+b=5$, ideoque $\beta=2$ et $b=1$; tum vero vt ante $\alpha=2$, $a=-1$, $\gamma=2$ et $c=+1$;
+\page[15]{207}inuento autem $s$ erit valor quaesitus $=1+\frac1s$. Nunc igitur habebimus
+\begin{gather*}
+\frac{d\rQ}{\rQ}=-\frac{dx(1+x+xx)}{2x(1-x-xx)}.\text{ Est vero}\\
+\frac{1+x+xx}{x(1-x-xx)}=\frac1x+\frac{2+2x}{1-x-xx}\text{, vnde fit}\\
+l\rQ=-\frac12lx-\Int\frac{dx(1+x)}{1-x-xx}.
+\end{gather*}
+Porro vero pro formula $\int\frac{dx(1+x)}{1-x-xx}$ inuenienda, statuamus denominatorem
+\[1-x-xx=(1-fx)(1-gx)\]
+eritque $f+g=1$ et $fg=-1$, vnde fit
+\[f=\frac{1+\surd5}{2}\text{ et }g=\frac{1-\surd5}{2}.\]
+Nunc statuatur
+\[\frac{1+x}{1-x-xx}=\frac{\gA}{1-fx}+\frac{\gB}{1-gx},\]
+vnde reperietur
+\[\gA=\frac{1+f}{f-g}\text{ et }\gB=-\frac{(1+g)}{f-g}\]
+siue substitutis pro $f$ et $g$ valoribus supra datis erit
+\[\gA=\frac{\surd5+3}{2\surd5}\text{ et }\gB=\frac{\surd5-\uncertain{3}}{2\surd5},\]
+quibus inuentis erit
+\begin{multline*}
+\Int\frac{dx(1+x)}{1-x-xx}=-\frac{\gA}{f}l(1-fx)-\frac{\gB}{g}l(1-gx)=\\
+-\frac{(1+\surd5)}{2\surd5}l(1-fx)-\frac{(\surd5-1)}{2\surd5}l(1-gx)
+\end{multline*}
+quocirca fiet
+\[l\rQ=-\frac12lx+\frac{(\surd5+1)}{2\surd5}l(1-fx)+\frac{(\surd5-1)}{2\surd5}l(1-gx)\]
+consequenter
+\[\rQ=\frac{(1-fx)^{\frac{\surd5+1}{2\surd5}}(1-gx)^{\frac{\surd5-1}{2\surd5}}}{\surd x};\]
+\page[16]{208}qui valor duobus casibus euanescit: altero quo
+\[x=\frac1f=\frac{2}{1+\surd5}=\frac{\surd5-1}{2},\]
+altero vero quo $x=\frac1g=-\frac{1\,\text{\sic{$-$}}\,\surd5}{2}$;\note{Read $-\frac{1+\surd5}{2}$.} vtrouis autem vtamur,
+res eodem redibit.\note{It does not. With $x=\frac1f$ the value $1+\frac\rB\rA$ of §.~39 is 1,2368796917, and the convergents of
+the fraction give the same. With $x=\frac1g$ it is 0,0296555847, which is not the fraction, since this is greater than 1. The
+relation between three terms holds in both cases; but with $\frac1g$, which is negative, two successive terms T have opposite
+signs, so that all the quotients $(\alpha n+a)\frac{\mathrm T}{\mathrm T'}$ are negative, while in the continued fraction they
+stand for positive quantities.}
+
+§.\ 39. Ex hoc autem valore habebimus
+\[\rA=\Int\frac{\rQ dx}{1-x-xx}\text{ et }\rB=\Int\frac{\rQ xdx}{1-x-xx};\]
+vnde porro deducitur
+\[s=(\alpha+a)\frac\rA\rB=\frac\rA\rB\]
+hinc propositae fractionis summa erit $1+\frac\rB\rA$. Hinc autem nihil vlterius concludere licet, ob formulas differentiales
+non solum irrationales, sed etiam vere transscendentes ob exponentes surdos.
+
+\head{Exemplum 4.}
+
+§.\ 40. \textit{Proposita sit haec fractio continua:}
+\[b+\cfrac{1\cdot1}{b+\cfrac{2\cdot2}{b+\cfrac{3\cdot3}{b+\cfrac{4\cdot4}{b+\etc}}}}\]
+\textit{vbi est $\beta=0$, $\mathrm b=\mathrm b$.}
+
+\noindent Nunc consideremus hanc formam:
+\[s=b+\cfrac{2\cdot2}{b+\cfrac{3\cdot3}{b+\etc,}}\]
+quippe quo valore inuento quaesitus erit $=b+\frac1s$. Habebimus igitur $\gamma+c=2$, $2\gamma+c=3$, ideoque $\gamma=1$ et
+\page[16]{209}$c=1$, deinde erit $\alpha=\gamma=1$, $a=0$ et $c=1$. Hinc igitur colligimus
+\begin{gather*}
+\frac{d\rQ}{\rQ}=-\frac{dx(bx+xx)}{x(1-xx)}=-\frac{dx(b+x)}{1-xx}\text{, ideoque}\\
+l\rQ=-\frac b2l\frac{1+x}{1-x}+\frac12l(1-xx)\text{ hincque}\\
+\rQ=\frac{(1-x)^{\frac b2}\surd(1-xx)}{(1+x)^{\frac b2}}=\frac{(1-x)^{\frac{b+1}{2}}}{(1+x)^{\frac{b-1}{2}}},
+\end{gather*}
+quae quantitas manifesto euanescit posito $x=1$. Hinc igitur fiet
+\begin{gather*}
+\rA=\int\frac{\rQ dx}{1-xx}=\int\frac{(1-x)^{\frac{b+1}{2}}dx}{(1+x)^{\frac{b-1}{2}}(1-xx)}
+=\int\frac{(1-x)^{\frac{b-1}{2}}dx}{(1+x)^{\frac{b+1}{2}}}\text{ et}\\
+\rB=\int\frac{x(1-x)^{\frac{b-1}{2}}dx}{(1+x)^{\frac{b+1}{2}}},
+\end{gather*}
+tum autem erit $s=(\alpha+a)\frac\rA\rB=\frac\rA\rB$ ideoque summa quaesita $b+\frac\rB\rA$.
+
+§.\ 41. Percurramus nunc casus praecipuos: ac primo sit $b=1$ eritque
+\begin{gather*}
+\rA=\Int\frac{dx}{1+x}=l(1+x)=l2\text{ et}\\
+\rB=\Int\frac{xdx}{1+x}=x-\Int\frac{dx}{1+x}=1-l2,
+\end{gather*}
+ideoque $b+\frac\rB\rA=\frac{1}{l2}$; ergo hinc prodiit ista summatio:
+\page[17]{210}
+\[\frac{1}{l2}=1+\cfrac{1\cdot1}{1+\cfrac{2\cdot2}{1+\cfrac{3\cdot3}{1+\etc}}}\]
+
+§.\ 42. Sit nunc $b=2$ eritque
+\[\rA=\int\frac{dx\surd(1-x)}{(1+x)^{\frac32}}\text{ et }\rB=\int\frac{xdx\surd(1-x)}{(1+x)^{\frac32}}.\]
+Ad has formulas rationales reddendas statuamus
+\[\frac{\surd1-x}{\surd1+x}=z\text{, eritque }x=\frac{1-zz}{1+zz},\]
+vnde terminis integrationis $x=0$ et $x=1$ respondebunt $z=1$ et $z=0$; tum vero erit
+\[1+x=\frac{2}{1+zz}\text{ et }dx=-\frac{4zdz}{(1+zz)^2},\]
+hincque colligitur
+\[\rA=-2\Int\frac{zzdz}{1+zz}=-2z+2\text{ A tang. }z+2-\frac\pi2=2-\frac{\pi}{\uncertain{2}},\]
+porro fit
+\[\rB=-2\Int\frac{zzdz}{(1+zz)^2}+2\Int\frac{z^4dz}{(1+zz)^2}.\]
+Per reductiones igitur supra § 35 monstratas, si hic scilicet terminos integrationis $z=1$ et $z=0$ permutemus, vt habeamus
+\begin{gather*}
+\rB=+2\Int\frac{zzdz}{(1+zz)^2}-2\Int\frac{z^4dz}{(1+zz)^2}\text{, erit}\\
+\rB=2\left(\frac\pi8-\frac14\right)-2\left(\frac54-\text{\sic{$\frac\pi4$}}\right)=\pi-3,
+\end{gather*}
+vnde sequitur ista summatio:\note{Read $\frac{3\pi}{8}$, as in §.~35; the sum $\pi-3$ is right.}
+\page[17]{211}
+\[\frac{2}{4-\pi}=2+\cfrac{1\cdot1}{2+\cfrac{\text{\sic{$3\cdot3$}}}{2+\cfrac{\text{\sic{$4\cdot4$}}}{2+\etc}}}\]
+quae\note{Read $2\cdot2$ and $3\cdot3$, as §.~40 with $b=2$ requires: with these numerators the fraction is
+$2,3298961832=\frac{2}{4-\pi}$.} \textit{Brouncherianae} simplicitate nihil cedit.
+
+§.\ 43. Si ponamus $b=0$, fractio continua abit in sequens continuum productum:
+\[\frac{1\cdot1}{2\cdot2}\cdot\frac{3\cdot3}{4\cdot4}\cdot\frac{5\cdot5}{6\cdot6}\cdot\frac{7\cdot7}{8\cdot8}\cdot\etc\]
+hoc autem casu fit
+\[\rA=\Int\frac{dx}{\surd(1-xx)}=\frac\pi2\text{ et }\rB=\Int\frac{xdx}{\surd(1-xx)}=1\]
+vnde istius producti valor colligitur $\frac2\pi$, id quod egregie conuenit cum iam dudum cognitis, quandoquidem hoc productum
+est ipsa progressio \textit{Wallisiana}.\note{As printed, with one numerator to each denominator, the product tends to 0, not
+to $\frac2\pi$: $k$ factors multiplied by $2k+1$ tend to $\frac2\pi$. The product of value $\frac2\pi$ is
+$\frac{1\cdot3}{2\cdot2}\cdot\frac{3\cdot5}{4\cdot4}\cdot\frac{5\cdot7}{6\cdot6}\cdot$ etc., that of §.~23. For $b=0$ the continued
+fraction itself has no value, the convergents being by turns 0 and infinite; $\frac2\pi$ is the value of $\frac{\mathrm B}{\mathrm A}$ for
+$b=0$.}
+
+\head{Exemplum 5.}
+
+§.\ 44. \textit{Proposita sit haec fractio continua, vbi $\beta=0$, $\mathrm b=\mathrm b$ et numeratores numeri trigonales:}
+\[b+\cfrac{1}{b+\cfrac{3}{b+\cfrac{6}{b+\cfrac{10}{b+\etc}}}}\]
+Omisso supremo membro statuamus
+\[s=b+\cfrac{3}{b+\cfrac{6}{b+\etc}}\]
+\page[18]{212}et primo numeratores per producta repraesentemus, hoc modo:
+\[3=2\cdot\frac32,\ 6=3\cdot\frac42,\ 10=4\cdot\frac52\]
+quorum priores comparentur cum formulis
+\[\gamma+c,\ 2\gamma+c,\ 3\gamma+c,\]
+posteriores vero cum formulis $2\alpha+a$, $3\alpha+a$, $4\alpha+a$, eritque $\gamma=1$, $c=1$, $\alpha=\frac12$, $a=\frac12$,
+vnde erit
+\begin{gather*}
+\frac{d\rQ}{\rQ}=\frac{dx(\frac12-bx-xx)}{x(\frac12-xx)}=\frac{dx(1-2bx-2xx)}{x(1-2xx)}\\
+\text{siue }\frac{d\rQ}{\rQ}=\frac{dx}{x}-\frac{2bdx}{1-2xx}
+\end{gather*}
+cuius integrale est
+\begin{gather*}
+l\rQ=lx-\frac{b}{\surd2}l\frac{1+x\surd2}{1-x\surd2}\text{, ergo}\\
+\rQ=\frac{x(1-x\surd2)^{\frac{b}{\surd2}}}{(1+x\surd2)^{\frac{b}{\surd2}}},
+\end{gather*}
+quae formula euanescit casu $x=\frac{1}{\surd2}$. Hinc igitur erit
+\[dv=\frac{2x(1-x\surd2)^{\frac{b}{\surd2}}dx}{(1-2xx)(1+x\surd2)^{\frac{b}{\surd2}}},\]
+Sit $\frac{b}{\surd2}=\lambda$ eritque
+\[\rA=2\int\frac{x(1-x\surd2)^\lambda dx}{(1-2xx)(1+x\surd2)^\lambda}=2\int\frac{x(1-x\surd2)^{\lambda-1}dx}{(1+x\surd2)^{\lambda+1}}\]
+et
+\[\rB=2\int\frac{xx(1-x\surd2)^{\lambda-1}dx}{(1+x\surd2)^{\lambda+1}},\]
+vbi post integrationem statuitur $x=\frac{1}{\surd2}$; tum autem fit $s=\frac\rA\rB$, hincque valor fractionis propositae
+$=b+\frac\rB\rA$.
+
+\page[18]{213}
+§.\ 45. Nisi igitur fuerit $\lambda=\frac{b}{\surd2}$ numerus rationalis, hos valores commode assignare non licet. Sit igitur
+$b=\surd2$, siue $\lambda=1$, eritque
+\[\rA=2\Int\frac{xdx}{(1+x\surd2)^2}\text{ et }\rB=2\Int\frac{xxdx}{(1+x\surd2)^2}.\]
+Hinc integrando colligitur
+\[\rA=l(1+x\surd2)-\frac{x\surd2}{1+x\surd2}\]
+ideoque posito $x\surd2=1$ fiet $\rA=l2-\frac12$; tum vero reperitur
+\[\rB=\frac{3}{2\surd2}-\surd2\cdot l2,\]
+quare ob $b=\surd2$ erit $b+\frac\rB\rA=\frac{1}{\surd2(2l2-1)}$, vnde sequitur haec summatio:
+\[\frac{1}{\surd2(2l2-1)}=\surd2+\cfrac{1}{\surd2+\cfrac{3}{\surd2+\cfrac{6}{\surd2+\etc}}}\]
+
+\head{Scholion.}
+
+§.\ 46. Fractiones autem continuae, ad quas plerumque calculo numerico deducimur, huiusmodi formam habere solent:
+\[a+\cfrac{1}{b+\cfrac{1}{c+\cfrac{1}{d+\cfrac{1}{e+\etc}}}}\]
+vbi omnes numeratores sunt vnitates, denominatores vero $a$, $b$, $c$, $d$, etc.\ numeri integri. Verum ope nostrae methodi
+difficulter talium formarum valores eruere licet, etiamsi numeri \page[19]{214}$a$, $b$, $c$, $d$, $e$ progressionem
+arithmeticam constituant, id quod sequenti exemplo ostendamus.
+
+\head{Exemplum.}
+
+§.\ 47. \textit{Proposita sit ista fractio continua:}
+\[\beta+b+\cfrac{1}{2\beta+b+\cfrac{1}{3\beta+b+\cfrac{1}{4\beta+b+\cfrac{1}{5\beta+b+\etc}}}}\]
+\textit{vbi} $\alpha=0$, $\gamma=0$, $a=1$, $c=1$.
+
+\noindent Hinc fit
+\begin{gather*}
+\frac{d\rQ}{\rQ}=-\frac{dx(1\,\text{\sic{$+$}}\,bx-xx)}{\beta xx}\text{, vnde}\\
+l\rQ=\frac{1}{\beta x}+\frac b\beta lx+\frac x\beta\text{ et}\\
+\rQ=e^{\frac{1+xx}{\beta x}}\cdot x^{\frac b\beta},
+\end{gather*}
+quae\note{In the first formula read $1-bx-xx$; the next line has the right integral.} autem expressio nullo casu euanescere
+potest, etiamsi per $x^n$ multiplicetur, siquidem $\beta$ fuerit numerus positiuus. Verum si pro $\beta$ sumamus numeros
+negatiuos puta, $\beta=-m$, tum valor $\rQ=x^{\frac{-b}{m}}\times e^{\frac{-(1+xx)}{mx}}$, manifesto euanescit, tam si $x=0$, quam
+si $x=\infty$. Hinc autem erit
+\[dv=\frac{x^{\frac{-b}{m}}\cdot e^{\frac{-1-xx}{mx}}dx}{mxx},\]
+quamobrem\note{\textup{First slip.} By §.~25, $dv=\frac{\mathrm Qdx}{\alpha-\beta x-\gamma xx}$, and here this is
+$\frac{\mathrm Qdx}{mx}$, not $\frac{\mathrm Qdx}{mxx}$. With the factor $xx$ the integrals A, B and the next one do not satisfy
+$\mathrm T=(b-m)\mathrm T'+\mathrm T''$; with $x$ they do. A and B should then have $x^{1+\frac bm}$ and $x^{\frac bm}$. The slip is not the
+printer's: the formulas that follow, §.~49 and E595 all agree with it.} habebimus
+\[\rA=\frac1m\int\frac{dx}{x^{2+\frac bm}\cdot e^{\frac{1+xx}{mx}}}\text{ et}\]
+\page[19]{215}
+\[\rB=\frac1m\int\frac{dx}{x^{1+\frac bm}\cdot e^{\frac{1+xx}{mx}}}.\]
+His valoribus inuentis formula $\frac\rA\rB$ exprimet summam huius fractionis continuae:
+\[-m+b+\cfrac{1}{-2m+b+\cfrac{1}{-3m+b+\cfrac{1}{-4m+b+\cfrac{1}{-5m+b+\etc}}}}\]
+quamobrem formula illa negatiue sumta $-\frac\rA\rB$ exprimet valorem huius fractionis continuae:
+\[m-b+\cfrac{1}{2m-b+\cfrac{1}{3m-b+\cfrac{1}{4m-b+\etc}}}\]
+quem igitur\note{\textup{Second slip.} This is false, with or without the correction of $dv$. Let $m>b$. A and B are integrals of
+positive quantities, so $-\frac{\mathrm A}{\mathrm B}$ is negative, while the fraction is greater than $m-b$. For $m=2$, $b=1$ the
+fraction is 1,3130352855; $-\frac{\mathrm A}{\mathrm B}$ is $-2$ as printed, $-1$ with the right $dv$. What fails is not the
+condition of §§.~24--26: with the right $dv$, $x^n\mathrm Q$ vanishes both for $x=0$ and for $x=\infty$, and the relation between
+three terms holds for every $n$. It is the conclusion of §.~27. Put $c_k=km-b$ and $r_k=-\frac{\mathrm T_k}{\mathrm T_{k+1}}$, where
+$\mathrm T_k$ is the term of index $k$; then $r_k=c_k+\frac{1}{r_{k+1}}$ exactly, and all $r_k$ are negative because the terms are
+positive. Hence $\frac{1}{r_{k+1}}=r_k-c_k<-c_k$, so that $r_{k+1}$ lies between $-\frac{1}{c_k}$ and 0 and tends to 0. The fraction, broken
+off at any place, puts in place of $r_k$ the number $c_k$, which grows without limit; and every quantity so formed is
+greater than $m-b$. The substitution, right as far as it is carried, thus does not lead to the value of the infinite fraction.}
+assignare liceret, si modo formulae integrales $\rA$ et $\rB$ expediri et a termino $x=0$ ad $x=\infty$ extendi possent. Verum
+istae formulae ita sunt comparatae, vt earum integratio nullo plane casu per quantitates cognitas exprimi queat, quod tamen non
+impedit, quo minus fractio $\frac\rA\rB$ valores satis cognitos inuoluere queat, etiamsi eos nullo\uncertain{,} adhuc modo assignare
+valeamus.
+
+§.\ 49.\note{There is no §.~48.} Talium autem fractionum continuarum mihi quidem binae sequentes innotuere, quarum valores
+commode exhibere licet:
+\page[20]{216}
+\begin{gather*}
+n+\cfrac{1}{3n+\cfrac{1}{5n+\cfrac{1}{7n+\cfrac{1}{9n+\etc}}}}=\frac{\text{\sic{$e^{\frac2n}$}}}{e^{\frac2n}-1}\text{ et}\\
+n-\cfrac{1}{3n-\cfrac{1}{5n-\cfrac{1}{7n-\cfrac{1}{9n-\etc}}}}=\text{cot. }\frac1n
+\end{gather*}
+Harum\note{In the first value read $e^{\frac2n}+1$ in the numerator, as at the beginning of E595 (p.~217) and as the fraction
+$\frac{\mathrm A}{\mathrm B}$ below supposes.} fractionum prior cum formulis postremi exempli collata praebet $m-b=n$, $2m-b=3n$, ideoque
+$m=2n$ et $b=n$, vnde fit
+\begin{gather*}
+\rA=\frac{1}{2n}\int\frac{dx}{x^{\frac52}\,e^{\frac{1+xx}{2nx}}}\text{ et}\\
+\rB=\frac{1}{2n}\int\frac{dx}{x^{\frac32}\,e^{\text{\sic{$\frac{1+xx}{2n}$}}}},
+\end{gather*}
+vnde\note{In B read $\frac{1+xx}{2nx}$.} iam discimus si hae duae formulae integrentur a termino $x=0$ vsque ad terminum
+$x=\infty$, tum fore
+\[\frac\rA\rB=\frac{1+e^{\frac2n}}{1-e^{\frac2n}},\]
+quanquam\note{This cannot be: the left side is positive, the right side negative. For the integrals as printed (with $2nx$ in
+both exponents) $\frac{\mathrm A}{\mathrm B}=1+n$ exactly, and with $dv=\frac{\mathrm Qdx}{mx}$ it is 1, whatever $n$; see the notes on
+§.~47. Hence no way could be found to prove the agreement.} nulla adhuc via analytica patet, hanc conuenientiam demonstrandi.
+
+\end{document}
