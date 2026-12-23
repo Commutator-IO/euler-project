@@ -259,6 +259,7 @@
 | [518](transcripts/E518/E518.tex) | Solutio gemina problematis, quo motus corporis, filo alicubi alligati, super plano horizontali quaeritur | Acta Acad. Petrop. 1778: II (1781) | 162–169 | Claude, 2026-12-22 | 10 | 0 |
 | [519](transcripts/E519/E519.tex) | Nova methodus motum planetarum determinandi | Acta Acad. Petrop. 1778: II (1781) | 277–302 | Claude (API), 2026-12-22 | 10 | 4 |
 | [520](transcripts/E520/E520.tex) | Essai d'une théorie de la résistance qu'éprouve la proue d'un vaisseau dans son mouvement | Mém. Acad. sci. Paris 1778 (1781) | 597–602 | Claude, 2026-12-22 | 7 | 0 |
+| [521](transcripts/E521/E521.tex) | Extraits de différentes Lettres de M. Euler à M. le Marquis de Condorcet | Mém. Acad. sci. Paris 1778 (1781) | 603–609 (of 603–614; scan incomplete) | Claude, 2026-12-23 | 8 | 2 |
 | [523](transcripts/E523/E523.tex) | De tribus numeris quadratis, quorum tam summa quam summa productorum ex binis sit quadratum | Acta Acad. Petrop. 1779: I (1782) | 30–39 | Claude (API), 2026-12-22 | 8 | 0 |
 | [524](transcripts/E524/E524.tex) | Trigonometria sphaerica universa, ex primis principiis breviter et dilucide derivata | Acta Acad. Petrop. 1779: I (1782) | 72–86 | Claude (API), 2026-12-22 | 5 | 3 |
 | [525](transcripts/E525/E525.tex) | De motu oscillatorio mixto plurium pendulorum ex eodem corpore mobili suspensorum | Acta Acad. Petrop. 1779: I (1782) | 89–102 | Claude (API), 2026-12-22 | 8 | 2 |
@@ -279,8 +280,11 @@
 | [548](transcripts/E548/E548.tex) | De variis motuum generibus, qui in satellitibus planetarum locum habere possunt. | Acta Acad. Petrop. 1780: I (1783) | 255–279 | Claude (API), 2026-12-22 | 14 | 4 |
 | [549](transcripts/E549/E549.tex) | De motibus maxime irregularibus, qui in systemate mundano locum habere possent, una cum methodo hujusmodi motus per temporis spatium quantumvis magnum prosequendi. | Acta Acad. Petrop. 1780: I (1783) | 280–302 | Claude (API), 2026-12-22 | 15 | 4 |
 | [551](transcripts/E551/E551.tex) | Varia artificia in serierum indolem inquirendi | Opusc. anal. 1 (1783) | 48–63 | Opus 5.5, 2026-12-06 | 3 | 8 |
+| [552](transcripts/E552/E552.tex) | Observationes circa divisionem quadratorum per numeros primos | Opuscula analytica 1 (1783) | 64–84 | Claude, 2026-12-23 | 3 | 3 |
 | [554](transcripts/E554/E554.tex) | Disquisitio accuratior circa residua ex divisione quadratorum altiorumque potestatum per numeros primos relicta | Opusc. anal. 1 (1783) | 121–156 | Opus 5.5, 2026-12-06 | 15 | 9 |
 | [558](transcripts/E558/E558.tex) | Proposita quacunque progressione ab vnitate incipiente, quaeritur, quot eius terminos ad minimum addi oporteat, vt omnes numeri producantur | Opusc. anal. 1 (1783) | 296–309 | Opus 5.5, 2026-12-06 | 6 | 2 |
+| [559](transcripts/E559/E559.tex) | Nova subsidia pro resolutione formulae axx + 1 = yy | Opuscula analytica 1 (1783) | 310–328 | Claude, 2026-12-23 | 18 | 0 |
+| [560](transcripts/E560/E560.tex) | Miscellanea analytica | Opuscula analytica 1 (1783) | 329–344 | Claude, 2026-12-23 | 7 | 0 |
 | [561](transcripts/E561/E561.tex) | Variae observationes circa angulos in progressione geometrica progredientes | Opusc. anal. 1 (1783) | 345–352 (352 missing from the scan) | Claude, 2026-12-22 | 12 | 1 |
 | [563](transcripts/E563/E563.tex) | De ellipsi minima dato parallelogrammo rectangulo circumscribenda | Acta Acad. Petrop. 1780: II (1784) | 3–17 | Claude (API), 2026-12-22 | 5 | 6 |
 | [564](transcripts/E564/E564.tex) | Speculationes circa quasdam insignes proprietates numerorum | Acta Acad. Petrop. 1780: II (1784) | 18–30 | Claude (API), 2026-12-22 | 8 | 1 |
@@ -300,6 +304,8 @@
 | [590](transcripts/E590/E590.tex) | Theoremata quaedam analytica, quorum demonstratio adhuc desideratur | Opuscula analytica 2 (1785) | 76–90 | Claude, 2026-12-22 | 5 | 3 |
 | [591](transcripts/E591/E591.tex) | De relatione inter ternas pluresve quantitates instituenda | Opuscula analytica 2 (1785) | 91–101 | Claude (API), 2026-12-22 | 2 | 7 |
 | [597](transcripts/E597/E597.tex) | De seriebus potestatum reciprocis methodo nova et facillima summandis | Opusc. Anal. 2 (1785) | 257–274 | Opus 5.5, 2026-12-06 | 6 | 6 |
+| [599](transcripts/E599/E599.tex) | Solutio quaestionis ad calculum probabilitatis pertinentis: Quantum duo coniuges persolvere debeant, ut suis haeredibus post utriusque mortem certa argenti summa persolvatur | Opuscula analytica 2 (1785) | 315–330 | Claude, 2026-12-23 | 14 | 1 |
+| [600](transcripts/E600/E600.tex) | Solutio quarundam quaestionum difficiliorum in calculo probabilium | Opuscula analytica 2 (1785) | 331–346 | Claude, 2026-12-23 | 10 | 3 |
 | [601](transcripts/E601/E601.tex) | De symptomatibus quatuor punctorum, in eodem plano sitorum | Acta academiae scientiarum Petropolitanae 1782: I (1786) | 3–18 | Claude (API), 2026-12-22 | 11 | 1 |
 | [606](transcripts/E606/E606.tex) | Speculationes super formula integrali ∫(x<sup>n</sup>dx)/√(aa–2bx+cxx), ubi simul egregiae observationes circa fractiones continuas occurrunt | Acta Acad. Petrop. 1782: II (1786) | 62–84 | Claude (API), 2026-12-22 | 8 | 9 |
 | [608](transcripts/E608/E608.tex) | Accuratior evolutio formularum pro filorum flexibilium aequilibrio et motu inventarum | Acta Acad. Petrop. 1782: II (1786) | 148–169 | Claude (API), 2026-12-22 | 25 | 3 |

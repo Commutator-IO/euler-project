@@ -1,0 +1,459 @@
+% Transcription — Leonhard Euler, E600, « Solutio quarundam quaestionum difficiliorum in calculo probabilium »,
+% Opuscula analytica 2 (written 1781, publ. 1785), pp. 331–346; Opera Omnia I.7, pp. 408–424 (Euler Archive page,
+% checked 2026-12-23).
+% From the scan of the original printing: Euler Archive,
+% https://scholarlycommons.pacific.edu/euler-works/600/ (archives/E600.pdf, 9 PDF pages of two printed pages each,
+% lying on their side: PDF p. n = pp. 2n+328 and 2n+329; order and numbers checked on the running heads). The first
+% scan page also shows p. 330 (end of E599) and the last one a plate of the volume with Fig. 1-4 and 6, which does not
+% belong to this work (no figure is mentioned in it); both are left out here.
+% Pass: Claude, 2026-12-23 — first pass, unchecked against the scan by a human.
+% Normalised: long s; the printer's -+ as +; words broken across lines and pages joined. Otherwise as printed.
+% Notation: [p/q] with the fraction in square brackets is the binomial coefficient « p over q »; but in § 7, from the
+% first displayed line on, the square brackets are ordinary brackets around a quotient.
+% Checked by computation (exact integers and fractions): the four formulas (Problems I, II, III and the general one)
+% against a full enumeration of the draws for all m <= 7, i <= m, n <= 5; that the sum is 0 for in < m and is the
+% product of § 6 for in = m, in the same range; the numerical examples of §§ 5 and 6; the logarithms of § 8 to seven
+% decimals; the probabilities of §§ 9, 10, 12, 13 for m = 90, i = 5, exactly; the two tables; the indices of
+% §§ 23-29; the algebra of § 7.
+% A slip in the numbers, Euler's own (or his calculator's), not the printer's (notes on pp. 335-338): l(89/84) is
+% 0,0251107, not 0,0250107. The wrong value was used in all that follows, so that after 100 draws B/Delta is 0,0407
+% (not 0,0416), C/Delta 0,0034 (not 0,0035); the probability that all 90 numbers have come out is 0,7410 (not
+% 0,7419), that at least 89 have, 0,9656 (not 0,9648); at least 88, 0,9971, as printed.
+% Another slip, probably his own too (note on p. 338): in the developed formula for Sigma'' the binomial coefficients and
+% the numbers m-2, m-3, m-4 are all one too low; the formula just before it, that for the probability after it and the
+% general problem with lambda = 2 are right.
+% Not checked: what is said of d'Alembert; the Opera Omnia text and the translations.
+% Misprints kept with sic, each with a note: p. 333 (F for E), p. 334 (an exponent missing; non minus for minus), p. 335
+% (a bracket turned; m-i for m-1; the logarithm), p. 337 (a prime missing; coefficients 3 and 4 missing; m-4 for m-5),
+% p. 338 (Sigma''; two primes missing), p. 343 (m-3 for m-4), p. 345 (tantum for saltem). There is no § 14: the general problem
+% between §§ 13 and 15 has no number.
+% Scan: 1-bit; the small figures of the fractions are worn in places.
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\enestrom{600}
+\worktitle{Solutio quarundam quaestionum difficiliorum in calculo probabilium}
+\source{Opuscula analytica 2 (1785)}
+\pages{331}{346}
+% Capitals upright in formulas, as printed.
+\makeatletter
+\@tfor\eu@l:=ABCDEFGHIJKLMNOPQRSTUVWXYZ\do{%
+  \expandafter\DeclareMathSymbol\expandafter{\eu@l}{\mathalpha}{operators}{\expandafter`\eu@l}}
+\makeatother
+\newcommand{\head}[1]{\begin{center}{\large #1}\end{center}}
+\newenvironment{problema}{\begin{quote}}{\end{quote}}
+\newcommand{\etc}{\text{etc.}}
+\newcommand{\K}[2]{\bigl[\tfrac{#1}{#2}\bigr]}
+\newcommand{\q}[1]{\tfrac{#1}{\Delta}}
+\newcommand{\tsic}[1]{\text{\sic{$\scriptstyle #1$}}}
+\allowdisplaybreaks
+\emergencystretch=3em
+\setlength{\lineskip}{3pt}
+\setlength{\lineskiplimit}{2pt}
+\begin{document}
+
+\page[1]{331}
+
+\begin{center}
+SOLVTIO\\[2pt]
+{\Large QVARVNDAM QVAESTIONVM}\\[2pt]
+DIFFICILIORVM IN CALCVLO PROBABILIVM.\\[8pt]
+§. 1.
+\end{center}
+
+HIs quaestionibus occasionem dedit ludus passim publice institutus, quo ex nonaginta schedulis, numeris
+$1, 2, 3, 4\,.\,.\,.\,.\,90$ signatis, statis temporibus quinae schedulae sorte extrahi solent. Hinc ergo huiusmodi
+quaestiones oriuntur: quanta scilicet sit probabilitas vt, postquam datus extractionum numerus fuerit peractus, vel omnes
+nonaginta numeri exierint, vel saltem 89, vel 88, vel pauciores. Has igitur quaestiones, vtpote difficillimas, hic ex
+principiis calculi Probabilium iam pridem vsu receptis, resoluere constitui. Neque me deterrent obiectiones Illustris
+\textit{D'Alembert}, qui hunc calculum suspectum reddere est conatus. Postquam enim summus Geometra studiis mathematicis
+valedixit, iis etiam bellum indixisse videtur, dum pleraque fundamenta solidissime stabilita euertere est aggressus.
+Quamvis enim hae obiectiones apud ignaros maximi ponderis esse debeant, haud tamen metuendum est, inde ipsi scientiae
+vllum detrimentum allatum iri.
+
+§. 2. Qui in huiusmodi inuestigationibus elaborarunt, facile perspicient, resolutionem harum quaestionum calculos
+\page[2]{332}maxime intricatos postulare, quos autem mihi beneficio certorum characterum, quibus iam aliquoties optimo
+successu sum vsus, superare licuit. Huiusmodi scilicet character: $\K pq$, quo fractio vncinulis inclusa repraesentatur,
+mihi denotat istud productum:
+\[
+\tfrac p1\cdot\tfrac{p-1}{2}\cdot\tfrac{p-2}{3}\cdot\tfrac{p-3}{4}\cdots\cdots\tfrac{p-q+1}{q}
+\]
+cuius ergo valor quouis casu facile exhiberi potest. Circa hunc characterem autem sequentia notasse iuuabit:
+
+1°). Semper est $\K pq = \K p{p-q}$. 2°). Si $q = 0$ semper est $\K p0 = 1$. 3°). Si $q$ sit vel numerus negatiuus, vel
+maior quam $p$, valor ipsius $\K pq$ semper est $= 0$. 4°). Deinde si $p$ numerus negatiuus, tum istam formulam:
+$-\K pq$\note{The minus sign stands before the bracket, but it belongs to $p$: the formula meant is
+$\bigl[\tfrac{-p}{q}\bigr]$.} reducere licet ad hanc: $\pm\K{p+q-1}{q}$, vbi signum $+$ valet si $q$ numerus par, $-$ vero
+si impar; vnde patet istam formam etiam in hanc mutari posse: $\pm\K{p+q-1}{p-1}$.
+
+§. 3. His praemissis quaestiones ex ludo memorato natas generalissime sum tractaturus. Numerum scilicet schedularum
+denotabo littera $m$, quas singulas litteris diuersis $a$, $b$, $c$, $d$, etc.\ signatas assumo, ne vsus numerorum
+absolutorum confusionem pariat. Deinde quouis tractu ex his schedulis $i$ schedulas extrahi supponam, vnde numerus omnium
+variationum, quae in his tractibus contingere possunt, erit $= \K mi$. Praeterea si numerus tractuum successiue institutorum
+fuerit $= n$, ex principiis combinationum patet, numerum omnium variationum, quae contingere queant, esse $\K mi^n$. Hoc
+ergo modo sequentia Problemata percurram.
+
+\page[2]{333}
+\head{Problema I.}
+\begin{problema}
+Si numerus schedularum litteris $a$, $b$, $c$, $d$, etc.\ signatarum sit $m$, indeque quolibet tractu extrahantur $i$
+schedulae, atque iam numerus tractuum peractorum fuerit $= n$, quaeritur, quanta sit probabilitas vt omnes $m$ litterae $a$,
+$b$, $c$, $d$, etc.\ exierint.
+\end{problema}
+
+\head{Solutio.}
+
+§. 4. Hic primo obseruandum est, quoniam in $n$ tractibus numerus schedularum extractarum est $in$, omnes litteras exire non
+posse, nisi fuerit $in > m$, ideoque $n > \frac mi$, vel saltem non minus. Denotet iam $\Delta$ numerum omnium variationum,
+quae in his $n$ tractibus euenire possunt, eritque vt iam indicauimus $\Delta = \K mi^n$, qui cum sit numerus omnium casuum
+possibilium, pro nostra quaestione hinc omnes casus excludi debent, qui pauciores quam $m$ litteras continent. Primo ergo,
+si numerus litterarum tantum esset $= m-1$, quod $m$ modis fieri potest, numerus casuum qui tantum $m-1$ litteras, vel
+pauciores continent, erit $m\K{m-1}{i}^n$, quem numerum ponamus $= A$. Simili modo, si binae litterae excludantur, quod
+$\K m2$ modis fieri potest, numerus casuum tantum $m-2$, vel pauciores litteras continentium, erit
+$\K m2\cdot\K{m-2}{i}^n$, quem numerum littera $B$ indicemus. Porro sit $C$ numerus omnium casuum, qui tantum $m-3$ litteras
+vel pauciores continent, eritque $C = \K m3\cdot\K{m-3}{i}^n$. Eodemque modo sit
+\[
+D = \K m4\K{m-4}{i}^n;\quad \sic{F} = \K m5\K{m-5}{i}^n;\ \etc\note{Read $E$ for $F$; it is so called in §§ 8, 9 and 11.}
+\]
+Atque his elementis constitutis inueni numerum omnium casuum, qui omnes $m$ litteras contineant, esse
+\[
+\Delta-A+B-C+D-\etc
+\]
+quem numerum indicemus littera $\Sigma$.
+
+\page[3]{334}§. 5. Euidens est hunc numerum $\Sigma$ per solam Theoriam combinationum determinari posse, ideoque nulli
+prorsus dubio esse obnoxium, ita vt tanquam veritas geometrica spectari possit. Hinc autem secundum Principia Probabilium
+numerus casuum fauorabilium per numerum omnium casuum possibilium diuisus praebebit probabilitatem quaesitam, quae ergo si
+ponatur $= \Pi$, erit $\Pi = \frac{\Sigma}{\Delta}$. Quare cum sit
+\[
+\Sigma = \Delta-A+B-C+D-\etc,
+\]
+pro litteris $\Delta$, $A$, $B$, $C$, etc.\ valores assignatos substituendo erit
+\[
+\Sigma = \K mi^n-\K m1\K{m-1}{i}^n+\K m2\K{m-2}{i}^n-\K m3\K{m-3}{i}^n+\etc
+\]
+Haec forma per $\K mi^n$ diuisa dabit probabilitatem, quod post $n$ tractus omnes $m$ litterae exierint, vnde necessario
+ista expressio $\Sigma$ semper nihilo aequalis esse debet, quoties fuerit $n < \frac mi$, quod etiam calculum pro casibus
+simplicioribus instituenti reuera euenire patebit. Veluti si fuerit $m = 7$, $n = 3$, $i = 2$ erit
+\begin{align*}
+&\K mi^n = 21^3 = 9261;\\
+&\K m1\sic{$\K{m-1}{i}$} = 7\cdot 15^3 = 23625;\\
+&\K m2\K{m-2}{i}^n = 21\cdot 10^3 = 21000;\\
+&\K m3\K{m-3}{i}^n = 35,\,6^3 = 7560\\
+&\K m4\K{m-4}{i}^n = 35\cdot 3^3 = 945;\\
+&\K m5\K{m-5}{i}^n = 21\cdot 1^3 = 21;\\
+&\K m6\K{m-6}{i}^n = 0;
+\end{align*}
+vnde prodit $\Sigma = 0$.\note{In the second line of the table the exponent $n$ is missing; in the fourth the comma stands for a point.}
+
+§. 6. Dummodo ergo $n$ \sic{non}\note{This « non » is one too many: $\Sigma = 0$ when $n$ is less than $\frac mi$, as § 5 has
+just said; for $n$ not less than $\frac mi$ the number $\Sigma$ is never 0.} sit minus quam $\frac mi$ semper erit
+$\Sigma = 0$; at si fuerit $n = \frac mi$, siue $m = in$, hic casus maxime est memorabilis; tum enim formula nostra pro
+$\Sigma$ inuenta reduci potest ad productum ex meris factoribus constans. Erit enim
+\page[3]{335}
+\[
+\Sigma = \K mi\cdot\K{m-i}{i}\cdot\sic{\text{]}}\tfrac{m-2i}{i}\bigr]\cdot\K{m-3i}{i}\cdots\K ii;\note{The bracket before $m-2i$ is turned: read [.}
+\]
+quod vt exemplo illustremus, sumamus vt ante $n = 3$ et $i = 2$, sit vero $m = 6$, atque forma prior pro $\Sigma$ data
+praebet $\Sigma = 90$, altera vero dat $\Sigma = 15\cdot 6\cdot 1 = 90$.
+
+§. 7. Quanquam autem hae formulae, si pro $n$ maiores numeri accipiantur, valde fiunt prolixae: tamen per logarithmos haud
+difficile erit quouis casu valorem probabilitatis $\Pi$ assignare. Cum enim sit
+\[
+\q A = m\K{m-i}{m}^n;\quad \tfrac BA = \tfrac{m-1}{2}\K{m-1-i}{m-1}^n;\quad \tfrac CB = \tfrac{m-2}{3}\K{m-2-i}{m-2}^n;\note{Here and in the rest of this section the square brackets are ordinary ones, not the sign of § 2.}
+\]
+hinc sumtis logarithmis erit
+\begin{align*}
+&l\q A = lm-nl\K{m}{m-i};\\
+&l\tfrac BA = l\tfrac{m-1}{2}-nl\K{\tsic{m-i}}{m-1-i};\\
+&l\tfrac CB = l\tfrac{m-2}{3}-nl\K{m-2}{m-2-i};\\
+&\qquad\etc
+\end{align*}
+ex quibus\note{In the second of these lines read $m-1$ for the numerator $m-i$; it is right below.} colligitur
+\begin{align*}
+&l\q A = lm-nl\K{m}{m-i}\\
+&l\q B = l\q A+l\tfrac{m-1}{2}-nl\K{m-1}{m-1-i}\\
+&l\q C = l\q B+l\tfrac{m-2}{3}-nl\K{m-2}{m-2-i}\\
+&\qquad\etc
+\end{align*}
+Vnde ergo facile inueniuntur valores $\q A$, $\q B$, $\q C$, etc.\ quibus inuentis probabilitas quaesita erit
+\[
+\Pi = 1-\q A+\q B-\q C+\q D-\etc
+\]
+
+§. 8. Applicemus haec ad casum ludi initio memorati, quo est $m = 90$ et $i = 5$, eritque vt sequitur\note{Page 336 begins with the third line. In the second line $l\frac{89}{84} = 0{,}0251107$, not $0{,}0250107$. This is not
+the printer's fault: the wrong logarithm is used in §§ 9, 10 and 12. The other logarithms are right, but for a unit or two in the
+last place.}:
+\page[4]{336}
+\begin{align*}
+&l\q A = l90-nl\tfrac{90}{85} = 1{,}9542425-n\cdot 0{,}0248236\\
+&l\q B = l\q A+l\tfrac{89}{2}-nl\tfrac{89}{84} = l\q A+1{,}6483600-n\cdot \sic{$0{,}0250107$}\\
+&l\q C = l\q B+l\tfrac{88}{3}-nl\tfrac{88}{83} = l\q B+1{,}4673614-n\cdot 0{,}0254046\\
+&l\q D = l\q C+l\tfrac{87}{4}-nl\tfrac{87}{82} = l\q C+1{,}3374593-n\cdot 0{,}0257054\\
+&l\q E = l\q D+l\tfrac{86}{5}-nl\tfrac{86}{81} = l\q D+1{,}2355283-n\cdot 0{,}0260133\\
+&l\q F = l\q E+l\tfrac{85}{6}-nl\tfrac{85}{80} = l\q E+1{,}1512676-n\cdot 0{,}0263289\\
+&l\q G = l\q F+l\tfrac{84}{7}-nl\tfrac{84}{79} = l\q F+1{,}0791813-n\cdot 0{,}0266522\\
+&\quad\etc\qquad\etc
+\end{align*}
+
+§. 9. Perspicuum hic est, quo maior accipiatur numerus tractuum $n$, eo promptius istam progressionem convergere, ita vt, si
+$n$ denotet numerum vehementur magnum, semper proxime proditurum sit $\Pi = 1$: tum scilicet maxime erit probabile omnes
+prorsus $m$ numeros exiisse. Contra autem, si numerus $n$ parum superet minimum valorem $\frac mi = 18$, euolutio horum
+terminorum maxime fiet operosa, cum pluribus terminis sit opus, ante quam ad euanescentes perueniatur. Sumamus $n = 100$, vt
+huic quaestioni respondeamus: quanta sit probabilitas, vt post centum tractus omnes nonaginta numeri exierint? Hic ergo
+erit
+\begin{align*}
+&l\q A = 9{,}47188, \text{ ergo } \q A = 0{,}2964\\
+&l\q B = 8{,}61917 \text{ -- -- } \q B = 0{,}0416\\
+&l\q C = 7{,}54607 \text{ -- -- } \q C = 0{,}0035\\
+&l\q D = 6{,}31299 \text{ -- -- } \q D = 0{,}0002\\
+&l\q E = 4{,}94719 \text{ -- -- } \q E = 0{,}0000
+\end{align*}
+ergo $\Pi = 0{,}7419$.\note{With the right logarithm in § 8 the last four are 8,60917; 7,53608; 6,30299; 4,93718, hence
+$\q B = 0{,}0407$, $\q C = 0{,}0034$, $\q D = 0{,}0002$, and $\Pi = 0{,}7410$ (exact computation: 0,741013).}
+
+§. 10. Sit $n = 200$ et pro hoc casu erit
+\begin{align*}
+&l\q A = 6{,}98952, \text{ ergo } \q A = 0{,}00097\\
+&l\q B = 3{,}63574, \text{ ergo } \q B = 0{,}00000
+\end{align*}
+\page[4]{337}vnde colligitur probabilitas, quod post 200 extractiones omnes numeri exierint, $\Pi = 0{,}99903$,\note{More exactly
+$\q A = 0{,}000976$ and $\Pi = 0{,}999024$; the second logarithm should be 3,61574, which changes nothing here.} quae
+probabilitas certitudini omnes exiisse valde est propinqua.
+
+\head{Problema II.}
+\begin{problema}
+Positis quae in Problemate praecedente sunt constituta quaeritur, quanta futura sit probabilitas, vt saltem $m-1$ litterae post
+$n$ tractus exierint.
+\end{problema}
+
+\head{Solutio.}
+
+§. 11. Hic ergo numerus tractuum omnes $m$ litteras continentium non excluditur, vnde patet tractuum numerum nostro praesenti
+casu fore maiorem. Calculo autem subducto, si numerus horum casuum ponatur $\Sigma'$, inueni fore
+\[
+\Sigma' = \Delta-B+2C-3D+4E-5F+\etc
+\]
+vnde probabilitas, quod post $n$ tractus saltem $m-1$ litterae exierint, erit
+$\Pi' = \tfrac{\tsic{\Sigma}}{\Delta}$,\note{Read $\Sigma'$.} ideoque
+\[
+\Pi' = 1-\q B+2\q C-3\q D+4\q E-\etc
+\]
+
+§. 12. Hoc ergo casu erit
+\[
+\Sigma' = \K mi^n-\K m2\K{m-2}{i}^n+2\K m3\K{m-3}{i}^n\sic{$-$}\K m4\K{m-4}{i}^n\sic{$+$}\K m5\K{\tsic{m-4}}{i}^n-\etc\note{The coefficients 3 and 4 have been left out of the last two terms, and the last bracket should have $m-5$: read
+$-3\K m4\K{m-4}{i}^n+4\K m5\K{m-5}{i}^n$, as in § 11.}
+\]
+Vnde si applicatio fiat ad ludum memoratum, cum litterae $\Delta$, $A$, $B$, $C$, $D$, etc.\ eosdem retineant valores, calculus
+per logarithmos institutus ex inuentis valoribus $\q B$, $\q C$, $\q D$, etc.\ facile perficietur. Ita si post 100 tractus
+requiratur probabilitas quod saltem 89 numeri exierint, ob
+\[
+\q B = 0{,}0416;\quad \q C = 0{,}0035;\quad \q D = 0{,}0002;
+\]
+\page[5]{338}erit ista probabilitas $\Pi' = 0{,}9648$. Vnde sequitur probabilitatem, quod tantum pauciores numeri exierint,
+fore $0{,}0352$.\note{With the right logarithm in § 8 (note there) these two probabilities are 0,9656 and 0,0344 (exact
+computation: 0,965642 and 0,034358).}
+
+\head{Problema III.}
+\begin{problema}
+Iisdem positis, vt hactenus, quaeritur: quanta sit probabilitas, vt saltem $m-2$ litterae post $n$ tractus fuerint extractae.
+\end{problema}
+
+\head{Solutio.}
+
+§. 13. Numerus omnium casuum, qui saltem $m-2$ litteras contineant, per litteras ante stabilitas $\Delta$, $A$, $B$, $C$, $D$,
+etc.\ ita definitur, vt sit
+\[
+\Sigma'' = \Delta-C+3D-6E+10F-\etc
+\]
+quae expressio, restitutis valoribus, hoc modo se habet:
+\[
+\sic{$\Sigma''$} = \K mi^n-\K 22\K m2\K{m-\uncertain{$\scriptstyle 2$}}{i}^n+\K 32\K m3\K{m-3}{i}^n-\K 42\K m4\K{m-4}{i}^n\note{All the numbers are one too low from the second term on. As $C$ belongs to $m-3$, $D$ to $m-4$ and $E$ to $m-5$, read
+$\K mi^n-\K 22\K m3\K{m-3}{i}^n+\K 32\K m4\K{m-4}{i}^n-\K 42\K m5\K{m-5}{i}^n$ etc., as the general problem below gives for
+$\lambda = 2$. Taken as printed the formula is false: for $m = 3$, $i = 1$, $n = 3$ at least one letter comes out in all 27 cases, and
+it gives $27-3 = 24$.}
+\]
+atque hinc probabilitas erit
+\[
+\sic{$\Pi$} = 1-\q C+3\q D-6\q E+10\q F-\etc\note{Read $\Pi''$, as a few lines below.}
+\]
+Pro ludo igitur ante memorato, si quaeratur probabilitas, vt post 100 tractus saltem 88 numeri exierint, ea reperietur
+$\Pi'' = 0{,}9971$, vnde probabilitas, quod contrarium euenit, erit $= 0{,}0029$.
+
+\head{Problema generale.}
+\begin{problema}
+Iisdem positis vt ante, quaeritur quanta sit probabilitas, vt post $n$ tractus saltem $m-\lambda$ litterae exierint.
+\end{problema}
+
+\head{Solutio.}
+
+Numerus casuum ad minimum tot litteras continentium per nostros characteres ita commode exprimitur, vt sit
+\page[5]{339}
+\begin{align*}
+&\K mi^n-\K\lambda\lambda\K m{1+\lambda}\K{m-1-\lambda}{i}^n+\K{\lambda+1}\lambda\K m{\lambda+2}\K{m-\lambda-2}{i}^n\\
+&\qquad-\K{\lambda+2}\lambda\K m{\lambda+3}\K{m-\lambda-3}{i}^n+\etc
+\end{align*}
+quae formula per terminum primum $\K mi^n$ diuisa praebebit probabilitatem quaesitam.
+
+§. 15.\note{There is no § 14.} In his probabilitatibus aestimandis vtique assumitur omnes litteras ad extrahendum aeque esse procliues, quod autem
+Ill.\ \textit{D'Alembert} negat assumi posse. Arbitratur enim, simul ad omnes tractus iam ante peractos respici oportere; si
+enim quaepiam litterae nimis crebro fuerint extractae, tum eas in sequentibus tractibus rarius exituras; contrarium vero
+euenire si quaepiam litterae nimis raro exierint. Haec ratio, si valeret, etiam valitura esset si sequentes tractus demum post
+annum, vel adeo integrum saeculum, quin etiam si in alio quocunque loco instituerentur; atque ob eandem rationem etiam ratio
+haberi deberet omnium tractuum, qui iam olim in quibuscunque terrae locis fuerint peracti, quo certe vix quicquam absurdius
+excogitari potest.
+
+\head{Demonstratio solutionum praecedentium.}
+
+§. 16. Cum numerus omnium litterarum $a, b, c, d$, etc.\ quibus singulas schedulas signatas assumimus, sit $= m$, hunc
+litterarum complexum vocabo systema principale, vnde alia systemata deriuata, quae pauciores litteras contineant, formari
+conueniet, quae ita in ordines dispesco, vt ordo primus complectatur omnia systemata quae tantum $m-1$ litteras contineant,
+quorum ergo numerus erit $= m$. Ad ordinem vero secundum referam omnia systemata in quibus litterarum numerus est $m-2$,
+quorum numerus erit $\frac m1\cdot\frac{m-1}{2} = \K m2$. Ordo autem tertius habebit omnia systemata, vbi numerus
+\page[6]{340}litterarum est $m-3$, quorum numerus est $\frac m1\cdot\frac{m-1}{2}\cdot\frac{m-2}{3} = \K m3$. Eodem modo numerus
+systematum quarti ordinis tantum $m-4$ litteras continentium erit $\K m4$; quinti autem ordinis, vbi tantum $m-5$ litterae
+insunt, numerus systematum erit $\K m5$, et ita porro.
+
+§. 17. Quae quo fiant clariora, systema principale his sex litteris $a\,b\,c\,d\,e\,f$ constans contemplemur, ex quo ergo
+sequentia deriuata cuiusque ordinis resultabunt, quae hac tabula exhibemus:
+\begin{center}
+\begin{tabular}{c|c|c|c|c|}
+I. & II. & III. & IV. & V.\\[2pt]
+$a\,b\,c\,d\,e$ & $a\,b\,c\,d$ & $a\,b\,c$ & $a\,b$ & $a$\\
+$a\,b\,c\,d\,f$ & $a\,b\,c\,e$ & $a\,b\,d$ & $a\,c$ & $b$\\
+$a\,b\,c\,e\,f$ & $a\,b\,c\,f$ & $a\,b\,e$ & $a\,d$ & $c$\\
+$a\,b\,d\,e\,f$ & $a\,b\,d\,e$ & $a\,b\,f$ & $a\,e$ & $d$\\
+$a\,c\,d\,e\,f$ & $a\,b\,d\,f$ & $a\,c\,d$ & $a\,f$ & $e$\\
+$b\,c\,d\,e\,f$ & $a\,b\,e\,f$ & $a\,c\,e$ & $b\,c$ & $f$\\
+ & $a\,c\,d\,e$ & $a\,c\,f$ & $b\,d$ & \\
+ & $a\,c\,d\,f$ & $a\,d\,e$ & $b\,e$ & \\
+ & $a\,c\,e\,f$ & $a\,d\,f$ & $b\,f$ & \\
+ & $a\,d\,e\,f$ & $a\,e\,f$ & $c\,d$ & \\
+ & $b\,c\,d\,e$ & $b\,c\,d$ & $c\,e$ & \\
+ & $b\,c\,d\,f$ & $b\,c\,e$ & $c\,f$ & \\
+ & $b\,c\,e\,f$ & $b\,c\,f$ & $d\,e$ & \\
+ & $b\,d\,e\,f$ & $b\,d\,e$ & $d\,f$ & \\
+ & $c\,d\,e\,f$ & $b\,d\,f$ & $e\,f$ & \\
+ &  & $b\,e\,f$ &  & \\
+ &  & $c\,d\,e$ &  & \\
+ &  & $c\,d\,f$ &  & \\
+ &  & $c\,e\,f$ &  & \\
+ &  & $d\,e\,f$ &  & 
+\end{tabular}
+\end{center}
+\page[6]{341}vbi ergo numerus systematum ordinis primi est $6 = \K 61$, ordinis secundi $15 = \K 62$, ordinis tertii
+$20 = \K 63$, quarti $= 15 = \K 64$, quinti $= 6 = \K 6{\uncertain{$\scriptstyle 5$}}$.
+
+§. 18. Nunc euidens est singula systemata cuiusque ordinis inferioris in omnibus superioribus contineri, quod quoties eueniat
+plurimum interest obseruasse. Ita pro casu $m = 6$ systema primi ordinis $a\,b\,c\,d\,e$ in ordine hoc semel occurrit. At
+systema secundi ordinis $a\,b\,c\,d$ in primo ordine bis, in secundo semel occurrit. Deinde systema tertii ordinis $a\,b\,c$ in
+primo ordine ter, in secundo ter, at in tertio semel reperitur. Systema quarti ordinis $a\,b$ in primo ordine quater, in
+secundo sexies, in tertio quater, in quarto semel inest. Denique systema quinti ordinis in primo ordine quinquies occurrit, in
+secundo decies, in tertio decies, in quarto quinquies, in quinto semel. Ex quo manifestum est hos numeros conuenire cum
+coëfficientibus binomii ad potestates eleuato, siquidem omnia systemata in ipso principali semel continentur.
+
+§. 19. Hinc ergo in genere pro quouis systemate cuiuspiam ordinis inferioris facile assignari potest, quot modis in quolibet
+ordine superiore occurrat, id quod sequens tabula manifesto declarabit, vbi systema principale littera O, systemata autem
+primi, secundi, tertii, quartii, etc.\ ordinis notis romanis I, II, III, IV V, VI denotabo.
+
+\page[7]{342}
+\begin{center}
+$\begin{array}{l|c|c|c|c|c|c|c|}
+ & \text{O} & \text{I} & \text{II} & \text{III} & \text{IV} & \text{V} & \text{VI}\\ \hline
+m & 1 & & & & & &\\
+m-1 & 1 & 1 & & & & &\\
+m-2 & 1 & 2 & 1 & & & &\\
+m-3 & 1 & 3 & 3 & 1 & & &\\
+m-4 & 1 & 4 & 6 & 4 & 1 & &\\
+m-5 & 1 & 5 & 10 & 10 & 5 & 1 &\\
+m-6 & 1 & 6 & 15 & 20 & 15 & 6 & 1\\
+\text{-- --} & \text{--} & \text{--} & \text{--} & \text{--} & \text{--} & \text{--} & \text{--}\\
+\text{-- --} & \text{--} & \text{--} & \text{--} & \text{--} & \text{--} & \text{--} & \text{--}\\
+\text{-- --} & \text{--} & \text{--} & \text{--} & \text{--} & \text{--} & \text{--} & \text{--}\\
+m-\lambda & \K\lambda0 & \K\lambda1 & \K\lambda2 & \K\lambda3 & \K\lambda4 & \K\lambda5 & \K\lambda6
+\end{array}$
+\end{center}
+
+§. 20. Consideremus nunc numerum schedularum, quae quouis tractu tam ex systemate principali actu extrahuntur, quam ex
+systematibus deriuatis extrahi concipi possunt, quae quidem ex principali facillime deduci poterunt. Quodsi quouis tractu
+vnica littera extrahatur, pro systemate principali numerus tractuum diuersorum erit $= \K m1$; sin autem binae litterae simul
+extrahantur, numerus omnium tractuum diuersorum erit $\frac m1\cdot\frac{m-1}{2} = \K m2$. Si ternae litterae quouis tractu
+extrahantur, numerus tractuum diuersorum erit $\K m3$, atque in genere, si $i$ litterae quouis tractu extrahantur, numerus
+omnium tractuum diuersorum erit $\K mi$. Sin autem tales extractiones etiam ex systematibus deriuatis fieri concipiantur, pro
+quolibet systemate ordinis primi numerus tractuum diuersorum erit $\K{m-1}{i}$, ordinis secundi $= \K{m-2}{i}$, ordinis tertii
+$\K{m-3}{i}$, et ita porro.
+
+§. 21. Quodsi iam hae extractiones bis repetantur, quoniam pro systemate principali quemlibet tractum non
+\page[7]{343}solum reliquae omnes sequi possunt, sed etiam ipsae, numerus diuersorum casuum erit $\K mi^2$. Si tres extractiones
+successiue instituantur, omnium casuum numerus erit $\K mi^3$; atque in genere, si $n$ extractiones sibi succedant, numerus
+omnium casuum possibilium erit $\K mi^n$, quem numerum littera $\Delta$ supra designauimus, ita vt sit $\Delta = \K mi^n$.
+
+§. 22. Simili modo numerus omnium casuum, qui in quolibet systemate primi ordinis locum habere possunt, est $\K{m-1}{i}^n$;
+quare cum horum systematum numerus sit $\K m1$, numerus omnium casuum, quem primus ordo praebet, erit $\K m1\K{m-1}{i}^n$,
+quemque littera $A$ designemus, ita vt sit $A = \K m1\K{m-1}{i}^n$. Eodem modo facile intelligitur, numerum omnium casuum, qui
+ex singulis systematibus oriri possunt esse
+\begin{align*}
+&\text{pro ordine secundo } B = \K m2\K{m-2}{i}^n,\\
+&\text{pro ordine tertio } C = \K m3\K{m-3}{i}^n,\\
+&\text{pro ordine quarto } D = \K m4\K{\tsic{m-3}}{i}^n,
+\end{align*}
+et ita porro.\note{In the value of $D$ read $m-4$, as in § 4.} His iam praemissis solutiones singulorum Problematum praecedentium facile
+expedire licebit.
+
+\head{Pro Problemate primo.}
+
+§. 23. Cum in hoc Problemate ex omnibus casibus possibilibus, quorum numerus est $\Delta$, ii enumerari debeant, qui omnes $m$
+litteras inuoluunt, inde excludamus primo omnes casus, qui tantum $m-1$ litteras, vel pauciores continent, quod fiet si omnes
+casus possibiles primi ordinis, quorum numerus est $A$, aufferamus. Hoc enim modo casus, qui $m-1$ litteras continent, e medio
+tollentur. At vero casus qui $m-2$ litteras continent, bis aufferentur hoc modo; \page[8]{344}vnde in formula $\Delta-A$ semel
+deficient, ita vt eorum numerus $1-2 = -1$. At pro casibus $m-3$ litteras continentibus numerus, quo in formula $\Delta-A$
+occurrent, erit $1-3 = -2$. Simili modo pro $m-4$ habebimus $1-4 = -3$, et ita porro, qui ergo casus deficientes iterum
+restitui debebunt.
+
+§. 24. Casus autem formae $m-2$ semel deficientes restituentur, si ad formulam $\Delta-A$ addatur $B$. Hoc autem modo terminos
+formae $m-3$ ter adduntur, cum tamen bis tantum deficissent, ergo nunc semel abundabunt, siue index erit $+1$. At forma $m-4$
+sexies adiicitur, cum tantum ter defuisset, ideoque index erit $+\uncertain{3}$. Simili modo pro terminis formae $m-5$ index
+erit $10-4 = +6$, et ita porro.
+
+§. 25. Vt igitur hos casus iam abundantes iterum tollamus, subtrahamus omnes casus ordinis tertii $= C$. Hoc enim modo termini
+formae $m-3$ penitus tollentur, reliqui autem nimis crebro aufferentur, scilicet pro ordine $m-4$ index erit $-1$, pro ordine
+$m-5$, index erit $-4$, etc.
+
+§. 26. Quia forma $m-4$ semel deficit, restitutio fiet addendo litteram $D$. Inferiores autem nunc redundabunt secundum indices
+$1, 5, 15$, etc.\ vnde $E$ subtrahendo hi tollentur; quod minis subtractum est additione litterae $F$ restituetur, et ita porro.
+
+§. 27. Hinc iam satis manifestum est, ex forma $\Delta$ sublatos esse omnes casus pauciores quam $m$ litteras continentes,
+quorum ergo restantium numerus erit
+\[
+\Delta-A+B-C+D-E+F-\etc
+\]
+\page[8]{345}quem indicauimus per $\Sigma$, sicque Solutio primi Problematis firmiter est demonstrata.
+
+\head{Pro Problemate secundo.}
+
+§. 28. Manifestum est, secundum idem, quo hic vsi sumus, ratiocinium procedendo, demonstrationem pro secundi Problematis
+solutione adornari posse. Nec opus erit omnia tam prolixe exponere. Cum enim ex numero casuum possibilium $\Delta$ ii sint
+enumerandi, qui \sic{tantum}\note{Read: saltem. The cases with all $m$ letters are counted too, as § 11 says.} $m-1$ litteras
+continent, statim patet, hinc excludendos esse omnes casus $m-2$ litteras continentes, quod fiet si a numero $\Delta$ numerus
+$B$ subtrahatur. At tabula supra § 19 data declarat, hoc modo terminos formae $m-3$ ter ablaturos esse, cum tamen semel tantum
+subtrahi debuissent, et ita de reliquis formis. Ad eos restituendos addatur numerus $2C$, quo numeri deficientes formae $m-3$
+penitus tollentur: redundabunt autem numeri formae $m-4$, indice 3; ac magis superfluunt sequentes. Quo priores tollantur iterum
+subtrahi debet numerus $3D$, quo sublato termini formae $m-4$ exclusi erunt. Deficientes numeri formae $m-5$ et sequentium
+iterum additione numeri $4E$ erunt restituendi, et ita porro, quibus operationibus peractis numerus restantium erit
+\[
+\Sigma' = \Delta-B+2C-3D+4E-5F+\etc
+\]
+sicque solutio secundi Problematis est demonstrata.
+
+\head{Pro Problemate tertio.}
+
+§. 29. Hic a numero $\Delta$ subtrahi debet numerus $C$, quo casus $m-3$ schedularum excludantur, et quia hoc pacto numerus
+$m-4$ quater subtrahitur, cum tantum \page[9]{346}semel redundabat, iterum addi debet numerus $3D$, quo ille et sequentes
+deficientes restituantur. Quod excedit subtractione numeri $6E$ tolletur: deficientes vero additione numeri $10F$ restituendi
+sunt, et ita porro, vnde numerus casuum $m-2$ litteras continentium erit
+\[
+\Sigma'' = \Delta-C+3D-6E+10F-\etc
+\]
+quemadmodum in solutione tertii Problematis asseueraui. Hoc modo igitur haec etiam solutio firmiter est demonstrata.
+
+\end{document}
