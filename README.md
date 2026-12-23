@@ -15,7 +15,10 @@ Pacific). Each work is cited by its Eneström number (E26).
   states, how it is proved, and where Euler is wrong or the formal statement differs.
 - `docs/e098/article.tex`: a draft note on E98 (1747), Corollaries 1–3 of Theorem 9, false for k = 4t⁴
   and right for every other k; not submitted.
-- `docs/e445/article.tex`: a draft note on E445 (1773), Theorem VI, true exactly for the primes N ≥ 7
+- `docs/e445/article.tex`: a draft note on E445 (1773), Theorem VI, true exactly for the primes N ≥ 7;
+  not submitted.
+- `docs/e735/article.tex`: a draft note on E735 (1779, printed 1811), Euler's paradox: a broken line that
+  beats the parabola, and only one of his two parabolas a minimum; not submitted.
 - `docs/e683/article.tex`: a draft note on E683 (1777), Euler's continued-fraction method and the
   equation 2^n = x^2 + 7, set beside the Ramanujan–Nagell theorem.
 - `scripts/fetch.sh <n>`: fetches the scan of E<n> into `archives/`, which is ignored: the scans

@@ -1,0 +1,345 @@
+\documentclass[11pt]{article}
+\usepackage{iftex}
+\ifPDFTeX
+% pdfLaTeX (Hexagon compiles with it): Charter in Type 1, Latin Modern for the monospace.
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{XCharter}
+\usepackage[latin,english]{babel}
+\else
+\usepackage{fontspec}
+% XCharter and DejaVu Sans Mono, loaded by their files from tectonic's distribution, so that the
+% PDF does not depend on the fonts of the machine.
+\setmainfont{XCharter}[Extension=.otf, UprightFont=*-Roman, BoldFont=*-Bold, ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic]
+\setmonofont{DejaVuSansMono}[Extension=.ttf, BoldFont=*-Bold, ItalicFont=*-Oblique, BoldItalicFont=*-BoldOblique, Scale=0.82]
+\usepackage{polyglossia}\setmainlanguage{english}\setotherlanguages{latin}
+\fi
+\usepackage{microtype}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{setspace}\setstretch{1.1}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+
+\newtcolorbox{statement}[1][]{enhanced, breakable, colback=white, colframe=black!55, boxrule=0.6pt, arc=0pt,
+  left=6pt, right=6pt, top=3pt, bottom=3pt, before skip=8pt, after skip=8pt,
+  title={#1}, coltitle=black, colbacktitle=black!6, fonttitle=\small\bfseries}
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}[proposition]{Theorem}
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\q}[1]{«\,#1\,»}
+\newcommand{\la}[1]{\textlatin{\emph{#1}}}
+\newcommand{\TODO}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
+
+\title{One minimum too many: Euler's paradox of 1779 in the calculus of variations\\ (E735, \emph{De insigni paradoxo})}
+\author{Michel Hua\\[2pt]\small Independent researcher, Paris, France\thanks{ORCID 0009-0002-8304-0683. This text and the transcription it reads were written by Claude (Anthropic) under the author's direction.}}
+\date{Draft, 23 December 2026}
+
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent In E735, presented in 1779 and printed in 1811, Euler looks for the curve between two points
+that makes $\int\!\sqrt{x}\,ds$ least, where $x$ is the depth below a horizontal line. The calculus gives
+two parabolas, or none. Euler observes that a broken line, vertical, horizontal and vertical
+again, can do better, and that it is itself a minimum which the calculus did not show.
+Such solutions are usually named after Goldschmidt, who met one in 1831 for the surface of revolution of
+least area. Euler also says that both parabolas are minima. Only the lower one is: the
+upper is never a minimum, nor is the single parabola of the limiting case. Todhunter proved this in 1871,
+apparently without knowing the memoir, and noted that Goldschmidt had made the same mistake with
+his two catenaries. We give a short proof of the whole answer, starting from Euler's own formula.
+\par\medskip\noindent\textit{2020 Mathematics Subject Classification.} 01A50; 49-03, 49K05.\par
+\end{abstract}
+
+\section{The memoir}\label{sec:memoir}
+
+\la{De insigni paradoxo, quod in analysi maximorum et minimorum occurrit}~\cite{e735,archive} was presented to
+the St.~Petersburg Academy on 31~May 1779 and printed in 1811, long after Euler's death. We cite the pages of
+that printing, read on the scan of the Euler Archive.
+
+Below a horizontal line~$AB$ a curve is to be drawn between two given points, so that the sum of its elements,
+each multiplied by the square root of its depth~$x$ below~$AB$, is least. Euler notes (§~3) that this is the
+principle of least action for a projectile whose speed is that of a fall from~$AB$, so that the curve must be a
+parabola. His rule for such problems gives (§~4)
+\begin{equation}\label{eq:first}
+\frac{p\sqrt{x}}{\sqrt{1 + pp}} = \sqrt{a}, \qquad p = \frac{dy}{dx},
+\end{equation}
+where $y$ is measured along~$AB$. The solutions are the parabolas with vertical axis, vertex at depth~$a$ and
+parameter~$4a$ (§~5). The focus is at depth~$2a$, and $AB$ is the common directrix.
+
+Let $F$ and~$H$ be the points, $f$ and~$h$ their depths, $2g$ their horizontal distance. In §~9 Euler
+finds
+\[ a = \frac{gg}{f + h \pm 2\sqrt{fh - gg}}, \]
+so there are two parabolas if $gg < fh$, one if $gg = fh$ and none if $gg > fh$. He calls the integral the
+\emph{momentum} of the curve, and finds for the arc~$FH$ (§~12), with the same choice of sign,
+\begin{equation}\label{eq:euler}
+\tfrac23\bigl(f + h \mp \sqrt{fh - gg}\bigr)\sqrt{f + h \pm 2\sqrt{fh - gg}}.
+\end{equation}
+Then comes the paradox (Figure~\ref{fig:p24}).
+
+\begin{statement}[E735, §§ 11--15 (pp. 21--25), extracts]
+\textbf{§ 11.} Whenever $fh > gg$, on account of the ambiguous radical sign, two parabolas passing
+through $F$ and $H$ can be exhibited, \emph{to each of which the character of a minimum will belong}, although they
+differ very much from one another.
+
+\smallskip\noindent\textbf{§ 13.} Whenever therefore $gg < fh$, \emph{two minima can always be
+exhibited} [\ldots]
+
+\smallskip\noindent\textbf{§ 14.} Let us consider more closely the case $gg = fh$ [\ldots] the momentum of this
+arc~$FH$ will be $\frac23(f + h)^{3/2}$. But if here we proceed to~$H$ by the path $FfhH$, the momentum
+of this path will be $\frac23(f\sqrt f + h\sqrt h)$, which is manifestly always less than the one we found for
+the parabolic arc~$FH$, \emph{although this is a minimum in its kind}.
+
+\smallskip\noindent\textbf{§ 15.} To explain these paradoxes one must note that the momentum of the path $FfhH$
+is also a minimum in its kind. [\ldots] It will therefore seem strange that this true minimum was not shown to us
+by the calculation; but the reason is clear enough, namely that this path is not a continuous line.
+\end{statement}
+
+\noindent (Our translation and our emphasis.) Here $f$ and~$h$ also name the points of~$AB$ above $F$ and~$H$; the
+path $FfhH$ goes up to~$AB$, along it at no cost, and down again. A \q{continuous line} is, in the language of
+the time, one that follows a single law. Euler adds that the broken line does satisfy~\eqref{eq:first}, piece by
+piece, with the constant~$0$. In §~7 he had already found it better than a parabola: for $a = 1$, from the vertex to
+the depth $x = 100$, the parabola gives about $\frac23\cdot1015$ and the broken path
+$\frac23\cdot1001$.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.5\textwidth]{fig-p24.png}
+\caption{E735, p.~24: §~14 and most of §~15. Facsimile from the scan of the Euler
+Archive~\cite{archive}.}\label{fig:p24}
+\end{figure}
+
+\section{What is true}\label{sec:true}
+
+Euler distinguishes a minimum \q{in its kind}, compared with neighbouring curves, from the least value of all. We
+call these a \emph{local} and an \emph{absolute} minimum. Neighbouring means close to the curve at every point.
+Curves have finite length and do not go above~$AB$. We suppose $f, h, g > 0$, and write $B$ for the momentum
+$\frac23(f^{3/2} + h^{3/2})$ of the broken line.
+
+\begin{theorem}\label{thm:main}
+\begin{enumerate}
+\item The broken line $FfhH$ is always a local minimum.
+\item If $gg < fh$, the parabola with the lower vertex is a local minimum. The one with the higher vertex is not, and
+its momentum is greater than~$B$.
+\item If $gg = fh$, the single parabola is not a local minimum.
+\item The absolute minimum is $B$ if $gg \geq fh$, and the lesser of $B$ and the momentum of the lower
+parabola if $gg < fh$.
+\end{enumerate}
+\end{theorem}
+
+So the first of Euler's two minima \q{in their kind} in §§~14--15, the parabola of the limiting case, is not one;
+the second, the broken line, is. Of the two minima of §§ 11 and~13 one must go (Figure~\ref{fig:draw}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=3.4]
+\draw (-0.15,0) -- (2.15,0) node[right] {$AB$};
+\draw[gray,dashed,domain=0:2.09,samples=60] plot (\x,{-\x*\x/4});
+\node[gray,right] at (2.09,-1.09) {$y^2 = 4fx$};
+\draw[densely dotted,line width=1.1pt] (0,-1) -- (0,-0.008) -- (1.6,-0.008) -- (1.6,-1);
+\draw[domain=0:1.6,samples=80] plot (\x,{-(0.2+(\x-0.8)*(\x-0.8)/0.8)});
+\draw[line width=1.1pt,domain=0:1.6,samples=60] plot (\x,{-(0.8+(\x-0.8)*(\x-0.8)/3.2)});
+\draw[gray,thin] (0,-1) -- (1.6,-1);
+\fill (0,-1) circle (0.4pt) node[left] {$F$};
+\fill (1.6,-1) circle (0.4pt) node[below right] {$H$};
+\node[above] at (0,0) {$f$}; \node[above] at (1.6,0) {$h$};
+\fill (0.8,-0.4) circle (0.4pt) node[right] {$S_+$};
+\fill (0.8,-1.6) circle (0.4pt) node[right] {$S_-$};
+\end{tikzpicture}
+\caption{The case $f = h = 1$, $2g = 1.6$. Thick: the lower parabola, focus~$S_-$, a local minimum. Thin: the upper
+parabola, focus~$S_+$, not a minimum. Dotted: the broken line $FfhH$, a local minimum, and here the absolute
+one. Dashed: the bounding parabola, beyond which no parabola from~$F$ reaches.}\label{fig:draw}
+\end{figure}
+
+\section{Proof}\label{sec:proof}
+
+Put $s = f + h$ and let $c$ be the length of the chord~$FH$, so that $c^2 = 4g^2 + (h - f)^2$.
+
+\begin{lemma}\label{lem:form}
+Suppose $gg \leq fh$. The momenta~\eqref{eq:euler} are
+\[ M_\pm = \frac{1}{3\sqrt2}\Bigl((s + c)^{3/2} \pm (s - c)^{3/2}\Bigr). \]
+The sign~$+$ belongs to the parabola with its focus above the line~$FH$, the sign~$-$ to the one with its focus
+below; for $gg = fh$ the focus is on the segment~$FH$.
+\end{lemma}
+
+\begin{proof}
+Let $u = \sqrt{s + c}$ and $w = \sqrt{s - c}$. Then $u^2 + w^2 = 2s$, and
+$uw = \sqrt{s^2 - c^2} = 2\sqrt{fh - gg}$. So $f + h \pm 2\sqrt{fh - gg} = \frac12(u \pm w)^2$ and
+$f + h \mp \sqrt{fh - gg} = \frac12(u^2 + w^2 \mp uw)$, and~\eqref{eq:euler} becomes
+$\frac{1}{3\sqrt2}(u \pm w)(u^2 \mp uw + w^2) = \frac{1}{3\sqrt2}(u^3 \pm w^3)$.
+
+Since $AB$ is the directrix, the focus is at the distances $f$ from~$F$ and $h$ from~$H$. The two foci are
+the intersections of two circles, symmetric about the line~$FH$; they coincide, on the segment~$FH$, when
+$c = s$, that is $gg = fh$. The depth of the focus is~$2a$, which is smaller for the sign~$+$.
+\end{proof}
+
+Fix~$F$. Let $D$ be the set of points at depth $x$ and horizontal distance~$y$ from~$F$ with $y^2 < 4fx$; for~$H$
+this is $gg < fh$. The boundary of~$D$ is the \emph{bounding parabola}, with its vertex at the point~$f$ of~$AB$.
+For $P$ in~$D$ or on its boundary let $S(P)$ be the value~$M_-$ for the points $F$ and~$P$, with $S(F) = 0$. It is
+continuous, and on the boundary, where $c = s$, it is $\frac23(f + x)^{3/2}$.
+
+\begin{lemma}\label{lem:eik}
+At every point of~$D$ other than~$F$ the gradient of~$S$ has length~$\sqrt{x}$.
+\end{lemma}
+
+\begin{proof}
+Let $e$ be the unit vector pointing down and $n$ the one from~$F$ to~$P$; these are the gradients of $x$ and of~$c$.
+With $u$, $w$ as above,
+\[ \nabla S = \frac{1}{2\sqrt2}\bigl(u(e + n) - w(e - n)\bigr) = \frac{1}{2\sqrt2}\bigl((u - w)\,e + (u + w)\,n\bigr). \]
+Since $c\,(e\cdot n) = x - f$, the square of its length is
+$\frac18\bigl(2(u^2 + w^2) + 2(u^2 - w^2)\,e\cdot n\bigr) = \frac18\bigl(4s + 4(x - f)\bigr) = x$.
+\end{proof}
+
+\begin{proposition}\label{prop:key}
+Let $L$ be a curve from~$F$ to~$H$. If $L$ stays in~$D$, its momentum is at least~$M_-$. If it does not, its
+momentum is at least~$B$, with equality only if $L$ goes from~$F$ straight up to~$AB$, moves along~$AB$, and goes
+straight down to~$H$.
+\end{proposition}
+
+\begin{proof}
+If $L$ stays in~$D$, then by Lemma~\ref{lem:eik} $\int_L\!\sqrt{x}\,ds \geq \int_L \nabla S\cdot dr = S(H) = M_-$.
+
+Otherwise let $P$, at depth~$k$, be the first point of~$L$ on the boundary of~$D$. By the same argument the momentum
+from~$F$ to~$P$ is at least
+$S(P) = \frac23(f + k)^{3/2} \geq \frac23(f^{3/2} + k^{3/2})$. From $P$ to~$H$, since $ds \geq |dx|$, it is
+at least $\frac23(h^{3/2} - k^{3/2})$. The sum is at least~$B$. Equality requires $k = 0$, so $P$ is the
+point~$f$; it then requires that the first part have momentum $\frac23f^{3/2}$ and the second
+$\frac23h^{3/2}$, that is, that $L$ move only vertically and never turn back below~$AB$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+(1) A point of~$AB$ strictly between $f$ and~$h$ is outside $D$ and not on its boundary. So a curve
+close enough to $FfhH$ leaves~$D$, and its momentum is at least~$B$.
+
+(2) Let $gg < fh$. The arc of the lower parabola has its focus below the chord, so it subtends at the focus an angle less than two
+right angles. For a point~$P$ of the arc, between $F$ and~$H$, the arc~$FP$ subtends less still, so the
+focus is not on the segment~$FP$, and $P$ is not on the boundary of~$D$. The arc is therefore in~$D$, and so are the
+neighbouring curves from~$F$ to~$H$, whose momentum is at least~$M_-$.
+
+The arc of the upper parabola subtends more than two right angles, so it contains a point~$K$, before~$H$, such that
+the focus is on the segment~$FK$. For $P$ on the arc a little beyond~$K$, the focus is just above the
+chord~$FP$. Replace the arc~$FP$ by that of the other parabola through $F$ and~$P$. The momentum
+decreases, because $M_- < M_+$ for these points. As $P$ approaches~$K$ the two foci, symmetric about the
+line~$FP$, come together, and so do the two arcs. So there are curves as close as we please to the upper
+parabola with a smaller momentum.
+
+For given $f$ and~$h$ the function~$M_+$ increases with~$c$, since its derivative is $(u - w)/(2\sqrt2) > 0$. For
+$g = 0$ we have $c = |h - f|$ and $M_+ = B$. So $M_+ > B$ for $g > 0$.
+
+(3) Let $gg = fh$. The arc touches the bounding parabola at~$H$. For a point~$P$ of the bounding parabola near~$H$ and
+less deep, at depth $k < h$, take the single parabolic arc from~$F$ to~$P$, of momentum $\frac23(f + k)^{3/2}$, and then the bounding
+parabola from~$P$ to~$H$. There $y^2 = 4fx$ gives $\sqrt{x}\,ds = \sqrt{x + f}\,dx$, so this second part has momentum
+$\frac23(f + h)^{3/2} - \frac23(f + k)^{3/2}$, and the total is exactly that of the arc~$FH$. But the
+bounding parabola does not satisfy~\eqref{eq:first}: its $p$ is $\sqrt{f/x}$, and the left side is
+$\sqrt{fx/(x + f)}$, not a constant. So the part~$PH$ can be changed, as little as we please, into a
+curve of smaller momentum. As $P$ tends to~$H$, all these curves tend to the arc~$FH$.
+
+(4) This is Proposition~\ref{prop:key}, the values $M_-$ and~$B$ being attained.
+\end{proof}
+
+For given $f$ and~$h$ the momentum~$M_-$ increases with~$g$, from $\frac23|h^{3/2} - f^{3/2}|$ to
+$\frac23(f + h)^{3/2}$, and so passes~$B$ exactly once, before the parabolas disappear.
+Table~\ref{tab:num} gives some values for $f = h = 1$. The broken line becomes the best path from
+$2g = 1.3625$ on (rounded), while the parabolas exist up to $2g = 2$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lllll@{}}
+\toprule
+distance $2g$ & lower parabola $M_-$ & upper parabola $M_+$ & broken line $B$ & least \\
+\midrule
+$0.5$ & $0.4987$ & $1.3647$ & $1.3333$ & lower parabola \\
+$1$ & $0.9890$ & $1.4604$ & $1.3333$ & lower parabola \\
+$1.3625$ & $1.3333$ & $1.5733$ & $1.3333$ & equal \\
+$1.6$ & $1.5503$ & $1.6696$ & $1.3333$ & broken line \\
+$2$ & $1.8856$ & $1.8856$ & $1.3333$ & broken line \\
+\bottomrule
+\end{tabular}
+\caption{Momenta for $f = h = 1$, rounded to four decimals.}\label{tab:num}
+\end{table}
+
+\section{Goldschmidt and Todhunter}\label{sec:later}
+
+The surface of revolution of least area leads to $\int\!x\,ds$ in place of $\int\!\sqrt{x}\,ds$. Two points are joined by
+two catenaries, one or none, and there is again a broken path, down to the axis, along it and up. That path is
+commonly called Goldschmidt's discontinuous solution, after his prize essay of 1831~\cite{goldschmidt}, which we
+know only through Todhunter. Euler had described the same phenomenon for his integral, with the same explanation, in a
+memoir presented 52~years earlier and printed 20~years earlier. The problems are different, and we do not claim that
+Goldschmidt knew the memoir.
+
+In 1871 Todhunter treated exactly Euler's problem as one of least
+action~\cite[Arts.~164--176, pp.~148--159]{todhunter}; he refers to an earlier discussion in the
+\emph{Quarterly Journal of Mathematics} for November 1868, not consulted. He proves
+that a parabolic arc is a minimum if and only if it subtends less than two right angles at the focus, that the
+broken path is always a minimum, and that one of the two is the least. He has the closed form of
+Lemma~\ref{lem:form}, which he takes from Lambert's theorem on the time in a parabolic arc, and the
+replacement argument used above for the upper parabola. The mathematical content of
+Theorem~\ref{thm:main} is thus his; the proof through Lemma~\ref{lem:eik}, which needs neither the second variation nor
+Jacobi's theory, is offered for its brevity. For two points at equal depth~$a$ he finds the
+change at the distance $a \times 1.36$ nearly, as in our table.
+
+On the catenaries he writes (Art.~59, p.~55):
+\begin{quote}
+Goldschmidt erroneously thought that both catenaries corresponded to a minimum: see his page~27.
+\end{quote}
+This is the same slip as in E735. We found no mention of Euler in a machine-read text of the book, nor of the
+memoir in that of Todhunter's \emph{History}~\cite{history}, on the nineteenth century; the
+searches are not proof against misreadings.
+
+Euler's own argument for the two minima is an analogy. A curve, he says in closing (§~15), can have several least
+ordinates, very different from one another, provided each is less than its neighbours; so the momenta of both parabolas
+\q{can be} minima. But two least ordinates of a curve have a greatest one between them. The test that tells which
+extremal is a minimum was not yet available: Legendre's work on the second variation is of 1786, and Jacobi's of 1837.
+
+\section{Modern accounts}\label{sec:modern}
+
+Aycock's German translation~\cite{aycock} has no note on the two minima. His survey of Euler's
+work~\cite{horizonte} mentions the memoir in a footnote, for the solution that satisfies the equation only in pieces.
+Lomelí and Rumbos~\cite{lomeli} take their title from it but discuss another integral. None of the three mentions the claim on
+the two parabolas, or Goldschmidt in this connection.
+\TODO{to read before any claim of priority: the editor's notes in Opera Omnia I.25, pp.~286--292; Goldstine 1980;
+Hildebrandt 1989; Giaquinta and Hildebrandt, vol.~I, whose contents list \q{Euler's paradox} and \q{Parabolic orbits
+and Galileo's law}}
+
+\TODO{human check of pp.~21--25 against the scan, to be stated here once done}
+
+{\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}
+\bibitem{e735} L.~Euler, De insigni paradoxo, quod in analysi maximorum et minimorum occurrit (E735),
+\emph{Mémoires de l'Académie des sciences de St.-Pétersbourg}~3 (1809/10, printed 1811), 16--25; \emph{Opera Omnia},
+Series~I, vol.~25, 286--292 (not consulted).
+\bibitem{archive} The Euler Archive, University of the Pacific, record of E735,
+\url{https://scholarlycommons.pacific.edu/euler-works/735/}.
+\bibitem{goldschmidt} B.~Goldschmidt, \emph{Determinatio superficiei minimae rotatione curvae data duo puncta
+jungentis circa datum axem ortae}, Göttingen, 1831 (not consulted).
+\bibitem{todhunter} I.~Todhunter, \emph{Researches in the Calculus of Variations, principally on the Theory of
+Discontinuous Solutions}, Macmillan, London and Cambridge, 1871,
+\url{https://archive.org/details/researchesincalc00todhrich}.
+\bibitem{history} I.~Todhunter, \emph{A History of the Progress of the Calculus of Variations during the Nineteenth
+Century}, Macmillan, Cambridge and London, 1861; Goldschmidt at p.~340.
+\bibitem{aycock} L.~Euler, \emph{De insigni paradoxo, quod in analysi maximorum et minimorum occurrit}, German
+translation by A.~Aycock, Euler-Kreis Mainz.
+\bibitem{horizonte} A.~Aycock, \emph{Eulers Horizonte -- Möglichkeiten und Grenzen seiner Arbeitsweise in der
+Mathematik}, 2025, \href{https://arxiv.org/abs/2505.23286}{arXiv:2505.23286}.
+\bibitem{lomeli} H.~Lomelí and B.~Rumbos, La paradoja de Euler, \emph{Miscelánea Matemática}~57 (2013), 15--37.
+\bibitem{goldstine} H.~H.~Goldstine, \emph{A History of the Calculus of Variations from the 17th through the 19th
+Century}, Springer, New York, 1980 (not consulted).
+\bibitem{hildebrandt} S.~Hildebrandt, The calculus of variations today, \emph{Math. Intelligencer}~11 (1989), no.~4,
+50--60 (not consulted).
+\bibitem{gh} M.~Giaquinta and S.~Hildebrandt, \emph{Calculus of Variations~I: The Lagrangian Formalism}, Grundlehren
+der mathematischen Wissenschaften~310, Springer, Berlin, 1996 (not consulted).
+\end{thebibliography}
+}
+
+\end{document}
