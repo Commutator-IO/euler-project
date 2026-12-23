@@ -86,6 +86,7 @@
 | [117](transcripts/E117/E117.tex) | Réflexions sur la dernière éclipse du Soliel du 25 julliet a. 1748 | Mémoires de l'académie des sciences de Berlin 3 (1749) | 250–273 | Claude (API), 2026-12-22 | 20 | 3 |
 | [118](transcripts/E118/E118.tex) | Sur la perfection des verres objectfs des lunettes | Mémoires de l'académie des sciences de Berlin 3 (1749) | 274–296 | Claude (API), 2026-12-22 | 19 | 2 |
 | [119](transcripts/E119/E119.tex) | De vibratione chordarum exercitatio | Nova Acta Erud. (1749) | 512–527 | Claude, 2026-12-22 | 8 | 1 |
+| [122](transcripts/E122/E122.tex) | De productis ex infinitis factoribus ortis | Comm. Acad. Petrop. 11 (1750) | 3–31 | Claude, 2026-12-24 | 18 | 5 |
 | [124](transcripts/E124/E124.tex) | Determinatio caloris et frigoris graduum pro singulis terrae locis ac temporibus. | Commentarii Acad. Petrop. 11 (1750) | 82–Tab. I | Claude (API), 2026-12-22 | 13 | 7 |
 | [125](transcripts/E125/E125.tex) | Consideratio progressionis cuiusdam ad circuli quadraturam inveniendam idoneae | Comm. Acad. Petrop. 11 (1750) | 116–127 | Opus 5.5, 2026-12-06 | 1 | 2 |
 | [126](transcripts/E126/E126.tex) | De novo genere oscillationum | Commentarii academiae scientiarum Petropolitanae 11 (1750) | 128–149 | Claude (API), 2026-12-22 | 15 | 13 |
@@ -288,6 +289,7 @@
 | [535](transcripts/E535/E535.tex) | Determinatio omnium motuum, quos chorda tensa et uniformiter crassa recipere potest | Acta Acad. Petrop. 1779: II (1783) | 116–125 | Claude (API), 2026-12-22 | 1 | 2 |
 | [537](transcripts/E537/E537.tex) | De figura curvae elasticae contra obiectiones quasdam Illustris d'Alembert | Acta Acad. Petrop. 1779: II (1783) | 188–192 | Claude, 2026-12-22 | 5 | 0 |
 | [538](transcripts/E538/E538.tex) | Cautiones necessariae in determinatione motus planetarum observandae | Acta Acad. Petrop. 1779: II (1783) | 295–334 | Claude, 2026-12-24 | 36 | 18 |
+| [539](transcripts/E539/E539.tex) | Supplementum calculi integralis pro integratione formularum irrationalium | Acta Acad. Petrop. 1780: I (1783) | 3–31 | Claude, 2026-12-24 | 26 | 1 |
 | [540](transcripts/E540/E540.tex) | Nova methodus fractiones quascumque rationales in fractiones simplices resolvendi | Acta Acad. Petrop. 1780: I (1783) | 32–46 | Opus 5.5, 2026-12-06 | 7 | 5 |
 | [541](transcripts/E541/E541.tex) | Evolutio producti infiniti (1−x)(1−xx)(1−x³)(1−x⁴)(1−x⁵)(1−x⁶) etc. in seriem simplicem | Acta Acad. Petrop. 1780: I (1783) | 47–55 | Claude, 2026-12-22 | 2 | 3 |
 | [542](transcripts/E542/E542.tex) | De mirabilis proprietatibus numerorum pentagonalium | Acta Acad. Petrop. 1780: I (1783) | 56–75 | Claude (API), 2026-12-22 | 7 | 5 |
@@ -321,6 +323,7 @@
 | [579](transcripts/E579/E579.tex) | Calculs sur les ballons aérostatiques faits par feu M. Léonard Euler | Mém. Acad. sci. Paris 1781 (1784) | 264–268 | Claude, 2026-12-22 | 4 | 0 |
 | [581](transcripts/E581/E581.tex) | Plenior explicatio circa comparationem quantitatum in formula integrali ∫Z dz/√(1+mzz+nz<sup>4</sup>) contentarum denotante Z functionem quamcunque rationalem ipsius zz | Acta Acad. Petrop. 1781: II (1785) | 3–22 | Claude (API), 2026-12-22 | 22 | 1 |
 | [582](transcripts/E582/E582.tex) | Uberior evolutio comparationis, quam inter arcus sectionum conicarum instituere licet | Acta Acad. Petrop. 1781: II (1785) | 23–44 | Claude (API), 2026-12-22 | 21 | 3 |
+| [583](transcripts/E583/E583.tex) | De numero memorabili in summatione progressionis harmonicae naturalis occurrente | Acta Acad. Petrop. 1781: II (1785) | 45–75 | Claude, 2026-12-24 | 18 | 1 |
 | [584](transcripts/E584/E584.tex) | De insignibus proprietatibus unciarum binomii ad uncias quorumvis polynomiorum extensis | Acta Acad. Petrop. 1781: II (1785) | 76–89 | Claude (API), 2026-12-22 | 10 | 4 |
 | [586](transcripts/E586/E586.tex) | Considerationes super theoremate Fermatiano de resolutione numerorum in numeros polygonales | Opusc. anal. 2 (1785) | 3–15 | Opus 5.5, 2026-12-06 | 2 | 2 |
 | [587](transcripts/E587/E587.tex) | Observationes in aliquot theoremata illustrissimi de la Grange | Opuscula analytica 2 (1785) | 16–41 | Claude, 2026-12-23 | 12 | 2 |
