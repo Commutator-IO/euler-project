@@ -91,6 +91,7 @@
 | [126](transcripts/E126/E126.tex) | De novo genere oscillationum | Commentarii academiae scientiarum Petropolitanae 11 (1750) | 128–149 | Claude (API), 2026-12-22 | 15 | 13 |
 | [132](transcripts/E132/E132.tex) | Methodus viri celeberrimi Leonhardi Euleri determinandi gradus meridiani pariter ac paralleli telluris (by de Winsham) | Comm. Acad. Petrop. 12 (1750) | 224–231 | Claude, 2026-12-22 | 2 | 0 |
 | [133](transcripts/E133/E133.tex) | De superficie conorum scalenorum aliorumque corporum conicorum | Novi Comm. Acad. Petrop. 1 (1750) | 3–19 | Claude, 2026-12-22 | 10 | 2 |
+| [134](transcripts/E134/E134.tex) | Theoremata circa divisores numerorum | Novi Comm. Acad. Petrop. 1 (1750) | 20–48 | Claude, 2026-12-24 | 14 | 1 |
 | [135](transcripts/E135/E135.tex) | Variae demonstrationes geometriae | Novi Comm. Acad. Petrop. 1 (1750) | 49–66 | Claude, 2026-12-22 | 7 | 0 |
 | [137](transcripts/E137/E137.tex) | Examen artificii navis a principio motus interno propellendi | Novi Commentarii Acad. Petrop. 1 (1750) | 106– | Claude (API), 2026-12-22 | 9 | 7 |
 | [139](transcripts/E139/E139.tex) | Quantum motus terrae a luna perturbeter accuratius inquiritur | Novi commentarii academiae scientiarum Petropolitanae 1, 1747/8 (1750) | 428–443 | Claude (API), 2026-12-22 | 10 | 0 |
@@ -107,6 +108,7 @@
 | [155](transcripts/E155/E155.tex) | Auszug eines Briefs von Hrn. Euler über die Vorstellung der Sternenbilder auf der Himmelskugel | Göttingische Zeitungen von gelehrten Sachen (1750) | 475–477 | Claude, 2026-12-22 | 0 | 0 |
 | [158](transcripts/E158/E158.tex) | Observationes analyticae variae de combinationibus | Comm. Acad. Petrop. 13 (1751) | 64–93 | Claude, 2026-12-24 | 61 | 2 |
 | [160](transcripts/E160/E160.tex) | De descensu corporum super plano inclinato aspero | Commentarii acad. sc. Petrop. 13 (1751) | 197–Tab. IV | Claude (API), 2026-12-22 | 31 | 2 |
+| [164](transcripts/E164/E164.tex) | Theoremata circa divisores numerorum in hac forma paa±qbb contentorum | Comm. Acad. Petrop. 14 (1751) | 151–181 | Claude, 2026-12-24 | 16 | 6 |
 | [165](transcripts/E165/E165.tex) | De motu corporum flexibilium | Commentarii academiae scientiarum Petropolitanae 14 (1751) | 182– | Claude (API), 2026-12-22 | 6 | 2 |
 | [167](transcripts/E167/E167.tex) | Solutio problematis difficillimi a Fermatio propositi | Novi Comment. Acad. Petrop. 2 (1751) | 49–67 | Claude (API), 2026-12-22 | 18 | 8 |
 | [169](transcripts/E169/E169.tex) | Sur le point de rebroussement de la seconde espèce de Mr. le Marquis de l'Hôpital | Mémoires de l'académie des sciences de Berlin 5 (1751) | 203–221 | Claude (API), 2026-12-22 | 8 | 6 |
@@ -147,6 +149,7 @@
 | [267](transcripts/E267/E267.tex) | Extrait d'une lettre de M. Euler, écrite à M. du Hamel le 3 Février 1756 | Mém. Acad. Paris 1756 (1762) | 214–216 | Claude, 2026-12-22 | 0 | 0 |
 | [268](transcripts/E268/E268.tex) | Lettre de M. Euler à M. de la Grange | Mélanges de philosophie et de mathématique de la société royale de Turin 2 (1762) | 1–10 | Claude (API), 2026-12-22 | 6 | 3 |
 | [270](transcripts/E270/E270.tex) | Solutio problematis de investigatione trium numerorum, quorum tam summa quam productum nec non summa productorum ex binis sint numeri quadrati | Novi Comment. Acad. Petrop. 8 (1763) | 64–73 | Claude (API), 2026-12-22 | 2 | 2 |
+| [271](transcripts/E271/E271.tex) | Theoremata arithmetica nova methodo demonstrata | Novi Comm. Acad. Petrop. 8 (1763) | 74–104 | Claude, 2026-12-24 | 21 | 0 |
 | [272](transcripts/E272/E272.tex) | Supplementum quorundam theorematum arithmeticorum, quae in nonnullis demonstrationibus supponuntur | Novi Comment. Acad. Petrop. 8 (1763) | 105–128 | Claude (API), 2026-12-22 | 9 | 2 |
 | [273](transcripts/E273/E273.tex) | Consideratio formularum, quarum integratio per arcus sectionum conicarum absolvi potest | Novi Comm. Acad. Petrop. 8 (1763) | 129–149 | Claude (API), 2026-12-22 | 25 | 5 |
 | [274](transcripts/E274/E274.tex) | Constructio aequationis differentio-differentialis $Aydu^2+(B+Cu)dudy+(D+Eu+Fuu)ddy=0$, sumto elemento $du$ constante | Novi Comm. Acad. Petrop. 8 (1763) | 150–156 | Claude, 2026-12-22 | 5 | 6 |
