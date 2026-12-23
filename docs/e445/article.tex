@@ -1,0 +1,306 @@
+\documentclass[11pt]{article}
+\usepackage{iftex}
+\ifPDFTeX
+% pdfLaTeX (Hexagon compiles with it): Charter in Type 1, Latin Modern for the monospace.
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{XCharter}
+\usepackage[latin,english]{babel}
+% The Lean excerpt (verbatim) contains these characters, which T1 lacks.
+\usepackage{newunicodechar}
+\newunicodechar{¬}{\ensuremath{\neg}}
+\newunicodechar{∀}{\ensuremath{\forall}}
+\newunicodechar{ℤ}{\ensuremath{\mathbb{Z}}}
+\newunicodechar{ℕ}{\ensuremath{\mathbb{N}}}
+\newunicodechar{∃}{\ensuremath{\exists}}
+\newunicodechar{∧}{\ensuremath{\wedge}}
+\newunicodechar{∣}{\ensuremath{\vert}}
+\newunicodechar{≤}{\ensuremath{\leq}}
+\newunicodechar{→}{\ensuremath{\to}}
+\newunicodechar{↔}{\ensuremath{\leftrightarrow}}
+\else
+\usepackage{fontspec}
+% XCharter and DejaVu Sans Mono, loaded by their files from tectonic's distribution, so that the
+% PDF does not depend on the fonts of the machine.
+\setmainfont{XCharter}[Extension=.otf, UprightFont=*-Roman, BoldFont=*-Bold, ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic]
+\setmonofont{DejaVuSansMono}[Extension=.ttf, BoldFont=*-Bold, ItalicFont=*-Oblique, BoldItalicFont=*-BoldOblique, Scale=0.82]
+% The divisibility sign, which DejaVu Sans Mono lacks.
+\usepackage{newunicodechar}\newunicodechar{∣}{\ensuremath{\vert}}
+\usepackage{polyglossia}\setmainlanguage{english}\setotherlanguages{latin}
+\fi
+\usepackage{microtype}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{setspace}\setstretch{1.1}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage[most]{tcolorbox}
+
+\newtcolorbox{statement}[1][]{enhanced, breakable, colback=white, colframe=black!55, boxrule=0.6pt, arc=0pt,
+  left=6pt, right=6pt, top=3pt, bottom=3pt, before skip=8pt, after skip=8pt,
+  title={#1}, coltitle=black, colbacktitle=black!6, fonttitle=\small\bfseries}
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}[proposition]{Theorem}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+% The Lean file is cited at the commit this note describes, not at main, which moves on.
+\newcommand{\leancommit}{bebdd1e}
+\newcommand{\lean}[2]{\href{https://github.com/Commutator-IO/EulerArchivesProofs/blob/\leancommit/Euler/#1/#2.lean}{\texttt{Euler/#1/#2.lean}}}
+% A declaration name, breakable after its underscores.
+\makeatletter\g@addto@macro\UrlBreaks{\do\_}\makeatother
+\newcommand{\decl}[1]{\nolinkurl{#1}}
+\newcommand{\q}[1]{«\,#1\,»}
+\newcommand{\la}[1]{\textlatin{\emph{#1}}}
+\newcommand{\TODO}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
+
+\title{Three squares prime to a prime: Theorem VI of Euler's memoir E445\\ (\emph{Novae demonstrationes circa resolutionem numerorum in quadrata}, 1773)}
+\author{Michel Hua\\[2pt]\small Independent researcher, Paris, France\thanks{ORCID 0009-0002-8304-0683. This text, the transcription it reads and the Lean proofs it cites were written by Claude (Anthropic) under the author's direction.}}
+\date{Draft, 23 December 2026}
+
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent In E445, the memoir with his simplified proof of the four-square theorem, Euler states that
+for every prime~$N$ and all coefficients $\lambda$, $\mu$, $\nu$ prime to~$N$ there are three squares,
+each prime to~$N$, with $N \mid \lambda xx + \mu yy + \nu zz$. We show that this is true exactly for
+$N \geq 7$, and give the coefficients for which it fails when $N$ is $2$, $3$ or~$5$. The proof
+overlooks that a number which is not a quadratic residue may be a multiple of~$N$. Euler presents the
+theorem as an extension of one of Lagrange's, and reports Lagrange as requiring squares prime
+to~$N$; Lagrange's statement has no such condition, and his proof uses the value~$0$. If the
+squares are only asked not to be all divisible by~$N$, Euler's theorem is true for every prime. Dickson's \emph{History} repeats
+statement and proof without a remark. The four-square theorem is not affected. The results
+are proved in Lean.
+\par\medskip\noindent\textit{2020 Mathematics Subject Classification.} 01A50; 11A15, 11E25.\par
+\end{abstract}
+
+\section{The page}\label{sec:page}
+
+\la{Novae demonstrationes circa resolutionem numerorum in quadrata}~\cite{e445,archive} first appeared
+in the \emph{Nova acta eruditorum} for 1773 and was reprinted in the \emph{Acta} of the St.~Petersburg
+Academy for 1777, part~II (printed 1780), pp.~48--69. We read the reprint, on the scan of the Euler
+Archive, and cite its pages; the first printing was not consulted. Lagrange had just given the
+first proof that every number is a sum of four squares~\cite{lagrange}. Euler reviews it and then
+gives a shorter one.
+
+One step of such a proof is to find, for a prime~$N$, a few squares whose sum is divisible by~$N$.
+Euler's Theorem~V (§~11, pp.~61--64) does this with three squares, \q{yet so that not all of them can
+be divided by it}. From it and the theorem before it he concludes, on p.~64, that all numbers are sums
+of four squares or fewer. A scholion follows, and then one more theorem
+(Figure~\ref{fig:p64}).
+
+\begin{statement}[E445, scholion (p. 64) and Theorem VI (§ 12, pp. 64--65)]
+\textbf{Scholion.} In place of this proposition the celebrated Lagrange brought forward a much more
+general theorem [\ldots] He proved that, for any proposed prime number~$A$, two squares $pp$ and $qq$
+\emph{prime to it} can always be given, such that the formula $pp - Bqq - C$ becomes divisible by
+this prime~$A$, whatever numbers are taken for the letters $B$ and~$C$, provided they are prime
+to~$A$. I shall therefore add here the same theorem, somewhat further extended, with a far
+easier and plainer proof.
+
+\smallskip\noindent\textbf{Theorem VI.} For any proposed prime number~$N$ one can always exhibit three
+squares $xx$, $yy$ and $zz$ \emph{prime to it}, such that the formula $\lambda xx + \mu yy + \nu zz$
+becomes divisible by that prime~$N$, provided the coefficients $\lambda$, $\mu$ and~$\nu$ are prime
+to~$N$.
+\end{statement}
+
+\noindent (Our translation and our emphasis.) Corollary~I (pp.~67--68) adds that one of the squares,
+if prime to~$N$, may be chosen at will.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.66\textwidth]{fig-p64.png}
+\caption{E445, p.~64 of the St.~Petersburg printing: the scholion on Lagrange and the beginning of
+Theorem~VI. Facsimile from the scan of the Euler Archive~\cite{archive}.}\label{fig:p64}
+\end{figure}
+
+\section{Where it fails}\label{sec:fails}
+
+The squares prime to~$5$ leave the remainders $1$ and~$4$, that is $\pm1$. A sum of three numbers
+$\pm1$ is $\pm1$ or~$\pm3$, never a multiple of~$5$. So $xx + yy + zz$ is divisible by~$5$ only if
+one of the three squares is, and Theorem~VI is false for $N = 5$ and $\lambda = \mu = \nu = 1$. For
+$N = 3$ every square prime to~$N$ leaves~$1$, and $xx + yy + 2zz$ leaves $1 + 1 + 2 = 4$, not a
+multiple of~$3$. For $N = 2$ a sum of three odd squares is odd. These are the only primes for which
+the theorem fails.
+
+\begin{theorem}\label{thm:main}
+Let $N$ be a prime. The statement of Theorem~VI holds for~$N$ if and only if $N \geq 7$. More
+precisely, for $\lambda$, $\mu$, $\nu$ prime to~$N$, squares as in the theorem fail to exist exactly
+in these cases:
+\begin{itemize}
+\item $N = 2$;
+\item $N = 3$, unless $\lambda \equiv \mu \equiv \nu \pmod 3$;
+\item $N = 5$ and $\lambda^2 \equiv \mu^2 \equiv \nu^2 \pmod 5$.
+\end{itemize}
+\end{theorem}
+
+\begin{proof}
+For $N = 2$ the value is a sum of three odd numbers. For $N = 3$ the squares leave~$1$, and
+$\lambda + \mu + \nu$ with terms $\pm1$ is divisible by~$3$ only if the three are equal. For $N = 5$
+the question is whether $\pm\lambda \pm \mu \pm \nu$ can be made divisible by~$5$. If
+$\lambda^2 \equiv \mu^2 \equiv \nu^2$, these sums are $\pm\lambda$ and~$\pm3\lambda$, so it cannot. Otherwise,
+since $1$ and~$4$ are the only nonzero squares, two of the coefficients agree up to sign and the third
+is, up to sign, the double of these; and $1 + 1 - 2 = 0$.
+
+Let $N \geq 7$; congruences are modulo~$N$. The numbers $\lambda x^2$ take $\frac12(N+1)$ values,
+and so do the numbers $-\mu y^2 - \nu$. Since $N + 1 > N$, a value is common, and there are $x$, $y$
+with
+\[ \lambda x^2 + \mu y^2 + \nu \equiv 0. \]
+If neither is~$0$, take $z = 1$. They are not both~$0$, because $\nu \not\equiv 0$. By symmetry we may
+suppose $y \equiv 0$, so that $\lambda x^2 + \nu \equiv 0$ with $x \not\equiv 0$. For every~$t$,
+\begin{equation}\label{eq:id}
+\lambda\bigl(x(\mu t^2 - \lambda)\bigr)^2 + \mu(2\lambda x t)^2 + \nu(\mu t^2 + \lambda)^2
+= (\mu t^2 + \lambda)^2(\lambda x^2 + \nu) \equiv 0 .
+\end{equation}
+The three squares on the left are prime to~$N$ as soon as $t \not\equiv 0$ and
+$\mu^2t^4 \not\equiv \lambda^2$. If this failed for both $t = 1$ and $t = 2$, we should have
+$\mu^2 \equiv \lambda^2 \equiv 16\mu^2$, hence $15\mu^2 \equiv 0$, which is impossible for a
+prime $N \geq 7$.
+\end{proof}
+
+\begin{remark}
+A count explains the bound. The conic $\lambda x^2 + \mu y^2 + \nu z^2 = 0$ has $N + 1$ points over
+the field with $N$ elements, for $N$ odd. Each of the lines $x = 0$, $y = 0$, $z = 0$ meets it in at
+most two, so at most six points have a zero coordinate, and $N + 1 > 6$ from $N = 7$ on. For $N = 5$
+the conic has exactly six points, and the theorem fails when all of them lie on the three lines.
+\end{remark}
+
+Corollary~I is true under the same condition: its proof multiplies a solution by a number prime
+to~$N$, which is correct.
+
+\section{The gap in the proof}\label{sec:gap}
+
+Euler supposes that no such squares exist and lets $a$, $b$, $c$, \ldots\ be the $\frac12(N-1)$
+residues, the remainders of the squares prime to~$N$. He takes $m$ and~$n$ with
+$\lambda m \equiv -\mu$ and $\lambda n \equiv -\nu$, so that $a \equiv mb + nc$ is impossible for
+residues $a$, $b$, $c$. Step~3° (p.~66) reads:
+\begin{quote}
+Since therefore this formula $mb + nc$ is not equal to~$a$, and so is not found in the class of
+residues [\ldots], it will necessarily be found in the other class, of non-residues.
+\end{quote}
+But there is a third possibility, $mb + nc \equiv 0$, and the hypothesis, which speaks only of squares
+prime to~$N$, does not exclude it. For $N = 5$ and $\lambda = \mu = \nu = 1$ one has $m = n = 4$, and
+the residues $1$ and~$4$ give $m + n = 8 \equiv 3$, a non-residue, but $4m + n = 20 \equiv 0$.
+
+The rest is sound for $N \geq 5$. The $\frac12(N-1)$ numbers $ma + n$, $mb + n$, \ldots\ would be all the
+non-residues. Multiplied by a residue~$d$ they are again all the non-residues, now in the form
+$ma + nd$, $mb + nd$, \ldots, so adding $\omega = n(d - 1)$ to a non-residue gives a
+non-residue. If $d \neq 1$, repeated addition of~$\omega$ reaches every remainder, which is absurd.
+Euler notes the condition $d \neq 1$ (p.~67), but not that for $N = 3$ there is no such residue; for
+$N = 2$ the two classes of $\frac12(N-1)$ numbers make no sense.
+
+The proof of Theorem~V has the same plan but not the gap. There Euler denies that any three squares
+\emph{not all} divisible by~$N$ have a sum divisible by~$N$, and he draws the consequence himself:
+\q{much less, then, will two such squares be given} (p.~63). This is what excludes the zero.
+Carried over to Theorem~VI, it gives a correct theorem.
+
+\begin{proposition}\label{prop:weak}
+Let $N$ be any prime and let $\lambda$, $\mu$, $\nu$ be prime to~$N$. There are three squares $xx$,
+$yy$, $zz$, not all divisible by~$N$, such that $N \mid \lambda xx + \mu yy + \nu zz$.
+\end{proposition}
+
+\begin{proof}
+For $N \geq 5$, suppose there are none. Then $mb + n$ is not a residue for any residue~$b$. Nor
+is it~$0$, since $mb + n \equiv 0$ means $\mu b + \nu \equiv 0$, a solution with $x = 0$. So it
+is a non-residue, and Euler's argument goes through as above. For $N = 2$ take $1$, $1$, $0$. For
+$N = 3$ the coefficients are~$\pm1$: if two of them are opposite, take $1$ and~$1$ for these and
+$0$ for the third; otherwise all three are equal, and $1$, $1$, $1$ will do.
+\end{proof}
+
+\section{What Lagrange had proved}\label{sec:lagrange}
+
+Lagrange's theorem reads as follows (\emph{Œuvres}, vol.~3, p.~198~\cite{lagrange}):
+\begin{quote}
+\emph{Si $A$ est un nombre premier et que $B$ et $C$ soient des nombres quelconques positifs ou
+négatifs non divisibles par $A$, je dis qu'on pourra toujours trouver deux nombres $p$ et $q$ tels que
+le nombre $p^2 - Bq^2 - C$ soit divisible par $A$.}
+\end{quote}
+Nothing is said of $p$ and~$q$ being prime to~$A$, and the proof does not claim it. It begins with
+the case where some $Bq^2 + C$ is divisible by~$A$: there one has only \q{à prendre $p$ divisible par
+$A$, ou bien $p = 0$}. Later (p.~200) it also allows $q = 0$. The words \la{ad illum prima} in the
+scholion of E445 are therefore Euler's addition, and they make the statement false: for $B = C = 1$
+and $A = 5$, the number $p^2 - q^2 - 1$ is not divisible by~$5$ when $p$ and~$q$ are both
+prime to~$5$, whereas $p = 1$, $q = 0$ satisfies Lagrange's theorem.
+
+Proposition~\ref{prop:weak} is Lagrange's theorem in Euler's symmetric form. In a solution with, say,
+$z$ prime to~$N$, one may make $z \equiv 1$ and divide by~$\lambda$. The part of Theorem~VI that
+goes beyond Lagrange is thus the part that needs $N \geq 7$.
+
+\section{Consequences and later readers}\label{sec:later}
+
+The four-square theorem does not depend on Theorem~VI. Euler has already drawn it from Theorem~V on
+p.~64, and what the argument needs is that the squares are not all divisible by~$N$.
+
+Dickson's \emph{History}~\cite[vol.~II, p.~282]{dickson} reports the theorem in these terms: if $N$ is
+a prime not dividing the given integers, \q{we can find integers $x$, $y$, $z$ not divisible by~$N$}
+such that the form is divisible by~$N$. He then summarises the proof, with the inference that
+$mb + n$ \q{is a non-residue}, and mentions no exception. His account of Lagrange's theorem (p.~280) is
+correct, with $p = 0$ allowed. The reprint of 1849~\cite[pp.~546--547]{ca} and the
+translations of Bell~\cite{bell} and Aycock~\cite{aycock} have no note on the point.
+\TODO{Opera Omnia I.3, pp.~218--238: any note by the editor on Theorem VI?} We have not found the
+exceptions stated elsewhere, but we have not read the whole literature on the memoir.
+
+\section{The Lean check}\label{sec:lean}
+
+The file \lean{NumberTheory}{E445} in
+\href{https://github.com/Commutator-IO/EulerArchivesProofs}{EulerArchivesProofs}, built on
+Mathlib~\cite{mathlib}, contains:
+\begin{itemize}
+\item \decl{theorem_six} and \decl{corollary_one}: Theorem~VI and its Corollary~I for $N \geq 7$;
+\item \decl{fails_two}, \decl{fails_three}, \decl{fails_five}: the counterexamples;
+\item \decl{three_iff} and \decl{five_iff}: the failing coefficients for $N = 3$ and $N = 5$;
+\item \decl{theorem_six_iff}: the first statement of Theorem~\ref{thm:main};
+\item \decl{theorem_six_weak}: Proposition~\ref{prop:weak}, by the pigeonhole argument of
+Section~\ref{sec:fails} and not by Euler's.
+\end{itemize}
+The central statement reads:
+\begingroup\footnotesize
+\begin{verbatim}
+def Represents (N : ℕ) (l m n : ℤ) : Prop :=
+  ∃ x y z : ℤ, ¬(N : ℤ) ∣ x ∧ ¬(N : ℤ) ∣ y ∧ ¬(N : ℤ) ∣ z ∧
+    (N : ℤ) ∣ l * x ^ 2 + m * y ^ 2 + n * z ^ 2
+
+def TheoremSix (N : ℕ) : Prop :=
+  ∀ l m n : ℤ, ¬(N : ℤ) ∣ l → ¬(N : ℤ) ∣ m → ¬(N : ℤ) ∣ n → Represents N l m n
+
+theorem theorem_six_iff {N : ℕ} (hN : N.Prime) : TheoremSix N ↔ 7 ≤ N
+\end{verbatim}
+\endgroup
+\noindent The links point to commit \texttt{\leancommit}. The file contains no \texttt{sorry} and adds
+no axiom. The remark on the conic and the repair of Euler's own argument in
+Section~\ref{sec:gap} are not formalised.
+
+\TODO{human check of pp.~63--68 against the scan, to be stated here once done}
+
+{\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}
+\bibitem{e445} L.~Euler, Novae demonstrationes circa resolutionem numerorum in quadrata (E445),
+\emph{Nova acta eruditorum} (1773), 193--211 (not consulted); reprinted in \emph{Acta academiae
+scientiarum imperialis Petropolitanae} 1777, part~II (1780), 48--69.
+\bibitem{archive} The Euler Archive, University of the Pacific, record of E445,
+\url{https://scholarlycommons.pacific.edu/euler-works/445/}.
+\bibitem{ca} L.~Euler, \emph{Commentationes arithmeticae collectae}, ed.\ P.~H.~Fuss and N.~Fuss,
+vol.~1, Academia scientiarum, St.~Petersburg, 1849; E445 at pp.~538--548.
+\bibitem{lagrange} J.-L.~Lagrange, Démonstration d'un théorème d'arithmétique, \emph{Nouveaux Mémoires
+de l'Académie royale des Sciences et Belles-Lettres de Berlin}, année 1770 (1772), 123--133; read in
+\emph{Œuvres de Lagrange}, ed.\ J.-A.~Serret, vol.~3, Gauthier-Villars, Paris, 1869, 189--201,
+\url{https://archive.org/details/oeuvresdelagrang03lagr}.
+\bibitem{dickson} L.~E.~Dickson, \emph{History of the Theory of Numbers}, vol.~II,
+\emph{Diophantine Analysis}, Carnegie Institution of Washington, 1920.
+\bibitem{bell} L.~Euler, New demonstrations about the resolution of numbers into squares, translated by
+J.~Bell, 2008, \href{https://arxiv.org/abs/0806.0104}{arXiv:0806.0104}.
+\bibitem{aycock} L.~Euler, \emph{Novae demonstrationes circa resolutionem numerorum in quadrata},
+German translation by A.~Aycock, typeset by M.~Gluth, Johannes Gutenberg-Universität Mainz.
+\bibitem{mathlib} The mathlib Community, The Lean mathematical library, in \emph{Proceedings of the
+9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)}, 367--381,
+\href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}.
+\end{thebibliography}
+}
+
+\end{document}
