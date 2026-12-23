@@ -266,7 +266,7 @@
 | [519](transcripts/E519/E519.tex) | Nova methodus motum planetarum determinandi | Acta Acad. Petrop. 1778: II (1781) | 277–302 | Claude (API), 2026-12-22 | 10 | 4 |
 | [520](transcripts/E520/E520.tex) | Essai d'une théorie de la résistance qu'éprouve la proue d'un vaisseau dans son mouvement | Mém. Acad. sci. Paris 1778 (1781) | 597–602 | Claude, 2026-12-22 | 7 | 0 |
 | [521](transcripts/E521/E521.tex) | Extraits de différentes Lettres de M. Euler à M. le Marquis de Condorcet | Mém. Acad. sci. Paris 1778 (1781) | 603–609 (of 603–614; scan incomplete) | Claude, 2026-12-23 | 8 | 2 |
-| [522](transcripts/E522/E522.tex) | De formatione fractionum continuarum | Acta Acad. Petrop. 1779 I (1782) | 3–29 | Claude, 2026-12-23 | 29 | 0 |
+| [522](transcripts/E522/E522.tex) | De formatione fractionum continuarum | Acta Acad. Petrop. 1779 I (1782) | 3–29 | Claude, 2026-12-24 | 29 | 0 |
 | [523](transcripts/E523/E523.tex) | De tribus numeris quadratis, quorum tam summa quam summa productorum ex binis sit quadratum | Acta Acad. Petrop. 1779: I (1782) | 30–39 | Claude (API), 2026-12-22 | 8 | 0 |
 | [524](transcripts/E524/E524.tex) | Trigonometria sphaerica universa, ex primis principiis breviter et dilucide derivata | Acta Acad. Petrop. 1779: I (1782) | 72–86 | Claude (API), 2026-12-22 | 5 | 3 |
 | [525](transcripts/E525/E525.tex) | De motu oscillatorio mixto plurium pendulorum ex eodem corpore mobili suspensorum | Acta Acad. Petrop. 1779: I (1782) | 89–102 | Claude (API), 2026-12-22 | 8 | 2 |
@@ -320,6 +320,7 @@
 | [599](transcripts/E599/E599.tex) | Solutio quaestionis ad calculum probabilitatis pertinentis: Quantum duo coniuges persolvere debeant, ut suis haeredibus post utriusque mortem certa argenti summa persolvatur | Opuscula analytica 2 (1785) | 315–330 | Claude, 2026-12-23 | 14 | 1 |
 | [600](transcripts/E600/E600.tex) | Solutio quarundam quaestionum difficiliorum in calculo probabilium | Opuscula analytica 2 (1785) | 331–346 | Claude, 2026-12-23 | 14 | 3 |
 | [601](transcripts/E601/E601.tex) | De symptomatibus quatuor punctorum, in eodem plano sitorum | Acta academiae scientiarum Petropolitanae 1782: I (1786) | 3–18 | Claude (API), 2026-12-22 | 11 | 1 |
+| [605](transcripts/E605/E605.tex) | De miris proprietatibus curvae elasticae sub aequatione y = ∫ xx dx / √(1 − x⁴) contentae | Acta Acad. Petrop. 1782: II (1786) | 34–61 | Claude, 2026-12-24 | 16 | 3 |
 | [606](transcripts/E606/E606.tex) | Speculationes super formula integrali ∫(x<sup>n</sup>dx)/√(aa–2bx+cxx), ubi simul egregiae observationes circa fractiones continuas occurrunt | Acta Acad. Petrop. 1782: II (1786) | 62–84 | Claude (API), 2026-12-22 | 8 | 9 |
 | [608](transcripts/E608/E608.tex) | Accuratior evolutio formularum pro filorum flexibilium aequilibrio et motu inventarum | Acta Acad. Petrop. 1782: II (1786) | 148–169 | Claude (API), 2026-12-22 | 25 | 3 |
 | [610](transcripts/E610/E610.tex) | Novae demonstrationes circa divisores numerorum formae xx + nyy | Nova Acta Acad. Petrop. 1 (1787) | 47–74 (48–51 missing from the scan) | Opus 5.5, 2026-12-06 | 13 | 3 |
@@ -351,6 +352,7 @@
 | [642](transcripts/E642/E642.tex) | De singulari ratione differentiandi et integrandi, quae in summis serierum occurrit | Nova Acta Acad. Petrop. 6 (1790) | 3–15 | Opus 5.5, 2026-12-06 | 12 | 5 |
 | [643](transcripts/E643/E643.tex) | Methodus generalis investigandi radices omnium aequationum per approximationem | Nova Acta Acad. Petrop. 6 (1790) | 16–24 | Claude (API), 2026-12-22; compared again with the scan by Claude | 9 | 3 |
 | [644](transcripts/E644/E644.tex) | Innumerae aequationum formae ex omnibus ordinibus, quarum resolutio exhiberi potest | Nova Acta Acad. Petrop. 6 (1790) | 25–35 | Claude (API), 2026-12-22 | 18 | 0 |
+| [645](transcripts/E645/E645.tex) | De curvis algebraicis, quarum longitudo exprimitur hac formula integrali ∫ v^(m−1) ∂v / √(1 − v^(2n)) | Nova Acta Acad. Petrop. 6 (1790) | 36–62 | Claude, 2026-12-24 | 29 | 1 |
 | [646](transcripts/E646/E646.tex) | De duabus pluribusve curvis algebraicis in quibus si a terminis fixis aequales arcus abscindantur eorum amplitudines datam inter se teneant rationem | Nova Acta Acad. Petrop. 6 (1790) | 63–Tab. I | Claude (API), 2026-12-22 | 15 | 3 |
 | [647](transcripts/E647/E647.tex) | De methodo tangentium inversa ad theoriam solidorum translata | Nova Acta Acad. Petrop. 6 (1790) | 77–Tab. II | Claude (API), 2026-12-22 | 11 | 1 |
 | [648](transcripts/E648/E648.tex) | Solutio facilis problematis, quo quaeritur circulus, qui datos tres circulos tangat | Nova Acta Acad. Petrop. 6 (1790) | 95–101 | Claude, 2026-12-22 | 7 | 0 |
@@ -387,6 +389,7 @@
 | [683](transcripts/E683/E683.tex) | De singulari genere quaestionum Diophantearum et methodo maxime recondita eas resolvendi | Nova Acta Acad. Petrop. 9 (1795) | 3–18 | Opus 5.5, 2026-12-06; 12 passages checked by a reader against the scan | 3 | 0 |
 | [684](transcripts/E684/E684.tex) | De radicibus aequationis infinitae 0 = 1 – xx/(n(n+1)) + x<sup>4</sup>/(n(n+1)(n+2)(n+3)) – x<sup>6</sup>/(n.....(n+5)) + etc. | Nova Acta Acad. Petrop. 9 (1795) | 19–40 | Claude (API), 2026-12-22 | 15 | 9 |
 | [685](transcripts/E685/E685.tex) | Exercitatio analytica, ubi imprimis seriei maxime generalis summatio traditur | Nova Acta Acad. Petrop. 9 (1795) | 41–53 | Opus 5.5, 2026-12-06 | 6 | 0 |
+| [686](transcripts/E686/E686.tex) | Dilucidationes super formulis, quibus sinus et cosinus angulorum multiplorum exprimi solent, ubi simul ingentes difficultates diluuntur | Nova Acta Acad. Petrop. 9 (1795) | 54–80 | Claude, 2026-12-24 | 16 | 0 |
 | [687](transcripts/E687/E687.tex) | De insignibus proprietatibus formularum integralium praeter binas variabiles etiam earum differentialia cuiuscunque ordinis involventium | Nova Acta Acad. Petrop. 9 (1795) | 81–97 | Claude (API), 2026-12-22 | 5 | 0 |
 | [688](transcripts/E688/E688.tex) | Specimen integrationis abstrusissimae hac formula ∫∂x/((1+x)∙(2xx–1)<sup>1/4</sup>) contentae | Nova Acta Acad. Petrop. 9 (1795) | 98–117 | Claude (API), 2026-12-22 | 13 | 1 |
 | [689](transcripts/E689/E689.tex) | Integratio formulae differentialis maxime irrationalis, quam tamen per logarithmos et arcus circulares expedire licet | Nova Acta Acad. Petrop. 9 (1795) | 118–126 | Claude (API), 2026-12-22 | 6 | 0 |

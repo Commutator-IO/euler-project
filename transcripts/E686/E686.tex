@@ -1,0 +1,747 @@
+% Transcription — Leonhard Euler, E686, « Dilucidationes super formulis, quibus sinus et cosinus angulorum multiplorum
+% exprimi solent, ubi simul ingentes difficultates diluuntur », Nova Acta Academiae Scientiarum Imperialis
+% Petropolitanae 9 (1795), pp. 54–80; presented 6 March 1777 (printed under the title); Opera Omnia I.16A, pp. 282–310
+% (Euler Archive page, checked 2026-12-23).
+% From the scan of the original printing: Euler Archive,
+% https://scholarlycommons.pacific.edu/euler-works/686/ (archives/E686.pdf, 27 PDF pages: PDF p. n = p. n+53).
+% Pass: Claude, 2026-12-24 — first pass, unchecked against the scan by a human.
+% Normalised: long s; the printer's -+ as +; words broken across lines and pages joined; the angle (a tall upright phi)
+% set \phi; the radical set as a bare sign, as printed; the plus sign repeated at a line end (p. 65) dropped. Exponents after a
+% bracket are the exponents of the whole. The columns of the two schemes of pp. 64 and 76 are kept as columns. No figures.
+% Checked with sympy, exactly: the tables of pp. 55, 58, the formulas for n = 12 (pp. 56, 59); the general series, that
+% is, that the first series is the expansion of [z + sqrt(zz-1)]^n and the second that of its inverse, to 8 terms
+% for n indeterminate, for the cosine and the sine; the differential equations of Problems 1, 2 and 5 on the closed forms; the
+% coefficients A, B, C, ... of pp. 64-66, 76, 77 and those of the examples pp. 56, 57, 70, 79; the general
+% coefficient of §. 32 and its values in §§. 32-34 for n up to 12. By hand: the integrations of §§. 9-13, 38, 39.
+% Domain (note on p. 69): for n not an integer the two series for the cosine converge for |x| >= 2 only, those for
+% the sine for |x| > 2, that is, for no real angle but the limit case; seen numerically for n = 1/2.
+% Misprints kept with sic, each with a note: p. 55 (a sign), p. 57 (two exponents, a sign), p. 59 (inuostigare), p. 61 (Q - ns for Q; n for -n
+% twice), p. 68 (n missing), p. 69 (§. 58 for 28), p. 72 (a sign), p. 78 (two signs), p. 79 (35 for 56 twice),
+% p. 80 (luculanter).
+% Scan: the inner margins of the odd pages (57, 59, 61, 63, 67, 69, 71, 79) are dark and show the other side of the leaf; all could
+% be read, some words there only with the enlarged image.
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\enestrom{686}
+\worktitle{Dilucidationes super formulis, quibus sinus et cosinus angulorum multiplorum exprimi solent}
+\source{Nova Acta Academiae Scientiarum Imperialis Petropolitanae 9 (1795)}
+\pages{54}{80}
+\newcommand{\head}[1]{\begin{center}{\large #1}\end{center}}
+\newcommand{\sn}{\mathop{\text{sin.}}\nolimits}
+\newcommand{\cs}{\mathop{\text{cos.}}\nolimits}
+\newcommand{\pd}{\partial}
+\newcommand{\fA}{\mathfrak A}
+\newcommand{\Rp}{[z+\surd(zz-1)]}
+\newcommand{\Rm}{[z-\surd(zz-1)]}
+\allowdisplaybreaks
+\emergencystretch=2em
+\begin{document}
+
+\page[1]{54}
+
+\begin{center}
+{\large DILVCIDATIONES\\[2pt]
+SVPER FORMVLIS,}\\[2pt]
+QVIBVS\\[2pt]
+{\Large SINVS ET COSINVS ANGVLORVM}\\[2pt]
+MVLTIPLORVM EXPRIMI SOLENT,\\[2pt]
+{\large VBI SIMVL INGENTES DIFFICVLTATES}\\[2pt]
+DILVVNTVR.\\[6pt]
+Auctore\\
+\textit{L. EVLERO.}\\[4pt]
+\textit{Conuentui exhib. die 6 Mart. 1777.}
+\end{center}
+
+\begin{center}§. 1.\end{center}
+
+Proposito angulo quocunque $\phi$, si eius cosinus vocetur $=\frac12x$, vt sit $2\cs\phi=x$, constat tam sinus quam
+cosinus angulorum multiplorum constituere progressionem recurrentem, cuius scala relationis est $x$, $-1$; erit enim
+\begin{align*}
+\sn(n+1)\phi&=x\sn n\phi-\sn(n-1)\phi,\\
+\cs(n+1)\phi&=x\cs n\phi-\cs(n-1)\phi.
+\end{align*}
+Incipiamus a posteriori formula, et quoniam dupla cosinuum eandem legem seruant, hinc sequens tabula construatur:
+\page[2]{55}
+\begin{align*}
+2\cs0\phi&=2,\\
+2\cs1\phi&=x,\\
+2\cs2\phi&=xx-2,\\
+2\cs3\phi&=x^3-3x,\\
+2\cs4\phi&=x^4-4xx+2,\\
+2\cs5\phi&=x^5-5x^3\text{\sic{${}-{}$}}5x,\\
+2\cs6\phi&=x^6-6x^4+9xx-2,\\
+2\cs7\phi&=x^7-7x^5+14x^3-7x,\\
+2\cs8\phi&=x^8-8x^6+20x^4-16xx+2,\\
+2\cs9\phi&=x^9-9x^7+27x^5-30x^3+9x,\\
+\text{etc.}&\qquad\qquad\text{etc.}
+\end{align*}
+\note{In the value of $2\cos.5\phi$ read $+5x$.}
+
+§. 2. In his formulis manifestum est primos terminos esse potestates ipsius $x$ eiusdem exponentis, cuius multiplum
+proponitur; hinc vero exponentes continuo binario decrescere; tum vero signa terminorum alternari; praeterea vero
+coëfficiens secundi termini semper aequalis est ipsi multiplo; quod autem ad sequentes coëfficientes attinet, lex, qua
+progrediuntur, ita se habet, vti sequens forma ostendit:
+\begin{align*}
+2\cs n\phi&=x^n-nx^{n-2}+\frac{n(n-3)x^{n-4}}{1\cdot2}-\frac{n(n-4)(n-5)x^{n-6}}{1\cdot2\cdot3}\\
+&\quad+\frac{n(n-5)(n-6)(n-7)x^{n-8}}{1\cdot2\cdot3\cdot4}-\frac{n(n-6)(n-7)(n-8)(n-9)x^{n-10}}{1\cdot2\cdot3\cdot4\cdot5}
+\text{ etc.}
+\end{align*}
+cuius formulae summus est vsus in cosinibus angulorum multiplorum quantumuis magnorum expedite assignandis. Veluti si
+proponatur duodecuplum anguli $\phi$, hinc statim obtinetur sequens expressio:
+\page[3]{56}
+\begin{align*}
+2\cs12\phi&=x^{12}-12x^{10}+54x^8-112x^6\\
+&\quad+105x^4-36xx+2,
+\end{align*}
+cuius veritas facile comprobatur, cum sit
+\[2\cs12\phi=(2\cs6\phi)^2-2.\]
+
+§. 3. Quanquam autem haec formula maximum praestat vsum in multiplicatione angulorum, tamen secundum rigorem geometricum
+neutiquam affirmari potest, eam generaliter veritati esse consentaneam, quandoquidem pluribus casibus maxime a veritate
+recedit. Quodsi enim sumamus $n=0$, ista formula praebet $2\cs0\phi=1$, cum tamen eius valor sit 2. Multo magis formula
+aberrare deprehenditur, si indici $n$ valores negatiui tribuantur: posito enim $n=-1$, inde prodiret
+\[2\cs-\phi=\frac1x+\frac1{x^3}+\frac2{x^5}+\frac5{x^7}+\frac{14}{x^9}+\frac{42}{x^{11}}+\text{etc.}\]
+in infinitum, quae expressio manifesto est falsissima, cum sit
+\[2\cs-\phi=2\cs\phi=x,\]
+illius vero seriei summa $=\frac x2-\surd(\frac{xx}4-1)$, quae igitur plurimum a veritate discrepat, sicque aberratio
+formulae inuentae pro omnibus numeris negatiuis clarissime in oculos incurrit.
+
+§. 4. Non solum autem haec formula pro numeris negatiuis fallit, sed etiam pro positiuis, siquidem tota expressio
+euoluatur, sumto enim $n=1$, hinc nanciscemur istam seriem:
+\[2\cs\phi=x-\frac1x-\frac1{x^3}-\frac2{x^5}-\frac5{x^7}-\frac{14}{x^9}-\text{ etc.}\]
+quae ergo omnibus terminis post primum sequentibus a veritate recedit: vera autem summa huius expressionis est
+\page[4]{57}$\frac x2+\surd(\frac{xx}4-1)$. Simili modo pro casu $n=2$ ista formula praebet
+\[2\cs2\phi=xx-2-\frac1{xx}-\frac2{x^4}-\frac5{x^6}-\frac{14}{x^8}-\frac{42}{x^{10}}-\text{ etc.}\]
+vbi duo tantum primi termini veritati sunt conformes, sequentes omnes vero superflui atque adeo veritati contrarii.
+Hinc igitur intelligitur formulam illam pro $2\cs n\phi$ datam, siquidem in infinitum continuetur, semper in immanes
+errores praecipitare; sicque omnis eius vsus tantum restringitur ad numeros integros positiuos, vbi insuper caueri debet,
+ne series vltra terminos integros continuetur, quandoquidem nulli termini, vbi $x$ in denominatores ingreditur, locum
+habere possunt.
+
+§. 5. Quod autem ad numeros fractos attinet, nullo plane modo ista series cum veritate conciliari se patitur. Quodsi
+enim ponamus $n=\frac12$, ista formula nobis praebebit
+\[2\cs\tfrac12\phi=\surd x-\frac1{2x\surd x}-\frac5{8\text{\sic{$x$}}\surd x}
+-\frac{21}{16\text{\sic{$x^3$}}\surd x}-\text{ etc.}\]
+\note{Read $\frac5{8x^3\surd x}$ and $\frac{21}{16x^5\surd x}$, as printed in §.~30.}Cum vero sit
+\[\cs\tfrac12\phi=\surd\frac{1+\cs\phi}2=\surd\frac{2+x}4,\]
+erit $2\cs\frac12\phi=\surd(2+x)$, quae autem expressio in seriem conuersa ab illa plurimum differt, cum sit
+\[\surd(x+2)=\surd x+\frac1{\surd x}-\frac1{2x\surd x}\text{\sic{${}-{}$}}\frac1{2xx\surd x}-\text{ etc.}\]
+\note{Read $+\frac1{2xx\surd x}$; the next term is $-\frac5{8x^3\surd x}$.}Ex his iam manifestum est formulam inuentam,
+non obstante summo eius vsu, nullo modo tanquam veritati consentaneam admitti posse; vnde haec quaestio maximi momenti
+nascitur: cur ista formula a veritate ita aberret, vt certis tamen casibus ad veritatem perducat?
+
+\page[5]{58}§. 6. Idem prorsus euenit in formula generali pro sinibus angulorum multiplorum tradi solita. Si enim ponamus
+$2\sn\phi=y$, quoniam etiamnunc eadem scala relationis $x$, $-1$ valet, sinus angulorum multiplorum sequenti modo
+progredientur:
+\begin{align*}
+2\sn0\phi&=0,\\
+2\sn1\phi&=y,\\
+2\sn2\phi&=y\cdot x,\\
+2\sn3\phi&=y(xx-1),\\
+2\sn4\phi&=y(x^3-2x),\\
+2\sn5\phi&=y(x^4-3xx+1),\\
+2\sn6\phi&=y(x^5-4x^3+3x),\\
+2\sn7\phi&=y(x^6-5x^4+6xx-1),\\
+2\sn8\phi&=y(x^7-6x^5+10x^3-4x),\\
+2\sn9\phi&=y(x^8-7x^6+15x^4-10xx+1),\\
+2\sn10\phi&=y(x^9-8x^7+21x^5-20x^3+5x).\\
+\text{etc.}&\qquad\qquad\text{etc.}
+\end{align*}
+Hic scilicet $y$ ab $x$ ita pendet, vt sit $y=\surd(4-xx)$.
+
+§. 7. Contemplatio harum formularum simili modo vt ante pro angulo indefinito $n\phi$ sequentem suppeditabit formulam
+generalem:
+\begin{align*}
+2\sn n\phi&=y(x^{n-1}-\tfrac{(n-2)}1x^{n-3}+\tfrac{(n-3)(n-4)}{1\cdot2}x^{n-5}\\
+&\quad-\tfrac{(n-4)(n-5)(n-6)}{1\cdot2\cdot3}x^{n-7}+\tfrac{(n-5)(n-6)(n-7)(n-8)}{1\cdot2\cdot3\cdot4}x^{n-9}\\
+&\quad-\tfrac{(n-6)(n-7)(n-8)(n-9)(n-10)}{1\cdot2\cdot3\cdot4\cdot5}x^{n-11}+\text{ etc.})
+\end{align*}
+Haec autem formula cum veritate consistere nequit, nisi ita restringatur, vt primo tantum ad numeros integros positiuos
+pro $n$ assumendos applicetur; deinde vt termini non \page[6]{59}vlterius continuentur, quam quoad ad exponentes negatiuos
+ipsius $x$ perueniatur. Ita sumendo $n=12$ hinc reperietur:
+\[2\sn12\phi=y(x^{11}-10x^9+36x^7-56x^5+35x^3-6x).\]
+
+§. 8. Cum igitur ambae istae formulae generales tam pro sinibus, quam cosinibus angulorum multiplorum dari solitae tam
+enormiter a veritate dissentiant, hinc quaestio nascitur maximi momenti: quomodo hi errores euitari atque eiusmodi series
+erui debeant, quae cum veritate perpetuo, atque omnibus plane casibus perfecte consentiant? Tales igitur series ex ipsis
+Analyseos principiis hic \sic{inuostigare}\note{Read \emph{inuestigare}.} constitui. Vocabo igitur $\cs\phi=z$ et $\cs n\phi=s$, et in seriem per potestates
+ipsius $z$ procedentem inquiram, quae verum valorem ipsius $s$ exhibeat, quicunque numeri, siue positiui, siue
+negatiui, siue integri, siue fracti pro $n$ substituantur.
+
+§. 9. Cum igitur sit $z=\cs\phi$, erit $\pd\phi=\frac{-\pd z}{\surd(1-zz)}$; similique modo, cum sit $s=\cs n\phi$, erit
+$n\pd\phi=\frac{-\pd s}{\surd(1-ss)}$, vnde sequitur fore $\frac{\pd s}{\surd(1-ss)}=\frac{n\pd z}{\surd(1-zz)}$. Haec
+vero eadem aequatio prodiisset, si litterae $z$ et $s$ designassent sinus angulorum $\phi$ et $n\phi$; si enim altera
+sinum, altera cosinum significasset, prodiisset $\frac{\pd s}{\surd(1-ss)}=\frac{-n\pd z}{\surd(1-zz)}$. Hanc obrem si
+quadrata sumamus, haec aequatio: $\frac{\pd s^2}{1-ss}=\frac{nn\pd z^2}{1-zz}$, omnes illas varietates in se complectetur.
+Consideremus igitur hanc aequationem differentialem:
+\[\pd s^2(1-zz)=nn\pd z^2(1-ss),\]
+ex qua quo commodius series pro $s$ erui queat, eam denuo differentiemus, sumto elemento $\pd z$ constante, sicque
+\page[7]{60}nanciscemur hanc aequationem differentialem secundi gradus:
+\[\pd\pd s(1-zz)-z\pd z\pd s+nns\pd z^2=0,\]
+quae latissimo sensu omnia in se complectitur, quae tam circa sinus quam cosinus angulorum multiplorum desiderari
+possunt. Hanc igitur aequationem omni cura pertractemus, ac primo quidem sine vllo respectu ad doctrinam angulorum.
+
+\head{Problema 1.}
+
+\textit{Proposita aequatione differentiali secundi gradus}
+\[\pd\pd s(1-zz)-z\pd z\pd s+nns\pd z^2=0,\]
+\textit{eius integrale completum per duplicem integrationem inuestigare.}
+
+\head{Solutio.}
+
+§. 10. Hic statim patet, hanc aequationem integrabilem fieri, si ducatur in $\pd s$; multiplicetur igitur in $2\pd s$ et
+integrale erit
+\[\pd s^2(1-zz)+nnss\pd z^2=\mathrm C\pd z^2.\]
+Ex hac aequatione deducimus $\pd s^2=\frac{\pd z^2(\mathrm C-nnss)}{1-zz}$, quae formula ita repraesentetur:
+$\pd s^2=\frac{\pd z^2(nnss-\mathrm C)}{zz-1}$, ex qua eruitur:
+\[\frac{\pd s}{\surd(nnss-\mathrm C)}=\frac{\pd z}{\surd(zz-1)}.\]
+Cum igitur sit
+\begin{align*}
+\int\frac{\pd z}{\surd(zz-1)}&=l\Rp\text{ et}\\
+\int\frac{\pd s}{\surd(nnss-\mathrm C)}&=\frac1nl[ns+\surd(nnss-\mathrm C)],
+\end{align*}
+nostra aequatio erit
+\[\frac1nl[ns+\surd(nnss-\mathrm C)]=l\Rp+l\,\mathrm D.\]
+Multiplicemus per $n$ et ad numeros ascendendo reperiemus
+\[ns+\surd(nnss-\mathrm C)=\mathrm D\Rp^n.\]
+
+\page[8]{61}§. 11. Quo nunc hinc valorem ipsius $s$ eruamus, ponamus breuitatis gratia:
+$ns+\surd(nnss-\mathrm C)=\text{\sic{$\mathrm Q-ns$}}$,\note{Read $=\mathrm Q$; the wrong right-hand side is that of
+the second line below.} vt sit
+\begin{align*}
+&\mathrm Q=\mathrm D\Rp^n,\text{ eritque}\\
+&\surd(nnss-\mathrm C)=\mathrm Q-ns,\text{ vnde elicitur:}\\
+&s=\frac{\mathrm{QQ}+\mathrm C}{2n\mathrm Q}=\frac{\mathrm Q}{2n}+\frac{\mathrm C}{2n\mathrm Q}.
+\end{align*}
+Quodsi iam forma constantium arbitrariarum immutetur, valor integralis completus quantitatis $s$ per variabilem $z$ ita
+concinne exprimi poterit:
+\[s=f\Rp^n+g\Rp^{\text{\sic{$\scriptstyle n$}}},\]
+\note{Read $[z+\surd(zz-1)]^{-n}$ in the last member, as in §§.~21 and 25.}quae forma etiam hoc modo exhiberi potest:
+\[s=f\Rp^n+g\Rm^n.\]
+
+\head{Alia solutio succinctior.}
+
+§. 12. Quanquam hic integrale completum quaerimus, tamen sufficiet bina integralia particularia inuestigasse. Quoniam
+enim in aequatione proposita variabilis $s$ vbique vnicam tantum habet dimensionem, si ei satisfaciant valores $s=p$ et
+$s=q$, etiam satisfaciet valor $s=p+q$, atque adeo in genere $s=fp+gq$, denotantibus litteris $f$ et $g$ constantes
+quascunque. Hoc obseruato negligatur constans in prima integratione adiecta, eritque $\pd s^2=\frac{nnss\pd z^2}{zz-1}$,
+ideoque $\frac{\pd s}s=\frac{n\pd z}{\surd(zz-1)}$, hincque porro fit
+\[s=\Rp^n.\]
+
+§. 13. Quia in aequationem differentialem tantum quadratum $n$ ingreditur, cuius radix aeque est $-n$ ac $+n$, integrale
+quoque particulare erit
+\[s=\Rp^{\text{\sic{$\scriptstyle n$}}}=\Rm^n,\]
+\note{Read $[z+\surd(zz-1)]^{-n}$ in the middle member.}\page[9]{62}sicque duo habemus integralia particularia, per
+litteras $p$ et $q$ designata, ex iis igitur conflatur istud integrale completum:
+\[s=f\Rp^n+g\Rm^n.\]
+
+\head{Problema 2.}
+
+\textit{Eiusdem aequationis differentialis secundi gradus:}
+\[\pd\pd s(1-zz)-z\pd z\pd s+nns\pd z^2=0,\]
+\textit{integrale completum per seriem infinitam exprimere, cuius termini per potestates ipsius} $z$ \textit{descendendo
+progrediantur.}
+
+\head{Solutio.}
+
+§. 14. Quaerimus igitur pro valore litterae $s$ seriem, cuius singuli termini sint potestates ipsius $z$, quarum
+exponentes continuo decrescant. Ex ipsa autem aequationis propositae forma facile concludere licet, istos exponentes
+continuo binario diminui debere, propterea quod in hac aequatione variabilis $z$ cum suo differentiali $\pd z$ in singulis
+terminis vel nullam, vel duas habet dimensiones; vnde si primus terminus contineat potestatem $z^\lambda$, sequentes
+termini potestates $z^{\lambda-2}$; $z^{\lambda-4}$; $z^{\lambda-6}$; etc.\ continebunt, ita vt series, quam quaerimus,
+talem sit habitura formam:
+\[s=\mathrm Az^\lambda-\mathrm Bz^{\lambda-2}+\mathrm Cz^{\lambda-4}-\mathrm Dz^{\lambda-6}+\mathrm Ez^{\lambda-8}
+-\mathrm Fz^{\lambda-10}+\text{ etc.}\]
+vbi ergo totum negotium huc redit, vt valores singulorum coëfficientium rite determinemus.
+
+§. 15. Ante omnia autem hic inuestigari oportet primum exponentem $\lambda$, a quo haec series sit incipienda, qui ita
+comparatus esse debet, vt facta substitutione coëfficientes primi termini sponte se destruant. Ad istum exponentem
+inueniendum sufficiet tantum duos terminos \page[10]{63}priores considerasse, scilicet
+$s=\mathrm Az^\lambda-\mathrm Bz^{\lambda-2}$, quae substitutio quo facilius fieri queat, ipsam aequationem propositam, per
+$\pd z^2$ diuidendo, ita referamus:
+\[\frac{\pd\pd s}{\pd z^2}-\frac{zz\pd\pd s}{\pd z^2}-\frac{z\pd s}{\pd z}+nns=0,\]
+et cum iam sit
+\begin{align*}
+\frac{\pd s}{\pd z}&=\lambda\mathrm Az^{\lambda-1}-(\lambda-2)\mathrm Bz^{\lambda-3}\text{ et}\\
+\frac{\pd\pd s}{\pd z^2}&=\lambda(\lambda-1)\mathrm Az^{\lambda-2}-(\lambda-2)(\lambda-3)\mathrm Bz^{\lambda-4},
+\end{align*}
+facta substitutione fieri debebit:
+\[\left.\begin{aligned}
+-\lambda(\lambda-1)\mathrm Az^\lambda&+\lambda(\lambda-1)\mathrm Az^{\lambda-2}\\
+-\lambda\mathrm Az^\lambda&+(\lambda-2)(\lambda-3)\mathrm Bz^{\lambda-2}\\
++nn\mathrm Az^\lambda&+(\lambda-2)\mathrm Bz^{\lambda-2}\\
+&-nn\mathrm Bz^{\lambda-2}
+\end{aligned}\right\}=0.\]
+Hic ergo ante omnia coëfficiens primi termini $\mathrm Az^\lambda$ nihilo aequalis statui debet, sicque fiet
+$-\lambda(\lambda-1)-\lambda+nn=0$, ideoque $\lambda\lambda=nn$, vnde duo valores pro $\lambda$ obtinentur, scilicet vel
+$\lambda=+n$ vel $\lambda=-n$.
+
+§. 16. Quoniam igitur pro $\lambda$ geminum nacti sumus valorem, hinc pro quantitate $s$ duas eruemus series infinitas,
+quae iunctim sumtae valorem integralem completum expriment, namque verus iste valor ita exhibebitur:
+\[s=\left\{\begin{aligned}
+&\phantom{{}+{}}\mathrm Az^n-\mathrm Bz^{n-2}+\mathrm Cz^{n-4}-\mathrm Dz^{n-6}+\mathrm Ez^{n-8}-\text{ etc.}\\
+&+\fA z^{-n}-\mathfrak Bz^{-n-2}+\mathfrak Cz^{-n-4}-\mathfrak Dz^{-n-6}+\mathfrak Ez^{-n-8}-\text{ etc.}
+\end{aligned}\right.\]
+et quoniam facta substitutione pro vtraque serie coëfficientes primorum terminorum $\mathrm Az^n$ et $\fA z^{-n}$ sponte se
+tollunt, binae litterae $\mathrm A$ et $\fA$ non determinabuntur, sed penitus arbitrio nostro relinquentur, ideoque vicem
+gerent binarum constantium, quae per duplicem integrationem ingredi sunt censendae. \page[11]{64}Euidens porro est vtramque
+hanc seriem seorsim inuestigari posse; vnde solutio nostra duabus constabit partibus
+
+\head{I. Inuestigatio seriei prioris\\[2pt]
+$s=\mathrm Az^n-\mathrm Bz^{n-2}+\mathrm Cz^{n-4}-\mathrm Dz^{n-6}+\mathrm Ez^{n-8}-\text{etc.}$}
+
+§. 17. Quo commodius huius seriei coëfficientes determinemus, aequationem propositam mutatis signis ita repraesentemus:
+\[\frac{zz\pd\pd s}{\pd z^2}-\frac{\pd\pd s}{\pd z^2}+\frac{z\pd s}{\pd z}-nns=0;\]
+et cum sit
+\[\frac{\pd s}{\pd z}=n\mathrm Az^{n-1}-(n-2)\mathrm Bz^{n-3}+(n-4)\mathrm Cz^{n-5}-(n-6)\mathrm Dz^{n-7}\text{ etc.}\]
+et
+\[\frac{\pd\pd s}{\pd z^2}=n(n-1)\mathrm Az^{n-2}-(n-2)(n-3)\mathrm Bz^{n-4}+(n-4)(n-5)\mathrm Cz^{n-6}\text{ etc.}\]
+ordinetur substitutio sequenti modo:
+\begin{gather*}
+\begin{array}{r@{}r@{}r@{}r@{\ }l}
+\frac{zz\pd\pd s}{\pd z^2}={}&n(n-1)\mathrm Az^n&{}-(n-2)(n-3)\mathrm Bz^{n-2}&{}+(n-4)(n-5)\mathrm Cz^{n-4}&\text{etc.}\\[3pt]
+-\frac{\pd\pd s}{\pd z^2}={}&&{}-(n)(n-1)\mathrm Az^{n-2}&{}+(n-2)(n-3)\mathrm Bz^{n-4}&\text{etc.}\\[3pt]
++\frac{z\pd s}{\pd z}={}&n\mathrm Az^n&{}-(n-2)\mathrm Bz^{n-2}&{}+(n-4)\mathrm Cz^{n-4}&\text{etc.}\\[3pt]
+-nns={}&-nn\mathrm Az^n&{}+nn\mathrm Bz^{n-2}&{}-nn\mathrm Cz^{n-4}&\text{etc.}\\[3pt]\hline
+\end{array}\\[3pt]
+0=\left\{\begin{array}{r@{}r@{}r}
+-(n-2)^2\mathrm Bz^{n-2}&{}+(n-4)^2\mathrm Cz^{n-4}&{}-(n-6)^2\mathrm Dz^{n-6}\\
+{}+nn\mathrm B\phantom{z^{n-2}}&{}-nn\mathrm C\phantom{z^{n-4}}&{}+nn\mathrm D\phantom{z^{n-6}}\\
+{}-n(n-1)\mathrm A\phantom{z^{n-2}}&{}+(n-2)(n-3)\mathrm B\phantom{z^{n-4}}&{}-(n-4)(n-5)\mathrm C\phantom{z^{n-6}}
+\end{array}\right\}\text{etc.}
+\end{gather*}
+
+§. 18. Nunc igitur quemlibet coëfficientem per suum antecedentem satis concinne determinare licebit; erit
+enim\note{The divisors $4\cdot1(n-1)$, $4\cdot2(n-2)$, $4\cdot3(n-3)$ etc.\ vanish for $n=1$, 2, 3 etc.: for a positive
+integer $n$ the coefficient of $z^{-n}$ is left undetermined by the equation (it falls in with $\mathfrak A$), and the
+values given here are those which the general formulas take there.}
+\begin{align*}
+\mathrm B&=\frac{n(n-1)\mathrm A}{2\cdot2(n-1)}=\frac{n\mathrm A}4;\\
+\mathrm C&=\frac{(n-2)(n-3)\mathrm B}{nn-(n-4)^2}=\frac{(n-2)(n-3)\mathrm B}{4\cdot2(n-2)}=\frac{(n-3)\mathrm B}8;
+\end{align*}
+\page[12]{65}
+\begin{align*}
+\mathrm D&=\frac{(n-4)(n-5)\mathrm C}{nn-(n-6)^2}=\frac{(n-4)(n-5)\mathrm C}{12(n-3)};\\
+\mathrm E&=\frac{(n-6)(n-7)\mathrm D}{nn-(n-8)^2}=\frac{(n-6)(n-7)\mathrm D}{16(n-4)};\\
+\mathrm F&=\frac{(n-8)(n-9)\mathrm E}{20(n-5)}\text{ etc.}\\
+&\qquad\text{etc.}
+\end{align*}
+Hinc igitur omnes coëfficientes per primum $\mathrm A$ sequenti modo determinantur:
+\begin{align*}
+\mathrm B&=\tfrac n4\mathrm A;\\
+\mathrm C&=\tfrac{n(n-3)}{4\cdot8}\mathrm A;\\
+\mathrm D&=\tfrac{n(n-4)(n-5)}{4\cdot8\cdot12}\mathrm A;\\
+\mathrm E&=\tfrac{n(n-5)(n-6)(n-7)}{4\cdot8\cdot12\cdot16}\mathrm A;\\
+\mathrm F&=\tfrac{n(n-6)(n-7)(n-8)(n-9)}{4\cdot8\cdot12\cdot16\cdot20}\mathrm A;\text{ etc.}
+\end{align*}
+sicque prior series valorem ipsius $s$ exhibens erit:
+\begin{align*}
+s&=\mathrm A(z^n-\tfrac n4z^{n-2}+\tfrac{n(n-3)}{4\cdot8}z^{n-4}-\tfrac{n(n-4)(n-5)}{4\cdot8\cdot12}z^{n-6}\\
+&\quad+\tfrac{n(n-5)(n-6)(n-7)}{4\cdot8\cdot12\cdot16}z^{n-8}-\text{ etc.})
+\end{align*}
+
+\head{II. Inuestigatio seriei posterioris.\\[2pt]
+$\fA z^{-n}-\mathfrak Bz^{-n-2}+\mathfrak Cz^{-n-4}-\mathfrak Dz^{-n-6}+\mathfrak Ez^{-n-8}-\mathfrak Fz^{-n-10}
++\text{etc.}$}
+
+§. 19. Determinatio coëfficientium huius seriei simili prorsus modo institui potest, quo praecedentem elicuimus, neque
+tamen opus est omnes operationes hic repetere; nam quia totum discrimen harum duarum serierum in solo signo numeri $n$
+consistit, quo ipsa aequatio proposita non afficitur, singularum litterarum Germanicarum valores immediate ex Latinis
+deriuare licebit, si modo in iis loco $n$ scribatur $-n$, sicque obtinebimus:
+\begin{align*}
+\mathfrak B&=-\tfrac n4\fA;\\
+\mathfrak C&=+\tfrac{n(n+3)}{4\cdot8}\fA;\\
+\mathfrak D&=-\tfrac{n(n+4)(n+5)}{4\cdot8\cdot12}\fA;
+\end{align*}
+\page[13]{66}
+\begin{align*}
+\mathfrak E&=+\tfrac{n(n+5)(n+6)(n+7)}{4\cdot8\cdot12\cdot16}\fA;\\
+\mathfrak F&=-\tfrac{n(n+6)(n+7)(n+8)(n+9)}{4\cdot8\cdot12\cdot16\cdot20}\fA;\text{ etc.}
+\end{align*}
+
+§. 20. Ex his ergo valor integralis completus quantitatis $s$ ex duabus sequentibus seriebus infinitis componetur:
+\[s=\left\{\begin{aligned}
+&\phantom{{}+{}}\mathrm A(z^n-\tfrac n4z^{n-2}+\tfrac{n(n-3)}{4\cdot8}z^{n-4}-\tfrac{n(n-4)(n-5)}{4\cdot8\cdot12}z^{n-6}
++\text{ etc.})\\
+&+\fA(z^{-n}+\tfrac n4z^{-n-2}+\tfrac{n(n+3)}{4\cdot8}z^{-n-4}+\tfrac{n(n+4)(n+5)}{4\cdot8\cdot12}z^{-n-6}+\text{ etc.})
+\end{aligned}\right.\]
+
+\head{Problema 3.}
+
+\textit{Quoniam valorem completum ipsius $s$ duplici modo expressum inuenimus, alterum scilicet per duplicem integrationem
+in problemate 1.\ alterum per duas series infinitas in problemate 2.\ constantes arbitrarias ita determinare, vt duae illae
+expressiones inter se consentiant.}
+
+\head{Solutio.}
+
+§. 21. In problemate primo binas constantes arbitrarias per litteras $f$ et $g$ designauimus, vbi inuenimus hunc valorem:
+\[s=f(z+\surd[zz-1])^n+g(z+\surd[zz-1])^{-n},\]
+in praecedente vero problemate per binas series infinitas inuenimus esse:
+\[s=\left\{\begin{aligned}
+&\phantom{{}+{}}\mathrm A(z^n-\tfrac n4z^{n-2}+\tfrac{n(n-3)}{4\cdot8}z^{n-4}-\tfrac{n(n-4)(n-5)}{4\cdot8\cdot12}z^{n-6}
++\text{ etc.})\\
+&+\fA(z^{-n}+\tfrac n4z^{-n-2}+\tfrac{n(n+3)}{4\cdot8}z^{-n-4}+\tfrac{n(n+4)(n+5)}{4\cdot8\cdot12}z^{-n-6}+\text{ etc.})
+\end{aligned}\right.\]
+vbi binae constantes arbitrariae in litteris $\mathrm A$ et $\fA$ continentur. Quaeritur ergo, quomodo has litteras
+$\mathrm A$ et $\fA$ per $f$ et $g$ definiri oporteat, vt hae duae expressiones inter se consentientes reddantur?
+
+§. 22. Perpetuo autem, quoties de constantibus arbitrariis definiendis quaestio mouetur, ad casum quempiam specialem est
+respiciendum, quo valor per seriem expressus euadat cognitus, quandoquidem, si constantes vnico casui \page[14]{67}speciali
+satisfaciunt, eorum valor rite erit determinatus. Hanc ob rem dispiciamus, an non quispiam casus specialis detur, quo bini
+valores innotescant. Consideremus igitur primam formam finitam, ac manifestum quidem est, ibi casum $z=0$ in hunc finem
+adhiberi non posse, propterea quod iste valor ad imaginaria rediret. Deinde vero etiam binae series, posito $z=0$, partim
+terminis euanescentibus, partim infinitis constabunt; sicque ex hoc casu nihil plane concludi potest.
+
+§. 23. Casus autem $z=1$ aliquid polliceri videtur; tum enim prior forma finita praebebit $s=f+g$; at vero posito $z=1$
+ambae series nihilo minus in infinitum excurrunt, ita vt earum valores nobis neutiquam euadant cogniti; quamobrem eiusmodi
+casu nobis erit opus, quo binae series inuentae desinant in infinitum excurrere, et omnes termini prae primis quasi
+euanescant, ita vt terminos tantum primos considerasse sufficiat. Manifestum autem est in vtraque serie prae primo termino
+sequentes omnes esse euanituros, si ipsi $z$ valor infinite magnus tribuatur. Statuamus igitur $z=\infty$, atque ex binis
+seriebus valor ipsius $s$ pro hoc casu erit $s=\mathrm A\infty^n+\dfrac{\fA}{\infty^n}$.
+
+§. 24. Faciamus igitur etiam in priori forma finita $z=\infty$, et cum hoc casu sit $\surd(zz-1)=\infty$, valor ipsius $s$
+hinc orietur:
+\[s=f(2\infty)^n+g(2\infty)^{-n}=2^nf\infty^n+\frac g{2^n\infty^n},\]
+quam ergo expressionem cum ante inuenta, quae erat $\mathrm A\infty^n+\dfrac{\fA}{\infty^n}$, congruere oportet, atque
+manifesto sequitur, hoc fieri, si statuamus $\mathrm A=2^nf$ et $\fA=\dfrac g{2^n}$.
+
+\page[15]{68}§. 25. Quodsi igitur valor completus finitus fuerit
+\[s=f(z+\surd[zz-1])^n+g(z+\surd[zz-1])^{-n},\]
+idem valor per duas sequentes series iunctim sumtas exprimetur:
+\[s=\left\{\begin{aligned}
+&\phantom{{}+{}}f\bigl[(2z)^n-\tfrac n1(2z)^{n-2}+\tfrac{n(n-3)}{1\cdot2}(2z)^{n-4}-\tfrac{n(n-4)(n-5)}{1\cdot2\cdot3}
+(2z)^{n-6}\text{ etc.}\bigr]\\
+&+g\left[\frac1{(2z)^n}+\frac n1\cdot\frac1{(2z)^{n+2}}+\frac{n(n+3)}{1\cdot2}\cdot\frac1{(2z)^{n+4}}+\text{ etc.}\right]
+\end{aligned}\right.\]
+
+\head{Problema 4.}
+
+\textit{Si $z$ denotet cosinum cuiuspiam anguli $\phi$, vt sit $z=\cs\phi$, inuestigare series pro cosinu anguli ncupli}
+$n\phi$.
+
+\head{Solutio.}
+
+§. 26. Supra vidimus, si fuerit $z=\cs\phi$, ac vocetur $\cs n\phi=s$, tum relationem inter $s$ et $z$ per eam ipsam
+aequationem differentio-differentialem exprimi, quam hactenus tractauimus (vid.\ §. 9.). Necesse igitur est vt valor
+quaesitus $\cs n\phi$ in superioribus expressionibus, tam in finita, quam in infinita contineatur, totumque negotium huc
+redit, vt binae constantes $f$ et $g$ rite pro hoc casu definiantur. At vero pro expressione finita, ob $z=\cs\phi$ et
+$\surd(zz-1)=\surd-1\sn\phi$ habebimus
+\[s=f(\cs\phi+\surd-1\sn\phi)^n+g(\cs\phi+\surd-1\sn\phi)^{-n}.\]
+Constat autem esse
+\begin{align*}
+(\cs\phi+\surd-1\sn\phi)^n&=\cs n\phi+\surd-1\sn\text{\sic{$\phi$}}\text{ et}\\
+(\cs\phi+\surd-1\sn\phi)^{-n}&=\cs n\phi-\surd-1\sn n\phi,
+\end{align*}
+\note{In the first line read $\sin.n\phi$.}sicque habebimus
+\[s=(f+g)\cs n\phi+(f-g)\surd-1\sn n\phi,\]
+quamobrem, vt prodeat $s=\cs n\phi$, statui oportet $f=g=\frac12$.
+
+\page[16]{69}§. 27. Nunc igitur cognitis binis litteris $f$ et $g$, quibus euadit $s=\cs n\phi$, etiam ambas illas series
+infinitas exhibere poterimus, quibus coniunctis idem valor $\cs n\phi$ exprimatur. Scilicet cum sit $f=g=\frac12$,
+multiplicemus vtrinque per 2, atque impetrabimus:
+\[2\cs n\phi=\left\{\begin{aligned}
+&\phantom{{}+{}}(2z)^n-\frac n1\cdot(2z)^{n-2}+\frac{n(n-3)}{1\cdot2}\cdot(2z)^{n-4}-\text{ etc.}\\
+&+\frac1{(2z)^n}+\frac n1\cdot\frac1{(2z)^{n+2}}+\frac{n(n+3)}{1\cdot2}\cdot\frac1{(2z)^{n+4}}+\text{ etc.}
+\end{aligned}\right\}\]
+vbi est $z=\cs\phi$. Hinc si, vti initio fecimus, vocemus $x=2\cs\phi$, vt sit $2z=x$, vera expressio pro $\cs n\phi$ erit:
+\[2\cs n\phi=\left\{\begin{aligned}
+&\phantom{{}+{}}x^n-\frac n1\cdot x^{n-2}+\frac{n(n-3)}{1\cdot2}\cdot x^{n-4}-\text{ etc.}\\
+&+\frac1{x^n}+\frac n1\cdot\frac1{x^{n+2}}+\frac{n(n+3)}{1\cdot2}\cdot\frac1{x^{n+4}}+\text{ etc.}
+\end{aligned}\right\}.\]
+
+§. \sic{58}.\note{Read 28.} Omnes igitur defectus, quos supra circa formulam pro $\cs n\phi$ tradi solitam recensuimus, inde
+originem traxere, quod posterior series, quae potestates ipsius $x$ in denominatoribus exhibet, neglegi solet: ea autem
+adiecta perpetuo pulcherrimus consensus cum veritate deprehendetur, quoscunque etiam numeros pro $n$, siue positiuos, siue
+negatiuos, siue integros siue fractos accipiamus.\note{With a restriction which Euler does not make. When $n$ is not an integer
+neither series breaks off, and both diverge if $\frac4{xx}>1$ (the quotient of successive terms tends to
+$\frac4{xx}$); but $x=2\cos.\phi$ lies between $-2$ and $2$ for a real angle. So for fractional $n$ the
+formula serves for $x>2$ and the limit $x=2$, where the angle is imaginary or $0$ (for $n=\frac12$, $x=3$ it gives $\surd5$, as it should), and for real
+angles it diverges (for $n=\frac12$, $\phi=60°$, $x=1$, the terms grow beyond all bounds). When $n$ is an integer the infinite
+parts cancel term by term, and the finite formula that remains holds for every angle. Compare §§.~36 and 48.} Ita si ponamus
+$n=0$, hinc statim consequimur $2\cs0\phi=2$. Deinde cum sit $\cs-n\phi=\cs n\phi$, haec conuenientia statim ex praesente forma
+elucet, quippe quae eadem manet, etiamsi loco $n$ scribatur $-n$.
+
+§. 29. Examinemus nunc etiam aliquot casus simpliciores, ac primo quidem sumamus $n=1$ reperieturque:
+\page[17]{70}
+\[2\cs\phi=\left\{\begin{aligned}
+x&-\tfrac1x-\tfrac1{x^3}-\tfrac2{x^5}-\tfrac5{x^7}-\tfrac{14}{x^9}-\tfrac{42}{x^{11}}-\text{ etc.}\\
+&\phantom{{}-{}}\tfrac1x+\tfrac1{x^3}+\tfrac2{x^5}+\tfrac5{x^7}+\tfrac{14}{x^9}+\tfrac{42}{x^{11}}+\text{ etc.}
+\end{aligned}\right\}=x,\]
+vbi series posterior manifesto terminos superfluos prioris tollit, ita vt prodeat $2\cs\phi=x$. Ponamus etiam $n=2$ ac
+reperiemus:
+\[2\cs2\phi=\left\{\begin{aligned}
+xx-2&-\tfrac1{xx}-\tfrac2{x^4}-\tfrac5{x^6}-\tfrac{14}{x^8}-\tfrac{42}{x^{10}}-\text{ etc.}\\
+&\phantom{{}-{}}\tfrac1{xx}+\tfrac2{x^4}+\tfrac5{x^6}+\tfrac{14}{x^8}+\tfrac{42}{x^{10}}+\text{ etc.}
+\end{aligned}\right\}=xx-2.\]
+Sit etiam $n=3$ ac reperiemus
+\[2\cs3\phi=\left\{\begin{aligned}
+x^3-3x+\tfrac0x&-\tfrac1{x^3}-\tfrac3{x^5}-\tfrac9{x^7}-\tfrac{28}{x^9}-\text{ etc.}\\
+&+\tfrac1{x^3}+\tfrac3{x^5}+\tfrac9{x^7}+\tfrac{28}{x^9}+\text{ etc.}
+\end{aligned}\right\}=x^3-3x.\]
+
+§. 30. Ex his exemplis satis manifestum est quoties numerus $n$ fuerit integer positiuus, tum omnes terminos, quos supra
+tanquam inutiles reiicere iussimus, hic sponte per seriem posteriorem auferri. Praeterea vero hic nullum dubium superesse
+potest, quin etiam pro omnibus numeris fractis loco $n$ assumtis veritas sit proditura. Sit enim $n=\frac12$ ac fiet:
+\[2\cs\tfrac12\phi=\left\{\begin{aligned}
+&\surd x-\tfrac1{2x\surd x}-\tfrac5{8x^3\surd x}-\tfrac{21}{16x^5\surd x}-\text{ etc.}\\
+&\tfrac1{\surd x}+\tfrac1{2xx\surd x}+\tfrac7{8x^4\surd x}+\text{ etc.}
+\end{aligned}\right\},\]
+hae duae autem series permixtae eam ipsam seriem producunt, quam supra §. 5.\ indicauimus.
+
+\head{Theorema.}
+
+\textit{Quoties $n$ est numerus integer positiuus, tum omnes termini fracti prioris seriei a serie posteriore destruuntur,
+ita vt tantum remaneant termini integri prioris seriei, quibus adeo valor ipsius $2\cs n\phi$ exprimetur.}
+
+\page[18]{71}
+\head{Demonstratio.}
+
+§. 31. Contemplemur accuratius priorem seriem a termino $x^n$ incipientem, in qua cum signa $+$ et $-$ alternentur, ne hinc
+sequens ratiocinium turbetur, hanc seriem hoc modo repraesentemus:
+\[x^n-\tfrac n1x^{n-2}-\tfrac{n(3-n)}{1\cdot2}x^{n-4}-\tfrac{n(4-n)(5-n)}{1\cdot2\cdot3}x^{n-6}-\text{ etc.}\]
+Nunc autem breuitatis gratia singulos hos coëfficientes sequentibus characteribus designemus:
+\[x^n-[n-2]x^{n-2}-[n-4]x^{n-4}-[n-6]x^{n-6}-[n-8]x^{n-8}-\text{ etc.}\]
+sicque erit
+\begin{align*}
+[n-2]&=\tfrac n1;\\
+[n-4]&=\tfrac{n(3-n)}{1\cdot2};\\
+[n-6]&=\tfrac{n(4-n)(5-n)}{1\cdot2\cdot3};\\
+[n-8]&=\tfrac{n(5-n)(6-n)(7-n)}{1\cdot2\cdot3\cdot4};\\
+[n-10]&=\tfrac{n(6-n)(7-n)(8-n)(9-n)}{1\cdot2\cdot3\cdot4\cdot5};\text{ etc.}
+\end{align*}
+
+§. 32. Hinc ergo in genere, si potestatis $x^{n-2i}$ coëfficientem per $-[n-2i]$ designemus, erit
+\[[n-2i]=\frac{n(i+1-n)(i+2-n)(i+3-n)\ .\ .\ .\ .\ (2i-1-n)}{1\cdot2\cdot3\cdot4\ .\ .\ .\ .\ i}.\]
+Scilicet ista forma composita erit ex $i$ factoribus, quorum primus semper est $\frac n1$; secundus $\frac{i+1-n}2$; tertius
+$=\frac{i+2-n}3$; quartus $=\frac{i+3-n}4$, donec perueniatur ad vltimum, qui est $\frac{2i-1-n}i$; vnde patet factorem
+quemlibet intermedium indici $\lambda$ respondentem fore $\frac{i+\lambda-1-n}\lambda$, si modo fuerit $\lambda<i$; tum vero
+sumto $\lambda=i$ prodibit factor vltimus $\frac{2i-1-n}i$. Hoc ergo modo pro qualibet potestate $x^{n-2i}$, eius
+coëfficientem, quem per $[n-2i]$ designamus, facile exhibere licebit. Ita potestatis $x^{n-20}$ coëfficiens erit
+\[[n-20]=\tfrac{n(11-n)(12-n)(13-n)(14-n)(15-n)(16-n)(17-n)(18-n)(19-n)}{1\cdot2\cdot3\cdot4\cdot5\cdot6\cdot7\cdot8\cdot9
+\cdot10},\]
+\page[19]{72}vnde patet, quoties $n$ fuerit numerus integer, siue 11, siue 12, siue 13, vsque ad 19, istum coëfficientem semper
+fore $=0$, atque hoc adeo in genere eueniet, quando $n$ fuerit numerus integer, vel $i+1$, vel $i+2$, vel $i+3$, vsque ad
+$2i-1$.
+
+§. 33. Sumamus nunc $i=n$, quae positio ergo locum habere nequit, nisi $n$ sit numerus integer, quandoquidem manifestum est
+loco $i$ alios numeros praeter integros accipi non posse. Hoc igitur modo obtinebitur coëfficiens potestatis $x^{-n}$, quem
+designamus per $-[-n]$, eritque:
+\[[-n]=\frac{n\cdot1\cdot2\cdot3\cdot4\cdot5\ .\ .\ .\ .\ .\ .\ n-1}{1\cdot2\cdot3\cdot4\cdot5\ .\ .\ .\ .\ .\ .\ .\ n},\]
+cuius expressionis valor manifesto est $=1$, ita vt terminus hinc natus sit $-1\cdot x^{-n}=-\dfrac1{x^n}$, qui terminus primum
+in fractis occurrit. Si enim capiatur $i<n$, vt tamen sit $n-2i$ numerus negatiuus, coëfficientes, vt supra vidimus, erunt
+$=0$, namque sumto $i=n-1$, iam factor secundus euanescit; sumto autem $i=n-2$, tertius euanescit; quartus deinde si $i=n-3$
+et ita porro, sicque omnes termini hunc praecedentes erunt integri.
+
+§. 34. Quaeramus nunc etiam terminos hunc: $-\dfrac1{x^n}$ sequentes, ac pro secundo erit $i=n+1$, vnde potestatis
+$x^{-n-2}$ coëfficiens erit
+\[-\frac{n\cdot2\cdot3\cdot4\cdot5\ .\ .\ .\ .\ .\ .\ n+1}{1\cdot2\cdot3\cdot4\ .\ .\ .\ .\ .\ .\ .\ n+1}
+\text{\sic{${}={}$}}n,\]
+\note{Read $=-n$, as the next line requires.}ita vt potestatum negatiuarum secunda sit $-\dfrac n{x^{n+2}}$. Simili modo pro
+tertio termino sit $i=n+2$, et potestatis $x^{-n-4}$ coëfficiens erit
+\[-\frac{n\cdot3\cdot4\cdot5\cdot6\ .\ .\ .\ .\ .\ .\ n+3}{1\cdot2\cdot3\cdot4\cdot5\ .\ .\ .\ .\ .\ .\ n+2}
+=-\frac{n(n+3)}{1\cdot2}.\]
+\page[20]{73}Sit nunc $i=n+3$, ac potestatis $x^{-n-6}$ coëfficiens erit
+\[-\frac{n\cdot4\cdot5\cdot6\cdot7\ .\ .\ .\ .\ (n+5)}{1\cdot2\cdot3\cdot4\ .\ .\ .\ .\ .\ (n+3)}
+=-\frac{n(n+4)(n+5)}{1\cdot2\cdot3}.\]
+Eodem modo euidens est potestatis $x^{-n-8}$ coëfficientem fore
+\[-\frac{n\cdot5\cdot6\cdot7\cdot8\ .\ .\ .\ .\ (n+7)}{1\cdot2\cdot3\cdot4\ .\ .\ .\ .\ .\ (n+4)}
+=-\frac{n(n+5)(n+6)(n+7)}{1\cdot2\cdot3\cdot4}.\]
+
+§. 35. Ex his igitur manifestum est terminos fractos, ad quos prima series perducit, fore
+\[-\frac1{x^n}-\frac n1\cdot\frac1{x^{n+2}}-\frac{n(n+3)}{1\cdot2}\cdot\frac1{x^{n+4}}-\frac{n(n+4)(n+5)}{1\cdot2\cdot3}
+\cdot\frac1{x^{n+6}}-\text{ etc.}\]
+Cum igitur altera series pro $2\cs n\phi$ adiicienda sit
+\[\frac1{x^n}+\frac n1\cdot\frac1{x^{n+2}}+\frac{n(n+3)}{1\cdot2}\cdot\frac1{x^{n+4}}+\frac{n(n+4)(n+5)}{1\cdot2\cdot3}
+\cdot\frac1{x^{n+6}}+\text{ etc.}\]
+nunc firmiter a nobis est euictum, omnes terminos fractos prioris seriei per seriem posteriorem penitus tolli, ita vt ex serie
+priore termini tantum integri relinquantur, quibus valor ipsius $2\cs n\phi$ exprimatur. Ex ipsa autem demonstratione apparet,
+hanc destructionem locum habere non posse, nisi exponens $n$ fuerit numerus integer. Pro exponentibus igitur fractis ambas
+illas series in infinitum continuari oportet, quippe quae iunctim sumtae demum valorem pro $2\cs n\phi$ exhibebunt; sicque omnia
+sunt perspicua, quae initio circa necessarias restrictiones formulae pro cosinibus datae sunt tradita.
+
+§. 36. Hic autem imprimis notasse iuuabit, valorem vtriusque seriei seorsim sumtae reuera esse imaginarium. Vidimus enim
+priorem seriem natam esse ex euolutione formulae $\Rp^n$, posteriorem vero ex euolutione huius: $\Rm^n$, posito
+$z=\cs\phi$; tum autem prior formula transformatur in hanc: $\cs n\phi+\surd-1\sn n\phi$, \page[21]{74}posterior vero in
+hanc: $\cs n\phi-\surd-1\sn n\phi$, quarum vtraque manifesto est imaginaria, earum tamen summa praebet $2\cs n\phi$; sin autem
+posteriorem a priore auferamus, relinquetur $2\surd-1\sn n\phi$, cui formulae ergo aequaretur differentia nostrarum serierum;
+vnde patet sinum anguli multipli $n\phi$ hoc modo per series realiter exprimi non posse, cui incommodo autem remedium
+afferemus in sequente problemate.
+
+\head{Problema 5.}
+
+\textit{Proposita aequatione differentio-differentiali}
+\[\pd\pd s(zz-1)+z\pd z\pd s-nns\pd z^2=0,\]
+\textit{si ponatur $s=v\surd(zz-1)$, valorem huius quantitatis $v$ per seriem exprimere.}
+
+\head{Solutio.}
+
+§. 37. Quod ad expressionem finitam huius quantitatis $v$ attinet, ea sponte patet ex valore finito pro ipsa quantitate $s$
+inuento, cum sit
+\[v\surd(zz-1)=f\Rp^n+g\Rm^n.\]
+Nunc autem nobis propositum est valorem ipsius $v$ per eiusmodi seriem inuestigare, cuius termini etiam per potestates ipsius
+$z$ pariter descendentes progrediantur, quam ergo seriem ex ipsa aequatione proposita deduci oportet, postquam scilicet loco
+$s$ valor $v\surd(zz-1)$ fuerit introductus.
+
+§. 38. Quo autem hanc substitutionem facilius facere queamus, sumamus logarithmos $ls=lv+\frac12l(zz-1)$, vnde differentiando
+nanciscimur $\frac{\pd s}s=\frac{\pd v}v+\frac{z\pd z}{zz-1}$, quae aequatio denuo differentiata praebet:
+\[\frac{s\pd\pd s-\pd s^2}{ss}=\frac{\pd\pd v}v-\frac{\pd v^2}{vv}+\frac{\pd z^2}{zz-1}-\frac{2zz\pd z^2}{(zz-1)^2}.\]
+\page[22]{75}Iam addatur vtrinque
+\[\frac{\pd s^2}{ss}=\frac{\pd v^2}{vv}+\frac{2z\pd z\pd v}{v(zz-1)}+\frac{zz\pd z^2}{(zz-1)^2},\]
+atque obtinebimus
+\begin{align*}
+\frac{\pd\pd s}s&=\frac{\pd\pd v}v+\frac{\pd z^2}{zz-1}-\frac{zz\pd z^2}{(zz-1)^2}+\frac{2z\pd z\pd v}{v(zz-1)},\text{ siue}\\
+\frac{\pd\pd s}s&=\frac{\pd\pd v}v+\frac{2z\pd z\pd v}{v(zz-1)}-\frac{\pd z^2}{(zz-1)^2}.
+\end{align*}
+
+§. 39. Aequatio autem proposita per $s$ diuisa fit
+\[\frac{\pd\pd s}s(zz-1)+\frac{z\pd z\pd s}s-nn\pd z^2=0,\]
+eaque facta substitutione induet sequentem formam:
+\[\frac{\pd\pd v}v(zz-1)+\frac{3z\pd z\pd v}v-(nn-1)\pd z^2=0,\]
+quae ducta in $\frac v{\pd z^2}$ dabit
+\[\frac{\pd\pd v}{\pd z^2}(zz-1)+\frac{3z\pd v}{\pd z}-v(nn-1)=0,\]
+atque ex hac aequatione seriem desideratam pro $v$ elici oportebit.
+
+§. 40. Hic igitur iterum ante omnia primum terminum inuestigare debemus, quem in finem statuamus
+\[v=\mathrm Az^\lambda+\mathrm Bz^{\lambda-2}+\mathrm Cz^{\lambda-4}\text{ etc.}\]
+et cum sit
+\begin{align*}
+\frac{\pd v}{\pd z}&=\lambda\mathrm Az^{\lambda-1}+(\lambda-2)\mathrm Bz^{\lambda-3}\text{ etc.}\\
+\frac{\pd\pd v}{\pd z^2}&=\lambda(\lambda-1)\mathrm Az^{\lambda-2}+(\lambda-2)(\lambda-3)\mathrm Bz^{\lambda-4}+\text{ etc.}
+\end{align*}
+facta substitutione orietur sequens aequalitas:
+\begin{align*}
+0=\lambda(\lambda-1)\mathrm Az^\lambda&+(\lambda-2)(\lambda-3)\mathrm Bz^{\lambda-2}+\text{ etc.}\\
+&-\lambda(\lambda-1)\mathrm Az^{\lambda-2}-\text{ etc.}\\
+3\lambda\mathrm Az^\lambda&+3(\lambda-2)\mathrm Bz^{\lambda-2}+\text{ etc.}\\
+-(nn-1)\mathrm Az^\lambda&-(nn-1)\mathrm Bz^{\lambda-2}-\text{ etc.}
+\end{align*}
+Vt nunc prima potestas $z^\lambda$ sponte tollatur, necesse est vt \page[23]{76}sit $\lambda(\lambda-1)+3\lambda-nn+1=0$, siue
+$(\lambda+1)^2-nn=0$, hincque duo valores pro $\lambda$ reperiuntur: $\lambda=-n-1$ et $\lambda=n-1$; vnde sequitur pro valore
+completo ipsius $v$ exprimendo requiri duas series infinitas, quas sequenti modo referamus:
+\[v=\left\{\begin{aligned}
+&\phantom{{}+{}}\mathrm Az^{n-1}-\mathrm Bz^{n-3}+\mathrm Cz^{n-5}-\mathrm Dz^{n-7}+\mathrm Ez^{n-9}-\text{ etc.}\\
+&+\fA z^{-n-1}-\mathfrak Bz^{-n-3}+\mathfrak Cz^{-n-5}-\mathfrak Dz^{-n-7}+\mathfrak Ez^{-n-9}-\text{ etc.}
+\end{aligned}\right.\]
+quarum autem sufficiet priorem determinasse, quoniam posterior inde nascitur, scribendo $-n$ loco $n$; quamobrem habebimus vt
+sequitur:
+\begin{align*}
+v&=\mathrm Az^{n-1}-\mathrm Bz^{n-3}+\mathrm Cz^{n-5}-\mathrm Dz^{n-7}+\mathrm Ez^{n-9}-\text{ etc.}\\
+\frac{\pd v}{\pd z}&=(n-1)\mathrm Az^{n-2}-(n-3)\mathrm Bz^{n-4}+(n-5)\mathrm Cz^{n-6}-\text{ etc.}\\
+\frac{\pd\pd v}{\pd z^2}&=(n-1)(n-2)\mathrm Az^{n-3}-(n-3)(n-4)\mathrm Bz^{n-5}+\text{ etc.}
+\end{align*}
+
+§. 41. Fiat nunc substitutio in singulis terminis nostrae aequationis sequenti modo:
+\[\begin{array}{r@{}r@{}r@{}r@{}l}
+&z^{n-1}\quad&z^{n-3}\quad&z^{n-5}\quad\\[3pt]
+\frac{zz\pd\pd v}{\pd z^2}={}&(n-1)(n-2)\mathrm A&{}-(n-3)(n-4)\mathrm B&{}+(n-5)(n-6)\mathrm C&{}-\text{etc.}\\[3pt]
+-\frac{\pd\pd v}{\pd z^2}={}&&{}-(n-1)(n-2)\mathrm A&{}+(n-3)(n-4)\mathrm B&{}-\text{etc.}\\[3pt]
+\frac{3z\pd v}{\pd z}={}&{}+3(n-1)\mathrm A&{}-3(n-3)\mathrm B&{}+3(n-5)\mathrm C&{}-\text{etc.}\\[3pt]
+nnv={}&{}-nn\mathrm A&{}+nn\mathrm B&{}-nn\mathrm C&{}+\text{etc.}\\[3pt]
+{}+v={}&{}+\mathrm A&{}-\mathrm B&{}+\mathrm C&{}-\text{etc.}\\[3pt]\hline
+0={}&0\mathrm A&{}+4(n-1)\mathrm B&{}-8(n-2)\mathrm C&{}+\text{etc.}\\[3pt]
+&&{}-(n-1)(n-2)\mathrm A&{}+(n-3)(n-4)\mathrm B&{}-\text{etc.}
+\end{array}\]
+
+§. 42. Cum nunc singularum potestatum coëfficientes se destruere debeant, per primum $\mathrm A$, qui arbitrio nostro
+relinquitur, sequentes omnes hoc modo determinabuntur:
+\page[24]{77}
+\begin{align*}
+\mathrm B&=\tfrac{(n-2)}4\mathrm A;\\
+\mathrm C&=\tfrac{(n-3)(n-4)}{8(n-2)}\mathrm B=\tfrac{(n-3)(n-4)}{4\cdot8}\mathrm A;\\
+\mathrm D&=\tfrac{(n-5)(n-6)}{12(n-3)}\mathrm C=\tfrac{(n-4)(n-5)(n-6)}{4\cdot8\cdot12}\mathrm A;\\
+\mathrm E&=\tfrac{(n-7)(n-8)}{16(n-4)}\mathrm D=\tfrac{(n-5)(n-6)(n-7)(n-8)}{4\cdot8\cdot12\cdot16}\mathrm A;\\
+&\qquad\text{etc.}
+\end{align*}
+sicque prior series pro quantitate $v$ erit
+\[\mathrm Az^{n-1}-\tfrac{(n-2)}4\mathrm Az^{n-3}+\tfrac{(n-3)(n-4)}{4\cdot8}\mathrm Az^{n-5}-\text{ etc.}\]
+
+§. 43. Ex hac autem serie altera sponte eruitur, si modo loco $\mathrm A$ scribamus $\fA$ et $-n$ loco $n$, vnde valor completus
+ipsius $v$ binis sequentibus seriebus exprimetur:
+\[v=\left\{\begin{aligned}
+&\phantom{{}+{}}\mathrm A(z^{n-1}-\tfrac{(n-2)}4z^{n-3}+\tfrac{(n-3)(n-4)}{4\cdot8}z^{n-5}-\text{ etc.})\\
+&+\fA(z^{-n-1}+\tfrac{(n+2)}4z^{-n-3}+\tfrac{(n+3)(n+4)}{4\cdot8}z^{-n-5}+\text{ etc.})
+\end{aligned}\right\}.\]
+
+§. 44. Nunc autem superest, vt istam formam per series inuentam cum forma finita
+\[v\surd(zz-1)=f\Rp^n+g\Rp^{-n},\]
+concordem reddamus, quem in finem tribuamus ipsi $z$ valorem infinite magnum, quandoquidem hoc modo in binis seriebus prae
+terminis primis omnes sequentes euanescunt, ita vt hinc fit $v=\mathrm Az^{n-1}+\fA z^{-n-1}$; at vero ex forma finita, ob
+$\surd(zz-1)=z$, erit $vz=f(2z)^n+g(2z)^{-n}$, ideoque $v=2^nfz^{n-1}+\dfrac g{2^nz^{n+1}}$, qua forma cum illa comparata euidens
+est sumi debere $\mathrm A=2^nf$ et $\fA=\dfrac g{2^n}$.
+
+\page[25]{78}
+\head{Problema 6.}
+
+\textit{Proposito angulo quocunque $\phi$ inuenire formam generalem pro sinibus angulorum quorumuis multiplorum.}
+
+\head{Solutio.}
+
+§. 45. Statuatur vt ante $z=\cs\phi$, eritque $\surd(zz-1)=+\surd-1\sn\phi$, hincque porro
+\begin{align*}
+\Rp^n&=\cs n\phi+\surd-1\sn n\phi\text{ et}\\
+\Rm^n&=\cs n\phi-\surd-1\sn n\phi.
+\end{align*}
+Nunc igitur ex forma finita habebimus
+\begin{align*}
+s=v\surd-1\sn\phi&=f(\cs n\phi+\surd-1\sn n\phi)\\
+&\quad+g(\cs n\phi-\surd-1\sn n\phi).
+\end{align*}
+Faciamus iam $f=1$ et $g=-1$, ac prodibit
+\[s=v\surd-1\sn\phi=2\surd-1\sn n\phi,\]
+sicque erit $2\sn n\phi=v\sn\phi$.
+
+§. 46. Cum nunc sit $f=1$ et $g=-1$, erit $\mathrm A=2^n$ et $\fA=-\dfrac1{2^n}$, vnde pro $v$ binas sequentes series
+nanciscimur:
+\[v=\left\{\begin{aligned}
+&\phantom{{}-{}}2(2z)^{n-1}-\tfrac{2(n-2)}1(2z)^{n-3}+\tfrac{2(n-3)(n-4)}{1\cdot2}(2z)^{n-5}-\text{ etc.}\\
+&-2(2z)^{-n-1}\text{\sic{${}+{}$}}\tfrac{2(n+2)}1(2z)^{-n-3}-\tfrac{2(n+3)(n+4)}{1\cdot2}(2z)^{-n-5}
+\text{\sic{${}+{}$}}\text{ etc.}
+\end{aligned}\right\}.\]
+\note{In the second line all the signs must be $-$, as follows from $\mathfrak A=-\frac1{2^n}$ and §.~43 (the third is
+right); the formula of p.~79 has it correctly.}Ponamus nunc, vt supra fecimus, $x=2\cs\phi$, vt $2z=x$, tum vero insuper
+$y=2\sn\phi$, et quoniam inuenimus $2\sn n\phi=v\sn\phi=\frac12vy$, tantum opus est series superiores pro $v$ inuentas per
+$\frac12y$ multiplicare, hocque modo sequentem expressionem generalem pro sinibus angulorum multiplorum obtinebimus:
+\page[26]{79}
+\[2\sn n\phi=\left\{\begin{aligned}
+&\phantom{{}-{}}y[x^{n-1}-\tfrac{(n-2)}1x^{n-3}+\tfrac{(n-3)(n-4)}{1\cdot2}x^{n-5}-\text{ etc.}]\\
+&-y[x^{-n-1}+\tfrac{(n+2)}1x^{-n-3}+\tfrac{(n+3)(n+4)}{1\cdot2}x^{-n-5}+\text{ etc.}]
+\end{aligned}\right\},\]
+haecque expressio veritati erit consentanea, quicunque valores litterae $n$ tribuantur, siue positiui siue negatiui, siue integri
+siue fracti;\note{For fractional $n$ under the same restriction as the formula for the cosine: see the note on §.~28.} vnde patet
+formulam initio datam hoc defectu laborare, quod ibi series posterior est omissa. Primo autem statim patet, si $n=0$, vtique
+prodire $2\sn n\phi=0$, propterea quod singuli termini binarum serierum se mutuo tollunt; deinde etiam clarum est, pro numeris
+negatiuis $n$ sinus etiam negatiuos prodire.
+
+§. 47. Euoluamus nunc etiam aliquot casus pro numeris integris, ac primo quidem sit $n=1$, eritque
+\[2\sn\phi=\left\{\begin{aligned}
+y(1&+\tfrac1{xx}+\tfrac3{x^4}+\tfrac{10}{x^6}+\tfrac{35}{x^8}+\text{ etc.})\\
+-y\ &\phantom{{}+{}}(\tfrac1{xx}+\tfrac3{x^4}+\tfrac{10}{x^6}+\tfrac{35}{x^8}+\text{ etc.})
+\end{aligned}\right\},\]
+sicque binis seriebus iunctis fiet $2\sn\phi=y$. Sit nunc $n=2$, eritque
+\[2\sn2\phi=\left\{\begin{aligned}
+y(x-0&+\tfrac1{x^3}+\tfrac4{x^5}+\tfrac{15}{x^7}+\tfrac{\text{\sic{$\scriptstyle35$}}}{x^9}+\text{ etc.})\\
+-y\quad&\phantom{{}+{}}(\tfrac1{x^3}+\tfrac4{x^5}+\tfrac{15}{x^7}+\tfrac{\text{\sic{$\scriptstyle35$}}}{x^9}+\text{ etc.})
+\end{aligned}\right\}.\]
+\note{In both lines read $\frac{56}{x^9}$: the coefficient is $\frac{4\cdot5\cdot6\cdot7\cdot8}{1\cdot2\cdot3\cdot4\cdot5}$.}Sit
+nunc etiam $n=3$, eritque
+\[2\sn3\phi=\left\{\begin{aligned}
+y(xx-1+0&+\tfrac1{x^4}+\tfrac5{x^6}+\tfrac{21}{x^8}+\tfrac{84}{x^{10}}+\text{ etc.})\\
+-y\quad&\phantom{{}+{}}(\tfrac1{x^4}+\tfrac5{x^6}+\tfrac{21}{x^8}+\tfrac{84}{x^{10}}+\text{ etc.})
+\end{aligned}\right\},\]
+ideoque $2\sn3\phi=y(xx-1)$. Ponatur etiam $n=4$, eritque
+\[2\sn4\phi=\left\{\begin{aligned}
+y(x^3-2x+0+0&+\tfrac1{x^5}+\tfrac6{x^7}+\tfrac{28}{x^9}+\text{ etc.})\\
+-y\quad&\phantom{{}+{}}(\tfrac1{x^5}+\tfrac6{x^7}+\tfrac{28}{x^9}+\text{ etc.})
+\end{aligned}\right\},\]
+ideoque $2\sn4\phi=y(x^3-2x)$.
+
+\page[27]{80}§. 48. Ex his exemplis iam satis elucet, posteriorem seriem in priori omnes terminos fractos destruere, ita vt
+sufficiat ex priore serie solos terminos integros sumsisse, quoties scilicet numerus $n$ fuerit integer; hocque adeo facile in
+genere simili modo demonstrari posset, quo vsi sumus pro cosinibus, superfluumque foret similem demonstrationem hic adornare.
+Caeterum in hac euolutione singulare phaenomenon se exerit, quod non parum suspectum videri queat, in eo consistens, quod ad
+consensum serierum infinitarum cum valore integrali finito stabiliendum, vsi sumus casu quo $z=\infty$, quae positio instituto
+nostro, quo loco $z$ cosinum anguli assumimus, maxime aduersatur. Verum si perpendamus istum consensum in genere esse constitutum,
+sine vllo respectu habito ad applicationem angulorum, omnia dubia sponte euanescere debent, imprimis cum iam plenissimus consensus
+cum veritate \sic{luculanter}\note{For \emph{luculenter}.} elucescat.
+
+\end{document}
