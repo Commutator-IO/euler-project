@@ -207,6 +207,7 @@
 | [381](transcripts/E381/E381.tex) | Sur les avantages des verres objectifs composés de deux verres simples | Mémoires de l'académie des sciences de Berlin [18] (1769) | 249–Pl. VIII | Claude (API), 2026-12-22 | 1 | 2 |
 | [382](transcripts/E382/E382.tex) | Remarques sur l'effet du frottement dans l'équilibre | Mémoires de l'académie des sciences de Berlin 18 (1769) | 265–278 | Claude (API), 2026-12-22 | 9 | 0 |
 | [390](transcripts/E390/E390.tex) | Considerationes de traiectoriis orthogonalibus | Novi Comm. Acad. Petrop. 14 (1770) | 46–71 | Claude, 2026-12-24 | 12 | 0 |
+| [391](transcripts/E391/E391.tex) | De formulis integralibus duplicatis | Novi Comm. Acad. Petrop. 14 (1770) | 72–103 (92–93 not in the scan) | Claude, 2026-12-24 | 7 | 2 |
 | [392](transcripts/E392/E392.tex) | Evolutio insignis paradoxi circa aequalitatem superficierum | Novi Comm. Acad. Petrop. 14 (1770) | 104–128 | Claude, 2026-12-24 | 15 | 3 |
 | [394](transcripts/E394/E394.tex) | De partitione numerorum in partes tam numero quam specie datas | Novi Comm. Acad. Petrop. 14 (1770) | 168–187 | Claude, 2026-12-23 | 6 | 2 |
 | [395](transcripts/E395/E395.tex) | De inventione quotcunque mediarum proportionalium citra radicum extractionem | Novi Comm. Acad. Petrop. 14 (1770) | 188–214 | Claude, 2026-12-24 | 11 | 2 |
@@ -222,6 +223,7 @@
 | [423](transcripts/E423/E423.tex) | Considerationes cyclometricae |  | 160–170 | Claude (API), 2026-12-22 | 2 | 5 |
 | [428](transcripts/E428/E428.tex) | Observationes circa bina biquadrata, quorum summam in duo alia biquadrata resolvere liceat | Novi Comm. Acad. Petrop. 17 (1773) | 64–69 | Claude, 2026-12-22 | 5 | 0 |
 | [430](transcripts/E430/E430.tex) | Observationes circa aequationem differentialem y dy + My dx + N dx = 0 | Novi Comm. Acad. Petrop. 17 (1773) | 105–124 | Claude (API), 2026-12-22 | 8 | 1 |
+| [431](transcripts/E431/E431.tex) | Consideratio aequationis differentio-differentialis (a+bx)ddz + (c+ex)dxdz/x + (f+gx)zdx²/xx = 0 | Novi Comm. Acad. Petrop. 17 (1773) | 125–154 | Claude, 2026-12-24 | 46 | 5 |
 | [435](transcripts/E435/E435.tex) | De collisione corporum pendulorum, tam obliqua, quam motu gyratorio perturbata | Novi Comm. Acad. Petrop. 17 (1773) | 315–332 | Claude (API), 2026-12-22 | 15 | 3 |
 | [436](transcripts/E436/E436.tex) | De vera tautochrona in fluido | Novi Comm. Acad. Petrop. 17 (1773) | 333–348 | Claude (API), 2026-12-22 | 6 | 7 |
 | [437](transcripts/E437/E437.tex) | De tautochrona in medio rarissimo, quod resistit in ratione multiplicata quacunque celeritatis | Novi Comment. Acad. Petrop. 17 (1773) | 349–361 | Claude (API), 2026-12-22 | 11 | 6 |
@@ -482,6 +484,7 @@
 | [754](transcripts/E754/E754.tex) | Problème de géométrie résolu par l'analyse de Diophante | Mém. Acad. Sci. St.-Pétersbourg 7 (1820) | 3–9 | Claude, 2026-12-22 | 6 | 0 |
 | [755](transcripts/E755/E755.tex) | De casibus, quibus formulam x<sup>4</sup>+mxxyy+y<sup>4</sup> ad quadratum reducere licet | Mémoires de l'académie des sciences de St.-Pétersbourg 7 (1820) | 10–22 | Claude (API), 2026-12-22 | 25 | 2 |
 | [756](transcripts/E756/E756.tex) | Solutio problematis mechanici non parum curiosi | Mémoires de l'académie des sciences de St.-Pétersbourg 7 (1820) | 23–32 | Claude (API), 2026-12-22 | 6 | 4 |
+| [757](transcripts/E757/E757.tex) | De problemate traiectoriarum orthogonalium ad superficies translato | Mém. Acad. Sci. St.-Pétersbourg 7 (1820) | 33–60 | Claude, 2026-12-24 | 39 | 2 |
 | [758](transcripts/E758/E758.tex) | De binis formulis speciei xx+myy et xx+nyy inter se concordibus et discordibus | Mémoires de l’académie des sciences de St.-Pétersbourg 8 (1822) | 3–16 | Claude (API), 2026-12-22 | 13 | 5 |
 | [759](transcripts/E759/E759.tex) | Investigatio accuratior circa brachystochronas | Mémoires de l’académie des sciences de St.-Pétersbourg 8 (1822) | 17–28 | Claude (API), 2026-12-22 | 13 | 0 |
 | [760](transcripts/E760/E760.tex) | De vera brachystochrona seu linea celerrimi descensus in medio resistente | Mémoires de l'académie des sciences de St.-Pétersbourg 8 (1822) | 29–40 | Claude (API), 2026-12-22 | 9 | 0 |
