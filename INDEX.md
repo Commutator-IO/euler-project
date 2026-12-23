@@ -115,6 +115,7 @@
 | [169](transcripts/E169/E169.tex) | Sur le point de rebroussement de la seconde espèce de Mr. le Marquis de l'Hôpital | Mémoires de l'académie des sciences de Berlin 5 (1751) | 203–221 | Claude (API), 2026-12-22 | 8 | 6 |
 | [172](transcripts/E172/E172.tex) | De la parallaxe de la lune tant par rapport à sa hauteur qu'à son azimuth, dans l'hypothèse de la terre sphéroidique | Mémoires de l'académie des sciences de Berlin 5 (1751) | 326–338 | Claude (API), 2026-12-22 | 11 | 3 |
 | [175](transcripts/E175/E175.tex) | Découverte d'une loi tout extraordinaire des nombres, par rapport à la somme de leurs diviseurs | Opera postuma 1 (1862); first in Bibliothèque impartiale 3 (1751), 10–31 | 76–84 | Claude, 2026-12-23 | 3 | 0 |
+| [178](transcripts/E178/E178.tex) | Réflexions sur les divers dégrés de lumière du soleil et des autres corps célestes | Mém. Acad. Berlin 6 (1752) | 280–310 | Claude, 2026-12-24 | 16 | 0 |
 | [180](transcripts/E180/E180.tex) | Avertissement au sujet des Recherches sur la Précession des Équinoxes | Mémoires de l'académie des sciences de Berlin 6 (1752) | 412–412 | Claude (API), 2026-12-22 | 0 | 0 |
 | [182](transcripts/E182/E182.tex) | Lettre de M. Euler à M. Merain | Mémoires de l'académie des sciences de Berlin [6] (1750), 1752 | 520–532 | Claude (API), 2026-12-22 | 14 | 3 |
 | [183](transcripts/E183/E183.tex) | Part of a letter to the Rev. Mr. Caspar Wetstein, concerning the gradual approach of the Earth to the Sun | Phil. Trans. (1752) | 203–205 | Claude, 2026-12-22 | 0 | 0 |
@@ -273,10 +274,12 @@
 | [494](transcripts/E494/E494.tex) | De figura quam ventus fluido stagnanti inducere valet | Acta Acad. Petrop. 1777: I (1778) | 190–194 | Claude, 2026-12-22 | 13 | 0 |
 | [495](transcripts/E495/E495.tex) | Considerationes super problemate astronomico in tomo commentarior. veter. IV. pertractato | Acta Acad. Petrop. 1777: I (1778) | 269–275 | Claude, 2026-12-22 | 11 | 1 |
 | [496](transcripts/E496/E496.tex) | De figura apparente annuli Saturni pro eius loco quocunque respectu terrae. Auctore L. Eulero | Acta Acad. Petrop. 1777: I (1778) | 276–287 | Claude (API), 2026-12-22 | 8 | 12 |
+| [497](transcripts/E497/E497.tex) | De apparitione et disparitione annuli Saturni | Acta Acad. Petrop. 1777: I (1778) | 288–316 | Claude, 2026-12-24 | 42 | 7 |
 | [498](transcripts/E498/E498.tex) | Extrait d'une lettre de M. Euler à M. Beguelin, en Mai 1778 | Nouv. Mém. Acad. Berlin 1776 (1779) | 337–339 | Claude, 2026-12-22 | 2 | 0 |
 | [499](transcripts/E499/E499.tex) | De integratione formulae ∫ (dx log x)/√(1-xx) ab x=0 ad x=1 extensa | Acta Acad. Petrop. 1777: II (1780) | 3–28 | Claude (API), 2026-12-22 | 17 | 12 |
 | [500](transcripts/E500/E500.tex) | De valore formulae integralis ∫(x<sup>a-1</sup> dx)/(log x)∙(1–x<sup>b</sup>)(1–x<sup>c</sup>)/(1–x<sup>n</sup>) a termino x=0 usque ad x=1 extensae | Acta Acad. Petrop. 1777: II (1780) | 29–47 | Claude (API), 2026-12-22 | 17 | 16 |
 | [501](transcripts/E501/E501.tex) | Considerationes circa brachystochronas | Acta Acad. Petrop. 1777: II (1780) | 70–88 | Claude (API), 2026-12-22 | 19 | 16 |
+| [502](transcripts/E502/E502.tex) | Sur l'effet de la réfraction dans les observations terrestres | Acta Acad. Petrop. 1777: II (1780) | 129–158 | Claude, 2026-12-24 | 32 | 7 |
 | [503](transcripts/E503/E503.tex) | De motu oscillatorio penduli cuiuscunque, dum arcus datae amplitudinis absolvit | Acta Acad. Petrop. 1777: II (1780) | 159–182 | Claude (API), 2026-12-22 | 29 | 11 |
 | [505](transcripts/E505/E505.tex) | De corporibus regularibus per doctrinam sphaericam determinatis; ubi simul nova methodus globos sive coelestes sive terrestres charta obducendi traditur | Acta Acad. Petrop. 1778: I (1780) | 3–19 | Claude (API), 2026-12-22 | 15 | 2 |
 | [507](transcripts/E507/E507.tex) | De infinities infinitis gradibus tam infinite magnorum quam infinite parvorum | Acta Acad. Petrop. 1778: I (1780) | 102–118 | Claude (API), 2026-12-22 | 4 | 3 |
