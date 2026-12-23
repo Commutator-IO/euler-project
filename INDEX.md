@@ -194,6 +194,8 @@
 | [337](transcripts/E337/E337.tex) | Probleme. Un corps étant attiré en raison réciproque quarrée des distances vers deux points fixes donnés trouver les cas où la courbe décrite par ce corps sera algébrique | Mémoires de l'académie des sciences de Berlin 16 (1767) | 228–249 | Claude (API), 2026-12-22 | 20 | 4 |
 | [345](transcripts/E345/E345.tex) | Integratio aequationis dx/√(A+Bx+Cx²+Dx³+Ex⁴) = dy/√(A+By+Cy²+Dy³+Ey⁴) | Novi Comm. Acad. Petrop. 12 (1768) | 3–16 | Claude, 2026-12-23 | 4 | 3 |
 | [346](transcripts/E346/E346.tex) | De arcubus curvarum aeque amplis eorumque comparatione | Novi Comm. Acad. Petrop. 12 (1768) | 17–41 | Claude, 2026-12-23 | 5 | 3 |
+| [349](transcripts/E349/E349.tex) | Disquisitio de vera lege refractionis radiorum diversicolorum | Novi Comm. Acad. Petrop. 12 (1768) | 166–194 | Claude, 2026-12-24 | 16 | 20 |
+| [350](transcripts/E350/E350.tex) | De novo microscopiorum genere ex sex lentibus composito | Novi Comm. Acad. Petrop. 12 (1768) | 195–223 | Claude, 2026-12-24 | 15 | 207 |
 | [352](transcripts/E352/E352.tex) | Remarques sur un beau rapport entre les séries des puissances tant directes que réciproques | Mémoires de l'académie des sciences de Berlin 17 (1768) | 83–106 | Claude (API), 2026-12-22 | 14 | 5 |
 | [355](transcripts/E355/E355.tex) | Nouvelle manière de perfectionner les verres objectifs des lunettes | Mémoires de l'académie des sciences de Berlin 17 (1768) | 181–Pl. VI | Claude (API), 2026-12-22 | 3 | 2 |
 | [356](transcripts/E356/E356.tex) | Détermination du champ apparent que découvrent tant les télescopes que les microscopes | Mémoires de l'académie des sciences de Berlin 17 (1768) | 191–Pl. VII | Claude (API), 2026-12-22 | 6 | 3 |
@@ -297,6 +299,7 @@
 | [533](transcripts/E533/E533.tex) | De motu oscillatorio pendulorum ex filo tenso dependentium | Acta Acad. Petrop. 1779: II (1783) | 95–105 | Claude (API), 2026-12-22 | 6 | 0 |
 | [534](transcripts/E534/E534.tex) | Dilucidationes super aliquot casus aequilibrii difficiliores | Acta Acad. Petrop. 1779: II (1783) | 106–115 | Claude (API), 2026-12-22 | 3 | 0 |
 | [535](transcripts/E535/E535.tex) | Determinatio omnium motuum, quos chorda tensa et uniformiter crassa recipere potest | Acta Acad. Petrop. 1779: II (1783) | 116–125 | Claude (API), 2026-12-22 | 1 | 2 |
+| [536](transcripts/E536/E536.tex) | De proprietatibus triangulorum mechanicis | Acta Acad. Petrop. 1779: II (1783) | 126–155 | Claude, 2026-12-24 | 25 | 7 |
 | [537](transcripts/E537/E537.tex) | De figura curvae elasticae contra obiectiones quasdam Illustris d'Alembert | Acta Acad. Petrop. 1779: II (1783) | 188–192 | Claude, 2026-12-22 | 5 | 0 |
 | [538](transcripts/E538/E538.tex) | Cautiones necessariae in determinatione motus planetarum observandae | Acta Acad. Petrop. 1779: II (1783) | 295–334 | Claude, 2026-12-24 | 36 | 18 |
 | [539](transcripts/E539/E539.tex) | Supplementum calculi integralis pro integratione formularum irrationalium | Acta Acad. Petrop. 1780: I (1783) | 3–31 | Claude, 2026-12-24 | 26 | 1 |
