@@ -110,6 +110,7 @@
 | [167](transcripts/E167/E167.tex) | Solutio problematis difficillimi a Fermatio propositi | Novi Comment. Acad. Petrop. 2 (1751) | 49–67 | Claude (API), 2026-12-22 | 18 | 8 |
 | [169](transcripts/E169/E169.tex) | Sur le point de rebroussement de la seconde espèce de Mr. le Marquis de l'Hôpital | Mémoires de l'académie des sciences de Berlin 5 (1751) | 203–221 | Claude (API), 2026-12-22 | 8 | 6 |
 | [172](transcripts/E172/E172.tex) | De la parallaxe de la lune tant par rapport à sa hauteur qu'à son azimuth, dans l'hypothèse de la terre sphéroidique | Mémoires de l'académie des sciences de Berlin 5 (1751) | 326–338 | Claude (API), 2026-12-22 | 11 | 3 |
+| [175](transcripts/E175/E175.tex) | Découverte d'une loi tout extraordinaire des nombres, par rapport à la somme de leurs diviseurs | Opera postuma 1 (1862); first in Bibliothèque impartiale 3 (1751), 10–31 | 76–84 | Claude, 2026-12-23 | 3 | 0 |
 | [180](transcripts/E180/E180.tex) | Avertissement au sujet des Recherches sur la Précession des Équinoxes | Mémoires de l'académie des sciences de Berlin 6 (1752) | 412–412 | Claude (API), 2026-12-22 | 0 | 0 |
 | [182](transcripts/E182/E182.tex) | Lettre de M. Euler à M. Merain | Mémoires de l'académie des sciences de Berlin [6] (1750), 1752 | 520–532 | Claude (API), 2026-12-22 | 14 | 3 |
 | [183](transcripts/E183/E183.tex) | Part of a letter to the Rev. Mr. Caspar Wetstein, concerning the gradual approach of the Earth to the Sun | Phil. Trans. (1752) | 203–205 | Claude, 2026-12-22 | 0 | 0 |
@@ -178,6 +179,8 @@
 | [334](transcripts/E334/E334.tex) | Recherches générales sur la mortalité et la multiplication du genre humain | Mémoires de l'académie des sciences de Berlin 16 (1767) | 144–164 | Claude (API), 2026-12-22 | 12 | 7 |
 | [335](transcripts/E335/E335.tex) | Sur les rentes viagères | Mémoires de l'académie des sciences de Berlin [16] (1767) | 165–175 | Claude (API), 2026-12-22 | 3 | 5 |
 | [337](transcripts/E337/E337.tex) | Probleme. Un corps étant attiré en raison réciproque quarrée des distances vers deux points fixes donnés trouver les cas où la courbe décrite par ce corps sera algébrique | Mémoires de l'académie des sciences de Berlin 16 (1767) | 228–249 | Claude (API), 2026-12-22 | 20 | 4 |
+| [345](transcripts/E345/E345.tex) | Integratio aequationis dx/√(A+Bx+Cx²+Dx³+Ex⁴) = dy/√(A+By+Cy²+Dy³+Ey⁴) | Novi Comm. Acad. Petrop. 12 (1768) | 3–16 | Claude, 2026-12-23 | 4 | 3 |
+| [346](transcripts/E346/E346.tex) | De arcubus curvarum aeque amplis eorumque comparatione | Novi Comm. Acad. Petrop. 12 (1768) | 17–41 | Claude, 2026-12-23 | 5 | 3 |
 | [352](transcripts/E352/E352.tex) | Remarques sur un beau rapport entre les séries des puissances tant directes que réciproques | Mémoires de l'académie des sciences de Berlin 17 (1768) | 83–106 | Claude (API), 2026-12-22 | 14 | 5 |
 | [355](transcripts/E355/E355.tex) | Nouvelle manière de perfectionner les verres objectifs des lunettes | Mémoires de l'académie des sciences de Berlin 17 (1768) | 181–Pl. VI | Claude (API), 2026-12-22 | 3 | 2 |
 | [356](transcripts/E356/E356.tex) | Détermination du champ apparent que découvrent tant les télescopes que les microscopes | Mémoires de l'académie des sciences de Berlin 17 (1768) | 191–Pl. VII | Claude (API), 2026-12-22 | 6 | 3 |
@@ -215,6 +218,7 @@
 | [445](transcripts/E445/E445.tex) | Novae demonstrationes circa resolutionem numerorum in quadrata | Acta Acad. Petrop. 1777: II (1780) | 48–69 | Claude (API), 2026-12-22 | 9 | 29 |
 | [447](transcripts/E447/E447.tex) | Summatio progressionum sin(φ<sup>λ</sup>) + sin(2φ<sup>λ</sup>) + sin(3φ<sup>λ</sup>) + ... + sin(nφ<sup>λ</sup>); cos(φ<sup>λ</sup>) + cos(2φ<sup>λ</sup>) + cos(3φ<sup>λ</sup>) + ... + cos(nφ<sup>λ</sup>) | Novi Comm. Acad. Petrop. 18 (1774) | 24–36 | Claude (API), 2026-12-22 | 11 | 1 |
 | [448](transcripts/E448/E448.tex) | Nova series infinita maxime convergens perimetrum ellipsis exprimens | Novi Comm. Acad. Petrop. 18 (1774) | 71–84 | Claude (API), 2026-12-22 | 8 | 9 |
+| [451](transcripts/E451/E451.tex) | Solutio problematis de inveniendo triangulo, in quo rectae ex singulis angulis latera opposita bisecantes sint rationales | Novi Comm. Acad. Petrop. 18 (1774) | 171–184 | Claude, 2026-12-23 | 47 | 0 |
 | [452](transcripts/E452/E452.tex) | Resolutio aequationis Ax<sup>2</sup> + 2Bxy + Cy<sup>2</sup> + 2Dx + 2Ey + F = 0 per numeros tam rationales quam integros | Novi Comm. Acad. Petrop. 18 (1774) | 185–197 | Claude (API), 2026-12-22 | 24 | 2 |
 | [453](transcripts/E453/E453.tex) | Insignes proprietates serierum sub hoc termino generali contentarum x = ½(a+b/√k)(p+q√k)^n + ½(a−b/√k)(p−q√k)^n | Novi Comm. Acad. Petrop. 18 (1774) | 198–217 | Opus 5.5, 2026-12-06 | 11 | 9 |
 | [455](transcripts/E455/E455.tex) | Determinatio motus oscillatorii in praecedente dissertatione pertracti, ex primus mechanicae principiis petita | Novi Commentarii Acad. Petrop. 18 (1774) | 268–288 | Claude (API), 2026-12-22 | 15 | 9 |
@@ -302,6 +306,7 @@
 | [582](transcripts/E582/E582.tex) | Uberior evolutio comparationis, quam inter arcus sectionum conicarum instituere licet | Acta Acad. Petrop. 1781: II (1785) | 23–44 | Claude (API), 2026-12-22 | 21 | 3 |
 | [584](transcripts/E584/E584.tex) | De insignibus proprietatibus unciarum binomii ad uncias quorumvis polynomiorum extensis | Acta Acad. Petrop. 1781: II (1785) | 76–89 | Claude (API), 2026-12-22 | 10 | 4 |
 | [586](transcripts/E586/E586.tex) | Considerationes super theoremate Fermatiano de resolutione numerorum in numeros polygonales | Opusc. anal. 2 (1785) | 3–15 | Opus 5.5, 2026-12-06 | 2 | 2 |
+| [588](transcripts/E588/E588.tex) | Investigatio formulae integralis ∫ xᵐ⁻¹dx/(1+xᵏ)ⁿ casu, quo post integrationem statuitur x = ∞ | Opuscula analytica 2 (1785) | 42–54 | Claude, 2026-12-23 | 10 | 8 |
 | [590](transcripts/E590/E590.tex) | Theoremata quaedam analytica, quorum demonstratio adhuc desideratur | Opuscula analytica 2 (1785) | 76–90 | Claude, 2026-12-22 | 5 | 3 |
 | [591](transcripts/E591/E591.tex) | De relatione inter ternas pluresve quantitates instituenda | Opuscula analytica 2 (1785) | 91–101 | Claude (API), 2026-12-22 | 2 | 7 |
 | [595](transcripts/E595/E595.tex) | Summatio fractionis continuae cuius indices progressionem arithmeticam constituunt dum numeratores omnes sunt unitates ubi simul resolutio aequationis Riccatianae per huiusmodi fractiones docetur | Opuscula analytica 2 (1785) | 217–239 | Claude, 2026-12-23 | 22 | 5 |
@@ -381,6 +386,7 @@
 | [690](transcripts/E690/E690.tex) | Evolutio formulae integralis ∫∂z(3+zz)/((1+zz)∜(1+6zz+z⁴)) per logarithmos et arcus circulares | Nova Acta Acad. Petrop. 9 (1795) | 127–131 | Claude, 2026-12-22 | 4 | 0 |
 | [691](transcripts/E691/E691.tex) | Problema geometricum quo inter omnes ellipses quae per data quatuor puncta traduci possunt ea quaeritur quae habet aream minimam | Nova Acta Acad. Petrop. 9 (1795) | 132–145 | Claude (API), 2026-12-22 | 11 | 1 |
 | [692](transcripts/E692/E692.tex) | Solutio problematis maxime curiosi, quo inter omnes ellipses, quae circa datum triangulum circumscribi possunt, ea quaeritur, cuius area sit omnium minima | Nova Acta Acad. Petrop. 9 (1795) | 146–153 | Claude, 2026-12-22 | 1 | 8 |
+| [693](transcripts/E693/E693.tex) | De centro similitudinis | Nova Acta Acad. Petrop. 9 (1795) | 154–165 | Claude, 2026-12-23 | 1 | 6 |
 | [694](transcripts/E694/E694.tex) | Ulterior disquitio de formulis integralibus imaginariis | Nova Acta Acad. Petrop. 10 (1797) | 3–19 | Claude (API), 2026-12-22 | 6 | 1 |
 | [695](transcripts/E695/E695.tex) | Integratio succincta formulae integralis maxime memorabilis ∫∂z/((3±zz)∛(1±3zz)) | Nova Acta Acad. Petrop. 10 (1797) | 20–26 | Claude, 2026-12-22 | 5 | 0 |
 | [696](transcripts/E696/E696.tex) | De casibus quibus hanc formulam x^4 + kxxyy + y^4 ad quadratum reducere licet | Nova Acta Acad. Petrop. 10 (1797) | 27–40 | Opus 5.5, 2026-12-06 | 7 | 7 |
@@ -409,6 +415,7 @@
 | [724](transcripts/E724/E724.tex) | Recherches sur quelques intégrations remarquables dans l'analyse des fonctions à deux variables connues sous le nom de différences partielles | Nova Acta Acad. Petrop. 15 (1806) | 3–28 | Claude (API), 2026-12-22 | 35 | 7 |
 | [725](transcripts/E725/E725.tex) | Illustratio paradoxi circa progressionem numerorum idoneorum sive congruorum | Nova Acta Acad. Petrop. 15 (1806) | 29–32 | Claude, 2026-12-22 | 4 | 0 |
 | [726](transcripts/E726/E726.tex) | Demonstratio insignis theorematis numerici circa uncias potestatum binomialium | Nova Acta Acad. Petrop. 15 (1806) | 33–43 | Claude (API), 2026-12-22 | 9 | 4 |
+| [727](transcripts/E727/E727.tex) | Accuratior evolutio problematis de linea brevissima in superficie quacunque ducenda | Nova Acta Acad. Petrop. 15 (1806) | 44–54 (50–51 not in the scan) | Claude, 2026-12-23 | 13 | 3 |
 | [728](transcripts/E728/E728.tex) | De resolutione fractionum compositarum in simpliciores | Mémoires de l’académie des sciences de St.-Pétersbourg 1 (1809) | 3–25 | Claude (API), 2026-12-22 | 12 | 2 |
 | [729](transcripts/E729/E729.tex) | Dilucidationes super Problemate geometrico de quadrisectione trianguli a Iacobo Bernoulli olum tractato | Mémoires de l'académie des sciences de St.-Pétersbourg 1 (1809) | 26–Tab. I | Claude (API), 2026-12-22 | 9 | 2 |
 | [731](transcripts/E731/E731.tex) | Solutio problematis ob singularia calculi artificia memorabilis | Mém. Acad. Sci. St.-Pétersbourg 2 (1810) | 3–9 | Claude, 2026-12-22 | 5 | 0 |
@@ -465,6 +472,7 @@
 | [783](transcripts/E783/E783.tex) | De curvis algebraicis, quarum omnes arcus per arcus circulares metiri liceat | Mém. Acad. Sci. St.-Pétersbourg 11 (1830) | 114–124 | Claude, 2026-12-22 | 11 | 0 |
 | [784](transcripts/E784/E784.tex) | Solutio problematis analytici difficillimi | Mém. Acad. St.-Pétersb. 11 (1830) | 125–130 | Claude, 2026-12-22 | 12 | 0 |
 | [785](transcripts/E785/E785.tex) | Intégration d'une espèce remarquable d'équation différentielle dans l'analyse des fonctions à deux variables | Mém. Acad. Sci. St.-Pétersbourg 11 (1830) | 131–137 | Claude, 2026-12-22 | 6 | 0 |
+| [787](transcripts/E787/E787.tex) | Solutio problematis in Actis Lipsiensibus A. 1745 propositi | Corresp. math. phys. (Fuss) 1 (1843) | 341–354 | Claude, 2026-12-23 | 7 | 0 |
 | [789](transcripts/E789/E789.tex) | Einige Zeilen aus einem Brief an Albrecht von Haller vom 4. Juli 1744 | Mitth. naturf. Ges. Bern 1843 | 27–28 | Claude, 2026-12-22 | 1 | 0 |
 | [790](transcripts/E790/E790.tex) | Commentatio de matheseos sublimioris utilitate | Journal für die reine und angewandte Mathematik 35 (1847) | 106–116 | Claude (API), 2026-12-22 | 7 | 0 |
 | [793](transcripts/E793/E793.tex) | Considerationes circa analysin Diophanteam | Opera postuma 1 (1862); first in Comm. arith. coll. 2 (1849) | 128–139 | Opus 5.5, 2026-12-06 | 4 | 9 |
