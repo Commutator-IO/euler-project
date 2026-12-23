@@ -74,8 +74,8 @@ overlooks that a number which is not a quadratic residue may be a multiple of~$N
 theorem as an extension of one of Lagrange's, and reports Lagrange as requiring squares prime
 to~$N$; Lagrange's statement has no such condition, and his proof uses the value~$0$. If the
 squares are only asked not to be all divisible by~$N$, Euler's theorem is true for every prime. Dickson's \emph{History} repeats the
-statement and proof without a remark. The four-square theorem is not affected. The results
-are proved in Lean.
+statement and proof without a remark. The four-square theorem is not affected. The two
+corrected statements are proved in Lean.
 \par\medskip\noindent\textit{2020 Mathematics Subject Classification.} 01A50; 11A15, 11E25.\par
 \noindent\textit{Keywords.} Euler, E445, Lagrange, four-square theorem, quadratic residues, ternary
 quadratic forms, history of number theory, Lean.
@@ -142,7 +142,7 @@ in these cases:
 \end{theorem}
 
 \begin{proof}
-For $N = 2$ the value is a sum of three odd numbers. For $N = 3$ the squares leave~$1$, and
+For $N = 2$ the value is a sum of three odd numbers, hence odd. For $N = 3$ the squares leave~$1$, and
 $\lambda + \mu + \nu$ with terms $\pm1$ is divisible by~$3$ only if the three are equal. For $N = 5$
 the question is whether $\pm\lambda \pm \mu \pm \nu$ can be made divisible by~$5$. If
 $\lambda^2 \equiv \mu^2 \equiv \nu^2$, these sums are $\pm\lambda$ and~$\pm3\lambda$, so it cannot. Otherwise,
@@ -172,8 +172,8 @@ most two, so at most six points have a zero coordinate, and $N + 1 > 6$ from $N 
 the conic has exactly six points, and the theorem fails when all of them lie on the three lines.
 \end{remark}
 
-Corollary~I is true under the same condition: its proof multiplies a solution by a number prime
-to~$N$, which is correct.
+Corollary~I holds whenever Theorem~VI does, for the same $N$ and the same coefficients: its proof
+multiplies a solution by a number prime to~$N$, which is correct.
 
 \section{The gap in the proof}\label{sec:gap}
 
@@ -243,11 +243,16 @@ a prime not dividing the given integers, \q{we can find integers $x$, $y$, $z$ n
 such that the form is divisible by~$N$. He then summarises the proof, with the inference that
 $mb + n$ \q{is a non-residue}, and mentions no exception. His account of Lagrange's theorem (p.~280) is
 correct, with $p = 0$ allowed. The reprint of 1849~\cite[pp.~546--547]{ca} and the
-translations of Bell~\cite{bell} and Aycock~\cite{aycock} have no note on the point. Nor has the
+translations of J.~Bell~\cite{bell} and A.~Aycock~\cite{aycock} have no note on the point. Nor has the
 \emph{Opera omnia}~\cite{oo}: Rudio prints the scholion, the theorem and its proof (pp.~234--237) with
 no remark on them beyond two cross-references to other memoirs of Euler, and the page of his preface that
 describes the argument of the memoir (p.~XXVIII) does not mention Theorem~VI. We read these pages in an
-online preview, which does not show p.~238, the end of the memoir. We have not found the
+online preview, which does not show p.~238, the end of the memoir. E.~T.~Bell's partial translation in
+Smith's \emph{Source Book}~\cite[pp.~91--94]{smith} stops at the corollary of Theorem~V. Its statement of that theorem (p.~93) has \q{3 squares}
+\q{not divisible by~$N$} for Euler's \la{neque tamen singula}, \q{yet not all}; read literally, this is the false case
+$\lambda = \mu = \nu = 1$, $N = 5$ of Section~\ref{sec:fails}, but the proof below it has \q{not all divisible}. Boucard's
+article on Lagrange and the four-square theorem~\cite{boucard}, which compares his proof with Euler's,
+does not mention Theorem~VI. We have not found the
 exceptions stated elsewhere, but we have not read the whole literature on the memoir.
 
 \section{The Lean check}\label{sec:lean}
@@ -277,8 +282,9 @@ theorem theorem_six_iff {N : ℕ} (hN : N.Prime) : TheoremSix N ↔ 7 ≤ N
 \end{verbatim}
 \endgroup
 \noindent The links point to commit \texttt{\leancommit}. The file contains no \texttt{sorry} and adds
-no axiom. The remark on the conic and the repair of Euler's own argument in
-Section~\ref{sec:gap} are not formalised.
+no axiom. For $N = 2$ it checks the coefficients $1$, $1$, $1$ only; the others are odd too, and the
+case is the same. The remark on the conic, the repair of Euler's own argument in Section~\ref{sec:gap}
+and the comparison with Lagrange in Section~\ref{sec:lagrange} are not formalised.
 
 {\small
 \begin{thebibliography}{99}
@@ -302,6 +308,11 @@ de l'Académie royale des Sciences et Belles-Lettres de Berlin}, année 1770 (17
 J.~Bell, 2008, \href{https://arxiv.org/abs/0806.0104}{arXiv:0806.0104}.
 \bibitem{aycock} L.~Euler, \emph{Novae demonstrationes circa resolutionem numerorum in quadrata},
 German translation by A.~Aycock, typeset by M.~Gluth, Johannes Gutenberg-Universität Mainz.
+\bibitem{smith} L.~Euler, Proof that every integer is a sum of four squares, partial translation of E445 by
+E.~T.~Bell, in D.~E.~Smith, \emph{A Source Book in Mathematics}, McGraw-Hill, New York, 1929, 91--94,
+\url{https://archive.org/details/sourcebookinmath1929smit}.
+\bibitem{boucard} J.~Boucard, Lagrange and the four-square theorem, \emph{Lettera Matematica} 2 (2014),
+59--66, \href{https://doi.org/10.1007/s40329-014-0052-2}{doi:10.1007/s40329-014-0052-2}.
 \bibitem{mathlib} The mathlib Community, The Lean mathematical library, in \emph{Proceedings of the
 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)}, 367--381,
 \href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}.
