@@ -118,6 +118,7 @@
 | [172](transcripts/E172/E172.tex) | De la parallaxe de la lune tant par rapport à sa hauteur qu'à son azimuth, dans l'hypothèse de la terre sphéroidique | Mémoires de l'académie des sciences de Berlin 5 (1751) | 326–338 | Claude (API), 2026-12-22 | 11 | 3 |
 | [175](transcripts/E175/E175.tex) | Découverte d'une loi tout extraordinaire des nombres, par rapport à la somme de leurs diviseurs | Opera postuma 1 (1862); first in Bibliothèque impartiale 3 (1751), 10–31 | 76–84 | Claude, 2026-12-23 | 3 | 0 |
 | [178](transcripts/E178/E178.tex) | Réflexions sur les divers dégrés de lumière du soleil et des autres corps célestes | Mém. Acad. Berlin 6 (1752) | 280–310 | Claude, 2026-12-24 | 16 | 0 |
+| [179](transcripts/E179/E179.tex) | Recherches sur l’effet d’une machine hydraulique proposée par Mr. Segner professeur à Göttingue | Mém. Acad. Berlin 6 (1752) | 311–354 | Claude, 2026-12-24 | 38 | 0 |
 | [180](transcripts/E180/E180.tex) | Avertissement au sujet des Recherches sur la Précession des Équinoxes | Mémoires de l'académie des sciences de Berlin 6 (1752) | 412–412 | Claude (API), 2026-12-22 | 0 | 0 |
 | [181](transcripts/E181/E181.tex) | Recherches sur l'origine des forces | Mém. Acad. Berlin 6 (1752) | 419–447 | Claude, 2026-12-24 | 6 | 3 |
 | [182](transcripts/E182/E182.tex) | Lettre de M. Euler à M. Merain | Mémoires de l'académie des sciences de Berlin [6] (1750), 1752 | 520–532 | Claude (API), 2026-12-22 | 14 | 3 |
