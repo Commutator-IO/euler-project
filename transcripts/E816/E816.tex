@@ -1,0 +1,1304 @@
+% Transcription — Leonhard Euler, E816, « Considérations sur quelques formules intégrales, dont les valeurs peuvent être
+% exprimées, en certains cas, par la quadrature du cercle », L. Euleri Opera postuma mathematica et physica, tomus I
+% (Petropoli, 1862), Analysis, no. XX, pp. 408–438; Opera Omnia I.19, pp. 439–490 (Euler Archive page, checked 2026-12-23;
+% it also lists an English draft, E816en-draft.pdf, not consulted). No date is given for the writing.
+% From the scan in the Euler Archive, https://scholarlycommons.pacific.edu/euler-works/816/ (archives/E816.pdf, 31 PDF
+% pages: PDF p. n = p. n+407; order and numbers checked on the running heads). THE PRINTING IS THE POSTHUMOUS ONE OF 1862,
+% edited from the manuscript: a wrong sign may be Euler's, the editors' or the printer's, and the manuscript was not seen.
+% Pass: Claude, 2026-12-24 — first pass, unchecked against the scan by a human.
+% Normalised: the printer's -+ as +; words broken across lines and pages joined; running heads, signatures and ornaments
+% left out; exponents and the index of the root, printed smaller or above the sign, set as usual; « arc. », printed with a
+% raised a on p. 438, set level. Otherwise as printed (rationelle, peut être, serviront).
+% Checked by computation (mpmath, Beta and Gamma functions, 10 decimals at least): the reductions of §§ 19–27, 30, 32–34;
+% every line of the tables of §§ 35–40, 43–46, 48, 49, 51, 52; the general formulas of §§ 47, 48, 54; the four values of
+% § 50; the infinite product of § 31. By hand: §§ 5–18, 28, 29, 41, 42, 53 and 55
+% (series, products, substitutions).
+% In §§ 32 and 33 some integrals are infinite; the equations hold for their finite part only (note there).
+% Misprints kept with sic, each with a note unless plain: p. 408 (x^3 for x^4), p. 410 (2pi/3 for 9pi/3), p. 411 (donneé),
+% p. 413 (z^3 for z^4), p. 415 (a mu missing, supplied), p. 416 (alpha n for alpha a), p. 417 (n for gothic n), p. 418 (exponent
+% 2k-m-1; a radical missing, supplied), p. 419 (à conduit), p. 420 (an x missing; root 3 / 4), p. 422 (répresentons; m, n for the gothic letters in § 31), p. 423
+% (2n+m-1 for 2n-m-1), p. 426 (pi/6 for pi/5), pp. 427–428 (eight times the sign of multiplication for that of division;
+% 5x for 5 pi; prodruits), p. 430 (1.2 for 1.3), p. 431 (1/4 for 2/4 under the root; 5/4 for 3/4), p. 433 (n+m-k for
+% 2n-m-k), p. 435 (2 for 3; an x missing, supplied), p. 436 (2/5 for 3/5).
+% Slips that seem to be Euler's own:
+%   p. 412, § 10: differentiating sin 2k phi / 2 sin phi, he leaves out the factor cos phi in the last term (k = 1,
+%     phi = pi/3: 0,866 against 1,155); the next two formulas go on from this; without effect, since sin m pi = 0;
+%   p. 436, § 51, last formula: the integral B is counted twice (0,9885 against 0,7228).
+% Second reading: every page of the text, formulas included, compared once more with the page images.
+% Not checked: the Opera Omnia text, the English draft, the manuscript.
+% Scan: 1-bit, 200 dpi; strong show-through; the inner margins are dark, but the words there can be read enlarged, one
+% excepted (p. 433, marked uncertain); on p. 413 the left edge is cut off, and the letters lost there are in brackets.
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\enestrom{816}
+\worktitle{Considérations sur quelques formules intégrales, dont les valeurs peuvent être exprimées, en certains cas, par la quadrature du cercle}
+\source{L. Euleri Opera postuma 1 (1862)}
+\pages{408}{438}
+\newcommand{\pin}{\frac{\pi}{n\sin\frac{m\pi}n}}
+\newcommand{\mpin}{\frac{m\pi}{n\sin\frac{m\pi}n}}
+\newcommand{\rt}[1]{\overset{#1}{\surd}\,}
+\newcommand{\tang}{\operatorname{tang}}
+\newcommand{\fa}{\mathfrak{a}}
+\newcommand{\fn}{\mathfrak{n}}
+% \Q{x dx}{x^4}: integral of x dx over the root of 1-x^4; \R{x dx}{5}{3}: over the 5th root of (1-x^5)^3;
+% \I{a}: integral of dx (l 1/x)^a.
+\newcommand{\Q}[2]{\int\tfrac{#1}{\surd(1-#2)}}
+\newcommand{\R}[3]{\int\tfrac{#1}{\overset{#2}{\surd}(1-x^{#2})^{#3}}}
+\newcommand{\I}[1]{\int dx\left(l\tfrac1x\right)^{#1}}
+\setlength{\jot}{6pt}
+\setlength{\lineskip}{3pt}
+\setlength{\lineskiplimit}{2pt}
+\allowdisplaybreaks
+\emergencystretch=3em
+\begin{document}
+
+\page[1]{408}
+
+\begin{center}
+{\large XX.}\\[6pt]
+{\large\textbf{Considérations sur quelques formules intégrales, dont les valeurs peuvent être exprimées, en certains cas, par la
+quadrature du cercle.}}
+\end{center}
+
+1. Toute formule différentielle rationelle peut être intégrée par le moyen des logarithmes et de la quadrature du cercle.
+Or ces intégrales sont, pour la plupart, renfermées dans des formules d'autant plus compliquées, que la variable contient
+de dimensions; cependant quand on donne à la variable, après l'intégration, une certaine valeur déterminée, il peut arriver
+que les intégrales, quelque compliquées qu'elles soient, se réduisent à des formules assez simples, qui semblent mériter
+une attention particulière. Il y a aussi des formules intégrales qui, en général, surpassent toutes les quadratures
+connues, et qui, cependant, en certains cas, sont réductibles à la quadrature du cercle. Je me propose ici de considérer
+quelques-unes de ces formules, et d'examiner les conséquences qu'on en peut tirer pour l'avancement de l'analyse.
+
+2. Je commencerai par considérer cette formule intégrale $\int\frac{x^{m-1}dx}{1+x^n}$, en cherchant son intégrale dans le
+cas, où l'on pose après l'intégration $x=\infty$, ayant pris l'intégrale en sorte, qu'elle s'évanouisse en posant $x=0$.
+Dans ce cas, on trouvera que la partie de l'intégrale qui dépend des logarithmes s'évanouit, et que l'autre, qui dépend de
+la quadrature du cercle, se réduit à une expression fort simple. Car posant $\pi$ pour la demi-circonférence d'un cercle
+dont le rayon est $=1$, de sorte que $\pi$ marque en même temps la mesure de deux angles droits, on trouve, en posant après
+l'intégration $x=\infty$:
+\begin{gather*}
+\int\frac{dx}{1+xx}=\frac\pi2;\ \int\frac{dx}{1+x^3}=\frac{2\pi}{3\surd3};\ \int\frac{xdx}{1+x^3}=\frac{2\pi}{3\surd3};\\
+\int\frac{dx}{1+x^4}=\frac\pi{2\surd2};\ \int\frac{xdx}{1+x^4}=\frac\pi4;\
+\int\frac{xxdx}{1+\sic{$x^3$}}=\frac\pi{2\surd2};\\
+\int\frac{dx}{1+x^6}=\frac\pi3;\ \int\frac{xdx}{1+x^6}=\frac\pi{3\surd3};\ \int\frac{xxdx}{1+x^6}=\frac\pi6;\
+\int\frac{x^3dx}{1+x^6}=\frac\pi{3\surd3};\ \int\frac{x^4dx}{1+x^6}=\frac\pi3.
+\end{gather*}
+
+3. Ces\note{In the second line above read $1+x^4$.} cas particuliers semblent déjà suffisants pour pouvoir en tirer, par
+la voie d'induction, une conclusion plus générale. Car, dans les cas du dénominateur $1+x^3$, le radical $\surd3$ fait voir
+que le sinus de l'angle $\frac\pi3$ y entre; et dans ceux des dénominateurs $1+x^4$, le radical $\surd2$ y est
+\page[2]{409}sans doute, parce que $\sin\frac\pi4=\frac1{\surd2}$; ce même soupçon se confirme par les cas où le
+dénominateur est $1+x^6$. De là nous pouvons conclure qu'il y aura
+\[
+\int\frac{dx}{1+x^n}=\frac\pi{n\sin\frac\pi n}
+\]
+et encore plus généralement
+\[
+\int\frac{x^{m-1}dx}{1+x^n}=\pin;
+\]
+pourvu que le nombre $m$ ne surpasse pas $n$. Car dans les cas où $m>n$, on sait d'ailleurs que ces formules demandent un
+développement particulier, puisque leur intégrale renferme alors une partie algébrique.
+
+4. Cette conclusion se trouve tout à fait confirmée, quand on se donne la peine de développer l'intégrale des formules
+\[
+\int\frac{dx}{1+x^5},\quad\int\frac{xdx}{1+x^5},\quad\int\frac{xxdx}{1+x^5},\quad\text{etc.,}
+\]
+de sorte qu'il ne saurait rester aucun doute là-dessus. On remarque encore un parfait accord dans les cas où $m=n$: car,
+puisque alors $\sin\frac{m\pi}n=\sin\pi=0$, l'intégrale dans le cas $x=\infty$ devient effectivement infinie; ce qui est
+évident, car
+\[
+\int\frac{x^{n-1}dx}{1+x^n}=\frac1nl(1+x^n),
+\]
+et posant $x=\infty$, la valeur de l'intégrale devient infinie. Le même accord s'observe lorsque $n=2m$, et partant
+$\sin\frac{m\pi}n=\sin\frac\pi2=1$, car il est clair que
+\[
+\int\frac{x^{m-1}dx}{1+x^{2m}}=\frac\pi{2m},
+\]
+en posant $x=\infty$. On n'a qu'à mettre $x^m=y$, pour avoir
+\[
+\int\frac{x^{m-1}dx}{1+x^{2m}}=\frac1m\int\frac{dy}{1+yy}=\frac1m\text{ arc.}\tang y;
+\]
+maintenant posant $x=\infty$ et partant aussi $y=\infty$, à cause de $\text{arc.}\tang\infty=\frac\pi2$, l'intégrale sera
+$=\frac\pi{2m}$. Ce sera donc une vérité suffisamment constatée, que
+\[
+\int\frac{x^{m-1}dx}{1+x^n}=\pin
+\]
+en posant après l'intégration $x=\infty$, pourvu que $m$ ne soit pas plus grand que $n$.
+
+5. Cependant cette vérité se peut aussi déduire de l'intégration indéfinie de la formule $\int\frac{x^{m-1}dx}{1+x^n}$
+dont l'intégrale se trouve exprimée en sorte:
+\begin{align*}
+&-\frac1n\cos\frac{m\pi}nl(1-2x\cos\frac\pi n+xx)+\frac2n\sin\frac{m\pi}n\text{ arc.}\tang
+\frac{x\sin\frac\pi n}{1-x\cos\frac\pi n}
+\end{align*}
+\page[3]{410}\vspace{-\baselineskip}
+\begin{align*}
+&-\frac1n\cos\frac{3m\pi}nl(1-2x\cos\frac{3\pi}n+xx)+\frac2n\sin\frac{3m\pi}n\text{ arc.}\tang
+\frac{x\sin\frac{3\pi}n}{1-x\cos\frac{3\pi}n}\\
+&-\frac1n\cos\frac{5m\pi}nl(1-2x\cos\frac{5\pi}n+xx)+\frac2n\sin\frac{5m\pi}n\text{ arc.}\tang
+\frac{x\sin\frac{5\pi}n}{1-x\cos\frac{5\pi}n}\\
+&-\frac1n\cos\frac{7m\pi}nl(1-2x\cos\frac{7\pi}n+xx)+\frac2n\sin\frac{7m\pi}n\text{ arc.}\tang
+\frac{x\sin\frac{7\pi}n}{1-x\cos\frac{7\pi}n}\text{ etc.}
+\end{align*}
+et il faut continuer ces formules, jusqu'à ce que l'angle $\frac{i\pi}n$, où $i$ marque un nombre impair quelconque,
+commence à surpasser $\pi$. Or quand $n$ est un nombre impair et que, dans le dernier membre, on a $i=n$, et partant
+$\cos\frac{i\pi}n=-1$, il ne faut prendre que la moitié du dernier membre, ou mettre $l(1+x)$ au lieu de $l(1+2x+xx)$.
+
+6. Tirons de là les intégrales pour les cas particuliers, et d'abord si $n=1$ et $m=1$, nous aurons:
+\[
+\int\frac{dx}{1+x}=l(1+x).
+\]
+
+\noindent II. Soit $n=2$ et nous aurons:
+\begin{gather*}
+\text{si }m=1:\int\frac{dx}{1+xx}=\frac22\sin\frac\pi2\text{ arc.}\tang\frac{x\sin\frac\pi2}{1-x\cos\frac\pi2},\\
+\text{si }m=2:\int\frac{xdx}{1+xx}=\frac12l(1+xx).
+\end{gather*}
+
+\noindent III. Soit $n=3$ et nous aurons:
+\begin{align*}
+\text{si }m=1:\int\frac{dx}{1+x^3}&=-\frac13\cos\frac\pi3l(1-2x\cos\frac\pi3+xx)+\frac23\sin\frac\pi3\text{ arc.}\tang
+\frac{x\sin\frac\pi3}{1-x\cos\frac\pi3}\\
+&\quad-\frac13\cos\frac{3\pi}3l(1+x),\\
+\text{si }m=2:\int\frac{xdx}{1+x^3}&=-\frac13\cos\frac{2\pi}3l(1-2x\cos\frac\pi3+xx)+\frac23\sin\frac{2\pi}3
+\text{ arc.}\tang\frac{x\sin\frac\pi3}{1-x\cos\frac\pi3}\\
+&\quad-\frac13\cos\frac{6\pi}3l(1+x),\\
+\text{si }m=3:\int\frac{xxdx}{1+x^3}&=-\frac13\cos\frac{3\pi}3l(1-2x\cos\frac\pi3+xx)+\frac23\sin\frac{3\pi}3
+\text{ arc.}\tang\frac{x\sin\frac\pi3}{1-x\cos\frac\pi3}\\
+&\quad-\frac13\cos\frac{9\pi}3l(1+x),
+\end{align*}
+ou bien à cause de:
+\begin{gather*}
+\cos\frac{3\pi}3=-1;\quad\cos\frac{\sic{$2\pi$}}3=-1\quad\text{et}\quad\sin\frac{3\pi}3=0\quad\text{et}\quad
+\cos\frac\pi3=\frac12,\\
+\int\frac{xxdx}{1+x^3}=\frac13l(1-x+xx)+\frac13l(1+x)=\frac13l(1+x^3).
+\end{gather*}
+
+\page[4]{411}
+7. Dans\note{In § 6 read $\cos\frac{9\pi}3=-1$, which the case $m=3$ needs; $\cos\frac{2\pi}3$ is $-\frac12$.} tous ces cas
+particuliers, il est aisé de voir que posant $x=\infty$, les intégrales deviennent parfaitement d'accord avec la formule
+générale \sic{donneé} ci-dessus; mais pour démontrer son accord en général, il faut faire voir que toutes les parties
+logarithmiques se détruisent nécessairement, et que les autres, qui renferment des arcs de cercle, se réduisent à $\pin$.
+Pour cet effet, il faut ici distinguer deux cas, selon que $n$ est un nombre pair ou impair. Soit donc premièrement
+$n=2k$, et posant $x=\infty$, puisque tous les logarithmes deviennent égaux, il faut montrer que la somme de cette
+progression est égale à $0$:
+\[
+\cos\frac{m\pi}{2k}+\cos\frac{3m\pi}{2k}+\cos\frac{5m\pi}{2k}\ldots\ldots+\cos\frac{(2k-5)m\pi}{2k}
++\cos\frac{(2k-3)m\pi}{2k}+\cos\frac{(2k-1)m\pi}{2k},
+\]
+$m$ étant un nombre entier. Posons pour abréger $\frac{m\pi}{2k}=\varphi$, et il s'agit de démontrer que
+\[
+\cos\varphi+\cos3\varphi+\cos5\varphi+\ldots\ldots+\cos(2k-1)\varphi=0.
+\]
+
+8. Posons, pour chercher la somme de cette progression,
+\[
+S=\cos\varphi+\cos3\varphi+\cos5\varphi+\ldots\ldots+\cos(2k-1)\varphi,
+\]
+et multipliant par $\sin\varphi$, à cause de
+$\sin\varphi\cos\alpha\varphi=-\frac12\sin(\alpha-1)\varphi+\frac12\sin(\alpha+1)\varphi$, nous aurons:
+\begin{align*}
+S\sin\varphi={}&\frac12\sin2\varphi+\frac12\sin4\varphi+\frac12\sin6\varphi\ldots\ldots+\frac12\sin(2k-2)\varphi
++\frac12\sin2k\varphi,\\
+{}-{}&\frac12\sin2\varphi-\frac12\sin4\varphi-\frac12\sin6\varphi\ldots\ldots-\frac12\sin(2k-2)\varphi,
+\end{align*}
+et puisque tous les termes à l'exception du dernier se détruisent
+\[
+S\sin\varphi=\frac12\sin2k\varphi\text{ donc }S=\frac{\sin2k\varphi}{2\sin\varphi}.
+\]
+Or, ayant $\varphi=\frac{m\pi}{2k}$, nous aurons $2k\varphi=m\pi$, et puisque $m$ est un nombre entier
+\[
+\sin2k\varphi=\sin m\pi=0,
+\]
+de sorte que la somme de la progression proposée est effectivement $=0$. Si le nombre $n$ est impair, $=2k+1$, posant
+$\frac{m\pi}{2k+1}=\varphi$, il faut démontrer que:
+\[
+\cos\varphi+\cos3\varphi\ldots\ldots+\cos(2k-1)\varphi+\frac12\cos m\pi=0.
+\]
+Or, par la sommation précédente, cette somme est
+\[
+\frac{\sin2k\varphi}{2\sin\varphi}+\frac12\cos m\pi=\frac{\sin2k\varphi}{2\sin\varphi}+\frac12\cos(2k+1)\varphi,
+\]
+et à cause de
+\[
+\sin2k\varphi=\sin(2k+1)\varphi\cos\varphi-\cos(2k+1)\varphi\sin\varphi
+\]
+cette somme sera
+\[
+=\frac{\sin(2k+1)\varphi\cos\varphi}{2\sin\varphi}.
+\]
+Mais puisque $(2k+1)\varphi=m\pi$, il est évident que cette somme est égale à zéro.
+
+9. Ayant donc démontré, que posant $x=\infty$, les parties logarithmiques de notre intégrale
+$\int\frac{x^{m-1}dx}{1+x^n}$ se détruisent, il faut chercher la valeur totale des parties qui renferment les arcs de
+\page[5]{412}cercle. Or, chacun de ces arcs étant compris dans cette somme
+$\text{arc.}\tang\frac{x\sin\varphi}{1-x\cos\varphi}$, on voit que posant $x=0$ ces arcs s'évanouissent, comme la condition
+de l'intégration l'exige; ensuite, en augmentant $x$ jusqu'à la valeur $x=\frac1{\cos\varphi}$, cet angle devient droit, et
+si l'on augmente $x$ au delà, il faut qu'il devienne obtus. Donc, posant $x=\infty$, on aura
+$\text{arc.}\tang\frac{x\sin\varphi}{1-x\cos\varphi}=\text{arc.}\tang\frac{-\sin\varphi}{\cos\varphi}=\pi-\varphi$ et
+partant, toutes les parties qui renferment des arcs de cercle, prises ensemble, seront
+\begin{gather*}
+\frac2n\pi(\sin\frac{m\pi}n+\sin\frac{3m\pi}n+\sin\frac{5m\pi}n+\sin\frac{7m\pi}n\text{ etc.}),\\
+-\frac{2\pi}{nn}(\sin\frac{m\pi}n+3\sin\frac{3m\pi}n+5\sin\frac{5m\pi}n+7\sin\frac{7m\pi}n\text{ etc.}).
+\end{gather*}
+Il s'agit donc de trouver la somme de ces deux progressions.
+
+10. Soit premièrement $n$ un nombre pair ou $n=2k$ et posant $\frac{m\pi}{2k}=\varphi$, la première progression sera:
+\[
+\sin\varphi+\sin3\varphi+\sin5\varphi\ldots\ldots+\sin(2k-1)\varphi=s,
+\]
+laquelle, étant multiplicé par $\sin\varphi$, donne:
+\[
+\left.\begin{aligned}
+\frac12&-\frac12\cos2\varphi-\frac12\cos4\varphi-\frac12\cos6\varphi\ldots-\frac12\cos2k\varphi\\
+&+\frac12\cos2\varphi+\frac12\cos4\varphi+\frac12\cos6\varphi\ldots\ldots\ldots\ldots\ldots
+\end{aligned}\right\}=s\sin\varphi
+\]
+d'où l'on tire
+\[
+s=\frac{1-\cos2k\varphi}{2\sin\varphi}=\frac{1-\cos m\pi}{2\sin\frac{m\pi}{2k}}.
+\]
+Or, ayant trouvé ci-dessus:
+\[
+\cos\varphi+\cos3\varphi+\cos5\varphi+\ldots\ldots+\cos(2k-1)\varphi=\frac{\sin2k\varphi}{2\sin\varphi},
+\]
+la différentiation donne:
+\[
+\sin\varphi+3\sin3\varphi+5\sin5\varphi\ldots\ldots+(2k-1)\sin(2k-1)\varphi=
+\frac{-2k\cos2k\varphi}{2\sin\varphi}+\frac{\sin2k\varphi}{2\sin^2\varphi}.
+\]
+Posons\note{Differentiation gives $\frac{\sin2k\varphi\cos\varphi}{2\sin^2\varphi}$ for the last term above. For $k=1$,
+$\varphi=\frac\pi3$ the left side is $0{,}866$, the right side as printed $1{,}155$, and $0{,}866$ with the factor
+$\cos\varphi$. The missing factor passes into the two formulas that follow, but has no effect on the result, since
+$\sin m\pi=0$.} maintenant $\varphi=\frac{m\pi}n$, et à cause de $2k=n$, nos deux progressions seront:
+\[
+\frac{2\pi}n\cdot\frac{1-\cos m\pi}{2\sin\frac{m\pi}n}-\frac{2\pi}{nn}\left(\frac{-n\cos m\pi}{2\sin\frac{m\pi}n}
++\frac{\sin m\pi}{2\sin^2\frac{m\pi}n}\right)
+\]
+dont la réduction donne:
+\[
+\pin\left(1-\frac{\sin m\pi}{n\sin\frac{m\pi}n}\right)=\pin,\text{ à cause de }\sin m\pi=0.
+\]
+La même valeur se trouve, quand $n$ est un nombre impair.
+
+11. Voilà donc incontestablement démontré que l'intégrale de notre formule différentielle $\frac{x^{m-1}dx}{1+x^n}$ en
+posant $x=\infty$ est $\pin$, ainsi que nous l'avons déjà conclu par induction. La même valeur aura donc aussi lieu de
+quelque manière qu'on transforme la formule différentielle. \page[6]{413}\supplied{Po}sons donc
+$x=\frac z{\rt n(1-z^n)}$ où l'on remarque que posant $z=0$, on a aussi $x=0$; mais $x$ croît \supplied{à} l'infini en
+posant $z=1$, et nous aurons
+\begin{gather*}
+dx=\frac{dz}{\rt n(1-z^n)^{n+1}},\ 1+x^n=\frac1{1-z^n};\text{ donc}\\
+\frac{dx}{1+x^n}=\frac{dz}{\rt n(1-z^n)}\text{ et }\frac{x^{m-1}dx}{1+x^n}=\frac{z^{m-1}dz}{\rt n(1-z^n)^m}.
+\end{gather*}
+\supplied{Par} conséquent, posant après l'intégration $z=1$, après avoir pris l'intégrale en sorte qu'elle
+s'éva\supplied{no}uisse au cas $z=0$, on aura, pourvu que $m$ ne surpasse pas $n$,
+\[
+\int\frac{z^{m-1}dz}{\rt n(1-z^n)^m}=\pin.
+\]
+
+12. De là nous tirons, pour des cas particuliers, les suivantes valeurs intégrales, posant \supplied{tou}jours, après
+l'intégration $z=1$.
+\begin{gather*}
+\int\frac{dz}{\surd(1-zz)}=\frac\pi{2\sin\frac\pi2},\\
+\int\frac{dz}{\rt3(1-z^3)}=\frac\pi{3\sin\frac\pi3};\quad\int\frac{zdz}{\rt3(1-z^3)^2}=\frac\pi{3\sin\frac{2\pi}3},\\
+\int\frac{dz}{\rt4(1-z^4)}=\frac\pi{4\sin\frac\pi4};\quad
+\int\frac{zzdz}{\rt4(1-\sic{$z^3$})^3}=\frac\pi{4\sin\frac{3\pi}4},\\
+\int\frac{dz}{\rt5(1-z^5)}=\frac\pi{5\sin\frac\pi5};\quad\int\frac{zdz}{\rt5(1-z^5)^2}=\frac\pi{5\sin\frac{2\pi}5},\\
+\int\frac{zzdz}{\rt5(1-z^5)^3}=\frac\pi{5\sin\frac{3\pi}5};\quad
+\int\frac{z^3dz}{\rt5(1-z^5)^4}=\frac\pi{5\sin\frac{4\pi}5},\\
+\int\frac{dz}{\rt6(1-z^6)}=\frac\pi{6\sin\frac\pi6};\quad\int\frac{z^4dz}{\rt6(1-z^6)^5}=\frac\pi{6\sin\frac{5\pi}6}.
+\end{gather*}
+\supplied{Ces}\note{In the third line above read $1-z^4$. The scan cuts off the beginnings of the lines of p. 413; the
+letters in brackets are not in it.} intégrales sont d'autant plus remarquables, qu'il nous manque encore des méthodes pour
+les \supplied{trou}ver assez promptement; car la sommation des progressions dont je me suis servi, paraît un peu
+\supplied{trop} étrangère à ce sujet.
+
+13. Puisque donc $\pin$ est égal à cette intégrale $\int\frac{z^{m-1}dz}{\rt n(1-z^n)^m}$ posant $z=1$, cherchons la
+\supplied{val}eur de cette intégrale par une série, qui, à cause de
+\[
+(1-z^n)^{\frac{-m}n}=1+\frac mnz^n+\frac{m(m+n)}{n\cdot2n}z^{2n}+\text{etc.,}
+\]
+\supplied{four}nira pour $\pin$, cette série:
+\page[7]{414}
+\[
+\pin=\frac1m+\frac m{n(m+n)}+\frac{m(m+n)}{n\cdot2n(m+2n)}+\frac{m(m+n)(m+2n)}{n\cdot2n\cdot3n(m+3n)}\text{ etc.}
+\]
+Ensuite la même formule intégrale pouvant être exprimée par le produit d'une infinité de facteurs, nous aurons aussi
+\[
+\pin=\frac1{n-m}\cdot\frac{nn}{m(2n-m)}\cdot\frac{4nn}{(m+n)(3n-m)}\cdot\frac{9nn}{(m+2n)(4n-m)}\text{ etc.,}
+\]
+l'une et l'autre expression étant continuée à l'infini. De là, prenant $m=1$ et $n=2$, à cause de $\sin\frac\pi2=1$, nous
+tirons d'abord l'expression de Wallis pour la quadrature du cercle
+\[
+\frac\pi2=\frac{2\cdot2}{1\cdot3}\cdot\frac{4\cdot4}{3\cdot5}\cdot\frac{6\cdot6}{5\cdot7}\cdot\frac{8\cdot8}{7\cdot9}
+\cdot\frac{10\cdot10}{9\cdot11}\text{ etc.}
+\]
+Or, mettant $m=1$ et $n=6$, à cause de $\sin\frac\pi6=\frac12$, on aura
+\begin{gather*}
+\frac\pi3=\frac15\cdot\frac{6\cdot6}{1\cdot11}\cdot\frac{12\cdot12}{7\cdot17}\cdot\frac{18\cdot18}{13\cdot23}\cdot
+\frac{24\cdot24}{19\cdot29}\text{ etc., ou bien}\\
+\pi=\frac{18}5\cdot\frac{6\cdot12}{7\cdot11}\cdot\frac{12\cdot18}{13\cdot17}\cdot\frac{18\cdot24}{19\cdot23}\cdot
+\frac{24\cdot30}{25\cdot29}\text{ etc.}
+\end{gather*}
+
+14. Ces produits étant les mêmes que ceux que j'ai trouvés dans mon Introduction, nous voyons déjà une autre route qui nous
+pouvait conduire à la découverte de ces intégrales. Or j'avais trouvé:
+\begin{gather*}
+\sin\frac{m\pi}n=\frac{m\pi}n\left(1-\frac{mm}{nn}\right)\left(1-\frac{mm}{4nn}\right)\left(1-\frac{mm}{9nn}\right)
+\left(1-\frac{mm}{16nn}\right)\text{ etc.,}\\
+\cos\frac{m\pi}n=\left(1-\frac{4mm}{nn}\right)\left(1-\frac{4mm}{9nn}\right)\left(1-\frac{4mm}{25nn}\right)
+\left(1-\frac{4mm}{49nn}\right)\text{ etc.,}
+\end{gather*}
+formules dont la 1\textsuperscript{re} donne
+\[
+\pin=\frac1m\cdot\frac{nn}{(n-m)(n+m)}\cdot\frac{4nn}{(2n-m)(2n+m)}\cdot\frac{9nn}{(3n-m)(3n+m)}\text{ etc.,}
+\]
+ou, si nous mettons $n-m$ au lieu de $m$, puisque $\sin\frac{(n-m)\pi}n=\sin\frac{m\pi}n$, nous aurons:
+\[
+\pin=\frac1{n-m}\cdot\frac{nn}{m(2n-m)}\cdot\frac{4nn}{(m+n)(3n-m)}\cdot\frac{9nn}{(m+2n)(4n-m)}\text{ etc.,}
+\]
+qui est la même que celle que nous venons de trouver. Nous serions donc parvenus aux mêmes intégrations, si nous avions
+d'abord cherché une formule intégrale dont la valeur, dans un certain cas, serait égale à ce produit infini de facteurs.
+Or, j'avais autrefois donné une méthode pour exprimer la valeur de quelques formules intégrales, en certains cas, par de
+tels produits, et il ne s'agit à cette heure, que de renverser cette méthode et de passer de tels produits à des formules
+intégrales.
+
+15. Or, j'avais démontré que posant après l'intégration $x=1$, il y aura:
+\[
+\int x^{\alpha-1}dx(1-x^\mu)^{\frac{\nu-\mu}\mu}=\frac1\nu\cdot\frac{\mu(\alpha+\nu)}{\alpha(\mu+\nu)}\cdot
+\frac{2\mu(\alpha+\nu+\mu)}{(\alpha+\mu)(2\mu+\nu)}\cdot\frac{3\mu(\alpha+\nu+2\mu)}{(\alpha+2\mu)(3\mu+\nu)}\text{ etc.,}
+\]
+\page[8]{415}ensuite, j'avais aussi exprimé le rapport de deux formules intégrales par un tel produit, et posant après
+l'intégration $x=1$, on aura
+\[
+\frac{\int x^{\alpha-1}dx(1-x^\mu)^{\frac{\nu-\mu}\mu}}{\int x^{\beta-1}dx(1-x^\mu)^{\frac{\nu-\mu}\mu}}=
+\frac{\beta(\alpha+\nu)}{\alpha(\beta+\nu)}\cdot\frac{(\beta+\mu)(\alpha+\nu+\mu)}{(\alpha+\mu)(\beta+\nu+\mu)}\cdot
+\frac{(\beta+2\mu)(\alpha+\nu+2\mu)}{(\alpha+2\mu)(\beta+\nu+2\mu)}\text{ etc.}
+\]
+et encore plus généralement:
+\begin{multline*}
+\frac{\int x^{\alpha-1}dx(1-x^\mu)^{\frac{\nu-\mu}\mu}}{\int x^{\beta-1}dx(1-x^\mu)^{\frac{\lambda-\mu}\mu}}=
+\frac\lambda\nu\cdot\frac{\beta(\alpha+\nu)(\lambda+\mu)}{\alpha(\beta+\lambda)(\nu+\mu)}\cdot
+\frac{(\beta+\mu)(\alpha+\nu+\mu)(\lambda+2\mu)}{(\alpha+\mu)(\beta+\lambda+\mu)(\nu+2\supplied{\mu})}\\
+\cdot\frac{(\beta+2\mu)(\alpha+\nu+2\mu)(\lambda+3\mu)}{(\alpha+2\mu)(\beta+\lambda+2\mu)(\nu+3\mu)}\text{ etc.}
+\end{multline*}
+Donc un tel produit étant proposé, on pourra réciproquement trouver une formule intégrale, ou le rapport de deux, dont la
+valeur au cas $x=1$ lui soit égale.
+
+16. Soit donc proposé ce produit infini
+\[
+\frac{nn}{m(2n-m)}\cdot\frac{2n\cdot2n}{(m+n)(3n-m)}\cdot\frac{3n\cdot3n}{(m+2n)(4n-m)}\text{ etc.,}
+\]
+dont nous savons la valeur $=\frac{(n-m)\pi}{n\sin\frac{m\pi}n}$, et que nous composerons avec celui-ci:
+\[
+\frac{\mu(\alpha+\nu)}{\alpha(\mu+\nu)}\cdot\frac{2\mu(\alpha+\nu+\mu)}{(\alpha+\mu)(2\mu+\nu)}\cdot
+\frac{3\mu(\alpha+\nu+2\mu)}{(\alpha+2\mu)(3\mu+\nu)}\text{ etc.,}
+\]
+dont la valeur est $=\nu\int x^{\alpha-1}dx(1-x^\mu)^{\frac{\nu-\mu}\mu}$ au cas $x=1$; et puisque l'accroissement des
+facteurs est là $=n$, et ici $=\mu$, nous aurons d'abord $\mu=n$, donc $\alpha+\nu=n$; et pour le dénominateur ou
+$\alpha=m$ et $\mu+\nu=2n-m$, ou $\mu+\nu=m$ et $\alpha=2n-m$. Dans le premier cas, nous avons $\alpha=m$; $\mu=n$;
+$\nu=n-m$, et dans l'autre $\alpha=2n-m$, $\mu=n$, $\nu=m-n$; de sorte que nous ayons
+\begin{gather*}
+\text{ou }\frac{(n-m)\pi}{n\sin\frac{m\pi}n}=(n-m)\int\frac{x^{m-1}dx}{(1-x^n)^{\frac mn}},\\
+\text{ou }\frac{(n-m)\pi}{n\sin\frac{m\pi}n}=(m-n)\int\frac{x^{2n-m-1}dx}{(1-x^n)^{\frac{2n-m}n}},
+\end{gather*}
+formules dont la dernière ne saurait avoir lieu, tant que $\frac{2n-m}n>1$ ou $n>m$, puisqu'alors l'intégrale renferme
+encore une partie infinie.
+
+17. Voilà donc une autre route pour montrer que la valeur de cette intégrale
+$\int\frac{x^{m-1}dx}{(1-x^n)^{\frac mn}}$, au cas $x=1$, est $=\pin$, d'abord, par la réduction des intégrales à des
+produits infinis: on aura à cause de $\alpha=m$, $\mu=n$, $\nu-\mu=-m$ ou $\nu=n-m$,
+\[
+\int\frac{x^{m-1}dx}{(1-x^n)^{\frac mn}}=\frac1{n-m}\cdot\frac{n\cdot n}{m(2n-m)}\cdot\frac{2n\cdot2n}{(m+n)(3n-m)}\cdot
+\frac{3n\cdot3n}{(m+2n)(4n-m)}\text{ etc.}
+\]
+\page[9]{416}Ensuite, par la résolution générale en facteurs, que j'ai enseignée dans l'Introduction à l'analyse, on voit
+que ce même produit exprime la valeur de $\pin$. Si nous mettons $n-m$ au lieu de $m$, nous aurons:
+\[
+\int\frac{x^{n-m-1}dx}{(1-x^n)^{\frac{n-m}n}}=\frac1m\cdot\frac{nn}{nn-mm}\cdot\frac{4nn}{4nn-mm}\cdot\frac{9nn}{9nn-mm}
+\text{ etc.,}
+\]
+et par conséquent, à cause de $\sin\frac{(n-m)\pi}n=\sin\frac{m\pi}n$,
+\[
+\int\frac{x^{m-1}dx}{(1-x^n)^{\frac mn}}=\int\frac{x^{n-m-1}dx}{(1-x^n)^{\frac{n-m}n}}=\pin.
+\]
+Posons $\frac x{\rt n(1-x^n)}=z$, ou $x^n=\frac{z^n}{1+z^n}$, de sorte que $x=1$ si $z=\infty$, et nous aurons en posant
+après l'intégration $z=\infty$:
+\[
+\int\frac{z^{m-1}dz}{1+z^n}=\int\frac{z^{n-m-1}dz}{1+z^n}=\pin.
+\]
+
+18. Mais voyons aussi comment ce même produit infini:
+\[
+\frac{nn}{nn-mm}\cdot\frac{4nn}{4nn-mm}\cdot\frac{9nn}{9nn-mm}\text{ etc.}=\mpin,
+\]
+peut être exprimé par le rapport de deux formules intégrales. Pour cet effet, il faut poser $\mu=n$ et
+$\frac{\beta(\alpha+\nu)}{\alpha(\beta+\nu)}=\frac{nn}{nn-mm}$, donc $\beta=n$; $\alpha+\nu=n$; $\alpha=n-m$ et
+$\beta+\nu=n+m$; d'où l'on tire $\alpha=n-m$; $\beta=n$; $\nu=m$ et $\mu=n$ et partant:
+\[
+\mpin=\frac{\int x^{n-m-1}dx(1-x^n)^{\frac{m-n}n}}{\int x^{n-1}dx(1-x^n)^{\frac{m-n}n}},
+\]
+mais le dénominateur étant ici intégrable, son intégrale donne $\frac1m$ pour le cas $x=1$; de sorte que cette intégration
+se réduit à la précédente. La formule plus générale ne mène pas à d'autres intégrations; cependant il y a d'autres moyens
+de rendre ces intégrations plus générales.
+
+19. Multiplions deux formules intégrales en général et dans le cas $x=1$, la valeur de ce produit
+\begin{gather*}
+\nu\fn\int x^{\alpha-1}dx(1-x^n)^{\frac{\nu-n}n},\ \int x^{\fa-1}dx(1-x^n)^{\frac{\fn-n}n}\text{ sera:}\\
+\frac{nn(\alpha+\nu)(\fa+\fn)}{\alpha\sic{$\fn$}(\nu+n)(\fn+n)}\cdot
+\frac{4nn(\alpha+\nu+n)(\fa+\fn+n)}{(\alpha+n)(\fa+n)(\nu+2n)(\fn+2n)}\text{ etc.,}
+\end{gather*}
+lequel\note{Read $\alpha\fa$ in the first denominator, as the second factor, with $(\alpha+n)(\fa+n)$, shows.} soit posé
+égal à celui-ci:
+\[
+\frac{nn}{(n-m)(n+m)}\cdot\frac{4nn}{(2n-m)(2n+m)}\text{ etc.}=\mpin.
+\]
+\page[10]{417}Soit pour cet effet $\alpha=n-m$; $\fa=n+m$; et posons outre cela:
+\[
+\alpha+\nu=\nu+n-m=\fn+n;\quad\fa+\fn=\fn+n+m=\nu+n;
+\]
+d'où nous tirons $\nu-\sic{$n$}=m$.\note{Read $\nu-\fn=m$.} Soit donc $\nu=k+\frac12m$ et $\fn=k-\frac12m$; et nous
+aurons, en prenant pour $k$ un nombre quelconque:
+\[
+(kk-\frac14mm)\int x^{n-m-1}dx(1-x^n)^{\frac{2k+m-2n}{2n}}\cdot\int x^{n+m-1}dx(1-x^n)^{\frac{2k-m-2n}{2n}}=\mpin.
+\]
+
+20. Voilà donc un produit de deux formules intégrales, qui, dans le cas où l'on met $x=1$ après l'intégration, devient
+$=\mpin$: et partant on pourra prendre $k$ en sorte que l'une de ces deux formules devienne intégrable, et alors
+l'intégration de l'autre se réduira à l'expression $\mpin$. Ainsi, posant $2k=m+2n$, à cause de
+$\int x^{n+m-1}dx=\frac1{n+m}$, et $kk-\frac14mm=n(n+m)$, on aura:
+\[
+n\int x^{n-m-1}dx(1-x^n)^{\frac mn}=\mpin.
+\]
+Or si l'on prend $2k=m+4n$, puisque
+\[
+\int x^{n+m-1}dx(1-x^n)=\frac1{n+m}-\frac1{2n+m}=\frac n{(n+m)(2n+m)}
+\]
+et $kk-\frac14mm=2n(m+2n)$, on aura:
+\[
+\frac{2nn}{n+m}\int x^{n-m-1}dx(1-x^n)^{\frac{m+n}n}=\mpin.
+\]
+Donc, posant aussi $n-m$ à la place de $m$, on aura:
+\begin{gather*}
+\pin=\frac nm\int x^{n-m-1}dx(1-x^n)^{\frac mn}=\frac n{n-m}\int x^{m-1}dx(1-x^n)^{\frac{n-m}n}\text{ et}\\
+\pin=\frac{2nn}{m(n+m)}\int x^{n-m-1}dx(1-x^n)^{\frac{m+n}n}
+=\frac{2nn}{(n-m)(2n-m)}\int x^{m-1}dx(1-x^n)^{\frac{2n-m}n}.
+\end{gather*}
+
+21. Or, puisque
+\[
+\int x^{n+m-1}dx(1-x^n)^{\frac{2k-m-2n}{2n}}=\frac{2m}{2k+m}\int x^{m-1}dx(1-x^n)^{\frac{2k-m-2n}{2n}},
+\]
+si nous substituons cette valeur, nous aurons:
+\[
+(k-\frac12m)\int x^{n-m-1}dx(1-x^n)^{\frac{2k+m-2n}{2n}}\cdot\int x^{m-1}dx(1-x^n)^{\frac{2k-m-2n}{2n}}=\pin,
+\]
+et cette valeur demeure la même, quoiqu'on écrive $n-m$ au lieu de $m$. Soit $m=1$ et $n=2$, et l'on aura:
+\page[11]{418}
+\[
+(k-\frac12)\int dx(1-x^2)^{\frac{2k-3}4}\cdot\int dx(1-x^2)^{\frac{2k-5}4}=\frac\pi2,
+\]
+où il est remarquable que cette égalité a lieu, quelque nombre qu'on mette pour $k$. Soit par exemple $k=1$, ou $k=2$, et
+l'on aura:
+\begin{gather*}
+\frac12\int\frac{dx}{\rt4(1-x^2)}\cdot\int\frac{dx}{\rt4(1-x^2)^3}=\frac\pi2,\\
+\frac32\int dx\rt4(1-x^2)\cdot\int\frac{dx}{\rt4(1-x^2)}=\frac\pi2,
+\end{gather*}
+et posant $k=\frac12+\surd2$
+\[
+\int dx(1-x^2)^{\frac{\surd2-1}2}\cdot\int dx(1-x^2)^{\frac{\surd2-2}2}=\frac\pi{2\surd2}.
+\]
+Cette égalité est remarquable, à cause des exposants irrationnels.
+
+22. On peut encore transformer de plusieurs manières les formules que nous venons de trouver: car, posons $1-x^n=y^{2n}$, de
+sorte que $x=\rt n(1-y^{2n})$ et $dx=2y^{2n-1}dy(1-y^{2n})^{\frac{1-n}n}$\note{The sign $-$ of $dx$ is left out; the
+exchange of the limits, which Euler names next, makes up for it.} les termes de l'intégrale, qui étaient auparavant $x=0$ et
+$x=1$, sont à présent renversés, savoir $y=1$ et $y=0$ ce qui revient au même. De là nous concluons:
+\[
+(4k-2m)\int y^{2k+m-1}dy(1-y^{2n})^{\frac{-m}n}\cdot\int y^{2k-m-1}dy(1-y^{2n})^{\frac{m-n}n}=\pin,
+\]
+quand on aura mis $y=1$ après l'intégration; ou bien
+\[
+(4kk-mm)\int y^{2k\mathbin{\sic{$-$}}m-1}dy(1-y^{2n})^{\frac{-m}n}\cdot\int y^{2k-m-1}dy(1-y^{2n})^{\frac mn}=\mpin;
+\]
+par\note{In the first exponent read $2k+m-1$: with $m=1{,}3$, $n=3$, $k=2{,}2$ the left side as printed is $2{,}1436$, with
+$+$ it is $1{,}3918$, as the right side.} la réduction de ces intégrales. Donc si $m=1$ et $n=2$, nous aurons:
+\begin{gather*}
+(4k-2)\int\frac{y^{2k}dy}{\surd(1-y^4)}\cdot\int\frac{y^{2k-2}dy}{\surd(1-y^4)}=\frac\pi2\text{ et partant, si }k=1,\\
+\int\frac{yydy}{\surd(1-y^4)}\cdot\int\frac{dy}{\surd(1-y^4)}=\frac\pi4.
+\end{gather*}
+
+23. Or, puisque l'angle $\frac{m\pi}n$ dépend du seul rapport des nombres $m$ et $n$, nous aurons $\sin\frac{m\pi}n=1$, si
+$m=\frac12n$, sans qu'on ait besoin de déterminer $n$. Soit donc $m=\frac12n$, et pour éviter les fractions,
+$2k=m+\lambda$; d'où nous tirons ce théorème:
+\begin{gather*}
+\int\frac{y^{\lambda+n-1}dy}{\surd(1-y^{2n})}\cdot\int\frac{y^{\lambda-1}dy}{\surd(1-y^{2n})}=\frac\pi{2\lambda n},\\
+\int\frac{y^{\lambda+n-1}dy}{\surd(1-y^{2n})}\cdot\int y^{\lambda-1}dy\supplied{\surd}(1-y^{2n})=
+\frac\pi{2\lambda(\lambda+n)}.
+\end{gather*}
+De\note{The print lacks the radical before the last $(1-y^{2n})$; the exponent $\frac mn$ of § 22 is here $\frac12$.} même,
+posant plus généralement $2k=\lambda+m$, on aura:
+\[
+\int y^{\lambda+2m-1}dy(1-y^{2n})^{\frac{-m}n}\cdot\int y^{\lambda-1}dy(1-y^{2n})^{\frac{m-n}n}
+=\frac\pi{2\lambda n\sin\frac{m\pi}n},\text{ ou}
+\]
+\page[12]{419}
+\[
+\int y^{\lambda+2m-1}dy(1-y^{2n})^{\frac{-m}n}\cdot\int y^{\lambda-1}dy(1-y^{2n})^{\frac mn}
+=\frac{m\pi}{\lambda n(\lambda+2m)\sin\frac{m\pi}n},
+\]
+où le nombre $\lambda$ est arbitraire, de sorte qu'on puisse même lui donner une valeur irrationelle. Soit $m=\mu k$ et
+$n=\nu k$, et l'on aura:
+\begin{gather*}
+\int y^{\lambda+2\mu k-1}dy(1-y^{2\nu k})^{\frac{-\mu}\nu}\cdot\int y^{\lambda-1}dy(1-y^{2\nu k})^{\frac{\mu-\nu}\nu}
+=\frac\pi{2\lambda\nu k\sin\frac{\mu\pi}\nu},\text{ ou}\\
+\int y^{\lambda+2\mu k-1}dy(1-y^{2\nu k})^{\frac{-\mu}\nu}\cdot\int y^{\lambda-1}dy(1-y^{2\nu k})^{\frac\mu\nu}
+=\frac{\mu\pi}{\lambda\nu(\lambda+2\mu k)\sin\frac{\mu\pi}\nu}.
+\end{gather*}
+
+24. Posons de plus: $2k=\alpha$ pour avoir cette égalité
+\[
+\int y^{\lambda+\mu\alpha-1}dy(1-y^{\nu\alpha})^{\frac{-\mu}\nu}\cdot\int y^{\lambda-1}dy(1-y^{\nu\alpha})^{\frac{\mu-\nu}\nu}
+=\frac\pi{\lambda\nu\alpha\sin\frac{\mu\pi}\nu},
+\]
+dont on aura ces cas principaux:
+\begin{gather*}
+\int\frac{y^{\lambda+\alpha-1}dy}{\surd(1-y^{2\alpha})}\cdot\int\frac{y^{\lambda-1}dy}{\surd(1-y^{2\alpha})}
+=\frac\pi{2\lambda\alpha},\\
+\int\frac{y^{\lambda+\alpha-1}dy}{\rt3(1-y^{3\alpha})}\cdot\int\frac{y^{\lambda-1}dy}{\rt3(1-y^{3\alpha})^2}
+=\frac{2\pi}{3\lambda\alpha\surd3},\\
+\int\frac{y^{\lambda+2\alpha-1}dy}{\rt3(1-y^{3\alpha})^2}\cdot\int\frac{y^{\lambda-1}dy}{\rt3(1-y^{3\alpha})}
+=\frac{2\pi}{3\lambda\alpha\surd3},\\
+\int\frac{y^{\lambda+\alpha-1}dy}{\rt4(1-y^{4\alpha})}\cdot\int\frac{y^{\lambda-1}dy}{\rt4(1-y^{4\alpha})^3}
+=\frac\pi{2\lambda\alpha\surd2},\\
+\int\frac{y^{\lambda+3\alpha-1}dy}{\rt4(1-y^{4\alpha})^3}\cdot\int\frac{y^{\lambda-1}dy}{\rt4(1-y^{4\alpha})}
+=\frac\pi{2\lambda\alpha\surd2}.
+\end{gather*}
+
+25. Comme l'expression infinie du sinus nous \sic{à} conduit à ces intégrations, traitons de la même manière l'expression
+trouvée pour le cosinus, qui se réduit à cette forme:
+\[
+\cos\frac{m\pi}n=\frac{(n-2m)(n+2m)}{n\cdot n}\cdot\frac{(3n-2m)(3n+2m)}{3n\cdot3n}\cdot\frac{(5n-2m)(5n+2m)}{5n\cdot5n}
+\text{ etc.,}
+\]
+où puisque ni les numérateurs ni les dénominateurs ne contiennent des facteurs selon la progression 1, 2, 3, 4, 5 etc., nous
+n'en saurions exprimer la valeur par une seule formule intégrale. Cherchons donc deux formules dont le rapport exprime cette
+valeur, et l'on voit d'abord qu'il faut mettre $\mu=2n$. Soit donc
+$\frac{\beta(\alpha+\nu)}{\alpha(\beta+\nu)}=\frac{(n-2m)(n+2m)}{n\cdot n}$, et nous aurons $\alpha=n$; $\beta=n-\nu$ et
+$\nu=2m$; de sorte que $\beta=n-2m$. Par conséquent, en posant après l'intégration $x=1$, nous aurons:
+\[
+\frac{\int x^{n-1}dx(1-x^{2n})^{\frac{m-n}n}}{\int x^{n-2m-1}dx(1-x^{2n})^{\frac{m-n}n}}=\cos\frac{m\pi}n
+=\sin\frac{(n-2m)\pi}{2n}.
+\]
+Donc posant $m=\lambda\mu$ et $n=\lambda\nu$, nous aurons
+\[
+\frac{\int x^{\lambda\nu-1}dx(1-x^{2\lambda\nu})^{\frac{\mu-\nu}\nu}}
+{\int x^{\lambda\nu-2\lambda\mu-1}dx(1-x^{2\lambda\nu})^{\frac{\mu-\nu}\nu}}=\cos\frac{\mu\pi}\nu
+=\sin\frac{(\nu-2\mu)\pi}{2\nu}.
+\]
+
+\page[13]{420}
+26. Considérons en les cas les plus simples:
+\begin{align*}
+\text{I. Si }m=1,\ n=2:&\quad\frac{\int xdx(1-x^4)^{-\frac12}}{\int\frac{dx}x(1-x^4)^{-\frac12}}=\cos\frac\pi2=0.\\
+\text{II. Si }m=1,\ n=3:&\quad\frac{\int xxdx(1-x^6)^{-\frac23}}{\int dx(1-x^6)^{-\frac23}}=\cos\frac\pi3=\frac12.\\
+\text{III. Si }m=\frac12,\ n=2:&\quad\frac{\int xdx(1-x^4)^{-\frac34}}{\int dx(1-x^4)^{-\frac34}}=\cos\frac\pi4
+=\frac1{\surd2}.\\
+\text{IV. Si }m=\frac12,\ n=3:&\quad\frac{\int x^2dx(1-x^6)^{-\frac56}}{\int\supplied{x}dx(1-x^6)^{-\frac56}}
+=\cos\frac\pi6=\frac{\surd3}{\sic{$4$}}.
+\end{align*}
+De\note{In IV the print lacks $x$ in the lower integral ($n-2m-1=1$ in § 25), and has $\frac{\surd3}4$ for
+$\frac{\surd3}2$. What follows from it below, with $\frac{3\surd3}4$, is right.} la seconde nous tirons cette égalité:
+\[
+\int\frac{dx}{\rt3(1-xx)^2}=\frac32\int\frac{dx}{\rt3(1-x^6)^2},
+\]
+la troisième se réduit à
+\[
+\int\frac{dx}{\rt4(1-xx)^3}=\surd2\cdot\int\frac{dx}{\rt4(1-x^4)^3},
+\]
+et la quatrième à
+\[
+\int\frac{dx}{\rt6(1-xx)^5}=\frac{3\surd3}4\int\frac{dx}{\rt6(1-x^3)^5}.
+\]
+
+27. Ces formules peuvent être changées, de sorte que la condition de l'intégration demeure la même. Ainsi l'on trouve:
+\begin{gather*}
+\int\frac{dx}{\rt3(1-xx)^2}=\frac32\int\frac{dx}{\surd(1-x^3)}\text{ en posant }x^3\text{ au lieu de }1-xx,\\
+\int\frac{dx}{\rt3(1-x^6)^2}=\frac12\int\frac{dx}{\rt6(1-x^3)^5},\text{ en posant }x^3\text{ au lieu de }1-x^6,
+\end{gather*}
+et partant nous aurons ces égalités:
+\begin{gather*}
+\int\frac{dx}{\rt3(1-xx)^2}=\frac32\int\frac{dx}{\surd(1-x^3)}=\frac32\int\frac{dx}{\rt3(1-x^6)^2}
+=\frac34\int\frac{dx}{\rt6(1-x^3)^5},\\
+\int\frac{dx}{\rt4(1-xx)^3}=2\int\frac{dx}{\surd(1-x^4)}=\surd2\cdot\int\frac{dx}{\rt4(1-x^4)^3},\\
+\int\frac{dx}{\rt6(1-xx)^5}=3\int\frac{dx}{\surd(1-x^6)}=\frac{3\surd3}4\int\frac{dx}{\rt6(1-x^3)^5}
+=\frac{3\surd3}2\int\frac{dx}{\rt3(1-x^6)^2}.
+\end{gather*}
+
+\page[14]{421}
+28. Par la même transformation nous trouvons en général:
+\begin{gather*}
+\int\frac{x^{n-1}dx}{(1-x^{2n})^{\frac{n-m}n}}=\frac12\int\frac{x^{m-1}dx}{(1-x^n)^{\frac12}}
+=\cos\frac{m\pi}n\cdot\int\frac{x^{n-2m-1}dx}{(1-x^{2n})^{\frac{n-m}n}}
+=\frac12\cos\frac{m\pi}n\cdot\int\frac{x^{m-1}dx}{(1-x^n)^{\frac{n+2m}{2n}}};
+\end{gather*}
+et partant:
+\[
+\int\frac{x^{m-1}dx}{\surd(1-x^n)}=\cos\frac{m\pi}n\int\frac{x^{m-1}dx}{\rt{2n}(1-x^n)^{n+2m}}.
+\]
+Donc puisque la formule $\int\frac{x^{m-1}dx}{\surd(1-x^n)}$ est la plus simple, comme ne renfermant que le signe radical
+carré, nous aurons ces réductions pour le cas $x=1$:
+\begin{gather*}
+\int\frac{x^{n-1}dx}{\rt n(1-x^{2n})^{n-m}}=\frac12\int\frac{x^{m-1}dx}{\surd(1-x^n)},\\
+\int\frac{x^{n-2m-1}dx}{\rt n(1-x^{2n})^{n-m}}=\frac1{2\cos\frac{m\pi}n}\int\frac{x^{m-1}dx}{\surd(1-x^n)},\\
+\int\frac{x^{m-1}dx}{\rt{2n}(1-x^n)^{n+2m}}=\frac1{\cos\frac{m\pi}n}\int\frac{x^{m-1}dx}{\surd(1-x^n)},
+\end{gather*}
+dont la première est évidente d'elle même, mais les deux autres renferment la nature des cosinus.
+
+29. J'ai aussi trouvé dans mon Introduction ce produit infini:
+\[
+\frac{\sin\frac{m\pi}{2n}}{\sin\frac{k\pi}{2n}}=\frac{m(2n-m)}{k(2n-k)}\cdot\frac{(2n+m)(4n-m)}{(2n+k)(4n-k)}\cdot
+\frac{(4n+m)(6n-m)}{(4n+k)(6n-k)}\text{ etc.,}
+\]
+qu'on peut réduire à un rapport de deux formules intégrales. Pour cet effet, il faut poser $\mu=2n$ et
+\[
+\frac{\beta(\alpha+\nu)}{\alpha(\beta+\nu)}=\frac{m(2n-m)}{k(2n-k)},
+\]
+ce qui se peut faire de quatre manières:
+\begin{align*}
+\text{I.}\quad&\alpha=k;\ \beta=m;\ \nu=2n-m-k;\ \tfrac{\nu-\mu}\mu=\tfrac{-m-k}{2n},\\
+\text{II.}\quad&\alpha=k;\ \beta=2n-m;\ \nu=m-k;\ \tfrac{\nu-\mu}\mu=\tfrac{m-k-2n}{2n},\\
+\text{III.}\quad&\alpha=2n-k;\ \beta=m;\ \nu=k-m;\ \tfrac{\nu-\mu}\mu=\tfrac{k-m-2n}{2n},\\
+\text{IV.}\quad&\alpha=2n-k;\ \beta=2n-m;\ \nu=m+k-2n;\ \tfrac{\nu-\mu}\mu=\tfrac{m+k-4n}{2n},
+\end{align*}
+d'où nous aurons:
+\[
+\frac{\int x^{\alpha-1}dx(1-x^\mu)^{\frac{\nu-\mu}\mu}}{\int x^{\beta-1}dx(1-x^\mu)^{\frac{\nu-\mu}\mu}}=
+\frac{\sin\frac{m\pi}{2n}}{\sin\frac{k\pi}{2n}},
+\]
+et par la transformation:
+\[
+\frac{\int x^{\nu-1}dx(1-x^\mu)^{\frac{\alpha-\mu}\mu}}{\int x^{\nu-1}dx(1-x^\mu)^{\frac{\beta-\mu}\mu}}=
+\frac{\sin\frac{m\pi}{2n}}{\sin\frac{k\pi}{2n}}.
+\]
+
+\page[15]{422}
+30. Cette dernière formule fournit les réductions suivantes:
+\begin{gather*}
+\sin\frac{k\pi}{2n}\cdot\int\frac{x^{2n-m-k-1}dx}{\rt{2n}(1-x^{2n})^{2n-k}}
+=\sin\frac{m\pi}{2n}\cdot\int\frac{x^{2n-m-k-1}dx}{\rt{2n}(1-x^{2n})^{2n-m}},\\
+\sin\frac{k\pi}{2n}\cdot\int\frac{x^{m-k-1}dx}{\rt{2n}(1-x^{2n})^{2n-k}}
+=\sin\frac{m\pi}{2n}\cdot\int\frac{x^{m-k-1}dx}{\rt{2n}(1-x^{2n})^m},\\
+\sin\frac{k\pi}{2n}\cdot\int\frac{x^{k-m-1}dx}{\rt{2n}(1-x^{2n})^k}
+=\sin\frac{m\pi}{2n}\cdot\int\frac{x^{k-m-1}dx}{\rt{2n}(1-x^{2n})^{2n-m}},\\
+\sin\frac{k\pi}{2n}\cdot\int\frac{x^{m+k-2n-1}dx}{\rt{2n}(1-x^{2n})^k}
+=\sin\frac{m\pi}{2n}\cdot\int\frac{x^{m+k-2n-1}dx}{\rt{2n}(1-x^{2n})^m}.
+\end{gather*}
+Or, je ne m'arrête pas à donner des exemples; il est aisé de voir qu'on en peut tirer des réductions assez remarquables;
+comme si $k=n-m$, on aura:
+\[
+\int\frac{x^{n-1}dx}{\rt{2n}(1-x^{2n})^{n+m}}=\tang\frac{m\pi}{2n}\cdot\int\frac{x^{n-1}dx}{\rt{2n}(1-x^{2n})^{2n-m}}.
+\]
+
+31. Considérons encore un produit infini, que j'avais trouvé pour la tangente d'un angle:
+\[
+\tang\frac{m\pi}{2n}=\frac{m\pi}{2(n-m)}\cdot\frac{1(2n-m)}{2(n+m)}\cdot\frac{3(2n+m)}{2(3n-m)}\cdot\frac{3(4n-m)}{4(3n+m)}
+\text{ etc.}
+\]
+et que nous \sic{répresentons} en sorte
+\[
+\frac{m\pi}{2(n-m)\tang\frac{m\pi}{2n}}=\frac{2n\cdot2n(n+m)(3n-m)}{n\cdot3n(2n-m)(2n+m)}\cdot
+\frac{4n\cdot4n(3n+m)(5n-m)}{3n\cdot5n(4n-m)(4n+m)}\text{ etc.,}
+\]
+qu'on peut réduire à un produit de deux formules intégrales, qui étant en général
+\begin{gather*}
+\nu\sic{$n$}\int x^{\alpha-1}dx(1-x^\mu)^{\frac{\nu-\mu}\mu}\cdot\int x^{\fa-1}dx(1-x^m)^{\frac{n-m}m}=\\
+\frac{\mu m(\alpha+\nu)(\fa+n)}{\alpha\fa(\mu+\nu)(m+n)}\cdot
+\frac{2\mu\cdot2m(\alpha+\nu+\mu)(\fa+n+m)}{(\alpha+\mu)(\fa+m)(2\mu+\nu)(2m+n)}\text{ etc.,}
+\end{gather*}
+où\note{The second integral needs letters of its own, $\fa$, $\mathfrak m$, $\fn$, for $\alpha$, $\mu$, $\nu$, as in § 19. In
+the whole of § 31 the print has $\fa$, but the common $m$ and $n$ for $\mathfrak m$ and $\fn$. Read $\nu\fn$,
+$(1-x^{\mathfrak m})^{\frac{\fn-\mathfrak m}{\mathfrak m}}$, $\mu\mathfrak m(\alpha+\nu)(\fa+\fn)$ and so on;
+$\mu=\mathfrak m=2n$; $\fa+\fn=3n-m$; in the four solutions the second equation gives $\fn$ and the last $\mathfrak m$.} l'on
+voit d'abord qu'il faut prendre $\mu=m=2n$, et ensuite il reste à rendre:
+\[
+\frac{(n+m)(3n-m)}{n\cdot3n(2n-m)(2n+m)}=\frac{(\alpha+\nu)(\fa+n)}{\alpha\fa(\mu+\nu)(m+n)}.
+\]
+Qu'on prenne donc $\alpha+\nu=n+m$ et $\fa+n=3n-m$, on trouvera les quatre solutions suivantes:
+\begin{align*}
+\text{I.}\quad&\nu=m;\ n=-m;\ \alpha=n;\ \fa=3n;\ \mu=2n;\ m=2n,\\
+\text{II.}\quad&\nu=m;\ n=n;\ \alpha=n;\ \fa=2n-m,\ \mu=2n;\ m=2n,\\
+\text{III.}\quad&\nu=-n;\ n=-m;\ \alpha=2n+m;\ \fa=3n;\ \mu=2n;\ m=2n,\\
+\text{IV.}\quad&\nu=-n;\ n=n;\ \alpha=2n+m;\ \fa=2n-m;\ \mu=2n;\ m=2n.
+\end{align*}
+
+32. Voilà donc les quatre réductions qui s'en suivent:
+\begin{gather*}
+\int\frac{x^{n-1}dx}{\rt{2n}(1-x^{2n})^{2n-m}}\cdot\int\frac{x^{3n-1}dx}{\rt{2n}(1-x^{2n})^{2n+m}}
+=\frac\pi{2m(m-n)}\cot\frac{m\pi}{2n},\\
+\int\frac{x^{n-1}dx}{\rt{2n}(1-x^{2n})^{2n-m}}\cdot\int\frac{x^{2n-m-1}dx}{\rt{2n}(1-x^{2n})^n}
+=\frac\pi{2n(n-m)}\cot\frac{m\pi}{2n},
+\end{gather*}
+\page[16]{423}\vspace{-\baselineskip}
+\begin{gather*}
+\int\frac{x^{2n+m-1}dx}{\rt{2n}(1-x^{2n})^{3n}}\cdot\int\frac{x^{3n-1}dx}{\rt{2n}(1-x^{2n})^{2n+m}}
+=\frac\pi{2n(n-m)}\cot\frac{m\pi}{2n},\\
+\int\frac{x^{2n+m-1}dx}{\rt{2n}(1-x^{2n})^{3n}}\cdot\int\frac{x^{2n-m-1}dx}{\rt{2n}(1-x^{2n})^n}
+=\frac{m\pi}{2nn(m-n)}\cot\frac{m\pi}{2n},
+\end{gather*}
+où il faut remarquer que:
+\begin{gather*}
+\int\frac{x^{3n-1}dx}{\rt{2n}(1-x^{2n})^{2n+m}}=\frac{-n}m\int\frac{x^{n-1}dx}{\rt{2n}(1-x^{2n})^m}\text{ et}\\
+\int\frac{x^{2n+m-1}dx}{\rt{2n}(1-x^{2n})^{3n}}=\frac{-m}n\int\frac{x^{m-1}dx}{\surd(1-x^{2n})}.
+\end{gather*}
+
+33. Ces\note{In § 32 the integrals with the exponents $2n+m$ and $3n$ are infinite; the equations hold only if their infinite
+part is left out, as the two reductions here do.} substitutions nous fournissent les formules suivantes:
+\begin{gather*}
+\int\frac{x^{n-1}dx}{\rt{2n}(1-x^{2n})^{2n-m}}\cdot\int\frac{x^{n-1}dx}{\rt{2n}(1-x^{2n})^m}
+=\frac\pi{2n(n-m)}\cot\frac{m\pi}{2n},\\
+\int\frac{x^{n-1}dx}{\rt{2n}(1-x^{2n})^{2n-m}}\cdot\int\frac{x^{2n\mathbin{\sic{$+$}}m-1}dx}{\surd(1-x^{2n})}
+=\frac\pi{2n(n-m)}\cot\frac{m\pi}{2n},\\
+\int\frac{x^{m-1}dx}{\surd(1-x^{2n})}\cdot\int\frac{x^{n-1}dx}{\rt{2n}(1-x^{2n})^m}
+=\frac\pi{2n(n-m)}\cot\frac{m\pi}{2n},\\
+\int\frac{x^{m-1}dx}{\surd(1-x^{2n})}\cdot\int\frac{x^{2n-m-1}dx}{\surd(1-x^{2n})}
+=\frac\pi{2n(n-m)}\cot\frac{m\pi}{2n},
+\end{gather*}
+qui\note{In the second equation read $x^{2n-m-1}$, as in § 32, II and in the second equation of the next group.} se réduisent
+à ces formules plus simples:
+\begin{gather*}
+\int\frac{dx}{\rt{2n}(1-xx)^{2n-m}}\cdot\int\frac{dx}{\rt{2n}(1-xx)^m}=\frac{n\pi}{2(n-m)}\cot\frac{m\pi}{2n},\\
+\int\frac{dx}{\rt{2n}(1-xx)^{2n-m}}\cdot\int\frac{x^{2n-m-1}dx}{\surd(1-x^{2n})}=\frac\pi{2(n-m)}\cot\frac{m\pi}{2n},\\
+\int\frac{x^{m-1}dx}{\surd(1-x^{2n})}\cdot\int\frac{dx}{\rt{2n}(1-xx)^m}=\frac\pi{2(n-m)}\cot\frac{m\pi}{2n},\\
+\int\frac{x^{m-1}dx}{\surd(1-x^{2n})}\cdot\int\frac{x^{2n-m-1}dx}{\surd(1-x^{2n})}
+=\frac\pi{2n(n-m)}\cot\frac{m\pi}{2n}.
+\end{gather*}
+
+34. Or par des substitutions ultérieures, on trouve
+\begin{gather*}
+\int\frac{dx}{\rt{2n}(1-xx)^{2n-m}}=n\int\frac{x^{m-1}dx}{\surd(1-x^{2n})},\\
+\int\frac{dx}{\rt{2n}(1-xx)^m}=n\int\frac{x^{2n-m-1}dx}{\surd(1-x^{2n})}.
+\end{gather*}
+De sorte que toutes nos formules se réduisent à la dernière qui est la plus simple, puisqu'elle ne renferme que le signe
+radical carré, laquelle, si nous posons $m=n-k$, se change en cette forme assez remarquable
+\[
+\int\frac{x^{n+k-1}dx}{\surd(1-x^{2n})}\cdot\int\frac{x^{n-k-1}dx}{\surd(1-x^{2n})}=\frac\pi{2nk}\tang\frac{k\pi}{2n},
+\]
+d'où, si $k=0$, à cause de $\tang\frac{k\pi}{2n}=\frac{k\pi}{2n}$, on obtient:
+\[
+\int\frac{x^{n-1}dx}{\surd(1-x^{2n})}\cdot\int\frac{x^{n-1}dx}{\surd(1-x^{2n})}=\frac{\pi\pi}{4nn}.
+\]
+
+\page[17]{424}
+35. Considérons quelques cas particuliers:
+\begin{align*}
+\text{I. si }n=1,\ k=0:&\ \Q{dx}{xx}\cdot\Q{dx}{xx}=\tfrac{\pi\pi}4,\\
+\text{II. si }n=\tfrac32,\ k=\tfrac12:&\ \Q{xdx}{x^3}\cdot\Q{dx}{x^3}=\tfrac{2\pi}3\tang\tfrac\pi6=\tfrac{2\pi}{3\surd3},\\
+\text{III. si }n=2,\ k=1:&\ \Q{xxdx}{x^4}\cdot\Q{dx}{x^4}=\tfrac\pi4\tang\tfrac\pi4=\tfrac\pi4,\\
+\text{IV. si }n=\tfrac52,\ k=\tfrac12:&\ \Q{xxdx}{x^5}\cdot\Q{xdx}{x^5}=\tfrac{2\pi}5\tang\tfrac\pi{10},\\
+\text{V. si }n=\tfrac52,\ k=\tfrac32:&\ \Q{x^3dx}{x^5}\cdot\Q{dx}{x^5}=\tfrac{2\pi}{15}\tang\tfrac{3\pi}{10},\\
+\text{VI. si }n=3,\ k=1:&\ \Q{x^3dx}{x^6}\cdot\Q{xdx}{x^6}=\tfrac\pi6\tang\tfrac\pi6,\\
+\text{VII. si }n=3,\ k=2:&\ \Q{x^4dx}{x^6}\cdot\Q{dx}{x^6}=\tfrac\pi{12}\tang\tfrac\pi3,\\
+\text{VIII. si }n=\tfrac72,\ k=\tfrac12:&\ \Q{x^3dx}{x^7}\cdot\Q{x^2dx}{x^7}=\tfrac{2\pi}7\tang\tfrac\pi{14},\\
+\text{IX. si }n=\tfrac72,\ k=\tfrac32:&\ \Q{x^4dx}{x^7}\cdot\Q{xdx}{x^7}=\tfrac{2\pi}{21}\tang\tfrac{3\pi}{14},\\
+\text{X. si }n=\tfrac72,\ k=\tfrac52:&\ \Q{x^5dx}{x^7}\cdot\Q{dx}{x^7}=\tfrac{2\pi}{35}\tang\tfrac{5\pi}{14},\\
+\text{XI. si }n=4,\ k=1:&\ \Q{x^4dx}{x^8}\cdot\Q{x^2dx}{x^8}=\tfrac\pi8\tang\tfrac\pi8,\\
+\text{XII. si }n=4,\ k=3:&\ \Q{x^6dx}{x^8}\cdot\Q{dx}{x^8}=\tfrac\pi{24}\tang\tfrac{3\pi}8,\\
+\text{XIII. si }n=\tfrac92,\ k=\tfrac12:&\ \Q{x^4dx}{x^9}\cdot\Q{x^3dx}{x^9}=\tfrac{2\pi}9\tang\tfrac\pi{18},\\
+\text{XIV. si }n=\tfrac92,\ k=\tfrac52:&\ \Q{x^6dx}{x^9}\cdot\Q{xdx}{x^9}=\tfrac{2\pi}{45}\tang\tfrac{5\pi}{18},\\
+\text{XV. si }n=\tfrac92,\ k=\tfrac72:&\ \Q{x^7dx}{x^9}\cdot\Q{dx}{x^9}=\tfrac{2\pi}{63}\tang\tfrac{7\pi}{18},\\
+\text{XVI. si }n=5,\ k=2:&\ \Q{x^6dx}{x^{10}}\cdot\Q{x^2dx}{x^{10}}=\tfrac\pi{20}\tang\tfrac\pi5,\\
+\text{XVII. si }n=5,\ k=4:&\ \Q{x^8dx}{x^{10}}\cdot\Q{dx}{x^{10}}=\tfrac\pi{40}\tang\tfrac{2\pi}5,\\
+\text{XVIII. si }n=6,\ k=1:&\ \Q{x^6dx}{x^{12}}\cdot\Q{x^4dx}{x^{12}}=\tfrac\pi{12}\tang\tfrac\pi{12},\\
+\text{XIX. si }n=6,\ k=5:&\ \Q{x^{10}dx}{x^{12}}\cdot\Q{dx}{x^{12}}=\tfrac\pi{60}\tang\tfrac{5\pi}{12},
+\end{align*}
+
+36. La formule
+$\int\frac{y^{\lambda+\alpha-1}dy}{\surd(1-y^{2\alpha})}\cdot\int\frac{y^{\lambda-1}dy}{\surd(1-y^{2\alpha})}
+=\frac\pi{2\lambda\alpha}$ que nous avons trouvée ci-dessus (§ 24) a avec celles-ci un grand rapport, pour le développement
+duquel écrivons $x$ à la place de $y$, et posons $\alpha=n$ pour avoir:
+\[
+\int\frac{x^{\lambda+n-1}dx}{\surd(1-x^{2n})}\cdot\int\frac{x^{\lambda-1}dx}{\surd(1-x^{2n})}=\frac\pi{2\lambda n}.
+\]
+\page[18]{425}Or la formule que nous venons de trouver étant
+\[
+\int\frac{x^{n+k-1}dx}{\surd(1-x^{2n})}\cdot\int\frac{x^{n-k-1}dx}{\surd(1-x^{2n})}=\frac\pi{2nk}\cdot\tang\frac{k\pi}{2n},
+\]
+si nous posons $\lambda=k$, nous aurons:
+\[
+\int\frac{x^{n-k-1}dx}{\surd(1-x^{2n})}:\int\frac{x^{k-1}dx}{\surd(1-x^{2n})}=\tang\frac{k\pi}{2n},
+\]
+et si nous posons $\lambda=n-k$,
+\[
+\int\frac{x^{n+k-1}dx}{\surd(1-x^{2n})}:\int\frac{x^{2n-k-1}dx}{\surd(1-x^{2n})}=\frac{n-k}k\tang\frac{k\pi}{2n}.
+\]
+
+37. Or pour rendre ces équations plus générales, posons $y=x^{\frac n\alpha}$ pour avoir suivant le § 24:
+\[
+\int\frac{x^{\frac{\lambda n}\alpha+n-1}dx}{\surd(1-x^{2n})}\cdot\int\frac{x^{\frac{\lambda n}\alpha-1}dx}{\surd(1-x^{2n})}
+=\frac{\alpha\pi}{2\lambda nn}.
+\]
+Soit $\frac{\lambda n}\alpha=k$, et nous trouverons la même formule que ci-dessus, et la position
+$\frac{\lambda n}\alpha=n-k$ ne produit rien de nouveau non plus. Voyons donc quelques cas particuliers:
+\begin{align*}
+\text{1. Soit }n=1\text{ et }k=0:&\ \Q{dx}{xx}:\Q{xdx}{xx}=\tfrac\pi2,\\
+\text{2. si }n=\tfrac32,\ k=\tfrac12:&\ \Q{dx}{x^3}:\int\tfrac{dx}{\surd x(1-x^3)}=\tang\tfrac\pi6=\tfrac1{\surd3},\\
+\text{et l'autre:}&\ \Q{xdx}{x^3}:\Q{xdx\surd x}{x^3}=2\tang\tfrac\pi6=\tfrac2{\surd3},\\
+\text{3. si }n=2,\ k=1:&\ \Q{dx}{x^4}:\Q{dx}{x^4}=\tang\tfrac\pi4=1,\\
+&\ \Q{dx\surd x}{x^4}:\int\tfrac{dx}{\surd x(1-x^4)}=\tang\tfrac\pi8,\\
+\text{et l'autre:}&\ \Q{xxdx}{x^4}:\Q{xxdx}{x^4}=\tang\tfrac\pi4=1,\\
+&\ \Q{xdx\surd x}{x^4}:\Q{xxdx\surd x}{x^4}=3\tang\tfrac\pi8.
+\end{align*}
+Et en voilà encore quelques autres:
+\begin{gather*}
+\Q{xdx}{x^5}:\int\tfrac{dx}{\surd x(1-x^5)}=\tang\tfrac\pi{10},\\
+\Q{xxdx}{x^5}:\Q{x^3dx\surd x}{x^5}=4\tang\tfrac\pi{10},\\
+\Q{dx\surd x}{x^5}:\Q{dx}{x^5}=\tang\tfrac\pi5,\\
+\Q{xxdx\surd x}{x^5}:\Q{x^3dx}{x^5}=\tfrac32\tang\tfrac\pi5,\\
+\Q{xdx}{x^6}:\Q{dx}{x^6}=\tang\tfrac\pi6,
+\end{gather*}
+\page[19]{426}\vspace{-\baselineskip}
+\begin{gather*}
+\Q{x^3dx}{x^6}:\Q{x^4dx}{x^6}=2\tang\tfrac\pi6,\\
+\Q{xxdx}{x^8}:\Q{dx}{x^8}=\tang\tfrac\pi8,\\
+\Q{x^4dx}{x^8}:\Q{x^6dx}{x^8}=3\tang\tfrac\pi8,\\
+\Q{x^3dx}{x^{10}}:\Q{dx}{x^{10}}=\tang\tfrac\pi{10},\\
+\Q{x^5dx}{x^{10}}:\Q{x^8dx}{x^{10}}=4\tang\tfrac\pi{10},\\
+\Q{x^2dx}{x^{10}}:\Q{xdx}{x^{10}}=\tang\tfrac\pi5,\\
+\Q{x^6dx}{x^{10}}:\Q{x^7dx}{x^{10}}=\tfrac32\tang\tfrac\pi{\sic{$6$}},\\
+\Q{x^4dx}{x^{12}}:\Q{dx}{x^{12}}=\tang\tfrac\pi{12},\\
+\Q{x^6dx}{x^{12}}:\Q{x^{10}dx}{x^{12}}=5\tang\tfrac\pi{12},
+\end{gather*}
+
+38. Ces\note{In the last line but two above read $\frac\pi5$, as the rule of § 36 with $n=5$, $k=2$ gives.} formules sont
+semblables, par rapport à la forme, à celles qui ont été trouvées ci-dessus § 34: toutes ces formules étant comprises dans
+cette expression générale: $\int\frac{x^{m-1}dx}{\surd(1-x^n)}$. Mais ci-dessus, c'était le produit de deux telles formules
+dont j'avais assigné la valeur, tandis qu'ici nous avons des quotients qui résultent de la division de l'une par l'autre.
+Mais dans l'un et l'autre cas, il est évident que l'intégration de l'une se réduit à celle de l'autre. Puisque la plupart de
+ces réductions sont tout à fait nouvelles, il vaudra bien la peine de les considérer plus soigneusement. Pour cet effet, je
+les distribuerai en classes selon l'exposant de la variable $x$ derrière le signe radical, $m$ et $n$ étant des nombres
+entiers.
+\begin{gather*}
+\text{I. Réduction des formules }\int\frac{x^{m-1}dx}{\surd(1-x^3)}:\\
+\Q{xdx}{x^3}\cdot\Q{dx}{x^3}=\tfrac{2\pi}3\tang\tfrac\pi6=\tfrac{2\pi}{3\surd3}.\\
+\text{II. Réduction des formules }\int\frac{x^{m-1}dx}{\surd(1-x^4)}:\\
+\Q{xxdx}{x^4}\cdot\Q{dx}{x^4}=\tfrac\pi4\tang\tfrac\pi4=\tfrac\pi4.\\
+\text{III. Réduction des formules }\int\frac{x^{m-1}dx}{\surd(1-x^5)}:\\
+\Q{xxdx}{x^5}\cdot\Q{xdx}{x^5}=\tfrac{2\pi}5\tang\tfrac\pi{10},\\
+\Q{x^3dx}{x^5}\cdot\Q{dx}{x^5}=\tfrac{2\pi}{15}\tang\tfrac{3\pi}{10}.\\
+\text{IV. Réduction des formules }\int\frac{x^{m-1}dx}{\surd(1-x^6)}:
+\end{gather*}
+\page[20]{427}\vspace{-\baselineskip}
+\begin{gather*}
+\Q{x^3dx}{x^6}\cdot\Q{xdx}{x^6}=\tfrac\pi6\tang\tfrac\pi6,\\
+\Q{x^4dx}{x^6}\cdot\Q{dx}{x^6}=\tfrac\pi{12}\tang\tfrac\pi3,\\
+\Q{xdx}{x^6}\mathbin{\sic{$\cdot$}}\Q{dx}{x^6}=\tang\tfrac\pi6,\\
+\Q{x^3dx}{x^6}\mathbin{\sic{$\cdot$}}\Q{x^4dx}{x^6}=2\tang\tfrac\pi6.\\
+\text{V. Réduction des formules }\int\frac{x^{m-1}dx}{\surd(1-x^7)}:\\
+\Q{x^3dx}{x^7}\cdot\Q{x^2dx}{x^7}=\tfrac{2\pi}7\tang\tfrac\pi{14},\\
+\Q{x^4dx}{x^7}\cdot\Q{xdx}{x^7}=\tfrac{2\pi}{21}\tang\tfrac{3\pi}{14},\\
+\Q{x^5dx}{x^7}\cdot\Q{dx}{x^7}=\tfrac{2\pi}{35}\tang\tfrac{\sic{$5x$}}{14}.\\
+\text{VI. Réduction des formules }\int\frac{x^{m-1}dx}{\surd(1-x^8)}:\\
+\Q{x^4dx}{x^8}\cdot\Q{xxdx}{x^8}=\tfrac\pi8\tang\tfrac\pi8,\\
+\Q{x^5dx}{x^8}\cdot\Q{xdx}{x^8}=\tfrac\pi{16}\tang\tfrac\pi4,\\
+\Q{x^6dx}{x^8}\cdot\Q{dx}{x^8}=\tfrac\pi{24}\tang\tfrac{3\pi}8,\\
+\Q{xxdx}{x^8}\mathbin{\sic{$\cdot$}}\Q{dx}{x^8}=\tang\tfrac\pi8,\\
+\Q{x^4dx}{x^8}\mathbin{\sic{$\cdot$}}\Q{x^6dx}{x^8}=3\tang\tfrac\pi8.\\
+\text{VII. Réduction des formules }\int\frac{x^{m-1}dx}{\surd(1-x^9)}:\\
+\Q{x^4dx}{x^9}\cdot\Q{x^3dx}{x^9}=\tfrac{2\pi}9\tang\tfrac\pi{18},\\
+\Q{x^5dx}{x^9}\cdot\Q{x^2dx}{x^9}=\tfrac{2\pi}{27}\tang\tfrac\pi6,\\
+\Q{x^6dx}{x^9}\cdot\Q{xdx}{x^9}=\tfrac{2\pi}{45}\tang\tfrac{5\pi}{18},\\
+\Q{x^7dx}{x^9}\cdot\Q{dx}{x^9}=\tfrac{2\pi}{63}\tang\tfrac{7\pi}{18}.\\
+\text{VIII. Réduction des formules }\int\frac{x^{m-1}dx}{\surd(1-x^{10})}:\\
+\Q{x^5dx}{x^{10}}\cdot\Q{x^3dx}{x^{10}}=\tfrac\pi{10}\tang\tfrac\pi{10},\\
+\Q{x^6dx}{x^{10}}\cdot\Q{x^2dx}{x^{10}}=\tfrac\pi{20}\tang\tfrac\pi5,
+\end{gather*}
+\page[21]{428}\vspace{-\baselineskip}
+\begin{gather*}
+\Q{x^7dx}{x^{10}}\cdot\Q{xdx}{x^{10}}=\tfrac\pi{30}\tang\tfrac{3\pi}{10},\\
+\Q{x^8dx}{x^{10}}\cdot\Q{dx}{x^{10}}=\tfrac\pi{40}\tang\tfrac{2\pi}5,\\
+\Q{x^3dx}{x^{10}}\mathbin{\sic{$\cdot$}}\Q{dx}{x^{10}}=\tang\tfrac\pi{10},\\
+\Q{xxdx}{x^{10}}\mathbin{\sic{$\cdot$}}\Q{xdx}{x^{10}}=\tang\tfrac\pi5,\\
+\Q{x^5dx}{x^{10}}\mathbin{\sic{$\cdot$}}\Q{x^8dx}{x^{10}}=4\tang\tfrac\pi{10},\\
+\Q{x^6dx}{x^{10}}\mathbin{\sic{$\cdot$}}\Q{x^7dx}{x^{10}}=\tfrac32\tang\tfrac\pi5,
+\end{gather*}
+
+39. En\note{In the eight equations of the classes IV, VI and VIII above whose right side has no factor $\pi$, the sign
+between the integrals must be that of division, as in § 37: they are the quotients of that section, not products. In the
+last equation of class V read $\frac{5\pi}{14}$.} combinant les quotients avec les produits de chaque classe, on en peut
+former de nouveaux produits, ce que je ferai voir en général; car ayant ce produit:
+\[
+\int\frac{x^{n+k-1}dx}{\surd(1-x^{2n})}\cdot\int\frac{x^{n-k-1}dx}{\surd(1-x^{2n})}=\frac\pi{2nk}\tang\frac{k\pi}{2n},
+\]
+et outre cela, ces deux quotients:
+\begin{align*}
+\text{I. }&\int\frac{x^{n-\alpha-1}dx}{\surd(1-x^{2n})}:\int\frac{x^{\alpha-1}dx}{\surd(1-x^{2n})}
+=\tang\frac{\alpha\pi}{2n},\\
+\text{II. }&\int\frac{x^{n+\beta-1}dx}{\surd(1-x^{2n})}:\int\frac{x^{2n-\beta-1}dx}{\surd(1-x^{2n})}
+=\frac{n-\beta}\beta\tang\frac{\beta\pi}{2n}.
+\end{align*}
+Combinons le produit avec le premier quotient, en posant $\alpha=n-k$, et nous aurons en les multipliant
+\[
+\int\frac{x^{n+k-1}dx}{\surd(1-x^{2n})}\cdot\int\frac{x^{k-1}dx}{\surd(1-x^{2n})}=\frac\pi{2nk}.
+\]
+Ensuite, pour le second quotient, posons $\beta=n-k$, et en multipliant, nous aurons:
+\[
+\int\frac{x^{2n-k-1}dx}{\surd(1-x^{2n})}\cdot\int\frac{x^{n-k-1}dx}{\surd(1-x^{2n})}=\frac\pi{2n(n-k)},
+\]
+qui ne diffère pas du précédent. Ainsi, pour chaque classe nous aurons deux \sic{prodruits} généraux:
+\begin{align*}
+\text{I. }&\int\frac{x^{n+k-1}dx}{\surd(1-x^{2n})}\cdot\int\frac{x^{n-k-1}dx}{\surd(1-x^{2n})}
+=\frac\pi{2nk}\tang\frac{k\pi}{2n},\\
+\text{II. }&\int\frac{x^{n+k-1}dx}{\surd(1-x^{2n})}\cdot\int\frac{x^{k-1}dx}{\surd(1-x^{2n})}=\frac\pi{2nk},
+\end{align*}
+dont le dernier convient avec ceux que j'avais déjà démontrés autrefois.
+
+40. Développons ces produits pour quelques cas, où $n$ et $k$ sont des nombres entiers, et nous aurons les réductions
+suivantes pour le cas $x=1$:
+\begin{gather*}
+\text{I. Produits de la forme }\int\frac{x^{m-1}dx}{\surd(1-x^4)}:\\
+\Q{xxdx}{x^4}\cdot\Q{dx}{x^4}=\tfrac\pi4\tang\tfrac\pi4=\tfrac\pi4.
+\end{gather*}
+\page[22]{429}\vspace{-\baselineskip}
+\begin{gather*}
+\text{II. Produits de la forme }\int\frac{x^{m-1}dx}{\surd(1-x^6)}:\\
+\Q{x^3dx}{x^6}\cdot\Q{xdx}{x^6}=\tfrac\pi6\tang\tfrac\pi6=\tfrac\pi{6\surd3},\\
+\Q{x^4dx}{x^6}\cdot\Q{dx}{x^6}=\tfrac\pi{12}\tang\tfrac\pi3=\tfrac\pi{4\surd3},\\
+\Q{x^3dx}{x^6}\cdot\Q{dx}{x^6}=\tfrac\pi6,\\
+\Q{x^4dx}{x^6}\cdot\Q{xdx}{x^6}=\tfrac\pi{12}.\\
+\text{III. Produits de la forme }\int\frac{x^{m-1}dx}{\surd(1-x^8)}:\\
+\Q{x^4dx}{x^8}\cdot\Q{x^2dx}{x^8}=\tfrac\pi8\tang\tfrac\pi8,\\
+\Q{x^5dx}{x^8}\cdot\Q{xdx}{x^8}=\tfrac\pi{16}\tang\tfrac\pi4=\tfrac\pi{16},\\
+\Q{x^6dx}{x^8}\cdot\Q{dx}{x^8}=\tfrac\pi{24}\tang\tfrac{3\pi}8,\\
+\Q{x^4dx}{x^8}\cdot\Q{dx}{x^8}=\tfrac\pi8,\\
+\Q{x^5dx}{x^8}\cdot\Q{xdx}{x^8}=\tfrac\pi{16},\\
+\Q{x^6dx}{x^8}\cdot\Q{x^2dx}{x^8}=\tfrac\pi{24}.\\
+\text{IV. Produits de la forme }\int\frac{x^{m-1}dx}{\surd(1-x^{10})}:\\
+\Q{x^5dx}{x^{10}}\cdot\Q{x^3dx}{x^{10}}=\tfrac\pi{10}\tang\tfrac\pi{10},\\
+\Q{x^6dx}{x^{10}}\cdot\Q{x^2dx}{x^{10}}=\tfrac\pi{20}\tang\tfrac\pi5,\\
+\Q{x^7dx}{x^{10}}\cdot\Q{xdx}{x^{10}}=\tfrac\pi{30}\tang\tfrac{3\pi}{10},\\
+\Q{x^8dx}{x^{10}}\cdot\Q{dx}{x^{10}}=\tfrac\pi{40}\tang\tfrac{2\pi}5,\\
+\Q{x^5dx}{x^{10}}\cdot\Q{dx}{x^{10}}=\tfrac\pi{10},\\
+\Q{x^6dx}{x^{10}}\cdot\Q{xdx}{x^{10}}=\tfrac\pi{20},\\
+\Q{x^7dx}{x^{10}}\cdot\Q{x^2dx}{x^{10}}=\tfrac\pi{30},\\
+\Q{x^8dx}{x^{10}}\cdot\Q{x^3dx}{x^{10}}=\tfrac\pi{40}.
+\end{gather*}
+
+\page[23]{430}41. Après ces intégrations des formules, qui sont toutes comprises dans cette formule générale
+$\int x^{m-1}dx\,(1-x^n)^k$ et qu'on peut nommer algébriques, puisque $dx$ y est multiplié par une fonction algébrique de
+$x$, je passe, comme je me suis proposé, à considérer encore quelques formules intégrales où le différentiel $dx$ est
+multiplié par une fonction transcendante de $x$, et dont l'intégrale, dans un certain cas, se peut exprimer algébriquement,
+ou par la quadrature du cercle. Ces cas sont d'autant plus remarquables, qu'il nous manque encore des méthodes pour les
+traiter, et partant les observations suivantes serviront peut être à découvrir de telles méthodes.
+
+42. Je ne m'arrêterai pas ici à cette formule intégrale assez connue $\I{n}$, dont on sait que la valeur, au cas qu'on met
+après l'intégration $x=1$, devient $=1\cdot2\cdot3\,..\,n$; de sorte que cette valeur peut être assignée, toutes les fois
+que l'exposant $n$ est un nombre entier. Mais quand $n$ est une fraction, la valeur est beaucoup plus difficile à assigner.
+Ainsi, si $n=\frac12$, j'ai démontré que la valeur de l'intégrale $\int dx\surd l\frac1x$, au cas $x=1$, est
+$=\frac12\surd\pi$. De là, on tire aisément ces intégrations qui en dépendent:
+\begin{align*}
+\I{\frac12}&=\frac12\surd\pi,\\
+\I{\frac32}&=\frac{\sic{$1\cdot2$}}{2\cdot2}\surd\pi,\\
+\I{\frac52}&=\frac{1\cdot3\cdot5}{2\cdot2\cdot2}\surd\pi,\\
+\I{\frac72}&=\frac{1\cdot3\cdot5\cdot7}{2\cdot2\cdot2\cdot2}\surd\pi,
+\end{align*}
+puisqu'il\note{In the second formula above read $\frac{1\cdot3}{2\cdot2}$, as the next formulas and the rule that follows
+require.} y a en général
+\[
+\I{m}=x\left(l\tfrac1x\right)^m+m\I{m-1};
+\]
+donc posant après l'intégration $x=1$, à cause de $l\frac1x=0$, on aura:
+\[
+\I{m}=m\I{m-1}.
+\]
+
+43. Cette intégration du cas $n=\frac12$ se peut exprimer de cette manière:
+\[
+\I{\frac12}=\rt2\frac12\int\frac{dx}{\surd(1-xx)}\text{ posant }x=1,
+\]
+et pour les autres fractions mises pour $n$, j'ai trouvé les réductions suivantes:
+\begin{align*}
+\I{\frac13}&=\rt3\frac13\R{dx}32\cdot\R{xdx}32,\\
+\I{\frac23}&=2\rt3\frac13\R{xdx}3{}\cdot\R{x^3dx}3{},\\
+\I{\frac14}&=\rt4\frac14\R{dx}43\cdot\R{xdx}43\cdot\R{xxdx}43,
+\end{align*}
+\page[24]{431}\vspace{-\baselineskip}
+\begin{align*}
+\I{\frac24}&=2\rt4\frac14\R{xdx}42\cdot\R{x^3dx}42\cdot\R{x^5dx}42,\\
+\I{\frac34}&=3\rt4\frac{\sic{$1$}}4\R{xxdx}4{}\cdot\R{x^5dx}4{}\cdot\R{x^8dx}4{},\\
+\I{\frac15}&=\rt5\frac15\R{dx}54\cdot\R{xdx}54\cdot\R{xxdx}54\cdot\R{x^3dx}54,\\
+\I{\frac25}&=2\rt5\frac15\R{xdx}53\cdot\R{x^3dx}53\cdot\R{x^5dx}53\cdot\R{x^7dx}53,\\
+\I{\frac35}&=3\rt5\frac25\R{x^2dx}52\cdot\R{x^5dx}52\cdot\R{x^8dx}52\cdot\R{x^{11}dx}52,\\
+\I{\frac45}&=4\rt5\frac65\R{x^3dx}5{}\cdot\R{x^7dx}5{}\cdot\R{x^{11}dx}5{}\cdot\R{x^{15}dx}5{},
+\end{align*}
+
+44. Puisque\note{In the formula for $\frac34$ above read $\frac24$ under the radical, as in the formula for $\frac35$: the
+left side is $0{,}9191$, the right side as printed $0{,}7728$. The next list has the right value.} parmi ces formules, il s'en trouve où l'exposant de $x$ est plus grand dans le numérateur, que dans le
+dénominateur, si nous déprimons ces exposants par le secours de cette réduction:
+\[
+\int x^{m-1}dx\,(1-x^n)^k=\frac{m-n}{m+nk}\int x^{m-n-1}dx\,(1-x^n)^k,
+\]
+nous trouverons les formules suivantes:
+\begin{align*}
+\I{\frac12}&=\rt2\frac12\int\tfrac{dx}{\surd(1-xx)},\\
+\I{\frac13}&=\rt3\frac13\R{dx}32\cdot\R{xdx}32,\\
+\I{\frac23}&=2\rt3\frac1{3^2}\R{dx}3{}\cdot\R{xdx}3{},\\
+\I{\frac14}&=\rt4\frac14\R{dx}43\cdot\R{xdx}43\cdot\R{xxdx}43,\\
+\I{\frac24}&=2\rt4\frac1{4^2}\R{dx}42\cdot\R{xdx}42\cdot\R{xxdx}42,\\
+\I{\sic{$\frac54$}}&=3\rt4\frac2{4^3}\R{dx}4{}\cdot\R{xdx}4{}\cdot\R{xxdx}4{},\\
+\I{\frac15}&=\rt5\frac15\R{dx}54\cdot\R{xdx}54\cdot\R{x^2dx}54\cdot\R{x^3dx}54,\\
+\I{\frac25}&=2\rt5\frac1{5^2}\R{dx}53\cdot\R{xdx}53\cdot\R{x^2dx}53\cdot\R{x^3dx}53,\\
+\I{\frac35}&=3\rt5\frac2{5^3}\R{dx}52\cdot\R{xdx}52\cdot\R{x^2dx}52\cdot\R{x^3dx}52,\\
+\I{\frac45}&=4\rt5\frac6{5^4}\R{dx}5{}\cdot\R{xdx}5{}\cdot\R{x^2dx}5{}\cdot\R{x^3dx}5{}.
+\end{align*}
+
+\page[25]{432}45. Voilà\note{In the sixth formula above read $\frac34$ for the exponent: with it both sides are
+$0{,}9191$.} donc les valeurs de la formule intégrale transcendante $\I{n}$, lorsque $n$ est une fraction réduite à des
+valeurs des formules intégrales, où $dx$ est multiplié par une fonction algébrique de $x$. Or, parmi ces dernières formules,
+il y en a toujours une qui renferme la quadrature du cercle, puisque
+\[
+\int\frac{x^{m-1}dx}{\rt n(1-x^n)^m}=\pin.
+\]
+Ensuite, pour pouvoir mieux composer les autres ensemble, posons dans les formules du § 21: $2k=2n+m-2\lambda$ pour avoir:
+\[
+\int\frac{x^{n-m-1}dx}{\rt n(1-x^n)^{\lambda-m}}\cdot\int\frac{x^{m-1}dx}{\rt n(1-x^n)^\lambda}
+=\frac\pi{n(n-\lambda)\sin\frac{m\pi}n},
+\]
+de là nous aurons:
+\begin{align*}
+\text{I. si }n=3:&\ \R{xdx}3{}\cdot\R{dx}32=\frac\pi{3\sin\frac\pi3},\\
+\text{II. si }n=4:&\ \R{xxdx}4{}\cdot\R{dx}42=\frac\pi{8\sin\frac\pi4},\\
+&\ \R{xxdx}42\cdot\R{dx}43=\frac\pi{4\sin\frac\pi4},\\
+&\ \R{xdx}4{}\cdot\R{xdx}43=\frac\pi{4\sin\frac\pi2},\\
+\text{III. si }n=5:&\ \R{x^3dx}5{}\cdot\R{dx}52=\frac\pi{15\sin\frac\pi5},\\
+&\ \R{x^3dx}52\cdot\R{dx}53=\frac\pi{10\sin\frac\pi5},\\
+&\ \R{x^3dx}53\cdot\R{dx}54=\frac\pi{5\sin\frac\pi5},\\
+&\ \R{x^2dx}5{}\cdot\R{xdx}53=\frac\pi{10\sin\frac{2\pi}5},\\
+&\ \R{x^2dx}52\cdot\R{xdx}54=\frac\pi{5\sin\frac{2\pi}5},\\
+&\ \R{xdx}5{}\cdot\R{x^2dx}54=\frac\pi{5\sin\frac{3\pi}5}.
+\end{align*}
+
+46. De là nous voyons que multipliant toutes les formules du même ordre ensemble, le produit se réduit à la quadrature du
+cercle; ainsi nous aurons:
+\page[26]{433}
+\begin{gather*}
+\I{\frac12}=\frac12\surd\pi,\\
+\I{\frac13}\I{\frac23}=\frac2{9\sin\frac\pi3}\cdot\pi=\frac2{3^2}\surd\frac{4\pi^2}3,\\
+\I{\frac14}\I{\frac24}\I{\frac34}=\frac{6\pi\surd\pi}{4^3\sin\frac\pi4}=\frac6{4^3}\surd\frac{8\pi^3}4,\\
+\I{\frac15}\I{\frac25}\I{\frac35}\I{\frac45}=\frac{24\pi^2}{5^4\sin\frac\pi5\,\sin\frac{2\pi}5}
+=\frac{24}{5^4}\surd\frac{16\pi^4}5,\\
+\I{\frac16}\I{\frac26}\I{\frac36}\I{\frac46}\I{\frac56}
+=\frac{120\pi^2\surd\pi}{6^5\sin\frac\pi6\,\sin\frac{2\pi}6}=\frac{120}{6^5}\surd\frac{32\pi^5}6.
+\end{gather*}
+De là nous concluons qu'il y aura en général:
+\[
+\I{\frac1n}\I{\frac2n}\ldots\ldots\I{\frac{n-1}n}=\frac{1\cdot2\cdot3\ldots.(n-1)}{n^{n-1}}
+\surd\frac{2^{n-1}\pi^{n-1}}n,
+\]
+lequel théorème est tout à fait digne d'attention.
+
+47. La comparaison de ces formules peut être poussée plus loin, en considérant ce théorème général:
+\[
+\int\frac{x^{\alpha-1}dx}{\rt n(1-x^n)^\beta}=\int\frac{x^{n-\beta-1}dx}{\rt n(1-x^n)^{n-\alpha}},
+\]
+\uncertain{dont} le théorème précédent tiré du § 21 se change aussi en d'autres formes. Ensuite, les formules du § 29
+fournissent les comparaisons suivantes:
+\begin{gather*}
+\int\frac{x^{k-1}dx}{\rt n(1-x^n)^{m+k}}:\int\frac{x^{m-1}dx}{\rt n(1-x^n)^{m+k}}=\sin\frac{m\pi}n:\sin\frac{k\pi}n,\\
+\int\frac{x^{k-1}dx}{\rt n(1-x^n)^{n+k-m}}:\int\frac{x^{n-m-1}dx}{\rt n(1-x^n)^{n+k-m}}
+=\sin\frac{m\pi}n:\sin\frac{k\pi}n,\\
+\int\frac{x^{n-k-1}dx}{\rt n(1-x^n)^{n+m-k}}:\int\frac{x^{m-1}dx}{\rt n(1-x^n)^{n+m-k}}
+=\sin\frac{m\pi}n:\sin\frac{k\pi}n,\\
+\int\frac{x^{n-k-1}dx}{\rt n(1-x^n)^{2n-m-k}}:\int\frac{x^{n-m-1}dx}{\rt n(1-x^n)^{\sic{$\scriptstyle n+m-k$}}}
+=\sin\frac{m\pi}n:\sin\frac{k\pi}n.
+\end{gather*}
+dont\note{In the second integral of the last comparison read $2n-m-k$ for the exponent, as in the first integral.} les
+dernières se déduisent de la première, puisqu'au lieu de $m$ et $k$ on peut mettre $n-m$ et $n-k$.
+
+48. Maintenant, puisque
+\[
+\int\frac{x^{m-1}dx}{\rt n(1-x^n)^{m+k}}=\frac{n-k}m\int\frac{x^{m+n-1}dx}{\rt n(1-x^n)^{m+k}},
+\]
+on aura encore cette comparaison:
+\page[27]{434}
+\[
+\int\frac{x^{k-1}dx}{\rt n(1-x^n)^{m+k}}:\int\frac{x^{m+n-1}dx}{\rt n(1-x^n)^{m+k}}
+=\frac{n-k}m\sin\frac{m\pi}n:\sin\frac{k\pi}n
+\]
+et prenant pour $m$ un nombre négatif:
+\[
+\int\frac{x^{k-1}dx}{\rt n(1-x^n)^{k-m}}:\int\frac{x^{n-m-1}dx}{\rt n(1-x^n)^{k-m}}
+=\frac{n-k}m\sin\frac{m\pi}n:\sin\frac{k\pi}n,
+\]
+d'où nous tirons les comparaisons particulières suivantes:
+\begin{gather*}
+\R{xdx}43:\R{dx}43=\sin\frac\pi4:\sin\frac\pi2=1:\surd2,\\
+\R{xxdx}54:\R{dx}54=\sin\frac\pi5:\sin\frac{2\pi}5,\\
+\R{xdx}53:\R{dx}53=\sin\frac\pi5:\sin\frac{2\pi}5,\\
+\R{x^2dx}52:\R{x^3dx}52=2\sin\frac\pi5:\sin\frac{2\pi}5,\\
+\R{xdx}5{}:\R{x^3dx}5{}=3\sin\frac\pi5:\sin\frac{2\pi}5.
+\end{gather*}
+
+49. Pour faire voir l'usage de ces réductions, considérons les formules particulières qui entrent dans les expressions des
+formules
+\[
+\I{\frac15};\quad\I{\frac25};\quad\I{\frac35};\quad\I{\frac45}
+\]
+et d'abord le nombre de toutes les dites formules étant 16, il y a 4 qui dépendent de la quadrature du cercle.
+\begin{gather*}
+\R{dx}5{}=\frac\pi{5\sin\frac\pi5};\qquad\R{xdx}52=\frac\pi{5\sin\frac{2\pi}5},\\
+\R{xxdx}53=\frac\pi{5\sin\frac{3\pi}5}=\frac\pi{5\sin\frac{2\pi}5};\qquad\R{x^3dx}54=\frac\pi{5\sin\frac\pi5}.
+\end{gather*}
+Pour les autres 12 la réduction générale fournit:
+\begin{gather*}
+\R{xdx}54=\R{dx}53,\\
+\R{x^2dx}54=\R{dx}52,\\
+\R{x^3dx}53=\R{xdx}5{},\\
+\R{x^3dx}52=\R{x^2dx}5{}.
+\end{gather*}
+Ensuite nous venons de trouver:
+\page[28]{435}
+\begin{gather*}
+\R{xxdx}54=\frac{\sin\frac15\pi}{\sin\frac25\pi}\R{dx}54,\\
+\R{xdx}53=\frac{\sin\frac15\pi}{\sin\frac25\pi}\R{dx}53,\\
+\R{xxdx}52=\frac{2\sin\frac15\pi}{\sin\frac25\pi}\R{x^3dx}52,\\
+\R{xdx}5{}=\frac{\sic{$2$}\sin\frac15\pi}{\sin\frac25\pi}\R{x^3dx}5{},
+\end{gather*}
+auxquelles\note{In the last formula above read $3$ for $2$, as in the last comparison of § 48.} on peut ajouter les produits
+de deux telles formules rapportées au § 45 pour le cas $n=5$.
+
+50. Si nous examinons toutes ces égalités, nous trouvons que ces 12 formules se réduisent à deux: posons pour abréger
+\[
+y=\frac1{\rt5(1-x^5)};\quad\alpha=\sin\frac\pi5;\quad\beta=\sin\frac{2\pi}5
+\]
+et toutes nos formules peuvent être réduites à la quadrature du cercle et à ces deux $\int yydx$ et $\int y^3dx$, de cette
+manière
+\begin{gather*}
+\int y^4dx=\frac\beta\alpha\int yydx;\quad\int xy^4dx=\int y^3dx;\quad\int x^2y^4dx=\int yydx;\quad
+\int x^3y^4dx=\frac\pi{5\alpha},\\
+\int\supplied{$x$}y^3dx=\frac\alpha\beta\int y^3dx;\quad\int x^2y^3dx=\frac\pi{5\beta};\quad
+\int x^3y^3dx=\frac\pi{5\beta\int yydx},\\
+\int xy^2dx=\frac\pi{5\beta};\quad\int x^2y^2dx=\frac\pi{5\beta\int y^3dx};\quad
+\int x^3y^2dx=\frac\pi{10\alpha\int y^3dx},\\
+\int ydx=\frac\pi{5\alpha};\quad\int xydx=\frac\pi{5\beta\int yydx};\quad\int x^2ydx=\frac\pi{10\alpha\int y^3dx};\quad
+\int x^3ydx=\frac\pi{15\alpha\int yydx},
+\end{gather*}
+soit\note{The factor $x$ supplied in the second row above is missing in print; § 49 has it.} donc $\int yydx=A$ et
+$\int y^3dx=B$, et les valeurs de nos formules transcendantes seront:
+\begin{align*}
+\I{\frac15}&=\rt5\frac{\beta\pi AAB}{5^2\alpha\alpha},\\
+\I{\frac25}&=2\rt5\frac{\alpha\pi^2BB}{5^4\beta^3A},\\
+\I{\frac35}&=3\rt5\frac{\pi^3A}{5^6\alpha\beta^2BB},\\
+\I{\frac45}&=4\rt5\frac{\pi^4}{5^8\alpha^3\beta AAB}.
+\end{align*}
+
+51. De là nous voyons que non seulement le produit de toutes ces quatre formules dépend uniquement de la quadrature du
+cercle, mais aussi le produit de deux, dont les exposants font ensemble l'unité, savoir:
+\begin{gather*}
+\I{\frac15}\cdot\I{\frac45}=\frac{4\pi}{5^2\sin\frac\pi5},
+\end{gather*}
+\page[29]{436}\vspace{-\baselineskip}
+\begin{gather*}
+\I{\frac25}\cdot\I{\sic{$\frac25$}}=\frac{6\pi}{5^2\sin\frac{2\pi}5},
+\end{gather*}
+Outre\note{In the second formula above read $\frac35$ for the second exponent, as § 52 has it.} cela, nous en pourrons
+déduire ces égalités:
+\begin{gather*}
+\left(\I{\frac15}\right)^2:\I{\frac25}=\frac12\R{dx}54=\frac{\beta A}{2\alpha},\\
+\I{\frac15}\cdot\left(\I{\frac25}\right)^2=\frac{4\pi B}{5^2\sin\frac{2\pi}5}\R{dx}53.
+\end{gather*}
+
+52. Si\note{In the last formula of § 51 the integral at the end is $B$ itself, so that it is counted twice: the left side is
+$0{,}7228$, the right side as printed $0{,}9885$, and $\frac{4\pi B}{5^2\sin\frac{2\pi}5}$, or the same with the integral
+written for $B$, is $0{,}7228$.} nous joignons ces déterminations aux précédentes, nous en pourrons tirer les conclusions générales
+suivantes:
+\begin{gather*}
+\I{\frac12}\cdot\I{\frac12}=\frac\pi{2^2\sin\frac\pi2},\\
+\I{\frac13}\cdot\I{\frac23}=\frac{2\pi}{3^2\sin\frac\pi3},\\
+\I{\frac14}\cdot\I{\frac34}=\frac{3\pi}{4^2\sin\frac\pi4},\\
+\I{\frac15}\cdot\I{\frac45}=\frac{4\pi}{5^2\sin\frac\pi5},\\
+\I{\frac25}\cdot\I{\frac35}=\frac{6\pi}{5^2\sin\frac{2\pi}5}
+\end{gather*}
+et en général:
+\[
+\I{\frac mn}\cdot\I{\frac{n-m}n}=\frac{m(n-m)\pi}{nn\sin\frac{m\pi}n},
+\]
+donc puisque
+\[
+\I{\frac{n-m}n}=\frac{n-m}n\I{\frac{-m}n},
+\]
+nous aurons:
+\[
+\I{\frac mn}\cdot\I{\frac{-m}n}=\mpin=m\int\frac{x^{m-1}dx}{\rt n(1-x^n)^m}.
+\]
+
+53. Cette dernière égalité se peut aisément démontrer immédiatement en développant le cas le plus simple, où l'exposant est
+un nombre entier:
+\[
+\I{\lambda}=1\cdot2\cdot3\ldots\ldots\lambda.
+\]
+Or, cette expression finie se peut exprimer par un produit infini, comme:
+\page[30]{437}
+\[
+\I{\lambda}=\left(\frac21\right)^\lambda\cdot\frac1{1+\lambda}\cdot\left(\frac32\right)^\lambda\cdot
+\frac2{2+\lambda}\cdot\left(\frac43\right)^\lambda\cdot\frac3{3+\lambda}\text{ etc.}
+\]
+Posons maintenant $\lambda=\frac mn$ pour avoir:
+\[
+\I{\frac mn}=\left(\frac21\right)^{\frac mn}\cdot\frac n{n+m}\cdot\left(\frac32\right)^{\frac mn}\cdot
+\frac{2n}{2n+m}\cdot\left(\frac43\right)^{\frac mn}\cdot\frac{3n}{3n+m}\text{ etc.}
+\]
+et faisons aussi $m$ négatif:
+\[
+\I{\frac{-m}n}=\left(\frac21\right)^{\frac{-m}n}\cdot\frac n{n-m}\cdot\left(\frac32\right)^{\frac{-m}n}\cdot
+\frac{2n}{2n-m}\cdot\left(\frac43\right)^{\frac{-m}n}\cdot\frac{3n}{3n-m}\text{ etc.}
+\]
+Le produit de ces deux formules donne évidemment:
+\[
+\frac{nn}{nn-mm}\cdot\frac{4nn}{4nn-mm}\cdot\frac{9nn}{9nn-mm}\text{ etc.}=\mpin.
+\]
+
+54. Nous pourrons pousser plus loin ces recherches, car puisque
+\begin{align*}
+\I{\frac pn}&=\left(\frac21\right)^{\frac pn}\cdot\frac n{n+p}\cdot\left(\frac32\right)^{\frac pn}\cdot
+\frac{2n}{2n+p}\text{ etc.},\\
+\I{\frac qn}&=\left(\frac21\right)^{\frac qn}\cdot\frac n{n+q}\cdot\left(\frac32\right)^{\frac qn}\cdot
+\frac{2n}{2n+q}\text{ etc.},\\
+\I{\frac{p+q}n}&=\left(\frac21\right)^{\frac{p+q}n}\cdot\frac n{n+p+q}\cdot\left(\frac32\right)^{\frac{p+q}n}\cdot
+\frac{2n}{2n+p+q}\text{ etc.}
+\end{align*}
+Le produit des deux premières divisé par la dernière, donne:
+\[
+\frac{\I{\frac pn}\cdot\I{\frac qn}}{\I{\frac{p+q}n}}=\frac{n(n+p+q)}{(n+p)(n+q)}\cdot
+\frac{2n(2n+p+q)}{(2n+p)(2n+q)}\text{ etc.},
+\]
+dont la valeur est
+\[
+q\int\frac{x^{n+p-1}dx}{\rt n(1-x^n)^{n-q}}=\frac{pq}{p+q}\int\frac{x^{p-1}dx}{\rt n(1-x^n)^{n-q}}
+=\frac{pq}{p+q}\int\frac{x^{q-1}dx}{\rt n(1-x^n)^{n-p}},
+\]
+ou bien aussi:
+\[
+=q\int x^{q-1}dx\rt n(1-x^n)^p=p\int x^{p-1}dx\rt n(1-x^n)^q,
+\]
+formule qui conduit à la précédente, quand on pose $p=m$ et $q=-m$. De même, on trouvera la valeur de
+\[
+\frac{\I{\frac pn}\cdot\I{\frac qn}\cdot\I{\frac rn}}{\I{\frac{p+q+r}n}}=\frac{pqr}{p+q+r}
+\int\frac{x^{p-1}dx}{\rt n(1-x^n)^{n-q}}\cdot\int\frac{x^{p+q-1}dx}{\rt n(1-x^n)^{n-r}}.
+\]
+
+\page[31]{438}55. Enfin, pour finir cette matière, la sommation des séries réciproques des puissances nous fournit encore la
+valeur des formules transcendantes suivantes, quand on met après l'intégration $x=1$:
+\begin{gather*}
+\int\frac{dx}xl\frac1{1-x}=\frac{\pi^2}6;\quad\int\frac{dx}xl(1+x)=\frac{\pi^2}{12}\\
+\text{et}\quad\int\frac{dx}xl\surd\frac{1+x}{1-x}=\frac{\pi^2}8
+\end{gather*}
+et ces autres, plus composées:
+\begin{gather*}
+\int\frac{dx}x\int\frac{dx}x\int\frac{dx}xl\frac1{1-x}=\frac{\pi^4}{90};\quad
+\int\frac{dx}x\int\frac{dx}x\int\frac{dx}xl(1+x)=\frac{7\pi^4}{720},\\
+\int\frac{dx}x\int\frac{dx}x\operatorname{arc.\ tang}x=\frac{\pi^3}{32};\quad
+\int\frac{dx}x\int\frac{dx}x\int\frac{dx}xl\surd\frac{1+x}{1-x}=\frac{\pi^4}{96}.
+\end{gather*}
+Or, il ne paraît aucune route directe qui nous pourrait mener à ces déterminations, ce qui mérite, par cela même, d'autant
+plus d'attention.
+
+\end{document}

@@ -145,6 +145,7 @@
 | [244](transcripts/E244/E244.tex) | Demonstratio theorematis circa ordinem in summis divisorum observatum | Novi Comm. Acad. Petrop. 5 (1760) | 75–83 | Claude, 2026-12-22 | 10 | 2 |
 | [249](transcripts/E249/E249.tex) | De aptissima figura rotarum dentibus tribuenda | Novi Comm. Acad. Petrop. 5 (1760) | 299–Tab. III | Claude (API), 2026-12-22 | 12 | 6 |
 | [251](transcripts/E251/E251.tex) | De integratione aequationis differentialis (m dx)/√(1–x<sup>4</sup>) = (n dy)/√(1–y<sup>4</sup>) | Novi Comment. Acad. Petrop. 6 (1761) | 37–57 | Claude (API), 2026-12-22 | 5 | 10 |
+| [252](transcripts/E252/E252.tex) | Observationes de comparatione arcuum curvarum irrectificabilium | Novi Comm. Acad. Petrop. 6 (1761) | 58–84 | Claude, 2026-12-24 | 20 | 1 |
 | [253](transcripts/E253/E253.tex) | De problematibus indeterminatis quae videntur plus quam determinata | Novi Comm. Acad. Petrop. 6 (1761) | 85–114 | Claude, 2026-12-24 | 12 | 2 |
 | [255](transcripts/E255/E255.tex) | Solutio generalis quorundam problematum Diophantaeorum quae vulgo nonnisi solutiones speciales admittere videntur | Novi Comm. Acad. Petrop. 6 (1761) | 155–184 | Claude, 2026-12-24 | 36 | 7 |
 | [259](transcripts/E259/E259.tex) | De motu et reactione aquae per tubos mobiles transfluentis | Novi Comment. Acad. Petrop. 6 (1756/7), 1761 | 312–Tab. V | Claude (API), 2026-12-22 | 11 | 6 |
@@ -162,6 +163,7 @@
 | [281](transcripts/E281/E281.tex) | Specimen algorithmi singularis | Novi commentarii academiae scientiarum Petropolitanae 9 (1764) | 53–69 | Claude (API), 2026-12-22 | 8 | 3 |
 | [282](transcripts/E282/E282.tex) | De resolutione aequationum cuiusvis gradus | Novi Comm. Acad. Petrop. 9 (1764) | 70–98 | Claude, 2026-12-24 | 31 | 3 |
 | [284](transcripts/E284/E284.tex) | De resolutione aequationis dy + ayy dx = bx<sup>m</sup> dx | Novi Comment. Acad. Sci. Petrop. 9 (1764) | 154–169 | Claude (API), 2026-12-22 | 12 | 15 |
+| [286](transcripts/E286/E286.tex) | De motu vibratorio fili flexilis, corpusculis quotcunque onusti | Novi Comm. Acad. Petrop. 9 (1764) | 215–245 | Claude, 2026-12-24 | 40 | 3 |
 | [288](transcripts/E288/E288.tex) | Cogitationes de aggeribus construendis | Novi commentarii academiae scientiarum Petropolitanae 9, (1762/3) (1764) | 352–378 | Claude (API), 2026-12-22 | 25 | 7 |
 | [291](transcripts/E291/E291.tex) | Recherches sur la connoissance mécanique des corps | Mémoires de l'académie des sciences de Berlin 14 (1758) | 131–153 | Claude (API), 2026-12-22 | 17 | 3 |
 | [293](transcripts/E293/E293.tex) | Remarques générales sur le mouvement diurne des planètes | Mémoires de l'académie des sciences de Berlin [14] (1758) | 194–218 | Claude (API), 2026-12-22 | 13 | 6 |
@@ -536,6 +538,7 @@
 | [812](transcripts/E812/E812.tex) | Réflexions sur un espèce singulière de loterie, nommée Loterie génoise | Opera postuma 1 (1862) | 319–335 | Claude (API), 2026-12-22 | 4 | 2 |
 | [813](transcripts/E813/E813.tex) | Analyse d'un problème du calcul des probabilités | Opera postuma 1 (1862) | 336–341 | Claude, 2026-12-22 | 3 | 5 |
 | [815](transcripts/E815/E815.tex) | Problematis ex theoria maximorum et minimorum solutio | Opera postuma 1 (1862) | 403–407 | Claude, 2026-12-22 | 3 | 0 |
+| [816](transcripts/E816/E816.tex) | Considérations sur quelques formules intégrales, dont les valeurs peuvent être exprimées, en certains cas, par la quadrature du cercle | Opera postuma 1 (1862) | 408–438 | Claude, 2026-12-24 | 29 | 1 |
 | [817](transcripts/E817/E817.tex) | De lineis curvis, quarum rectificatio per datam quadraturam mensuratur | Opera postuma 1 (1862) | 439–451 | Claude (API), 2026-12-22 | 3 | 5 |
 | [821](transcripts/E821/E821.tex) | Duae litterae ad Fredericum II, Regem Borussorum, datae annis 1749 et 1763 | Opera postuma 1 (1862) | 550–554 | Claude, 2026-12-22 | 6 | 0 |
 | [824](transcripts/E824/E824.tex) | Vera vires existimandi ratio | Opera postuma 2 (1862) | 39–42 | Claude, 2026-12-22 | 1 | 4 |
