@@ -146,6 +146,7 @@
 | [249](transcripts/E249/E249.tex) | De aptissima figura rotarum dentibus tribuenda | Novi Comm. Acad. Petrop. 5 (1760) | 299–Tab. III | Claude (API), 2026-12-22 | 12 | 6 |
 | [251](transcripts/E251/E251.tex) | De integratione aequationis differentialis (m dx)/√(1–x<sup>4</sup>) = (n dy)/√(1–y<sup>4</sup>) | Novi Comment. Acad. Petrop. 6 (1761) | 37–57 | Claude (API), 2026-12-22 | 5 | 10 |
 | [253](transcripts/E253/E253.tex) | De problematibus indeterminatis quae videntur plus quam determinata | Novi Comm. Acad. Petrop. 6 (1761) | 85–114 | Claude, 2026-12-24 | 12 | 2 |
+| [255](transcripts/E255/E255.tex) | Solutio generalis quorundam problematum Diophantaeorum quae vulgo nonnisi solutiones speciales admittere videntur | Novi Comm. Acad. Petrop. 6 (1761) | 155–184 | Claude, 2026-12-24 | 36 | 7 |
 | [259](transcripts/E259/E259.tex) | De motu et reactione aquae per tubos mobiles transfluentis | Novi Comment. Acad. Petrop. 6 (1756/7), 1761 | 312–Tab. V | Claude (API), 2026-12-22 | 11 | 6 |
 | [267](transcripts/E267/E267.tex) | Extrait d'une lettre de M. Euler, écrite à M. du Hamel le 3 Février 1756 | Mém. Acad. Paris 1756 (1762) | 214–216 | Claude, 2026-12-22 | 0 | 0 |
 | [268](transcripts/E268/E268.tex) | Lettre de M. Euler à M. de la Grange | Mélanges de philosophie et de mathématique de la société royale de Turin 2 (1762) | 1–10 | Claude (API), 2026-12-22 | 6 | 3 |
@@ -159,6 +160,7 @@
 | [278](transcripts/E278/E278.tex) | De motu et attrutu lentium dum super catinis poliuntur | Novi Comm. Acad. Petrop. 8 (1763) | 254–Tab. V | Claude (API), 2026-12-22 | 6 | 10 |
 | [280](transcripts/E280/E280.tex) | De progressionibus arcuum circularium, quorum tangentes secundum certam legem procedunt | Novi Comm. Acad. Petrop. 9 (1764) | 40–52 | Claude (API), 2026-12-22 | 7 | 18 |
 | [281](transcripts/E281/E281.tex) | Specimen algorithmi singularis | Novi commentarii academiae scientiarum Petropolitanae 9 (1764) | 53–69 | Claude (API), 2026-12-22 | 8 | 3 |
+| [282](transcripts/E282/E282.tex) | De resolutione aequationum cuiusvis gradus | Novi Comm. Acad. Petrop. 9 (1764) | 70–98 | Claude, 2026-12-24 | 31 | 3 |
 | [284](transcripts/E284/E284.tex) | De resolutione aequationis dy + ayy dx = bx<sup>m</sup> dx | Novi Comment. Acad. Sci. Petrop. 9 (1764) | 154–169 | Claude (API), 2026-12-22 | 12 | 15 |
 | [288](transcripts/E288/E288.tex) | Cogitationes de aggeribus construendis | Novi commentarii academiae scientiarum Petropolitanae 9, (1762/3) (1764) | 352–378 | Claude (API), 2026-12-22 | 25 | 7 |
 | [291](transcripts/E291/E291.tex) | Recherches sur la connoissance mécanique des corps | Mémoires de l'académie des sciences de Berlin 14 (1758) | 131–153 | Claude (API), 2026-12-22 | 17 | 3 |
@@ -197,6 +199,7 @@
 | [361](transcripts/E361/E361.tex) | Réfléxions sur la manière d'examiner la réfraction du verre par le moyen des prismes | Mémoires de l'académie des sciences de Berlin [22] (1768) | 202–212 | Claude (API), 2026-12-22 | 5 | 1 |
 | [363](transcripts/E363/E363.tex) | Précis d'une théorie générale de la dioptrique | Mémoires de l'académie des sciences de Paris 1765 (1768) | 555–Pl. | Claude (API), 2026-12-22 | 18 | 20 |
 | [369](transcripts/E369/E369.tex) | Quomodo numeri praemagni sint explorandi, utrum sint primi nec ne | Novi Comm. Acad. Petrop. 13 (1769) | 67–88 | Opus 5.5, 2026-12-06 | 2 | 1 |
+| [370](transcripts/E370/E370.tex) | Nova criteria radices aequationum imaginarias dignoscendi | Novi Comm. Acad. Petrop. 13 (1769) | 89–119 | Claude, 2026-12-24 | 11 | 2 |
 | [376](transcripts/E376/E376.tex) | Considérations sur les difficultés qu'on rencontre dans l'exécution des verres objectifs délivrés de toute confusion | Mémoires de l'académie des sciences de Berlin 18 (1769) | 117–142 | Claude (API), 2026-12-22 | 10 | 1 |
 | [378](transcripts/E378/E378.tex) | Recherches sur un autre construction des télescopes à réflexion | Mémoires de l'académie des sciences de Berlin 18 (1769) | 185–Pl. VI | Claude (API), 2026-12-22 | 2 | 2 |
 | [380](transcripts/E380/E380.tex) | Considérations sur les nouvelles lunettes d'Angleterre de Mr. Dollond et sur le principe qui en est le fondement | Mémoires de l'académie des sciences de Berlin [18] (1769) | 226–248 | Claude (API), 2026-12-22 | 10 | 3 |
