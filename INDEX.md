@@ -265,6 +265,7 @@
 | [519](transcripts/E519/E519.tex) | Nova methodus motum planetarum determinandi | Acta Acad. Petrop. 1778: II (1781) | 277–302 | Claude (API), 2026-12-22 | 10 | 4 |
 | [520](transcripts/E520/E520.tex) | Essai d'une théorie de la résistance qu'éprouve la proue d'un vaisseau dans son mouvement | Mém. Acad. sci. Paris 1778 (1781) | 597–602 | Claude, 2026-12-22 | 7 | 0 |
 | [521](transcripts/E521/E521.tex) | Extraits de différentes Lettres de M. Euler à M. le Marquis de Condorcet | Mém. Acad. sci. Paris 1778 (1781) | 603–609 (of 603–614; scan incomplete) | Claude, 2026-12-23 | 8 | 2 |
+| [522](transcripts/E522/E522.tex) | De formatione fractionum continuarum | Acta Acad. Petrop. 1779 I (1782) | 3–29 | Claude, 2026-12-23 | 29 | 0 |
 | [523](transcripts/E523/E523.tex) | De tribus numeris quadratis, quorum tam summa quam summa productorum ex binis sit quadratum | Acta Acad. Petrop. 1779: I (1782) | 30–39 | Claude (API), 2026-12-22 | 8 | 0 |
 | [524](transcripts/E524/E524.tex) | Trigonometria sphaerica universa, ex primis principiis breviter et dilucide derivata | Acta Acad. Petrop. 1779: I (1782) | 72–86 | Claude (API), 2026-12-22 | 5 | 3 |
 | [525](transcripts/E525/E525.tex) | De motu oscillatorio mixto plurium pendulorum ex eodem corpore mobili suspensorum | Acta Acad. Petrop. 1779: I (1782) | 89–102 | Claude (API), 2026-12-22 | 8 | 2 |

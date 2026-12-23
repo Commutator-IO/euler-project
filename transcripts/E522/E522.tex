@@ -1,0 +1,565 @@
+% Transcription — Leonhard Euler, E522, « De formatione fractionum continuarum », Acta Academiae Scientiarum
+% Imperialis Petropolitanae 3, part I, for 1779 (written 1775, publ. 1782), pp. 3–29; Opera Omnia I.15, pp. 314–337
+% (Euler Archive page, read 2026-12-23).
+% From the scan of the original printing: Euler Archive,
+% https://scholarlycommons.pacific.edu/euler-works/522/ (archives/E522.pdf, 27 PDF pages: PDF p. n = p. n+2, checked
+% on the running heads). All 27 pages were read.
+% Pass: Claude, 2026-12-24 — first pass, unchecked against the scan by a human.
+% Normalised: long s; the printer's -+ as +; words broken across lines and pages joined; the continued fractions,
+% printed as a staircase (each partial numerator begins the rule of its denominator), set with nested fractions; the
+% italic h of the fount, cut like a b, set as h; points between factors as \cdot. Radicals as a bare sign, as printed.
+% Checked: every continued fraction with letters or numbers was summed (mpmath, 40 digits, 300 to 3000 partial
+% quotients, two consecutive convergents) and compared with the value given; the differentials and three-term
+% relations of the seven formulas by hand; formulas V, VI, VII against numerical quadrature or the confluent
+% hypergeometric function, for one to three sets of parameters each; the approximations of e on p. 22 exactly.
+% All agree once the misprints are put right, except as follows.
+% Slip of Euler's own (notes on pp. 11, 16, 28). A relation between successive integrals gives the value of the
+% continued fraction only if the fraction converges to it. In formulas II, III and VI, with denominator alpha + beta x
+% (or xx, x^theta) and beta positive, this is so only when beta is not greater than alpha. For beta > alpha the
+% fraction converges to something else: the one of p. 11 for 2/l3 (n = 2) converges to 0, not to 1.8205; the one of
+% p. 15 converges to beta, not to beta + 1/A. Euler calls the case n > 1 only « not convenient enough ».
+% In § 21 the fraction with sum 1 does converge to 1, but only like 1 - 2/log n: its convergents are S/(1+S),
+% S = 1/3 + 1/5 + 1/7 + ... (seen on the first two and numerically).
+% Misprints kept with sic, each with a note: p. 3 (a + too many), p. 5 (3 for 5), p. 7 (20), p. 9 (two missing =, the
+% letter g for 9), p. 10 (1+ set inside the fraction, twice), p. 11 (n for alpha), p. 14 (beta missing), p. 17 (B for
+% beta), p. 20 (§ 22 twice; missing =), p. 22 (missing 1; 4 for 5), p. 24 (5 for 4; summus), p. 25 (bracket, twice),
+% p. 26 (2 missing; + missing), p. 27 (bracket missing), p. 28 (- for =, a prime, the coefficient h'', e^{alpha x}, an
+% exponent), p. 29 (a for alpha, integral sign missing).
+% Scan: 1-bit, legible; show-through on a few pages; the denominator 3 of 5/3 on p. 12 is blotted.
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\enestrom{522}
+\worktitle{De formatione fractionum continuarum}
+\source{Acta Academiae Scientiarum Imperialis Petropolitanae 1779, pars I (1782)}
+\pages{3}{29}
+\newcommand{\head}[2]{\begin{center}{\large #1}\\[4pt]$#2$\end{center}}
+\newcommand{\cf}[2]{\cfrac[l]{#1}{#2}}
+\newcommand{\etc}{\text{etc.}}
+\newcommand{\At}{\text{A tang.}\,}
+\newcommand{\rr}{\sqrt{}\,}
+\allowdisplaybreaks
+\emergencystretch=2em
+\begin{document}
+
+\page[1]{3}
+
+\begin{center}
+{\LARGE\textsc{De formatione}}\\[2pt]
+{\large FRACTIONVM CONTINVARVM.}\\[6pt]
+Auctore\\
+\textit{L. EVLERO.}
+\end{center}
+
+\begin{center}§. 1.\end{center}
+
+Principium vniuersale ad fractiones continuas perducens reperitur in serie infinita quantitatum A, B, C etc.;
+quarum ternae sibi succedentes secundum certam legem, siue constantem siue vtcunque variabilem ita a se inuicem
+pendent, vt sit
+\begin{gather*}
+f\mathrm A=g\mathrm B+h\mathrm C,\ f'\mathrm B=g'\mathrm C+h'\mathrm D,\
+f''\mathrm C=\sic{$g''+\mathrm D$}+h''\mathrm E,\\
+f'''\mathrm D=g'''\mathrm E+h'''\mathrm F\ \etc
+\end{gather*}
+Hinc\note{Read $f''\mathrm C=g''\mathrm D+h''\mathrm E$ in the formula above.} enim deducuntur sequentes aequalitates:
+\begin{align*}
+\tfrac{f\mathrm A}{\mathrm B}&=g+\tfrac{h\mathrm C}{\mathrm B}=g+\tfrac{f'h}{f'\mathrm B:\mathrm C}\\
+\tfrac{f'\mathrm B}{\mathrm C}&=g'+\tfrac{h'\mathrm D}{\mathrm C}=g'+\tfrac{f''h'}{f''\mathrm C:\mathrm D}\\
+\tfrac{f''\mathrm C}{\mathrm D}&=g''+\tfrac{h''\mathrm E}{\mathrm D}=g''+\tfrac{f'''h''}{f'''\mathrm D:\mathrm E}\\
+\tfrac{f'''\mathrm D}{\mathrm E}&=g'''+\tfrac{h'''\mathrm F}{\mathrm E}=g'''+\tfrac{f''''h'''}{f''''\mathrm E:\mathrm F}\\
+&\etc\quad\etc
+\end{align*}
+\page[2]{4}Quod si iam posteriores valores in prioribus continuo substituantur, sponte emerget sequens fractio
+continua:
+\[\frac{f\mathrm A}{\mathrm B}=g+\cf{f'h}{g'+\cf{f''h'}{g''+\cf{f'''h''}{g'''+\cf{f''''h'''}{g''''+\etc}}}}\]
+cuius ergo valor per solos duos primos terminos A \& B seriei determinatur.
+
+§. 2. Quoties igitur talis progressio quantitatum A, B, C, D, E etc. habetur, cuius lex ita fuerit comparata, vt
+terni quique eius termini sibi succedentes secundum legem quamcunque a se inuicem pendeant, toties inde deducitur
+fractio continua, cuius valor assignari potest. Quamobrem si formula quaecunque ita fuerit comparata, vt eius
+euolutio perducat ad huiusmodi seriem quantitatum A, B, C, D, E, etc. quarum quisque terminus per duos praecedentes
+determinatur, inde fractiones continuae deriuari poterunt, quod quomodo fiat, commodissime per aliquot exempla
+ostendi poterit.
+
+\head{I. Euolutio formulae.}{s=x^n(\alpha-\beta x-\gamma xx).}
+
+§. 3. In hac formula exponens $n$ indefinitus spectatur, successiue recipiens omnes valores 1, 2, 3, 4, 5, 6 etc.,
+vnde, dummodo fuerit $n>0$, haec formula euanescit, posito $x=0$, tum vero etiam euanescit, sumto
+\page[3]{5}
+\[x=-\tfrac{\beta\pm\rr(\beta\beta+4\alpha\gamma}{2\gamma}.\]
+His\note{Here and in the same expression below the closing bracket of the radical is not printed; the minus stands
+before the whole fraction, though it belongs to $\beta$ alone, as in the value of B further on (with the double sign
+the two roots are the same either way).} notatis differentietur ista formula, vt fiat
+\[ds=n\alpha x^{n-1}dx-(n+1)\,\beta x^n\,dx-(n+2)\,\gamma x^{n+1}\,dx,\]
+vnde per partes integrando et integrationem tantum indicando fiet
+\[n\alpha\int x^{n-1}\,dx=(n+1)\,\beta\int x^n\,dx+(n+2)\,\gamma\int x^{n+1}\,dx+s,\]
+Hinc, si post quamque integrationem, ita peractam, vt integrale euanescat posito $x=0$, statuatur
+\[x=-\tfrac{\beta\pm\rr(\beta\beta+4\alpha\gamma}{2\gamma},\]
+quippe quo casu fit $s=0$, erit
+\[n\alpha\int x^{n-1}\,dx=(n+1)\,\beta\int x^n\,dx+(n+2)\,\gamma\int x^{n+1}\,dx,\]
+quae est eiusmodi relatio inter ternas formulas integrales sibi succedentes, qualem desideramus pro formatione
+fractionis continuae; quandoquidem hae formulae integrales, si loco $n$ successiue scribantur numeri 1, 2, 3, 4, 5, 6
+etc. nobis suppeditant quantitates A, B, C, D etc.
+
+§. 4. Scribamus igitur loco $n$ ordine numeros naturales 1, 2, 3, 4, etc. vt prodeant istae relationes:
+\begin{align*}
+\alpha\int dx&=2\beta\int x\,dx+3\gamma\int xx\,dx\\
+2\alpha\int x\,dx&=3\beta\int xx\,dx+4\gamma\int x^3\,dx\\
+3\alpha\int xx\,dx&=4\beta\int x^3\,dx+\sic{3}\gamma\int x^4\,dx\\
+4\alpha\int x^3\,dx&=5\beta\int x^4\,dx+6\gamma\int x^5\,dx\\
+&\etc\quad\etc
+\end{align*}
+Hinc\note{In the third relation read $5\gamma\int x^4\,dx$.} igitur habebimus
+\begin{align*}
+\mathrm A&=\int dx=x=-\tfrac{\beta\pm\rr(\beta\beta+4\alpha\gamma)}{2\gamma},\\
+\mathrm B&=\int x\,dx=\tfrac12xx=\tfrac12\Bigl(\tfrac{-\beta\pm\rr(\beta\beta+4\alpha\gamma)}{2\gamma}\Bigr)^2,\\
+\mathrm C&=\int xx\,dx=\tfrac13x^3,\ \mathrm D=\int x^3\,dx=\tfrac14x^4\\
+&\etc\quad\etc
+\end{align*}
+\page[4]{6}Tunc vero pro literis $f$, $g$, $h$ habebuntur isti valores:
+\begin{gather*}
+f=\alpha,\ f'=2\alpha,\ f''=3\alpha,\ f'''=4\alpha\ \etc\\
+g=2\beta,\ g'=3\beta,\ g''=4\beta,\ g'''=5\beta\ \etc\\
+h=3\gamma,\ h'=4\gamma,\ h''=5\gamma,\ h'''=6\gamma\ \etc
+\end{gather*}
+ex quibus valoribus resultat sequens fractio continua:
+\[\frac{\alpha\mathrm A}{\mathrm B}=2\beta+\cf{6\alpha\gamma}{3\beta+\cf{12\alpha\gamma}{4\beta+\cf{20\alpha\gamma}{%
+5\beta+\cf{30\alpha\gamma}{6\beta+\etc}}}}\]
+cuius ergo valor est
+\[\tfrac{4\alpha\gamma}{-\beta+\rr(\beta\beta+4\alpha\gamma)}=\beta+\rr(\beta\beta+4\alpha\gamma).\]
+
+§. 5. Quo haec fractio continua concinnior reddatur, loco $\alpha\gamma$ scribamus $\frac12\delta$, et prodibit
+\[\beta+\rr(\beta\beta+2\delta)=2\beta+\cf{3\delta}{3\beta+\cf{6\delta}{4\beta+\cf{10\delta}{5\beta+\cf{15\delta}{%
+6\beta+\etc}}}}\]
+Quoniam autem haec expressio capite truncata videtur, adiecto hoc capite ponamus
+\[s=\beta+\cf{\delta}{2\beta+\cf{3\delta}{3\beta+\cf{6\delta}{4\beta+\cf{10\delta}{5\beta+\etc}}}}\text{, eritque}\]
+\page[5]{7}
+\[s=\beta+\tfrac{\delta}{\beta+\rr(\beta\beta+2\delta)}\]
+quae expressio reducitur ad hanc:
+\[s=\tfrac12\beta+\tfrac12\rr(\beta\beta+2\delta).\]
+
+§. 6. Haec autem fractio continua adhuc ad maiorem simplicitatem reduci potest, si loco $\delta$ scribamus
+$2\varepsilon$, vt sit
+\[\tfrac12\beta+\tfrac12\rr(\beta\beta+4\varepsilon)=\beta+\cf{2\varepsilon}{2\beta+\cf{6\varepsilon}{3\beta+
+\cf{12\varepsilon}{4\beta+\cf{20\varepsilon}{5\beta+\sic{20}\,\etc}}}}\]
+Quod\note{In the last denominator the figure 20 is out of place; read $5\beta+$ etc., the next numerator being
+$30\varepsilon$.} si iam prima fractio deprimatur per 2, secunda per 3, tertia per 4, quarta per 5 etc. prodibit
+sequens forma;
+\[\tfrac12\beta+\tfrac12\rr(\beta\beta+4\varepsilon)=\beta+\cf{\varepsilon}{\beta+\cf{\varepsilon}{\beta+
+\cf{\varepsilon}{\beta+\cf{\varepsilon}{\beta+\etc}}}}\]
+quae est simplicissima, cuius summa si tanquam incognita spectetur, ac vocetur $=z$, erit vtique
+$z=\beta+\frac{\varepsilon}{z}$, ideoque $zz=\beta z+\varepsilon$, vnde fit
+$z=\frac{\beta+\rr(\beta\beta+4\varepsilon)}{2}$, quae est eadem.
+
+§. 7. Verum ista summa simplicissima immediate deduci potest ex ipsa formula initio assumta
+\[s=x^n(\alpha-\beta x-\gamma xx),\]
+\page[6]{8}quam quoniam nihilo aequalem posuimus, erit vtique $\alpha=\beta x+\gamma xx$, eodemque modo
+\[\alpha x=\beta xx+\gamma x^3,\ \alpha xx=\beta x^3+\gamma x^4,\ \etc\]
+ita vt pro serie A, B, C, D, etc. habeamus hanc simplicem seriem potestatum: $1$, $x$, $x^2$, $x^3$, $x^4$ etc., tum
+vero omnes literae, $f$, $g$, $h$ etc. fiunt $\alpha$, $\beta$, $\gamma$ etc. vnde oritur ista fractio continua:
+\[\frac{\alpha}{x}=\beta+\cf{\alpha\gamma}{\beta+\cf{\alpha\gamma}{\beta+\cf{\alpha\gamma}{\beta+\etc}}}\]
+vbi est $\frac1x=\frac{\beta+\rr(\beta\beta+4\alpha\gamma)}{2\alpha}$. Huius ergo fractionis valor est
+\[\tfrac12\beta+\tfrac12\rr(\beta\beta+4\alpha\gamma)\text{, vt ante, ob }\alpha\gamma=\varepsilon.\]
+
+\head{II. Euolutio formulae.}{s=x^n(a-x).}
+
+§. 8. Haec igitur formula euanescit, ponendo $x=a$; hinc autem fit $ds=nax^{n-1}dx-(n+1)\,x^n\,dx$, quae expressio
+cum duobus tantum constet terminis, reducatur ad fractionem, cuius denominator sit $\alpha+\beta x$, ita vt fiat
+\[ds=\frac{na\alpha x^{n-1}\,dx+(\beta na-\alpha(n+1))\,x^n\,dx-\beta(n+1)\,x^{n+1}\,dx}{\alpha+\beta x}\]
+His igitur membris seorsim integratis fiet
+\[s=na\alpha\int\frac{x^{n-1}\,dx}{\alpha+\beta x}+(n\beta a-(n+1)\,\alpha)\int\frac{x^n\,dx}{\alpha+\beta x}
+-\beta(n+1)\int\frac{x^{n+1}\,dx}{\alpha+\beta x}\]
+\page[7]{9}quare\note{The catchword of p.~8 is \textup{quae}.} si post singulas integrationes statuamus $x=a$, vt
+fiat $s=0$, habebimus hanc reductionem:
+\[na\alpha\int\frac{x^{n-1}\,dx}{\alpha+\beta x}=((n+1)\,\alpha-n\beta a)\int\frac{x^n\,dx}{\alpha+\beta x}
++(n+1)\,\beta\int\frac{x^{n+1}\,dx}{\alpha+\beta x}.\]
+
+§. 9. Loco $n$ substituamus nunc successiue numeros 1, 2, 3, 4 etc. atque comparatione cum formulis generalibus
+instituta habebimus
+\[\mathrm A=\int\tfrac{dx}{\alpha+\beta x},\ \mathrm B=\int\tfrac{x\,dx}{\alpha+\beta x},\
+\mathrm C=\int\tfrac{xx\,dx}{\alpha+\beta x}\ \etc\]
+vbi quidem post integrationem fieri debet $x=a$. Praeterea vero habebimus
+\begin{gather*}
+f=a\alpha,\ f'=2a\alpha,\ \sic{$f''\,3a\alpha$},\ \sic{$f'''\,4a\alpha$},\ \etc\\
+g=2\alpha-\beta a,\ g'=3\alpha-2\beta a,\ g''=4\alpha-3\beta a,\ \etc\\
+h=2\beta,\ h'=3\beta,\ h''=4\beta,\ h'''=5\beta,\ \etc
+\end{gather*}
+atque\note{The sign $=$ is left out after $f''$ and after $f'''$.} ex his oritur sequens fractio continua:
+\[\frac{\alpha a\mathrm A}{\mathrm B}=(2\alpha-\beta a)+\cf{4a\alpha\beta}{(3\alpha-2\beta a)+
+\cf{\sic{g}a\alpha\beta}{(4\alpha-3\beta a)+\cf{16a\alpha\beta}{(5\alpha-4\beta a)+\etc}}}\]
+
+§. 10. Integratione\note{In the second numerator above an italic letter \textup{g} stands for the figure: read
+$9a\alpha\beta$.} autem instituta fit
+\[\int\tfrac{dx}{\alpha+\beta x}=\tfrac1\beta\,l\,\tfrac{\alpha+\beta x}{\alpha},\]
+quandoquidem integralia euanescere debent facto $x=0$. Nunc igitur fiat $x=a$, eritque
+$\mathrm A=\frac1\beta\,l\,\frac{\alpha+\beta a}{\alpha}$. Porro
+$\int\frac{x\,dx}{\alpha+\beta x}=\frac1\beta(x-\frac\alpha\beta\,l\,\frac{\alpha+\beta x}{\alpha})$, factoque $x=a$ fiet
+\[\mathrm B=\tfrac a\beta-\tfrac{\alpha}{\beta\beta}\,l\,\tfrac{\alpha+\beta a}{\alpha},\]
+\page[8]{10}quamobrem valor nostrae fractionis continuae erit
+\[\frac{\alpha a\beta\,l\,\frac{\alpha+\beta a}{\alpha}}{a\beta-\alpha\,l\,\frac{\alpha+\beta a}{\alpha}}\]
+euidens autem est, nihil de vniuersalitate perire, etiamsi sumatur $a=1$; tum enim erit
+\[\frac{\alpha\beta\,l\,\frac{\alpha+\beta}{\alpha}}{\beta-\alpha\,l\,\frac{\alpha+\beta}{\alpha}}
+=(2\alpha-\beta)+\cf{4\alpha\beta}{(3\alpha-2\beta)+\cf{9\alpha\beta}{(4\alpha-3\beta)+\etc}}\]
+
+§. 11. Tota autem haec expressio manifesto vnice pendet a ratione numerorum $\alpha$ et $\beta$; vnde sumamus
+$\alpha=1$ et $\beta=n$, atque orietur haec fractio continua:
+\[\frac{n\,l(1+n)}{n-l(1+n)}=(2-n)+\cf{4n}{(3-2n)+\cf{9n}{(4-3n)+\cf{16n}{(5-4n)+\etc}}}\]
+cui si praefigamus secundum ordinis legem $1+n$ et summam statuamus $=s$, vt sit
+\[s=1+\cf{n}{(2-n)+\cf{4n}{(3-2n)+\cf{9n}{(4-3n)+\cf{16n}{(5-4n)+\etc}}}}\]
+erit
+\[s=\sic{$\tfrac{1+n(n-l(1+n))}{n\,l(1+n)}$}=\sic{$\tfrac{1+n-l(1+n)}{l(1+n)}$}=\tfrac{n}{l(1+n)}.\]
+
+\page[9]{11}§. 12. Exempla\note{In the last formula of § 11 the rules run under $1+$ as well. Read
+$1+\frac{n(n-l(1+n))}{n\,l(1+n)}=1+\frac{n-l(1+n)}{l(1+n)}$; the result is right.} aliquot percurramus, sitque primo
+$n=1$, erit
+\[\frac{1}{l2}=1+\cf{1}{1+\cf{4}{1+\cf{9}{1+\cf{16}{1+\etc}}}}\]
+Posito autem $n=2$ erit
+\[\frac{2}{l3}=1+\cf{2}{0+\cf{8}{-1+\cf{18}{-2+\cf{32}{-3+\cf{50}{-4+\etc}}}}}\]
+quae\note{This does not hold: the fraction converges, but to $0$, and not to $\frac{2}{l3}=1{,}8205$. The recurrence
+behind it, $k\mathrm A_k=(k+1-kn)\mathrm A_{k+1}+(k+1)n\mathrm A_{k+2}$, is satisfied not only by the integrals
+$\int_0^1\frac{x^{k-1}dx}{1+nx}$ but also by $(-1/n)^{k-1}$, and when $n>1$ these powers are the smaller of the two:
+it is their quotient, $-n$, that the fraction of § 11 gives, so that $s=1+\frac{n}{-n}=0$. Computed: $n=2$ and $n=3$
+give $0$; $n=1$ converges slowly to $\frac1{l2}$; for $n<1$ the value stated is right.} autem expressio, ob quantitates
+negatiuas, non satis est commoda; quod cum eueniat quando $n>1$, operae pretium erit eos casus euoluere, quibus $n$
+vnitate minor accipitur.
+
+§. 13. Quo hoc facilius fieri possit, reuertamur ad expressionem literas $\alpha$ et $\beta$ continentes, atque
+capite, quod deerat suppleto, prodit ista forma:
+\[\frac{\beta}{l\,\frac{\alpha+\beta}{\alpha}}=\alpha+\cf{\alpha\beta}{(2\alpha-\beta)+\cf{4\alpha\beta}{(3\alpha-2\beta)+
+\cf{9\alpha\beta}{(4\alpha-3\beta)+\etc}}}\]
+Ponamus nunc $\sic{n}=n-m$ et $\beta=2m$,\note{Read $\alpha=n-m$. By the note on § 12 the fraction has the value given
+when $\beta$ is not greater than $\alpha$, that is when $n$ is not less than $3m$, as in all the cases below.} vt
+obtineamus sequentem \page[10]{12}formam:
+\[\frac{2m}{l\,\frac{n+m}{n-m}}=n-m+\cf{2m(n-m)}{2n-4m+\cf{8m(n-m)}{3n-7m+\cf{18m(n-m)}{4n-10m+\etc}}}\]
+vnde sequentes casus speciales deducuntur.
+
+\noindent Si $m=1$ et $n=3$ erit
+\[\frac{2}{l2}=2+\cf{4}{2+\cf{16}{2+\cf{36}{2+\cf{64}{2+\etc}}}}\]
+quae fractio per 2 diuisa et reducta praebet istam:
+\[\frac{1}{l2}=1+\cf{1}{1+\cf{4}{1+\cf{9}{1+\cf{16}{1+\etc}}}}\]
+quae iam supra est inuenta.
+
+\noindent Sit $m=1$ et $n=4$ erit
+\begin{align*}
+\frac{2}{l\frac53}&=3+\cf{6}{4+\cf{24}{5+\cf{54}{6+\cf{96}{7+\etc}}}}\\
+&=3+\cf{6\cdot1}{4+\cf{6\cdot4}{5+\cf{6\cdot9}{6+\cf{6\cdot16}{7+\etc}}}}
+\end{align*}
+\page[11]{13}Sit $m=1$ et $n=5$, erit
+\[\frac{2}{l\frac32}=4+\cf{8}{6+\cf{32}{8+\cf{72}{10+\cf{128}{12+\etc}}}}\]
+siue
+\begin{align*}
+\frac{1}{l\frac32}&=2+\cf{2}{3+\cf{8}{4+\cf{18}{5+\cf{32}{6+\etc}}}}\\
+&=2+\cf{2\cdot1}{3+\cf{2\cdot4}{4+\cf{2\cdot9}{5+\cf{2\cdot16}{6+\etc}}}}
+\end{align*}
+
+\head{III. Euolutio formulae.}{s=x^n(1-x^2)}
+
+§. 14. Haec ergo formula euanescit casibus $x=0$ et $x=1$. Quoniam vero hinc fit
+\[ds=nx^{n-1}\,dx-(n+2)\,x^{n+1}\,dx,\]
+reducatur hoc differentiale ad denominatorem $\alpha+\beta xx$, fietque
+\[ds=\frac{n\alpha x^{n-1}\,dx+(n\beta-(n+2)\,\alpha)\,x^{n+1}\,dx-(n+2)\,\beta x^{n+3}\,dx.}{\alpha+\beta xx}\]
+\page[12]{14}Hinc iam iterum integrando fit
+\[s=n\alpha\int\frac{x^{n-1}\,dx}{\alpha+\beta xx}+(n\beta-(n+2)\,\alpha)\int\frac{x^{n+1}\,dx}{\alpha+\beta xx}
+-(n+2)\,\beta\int\frac{x^{n+3}\,dx.}{\alpha+\beta xx}\]
+Quod si iam post integrationes statuatur $x=1$, prodibit haec integralium reductio:
+\[n\alpha\int\frac{x^{n-1}\,dx}{\alpha+\beta xx}=((n+2)\,\alpha-n\beta)\int\frac{x^{n+1}\,dx}{\alpha+\beta xx}
++(n+2)\,\beta\int\frac{x^{n+3}\,dx}{\alpha+\beta xx}.\]
+
+§. 15. Quoniam hic potestates ipsius $x$ binario augentur, exponenti $n$ successiue tribuamus valores 1, 3, 5, 7, 9
+etc. ac statuatur:
+\[\mathrm A=\int\frac{dx}{\alpha+\beta xx},\ \mathrm B=\int\frac{xx\,dx}{\alpha+\beta xx},\
+\mathrm C=\int\frac{x^4\,dx}{\alpha+\beta xx}\ \etc\]
+Deinde vero literae $f$, $g$, $h$ cum suis deriuatis erunt:
+\begin{gather*}
+f=\alpha,\ f'=3\alpha,\ f''=5\alpha,\ f'''=7\alpha,\ \etc\\
+g=3\alpha-\beta,\ g'=5\alpha-3\beta,\ g''=7\alpha-5\beta,\ \etc\\
+h=3\beta,\ h'=5\beta,\ h''=7\beta,\ h'''=9\beta,\ \etc
+\end{gather*}
+vnde nascitur sequens fractio continua:
+\[\frac{\alpha\mathrm A}{\mathrm B}=3\alpha-\beta+\cf{9\alpha\beta}{5\alpha-3\beta+\cf{25\alpha\beta}{7\alpha-5\beta+
+\cf{49\alpha\beta}{9\alpha-7\beta+\etc}}}\]
+
+§. 16. Quia est $\mathrm B=\int\frac{xx\,dx}{\alpha+\beta xx}$, erit
+$\mathrm B=\frac1\beta\int dx-\sic{$\frac{\alpha}{\phantom\beta}$}\int\frac{dx}{\alpha+\beta xx}$,\note{The
+denominator $\beta$ is not printed: read $\frac\alpha\beta$, as in the next formula.} ideoque
+$\mathrm B=\frac1\beta-\frac\alpha\beta\mathrm A$, quo valore substituto habebimus
+\page[13]{15}
+\[\frac{\alpha\beta\mathrm A}{1-\alpha\mathrm A}=3\alpha-\beta+\cf{9\alpha\beta}{5\alpha-3\beta+
+\cf{25\alpha\beta}{7\alpha-5\beta+\etc}}\]
+cui, quia caput deest, praefigamus $\alpha+\beta+\alpha\beta$; tum autem erit summa $\beta+\frac{1}{\mathrm A}$, ita vt
+habeamus
+\[\beta+\tfrac1{\mathrm A}=\alpha+\beta+\cf{\alpha\beta}{3\alpha-\beta+\cf{9\alpha\beta}{5\alpha-3\beta+
+\cf{25\alpha\beta}{7\alpha-5\beta+\etc}}}\]
+existente $\mathrm A=\int\frac{dx}{\alpha+\beta xx}$, integrali ita sumto, vt euanescat posito $x=0$, tum vero facto
+$x=1$.
+
+§. 17. Euoluamus primo casum simplicissimum, quo $\alpha=1$ et $\beta=1$, vbi erit $\mathrm A=\frac\pi4$, vnde habebimus
+\[1+\tfrac4\pi=2+\cf{1}{2+\cf{9}{2+\cf{25}{2+\cf{49}{2+\etc}}}}\]
+siue erit
+\[\tfrac4\pi=1+\cf{1}{2+\cf{9}{2+\cf{25}{2+\etc}}}\]
+quae est ipsa fractio continua olim a \textit{Brounkero} primum producta, cuius inuestigatio, cum a \textit{Wallisio}
+per calculos valde taediosos sit eruta, hic quasi sponte ex nostra formula sese prodidit.
+
+\page[14]{16}§. 18. Nostra autem forma generalis infinitas alias similes expressiones suppeditat, prouti literae
+$\alpha$ et $\beta$ vario modo accipiuntur. Ac primo quidem, si $\alpha$ et $\beta$ fuerint numeri positiui, valor literae
+A semper per arcum circularem exprimetur, contra vero per logarithmos.\note{As in § 12, the fraction of § 16 has the
+value stated only when $\beta$ is not greater than $\alpha$. When $\beta>\alpha>0$ it converges to $\beta$: computed for
+$\alpha=1$, $\beta=2$ it gives $2$ and not $\beta+\frac1{\mathrm A}=3{,}4804$; for $\alpha=1$, $\beta=3$ it gives $3$
+and not $4{,}6540$. In § 18 therefore $\alpha$ must not be less than $1$, and in § 19 $m$ must not be negative.} Sit
+igitur primo $\beta=1$, eritque
+\[\mathrm A=\int\tfrac{dx}{\alpha+xx}=\tfrac{1}{\rr\alpha}\At\tfrac{x}{\rr\alpha}
+=\tfrac{1}{\rr\alpha}\At\tfrac{1}{\rr\alpha},\]
+vnde nascitur haec fractio continua:
+\[1+\frac{\rr\alpha}{\At\frac1{\rr\alpha}}=\alpha+1+\cf{\alpha}{3\alpha-1+\cf{9\alpha}{5\alpha-3+
+\cf{25\alpha}{7\alpha-5+\etc}}}\]
+Hinc igitur si sumatur $\alpha=3$, quia $\At\frac{1}{\rr3}=\frac\pi6$, habebimus
+\[1+\frac{6\rr3}{\pi}=4+\cf{3}{8+\cf{27}{12+\cf{75}{16+\cf{147}{20+\etc}}}}\]
+siue
+\[1+\frac{6\rr3}{\pi}=4+\cf{3\cdot1}{8+\cf{3\cdot9}{12+\cf{3\cdot25}{16+\cf{3\cdot49}{20+\etc}}}}\]
+
+\page[15]{17}§. 19. Sit nunc \sic{B}\note{Read $\beta$.} numerus positiuus quicunque, et quia est
+\[\mathrm A=\int\frac{dx}{\alpha+\beta xx}=\tfrac1\beta\int\frac{dx}{\frac\alpha\beta+xx},\]
+integrando fit $\mathrm A=\frac{1}{\rr\alpha\beta}\At\rr\frac\beta\alpha$. Hinc igitur habebimus
+\[\beta+\frac{\rr\alpha\beta}{\At\rr\frac\beta\alpha}=\alpha+\beta+\cf{\alpha\beta}{3\alpha-\beta+
+\cf{9\alpha\beta}{5\alpha-3\beta+\etc}}\]
+Faciamus igitur $\alpha+\beta=2n$ et $\alpha-\beta=2m$, vt sit $\alpha=m+n$ et $\beta=n-m$, quibus valoribus positis erit
+\[n-m+\frac{\rr(nn-mm)}{\At\rr\frac{n-m}{n+m}}=2n+\cf{nn-mm}{2n+4m+\cf{9(nn-mm)}{2n+8m+\etc}}\]
+
+§. 20. Consideremus etiam casum, quo $\beta$ est numerus negatiuus, et ponendo $\beta=-\gamma$, erit
+\[\mathrm A=\int\frac{dx}{\alpha-\gamma xx}=\tfrac1\gamma\int\frac{dx}{\frac\alpha\gamma-xx},\]
+cuius integrale est
+\[\mathrm A=\tfrac{1}{2\rr\alpha\gamma}\,l\,\frac{\rr\frac\alpha\gamma+x}{\rr\frac\alpha\gamma-x};\]
+facto ergo $x=1$ erit
+\[\mathrm A=\tfrac{1}{2\rr\alpha\gamma}\,l\,\frac{\rr\alpha+\rr\gamma}{\rr\alpha-\rr\gamma},\]
+\page[16]{18}vnde nascitur ista fractio continua:
+\[-\gamma+\frac{2\rr\alpha\gamma}{l\,\frac{\rr\alpha+\rr\gamma}{\rr\alpha-\rr\gamma}}=\alpha-\gamma-
+\cf{\alpha\gamma}{3\alpha+\gamma-\cf{9\alpha\gamma}{5\alpha+3\gamma-\cf{25\alpha\gamma}{7\alpha+5\gamma-\etc}}}\]
+hocque modo nacti sumus nouas fractiones continuas, quarum valores etiam per logarithmos exhibere licet, et quae
+prorsus discrepant ab illis, quas ante inuenimus.
+
+§. 21. Hic casus prae reliquis notatu dignus se offert, quando $\gamma=\alpha$. Siue, quod eodem redit, $\alpha=1$ et
+$\gamma=1$; quia enim tum est $l\,\frac{\rr\alpha+\rr\gamma}{\rr\alpha-\rr\gamma}=l\,\infty=\infty$, habebimus
+\[-1=0-\cf{1}{4-\cf{9}{8-\cf{25}{12-\etc}}}\]
+siue mutatis signis
+\[1=\cf{1}{4-\cf{9}{8-\cf{25}{12-\etc}}}\]
+hinc primus denominator
+\[4-\cf{9}{8-\cf{25}{12-\etc}}\text{ debet esse }=1.\]
+\[\text{Erit ergo }0=3-\cf{9}{8-\cf{25}{12-\etc}}\]
+\page[17]{19}
+\[\text{siue }1=\cf{3}{8-\cf{25}{12-\etc}}\]
+vbi denominator debet esse $=3$, vnde fit
+\[0=5-\cf{25}{12-\etc}\]
+cuius denominator debet esse $=5$, vnde fit
+\[0=7-\cf{49}{16-\cf{81}{20-\etc}}\]
+ex quo ordine facile veritas perspicitur.\note{The fraction does converge to $1$, but very slowly: its successive
+values $\frac14$, $\frac8{23}$, \dots\ are $\frac{S}{1+S}$ with $S=\frac13$, $\frac13+\frac15$, \dots; after 20000
+members it is still near $0{,}83$.}
+
+§. 22. Sumamus $\alpha=4$ et $\gamma=1$ et nanciscemur hanc fractionem:
+\[-1+\frac{4}{l3}=3-\cf{4\cdot1}{13-\cf{4\cdot9}{23-\cf{4\cdot25}{33-\cf{4\cdot49}{43-\etc}}}}\]
+Sin autem accipiamus $\alpha=9$ et $\gamma=1$ erit
+\[-1+\frac{6}{l2}=8-\cf{9\cdot1}{28-\cf{9\cdot9}{48-\cf{9\cdot25}{68-\cf{9\cdot49}{88-\etc}}}}\]
+
+\page[18]{20}
+\head{IV. Euolutio formulae.}{s=x^ne^{\alpha x}(1-x)}
+
+§. \sic{22}.\note{The number 22 is used twice.} Hic $e$ denotat numerum cuius logarithmus hyperbolicus est vnitas,
+ita vt $d.\,e^{\alpha x}=\alpha\,dx\,e^{\alpha x}$. Hinc ergo erit
+\[ds=nx^{n-1}\,dx\,e^{\alpha x}+(\alpha-(n+1))\,x^n\,dx\,e^{\alpha x}-\alpha x^{n+1}\,dx\,e^{\alpha x},\]
+vnde vicissim integrando fit
+\[s=n\int x^{n-1}\,dx\,e^{\alpha x}+(\alpha-(n+1))\int x^n\,dx\,e^{\alpha x}-\alpha\int x^{n+1}\,dx\,e^{\alpha x}.\]
+Quod si ergo post integrationem statuatur $x=1$, erit
+\[n\int x^{n-1}\,dx\,e^{\alpha x}=(n+1-\alpha)\int x^n\,dx\,e^{\alpha x}+\alpha\int x^{n+1}\,dx\,e^{\alpha x}.\]
+
+§. 23. Quodsi iam loco $n$ successiue scribamus numeros 1, 2, 3, 4, ac faciamus
+\begin{gather*}
+\sic{$\mathrm A\int$}e^{\alpha x}dx=\tfrac1\alpha(e^\alpha-1)\text{ et }\mathrm B=\int x\,dx\,e^{\alpha x}
+=\tfrac{\alpha-1}{\alpha\alpha}\,e^\alpha+\tfrac{1}{\alpha\alpha}\\
+f=1,\ f'=2,\ f''=3,\ f'''=4,\ \etc\\
+g=2-\alpha,\ g'=3-\alpha,\ g''=4-\alpha,\ \etc\\
+h=\alpha,\ h'=\alpha,\ h''=\alpha,\ h'''=\alpha,\ \etc
+\end{gather*}
+prodibit\note{The sign $=$ is missing after A.} ista fractio continua:
+\[\frac{\mathrm A}{\mathrm B}=2-\alpha+\cf{2\alpha}{3-\alpha+\cf{3\alpha}{4-\alpha+\cf{4\alpha}{5-\alpha+\etc}}}\]
+Adiungamus adhuc superne $1-\alpha+\alpha$, erit eius valor
+\[1-\alpha+\frac{(\alpha-1)\,e^\alpha+1}{e^\alpha-1}=\frac{\alpha}{e^\alpha-1},\]
+\page[19]{21}vnde habebitur haec fractio continua satis concinna:
+\[\frac{\alpha}{e^\alpha-1}=1-\alpha+\cf{\alpha}{2-\alpha+\cf{2\alpha}{3-\alpha+\cf{3\alpha}{4-\alpha+\etc}}}\]
+vnde patet, si fuerit $\alpha=0$, ob $e^\alpha-1=\alpha$, fore vtique $1=1$.
+
+§. 24. Consideremus nonnullos casus speciales; ac primo, si sit $\alpha=1$, erit
+\[\frac{1}{e-1}=0+\cf{1}{1+\cf{2}{2+\cf{3}{3+\cf{4}{4+\etc}}}}\]
+quae fractio facile transfunditur in hanc:
+\[\frac{1}{e-1}=\cf{1}{1+\cf{\frac11}{1+\cf{\frac12}{1+\cf{\frac13}{1+\cf{\frac14}{1+\etc}}}}}\]
+Vnde fit
+\[e-1=1+\cf{\frac11}{1+\cf{\frac12}{1+\cf{\frac13}{1+\etc}}}\]
+\page[20]{22}Haec autem porro a fractionibus partialibus liberata dat
+\[e-1=\sic{$+$}\cf{1}{1+\cf{1}{2+\cf{2}{3+\cf{3}{4+\cf{4}{5+\etc}}}}}\]
+vnde\note{A 1 is missing before the sign $+$: read $e-1=1+{}$ etc., as the next two forms require.} sequitur
+\[\frac{1}{e-2}=1+\cf{1}{2+\cf{2}{3+\cf{3}{4+\cf{4}{\sic{4}+\etc}}}}\]
+quae\note{Read 5 for the last denominator, as in the form before.} formae ob simplicitatem maxime sunt notatu dignae.
+Ex penultima, qua fit
+\[e=2+\cf{1}{1+\cf{1}{2+\cf{2}{3+\cf{3}{4+\etc}}}}\]
+sumendo successiue 1, 2, 3, pluraue membra, orientur sequentes approximationes:
+\begin{align*}
+e&=2{,}0000\\
+e&=3.0000\\
+e&=2{,}6666\\
+e&=2{,}7272\\
+e&=2{,}7169
+\end{align*}
+qui valores, alternatim maiores et minores, satis prompte ad veritatem conuergunt.
+
+\page[21]{23}§. 25. Sumamus $\alpha=2$ erit
+\[\frac{2}{ee-1}=-1+\cf{2}{0+\cf{4}{1+\cf{6}{2+\cf{8}{3+\etc}}}}\]
+Ex hac fractione porro deducitur ista:
+\[\frac{2(ee-1)}{ee+1}=0+\cf{4}{1+\cf{6}{2+\cf{8}{3+\etc}}}\]
+similique modo, si pro $\alpha$ maiores numeri accipiantur, reductio fieri poterit.
+
+§. 26. Possunt etiam pro $\alpha$ numeri negativi accipi. Ita si fuerit $\alpha=-1$ fiet
+\[\frac{e}{e-1}=2-\cf{1}{3-\cf{2}{4-\cf{3}{5-\cf{4}{6-\etc}}}}\]
+quae reducitur ad hanc formam:
+\[\frac{e}{e-1}=2+\cf{1}{-3+\cf{2}{4+\cf{3}{-5+\cf{4}{6+\etc}}}}\]
+similique modo maiores valores expediri possunt.
+
+\page[22]{24}§. 27. Statuamus etiam $\alpha=\frac12$, ac reperietur ista expressio:
+\[\frac{1}{2(\rr e-1)}=\tfrac12+\cf{\frac12}{\frac32+\cf{1}{\frac52+\cf{\frac32}{\frac72+
+\cf{\sic{$\frac52$}}{\frac92+\etc}}}}\]
+quae\note{The last numerator should be $\frac42$, that is $4\alpha$; the next form has it rightly as 8.} liberata a
+fractionibus partialibus euadit
+\[\frac{1}{-1+\rr e}=1+\cf{2}{3+\cf{4}{5+\cf{6}{7+\cf{8}{9+\etc}}}}\]
+Simili modo si \sic{summus}\note{Read \textup{sumamus}.} $\alpha=\frac13$ erit
+\[\frac{1}{3(\sqrt[3]{}\,e-1)}=2:3+\cf{1:3}{5:3+\cf{2:3}{8:3+\cf{3:3}{11:3+\cf{4:3}{14:3+\etc}}}}\]
+quae a fractionibus partialibus liberata dat
+\[\frac{1}{-1+\sqrt[3]{}\,e}=2+\cf{3}{5+\cf{6}{8+\cf{9}{11+\cf{12}{14+\etc}}}}\]
+\page[23]{25}At si ponatur $\alpha=\frac23$, prodit haec fractio continua:
+\[\frac{2}{3\sic{$(\sqrt[3]{}(ee-1))$}}=1:3+\cf{2:3}{4:3+\cf{4:3}{7:3+\cf{6:3}{10:3+\cf{8:3}{13:3+\etc}}}}\]
+quae a fractionibus partialibus liberata fit
+\[\frac{2}{\sic{$\sqrt[3]{}(ee-1)$}}=1+\cf{6}{4+\cf{12}{7+\cf{18}{10+\cf{24}{13+\etc}}}}\]
+
+§. 28. His\note{In both formulas above read $\sqrt[3]{ee}-1$, the unit outside the radical: the last fraction is
+$2{,}11030=2:(\sqrt[3]{ee}-1)$.} formulis tanquam principalibus ac simplicioribus euolutis, simili modo alias multo
+generaliores tractare licebit, quae ad fractiones continuas multo magis absconditas perducent, vti ex casibus qui
+sequuntur patebit.
+
+\head{V. Euolutio formulae.}{s=x^n(a-bx^\theta-cx^{2\theta})^\lambda.}
+
+§. 29. Hinc igitur erit
+\begin{multline*}
+ds=(a-bx^\theta-cx^{2\theta})^{\lambda-1}(nax^{n-1}\,dx-b(n+\lambda\theta)\,x^{n+\theta-1}\,dx\\
+-c(n+2\lambda\theta)\,x^{n+2\theta-1}\,dx),
+\end{multline*}
+vnde per partes integrando, tum vero statuendo $a-bx^\theta-cx^{2\theta}=0$, (quod fit si fuerit
+$x^\theta=-\frac{b+\rr(bb+4ac)}{2c}$)\note{Printed with the minus before the whole fraction; the positive root is
+$x^\theta=\frac{-b+\rr(bb+4ac)}{2c}$.} habebitur ista reductio generalis:
+\page[24]{26}
+\begin{gather*}
+na\int x^{n-1}\,dx\,(a-bx^\theta-cx^{2\theta})^{\lambda-1}\\
+=(n+\lambda\theta)\,b\int x^{n+\theta-1}\,dx\,(a-bx^\theta-cx^{2\theta})^{\lambda-1}\\
++(n+2\lambda\theta)\,c\int x^{n+2\theta-1}\,dx\,(a-bx^\theta-cx^{2\theta})^{\lambda-1}.
+\end{gather*}
+
+§. 30. Quodsi iam hanc formam cum nostra generali initio tradita comparare velimus, valores pro litera $n$ successiue
+assumendi per differentiam $\theta$ augeri debent. Deinde non necesse est vt primus valor ipsius $n$, vt hactenus
+fecimus, sumatur $=1$; statuamus igitur eius primum valorem $=\alpha$, et quaeramus valores binarum sequentium
+formularum integralium, scilicet:
+\begin{gather*}
+\mathrm A=\int x^{\alpha-1}\,dx\,(a-bx^\theta-cx^{2\theta})^{\lambda-1}\text{ et}\\
+\mathrm B=\int x^{\alpha+\theta-1}\,dx\,(a-bx^\theta-cx^{2\theta})^{\lambda-1},
+\end{gather*}
+quae integralia ita sunt capienda, vt euanescant posito $x=0$, quo facto ipsi $x$ ille valor tribui debet, qui reddat
+formulam $a-bx^\theta-cx^{2\theta}=0$. Quoniam autem hoc in genere exsequi non licet, istos valores per literas A et B
+indicare contenti simus, quos ergo tanquam cognitos spectemus.
+
+§. 31. Praeterea vero literae $f$, $g$, $h$, cum suis deriuatis sequentes induent valores:
+\begin{gather*}
+f=\alpha a,\ f'=(\alpha+\theta)\,a,\ f''=(\alpha+2\theta)\,a,\ f'''=(\alpha+3\theta)\,a,\ \etc\\
+g=(\alpha+\lambda\theta)\,b,\ g'=(\alpha+\theta+\lambda\theta)\,b,\ g''=(\alpha+2\theta+\lambda\theta)\,b,\ \etc\\
+h=(\alpha+2\lambda\theta)\,c,\ h'=(\alpha+\theta+2\lambda\theta)\,c,\ h''=(\alpha+2\theta+2\lambda\theta)\,c,\ \etc
+\end{gather*}
+Ex his igitur formabitur sequens fractio continua:
+{\small\[\frac{\alpha a\mathrm A}{\mathrm B}=(\alpha+\lambda\theta)b+\cf{(\alpha+\theta)\sic{$(\alpha+\lambda\theta)$}ac}{%
+(\alpha+\theta+\lambda\theta)b+\cf{(\alpha+2\theta)(\alpha+\theta+2\lambda\theta)ac}{%
+(\alpha+2\theta+\lambda\theta)b+\cf{(\alpha+3\theta)(\alpha+2\theta+2\lambda\theta)ac}{%
+(\alpha+3\theta+\lambda\theta)\sic{$b\,\etc$}}}}\]}%
+\page[25]{27}quae\note{In the first numerator read $(\alpha+\theta)(\alpha+2\lambda\theta)ac$, by the value of $h$ just
+given: so corrected, the fraction was found to agree with the integrals, and as printed not. In the last denominator a
+$+$ is missing before \textup{etc.}} forma vtique est maxime generalis, cuius autem vlteriori euolutioni non immoramur.
+
+\head{VI. Euolutio formulae.}{s=x^n(1-x^\theta)^\lambda}
+
+§. 32. Hinc ergo fit
+\[ds=nx^{n-1}\,dx\,(1-x^\theta)^\lambda-\lambda\theta x^{n+\theta-1}\,dx\,(1-x^\theta)^{\lambda-1},\]
+vnde tantum duae formulae integrales orirentur; quam obrem huic differentiali denominatorem arbitrarium tribuamus
+$a+bx^\theta$, vt habeamus:
+\begin{multline*}
+ds=\frac{(1-x^\theta)^{\lambda-1}}{a+bx^\theta}(nax^{n-1}\,dx-(a(n+\lambda\theta)-bn)\,x^{n+\theta-1}\,dx\\
+-b(n+\lambda\theta)\,x^{n+2\theta-1}\,\sic{$dx.$}
+\end{multline*}
+Nunc\note{The bracket opened before $nax^{n-1}$ is not closed in the print.} igitur, ponendo post integrationem $x=1$,
+deducimus hanc reductionem:
+\begin{multline*}
+na\int\frac{x^{n-1}\,dx\,(1-x^\theta)^{\lambda-1}}{a+bx^\theta}
+=(a(n+\lambda\theta)-bn)\int\frac{x^{n+\theta-1}\,dx\,(1-x^\theta)^{\lambda-1}}{a+bx^\theta}\\
++b(n+\lambda\theta)\int\frac{x^{n+2\theta-1}\,dx\,(1-x^\theta)^{\lambda-1}}{a+bx^\theta}.
+\end{multline*}
+
+§. 33. Hic iterum euidens est valores ipsius $n$ per differentiam $\theta$ crescere debere. Statuatur autem primus valor
+ipsius $n=\alpha$, et quaerantur pro quouis casu oblato binae sequentes formulae integrales:
+\[\mathrm A=\int\frac{x^{\alpha-1}\,dx\,(1-x^\theta)^{\lambda-1}}{a+bx^\theta}\text{ et }
+\mathrm B=\int\frac{x^{\alpha+\theta-1}\,dx\,(1-x^\theta)^{\lambda-1}}{a+bx^\theta},\]
+vbi scilicet post integrationem positum sit $x=1$. Quibus \page[26]{28}inuentis, cum hinc fiat
+\begin{gather*}
+f=\alpha a,\ f'=(\alpha+\theta)\,a,\ f''=(\alpha+2\theta)\,a,\ f'''=(\alpha+3\theta)\,a,\ \etc\\
+g=(\alpha+\lambda\theta)\,a-\alpha b,\ g'\sic{$-$}(\alpha+\theta+\lambda\theta)\,a-(\alpha+\theta)\,b,\\
+g''=(\alpha+2\theta+\lambda\theta)\,a-(\alpha+2\theta)\,b,\ \etc\\
+h=(\alpha+\lambda\theta)\,b,\ \sic{$h$}=(\alpha+\theta+\lambda\theta)\,b,\
+h''=\sic{$(\alpha+\theta+2\lambda\theta)$}\,b,\ \etc
+\end{gather*}
+inde\note{Read $g'=(\alpha+\theta+\lambda\theta)a-(\alpha+\theta)b$; $h'$ for the second $h$; and
+$h''=(\alpha+2\theta+\lambda\theta)b$, as the fraction below has it.} formabitur sequens fractio
+continua:\note{Its value, not stated, is $\frac{\alpha a\mathrm A}{\mathrm B}$. As in §§ 12 and 18 it converges to this
+when $b$ is positive and not greater than $a$ (computed for $\alpha=1$, $\theta=\lambda=2$, $a=3$, $b=1$: $16{,}06429$
+both ways); for $a=1$, $b=3$ it converges to $-3$, while $\frac{\alpha a\mathrm A}{\mathrm B}=7{,}31635$.}
+{\footnotesize\[(\alpha+\lambda\theta)a-\alpha b+\cf{(\alpha+\theta)(\alpha+\lambda\theta)ab}{%
+(\alpha+\theta+\lambda\theta)a-(\alpha+\theta)b+\cf{(\alpha+2\theta)(\alpha+\theta+\lambda\theta)ab}{%
+(\alpha+2\theta+\lambda\theta)a-(\alpha+2\theta)b+(\alpha+3\theta)(\alpha+2\theta+\lambda\theta)ab\ \etc}}\]}%
+cuius formae vberiore euolutione supersedemus.
+
+\head{VII. Euolutio formulae.}{s=x^n(e^{\alpha x}(1-x)^\lambda)}
+
+§. 34. Hinc ergo fit
+\[ds=\sic{$(1-x)^{\lambda-1}$}(nx^{n-1}\,dx-(n+\lambda-\alpha)\,x^n\,dx-\alpha\sic{$x^n$}\,dx),\]
+hinc\note{The factor $e^{\alpha x}$ is left out before the bracket, and the last term should have $x^{n+1}$; both are
+right in the reduction that follows.} igitur si post integrationem vbique statuatur $x=1$, quippe quo casu fit $s=0$,
+habebimus hanc reductionem:
+\begin{multline*}
+n\int x^{n-1}\,dx\,e^{\alpha x}(1-x)^{\lambda-1}=(n+\lambda-\alpha)\int x^n\,dx\,e^{\alpha x}(1-x)^{\lambda-1}\\
++\alpha\int x^{n+1}\,dx\,e^{\alpha x}(1-x)^{\lambda-1}.
+\end{multline*}
+
+§. 35. In his ergo formulis exponenti $n$ valores vnitate crescentes tribui debebunt, tum vero hic minimum eius valorem
+sumamus $n=\delta$, atque valores literarum A et B ex his formulis erui oportebit, ponendo post integrationem $x=1$,
+\[\mathrm A=\int x^{\delta-1}\,dx\,e^{\alpha x}(1-x)^{\lambda-1},\
+\mathrm B=\int x^\delta\,dx\,e^{\alpha x}(1-x)^{\lambda-1}\]
+deinde vero ob hos valores:
+\page[27]{29}
+\begin{gather*}
+f=\delta,\ f'=\delta+1,\ f''=\delta+2,\ f'''=\delta+3,\ \etc\\
+g=\delta+\lambda-\alpha,\ g'=\delta+1+\lambda-\sic{$a$},\ g''=\delta+2+\lambda-\alpha,\ \etc\\
+h=\alpha,\ h'=\alpha,\ h''=\alpha,\ \etc
+\end{gather*}
+sequitur\note{In $g'$ a latin $a$ stands for $\alpha$.} ista fractio continua:
+\[\frac{\delta\mathrm A}{\mathrm B}=\delta+\lambda-\alpha+\cf{(\delta+1)\alpha}{\delta+1+\lambda-\alpha+
+\cf{(\delta+2)\alpha}{\delta+2+\lambda-\alpha+\cf{(\delta+3)\alpha}{\delta+3+\lambda-\alpha+\etc}}}\]
+Vbi imprimis notari oportet, exponentes $\lambda$ et $\delta$ necessario nihilo maiores accipi debere, quia alioquin
+formula principalis $x^ne^{\alpha x}(1-x)^\lambda$ casibus $x=1$ non euanesceret.
+
+§. 36. Si literis $\delta$ et $\lambda$ tribuatur valor $=1$, prodibit casus iam supra tractatus; ac si his literis numeri
+integri assignentur, eiusmodi fractiones continuae orientur, quas per certas operationes ad priores reducere licebit.
+Verum si his literis $\delta$ et $\lambda$, vel alterutri, vel vtrique, fractiones assignemus, tum formae orientur ad
+priores prorsus irreductibiles, quarumque valor haud aliter quam per quantitates maxime transcendentes exprimere liceat.
+Veluti si fuerit $\delta=\frac12$ et $\lambda=\frac12$, valor literae A quaeri debebit ex hac formula integrali:
+$\mathrm A=\sic{$\dfrac{e^{\alpha x}\,dx}{\rr(x-xx)}$}$,\note{The integral sign is missing.} cuius integratio ad quantitates
+maxime transcendentes perducit, ita vt valor talium fractionum continuarum prodeat maxime abstrusus.
+
+\end{document}
