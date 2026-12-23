@@ -19,6 +19,8 @@ Pacific). Each work is cited by its Eneström number (E26).
   not submitted.
 - `docs/e735/article.tex`: a draft note on E735 (1779, printed 1811), Euler's paradox: a broken line that
   beats the parabola, and only one of his two parabolas a minimum; not submitted.
+- `docs/e522/article.tex`: a draft note on E522 (1782), E594 and E595 (1785): two continued fractions whose
+  value Euler takes from integrals that satisfy the recurrence but are the wrong solution; not submitted.
 - `docs/e683/article.tex`: a draft note on E683 (1777), Euler's continued-fraction method and the
   equation 2^n = x^2 + 7, set beside the Ramanujan–Nagell theorem.
 - `scripts/fetch.sh <n>`: fetches the scan of E<n> into `archives/`, which is ignored: the scans
