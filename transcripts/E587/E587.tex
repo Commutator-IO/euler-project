@@ -1,0 +1,580 @@
+% Transcription — Leonhard Euler, E587, « Observationes in aliquot theoremata illustrissimi de la Grange », Opuscula
+% analytica 2 (written 1775, publ. 1785), pp. 16–41; Opera Omnia I.18, pp. 156–177 (Euler Archive page, checked
+% 2026-12-23).
+% From the scan of the original printing: Euler Archive,
+% https://scholarlycommons.pacific.edu/euler-works/587/ (13 PDF pages lying on their side, two printed pages on each:
+% PDF p. n = pp. 2n+14 and 2n+15; numbers read on the running heads). archives/E587.pdf was not there; the same scan was
+% fetched from http://eulerarchive.maa.org/docs/originals/E587.pdf and has not been put in archives/.
+% Pass: Claude, 2026-12-23 — first pass, unchecked against the scan by a human.
+% Normalised: long s; the printer's -+ as +; words broken across lines and pages joined; the radical as a bare sign;
+% small fractions set at the size the formula needs. Otherwise as printed (tag. and tang. both stand in the print).
+% Scan: 1-bit and poor; many exponents, minus signs and small fractions are broken. Where the strokes left and the
+% neighbouring lines leave one reading only it is given without a mark, else with \uncertain.
+% Figures: Tab. I, Figs. 1 and 2 are cited in the margin (pp. 17, 29); the plate is not in the scan.
+% Slip that seems Euler's own (notes on the page): p. 35, § 35, reread at 600 dpi. From -2 l cos φ the next member is
+% written 2 l cos(nπ/2k) without the minus, so the theorem of § 35 has the wrong sign, and with it §§ 36, 37: the value
+% is -2 l cos(nπ/2k). The integrand is positive throughout; for k = 2, n = 1 quadrature gives +0.693147 = l2 where § 36
+% has -l2, and the difference called l2 in §§ 36, 37 is -l2. The explanation of the paradox is not touched.
+% Convergence: the integrals with 1/lx taken alone (§§ 22, 26, 28–30) diverge at x = 1; "= 0" and "= l tang" hold as
+% principal values (symmetric in lx).
+% Domains, mostly not stated by Euler: § 9, m, n > 0; §§ 15–21, 0 < a, b, and a = 0 only for m, n > 0; §§ 23–35, |n| < k
+% (Euler: n not greater than k; n = k fails too); §§ 22, 25, 29, 0 < n+1 < r and the same for m; § 33 with η, |η| < π.
+% Checked numerically (mpmath): §§ 9, 15, 16, 19, 23, 24, 29 (principal value), 32 (product), all of § 33, 34, 35, 36, 38,
+% and the derivatives of § 39 against the polynomials of § 41 up to the sixth, for two to four sets of values each.
+% By hand: §§ 25, 31, 40, 42, 43. The citations (Introductio p. 147, Acta V.1) were not looked up.
+% Misprints kept with sic, each with a note: p. 21 (z missing), p. 26 (m for n), p. 28 (augulum), p. 32 (gamma for
+% beta), p. 33 (k for x), p. 34 (exponent and factor 2 in the last formula of § 33; a minus; a cosine out of the
+% denominator), p. 37 (exponent 4 missing), p. 39 (exponent on the wrong letter; t^2 for t^3).
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\enestrom{587}
+\worktitle{Observationes in aliquot theoremata illustrissimi de la Grange}
+\source{Opuscula analytica 2 (1785)}
+\pages{16}{41}
+\newcommand{\head}[1]{\begin{center}{\large #1}\end{center}}
+\newcommand{\ab}[3]{\begin{bmatrix}\text{ab }#1=#2\\\text{ad }#1=#3\end{bmatrix}}
+\newcommand{\az}[3]{\begin{bmatrix}\text{a }#1=#2\\\text{ad }#1=#3\end{bmatrix}}
+\newcommand{\sn}{\mathop{\text{sin.}}\nolimits}
+\newcommand{\sno}{\mathop{\text{sin}}\nolimits}
+\newcommand{\cs}{\mathop{\text{cos.}}\nolimits}
+\newcommand{\tg}{\mathop{\text{tag.}}\nolimits}
+\newcommand{\tgo}{\mathop{\text{tag}}\nolimits}
+\newcommand{\tang}{\mathop{\text{tang.}}\nolimits}
+\newcommand{\f}[2]{\tfrac{#1}{#2}}
+\newcommand{\Pe}{\mathrm P}\newcommand{\Q}{\mathrm Q}\newcommand{\C}{\mathrm C}
+\allowdisplaybreaks
+\emergencystretch=2em
+\begin{document}
+
+\page[1]{16}
+
+\begin{center}
+{\large\textsc{Observationes}}\\[2pt]
+\textsc{in aliqvot}\\[2pt]
+{\Large\textsc{Theoremata}}\\[2pt]
+\textsc{Illvstr. de la Grange.}
+\end{center}
+
+Postquam aliquod Theorema, ex iis quae non ita pridem demonstraui, quo ostendi, formulae integralis
+$\int\frac{(x-1)dx}{lx}$, si post integrationem ponatur $x=1$, valorem esse $=l2$, cum illustri Domino \textit{de la
+Grange} communicassem, is novitate huius argumenti permotus, non solum felicissimo successu eius demonstrationem
+penetrauit, sed etiam plurima alia praeclara inuenta inde deduxit, quorum vberior enucleatio scientiae analyticae maxima
+incrementa polliceri videtur, ex quo genere aliquot praeclarissima specimina mecum beneuole communicauit, quae statim
+summo studio sum perscrutatus; et quoniam haec materia attentionem mereri videtur, meas meditationes, quae se mihi hac
+occasione obtulerunt, fusius sum expositurus. Cum autem hoc quasi nouum Analyseos genus potissimum in eiusmodi formulis
+integralibus versetur, in quibus variabili post integrationem certus valor determinatus tribuitur, ad taediosas verborum
+ambages euitandas, quas perpetua talium conditionum commemoratio postularet, peculiarem signandi modum adhibebo, quem ante
+omnia accuratius explicare necesse erit.
+
+\page[1]{17}
+
+\head{Hypothesis.}
+
+§. 1. Hac signandi ratione:
+\[\int\Pe\,dx\ab xab\]
+declaratur, integrale $\int\Pe\,dx$ ita esse assumtum, vt euanescat posito $x=a$, tum vero statui $x=b$; quo pacto
+manifestum est eius valorem penitus fore determinatum.
+
+\head{Scholion.}
+
+§. 2. Quo indoles huius determinationis clarius perspiciatur, quoniam $\Pe$ denotat functionem aliquam ipsius $x$, eius
+naturam repraesentemus linea quadam curua $i\,x\,a\,b\,c\,o$,\note{In the margin: Tab.~I. Fig.~1.} super axe $\mathrm{IO}$
+exstructa, cuius quaecunque applicata $\mathrm Xx$, abscissae $\mathrm{IX}=x$ respondens, exhibeat ipsam functionem $\Pe$,
+ita vt formula integralis $\int\Pe\,dx$ indefinite exprimat aream huius curuae. Quod si iam capiantur abscissae
+$\mathrm{IA}=a$, $\mathrm{IB}=b$, quibus respondeant applicatae $\mathrm Aa$ et $\mathrm Bb$, formula proposita exprimet
+aream $\mathrm Aa\mathrm Bb$, inter applicatas $\mathrm Aa$ et $\mathrm Bb$ interceptam. Eodem modo, si alia quaepiam
+abscissa statuatur $\mathrm{IC}=c$ area $\mathrm Aa\mathrm Cc$ exprimetur hac formula:
+\[\int\Pe\,dx\ab xac;\]
+area autem $\mathrm Bb\mathrm Cc$ ista formula:
+\[\int\Pe\,dx\ab xbc;\]
+tum vero, ab initio $\mathrm I$ incipiendo, area $\mathrm Ii\mathrm Aa$ indicabitur per hanc formulam:
+\[\int\Pe\,dx\ab x0a,\]
+\page[2]{18}%
+vnde sponte fluunt sequentia lemmata ita succincte expressa:
+
+§. 3. \textit{Lemma I.}
+\[\int\Pe\,dx\ab xab=-\int\Pe\,dx\ab xba.\]
+Quoniam enim, si $b$ vt maius spectetur quam $a$, formula posterior
+\[\int\Pe\,dx\ab xba\]
+eandem aream $\mathrm Aa\mathrm Bb$ refert quam prior, sed ordine retrogrado, ista expressio pro negatiua erit habenda,
+sicque erit quoque
+\[\int\Pe\,dx\ab xab+\int\Pe\,dx\ab xba=0.\]
+
+§. 4. \textit{Lemma II.}
+\[\int\Pe\,dx\ab xab+\int\Pe\,dx\ab xbc=\int\Pe\,dx\ab xac\]
+quemadmodum inspectio figurae manifesto declarat.
+
+§. 5. \textit{Lemma III.}
+\[\int\Pe\,dx\ab xac-\int\Pe\,dx\ab xab=\int\Pe\,dx\ab xbc;\]
+vbi in binis prioribus formulis idem occurrit terminus \textit{a quo}, scilicet $x=a$, terminorum vero \textit{ad quem},
+scilicet $x=c$ et $x=b$, posterior $x=b$ dat pro tertia formula terminum \textit{a quo}, prior vero terminum \textit{ad
+quem}.
+
+\page[2]{19}
+
+§. 6. \textit{Lemma IV.}
+\[\int\Pe\,dx\ab xac-\int\Pe\,dx\ab xbc=\int\Pe\,dx\ab xab;\]
+vbi notetur, binas formulas priores eundem habere terminum \textit{ad quem}, scilicet $x=c$, terminorum autem \textit{a
+quo} priorem $x=a$ dare in tertia terminum \textit{a quo}, posteriorem vero terminum \textit{ad quem}.
+
+§. 7. \textit{Lemma V.}
+\[\int\Pe\,dx\ab xab+\int\Pe\,dx\ab xbc+\int\Pe\,dx\ab xca=0.\]
+
+\head{Scholion.}
+
+§. 8. His igitur, quae per se sunt maxime perspicua, praemissis, argumenta praecipua, quae celeb. \textit{de la Grange}
+mihi perscripsit ordine percurram. Primo autem mentionem insignis paradoxi facit, cuius indolem ipse non satis perspicere
+fatetur, a quo igitur meas meditationes inchoabo.
+
+\head{Resolutio insignis Paradoxi.}
+
+§. 9. Cum Vir celeb. etiam inuenisset hoc theorema generale
+\[\int\frac{x^n-x^m}{lx}\,\frac{dx}x\ab x01=l\frac nm\]
+cuius veritatem non ita pridem pluribus demonstrationibus adstruxi, posuit $x^n=z$ et $x^m=y$: quo facto pars prior
+$\displaystyle\int\frac{x^{n-1}\,dx}{lx}$ transformatur in hanc: $\int\frac{dz}{lz}$; simili vero modo
+al\page[3]{20}tera $\displaystyle\int\frac{x^{m-1}\,dx}{lx}$ in hanc: $\int\frac{dy}{ly}$; vnde his partibus seorsim positis
+sequitur fore
+\[\int\frac{dz}{lz}\az z01-\int\frac{dy}{ly}\ab y01=l\frac nm.\]
+Quare cum hae duae formulae omnino sint similes, atque iisdem terminis integrationis contentae, quis non crederet eos
+etiam inter se perfecte fore aequales, siue esse
+\[\int\frac{dz}{lz}\az z01=\int\frac{dy}{ly}\ab y01?\]
+Interim tamen vidimus, differentiam inter has formulas esse $l\frac nm$. Hic igitur se offert quaestio maximi momenti:
+quemadmodum istam manifestam contradictionem dirimere oporteat?
+
+§. 10. Primo autem hic obseruari conuenit, ambas quantitates $y$ et $z$ certo quodam modo a se inuicem pendere. Cum enim
+sit $y=x^m$ et $z=x^n$, erit $y^n=z^m$, quo tamen nexu non impeditur, quo minus, posito siue $y=0$, siue $y=1$, etiam fiat
+$z=0$, siue $z=1$. Interim tamen hinc neutiquam patet, cur ob hanc rationem istae binae formulae:
+\[\int\frac{dy}{ly}\ab y01\text{ et }\int\frac{dz}{lz}\az z01\]
+dispares prodire queant; vnde haec obseruatio ad dubium soluendum nihil plane conferre videtur.
+
+§. 11. Quin etiam nullo prorsus dubio obnoxia videtur haec aequatio multo generalior:
+\[\int\frac{dy}{ly}\ab yab=\int\frac{dz}{lz}\az zab;\]
+\page[3]{21}%
+quandoquidem nihil plane impedit, quo minus loco $z$ scribamus $y$, vel vicissim; verum plurima phaenomena in analysi
+obseruata satis luculenter docent, huiusmodi aequalitates interdum exceptionem pati, quando valores euadunt infiniti. Haec
+autem circumstantia nostro casu vtique locum habet, cum formula integralis $\int\frac{dy}{ly}$, si ab $y=0$ ad $y=1$
+extendatur, vtique in infinitum excrescat, quod etiam de altera: $\int\frac{dz}{lz}$, est tenendum. Si enim fiat
+\sic{$=1$},\note{Read $z=1$; the letter is not printed.} applicata nostrae curuae, quae est $\frac1{lz}$, manifesto fit
+infinite magna, vnde superior aequalitas generalis
+\[\int\frac{dy}{ly}\ab yab-\int\frac{dz}{lz}\ab zab=0\]
+hanc restrictionem postulat, nisi vel $a$ sit $=1$, vel $b=1$, quippe quibus casibus vtraque formula fit infinita.
+
+§. 12. His perpensis nullum plane dubium mihi quidem superesse videtur, quin in hac circumstantia vera solutio propositi
+paradoxi sit quaerenda, quae scilicet in eo versatur, quod sit tam $\displaystyle\int\frac{dy}{ly}\ab y01=\infty$, quam
+$\displaystyle\int\frac{dz}{lz}\az z01=\infty$, ita vt horum infinitorum differentia possit aequari quantitati finitae
+cuicunque, ideoque in se spectata prorsus non determinetur; quod autem ista differentia nostro casu sit $l\frac nm$,
+ideoque determinata, inde venit quod sit $y^n=z^m$.
+
+§. 13. Simile aliquid euenire potest in formulis simplicioribus, quales sunt $\int\frac{dy}y$ et $\int\frac{dz}z$, quippe
+quarum valores, a termino $y=0$ et $z=0$ sumti, sunt infiniti, vnde, etiamsi
+\page[4]{22}post integrationem idem terminus ad quem statuatur, scilicet $y=1$ et $z=1$, tamen hinc nullo modo
+sequitur, differentiam absolute nihilo aequari, quin potius tanquam indeterminata spectari debebit, cum quidem pro aliis
+terminis integrationis certo sit
+\[\int\frac{dy}y\ab yab=\int\frac{dz}z\az zab,\]
+dummodo neque $a$ neque $b$ fuerit $=0$ vel $=\infty$.
+
+§. 14. Atque hinc etiam paradoxon proposito penitus simile proferri potest, quod ita se habet:
+\[\int\frac{dz}z\az z0\infty-\int\frac{dy}y\ab y0\infty=la,\]
+cuius veritas cum in aprico sit posita, si quidem accipiatur $z=ay$, etiam paradoxon propositum rite dilutum erit
+censendum.
+
+\head{Obseruationes in hoc Theorema\\ D. de la Grange.}
+\[\int\frac{(x^n-x^m)}{lx}\cdot\frac{dx}x\ab xab=\int(b^y-a^y)\frac{dy}y\ab ymn.\]
+
+§. 15. Cum equidem ante aliquod tempus reductiones huiusmodi formularum tractassem, alios terminos integrationis,
+praeterquam ab $x=0$ ad $x=1$, non sum contemplatus, vnde hoc Theorema mihi statim altioris indaginis est visum, atque
+omnino dignum quod summa cura expendatur. Primum igitur in eius veritatem per series inquirere constitui, quod negotium
+sequenti modo peregi.
+
+\page[4]{23}
+
+§. 16. Cum sit
+\begin{align*}
+x^\alpha&=e^{\alpha lx}=1+\alpha lx+\f{(\alpha lx)^2}{1\cdot2}+\f{(\alpha lx)^3}{1\cdot2\cdot3}\text{ etc. erit}\\
+x^n-x^m&=(n-m)\f{lx}1+(n^2-m^2)\f{(lx)^2}{1\cdot2}+\f{(n^3-m^3)(lx)^3}{1\cdot2\cdot3}+\text{ etc.}
+\end{align*}
+Hanc ergo seriem ducamus in $\frac{dx}{xlx}$, et quia in genere
+\[\int(lx)^\lambda\frac{dx}{xlx}\ab xab=\frac{(lb)^\lambda-(la)^\lambda}\lambda\]
+formulae ad sinistram partem scriptae valor per hanc seriem infinitam exprimetur:\note{The brackets round the differences
+of the squares and cubes are left out, as the bars show: the terms are
+$\frac{n^2-m^2}{1\cdot2}\cdot\frac{(lb)^2-(la)^2}2$ and so on.}
+\[\f{(n-m)}1\f{(lb-la)}1+\f{(n^2-m^2)}{1\cdot2}\f{(lb)^2-(la)^2}2+\f{(n^3-m^3)}{1\cdot2\cdot3}\f{(lb)^3-(la)^3}3
++\text{ etc.}\]
+
+§. 17. Simili modo pro formula ad dextram posita per seriem infinitam erit
+\[b^y-a^y=y\f{(lb-la)}1+y^2\f{(lb)^2-(la)^2}{1\cdot2}+y^3\f{(lb)^3-(la)^3}{1\cdot2\cdot3}\]
+quae ergo ducatur in $\frac{dy}y$, et quia in genere est
+\[\int y^\lambda\frac{dy}y\ab ymn=\frac{n^\lambda-m^\lambda}\lambda,\]
+valor istius formulae per seriem hanc infinitam exprimetur:\note{Here $lb^2$, $la^3$ stand for $(lb)^2$, $(la)^3$.}
+\[\f{(n-m)}1\f{(lb-la)}1+\f{(n^2-m^2)}2\f{(lb^2-la^2)}{1\cdot2}+\f{(n^3-m^3)}3\f{(lb^3-la^3)}{1\cdot2\cdot3}
++\text{ etc.}\]
+Quia igitur haec series cum praecedente perfecte congruit, veritas theorematis firmiter est euicta.
+
+§. 18. Verum hinc neutiquam perspicitur, quomodo sagacissimus auctor ad hoc Theorema sit perductus, quam obrem, rebus
+probe perpensis, viam inueni, ex iisdem principiis, quibus antehac sum vsus, ad easdem formulas perueniendi. Inchoandum
+autem est ab hac forma simplicissima:
+\page[5]{24}
+\[\int x^\lambda\frac{dx}x\ab xab=\frac{b^\lambda-a^\lambda}\lambda,\]
+vbi vtrinque per $d\lambda$ multiplicans denuo integrationem instituo, et cum, vti iam passim demonstratum reperitur, sit
+\[\int d\lambda\int x^\lambda\f{dx}x=\int\f{dx}x\int x^\lambda\,d\lambda,\]
+quaeri tantum debet hoc integrale: $\int x^\lambda\,d\lambda$, spectata quantitate $x$ vt constante, ita vt sola $\lambda$
+sit variabilis. Est vero
+\[\int x^\lambda\,d\lambda=\frac{x^\lambda}{lx}+\C,\]
+quemadmodum ex elementis calculi exponentialis liquet. Hic vero cardo rei in hoc versatur, vt istud integrale certa lege
+definiatur, quam deinceps etiam in altera parte obseruari oportet. Statuamus ergo talia integralia ita capi, vt euanescant
+posito $\lambda=0$, eritque
+\[\int x^\lambda\,d\lambda=\frac{x^\lambda-1}{lx},\]
+quo pacto pro sinistra parte habebimus
+\[\int d\lambda\int x^\lambda\frac{dx}x=\int\frac{dx}x\frac{(x^\lambda-1)}{lx}.\]
+
+§. 19. Pro parte autem dextra habebimus
+\[\int\f{d\lambda}\lambda(b^\lambda-a^\lambda),\]
+qua formula eadem lege integrata, vt facto $\lambda=0$ prodeat nihilum, hunc valorem more hic recepto repraesentare licebit:
+\[\int\frac{dy}y(b^y-a^y)\ab y0\lambda\]
+\page[5]{25}%
+Hic enim nil aliud fecimus, nisi quod pro $\lambda$ scripsimus $y$, et facta integratione loco $y$ eius valorem $\lambda$
+restitui assumsimus, sicque assecuti sumus sequentem formulam:
+\[\int(x^\lambda-1)\frac{dx}{xlx}\ab xab=\int\frac{dy}y(b^y-a^y)\ab y0\lambda.\]
+quam tanquam Theorema vtilissimum spectare licet.
+
+§. 20. Vi ergo huius Theorematis nanciscimur sequentes reductiones:
+\begin{align*}
+&\int(x^n-1)\frac{dx}{xlx}\ab xab=\int\frac{dy}y(b^y-a^y)\ab y0n\text{ et}\\
+&\int(x^m-1)\frac{dx}{xlx}\ab xab=\int\frac{dy}y(b^y-a^y)\ab y0m;
+\end{align*}
+quare si formula posterior a priore subtrahatur, erit
+\begin{align*}
+\int(x^n-x^m)\frac{dx}{xlx}\ab xab={}&\int\frac{dy}y(b^y-a^y)\ab y0n\\
+&-\int\frac{dy}y(b^y-a^y)\ab y0m;
+\end{align*}
+verum ista formula ad dextram posita per reductionem in lemmate 3° ostensam reuocatur ad hanc formam simpliciorem:
+\[\int\frac{dy}y(b^y-a^y)\ab ymn;\]
+vnde patet, hoc modo ipsum hoc insigne Theorema etiam ex nostris principiis inuestigari potuisse.
+
+\page[6]{26}
+
+§. 21. Hoc autem Theoremate generalissimo vir ingeniosissimus est vsus ad Theorema meum demonstrandum, quo ostendi esse
+\[\int(x^n-x^m)\frac{dx}{xlx}\ab x01=l\frac nm;\]
+tantum enim opus erat, vt caperetur $a=0$ et $b=1$, quo pacto formula ad dextram posita integralis abit in
+\[\int\frac{dy}y\ab ymn,\]
+cuius valor manifesto fit $ln-lm=l\frac nm$, quae est noua demonstratio mei Theorematis, cuiusmodi quidem dudum plures
+alias dederam.
+
+\head{Obseruationes in Theorema\\ D. de la Grange.}
+\[\int\frac{x^n-x^m\,dx}{(1+x^r)lx}\ab x0\infty=l\biggl(\frac{\tg\frac{(n+1)\pi}{2r}}{\tg\frac{(m+1)\pi}{2r}}\biggr).\]
+
+§. 22. Quia hic ambo exponentes $m$ et $n$ neque a se inuicem neque ab exponente $r$ pendent, manifestum est, pro vtraque
+potestate $x^m$ et $x^n$ seorsim integrale talem formam habere debere:\note{In the first line read $(n+1)\pi$. Taken alone
+either integral is infinite, by the factor $\frac1{lx}$ at $x=1$; only the difference has a meaning.}
+\begin{align*}
+&\int\frac{x^n\,dx}{(1+x^r)lx}=l\tg\frac{(\sic{m}+1)\pi}{2r}+\C\text{ et}\\
+&\int\frac{x^m\,dx}{(1+x^r)lx}=l\tg\frac{(m+1)\pi}{2r}+\C.
+\end{align*}
+Si enim posterior forma a priore subtrahatur, constans $\C$ \page[6]{27}ex calculo egreditur, et ipsum integrale propositum
+resultat. Hic igitur plurimum intererit valorem istius constantis $\C$ determinasse.
+
+§. 23. Inter formulas integrales, quarum valores pro casu, quo post integrationem variabilis infinita statuitur, ex primis
+principiis calculi integralis assignaui, reperitur ista:
+\[\int\frac{x^{k+n}}{1+x^{2k}}\,\frac{dx}x\ab x0\infty=\frac\pi{2k\cs\frac{n\pi}{2k}}=\frac\pi{2k\sn\frac{(k+n)\pi}{2k}},\]
+vbi autem assumitur, exponentem $n$ non maiorem capi quam $k$. Quod si iam hic exponens $n$ vt variabilis tractetur,
+spectata ipsa $x$ vt constante, et vtrinque per $dn$ multiplicetur denuoque integretur, formula sinistra erit
+\[\int dn\int\frac{x^{k+n}}{1+x^{2k}}\,\frac{dx}x=\int\frac{dx}{x(1+x^{2k})}\int x^{k+n}\,dn,\]
+vbi postremum integrale fit
+\[\int x^{k+n}\,dn=\frac{x^{k+n}}{lx}+\C.\]
+Vt autem hoc integrale determinetur, constantem ita definiamus, vt id euanescat posito $n=0$, vnde obtinetur
+\[\int x^{k+n}\,dn=\frac{x^{k+n}-x^k}{lx},\]
+ita vt formula integralis ad sinistram posita futura sit
+\[\int\frac{x^{k+n}-x^k}{1+x^{2k}}\cdot\frac{dx}{xlx}\ab x0\infty.\]
+
+§. 24. Pro parte dextra autem habebimus hoc integrale: $\displaystyle\int\frac{\pi\,dn}{2k\sn\frac{(k+n)\pi}{2k}}$, etiam
+ita sumendum, vt euanescat \page[7]{28}posito $n=0$. Hunc in finem statuamus \sic{augulum}\note{Read \emph{angulum}.} $\frac{(k+n)\pi}{2k}=\varphi$, et quia
+hinc erit $d\varphi=\frac{\pi\,dn}{2k}$, formula nostra integranda erit $\int\frac{d\varphi}{\sn\varphi}$, cuius integrale
+per regulas notas in genere est:
+\[l\tg\f12\varphi+\C=l\tg\f{(k+n)\pi}{4k}+\C,\]
+quod, facto $n=0$, abit in $l\tgo\frac\pi4+\C$. Quare cum $\tg\frac\pi4=1$ et $l1=0$, euidens est constantem $\C$ fore
+$=0$, ita vt integrale hoc quaesitum sit $l\tg\frac{(k+n)\pi}{4k}$. Hinc ergo assecuti sumus istam reductionem generalem:
+\[\int\frac{x^{k+n}-x^k}{1+x^{2k}}\cdot\frac{dx}{xlx}\ab x0\infty=l\tg\frac{(k+n)\pi}{4k},\]
+vbi autem probe notari oportet, exponentes $m$ et $n$ maiores capi non licere quam $k$.
+
+§. 25. Cum igitur, loco $n$ alium numerum $m$ sumendo, simili modo sit:
+\[\int\frac{x^{k+m}-x^k}{1+x^{2k}}\cdot\frac{dx}{xlx}\ab x0\infty=l\tg\frac{(k+m)\pi}{4k},\]
+subtrahatur ista formula a praecedente, et obtinebitur ista:
+\[\int\frac{x^{k+n}-x^{k+m}}{1+x^{2k}}\cdot\frac{dx}{xlx}\ab x0\infty
+=l\biggl(\frac{\tg\frac{(k+n)\pi}{4k}}{\tg\frac{(k+m)\pi}{4k}}\biggr),\]
+quae manifesto cum forma proposita congruit, si modo loco $k+n-1$ scribatur $n$ et $m$ loco $k+m-1$, at loco exponentis $2k$
+scribatur $r$, tum enim manifesto fiet:
+\[\int\frac{x^n-x^m}{(1+x^r)}\cdot\frac{dx}{lx}\ab x0\infty
+=l\biggl(\frac{\tg\frac{(n+1)\pi}{2r}}{\tg\frac{(m+1)\pi}{2r}}\biggr).\]
+
+\page[7]{29}
+
+§. 26. Quoniam ista analysis nos perduxit ad hanc formam:
+\[\int\frac{x^{k+n}-x^k}{1+x^{2k}}\cdot\frac{dx}{xlx}\ab x0\infty=l\tang\frac{(k+n)\pi}{4k},\]
+hic maximi momenti erit obseruasse, semper fore\note{The factor $\frac1{lx}$ makes the integral diverge at $x=1$; the
+value $0$ holds only if equal parts of $lx$ on both sides of $lx=0$ are left out (the principal value), which is what the
+symmetry of §§.~27, 28 shows. The same is to be understood in §§.~29, 30.}
+\[\int\frac{x^k}{1+x^{2k}}\cdot\frac{dx}{xlx}\ab x0\infty=0\]
+id quod ita ostendere possum: Ponatur $x^k=z$, erit
+\[x^{k-1}\,dx=\f{dz}k\text{ et }lx=\f{lz}k,\]
+sicque ista formula induet hanc formam: $\int\frac{dz}{(1+zz)lz}$, vbi termini integrationis etiamnunc sunt $z=0$ et
+$z=\infty$. Fiat porro $z=\tang\varphi$, vnde termini integrationis erunt $\varphi=0$ et $\varphi=\frac\pi2$; hinc autem
+ob $d\varphi=\frac{dz}{1+zz}$ nascetur ista formula:
+\[\int\frac{d\varphi}{l\tang\varphi}\az\varphi0{\f\pi2}\]
+cuius valorem in nihilum abire ostendi debet.
+
+§. 27. Ad hoc demonstrandum statuatur axis $\mathrm I\Pi=\frac\pi2$,\note{In the margin: Tab.~I. Fig.~2.} super quo ab
+initio $\mathrm I$ sumta abscissa indefinita $\mathrm Ip=\varphi$, applicata sit $=\frac1{l\tang\varphi}$. Quod si ergo hic
+axis $\mathrm I\Pi$ in $\mathrm O$ bisecetur, vt sit $\mathrm{IO}=\frac\pi4$, in hoc puncto applicata erit
+\[=\frac1{l\tang\f\pi4}=\infty.\]
+Iam ab hoc puncto $\mathrm O$ vtrinque capiantur interualla aequalia $\mathrm Op=\mathrm Oq=\omega$, et pro puncto $p$ erit
+$\varphi=\frac\pi4-\omega$, sicque in hoc puncto $p$ applicata erit $\dfrac1{l\tang(\frac\pi4-\omega)}$; est
+ve\page[8]{30}ro $\tang(\frac\pi4-\omega)=\text{cot.}(\frac\pi4+\omega)$, quare cum sit $l\,\text{cot.}=-l\,\text{tang.}$
+applicata in hoc puncto $p$ erit $\dfrac{-1}{l\tang(\frac\pi4+\omega)}$; at quia est $\mathrm Iq=(\frac\pi4+\omega)$, erit
+applicata in puncto $q=\dfrac{+1}{l\tang(\frac\pi4+\omega)}$, sicque aequalis est applicatae in $p$, sed in contrarium
+vergens. Ita si applicata sursum directa fuerit $q\mathrm Q$, in puncto $p$ eadem applicata deorsum erit directa
+$p\mathrm P=q\mathrm Q$.
+
+§. 28. Quod si ergo talis curua super axe $\mathrm I\Pi=\frac\pi2$ exstruatur, ita vt abscissae $\varphi$ respondeat applicata
+$\frac1{l\tang\varphi}$, haec curua ex duabus portionibus inter se perfecte aequalibus constabit, circa punctum medium
+$\mathrm O$ ita dispositis, vt curva sinistra sit $\mathrm{IPM}$ in infinitum descendens ad asymptotam $\mathrm Om$, pars autem
+dextra similimodo a $\Pi$ sinistrorsum sursum ascendet ad asymptotam $\mathrm On$. Quare cum formula integralis
+$\int\frac{d\varphi}{l\tang\varphi}$, a $\varphi=0$ ad $\varphi=\frac\pi2$ extensa, exprimat totius huius curuae ab
+$\mathrm I$ vsque ad $\Pi$ protensae aream, euidens est, totam hanc aream ad nihilum redigi, quia portio eius negatiue
+sumenda perfecte similis est portioni positiue sumendae.
+
+§. 29. Sic igitur per demonstrationem omnino singularem euictum est, semper esse:
+\[\int\frac{x^k}{1+x^{2k}}\cdot\frac{dx}{xlx}\ab x0\infty=0,\]
+quod certe est Theorema in hoc genere maxime notatu dignum. Quod si ergo cum illustri D. \textit{de la Grange} statuamus
+$2k=r$, erit $\displaystyle\int\frac{x^{\frac12r-1}\,dx}{(1+x^r)lx}=0$; praeterea vero pro \page[8]{31}nostra formula §. 24.
+exhibita, ob
+\[\int\frac{x^k\,dx}{(1+x^{2k})xlx}\ab x0\infty=0,\]
+deducitur istud Theorema omnino notabile:
+\[\int\frac{x^{k+n}}{1+x^{2k}}\cdot\frac{dx}{xlx}\ab x0\infty=l\tang\frac{(k+n)\pi}{4k},\]
+quod more D. \textit{de la Grange} ita proponi potest:
+\[\int\frac{x^n\,dx}{(1+x^r)lx}\ab x0\infty=l\tang\frac{(n+1)\pi}{2r}\]
+sicque patet constantem illam supra §. 22. a nobis inductam reuera nihilo aequari.
+
+§. 30. Quoniam Demonstratio huius Theorematis methodo satis insueta innititur, eius veritatem per series ostendisse iuuabit.
+Ad hoc autem valorem formulae
+\[\int\frac{x^{\lambda-1}\,dx}{(1+x^r)lx}\ab x0\infty\]
+in duas partes diuelli necesse est (scilicet loco $n$ scribendo $\lambda-1$), quae sint
+\begin{align*}
+\Pe&=\int\frac{x^{\lambda-1}\,dx}{(1+x^r)lx}\ab x01\text{ et}\\
+\Q&=\int\frac{x^{\lambda-1}\,dx}{(1+x^r)lx}\ab x1\infty
+\end{align*}
+ita vt $\Pe+\Q$ exprimat valorem quem quaerimus. Nunc in posteriore parte loco $x$ scribamus $\frac1z$, fietque
+\[\Q=\int\frac{z^{-\lambda}}{(1+z^{-r})}\cdot\frac{dz}{zlz}\az z10=\int\frac{z^{r-\lambda}}{(1+z^r)}\cdot\frac{dz}{zlz}\az z10\]
+\page[9]{32}%
+et commutatis terminis integrationis
+\[\Q=-\int\frac{z^{r-\lambda}}{1+z^r}\cdot\frac{dz}{zlz}\az z01.\]
+Nunc autem loco $z$ scribamus $x$, quia termini integrationis vtrinque sunt iidem, erit
+\[\Pe+\Q=\int\frac{x^\lambda-x^{r-\lambda}}{1+x^r}\cdot\frac{dx}{xlx}\ab x01\]
+cuius ergo valor formulae propositae est aequalis.
+
+§. 31. Iam fractionem $\dfrac1{1+x^r}$ in seriem infinitam conuertamus
+\[1-x^r+x^{2r}-x^{3r}+x^{4r}-\text{ etc.}\]
+cuius singuli termini in $\frac{dx}{xlx}(x^\lambda-x^{r-\lambda})$ ducti producunt
+\begin{align*}
+&\f{dx}{xlx}(x^\lambda-x^{r-\lambda})-\f{dx}{xlx}(x^{r+\lambda}-x^{2r-\lambda})+\f{dx}{xlx}(x^{2r+\lambda}-x^{3r-\lambda})\\
+&\qquad-\f{dx}{xlx}(x^{3r+\lambda}-x^{4r-\lambda})+\text{ etc.}
+\end{align*}
+Cum autem per Theorema principale in hoc genere sit\note{Read $x^\beta$, as the right side shows.}
+\[\int\frac{dx}{xlx}(x^\alpha-\text{\sic{$x^\gamma$}})\ab x01=l\frac\alpha\beta,\]
+singulis membris hoc modo integratis prodibit
+\[\Pe+\Q=l\f\lambda{r-\lambda}-l\f{r+\lambda}{2r-\lambda}+l\f{2r+\lambda}{3r-\lambda}-l\f{3r+\lambda}{4r-\lambda}+\text{ etc.}\]
+
+§. 32. Omnes hos logarithmos in vnicum compingere licebit, ratione habita signi cuiusque, hocque modo reperietur fore
+\[\Pe+\Q=l\f\lambda{r-\lambda}\cdot\f{2r-\lambda}{r+\lambda}\cdot\f{2r+\lambda}{3r-\lambda}\cdot\f{4r-\lambda}{3r+\lambda}
+\cdot\f{4r+\lambda}{5r-\lambda}\cdot\f{6r-\lambda}{5r+\lambda}\text{ etc.}\]
+\page[9]{33}%
+At vero in \textit{Introductione in Analysin Infinitorum} pag. 147. ostendi esse
+\[\tang\f{m\pi}{2n}=\f m{n-m}\cdot\f{2n-m}{n+m}\cdot\f{2n+m}{3n-m}\cdot\f{4n-m}{3n+m}\cdot\f{4n+m}{5n-m}\text{ etc.}\]
+quae series manifesto in inuentam transformatur, statuendo $m=\lambda$ et $n=r$, ita vt nunc sit
+$\Pe+\Q=l\tang\frac{\lambda\pi}{2r}$, prorsus vti supra est inuentum.
+
+\head{Additamentum.}
+
+§. 33. In dissertatione Actorum Tomo V. parte I. inserta, vnde desumsi hoc theorema:
+\[\int\frac{x^{k+n}}{1+x^{2k}}\cdot\frac{dx}x\ab x0\infty=\frac\pi{2k\cs\frac{n\pi}{2k}}\]
+simul occurrunt sequentia:\note{In the fifth formula read $2x^k$ for $2k^k$. In the seventh, on the next page, read
+$x^{k\pm n}$, since $\frac{dx}x$ stands beside it, and $\pi$ for $2\pi$: with either sign it is half of the fifth.}
+\begin{align*}
+&\int\frac{x^{k-n}+x^{k+n}}{1+x^{2k}}\,\frac{dx}x\ab x0\infty=\frac\pi{k\cs\frac{n\pi}{2k}}\\
+&\int\frac{x^{k-n}+x^{k+n}}{1+x^{2k}}\,\frac{dx}x\ab x01=\frac\pi{2k\cs\frac{n\pi}{2k}}\\
+&\int\frac{x^{k-n}-x^{k+n}}{1-x^{2k}}\,\frac{dx}x\ab x0\infty=\frac\pi k\tang\frac{n\pi}{2k}\\
+&\int\frac{x^{k-n}-x^{k+n}}{1-x^{2k}}\,\frac{dx}x\ab x01=\frac\pi{2k}\tang\frac{n\pi}{2k}\\
+&\int\frac{x^{k-n}+x^{k+n}}{1+2\text{\sic{$k^k$}}\cs\eta+x^{2k}}\,\frac{dx}x\ab x0\infty
+=\frac{2\pi\sn\frac{n\eta}k}{k\sn\eta\sn\frac{n\pi}k}\\
+&\int\frac{x^{k-n}+x^{k+n}}{1+2x^k\cs\eta+x^{2k}}\,\frac{dx}x\ab x01
+=\frac{\pi\sn\frac{n\eta}k}{k\sn\eta\sn\frac{n\pi}k}
+\end{align*}
+\page[10]{34}
+\[\int\frac{\text{\sic{$x^{k\pm n-1}$}}}{1+2x^k\cs\eta+x^{2k}}\,\frac{dx}x\ab x0\infty
+=\frac{\text{\sic{$2\pi$}}\sn\frac{n\eta}k}{k\sn\eta\sn\frac{n\pi}k}\]
+quas formulas ergo simili modo tractare operae pretium erit.
+
+§. 34. Incipiamus igitur a formula
+\[\int\frac{x^{k-n}+x^{k+n}}{1+x^{2k}}\,\frac{dx}x\ab x01=\frac\pi{2k\cs\frac{n\pi}{2k}}\]
+quia praecedens cum formula iam tractata prorsus conueniret, quae si ducatur in $dn$ et ita integretur, vt integrale
+euanescat posito $n=0$, quoniam est\note{The minus belongs to $x^{k-n}$ only: read $\frac{-x^{k-n}+x^k}{lx}$.}
+\begin{align*}
+&\int x^{k-n}\,dn=\text{\sic{$-$}}\frac{x^{k-n}+x^k}{lx}\text{ et}\\
+&\int x^{k+n}\,dn=\frac{x^{k+n}-x^k}{lx},
+\end{align*}
+tum vero, vt ante vidimus,\note{The cosine belongs in the denominator: read $\int\frac{\pi\,dn}{2k\cs\frac{n\pi}{2k}}$.}
+\[\int\text{\sic{$\f{\pi\,dn}{2k}\cs\f{n\pi}{2k}$}}=l\tang\f{(k+n)\pi}{4k},\]
+prodibit haec integratio:
+\[\int\frac{x^{k+n}-x^{k-n}}{(1+x^{2k})}\cdot\frac{dx}{xlx}\ab x01=l\tang\frac{(k+n)\pi}{4k},\]
+qui ergo valor prorsus conuenit cum eo, quem pro formula
+\[\int\frac{x^{k+n}}{1+x^{2k}}\,\frac{dx}{xlx}\ab x0\infty\]
+inuenimus.
+
+§. 35. Simili modo tractemus sequentem formam:
+\[\int\frac{x^{k-n}-x^{k+n}}{1-x^{2k}}\,\frac{dx}x\ab x0\infty=\frac\pi k\tang\frac{n\pi}{2k},\]
+\page[10]{35}%
+quae, ducta in $dn$ et vt supra integrata, praebet a parte sinistra
+\[\int\frac{2x^k-x^{k-n}-x^{k+n}}{1-x^{2k}}\,\frac{dx}{xlx}\ab x0\infty,\]
+a parte autem dextra
+\[\int\frac{\pi\,dn}k\tg\frac{n\pi}{2k}=\int\frac{\pi\,dn\sn\frac{n\pi}{2k}}{k\cs\frac{n\pi}{2k}}.\]
+Ad hoc integrandum fiat $\frac{n\pi}{2k}=\varphi$, eritque $\frac{\pi\,dn}k=2d\varphi$, sicque formula integranda
+erit\note{The minus of $-2l\cs\varphi$ is lost in the last member, and the error runs on to the end of §.~37. The value of
+the integral is $-2l\cs\frac{n\pi}{2k}$: its integrand is positive for every $x$ from $0$ to $\infty$, while
+$2l\cs\frac{n\pi}{2k}$ is negative. For $k=2$, $n=1$ quadrature gives $+0.693147=l2$, not $-l2$.}
+\[2\int\f{d\varphi\sno\varphi}{\cs\varphi}=-2l\cs\varphi+\C=2l\cs\f{n\pi}{2k}+\C.\]
+Fiat igitur $n=0$, esseque debebit $2l1+\C=0$, ideoque constans $\C=0$, quocirca haec integratio nobis suppeditat
+sequentem formulam:
+\[\int\frac{2x^k-x^{k-n}-x^{k+n}}{1-x^{2k}}\,\frac{dx}{xlx}\ab x0\infty=2l\cs\frac{n\pi}{2k}\]
+sequens autem formula $\ab x01$ singulari euolutione non indiget, cum eius valor sit huius semissis.
+
+§. 36. Euoluamus casum quo $k=2$ et $n=1$, et ex parte sinistra habemus
+\[-\int\frac{(1-x)^2}{1-x^4}\,\frac{dx}{lx}=-\int\frac{(1-x)}{(1+x)(1+xx)}\,\frac{dx}{lx}\ab x0\infty;\]
+at vero ex dextra parte: $2l\cs\frac\pi4=-2l\surd2=-l2$. Verum fractio $\frac{1-x}{(1+x)(1\uncertain{$+$}xx)}$ resoluitur
+in has duas: $\frac1{1+x}-\frac x{1+xx}$, vnde formula nostra resoluitur in has duas:\note{Read $-l2$, by the note to
+§.~35. The difference below, and in §.~37, is $-l2$ also by the substitution $xx=z$: taken as far as a great $x=X$, the
+second integral goes on to $z=X^2$, and exceeds the first by $\int\frac{dx}{xlx}$ from $X$ to $X^2$, which is $l2$.}
+\[\int\f{dx}{(1+x)lx}-\int\f{x\,dx}{(1+xx)lx}=l2.\]
+\page[11]{36}%
+Sed ex forma generali
+\[\int\frac{x^{\lambda-1}\,dx}{(1+x^r)lx}=l\tang\frac{\lambda\pi}{2r},\]
+vtriusque formulae valor in infinitum excrescit, sicque nihil impedit, quo minus differentia $=l2$.
+
+§. 37. Quod si hic in posteriore formula statuamus $xx=z$, ea abibit in hanc: $\int\frac{dz}{(1+z)lz}$, quae priori omnino
+est similis atque sub iisdem terminis integrationis continetur. Hic igitur iterum occurrit Paradoxon prorsus simile isti,
+quod ab Ill. \textit{de la Grange} fuit memoratum: duae scilicet hic habentur formae prorsus pares:
+$\int\frac{dx}{(1+x)lx}$ et $\int\frac{dz}{(1+z)lz}$, quarum vtramque a termino $0$ ad $\infty$ integrari oportet, nihilo
+tamen minus earum differentia non est nulla, sed vti vidimus $=l2$. Atque hinc Solutio huius Paradoxi in eo manifesto est
+sita, quod vtriusque integralis valor in infinitum excrescit.
+
+§. 38. Quod si binas postremas formulas eodem modo tractare et per $dn$ multiplicatas integrare velimus, a parte sinistra
+resultat ista formula integralis:
+\[\int\frac{x^{k+n}-x^{k-n}}{(1+2x^k\cs\eta+x^{2k})}\,\frac{dx}{xlx}\ab x0\infty;\]
+pro dextra autem parte nanciscimur hanc formulam integralem:
+\[\int\frac{2\pi\,dn\sn\frac{n\eta}k}{k\sn\eta\sn\frac{n\pi}k}\]
+a termino $n=0$ extendendam. Verum haec integratio nullo modo succedit; si enim ponamus $\frac{n\pi}k=\varphi$, fiet
+$\frac{n\eta}k=\frac{\eta\varphi}\pi=\alpha\varphi$, \page[11]{37}ponendo $\frac\eta\pi=\alpha$, vnde formula integranda
+erit $\frac2{\sn\eta}\int\frac{d\varphi\sn\alpha\varphi}{\sn\varphi}$, cuius valor aliter nisi per signum summatorium
+exprimi non potest, sicque nulla concinna Theoremata hinc deriuare licet.
+
+§. 39. Quemadmodum autem hic, exponentem $n$ vt variabilem spectando, transformationes per integrationem instituimus, ita
+etiam differentiatio egregias transformationes suppeditabit, quod argumentum vnica formula principali illustrasse
+sufficiet. Consideremus scilicet hanc formulam:
+\[\int\frac{x^{k+n}}{1+x^{2k}}\,\frac{dx}x\ab x0\infty=\frac\pi{2k\cs\frac{n\pi}{2k}},\]
+quae, sumto exponente $n$ vt solo variabili, continuo differentietur, vbi notandum est esse $d.x^{k+n}=x^{k+n}\,dn\,lx$. At
+vero pro formula $\dfrac\pi{2k\cs\frac{n\pi}{2k}}$ scribamus litteram $\nu$, quae ergo spectanda erit tanquam functio
+ipsius $n$, cuius ergo differentialia cuiusque ordinis sunt in nostra potestate. Hinc igitur sequentes reductiones
+consequemur:\note{In the fifth line read $(lx)^4$; the exponent is not printed.}
+\begin{align*}
+&\int\frac{x^{k+n}}{1+x^{2k}}\,\frac{dx}xlx=\frac{d\nu}{dn}\text{ siue}\\
+&\int\frac{x^{k+n-1}\,dxlx}{1+x^{2k}}\ab x0\infty=\frac{d\nu}{dn}\\
+&\int\frac{x^{k+n-1}\,dx(lx)^2}{1+x^{2k}}\ab x0\infty=\frac{dd\nu}{dn^2}\\
+&\int\frac{x^{k+n-1}\,dx(lx)^3}{1+x^{2k}}\ab x0\infty=\frac{d^3\nu}{dn^3}\\
+&\int\frac{x^{k+n-1}\,dx\text{\sic{$(lx)$}}}{1+x^{2k}}\ab x0\infty=\frac{d^4\nu}{dn^4}
+\end{align*}
+\page[12]{38}
+\[\int\frac{x^{k+n-1}\,dx(lx)^5}{1+x^{2k}}\ab x0\infty=\frac{d^5\nu}{dn^5}.\]
+
+§. 40. Cum igitur hinc totum negotium ad differentialia continua ipsius $\nu$ reducatur, ea sequenti modo commodissime
+reperire licebit. Cum enim sit
+\[\nu=\frac\pi{2k\cs\frac{n\pi}{2k}},\text{ erit }\nu\cs\frac{n\pi}{2k}=\frac\pi{2k},\]
+hincque continuo differentiando obtinebimus sequentes formulas:
+\begin{align*}
+&\f{d\nu}{dn}\cs\f{n\pi}{2k}-\f\pi{2k}\nu\sn\f{n\pi}{2k}=0\\
+&\f{dd\nu}{dn^2}\cs\f{n\pi}{2k}-\f{2\pi}{2k}\f{d\nu}{dn}\sn\f{n\pi}{2k}-\f{\pi\pi}{4kk}\nu\cs\f{n\pi}{2k}=0\\
+&\f{d^3\nu}{dn^3}\cs\f{n\pi}{2k}-\f{3\pi}{2k}\f{dd\nu}{dn^2}\sn\f{n\pi}{2k}-\f{3\pi\pi}{4kk}\f{d\nu}{dn}\cs\f{n\pi}{2k}
++\f{\pi^3}{8k^3}\nu\sn\f{n\pi}{2k}=0\\
+&\f{d^4\nu}{dn^4}\cs\f{n\pi}{2k}-\f{4\pi}{2k}\f{d^3\nu}{dn^3}\sn\f{n\pi}{2k}-\f{6\pi\pi}{4kk}\f{dd\nu}{dn^2}\cs\f{n\pi}{2k}
++\f{4\pi^3}{8k^3}\f{d\nu}{dn}\sn\f{n\pi}{2k}\\
+&\qquad\qquad+\f{\pi^4}{16k^4}\nu\cs\f{n\pi}{2k}=0\\
+&\qquad\text{etc.}\qquad\qquad\text{etc.}
+\end{align*}
+vnde singula differentialia altiora ex inferioribus formari possunt.
+
+§. 41. Quo autem hae operationes magis subleuentur, statuamus breuitatis gratia $\frac\pi{2k}=\alpha$, vt sit
+$\nu=\frac\alpha{\cs\alpha n}$, atque singula differentialia ex superioribus aequationibus sequenti modo
+determinabuntur:\note{On the next page, first line, read $\frac{d^4\nu}{dn^4}$: the exponent stands on the wrong letter.}
+\begin{align*}
+&\f{d\nu}{dn}=\alpha\nu\tang\alpha n\\
+&\f{dd\nu}{dn^2}=2\alpha\f{d\nu}{dn}\tang\alpha n+\alpha\alpha\nu\\
+&\f{d^3\nu}{dn^3}=3\alpha\f{dd\nu}{dn^2}\tang\alpha n+3\alpha\alpha\f{d\nu}{dn}-\alpha^3\nu\tang\alpha n
+\end{align*}
+\page[12]{39}
+\begin{align*}
+&\text{\sic{$\f{d\nu^4}{dn^4}$}}=4\alpha\f{d^3\nu}{dn^3}\tang\alpha n+6\alpha\alpha\f{dd\nu}{dn^2}
+-4\alpha^3\f{d\nu}{dn}\tang\alpha n-\alpha^4\nu\\
+&\f{d^5\nu}{dn^5}=5\alpha\f{d^{\text{\uncertain{$\scriptscriptstyle4$}}}\nu}{dn^4}\tang\alpha n
++10\alpha\alpha\f{d^3\nu}{dn^3}-10\alpha^3\f{dd\nu}{dn^2}\tang\alpha n-5\alpha^4\f{d\nu}{dn}\\
+&\qquad\qquad+\alpha^5\nu\tang\alpha n\\
+&\qquad\text{etc.}\qquad\qquad\text{etc.}
+\end{align*}
+Quod si breuitatis gratia insuper statuamus $\tang\alpha n=t$, et praecedentes valores in sequentibus substituamus,
+reperiemus:\note{In the third line read $6t^3$.}
+\begin{align*}
+&\f{d\nu}{dn}=\alpha\nu\cdot t\\
+&\f{dd\nu}{dn^2}=\alpha\alpha\nu(2tt+1)\\
+&\f{d^3\nu}{dn^3}=\alpha^3\nu(6\text{\sic{$t^2$}}+5t)\\
+&\f{d^4\nu}{dn^4}=\alpha^4\nu(24t^4+28tt+5)\\
+&\f{d^5\nu}{dn^5}=\alpha^5\nu(120t^5+180t^3+61t)\\
+&\f{d^6\nu}{dn^6}=\alpha^6\nu(720t^6+1320t^4+662tt+61).
+\end{align*}
+
+§. 42. Ex consideratione harum expressionum facilis erui potest operatio, cuius ope ex qualibet earum expressionum sequens
+colligi potest. Sit enim pro differentiali ordinis indefiniti
+\[\frac{d^\lambda\nu}{dn^\lambda}=\alpha^\lambda\nu\cdot\Pe\]
+at pro ordine sequente
+\[\frac{d^{\lambda+1}\nu}{dn^{\lambda+1}}=\alpha^{\lambda+1}\nu\cdot\Q\]
+et quoniam vidimus valorem ipsius $\Pe$ talem habere formam:
+\[\Pe=\mathrm At^\lambda+\mathrm Bt^{\lambda-2}+\C t^{\lambda-4}+\mathrm Dt^{\lambda-6}:\]
+\page[13]{40}%
+tum valor ipsius $\Q$ ex sequentibus binis seriebus erit compositus:
+\begin{align*}
+\Q={}&(\lambda+1)\mathrm At^{\lambda+1}+(\lambda-1)\mathrm Bt^{\lambda-1}+(\lambda-3)\C t^{\lambda-3}
++(\lambda-5)\mathrm Dt^{\lambda-5}\text{ etc.}\\
+&\qquad+\lambda\mathrm At^{\lambda-1}+(\lambda-2)\mathrm Bt^{\lambda-3}+(\lambda-4)\C t^{\lambda-5}+\text{ etc.}
+\end{align*}
+vnde patet hanc determinationem ita repraesentari posse, vt sit
+\[\Q=\f{t\cdot d\cdot\Pe t}{dt}+\f{d\Pe}{dt}.\]
+
+§. 43. Haec vero formula, qua ex cognito valore $\Pe$ sequens $\Q$ deriuatur, etiam ex ipsa natura rei sequenti modo
+ostendi potest. Cum per hypothesin sit
+\[\frac{d^\lambda\nu}{dn^\lambda}=\alpha^\lambda\nu\Pe,\]
+erit differentiando
+\[\frac{d^{\lambda+1}\nu}{dn^\lambda}=\alpha^\lambda\Pe\,d\nu+\alpha^\lambda\nu\,d\Pe;\]
+initio autem vidimus esse $\frac{d\nu}{dn}=\alpha\nu\cdot t$, siue $d\nu=\alpha\nu t\cdot dn$ quo valore substituto fit
+\[\frac{d^{\lambda+1}\nu}{dn^{\lambda+1}}=\alpha^{\lambda+1}\nu\Pe t+\alpha^\lambda\nu\,\frac{d\Pe}{dn};\]
+tum vero assumsimus $t=\tang\alpha n$, vnde differentiando fit $\alpha\,dn=\frac{dt}{1+tt}$, quo valore in postremo termino
+substituto obtinebitur
+\[\frac{d^{\lambda+1}\nu}{dn^{\lambda+1}}=\alpha^{\lambda+1}\nu\Pe t+\alpha^{\lambda+1}\nu\,\frac{d\Pe(1+tt)}{dt}
+=\alpha^{\lambda+1}\nu\Bigl(\Pe t+\frac{d\Pe(1+tt)}{dt}\Bigr)\]
+quae forma manifesto reducitur ad hanc:
+\[\frac{d^{\lambda+1}\nu}{dn^{\lambda+1}}=\alpha^{\lambda+1}\nu\cdot\frac{t\cdot d\cdot\Pe t+d\Pe}{dt},\]
+\page[13]{41}%
+ita vt sit
+\[\Q=\f{t\cdot d\cdot\Pe t+d\Pe}{dt}=\Pe t+\f{d\Pe(1+tt)}{dt};\]
+vnde intelligitur, si sumatur $tt+1=0$, quo facto in nostris formulis signa terminorum alternabuntur, et omissa litera
+$t$, fieri $\Q=\Pe$; vnde patet, hoc casu omnes formulas superiores eundem valorem esse adepturas, id quod etiam ex
+formulis supra exhibitis manifestum est, ex quibus erit $2-1=1$; $6-5=1$; $24-28+5=1$; $120-180+61=1$;
+$720-1320+662-61=1$; etc. vnde insigne criterium obtinetur, vtrum formulae istae recte sint per calculum definitae.
+
+\begin{center}\rule{4cm}{0.8pt}\end{center}
+
+\end{document}

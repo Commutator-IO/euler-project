@@ -291,6 +291,7 @@
 | [559](transcripts/E559/E559.tex) | Nova subsidia pro resolutione formulae axx + 1 = yy | Opuscula analytica 1 (1783) | 310–328 | Claude, 2026-12-23 | 18 | 0 |
 | [560](transcripts/E560/E560.tex) | Miscellanea analytica | Opuscula analytica 1 (1783) | 329–344 | Claude, 2026-12-23 | 7 | 18 |
 | [561](transcripts/E561/E561.tex) | Variae observationes circa angulos in progressione geometrica progredientes | Opusc. anal. 1 (1783) | 345–352 (352 missing from the scan) | Claude, 2026-12-22 | 12 | 1 |
+| [562](transcripts/E562/E562.tex) | Quomodo sinus et cosinus angulorum multiplorum per producta exprimi queant | Opuscula analytica 1 (1783) | 353–363 | Claude, 2026-12-23 | 22 | 4 |
 | [563](transcripts/E563/E563.tex) | De ellipsi minima dato parallelogrammo rectangulo circumscribenda | Acta Acad. Petrop. 1780: II (1784) | 3–17 | Claude (API), 2026-12-22 | 5 | 6 |
 | [564](transcripts/E564/E564.tex) | Speculationes circa quasdam insignes proprietates numerorum | Acta Acad. Petrop. 1780: II (1784) | 18–30 | Claude (API), 2026-12-22 | 8 | 1 |
 | [565](transcripts/E565/E565.tex) | De plurimis quantitatibus transcendentibus, quas nullo modo per formulas integrales exprimere licet | Acta Acad. Petrop. 1780: II (1784) | 31–37 | Claude, 2026-12-22 | 2 | 1 |
@@ -306,7 +307,9 @@
 | [582](transcripts/E582/E582.tex) | Uberior evolutio comparationis, quam inter arcus sectionum conicarum instituere licet | Acta Acad. Petrop. 1781: II (1785) | 23–44 | Claude (API), 2026-12-22 | 21 | 3 |
 | [584](transcripts/E584/E584.tex) | De insignibus proprietatibus unciarum binomii ad uncias quorumvis polynomiorum extensis | Acta Acad. Petrop. 1781: II (1785) | 76–89 | Claude (API), 2026-12-22 | 10 | 4 |
 | [586](transcripts/E586/E586.tex) | Considerationes super theoremate Fermatiano de resolutione numerorum in numeros polygonales | Opusc. anal. 2 (1785) | 3–15 | Opus 5.5, 2026-12-06 | 2 | 2 |
+| [587](transcripts/E587/E587.tex) | Observationes in aliquot theoremata illustrissimi de la Grange | Opuscula analytica 2 (1785) | 16–41 | Claude, 2026-12-23 | 12 | 2 |
 | [588](transcripts/E588/E588.tex) | Investigatio formulae integralis ∫ xᵐ⁻¹dx/(1+xᵏ)ⁿ casu, quo post integrationem statuitur x = ∞ | Opuscula analytica 2 (1785) | 42–54 | Claude, 2026-12-23 | 10 | 8 |
+| [589](transcripts/E589/E589.tex) | Investigatio valoris integralis ∫ xᵐ⁻¹dx/(1 − 2xᵏ cos θ + x²ᵏ) a termino x = 0 usque ad x = ∞ extensi | Opuscula analytica 2 (1785) | 55–75 | Claude, 2026-12-23 | 21 | 0 |
 | [590](transcripts/E590/E590.tex) | Theoremata quaedam analytica, quorum demonstratio adhuc desideratur | Opuscula analytica 2 (1785) | 76–90 | Claude, 2026-12-22 | 5 | 3 |
 | [591](transcripts/E591/E591.tex) | De relatione inter ternas pluresve quantitates instituenda | Opuscula analytica 2 (1785) | 91–101 | Claude (API), 2026-12-22 | 2 | 7 |
 | [595](transcripts/E595/E595.tex) | Summatio fractionis continuae cuius indices progressionem arithmeticam constituunt dum numeratores omnes sunt unitates ubi simul resolutio aequationis Riccatianae per huiusmodi fractiones docetur | Opuscula analytica 2 (1785) | 217–239 | Claude, 2026-12-23 | 22 | 5 |
