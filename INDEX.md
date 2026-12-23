@@ -191,6 +191,7 @@
 | [380](transcripts/E380/E380.tex) | Considérations sur les nouvelles lunettes d'Angleterre de Mr. Dollond et sur le principe qui en est le fondement | Mémoires de l'académie des sciences de Berlin [18] (1769) | 226–248 | Claude (API), 2026-12-22 | 10 | 3 |
 | [381](transcripts/E381/E381.tex) | Sur les avantages des verres objectifs composés de deux verres simples | Mémoires de l'académie des sciences de Berlin [18] (1769) | 249–Pl. VIII | Claude (API), 2026-12-22 | 1 | 2 |
 | [382](transcripts/E382/E382.tex) | Remarques sur l'effet du frottement dans l'équilibre | Mémoires de l'académie des sciences de Berlin 18 (1769) | 265–278 | Claude (API), 2026-12-22 | 9 | 0 |
+| [394](transcripts/E394/E394.tex) | De partitione numerorum in partes tam numero quam specie datas | Novi Comm. Acad. Petrop. 14 (1770) | 168–187 | Claude, 2026-12-23 | 6 | 2 |
 | [399](transcripts/E399/E399.tex) | Réflexions sur les diverses manières dont on peut représenter le mouvement de la lune | Mémoires de l'académie des sciences de Berlin [19] (1770) | 180–193 | Claude (API), 2026-12-22 | 6 | 0 |
 | [401](transcripts/E401/E401.tex) | Nouvelle manière de comparer les observations de la lune avec la théorie | Mém. Acad. Berlin 19 (1770) | 221–Pl. VIII | Claude (API), 2026-12-22 | 6 | 1 |
 | [403](transcripts/E403/E403.tex) | Des Herrn Leonhard Eulers nothige Berechnung zur Einrichtung einer Witwencasse | Neues Hamburgisches Magazin 43 (1770) | 3–13 | Claude (API), 2026-12-22 | 5 | 4 |
@@ -284,7 +285,7 @@
 | [554](transcripts/E554/E554.tex) | Disquisitio accuratior circa residua ex divisione quadratorum altiorumque potestatum per numeros primos relicta | Opusc. anal. 1 (1783) | 121–156 | Opus 5.5, 2026-12-06 | 15 | 9 |
 | [558](transcripts/E558/E558.tex) | Proposita quacunque progressione ab vnitate incipiente, quaeritur, quot eius terminos ad minimum addi oporteat, vt omnes numeri producantur | Opusc. anal. 1 (1783) | 296–309 | Opus 5.5, 2026-12-06 | 6 | 2 |
 | [559](transcripts/E559/E559.tex) | Nova subsidia pro resolutione formulae axx + 1 = yy | Opuscula analytica 1 (1783) | 310–328 | Claude, 2026-12-23 | 18 | 0 |
-| [560](transcripts/E560/E560.tex) | Miscellanea analytica | Opuscula analytica 1 (1783) | 329–344 | Claude, 2026-12-23 | 7 | 0 |
+| [560](transcripts/E560/E560.tex) | Miscellanea analytica | Opuscula analytica 1 (1783) | 329–344 | Claude, 2026-12-23 | 7 | 18 |
 | [561](transcripts/E561/E561.tex) | Variae observationes circa angulos in progressione geometrica progredientes | Opusc. anal. 1 (1783) | 345–352 (352 missing from the scan) | Claude, 2026-12-22 | 12 | 1 |
 | [563](transcripts/E563/E563.tex) | De ellipsi minima dato parallelogrammo rectangulo circumscribenda | Acta Acad. Petrop. 1780: II (1784) | 3–17 | Claude (API), 2026-12-22 | 5 | 6 |
 | [564](transcripts/E564/E564.tex) | Speculationes circa quasdam insignes proprietates numerorum | Acta Acad. Petrop. 1780: II (1784) | 18–30 | Claude (API), 2026-12-22 | 8 | 1 |
@@ -303,9 +304,11 @@
 | [586](transcripts/E586/E586.tex) | Considerationes super theoremate Fermatiano de resolutione numerorum in numeros polygonales | Opusc. anal. 2 (1785) | 3–15 | Opus 5.5, 2026-12-06 | 2 | 2 |
 | [590](transcripts/E590/E590.tex) | Theoremata quaedam analytica, quorum demonstratio adhuc desideratur | Opuscula analytica 2 (1785) | 76–90 | Claude, 2026-12-22 | 5 | 3 |
 | [591](transcripts/E591/E591.tex) | De relatione inter ternas pluresve quantitates instituenda | Opuscula analytica 2 (1785) | 91–101 | Claude (API), 2026-12-22 | 2 | 7 |
+| [595](transcripts/E595/E595.tex) | Summatio fractionis continuae cuius indices progressionem arithmeticam constituunt dum numeratores omnes sunt unitates ubi simul resolutio aequationis Riccatianae per huiusmodi fractiones docetur | Opuscula analytica 2 (1785) | 217–239 | Claude, 2026-12-23 | 22 | 5 |
+| [596](transcripts/E596/E596.tex) | De summa seriei ex numeris primis formatae 1/3 – 1/5 + 1/7 + 1/11 – 1/13 – 1/17 + 1/19 + 1/23 – 1/29 + 1/31 etc. ubi numeri primi formae 4n–1 habent signum positivum, formae autem 4n+1 signum negativum | Opuscula analytica 2 (1785) | 240–256 | Claude, 2026-12-23 | 10 | 13 |
 | [597](transcripts/E597/E597.tex) | De seriebus potestatum reciprocis methodo nova et facillima summandis | Opusc. Anal. 2 (1785) | 257–274 | Opus 5.5, 2026-12-06 | 6 | 6 |
 | [599](transcripts/E599/E599.tex) | Solutio quaestionis ad calculum probabilitatis pertinentis: Quantum duo coniuges persolvere debeant, ut suis haeredibus post utriusque mortem certa argenti summa persolvatur | Opuscula analytica 2 (1785) | 315–330 | Claude, 2026-12-23 | 14 | 1 |
-| [600](transcripts/E600/E600.tex) | Solutio quarundam quaestionum difficiliorum in calculo probabilium | Opuscula analytica 2 (1785) | 331–346 | Claude, 2026-12-23 | 10 | 3 |
+| [600](transcripts/E600/E600.tex) | Solutio quarundam quaestionum difficiliorum in calculo probabilium | Opuscula analytica 2 (1785) | 331–346 | Claude, 2026-12-23 | 14 | 3 |
 | [601](transcripts/E601/E601.tex) | De symptomatibus quatuor punctorum, in eodem plano sitorum | Acta academiae scientiarum Petropolitanae 1782: I (1786) | 3–18 | Claude (API), 2026-12-22 | 11 | 1 |
 | [606](transcripts/E606/E606.tex) | Speculationes super formula integrali ∫(x<sup>n</sup>dx)/√(aa–2bx+cxx), ubi simul egregiae observationes circa fractiones continuas occurrunt | Acta Acad. Petrop. 1782: II (1786) | 62–84 | Claude (API), 2026-12-22 | 8 | 9 |
 | [608](transcripts/E608/E608.tex) | Accuratior evolutio formularum pro filorum flexibilium aequilibrio et motu inventarum | Acta Acad. Petrop. 1782: II (1786) | 148–169 | Claude (API), 2026-12-22 | 25 | 3 |

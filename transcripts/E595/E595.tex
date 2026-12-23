@@ -1,0 +1,485 @@
+% Transcription — Leonhard Euler, E595, « Summatio fractionis continuae cuius indices progressionem arithmeticam
+% constituunt dum numeratores omnes sunt unitates ubi simul resolutio aequationis Riccatianae per huiusmodi fractiones
+% docetur », Opuscula analytica 2 (1785), pp. 217–239; Opera Omnia I.23, pp. 174–194. Written 1775 according to the
+% Euler Archive page (read 2026-12-23).
+% From the scan of the original printing: Euler Archive,
+% https://scholarlycommons.pacific.edu/euler-works/595/ (archives/E595.pdf, 12 PDF pages lying on their side, two
+% printed pages on each; complete; the first half-page, p. 216, is the end of E594 and is left out).
+% Pass: Claude, 2026-12-23 — first pass, unchecked against the scan by a human.
+% Normalised: long s; continued fractions, printed as a staircase of lines each hung from the last numerator of the line
+% before, set as nested fractions; the printer's -+ and -- as + and -; words broken across lines and pages joined; rows
+% of dashes shortened. Otherwise as printed.
+% Checked (Python, sympy and 30 digits): the developments of §§ 5, 7 and 9 from the recurrences, for all the letters
+% printed, and the general terms of §§ 8, 9 up to i = 9; the series p and q, their two differential equations, the
+% equations of §§ 16-19 and the sum of the fraction, for four pairs (a, Delta); § 20 and the fractions of § 1; the
+% transformations of §§ 29-35 and both fractions of § 35. The formula of §§ 26, 28 fails (below).
+% Not checked: the Opera Omnia text; the earlier memoirs Euler refers to: Tomus XI of the Commentarii and E594.
+% Misprints kept with sic: pp. 218 (fractionnm), 220 (determinati, praecique), 222 (two in the formulas), 223 (similiqne),
+% 224 (four), 228 (z for x), 229 (ideoqne), 231 (ipsa twice), 233 (integralas), 235 (sustitutionem, two in the formulas),
+% 237 (three), 238 (Ricciatiana, vera).
+% Doubtful, in the small worn type of the fractions: pp. 220, 221, 230.
+% Slip that seems Euler's own, taken over from E594 (note on p. 233): the value -A/B given in §§ 26 and 28 is false. A and B
+% are integrals of positive functions, so -A/B is negative, while the fraction is positive. For m = 2, b = 1 the fraction
+% is 1,3130352855 = (ee+1)/(ee-1), and -A/B = -2; for m = 1, b = 0: 1,4331274267 and -1,2280369298. Euler himself says at
+% the end of E594 (p. 216) that he sees no way to prove the agreement.
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\enestrom{595}
+\worktitle{Summatio fractionis continuae cuius indices progressionem arithmeticam constituunt}
+\source{Opuscula analytica 2 (1785)}
+\pages{217}{239}
+\newcommand{\head}[1]{\begin{center}{\large #1}\end{center}}
+\newcommand{\etc}{\text{ etc.}}
+\newcommand{\D}{\Delta}
+\newcommand{\f}[1]{\frac{1}{#1}}
+\newcommand{\gA}{\mathfrak{A}}\newcommand{\gB}{\mathfrak{B}}\newcommand{\gC}{\mathfrak{C}}\newcommand{\gD}{\mathfrak{D}}
+\newcommand{\gE}{\mathfrak{E}}\newcommand{\gF}{\mathfrak{F}}\newcommand{\gG}{\mathfrak{G}}\newcommand{\gH}{\mathfrak{H}}
+\newcommand{\gI}{\mathfrak{I}}\newcommand{\gZ}{\mathfrak{Z}}
+\newcommand{\rA}{\mathrm{A}}\newcommand{\rB}{\mathrm{B}}\newcommand{\rC}{\mathrm{C}}\newcommand{\rD}{\mathrm{D}}
+\newcommand{\rE}{\mathrm{E}}\newcommand{\rS}{\mathrm{S}}\newcommand{\rZ}{\mathrm{Z}}
+\allowdisplaybreaks
+\emergencystretch=2em
+\begin{document}
+
+\page[1]{217}
+
+\begin{center}
+{\large SVMMATIO}\\[2pt]
+{\Large FRACTIONIS CONTINVAE,}\\[2pt]
+CVIVS INDICES PROGRESSIONEM ARITHMETICAM CONSTITVVNT,\\[2pt]
+DVM NVMERATORES OMNES SVNT VNITATES;\\[2pt]
+{\small VBI SIMVL RESOLVTIO AEQVATIONIS RICCATIANAE PER HVIVSMODI FRACTIONES DOCETVR.}
+\end{center}
+
+\head{§.\ 1.}
+
+\noindent Cum in praecedente dissertatione methodum exposuissem; fractiones continuas ad duas formulas integrales
+reducendi, ea quidem infinitis casibus feliciter successit: at vero casus, qui simplicissimus videtur, vbi omnes numeratores
+inter se ponuntur aequales, ad eiusmodi formulas integrales perduxit, quas nullo adhuc modo euoluere et inter se comparare
+licuit, cum tamen ex hoc genere binae fractiones continuae habeantur, quarum valores satis commode exhiberi possunt:
+\[n+\cfrac{1}{3n+\cfrac{1}{5n+\cfrac{1}{7n+\etc}}}=\frac{e^{\frac2n}+1}{e^{\frac2n}-1}\text{ et}\]
+\page[2]{218}
+\[n-\cfrac{1}{3n-\cfrac{1}{5n-\cfrac{1}{7n-\etc}}}=\cot.\tfrac1n\]
+quarum quidem altera ex altera facile deducitur, si loco $n$ scribatur $n\sqrt{-1}$.
+
+§.\ 2. Quando autem indices aliam quamcunque progressionem arithmeticam sequuntur, summationem talium fractionum
+continuarum iam olim in Tomo XI veterum Commentar.\ nostrae Academiae singulari prorsus modo ad aequationem Riccatianam
+reduxi. Methodus autem, qua hoc praestiti, ibi nimis succincte est exposita; quare, cum ea plurimum in recessu habere
+videatur, eam hic operae pretium erit vberius explicare; praecipue cum non solum nemo vim illius methodi animaduertisse
+videatur, sed etiam ipse eius penitus essem oblitus.
+
+§.\ 3. Quo isthanc inuestigationem clarius ob oculos ponam, exordiar a fractione generali, cuius quidem omnes numeratores
+sint vnitates, indices autem in genere litteris $a$, $b$, $c$, $d$, $e$, $f$, etc.\ designentur, ita vt ipsa fractio
+continua hanc habeat formam:
+\[a+\cfrac{1}{b+\cfrac{1}{c+\cfrac{1}{d+\cfrac{1}{e+\etc}}}}\]
+cuius valor littera S indicetur, ad quem proxime saltem cognoscendum, ex indicibus $a$, $b$, $c$, $d$, $e$, etc.\ formetur
+more solito series sequentium \sic{fractionnm}:
+\page{219}
+\[\begin{array}{ccccc@{\ }l}
+a&b&c&d&e&\\[3pt]
+\dfrac{\rA}{\gA}&\dfrac{\rB}{\gB}&\dfrac{\rC}{\gC}&\dfrac{\rD}{\gD}&\dfrac{\rE}{\gE}&\text{etc.}
+\end{array}\]
+quarum tam numeratores quam denominatores sequenti modo ex binis praecedentibus determinantur:
+\begin{gather*}
+\rA=a,\ \rB=\rA b+1,\ \rC=\rB c+\rA,\ \rD=\rC d+\rB,\etc\\
+\gA=1,\ \gB=\gA b,\ \gC=\gB c+\gA,\ \gD=\gC d+\gB,\etc
+\end{gather*}
+
+§.\ 4. Nunc autem loco litterarum A, B, C, D, et $\gA$, $\gB$, $\gC$, $\gD$, alias in calculum introducamus, quae sint
+\begin{gather*}
+\rA'=\frac{\rA}{a},\ \rB'=\frac{\rB}{ab},\ \rC'=\frac{\rC}{abc},\ \rD'=\frac{\rD}{abcd},\etc\\
+\gA'=\frac{\gA}{a},\ \gB'=\frac{\gB}{ab},\ \gC'=\frac{\gC}{abc},\ \gD'=\frac{\gD}{abcd},\etc
+\end{gather*}
+atque hae nouae litterae sequenti modo per indices et binos antecedentes terminos determinabuntur:
+\begin{gather*}
+\rA'=1,\ \rB'=\rA'+\f{ab},\ \rC'=\rB'+\frac{\rA'}{bc},\ \rD'=\rC'+\frac{\rB'}{cd},\etc\\
+\gA'=\f a,\ \gB'=\gA',\ \gC'=\gB'+\frac{\gA'}{bc},\ \gD'=\gC'+\frac{\gB'}{cd},\etc
+\end{gather*}
+His igitur valoribus pro quouis casu euolutis, istae fractiones
+\[\frac{\rA}{\gA},\ \frac{\rB}{\gB},\ \frac{\rC}{\gC},\ \frac{\rD}{\gD},\ \frac{\rE}{\gE}\etc\]
+continuo propius ad valorem S fractionis continuae propositae accedent, et in infinitum continuatae ei prorsus aequabuntur.
+
+§.\ 5. Quo formae harum litterarum, melius perspiciantur, eos simpliciter per indices euoluamus, ac primo quidem pro
+numeratoribus reperiemus sequentes formulas:\note{The letters $\rC'$ to $\mathrm{F}'$ stand at the edge of the scanned
+leaf and are cut on the left. In the last line the two doubtful letters are damaged: the first looks like $c$, the second
+like $h$; the recurrence of §.~4 gives $b$ in both places.}
+\begin{gather*}
+\rA'=1\\
+\rB'=1+\f{ab}
+\end{gather*}
+\page[3]{220}
+\begin{gather*}
+\rC'=1+\f{ab}+\f{bc}\\
+\rD'=1+\f{ab}+\f{bc}+\f{cd}+\f{abcd}\\
+\rE'=1+\f{ab}+\f{bc}+\f{cd}+\f{de}+\f{abcd}+\f{abde}+\f{bcde}\\
+\begin{aligned}
+\mathrm{F}'=1&+\f{ab}+\f{bc}+\f{cd}+\f{de}+\f{ef}+\f{abcd}+\f{a\uncertain{b}de}+\f{bcde}\\
+&+\f{a\uncertain{b}ef}+\f{bcef}+\f{cdef}+\f{abcdef}
+\end{aligned}\\
+\text{etc.}\qquad\qquad\text{etc.}
+\end{gather*}
+Pro denominatoribus vero prodibunt sequentes formulae:
+\begin{gather*}
+\gA'=\f a\\
+\gB'=\f a\\
+\gC'=\f a+\f{abc}\\
+\gD'=\f a+\f{abc}+\f{acd}\\
+\gE'=\f a+\f{abc}+\f{acd}+\f{ade}+\f{abcde}\\
+\gF'=\f a+\f{abc}+\f{acd}+\f{ade}+\f{aef}+\f{abcde}+\f{abcef}+\f{acdef}\\
+\text{etc.}\qquad\qquad\text{etc.}
+\end{gather*}
+in quibus posterioribus formulis singuli termini factorem habent $\f a$, quo omisso reliqui factores eodem modo per indices
+$b$, $c$, $d$, $e$, $f$, etc.\ definientur, quo litterae latinae antecedentes per omnes indices $a$, $b$, $c$, $d$, $e$ sunt
+\sic{determinati}.
+
+§.\ 6. Accommodemus nunc istas euolutiones ad casum qui hic nobis est propositus, vbi indices $a$, $b$, $c$, $d$, $e$,
+secundum progressionem arithmeticam procedere assumimus. Statuamus igitur differentiam, qua hi indices continuo crescunt
+$=\D$, eruntque indices post primum sequentes
+\[b=a+\D,\ c=a+2\D,\ d=a+3\D,\ e=a+4\D,\etc\]
+Hos quidem valores in denominatoribus nostrarum formularum non substituemus, sed iis \sic{praecique} vtemur ad formulas
+contrahendas.
+
+\page{221}§.\ 7. Hac igitur progressione stabilita euoluamus primo numeratores nostrarum fractionum sequenti
+modo:\note{The type of these fractions is much worn. The doubtful numerator of $\rE'$ is blurred, between 1 and 3; the
+value is 3. The doubtful letter of $\mathrm{F}'$ looks like $a$; it must be $e$.}
+\begin{gather*}
+\rA'=1\\
+\rB'=1+\f{ab}\\
+\rC'=1+\f{ab}+\f{bc}=1+\frac{2}{ac}\\
+\rD'=1+\frac{2}{ac}+\f{cd}+\f{abcd}=1+\frac{3}{ad}+\f{abcd}\\
+\rE'=1+\frac{3}{ad}+\f{de}+\f{abcd}+\frac{2}{acde}=1+\frac{4}{ae}+\frac{\uncertain{3}}{abde}\\
+\mathrm{F}'=1+\frac{5}{af}+\frac{6}{ab\uncertain{e}f}+\f{abcdef}\\
+\mathrm{G}'=1+\frac{6}{ag}+\frac{10}{abfg}+\frac{4}{abcefg}\\
+\mathrm{H}'=1+\frac{7}{ah}+\frac{15}{abgh}+\frac{10}{abcfgh}+\f{abcdefgh}\\
+\mathrm{I}'=1+\frac{8}{ai}+\frac{21}{abhi}+\frac{20}{abcghi}+\frac{5}{abcdfghi}\\
+\mathrm{K}'=1+\frac{9}{ak}+\frac{28}{abik}+\frac{35}{abchik}+\frac{15}{abcdghik}+\f{abcdefghik}.
+\end{gather*}
+
+§.\ 8. Quemadmodum in his formis omnes termini primi sunt vnitates, ita numeratores secundorum secundum numeros naturales,
+tertiorum secundum trigonales, quartorum secundum pyramidales primos, tum secundos, tertios etc.\ progrediuntur. In
+denominatoribus ordo pariter satis est manifestus. Hinc igitur in genere eam formulam exhibere poterimus, quae indefinite
+respondeat indici $i$. Ita si ista expressio designetur littera $\rZ'$, tum vero in ordine litterarum $a$, $b$, $c$, $d$,
+$e$, etc.\ fuerit $z=a+i\D$, antecedentes vero
+\[y=a+(i-1)\D,\ x=a+(i-2)\D,\ v=a+(i-3)\D,\etc\]
+habebimus
+\begin{multline*}
+\rZ'=1+\frac{i}{az}+\frac{(i-1)(i-2)}{1\cdot2\cdot ab\cdot yz}+\frac{(i-2)(i-3)(i-4)}{1\cdot2\cdot3\cdot abcxyz}\\
++\frac{(i-3)(i-4)(i-5)(i-6)}{1\cdot2\cdot3\cdot4\cdot abcdvxyz}+\etc
+\end{multline*}
+
+\page[4]{222}§.\ 9. Quod iam ad litteras germanicas $\gA'$, $\gB'$, $\gC'$, $\gD'$, etc.\ attinet, earum quaelibet ex
+antecedente latina formatur, dum litterae $a$, $b$, $c$, $d$, $e$ vno gradu promouentur, tum vero singuli termini per $\f a$
+multiplicentur, ita erit vt sequitur:\note{Read $\gA'=\frac1a$, as in §§.~4 and 5, and $\frac{10}{abcgh}$ in $\gH'$.}
+\begin{gather*}
+\gA'=\text{\sic{1}}\\
+\gB'=\f a\\
+\gC'=\f a+\f{abc}\\
+\gD'=\f a+\frac{2}{abd}\\
+\gE'=\f a+\frac{3}{abe}+\f{abcde}\\
+\gF'=\f a+\frac{4}{abf}+\frac{3}{abcef}\\
+\gG'=\f a+\frac{5}{abg}+\frac{6}{abcfg}+\f{abcdefg}\\
+\gH'=\f a+\frac{6}{abh}+\frac{10}{abc\text{\sic{$hi$}}}+\frac{4}{abcdfgh}\\
+\gI'=\f a+\frac{7}{abi}+\frac{15}{abchi}+\frac{10}{abcdghi}+\f{abcdefghi}\\
+\text{etc.}\qquad\qquad\text{etc.}
+\end{gather*}
+vnde in genere, si indici $i$ respondeat $\gZ'$, erit
+\begin{multline*}
+\gZ'=\f a+\frac{(i-1)}{abz}+\frac{(i-2)(i-3)}{1\cdot2\cdot abcyz}+\frac{(i-3)(i-4)(i-5)}{1\cdot2\cdot3\cdot abcdxyz}\\
++\frac{(i-4)(i-5)(i-6)(i-7)}{1\cdot2\cdot3\cdot4\cdot abcdevxyz}+\etc
+\end{multline*}
+
+§.\ 10. Augeamus nunc indicem $z$ in infinitum, vt fractio $\frac{\rZ'}{\gZ'}$ exprimat ipsum valorem fractionis continuae,
+quem vocauimus S, ita vt futurum sit $\rS=\frac{\rZ'}{\gZ'}$, atque reductio formularum inuentarum sequenti modo peragetur.
+Primo scilicet pro $\rZ'$ erit $\frac iz=\frac{i}{a+i\D}=\f\D$, ob $i=\infty$; pro termino tertio erit
+\[\frac{(i-1)(i-2)}{yz}=\frac{(i-1)(i-2)}{(a+(i-1)\D)(a+i\D)}=\f{\D^2};\]
+\page{223}porro autem simili modo
+\begin{gather*}
+\frac{(i-2)(i-3)(i-4)}{xyz}=\frac{(i-2)(i-3)(i-4)}{(a+(i-2)\D)(a+(i-1)\D)(a+i\D)}=\f{\D^3}\text{ et}\\
+\frac{(i-3)(i-4)(i-5)(i-6)}{vxyz}=\f{\D^4},\etc
+\end{gather*}
+Pari modo pro formula $\gZ'$ erit etiam
+\[\frac{i-1}{z}=\f\D,\ \frac{(i-2)(i-3)}{yz}=\f{\D^2}\]
+et ita porro; quamobrem pro casu $i=\infty$ ambae nostrae formulae ita commode contrahuntur, vt fiat
+\[\rZ'=1+\f{a\D}+\f{1\cdot2ab\D^2}+\f{1\cdot2\cdot3abc\D^3}+\f{1\cdot2\cdot3\cdot4abcd\D^4}+\etc\]
+\sic{similiqne} modo
+\[\gZ'=\f a+\f{ab\D}+\f{1\cdot2abc\D^2}+\f{1\cdot2\cdot3abcd\D^3}+\f{1\cdot2\cdot3\cdot4abcde\D^4}+\etc\]
+
+§.\ 11. Cum igitur sit valor quaesitus $\rS=\frac{\rZ'}{\gZ'}$, videamus quomodo ambas series infinitas inuentas ad
+expressiones finitas reuocare queamus. Hunc in finem ambas series generaliores reddamus, dum loco numeratorum, qui omnes
+sunt 1, progressionem quandam geometricam substituimus. Statuamus igitur
+\begin{gather*}
+p=1+\frac{x^{\D}}{a\D}+\frac{x^{2\D}}{1\cdot2ab\D^2}+\frac{x^{3\D}}{1\cdot2\cdot3abc\D^3}\etc\text{ et}\\
+q=\f a+\frac{x^{\D}}{ab\D}+\frac{x^{2\D}}{1\cdot2abc\D^2}+\frac{x^{3\D}}{1\cdot2\cdot3abcd\D^3}\etc
+\end{gather*}
+Quod si autem hinc valores $p$ et $q$ eruerimus in genere, tum vero ponamus $x=1$, vtique proueniet $\rS=\frac pq$. Hic
+autem manifestum est, ambas has series egregiam inter se tenere affinitatem, ac per differentiationem vnam in alteram
+conuerti posse, quam inuestigationem sequenti modo instituamus.
+
+\page[5]{224}§.\ 12. Primo igitur series prior simpliciter differentiata dat
+\[\frac{xdp}{dx}=\frac{x^{\D}}{a}+\frac{x^{2\D}}{ab\D}+\frac{x^{3\D}}{1\cdot2abc\D^2}
++\frac{x^{4\D}}{1\cdot2\cdot3abcd\D^3}\etc\]
+quae series cum altera $q$ comparata manifesto praebet
+\[\frac{xdp}{dx}=x^{\D}q,\]
+vnde patet, si modo summa alterius harum duarum serierum esset cognita, alteram quoque assignari posse, quandoquidem ex
+cognito valore $p$ prodit $q=\frac{dp}{x^{\D-1}dx}$; contra vero ex cognito valore $q$ fit $dp=x^{\D-1}qdx$, ideoque
+$p=\int x^{\D-1}qdx$, quod integrale ita sumi debet, vt posito $x=0$ fiat $p=1$.
+
+§.\ 13. Ante autem quam alteram seriem differentiemus, eam multiplicemus per \sic{$x$},\note{Read $x^a$, both here and in
+the sentence before the last formula of the page, as the formulas show. In the formula between them read $\D^3$ in the last
+denominator.} atque ob
+\[a+\D=b,\ a+2\D=c,\ a+3\D=d,\etc\text{ erit}\]
+\[x^aq=\frac{x^a}{a}+\frac{x^b}{ab\D}+\frac{x^c}{1\cdot2abc\D^2}+\frac{x^d}{1\cdot2\cdot3abcd\D^3}+\etc\]
+Nunc ista aequatio differentiata, iterumque per $x$ multiplicata dabit
+\[xd.\frac{x^aq}{dx}=x^a+\frac{x^b}{a\D}+\frac{x^c}{1\cdot2ab\D^2}
++\frac{x^d}{1\cdot2\cdot3abc\text{\sic{$\D$}}}+\etc\]
+at vero prior series $p$ itidem \sic{qer} \sic{$x$} multiplicata praebet
+\[x^ap=x^a+\frac{x^b}{a\D}+\frac{x^c}{1\cdot2ab\D^2}+\frac{x^d}{1\cdot2\cdot3abc\D^3}+\etc\]
+\page{225}quae series cum sint perfecte aequales, erit $\frac{x}{dx}d.\,x^aq=x^ap$, ideoque $d.\,x^aq=px^{a-1}dx$, sicque duas
+nacti sumus aequationes differentiales inter $p$ et $q$, ex quibus valorem vtriusque eruere licebit.
+
+§.\ 14. Cum ex priore aequatione sit
+\[q=\frac{dp}{x^{\D-1}dx},\text{ erit }x^aq=\frac{x^{a-\D+1}dp}{dx},\]
+vnde sumto elemento $dx$ constante fiet
+\[d.\,x^aq=\frac{x^{a-\D+1}ddp+(a-\D+1)x^{a-\D}dp}{dx}\]
+sicque elisa quantitate $q$ pro altera $p$ nanciscimur hanc aequationem differentialem secundi gradus:
+\[px^{a-1}dx=\frac{x^{a-\D+1}ddp+(a-\D+1)x^{a-\D}dp}{dx}\]
+quam si resoluere licuerit, totum negotium erit confectum. Vbi probe notandum, cum sit
+\[p=1+\frac{x^{\D}}{a\D}+\frac{x^{2\D}}{1\cdot2ab\D^2}+\etc\]
+integrationem ita institui debere, vt posito $x=0$ fiat $p=1$; tum vero quia est
+\[\frac{dp}{dx}=\frac{x^{\D-1}}{a}+\frac{x^{2\D-1}}{ab\D}+\etc\]
+altera conditio integrationis postulat vt posito $x=0$ etiam fiat $\frac{dp}{dx}=0$, siquidem fuerit $\D>1$, si enim esset
+$=1$, casu $x=0$ fieri debet $\frac{dp}{dx}=\f a$. At si $\D<1$, fieri debebit $\frac{dp}{dx}=\infty$.
+
+\page[6]{226}§.\ 15. Cum fractio $\frac pq$ posito $x=1$ praebeat valorem nostrae fractionis continuae S, ponamus in genere
+esse $\frac pq=z$, ita vt posito $x=1$ fiat $z=\rS$, vnde patet, casu $x=0$ fieri debere $z=a$. Cum igitur sit $p=qz$, erit
+$dp=qdz+zdq$; erat autem ex prima aequatione
+\[q=\frac{dp}{x^{\D-1}dx},\]
+quamobrem habebimus
+\[q=\frac{qdz+zdq}{x^{\D-1}dx},\]
+siue $x^{\D-1}qdx=qdz+zdq$, vnde fit
+\[dq=\frac{x^{\D-1}qdx-qdz}{z};\]
+erat autem $dp=x^{\D-1}qdx$.
+
+§.\ 16. Haec igitur sequuntur ex priori aequatione differentiali inuenta $\frac{dp}{x^{\D-1}dx}=q$. Altera vero, quae est
+\begin{gather*}
+d.\,x^aq=px^{a-1}dx,\text{ quia}\\
+d.\,x^aq=ax^{a-1}qdx+x^adq
+\end{gather*}
+loco $dq$ posito valore modo inuento prodit
+\[d.\,x^aq=ax^{a-1}qdx+\frac{x^{a+\D-1}qdx-x^aqdz}{z},\]
+habebimus
+\[px^{a-1}dx=ax^{a-1}qdx+\frac{x^{a+\D-1}qdx-x^aqdz}{z},\]
+\page{227}quae aequatio, ob $p=qz$, per $q$ diuisa suppeditat istam aequationem differentialem primi gradus:
+\[x^{a-1}zdx=ax^{a-1}dx+\frac{x^{a+\D-1}dx-x^adz}{z},\]
+quae per $z$ multiplicata et per $x^{a-1}$ diuisa praebet
+\[zzdx=azdx+x^{\D}dx-xdz,\]
+cuius ergo resolutio si ita instituatur, vt posito $x=0$ fiat $z=a$, tum vero fiat $x=1$, valor ipsius $z$ dabit ipsum
+valorem fractionis continuae quem quaerimus.
+
+§.\ 17. Totum igitur negotium perductum est ad resolutionem aequationis differentialis primi gradus
+\[zzdx=azdx+x^{\D}dx-xdz,\]
+quae manifesto in celeberrima illa aequatione Riccatiana continetur. Vt enim ad tres tantum terminos reducatur, ponatur
+$z=x^ay$, ita vt sit $y=\frac{z}{x^a}$, vnde fit
+\[dz=ax^{a-1}ydx+x^ady,\]
+quibus valoribus substitutis nostra aequatio hanc induet formam:
+\[x^{a+1}dy+x^{2a}yydx=x^{\D}dx,\]
+quam ergo ita integrari oportet, vt posito $x=0$, siue infinite paruo, fiat $y=\frac{a}{x^a}$, hoc est $y=\infty$, quo facto,
+si post integrationem statuatur $x=1$, valor ipsius $y$ dabit summam fractionis continuae propositae.
+
+\page[7]{228}§.\ 18. Quo hanc expressionem simpliciorem reddamus, diuidamus per $x^{a+1}$, vt habeamus
+\[dy+x^{a-1}yydx=x^{\D-a-1}dx;\]
+nunc vero statuamus $x^a=t$, ita vt casu $x=0$ fiat quoque $t=0$, et casu \sic{$z$}\note{Read $x=1$.}${}=1$ etiam $t=1$, vnde
+si $t$ euanescat, fieri debet $y=\frac at$, siue $y=\infty$. Hoc autem valore introducto, ob $x=t^{\frac1a}$ et
+\[dx=\frac{t^{\frac{1-a}{a}}dt}{a},\]
+aequatio nostra fiet
+\[ady+yydt=t^{\frac{\D-2a}{a}}dt;\]
+quae est forma maxime vsitata aequationis Riccatianae.
+
+§.\ 19. Quando ergo proposita fuerit talis fractio continua:
+\[a+\cfrac{1}{a+\D+\cfrac{1}{a+2\D+\cfrac{1}{a+3\D+\cfrac{1}{a+4\D+\etc}}}}\]
+pro eius valore inuestigando resolui debet ista aequatio Riccatiana:
+\[ady+yydt=t^{\frac{\D-2a}{a}}dt;\]
+vbi integrationem ita institui oportet, vt sumta $t$ infinite parua fiat $y=\frac at$, quo facto statuatur $t=1$, et valor
+pro $y$ resultans erit valor huius fractionis continuae.
+
+\page{229}§.\ 20. Euoluamus casum simplicissimum, quo ad dextram partem exponens ipsius $t$ fit nihilo aequalis, quod ergo
+euenit, si $\D=2a$, \sic{ideoqne} ipsa fractio continua
+\[a+\cfrac{1}{3a+\cfrac{1}{5a+\cfrac{1}{7a+\etc}}}\]
+pro cuius summa habebimus hanc aequationem differentialem:
+\[ady+yydt=dt,\text{ vnde }dt=\frac{ady}{1-yy},\]
+et integrando
+\[t=\frac a2l\frac{1+y}{1-y}+\rC,\]
+quae constans C ita est capienda, vt posito $t=0$ fiat $y=\frac at$, ideoque $t=\frac ay$; vnde patet hoc casu fieri
+$y=\infty$, ex quo statim intelligitur, aequationem integralem ita instrui debere:
+\[t=\frac a2l\frac{y+1}{y-1}+\rC.\]
+siue integrationem ita institui, vt facto $t=0$ fiat $y$ infinitum. Nunc vero si $y$ infinitum, erit
+$l\frac{y+1}{y-1}=\frac2y$, quare cum fieri debeat $t=\frac ay$ fit $\rC=0$, ita vt iusta aequatio integralis sit
+$t=\frac a2l\frac{y+1}{y-1}$, vnde, denotante $e$ numerum cuius logarithmus hyperbolicus $=1$, fiet
+$e^{\frac{2t}{a}}=\frac{y+1}{y-1}$, hincque porro
+\[y=\frac{e^{\frac{2t}{a}}+1}{e^{\frac{2t}{a}}-1},\]
+vnde posito $t=1$ summa nostrae fractionis continuae erit
+\[\frac{e^{\frac2a}+1}{e^{\frac2a}-1},\]
+qui est idem valor, quem iam dudum inueneram.
+
+\page[8]{230}§.\ 21. Contemplemur nunc etiam reliquos casus integrabilitatis aequationis Riccatianae, quibus exponens ipsius
+$t$ ad partem dextram est vel $-4$, vel $-\frac43$, vel $-\frac83$, vel $-\frac{8}{\uncertain{5}}$,\note{Damaged; it looks
+more like a 3, but $-\frac83$ has just been named, and the formula of §.~23 gives $-\frac85$.} vel $-\frac{12}{5}$, vel
+$-\frac{12}{7}$ etc. Sit igitur primo $\frac{\D-2a}{a}=-4$, vel $\D=-2a$, vnde nascitur haec fractio continua:
+\[a+\cfrac{1}{-a+\cfrac{1}{-3a+\cfrac{1}{-5a+\cfrac{1}{-7a+\etc}}}}\]
+quae manifesto a praecedente pendet. Si enim ponamus
+\[-a+\cfrac{1}{-3a+\cfrac{1}{-5a+\etc}}=s,\]
+mutatis signis erit
+\[-s=a+\cfrac{1}{3a+\cfrac{1}{5a+\cfrac{1}{7a+\etc}}}\]
+cuius valor cum iam sit inuentus, iste casus nihil noui nobis offert.
+
+§.\ 22. Si sumatur $\frac{\D-2a}{a}=-\frac43$, siue $\D=\frac23a$, inde sequens nascitur fractio continua:
+\[a+\cfrac{1}{\frac53a+\cfrac{1}{\frac73a+\cfrac{1}{\frac93a+\etc}}}\]
+\page{231}siue statuendo $a=3\alpha$, erit fractio
+\[3\alpha+\cfrac{1}{5\alpha+\cfrac{1}{7\alpha+\cfrac{1}{9\alpha+\etc}}}\]
+quae est ipsa \sic{ipsa} forma superior primo membro truncata. Idem vsu venit, si sumatur $\frac{\D-2a}{a}=-\frac83$, siue
+$\D=-\frac23a$, vnde oritur haec fractio continua, ponendo scil.\ $a=3\alpha$
+\[3\alpha+\cfrac{1}{\alpha+\cfrac{1}{-\alpha+\cfrac{1}{-3\alpha+\cfrac{1}{-5\alpha+\etc}}}}\]
+sicque semper ad principalem formam reducimur.
+
+§.\ 23. Casus autem integrabilitatis in genere hoc continentur exponente: $-\frac{4i}{2i\pm1}$. Posito igitur
+\[\frac{\D-2a}{a}=-\frac{4i}{2i\pm1},\text{ fiet }\D=\frac{\pm2a}{2i\pm1},\]
+vnde posito $\frac{a}{2i\pm1}=\alpha$, erit $\D=\pm2\alpha$, ergo ob $a=(2i\pm1)\alpha$ fractio continua erit
+\[(2i\pm1)\alpha+\cfrac{1}{a\pm2\alpha+\cfrac{1}{a\pm4\alpha+\cfrac{1}{a\pm6\alpha+\etc}}}\]
+vbi manifesto iterum omnes numeri impares occurrunt, ita vt fractio continua inde nata semper formari possit ex nostra
+principali
+\page[9]{232}
+\[a+\cfrac{1}{3a+\cfrac{1}{5a+\cfrac{1}{7a+\etc}}}\]
+si vel aliquot membris truncetur, vel retro ad aliquot membra superne continuetur.
+
+§.\ 24. Cum igitur omnes casus integrabilitatis aequationis Riccatianae ad eandem fractionem continuam perducant; praeterea
+vero nulli adhuc alii casus euolui potuerint, hinc manifesto sequitur, si indices fractionis continuae $a$, $b$, $c$, $d$,
+$e$, $f$ etc.\ quamcunque aliam progressionem arithmeticam constituant, tum summam nullo plane modo assignari posse;
+quandoquidem ea pendet a casu irresolubili aequationis Riccatianae. Ita si proponatur haec fractio continua:
+\[a+\cfrac{1}{2a+\cfrac{1}{3a+\cfrac{1}{4a+\etc}}}\]
+vbi est $\D=a$, summatio pendebit ab ista aequatione differentiali: $ady+yydt=\frac{dt}{t}$, cuius resolutio cum per nullas
+quantitates transcendentes etiamnunc vsu receptas expediri possit, valorem huius fractionis continuae frustra inter
+quantitates a circulo vel a logarithmis pendentes, vel adeo inter omnes quadraturas curuarum algebraicarum quaerimus; vnde
+mirum non est, quod methodus in superiori dissertatione vsitata pro talibus casibus omni successu caruerit.
+
+§.\ 25. Quoniam tamen in dissertatione superiore summam talium fractionum continuarum per binas formulas
+\page{233}\sic{integralas} expressam dedimus, illa ipsa expressio etiam ad aequationem Riccatianam pro iisdem casibus
+accommodari poterit. id quod vtique maximam attentionem meretur, cum nullo adhuc modo ista aequatio praeter casus
+integrabiles tractari potuerit. Quamobrem maxime operae erit pretium solutiones inter se comparare, quandoquidem hinc haud
+contemnendum subsidium, aequationem Riccatianam feliciori successu tractandi, expectari poterit.
+
+§.\ 26. In superiori autem dissertatione ostendi, si haec proposita fuerit fractio continua:
+\[m-b+\cfrac{1}{2m-b+\cfrac{1}{3m-b+\cfrac{1}{4m-b+\etc}}}\]
+eius valorem exprimi per hanc fractionem: $-\frac{\rA}{\rB}$,\note{This cannot be. A and B are integrals of positive
+quantities, so that $-\frac{\rA}{\rB}$ is negative, while the continued fraction, for $m>b$, is positive. With $m=2$, $b=1$
+the fraction is, by §.~20, $\frac{ee+1}{ee-1}=1{,}3130352\ldots$, but $\rA=2\rB$; with $m=1$, $b=0$ the fraction is
+1,4331274\ldots, but $-\frac{\rA}{\rB}=-1{,}2280369\ldots$ The same holds of the formula for $y$ in §.~28, in which moreover the
+sign $-$ is left out and one sign $\int$ stands for two.} existente
+\begin{gather*}
+\rA=\int\frac{dx}{x^{2+\frac bm}\cdot e^{\frac{1+xx}{mx}}}\text{ et}\\
+\rB=\int\frac{dx}{x^{1+\frac bm}\cdot e^{\frac{1+xx}{mx}}},
+\end{gather*}
+siquidem haec duo integralia a termino $x=0$ vsque ad terminum $x=\infty$ extendantur.
+
+§.\ 27. Comparemus nunc hanc fractionem continuam cum generali, quam hic tractauimus:
+\page[10]{234}
+\[a+\cfrac{1}{a+\D+\cfrac{1}{a+2\D+\cfrac{1}{a+3\D+\etc}}}\]
+cuius valor continetur in hac aequatione:
+\[ady+yydt=t^{\frac{\D-2a}{a}}dt,\]
+integratione scilicet ita instituta, vt casu $t=0$ fiat $y=\infty$; tum vero statuatur $t=1$, vnde valor ipsius $y$ summam
+istius fractionis continuae exprimet.
+
+§.\ 28. Comparatione igitur instituta fiet $m=\D$ et $b=\D-a$, quibus valoribus introductis formulae illae integrales erunt
+\begin{gather*}
+\rA=\int\frac{dx}{x^{3-\frac a\D}\cdot e^{\frac{1+xx}{\D x}}}\text{ et}\\
+\rB=\int\frac{dx}{x^{2-\frac a\D}\cdot e^{\frac{1+xx}{\D x}}};
+\end{gather*}
+integralibus iterum sumtis ab $x=0$ ad $x=\infty$; quamobrem valor ipsius $y$, qui ex aequatione
+\[ady+yydt=t^{\frac{\D-2a}{a}}dt\]
+pro casu $t=1$ resultat, aequalis erit isti fractioni: $-\frac{\rA}{\rB}$, siue erit
+\[y=\int\frac{dx:x^{3-\frac a\D}\cdot e^{\frac{1+xx}{\D x}}}{dx:x^{2-\frac a\D}\cdot e^{\frac{1+xx}{\D x}}}.\]
+Quanquam autem haec aequalitas tantum casus speciales, quibus ibi fit $t=1$, hic vero $x=\infty$, spectat, tamen fortasse
+\page{235}eiusmodi relatio inter binas variabiles $t$ et $x$ inueniri poterit, vt in genere quantitas $y$ illi formulae
+aequetur.
+
+§.\ 29. Quemadmodum consideratio fractionis nostrae continuae nos ad resolutionem aequationis Riccatianae perduxit, ita
+vicissim datur methodus directa, qua ista aequatio per fractiones continuas resolui potest. Quod quo facilius ostendatur,
+aequatio Riccatiana, quae vulgo hac forma proponi solet:
+\[dy+ayydx=acx^{2m}dx,\]
+in aliam formam ad praesens institutum magis accommodatam transfundatur, ponendo $y=x^mz$ et $x^{m+1}=t$; tum enim, si loco
+$\frac{a}{m+1}$ scribatur $b$, prodit ista aequatio:
+\[dz+\frac{mzdt}{(m+1)t}+bzzdt=bcdt.\]
+
+§.\ 30. Ponamus porro $\frac{m}{m+1}=-n$, vt sit $m=-\frac{n}{1+n}$, et nobis proposita sit ista aequatio:\note{Read
+$bzzdt$ in this equation, and in the third equation of the §.\ $(n+4)\frac{udt}{t}$.}
+\[dz-n\frac{zdt}{t}+\text{\sic{$bzdt$}}=bcdt,\]
+quae, si adhibeamus hanc \sic{sustitutionem}: $z=\frac{n+1}{bt}+\frac cv$, transmutatur in hanc formam:
+\[dv-(n+2)\frac{vdt}{t}+bvvdt=bcdt,\]
+quae a priore hoc tantum differt, vt hic numerus $n$ binario maior sit factus; quare si porro faciamus
+$v=\frac{n+3}{bt}+\frac cu$, prodibit haec aequatio:
+\[du-(n+4)\text{\sic{$udt$}}+buudt=bcdt,\]
+vnde patet, si prima aequatio resolutionem admittat casu $n=k$, tum etiam eius resolutionem in potestate fore casibus
+\[n=k+2,\ n=k+4,\ n=k+6,\etc\]
+\page[11]{236}et in genere casu $n=k+2i$, denotante $i$ numerum integrum quemcunque.
+
+§.\ 31. Quod si iam successiue loco $v$ et $u$ et sequentium litterarum valores istos debitos substituamus, pro quantitate
+$z$ sequens prodibit fractio continua:\note{In print the first member is spread on two lines of the staircase, $n+1$ above a
+line and $bt+c$ below it, as if $+c$ belonged to the denominator; the substitutions of §.~30 give what is set here.}
+\[z=\frac{n+1}{bt}+\cfrac{c}{\frac{n+3}{bt}+\cfrac{c}{\frac{n+5}{bt}+\etc}}\]
+quae ergo expressio exhibet valorem quantitatis $z$, qui ipsi conuenit vi huius aequationis:
+\[dz-n\frac{zdt}{t}+bzzdt=bcdt,\]
+si scilicet ita integretur, vt posito $t=0$ fiat $z=\infty$.
+
+§.\ 32. Liberemus hanc formam a fractionibus partialibus, et obtinebimus hanc formam:
+\[\frac1z=\cfrac{bt}{n+1+\cfrac{bbctt}{n+3+\cfrac{bbctt}{n+5+\cfrac{bbctt}{n+7+\etc}}}}\]
+vnde statim patet, posito $t=0$ fore $\frac1z=0$ ideoque $z=\infty$. Simili modo resolutionem ab aequatione transformata
+exordiri possumus, quae erat
+\[dv-(n+2)\frac{vdt}{t}+bvvdt=bcdt,\]
+quae in primam transformatur ponendo $v=\frac{bct}{-n-1+btz}$; prodibit enim
+\page{237}
+\[dz-\frac{nzdt}{t}+bzzdt=bcdt,\]
+in qua aequatione numerus $n$ binario redditus est minor; vnde patet, si aequatio resolutionem admittat casu $n=k$, tum etiam
+resolutionem esse successuram casibus
+\[n=k-2,\ n=k-4,\ n=k-6\]
+et in genere $n=k-2i$. Quare cum resolutio nulla laboret difficultate casu $n=0$, sumto $k=0$ omnes casus resolutionem
+admittentes continebuntur in hac formula: $n=\pm2i$ hincque pro forma consueta fiet
+\[m=\frac{\mp2i}{\pm2i+1}=-\frac{2i}{2i\pm1},\]
+quae continet casus notissimos integrabilitatis.
+
+§.\ 33. Ponamus $n+2=-\nu$, vt aequatio, a qua hic inchoamus, sit\note{Read $dv+\frac{\nu vdt}{t}$, as at the beginning of
+§.~34; below, $z=\frac{bct}{\nu+3+bty}$ and $dy+(\nu+4)\frac{ydt}{t}$. The numbers $\nu+5$, $\nu+7$ at the end of the §.\ are
+those of the denominators; in the equations the coefficients go on with $\nu+6$, $\nu+8$.}
+\[dv\mathrel{\text{\sic{$=$}}}\frac{\nu vdt}{t}+bvvdt=bcdt,\]
+quae ergo, posito $v=\frac{bct}{\nu+1+btz}$ transmutatur in hanc formam:
+\[dz+(\nu+2)\frac{zdt}{t}+bzzdt=bcdt,\]
+in qua nunc numerus $\nu$ binario augetur. Quare si vlterius ponamus $z=\frac{bct}{\nu+3+bt\text{\sic{$z$}}}$, orietur haec
+aequatio:
+\[dy\mathrel{\text{\sic{$=$}}}{}+(\nu+4)\frac{ydt}{t}+byydt=bcdt,\]
+sicque vlterius progrediendo peruenietur ad $\nu+5$, $\nu+7$ etc.
+
+§.\ 34. Substituamus ergo istos valores in superiore aequatione, quae est
+\[dv+\frac{\nu vdt}{t}+bvvdt=bcdt,\]
+ac pro $v$ prodibit sequens fractio continua:
+\page[12]{238}
+\[v=\cfrac{bct}{\nu+1+\cfrac{bbctt}{\nu+3+\cfrac{bbctt}{\nu+5+\cfrac{bbctt}{\nu+7+\etc}}}}\]
+Haec igitur expressio locum habet, si aequatio differentialis ita integretur, vt posito $t=0$ fiat $v=0$.
+
+§.\ 35. Geminas igitur ex aequatione \sic{Ricciatiana} elicuimus fractiones continuas, quas quo facilius inter se comparare
+queamus, loco $\nu$ scribamus iterum $n$, vt habeamus has duas aequationes differentiales:
+\begin{align*}
+&\text{I.}\quad dz-n\frac{zdt}{t}+bzzdt=bcdt,\\
+&\text{II.}\quad dv+n\frac{vdt}{t}+bvvdt=bcdt,
+\end{align*}
+atque ex priore nascetur ista fractio continua:
+\[\frac1z=\cfrac{bt}{n+1+\cfrac{bbctt}{n+3+\cfrac{bbctt}{n+5+\etc}}}\]
+ex altera \sic{vera} oritur
+\[v=\cfrac{bct}{n+1+\cfrac{bbctt}{n+3+\cfrac{bbctt}{n+5+\etc}}}\]
+quae ergo fractiones prorsus inter se conueniunt, cum hinc fiat $v=\frac cz$, quippe quo modo altera aequatio in alteram actu
+conuertitur, ita vt hae duae formae pro vnica sint habendae.
+
+\page{239}§.\ 36. Ista resolutio aequationis Riccatianae in fractionem continuam eo magis est attentione digna, quod haec
+aequatio nullo adhuc modo in seriem infinitam regularem resolui potuerit. Quae enim series olim pro eius resolutione
+exhibui, ita sunt comparatae vt vna series infinita per aliam diuisa resolutionem aequationis Riccatianae suppeditet; hic
+autem de vnica serie simplici sermo instituitur. Hinc igitur nascitur quaestio, num forte non etiam aliae aequationes
+differentiales dentur, quarum resolutionem pariter per fractiones continuas expedire liceat.
+
+\end{document}
