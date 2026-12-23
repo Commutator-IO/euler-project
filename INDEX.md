@@ -73,6 +73,7 @@
 | [93](transcripts/E093/E093.tex) | Disquisitio de bilancibus | Comm. Acad. Petrop. 10 (1747) | 3–18 | Claude, 2026-12-22 | 7 | 0 |
 | [94](transcripts/E094/E094.tex) | De motu cymbarum remis propulsarum in fluviis | Commentarii academiae scientiarum Petropolitanae 10 (1747) | 22–39 | Claude (API), 2026-12-22 | 9 | 1 |
 | [95](transcripts/E095/E095.tex) | De aequationibus differentialibus, quae certis tantum casibus integrationem admittunt | Comm. Acad. Petrop. 10 (1747) | 40–55 | Opus 5.6, 2026-12-22 | 15 | 3 |
+| [96](transcripts/E096/E096.tex) | De machinarum tam simplicium quam compositarum usu maxime lucroso | Comm. Acad. Petrop. 10 (1747) | 67–94 | Claude, 2026-12-24 | 15 | 10 |
 | [97](transcripts/E097/E097.tex) | De attractione corporum sphaeroidico-ellipticorum | Comm. Acad. Petrop. 10 (1747) | 102–115 | Claude, 2026-12-22 | 12 | 4 |
 | [98](transcripts/E098/E098.tex) | Theorematum quorundam arithmeticorum demonstrationes | Comm. Acad. Petrop. 10 (1747) | 125–146 | Opus 5.6, 2026-12-22 | 24 | 0 |
 | [99](transcripts/E099/E099.tex) | Solutio problematis cuiusdam a celeberrimo Daniele Bernoullio propositi | Comm. Acad. Petrop. 10 (1747) | 164–180 | Claude, 2026-12-22 | 17 | 0 |
@@ -129,6 +130,7 @@
 | [199](transcripts/E199/E199.tex) | Examen de la dissertation de M. le Professeur Koenig, insérée dans les actes de Leipzig, pour le mois de mars 1751 | Dissertatio de principio minimae actionis (1753) | 219–245 | Claude (API), 2026-12-22 | 16 | 0 |
 | [200](transcripts/E200/E200.tex) | Essay d'une démonstration métaphysique du principe général de l'equilibre | Mémoires de l'académie des sciences de Berlin 7 (1753) | 246–254 | Claude (API), 2026-12-22 | 5 | 0 |
 | [201](transcripts/E201/E201.tex) | Calcul de la probabilité dans le jeu de rencontre | Mémoires de l'académie des sciences de Berlin 7 (1753) | 255–270 | Claude (API), 2026-12-22 | 10 | 3 |
+| [203](transcripts/E203/E203.tex) | Recherche sur une nouvelle manière d'élever de l'eau proposée par M. de Mour | Mém. Acad. Berlin 7 (1753) | 305–330 | Claude, 2026-12-24 | 24 | 6 |
 | [204](transcripts/E204/E204.tex) | Extract of a Letter from Professor Euler, of Berlin, to the Rev. Mr. Caspar Wetstein | Phil. Trans. 47 (1753) | 263–264 | Claude, 2026-12-22 | 2 | 0 |
 | [209](transcripts/E209/E209.tex) | Essai d'une explication physique des couleurs engendrées sur des surfaces extrémement minces | Mémoires de l'académie des sciences de Berlin [8], (1752), 1754 | 262–282 | Claude (API), 2026-12-22 | 2 | 3 |
 | [210](transcripts/E210/E210.tex) | Letters relating to a Theorem of Mr. Euler, of the Royal Academy of Sciences at Berlin, and F.R.S., for correcting the Aberrations in the Object-Glasses of refracting Telescopes | Philosophical Transactions (London) 48:1 (1754) | 287–296 | Claude (API), 2026-12-22 | 16 | 0 |
