@@ -177,6 +177,7 @@
 | [307](transcripts/E307/E307.tex) | Continuation des recherches sur la propatation du son | Mém. Acad. Sci. Berlin 15 (1766) | 241–Pl. 8 | Claude (API), 2026-12-22 | 13 | 8 |
 | [310](transcripts/E310/E310.tex) | Nouvelle méthode d'éliminer les quantités inconnues des équations | Mémoires de l'académie des sciences de Berlin [20], (1764), 1766 | 91–104 | Claude (API), 2026-12-22 | 12 | 9 |
 | [311](transcripts/E311/E311.tex) | Recherches sur les microscopes simples et les moyens de les perfectionner | Mémoires de l'académie des sciences de Berlin 20 (1766) | 105–116 | Claude (API), 2026-12-22 | 2 | 3 |
+| [312](transcripts/E312/E312.tex) | Recherches sur les microscopes à trois verres et les moyens de les perfectionner | Mém. Acad. Berlin 20 (1766) | 117–143 | Claude, 2026-12-24 | 17 | 26 |
 | [313](transcripts/E313/E313.tex) | Sur l'avantage du banquier au jeu de Pharaon | Mémoires de l'académie des sciences de Berlin 20 (1766) | 144–164 | Claude (API), 2026-12-22 | 8 | 7 |
 | [314](transcripts/E314/E314.tex) | Conjecture sur la raison de quelques dissonances généralement reçues dans la musique | Mém. Acad. Berlin 20 (1766) | 165–173 | Claude, 2026-12-22 | 8 | 0 |
 | [315](transcripts/E315/E315.tex) | Du véritable caractère de la musique moderne | Mémoires de l'académie des sciences de Berlin [20] (1766) | 174–199 | Claude (API), 2026-12-22 | 15 | 2 |
@@ -201,12 +202,14 @@
 | [356](transcripts/E356/E356.tex) | Détermination du champ apparent que découvrent tant les télescopes que les microscopes | Mémoires de l'académie des sciences de Berlin 17 (1768) | 191–Pl. VII | Claude (API), 2026-12-22 | 6 | 3 |
 | [357](transcripts/E357/E357.tex) | Règles générales pour la construction des télescopes et des microscopes | Mémoires de l'académie des sciences de Berlin 17 (1768) | 201–211 | Claude (API), 2026-12-22 | 8 | 1 |
 | [358](transcripts/E358/E358.tex) | Sur la perfection des lunettes astronomiques qui représentent les objets renversés | Mémoires de l'académie des sciences de Berlin [17] (1768) | 212–230 | Claude (API), 2026-12-22 | 13 | 5 |
+| [360](transcripts/E360/E360.tex) | Construction des objectifs composés, propres à détruire toute la confusion dans les lunettes | Mém. Acad. Berlin 22 (1768) | 171–201 | Claude, 2026-12-24 | 16 | 10 |
 | [361](transcripts/E361/E361.tex) | Réfléxions sur la manière d'examiner la réfraction du verre par le moyen des prismes | Mémoires de l'académie des sciences de Berlin [22] (1768) | 202–212 | Claude (API), 2026-12-22 | 5 | 1 |
 | [363](transcripts/E363/E363.tex) | Précis d'une théorie générale de la dioptrique | Mémoires de l'académie des sciences de Paris 1765 (1768) | 555–Pl. | Claude (API), 2026-12-22 | 18 | 20 |
 | [369](transcripts/E369/E369.tex) | Quomodo numeri praemagni sint explorandi, utrum sint primi nec ne | Novi Comm. Acad. Petrop. 13 (1769) | 67–88 | Opus 5.5, 2026-12-06 | 2 | 1 |
 | [370](transcripts/E370/E370.tex) | Nova criteria radices aequationum imaginarias dignoscendi | Novi Comm. Acad. Petrop. 13 (1769) | 89–119 | Claude, 2026-12-24 | 11 | 2 |
 | [376](transcripts/E376/E376.tex) | Considérations sur les difficultés qu'on rencontre dans l'exécution des verres objectifs délivrés de toute confusion | Mémoires de l'académie des sciences de Berlin 18 (1769) | 117–142 | Claude (API), 2026-12-22 | 10 | 1 |
 | [378](transcripts/E378/E378.tex) | Recherches sur un autre construction des télescopes à réflexion | Mémoires de l'académie des sciences de Berlin 18 (1769) | 185–Pl. VI | Claude (API), 2026-12-22 | 2 | 2 |
+| [379](transcripts/E379/E379.tex) | Sur la confusion que cause dans les instrumens dioptriques la diverse réfrangibilité des rayons | Mém. Acad. Berlin 18 (1769) | 195–225 | Claude, 2026-12-24 | 11 | 4 |
 | [380](transcripts/E380/E380.tex) | Considérations sur les nouvelles lunettes d'Angleterre de Mr. Dollond et sur le principe qui en est le fondement | Mémoires de l'académie des sciences de Berlin [18] (1769) | 226–248 | Claude (API), 2026-12-22 | 10 | 3 |
 | [381](transcripts/E381/E381.tex) | Sur les avantages des verres objectifs composés de deux verres simples | Mémoires de l'académie des sciences de Berlin [18] (1769) | 249–Pl. VIII | Claude (API), 2026-12-22 | 1 | 2 |
 | [382](transcripts/E382/E382.tex) | Remarques sur l'effet du frottement dans l'équilibre | Mémoires de l'académie des sciences de Berlin 18 (1769) | 265–278 | Claude (API), 2026-12-22 | 9 | 0 |
