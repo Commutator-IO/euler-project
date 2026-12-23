@@ -102,6 +102,7 @@
 | [142](transcripts/E142/E142.tex) | Sur l'atmosphère de la lune prouvée par la dernière eclipse annulaire du soleil | Mémoires de l’académie des sciences de Berlin [4] (1750) | 103–121 | Claude (API), 2026-12-22 | 6 | 8 |
 | [143](transcripts/E143/E143.tex) | Sur le frottement des corps solides | Mémoires de l'académie des sciences de Berlin [4] (1748), 1750 | 122–132 | Claude (API), 2026-12-22 | 9 | 1 |
 | [144](transcripts/E144/E144.tex) | Sur la diminution de la résistance du frottement | Mém. Acad. Sci. Berlin 4 (1750) | 133–148 | Claude (API), 2026-12-22 | 16 | 4 |
+| [146](transcripts/E146/E146.tex) | Réflexions sur quelques loix générales de la nature qui s'observent dans les effets des forces quelconques | Mém. Acad. Berlin 4 (1750) | 189–218 | Claude, 2026-12-24 | 43 | 2 |
 | [147](transcripts/E147/E147.tex) | Sur une contradiction apparente dans la doctrine des lignes courbes | Mém. Acad. Berlin 4 (1750) | 219–233 | Claude, 2026-12-22 | 16 | 0 |
 | [148](transcripts/E148/E148.tex) | Démonstration sur le nombre des points, où deux lignes des ordres quelconques peuvent se couper | Mém. Acad. Berlin 4 (1750) | 234–248 | Claude, 2026-12-22 | 22 | 1 |
 | [149](transcripts/E149/E149.tex) | Réflexions sur l'espace et le tems | Mém. Acad. Berlin 4 (1750) | 324–333 | Claude, 2026-12-22 | 2 | 0 |
@@ -118,6 +119,7 @@
 | [175](transcripts/E175/E175.tex) | Découverte d'une loi tout extraordinaire des nombres, par rapport à la somme de leurs diviseurs | Opera postuma 1 (1862); first in Bibliothèque impartiale 3 (1751), 10–31 | 76–84 | Claude, 2026-12-23 | 3 | 0 |
 | [178](transcripts/E178/E178.tex) | Réflexions sur les divers dégrés de lumière du soleil et des autres corps célestes | Mém. Acad. Berlin 6 (1752) | 280–310 | Claude, 2026-12-24 | 16 | 0 |
 | [180](transcripts/E180/E180.tex) | Avertissement au sujet des Recherches sur la Précession des Équinoxes | Mémoires de l'académie des sciences de Berlin 6 (1752) | 412–412 | Claude (API), 2026-12-22 | 0 | 0 |
+| [181](transcripts/E181/E181.tex) | Recherches sur l'origine des forces | Mém. Acad. Berlin 6 (1752) | 419–447 | Claude, 2026-12-24 | 6 | 3 |
 | [182](transcripts/E182/E182.tex) | Lettre de M. Euler à M. Merain | Mémoires de l'académie des sciences de Berlin [6] (1750), 1752 | 520–532 | Claude (API), 2026-12-22 | 14 | 3 |
 | [183](transcripts/E183/E183.tex) | Part of a letter to the Rev. Mr. Caspar Wetstein, concerning the gradual approach of the Earth to the Sun | Phil. Trans. (1752) | 203–205 | Claude, 2026-12-22 | 0 | 0 |
 | [184](transcripts/E184/E184.tex) | Part of a Letter from Mr. Professor Euler to the Reverend Mr. Wetstein, concerning the Contraction of the Orbits of the Planets | Phil. Trans. 46 (1749–1750) | 356–359 | Claude, 2026-12-22 | 0 | 0 |
@@ -264,6 +266,7 @@
 | [468](transcripts/E468/E468.tex) | De oscillationibus minimis penduli quotunque pondusculis onusti | Novi Comm. Acad. Petrop. 19 (1775) | 285–301 | Claude (API), 2026-12-22 | 13 | 11 |
 | [469](transcripts/E469/E469.tex) | De motu oscillatorio binarum lancium ex libra suspensarum | Novi Comm. Acad. Petrop. 19 (1775) | 302–324 | Claude (API), 2026-12-22 | 23 | 17 |
 | [470](transcripts/E470/E470.tex) | Explicatio motus oscillatorii mirabilis in libra maiore observati | Novi Comm. Acad. Petrop. 19 (1775) | 325–339 | Claude (API), 2026-12-22 | 8 | 13 |
+| [471](transcripts/E471/E471.tex) | De motu turbinatorio chordarum musicarum; ubi simul universa theoria tam aequilibrii quam motus corporum flexibilium simulque etiam elasticorum breviter explicatur | Novi Comm. Acad. Petrop. 19 (1775) | 340–370 | Claude, 2026-12-24 | 22 | 21 |
 | [474](transcripts/E474/E474.tex) | Solutio quorundam problematum Diophanteorum | Novi Comm. Acad. Petrop. 20 (1776) | 48–58 | Claude (API), 2026-12-22 | 16 | 9 |
 | [475](transcripts/E475/E475.tex) | Speculationes analyticae |  | 59–79 | Claude (API), 2026-12-22 | 20 | 19 |
 | [476](transcripts/E476/E476.tex) | Observationes circa novum et singulare progressionum genus | Novi commentarii academiae scientiarum Petropolitanae 20 (1776) | 123–139 | Claude (API), 2026-12-22 | 8 | 3 |
