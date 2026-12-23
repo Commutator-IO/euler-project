@@ -176,6 +176,7 @@
 | [326](transcripts/E326/E326.tex) | Observationes analyticae | Novi Comm. Acad. Petrop. 11 (1767) | 124–143 | Claude (API), 2026-12-22 | 10 | 4 |
 | [327](transcripts/E327/E327.tex) | De motu rectilineo trium corporum se mutuo attrahentium | Novi Comm. Acad. Petrop. 11 (1767) | 144–151 | Claude, 2026-12-22 | 12 | 2 |
 | [329](transcripts/E329/E329.tex) | De phaenomenis coeli per segmenta sphaerica diaphana spectati | Novi Comm. Acad. Petrop. 11 (1767) | 185–204 | Claude (API), 2026-12-22 | 2 | 6 |
+| [330](transcripts/E330/E330.tex) | De figura dentium rotarum | Novi Comm. Acad. Petrop. 11 (1767) | 207–231 (215 missing from the scan) | Claude, 2026-12-24 | 13 | 2 |
 | [332](transcripts/E332/E332.tex) | Recherches sur le mouvement des rivières | Mémoires de l'académie des sciences de Berlin 16 (1767) | 101–118 | Claude (API), 2026-12-22 | 8 | 6 |
 | [334](transcripts/E334/E334.tex) | Recherches générales sur la mortalité et la multiplication du genre humain | Mémoires de l'académie des sciences de Berlin 16 (1767) | 144–164 | Claude (API), 2026-12-22 | 12 | 7 |
 | [335](transcripts/E335/E335.tex) | Sur les rentes viagères | Mémoires de l'académie des sciences de Berlin [16] (1767) | 165–175 | Claude (API), 2026-12-22 | 3 | 5 |
@@ -306,6 +307,7 @@
 | [566](transcripts/E566/E566.tex) | De inductione ad plenam certitudinem evehenda | Acta Acad. Petrop. 1780: II (1784) | 38–48 | Claude (API), 2026-12-22 | 3 | 1 |
 | [569](transcripts/E569/E569.tex) | De motu penduli circa axem cylindricum, fulcro datae figurae incumbentem, mobilis. Habita frictionis ratione | Acta Acad. Petrop. 1780: II (1784) | 164–174 | Claude (API), 2026-12-22 | 7 | 4 |
 | [570](transcripts/E570/E570.tex) | De inventione longitudinis locorum ex observata lunae distantia a quadam stella fixa cognita | Acta Acad. Petrop. 1780: II (1783) | 301–307 | Claude, 2026-12-22 | 3 | 0 |
+| [571](transcripts/E571/E571.tex) | De eclipsibus solaribus in superficie terrae per proiectionem repraesentandis | Acta Acad. Petrop. 1780: II (1784) | 308–323 | Claude, 2026-12-24 | 12 | 2 |
 | [573](transcripts/E573/E573.tex) | De duplici genesi tam epicycloidum quam hypocycloidum | Acta Acad. Petrop. 1781: I (1784) | 48–59 | Claude (API), 2026-12-22 | 3 | 0 |
 | [574](transcripts/E574/E574.tex) | De curvis rectificabilibus in superficie coni recti ducendis | Acta Acad. Petrop. 1781: I (1784) | 60–73 | Claude (API), 2026-12-22 | 5 | 2 |
 | [576](transcripts/E576/E576.tex) | De oscillationibus minimis funis libere suspensi | Acta Acad. Petrop. 1781: I (1784) | 157–177 | Claude (API), 2026-12-22 | 11 | 2 |
@@ -356,6 +358,7 @@
 | [637](transcripts/E637/E637.tex) | Nova demonstratio, quod evolutio potestatum binomii Newtoniana etiam pro exponentibus fractis valeat | Nova Acta Acad. Petrop. 5 (1789) | 52–58 | Claude, 2026-12-22 | 1 | 0 |
 | [638](transcripts/E638/E638.tex) | De innumeris curvis algebraicis, quarum longitudinem per arcus parabolicos metiri licet | Nova Acta Acad. Petrop. 5 (1789) | 59–70 | Claude (API), 2026-12-22 | 6 | 4 |
 | [639](transcripts/E639/E639.tex) | De innumeris curvis algebraicis, quarum longitudinem per arcus parabolicos metiri licet | Nova Acta Acad. Petrop. 5 (1789) | 71–85 | Claude (API), 2026-12-22 | 5 | 5 |
+| [641](transcripts/E641/E641.tex) | De motu quodam maxime memorabili, satis quidem simplici, at solutu difficillimo | Nova Acta Acad. Petrop. 5 (1789) | 149–175 | Claude, 2026-12-24 | 30 | 0 |
 | [642](transcripts/E642/E642.tex) | De singulari ratione differentiandi et integrandi, quae in summis serierum occurrit | Nova Acta Acad. Petrop. 6 (1790) | 3–15 | Opus 5.5, 2026-12-06 | 12 | 5 |
 | [643](transcripts/E643/E643.tex) | Methodus generalis investigandi radices omnium aequationum per approximationem | Nova Acta Acad. Petrop. 6 (1790) | 16–24 | Claude (API), 2026-12-22; compared again with the scan by Claude | 9 | 3 |
 | [644](transcripts/E644/E644.tex) | Innumerae aequationum formae ex omnibus ordinibus, quarum resolutio exhiberi potest | Nova Acta Acad. Petrop. 6 (1790) | 25–35 | Claude (API), 2026-12-22 | 18 | 0 |
