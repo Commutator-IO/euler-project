@@ -117,6 +117,7 @@
 | [184](transcripts/E184/E184.tex) | Part of a Letter from Mr. Professor Euler to the Reverend Mr. Wetstein, concerning the Contraction of the Orbits of the Planets | Phil. Trans. 46 (1749–1750) | 356–359 | Claude, 2026-12-22 | 0 | 0 |
 | [190](transcripts/E190/E190.tex) | Consideratio quarumdam serierum, quae singularibus proprietatibus sunt praeditae | Novi Comment. Acad. Petrop. 3 (1750/1), 1753 | 86–108 | Claude (API), 2026-12-22 | 18 | 12 |
 | [192](transcripts/E192/E192.tex) | Solutio problematis geometrici | Novi Comment. Acad. Petrop. 3 (1753) | 224–Tab. IV | Claude (API), 2026-12-22 | 6 | 1 |
+| [193](transcripts/E193/E193.tex) | De perturbatione motus planetarum ab eorum figura non sphaerica oriunda | Novi Comm. Acad. Petrop. 3 (1753) | 235–253 (238–239, 244–245 not in the scan) | Claude, 2026-12-24 | 22 | 4 |
 | [195](transcripts/E195/E195.tex) | De motu tautochrono pendulorum compositorum | Novi Commentarii Acad. Petrop. 3 (1753) | 286–Tab. V | Claude (API), 2026-12-22 | 13 | 2 |
 | [196](transcripts/E196/E196.tex) | Emendatio laternae magicae ac microscopii solaris | Novi Commentarii Acad. Petrop. 3 (1750/1), 1753 | 363–Tab. VIII | Claude (API), 2026-12-22 | 15 | 2 |
 | [198](transcripts/E198/E198.tex) | Sur le principe de la moindre action | Dissertatio de principio minimae actionis (1753) | 199–218 | Claude (API), 2026-12-22 | 8 | 2 |
