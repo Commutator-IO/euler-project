@@ -194,6 +194,8 @@
 | [334](transcripts/E334/E334.tex) | Recherches générales sur la mortalité et la multiplication du genre humain | Mémoires de l'académie des sciences de Berlin 16 (1767) | 144–164 | Claude (API), 2026-12-22 | 12 | 7 |
 | [335](transcripts/E335/E335.tex) | Sur les rentes viagères | Mémoires de l'académie des sciences de Berlin [16] (1767) | 165–175 | Claude (API), 2026-12-22 | 3 | 5 |
 | [337](transcripts/E337/E337.tex) | Probleme. Un corps étant attiré en raison réciproque quarrée des distances vers deux points fixes donnés trouver les cas où la courbe décrite par ce corps sera algébrique | Mémoires de l'académie des sciences de Berlin 16 (1767) | 228–249 | Claude (API), 2026-12-22 | 20 | 4 |
+| [339](transcripts/E339/E339.tex) | Sur le mouvement d'une corde, qui au commencement n'a été ébranlée que dans une partie | Mém. Acad. Berlin 21 (1767) | 307–334 | Claude, 2026-12-24 | 10 | 5 |
+| [340](transcripts/E340/E340.tex) | Éclaircissemens plus détaillés sur la génération et la propagation du son, et sur la formation de l'écho | Mém. Acad. Berlin 21 (1767) | 335–363 | Claude, 2026-12-24 | 12 | 2 |
 | [345](transcripts/E345/E345.tex) | Integratio aequationis dx/√(A+Bx+Cx²+Dx³+Ex⁴) = dy/√(A+By+Cy²+Dy³+Ey⁴) | Novi Comm. Acad. Petrop. 12 (1768) | 3–16 | Claude, 2026-12-23 | 4 | 3 |
 | [346](transcripts/E346/E346.tex) | De arcubus curvarum aeque amplis eorumque comparatione | Novi Comm. Acad. Petrop. 12 (1768) | 17–41 | Claude, 2026-12-23 | 5 | 3 |
 | [349](transcripts/E349/E349.tex) | Disquisitio de vera lege refractionis radiorum diversicolorum | Novi Comm. Acad. Petrop. 12 (1768) | 166–194 | Claude, 2026-12-24 | 16 | 20 |
@@ -220,7 +222,9 @@
 | [394](transcripts/E394/E394.tex) | De partitione numerorum in partes tam numero quam specie datas | Novi Comm. Acad. Petrop. 14 (1770) | 168–187 | Claude, 2026-12-23 | 6 | 2 |
 | [395](transcripts/E395/E395.tex) | De inventione quotcunque mediarum proportionalium citra radicum extractionem | Novi Comm. Acad. Petrop. 14 (1770) | 188–214 | Claude, 2026-12-24 | 11 | 2 |
 | [399](transcripts/E399/E399.tex) | Réflexions sur les diverses manières dont on peut représenter le mouvement de la lune | Mémoires de l'académie des sciences de Berlin [19] (1770) | 180–193 | Claude (API), 2026-12-22 | 6 | 0 |
+| [400](transcripts/E400/E400.tex) | Considérations sur le problème des trois corps | Mém. Acad. Berlin 19 (1770) | 194–220 | Claude, 2026-12-24 | 18 | 7 |
 | [401](transcripts/E401/E401.tex) | Nouvelle manière de comparer les observations de la lune avec la théorie | Mém. Acad. Berlin 19 (1770) | 221–Pl. VIII | Claude (API), 2026-12-22 | 6 | 1 |
+| [402](transcripts/E402/E402.tex) | Du mouvement des absides des satellites de Jupiter | Mém. Acad. Berlin 19 (1770) | 311–338 | Claude, 2026-12-24 | 29 | 9 |
 | [403](transcripts/E403/E403.tex) | Des Herrn Leonhard Eulers nothige Berechnung zur Einrichtung einer Witwencasse | Neues Hamburgisches Magazin 43 (1770) | 3–13 | Claude (API), 2026-12-22 | 5 | 4 |
 | [405](transcripts/E405/E405.tex) | Solutio problematis, quo duo quaeruntur numeri, quorum productum tam summa quam differentia eorum sive auctum sive minutum fiat quadratum | Novi Comm. Acad. Petrop. 15 (1771) | 29–50 | Opus 5.5, 2026-12-06 | 18 | 9 |
 | [406](transcripts/E406/E406.tex) | Observationes circa radices aequationum | Novi commentarii academiae scientiarum Petropolitanae 15 (1771) | 51–74 | Claude (API), 2026-12-22 | 14 | 2 |
@@ -236,6 +240,7 @@
 | [436](transcripts/E436/E436.tex) | De vera tautochrona in fluido | Novi Comm. Acad. Petrop. 17 (1773) | 333–348 | Claude (API), 2026-12-22 | 6 | 7 |
 | [437](transcripts/E437/E437.tex) | De tautochrona in medio rarissimo, quod resistit in ratione multiplicata quacunque celeritatis | Novi Comment. Acad. Petrop. 17 (1773) | 349–361 | Claude (API), 2026-12-22 | 11 | 6 |
 | [438](transcripts/E438/E438.tex) | Dilucidationes de tautochronismo | Novi Comm. Acad. Petrop. 17 (1773) | 362–380 | Claude (API), 2026-12-22 | 5 | 2 |
+| [439](transcripts/E439/E439.tex) | De chordis vibrantibus disquisitio ulterior | Novi Comm. Acad. Petrop. 17 (1773) | 381–409 | Claude, 2026-12-24 | 15 | 1 |
 | [440](transcripts/E440/E440.tex) | Animadversiones in solutionem Bernoullianam de motu chordarum ex duabus partibus diversae crassitiei compositarum Tomo XVI Novorum Commentariorum | Novi Comm. Acad. Petrop. 17 (1773) | 410–421 | Claude (API), 2026-12-22 | 6 | 1 |
 | [441](transcripts/E441/E441.tex) | De motu vibratorio chordarum ex partibus quotcunque diversae crassitiei compositarum | Novi Comm. Acad. Petrop. 17 (1773) | 422–431 | Claude (API), 2026-12-22 | 6 | 3 |
 | [442](transcripts/E442/E442.tex) | De motu vibratorio chordarum crassitie utcunque variabili praeditarum | Novi Comm. Acad. Petrop. 17 (1773) | 432–448 | Claude (API), 2026-12-22 | 15 | 2 |
@@ -564,6 +569,7 @@
 | [838](transcripts/E838/E838.tex) | Tria capita ex opere quodam majori inedito de theoria lunae | Opera Postuma 2 (1862) | 365–390 | Claude (API), 2026-12-22 | 6 | 177 |
 | [839](transcripts/E839/E839.tex) | De atmosphaera lunae ex eclipsi colis annulari evicta | Opera Postuma 2 (1862) | 391–401 | Claude (API), 2026-12-22 | 1 | 250 |
 | [840](transcripts/E840/E840.tex) | De motu cometarum in orbitis parabolicis, solem in foco habentibus | Opera Postuma 2 (1862) | 402–415 | Claude (API), 2026-12-22 | 2 | 88 |
+| [841](transcripts/E841/E841.tex) | Recherche des inégalités causées au mouvement des planètes par des forces quelconques | Opera postuma 2 (1862) | 416–446 | Claude, 2026-12-24 | 34 | 12 |
 | [843](transcripts/E843/E843.tex) | Constructio Manometri densitatem aëris quovis tempore accurate monstrantis | Opera postuma 2 (1862) | 561–566 | Claude, 2026-12-22 | 2 | 14 |
 | [847](transcripts/E847/E847.tex) | De amplificatione campi apparentis in telescopiis | Opera Postuma 2 (1862) | 739–754 | Claude (API), 2026-12-22 | 6 | 58 |
 | [848](transcripts/E848/E848.tex) | De la construction des Microscopes | Opera Postuma 2 (1862) | 755–780 | Claude (API), 2026-12-22 | 10 | 133 |
