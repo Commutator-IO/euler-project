@@ -1,0 +1,2023 @@
+% Transcription — Leonhard Euler, E170, « Recherches sur les racines imaginaires des équations », Mémoires de l'académie
+% des sciences de Berlin 5 (written 1746, publ. 1751), pp. 222–288; Opera Omnia I.6, pp. 78–150 (Euler Archive page,
+% checked 2026-12-24; it also lists an English version, E170en.pdf, not consulted).
+% From the scan of the original printing: Euler Archive,
+% https://scholarlycommons.pacific.edu/euler-works/170/ (archives/E170.pdf, 67 PDF pages: PDF p. n = p. n+221; order and
+% numbers checked on the running heads; no page missing). Two pages are misnumbered: p. 227 is printed 228, p. 245 is
+% printed 175.
+% Pass: Claude, 2026-12-24 — first pass, unchecked against the scan by a human.
+% Normalised: long s; words broken across lines and pages joined, and words run together by the printer spaced; the
+% ornate beta as an ordinary beta; an equals sign repeated at a line break given once; the full stop between factors as a
+% raised dot; stray stops inside fractions dropped; exponents printed over a sign (1/n, n sqrt) in the usual place; the
+% root sign without a bar, as printed; the four roots of p. 239 are in black letter, as printed. The spelling and the
+% accents are uneven (même / méme / meme, étre / être) and kept so. §. 114 is given twice; §. 51 is printed 61.
+% Scan: page images of about 600 x 790 pixels only, so that enlarging adds nothing; the direction of an accent (é / ê / è)
+% is at the limit of legibility.
+% Checked (sympy, mpmath, exact integers): the factors of pp. 228 and 231; the reduction of p. 238; the binomials of
+% pp. 242, 245, 247 and the parity in Theorems VII, IX, X and §. 59; the third display of p. 249; the numbers of pp. 272
+% and 275; the sines, cosines, tangents and their inverses of pp. 279–288, on random values and in the special cases.
+% Second reading: every page of the text against its page image, formulas included (2026-12-24).
+% Not checked: the Opera Omnia text; d'Alembert's piece cited on p. 257.
+% Misprints kept with sic, each with a note: pp. 224, 227, 231 (six), 234, 239, 240–241 (sign of C, two), 241, 246,
+% 249 (two), 251, 252, 254 (two), 257, 261 (two), 262 (two), 263 (two), 268, 269, 272 (two), 275, 278, 279, 280 (two),
+% 281, 282, 286 (two), 288.
+% Slips that seem Euler's own, each with a note:
+%  - p. 231: the two factors with both roots positive hold only for a positive (a=-2, b=2 gives -4.472x for -2x).
+%  - p. 236: C=0 is not provided for; there u=0 may give imaginary alpha, beta (x^4+1), so that another u is needed.
+%  - p. 240: the sum of the products of the roots three by three is -C, and pqr=-C, not C; CC is not affected.
+%  - p. 244: "the other coefficients are real as soon as u is" fails when u is a multiple root (x^4+1, x^8+1, u=0).
+%  - p. 263 (and the conjecture of p. 264): the roots are taken to be expressible by radicals in every degree.
+%  - p. 272: 39° 42' 51'' 52''' 9'''' is the arc of length l2, not the arc whose cosine is l2; cos l2 has a wrong digit.
+%  - p. 280: sign of cos(a+bi)-cos(a-bi).
+%  - p. 287, §. 121: to the tangent q sqrt-1 belong only the even multiples of a right angle if qq<1, the odd if qq>1.
+%  - p. 288, §. 123: only lambda even, for the positive root sqrt(1-qq).
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\enestrom{170}
+\worktitle{Recherches sur les racines imaginaires des équations}
+\source{Mémoires de l'académie des sciences de Berlin 5 (1751)}
+\pages{222}{288}
+% Capitals upright in formulas, as printed.
+\makeatletter
+\@tfor\eu@l:=ABCDEFGHIJKLMNOPQRSTUVWXYZ\do{%
+  \expandafter\DeclareMathSymbol\expandafter{\eu@l}{\mathalpha}{operators}{\expandafter`\eu@l}}
+\makeatother
+\newcommand{\me}{\textsuperscript{me}}
+\newcommand{\etc}{\text{\&c.}}
+\newcommand{\head}[1]{\begin{center}{\large #1}\end{center}}
+\newcommand{\I}{\surd{-1}}
+\newcommand{\rad}[1]{\overset{#1}{\surd}}
+\newcommand{\tang}{\operatorname{tang}}
+\newcommand{\At}{\operatorname{A\,tang}}
+\newcommand{\Ac}{\operatorname{A\,cos}}
+\newcommand{\As}{\operatorname{A\,sin}}
+\newcommand{\ga}{\mathfrak{a}}
+\newcommand{\gb}{\mathfrak{b}}
+\newcommand{\gc}{\mathfrak{c}}
+\newcommand{\gd}{\mathfrak{d}}
+\setlength{\jot}{6pt}
+\setlength{\lineskip}{3pt}
+\setlength{\lineskiplimit}{2pt}
+\allowdisplaybreaks
+\raggedbottom
+\emergencystretch=3em
+\begin{document}
+\page[1]{222}
+
+\begin{center}
+{\Large\textsc{Recherches}}\\[3pt]
+{\large SUR LES RACINES IMAGINAIRES}\\[3pt]
+\textsc{des equations}\\[4pt]
+\textsc{par M. EULER.}\\[8pt]
+§. 1.
+\end{center}
+
+Toute équation algébrique étant délivrée des fractions \& des signes radicaux, se réduit toujours à cette forme générale:
+\[
+x^n+Ax^{n-1}+Bx^{n-2}+Cx^{n-3}+Dx^{n-4}+\dots+N=0
+\]
+où les lettres A.~B.~C.~D.\ $\dots$ N marquent des quantités constantes réelles, ou affirmatives ou negatives sans en
+exclure le zero. Les racines d'une telle équation sont les valeurs, qui étant mises pour $x$ produisent une équation
+identique $0=0$. Or si $x+\alpha$ est un diviseur ou facteur de la formule proposée, l'autre facteur étant indiqué par X, de
+sorte que l'équation ait cette forme $(x+\alpha)X=0$, il est clair que cela arrive si $x+\alpha=0$, ou $x=-\alpha$. D'où
+l'on voit que les racines d'une équation se trouvent en cherchant les diviseurs ou facteurs de cette meme équation; \&
+toutes les racines d'une équation se tireront de tous ses diviseurs simples de la forme $x+\alpha$.
+
+§. 2. Donc pour trouver toutes les racines d'une équation proposée, on n'a qu'à chercher tous les facteurs simples de la
+quantité: $x^n+Ax^{n-1}+Bx^{n-2}+Cx^{n-3}+\dots+N$; \& si nous posons ces facteurs:
+\[
+(x+\alpha)\ (x+\beta)\ (x+\gamma)\ (x+\delta)\ \etc
+\]
+il est d'abord clair que le nombre de ces facteurs doit être egal à l'exposant $n$; \& partant le nombre de toutes les
+racines qui seront: \page[2]{223}$x=-\alpha$; $x=-\beta$; $x=-\gamma$; $x=-\delta$; \&c.\ sera aussi égal à ce même exposant
+$n$, puisqu'un tel produit $(x+\alpha)$ $(x+\beta)$ $(x+\gamma)$ $(x+\delta)$ \&c.\ ne sauroit devenir égal à zero, à moins
+qu'un de ses facteurs n'evanouïsse. Toute équation donc de quelque degré qu'elle soit, aura toujours autant de racines, que
+l'exposant de sa plus haute puissance contient d'unités.
+
+§. 3. Or il arrive fort souvent que toutes ces racines ne sont pas des quantités réelles, \& que quelques unes, ou peut-étre
+toutes, sont des quantités imaginaires. On nomme quantité imaginaire, celle qui n'est ni plus grande que zero, ni plus
+petite que zero, ni égale à zero; ce sera donc quelque chose d'impossible, comme par exemple $\I$, ou en général $a+b\I$;
+puisqu'une telle quantité n'est ni positive, ni negative, ni zero. Ainsi cette équation $x^3-3xx+6x-4=0$ ayant ces trois
+racines $x=1$; $x=1+\surd{-3}$; \& $x=1-\surd{-3}$, les deux dernieres sont imaginaires, \& il n'y aura qu'une racine réelle
+$x=1$. D'où l'on voit, que si l'on ne vouloit comprendre sous le nom de racines que celles qui sont réelles, leur nombre
+seroit souvent beaucoup plus petit que le plus haut exposant de l'équation. Et partant quand nous disons que chaque équation
+a autant de racines, que l'exposant de son degré indique, cela se doit entendre de toutes ses racines tant réelles
+qu'imaginaires.
+
+§. 4. Nous concevons donc, que de quelque degré que soit l'équation proposée
+\[
+x^n+Ax^{n-1}+Bx^{n-2}+Cx^{n-3}+\dots+N=0
+\]
+elle puisse toujours étre représentée par une telle forme;
+\[
+(x+\alpha)\ (x+\beta)\ (x+\gamma)\ (x+\delta)\ \dots\ (x+\nu)=0
+\]
+où le nombre de ces facteurs simples soit $=n$. Et puisque ces facteurs étant multipliés actuellement ensemble doivent
+produire l'équation proposée, il est évident que les quantités A, B, C, D, $\dots$ N seront tellement déterminées par les
+quantités $\alpha$, $\beta$, $\gamma$, $\delta$, $\dots$ $\nu$, qu'il sera:
+
+\page[3]{224}\noindent
+$A=$ à la somme de ces quantités $\alpha$, $\beta$, $\gamma$, $\delta$, $\dots$ $\nu$\\
+$B=$ à la somme de tous leurs produits de deux à deux\\
+$C=$ à la somme de leurs produits de trois à trois.\\
+$D=$ à la somme de leurs produits de quatre à quatre\\
+\hspace*{6em}$\vdots$\\
+\hspace*{5.4em}\& enfin\\
+$N=$ au produit de toutes ensemble, $\alpha\beta\gamma\delta\dots\nu$.
+
+\noindent Donc puisque le nombre \sic{des}\note{Read \emph{de}.} ces égalités est $=n$, les valeurs des lettres $\alpha$,
+$\beta$, $\gamma$, $\delta$ $\dots$ $\nu$ en seront réciproquement déterminées.
+
+§. 5. Quoiqu'il semble que la connoissance des racines imaginaires d'une équation ne puisse avoir aucune utilité, vu
+qu'elles ne fournissent point de solutions de quelque probleme que ce soit: neantmoins il est fort important dans toute
+l'analyse de se rendre familier le calcul des quantités imaginaires. Car non seulement nous en acquerons une connoissance
+plus parfaite de la nature des équations; mais l'Analyse des infinis en tire des secours très considerables. Car toutes les
+fois qu'il se presente à intégrer une fraction, il en faut résoudre le dénominateur dans tous ses facteurs simples soit
+réels ou imaginaires, \& de là on tire enfin l'intégrale, qui quoiqu'elle renferme des logarithmes imaginaires, on a des
+moyens de les réduire à des arcs de cercle réels. Outre cela il arrive souvent qu'une expression, qui renferme des quantités
+imaginaires, soit neantmoins réelle, \& dans ces cas le calcul des imaginaires est absolument nécessaire.
+
+§. 6. Il est démontré dans l'Algebre, que lorsqu'une équation a des racines imaginaires, leur nombre est toujours pair, de
+sorte que toute équation ou n'aura point du tout des racines imaginaires, ou elle en aura deux, ou quatre, ou six, ou huit
+\&c.\ \& jamais le nombre de toutes les racines imaginaires d'une équation ne sauroit être impair. Mais on soutient de plus,
+que les racines imaginaires vont tellement de pair en pair, que tant la somme que le produit de deux devient réel. Ou ce qui
+revient au méme, si $x+y\I$ est un des facteurs imaginaires d'une équation, on soutient qu'il se trouvera toujours parmi les
+autres \page[4]{225}un tel facteur $x-y\I$ aussi imaginaire, qui étant multiplié par celui-là $x+y\I$ donne un produit
+réel. Or le produit de $x+y\I$ par $x-y\I$ étant $=xx+yy$, \& la somme $=2x$, il est clair que l'un \& l'autre sont des
+quantités réelles.
+
+§. 7. Pour mieux éclaircir cela, soit $2m$ le nombre des facteurs simples imaginaires d'une équation quelconque, puisqu'on
+sait que ce nombre est pair; \& on soutient qu'on peut toujours ranger ces facteurs tellement deux à deux, que leurs
+produits deviennent réels. Ainsi ces facteurs imaginaires au nombre de $2m$ se réduiront à des facteurs réels au nombre de
+$m$, \& ces derniers facteurs ne seront plus simples, mais de la forme $xx+px+q$: ils seront donc du second degré. On dit
+donc que toute équation, ne pouvant etre résoluë en des facteurs simples rééls, a toujours des facteurs réels du second
+degré. Cependant personne, à ce que je sache, n'a encore demontré assés rigoureusement la verité de ce sentiment: je
+tacherai donc d'en donner une démonstration, qui ne soit assujettie à aucune exception.
+
+§. 8. Or d'abord il est evident, que lorsqu'une équation n'a que deux facteurs simples imaginaires, leur produit est
+nécessairement réel. Car le produit de ces deux facteurs multiplié par le produit de tous les autres, qu'on suppose réels,
+doit produire l'équation proposée, c.~à d. une quantité réelle, ce qui seroit impossible, si le produit des deux facteurs
+imaginaires n'étoit pas réel. On voit de même, que si une équation a quatre racines imaginaires, toutes les autres étant
+réelles, le produit de ces quatre facteurs imaginaires sera aussi réél. Et en général quel que soit le nombre des facteurs
+imaginaires d'une équation, leur produit doit etre nécessairement une quantité réelle; donc si le nombre des facteurs
+imaginaires d'une équation est $=2m$, le produit de tous ces facteurs multipliés ensemble sera de cette forme:
+$x^{2m}+ax^{2m-1}+bx^{2m-2}+cx^{2m-3}+\etc$ où tous les coëfficiens $a$, $b$, $c$, \&c.\ sont des quantités réelles.
+
+§. 9. Il faut donc commencer par prouver, qu'une équation du quatrième dégré $x^4+ax^3+bx^2+cx+d=0$, dont
+\page[5]{226}toutes les racines sont imaginaires, est toujours résoluble en deux facteurs réels du second degré
+$(xx+px+r)(xx+qx+s)=0$; car si toutes les racines sont réelles, ou deux au moins, une telle résolution n'a aucune
+difficulté. Mais si toutes les quatre sont imaginaires la chose est non seulement moins evidente, mais il y a même des cas,
+qui ne paroissent pas admettre une telle résolution. Un très savant Géometre me proposa autrefois cette équation:
+\[
+x^4+2x^3+4x^2+2x+1=0
+\]
+par laquelle il vouloit prouver, que la résolution en deux facteurs réels n'étoit pas toujours possible. Et en effet il
+paroit d'abord fort difficile de combiner de ces quatre facteurs simples imaginaires tellement deux à deux ensemble, que
+leurs produits deviennent réels.
+
+§. 10. Le doute tiré de cette équation étant trop important, pour que je le puisse passer en donnant une démonstration
+générale de la propriété, dont il s'agit, je m'en vai déveloper plus soigneusement ce cas, avant que d'entreprendre cette
+demonstration. Et d'abord puisque les coëfficiens de cette équation, qui sont $1$, $2$, $4$, $2$, $1$ tiennent le même ordre,
+en commençant par le devant ou par l'arriere, il est certain que l'équation proposée est résoluble en deux facteurs de cette
+forme:
+\[
+(xx+px+1)\ (xx+qx+1)
+\]
+dont le produit $x^4+(p+q)x^3+(pq+2)xx+(p+q)x+1$ étant comparé avec la forme proposée $x^4+2x^3+4x^2+2x+1$ fournit ces deux
+égalités $p+q=2$ \& $pq+2=4$ ou $pq=2$. Donc il y aura $(p-q)^2=(p+q)^2-4pq=4-4\cdot2=-4$, \& partant $p-q=\surd{-4}=2\I$:
+d'où nous tirons ces valeurs:
+\[
+p=1+\I\qquad\text{\&}\qquad q=1-\I
+\]
+de sorte que l'équation proposée:
+\[
+x^4+2x^3+4x^2+2x+1=0
+\]
+
+\page[6]{227}est\note{The page is numbered 228 by mistake.} maintenant réduite à ces deux facteurs du second degré:
+\[
+\bigl(xx+(1+\I)x+1\bigr)\ \bigl(xx+(1-\I)x+1\bigr)=0
+\]
+qui sont à la verité imaginaires.
+
+§. 11. Mais pour décider s'il est possible ou non, de réduire cette équation à deux facteurs réels du second degré, il faut
+chercher ses quatre facteurs simples, pour voir si l'on en peut combiner autrement deux à deux, afin qu'on parvienne à des
+produits rééls. Or le premier facteur double $xx+(1+\I)x+1$ donne ces deux facteurs simples:
+\begin{align*}
+x+\tfrac12(1+\I)+\tfrac12\surd(2\I-4)&=0\\
+x+\tfrac12(1+\I)-\tfrac12\surd(2\I-4)&=0
+\end{align*}
+\& l'autre facteur double $xx+(1-\I)x+1$ donne ces deux facteurs simples:
+\begin{align*}
+x+\tfrac12(1-\I)+\tfrac12\surd(-2\I-4)&=0\\
+x+\tfrac12(1-\I)-\tfrac12\surd(-2\I-4)&=0.
+\end{align*}
+
+Il s'agit donc de voir, si le premier facteur simple étant multiplié par le troisieme ou le quatrieme produit un facteur
+double réel ou non? puisque nous voyons déjà, que le produit du premier par le second est imaginaire.
+
+§. 12. Cependant il n'est pas si aisé de reconnoitre si les produits, qu'on trouve par ces multiplications du premier facteur
+par le 3\me{} ou le 4\me{} sont réelles ou imaginaires, \& la difficulté nait des termes imaginaires $\surd(2\I-4)$ \&
+$\surd(-2\I-4)$, \sic{donc}\note{Read \emph{dont}.} on ne peut pas comparer l'imaginaire avec celui des autres nombres
+$1+\I$ \& $1-\I$. Or je remarque que la formule $\surd(2\I-4)$ peut se réduire à une telle forme $u+v\I$, \& alors l'autre
+formule $\surd(-2\I-4)$ deviendra égale à $u-v\I$. Car faisant ces égalités:
+\[
+\surd(2\I-4)=u+v\I\ \text{\&}\ \surd(-2\I-4)=u-v\I
+\]
+
+\page[7]{228}\& prenant les quarrés, on obtiendra celles-cy:
+\[
+2\I-4=uu-vv+2uv\I\ \text{\&}\ -2\I-4=uu-vv-2uv\I
+\]
+d'où l'on tirera: $-4=uu-vv$ \& $2\I=2uv\I$, ou bien $vv-uu=4$ \& $uv=1$. Et ensuite on formera:
+$(vv+uu)^2=(vv-uu)^2+4uuvv=16+4=20$; desorte que $vv+uu=\surd20=2\surd5$. De là on trouvera enfin $vv=\surd5+2$,
+$uu=\surd5-2$ \& par conséquent
+\[
+v=\surd(\surd5+2)\qquad\text{\&}\quad u=\surd(\surd5-2).
+\]
+
+§. 13. Ces deux valeurs de $v$ \& $u$ étant réelles, substituons les dans les expressions des quatre facteurs simples trouvés
+cy-dessus; \& ces facteurs deviendront:
+\begin{alignat*}{2}
+\text{I. }&x+\tfrac12(1+\I)+\tfrac12(u+v\I)&&=x+\tfrac12(1+u)+\tfrac12(1+v)\I\\
+\text{II. }&x+\tfrac12(1+\I)-\tfrac12(u+v\I)&&=x+\tfrac12(1-u)+\tfrac12(1-v)\I\\
+\text{III. }&x+\tfrac12(1-\I)+\tfrac12(u-v\I)&&=x+\tfrac12(1+u)-\tfrac12(1+v)\I\\
+\text{IV. }&x+\tfrac12(1-\I)-\tfrac12(u-v\I)&&=x+\tfrac12(1-u)-\tfrac12(1-v)\I
+\end{alignat*}
+Maintenant il est clair que le produit du premier par le troisieme devient effectivement réél, de même que celui du second par
+le quatrieme. Car on aura
+\begin{align*}
+\text{le produit du I par le III}&=\bigl(x+\tfrac12(1+u)\bigr)^2+\tfrac14(1+v)^2\\
+\text{le produit du II par le IV}&=\bigl(x+\tfrac12(1-u)\bigr)^2+\tfrac14(1-v)^2
+\end{align*}
+Voilà donc l'équation proposée:
+\[
+x^4+2x^3+4x^2+2x+1=0
+\]
+réduite à ces deux facteurs rééls du second degré
+\begin{align*}
+xx+(1+u)x+\tfrac12+\tfrac12(u+v)+\tfrac14(vv+uu)&=0\\
+xx+(1-u)x+\tfrac12-\tfrac12(u+v)+\tfrac14(vv+uu)&=0
+\end{align*}
+où est $v=\surd(\surd5+2)$; $u=\surd(\surd5-2)$ \& $vv+uu=2\surd5$.
+
+\page[8]{229}§. 14. Cet exemple nous conduit à un probleme plus général, qui ne manquera pas de nous éclaircir déjà
+considérablement sur le sujet en question. \textit{Ce probleme regarde cette équation du quatrieme degré, plus générale:}
+\[
+x^4+ax^3+(b+2)xx+ax+1=0
+\]
+\textit{qu'il faut résoudre en deux facteurs doubles ou du second degré, qui soient réels.}
+
+Posons dabord ces deux facteurs de la forme suivante
+\[
+(xx+px+1)\ (xx+qx+1)=0
+\]
+\& on voit d'abord qu'il faut qu'il soit:
+\[
+p+q=a\ \text{\&}\ pq=b\ \text{d'où l'on tirera}
+\]
+\[
+p=\frac{a+\surd(aa-4b)}{2}\ \text{\&}\ q=\frac{a-\surd(aa-4b)}{2}
+\]
+Donc toutes les fois que $aa>4b$ le probleme est resolu, vu que les deux facteurs supposés deviennent réels.
+
+§. 15. Mais lorsque $aa<4b$, ces deux facteurs seront imaginaires, \& ne satisferont pas à la question. Dans ces cas il faut
+considerer les facteurs simples qui seront:
+\begin{align*}
+\text{I. }&x+\tfrac12p+\tfrac12\surd(pp-4)=0\\
+\text{II. }&x+\tfrac12p-\tfrac12\surd(pp-4)=0\\
+\text{III. }&x+\tfrac12q+\tfrac12\surd(qq-4)=0\\
+\text{IV. }&x+\tfrac12q-\tfrac12\surd(qq-4)=0
+\end{align*}
+Posons $4b=aa+cc$, puisque $aa<4b$ \& on aura
+\[
+p=\frac{a+c\I}{2}\qquad\text{\&}\ q=\frac{a-c\I}{2}\ \text{donc:}
+\]
+\begin{align*}
+\surd(pp-4)&=\tfrac12\surd(aa-cc-16+2ac\I)\ \text{\&}\\
+\surd(qq-4)&=\tfrac12\surd(aa-cc-16-2ac\I)
+\end{align*}
+
+\page[9]{230}Ces deux formules étant imaginaires, soit:
+\begin{align*}
+\surd(aa-cc-16+2ac\I)&=u+v\I\ \text{\&}\\
+\surd(aa-cc-16-2ac\I)&=u-v\I
+\end{align*}
+\& de là nous tirerons:
+\[
+uu-vv=aa-cc-16\quad\text{\&}\ uv=ac
+\]
+
+§. 16. Ces égalités nous fournissant celle-ci;
+\[
+(uu+vv)^2=(aa-cc-16)^2+4aacc=(aa+cc)^2-32(aa-cc)+256
+\]
+donc $vv+uu=\surd\bigl((aa+cc)^2-32(aa-cc)+256\bigr)$\\
+or cette quantité irrationelle renfermant aprés le signe radical la somme de deux quarrés, sera toujours réelle, \& meme sa
+valeur sera plus grande que $aa-cc-16=uu-vv$ ou que $vv-uu=16+cc-aa$. Nous aurons donc les valeurs suivantes réelles pour $v$
+\& $u$, savoir:
+\begin{align*}
+v&=\surd\,\frac{\surd\bigl((aa+cc)^2-32(aa-cc)+256\bigr)+16+cc-aa}{2}\\
+u&=\surd\,\frac{\surd\bigl((aa+cc)^2-32(aa-cc)+256\bigr)-16-cc+aa}{2}
+\end{align*}
+\& remettant pour $cc$ sa valeur $4b-aa$, on aura
+\begin{align*}
+v&=\surd\Bigl(\surd\bigl(4bb-16(aa-2b)+64\bigr)+8+2b-aa\Bigr)\\
+u&=\surd\Bigl(\surd\bigl(4bb-16(aa-2b)+64\bigr)-8-2b+aa\Bigr)
+\end{align*}
+\begin{center}ou bien:\end{center}
+\begin{align*}
+v&=\surd\Bigl(2\surd\bigl((b+4)^2-4aa\bigr)+8+2b-aa\Bigr)\\
+u&=\surd\Bigl(2\surd\bigl((b+4)^2-4aa\bigr)-8-2b+aa\Bigr)
+\end{align*}
+
+§. 17. Ayant trouvé ces valeurs réelles pour $v$ \& $u$ dans le cas où $4b>aa$ ou $4b=aa+cc$, nos quatre facteurs simples
+imaginaires seront.
+
+\page[10]{231}\begin{alignat*}{2}
+\text{I. }&x+\tfrac14(a+c\I)+\tfrac14\text{\sic{$(u+v)\I$}}&&=x+\tfrac14(a+u)+\tfrac14(c+v)\I\\
+\text{II. }&x+\tfrac14\text{\sic{$(a-c\I)$}}-\tfrac14\text{\sic{$(u+v)\I$}}&&=x+\tfrac14(a-u)+\tfrac14(c-v)\I\\
+\text{III. }&x+\tfrac14\text{\sic{$(a+c\I)$}}+\tfrac14\text{\sic{$(u-v)\I$}}&&=x+\tfrac14(a+u)-\tfrac14(c+v)\I\\
+\text{IV. }&x+\tfrac14(a-c\I)-\tfrac14\text{\sic{$(u-v)\I$}}&&=x+\tfrac14(a-u)-\tfrac14(c-v)\I
+\end{alignat*}
+d'où\note{In all four lines the parenthesis is misplaced: read $(u+v\surd-1)$ and $(u-v\surd-1)$. Besides, read
+$(a+c\surd-1)$ in II and $(a-c\surd-1)$ in III, as the right-hand sides and §.~15 require.} il est clair que les produits du
+I.~facteur par le III \& du II par le IV sont rééls, devenant:
+\begin{gather*}
+xx+\tfrac12(a+u)x+\tfrac1{16}(aa+cc)+\tfrac1{16}(uu+vv)+\tfrac18(au+cv)\\
+xx+\tfrac12(a-u)x+\tfrac1{16}(aa+cc)+\tfrac1{16}(uu+vv)-\tfrac18(au+cv)
+\end{gather*}
+où il faut remarquer que $aa+cc=4b$; $vv+uu=4\surd\bigl((b+4)^2-4aa\bigr)$
+
+§. 18. Pour exprimer plus commodément la valeur de $au+cv$ cherchons en celle du quarré, $aauu+ccvv+2acuv$.
+\begin{align*}
+aauu&=2aa\surd\bigl((b+4)^2-4aa\bigr)-8aa-2aab+a^4\\
+ccvv&=\left.\begin{aligned}&{+8b}\\&{-2aa}\end{aligned}\right\}\surd\bigl((b+4)^2-4aa\bigr)
+ \begin{aligned}[t]{}+32b+8bb&-4aab\\-8aa&-2aab+a^4\end{aligned}\\
+2acuv&=2aacc=8aab-2a^4;\ \text{donc nous aurons}
+\end{align*}
+\[
+(au+cv)^2=8b\surd\bigl((b+4)^2-4aa\bigr)+32b-16aa+8bb
+\]
+\& la racine quarrée se trouvera:
+\[
+au+cv=2\surd\Bigl(2bb+8b-4aa+2b\surd\bigl((b+4)^2-4aa\bigr)\Bigr)
+\]
+\& partant les deux facteurs réels cherchés seront dans le cas $4b>aa$:\note{This holds for $a$ positive. Since $uv=ac$, the roots $u$ and $v$ have opposite signs when $a$ is negative and $c$ positive; the sign before the last root is then to be changed in both factors. (For $a=-2$, $b=2$ the product as printed has $-4.472x$ instead of $-2x$.)}
+\begin{align*}
+&xx+\tfrac12ax+\tfrac12x\surd\Bigl(2\surd\bigl((b+4)^2-4aa\bigr)-8-2b+aa\Bigr)\\
+&\quad+\tfrac14b+\tfrac14\surd\bigl((b+4)^2-4aa\bigr)
+ +\tfrac14\surd\Bigl(2bb+8b-4aa+2b\surd\bigl((b+4)^2-4aa\bigr)\Bigr)\\
+&xx+\tfrac12ax-\tfrac12x\surd\Bigl(2\surd\bigl((b+4)^2-4aa\bigr)-8-2b+aa\Bigr)\\
+&\quad+\tfrac14b+\tfrac14\surd\bigl((b+4)^2-4aa\bigr)
+ -\tfrac14\surd\Bigl(2bb+8b-4aa+2b\surd\bigl((b+4)^2-4aa\bigr)\Bigr)
+\end{align*}
+
+§. 19. Par ce cas particulier on comprendra plus aisément ce que je veux prouver en général, c'est que toute équation, de
+quelque \page[11]{232}degré qu'elle soit, est toujours résoluble en des facteurs réels ou simples ou doubles. Ou puisque deux
+facteurs simples joints ensemble produisent un facteur double, il faut démontrer que toute équation d'un degré pair comme
+\[
+x^{2m}+Ax^{2m-1}+Bx^{2m-2}+\etc\,\dots+N=0
+\]
+est résoluble en $m$ facteurs rééls doubles de la forme $xx+px+r$, \& qu'une équation d'un degré impair comme
+\[
+x^{2m+1}+Ax^{2m}+Bx^{2m-1}+\dots+N=0
+\]
+a premièrement un facteur simple réel, \& ensuite $m$ facteurs doubles aussi tous réels. Pour cet effet je déveloperai les
+propositions suivantes, qui conduiront à la démonstration de ce que je viens d'avancer.
+
+\head{Theoreme.\ I.}
+
+§. 20. \textit{Toute équation d'un degré impair dont la forme générale est:}
+\[
+x^{2m+1}+Ax^{2m}+Bx^{2m-1}+Cx^{2m-2}+\dots+N=0
+\]
+\textit{a toujours une racine reelle au moins, \& si elle en a plusieurs, leur nombre sera impair.}
+
+\begin{center}DEMONSTRATION.\end{center}
+
+Qu'on pose $x^{2m+1}+Ax^{2m}+Bx^{2m-1}+\dots+N=y$ \& qu'on considére la ligne courbe exprimée par cette équation: \& il est
+évident qu'a chaque abscisse $x$ ne répond qu'une seule appliquée $y$ qui sera toujours réelle; \& que là où l'appliquée $y$
+evanouit, la valeur de l'abscisse $x$ sera une racine de l'équation proposée. Donc cette équation aura autant de racines
+réelles qu'il y a d'endroits, où l'appliquée $y$ évanouit, ce qui arrive là, où la courbe traverse l'axe des abscisses;
+desorte que le nombre des racines réelles sera egal au nombre des intersections de la courbe avec l'axe, sur lequel on prend
+les abscisses. Pour juger donc du nombre de ces intersections, posons premierement l'abscisse $x$ positive \& infiniment
+grande ou $x=\infty$, \& il \page[12]{233}est clair, qu'il deviendra alors $y=\infty^{2m+1}=\infty$, d'où il s'ensuit que la
+branche de la courbe, qui répond aux abscisses positives infinies, se trouve au dessus de l'axe, puisque ses appliquées $y$
+sont positives. Or posant les abscisses negatives \& aussi infinies ou $x=-\infty$, il sera $y=(-\infty)^{2m+1}=-\infty$; donc
+les appliquées seront ici negatives, \& la branche de la courbe se trouvera au dessous de l'axe. Cette branche étant continue
+avec l'autre située au dessus de l'axe, il faut absolument que la courbe traverse quelque part l'axe, \& si elle le traverse
+en plusieurs points, le nombre de ces points doit être impair. D'où il s'ensuit que l'équation proposée aura necessairement
+une racine réelle au moins, \& si elle en a plusieurs, que leur nombre sera toujours impair, C.~Q.~F.~D.
+
+\begin{center}COROLLAIRE.\end{center}
+
+§. 21. Donc puisque le nombre de toutes les racines de l'équation proposée est $=2m+1$ ou impair, \& que le nombre des
+racines réelles est aussi impair, il s'ensuit que le nombre des racines imaginaires, s'il y en a, sera toujours pair.
+
+\head{Theoreme.\ II.}
+
+§. 22. \textit{Toute équation d'un degré pair, dont la forme générale est:}
+\[
+x^{2m}+Ax^{2m-1}+Bx^{2m-2}+\dots+N=0
+\]
+\textit{ou n'aura aucune racine réelle, ou si elle a des racines réelles, leur nombre sera toujours pair.}
+
+\begin{center}DEMONSTRATION.\end{center}
+
+Considérons encore la courbe exprimée par cette équation
+\[
+x^{2m}+Ax^{2m-1}+Bx^{2m-2}+\dots+N=y
+\]
+\page[13]{234}qui ne consistera que d'un seul trait continu, puisque à chaque abscisse $x$ il répond toujours une seule
+appliquée. Posons $x=+\infty$ \& il sera aussi $y=+\infty$; donc la branche de la courbe, qui répond aux abscisses positives
+infinies, sera située au dessus de l'axe. Or posant $x=-\infty$, on aura pareillement $y=(-\infty)^{2m}=+\infty$, de sorte que
+la branche de la courbe, qui repond aux abscisses negatives infinies, se trouvera aussi au dessus de l'axe. Donc il sera
+possible que la courbe ne traverse nulle part l'axe des abscisses; \& si elle passe quelque part par l'axe, pour descendre
+dans la région au dessous, il faut qu'elle y repasse pour retourner dans celle de dessus. Par conséquent si la courbe traverse
+l'axe, il faut que le nombre de toutes les intersections soit pair. Donc puisque chaque intersection donne une racine réelle
+de l'équation proposée, il s'ensuit ou qu'elle n'aura point du tout de racines réelles, ou si elle en a, que leur nombre sera
+toujours pair. C.~Q.~F.~D.
+
+\begin{center}COROLLAIRE.\end{center}
+
+§. 23. Puisque le nombre de toutes les racines, tant réelles qu'imaginaires, de l'équation proposée est $=2m$, \& partant
+pair, \& que le nombre des racines réelles, si elle en a, est aussi pair, il s'ensuit que le nombre des racines imaginaires,
+si elle en a, est aussi pair.
+
+\begin{center}SCHOLIE.\end{center}
+
+§. 24. Ces deux Theoremes avec leurs démonstrations sont déjà si connus, que j'aurois pu m'y rapporter sans les détailler.
+Mais comme ils renferment le fondement de toute la Theorie, dont il s'agit ici: que le nombre de toutes les racines
+imaginaires d'une équation quelconque est \sic{toujour}\note{Read \emph{toujours}.} pair: j'ai cru en devoir tirer le
+commencement; \& cela d'autant plus que le theoreme suivant, qui n'est pas si généralement connu, demande une démonstration
+semblable.
+
+\head{Theoreme III.}
+
+§. 25. \textit{Toute équation d'un degré pair quelconque, où le dernier terme, ou l'absolu, a une valeur negative, comme}
+
+\page[14]{235}\[
+x^{2m}+Ax^{2m-1}+Bx^{2m-2}+\dots-OO=0
+\]
+\textit{a toujours deux racines réelles au moins, l'une positive \& l'autre negative.}
+
+\begin{center}DEMONSTRATION.\end{center}
+
+Posant $x^{2m}+Ax^{2m-1}+Bx^{2m-2}+\dots-OO=y$ pour considérer la courbe exprimée par cette équation, nous venons de voir, que
+cette courbe s'etend des deux cotés à l'infini au dessus de l'axe. Or posant $x=0$, nous aurons $y=-OO$, \& partant le point
+de la courbe qui répond à $x=0$, sera au dessous de l'axe: il faut donc que la courbe passe de ce point de l'un \& l'autre
+coté par l'axe pour monter au dessus. Donc puisque chaque intersection donne une racine réelle de l'équation proposée, \& que
+de ces deux intersections l'une doit répondre à une abscisse $x$ affirmative, l'autre à une negative, il est certain que
+l'équation proposée aura au moins deux racines réelles, l'une positive, l'autre negative. C.~Q.~F.~D.
+
+\begin{center}COROLLAIRE.\end{center}
+
+§. 26. Cette démonstration nous fait aussi comprendre, que quand une équation semblable à la proposée aura plusieurs racines
+réelles positives, leur nombre sera impair, de même le nombre de toutes les racines réelles negatives sera aussi impair.
+
+\head{Theoreme IV.}
+
+§. 27. \textit{Toute équation du quatriéme degré, comme}
+\[
+x^4+Ax^3+Bx^2+Cx+D=0.
+\]
+\textit{se peut toujours décomposer en deux facteurs réels du second degré.}
+
+\begin{center}DEMONSTRATION.\end{center}
+
+On sait que posant $x=y-\frac14A$, cette équation se change dans une autre du même degré, où le second terme manque; \& comme
+cette transformation se peut toujours faire, supposons que dans l'équation \page[15]{236}proposée le second terme manque déjà,
+\& que nous ayons cette équation
+\[
+x^4+Bx^2+Cx+D=0
+\]
+à résoudre en deux facteurs réels du second degré; \& il est d'abord clair, que ces deux facteurs seront de cette forme
+\[
+(xx+ux+\alpha)\ (xx-ux+\beta)=0
+\]
+dont comparant le produit avec l'équation proposée, nous aurons:
+\[
+B=\alpha+\beta-uu;\ C=(\beta-\alpha)u;\ D=\alpha\beta
+\]
+d'où nous tirerons:
+\[
+\alpha+\beta=B+uu;\ \beta-\alpha=\frac{C}{u}
+\]
+\& partant $2\beta=uu+B+\dfrac Cu$, \& $2\alpha=uu+B-\dfrac Cu$\\
+ayant donc $4\alpha\beta=4D$, nous obtiendrons cette équation
+\begin{gather*}
+u^4+2Buu+BB-\frac{CC}{uu}=4D\quad\text{ou bien}\\
+u^6+2Bu^4+(BB-4D)uu-CC=0
+\end{gather*}
+d'où il faut chercher la valeur de $u$. Or puisque le terme absolu $-CC$ est essentiellement negatif, nous venons de démontrer,
+que cette équation a au moins deux racines réelles; prenant donc l'une ou l'autre pour $u$, les valeurs $\alpha$ \& $\beta$
+seront également réelles,\note{Provided that $u$ is not $0$. If $C=0$, the equation has the root $u=0$, for which $\frac Cu$ is $\frac00$ and $\alpha$, $\beta$ may be imaginary (as for $x^4+1$); but then $BB-4D<0$, and the equation $u^4+2Buu+BB-4D=0$ has another real root, which serves.} \& par conséquent les deux facteurs supposés du second degré $xx+ux+\alpha$ \& $xx-ux+\beta$ seront
+réels. C.~Q.~F.~D.
+
+\begin{center}COROLL.\quad I.\end{center}
+
+§. 28. Toute expression donc du quatriéme degré,
+\[
+x^4+Ax^3+Bx^2+Cx+D
+\]
+quoique tous ses quatre facteurs simples soient imaginaires, se peut toujours décomposer en deux facteurs réels du second
+degré: ou bien \page[16]{237}chacun des quatre facteurs simples a parmi les autres son compagnon, par lequel étant multiplié
+il produit un produit réel.
+
+\begin{center}COROLL.\quad II.\end{center}
+
+§. 29. Et, si une expression d'un degré quelconque n'a que quatre facteurs simples imaginaires, puisque leur produit est réel,
+\& compris dans cette forme $x^4+Ax^3+Bx^2+Cx+D$, il est aussi certain, que ce produit est résoluble en deux facteurs réels du
+second degré, dont chacun renferme deux facteurs simples imaginaires.
+
+\begin{center}COROLL.\quad III.\end{center}
+
+§. 30. De là il est aussi évident, qu'une équation quelconque du cinquiéme degré est toujours résoluble en trois facteurs
+réels, dont un est simple \& deux doubles ou du second degré. Car cette équation ayant une racine réelle, aura un facteur
+simple réel, \& l'autre facteur étant du quatriéme degré, se décompose en deux facteurs doubles réels.
+
+\begin{center}COROLL.\quad IV.\end{center}
+
+§. 31. La résolution des équations en facteurs réels, ou simples ou doubles, est donc prouvée pour les équations du cinquiéme
+degré \& pour tous les degrés inferieurs. Mais ce theoreme n'est pas suffisant à prouver cette résolution pour aucun degré
+superieur, à moins que le nombre des racines imaginaires ne soit plus petit que $6$. Car alors ce nombre sera ou $4$, ou $2$,
+ou $0$, \& dans tous ces cas la possibilité de cette résolution est evidente.
+
+\begin{center}SCHOLIE\quad I.\end{center}
+
+§. 32. J'ai déjà prouvé cy dessus que cette équation du quatriéme degré, $x^4+ax^3+(b+2)x^2+ax+1=0$, qui n'est qu'un cas
+particulier de la générale de ce degré, que je viens de considérer ici, est toujours résoluble en deux facteurs réels du second
+degré. Or cette résolution, qui a été assez embarrassante dans le cas $4b>aa$, se déduit immediatement de la methode employée
+dans ce theoreme, sans avoir égard à la forme des racines imaginaires. Cet usage me paroit assez important, pour que je fasse
+l'application de la
+\page[17]{238}résolution générale à ce cas. Or pour éviter les fractions posons $a=4c$ \& $b>4cc$, de sorte que l'équation à
+résoudre soit:
+\[
+x^4+4cx^3+(b+2)xx+4cx+1=0.
+\]
+Maintenant pour ôter le second terme soit $x=y-c$ \& notre équation prendra cette forme:
+\[
+y^4+(2+b-6cc)y^2+(8c^3-2bc)y+1-2cc+bcc-3c^4=0
+\]
+dont supposant les facteurs réels du second degré
+\[
+(yy+uy+\alpha)\ (yy-uy+\beta)=0
+\]
+à cause de
+\[
+B=2+b-6cc;\ C=8c^3-2bc;\ \text{\&}\ D=1-2cc+bcc-3c^4
+\]
+pour trouver $u$ nous aurons cette équation à résoudre:
+\[
+u^6+(4+2b-12cc)u^4+(bb+4b-16bcc-16cc+48c^4)u^2-4cc(4cc-b)^2=0
+\]
+qui étant divisée par $uu+b-4cc$ donne
+\[
+u^4+(4+b-8cc)u^2+16c^4-4bcc=0
+\]
+Or le premier facteur $uu+b-4cc$ étant posé $=0$, ne donne que des valeurs imaginaires pour $u$, à cause de $b>4cc$: donc il
+faut chercher quelque valeur réelle de l'autre équation, d'où l'on tire
+\[
+uu=-2-\tfrac12b+4cc\pm\surd\bigl((2+\tfrac12b)^2-16cc\bigr)
+\]
+\& la valeur réelle de $u$ sera:
+\[
+u=\surd\Bigl(\surd\bigl((2+\tfrac12b)^2-16cc\bigr)-2-\tfrac12b+4cc\Bigr)
+\]
+ou bien remettant $aa$ pour $16cc$
+\[
+u=\tfrac12\surd\Bigl(2\surd\bigl((b+4)^2-4aa\bigr)-8-2b+aa\Bigr)
+\]
+d'où l'on trouve les mêmes facteurs, qui ont été assignés cy-dessus.
+
+\begin{center}SCHOLIE\quad II.\end{center}
+
+§. 33. La force de la démonstration de ce Theoreme revient à ce que l'inconnue $u$ se detérmine par une équation du 6\me{}
+degré, \& que le dernier terme de cette équation est essentiellement negatif. \page[18]{239}L'une \& l'autre de ces deux
+circonstances se peut découvrir par le seul raisonnement, sans qu'on ait besoin de chercher l'équation méme, qui renferme
+l'inconnue $u$. Donc puisque dans la suite, où je passerai à des équations de plus hauts degrés, il seroit trop difficile \&
+même impossible de trouver l'équation, par laquelle l'inconnue $u$ est déterminée; il sera important de découvrir les deux
+circonstances mentionnées par le seul raisonnement, pour l'équation proposée du quatriéme degré, afin de frayer le chemin pour
+mettre en usage ce méme raisonnement, lorsque l'équation proposée sera d'un plus haut degré.
+
+Soit donc l'équation proposée dégagée déjà du second terme
+\[
+x^4+Bx^2+Cx+D=0
+\]
+\& posant les quatre racines de cette \sic{équations}\note{Read \emph{équation}.}
+\[
+x=\ga;\quad x=\gb;\quad x=\gc;\quad x=\gd
+\]
+il est d'abord clair que la somme de ces quatre racines
+\[
+\ga+\gb+\gc+\gd\ \text{sera égale à zero.}
+\]
+
+Ensuite posant en général un des facteurs doubles de cette équation $xx-ux+\beta$ ou $xx-ux+\beta=0$, il est certain que $u$
+sera la somme de deux racines quelconques des quatre supposées $\ga$, $\gb$, $\gc$, $\gd$. Donc cette lettre $u$ regardée
+comme notre inconnüe peut avoir autant de valeurs differentes, qu'il y a de diverses combinaisons de deux lettres prises de
+ces quatre $\ga$, $\gb$, $\gc$, $\gd$. Or ce nombre de combinaisons étant comme on sait $=\dfrac{4\cdot3}{1\cdot2}=6$, la
+lettre $u$ est susceptible de $6$ valeurs differentes, \& non de plusieurs. Donc la lettre $u$ sera déterminée par une équation
+du 6\me{} degré, qui aura les six racines suivantes:
+\begin{alignat*}{3}
+\text{I. }&u=\ga+\gb;&\quad\text{II. }&u=\ga+\gc;&\quad\text{III. }&u=\ga+\gd\\
+\text{IV. }&u=\gc+\gd;&\quad\text{V. }&u=\gb+\gd;&\quad\text{VI. }&u=\gb+\gc
+\end{alignat*}
+Donc puisque $\ga+\gb+\gc+\gd=0$, si nous posons les trois premiéres de ces six racines:
+\[
+\text{I. }u=p;\qquad\text{II. }u=q;\qquad\text{III. }u=r
+\]
+
+\page[19]{240}les trois derniéres seront:
+\[
+\text{IV. }u=-p;\quad\text{V. }u=-q;\quad\text{VI. }u=-r
+\]
+de sorte que le negatif de chaque valeur de $u$ sera aussi une valeur de $u$.
+
+Sachant maintenant ces six racines, l'équation qui les fournira toutes sera:
+\[
+(u-p)\ (u-q)\ (u-r)\ (u+p)\ (u+q)\ (u+r)=0
+\]
+ou combinant par toutes les deux ensemble, dont l'une est la negative de l'autre, nous aurons:
+\[
+(uu-pp)\ (uu-qq)\ (uu-rr)=0.
+\]
+ce qui donnera une équation du sixieme degré, ou toutes les puissances impaires de $u$ manquent, tout comme nous l'avons
+trouvée dans la démonstration du Theoreme.
+
+Mais je remarque de plus, que le dernier terme constant de cette équation sera $=-pp\cdot-qq\cdot-rr\cdot=-ppqqrr$, lequel
+étant donc un quarré avec le signe $-$, sera essentiellement negatif. D'où il s'ensuit que cette équation aura necessairement
+au moins deux racines réelles, dont l'une ou l'autre prise pour $u$ donnera un facteur réel double de l'équation proposée.
+Voila donc une autre demonstration du Theoreme proposé, à laquelle seront semblables celles des theoremes suivans.
+
+Or on m'objectera sans doute, que j'ai supposé ici, que la quantité $pqr$ étoit une quantité réelle, \& que son quarré
+$ppqqrr$ étoit affirmatif; ce qui étoit encore douteux, vu que les racines $\ga$, $\gb$, $\gc$, $\gd$, étant imaginaires, il
+pourroit bien arriver, que le quarré de la quantité $pqr$, qui en est composée, fût negatif. Or je reponds à cela, que ce cas
+ne sauroit jamais avoir lieu; car quelque imaginaires que soient les racines $\ga$, $\gb$, $\gc$, $\gd$, on sait pourtant qu'il
+doit y avoir
+\begin{gather*}
+\ga+\gb+\gc+\gd=0\\
+\ga\gb+\ga\gc+\ga\gd+\gb\gc+\gb\gd+\gc\gd=B\\
+\ga\gb\gc+\ga\gb\gd+\ga\gc\gd+\gb\gc\gd=\text{\sic{$C$}}\\
+\ga\gb\gc\gd=D
+\end{gather*}
+\page[20]{241}ces\note{With $x=\mathfrak a$, \dots\ as roots, the sum of the products three by three is $-C$, not $C$; with
+$\mathfrak a+\mathfrak b+\mathfrak c+\mathfrak d=0$ it equals $pqr$, so that $pqr=-C$ in the next lines as well. The square
+$ppqqrr=CC$, which alone matters, is not affected.} quantités B.~C.~D. étant réelles. Mais puisque $p=\ga+\gb$; $q=\ga+\gc$;
+$r=\ga+\gd$, leur produit
+\[
+pqr=(\ga+\gb)\ (\ga+\gc)\ (\ga+\gd)
+\]
+est déterminable, comme on sait, par les quantités B, C, D, \& sera par conséquent réel: tout comme nous avons vu, qu'il est
+effectivement \sic{$pqr=C$}, \& $ppqqrr=CC$. On reconnoitra aisément de même, que dans les plus hautes équations cette méme
+circonstance doit avoir lieu, \& qu'on ne sauroit me faire des objections de ce coté contre les démonstrations suivantes.
+
+\head{Theoreme V.}
+
+§. 34. \textit{Toute équation du 8\me{} degré est toujours résoluble en deux facteurs réels du quatriéme degré.}
+
+\begin{center}\sic{DEMONSTATION}.\note{Read \emph{DEMONSTRATION}.}\end{center}
+
+Ayant fait évanouir le second terme, l'équation proposée du 8\me{} degré aura cette forme:
+\[
+x^8+Bx^6+Cx^5+Dx^4+Ex^3+Fx^2+Gx+H=0
+\]
+dont les deux facteurs du quatriéme degré en général seront
+\begin{gather*}
+x^4-ux^3+\alpha x^2+\beta x+\gamma=0\\
+x^4+ux^3+\delta x^2+\varepsilon x+\zeta=0
+\end{gather*}
+Si nous égalons le produit de ces deux facteurs à l'équation proposée, nous obtiendrons $7$ egalités, c'est à dire précisément
+autant qu'il y a de coëfficiens inconnus $u$, $\alpha$, $\beta$, $\gamma$, $\delta$, $\varepsilon$, $\zeta$. De ces égalites on
+eliminera successivement les lettres $\alpha$, $\beta$, $\gamma$, $\delta$, $\varepsilon$, $\zeta$, ce qui se pourra faire,
+comme on sait, sans qu'on ait besoin d'aucune extraction de racine; de sorte que les valeurs de ces lettres seront toutes
+exprimées réellement par les quantités connuës B, C, D, E, F, G, H, \& l'inconnuë $u$: \& enfin on parviendra à une équation,
+qui ne renfermera plus que l'inconnuë $u$ avec les quantités connuës, de laquelle il faut chercher la valeur de $u$; \& cette
+valeur étant trouvée réelle, les valeurs des lettres eliminées \page[21]{242}$\alpha$, $\beta$, $\gamma$, \&c.\ seront aussi
+réelles, \& partant les deux facteurs supposés du quatriéme degré également réels.
+
+Il s'agit donc de trouver l'équation, qui nous détermine la valeur de $u$. Or en général $u$ exprimera la somme de quatre
+racines quelconques de l'équation proposée, dont le nombre de toutes les racines étant $=8$, la lettre $u$ aura autant de
+valeurs differentes, qu'il y a de diverses combinaisons de $4$ racines prises des huit de l'équation; ainsi le nombre de toutes
+les valeurs de $u$ sera $=\dfrac{8\cdot7\cdot6\cdot5\cdot}{1\cdot2\cdot3\cdot4\cdot}=70$. \& partant l'inconnuë $u$ sera
+déterminée par une équation du 70\me{} degré. De plus si nous supposons que $p$ soit une des valeurs de $u$, $p$ sera la somme
+de quelques quatre racines de l'équation proposée, \& la somme des autres quatre sera $=-p$, puisque la somme de toutes les
+huit racines est $=0$. Ainsi si $u-p$ est un facteur de l'équation du 70\me{} degré, $u+p$ en sera un aussi, \& partant
+joignant ces deux facteurs ensemble, $uu-pp$ sera un facteur double ou du second degré de ladite équation du 70\me{} degré. Par
+conséquent cette équation aura $35$ facteurs de la forme $uu-pp$, ou elle sera un tel produit
+\[
+(uu-pp)\ (uu-qq)\ (uu-rr)\ (uu-ss)\ \etc
+\]
+le nombre de ces facteurs étant $=35$. Donc le dernier terme ou le terme absolu de cette équation sera le produit de $35$
+quarrés negatifs, \& par conséquent aussi un quarré negatif comme $-ppqqrrss$ \&c.\ à cause du nombre $35$ impair. Or la racine
+de ce quarré, $pqrs$ \&c.\ est une quantité réelle déterminable par les coëfficiens B, C, D, E, \&c de l'équation proposée, \&
+partant son quarré $ppqqrrss$ \&c.\ une quantité positive. Donc le coëfficient inconnu $u$ étant déterminé par une équation du
+70\me{} degré, dont le dernier terme est essentiellement negatif, cette équation aura au moins deux valeurs réelles, dont l'une
+étant posée pour $u$ fournira un facteur réel du 4\me{} degré de l'équation proposée, qui sera par conséquent résoluble en deux
+facteurs réels du 4\me{} degré. C.~Q.~F.~D.
+
+\page[22]{243}
+\begin{center}COROLL.\ I.\end{center}
+
+§. 35. Or chaque facteur du 4\me{} degré étant résoluble en deux facteurs réels du second degré, il s'ensuit que toute équation
+du huitiéme degré est toujours résoluble en quatre facteurs réels du second degré de la forme $xx+px+q$.
+
+\begin{center}COROLL.\ II.\end{center}
+
+§. 36. On voit aussi que toute équation du neuviéme degré est résoluble en un facteur simple réel \& quatre facteurs doubles ou
+du second degré également réels.
+
+\begin{center}COROLL.\ III.\end{center}
+
+§. 37. Cette proposition nous fait aussi voir, que la même résolution en facteurs réels ou simples ou doubles, doit avoir lieu
+dans toutes les équations du 6\me{} ou 7\me{} degré. Car on n'a qu'à multiplier une telle équation, ou par $xx$, ou par $x$,
+pour la réduire au huitiéme degré.
+
+\begin{center}SCHOLIE.\ I.\end{center}
+
+§. 38. Ayant multiplié une équation du sixiéme degré par $xx$, pour avoir une du 8\me{} degré, les deux facteurs du 4\me{} degré
+de celle-cy renfermeront ce multiplicateur $xx$, qu'il en faut par conséquent retrancher, pour avoir les facteurs de l'équation
+proposée du 6\me{} degré. Or il arrivera, ou que l'un des deux facteurs du 4\me{} degré contiendra $xx$, ou que chacun en
+contienne $x$: dans le premier cas on aura aprés la division par $xx$ un facteur réel du second degré \& un du 4\me; qui étant
+séparé en deux du second, on aura les trois facteurs doubles de l'équation proposée. Or dans l'autre cas divisant chaque facteur
+par $x$, on obtiendra deux facteurs réels du 3\me{} degré, dont chacun renferme un facteur simple réel: de sorte que dans l'un
+\& l'autre cas l'équation du 6\me{} degré se résout en facteurs réels, ou simples, ou doubles. On verra de même, que les
+équations du 7\me{} degré sont également résolubles en tels facteurs, puisqu'on sait que ces équations ont toujours un facteur
+simple réel, par lequel étant divisées elles seront réduites à des équations du 6\me{} degré.
+
+\page[23]{244}
+\begin{center}SCHOLIE.\ 2.\end{center}
+
+§. 39. S'il paroit encore douteux, si après avoir trouvé une valeur réelle de $u$, les autres coëfficiens $\alpha$, $\beta$,
+$\gamma$, $\delta$, \&c.\ seront aussi déterminés par des expressions réelles; vu qu'il pourroit arriver que quelques uns
+renfermeroient des quantités irrationelles, qui pourroient devenir imaginaires. Mais pour lever ce doute, on n'a qu'à regarder
+$u$ comme une quantité dejà connuë, desorte que le nombre des égalites, auxquelles il faut satisfaire, surpasse d'une unité le
+nombre des inconnuës $\alpha$, $\beta$, $\gamma$, $\delta$, \&c.\ qui sont à déterminer. Ainsi on éliminera l'une après l'autre
+de ces quantités, tant que cela se pourra faire sans extraire des racines; cela étant fait, il restera un certain nombre
+d'égalités, \& le nombre des inconnuës sera d'une unité moindre. Supposons qu'il reste encore à déterminer quelques inconnuës,
+dont chacune monte dans les équations a plusieurs dimensions. Dans ce cas on peut toujours combiner deux égalités tellement
+ensemble, qu'il en résulte une, où l'inconnuë à déterminer n'aura pas plus d'une dimension, \& de là on tirera sa valeur par une
+expression rationelle. Suivant cette methode on parviendra enfin à deux égalités, qui contiennent la derniere quantité inconnuë,
+\& à quelque dignité qu'elle y monte, on a dans l'algébre des moyens d'en former par la voïe de combinaison d'autres équations,
+où les puissances de l'inconnuë seront successivement abbaissées, \& enfin on parviendra à une équation, dans laquelle ne se
+trouvera que la premiere puissance de l'inconnuë, qui en sera par conséquent déterminée par une expression rationelle; laquelle
+étant substituée dans les valeurs des autres coëfficiens déjà trouvées, fournira aussi pour ceux-cy des expressions rationelles.
+De sorte que lorsqu'on aura trouvé pour $u$ une valeur réelle, les valeurs de tous les autres coëfficiens le deviendront aussi
+nécessairement.\note{Not always: when the value of $u$ is a multiple root of its equation the rational expressions may become
+$\frac00$. Thus $x^4+1=(xx+\surd-1)(xx-\surd-1)$ and $x^8+1=(x^4+\surd-1)(x^4-\surd-1)$ both have the real value $u=0$, with
+imaginary $\alpha$, $\beta$, \dots\ (another real $u$ does serve in each case: $u=\pm\surd2$ for $x^4+1$).}
+
+\head{Theoreme VI.}
+
+§. 40. \textit{Toute équation du 16\me{} degré est toujours résoluble en deux facteurs réels du 8\me{} degré.}
+
+\page[24]{245}
+\begin{center}DEMONSTRATION.\note{The page is numbered 175 by mistake.}\end{center}
+
+Ayant fait évanouïr le second terme de l'équation, elle aura cette forme $x^{16}+Bx^{14}+Cx^{13}+Dx^{12}+\etc\ \dots=0$. \& le
+nombre des coëfficients B, C, D, \&c.\ sera $=15$. Supposant donc ses deux facteurs du 8\me{} degré.
+\begin{gather*}
+x^8-ux^7+\alpha x^6+\beta x^5+\gamma x^4+\delta x^3+\varepsilon x^2+\zeta x+\eta=0\\
+x^8+ux^7+\theta x^6+\iota x^5+\varkappa x^4+\lambda x^3+\mu x^2+\nu x+\xi=0
+\end{gather*}
+si l'on égale le produit de ces deux facteurs à l'équation proposée, on obtiendra $15$ egalités, desquelles il faut chercher les
+valeurs des coëfficients $u$, $\alpha$, $\beta$, $\gamma$, $\delta$, \&c.\ dont le nombre est aussi $=15$, de sorte que c'est un
+probleme déterminé. Donc si nous pour le commencement regardons le coëfficient $u$ comme connu, nous aurons une egalité de plus,
+que des inconnües $\alpha$, $\beta$, $\gamma$, $\delta$, \&c.\ \& partant on en pourra tirer leurs valeurs déterminées par $u$ \&
+B, C, D, E, \&c.\ sans avoir besoin d'aucune extraction de racine: ces valeurs seront donc rationnelles \& par conséquent aussi
+réelles pourvu qu'on ait une valeur réelle pour $u$. Tout revient donc à démontrer, qu'il est toujours possible de trouver une
+valeur réelle pour le coëfficient $u$. Or ayant eliminé successivement toutes les lettres $\alpha$, $\beta$, $\gamma$, $\delta$,
+\&c.\ on parviendra enfin à une équation composée des coëfficiens connus B, C, D, E, \&c.\ \& de l'inconnuë $u$, qui y montera à
+un certain degré de dimensions, dont l'exposant se conclura par ce raisonnement. La quantité $u$ marquant en général la somme de
+$8$ racines quelconques prises des $16$ racines de l'équation proposée, il est clair par les regles des combinaisons, que la
+quantité $u$ est susceptible d'autant de valeurs differentes, qu'il y a d'unités dans cette formule:
+\[
+\frac{16\cdot15\cdot14\cdot13\cdot12\cdot11\cdot10\cdot9}{1\cdot2\cdot3\cdot4\cdot5\cdot6\cdot7\cdot8}=12870
+\]
+Donc l'équation, qui déterminera les valeurs de l'inconnuë $u$ sera nécessairement du 12870\me{} degré. Or puisque la somme de
+toutes les $16$
+\page[25]{246}racines de l'équation proposée est $=0$, si la somme de $8$ quelconques, c.~à.~d. une valeur de $u$ est $=p$, la
+somme des $8$ autres sera $=-p$, \& partant $-p$ est aussi une valeur de $u$. Ou bien si $u-p$ est un facteur de l'équation, qui
+détermine $u$, $u+p$ en sera aussi un facteur, donc leur produit $uu-pp$ renfermant les deux racines $p$ \& $-p$ en sera aussi un
+facteur. Par conséquent cette équation sera composée de $\frac12\cdot12870=6435$ facteurs de la forme $uu-pp$, ou elle sera le
+produit de tels facteurs:
+\[
+(uu-pp)\ (uu-qq)\ (uu-rr)\ (uu-ss)\ \etc=0
+\]
+le nombre de ces facteurs étant $=6435$. Or ce nombre étant impair le dernier terme ou l'absolu de cette équation sera
+$=-ppqqrrss$ \&c. Posant donc $pqrs$ \&c.\ $=P$, il est certain, que P est déterminable par les coëfficiens B, C, D, E, \&c.\ en
+sorte qu'il en est une fonction rationnelle, \& partant réelle. Donc le dernier terme de notre équation, qui doit servir à
+déterminer $u$, sera $=-PP$, c.~à.~d. il sera essentiellement negatif. De la il s'ensuit que cette équation aura nécessairement au
+moins deux racines réelles, l'une affirmative \& l'autre negative, qui par conséquent étant prises pour $+u$ \& $-u$ fourniront
+deux facteurs réels du 8\me{} degré de l'équation proposée. C.~Q.~F.~D.
+
+\begin{center}COROLL.\quad I.\end{center}
+
+§. 41. Donc puisque chacun de ces deux facteurs du 8\me{} degré est résoluble en $4$ facteurs réels du 2 degré, il est clair que
+toute équation du 16 degré est résoluble en $8$ facteurs doubles réels: \& une équation du 17\me{} degré ayant certainement un
+facteur simple réel, elle aura outre cela encore $8$ facteurs doubles réels.
+
+\begin{center}COROLL.\quad II.\end{center}
+
+§. 42. La même résolubilité en facteurs réels, ou simples, ou doubles, aura aussi lieu en toutes les équations d'un degré
+\sic{inferieures}\note{Read \emph{inferieur}.} que le 16\me. Car multipliant une telle équation par $x$, ou $x^2$, ou $x^3$ \&c.\
+pour l'elever au 16 degré, on en cherchera les $8$ facteurs doubles réels, desquels retranchant les facteurs $x$, qui y ont été
+introduits par \page[26]{247}la multiplication, on aura les facteurs réels de la proposée, qui seront ou simples ou doubles.
+
+\begin{center}COROLL.\quad III.\end{center}
+
+§. 43. Il est donc démontré, que toutes les équations, qui ne surpassent pas le 17\me{} degré, sont toujours résolubles en
+facteurs réels, ou simples, ou doubles.
+
+\begin{center}SCHOLIE.\end{center}
+
+§. 44. Si nous examinons la force de ces démonstrations, nous trouverons qu'elle consiste en ce que l'équation finale qui
+renferme la seule inconnüe $u$, devient d'un degré pair \& que son dernier terme est un quarré negatif; ce qui est arrivé dans la
+résolution des équations du 4\me, 8\me{} \& 16\me{} degré. On s'appercevra de même, que la derniere circonstance du terme absolu
+negatif ne sauroit avoir lieu, à moins que l'exposant du degré de l'équation pour $u$ ne soit un tel nombre pair comme $2n$, que
+sa moitié $n$ est un nombre impair: car le dernier terme étant le produit de $n$ quarrés negatifs, deviendroit positif, si $n$
+étoit un nombre pair. Et c'est la raison que notre démonstration ne sauroit étre appliquée à des équations du 12\me{} ou 20\me{}
+degré; car si nous voulions opérer de la même maniere sur une équation par exemple du 20 degré, en la décomposant en deux facteurs
+du 10 degré comme $x^{10}+ux^9+\etc$ \& $x^{10}-ux^9+\etc$ aprés avoir fait évanouïr le second terme, on verroit que la quantité
+$u$ dût etre déterminée par une équation du
+\[
+\frac{20\cdot19\cdot18\cdot17\cdot16\cdot15\cdot14\cdot13\cdot12\cdot11}{1\cdot2\cdot3\cdot4\cdot5\cdot6\cdot7\cdot8\cdot9\cdot10}
+=4\cdot11\cdot13\cdot17\cdot19\ \text{degré}
+\]
+dont la moitié étant encore un nombre pair, produiroit le dernier terme de l'équation affirmatif, \& on n'en sauroit plus tirer la
+conclusion dont nous avons besoin. Or pour peu que nous réflechissons sur cette circonstance, nous trouverons, que le dernier terme
+ne devient nécessairement negatif, que lorsque l'équation proposée est d'un degré, dont l'exposant est une puissance de $2$, \&
+partant la maniere de \page[27]{248}démontrer, dont je me sers ici, n'aura lieu aprés, que dans les équations du 32\me{} \& 64\me{}
+\& 128\me{} \&c.\ degré. Or ces cas sont suffisans pour notre dessein, puisqu'ayant démontré la résolubilité en facteurs réels pour
+des équations d'un degré quelconque, elle vaut aussi pour toutes les équations d'un degré inferieur.
+
+\head{Theoreme VII.}
+
+§. 45. \textit{Toute équation d'un degré, dont l'exposant est une puissance du binaire comme $2^n$ ($n$ étant un nombre entier plus
+grand que $1$) est résoluble en deux facteurs réels du degré $2^{n-1}$.}
+
+\begin{center}DEMONSTRATION.\end{center}
+
+Ayant fait évanouir le second terme l'équation dont il s'agit, sera de cette forme:
+\[
+x^{2^n}+Bx^{2^n-2}+Cx^{2^n-3}+Dx^{2^n-4}+\etc=0.
+\]
+ou le nombre des coëfficiens B, C, D, \&c.\ est $=2^n-1$. Supposons maintenant les deux facteurs cherchés:
+\begin{gather*}
+x^{2^{n-1}}-ux^{2^{n-1}-1}+\alpha x^{2^{n-1}-2}+\beta x^{2^{n-1}-3}+\etc=0\\
+x^{2^{n-1}}+ux^{2^{n-1}-1}+\lambda x^{2^{n-1}-2}+\mu x^{2^{n-1}-3}+\etc=0
+\end{gather*}
+où le nombre des coëfficiens à déterminer $u$, $\alpha$, $\beta$, \&c.\ est aussi $=2^n-1$. Or la comparaison du produit de ces deux
+facteurs avec la proposée fournit autant d'égalités, de sorte que toutes les lettres $\alpha$, $\beta$, $\gamma$, \&c.\ se pourront
+déterminer par les connuës B, C, D, \&c.\ \& $u$ reellement sans extraction de racines; or enfin pour déterminer l'inconnuë $u$, on
+parviendra à une équation, qui aura pour exposant de son degré,
+\[
+\frac{2^n(2^n-1)(2^n-2)(2^n-3)(2^n-4)\dots(2^{n-1}+1)}{1\cdot\;2\cdot\;3\cdot\;4\cdot\;5\;\dots\;2^{n-1}}
+\]
+\page[28]{249}comme on sait par les regles de combinaison. Soit N cet exposant du degré de l'équation pour $u$, \& en renversant
+l'ordre des facteurs du denominateur, on aura:
+\[
+N=\frac{2^n}{2^{n-1}}\cdot\frac{\text{\sic{$2^2$}}-1}{2^{n-1}-1}\cdot\frac{2^n-2}{2^{n-1}-2}\cdot\frac{2^n-3}{2^{n-1}-3}
+\cdot\frac{2^n-4}{2^{n-1}-4}\ \dots\ \frac{2^{n-1}+1}{1}.
+\]
+\& abaissant\note{In the second numerator above, read $2^n$. In the next display the fourth fraction, which comes from
+$\frac{2^n-4}{2^{n-1}-4}$, should be $\frac{2^{n-2}-1}{2^{n-3}-1}$. The third display is correct.} chaque fraction aux plus petits
+termes:
+\[
+N=2\cdot\frac{2^n-1}{2^{n-1}-1}\cdot\frac{2^{n-1}-1}{2^{n-2}-1}\cdot\frac{2^n-3}{2^{n-1}-3}
+\cdot\text{\sic{$\dfrac{2^{n-1}-1}{2^{n-2}-1}$}}\ \dots\ \frac{2^{n-1}+1}{1}.
+\]
+Or il est seur que ce nombre N est entier, \& puisque tant le produit des numerateurs que des denominateurs est impair, ce nombre
+sera impairement pair, ou sa moitié un nombre impair: il sera donc en commençant par la derniere fraction:
+\[
+\tfrac12N=\frac{2^{n-1}+1}{1}\cdot\frac{2^{n-2}+1}{1}\cdot\frac{2^{n-1}+3}{3}\cdot\frac{2^{n-3}+1}{1}\cdot
+\frac{2^{n-1}+5}{5}\ \dots\ \frac{2^n-1}{2^{n-1}-1}.
+\]
+Mais puisque le second terme de l'équation proposée manque, si $p$ est une racine $u$, il en sera $-p$ aussi une racine, \& partant
+$uu-pp$ un facteur double, \& le nombre de tous les facteurs de cette forme sera $=\frac12N$ c.~à.~d. un nombre impair. Par
+conséquent le dernier terme de l'équation pour $u$ sera un quarré negatif, ce qui est une marque que cette équation renferme au
+moins deux valeurs réelles, l'une pour $u$ \& l'autre pour $-u$; d'où l'on formera deux facteurs réels du degré $2^{n-1}$ de
+l'équation proposée. C.~Q.~F.~D.
+
+\begin{center}COROLL.\quad I.\end{center}
+
+§. 46. Toute équation donc du 32\me{} degré est résoluble en deux facteurs réels du 16\me{} degré, \& partant par le theoreme
+précédent aussi résoluble en $16$ facteurs réels du second degré. Ce qui doit s'entendre aussi de toutes les équations au dessous du
+32\me{} degré, qu'on pourra par ce moyen décomposer en facteurs réels ou simples ou doubles.
+
+\page[29]{250}
+\begin{center}COROLL.\quad II.\end{center}
+
+§. 47. Puisque ensuite toute équation du 64\me{} degré est résoluble en deux facteurs réels du 32\me{} degré, toutes les équations,
+qui n'excedent pas le 64\me{} ou 65\me{} degré, seront aussi résolubles en facteurs réels tous, ou simples, ou doubles.
+
+\begin{center}COROLL.\quad III.\end{center}
+
+§. 48. De la même maniere on étendra cette résolubilité en facteurs réels, ou simples, ou doubles, successivement aux équations du
+128\me, 256\me, 512\me{} \&c.\ degré; de sorte qu'il est à présent certain, que toute équation de quelque haut degré qu'elle soit,
+est toujours résoluble en facteurs réels, ou simples, ou du second degré.
+
+\begin{center}SCHOLIE.\end{center}
+
+§. 49. Voilà donc une démonstration complette de la proposition, qu'on suppose communément dans l'analyse \& principalement dans le
+calcul integral; par laquelle on prétend, que toute fonction rationnelle d'une variable $x$ comme $x^m+Ax^{m-1}+Bx^{m-2}+\etc$ se
+peut toujours résoudre en facteurs réels ou simples de la forme $x+p$ ou doubles de la forme $xx+px+q$. C'est de la possibilité de
+cette résolution, qu'on a tiré cette belle \& importante conséquence, que l'integrale d'une telle formule differentielle
+$\dfrac{P\,dx}{Q}$, où P \& Q marquent des fonctions rationnelles quelconques de $x$, se peut toujours exprimer, ou algébriquement,
+ou par des logarithmes, ou par des arcs de cercle. Or pour ce qui regarde la solidité de la démonstration, que je viens de donner de
+cette belle propriété des équations, je crois qu'on n'y trouvera rien à redire, après qu'on aura bien pesé les remarques, que j'y ai
+ajoutées; cependant en cas qu'on voulut faire des difficultés de reconnoitre la bonté de ces démonstrations, je m'en vai ajouter
+quelques propositions rélatives à ce sujet, qui ne sont pas dépendantes des précedentes, \& dont la verité servira à lever tous les
+doutes qu'on pourroit encore avoir.
+
+\page[30]{251}
+\head{Theoreme VIII.}
+
+§. 50. \textit{Toute équation du 6\me{} degré a au moins un facteur réel du second degré, indépendamment des démonstrations
+précedentes.}
+
+\begin{center}DEMONSTRATION.\end{center}
+
+Soit l'équation proposée du 6\me{} degré
+\[
+x^6+Ax^5+Bx^4+Cx^3+Dx^2+Ex\mathrel{\text{\sic{$\mp$}}}F=0
+\]
+dont\note{Read $+F$.} un facteur double quelconque soit $xx-ux+v$; l'autre facteur sera donc du quatrieme degré comme;
+\[
+x^4+\alpha x^3+\beta x^2+\gamma x+\delta
+\]
+\& on comprend, que si l'un est réel, l'autre le doit être aussi. Le produit de ces deux facteurs devant être egal à la proposée, on
+parviendra à $6$ égalités, d'ou il faut déterminer les coëfficiens supposés $u$, $v$, $\alpha$, $\beta$, $\gamma$, $\delta$, \&
+cette détermination se pourra faire, comme j'ai dejà remarqué par des expressions rationelles, jusques à la derniere, qui soit du
+coëfficient $u$, dont il faudra tirer la valeur d'une équation d'un certain nombre de degrés; de sorte que si l'on pourra trouver une
+valeur réelle de $u$, celles des autres coëfficiens $\alpha$, $\beta$, $\gamma$, \&c.\ deviendront aussi réelles, \& partant aussi
+les facteurs supposés mêmes. Il s'agit donc de considerer l'équation, qui déterminera $u$, pour voir si elle contient des valeurs
+réelles. Or il est clair, qu'en général $u$ est la somme de deux racines quelconques de l'équation proposée; \& partant elle sera
+susceptible d'autant de valeurs differentes, qu'il y a d'unités dans cette formule $\dfrac{6\cdot5}{1\cdot2}=15$. Donc il faut
+absolument que l'équation pour déterminer $u$ contienne $15$ valeurs differentes, ni plus ni moins; \& ainsi cette équation sera du
+15\me{} degré, c.~à.~d. d'un degré impair. Elle aura donc seurement une racine réelle, qui étant posée pour $u$ nous fournira un
+facteur réel du second degré $xx-ux+v$ de l'équation proposée du 6\me{} degré. C.~Q.~F.~D.
+
+\page[31]{252}
+\begin{center}COROLLAIRE.\end{center}
+
+§. \sic{61}.\note{Read 51.} Toute équation donc du sixiéme degré peut toujours se résoudre en deux facteurs réels, dont l'un est du
+second \& l'autre du quatriéme degré: \& puisque celui-cy est résoluble en deux facteurs réels du second degré, on aura trois
+facteurs réels doubles, dont l'équation du 6\me{} degré est composée.
+
+\begin{center}SCHOLIE.\end{center}
+
+§. 52. Je suppose ici la possibilité de résoudre une équation du 4\me{} degré en deux facteurs réels doubles, quoique mon dessein
+soit de rendre cette proposition \& quelques suivantes indépendantes des démonstrations precedentes. Car quand même on douteroit de
+leur solidité, ce doute ne sauroit rouler, que sur les équations du 8\me, 16\me{} \&c.\ degré; puisque la démonstration pour les
+équations du 4\me{} degré est tout à fait accomplie, ayant même déduit l'équation, d'où il faut déterminer l'inconnuë $u$, par les
+opérations algébriques, ce qui ne pouvoit pas s'executer dans les équations d'un plus haut degré, où il faloit avoir recours à
+quelques principes particuliers. Il est donc remarquable, que la résolution d'une équation du 6\me{} degré est prouvée ici par celle
+du 4\me{} degré, au lieu que suivant les theoremes precedens, il n'a pas été permis de reconnoitre la possibilité de cette
+résolution, qu'après avoir démontré celle des équations du 8\me{} degré. Maintenant donc nous sommes convaincus, que toute équation du
+sixiéme degré est résoluble en trois facteurs doubles réels, quand même il seroit impossible de résoudre pareillement les équations du
+8\me{} degré. Or la methode dont je me suis servi ici pour prouver la résolution des équations du 6\me{} degré, s'etend également à
+toutes les équations d'un degré, dont l'exposant est un nombre impairement pair, ou dont la moitié est un nombre impair; comme je
+ferai voir dans le theoreme suivant. Au reste il est ici encore à remarquer, qu'en vertu de ce theoreme aussi toute équation du 7\me{}
+degré est résoluble en un facteur simple \& trois doubles, tous réels.
+
+\page[32]{253}
+\head{Theoreme IX.}
+
+§. 53. \textit{Toute équation d'un degré, dont l'exposant est un nombre de cette forme $4n+2$, a toujours au moins un facteur réel du
+second degré, \& cela indépendamment des démonstrations superieures.}
+
+\begin{center}DEMONSTRATION.\end{center}
+
+L'équation proposée étant de cette forme:
+\[
+x^{4n+2}+Ax^{4n+1}+Bx^{4n}+Cx^{4n-1}+\etc\,\dots=0
+\]
+soit un de ses facteurs doubles quelconque $xx-ux+v$, \& il est certain que $u$ sera la somme de deux racines quelconques de
+l'équation proposée. Or le nombre de toutes les racines étant $=4n+2$, si l'on en combine deux, le nombre de toutes les combinaisons
+possibles sera $=\dfrac{(4n+2)}{1}\,\dfrac{(4n+1)}{2}=(2n+1)(4n+1)$; \& la lettre $u$ sera susceptible d'autant de valeurs; ou bien
+$u$ se déterminera par une équation d'un degré dont l'exposant $=(2n+1)(4n+1)$, qui étant impair cette équation aura nécessairement
+une racine réelle, qui étant mise pour $u$ donnera le facteur double $xx-ux+v$ réel. D'où il s'ensuit que toute équation d'un degré
+$4n+2$ a toujours au moins un facteur réel du second degré. C.~Q.~F.~D.
+
+\begin{center}COROLL.\quad I.\end{center}
+
+§. 54. Donc si une équation du huitiéme degré est résoluble en $4$ facteurs doubles réels, toute équation du 10\me{} degré pourra étre
+résolue en $5$ facteurs doubles réels, \& pour prouver cela on n'a pas besoin de recourir aux équations du 16\me{} degré, comme
+auparavant.
+
+\begin{center}COROLL.\quad II.\end{center}
+
+§. 55. Et si toute équation du degré $2^m$ est résoluble en $2^{m-1}$ facteurs doubles réels, ce theoreme prouve la résolubilité en
+facteurs doubles réels des équations du degré $2^m+2$. Et de plus les équations des degrés $2^m+1$ \& $2^m+3$ permettront aussi la
+résolution en
+\page[33]{254}facteurs réels, ou simples, ou doubles, puisqu'étant d'un degré impair elles ont au moins un facteur simple réel.
+
+\head{Theoreme X.}
+
+§. 56. \textit{Toute équation d'un degré, dont l'exposant est un nombre de la forme $8n+4$, a au moins un facteur réel du quatrieme
+degré; \& cela indépendamment des démonstrations superieures.}
+
+\begin{center}DEMONSTRATION.\end{center}
+
+Si l'on pose un facteur quelconque du 4\me{} degré
+\[
+x^4-ux^3+\alpha x^2+\beta x+\gamma
+\]
+le coëfficient $u$ sera la somme de $4$ racines quelconques de l'equation proposée. Or cette équation ayant $8n+4$ racines, le nombre
+de toutes les valeurs possibles, dont la quantité $u$ est susceptible, est
+$=\dfrac{(8n+4)}{1}\,\dfrac{(8n+3)}{2}\,\dfrac{(8n+2)}{3}\,\dfrac{(8n+1)}{4}
+=\dfrac{(2n+1)(8n+3)(4n+1)(8n+1)}{3}$, \& partant la quantité $u$ sera déterminée par une équation du même degré: \& il est clair que
+l'exposant de ce \sic{degté}\note{Read \emph{degré}.} étant un nombre entier sera impair. Donc cette équation aura au moins une racine
+réelle, qui étant mise pour $u$ les autres coëfficiens $\alpha$, $\beta$, $\gamma$, en seront aussi déterminés réellement, \& on
+obtiendra un facteur réel du quatrième degré. C.~Q.~F.~D.
+
+\begin{center}COROLL.\ I.\end{center}
+
+§. 57. Donc puisqu'un facteur réel du 4\me{} degré est incontestablement résoluble en deux facteurs réels du second degré, toute
+équation d'un degré $8n+4$ aura \sic{certainemeut}\note{Read \emph{certainement}.} deux facteurs doubles réels, au moins, \& les équations du $8n+5$\me{} degré auront outre
+cela un facteur simple réel de plus.
+
+\begin{center}COROLL.\quad II.\end{center}
+
+§. 58. Les équations du 12\me{} degré étant de ce nombre, auront donc deux facteurs doubles réels, \& le troisiéme facteur sera du
+8\me{} \page[34]{255}degré. Donc si celui-ci est résoluble en $4$ facteurs doubles réels, on aura en tout $6$ facteurs doubles réels,
+sans qu'on ait besoin de monter aux équations du 16\me{} degré pour prouver cela.
+
+\begin{center}SCHOLIE.\end{center}
+
+§. 59. On prouvera par un semblable raisonnement, que toute équation d'un degré $16n+8$ a un facteur réel du 8\me{} degré au moins, \&
+on passera de même aux équations de $32n+16$, $64n+32$, $128n+64$ \&c.\ dimensions pour prouver qu'elles ont au moins un facteur réel
+du 16\me, ou du 32\me, ou du 64\me{} degré, \&c. De là on tirera cette conséquence, que toutes les équations depuis le 8\me{} degré
+jusqu'au 16\me{} se peuvent résoudre en facteurs réels, ou simples, ou doubles, en ne supposant que la résolution des équations du
+4\me{} \& 8\me{} degré, \& en general la résolution de toute équation se pourra faire, sans qu'on ait besoin de la réduire à un degré
+plus haut, comme nous avons été obligé de faire, en n'employant que la résolution des équations, dont l'exposant du degré est une
+puissance du binaire. Combinant donc ces deux manieres de démontrer ensemble, on ne balancera plus d'accorder ce Theoreme général, que
+toute équation algébrique, de quelque degré qu'elle soit, est toujours résoluble en facteurs réels, ou simples, ou doubles. Cependant
+il faut avouër, qu'il est pour la pluspart impossible d'executer cette résolution, ou d'assigner actuellement ces facteurs réels;
+puisque dès qu'une équation passe le quatrième degré, les regles de l'algébre ne sont plus suffisantes à nous découvrir les racines.
+Mais pour le bùt, qu'on a en vuë en établissant ce Theoreme général, il suffit qu'on soit asseuré, qu'une telle résolution est toujours
+possible, quoiqu'on ne la puisse jamais executer.
+
+\head{Theoreme XI.}
+
+§. 60. \textit{Si une équation algébrique, de quelque degré qu'elle soit, a des racines imaginaires, chacune sera comprise dans cette
+formule générale $M+N\I$, les lettres $M$ \& $N$ marquant des quantités réelles.}
+
+\page[35]{256}
+\begin{center}DEMONSTRATION.\end{center}
+
+Soit l'équation proposée quelconque du degré $n$:
+\[
+x^n+Ax^{n-1}+Bx^{n-2}+Cx^{n-3}+\etc=0
+\]
+de sorte que le nombre de toutes ses racines soit $=n$. Qu'on décompose cette équation dans tous ses facteurs réels, qui seront ou
+simples de la forme $x-p=0$, ou du second degré de la forme $xx-2px+q=0$; \& toutes les racines se trouveront par la résolution des
+égalités, que ces facteurs, étant posés $=0$, fournissent. Or chaque facteur simple ou l'équation $x-p=0$ donne une racine réelle
+$x=p$; \& chaque facteur double ou l'équation $xx-2px+q=0$ renferme deux racines
+\[
+x=p+\surd(pp-q)\quad\text{\&}\quad x=p-\surd(pp-q)
+\]
+qui seront aussi réelles si $pp>q$. Mais si $pp<q$, soit $q=pp+rr$, \& il sera $\surd(pp-q)=\surd{-rr}=r\I$; donc ces deux racines
+seront imaginaires, savoir:
+\[
+x=p+r\I\quad\text{\&}\quad x=p-r\I
+\]
+Ayant donc démontré, qu'il est toujours possible de résoudre toute équation en facteurs, ou simples, ou doubles réels, toutes les
+racines seront aussi, ou réelles, ou imaginaires de la forme $M+N\I$, où M \& N sont des quantités réelles, de sorte que l'imaginaire,
+qui y entre, n'est contenu que dans la forme $\I$. C.~Q.~F.~D.
+
+\begin{center}COROLL.\ I.\end{center}
+
+§. 61. Si donc parmi les racines imaginaires d'une équation quelconque, se trouve une $x=p+r\I$, il s'y trouvera aussi certainement
+celle-cy $x=p-r\I$; ce qui est evident tant de la démonstration de ce theoreme, que de la nature du signe radical $\I$, qui renferme
+essentiellement aussi bien le signe $+$ que le signe $-$: de sorte que connoissant une racine imaginaire d'une équation quelconque,
+l'autre se découvre d'elle-meme.
+
+\page[36]{257}
+\begin{center}COROLL.\ II.\end{center}
+
+§. 62. Ayant déjà fait voir que le nombre de toutes les racines imaginaires, qu'une équation quelconque contient, est pair, chaque
+racine imaginaire $x=p+r\I$ aura parmi les autres son compagnon $x=p-r\I$, qui lui appartient plus que toutes les autres; vu que tant
+la somme de ces deux racines $2p$, que leur produit $pp+rr$, sont des quantités réelles.
+
+\begin{center}COROLL.\ III.\end{center}
+
+§. 63. De là il est aussi clair que si $x-p-r\I$ est un facteur imaginaire d'une équation quelconque, la formule $x-p+r\I$ en sera
+aussi un facteur. Et ces deux facteurs joints ensemble donneront un facteur double réel de la même équation, lequel sera $xx-2px+pp+rr$.
+
+\begin{center}SCHOLIE.\end{center}
+
+§. 64. On comprend de là réciproquement, que si l'on pouvoit démontrer, que toutes les racines imaginaires d'une équation quelconque
+eussent nécessairement la forme $M+N\I$, il seroit aisé d'en démontrer, que toute équation fut aussi résoluble en facteurs réels, ou
+simples, ou du second degré. Car les racines réelles fourniroient toujours autant de facteurs simples réels, \& chaque racine
+imaginaire $x=p+r\I$ étant jointe avec sa compagne \sic{$x-p-r\I$}\note{Read $x=p-r\surd-1$.} produiroit un facteur double réel
+$xx-2px+pp+rr$; de sorte que si une équation du degré $n=\alpha+2\beta$, avoit $\alpha$ racines réelles, \& $2\beta$ racines
+imaginaires, dont chacune fut de la forme $M+N\I$, il seroit démontré, que cette équation eut $\alpha$ facteurs simples réels, \&
+$\beta$ facteurs doubles réels. Or il paroit très vraisemblable que toute racine imaginaire, quelque compliquée qu'elle soit, est
+toujours réductible à la forme $M+N\I$, \& Mr.~d'Alembert a prouvé cela dans son excellente piece sur le Calcul intégral, qui se trouve
+dans le II. Volume de nos Memoires, d'une telle maniere qu'il n'y reste plus le moindre doute. Cependant comme il a emploïé dans sa
+demonstration des quantités infiniment petites, quoique cette considération n'en puisse \page[37]{258}pas diminuer la force, je tacherai
+de tirer aussi de cette source une démonstration rigoureuse du theoreme général, auquel cette piece est destinée, sans avoir recours à
+des quantités infiniment petites. Or pour cet effet j'aurai besoin de quelques Theoremes préliminaires.
+
+\head{Theoreme XII.}
+
+§. 65. \textit{Toute fonction, qui est formée, ou par addition, ou par soustraction, ou par multiplication, ou par division d'autant de
+formules imaginaires de cette forme $M+N\I$ que ce soit, sera toujours comprise dans la même forme $M+N\I$, les lettres $M$ \& $N$
+marquant des quantités réelles.}
+
+\begin{center}DEMONSTRATION.\end{center}
+
+Qu'on s'imagine plusieurs formules imaginaires de la forme indiquée, lesquelles soient:
+\[
+\alpha+\beta\I;\ \gamma+\delta\I;\ \varepsilon+\zeta\I;\ \eta+\theta\I;\ \etc
+\]
+\& est il d'abord clair, qu'en ajoutant ces formules ensemble, ou en retranchant quelques unes, l'expression qui en résulte sera toujours
+comprise dans cette forme $M+N\I$. Il est aussi clair que si l'on multiplie deux ou plusieurs de ces formules ensemble, le produit sera
+toujours contenu dans la formule $M+N\I$: car le produit de deux $\alpha+\beta\I$ \& $\gamma+\delta\I$ étant
+$\alpha\gamma-\beta\delta+(\alpha\delta+\beta\gamma)\I$, a la forme $M+N\I$, laquelle étant outre cela multipliée par
+$\varepsilon+\zeta\I$ donnera encore cette forme, \& ainsi de suite. Il ne s'agit donc plus que de la division: or il est clair que ce
+cas se réduit toujours à une telle fraction $\dfrac{A+B\I}{C+D\I}$, où tant le numerateur que le denominateur est déjà composé par les
+trois premiéres opérations, l'addition, la soustraction \& la multiplication, d'autant de formules imaginaires de la forme $M+N\I$ qu'on
+voudra. Or cette fraction se réduira à une autre, dont le denominateur sera réel, en multipliant \page[38]{259}en haut \& en bas par
+$C-D\I$; car alors on aura $\dfrac{AC+BD+(BC-AD)\I}{CC+DD}$, de sorte que posant M pour $\dfrac{AC+BD}{CC+DD}$ \& N pour
+$\dfrac{BC-AD}{CC+DD}$, on aura cette forme $M+N\I$. Par conséquent cette forme demeure inalterée, par quelques opérations qu'on joigne
+ensemble autant de formules imaginaires de la forme $M+N\I$ qu'on voudra. C.~Q.~F.~D.
+
+\begin{center}COROLL.\quad I.\end{center}
+
+§. 66. De là il est aussi evident que toutes les puissances, dont l'exposant est un nombre entier positif, d'une formule imaginaire
+$A+B\I$, auront toujours la même forme $M+N\I$; puisque ces puissances se forment par la multiplication.
+
+\begin{center}COROLL.\quad II.\end{center}
+
+§. 67. Ensuite, puisque la puissance $(A+B\I)^n$ est contenuë dans la forme $M+N\I$, si $n$ est un nombre entier positif, la même forme
+aura lieu si $n$ est un nombre entier negatif. Car ayant
+\[
+(A+B\I)^{-n}=\frac{1}{(A+B\I)^n}=\frac{1}{M+N\I}
+\]
+cette forme se réduit à $\dfrac{M-N\I}{MM+NN}$.
+
+\begin{center}COROLL.\ III.\end{center}
+
+§. 68. La forme générale $M+N\I$ comprend aussi toutes les quantités réelles, lorsqu'on pose $N=0$. Donc joignant ensemble par les
+quatre opérations mentionnées, non seulement des formules imaginaires de la forme $M+N\I$, mais aussi des réelles, le produit sera
+toujours compris dans la forme $M+N\I$.
+
+\begin{center}COROLL.\quad IV.\end{center}
+
+§. 69. Il peut aussi arriver que ce produit, quoiqu'il soit formé des formules imaginaires, devient réel, les imaginaires se détruisant
+\page[39]{260}mutuellement, ou rendant $N=0$. Ainsi le produit de $\alpha+\beta\I$ par $\alpha-\beta\I$ est réel; \& on sait que
+$(-1+\surd{-3})^3=8$.
+
+\head{Theoreme XIII.}
+
+§. 70. \textit{De quelque puissance qu'on extraye la racine, ou d'une quantité réelle, ou d'une imaginaire de la forme $M+N\I$, les
+racines seront toujours, ou réelles, ou imaginaires de la même forme $M+N\I$.}
+
+\begin{center}DEMONSTRATION.\end{center}
+
+Soit $n$ l'exposant de la puissance dont il faut extraire la racine, de sorte qu'on ait à considérer les valeurs, ou de $\rad{n}a$, ou de
+$\rad{n}(a+b\I)$. Or puisque celle-cy se change en celle-là, si $b=0$, il suffit de prouver que $\rad{n}(a+b\I)$ ou
+$(a+b\I)^{\frac1n}$ est contenu dans la forme $M+N\I$, quelque grand que soit le nombre $n$. Pour prouver cela, qu'on cherche un angle
+$\Phi$ tel que sa tangente soit $=\dfrac ba$, ou posant $\surd(aa+bb)=c$, qu'on prenne l'angle $\Phi$ tel, que son sinus soit
+$=\dfrac bc$ \& le cosinus $=\dfrac ac$: on aura donc $a+b\I=c(\cos\Phi+\I\cdot\sin\Phi)$, puisque $\cos\Phi=\dfrac ac$ \&
+$\sin\Phi=\dfrac bc$. Or il est démontré qu'une puissance quelconque d'une telle forme, comme $(\cos\Phi+\I\cdot\sin\Phi)^m$ est
+$=\cos m\Phi+\I\cdot\sin m\Phi$, quelque nombre qu'on signifie par la lettre $m$, soit qu'il soit affirmatif, ou negatif, ou entier, ou
+rompu, ou même irrationnel. Cela posé on aura
+$(a+b\I)^{\frac1n}=\rad{n}(a+b\I)=c^{\frac1n}(\cos\Phi+\I\cdot\sin\Phi)^{\frac1n}
+=\Bigl(\cos\dfrac1n\Phi+\I\cdot\sin\dfrac1n\Phi\Bigr)\rad{n}c$. Donc puisque $c=\surd(aa+bb)$ est une quantité réelle \& positive, \&
+l'angle $\Phi$ \& partant aussi sa \page[40]{261}partie $\dfrac1n\Phi$ avec son sinus \& cosinus aussi des quantités réelles: il est
+evident que $\rad{n}(a+b\I)$ ou $\Bigl(\cos\dfrac1n\Phi+\I\cdot\sin\dfrac1n\Phi\Bigr)\rad{n}c$ appartient à la forme $M+N\I$. Donc toutes
+les racines d'une quantité réelle ou imaginaire de cette forme $M+N\I$, sont toujours comprises dans la formule générale $M+N\I$.
+C.~Q.~F.~D.
+
+\begin{center}COROLL.\ I.\end{center}
+
+§. 71. Comme on sait que toute quantité a deux racines quarrées, trois racines cubiques, quatre racines quarré-quarrées \& ainsi de
+suite, on trouve par cette methode toutes les racines, dont le nombre est $=n$, puisque $\dfrac1n\Phi$ a autant de valeurs differentes.
+
+\begin{center}COROLL.\ II.\end{center}
+
+§. 72. Car puisque $\Phi$ est l'angle \sic{donc}\note{Read \emph{dont}.} le sinus est $=\dfrac bc$ \& le cosinus $=\dfrac ac$; au lieu
+de $\Phi$ on peut aussi prendre les angles $4\rho+\Phi$; $8\rho+\Phi$; $12\rho+\Phi$ \&c.\ $\rho$ marquant l'angle droit, puisque tous ces
+angles ont le même sinus \& cosinus. Mettant donc dans la racine trouvée $\Bigl(\cos\dfrac1n\Phi+\I\cdot\sin\dfrac1n\Phi\Bigr)\rad{n}c$
+pour $\Phi$ ces angles $\Phi$; $4\rho+\Phi$; $8\rho+\Phi$; \sic{$12\rho\mp\Phi$}\note{Read $12\rho+\Phi$, as three lines above.} \&c.\ on
+trouvera autant d'expressions differentes, qu'il y a d'unités dans l'exposant $n$.
+
+\begin{center}COROLL.\ III.\end{center}
+
+§. 73. Puisque $n$ peut marquer un nombre quelconque, il s'ensuit de notre démonstration, que non seulement $\rad{n}(a+b\I)$ ou $n$ est un
+nombre entier positif, mais en général que cette expression $(a+b\I)^m$, quelque nombre qui soit marqué par $m$ ou positif, ou
+\page[41]{262}negatif, ou entier, ou rompu, ou même irrationel, est toujours comprise dans la forme générale $M+N\I$.
+
+\begin{center}COROLL.\ IV.\end{center}
+
+§. 74. Par conséquent non seulement les quatre opérations de \sic{l'arithmetiqne}\note{Read \emph{l'arithmetique}.}, mais aussi
+l'extraction des racines, de quelque degré qu'elles soient, ne changent point la forme $M+N\I$ des quantités imaginaires, auxquelles on
+les applique d'une maniére quelconque.
+
+\begin{center}SCHOLIE\end{center}
+
+§. 75. Si la quantité, dont on cherche toutes les racines d'un certain degré, est réelle ou $b=0$, il sera $c=\surd aa$, d'où l'on aura
+pour $c$ \sic{un}\note{Read \emph{une}.} valeur positive, quand même $a$ auroit une negative; \& l'angle $\Phi$ sera ou $=0$, ou
+$=180°$, selon que le cosinus $\dfrac ac$ sera ou $=+1$ ou $=-1$. Donc le premier cas ou $a$ est positif \& $c=a$: les valeurs de $\Phi$
+seront donc $0$, $4\rho$, $8\rho$, $12\rho$ \&c.\ \& les racines du degré $n$ du nombre $a$ seront, posant $\rho$ pour la marque d'un
+angle droit:
+\[
+\rad{n}a;\ \Bigl(\cos\frac{4\rho}n+\I\cdot\sin\frac{4\rho}n\Bigr)\rad{n}a;\
+\Bigl(\cos\frac{8\rho}n+\I\cdot\sin\frac{8\rho}n\supplied{\Bigr)}\rad{n}a\ \etc
+\]
+Or si $a$ est un nombre negatif, on aura les expressions suivantes, ou bien les valeurs de $\rad{n}{-a}$ seront:
+\[
+\Bigl(\cos\frac{2\rho}n+\I\cdot\sin\frac{2\rho}n\Bigr)\rad{n}a;\
+\Bigl(\cos\frac{6\rho}n+\I\cdot\sin\frac{6\rho}n\Bigr)\rad{n}a;\ \etc
+\]
+mettant pour $\Phi$ successivement $2\rho$, $6\rho$, $10\rho$, $14\rho$ \&c. Mais cette matiere étant déjà suffisamment developpée, je me
+borne ici à cette unique conséquence, que l'extraction des racines, tant des quantités réelles qu'imaginaires de la forme $M+N\I$
+produit toujours ou des quantités réelles, ou des imaginaires de la forme $M+N\I$.
+
+\page[42]{263}
+\head{Theoreme.\ XIV.}
+
+§. 76. \textit{De quelque degré que soit une équation algébrique, toutes les racines imaginaires qu'elle peut avoir, sont toujours
+comprises dans cette forme générale $M+N\I$; de sorte que $M$ \& $N$ sont des quantités réelles.}
+
+\begin{center}DEMONSTRATION.\end{center}
+
+Soit en general l'équation proposée:
+\[
+x^n+Ax^{n-1}+Bx^{n-2}+Cx^{n-3}+Dx^{n-4}+\etc=0.
+\]
+\& quoique nous ne soyons pas en état d'assigner la formule générale, qui en contient les racines, comme nous le sommes pour les
+équations du second, troisiéme \& quatriéme degré, il est pourtant certain, que cette formule sera composée de plusieurs signes
+radicaux,\note{This is not so in general from the fifth degree on (Ruffini, Abel): the roots of $x^5-4x+2=0$, for one, cannot be expressed
+by radicals. The theorem is true, but this proof assumes what cannot be granted; compare §.~77, where Euler foresees the objection.} dont
+les quantités connuës A, B, C, D, E, \&c.\ seront compliquées. On peut aussi remarquer que cette expression analytique d'une racine
+quelconque renfermera plusieurs membres, dont chacun sera la racine d'un certain degré d'une quantité, qui renferme encore des signes
+radicaux, \& que ceux-cy auront après eux encore d'autres, et ainsi de suite, jusqu'à ce qu'on parvienne en chaque membre au dernier
+signe radical, qui n'affecte plus que des quantités réelles. Remontons de ces derniers signes successivement, \& il est évident que la
+quantité marquée par le dernier signe sera, ou réelle, ou imaginaire de la forme $M+N\I$. Ensuite devant cette quantité, jointe avec
+quelque valeur, ou réelle, ou imaginaire aussi de la forme $M+N\I$, se trouvera un nouveau signe radical, qui se réduira donc à
+$\rad{n}(M+N\I)$, dont la valeur est encore de la forme $M+N\I$; \& si nous remontons de cette maniére jusqu'aux premiers signes
+radicaux, qui \sic{distingue}\note{Read \emph{distinguent}.} les membres, nous verrons, qu'aucune opération ne nous sauroit écarter de
+cette forme, \& que par conséquent chaque membre aura enfin la meme forme, quelque grand que soit le nombre des signes radicaux, qui y
+\sic{sont sont}\note{Read \emph{sont}.} enveloppés. D'où il s'ensuit que l'expression générale, qui \page[43]{264}renferme toutes les
+racines de l'équation proposée, se réduira nécessairement à la forme $M+N\I$, de sorte que toutes les racines imaginaires ne sauroient
+avoir d'autre forme que celle-cy. C.~Q.~F.~D.
+
+\begin{center}SCHOLIE I.\end{center}
+
+§. 77. Voilà donc une nouvelle démonstration du Theoreme général, que je me suis proposé de prouver ici, \& contre laquelle on ne sauroit
+rien objecter, si ce n'est, que nous ne savons pas, comment les racines des équations des plus hauts degrés après le 4\me{} sont
+compliquées. Or cette objection n'aura aucune force, pourvu qu'on m'accorde, que les expressions pour les racines ne contiennent point
+d'autres opérations, que l'extraction des racines, outre les quatre opérations vulgaires: \& l'on ne sauroit soutenir que des opérations
+transcendantes s'y mêlassent. Mais si la conjecture, que j'ai autrefois avancée sur la forme des racines des équations d'un ordre
+quelconque, est fondée, la démonstration que je viens de donner ici, aura toute la force, qu'on peut souhaiter. Car ayant une équation
+quelconque du degré $n$, je dis qu'il y aura toujours une équation du degré $n-1$, dont les racines étant $\alpha$, $\beta$, $\gamma$,
+$\delta$, $\varepsilon$, \&c.\ au nombre de $n-1$, une racine quelconque de l'autre équation du degré $n$ sera
+$=a+\rad{n}\alpha+\rad{n}\beta+\rad{n}\gamma+\rad{n}\delta+\etc$\note{The conjecture holds for $n=2$, $3$, $4$, but not from $n=5$ on: it
+would make every equation soluble by radicals.} où $a$ est une quantité réelle. Donc si les racines de l'équation du degré $n-1$ sont, ou
+réelles, ou de la forme $M+N\I$, les racines de l'équation du degré $n$ auront aussi cette forme. Par conséquent puisque les racines des
+équations du second degré sont, ou réelles, ou de la forme $M+N\I$, les racines des équations du troisiéme degré se réduiront aussi à la
+même forme, \& partant aussi les racines des équations du 4\me, 5\me, 6\me{} \&c.\ à l'infini.
+
+\begin{center}SCHOLIE II.\end{center}
+
+§. 78. De là on tirera encore cette importante conséquence, que toute quantité imaginaire, quelque compliquée qu'elle soit, est toujours
+réductible à cette formule $M+N\I$; de sorte que toute quantité imaginaire est toujours composée de deux membres, dont l'un
+\page[44]{265}est une quantité réelle indiquée par M, et l'autre est le produit d'une quantité aussi réelle comme N, multipliée par $\I$;
+de maniere que $\I$ est la seule source de toutes les expressions imaginaires. Car si nous regardons l'origine des quantités imaginaires,
+qui est l'extraction des racines ou la résolution des équations, il est démontré, que toutes les quantités imaginaires qui en découlent,
+sont toujours comprises dans cette forme $M+N\I$, \& de plus j'ai fait voir, que de quelque maniere qu'on traite une ou plusieurs
+quantités imaginaires de cette forme par les opérations de l'analyse, l'addition, la soustraction, la multiplication, la division \&
+l'extraction des racines, toutes les expressions qui en résultent, se réduisent toujours à la même forme $M+N\I$. On sera donc obligé
+d'accorder cette verité, entant que ce ne sont que les opérations algébriques, par lesquelles les formules imaginaires sont compliquées;
+mais on doutera peut-être, si les quantités imaginaires, qui dérivent des opérations transscendentes, comme sont celles qui impliquent la
+nature des logarithmes ou des angles, sont encore réductibles à la même forme. Or pour lever ce doute je ferai voir, que toutes les
+opérations transcendantes, qui sont connües, n'ecartent point les quantités imaginaires qu'elles produisent, de la forme marquée, \&
+quoiqu'il soit impossible d'appliquer le même raisonnement à toutes les opérations transcendantes, les propositions suivantes ôteront tout
+sujet de douter davantage de la verité de cette propriété générale de toutes les quantités imaginaires, de quelque source qu'elles
+puissent tirer leur origine.
+
+\head{Probleme I.}
+
+§. 79. \textit{Une quantité imaginaire étant élevée à une puissance, dont l'exposant est une quantité réelle quelconque, déterminer la
+forme imaginaire qui en resulte.}
+
+\begin{center}SOLUTION.\end{center}
+
+Soit $a+b\I$ la quantité imaginaire, \& $m$ l'exposant réel de la puissance, de sorte qu'il s'agit de déterminer M \& N, pour qu'il soit
+\[
+(a+b\I)^m=M+N\I.
+\]
+
+\page[45]{266}Posons $\surd(aa+bb)=c$, \& $c$ sera toujours une quantité réelle \& positive, car nous ne regardons pas ici l'ambiguité du
+signe $\surd$. Ensuite cherchons l'angle $\Phi$ tel que son sinus soit $=\dfrac bc$ \& le cosinus $=\dfrac ac$, ayant ici égard à la
+nature des quantités $a$ \& $b$, si elles sont affirmatives ou negatives; \& il est certain, qu'on pourra toujours assigner cet angle
+$\Phi$, quelles que soient les quantités $a$, $b$; pourvu qu'elles soient réelles, comme nous le supposons. Or ayant trouvé cet angle
+$\Phi$, qui sera toujours réel, on aura en même tems tous les autres angles, dont le sinus $\dfrac bc$ \& le cosinus $\dfrac ac$ sont les
+mêmes: car posant $\pi$ pour l'angle de $180°$, tous ces angles seront, $\Phi$, $2\pi+\Phi$, $4\pi+\Phi$, $6\pi+\Phi$, $8\pi+\Phi$, \&c.\
+auxquels on peut ajouter ceux-cy: $-2\pi+\Phi$, $-4\pi+\Phi$, $-6\pi+\Phi$, $-8\pi+\Phi$, \&c. Cela posé il sera
+$a+b\I=c(\cos\Phi+\I\cdot\sin\Phi)$, \& la puissance proposée $(a+b\I)^m=c^m(\cos\Phi+\I\cdot\sin\Phi)^m$, où $c^m$ aura toujours une
+valeur réelle positive, qu'il faut lui donner préferablement à toutes les autres valeurs, qu'il pourroit avoir. Ensuite il est démontré que
+$(\cos\Phi+\I\cdot\sin\Phi)^m=\cos m\Phi+\I\cdot\sin m\Phi$; où il faut remarquer, que puisque $m$ est une quantité réelle, l'angle
+$m\Phi$ sera aussi réel, \& partant aussi son sinus \& son cosinus. Donc nous aurons:
+\[
+(a+b\I)^m=c^m(\cos m\Phi+\I\cdot\sin m\Phi)
+\]
+ou bien la puissance $(a+b\I)^m$ est contenüe dans la forme $M+N\I$, en prenant $M=c^m\cos m\Phi$ \& $N=c^m\sin m\Phi$ où il y a
+$c=\surd(aa+bb)$ \& $\cos\Phi=\dfrac ac$ \& $\sin\Phi=\dfrac bc$. C.~Q.~F.~T.
+
+\begin{center}COROLL.\ I.\end{center}
+
+§. 80. De même maniere qu'il est $(\cos\Phi+\I\cdot\sin\Phi)^m=\cos m\Phi+\I\cdot\sin m\Phi$, il sera aussi
+$(\cos\Phi-\I\cdot\sin\Phi)^m=$ \page[46]{267}$\cos m\Phi-\I\cdot\sin m\Phi$, \& partant on aura
+$(a-b\I)^m=c^m(\cos m\Phi-\I\cdot\sin m\Phi)$, où $\Phi$ marque le même angle que dans le cas précedent.
+
+\begin{center}COROLL.\quad II.\end{center}
+
+§. 81. Si l'exposant $m$ est negatif, puisque $\sin{-m\Phi}=-\sin m\Phi$ \& $\cos{-m\Phi}=\cos m\Phi$, il sera donc:
+\begin{gather*}
+(\cos\Phi\pm\I\cdot\sin\Phi)^{-m}=\cos m\Phi\mp\I\cdot\sin m\Phi\quad\text{\&}\\
+(a\pm b\I)^{-m}=c^{-m}(\cos m\Phi\mp\I\cdot\sin m\Phi).
+\end{gather*}
+
+\begin{center}COROLL.\quad III.\end{center}
+
+§. 82. Si $m$ est un nombre entier, soit affirmatif, soit negatif, la formule $(a+b\I)^m$ n'aura qu'une seule valeur: car quoiqu'on
+substitue pour $\Phi$ tous les angles $\Phi$; $\pm2\pi+\Phi$; $\pm4\pi+\Phi$; $\pm6\pi+\Phi$; \&c.\ on trouvera toujours pour $\sin m\Phi$
+\& $\cos m\Phi$ les mêmes valeurs.
+
+\begin{center}COROLL.\quad IV.\end{center}
+
+§. 83. Mais si l'exposant $m$ est un nombre rompu $\dfrac\mu\nu$, l'expression $(a+b\I)^{\frac\mu\nu}$ aura autant de valeurs differentes,
+qu'il y a d'unités en $\nu$; car en substituant pour $\Phi$ les angles marqués, on obtiendra autant de valeurs differentes pour
+$\sin m\Phi$ \& $\cos m\Phi$, que le nombre $\nu$ contient d'unités.
+
+\begin{center}COROLL.\quad V.\end{center}
+
+§. 84. D'où il est clair, que si $m$ est un nombre irrationnel ou incommensurable à l'unité, l'expression $(a+b\I)^m$ aura aussi une
+infinité de valeurs differentes, car tous les angles $\Phi$, $\pm2\pi+\Phi$; $\pm4\pi+\Phi$; $\pm6\pi+\Phi$; \&c.\ fourniront de diverses
+valeurs pour $\sin m\Phi$ \& $\cos m\Phi$.
+
+\begin{center}SCHOLIE\ I.\end{center}
+
+§. 85. Le fondement de la solution de ce probleme est, que $(\cos\Phi+\I\cdot\sin\Phi)^m=\cos m\Phi+\I\cdot\sin m\Phi$, dont la
+\page[47]{268}verité se prouve par les theoremes connus sur la multiplication des angles. Car ayant deux angles quelconques $\Phi$ \&
+$\theta$, il sera $(\cos\Phi+\I\cdot\sin\Phi)(\cos\theta+\I\cdot\sin\theta)=\cos(\Phi+\theta)+\I\cdot\sin(\Phi+\theta)$, ce qui est clair
+par la multiplication actuelle, qui donne $\cos\Phi\cos\theta-\sin\Phi\cdot\sin\theta+(\cos\Phi\cdot\sin\theta+\sin\Phi\cos\theta)\I$. Or
+on sait qu'il y a $\cos\Phi\cdot\cos\theta-\sin\Phi\cdot\sin\theta=\cos(\Phi+\theta)$ \&
+$\cos\Phi\cdot\sin\theta+\sin\Phi\cdot\cos\theta=\sin(\Phi+\theta)$. D'où l'on tire aisément la conséquence, qu'il est:
+\[
+\supplied{(}\cos\Phi+\I\cdot\sin\Phi)^m=\cos m\Phi+\I\cdot\sin m\Phi.
+\]
+lorsque l'exposant $m$ est un nombre entier. Mais que la même formule a lieu aussi, quand $m$ est un nombre quelconque, la differentiation
+aprés avoir pris les logarithmes le mettra hors de doute. Car prenant les logarithmes on aura:
+\[
+m\,l(\cos\Phi+\I\cdot\sin\Phi)=l(\cos m\Phi+\I\cdot\sin m\Phi).
+\]
+Maintenant traitant l'angle $\Phi$ comme une quantité variable on aura:
+\[
+\frac{-m\,d\Phi\sin\Phi+m\,d\Phi\I\cdot\cos\Phi}{\cos\Phi+\I\cdot\sin\Phi}
+=\frac{-m\,d\Phi\sin m\Phi+m\,d\Phi\I\cdot\cos m\Phi}{\cos m\Phi+\I\cdot\sin m\Phi}
+\]
+\& multipliant les numerateurs par $-\I$, on obtiendra:
+\[
+\frac{m\,d\Phi(\cos\Phi+\text{\sic{$\I-\sin\Phi$}})}{\cos\Phi+\I\cdot\sin\Phi}
+=\frac{m\,d\Phi(\cos m\Phi+\I\cdot\sin m\Phi)}{\cos m\Phi+\I\cdot\sin m\Phi}=m\,d\Phi
+\]
+ce\note{In the first numerator read $\surd-1\cdot\sin\Phi$.} qui est une équation identique.
+
+\begin{center}SCHOLIE II.\end{center}
+
+§. 86. Mais on demandera, comment on auroit pu parvenir à la transformation de la formule $(a+b\I)^m$ à la forme $M+N\I$, si l'on n'avoit
+pas sçu la propriété mentionnée des angles multiples, qui paroit d'abord tout à fait étrangére à ce dessein. Pour cet effet je joindrai ici
+une autre solution du probleme, sans emploier cette propriété; \& la methode dont je me servirai, conduira aussi à la solution
+\page[48]{269}des problemes suivans. Comme il s'agit donc de convertir la forme $(a+b\I)^m$ en celle-cy $x+y\I$, je pose
+\[
+(a+b\I)^m=x+y\I.
+\]
+\& prenant les logarithmes on aura:
+\[
+m\,l(a+b\I)=l(x+y\I)
+\]
+maintenant regardant $a$, $b$, $x$, $y$, comme variables, je \sic{prend}\note{Read \emph{prends}.} les differentiels:
+\[
+\frac{m\,da+m\,db\I}{a+b\I}=\frac{dx+dy\I}{x+y\I}
+\]
+qui se réduisent à cette équation:
+\[
+\frac{ma\,da-mb\,da\I+ma\,db\I+mb\,db}{aa+bb}=\frac{x\,dx+x\,dy\I-y\,dx\I+y\,dy}{xx+yy}
+\]
+où il faut que les membres réels \& imaginaires soient séparément égaux entr'eux, puisqu'il est impossible d'égaler une quantité réelle à
+une imaginaire. De là nous tirerons deux équations;
+\begin{align*}
+\frac{ma\,da+mb\,db}{aa+bb}&=\frac{x\,dx+y\,dy}{xx+yy}\\
+\text{\&}\quad\frac{m(a\,db-b\,da)}{aa+bb}&=\frac{x\,dy-y\,dx}{xx+yy}
+\end{align*}
+L'integrale de la prémiere est $m\,l\surd(aa+bb)=l\surd(xx+yy)+lC$. Soit donc $\surd(aa+bb)=c$, \& il sera $c^m=C\surd(xx+yy)$. Pour
+déterminer cette constante C, on n'a qu'à remarquer, que si $b=0$ \& $a=1$, il faut qu'il y ait $y=0$ \& $x=1$, d'où nous voyons, qu'il
+doit être $C=1$. Donc posant $\surd(aa+bb)=c$, nous aurons $\surd(xx+yy)=c^m$. Ensuite l'intégrale de l'autre équation est
+$m\,\At\dfrac ba=\At\dfrac yx+C$; où l'on voit que la constante C doit être $=0$, puisque si $b=0$, il faut qu'il soit aussi $y=0$. Par
+\page[49]{270}conséquent nous aurons: $m\,\At\dfrac ba=\At\dfrac yx$. Soit $\Phi$ l'angle dont la tangente $=\dfrac ba$, ou bien soit
+$\sin\Phi=\dfrac bc$ \& $\cos\Phi=\dfrac ac$, \& ayant $m\Phi=\At\dfrac yx$, il sera $\dfrac yx=\tang m\Phi$, ou
+$\dfrac{y}{\surd(xx+yy)}=\sin m\Phi$ \& $\dfrac{x}{\surd(xx+yy)}=\cos m\Phi$. Donc puisque $\surd(xx+yy)=c^m$, nous aurons pour la solution
+du probleme:
+\[
+x=c^m\cos m\Phi\ \text{\&}\ y=c^m\sin m\Phi
+\]
+prenant $c=\surd(aa+bb)$, \& l'angle $\Phi$ étant tel, qu'il soit $\sin\Phi=\dfrac bc$ \& $\cos\Phi=\dfrac ac$: d'où l'on voit que l'angle
+$\Phi$ a une infinité de valeurs, comme j'ai déjà remarqué, qui sont $\Phi$; $\pm2\pi+\Phi$; $\pm4\pi+\Phi$; $\pm6\pi+\Phi$; \&c.
+
+\head{Probleme II.}
+
+§. 87. \textit{Une quantité réelle positive étant élevée à une puissance dont l'exposant est une quantité imaginaire, trouver la valeur
+imaginaire de cette puissance.}
+
+\begin{center}SOLUTION.\end{center}
+
+Soit $a$ la quantité réelle positive, \& $m+n\I$ l'exposant de la puissance, de sorte qu'il faut chercher la valeur imaginaire de
+$a^{m+n\I}$. Soit donc
+\[
+a^{m+n\I}=x+y\I
+\]
+\& il sera $(m+n\I)la=l(x+y\I)$, dont prenant les differentiels en posant $a$, $x$, \& $y$ variables, nous aurons
+\[
+\frac{m\,da}{a}+\frac{n\,da\I}{a}=\frac{dx+dy\I}{x+y\I}=\frac{x\,dx+y\,dy}{xx+yy}+\frac{x\,dy-y\,dx}{xx+yy}\I.
+\]
+\page[50]{271}Egalant donc séparément ensemble les membres réels \& imaginaires, nous aurons ces deux équations:
+\[
+\frac{m\,da}{a}=\frac{x\,dx+y\,dy}{xx+yy}\ \text{\&}\ \frac{n\,da}{a}=\frac{x\,dy-y\,dx}{xx+yy}
+\]
+dont les integrales prises, comme il faut, seront:
+\[
+\surd(xx+yy)=a^m\ \text{\&}\ \At\frac yx=n\,la,\ \text{ou}\ \frac yx=\tang n\,la
+\]
+où $la$ marque le logarithme hyperbolique de la quantité réelle positive $a$, lequel aura par consequent aussi une valeur réelle. Prenant
+donc dans un cercle, dont le rayon $=1$, un arc $=n\,la$, à cause de $\surd(xx+yy)=a^m$, nous obtiendrons:
+\[
+x=a^m\cos n\,la\quad\text{\&}\ y=a^m\sin n\,la
+\]
+\& ces valeurs étant posées pour $x$ \& $y$, on aura:
+\[
+a^{m+n\I}=x+y\I.\quad\text{C.~Q.~F.~T.}
+\]
+
+\begin{center}COROLL.\ 1.\end{center}
+
+§. 88. La quantité imaginaire $a^{m+n\I}$ sera donc aussi comprise dans la forme générale $M+N\I$, puisque nous venons de trouver:
+\[
+a^{m+n\I}=a^m\cos n\,la+a^m\I\cdot\sin n\,la
+\]
+lorsque $a$ est une quantité réelle positive; car si $a$ étoit une quantité negative quoique réelle, son logarithme seroit imaginaire, \&
+partant aussi $\cos n\,la$ \& $\sin n\,la$ imaginaires.
+
+\begin{center}COROLL.\ 2.\end{center}
+
+§. 89. Puisque $a^{m+n\I}=a^m\cdot a^{n\I}$, il sera:
+\[
+a^{n\I}=\cos n\,la+\I\cdot\sin n\,la.
+\]
+\& prenant $n$ negatif, il sera aussi
+\[
+a^{-n\I}=\cos n\,la-\I\cdot\sin n\,la
+\]
+
+\page[51]{272}
+\begin{center}COROLL.\ 3.\end{center}
+
+§. 90. De là il s'ensuit, que les formules suivantes sont réelles
+\begin{align*}
+\frac{a^{n\I}+a^{-n\I}}{2}&=\cos n\,la\ \text{\&}\\
+\frac{a^{n\I}-a^{-n\I}}{2\I}&=\sin n\,la
+\end{align*}
+Or si $a=1$, il sera tant $1^{n\I}=1$, que $1^{-n\I}=1$, à cause de $l1=0$.
+
+\begin{center}COROLL.\ 4.\end{center}
+
+§. 91. Donc si l'on met $n=1$ \& $a=2$, il sera: $\dfrac{2^{\I}+2^{-\I}}{2}=\cos l2$ \& $\dfrac{2^{\I}-2^{-\I}}{2\I}=\sin l2$. Or
+puisqu'il y a $l2=0{,}6931471805599$, on en tirera
+$\cos l2=\text{\sic{$0{,}7692389013540$}}$\note{$\cos l2=0.76923890136397\dots$: read $0{,}7692389013640$.}$=\dfrac{2^{\I}+2^{-\I}}{2}$. Mais
+l'arc même \sic{dont le cosinus $=l2$}\note{The value given is that of the arc \emph{whose length} is $l2$ (exactly $39°$, $42'$, $51''$,
+$52'''$, $8''''$), that is, whose cosine is $0{,}76923\dots$; the arc whose cosine is $l2$ is $46°$, $7'$, $13''$.} se trouve $39°$, $42^{I}$,
+$51^{II}$, $52^{III}$, $9^{IV}$.
+
+\begin{center}SCHOLIE.\end{center}
+
+§. 92. Le cas, où $a$ est un nombre negatif, qui n'est pas compris dans cette solution, quoique $a$ soit une quantité réelle, se résoudra
+par le probleme suivant, où je prendrai pour la quantité, qui doit étre élevée à un exposant imaginaire, une quantité imaginaire quelconque
+de la forme $a+b\I$, qui comprend sous elle, en posant $b=0$, toutes les quantités réelles tant negatives que positives.
+
+\head{Probleme III.}
+
+§. 93. \textit{Une quantité imaginaire étant elevée à une puissance dont l'exposant est aussi imaginaire, trouver la valeur imaginaire de
+cette puissance.}
+
+\page[52]{273}
+\begin{center}SOLUTION.\end{center}
+
+Soit $a+b\I$ la quantité imaginaire, \& $m+n\I$ l'exposant de la puissance, de sorte qu'il faille trouver la valeur de cette formule
+$(a+b\I)^{m+n\I}$. Posons donc pour cet effet:
+\[
+(a+b\I)^{m+n\I}=x+y\I
+\]
+\& prenant les logarithmes on aura:
+\[
+(m+n\I)\,l(a+b\I)=l(x+y\I)
+\]
+Passons aux differentiels, \& puisque, comme nous avons déjà vu,
+\[
+d\cdot l(x+y\I)=\frac{x\,dx+y\,dy}{xx+yy}+\frac{(x\,dy-y\,dx)}{xx+yy}\I
+\]
+nous aurons:
+\[
+\left.\begin{aligned}
+\frac{m(a\,da+b\,db)}{aa+bb}&+\frac{n(a\,da+b\,db)\I}{aa+bb}\\
++\frac{m(a\,db-b\,da)\I}{aa+bb}&-\frac{n(a\,db-b\,da)}{aa+bb}
+\end{aligned}\right\}=\frac{x\,dx+y\,dy}{xx+yy}+\frac{(x\,dy-y\,dx)\I}{xx+yy}
+\]
+Egalant maintenant séparément les membres réels \& imaginaires, nous aurons ces deux égalités:
+\begin{align*}
+\frac{m(a\,da+b\,db)}{aa+bb}-\frac{n(a\,db-b\,da)}{aa+bb}&=\frac{x\,dx+y\,dy}{xx+yy}\\
+\frac{m(a\,db-b\,da)}{aa+bb}+\frac{n(a\,da+b\,db)}{aa+bb}&=\frac{x\,dy-y\,dx}{xx+yy}
+\end{align*}
+Pour en prendre les integrales soit:
+\[
+\surd(aa+bb)=c\quad\text{\&}\quad\At\frac ba=\Phi;
+\]
+ou bien $\sin\Phi=\dfrac bc$ \& $\cos\Phi=\dfrac ac$, d'où l'on peut toujours trouver l'angle $\Phi$; or je suppose ici, que $c$ est une
+quantité positive $=\surd(aa+bb)$. Cela remarqué, nos integrales seront:
+
+\page[53]{274}\begin{align*}
+m\,lc-n\Phi&=l\surd(xx+yy)\\
+m\Phi+n\,lc&=\At\frac yx.
+\end{align*}
+De là il s'ensuit, qu'il sera $\surd(xx+yy)=c^me^{-n\Phi}$ mettant $e$ pour le nombre, dont le logarithme hyperbolique est $=1$. Ainsi pour
+trouver les valeurs de $x$ \& $y$, de cette équation:
+\[
+(a+b\I)^{m+n\I}=x+y\I
+\]
+ayant posé $c=\surd(aa+bb)$, \& pris l'angle $\Phi$ tel, qu'il soit $\cos\Phi=\dfrac ac$ \& $\sin\Phi=\dfrac bc$, on aura:
+\begin{align*}
+x&=c^me^{-n\Phi}\cos(m\Phi+n\,lc)\\
+y&=c^me^{-n\Phi}\sin(m\Phi+n\,lc)
+\end{align*}
+\begin{center}C.~Q.~F.~T.\end{center}
+
+\begin{center}COROLL.\quad I.\end{center}
+
+§. 94. Si $b=0$ \& $a$ une quantité positive, on aura $c=a$, \& l'angle $\Phi=0$, ou $\pm2\pi$, ou $\pm4\pi$, ou en général
+$\Phi=2\lambda\pi$, prenant $\lambda$ pour un nombre entier quelconque; donc il sera:
+\[
+a^{m+n\I}=a^me^{-2\lambda n\pi}\bigl(\cos(2\lambda m\pi+n\,la)+\I\cdot\sin(2\lambda m\pi+n\,la)\bigr)
+\]
+qui convient avec la forme précedente, si $\lambda=0$; de sorte que cette transformation est plus générale.
+
+\begin{center}COROLL.\quad II.\end{center}
+
+§. 95. Si $b=0$, \& $a$ une quantité negative $-a$, il sera encore $c=+a$, \& à cause de $\cos\Phi=\dfrac{-a}{c}=-1$, l'angle $\Phi$ sera
+$\pm\pi$ ou $\pm3\pi$ ou $\pm5\pi$ \&c.\ ou en général $\Phi=(2\lambda-1)\pi$, prenant \page[54]{275}pour $\lambda$ un nombre quelconque
+entier, ou positif, ou negatif. Il sera donc $(-a)^{m+n\I}=$
+\[
+a^me^{-(2\lambda-1)n\pi}\bigl(\cos((2\lambda-1)m\pi+n\,la)+\I\cdot\sin((2\lambda-1)m\pi+n\,la)\bigr)
+\]
+
+\begin{center}COROLL.\quad III.\end{center}
+
+§. 96. En général donc, quelques quantités que soient $a$ \& $b$, donnant à $c$ la valeur positive de $\surd(aa+bb)$, \& prenant pour $\Phi$
+un tel angle que $\sin\Phi=$ \sic{$\dfrac be$}\note{Read $\dfrac bc$.} \& $\cos\Phi=\dfrac ac$, puisque pour $\Phi$ on peut également prendre
+en général l'angle $2\lambda\pi+\Phi$, où $\lambda$ marque un nombre entier quelconque affirmatif ou negatif, on aura $(a+b\I)^{m+n\I}=$
+\[
+c^me^{-2\lambda n\pi-n\Phi}\left(\begin{aligned}
+&{+\cos(2\lambda m\pi+m\Phi+n\,lc)}\\&{+\I\cdot\sin(2\lambda m\pi+m\Phi+n\,lc)}\end{aligned}\right)
+\]
+d'où l'on trouvera toutes les valeurs possibles, que cette formule $(a+b\I)^{m+n\I}$ renferme, en donnant à $\lambda$ successivement toutes
+les valeurs $0$, $\pm1$, $\pm2$, $\pm3$, $\pm4$ \&c.\ où il suffit de prendre pour $c^m$ la seule valeur réelle \& positive, qui y est
+renfermée.
+
+\begin{center}COROLL.\quad IV.\end{center}
+
+§. 97. Si $a=0$; $m=0$, \& $b=1$, il sera $c=1$ \& $\Phi=\frac12\pi$, d'où l'on tirera cette transformation:
+\[
+(\I)^{n\I}=e^{-2\lambda n\pi-\frac12n\pi}
+\]
+ou bien $(\I)^{\I}=e^{-2\lambda\pi-\frac12\pi}$, qui est d'autant plus remarquable, qu'elle est réelle, \& qu'elle renferme même une infinité
+de valeurs réelles differentes. Car posant $\lambda=0$, on aura en nombres $(\I)^{\I}=0{,}2078795763507$.
+
+\page[55]{276}
+\begin{center}COROLL.\quad V.\end{center}
+
+§. 98. Si l'on pose $a=\cos\Phi$ \& $b=\sin\Phi$, prenant $c=1$, de sorte que $lc=0$; \& on aura cette transformation remarquable:
+$(\cos\Phi+\I\cdot\sin\Phi)^{m+n\I}=$
+\[
+e^{-2\lambda n\pi-n\Phi}\bigl(\cos m(2\lambda\pi+\Phi)+\I\cdot\sin m(2\lambda\pi+\Phi)\bigr)
+\]
+\& si $m=0$, cette formule sera réelle
+\[
+(\cos\Phi+\I\cdot\sin\Phi)^{n\I}=e^{-2\lambda n\pi-n\Phi}.
+\]
+
+\begin{center}SCHOLIE.\end{center}
+
+§. 99. Nous voyons donc par là, que toutes les quantités imaginaires, qui tirent leur origine non seulement des opérations algebriques, mais
+aussi celles qui naissent de l'élevation à des exposans quelconques, \& méme imaginaires, sont toujours réductibles à la forme générale
+$M+N\I$. Et on comprend de là aussi, que si les exposans étoient eux-mémes de telles puissances à exposans imaginaires, la valeur de toute la
+formule seroit néantmoins comprise dans la forme $M+N\I$. Car il est clair, si $\alpha$, $\beta$, $\gamma$, marquent des quantités imaginaires
+de la forme $M+N\I$, la quantité derivée $\alpha^{\beta^\gamma}$ y seroit aussi toujours comprise, puisque l'exposant $\beta^\gamma$ est
+réductible à cette forme.
+
+\head{Probleme IV.}
+
+§. 100. \textit{Un nombre imaginaire quelconque étant proposé, trouver son logarithme hyperbolique.}
+
+\begin{center}SOLUTION.\end{center}
+
+Soit $a+b\I$ la quantité imaginaire, dont il faut chercher le logarithme, qui soit $=x+y\I$; de sorte qu'il y ait:
+\[
+l(a+b\I)=x+y\I
+\]
+\page[56]{277}Prenant les differentiels on aura:
+\[
+\frac{a\,da+b\,db}{aa+bb}+\frac{(a\,db-b\,da)\I}{aa+bb}=dx+dy\I
+\]
+Soit encore $\surd(aa+bb)=c$, \& l'angle $\Phi$ tel, qu'il soit $\cos\Phi=\dfrac ac$ \& $\sin\Phi=\dfrac bc$; \& par l'integration on
+trouvera: $x=l\surd(aa+bb)=lc$ \& $y=\At\dfrac ba=\Phi$. Donc nous aurons:
+\begin{align*}
+l(a+b\I)&=l\surd(aa+bb)+\I\cdot\Ac\frac{a}{\surd(aa+bb)}\\
+\text{ou}\ l(a+b\I)&=l\surd(aa+bb)+\I\cdot\As\frac{b}{\surd(aa+bb)}
+\end{align*}
+\quad C.~Q.~F.~T.
+
+\begin{center}COROLL.\ I.\end{center}
+
+§. 101. Puisqu'il y a une infinité d'angles, auxquels répond le même sinus $\dfrac{b}{\surd(aa+bb)}$ \& cosinus $\dfrac{a}{\surd(aa+bb)}$,
+chaque nombre tant réel qu'imaginaire a une infinité de logarithmes, dont tous sont imaginaires à l'exception d'un seul lorsque $b=0$, \&
+$a$ un nombre positif.
+
+\begin{center}COROLL.\ II.\end{center}
+
+§. 102. Si nous posons $\surd(aa+bb)=c$, \& l'angle trouvé $=\Phi$, à cause de $a=c\cos\Phi$ \& $b=c\sin\Phi$, il sera
+$lc(\cos\Phi+\I\cdot\sin\Phi)=lc+\Phi\I$; où au lieu de $\Phi$ il est permis de mettre $\pm2\pi+\Phi$; $\pm4\pi+\Phi$; $\pm6\pi+\Phi$ \&c.\ le
+charactere $\pi$ marquant la somme de deux angles droits. On aura donc $l(\cos\Phi+\I\cdot\sin\Phi)=\Phi\I$.
+
+\head{Probleme.\ V.}
+
+§. 103. \textit{Un logarithme imaginaire étant donné, trouver le nombre qui lui convient.}
+
+\page[57]{278}
+\begin{center}SOLUTION.\end{center}
+
+Soit $a+b\I$ le logarithme imaginaire proposé, \& $x+y\I$ le nombre qui lui convient, de sorte que
+\[
+l(x+y\I)=a+b\I
+\]
+Comparant cette équation avec celle, que nous venons de déduire dans l'article précedent:
+\[
+lc(\cos\Phi+\I\cdot\sin\Phi)=lc+\Phi\I
+\]
+nous aurons $\Phi=b$, \& $lc=a$, donc $c=e^a$, supposant $le=1$. D'où nous tirerons $x=e^a\cos b$ \& $y=e^a\sin b$. Par conséquent le
+nombre, qui répond au logarithme $a+b\I$, sera $=e^a(\cos b+\I\cdot\sin b)$. C.~Q.~F.~Tr.
+
+\begin{center}COROLL.\ I.\end{center}
+
+§. 104. Toutes les fois donc que $b$ est ou zero, ou égale à \sic{$+\pi$}\note{Read $\pm\pi$.}, $\pm2\pi$, $\pm3\pi$, \&c.\ ou bien en
+général $b=\pm\lambda\pi$, le nombre qui répond au logarithme $a+b\I$ sera réel \& $=\pm e^a$. Il sera positif, si $\lambda$ est un nombre
+pair, \& negatif, si $\lambda$ est impair.
+
+\begin{center}COROLL.\quad II.\end{center}
+
+§. 105. On voit aussi, qu'il n'y a qu'un seul nombre, qui convienne à un logarithme proposé; \& que toutes les fois que le logarithme est
+réel, le nombre sera aussi réel. Mais qu'il y a aussi des cas, ou quoique le logarithme soit imaginaire, le nombre est pourtant réel. Mais
+ayant déjà suffisamment exposé cette matiere ailleurs, je passe aux quantités imaginaires, qui renferment des angles, ou leurs sinus,
+cosinus, \& tangentes.
+
+\head{Probleme.\ VI.}
+
+§. 106. \textit{Un angle, ou arc de cercle imaginaire quelconque, étant proposé, trouver son sinus \& cosinus, \& tangente.}
+
+\page[58]{279}
+\begin{center}SOLUTION.\end{center}
+
+Soit $a+b\I$ l'angle proposé, qui étant composé de deux parties, l'une réelle $a$, \& l'autre imaginaire $b\I$, nous n'avons qu'à chercher le
+\sic{sinns}\note{Read \emph{sinus}.} \& le cosinus de cet arc imaginaire. Or les series connues nous donnent:
+\begin{align*}
+\cos b\I&=1+\frac{bb}{1\cdot2}+\frac{b^4}{1\cdot2\cdot3\cdot4}+\etc=\frac{e^b+e^{-b}}{2}\\
+\sin b\I&=b\I+\frac{b^3\I}{1\cdot2\cdot3}+\frac{b^5\I}{1\cdot2\cdot3\cdot4\cdot5}\ \etc=\frac{e^b-e^{-b}}{2}\I
+\end{align*}
+\& de là nous tirerons:
+\begin{align*}
+\sin(a+b\I)&=\tfrac12(e^b+e^{-b})\sin a+\frac{\I}{2}(e^b-e^{-b})\cos a\\
+\cos(a+b\I)&=\tfrac12(e^b+e^{-b})\cos a-\frac{\I}{2}(e^b-e^{-b})\sin a:
+\end{align*}
+donc la tangente sera:
+\begin{align*}
+\tang(a+b\I)&=\frac{(e^b+e^{-b})\tang a+(e^b-e^{-b})\I}{(e^b+e^{-b})-(e^b-e^{-b})\tang a\cdot\I}\ \text{ou bien}\\
+\tang(a+b\I)&=\frac{(e^{2b}+1)\tang a+(e^{2b}-1)\I}{e^{2b}+1-(e^{2b}-1)\tang a\cdot\I}
+\end{align*}
+C.~Q.~F.~T.
+
+\begin{center}COROLL.\ I.\end{center}
+
+§. 107. Puisque dans l'expression de la tangente, tant le numerateur que le denominateur sont imaginaires, si l'on en délivre le
+denominateur, on aura:
+\[
+\tang(a+b\I)=\frac{2e^{2b}\sin2a+(e^{4b}-1)\I}{e^{4b}+2e^{2b}\cos2a+1}
+\]
+
+\page[59]{280}
+\begin{center}COROLL.\ II.\end{center}
+
+§. 108. Le sinus de l'angle $a+b\I$ devient réel non seulement dans le cas $b=0$, où l'angle meme est réél, mais aussi dans les cas, où
+$\cos a=0$, ce qui arrive, lorsque posant $\rho$ pour la marque d'un angle droit, il est $a=(2\lambda-1)\rho$, où $\lambda$ signifie un
+nombre entier \sic{où negatif}\note{Read \emph{positif ou negatif}.}. Car alors il sera:
+\[
+\sin\bigl((2\lambda-1)\rho+b\I\bigr)=\pm\tfrac12(e^b+e^{-b})
+\]
+où le signe $+$ a lieu, si $\lambda$ est un nombre impair, \& le signe $-$, si $\lambda$ est un nombre pair.
+
+\begin{center}COROLL.\quad III.\end{center}
+
+§. 109. De méme le cosinus de l'angle $a+b\I$ sera réel non seulement lorsque $b=0$, mais aussi lorsque $\sin a=0$, ce qui arrive si
+$a=2\lambda\rho$, \& alors on aura $\cos(2\lambda\rho+b\I)=\pm\frac12(e^b+e^{-b})$, où le signe superieur $+$ a lieu, si $\lambda$ est un
+nombre pair, \& l'inferieur $-$, si $\lambda$ est un nombre impair.
+
+\begin{center}COROLL.\quad IV.\end{center}
+
+§. 110. Pour la tangente de l'angle $a+b\I$, elle ne sauroit jamais devenir réelle, à moins qu'il ne fut $b=0$, ou l'angle même réel.
+
+\begin{center}COROLL.\quad V.\end{center}
+
+§. 111. Les formules trouvées fournissent encore, en donnant à $\I$ ses deux signes $+$ \& $-$, qui lui conviennent également, les formules
+suivantes, qu'il sera à propos de remarquer:
+\begin{align*}
+\sin(a+b\I)+\sin(a-b\I)&=(e^b+e^{-b})\sin a\\
+\sin(a+b\I)-\sin(a-b\I)&=(e^b-e^{-b})\I\cdot\cos a\\
+\cos(a+b\I)+\cos(a-b\I)&=(e^b+e^{-b})\cos a\\
+\cos(a+b\I)-\cos(a-b\I)&=\text{\sic{$(e^b-e^{-b})$}}\I\cdot\sin a.
+\end{align*}
+
+\page[60]{281}
+\head{Probleme\note{In the last formula above a sign is wanting: read $-(e^b-e^{-b})\surd-1\cdot\sin a$, as §.~106 gives it.} VII.}
+
+§. 112. \textit{Le sinus d'un angle étant réel, mais plus grand que le sinus total, de sorte que l'angle soit imaginaire, trouver la valeur
+de cet angle.}
+
+\begin{center}SOLUTION.\end{center}
+
+Il y a ici deux cas, selon que ce sinus donné est positif ou negatif:
+
+1. Soit donc premierement le sinus positif $=p$ \& $p>1$ prenant toujours l'unité pour le sinus total, \& soit l'angle imaginaire qui répond
+à ce sinus $=a+b\I$, \& pour que le sinus soit réel, il faut qu'il soit $a=(2\lambda-1)\rho$, prenant $\rho$ pour la marque d'un angle droit,
+\& puisque selon le §.~108.
+\[
+\sin\bigl((2\lambda-1)\rho+b\I\bigr)=\pm\tfrac12(e^b+e^{-b})=p
+\]
+il faut qu'il soit $\lambda$ un nombre impair. Soit donc $\lambda=2\mu+1$, \& nous aurons:
+\[
+\sin\bigl((4\mu+1)\rho+b\I\bigr)=\tfrac12(e^b+e^{-b})=p
+\]
+cette équation étant toujours possible, on en tirera
+\[
+e^b=p\pm\surd(pp-1)\quad\text{\&}\quad b=l\bigl(p\pm\surd(pp-1)\bigr)
+\]
+donc l'angle cherché qui répond au sinus $p$ sera
+\[
+(4\mu+1)\rho+\I\cdot l\bigl(p\pm\surd(pp-1)\bigr)
+\]
+
+II. Soit le sinus proposé negatif $=-p$ \& $p>1$, \& il faut que $\lambda$ soit un nombre pair. Soit donc $\lambda=2\mu$, \& il sera:
+\[
+\sin\bigl((4\mu-1)\rho+b\I\bigr)=-\tfrac12(e^b+e^{-b})=-p
+\]
+D'où l'on tire comme dans le cas précedent
+\[
+e^b=p\pm\surd(pp-1)\quad\text{\&}\quad b=l\bigl(p\mathbin{\text{\sic{$+$}}}\surd(pp-1)\bigr)
+\]
+
+\page[61]{282}Donc\note{In the last formula above read $\pm$, as in the lines before and after; so too for $e^b$ in §.~113.} l'angle qui
+répond au sinus negatif $-p$ sera:
+\[
+(4\mu-1)\rho+\I\cdot l\bigl(p\pm\surd(pp-1)\bigr).\quad\text{C.~Q.~F.~T.}
+\]
+
+\head{Probleme VIII.}
+
+§. 113. \textit{Le cosinus d'un angle étant réel, mais plus grand que le sinus total $=1$, trouver l'angle imaginaire qui répond à ce
+cosinus.}
+
+\begin{center}SOLUTION.\end{center}
+
+Soit $p>1$, \& que le cosinus proposé soit $=+p$. L'angle répondant soit $=a+b\I$ \& par §.~109 il est clair qu'il doit étre
+$a=2\lambda\rho$, pour qu'il soit
+\[
+\cos(2\lambda\rho+b\I)=\pm\tfrac12(e^b+e^{-b})=p
+\]
+donc il faut qu'il soit $\lambda$ un nombre pair. Soit donc $\lambda=2\mu$ \& nous aurons:
+\[
+\cos(4\mu\rho+b\I)=\tfrac12(e^b+e^{-b})=p:
+\]
+d'où l'on tire $e^b=p\mathbin{\text{\sic{$+$}}}\surd(pp-1)$ \& $b=l\bigl(p\pm\surd(pp-1)\bigr)$ \& partant au cosinus positif $p$ répond
+l'angle
+\[
+4\mu\rho+\I\cdot l\bigl(p\pm\surd(pp-1)\bigr).
+\]
+Si le cosinus donné est negatif $=-p$, de sorte que $p>1$, il faut prendre pour $\lambda$ un nombre impair, soit donc $\lambda=2\mu+1$, \&
+l'angle ou l'arc, qui répond au cosinus negatif $-p$, sera
+\[
+(4\mu+2)\rho+\I\cdot l\bigl(p\pm\surd(pp-1)\bigr).\quad\text{C.~Q.~F.~T.}
+\]
+
+\begin{center}COROLLAIRE.\end{center}
+
+§. 114. Il est indifferent de prendre $p+\surd(pp-1)$ ou $p-\surd(pp-1)$, l'un \& l'autre étant une quantité positive. On n'a qu'à
+remarquer que $l\bigl(p+\surd(pp-1)\bigr)=-l\bigl(p-\surd(pp-1)\bigr)$, de sorte que cette ambiguité réjaillit sur celle, qui est
+essentielle à $\I$.
+
+\page[62]{283}
+\head{Probleme IX.}
+
+§. 114.\note{This number is given twice.} \textit{Le sinus d'un angle étant imaginaire, trouver la valeur de l'angle ou l'arc imaginaire,
+qui lui répond.}
+
+\begin{center}SOLUTION.\end{center}
+
+Soit $p+q\I$ le sinus imaginaire proposé, \& que l'angle cherché soit $=a+b\I$, de sorte qu'il doit étre
+\[
+\sin(a+b\I)=p+q\I.
+\]
+Maintenant comparons cette forme $p+q\I$ avec celle qui a été trouvée dans le probleme 6\me, \& on aura
+\[
+p=\tfrac12(e^b+e^{-b})\sin a\ \text{\&}\ q=\tfrac12(e^b-e^{-b})\cos a
+\]
+\& de là on tirera:
+\[
+p\cos a+q\sin a=e^b\sin a\cos a\quad\text{ou bien}
+\]
+\[
+e^b=\frac{p}{\sin a}+\frac{q}{\cos a}\ \text{\&}\ e^{-b}=\frac{p}{\sin a}-\frac{q}{\cos a}
+\]
+Or puisque $e^be^{-b}=1$ nous obtiendrons:
+\begin{gather*}
+pp\cos a^2-qq\sin a^2=\sin a^2\cos a^2\quad\text{ou bien}\\
+pp-(pp+qq)\sin a^2=\sin a^2-\sin a^4,\ \text{d'où nous tirons}\\
+\sin a^2=\tfrac12(1+pp+qq)\pm\surd\bigl(\tfrac14(1+pp+qq)^2-pp\bigr)\ \text{\&}\\
+\sin a=\tfrac12\surd(1+2p+pp+qq)\pm\tfrac12\surd(1-2p+pp+qq)\ \text{\&}\\
+\cos a^2=\tfrac12(1-pp-qq)\mp\surd\bigl(\tfrac14(1+pp+qq)^2-pp\bigr).
+\end{gather*}
+Mais puisque $\cos2a=2\cos a^2-1$, il sera
+\[
+\cos2a=-pp-qq+\surd\bigl(1-2pp+2qq+(pp+qq)^2\bigr)
+\]
+cette expression étant toujours réelle \& moindre que l'unité, l'angle $2a$ \& partant aussi $a$ sera réel, \& on en trouvera
+$\sin a=\surd\dfrac{1-\cos2a}{2}$ \& $\cos a=\surd\dfrac{1+\cos2a}{2}$. Or ces quantités étant trouvées avec \page[63]{284}l'angle $a$, on
+aura $b=l\Bigl(\dfrac{p}{\sin a}+\dfrac{q}{\cos a}\Bigr)$, \& l'angle qui répond au sinus $p+q\I$ sera $a+b\I$. C.~Q.~F.~T.
+
+\begin{center}COROLLAIRE.\end{center}
+
+§. 115. Si le sinus proposé est simplement imaginaire ou $=q\I$ de sorte que $p=0$, \& il est clair qu'il doit être $\sin a=0$, \& partant
+$a=2\lambda\rho$; où $\rho$ marque l'angle droit \& $\lambda$ un nombre entier quelconque: donc il sera $q=\pm\frac12(e^b-e^{-b})$ selon que
+$\lambda$ est un nombre pair ou impair. Il sera donc $e^b=\pm q\pm\surd(qq+1)$, \& partant on pourra toujours rendre cette quantité positive,
+d'où l'on aura\\
+$b=l\bigl(\surd(qq+1)\pm q\bigr)$, où le signe $+$ a lieu si $\lambda$ est un nombre pair, \& le $-$ si $\lambda$ est impair. Ainsi l'arc qui
+répond au sinus $q\I$ sera
+\begin{align*}
+\text{ou}\ &4\mu\rho+\I\cdot l\bigl(\surd(qq+1)+q\bigr)\\
+\text{ou}\ &(4\mu+2)\rho+\I\cdot l\bigl(\surd(qq+1)-q\bigr).
+\end{align*}
+
+\head{Probleme X.}
+
+§. 116. \textit{Le cosinus d'un angle étant imaginaire, trouver la valeur imaginaire de l'arc ou l'angle qui lui répond.}
+
+\begin{center}SOLUTION.\end{center}
+
+Soit $p+q\I$ le cosinus imaginaire proposé, \& $a+b\I$ l'arc cherché qui lui répond: de sorte que
+\[
+\cos(a+b\I)=p+q\I.
+\]
+Or si nous rapportons cette égalité avec l'article 106 nous aurons:
+\[
+p=\tfrac12(e^b+e^{-b})\cos a\ \text{\&}\ q=-\tfrac12(e^b-e^{-b})\sin a
+\]
+d'où nous obtiendrons:
+\[
+e^b=\frac{p}{\cos a}-\frac{q}{\sin a}\quad\text{\&}\ e^{-b}=\frac{p}{\cos a}+\frac{q}{\sin a}
+\]
+\page[64]{285}\& $\cos a^2=\frac12(1+pp+qq)\pm\surd\bigl(\frac14(1+pp+qq)^2-pp\bigr)$\\
+donc $\cos2a=pp+qq-\surd\bigl(1-2pp+2qq+(pp+qq)^2\bigr)$\\
+qui est aussi toujours réelle \& moindre que le sinus total, de la on aura $\sin a=\surd\dfrac{1-\cos2a}{2}$ \&
+$\cos a=\surd\dfrac{1+\cos2a}{2}$, \& ayant déterminé l'angle $a$ même, à cause de $b=l\Bigl(\dfrac{p}{\cos a}-\dfrac{q}{\sin a}\Bigr)$,
+l'angle ou l'arc qui répond au cosinus imaginaire $p+q\I$ sera $=a+b\I$. C.~Q.~F.~Tr.
+
+\begin{center}COROLLAIRE.\end{center}
+
+§. 117. Si $p=0$, de sorte que le cosinus proposé est $=q\I$, on aura $\cos a=0$, \& partant $a=(2\lambda-1)\rho$, d'où l'on tire
+$q=-\frac12(e^b-e^{-b})\cdot\pm1$, où le signe superieur vaut, si $\lambda$ est un nombre impair, \& l'inferieur si pair. On aura donc
+\[
+e^{2b}=\mp2e^bq+1,\ \text{\&}\ e^b=\mp q+\surd(qq+1),\ \text{\&}\ b=l\bigl(\surd(qq+1)\mp q\bigr)
+\]
+\& l'arc qui repond au cosinus $q\I$ sera
+\begin{align*}
+\text{ou}\ &(4\mu+1)\rho+\I\cdot l\bigl(\surd(1+qq)-q\bigr)\\
+\text{ou}\ &(4\mu+3)\rho+\I\cdot l\bigl(\surd(1+qq)+q\bigr)
+\end{align*}
+
+\begin{center}SCHOLIE.\end{center}
+
+§. 118. Ayant trouvé la valeur de $\cos2a$, si l'on en cherche les valeurs $\sin a=\surd\dfrac{1-\cos2a}{2}$ \&
+$\cos a=\surd\dfrac{1+\cos2a}{2}$, on les peut prendre, ou affirmatives, ou negatives. Pour faire le choix, il faut regarder aux quantités
+$p$ \& $q$, si elles sont positives ou negatives, \& donner ensuite aux $\sin a$ \& $\cos a$ les signes, qui rendent les valeurs de $e^b$ \&
+de $e^{-b}$ positives, tant dans ce probleme que dans le precedent; or dans chaque cas ce choix est aisé à faire, de sorte qu'on est toujours
+le maitre de trouver des valeurs réelles pour les lettres $a$ \& $b$.
+
+\page[65]{286}
+\head{Probleme XI.}
+
+§. 119. \textit{Une tangente imaginaire étant donnée, trouver la valeur imaginaire de l'angle ou de l'arc, qui lui repond.}
+
+\begin{center}SOLUTION.\end{center}
+
+Soit $p+q\I$ la tangente imaginaire donnée, \& $a+b\I$ l'arc, qui convient à cette tangente, de sorte que
+\[
+\tang(a+b\I)=p+q\I.
+\]
+Or nous avons trouvé cy-dessus §.~107.
+\[
+\tang(a+b\I)=\frac{2e^{2b}\sin2a+(e^{4b}-1)\I}{e^{4b}+2e^{2b}\cos2a+1}
+\]
+donc il faut qu'il soit,
+\[
+p=\frac{2e^{2b}\sin2a}{e^{4b}+2e^{2b}\cos2a+1}\ \text{\&}\ q=\frac{e^{4b}-1}{e^{4b}+2e^{2b}\text{\sic{$\cos{}$}}+1}
+\]
+de\note{In the last denominator read $\cos2a$.} là nous tirons ces deux équations
+\begin{gather*}
+e^{4b}p+2e^{2b}(p\cos2a-\sin2a)+p=0\\
+e^{4b}(q-1)+2e^{2b}q\cos2a+q+1=0
+\end{gather*}
+\& par élimination.
+\[
+e^{2b}=\frac{-p}{p\cos2a+(q-1)\sin2a}=\frac{-p\cos2a+(q+1)\sin2a}{p}
+\]
+Donc nous aurons:
+\begin{gather*}
+0=pp(1-\cos2a^2)+2p\sin2a\cos2a+(qq-1)\sin2a^2\ \text{ou bien}\\
+0=pp\sin2a+2p\cos2a+(qq-1)\sin2a
+\end{gather*}
+Par conséquent on aura
+\[
+\tang2a=\frac{2p}{1-pp-qq}\quad\text{\&\quad partant}
+\]
+\[
+\sin2a=\frac{2p}{\surd\bigl(4pp+(1-pp-qq)^2\bigr)}\ \text{\&}\
+\cos2a=\frac{1-pp-qq}{\surd\bigl(4pp+\text{\sic{$(1-pp-qq^2)$}}\bigr)}
+\]
+
+\page[66]{287}donc\note{In the last denominator above read $(1-pp-qq)^2$.} $e^{2b}=\dfrac{pp+(1+q)^2}{\surd\bigl(4pp+(1-pp-qq)^2\bigr)}$\\
+\& $b=\frac12l\bigl(pp+(1+q)^2\bigr)-\frac14l\bigl(4pp+(1-pp-qq)^2\bigr)$
+
+Ayant donc trouvé par ces formules tant la valeur de $b$, que celle de l'angle $2a$ ou $a$, l'angle ou l'arc, qui répond à la tangente
+imaginaire $p+q\I$ sera $=a+b\I$. C.~Q.~F.~T.
+
+\begin{center}COROLL.\quad I.\end{center}
+
+§. 120. Puisque $4pp+(1-pp-qq)^2=\bigl(pp+(q+1)^2\bigr)\bigl(pp+(q-1)^2\bigr)$ il sera:
+\[
+e^{4b}=\frac{pp+(q+1)^2}{pp+(q-1)^2}\ \text{\& partant}\ b=\tfrac14l\,\frac{pp+(q+1)^2}{pp+(q-1)^2}
+\]
+Or l'angle $a$ se détermine le plus commodément de la formule de la tangente: $\tang2a=\dfrac{2p}{1-pp-qq}$, d'où l'on voit, que les valeurs
+de $a$ \& $b$ seront toujours réelles.
+
+\begin{center}COROLL.\quad II.\end{center}
+
+§. 121. Si $p=0$, ou qu'on veuille chercher l'angle dont la tangente $=q\I$, il sera $\tang2a=0$, donc $2a=2\lambda\rho$, \&
+$a=\lambda\rho$, \& $b=\frac14l\,\dfrac{(q+1)^2}{(q-1)^2}$. Par conséquent à la tangente $q\I$ répondent les arcs
+$\lambda\rho+\dfrac{\I}{4}\,l\,\dfrac{(q+1)^2}{(q-1)^2}$ où $\lambda\rho$ marque un multiple quelconque de l'angle droit.\note{Not any
+multiple: the formula for $\cos2a$ in §.~119 gives $\cos2a=+1$ when $qq<1$, $-1$ when $qq>1$, so that $\lambda$ must be even in the first case
+and odd in the second. For $q=\frac12$, $\lambda=1$ the arc has the tangent $2\surd-1$, not $\frac12\surd-1$.}
+
+\begin{center}COROLL.\quad III.\end{center}
+
+§. 122. Ici les cas où $q+1=0$, ou $q-1=0$, exigent une réduction particuliére, qu'il faut faire, avant que de poser $p=0$. Soit donc
+$qq-1=0$, ou la tangente proposée $=p\pm\I$, \& on aura \page[67]{288}$\tang2a=\dfrac{-2}{p}$, \& $e^{4b}=\dfrac{pp+2\pm2}{pp+2\mp2}$; c'est
+à dire pour le signe superieur $e^{4b}=\dfrac{pp+4}{pp}$ \& pour l'inferieur $e^{4b}=\dfrac{pp}{pp+4}$. Maintenant si $p=0$, il sera
+$2a=(2\lambda+1)\rho$ à cause de $\tang2a=\infty$, \& $b=\pm\infty$. Donc à la tangente $\pm\I$ répond l'angle
+$=(\lambda+\frac12)\rho\pm\infty\I$.
+
+\begin{center}COROLL.\ IV.\end{center}
+
+§. 123. Lorsque $pp=1-qq$ ou $p=\surd(1-qq)$, il sera $\tang2a=\infty$ \& $2a=(2\lambda+1)\rho$: ou $a=(\lambda+\frac12)\rho$. Ensuite il sera
+$b=\frac14l\,\dfrac{1+q}{1-q}$. De sorte qu'à la tangente $\surd(1-qq)+q\I$ repond l'arc
+$=(\lambda+\frac12)\rho+\dfrac{\I}{4}\,l\,\dfrac{1+q}{1-q}$.\note{Only for $\lambda$ even, if $\surd(1-qq)$ is positive, since then
+$\sin2a=+1$ by §.~119; $\lambda$ odd gives the tangent $-\surd(1-qq)+q\surd-1$.}
+
+\begin{center}SCHOLIE.\end{center}
+
+§. 124. Puisque donc toutes ces quantités imaginaires, qui sont formées par des opérations transcendantes sont aussi comprises dans la forme
+générale $M+N\I$, nous pourrons soutenir sans balancer, que généralement toutes les quantités imaginaires, quelques compliquées qu'elles
+puissent étre, sont toujours réductibles à la forme $M+N\I$; ou qu'elles sont toujours composées de deux membres, \sic{donc}\note{Read
+\emph{dont}.} l'un est réel, \& l'autre une quantité réelle multipliée par $\I$.
+
+\end{document}

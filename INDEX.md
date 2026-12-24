@@ -102,6 +102,7 @@
 | [142](transcripts/E142/E142.tex) | Sur l'atmosphère de la lune prouvée par la dernière eclipse annulaire du soleil | Mémoires de l’académie des sciences de Berlin [4] (1750) | 103–121 | Claude (API), 2026-12-22 | 6 | 8 |
 | [143](transcripts/E143/E143.tex) | Sur le frottement des corps solides | Mémoires de l'académie des sciences de Berlin [4] (1748), 1750 | 122–132 | Claude (API), 2026-12-22 | 9 | 1 |
 | [144](transcripts/E144/E144.tex) | Sur la diminution de la résistance du frottement | Mém. Acad. Sci. Berlin 4 (1750) | 133–148 | Claude (API), 2026-12-22 | 16 | 4 |
+| [145](transcripts/E145/E145.tex) | Recherches sur les plus grands et plus petits qui se trouvent dans les actions des forces | Mém. Acad. Berlin 4 (1750) | 149–188 | Claude, 2026-12-24 | 22 | 2 |
 | [146](transcripts/E146/E146.tex) | Réflexions sur quelques loix générales de la nature qui s'observent dans les effets des forces quelconques | Mém. Acad. Berlin 4 (1750) | 189–218 | Claude, 2026-12-24 | 43 | 2 |
 | [147](transcripts/E147/E147.tex) | Sur une contradiction apparente dans la doctrine des lignes courbes | Mém. Acad. Berlin 4 (1750) | 219–233 | Claude, 2026-12-22 | 16 | 0 |
 | [148](transcripts/E148/E148.tex) | Démonstration sur le nombre des points, où deux lignes des ordres quelconques peuvent se couper | Mém. Acad. Berlin 4 (1750) | 234–248 | Claude, 2026-12-22 | 22 | 1 |
@@ -115,7 +116,9 @@
 | [165](transcripts/E165/E165.tex) | De motu corporum flexibilium | Commentarii academiae scientiarum Petropolitanae 14 (1751) | 182– | Claude (API), 2026-12-22 | 6 | 2 |
 | [166](transcripts/E166/E166.tex) | De reductione linearum curvarum ad arcus circulares | Novi Comm. Acad. Petrop. 2 (1751) | 3–38 | Claude, 2026-12-24 | 26 | 2 |
 | [167](transcripts/E167/E167.tex) | Solutio problematis difficillimi a Fermatio propositi | Novi Comment. Acad. Petrop. 2 (1751) | 49–67 | Claude (API), 2026-12-22 | 18 | 8 |
+| [168](transcripts/E168/E168.tex) | De la controverse entre Mrs. Leibnitz et Bernoulli sur les logarithmes des nombres négatifs et imaginaires | Mém. Acad. Berlin 5 (1751) | 139–179 | Claude, 2026-12-24 | 12 | 1 |
 | [169](transcripts/E169/E169.tex) | Sur le point de rebroussement de la seconde espèce de Mr. le Marquis de l'Hôpital | Mémoires de l'académie des sciences de Berlin 5 (1751) | 203–221 | Claude (API), 2026-12-22 | 8 | 6 |
+| [170](transcripts/E170/E170.tex) | Recherches sur les racines imaginaires des équations | Mém. Acad. Berlin 5 (1751) | 222–288 | Claude, 2026-12-24 | 41 | 0 |
 | [172](transcripts/E172/E172.tex) | De la parallaxe de la lune tant par rapport à sa hauteur qu'à son azimuth, dans l'hypothèse de la terre sphéroidique | Mémoires de l'académie des sciences de Berlin 5 (1751) | 326–338 | Claude (API), 2026-12-22 | 11 | 3 |
 | [173](transcripts/E173/E173.tex) | Nova methodus inveniendi trajectorias reciprocas algebraicas | Opuscula varii argumenti 3 (1751) | 54–87 | Claude, 2026-12-24 | 16 | 3 |
 | [175](transcripts/E175/E175.tex) | Découverte d'une loi tout extraordinaire des nombres, par rapport à la somme de leurs diviseurs | Opera postuma 1 (1862); first in Bibliothèque impartiale 3 (1751), 10–31 | 76–84 | Claude, 2026-12-23 | 3 | 0 |
@@ -158,6 +161,7 @@
 | [228](transcripts/E228/E228.tex) | De numeris, qui sunt aggregata duorum quadratorum | Novi Comm. Acad. Petrop. 4 (1758) | 3–40 | Claude, 2026-12-24 | 13 | 0 |
 | [230](transcripts/E230/E230.tex) | Elementa doctrinae solidorum | Novi Comm. Acad. Petrop. 4 (1758) | 109–140 | Claude, 2026-12-24 | 5 | 0 |
 | [231](transcripts/E231/E231.tex) | Demonstratio nonnullarum insignium proprieatatum, quibus solida hedris planis inclusa sunt praedita | Novi Comm. Acad. Petrop. 4 (1758) | 140–Tab. III | Claude (API), 2026-12-22 | 2 | 3 |
+| [232](transcripts/E232/E232.tex) | De motu corporum coelestium a viribus quibuscunque perturbato | Novi Comm. Acad. Petrop. 4 (1758) | 161–196 | Claude, 2026-12-24 | 11 | 1 |
 | [235](transcripts/E235/E235.tex) | Sur l'action des scies | Mémoires de l'académie des sciences de Berlin 12 (1758) | 267–Tab. III | Claude (API), 2026-12-22 | 15 | 6 |
 | [238](transcripts/E238/E238.tex) | Sur la force des colonnes | Mém. Acad. Berlin 13 (1759) | 252–282 | Claude, 2026-12-24 | 29 | 23 |
 | [241](transcripts/E241/E241.tex) | Demonstratio theorematis Fermatiani omnem numerum primum formae 4n+1 esse summam duorum quadratorum | Novi Comment. Acad. Petrop. 5 (1760) | 3–13 | Claude (API), 2026-12-22 | 2 | 2 |
@@ -239,6 +243,7 @@
 | [345](transcripts/E345/E345.tex) | Integratio aequationis dx/√(A+Bx+Cx²+Dx³+Ex⁴) = dy/√(A+By+Cy²+Dy³+Ey⁴) | Novi Comm. Acad. Petrop. 12 (1768) | 3–16 | Claude, 2026-12-23 | 4 | 3 |
 | [346](transcripts/E346/E346.tex) | De arcubus curvarum aeque amplis eorumque comparatione | Novi Comm. Acad. Petrop. 12 (1768) | 17–41 | Claude, 2026-12-23 | 5 | 3 |
 | [347](transcripts/E347/E347.tex) | Evolutio generalior formularum comparationi curvarum inservientium | Novi Comm. Acad. Petrop. 12 (1768) | 42–86 | Claude, 2026-12-24 | 20 | 4 |
+| [348](transcripts/E348/E348.tex) | Methodus facilis motus corporum coelestium utcunque perturbatos ad rationem calculi astronomici revocandi | Novi Comm. Acad. Petrop. 12 (1768) | 129–165 | Claude, 2026-12-24 | 17 | 2 |
 | [349](transcripts/E349/E349.tex) | Disquisitio de vera lege refractionis radiorum diversicolorum | Novi Comm. Acad. Petrop. 12 (1768) | 166–194 | Claude, 2026-12-24 | 16 | 20 |
 | [350](transcripts/E350/E350.tex) | De novo microscopiorum genere ex sex lentibus composito | Novi Comm. Acad. Petrop. 12 (1768) | 195–223 | Claude, 2026-12-24 | 15 | 207 |
 | [352](transcripts/E352/E352.tex) | Remarques sur un beau rapport entre les séries des puissances tant directes que réciproques | Mémoires de l'académie des sciences de Berlin 17 (1768) | 83–106 | Claude (API), 2026-12-22 | 14 | 5 |
@@ -470,6 +475,7 @@
 | [653](transcripts/E653/E653.tex) | De iterata integratione formularum integralium, dum aliquis exponens pro variabili assumitur | Nova Acta Acad. Petrop. 7 (1793) | 64–82 | Claude (API), 2026-12-22 | 5 | 1 |
 | [654](transcripts/E654/E654.tex) | Methodus facilis investigandi radium osculi ex principio maximorum et minimorum petita | Nova Acta Acad. Petrop. 7 (1793) | 83–86 | Claude, 2026-12-22 | 1 | 0 |
 | [655](transcripts/E655/E655.tex) | Observationes generales circa series, quarum termini secundum sinus vel cosinus angulorum multiplorum progrediuntur | Nova Acta Acad. Petrop. 7 (1793) | 87–98 | Claude (API), 2026-12-22 | 7 | 0 |
+| [656](transcripts/E656/E656.tex) | De integrationibus maxime memorabilibus ex calculo imaginariorum oriundis | Nova Acta Acad. Petrop. 7 (1793) | 99–133 | Claude, 2026-12-24 | 28 | 0 |
 | [657](transcripts/E657/E657.tex) | Supplementum ad dissertationem praecedentem circa integrationem vormulae ∫(z<sup>m-1</sup> ∂z)/(1–z<sup>n</sup>) casu quo ponitur z = v(cos(&straightphi;) + √(-1)∙sin(&straightphi;)) | Nova Acta Acad. Petrop. 7 (1793) | 134–148 | Claude (API), 2026-12-22 | 15 | 2 |
 | [658](transcripts/E658/E658.tex) | De momentis virium respectu axis cuiuscunque inveniendis; ubi plura insignia symptomata circa binas rectas, non in eodem plano sitas, explicantur | Nova Acta Acad. Petrop. 7 (1793) | 191–204 | Claude (API), 2026-12-22 | 8 | 0 |
 | [659](transcripts/E659/E659.tex) | Methodus facilis omnium virium momenta respectu axis cuiuscunque determinandi | Nova Acta Acad. Petrop. 7 (1793) | 205–214 | Claude (API), 2026-12-22 | 4 | 0 |
