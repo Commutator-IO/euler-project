@@ -343,6 +343,7 @@
 | [464](transcripts/E464/E464.tex) | Nova methodus quantitates integrales determinandi | Novi Comm. Acad. Petrop. 19 (1775) | 66–102 | Claude, 2026-12-24 | 49 | 6 |
 | [465](transcripts/E465/E465.tex) | Demonstratio theorematis Neutoniani de evolutione potestatum binomii pro casibus, quibus exponentes non sunt numeri integri | Novi Comm. Acad. Petrop. 19 (1775) | 103–111 | Claude, 2026-12-22 | 2 | 2 |
 | [466](transcripts/E466/E466.tex) | Problema Diophanteum singulare | Novi Comm. Acad. Petrop. 19 (1775) | 112–131 | Opus 5.5, 2026-12-06 | 18 | 17 |
+| [467](transcripts/E467/E467.tex) | De tabula numerorum primorum usque ad millionem et ultra continuanda, in qua simul omnium numerorum non primorum minimi divisores exprimantur | Novi Comm. Acad. Petrop. 19 (1775) | 132–183 | Claude, 2026-12-24 | 106 | 44 |
 | [468](transcripts/E468/E468.tex) | De oscillationibus minimis penduli quotunque pondusculis onusti | Novi Comm. Acad. Petrop. 19 (1775) | 285–301 | Claude (API), 2026-12-22 | 13 | 11 |
 | [469](transcripts/E469/E469.tex) | De motu oscillatorio binarum lancium ex libra suspensarum | Novi Comm. Acad. Petrop. 19 (1775) | 302–324 | Claude (API), 2026-12-22 | 23 | 17 |
 | [470](transcripts/E470/E470.tex) | Explicatio motus oscillatorii mirabilis in libra maiore observati | Novi Comm. Acad. Petrop. 19 (1775) | 325–339 | Claude (API), 2026-12-22 | 8 | 13 |
@@ -350,6 +351,7 @@
 | [474](transcripts/E474/E474.tex) | Solutio quorundam problematum Diophanteorum | Novi Comm. Acad. Petrop. 20 (1776) | 48–58 | Claude (API), 2026-12-22 | 16 | 9 |
 | [475](transcripts/E475/E475.tex) | Speculationes analyticae |  | 59–79 | Claude (API), 2026-12-22 | 20 | 19 |
 | [476](transcripts/E476/E476.tex) | Observationes circa novum et singulare progressionum genus | Novi commentarii academiae scientiarum Petropolitanae 20 (1776) | 123–139 | Claude (API), 2026-12-22 | 8 | 3 |
+| [477](transcripts/E477/E477.tex) | Meditationes circa singulare serierum genus | Novi Comm. Acad. Petrop. 20 (1776) | 140–186 | Claude, 2026-12-24 | 74 | 5 |
 | [478](transcripts/E478/E478.tex) | Formulae generales pro translatione quacunque corporum rigidorum | Novi Commentarii Acad. Petrop. 20 (1776) | 189–207 | Claude (API), 2026-12-22 | 13 | 1 |
 | [479](transcripts/E479/E479.tex) | Nova methodus motum corporum rigidorum determinandi | Novi Comm. Acad. Petrop. 20 (1776) | 208–238 | Claude, 2026-12-24 | 43 | 12 |
 | [480](transcripts/E480/E480.tex) | Regula facilis pro diiudicanda firmitate pontis aliusve corporis similis excognita firmitate moduli | Novi commentarii academiae scientiarum Petropolitanae 20 (1776) | 271–285 | Claude (API), 2026-12-22 | 8 | 1 |

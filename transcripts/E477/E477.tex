@@ -1,0 +1,1257 @@
+% Transcription — Leonhard Euler, E477, « Meditationes circa singulare serierum genus », Novi Commentarii academiae
+% scientiarum Petropolitanae 20 (1776), pp. 140–186 (written 1771, according to the Euler Archive).
+% From the scan of the original printing: Euler Archive,
+% https://scholarlycommons.pacific.edu/euler-works/477/ (archives/E477.pdf, 47 PDF pages: PDF p. n = p. n+139; order and
+% numbers checked on the running heads; no page missing).
+% Pass: Claude, 2026-12-24 — first pass, unchecked against the scan by a human.
+% Normalised: long s; words broken across lines and pages joined; capital letters of quantities set in italics like the
+% rest of the formulas, though the print has them upright; the script beta of the print set as an ordinary one; exponents
+% of p and q, printed high above the next letter, set as exponents; some long formulas broken otherwise than in the print,
+% and the terms of the tables not always aligned as there. Signatures, catchwords and running heads are not transcribed.
+% The sum sign of the print, an integral sign, is kept: ∫1/z^m = 1 + 1/2^m + 1/3^m + etc.
+% Scan: worn; the small exponents 3, 5, 6, 8 and 9 are often filled in, and where the print does not show which is meant
+% they have been settled by the calculation. \uncertain marks what is blotted out.
+% Checked by computation, every stated sum to more than 15 decimals (S(m,n) = sum of 1/z^m (1+…+1/z^n), by Euler–Maclaurin
+% summation): all the equalities of §§. 12–23 that do not contain the infinite sum ∫1/z, the values of §§. 30–35 for the
+% orders m+n = 3 to 9, 11, 13 and 15, and the general rule of §§. 36–37 for all odd orders from 5 to 21. The equalities
+% that contain ∫1/z, the general formulas of §§. 6–8 and 26–29 and the tables of §. 25 were checked by hand; the statements
+% on the number of missing determinations by the rank of the system, up to m+n = 20.
+% Not checked: the metadata beyond the scan; the Opera Omnia text; the claims on what Goldbach found.
+% Slips that seem Euler's own:
+% – pp. 183–185, §§. 36–37: in the general rule the signs of all the bracketed terms are reversed (they must be – for even
+%   m and + for odd m, as in the tables of §§. 33–35). With m = 2, n = 3 the rule as printed gives 13.6123… for the sum
+%   1.7484…; with the signs reversed it is right.
+% – p. 171, §. 28, case II: the term q^2 is lost, so that the last coefficient reads n–1 for n. With n = 2 the printed
+%   equation gives q^2 – 2q^3 = p^4, which is false; 2q^2 – 2q^3 = p^4 is true, and is what p. 174 has.
+% – p. 172, §. 29, case II: –(m+1)/2 for –(m–1)/2; the equations drawn from it on p. 173 are right.
+% Wrong coefficients that are not carried on, and so may be the printer's: pp. 154, 156, 159, 168, 173, 175, 176.
+% Other misprints are kept with sic, those of the formulas with a note.
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\enestrom{477}
+\worktitle{Meditationes circa singulare serierum genus}
+\source{Novi Commentarii academiae scientiarum Petropolitanae 20 (1776)}
+\pages{140}{186}
+\newcommand{\head}[2]{\begin{center}{\Large\textit{#1}}\\[3pt]\textit{#2}\end{center}}
+\newcommand{\subh}[1]{\begin{center}\textit{#1}\end{center}}
+\newcommand{\q}[1]{\frac1{#1}}
+\newcommand{\h}[1]{\tfrac1{#1}}
+\newcommand{\inn}{\mathop{\textstyle\int}\nolimits}
+\newcommand{\su}[1]{\int\frac1{z^{#1}}}
+\newcommand{\sy}[2]{\int\frac1{z^{#1}}\Bigl(\frac1{y^{#2}}\Bigr)}
+\newcommand{\sw}[1]{\inn\tfrac1{#1}}
+\newcommand{\sz}[2]{\inn\tfrac1{z^{#1}}\bigl(\tfrac1{y^{#2}}\bigr)}
+\def\one{1}
+\newcommand{\ex}[1]{\def\tmpa{#1}\ifx\tmpa\one\else^{#1}\fi}
+\newcommand{\Z}[1]{\inn\tfrac1{z\ex{#1}}}
+\newcommand{\Y}[2]{\inn\tfrac1{z\ex{#1}}\bigl(\tfrac1{y\ex{#2}}\bigr)}
+\newcommand{\st}[2]{\begin{array}[t]{@{}r@{}}#1\\[-3pt]\scriptstyle #2\end{array}}
+\newcommand{\bb}[2]{\left.\begin{matrix}#1\\#2\end{matrix}\right\}}
+\newcommand{\ordh}[1]{\begin{center}Ordo $m+n=#1$\end{center}}
+\newenvironment{ordo}[1]{\begin{center}Pro ordine $m+n=#1$\end{center}\[\begin{array}{l|l}}{\end{array}\]\ignorespacesafterend}
+\newenvironment{orda}[1]{\ordh{#1}\[\begin{array}{l|l|l}}{\end{array}\]\ignorespacesafterend}
+\newenvironment{ordb}[1]{\ordh{#1}\[\def\arraystretch{1.15}\begin{array}{l|l}}{\end{array}\]\ignorespacesafterend}
+\setlength{\arraycolsep}{4pt}
+\raggedbottom\vfuzz=1pt
+\allowdisplaybreaks
+\emergencystretch=2.5em
+\begin{document}
+\page[1]{140}\begin{center}
+{\LARGE MEDITATIONES}\\[4pt]
+{\large CIRCA SINGVLARE}\\[4pt]
+{\LARGE SERIERVM}\\[4pt]
+{\large GENVS.}\\[8pt]
+Auctore\\[4pt]
+\textit{L. EVLERO.}
+\end{center}
+
+\noindent In commercio litterario, quod olim cum Illustrissimo \textit{Goldbachio} coluerum, inter alias varii argumenti speculationes,
+circa series in hac forma generali
+\[ 1+\q{2^m}\Bigl(1+\q{2^n}\Bigr)+\q{3^m}\Bigl(1+\q{2^n}+\q{3^n}\Bigr)+\q{4^m}\Bigl(1+\q{2^n}+\q{3^n}+\q{4^n}\Bigr)+\text{etc.} \]
+comprehensas sumus versati, earumque summas scrutati. Tametsi autem huiusmodi series raro occurrere solent, parumque vtilitatis
+polliceri videntur, inuestigationes tamen, ad quas earum consideratio nos perduxerat, eo magis dignae videntur, vt ab obliuione et
+interitu vindicentur, quod methodi, quibus ea occasione sumus vsi, multo latius patent, ac fortasse aliquando Analysi insignem vsum
+afferre possunt. Non igitur tam ipsam hanc seriem, etiamsi in se spectata neutiquam spernenda videatur, quam varias methodos, quae ad
+eius summationem perducunt, hic exponere constitui; quae quoniam ex commercio illo epistolico sunt desumta, lectores hic
+\page[2]{141}statim in limine monitos velim, has inuestigationes maximam partem acumini Illustrissimi \textit{Goldbachii} esse
+attribuendas. Tres autem potissimum viae ad huiusmodi series deducunt, quae quoniam inter se maxime sunt diuersae, vnamquamque
+seorsim explicabo, quo, quantum quaelibet praestet, facilius perspici possit.
+
+\head{Prima Methodus}{ad huiusmodi series perueniendi.}
+
+1. Si habeantur duae series quaecunque, quarum summa constet:
+\begin{align*}
+1+a+b+c+d+e+\text{etc.}&=t\text{ et}\\
+1+\alpha+\beta+\gamma+\delta+\varepsilon+\text{etc.}&=u
+\end{align*}
+tum vero insuper seriei ex his conflatae summa sit cognita scilicet:
+\[ 1+a\alpha+b\beta+c\gamma+d\delta+e\varepsilon+\text{etc.}=v \]
+tum illis seriebus in se multiplicandis colligitur:
+\[ \left.\begin{aligned}
+&1+a(1+\alpha)+b(1+\alpha+\beta)+c(1+\alpha+\beta+\gamma)\text{ etc.}\\
++\,&1+\alpha(1+a)+\beta(1+a+b)+\gamma(1+a+b+c)\text{ etc.}
+\end{aligned}\right\}=tu+v \]
+quod quidem per se est manifestum, quoniam in his duabus posterioribus seriebus occurrunt producta singulorum terminorum primae seriei
+per singulos secundae; id tantum notetur, producta cuiusque termini primae seriei per terminum respondentem \sic{secudae}, veluti $1\,1$,
+$a\alpha$, $b\beta$, $c\gamma$, $d\delta$ etc.\ bis occurrere, quae quia in producto $tu$ semel tantum reperiuntur, idcirco ad id
+insuper seriem $v$ adiungi oportebat.
+
+\page[3]{142}2. Quod si iam seriei $1+\q{2^m}+\q{3^m}+\q{4^m}+$ etc.\ in infinitum continuatae summam per $\su{m}$ designemus, vt sit
+\begin{align*}
+1+\q{2^m}+\q{3^m}+\q{4^m}+\q{5^m}+\text{etc.}&=\su{m}\text{ et}\\
+1+\q{2^n}+\q{3^n}+\q{4^n}+\q{5^n}+\text{etc.}&=\su{n}
+\end{align*}
+similique modo pro serie hinc conflata:
+\[ 1+\q{2^{m+n}}+\q{3^{m+n}}+\q{4^{m+n}}+\q{5^{m+n}}+\text{etc.}=\su{m+n} \]
+atque ex his sequentes duas series, quae in forma proposita continebuntur, formemus:
+\begin{align*}
+1+\q{2^m}\Bigl(1+\q{2^n}\Bigr)+\q{3^m}\Bigl(1+\q{2^n}+\q{3^n}\Bigr)+\q{4^m}\Bigl(1+\q{2^n}+\q{3^n}+\q{4^n}\Bigr)+\text{etc.}&=P\\
+1+\q{2^n}\Bigl(1+\q{2^m}\Bigr)+\q{3^n}\Bigl(1+\q{2^m}+\q{3^m}\Bigr)+\q{4^n}\Bigl(1+\q{2^m}+\q{3^m}+\q{4^m}\Bigr)+\text{etc.}&=Q
+\end{align*}
+ex principio supra stabilito habebimus:
+\[ P+Q=\su{m}\cdot\su{n}+\su{m+n} \]
+vnde si alterius harum duarum nouarum serierum summa vndecunque constaret, hinc alterius quoque seriei summa assignari posset. Summas
+autem serierum
+\[ 1+\q{2^m}+\q{3^m}+\q{4^m}+\text{etc. seu }\su{m} \]
+hic vt cognitas spectamus, quandoquidem quoties exponens $m$ est numerus par, hae summae a me
+\page[4]{143}per peripheriam circuli sunt definitae; pro casibus autem quibus $m$ est numerus impar, summae vero proximae facile
+reperiri possunt.
+
+3. Quando exponentes $m$ et $n$ sumuntur aequales binae series inuentae conueniunt, hocque ergo casu sequentem summationem adipiscimur:
+\begin{multline*}
+1+\q{2^n}\Bigl(1+\q{2^n}\Bigr)+\q{3^n}\Bigl(1+\q{2^n}+\q{3^n}\Bigr)+\q{4^n}\Bigl(1+\q{2^n}+\q{3^n}+\q{4^n}\Bigr)\text{ etc.}\\
+=\tfrac12\Bigl(\su{n}\Bigr)^2+\tfrac12\su{2n}.
+\end{multline*}
+Quocirca si casus particulares consideraturi ponamus:
+\begin{align*}
+1+\h{2}+\h{3}+\h{4}+\h{5}+\text{etc.}&=\Delta=\su{}\\
+1+\h{2^2}+\h{3^2}+\h{4^2}+\h{5^2}+\text{etc.}&=A=\su{2}\\
+1+\h{2^3}+\h{3^3}+\h{4^3}+\h{5^3}+\text{etc.}&=B=\su{3}\\
+1+\h{2^4}+\h{3^4}+\h{4^4}+\h{5^4}+\text{etc.}&=C=\su{4}\\
+1+\h{2^5}+\h{3^5}+\h{4^5}+\h{5^5}+\text{etc.}&=D=\su{5}\\
+\text{etc.}\qquad&
+\end{align*}
+similique modo porro:
+\[ \su{6}=E;\ \su{7}=F;\ \su{8}=G;\ \su{9}=H;\ \su{10}=I\text{ etc.} \]
+hinc consequimur sequentes summationes:
+\begin{align*}
+1+\h{2}(1+\h{2})+\h{3}(1+\h{2}+\h{3})+\text{etc.}&=\tfrac12\Delta\Delta+\tfrac12A\\
+1+\h{2^2}(1+\h{2^2})+\h{3^2}(1+\h{2^2}+\h{3^2})+\text{etc.}&=\tfrac12AA+\tfrac12C\\
+1+\h{2^3}(1+\h{2^3})+\h{3^3}(1+\h{2^3}+\h{3^3})+\text{etc.}&=\tfrac12BB+\tfrac12E\\
+1+\h{2^4}(1+\h{2^4})+\h{3^4}(1+\h{2^4}+\h{3^4})+\text{etc.}&=\tfrac12CC+\tfrac12G\\
+1+\h{2^5}(1+\h{2^5})+\h{3^5}(1+\h{2^5}+\h{3^5})+\text{etc.}&=\tfrac12DD+\tfrac12I\\
+\text{etc.}\qquad&
+\end{align*}
+\page[5]{144}vbi quidem notari conuenit, primae seriei summam $\Delta$ esse infinitam, reliquas vero omnes finitas.
+
+4. At si exponentes $m$ et $n$ sunt inaequales; hoc modo series formae, quam contemplamur obtinentur, quarum quidem neutrius summam
+seorsim hac methodo definire licet; verumtamen ambarum iunctim sumtarum summa exhiberi potest, vti ante ostendimus. Quod quo planius
+reddatur, simulque scribendi compendium in vsum vocetur, huius seriei summam
+\[ 1+\q{2^m}\Bigl(1+\q{2^n}\Bigr)+\q{3^m}\Bigl(1+\q{2^n}+\q{3^n}\Bigr)+\q{4^m}\Bigl(1+\q{2^n}+\q{3^n}+\q{4^n}\Bigr)\text{ etc.} \]
+hac scriptione $\sy{m}{n}$ indicemus, ita vt permutatis exponentibus habeatur $\sy{n}{m}$; His notatis inuenimus fore
+\[ \sy{m}{n}+\sy{n}{m}=\su{m}\cdot\su{n}+\su{m+n}. \]
+Quodsi ergo aliunde alterius harum serierum summa innotuerit, hinc alterius seriei summa erit cognita; atque plus ex hac prima methodo
+concludere non licet, ex quo ad secundam euoluendam progredior.
+
+\head{Secunda Methodus}{ad huiusmodi series perueniendi.}
+
+5. Seruata praecedente notandi ratione perspicuum est, quantitatem
+\[ \su{m}\cdot\su{n}-\su{m+n} \]
+\page[6]{145}ad sequentes series infinitas reduci:
+\begin{align*}
+&+\q{1\cdot2^n}+\q{2^m\cdot3^n}+\q{3^m\cdot4^n}+\text{etc.}&&+\q{1\cdot2^m}+\q{2^n\cdot3^m}+\q{3^n\cdot4^m}+\text{etc.}\\
+&+\q{1\cdot3^n}+\q{2^m\cdot4^n}+\q{3^m\cdot5^n}+\text{etc.}&&+\q{1\cdot3^m}+\q{2^n\cdot4^m}+\q{3^n\cdot5^m}+\text{etc.}\\
+&+\q{1\cdot4^n}+\q{2^m\cdot5^n}+\q{3^m\cdot6^n}+\text{etc.}&&+\q{1\cdot4^m}+\q{2^n\cdot5^m}+\q{3^n\cdot6^m}+\text{etc.}\\
+&+\q{1\cdot5^n}+\q{2^m\cdot6^n}+\q{3^m\cdot7^n}+\text{etc.}&&+\q{1\cdot5^m}+\q{2^n\cdot6^m}+\q{3^n\cdot7^m}+\text{etc.}\\
+&\hspace{6em}\text{etc.}&&\hspace{6em}\text{etc.}
+\end{align*}
+totumque negotium iam hinc redit, vt singulae hae series commode summentur; quo ipso vberrimus campus aperitur peculiare serierum genus
+complectens, quod ob concinnitatem per se omni attentione dignum videtur, etiamsi cum instituto nostro non tam arcto vinculo esset
+connexum.
+
+6. Hae autem summationes commodius inuestigari nequeunt, quam singulos terminos, quorum forma est $\dfrac{1}{x^m(x+a)^n}$, in
+fractiones simpliciores resoluendo. Per ea autem quae de hoc argumento in Introductione ad Analysin tradidi, patet, hanc fractionem in
+sequentes discerpi:
+\begin{multline*}
+\q{a^n}\cdot\q{x^m}-\frac{n}{1\cdot a^{n+1}}\cdot\q{x^{m-1}}+\frac{n(n+1)}{1\cdot2\,a^{n+2}}\cdot\q{x^{m-2}}\\
+-\frac{n(n+1)(n+2)}{1\cdot2\cdot3\,a^{n+3}}\cdot\q{x^{m-3}}+\text{etc.}
+\end{multline*}
+\page[7]{146}\vspace{-\baselineskip}
+\begin{multline*}
+\pm\q{a^m}\,\q{(x+a)^n}\pm\frac{m}{1\cdot a^{m+1}}\cdot\q{(x+a)^{n-1}}\pm\frac{m(m+1)}{1\cdot2\cdot a^{m+2}}\cdot\q{(x+a)^{n-2}}\\
+\pm\frac{m(m+1)(m+2)}{1\cdot2\cdot3\,a^{m+3}}\cdot\q{(x+a)^{n-3}}\pm\text{etc.}
+\end{multline*}
+vbi tenendum est, in inferiori ordine signum superius $+$ valere, si $m$ sit numerus par, contra vero signum inferius; tum vero vterque
+ordo non vlterius continuari debet, quam vsque ad terminos vbi exponens potestatum ipsius $x$ et $x+a$ ad vnitatem fuerit diminutus.
+
+7. Hinc igitur primo\note{The m of “primo” is printed upside down.} summam huius seriei
+\[ \q{1(a+1)^n}+\q{2^m(a+2)^n}+\q{3^m(a+3)^n}+\q{4^m(a+4)^n}+\text{etc.}=s \]
+definire licet, dum in forma modo exhibita loco $x$ omnes numeri $1,2,3$ etc.\ in infinitum substituuntur, et in vnam summam
+colliguntur: Quoniam enim omnes termini ex formula $A\cdot\q{x^\lambda}$ nati dant seriem cuius summam per $A\su{\lambda}$ exprimimus,
+ex formula autem $A\,\q{(x+a)^\lambda}$ prodit series cuius summa est
+$A\su{\lambda}-A\Bigl(1+\q{2^\lambda}+\q{3^\lambda}\,\ldots\,+\q{a^\lambda}\Bigr)$, seriei nostrae summa ita se habebit:
+\begin{multline*}
+s=\q{a^n}\su{m}-\frac{n}{1\cdot a^{n+1}}\su{m-1}+\frac{n(n+1)}{1\cdot2\,a^{n+2}}\su{m-2}\\
+-\frac{n(n+1)(n+2)}{1\cdot2\cdot3\,a^{n+3}}\su{m-3}+\text{etc.}
+\end{multline*}
+\page[8]{147}\vspace{-\baselineskip}
+\begin{multline*}
+\pm\q{a^m}\su{n}\pm\frac{m}{1\cdot a^{m+1}}\su{n-1}\pm\frac{m(m+1)}{1\cdot2\,a^{m+2}}\su{n-2}\\
+\pm\frac{m\sic{(m+)}(m+2)}{1\cdot2\cdot3\,a^{m+3}}\su{n-3}\pm\text{etc.}
+\end{multline*}
+\begin{align*}
+&\mp\q{a^m}\Bigl(1+\q{2^n}+\q{3^n}+\ldots+\q{a^n}\Bigr)\\
+&\mp\frac{m}{1\,a^{m+1}}\Bigl(1+\q{2^{n-1}}+\q{3^{n-1}}+\ldots+\q{a^{n-1}}\Bigr)\\
+&\mp\frac{m(m+1)}{1\cdot2\,a^{m+2}}\Bigl(1+\q{2^{n-2}}+\q{3^{n-2}}+\ldots+\q{a^{n-2}}\Bigr)\\
+&\mp\frac{m(m+1)(m+2)}{1\cdot2\cdot3\,a^{m+3}}\Bigl(1+\q{\sic{2^{m-3}}}+\q{3^{n-3}}+\ldots+\q{a^{n-3}}\Bigr)\\
+&\hspace{10em}\text{etc.}
+\end{align*}
+vbi signis superioribus est vtendum,\note{In this formula the 1 of the first $(m+1)(m+2)$ has dropped out, and $2^{m-3}$ in the last line
+stands for $2^{n-3}$.} quoties $m$ est numerus par, contra vero inferioribus. Expressio autem haec semper est finita, quoniam vtrumque
+terminorum ordinem tantum vsque ad $\sw{z}$ continuari conuenit.
+
+8. Tribuantur iam quoque litterae $a$ omnes valores ab vnitate in infinitum, vt in vna summa \sic{conplectamur} omnes series infinitas
+prioris ordinis §.~5.\ ad sinistram notatas; atque earum summa ita reperietur repraesentata:
+\begin{multline*}
+\su{n}\cdot\su{m}-\frac n1\su{n+1}\su{m-1}+\frac{n(n+1)}{1\cdot2}\su{n+2}\cdot\su{m-2}\\
+-\frac{n(n+1)(n+2)}{1\cdot2\cdot3}\su{n+3}\cdot\su{m-3}\text{ etc.}
+\end{multline*}
+\page[9]{148}\vspace{-\baselineskip}
+\begin{align*}
+&\pm\su{m}\cdot\su{n}\mp\sy{m}{n}\\
+&\pm\frac m1\su{m+1}\cdot\su{n-1}\mp\frac m1\sy{m+1}{n-1}\\
+&\pm\frac{m(m+1)}{1\cdot2}\su{m+2}\cdot\su{n-2}\mp\frac{m(m+1)}{1\cdot2}\sy{m+2}{n-2}\\
+&\pm\frac{m(m+1)(m+2)}{1\cdot2\cdot3}\su{m+3}\cdot\su{n-3}\mp\frac{m(m+1)(m+2)}{1\cdot2\cdot3}\sy{m+3}{n-3}\\
+&\hspace{10em}\text{etc.}
+\end{align*}
+Similique modo permutandis exponentibus $m$ et $n$ summa orietur alterius serierum ordinis ad dextram §.~5.\ dispositi. His igitur
+expressionibus coniunctis quantitas $\su{m}\cdot\su{n}-\su{m+n}$ in sequentem formam transmutatur, quam per duas partes exhiberi
+conuenit.
+
+\subh{Pars prior.}
+\begin{align*}
+&+(1\pm1)\su{m}\cdot\su{n}\mp\sy{m}{n}\\
+&-\frac m1(1\mp1)\su{m+1}\cdot\su{n-1}\mp\frac m1\sy{m+1}{n-1}\\
+&+\frac{m(m+1)}{1\cdot2}(1\pm1)\su{m+2}\cdot\su{n-2}\mp\frac{m(m+1)}{1\cdot2}\sy{m+2}{n-2}\\
+&-\frac{m(m+1)(m+2)}{1\cdot2\cdot3}(1\mp1)\su{m+3}\cdot\su{n-3}\mp\frac{m(m+1)(m+2)}{1\cdot2\cdot3}\sy{m+3}{n-3}\\
+&\hspace{10em}\text{etc.}
+\end{align*}
+\page[10]{149}vbi signa superiora valent, si $m$ sit numerus par, inferiora vero si $m$ sit numerus impar.
+
+\subh{Pars altera.}
+\begin{align*}
+&+(1\pm1)\su{n}\cdot\su{m}\mp\sy{n}{m}\\
+&-\frac n1(1\mp1)\su{n+1}\cdot\su{m-1}\mp\frac n1\sy{n+1}{m-1}\\
+&+\frac{n(n+1)}{1\cdot2}(1\pm1)\su{n+2}\cdot\su{m-2}\mp\frac{n(n+1)}{1\cdot2}\sy{n+2}{m-2}\\
+&-\frac{n(n+1)(n+2)}{1\cdot2\cdot3}(1\mp1)\su{n+3}\cdot\su{m-3}\mp\frac{n(n+1)(n+2)}{1\cdot2\cdot3}\sy{n+3}{m-3}\\
+&\hspace{10em}\text{etc.}
+\end{align*}
+vbi signa superiora valent, si $n$ numerus par, contra vero valent inferiora.
+
+\sic{8.}\note{The number 8 stands twice, and there is no 9.} Prout ergo exponentes $m$ et $n$ fuerint vel pares vel impares, hae
+expressiones ad pauciores terminos reducuntur, erit scilicet
+
+\subh{Pars prima si \textup{m} sit numerus par.}
+\begin{align*}
+&+2\su{m}\cdot\su{n}-\sy{m}{n}-\frac m1\sy{m+1}{n-1}\\
+&+\frac{2m(m+1)}{1\cdot2}\su{m+2}\cdot\su{n-2}-\frac{m(m+1)}{1\cdot2}\sy{m+2}{n-2}\\
+&\hspace{6em}-\frac{\sic{(m+1)(m+2)}}{1\cdot2\cdot3}\sy{m+3}{n-3}\\
+&\hspace{10em}\text{etc.}
+\end{align*}
+\page[11]{150}siue hoc modo\note{On p.~149, last formula, the factor $m$ is missing before $(m+1)(m+2)$. In the formulas of p.~150 the
+following are wanting in the print: the closing bracket after $m+3$; the closing bracket after $\frac{1}{y^{n-2}}$ in the first case
+and after $\frac{1}{y^{m-2}}$ in the third and the fourth. In the fourth, a bracket stands where the sign $\int$ should be before
+$\frac{1}{z^{m-3}}$.}
+\begin{align*}
+&2\su{m}\cdot\su{n}+\frac{2m(m+1)}{1\cdot2}\su{m+2}\cdot\su{n-2}\\
+&\hspace{4em}+\frac{2m(m+1)(m+2)\sic{(m+3}}{1\cdot2\cdot3\cdot4}\su{m+4}\,\su{n-4}+\text{etc.}\\
+&-\sy{m}{n}-\frac m1\sy{m+1}{n-1}-\frac{m(m+1)}{1\cdot2}\su{m+2}\sic{\Bigl(\q{y^{n-2}}}\text{ etc.}
+\end{align*}
+
+\subh{Pars prima si \textup{m} sit numerus impar:}
+\begin{align*}
+&-\frac{2m}1\su{m+1}\cdot\su{n-1}-\frac{2m(m+1)(m+2)}{1\cdot2\cdot3}\su{m+3}\,\su{n-3}-\text{etc.}\\
+&+\sy{m}{n}+\frac m1\sy{m+1}{n-1}+\frac{m(m+1)}{1\cdot2}\sy{m+2}{n-2}\text{ etc.}
+\end{align*}
+
+\subh{\sic{Pro} posterior si \textup{n} sit numerus par.}
+\begin{align*}
+&2\su{n}\cdot\su{m}+\frac{2n(n+1)}{1\cdot2}\su{n+2}\cdot\su{m-2}\\
+&\hspace{4em}+\frac{2n(n+1)(n+2)(n+3)}{1\cdot2\cdot3\cdot4}\su{n+4}\cdot\su{m-4}\text{ etc.}\\
+&-\sy{n}{m}-\frac n1\sy{n+1}{m-1}-\frac{n(n+1)}{1\cdot2}\su{n+2}\sic{\Bigl(\q{y^{m-2}}}-\text{etc.}
+\end{align*}
+
+\subh{Pars posterior si \textup{n} sit numerus impar.}
+\begin{align*}
+&-\frac{2n}1\su{n+1}\cdot\su{m-1}-\frac{2n(n+1)(n+2)}{1\cdot2\cdot3}\su{n+3}\sic{\Bigl(\q{z^{m-3}}}-\text{etc.}\\
+&+\sy{n}{m}+\frac n1\sy{n+1}{m-1}+\frac{n(n+1)}{1\cdot2}\su{n+2}\sic{\Bigl(\q{y^{m-2}}}+\text{etc.}
+\end{align*}
+
+\page[12]{151}10. In his formis notasse iuuabit, series formae, quam hic consideramus, $\sy{\mu}{\nu}$ non solum occurrere, sed etiam
+omnes ita esse comparatas, vt summa exponentium $\mu+\nu$ vbique sit eadem $=m+n$. Quo circa nostras inuestigationes ita in ordines
+distribui conueniet, vt omnes resolutiones, in quibus summa exponentium $m+n$ est eadem, ad eundem ordinem referantur: quandoquidem in
+iis eaedem series, quas hic euoluere constitui, occurrunt; atque si theorema in prima methodo erutum, quo est
+\[ \sy{m}{n}+\sy{n}{m}=\su{m}\cdot\su{n}+\su{m+n} \]
+in subsidium vocemus, hinc singulas series formae nostrae $\sy{\mu}{\nu}$ seorsim definire poterimus. Cum autem exponentes $m$ et $n$
+vnitate minores esse nequeant, pro primo ordine erit $m+n=2$, pro secundo $m+n=3$, pro tertio $m+n=4$ et ita porro: cum autem sit
+$\sw{z}$ infinita, pro seriebus quarum summa est finita hoc infinitum ex calculo egredi debet.
+
+\subh{Ordo primus quo \textup{m + n = 2.}}
+
+11. Hic ergo vnico modo est $m=1$ et $n=1$; expressio $\sw{z}\cdot\sw{z}-\sw{z^2}$ in sequentem resoluitur:
+\[ \sz{}{}+\sz{}{}=2\sz{}{}. \]
+Prior autem methodus dat
+\[ 2\sz{}{}=\sw{z}\cdot\sw{z}+\sw{z^2} \]
+\page[13]{152}quae praesenti formae repugnare videtur: verum cum $\sw{z}$ sit infinita, eius respectu vtique pars altera $\sw{z^2}$ pro
+euanescente est habenda. Quam ob causam hinc nihil ad institutum nostrum concludere licet.
+
+\subh{Ordo secundus quo est \textup{m + n = 3.}}
+
+12. Hic \sic{iteram} vnico modo est $m=2$ et $n=1$, quandoquidem permutatio horum exponentium nullum discrimen affert. Quare haec
+expressio $\Z2\cdot\Z1-\Z3$ resoluitur in hanc:
+\[ 2\Z2\cdot\Z1-\Y21-2\Z2\cdot\Z1+\Y12+1\Y21 \]
+quae contrahitur in $\Y12$. Per \sic{minorem}\note{Sense and context call for “priorem” (the first method, §§.~1–4).} autem methodum est
+\[ \Y21+\Y12=\Z2\cdot\Z1+\Z3 \]
+vnde sequi videtur:
+\[ \Y21=2\Z3 \]
+quae conclusio etsi est certa, vti deinceps videbimus, tamen hinc ob infinita ei satis confidere non licet. Erit ergo
+\begin{align*}
+&1+\h{2^2}(1+\h2)+\h{3^2}(1+\h2+\h3)+\h{4^2}(1+\h2+\h3+\h4)=2\Z3\\
+&\hspace{2em}=2(1+\h{2^3}+\h{3^3}+\h{4^3}+\h{5^3}+\text{etc})
+\end{align*}
+quae aequalitas vtique omni attentione est digna.
+
+\page[14]{153}\subh{Ordo tertius, quo $m+n=4$.}
+
+13. Duo casus hic sunt considerandi, quorum primus est $m=3$, et $n=1$, vnde forma $\Z3\cdot\Z1-\Z4$ in hanc resoluitur:
+\[ +\Y31-2\Z2\cdot\Z2+\Y13+1\Y22+\Y31 \]
+ita vt sit
+\[ 2\Y31+\Y22+\Y13=2\Z2\cdot\Z2+\Z3\cdot\Z1-\Z4. \]
+Ex prima autem methodo habetur
+\[ \Y31+\Y13=\Z3\cdot\Z1+\Z4 \]
+quae aequalitas ab illa ablata relinquit
+\[ \Y31+\Y22=2\Z2\cdot\Z2-2\Z4. \]
+Altero casu est $m=2$ et $n=2$, vnde colligitur
+\begin{align*}
+\Z2\cdot\Z2-\Z4&\\
+={}&2\Z2\cdot\Z2-\Y22-2\Y31\\
+{}+{}&2\Z2\cdot\Z2-\Y22-2\Y31
+\end{align*}
+hi\supplied{n}cque porro
+\[ 2\Y22+4\Y31=3\Z2\cdot\Z2+\Z4, \]
+At methodus prima dat
+\[ 2\Y22=\Z2\cdot\Z2+\Z4 \]
+vnde concludimus fore
+\begin{align*}
+&\Y22=\tfrac12\Z2\cdot\Z2+\tfrac12\Z4\\
+\text{et }&\Y31=\tfrac12\Z2\cdot\Z2.
+\end{align*}
+Superior vero conclusio suppeditat
+\[ \Y31=\tfrac32\Z2\cdot\Z2-\tfrac52\Z4 \]
+\page[15]{154}quae etiam veritati est consentanea, cum sit $\Z2\cdot\Z2=\frac{\pi^4}{36}$ et $\Z4=\frac{\pi^4}{90}$; ita vt etiam prior
+casus non obstante infinito ad veritatem perducat; quod tum solum a vero aberrare videtur, quando infiniti quadratum $\Z1\cdot\Z1$, vti
+in primo ordine vsu venit, in calculum ingreditur; quo ipso conclusio ex ordine secundo deducta iam haud mediocriter corroboratur.
+
+\subh{Ordo quartus, quo $m+n=5$.}
+
+14. Sit primo $m=4$ et $n=1$, vnde prodit pro $\Z4\cdot\Z1-\Z5$ haec expressio:
+\begin{align*}
+&2\Z4\cdot\Z1-\Y41\\
+&-2\Z2\cdot\Z3-2\Z4\cdot\Z1+\Y14+\Y23+\Y32\\
+&\hspace{16em}+\Y41
+\end{align*}
+vnde colligimus
+\[ \Y14+\Y23+\Y32=\Z4\cdot\Z1+2\Z2\cdot\Z3-\Z5. \]
+Methodus autem prima dat
+\[ \Y14+\Y41=\Z4\cdot\Z1+\Z5 \]
+qua aequalitate ab illa ablata restat
+\[ \Y23+\Y32-\Y41=2\Z2\cdot\Z3-\sic{\Z5}. \]
+Secundo\note{In the last formula $-2\int\frac{1}{z^5}$ is wanted, as the subtraction gives and as the value of
+$\int\frac{1}{z^4}(\frac1y)$ on the next page supposes.} autem sit $m=3$ et $n=2$, ac pro $\Z3\cdot\Z2-\Z5$ reperitur
+\begin{align*}
+&-6\Z4\cdot\Z1+\Y32+3\Y41\\
+&+2\Z2\cdot\Z3+6\Z4\cdot\Z1-\Y23-2\Y32-3\Y41
+\end{align*}
+ideoque
+\[ \Y23+\Y32=\Z2\cdot\Z3+\Z5 \]
+\page[16]{155}prorsus vti prima methodus praebet; hinc ergo fit
+\[ \Y41=3\Z5-\Z2\cdot\Z3. \]
+Seorsim autem hinc serierum $\Y23$ et $\Y32$ summae non definiuntur. Infra autem ostendemus, esse
+\begin{multline*}
+\inn\frac{1}{\sic{z^2}}\bigl(\tfrac{1}{y^2}\bigr)=3\Z2\cdot\Z3-\tfrac92\Z5\text{ et }\Y23=-2\Z2\cdot\Z3\\
++\tfrac{11}2\Z5.
+\end{multline*}
+
+\subh{Ordo quintus, quo $m+n=6$.}
+
+15. Sit\note{In the last formula of §.~14 the first $z^2$ stands for $z^3$.} primo $m=5$ et $n=1$, eritque
+\begin{align*}
+&\Z5\cdot\Z1-\Z6=+\Y51\\
+&-2\Z2\cdot\Z4-2\Z4\cdot\Z2+\Y15+\Y24+\Y33\\
+&\hspace{16em}+\Y42+\Y51
+\end{align*}
+vnde fit
+\begin{align*}
+&\Y15+\Y24+\Y33+\Y42+2\Y51=\\
+&\Z5\cdot\Z1+4\Z4\cdot\Z2-\Z6.
+\end{align*}
+Cum autem prima methodus det
+\[ \Y15+\Y51=\Z5\cdot\Z1+\Z6 \]
+hinc terminis infinitis elidendis fit
+\[ \Y24+\Y33+\Y42+\Y51=4\Z4\cdot\Z2-2\Z6. \]
+Secundo sumatur $m=4$ et $n=2$ eritque
+\begin{align*}
+\Z4\cdot\Z2-\Z6={}&2\Z4\cdot\Z2-\Y42-4\Y51\\
+&+2\Z2\cdot\Z4+6\Z4\cdot\Z2-\Y24-2\Y33-3\Y42\\
+&\hspace{16em}-4\Y51
+\end{align*}
+\page[17]{156}siue
+\begin{align*}
+&\Y24+2\Y33+4\Y42+8\Y51=\\
+&\hspace{2em}9\Z4\cdot\Z2+\Z6.
+\end{align*}
+Sit tertio $m=3$ et $n=3$, et quia ambae partes fiunt aequales, \sic{habitur}
+\begin{align*}
+&\Z3\cdot\Z3-\Z6=\\
+&-12\Z4\cdot\Z2+2\Y33+6\Y42+12\Y51\text{ seu}\\
+&2\Y33+6\Y42+12\Y51=\uncertain{12}\Z4\cdot\Z2\\
+&\hspace{16em}+\Z3\cdot\Z3-\Z6
+\end{align*}
+cum quibus coniungantur hae duae ex prima methodo ortae:
+\begin{align*}
+\Y24+\Y42&=\Z4\cdot\Z2+\Z6\\
+\text{et }2\Y33&=\Z3\cdot\Z3+\Z6
+\end{align*}
+hincque singulae series formae nostrae ita determinantur:
+\begin{align*}
+\Y51&=3\Z4\cdot\Z2-\tfrac12\Z3\cdot\Z3-\tfrac72\Z6\\
+\Y42&=-\tfrac{16}3\Z4\cdot\Z2+\Z3\cdot\Z3+9\Z6\\
+\Y33&=\tfrac12\Z3\cdot\Z3+\tfrac12\Z6\\
+\Y24&=+\tfrac{19}3\Z4\cdot\Z2-\Z3\cdot\Z3-\sic{3}\Z6
+\end{align*}
+tum vero\note{In the last value $-8\int\frac{1}{z^6}$ is wanted: the sum of the second and the fourth must be
+$\int\frac{1}{z^4}\cdot\int\frac{1}{z^2}+\int\frac{1}{z^6}$.} aequationem primo inuentam adhibendo obtinetur
+\[ \Z6=\tfrac47\Z4\cdot\Z2 \]
+id quod ob $\Z2=\frac{\pi\pi}6$ $\Z4=\frac{\pi^4}{90}$ et $\Z6=\frac{\pi^6}{945}$ veritati est consentaneum.
+
+\page[18]{157}\subh{Ordo sextus, quo $m+n=7$.}
+
+16. Sit primo $m=6$ et $n=1$, eritque
+\begin{align*}
+&\Z6\cdot\Z1-\Z7=\\
+&2\Z6\cdot\Z1-\Y61\\
+&-2\Z2\cdot\Z5\sic{=}2\Z4\cdot\Z3-2\Z6\cdot\Z1\\
+&+\Y16+\Y25+\Y34+\Y43+\Y52+\Y61
+\end{align*}
+vnde colligimus hanc aequationem
+\begin{align*}
+&\Y16+\Y25+\Y34+\Y43+\Y52=\\
+&\Z6\cdot\Z1+2\Z2\cdot\Z5+2\Z4\cdot\Z3-\Z7.
+\end{align*}
+Cum vero sit
+\begin{align*}
+&\Y16+\Y61=\Z6\cdot\Z1+\Z7\text{ erit}\\
+&\Y25+\Z3\sic{\tfrac{1}{y^4}\bigr)}+\Y43+\Z5\bigl(\tfrac{1}{\uncertain{y^2}}\bigr)-\Y61=\\
+&\hspace{2em}2\Z2\cdot\Z5+2\Z4\cdot\Z3-2\Z7.
+\end{align*}
+Est vero etiam
+\begin{align*}
+&\Y25+\Y52=\Z5\cdot\Z2+\Z7\text{ et}\\
+&\Y34+\Y43=\Z4\cdot\Z3+\sic{\tfrac{1}{z^7}}
+\end{align*}
+vnde habebitur\note{In the third formula of this page the sign before $2\int\frac{1}{z^4}$ is printed as $=$ for $-$; further on, a
+bracket is wanting before $\frac{1}{y^4}$, and the sign $\int$ before the last $\frac{1}{z^7}$.}
+\[ \Y61=4\Z7-\Z2\cdot\Z5-\Z4\cdot\Z3 \]
+Sit secundo $m=5$ et $n=2$, eritque
+\begin{align*}
+&\Z5\,\Z2-\Z7=\\
+&-10\Z6\cdot\Z1+\Y52+5\Y61\\
+&+2\Z2\,\Z5+6\Z4\cdot\Z3+10\Z6\,\Z1\\
+&-\Y25-2\Y34-3\Y43-4\Y52-5\Y61
+\end{align*}
+vnde colligitur haec aequatio:
+\page[19]{158}
+\begin{align*}
+&\Y25+2\Y34+3\Y43+3\Y52=\\
+&\hspace{2em}\Z2\cdot\Z5+6\Z4\cdot\Z3+\Z7
+\end{align*}
+quae per ante ex methodo prima allegatas reducitur ad hanc:
+\[ \Y43+2\Y52=4\Z4\cdot\Z3-2\Z7. \]
+Sit tertio $m=4$ \sic{er} $n=3$, erit
+\begin{align*}
+&\Z4\cdot\Z3-\Z7=\\
+&2\Z4\cdot\Z3+20\Z6\cdot\Z1-\Y43-4\Y52-10\Y61\\
+&-6\Z4\cdot\Z3-20\Z6\cdot\Z1+\Y34+3\Y43+6\Y52\\
+&\hspace{18em}+10\Y61.
+\end{align*}
+Vnde colligitur
+\begin{align*}
+&\Y34+2\Y43+2\Y52=5\Z4\,\Z3-\Z7\text{ seu}\\
+&\hspace{2em}\Y43+2\Y52=4\Z4\cdot\Z3-2\Z7
+\end{align*}
+quae cum ante inuenta congruit, ita vt hinc nihil noui concludi possit. Hinc ergo tantum determinatur primo seriei $\Y61$ summa, tum
+vero hae duae coniunctim $\Y43+2\Y52$; sin autem vtraque seorsim innotesceret, tum etiam binae reliquae $\Y34$ et $\Y25$
+innotescerent.
+
+\subh{Ordo septimus, quo $m+n=8$.}
+
+17. Sit primo $m=7$ et $n=1$, erit
+\begin{align*}
+&\Z7\cdot\Z1-\Z8=\Y71\\
+&-2\Z2\cdot\Z6-2\Z4\cdot\Z4-2\Z6\cdot\Z2\\
+&+\Y17+\Y26+\Y35+\Y44+\Y53\\
+&\hspace{16em}+\Y62+\Y71
+\end{align*}
+\page[20]{159}quae vltima linea abit in
+\[ \Z1\cdot\Z7+\Z2\cdot\Z6+\Z3\cdot\Z5+\tfrac12\Z4\cdot\Z4+\tfrac72\Z8 \]
+sicque erit
+\[ \Y71=\sic{2}\Z2\cdot\Z6-\Z3\cdot\Z5+\tfrac32\Z4\cdot\Z4-\tfrac92\Z8. \]
+Secundo\note{In the value of $\int\frac{1}{z^7}(\frac1y)$ the first coefficient must be 3 and not 2.} sit $m=6$ et $n=2$, erit
+\begin{align*}
+&\Z6\cdot\Z2-\Z8=\\
+&2\Z6\cdot\Z2-\Y62-6\Y71\\
+&+2\inn\uncertain{\tfrac{1}{z^2}}\cdot\Z6+6\Z4\cdot\Z4+10\Z6\cdot\Z2\\
+&-\Y26-\uncertain{2}\Y35-3\Y44-4\Y53-5\Y62\\
+&\hspace{16em}-6\Y71
+\end{align*}
+siue
+\begin{align*}
+&\Y26+2\Y35+3\Y44+4\Y53+6\Y62\\
+&\hspace{2em}+12\Y71=13\Z6\cdot\Z2+\Z8+6\Z4\cdot\Z4\sic{)}
+\end{align*}
+quae reducitur ad hanc:
+\begin{align*}
+&2\Y53+5\Y62+12\Y71=\\
+&+12\Z6\cdot\Z2-2\Z3\cdot\Z5+\tfrac92\Z4\cdot\Z4-\tfrac72\Z8.
+\end{align*}
+Sit tertio $m=5$ et $n=3$, erit
+\begin{align*}
+&\Z5\cdot\Z3-\Z8=\\
+&-10\Z6\cdot\Z2+\Y53+5\Y62+15\Y71\\
+&-6\Z4\cdot\Z4-20\Z6\cdot\Z2\\
+&+\Y35+3\Y44+6\Y53+10\Y62+15\Y71
+\end{align*}
+vnde fit
+\begin{align*}
+&\Y35+3\Y44+7\Y53+15\Y62+30\Y71=\\
+&\hspace{2em}30\Z6\cdot\Z2+\Z5\cdot\Z3+6\Z4\cdot\Z4-\Z8
+\end{align*}
+siue
+\page[21]{160}
+\begin{align*}
+&6\Y53+15\Y62+30\Y71=\\
+&30\Z6\cdot\Z2+\tfrac92\Z4\cdot\Z4-\tfrac72\Z8.
+\end{align*}
+Sit denique $m=4$ et $n=4$, eritque
+\begin{align*}
+&\tfrac12\Z4\cdot\Z4-\tfrac12\Z8=2\Z4\cdot\sic{\tfrac{1}{z^4}}+20\Z6\cdot\Z2-\Y44-4\Y53\\
+&\hspace{16em}-10\Y62-20\Y71
+\end{align*}
+hincque
+\[ 4\Y53+10\Y62+20\Y71=20\Z6\cdot\Z2+\Z4\cdot\Z4 \]
+quae aequatio cum praecedente eandem continet determinationem, ac reducitur ad hanc proprietatem:
+\[ 6\Z4\cdot\Z4=7\Z8 \]
+quae valoribus a me inuentis $\Z4=\frac{\pi^4}{\sic{95}}$ et $\Z8=\frac{\pi^8}{9450}$ egregie est conformis. Sin\note{In the first
+formula of §.~17 for $m=4$, $n=4$ the sign $\int$ is wanting before the second $\frac{1}{z^4}$; the value of $\int\frac{1}{z^4}$ is
+$\frac{\pi^4}{90}$, as on pp.~154 and 156.} autem haec vltima aequatio cum casu secundo conferatur, inde colligitur
+\begin{align*}
+&4\Y71=4\Z2\,\Z6-4\Z3\cdot\Z5+8\Z4\cdot\Z4-7\Z8\text{ seu}\\
+&\Y71=\Z2\cdot\Z6-\Z3\cdot\Z5+\tfrac12\Z4\cdot\Z4
+\end{align*}
+qui valor cum casu primo collatus praebet
+\[ 2\Z2\cdot\Z6+\Z4\cdot\Z4=\tfrac92\Z8 \]
+quae aequatio etiam veritati est consentanea. Hinc praeter seriem $\Y71$ et determinationes primae methodi, tantum hanc vnicam nouam
+determinationem consequimur:
+\[ 2\inn\tfrac{1}{\sic{z_4}}\bigl(\tfrac{1}{y^3}\bigr)+5\Y62=10\Z3\cdot\Z5-\tfrac92\Z4\cdot\Z4 \]
+neque\note{The 4 stands low under $z$, for $z^5$.} ergo summas harum serierum $\Y53$ et $\Y62$ seorsim definire licet.
+
+\page[22]{161}\subh{Ordo octauus, quo \textup{m + n = 9.}}
+
+18. Pro hoc ordine methodus prima has dat aequationes:
+\begin{align*}
+&\Y18+\Y81=\Z1\cdot\Z8+\Z9\\
+&\Y27+\Y72=\Z2\cdot\Z7+\Z9\\
+&\Y36+\Y63=\Z3\cdot\Z6+\Z9\\
+&\Y45+\Y54=\Z4\cdot\Z5+\Z9.
+\end{align*}
+Secunda autem methodus praeterea has suppeditat determinationes:
+\begin{align*}
+&\Y81=5\Z9-\Z2\cdot\Z7-\Z3\cdot\Z6-\Z4\cdot\Z5\\
+&2\Y54+5\Y63+5\Y72=10\Z3\cdot\Z6\\
+&\Y63+3\Y72=6\Z4\cdot\Z5+6\Z3\cdot\Z6-10\Z9.
+\end{align*}
+Cum igitur in hoc ordine 8 occurrant series formae quam contemplamur, hae septem aequationes omnibus definiendis non sufficiunt; sin
+autem aliunde praeter seriem $\Y81$ vnica reliquarum summari posset, omnium plane summae hinc innotescerent.
+
+\subh{Ordo nonus, quo \textup{m + n = 10.}}
+
+19. Ex prima methodo pro hoc ordine has consequimur aequationes:
+\begin{align*}
+&\Y19+\Y91=\Z1\cdot\Z9+\Z{10}\\
+&\Y28+\Y82=\Z2\cdot\Z8+\Z{10}\\
+&\Y37+\Y73=\Z3\cdot\Z7+\Z{10}\\
+&\inn\tfrac{1}{\sic{z^5}}\bigl(\tfrac{1}{y^6}\bigr)+\Y64=\Z4\cdot\Z6+\Z{10}\\
+&\hspace{5em}\Y55=\tfrac12\Z5\cdot\Z5+\tfrac12\Z{10}
+\end{align*}
+\page[23]{162}quoniam\note{In the fourth of these equations the first $z^5$ stands for $z^4$.} igitur 9 series hic occurrunt; pro earum
+summatione secunda methodus primo dat
+\begin{align*}
+&\Y91=3\Z2\cdot\Z8-\Z3\cdot\Z7+3\Z4\cdot\Z6-\tfrac12\Z5\cdot\Z5\\
+&\hspace{16em}-\tfrac{11}2\Z{10}
+\end{align*}
+reliquarum vero quatuor aequationum, quae inde deducuntur, duae nihil aliud definiunt, praeter notam relationem, qua est
+$\Z{10}=\tfrac{10}{11}\Z4\cdot\Z6$, reliquae vero duae praebent
+\begin{align*}
+&\Y64+\Y73=6\Z4\cdot\Z6-\Z5\cdot\Z5-\tfrac72\Z{10}\\
+&2\Y73+7\Y82=14\Z3\cdot\Z7-45\Z4\cdot\Z6\\
+&\hspace{12em}+8\Z5\cdot\Z5+33\Z{10}
+\end{align*}
+ita vt vna determinatio adhuc desit omnes series huius ordinis summandas.
+
+20. Circa determinationes, quas haec secunda methodus suppeditat, sequentia obseruanda occurrunt:
+
+Primo nonnisi in ordine primo, secundo, tertio et quinto omnes series nostrae formae definiuntur; in reliquis omnibus vna
+determinatio deest, quominus omnes series eo pertinentes summari queant; ita vt si aliunde talis determinatio suppeteret, totum
+negotium confici posset.\note{This holds only as far as the orders worked out here ($m+n\le10$) and for $m+n=12$; for
+$m+n=11,13,14,15,16$ two determinations are missing, for $m+n=17$ three, and the number grows (rank of the whole system of the first and
+the second method, computed exactly up to $m+n=20$). Euler says so himself at the end of §.~24.}
+
+Deinde etiam pro iis ordinibus, quibus $m+n$ est numerus par, imprimis notari meretur, quod haec methodus \sic{eiusdem} relationes inter
+summas potestatum parium $\Z2$, $\Z4$, $\Z6$ etc.\ patefaciat, quas olim ex principiis maxime diuersis erueram; cum tamen hic
+quadraturae circuli, a qua hae summae \page[24]{163}pendent, nulla ratio habeatur. Ex quo etiam expectare licuisset, pro ordinibus,
+quibus $m+n$ est numerus impar, similem relationem inter summas potestatum imparium prodire debuisse, quod autem longe secus vsu venit,
+cum determinationum, quae pro his ordinibus reperiuntur, quaedam plane inter se conueniant, vt nihil prorsus inde concludi queat. Quod
+cum praeter omnem expectationem euenerit, iste defectus plenae determinationis omni attentione dignus est censendus.
+
+21. Tertio obseruandum est, in omnibus ordinibus vnam seriem nostrae formae semper perfecte determinari, eam scilicet, quae formula
+$\su{m+n-1}\bigl(\frac1y\bigr)$ indicatur; cum autem eius determinationes, prouti $m+n$ fuerit numerus impar vel par, aliam legem
+sequantur, eas seorsim hic ob oculos ponamus:
+
+\subh{Pro ordinibus quibus \textup{m + n} est numerus par.}
+\begin{align*}
+&\Y31=\tfrac32\Z2\cdot\Z2-\tfrac52\Z4\\
+&\Y51=3\Z2\cdot\Z4-\tfrac12\Z3\cdot\Z3-\tfrac72\Z6\\
+&\Y71=3\Z2\cdot\Z6-\Z3\cdot\Z5+\tfrac32\Z4\cdot\Z4-\tfrac92\Z8\\
+&\Y91=3\Z2\cdot\Z8-\Z3\cdot\Z7+3\Z4\cdot\Z6-\tfrac12\Z5\,\Z5\\
+&\hspace{18em}-\tfrac{11}2\Z{10}\\
+&\Y{11}1=3\Z2\cdot\Z{10}-\Z3\cdot\Z9+3\Z4\cdot\Z8-\Z5\cdot\Z7\\
+&\hspace{14em}+\tfrac32\Z6\cdot\Z6-\tfrac{13}2\Z{12}\\
+&\hspace{10em}\text{etc.}
+\end{align*}
+\page[25]{164}quae expressiones ita ad paritatem numeri $m$ et $n$ sunt adstrictae, vt ad impares per interpolationem transferri
+nequeant.
+
+\subh{Pro ordinibus quibus \textup{m + n} est numerus impar.}
+\begin{align*}
+&\Y21=2\Z3\\
+&\Y41=3\Z5-\Z2\cdot\Z3\\
+&\Y61=4\Z7-\Z2\cdot\Z5-\Z3\cdot\Z4\\
+&\Y81=5\Z9-\Z2\cdot\Z7-\Z3\cdot\Z6-\Z4\cdot\Z5\\
+&\Y{10}1=6\Z{11}-\Z2\cdot\Z9-\Z3\cdot\Z8-\Z4\cdot\Z7\\
+&\hspace{16em}-\Z5\cdot\Z6\\
+&\hspace{10em}\text{etc.}
+\end{align*}
+Hic autem nihil impedit, quominus hae expressiones etiam ad ordines pares transferantur.
+
+22. Interpolatione autem rite instituta hae summationes pro omnibus ordinibus ita se habebunt:
+\begin{align*}
+2\Y21&=4\Z3\\
+2\Y31&=5\Z4-\Z2\cdot\Z2\\
+2\Y41&=6\Z5-2\Z2\cdot\Z3\\
+2\Y51&=7\Z6-2\Z2\cdot\Z4-\Z3\cdot\Z3\\
+2\Y61&=8\Z7-2\Z2\cdot\Z5-2\Z3\cdot\Z4\\
+2\Y71&=9\Z8-2\Z2\cdot\Z6-2\Z3\cdot\Z5-\Z4\cdot\Z4\\
+2\Y81&=10\Z9-2\Z2\cdot\Z7-2\Z3\cdot\Z6-2\Z4\cdot\Z5\\
+2\Y91&=11\Z{10}-2\Z2\cdot\Z8-2\Z3\cdot\Z7-2\Z4\cdot\Z6\\
+&\hspace{16em}-\Z5\cdot\Z5\\
+&\hspace{6em}\text{etc.}
+\end{align*}
+\page[26]{165}vnde in genere si ponatur $m+n=\lambda$ erit
+\begin{multline*}
+2\su{\lambda-1}\Bigl(\frac1y\Bigr)=(\lambda+1)\su{\lambda}-\su{2}\cdot\su{\lambda-2}-\su{3}\cdot\su{\lambda-3}\\
+-\su{4}\cdot\su{\lambda-4}\,\ldots\ldots-\su{\lambda-2}\cdot\su{2}.
+\end{multline*}
+
+23. Quo minus autem haec interpolatio in dubium vocari possit, comparentur hae expressiones pro ordinibus paribus cum ante exhibitis;
+indeque obtinebuntur sequentes relationes:
+\begin{align*}
+&5\Z4=2\Z2\cdot\Z2\\
+&7\Z6=4\Z2\cdot\Z4\\
+&9\Z8=4\Z2\cdot\Z6+2\Z4\cdot\Z4\\
+&11\Z{10}=4\Z2\cdot\Z8+4\Z4\cdot\Z6\\
+&13\Z{12}=4\,\sic{\tfrac{1}{z^2}}\cdot\Z{10}+4\Z4\cdot\Z8+2\Z6\cdot\Z6\\
+&\hspace{8em}\text{etc.}
+\end{align*}
+quae\note{In the last line the sign $\int$ is wanting before $\frac{1}{z^2}$.} cum iis, quas olim elicui, perfecte consentiunt. Si enim
+ponamus
+\begin{align*}
+\Z2=\alpha\pi^2,\ \Z4=\beta\pi^4,\ \Z6=\gamma\pi^6,\ &\Z8=\delta\pi^8,\\
+&\Z{10}=\varepsilon\pi^{10}\text{ etc.}
+\end{align*}
+erit vtique quemadmodum demonstraui
+\begin{align*}
+5\beta&=2\alpha\alpha\\
+7\gamma&=4\alpha\beta\\
+9\delta&=4\alpha\gamma+2\beta\beta\\
+11\varepsilon&=4\alpha\delta+4\beta\gamma\\
+13\zeta&=4\alpha\varepsilon+4\beta\delta+2\gamma\gamma\\
+15\eta&=4\alpha\zeta+4\beta\varepsilon+4\gamma\delta\\
+&\text{etc.}
+\end{align*}
+
+\page[27]{166}24. Prima methodus tantum pro ordinibus paribus vnius seriei in nostra forma generali contentae summam praebuerat, quae
+posito $m+n=2\mu$ ita se habebat
+\[ \sy{\mu}{\mu}=\tfrac12\su{\mu}\cdot\su{\mu}+\tfrac12\su{2\mu}. \]
+Nunc autem ope \sic{secundi} methodi praeterea ex quovis ordine vnam seriem formae nostrae summare valemus, atque adeo in ordine
+$m+n=6$ omnes has series summare licuit. Exquo suspicari licet, hanc summationem quoque in omnibus ordinibus succedere, etiamsi
+secunda methodus negotium non penitus conficiat: plurimum autem iam praestitum censeri debet, quod si cuiusque ordinis vnica series
+praeter binas memoratas vndecunque summari posset, inde statim omnium reliquarum summas consequi: Res quidem ita se habet in ordinibus
+hic euolutis; at si vlterius progrediamus, plures vna determinationes deficere deprehenduntur.
+
+25. Quo autem clarius ratio aequationum, quas tam prima quam secunda methodus pro quolibet ordine suppeditat, perspiciatur, formulas
+nostras adhuc succinctius ita repraesentemus, vt pro ordine quocunque $m+n=\lambda$ loco
+$\su{\mu}\cdot\sic{\dfrac{1}{z^\nu}}$\note{For $\int\frac{1}{z^\mu}\cdot\int\frac{1}{z^\nu}$.} scribatur vel $p^\mu$ vel $p^\nu$, quippe
+quae duae formulae ob $\mu+\nu=\lambda$ pro aequiualentibus sunt habendae. Similique modo \page[28]{167}pro $\su{\lambda}$ scribatur
+$p^\lambda$; tum vero loco formulae
+\[ \sy{\mu}{\nu}\text{ seu }\su{\mu}\Bigl(\sic{\frac{1}{z^{\lambda-\mu}}}\Bigr) \]
+scribatur $q^\mu$; hincque aequationes singulorum ordinum magis euadent perspicuae.\note{For $\frac{1}{y^{\lambda-\mu}}$. In the tables a
+number set below a term is to be added to the coefficient of that term.}
+
+\begin{ordo}{3}
+q+q^2=p+p^3 & q\st{+q^2}{-1}=\st{2p^2}{-2}+p-p^3\text{ seu }q=p-p^3
+\end{ordo}
+\begin{ordo}{4}
+q+q^3=p+p^4 & q+q^2\st{+q^3}{+1}=2p^2+p-p^4\\
+2q^2=p^2+p^4 & \st{q^2}{+1}\st{+2q^3}{+2}=\st{2p^2}{+2}-p^2+p^4
+\end{ordo}
+\begin{ordo}{5}
+q+q^4=p+p^5 & q+q^2+q^3\st{+q^4}{-1}=2p^2\st{+2p^4}{-2}+p-p^5\\
+q^2+q^3=p^2+p^5 & q^2\st{+2q^3}{-1}\st{+3q^4}{-3}=2p^2\st{+6p^4}{-6}-p^2+p^5
+\end{ordo}
+\begin{ordo}{6}
+q+q^5=p+p^6 & q+q^2+q^3+q^4\st{+q^5}{+1}=2p^2+2p^4+p-p^6\\
+q^2+q^4=p^2+p^6 & q^2+2q^3\st{+3q^4}{+1}\st{+4q^5}{+4}=2p^2\st{+6p^4}{+2}-p^2+p^6\\
+2q^3=p^3+p^6 & \st{q^3}{+1}\st{+3q^4}{+3}\st{+6q^5}{+6}=\st{6p^4}{+6}+p^3-p^6
+\end{ordo}
+\page[29]{168}
+\begin{ordo}{7}
+q+q^6=p+p^7 & q+q^2+q^3+q^4+q^5\st{+q^6}{-1}=2p^2+2p^4\st{+2p^6}{-2}+p-p^7\\
+q^2+q^5=p^2+p^7 & q^2+2q^3+3q^4\st{+4q^5}{-1}\st{+5q^6}{-5}=2p^2+6p^4\st{+10p^6}{-10}-p^2+p^7\\
+q^3+q^4=p^3+p^7 & q^3\st{+3q^4}{-1}\st{+\sic{5q^5}}{\sic{+4}}\st{+10q^6}{-10}=\st{6p^4}{-2}\st{+20p^6}{-20}+p^3-p^7
+\end{ordo}
+\begin{ordo}{8}
+q+q^7=p+p^8 & q+q^2+q^3+q^4+q^5+q^6\st{+q^7}{+1}=2p^2+2p^4+2p^6+p-p^8\\
+q^2+q^6=p^2+p^8 & q^2+2q^3+3q^4+4q^5\st{+5q^6}{+1}\st{+6q^7}{+6}=2p^2+6p^4\st{+10p^6}{+2}-p^2+p^8\\
+q^3+q^5=p^3+p^8 & q^3+3q^4\st{+6q^5}{+1}\st{+10q^6}{+5}\st{+15q^7}{+15}=6p^4\st{+20p^6}{+10}+p^3-p^8\\
+2q^4=p^4+p^8 & \st{q^4}{+1}\st{+4q^5}{+4}\st{+10q^6}{+10}\st{\sic{\ 20q^7}}{+20}=\st{2p^4}{+2}\st{+20p^6}{+20}-p^4+p^8
+\end{ordo}
+
+\noindent hoc ergo\note{For $m+n=7$, third line, the coefficients of $q^5$ must be $6-4$, as for $m=4$, $n=3$ on p.~158, and not $5+4$.
+For $m+n=8$, last line, the sign $+$ is wanting before $20q^7$.} modo istas aequationes quousque lubuerit facile continuare licet.
+
+\head{Tertia Methodus}{ad huiusmodi series perueniendi.}
+
+26. Haec methodus similis fere est praecedenti, considero enim seriem
+\[ \su{n}\Bigl(1+\q{2^m}+\q{3^m}+\ldots\ldots+\q{(z-1)^m}\Bigr), \]
+cuius valor modo superiori expressus est
+\[ =\sy{n}{m}-\su{m+n} \]
+\page[30]{169}modo autem in §.\ praec.\ vsitato $=q^n-p^{m+n}$; de quo notetur esse per methodum primam
+\[ q^m+q^n=p^m+p^{m+n}=p^n+p^{m+n}\text{ ob }p^m=p^n. \]
+Iam huius formae
+\[ \q{z^n}\Bigl(1+\q{2^m}+\q{3^m}+\ldots\ldots+\q{(z-1)^m}\Bigr) \]
+quilibet terminus continetur in hac forma $\dfrac{1}{(x+a)^nx^m}$ quae vti vidimus §.~6.\ resoluitur in has partes:
+\begin{align*}
+&\q{a^n}\cdot\q{x^m}-\frac{n}{1\,a^{n+1}}\cdot\q{x^{m-1}}+\frac{n(n+1)}{1\cdot2\,a^{n+2}}\cdot\q{x^{m-2}}
+-\frac{n(n+1)(n+2)}{1\cdot2\cdot3\,a^{n+3}}\cdot\q{x^{m-3}}\text{ et}\\
+&\pm\q{a^m}\cdot\q{(a+x)^n}\pm\frac{m}{1\,a^{m+1}}\cdot\q{(x+a)^{n-1}}\pm\frac{m(m+1)}{1\cdot2\,a^{m+2}}\cdot\q{(x+a)^{n-2}}\pm\text{etc.}
+\end{align*}
+vbi signorum ambiguorum valent signa superiora, si $m$ est numerus par, inferiora vero si $m$ est numerus impar; tum vero vtramque
+progressionem eousque continuari conuenit, donec in superiori factoris $\frac1x$, in inferiori vero factoris $\frac{1}{x+a}$ exponens
+euadat vnitas.
+
+27. Vt igitur seriei propositae summam obtineamus, in formulae euolutae singulis terminis tam loco $a$ quam loco $x$ omnes numeros
+naturali ordine progredientes ab vnitate in infinitum successiue scribi omnesque terminos inde oriundos in vnam summam colligi oportet.
+Tum autem pro terminis superioris partis euolutae fore
+\begin{align*}
+&\inn\q{a^n}\cdot\q{x^m}=\su{n}\cdot\su{m}=p^n=p^m
+\end{align*}
+\page[31]{170}\vspace{-\baselineskip}
+\begin{align*}
+&\inn\q{a^{n+1}}\cdot\q{x^{m-1}}=\su{n+1}\cdot\su{m-1}=p^{n+1}=p^{m-1}\\
+&\inn\q{a^{n+2}}\cdot\q{x^{m-2}}=\su{n+2}\cdot\su{m-2}=p^{n+2}=p^{m-2}\\
+&\hspace{10em}\text{etc.}
+\end{align*}
+pro terminis autem inferioris partis euolutae
+\begin{align*}
+&\inn\q{a^m}\cdot\q{(x+a)^n}=\su{m}\cdot\su{n}-\sy{m}{n}=p^m-q^m=q^n-p^{m+n}\\
+&\inn\q{a^{m+1}}\cdot\q{(x+a)^{n-1}}=\su{m+1}\,\su{n-1}-\sy{m+1}{n-1}=p^{m+1}-q^{m+1}=q^{n-1}-p^{m+n}\\
+&\inn\q{a^{m+2}}\cdot\q{(x+a)^{n-2}}=\su{m+2}\cdot\su{n-2}-\sy{m+2}{n-2}=p^{m+2}-q^{m+2}=\sic{p^{n-2}}-p^{m+n}\\
+&\hspace{10em}\text{etc.}
+\end{align*}
+His\note{In the last line $p^{n-2}$ stands for $q^{n-2}$; below, in the third line of the expression, the bracket after $m+2$ is not
+closed.} igitur substitutis valor seriei nostrae, qui est $=q^n-p^{m+n}$ euoluitur in sequentem expressionem:
+\begin{align*}
+&p^m-\tfrac n1p^{m-1}+\tfrac{n(n+1)}{1\cdot2}p^{m-2}-\tfrac{n(n+1)(n+2)}{1\cdot2\cdot3}p^{m-3}+\text{etc.}\\
+&\pm q^n\pm\tfrac m1q^{n-1}\pm\tfrac{m(m+1)}{1\cdot2}q^{n-2}\pm\tfrac{m(m+1)(m+2)}{1\cdot2\cdot3}q^{n-3}\text{ etc.}\\
+&\mp p^{m+n}\mp\tfrac m1p^{m+n}\mp\tfrac{m(m+1)}{1\cdot2}p^{m+n}\mp\tfrac{m(m+1)\sic{(m+2}}{1\cdot2\cdot3}p^{m+n}\text{ etc.}
+\end{align*}
+Cum autem sit $p^\mu=q^\mu+q^{m+n-\mu}-p^{m+n}$, habebimus
+\begin{align*}
+0=q^m&-\tfrac n1(q^{m-1}+q^{n+1})&&+\tfrac{n(n+1)}{1\cdot2}(q^{m-2}+q^{n+2})&&-\tfrac{n(n+1)(n+2)}{1\cdot2\cdot3}(q^{m-3}+q^{n+3})\\
+&+\tfrac n1\cdot p^{m+n}&&-\tfrac{n(n+1)}{1\cdot2}p^{m+n}&&+\tfrac{n(n+1)(n+2)}{1\cdot2\cdot3}p^{m+n}\\
+\pm\,q^n&\pm\tfrac m1q^{n-1}&&\pm\tfrac{m(m+1)}{1\cdot2}q^{n-2}&&\pm\tfrac{m(m+1)(m+2)}{1\cdot2\cdot3}q^{n-3}\\
+\mp\,p^{m+n}&\mp\tfrac m1p^{m+n}&&\mp\tfrac{m(m+1)}{1\cdot2}p^{m+n}&&\mp\tfrac{m(m+1)(m+2)}{1\cdot2\cdot3}p^{m+n}.
+\end{align*}
+
+\page[32]{171}28. Antequam ad ordines supra consideratos descendamus, euoluamus in genere aliquos casus.
+
+I. Sit igitur $m=1$ et aequatio inuenta induet hanc formam:
+\begin{align*}
+&0=q-q^n-q^{n-1}-q^{n-2}\ldots\ldots-q+n\sic{p^{n+2}}\\
+\text{seu }&q^2+q^3+q^4\ldots\ldots+q^n=np^{n+1}
+\end{align*}
+exponente ordinis existente $n+1$, ita vt sit
+\[ q^\mu+q^{n+1-\mu}=p^\mu+\sic{p^{n-1}}. \]
+
+II. Sit\note{In both places marked under I the power is $p^{n+1}$, that is $\int\frac{1}{z^{n+1}}$.} $m=2$, ordinisque exponens $n+2$,
+vt sit $q^\mu+q^{n+2-\mu}=p^\mu+p^{n+2}$ et aequatio nostra fiet
+\begin{align*}
+0=q^2&-n(q+q^{n+1})&&+q^n+2q^{n-1}+3q^{n-2}+4q^{n-3}\ldots+nq\\
+&+np^{n+2}&&-\tfrac{n(n+1)}{1\cdot2}p^{n+2}
+\end{align*}
+siue
+\[ q^n+2q^{n-1}+3q^{n-2}\ldots\ldots\sic{(n-1)q^2}-nq^{n+1}=\tfrac{n(n-1)}{1\cdot2}p^{n+2}. \]
+
+III. Sit\note{The term $q^2$ of the equation before has been lost on the way: with it the last term of the sum is $nq^2$, not
+$(n-1)q^2$. For $n=2$ the equation should be $2q^2-2q^3=p^4$, which is true ($2\cdot1{,}89406-2\cdot1{,}35290=1{,}08232$), and not
+$q^2-2q^3=p^4$. In case III the like term, $-q^3$, is kept.} $m=3$, ordinisque exponens $n+3$, vt sit
+$q^\mu+q^{n+3-\mu}=p^\mu+p^{n+3}$ et aequatio nostra erit
+\begin{align*}
+0=q^3-n(q^2+q^{n+1})&+\tfrac{n(n+1)}{1\cdot2}(q+q^{n+2})\\
+&-\tfrac{n(n-1)}{1\cdot2}p^{n+3}\\
+-q^n-3q^{n-1}-6q^{n-2}&-10q^{n-3}\ldots\ldots-\tfrac{n(n+1)}{1\cdot2}q\\
+&+\tfrac{n(n+1)(n+2)}{1\cdot2\cdot3}p^{n+3}
+\end{align*}
+siue
+\begin{align*}
+&q^n+3q^{n-1}+6q^{n-2}\ldots\ldots\st{+\tfrac{(n-1)(n-2)}{1\cdot2}q^3}{-1}\st{+\tfrac{n(n-1)}{1\cdot2}q^2}{+n}
+\quad\st{+nq^{n+1}}{-\tfrac{n(n+1)}{1\cdot2}q^{n+2}}\\
+&=\tfrac{n(nn+5)}{6}p^{n+3}
+\end{align*}
+vel hoc modo distinctius:
+\begin{align*}
+&q^n+3q^{n-1}+6q^{n-2}+10q^{n-3}\ldots\ldots+\tfrac{n(n-1)}{1\cdot2}q^2\\
+&\hspace{4em}-q^3+n(q^2+q^{n+1})-\tfrac{n(n+1)}{1\cdot2}q^{n+2}=\tfrac{n(nn+5)}6p^{n+3}.
+\end{align*}
+
+\page[33]{172}IV. Sit $m=4$, ordinisque exponens $n+4$, et $q^\mu+q^{n+4-\mu}=p^\mu+p^{n+4}$, et aequatio nostra fiet
+\begin{align*}
+0=q^4-n(q^3+q^{n+1})+\tfrac{n(n+1)}{1\cdot2}(q^2+q^{n+2})&-\tfrac{n(n+1)(n+2)}{1\cdot2\cdot3}(q+q^{n+3})\\
+&+\tfrac{n(nn+5)}{1\cdot2\cdot3}p^{n+4}\\
++q^n+4q^{n-1}+10q^{n-2}+20q^{n-3}\ldots\ldots&+\tfrac{n(n+1)(n+2)}{1\cdot2\cdot3}q\\
+&-\tfrac{n(n+1)(n+2)(n+3)}{1\cdot2\cdot3\cdot4}p^{n+4}
+\end{align*}
+siue
+\begin{align*}
+&q^n+4q^{n-1}+10q^{n-2}\ldots\ldots+\tfrac{(n+1)n(n-1)}{1\cdot2\cdot3}q^2\hspace{3em}=\tfrac{n(n-1)(nn+3n+14)}{24}p^{n+4}\\
+&+q^4-n(q^3+q^{n+1})+\tfrac{n(n+1)}{1\cdot2}(q^2+q^{n+2})-\tfrac{n(n+1)(n+2)}{1\cdot2\cdot3}q^{n+3}.
+\end{align*}
+
+29. Euoluamus etiam simili modo quosdam casus pro exponente $n$.
+
+I. Sit primo $n=1$, et ordinis exponens $m+1$, eritque nostra aequatio
+\[ \begin{aligned}
+0=q^m&-q^{m-1}+q^{m-2}-q^{m-3}\ldots\ldots\mp q\\[-2pt]
+&-q^2\ \ \ +q^3\ \ \ -q^4\ \ \ \hspace{2.2em}\mp q^m
+\end{aligned}\ \left.\begin{aligned}+1\\[-2pt]+0\end{aligned}\right]p^{m+1}\pm q\mp p^{m+1} \]
+vnde patet si $m$ fuerit numerus par, quo casu superiora signa valent, totam aequationem fieri identicam; at si $m$ sit numerus impar
+habebitur
+\[ q^2-q^3+q^4-q^5\ldots\ldots-q^m=\tfrac12p^{m+1}. \]
+
+II. Sit $n=2$, ordinisque exponens $m+2$, et aequatio nostra erit
+\[ \begin{aligned}
+0=q^m&-2q^{m-1}+3q^{m-2}-4q^{m-3}\ldots\ldots\mp mq\\
+&-2q^3\ \ \ +3q^4\ \ \ -4q^5\ldots\ldots\ \ \mp mq^{m+1}\\
+\pm q^2&\pm mq\mp(m+1)p^{m+2}
+\end{aligned}\ \ \left.\begin{aligned}+\tfrac12(m+2)\\-\tfrac12\sic{(m+1)}\end{aligned}\right\}p^{m+2} \]
+vbi\note{For odd $m$ the number is $2-3+4-\ldots-m=-\frac12(m-1)$, not $-\frac12(m+1)$. The equations given for $m=3,5,7,9$ on the
+next page rest on the right value.} superior ambiguitas valet pro valoribus paribus ipsius $m$, inferior pro imparibus. Iam pro variis
+valoribus ipsius $m$ habebimus.
+
+\page[34]{173}\noindent Primo pro valoribus paribus
+\begin{align*}
+&m=2;\ q^2-q^3=\tfrac12p^4\\
+&m=4;\ q^2-q^3+q^4-q^5=\tfrac12p^6\\
+&m=6;\ q^2-q^3+q^4-q^5+q^6-q^7=\tfrac12p^8\\
+&m=8;\ q^2-q^3+q^4-q^5+q^6-q^7+q^8-q^9=\tfrac12p^{10}\\
+&\hspace{8em}\text{etc.}
+\end{align*}
+Deinde pro valoribus imparibus:
+\begin{align*}
+&m=1;\ q^2=2p^3\\
+&m=3;\ 3q^2+q^3-3q^4=3p^5\\
+&m=5;\ 5q^2-q^3-q^4+3q^5-5q^6=4p^7\\
+&m=7;\ 7q^2-3q^3+q^4+\sic{3}q^5-3q^6+5q^7-7q^8=5p^9\\
+&m=9;\ 9q^2-5q^3+3q^4-q^5-q^6+3q^7-5q^8+7q^9-9q^{10}=6p^{11}\\
+&\hspace{10em}\text{etc.}
+\end{align*}
+
+III.\note{In the equation for $m=7$ the coefficient of $q^5$ must be 1, as the law and the numerical values show.} Si ponamus $n=3$
+singuli casus commodius perpenduntur, suntque primo pro $m$ numero impari
+\begin{align*}
+&m=1;\ q^2+q^3=3p^4\\
+&m=3;\ 6q^2+0q^3+3q^4-6q^5=7p^6\\
+&m=5;\ 15q^2-5q^3+6q^4-7q^5+10q^6-15q^7=13p^8\\
+&m=7;\ 28q^2-14q^3+13q^4-12q^5+13q^6-16q^7+21q^8-28q^9=21p^{10}\\
+&\hspace{10em}\text{etc.}
+\end{align*}
+pro ordinibus vero imparibus:
+\begin{align*}
+&m=2;\ 3q^2+q^3-3q^4=3p^5\\
+&m=4;\ 10q^2-2q^3-2q^4+6q^5-10q^6=8p^7\\
+&m=6;\ 21q^2-9q^3+3q^4+3q^5-9q^6+15q^7-21q^8=15p^9\\
+&m=8;\ 36q^2-20q^3+12q^4-4q^5-4q^6+12q^7-20q^8+28q^9-36q^{10}=24p^{11}\\
+&\hspace{10em}\text{etc.}
+\end{align*}
+hic pro vtroque ordine forma aequationis in genere expressa ita se habebit:
+\page[35]{174}
+\begin{center}si $m$ sit numerus par\end{center}
+\[ (m+1)q^2-(m-3)q^3+(m-5)q^4-(m-7)q^5\ldots\ldots-(m+1)q^{m+2}=\tfrac{m+4}{2}p^{m+3} \]
+\begin{center}si $m$ sit numerus impar\end{center}
+\begin{align*}
+&m(m+1)q^2-(mm-3m)q^3+(mm-5m+12)q^4-(mm-7m+24)q^5\\
+&+(mm-9m+40)\sic{q^5}-(mm-11m+60)q^7\ldots\ldots-m(m+1)q^{m+2}\\
+&=\tfrac{mm+4m+7}{2}p^{m+3}.
+\end{align*}
+
+30. Nunc\note{In the second line of the last formula the first $q^5$ stands for $q^6$.} iam singulos ordines percurramus, atque
+aequationes per methodum secundam inuentas ope formulae $p^\mu=q^\mu+\sic{q^{m+n-\nu}}-p^{m+n}$ ad similes formas, cuiusmodi hic sumus
+nacti reducamus.\note{For $q^{m+n-\mu}$.}
+
+\begin{orda}{3}
+\text{meth.\ I.} & \text{meth.\ II.} & \text{meth.\ III.}\\
+q+q^2=p+\sic{p^4} & q^2=2p^3 & q^2=2p^3
+\end{orda}
+\begin{orda}{4}
+q+q^3=p+p^4 & 3q^2-q^3=4p^4 & q^2+q^3=3p^4\\
+2q^2=p^2+p^4 & 4q^2-4q^3=2p^4 & 2q^2-2q^3=p^4
+\end{orda}
+\begin{center}ergo $q^2=\frac74p^4$ et $q^3=\frac54p^4$ ob $p^2=\frac52p^4$ ergo $q^3=\frac12p^2$\end{center}
+\begin{orda}{5}
+q+q^4=p+p^5 & q^2+q^3+q^4=4p^5 & q^2+q^3+q^4=4p^5\\
+q^2+q^3=p^2+p^5 & 0=0 & 3q^2+q^3-3q^4=3p^5
+\end{orda}
+\[ q^4=3p^5-p^2;\ q^3=-\tfrac92p^5+3p^2;\ q^2=\tfrac{11}2p^5-2p^2. \]
+\begin{orda}{6}
+q+q^5=p+p^6 & 3q^2-q^3+3q^4-q^5=6p^6 & q^2+q^3+q^4+q^5=5p^6\\
+q^2+q^4=p^2+p^6 & 8q^2-2q^3+5q^4-8q^5=8p^6 & 4q^2+2q^3+q^4-4q^5=6p^6\\
+2q^3=p^3+p^6 & 12q^2+6q^4-12q^5=14p^6 & 6q^2+3q^4-6q^5=7p^6\\
+& & q^2-q^3+q^4-q^5=\tfrac12p^6
+\end{orda}
+\page[36]{175}
+\begin{center}Ergo\end{center}
+\begin{align*}
+&q^5=p^2-\tfrac12p^3;\ q^4=p^3-\tfrac13p^6;\ q^3=\tfrac12p^3+\tfrac12p^6;\ q^2=p^2-p^3+\tfrac43p^6\\
+&\left.\begin{aligned}&q^5=\tfrac72p^6-p^2-\tfrac12p^3\\&q^5=-\tfrac72p^6+3p^2-\tfrac12p^3\end{aligned}\right.
+\quad\text{Ob }p^2=\tfrac74p^6\text{ erit}\\
+&q^5=\tfrac74p^6-\tfrac12p^3;\ q^4=-\tfrac13p^6+p^3;\ q^3=\tfrac12p^6+\tfrac12p^3;\ q^2=\tfrac{37}{12}p^6-p^3.
+\end{align*}
+\begin{orda}{7}
+q+q^6=p+p^7 & q^2+q^3+q^4+q^5+q^6=6p^7 & q^2+q^3+q^4+q^5+q^6=6p^7\\
+q^2+q^5=p^2+p^7 & 4q^3+3q^4-2q^5=6p^7 & 5q^2+3q^3+2q^4+q^5-5q^6=10p^7\\
+q^3+q^4=p^3+p^7 & 4q^3+\uncertain{3}q^4-2q^5=6p^7 & 10q^2+2q^3+q^4+4q^5-10q^6=14p^7\\
+& & 10q^2-2q^3-2q^4+6q^5-10q^6=8p^7\\
+& & 5q^2-q^3-q^4+3q^5-5q^6=4p^7
+\end{orda}
+\begin{center}vnde\note{In the third equation under the second method the coefficient of $q^4$ is blotted and looks like 8; it must be 3.}
+concluditur\end{center}
+\begin{align*}
+q^6&=+\ \ 4p^7-\ \ p^2-p^3\\
+q^5&=-10p^7+5p^2+2p^3\\
+q^4&=+18p^7-10p^2\\
+q^3&=-17p^7+10p^2+p^3\\
+q^2&=+11p^7-4p^2-2p^3.
+\end{align*}
+\begin{ordb}{8}
+q+q^7=p+p^8 & 3q^2-q^3+3q^4-q^5+3q^6-q^7=8p^8\\
+q^2+q^6=p^2+p^8 & 12q^2-2q^3\sic{{}-9}q^4-4q^5+7q^6-12q^7=18p^8\\
+q^3+q^5=p^3+p^8 & 30q^2\hspace{2.6em}+9q^4-6q^5+15q^6-30q^7=38p^8\\
+2q^4=p^4+p^8 & 40q^2\hspace{2.6em}+4q^4-8q^5+20q^6-40q^7=42p^8
+\end{ordb}
+\begin{align*}
+&q^2+q^3+q^4+q^5+q^6+q^7=7p^8\\
+&6q^2+4q^3+3q^4+2q^5+q^6-6q^7=15p^8\\
+&15q^2+5q^3+3q^4+q^5+5q^6-15q^7=25p^8\\
+&20q^2\ \ *\ \ +2q^4-4q^5+10q^6-20q^7=21p^8\\
+&\sic{5}q^2-5q^3+6q^4-7q^5+10q^6-15q^7=13p^8\\
+&q^2-q^3+q^4-q^5+q^6-q^7=\tfrac12p^8
+\end{align*}
+\page[37]{176}\begin{center}hinc reperitur\end{center}
+\begin{align*}
+q^7&=\tfrac92p^8-p^2-p^3-\tfrac12\sic{p^5}\\
+q^7&=-\tfrac92p^8+3p^2-p^3+\sic{\tfrac12}p^4\\
+q^7&=p^2-p^3+\tfrac12p^4
+\end{align*}
+reliquae\note{In the table for $m+n=8$ on p.~175 the second equation of the second method must have $+9q^4$, and the fifth of the
+equations below it $15q^2$. In the first of the three values here $p^5$ stands for $p^4$; in the second the last coefficient must be $\frac32$, as on p.~163.}
+aequationes omnes coalescunt in hanc vnicam:
+\[ 4q^5+10q^6=20p^5-9p^4\text{ ob }7p^8=6p^4 \]
+neque ergo haec tertia methodus plenam determinationem suppeditat, cum tamen pro casibus $m+n=5$ et $m+n=7$ esset largita.
+
+\begin{center}Ordo $m+n=9$.\end{center}
+Hic ope tertiae methodi omnia determinentur idque vnico modo; vti sequitur
+\begin{align*}
+q^8&=+\ 5p^9-p^2-p^3-p^4\\
+q^7&=-\tfrac{35}2p^9+7p^2+2p^3+4p^4\\
+q^6&=+\tfrac{85}2p^9-21p^2\ *\ -6p^4\\
+q^5&=-\tfrac{125}2p^9+35p^2\ *\ +5p^4\\
+q^4&=+\tfrac{127}2p^9-35p^2\ *\ -4p^4\\
+q^3&=-\tfrac{83}2p^9+21p^2+p^3+6p^4\\
+q^2&=+\tfrac{37}2p^9-6p^2-2p^3-4p^4
+\end{align*}
+praetermisso ordine decimo obseruo etiam vndecimum perfecte determinari posse; calculo enim subducto reperitur
+\begin{align*}
+q^{10}&=\ \ 6p^{11}-p^2-p^3-p^4-p^5\\
+q^9&=-27p^{11}+9p^2+2p^3+6p^4+4p^5\\
+q^8&=+83p^{11}-36p^2\ *\ -15p^4-6p^5\\
+q^7&=-\tfrac{329}2p^{11}+84p^2\ *\ +21p^4+4p^5
+\end{align*}
+\page[38]{177}\vspace{-\baselineskip}
+\begin{align*}
+q^6&=+\tfrac{463}2p^{11}-126p^2\ *\ -21p^4\\
+q^5&=-\tfrac{461}2p^{11}+126p^2\ *\ +21p^4+p^5\\
+q^4&=+\tfrac{331}2p^{11}-84p^2\ *\ -20p^4-4p^5\\
+q^3&=-82p^{11}+36p^2+p^3+15p^4+6p^5\\
+q^2&=+28p^{11}-8p^2-2p^3-6p^4-4p^5.
+\end{align*}
+
+31. Si has aequationes attentius contemplemur, in coefficientibus primi termini $p^{11}$ haud difficulter sequentem ordinem
+deprehendimus;
+\[ \begin{array}{r@{}l|r@{}l|r@{}l|r@{}l}
+\multicolumn{2}{c|}{m+n=11.}&\multicolumn{2}{c|}{m+n=9}&\multicolumn{2}{c|}{m+n=7}&\multicolumn{2}{c}{m+n=5}\\[2pt]
+6&{}=\frac{11+1}2 & 5&{}=\frac{9+1}2 & 4&{}=\frac{7+1}2 & 3&{}=\frac{5+1}2\\[2pt]
+2\cdot27&{}=10\cdot6-6 & 2\cdot\frac{35}2&{}=8\cdot5-5 & 2\cdot10&{}=6\cdot4-4 & 2\cdot\frac92&{}=4\cdot3-3\\[2pt]
+3\cdot83&{}=9\cdot27+6 & 3\cdot\frac{85}2&{}=7\cdot\frac{35}2+5 & 3\cdot18&{}=5\cdot10+4 & 3\cdot\frac{11}2&{}=3\cdot\frac92+3\\[2pt]
+4\cdot\frac{329}2&{}=8\cdot83-6 & 4\cdot\frac{125}2&{}=6\cdot\frac{85}2-5 & 4\cdot17&{}=4\cdot18-4 & 4\cdot2&{}=2\cdot\frac{11}2-3\\[2pt]
+5\cdot\frac{463}2&{}=7\cdot\frac{329}2+6 & 5\cdot\frac{127}2&{}=5\cdot\frac{125}2+5 & 5\cdot11&{}=3\cdot17+4 & \multicolumn{2}{c}{\text{est enim}}\\[2pt]
+6\cdot\frac{461}2&{}=6\cdot\frac{463}2-6 & 6\cdot\frac{83}2&{}=4\cdot\frac{127}2-5 & 6\cdot3&{}=2\cdot11-4 & q&{}=\sic{2p^5}+p+p^2\\[2pt]
+7\cdot\frac{331}2&{}=5\cdot\frac{461}2+6 & 7\cdot\frac{37}2&{}=3\cdot\frac{83}2+5 & \multicolumn{4}{l}{\text{est enim }q=-3p^7+p+p^2+p^3}\\[2pt]
+8\cdot82&{}=4\cdot\frac{331}2-6 & 8\cdot4&{}=2\cdot\frac{37}2-5 & \multicolumn{4}{l}{}\\[2pt]
+9\cdot28&{}=3\cdot82+6 & \multicolumn{6}{l}{\text{est enim }q=-4p^9+p+p^2+p^3+p^4}\\[2pt]
+10\cdot5&{}=2\cdot28-6 & \multicolumn{6}{l}{}\\[2pt]
+\multicolumn{8}{l}{\text{est enim }q=\sic{-5p}+p+p^2+p^3+p^4+p^5}
+\end{array} \]
+
+32. Tentemus\note{In the table read $q=-2p^5+p+p^2$ for $m+n=5$, and $q=-5p^{11}+p+\ldots$ for $m+n=11$.} hinc aequationes pro
+ordine $m+n=13$ deriuare, quandoquidem simul lex progressionis pro altioribus ordinibus imparibus perspicua redditur:
+\page[39]{178}
+\[ \begin{array}{r@{}l@{\ }r@{\,}l@{\ }l}
+q^{12}&{}=+Ap^{13}-&&p^2-p^3-&p^4-p^5-p^6\\
+q^{11}&{}=-Bp^{13}+&11&p^2+2p^3+&8p^4+4p^5+\beta p^6\\
+q^{10}&{}=+Cp^{13}-&55&p^2\ *\ -&28p^4-6p^5-\gamma p^6\\
+q^9&{}=-Dp^{13}+&165&p^2\ *&+(56+1)p^4+4p^5+\delta p^6\\
+q^8&{}=+Ep^{13}-&330&p^2\ *&-(70+8)p^4\ *\ -\varepsilon p^6\\
+q^7&{}=-Fp^{13}+&462&p^2\ *&+(56+28)p^4\ *\ +\zeta p^6\\
+q^6&{}=+Gp^{13}-&462&p^2\ *&-(28+56)p^4\ *\ -\eta p^6\\
+q^5&{}=-Hp^{13}+&330&p^2\ *&+\sic{(8+70}\,p^4+p^5+\theta p^6\\
+q^4&{}=+Ip^{13}-&165&p^2\ *\ -&56p^4-4p^5-\iota p^6\\
+q^3&{}=-Kp^{13}+&55&p^2+p^3+&28p^4+6p^5+\varkappa p^6\\
+q^2&{}=+Lp^{13}-&(11-1)&p^2-2p^3-&8p^4-4p^5-\lambda p^6
+\end{array} \]
+\[ \def\arraystretch{1.3}\begin{array}{r@{}l@{\quad}l@{\qquad}l}
+&&&\text{pro incognitis est}\\
+A&{}=\frac{13+1}2; & A=7 & \lambda=\beta\\
+2B&{}=12A-7; & B=\frac{77}2 & \varkappa=\gamma\\
+3C&{}=11B+7; & C=\frac{287}2 & \iota=\delta\\
+4D&{}=10C-7; & D=357 & \theta=\varepsilon\\
+5E&{}=9D+7; & E=644 & \eta=\zeta-1\\
+6F&{}=8E-7; & F=\frac{1715}2 & \text{videturque esse}\\
+7G&{}=7F+7; & G=\frac{1717}2 & \beta=6;\ \ \lambda=6\\
+8H&{}=6G-7; & H=643 & \gamma=15;\ \ \varkappa=15\\
+9I&{}=5H+7; & I=358 & \delta=20;\ \ \iota=20\\
+10K&{}=4I-7; & K=\frac{285}2 & \varepsilon=15;\ \ \theta=15\\
+11L&{}=3K+7; & L=\frac{79}2 & \zeta=6+1;\ \ \eta=6
+\end{array} \]
+
+33. Quo\note{The conjectured values are right: with them the eleven equations hold to more than 15 decimals.} ordo harum aequationum
+clarius perspiciatur, atque anomaliae hic \sic{occurentes} euanescant, secundum \sic{singulas} ordines impares istas aequationes ita
+repraesentemus:
+
+\page[40]{179}\begin{ordb}{3}
+q^2=Ap^3 & A=\frac{3+1}2=2\\
+q=-Bp^3+p & 2B=2A-2
+\end{ordb}
+\begin{ordb}{5}
+q^4=+Ap^5-p^2 & A=\frac{5+1}2=3\\
+q^3=-Bp^5+3p^2 & 2B=4A-3\\
+q^2=+Cp^5-3\sic{p^3}+p^2 & 3C=3B+3\\
+q=-Dp^5+p^2+p & 4D=2\sic{B}-3
+\end{ordb}
+\begin{ordb}{7}
+q^6=+Ap^7-p^2-p^3 & A=\frac{7+1}2=4\\
+q^5=-Bp^7+5p^2+2p^3 & 2B=6A-4\\
+\sic{q}=+Cp^7-10p^2\ * & 3C=5B+4\\
+q^3=-Dp^7+10p^2\ *\ +p^3 & 4D=4C-4\\
+q^2=+Ep^7-5p^2-2p^3+p^2 & 5E=3D+4\\
+q=-Fp^7+p^2+p^3+p & 6F=2E-4
+\end{ordb}
+\begin{ordb}{9}
+q^8=+Ap^9-p^2-p^3-p^4 & A=\frac{9+1}2=5\\
+q^7=-Bp^9+7p^2+2p^3+4p^4 & 2B=8A-5\\
+q^6=+Cp^9-21p^2\ *\ -6p^4 & 3C=7B+5\\
+q^5=-Dp^9+35p^2\ *\ +(4+1)p^4 & 4D=6C-5\\
+q^4=+Ep^9-35p^2\ *\ -(1+4)p^4+p^4 & 5E=5D+5\\
+q^3=-Fp^9+21p^2\ *\ +6p^4+p^3 & 6F=4E-5\\
+q^2=+Gp^9-7p^2-2p^3-4p^4+p^2 & 7G=3F+5\\
+\sic{q^2}=-Hp^9+p^2+p^3+p^4+p & 8H=2G-5
+\end{ordb}
+\page[41]{180}\begin{ordb}{11}
+q^{10}=+Ap^{11}-p^2-p^3-p^4-p^5 & A=\frac{11+1}2=6\\
+q^9=-Bp^{11}+9p^2+2p^3+6p^4+4p^5 & 2B=10A-6\\
+q^8=+Cp^{11}-36p^2\ *\ -15p^4-6p^5 & 3C=9B+6\\
+q^7=-Dp^{11}+84p^2\ *\ +(20+1)p^4+4p^5 & 4D=8C-6\\
+q^6=+Ep^{11}-126p^2\ *\ -(15+6)p^4\ * & 5E=7D+6\\
+q^5=-Fp^{11}+126p^2\ *\ +(6+15)p^4\ *\ +p^5 & 6F=6E-6\\
+q^4=+Gp^{11}-84p^2\ *\ -(1+20)p^4-4p^5+p^4 & 7G=5F+6\\
+q^3=-Hp^{11}+36p^2\ *\ +15p^4+6p^5+p^3 & 8H=4G-6\\
+q^2=+Ip^{11}-9p^2-2p^3-6p^4-4p^5+p^2 & 9I=3H+6\\
+q=-Kp^{11}+p^2+p^3+p^4+p^5+p & 10K=2\sic{T}-6
+\end{ordb}
+\begin{ordb}{13}
+q^{12}=+Ap^{13}-p^2-p^3-p^4-p^5-p^6 & A=\frac{13+1}2=7\\
+q^{11}=-Bp^{13}+11p^2+2p^3+8p^4+4p^5+6p^6 & 2B=12A-7\\
+q^{10}=+Cp^{13}-55p^2\ *\ -28p^4-6p^5-15p^6 & 3C=11B+7\\
+q^9=-Dp^{13}+165p^2\ *\ +(56+1)p^4+4p^5+20p^6 & 4D=10C-7\\
+q^8=+Ep^{13}-330\sic{p^4}\ *\ -(70+8)p^4\ *\ -15p^6 & 5E=9D+7\\
+q^7=-Fp^{13}+462p^2\ *\ +(56+28)p^4\ *\ +(6+1)p^6 & 6F=8E-7\\
+q^6=+Gp^{13}-462p^2\ *\ -(28+56)p^4\ *\ -(1+6)p^6+p^6 & 7G=7F+7\\
+q^5=-Hp^{13}+330p^2\ *\ +(8+\sic{76})p^4\ *\ +15p^6+p^5 & 8H=6G-7\\
+q^4=+Ip^{13}-165p^2\ *\ -(1+56)p^4-4p^5-20p^6+p^4 & 9I=5H+7\\
+q^3=-Kp^{13}+55p^2\ *\ +28p^4+6p^5+15p^6+p^3 & 10K=4I-7\\
+q^2=+Lp^{13}\sic{+}11p^2-2p^3-8p^4-4p^5-6p^6+p^2 & 11L=3K+7\\
+q=-Mp^{13}+p^2+p^3+p^4+p^5+p^6+p & 12M=2L-7
+\end{ordb}
+
+34. Hic\note{Corrections to pp.~179 and 180. Order 5: $3p^3$ in $q^2$ must be $3p^2$, and $4D=2C-3$. Order 7: the third line is for $q^4$.
+Order 9: the last line is for $q$. Order 11: $10K=2I-6$. Order 13: $330p^2$ in $q^8$, $(8+70)$ in $q^5$, $-11p^2$ in $q^2$.}
+coefficientes ipsius \sic{$p^7$}\note{Read $p^2$.} a lege sequentium ordine parium recedere videntur, cum ii in ordine $m+n=13$ ex
+binomii ad dignitatem $11$ eleuati coefficientibus formentur, dum sequentes ex \page[42]{181}dignitatibus $8$, $6$ formantur. At
+iidem illo coefficiente hoc modo repraesentari possunt, vt cum sequentium lege \sic{cohareant}:
+\[ -1+(10+1)-(45+10)+(120+45)-(210+120)\text{ etc.} \]
+hac ergo ratione aequationes ordinis $m+n=15$ exhibebo.
+\begin{center}Ordo $m+n=15$\end{center}
+\[ \footnotesize\begin{array}{@{}r@{}l@{\ }l@{\ }l@{\ }l@{\ }l@{\ }l@{}}
+q^{14}&{}=+Ap^{15}-p^2&-p^3&-p^4&-p^5&-p^6&-p^7\\
+q^{13}&{}=-Bp^{15}+(12+1)p^2&+2p^3&+10p^4&+4p^5&+8p^6&+6p^7\\
+q^{12}&{}=+Cp^{15}-(66+12)p^2&\ *&-45p^4&-6p^5&-28p^6&-15p^7\\
+q^{11}&{}=-Dp^{15}+(220+66)p^2&\ *&+(120+1)p^4&+4p^5&+56p^6&+20p^7\\
+q^{10}&{}=+Ep^{15}-(495+220)p^2&\ *&-(210+10)p^4&\ *&-70p^6&-15p^7\\
+q^9&{}=-Fp^{15}+(792+495)p^2&\ *&+(252+45)p^4&\ *&+(56+1)p^6&+6p^7\\
+q^8&{}=+Gp^{15}-(924+792)p^2&\ *&-(210+120)p^4&\ *&-(28+8)p^6&\ *\\
+q^7&{}=-Hp^{15}+(792+924)p^2&\ *&+(120+210)p^4&\ *&+(8+28)p^6&\ *\ +p^7\\
+q^6&{}=+Ip^{15}-(495+792)p^2&\ *&-(45+252)p^4&\ *&-(1+56)p^6&-6p^7+p^6\\
+q^5&{}=-Kp^{15}+(220+495)p^2&\ *&+(10+210)p^4&\ *&+70p^6&+15p^7+p^5\\
+q^4&{}=+Lp^{15}-(66+220)p^2&\ *&-(1+120)p^4&-4p^5&-56p^6&-20p^7+\sic{p^5}\\
+q^3&{}=-Mp^{15}+(12+66)p^2&\ *&+45p^4&+6p^5&+28p^6&+15p^7+p^3\\
+q^2&{}=+Np^{15}-(1+12)p^2&-2p^3&-10p^4&-4p^5&-8p^6&-6p^7\sic{-}p^2\\
+q&{}=-Op^{15}+p^2&+p^3&+p^4&+p^5&+p^6&+p^7+p
+\end{array} \]
+Atque\note{In $q^4$ the last term must be $p^4$, in $q^2$ it must be $+p^2$. So corrected, and with $A,\ B,\ C,\ldots$ formed by the
+law of \S~31 ($8$, $52$, $228$, $682$, $1502$, $2502$, $3218$, $3217$, $2503$, $1501$, $683$, $227$, $53$, $7$), all fourteen
+equations hold to more than 15 decimals.} nunc lex progressionis non nimis est complexa, eamque facile ad altiores ordines
+accommodare licet.
+
+35. Cum autem haec lex, quatenus inductioni innititur, minus certa videri posset, omnia plane dubia tollentur, si loco potestatum
+parium ipsius $p$ impares introducantur. Cum scilicet pro ordine vn\page[43]{182}decimo potestatibus $p^2$, $p^4$, aequiualeant
+impares $p^9$ et $p^7$. Deinde etiam coefficientes $A$, $B$, $C$, $D$ etc. multo simpliciori lege exhiberi possunt, quae immediate
+ex coefficientibus binomii ad eandem dignitatem, cuius ordinis istae aequationes quaeruntur, eleuati, fluit, hoc modo:
+\begin{center}Ordo $m+n=11$\end{center}
+\[ \def\arraystretch{1.2}\begin{array}{r@{}l|r|r|r|r|r|l}
+&\hfil p^{11} & p^1 & p^3 & p^5 & p^7 & p^9 &\\
+q^{10}&{}=\frac12(1+11) & -1 & -1 & -1 & -1 & -1 & +p=p^{10}\\
+q^9&{}=\frac12(1-55) & * & +2 & +4 & +6 & +8+1 &\\
+q^8&{}=\frac12\sic{)}1+165) & * & -1 & -6 & -15 & -28-8 & +p^3=p^8\\
+q^7&{}=\frac12(1-330) & * & * & +4 & +20+1 & +56+28 &\\
+q^6&{}=\frac12(1+462) & * & * & -1 & -15-6 & -70-56 & +p^5=p^6\\
+q^5&{}=\frac12(1-462) & * & * & +1 & +6+15 & +56+70 &\\
+q^4&{}=\frac12(1+330) & * & * & -4 & -1-20 & -28-56 & +p^7=p^4\\
+q^3&{}=\frac12(1-165) & * & +1 & +6 & +15 & +8+28 &\\
+q^2&{}=\frac12(1+55) & * & -2 & -4 & -6 & -1-8 & +p^9=p^2\\
+q^1&{}=\frac12(1-11) & +1 & +1 & +1 & +1 & +1 &
+\end{array} \]
+In qualibet scilicet columna verticali coefficientes binomii ad dignitatem vnitate inferiorem eleuati tum a summo deorsum quum \sic{ad}
+imo sursum scribuntur, et vbi bini concurrunt in vnam summam colliguntur.
+
+36. Hinc iam licebit pro omnibus ordinibus imparibus rem in genere definire; at quoniam hic coefficientes binomii potestatum
+occurrunt, vt breuitati consulamus, scribamus
+\[ \frac{n(n-1)(n-2)\,.\,.\,.\,.\,(n-\nu+1)}{1.\quad2.\quad3\ .\ .\ .\ .\ \nu}=n(\nu); \]
+\page[44]{183}vt sit
+\[ n(0)=1;\ n(1)=n;\ n(2)=\frac{n(n-1)}{1.\ 2};\ n(3)=\frac{n(n-1)(n-2)}{1.\ 2.\ 3}\text{ etc.} \]
+vbi obseruasse iuuabit, si $\nu$ fuerit maior quam $n$, esse semper $n(\nu)=0$, at si $\nu=n$ fore $n(n)=1$ et generatim:
+$n(\nu)=n(n-\nu)$. Hac igitur notandi \sic{rationi} recepta aequationes generales ita se habebunt
+\begin{center}Ordo $m+n=\lambda$\end{center}
+{\footnotesize\begin{align*}
+q^{\lambda-1}&=p^{\lambda-1}+\tfrac12(1+\lambda(1))p^\lambda\bb{+0(0)}{+0(\lambda-2)}p\bb{+2(0)}{+2(\lambda-2)}p^3
+ \bb{+4(0)}{+4(\lambda-2)}p^5\bb{+6(0)}{+6(\lambda-2)}p^7\text{ etc.}\\
+q^{\lambda-2}&=\ \ *\ \ +\tfrac12(1-\lambda(2))p^\lambda\bb{-0(1)}{-0(\lambda-3)}p\bb{-2(1)}{-2(\lambda-3)}p^3
+ \bb{-4(1)}{-4(\lambda-3)}p^5\bb{-6(1)}{-6(\lambda-3)}p^7\text{ etc.}\\
+q^{\lambda-3}&=p^{\lambda-3}+\tfrac12(1+\lambda(3))p^\lambda\bb{+0(2)}{+0(\lambda-4)}p\bb{+2(2)}{+2(\lambda-4)}p^3
+ \bb{+4(2)}{+4(\lambda-4)}p^5\bb{+6(2)}{+6(\lambda-4)}p^7\text{ etc.}\\
+q^{\lambda-4}&=\ \ *\ \ +\tfrac12(1-\lambda(4))p^\lambda\bb{-0(3)}{-0(\lambda-5)}p\bb{-2(3)}{-2(\lambda-5)}p^3
+ \bb{-4(3)}{-4(\lambda-5)}p^5\bb{-6(3)}{-6(\lambda-5)}p^7\text{ etc.}\\
+q^{\lambda-5}&=p^{\lambda-5}+\tfrac12(1+\lambda(5))p^\lambda\bb{+0(4)}{+0(\lambda-6)}p\bb{+2(4)}{+2(\lambda-6)}p^3
+ \bb{+4(4)}{+4(\lambda-6)}p^5\bb{+6(4)}{+6(\lambda-6)}p^7\text{ etc.}
+\end{align*}}
+\begin{center}vnde concludimus fore in genere\\[4pt] I. Si $\nu$ sit numerus impar\end{center}
+{\footnotesize\[ q^{\lambda-\nu}=p^{\lambda-\nu}+\tfrac12(1+\lambda(\nu))p^\lambda\bb{+0(\nu-1)}{+0(\lambda-\nu-1)}p
+ \bb{+2(\nu-1)}{+2(\lambda-\nu-1)}p^3\bb{+4(\nu-1)}{+4(\lambda-\nu-1)}p^5\bb{+6(\nu-1)}{+6(\lambda-\nu-1)}p^7\text{ etc.} \]}
+\begin{center}II. si $\nu$ sit numerus par\end{center}
+{\footnotesize\[ q^{\lambda-\nu}=\ \ *\ \ +\tfrac12(1-\lambda(\nu))p^\lambda\bb{-0(\nu-1)}{-0(\lambda-\nu-1)}p
+ \bb{-2(\nu-1)}{-2(\lambda-\nu-1)}p^3\bb{-4(\nu-1)}{-4(\lambda-\nu-1)}p^5\bb{-6(\nu-1)}{-6(\lambda-\nu-1)}p^7\text{ etc.} \]}
+
+\page[45]{184}Termini\note{In all these general equations, and again in the two of \S~37, the signs of the bracketed terms are
+opposite to what the tables of \S\S~33--35 require: they must be $-$ when $\nu$ is odd ($m$ even) and $+$ when $\nu$ is even
+($m$ odd). For instance, for $\lambda=5$, $\nu=3$ the printed rule gives $q^2=p^2+\frac{11}2p^5+3p^3=13.6123\ldots$, whereas
+$q^2=\frac{11}2p^5-2p^2=1.7484\ldots$ on p.~179. With the signs reversed the rule holds for every odd $\lambda$ from 5 to 21, all sums
+that converge.} autem harum aequationum non vltra formulam $p^{\lambda-2}$, quae vltimum praebet terminum, continuari debent.
+
+37. Hae autem summationes locum non habent, nisi exponens ordinis $m+n=\lambda$ fuerit numerus impar: ideoque harum aequationum ope
+summas omnium serierum in hac forma contentarum
+\begin{multline*}
+q^m=1+\frac1{2^m}\Bigl(1+\frac1{2^n}\Bigr)+\frac1{3^m}\Bigl(1+\frac1{2^n}+\frac1{3^n}\Bigr)\\
++\frac1{4^m}\Bigl(1+\frac1{2^n}+\frac1{3^n}+\frac1{4^n}\Bigr)\text{ etc.}
+\end{multline*}
+exhibere licet, si modo $m+n=\lambda$ sit numerus impar. Istae autem summae definiuntur per summas potestatum reciprocarum, quas
+littera $p$ sequenti modo repraesento vt sit
+\begin{gather*}
+p^\lambda=1+\frac1{2^\lambda}+\frac1{3^\lambda}+\frac1{4^\lambda}+\frac1{5^\lambda}+\text{etc. atque}\\
+p^m=p^n=\Bigl(1+\frac1{2^m}+\frac1{3^m}+\frac1{4^m}+\text{etc.}\Bigr)\Bigl(1+\frac1{2^n}+\frac1{3^n}+\frac1{4^n}+\text{etc.}\Bigr)
+\end{gather*}
+Duos autem hic casus distingui oportet, prout $m$ fuerit numerus vel par vel impar; habebitur enim
+\begin{center}I. Casu quo $m$ est numerus par\end{center}
+\begin{multline*}
+q^m=p^m+\tfrac12(1+\lambda(n))p^\lambda\bb{+0(n-1)}{+0(m-1)}p\bb{+2(n-1)}{+2(m-1)}p^3\bb{+4(n-1)}{+4(m-1)}p^5\\
+\bb{+6(n-1)}{+6(m-1)}p^7\ .\ .\ .\ .\ .\ .\ \bb{+(\lambda-3)(n-1)}{+(\lambda-3)(m-1)}p^{\lambda-2}
+\end{multline*}
+\page[46]{185}\begin{center}II. Casu quo $m$ est numerus impar\end{center}
+\begin{multline*}
+q^m=\,*+\tfrac12\sic{(1-\lambda)(n)}p^\lambda\bb{-0(n-1)}{-0(m-1)}p\bb{-2(n-1)}{-2(m-1)}p^3\bb{-4(n-1)}{-4(m-1)}p^5\\
+\bb{-6(n-1)}{-6(m-1)}p^7\ .\ .\ .\ .\ .\ .\ \bb{-(\lambda-3)(n-1)}{-(\lambda-3)(m-1)}p^{\lambda-2}
+\end{multline*}
+Secundum\note{Read $\frac12(1-\lambda(n))p^\lambda$. For the signs of the bracketed terms see the note on p.~184.} hanc legem
+terminus vltimum sequens fieret $\bb{(\lambda-1)(n-1)}{(\lambda-1)(m-1)}p^\lambda$, vbi notetur semper esse
+$(\lambda-1)(n-1)+(\lambda-1)(m-1)=\lambda(n)=\lambda(m)$.
+
+38. At si ordinis exponens $m+n=\lambda$ fuerit numerus par, hae formulae neutiquam locum habere possunt, cum casu imparitatis
+formae $p$, $p^3$, $p^5$, $p^7$ etc. ob $p^m=p^n$ etiam has pares $p^2$, $p^4$, $p^6$ etc. in se complectantur, quod autem casu quo
+$m+n$ est numerus par, non euenit. Tres autem methodi hic vsitatae summis ordinum parium definiendis \sic{nou} sufficiunt, cum etiam
+tertia pro ordine octauo non omnes determinationes suppeditet. Etsi autem pro ordinibus quarto et sexto summae supra sunt
+assignatae, in iis tamen nulla lex perspicitur, vnde pro ordinibus sequentibus coniecturam deducere liceret. Ratio huius discriminis
+manifesto in eo est sita, quod pro ordinibus paribus, binae quaeuis harum formularum $p^\lambda$, $p^2$, $p^4$, $p^6$ etc. inter se
+comparari queant, haeque comparationes per methodos nostras indicentur; quocirca eae determinationes, quibus indigemus, deficere sunt
+censendae. Eo magis igitur est mirandum, quod in ordinibus imparibus \page[47]{186}nulla plane ratio \sic{assignalibis} inter
+formulas $p^\lambda$, $p^2$, $p^3$ $p^4$ etc. \sic{iniercedat}. Interim tamen nullum est dubium, quin aliae dentur methodi, quibus
+series ordinum parium summari queant, etiamsi tres hic expositae minime sufficiant.
+
+\begin{center}\rule{5cm}{0.4pt}\end{center}
+\end{document}
