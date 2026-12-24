@@ -30,6 +30,7 @@
 | [29](transcripts/E029/E029.tex) | De solutione problematum diophanteorum per numeros integros | Comm. Acad. Petrop. 6 (1738) | 175–188 | Opus 5.6, 2026-12-22 | 10 | 3 |
 | [30](transcripts/E030/E030.tex) | De formis radicum aequationum cuiusque ordinis coniectatio | Comm. Acad. Petrop. 6 (1738) | 216–231 | Opus 5.6, 2026-12-22 | 13 | 2 |
 | [31](transcripts/E031/E031.tex) | Constructio aequationis differentialis ax^n dx = dy + y² dx | Comm. Acad. Petrop. 6 (1738) | 231–246 | Opus 5.6, 2026-12-22 | 19 | 2 |
+| [33](transcripts/E033/) | Tentamen novae theoriae musicae ex certissimis harmoniae principiis dilucide expositae | Petropoli, ex typographia Academiae scientiarum (1739) | 1–263 | Claude, 2026-12-24 | 137 | 6 |
 | [34](transcripts/E034/E034.tex) | Dissertatio de igne, in qua eius natura et proprietates explicantur | Recueil des pièces qui ont remporté les prix, t. IV (reprint) | 5–21 | Opus 5.5, 2026-12-13 | 0 | 2 |
 | [36](transcripts/E036/E036.tex) | Solutio problematis arithmetici de inveniendo numero, qui per datos numeros divisus relinquat data residua | Comm. Acad. Petrop. 7 (1740) | 46–66 | Opus 5.5, 2026-12-06 | 4 | 2 |
 | [37](transcripts/E037/E037.tex) | De motu planetarum et orbitarum determinatione | Comm. Acad. Petrop. 7 (1740) | 67–85 | Opus 5.6, 2026-12-22 | 20 | 1 |
