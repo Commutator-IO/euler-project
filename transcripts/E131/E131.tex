@@ -1,0 +1,3058 @@
+% Transcription — Leonhard Euler, E131, « Emendatio tabularum astronomicarum per loca planetarum geocentrica », Commentarii
+% academiae scientiarum Petropolitanae 12 (written 1740, published 1750), pp. 109–221; Opera Omnia II.29, pp. 1–91.
+% From a scan of the original printing: archive.org, item commentariiacade12impe (file _bw.pdf), PDF pp. 117–229 of the volume
+% (archives/E131-ia.pdf, 113 PDF pages: printed p. = PDF p. + 108; checked on the running heads; no page of text missing).
+% The plate with the figures (Tab. II, figs. 9 and 10) is not in the scan.
+% The metadata are those of the Euler Archive, https://scholarlycommons.pacific.edu/euler-works/131/.
+% Pass: Claude, 2026-12-24 — first pass, unchecked against the scan by a human.
+% Typing: every page as it stands here was typed with its image open. Pp. 199–208 had first been typed with only parts of
+% their images in view; that text was set aside and the ten pages were typed again with the images open.
+% Second reading: the images of all 113 pages were opened again and read beside the text.
+% Normalised: long s; words broken across lines and pages joined; signatures and catchwords left out. The worked computations
+% are set in three columns (label, number, remark); a number carried over a page is not repeated. Spaces inside the numbers
+% (« 9 , 5531590 ») are not kept; sin. and cos. are upright throughout, though some pages have them in italics. A cancelled or
+% unclosed bracket is left as printed.
+% Scan: worn in places. Where a figure 6 or 8 has worn to the look of 0 (pp. 176, 190, 193, 194, 196, 197, 202) it is read by the
+% calculation, without a mark: these figures are the reading of the sum, not of the page alone.
+% Doubtful (marked): p. 188 three figures of the mean anomaly; p. 200 the numerator 1271.
+% Slips that seem Euler's own (each has a note in its place):
+%   p. 153 the sum is 49″, not 59″;
+%   p. 167 r is copied as 37′ 36″ for the 37′ 26″ of p. 166;
+%   p. 168 l cos. s = 9,9974701 belongs to 6° 10′ 42″; for s = 6° 40′ 42″ it is 9,9970431, and df becomes −332″, not −264″;
+%   p. 183 the sign of the dn term of dr must be +;
+%   p. 186 32,8710326 for the sum 32,8810326, so that four coefficients of df are a little wrong;
+%   p. 192 t = 2° 56′ 58″ for 2° 56′ 37″, so that df = −63″ for −84″;
+%   p. 197 the coefficient 60074 of dk should be 61653;
+%   p. 199 the constants of dq do not follow exactly from the substitution;
+%   p. 200 (the gravest) the elimination of dp gives dk = 0,00496, not 0,003635; his values leave −122″ in the second of his
+%     two last equations. The five equations, solved exactly, give dk = 0,00501, dp = 17739″, dm = −11492″, dq = −167″, dn = 95″;
+%   p. 209 one logarithm, corrected of itself by the iteration;
+%   p. 217 15,7625437 − 8,2580776 = 7,5044661, not 7,4044661: the latitude is 10′ 59″, not 8′ 44″, and that at the
+%     conjunction about 20′ 1″, not 16′ 31″;
+%   p. 220 the meridians of London and Petersburg are taken 2h 20′ apart; it is 2h 1′.
+% The conclusion of p. 221, that Mercury would not cross the sun, was wrong in fact (note there).
+% Checked (python): the formulas of §§. 18–27, 32, 33, 62; the tables of pp. 132–135, 150–151; the solar computations of
+% §§. 36–48; the differential coefficients of the three observations, by finite differences; the elimination of §. 87; the
+% logarithms, sums and angles of pp. 202–219 and the numbers of pp. 220–221. The logarithms of sines are often taken without
+% the odd seconds; differences of that size, and of a unit in the last place, have mostly no note.
+% Not checked: the observations and the elements taken from other authors' tables; the Opera Omnia text. The remark on the
+% transit of 1740 rests on present mean elements without perturbations.
+% Misprints (\sic): pp. 115, 116, 118, 120, 121, 123, 124, 128, 129, 138, 142, 149, 158, 163–166, 168–170, 172, 174, 176, 178,
+% 181, 186–188, 191, 192, 195, 197, 199, 202, 205–207, 215, 216, 218, 220. Signs missing in the print and supplied: pp. 131, 174,
+% 187, 198, 206, 209.
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\usepackage{longtable}
+\enestrom{131}
+\worktitle{Emendatio tabularum astronomicarum per loca planetarum geocentrica}
+\source{Commentarii academiae scientiarum Petropolitanae 12 (1750)}
+\pages{109}{221}
+\newcommand{\cs}{\operatorname{cos.}}\newcommand{\sn}{\operatorname{sin.}}\newcommand{\tg}{\operatorname{tang.}}
+\newcommand{\ct}{\operatorname{cot.}}\newcommand{\snv}{\operatorname{sinv.}}\newcommand{\etc}{\text{etc.}}
+\newcommand{\m}[1]{\mathrm{#1}}
+% minutes and seconds of arc typed as such, in text and formulas
+\catcode`\′=\active \catcode`\″=\active
+\protected\def′{\ensuremath{{}^{\prime}}}\protected\def″{\ensuremath{{}^{\prime\prime}}}
+\setlength{\LTpre}{4pt}\setlength{\LTpost}{4pt}
+% the worked computations: label, number, remark; \R is the rule under the numbers
+\newenvironment{calc}{\begingroup\small\begin{longtable}{r@{\ }r@{\ \,}l}}{\end{longtable}\endgroup}
+\newcommand{\R}{\cline{2-2}}
+\def\pagetab[#1]#2{\noalign{\nobreak\hbox to\hsize{\hfil\rlap{\hskip\marginparsep\footnotesize\color{gray!60!black}p.\,#2}}\nobreak\vskip-\baselineskip}}
+\newcommand{\sect}[1]{\par\smallskip\S.~#1.\ }
+\raggedbottom
+\allowdisplaybreaks
+\emergencystretch=2.5em
+\begin{document}
+
+\page[1]{109}\begin{center}
+EMENDATIO\\[4pt]
+{\LARGE TABVLARVM ASTRONOMICARVM}\\[3pt]
+PER LOCA PLANETARVM\\[3pt]
+{\Large GEOCENTRICA.}\\[8pt]
+{\small AVCTORE}\\[2pt]
+\textit{Leonh. Eulero.}
+\end{center}
+
+\begin{center}\S.~1.\end{center}
+
+\noindent Quemadmodum ex tribus planetae cuiusque primarii\note{In the margin: « Tab. II. »} locis heliocentricis cum integro
+tempore periodico comparatis orbita planetae inuestigari atque tabulae astronomicae confici queant, in Comment. Tomo VII. fusius
+exposui. Cum autem non solum difficile summopere sit loca heliocentrica ex obseruationibus eruere, sed etiam ad orbitarum
+determinationem loca tam exquisita nullique vel minimo errori obnoxia requirantur, methodus ibi tradita neque semper neque satis
+tuto ad hoc institutum adhiberi potest. Atque hanc ob causam iam illo tempore ad orbitam solis vel potius terrae definiendam
+potissimum adstruxi, eo quod singula solis loca geocentrica obseruata totidem praebeant terrae loca heliocentrica, quae adeo satis
+copiose exhiberi possunt.
+
+\par\smallskip\S~2.\ Ad loca autem heliocentrica planetarum primariorum accurate obseruanda tot diligentissime institutis
+obseruationibus tantaque circumspectione opus est, vt non \page[2]{110}facile pro quouis planeta terna tantum eiusmodi loca ex tanta
+obseruationum multitudine deriuari queant. Neque vero ad istud institutum ternae obseruationes quaecunque heliocentricae sunt
+accommodatae, sed eiusmodi tria loca requiruntur, quae in orbita planetae satis a se inuicem sint remota, ex quo intelligitur maiorem
+locorum heliocentricorum numerum pro singulis planetis requiri, quo delectus ternarum obseruationum maxime idonearum institui queat.
+
+\sect{3} Tres autem omnino habentur modi ex obseruationibus planetarum loca heliocentrica concludendi, qui omnes absolutam ac
+perfectam solis theoriam postulant: quam quidem tanquam satis cognitam assumere licet, cum ea per methodum ante expositam ex
+obseruationibus exactissime colligi queat. Primus modus consistit in obseruatione oppositionis cuiusque planetae cum sole, qui vero
+tantum ad planetas superiores patet, cum in inferioribus oppositio solis nunquam contingat. Neque vero oppositio planetarum respectu
+solis immediate obseruari potest, sed ea demum ex pluribus obseruationibus circa oppositionis tempus institutis deriuari debet. Ex
+huiusmodi scilicet obseruationibus per computationem verum momentum temporis, quo planeta soli e diametro opponitur, definitur, quo
+ipso momento locus terrae heliocentricus cum planetae loco heliocentrico congruet; siquidem planeta in ipsa ecliptica moueri ponatur.
+Quodsi autem planeta cum latitudine obseruetur, tum istud momentum oppositionis ex obseruationibus collectum vlteriore correctione
+indiget, vt vera oppositio secundum longitudinem inueniatur, in quo negotio ipsa iam planetae theoria quasi cognita assumi debet.
+
+\par\smallskip\page[3]{111}\S.~4.\ In planetis inferioribus Venere et Mercurio quia oppositiones cum sole non contingunt, eorum
+coniunctiones cum sole diligenter solent obseruari: ex his enim pari modo loca heliocentrica deriuari possunt. Interim tamen
+istiusmodi obseruationes ob summam horum planetarum et solis propinquitatem hoc tempore perraro et non satis accurate institui
+possunt. Quare ex hoc obseruationum genere in iis tantum maxima fiducia poni potest, in quibus isti planetae in ipso solis disco
+conspiciuntur. Hoc autem non solum rarissime euenit, sed etiam iis tantum temporibus, quibus hi planetae nodis suis sunt proximi; ex
+quo per hanc viam duo tantum loca heliocentrica in orbita planetae diuersa elicere licet, quae ad theoriam stabiliendam non
+sufficiunt. Neque vero ex planetarum inferiorum elongationibus maximis a sole obseruatis loca heliocentrica deduci possunt, nisi
+orbitae planetarum circulares assumantur, quae positio pro Mercurio a veritate nimium abhorret. Ex quibus clarissime perspicitur, quam
+parum vtilitatis loca planetarum heliocentrica ex oppositionibus et coniunctionibus cum sole collecta ad nostrum institutum afferre
+queant.
+
+\sect{5} Alter modus loca heliocentrica planetarum ex obseruationibus astronomicis concludendi, in obseruatione latitudinis cuiusque
+planetae consistit; ex qua si tam loci nodorum quam inclinatio orbitae planetae ad planum eclipticae iam ante fuerit cognita, locus
+planetae heliocentricus vtique colligi potest, quemadmodum ostenditur in Astronomica Gregorii. Sed quamuis haec requisita exactissime
+essent cognita, tamen vel minimus error in obseruatione commissus, qui euitari nullo modo potest, con\page[4]{112}clusionem maxime
+incertam reddet. Primum enim manifestum est, si planetae orbita ab ecliptica prorsus non discreparet, per hanc methodum nihil omnino
+ad locum heliocentricum determinandum, inferri posse; ex hoc vero sponte sequitur, si inclinationes orbitarum admodum sint exiguae vti
+reuera sunt, tum istam methodum ingentibus erroribus obnoxiam esse oportere; ita vt ea in nostro instituto, in quo exactissima loca
+heliocentrica desideramus, nullius plane vsus esse possit.
+
+\sect{6} His autem duobus modis expositis loca heliocentrica planetarum inuestigandi, tertius modus longe anteferendus esse videtur,
+qui neque latitudinem planetae spectat, neque determinatum situm respectu solis requirit. Tempus autem periodicum planetae, cui iste
+modus accommodatur, accuratissime cognitum ac determinatum esse oportet, id quod ex tot obseruationibus tam longo temporis interuallo
+factis, satis exacte colligi potest. Quodsi enim binae eiusmodi planetae obseruationes eligantur, quae integro tempore periodico a se
+inuicem distant, certum erit planetam vtraque obseruatione in eodem orbitae suae loco versatum esse, etiamsi ex terra in diuersis
+coeli locis conspiciatur. Ex hac ipsa autem differentia locorum geocentricorum verus locus heliocentricus facile concluditur. Interim
+tamen haec methodus alias tutissima hoc habet incommodi, quod difficulter et raro ad datum quoduis temporis momentum situs cuiusque
+planetae in coelo obseruari possit.
+
+\par\smallskip\S.~7\ Cum igitur loca heliocentrica planetarum vel non satis exacta, qualia requirimus, exhiberi queant, vel tanta
+temporum opportunitas ad ea definienda postuletur, \page[5]{113}qualis raro contingere solet, in eam incidi cogitationem, quemadmodum
+per loca quaecunque geocentrica orbitae planetarum determinari, ac tabulae astronomicae confici queant. Quanquam autem mox
+intellexeram, problema hoc esse determinatum; atque ex aliquot locis geocentricis orbitas planetarum determinari, tamen ipsa solutio
+tantopere fit difficilis et molestissimis calculis implicata, vt ea nullo modo ad finem perduci, multo minus ad vsum accommodari
+queat. Perspicuum quidem est praeter tempus periodicum planetae cognitum tria loca geocentrica ad problema determinandum sufficere,
+verum, quia quiuis locus geocentricus primum loco solis, et deinde tam longitudine quam latitudine planetae definiri debent, tot
+quantitates diuersae in calculum introduci debent, vt is non maxime intricatus fieri omnino nequeat.
+
+\sect{8} Postquam autem cogitassem orbitas planetarum nunc quidem non adeo esse incognitas, vt earum inuestigatio a primis principiis
+repeti debeat, motusque ipsorum planetarum omnino ignoretur; sed non solum tempora periodica per plurimas obseruationes accuratissime
+iam esse definita, verum etiam ipsas orbitas satis prope cognitas haberi: ex his si debito modo in calculum inferantur, facile
+prospexi, laborem vehementer subleuari posse. Quando enim non tam verus planetarum motus ex solis obseruationibus, quam eius tantum
+aberratio a theoria iam stabilita, quae minima est, indagatur, calculus ex eo principio facilior reddetur, quod errores theoriae seu
+tabularum astronomicarum tanquam quantitates infinite paruae tractari queant, quo ipso formulae et aequationes alias intricatissimae
+satis planae et simplices fieri solent.
+
+\par\smallskip\page[6]{114}\S.~9.\ Negotium igitur, quod in hac dissertatione mihi expediendum sumsi, in hoc constat, vt tabulas
+astronomicas vsu receptas, quae quidem ad veram theoriam motus planetarum sint constructae, per aliquot obseruationes seu loca
+geocentrica corrigam, atque definiam, quantum illae a veritate dissentiant; errore enim cognito tabulae etiam maxime vitiosae facili
+negotio emendabuntur. In hoc autem instituto ipsas aberrationes tabularum a veritate, in quas inquiro, tanquam quantitates infinite
+paruas seu differentiales sum contemplaturus, ita vt termini, in quibus earum plures dimensiones occurrunt, tuto negligi queant.
+Videndum igitur erit, quantum loca planetae obseruata a locis, quae tabulae pro iisdem temporibus suppeditant, cum secundum
+longitudinem tum latitudinem differant, quae ipsa discrimina tam erunt exigua, vt instar quantitatum differentialium tractari queant;
+deinde ex his ipsis differentiis definiri debebit, quantum et quibus in locis tabulae immutandae sint, vt cum obseruationibus
+perfectissime consentiant.
+
+\sect{10} Quoniam autem orbitae planetarum determinari ex obseruationibus terrestribus non possunt, nisi orbita terrae perfecte sit
+cognita, eam hic tanquam perfecte cognitam assumo, ita vt eius ope locus solis ad quoduis tempus sine vllo errore assignari queat. Ad
+motum quidem solis definiendum maxime accommodata est methodus supra memorata determinandi orbitas planetarum ex tribus locis
+heliocentricis; verum tamen hic quoque modum trademus theoriam solis quamcunque, si correctione egeat, per obseruationes corrigendi.
+Hocque modo \page[7]{115}etiam facilius vera solis theoria obtinebitur, quam si ea omnino a priori indagari deberet.
+
+\par\smallskip\S, 11.\ Deinde etiam data pono singulorum planetarum tempora periodica, quippe quae ex tot seculorum interuallo
+institutis \sic{obseruationbus} multo accuratius sunt definita, quam per obseruationes nunc instituendas vel exquisitissimas expectari
+posset. Ex datis autem temporibus periodicis planetarum simul ratio, quam inter se tenent orbitarum axes \sic{trasuersi}, seu
+distantiae a sole mediae, innotescit; omnino enim sequi conueniet theoriam motus planetarum a Newtono stabilitam. Hanc autem theoriam
+secuturus singulorum planetarum tam aphelia quam nodos respectu stellarum fixarum quiescere assumo; seu ipsis respectu aequinoctiorum
+motum ipsi praecessioni aequinoctiorum aequalem tribuo. Quae assumtio vti rationi maxime est consentanea, ita etiam cum
+obseruationibus apprime consentit. neque, vti quibusdam astronomis videtur, per obseruationes refellitur.
+
+\sect{12} Quodsi nunc tabulas astronomicas contemplemur, ex quibus loca planetarum supputari solent, deprehendemus eas quinque rebus
+ex obseruationibus desumtis niti, totidemque propterea nominibus erroneas esse posse. Primum enim error in loco aphelii assumto inesse
+potest, ita vt eius vera longitudo vel maior sit vel minor, quam in tabulis ponitur. Secundo excentricitas orbitae seu solis distantia
+a centro orbitae vel nimis magna vel nimis parua assumta esse potest. Tertio vero error inesse potest in anomalia media, quae ad datam
+aeram constituitur: ita vt ea vel maior statui debeat vel minor, qui error si quis fuerit deprehensus pro quouis tempore idem
+manebit, si quidem tempus perio\page[8]{116}dicum recte est assumtum. Quarto loca nodorum in tabulis assignata possunt esse vitiosa,
+etsi his maxime fidere posse videmur. Quinto denique euenire potest, vt inclinatio orbitae ad eclipticam, quae in tabulis ponitur, a
+veritate recedat. Fieri igitur potest, vt tabulae \sic{astromicae} quintuplici correctione opus habeant.
+
+\sect{13} Vnus autem planetae locus ex obseruationibus deductus duplici modo a tabulis dissentire potest ratione scilicet vel
+longitudinis vel latitudinis. Quare si singuli dissensus obseruationum a tabulis ad totidem tabularum errores detegendos sufficiant,
+bina alicuius planetae loca geocentrica obseruata non erunt sufficientia ad quinque errores corrigendos, terna autem non solum omnes
+errores, qui in tabulis inesse possint, patefacient et corrigent, sed vna etiam conditio redundabit, quae ad confirmationem
+emendationis instituendae adhiberi potest. Ita se res habet si quinque erroribus tabulae sint obnoxiae, ex quo videri posset,
+paucioribus obseruationibus negotium expediri posse, si inclinatio et nodi recte constituti sint in tabulis: nihilo tamen minus etiam
+tum tribus opus erit obseruationibus, cum ipsae \sic{obsaruationes} veritatem nodorum et inclinationis orbitae in tabulis assumtae
+declarare debeant.
+
+\sect{14} Ponamus iam pro quocunque planeta cuius correctio suscipitur, eius distantiam a sole mediam seu orbitae ipsius semiaxem
+transuersum esse $=a$ cuius quantitas, quia a solo tempore periodico pendet in tabulis recte assignata ponitur, ita vt correctione non
+egeat. Deinde sit excentricitas seu distantia solis a centro orbitae ad distantiam mediam applicata, qualis in tabulis habetur $=k$,
+vera autem excentricitas sit $=k+dk$. Tertia ano\page[9]{117}malia media in tabulis ad quoduis tempus exhibita ita a veritate
+discrepet, vt ea perpetuo augeri debeat angulo $dm$. Quarto sit longitudo aphelii in tabulis exhibita, atque a prima stella arietis
+computata $=p$, vera autem eiusdem aphelii longitudo sit $=p+dp$. Quinto sit longitudo nodi ascendentis in tabulis posita a prima
+pariter stella arietis computata $=q$; at vera eiusdem nodi longitudo sit $q+dq$. Sexto denique sit inclinatio orbitae planetae ad
+planum eclipticae, quae in tabulis indicatur $=n$; vera autem inclinatio sit $=n+dn$.
+
+\sect{15} Ex tabulis ergo astronomicis quibusque habentur valores literarum $a$, $k$, $n$, $p$ et $q$, ex quibus distantiam mediam $a$
+ex tempore periodico deductam reliquas litteras vero vndecunque ex obseruationibus conclusas esse pono. Praeter hos vero valores nihil
+quicquam ex tabulis desumam; aequationem enim anomaliae mediae vel addendam vel subtrahendam non ex tabulis desumam, sed ipse quouis
+casu calculo definiam, non tam quasi tabulis aequationum parum confiderem, quam quia iste ipse calculus quo aequatio anomaliae
+definitur, ad correctiones instituendas requiritur. Correctio autem in hoc consistet, vt errores tabularum a veritate, quos his
+expressionibus differentialibus $dk$, $dm$, $dp$, $dq$ et $dn$ denotaui, determinem; hoc enim facto, dubium erit nullum, quin tabulae
+perfectissime sint emendatae, si quidem obseruationibus certissimis ad has correctiones vtamur.
+
+\sect{16} Eiusmodi autem obseruationes adhiberi conuenit, quibus planetae ad datum tempus tam longitudo quam latitudo contineatur; sit
+igitur pro definito quodam tempore longitudo planetae ex obseruationibus deducta $=$ \page[10]{118}$\mathrm F$, quae pariter a prima
+stella arietis sit computata, latitudo vero sit $=\mathrm G$. Ad idem vero tempus locus planetae ex tabulis supputetur, sitque
+longitudo ex tabulis inuenta $=f$, latitudo autem $=g$. Quodsi vero tabulis correctis vti liceret, foret longitudo $=f+df$, et
+latitudo $=g+dg$, quae perfecte cum obseruationibus consentire deberent; erit itaque $\mathrm F=f+df$ atque $\mathrm G=g+dg$, hincque
+$df=\mathrm F-f$ et $dg=\mathrm G-g$. Cognoscentur igitur isti valores $df$ et \sic{$dq$},\note{For $dq$ read $dg$; so again at the
+end of \S.~17.} quos tanquam differentialia specto, ex comparatione tabularum astronomicarum cum obseruationibus; iidem vero ex
+assumtis tabularum erroribus $dk$, $dm$, $dp$, $dq$, et $dn$ definiri poterunt; vnde vicissim errores tabularum per obseruationes
+dignosci, ipsaeque tabulae corrigi poterunt.
+
+\sect{17} Cum igitur habetur obseruatio planetae omnibus numeris absoluta, ad id tempus, quo obseruatio est facta, locus planetae hoc
+est eius longitudo ac latitudo ex tabulis supputetur; quas litteris $f$ et $g$ designaui. Quod si autem valores $f$ et $g$ ex tabulis
+eruantur, compositi erunt ex litteris cognitis, quibus tabulae sunt superstructae, scilicet $a$, $k$, $p$, $q$ et $n$, eruntque harum
+litterarum quasi functiones. Ex his vero ipsis valoribus per calculum differentialem definiri poterunt longitudo $f+df$ et latitudo
+$g+dg$, ponendo $k+dk$; $p+dp$; $q+dq$; $n+dn$ loco $k$, $p$, $q$ et $n$, atque anomaliam mediam tabularem augendo angulo $dm$, etiamsi
+ipsae \sic{qnantitates} hae differentiales $dk$, $dp$, $dq$, $dn$ et $dm$ sint per se incognitae. Quoniam \sic{auten} longitudo $f+df$ et
+latitudo $g+dg$ ex tabulis correctis nata cum longitudine et latitudine obseruata congruere debet, hae differentiae $df$ et \sic{$dq$}
+ex discrimine
+\page[11]{119}tabularum et obseruationis primum cognoscentur, eaedem vero etiam per correctiones adhibendas determinabuntur, vnde huius
+modi binae aequationes ex qualibet obseruatione conficientur
+\begin{align*}
+df&=\m A\,dm+\m B\,dk+\m C\,dp+\m D\,dq+\m E\,dn\\
+dg&=\alpha\,dm+\beta\,dk+\gamma\,dp+\delta\,dq+\varepsilon\,dn
+\end{align*}
+atque cum ex tribus obseruationibus sex huiusmodi aequationes oriantur, eae abunde sufficient ad valores differentiales $dm$, $dk$,
+$dp$, $dq$ et $dn$ determinandos, quibus determinatis tota tabularum astronomicarum correctio erit absoluta.
+
+\sect{18} Videamus igitur quemadmodum ex iis rebus datis, quibus tabulae inniti solent, et quas litteris $a$, $k$, $p$, $q$ et $n$
+indicauimus, ad datum tempus planetae tam longitudo quam latitudo computari debeat. Ad datum igitur tempus ante omnia tabulae praebent
+planetae anomaliam mediam, quae sit $=x$, qua cognita inuestigari debet anomalia excentri, quam tautisper littera $v$ indicemus. Ita
+autem haec anomalia excentri cum anomalia media est connexa vt sit $x=v+k\sn v$ ex qua aequatione quidem data anomalia excentri,
+anomalia media per transmutationem sinuum in arcus facile definitur. At vicissim ex anomalia media, excentri anomalia per hanc
+aequationem determinabitur $v=x-k\sn(x-k\sn(x-k\sn(x-\etc$ quae etsi est infinita, tamen facili negotio valorem ipsius $v$ tam prope
+suggerit, quam quidem ad institutum requiri potest. In circulo scilicet, cuius radius est 1. quaeritur arcus aequalis ipsi $k\sn x$.
+isque ab anomalia media $x$ subtrahatur; residui arcus denuo sumatur sinus, eique per $k$ multiplicato arcus capiatur aequalis,
+\page[12]{120}qui denuo ab anomalia media $x$ auferatur: arcus residui iterum sinus sumatur, eique per $k$ multiplicato arcus aequalis
+sumatur, ab anomalia media $x$ subtrahendus; haecque operatio tam diu repetatur, quoad residui arcus amplius neque crescant neque
+decrescant, quod si euenerit, id quod semper ante quartam operationem continget, vltimum residuum dabit valorem anomaliae excentri
+$v$. Interim in hoc negotio annotari oportet, quod si anomaliae mediae sinus fuerit negatiuus, arcus inde natos quoque futuros esse
+negatiuos, ac propterea ab \sic{$z$} non subtrahi, sed ad id addi debere;\note{For $z$ read $x$.} quod ei, qui in calculo est exercitatus
+nullam pariet difficultatem, Ex tabulis itaque ad datum tempus planetae cognoscitur anomalia media, atque ex hac coniunctim cum
+excentricitate $k$ reperietur anomalia excentri $v$.
+
+\sect{19} Cognita anomalia excentri $v$, ex ea primum facillime colligitur vera planetae distantia a sole, vel eius ratio ad distantiam
+mediam $a$; posita enim planetae distantia a sole $=y$, erit $y=a(1+k\cs v)$ Deinde etiam ex anomalia excentri $v$ inueniri potest vera
+anomalia planetae, seu eius ab aphelio distantia ex sole visa; quodsi enim planetae anomalia vera ponatur $=z$, poterit satis commode
+valor ipsius $z$ ex hac aequatione etsi infinita expedite determinari, qua est $z=v-k\sn v+\frac14k^2\sn2v-\frac1{12}k^3(\sn3v+3\sn
+v)+\etc$ aptior autem ad praesens institutum est haec aequatio, qua valor ipsius $z$ absolute reperitur; qua est $\cs z=\frac{k+\cs
+v}{1+k\cs v}=\frac ay(k+\cs v)$ ob $y=a(1+k\cs v)$: vel per sinus versos hoc modo: $\snv z=\frac{(1-k)\snv v}{1+k\cs v}$; vel etiam per
+sinus ita: $\sn z=\frac{\sn v\cdot\surd(1-k^2)}{1+k\cs v}=\frac ay\sn v\cdot\surd(1-k^2)$.
+
+\par\smallskip\page[13]{121}\S.~20.\ Ex anomalia vera hoc modo inuenta, atque ex datis orbitae planetae aphelio, nodo ascendente, et
+inclinatione ad eclipticam porro planetae longitudo ac latitudo heliocentrica sequenti modo definientur: Repraesentet\note{In the
+margin: « Tab. II. fig. 9. »} circulus $♈\m Nap♎$ in cuius centro $\m S$ sol versatur eclipticam et $\m{NAP}n$ orbitam planetae in
+coelo proiectam; sitque $♈$ prima stella arietis seu potius eius locus ad eclipticam relatus, $\m N$ orbitae planetae nodus ascendens,
+$\m A$ aphelium orbitae planetae, et $\m P$ eius locus, quem pro dato tempore tabulae monstrant. Centro porro $\m S$ per $\m A$ et $\m
+P$ arcus circulares $\m Aa$ et $\m Pp$ normales ad eclipticam ducantur, quorum ille $\m Aa$ seu potius angulus $\m{AS}a$ latitudinem
+aphelii heliocentricam, hic vero $\m Pp$ seu angulus $\m{PS}p$ ipsius planetae in $\m P$ versantis latitudinem heliocentricam praebet.
+Longitudo autem heliocentrica a prima stella arietis $♈$ computata primum nodi ascendentis $\m N$ erit arcus $♈\m N=q$; deinde aphelii
+$\m A$ arcus $♈a=p$ ipsius autem planetae in $\m P$ existentis longitudo heliocentrica erit arcus $♈\m Nap$; orbitae vero ad eclipticam
+inclinatio quam posuimus $=n$, repraesentatur angulo $\m{AN}a$ seu $\m{PN}p$.
+\figureplace{Tab.~II, Fig.~9: the ecliptic $♈\mathrm Nap♎$ and the orbit $\mathrm{NAP}n$ on the sphere, with the arcs $\mathrm Aa$,
+$\mathrm Pp$ perpendicular to the ecliptic (described from the text; the plate is not in the scan)}
+
+\sect{21} Anomalia autem vera planetae $z$ est arcus $\m{AP}$ seu angulus $\m{ASP}$. Quare cum sit $\m Na=p-\sic{$p$}$\note{Read
+$p-q$.} ex triangulo sphaerico $\m{AN}a$ elicitur arcus $\m{NA}$ tangens $=\frac{\tg(p-q)}{\cs n}$, hincque erit $\m{NA}=$ arcui, cuius
+tangens erit $=\frac{\tg(p-q)}{\cs n}$; quem arcum, quia tam facile reperitur ponamus $=e$ ita vt sit $\m{NA}=e$, et $\tg
+e=\frac{\tg(p-q)}{\cs n}$. Cum nunc sit arcus $\m{AP}=z$ erit arcus $\m{NAP}=e+z$, vnde reperitur tang. arcus $\m Nap=\cs n\cdot
+\tg(e+z)$; ponatur iste arcus $\m Nap=r$, ita vt sit $\tg r=\cs n\cdot\tg(e+z)$, erit \page[14]{122}$q+r$ longitudo planetae
+heliocentrica a prima stella arietis $♈$ computata. Praeterea vero erit arcus $\m Pp$ seu anguli $\m{PS}p$ sinus $=\sn
+n\cdot\sn(e+z)$, qui est sinus latitudinis heliocentricae planetae ad boream declinantis; si quidem ea est affirmatiua. Ponamus autem
+hanc planetae latitudinem heliocentricam esse $=s$, erit $\sn s=\sn n\cdot\sn(e+z)$.
+
+\sect{22} Vt haec facilius sub conspectum cadant, omnia in sequenti tabella complecti visum est. Erit igitur
+\begin{center}\begin{tabular}{l@{ }l}
+Distantia planetae media a sole&$=a$\\
+Excentricitas&$=k$\\
+Aphelii longitudo helioc.&$=p$\\
+Nodi ascendentis longit.&$=q$\\
+Inclinatio orbitae&$=n$
+\end{tabular}
+
+\smallskip Porro ad datum tempus ponatur.
+
+\smallskip\footnotesize\begin{tabular}{l@{ }l|l}
+Plan. anom. med.&$=x$&$x=v+k\sn v$ vel\\
+Anomal. excent.&$=v$&$v=x-k\sn(x-k\sn(x-k\sn(x-\etc)$\\
+Distantia a sole&$=y$&$y=a(1+k\cs v)$\\
+Anomalia vera&$=z$&$\cs z=\frac ay(k+\cs v)$\\[2pt]
+Dist. aph. a Nodo&$=e$&$\tg e=\frac{\tg(p-q)}{\cs n}$\\[3pt]
+Long. Plan. a nodo&$=r$&$\tg r=\cs n\tg(e+z)$\\
+Long. plan. heliocentr.&&\\
+\quad a pr. $*♈$&$=q+r$&\\
+Lat. plan. heliocentrica boreal.&$=s$&$\sn s=\sn n\cdot\sn(e+z)$
+\end{tabular}\end{center}
+
+\sect{23} Inuentis autem cum longitudine planetae, tum etiam latitudine heliocentrica, ex iis sequenti modo longitudo et latitudo
+geocentrica determinabitur. Sit $\m T$ ter\page[15]{123}rae locus eo momento, quo obseruatio est facta, eius distantia\note{In the
+margin: « Fig. 10. »} a sole $=c$; longitudo terrae a prima stella arietis computata seu angulus $♈\m{ST}=\sic{$n$}$,\note{Read $u$, as
+below.} sit porro vt ante recta $\m{SN}$ linea nodorum orbitae planetae, atque $\m N$ eius nodus ascendens, $\m A$ aphelium, et $\m P$
+locus planetae ex tabulis in orbita inuentus. Ex $\m P$ demittatur in planum eclipticae perpendiculum $\m Pp$, erit per praecedentia
+angulus $♈\m Sp$ longitudo planetae heliocentrica $=q+r$: et angulus $\m{PS}p$ seu latitudo heliocentrica $=s$. Quare cum sit $\m{PS}$
+distantia planetae a sole $=y$, erit $\m Pp=y\sn s$, et distantia a sole curtata $\m Sp=y\cs s$. Iam in triangulo $p\m{ST}$ dantur,
+angulus $p\m{ST}=u-q-r$, latus $p\m S=y\cs s$, et latus $\m{ST}=c$. Ducto ergo ex $p$ in $\m{ST}$ perpendiculo $pV$, erit $pV=y\cs
+s\cdot\sn(u-q-r)$, et $\m SV=y\cs s\cdot\cs(u-q-r)$ vnde $\m TV=y\cs s\cdot\cs(u-q-r)-c$. Ex his fit anguli $p\m TV$ tangens
+$=\frac{y\cs s\cdot\sn(u-q-r)}{y\cs s\cdot\cs(u-q-r)-c}$ Vocetur hic angulus $p\m{TV}=t$, ita vt sit $\tg t=\frac{y\cs
+s\cdot\sn(u-q-r)}{y\cs s\cdot\cs(u-q-r)-c}$. Quo inuento erit $u-t$ longitudo planetae geocentrica a prima stella arietis sumta. Deinde
+est $\m Tp=\frac{y\cs s\cdot\sn(u-q-r)}{\sn t}$, vnde oritur $\frac{\m Pp}{\m Tp}=\frac{\sn s\cdot\sn t}{\cs
+s\cdot\sn(u-q-r)}=\frac{\sn t\,\tg s}{\sn(u-q-r)}$, quae expressio praebet tangentem latitudinis planetae geocentricae seu anguli
+$\m{PT}p$. Haec autem sic coniunctim se habebunt.
+\begin{center}\begin{tabular}{l@{ }l|l}
+Distantia terrae a sole&$=c$&\\
+longitudo terrae&$=u$&\\
+angulus quidam $p\m{TV}$&$=t$&$\tg t=\frac{y\cs s\cdot\sn(u-q-r)}{y\cs s\cdot\cs(u-q-r)-c}$\\[3pt]
+longitudo geocentrica&$=f$&$f=u-t$\\
+latitudo geocentrica&$=g$&$\tg g=\frac{\sn t\cdot\tg s}{\sn(u-q-r)}$
+\end{tabular}\end{center}
+\figureplace{Tab.~II, Fig.~10: the sun S, the earth T, the planet P with its projection $p$ on the ecliptic, the perpendicular $pV$ to
+ST, the line of nodes SN and the aphelion A (described from the text; the plate is not in the scan)}
+
+\par\smallskip\page[16]{124}\S.~24.\ Hoc igitur modo ex positionibus, quae in tabulis assumuntur, ad datum tempus planetae determinantur
+longitudo et latitudo, primo quidem heliocentricae, tum vero etiam geocentricae: quae itaque recte se habere, et cum obseruationibus
+conspirare deberent, si quidem tabulae omni vitio carerent. Quodsi autem ponamus errores quam minimos tabulis inesse, ex iis, etsi nobis
+adhuc incognitis, loca planetae tamen corrigi poterunt. Cum igitur correctiones adhibendas instar differentialium earum quantitatum,
+quibus respondent, consideremus et designemus, errores longitudinis et latitudinis planetae ex tabulis inuentae inueniemus, si ipsas
+expressiones pro iis erutas more solito differentiemus, ponendis iis quantitatibus variabilibus, in quibus errores inesse possunt.
+Differentialia autem quae in hoc calculo occurrent erunt haec $dm$; $dk$; $dp$; $dq$ et $dn$, ex quibus differentialia reliquarum
+litterarum assumtitiarum determinari poterunt. Quoniam autem $dm$ significat errorem anomaliae mediae tabularis addendum, anomalia media
+ex tabulis inuenta $x$ augeri debebit illa particula $dm$, ex quo erit $dx=dm$.
+
+\sect{25} Quia deinde est $x=v+k\sn v$, erit differentiando $dx=dm=dv+dk\sn v+k\,dv\cs v$ hincque $dv=\frac{dm-dk\sn v}{1+k\cs v}=\frac
+ay(dm-dk\sn v)$. Porro est $y=a(1+k\cs v)$, hincque $dy=a\,dk\cs v-ak\,dv\sn v$. in qua si loco $dv$ valor superior substituatur,
+prodibit $dy=\frac{a\,dk\cs v+ak\,dk-ak\,dm\sn v}{1+k\cs v}=a\,dk\cs z-\frac{ak\,dm\sn v}{1+k\cs v}$. Ex aequatione autem $\cs
+z=\frac{k+\cs v}{1+k\cs v}$ sequitur $-dz\sn z=\frac{dk\sn v\cdot\sn v-(\text{\sic{$-k^2$}})dv\sn v}{(1+k\cs v)^2}$\note{Read
+$(1-k^2)$ here, and $(\sn v)^2$ in the next numerator.} quae posito $(1+k\cs v)^2=\frac{(1-k^2)\text{\sic{$(\sn v)$}}}{(\sn z)^2}$
+praebet hanc $dz=\frac{dv\sn z}{\sn v}-\frac{dk\sn z}{1-kk}=\frac{a\,dm\sn z}{y\sn v}-\frac{a\,dk\sn z}y-\frac{dk\sn z}{1-kk}$.
+
+\par\smallskip\page[17]{125}\S.~26.\ Dehinc ad differentialia reliquarum litterarum peruenimus, ac primo quidem aequatio $\tg
+e=\frac{\tg(p-q)}{\cs n}$. praebet $de=\frac{(dp-dq)(\cs e)^2}{\cs n(\cs(p-q))^2}+\frac{dn\sn n\cdot\tg(p-q)(\cs e)^2}{(\cs n)^2}$.
+Sequens vero aequatio $\tg r=\cs n\cdot\tg(e+z)$ differentiata dat $\frac{dr}{(\cs r)^2}=-dn\sn n\cdot\tg(e+z)+\frac{(de+dz)\cs
+n}{(\cs(e+z))^2}$, in qua aequatione non expedit valores superiores loco $de$ et $dz$ substituere, ne formulae nimis fiant intricatae.
+Interim tamen quouis exemplo oblato minori opera valor ipsius $dr$ per differentialia primitiua $dm$, $dk$, $dp$, $dq$, et $dn$ poterit
+definiri. Hoc autem inuento erit longitudinis heliocentricae $q+r$ differentiale $=dq+dr$. Latitudinis autem heliocentricae $s$
+differentiale determinabitur per hanc aequationem $ds\cs s=dn\cs n\sn(e+z)+(de+dz)\sn n\cdot\cs(e+z)$ Ex his itaque mutationes in
+longitudine et latitudine heliocentrica, quas quinque tabularum errores assumti atque per obseruationes determinandi producunt,
+cognoscuntur.
+
+\sect{27} Progrediamur igitur ad mutationes in longitudine ac latitudine geocentrica ortas definiendas, quo in negotio, quia solis
+theoriam perfectam ponimus, quantitates locum terrae determinantes, quae sunt $c$ et $u$, tanquam constantes tractari oportet. Primum
+autem ad differentiale anguli $t$ assignandum vtamur aequatione hac $\ct t=\ct(u-q-r)-\frac c{y\cs s\cdot\sn(u-q-r)}$ cuius
+differentiale est
+\begin{align*}
+\frac{-dt}{(\sn t)^2}={}&\frac{dq+dr}{(\sn(u-q-r))^2}+\frac{c\,dy}{yy\cs s\sn(u-q-r)}\\
+&-\frac{c\,ds\tg s}{y\cs s\sn(u-q-r)}-\frac{c(dq+dr)\ct(u-q-r)}{y\cs s\sn(u-q-r)}.
+\end{align*}
+Inuento autem differentiali $dt$, erit longitudinis geocentricae $f$ incrementum
+\begin{align*}
+df=-dt={}&\frac{(dq+dr)(\sn t)^2}{(\sn(u-q-r))^2}\\
+&+\frac{c\,dy(\sn t)^2}{yy\cs s\sn(u-q-r)}-\frac{c\,ds\tg s(\sn t)^2}{y\cs
+s\sn(u-q-r)}\\
+&-\frac{c(dq+dr)\ct(u-q-r)(\sn t)^2}{y\cs s\sn(u-q-r)}.
+\end{align*}
+\page[18]{126}Latitudinis\note{In the print p.~126 begins with the last fraction.} autem geocentricae $g$ incrementum cognoscetur ex hac aequatione
+differentiali
+\[\frac{dg}{(\cs g)^2}=\frac{ds\sn t}{(\cs s)^2\sn(u-q-r)}-\frac{df\cs t\cdot\tg s}{\sn(u-q-r)}+\frac{(dq+dr)\sn t\cdot\tg
+s}{\sn(u-q-r)\tg(u-q-r)}\]
+
+\sect{28} Quod si autem eo tempore, pro quo iste calculus est factus, per obseruationes habeatur locus planetae, eiusque longitudo
+geocentrica a prima stella arietis computata sit $=\m F$, latitudo autem geocentrica $=\m G$; correctiones tabulae, quae consistunt in
+valoribus $dm$, $dk$, $dp$, $dq$, et $dn$, ita debebunt esse comparatae, vt fiat, $df=\m F-f$ et $dg=\m G-g$. Quare cum $df$ et $dg$ ex
+aberratione tabularum ab obseruationibus cognoscantur, ex tribus obseruationibus determinari poterunt ipsa illa differentialia $dm$,
+$dk$, $dp$, $dq$ et $dn$, quibus cognitis tabulae etiam correctae habebuntur. Erit scilicet pro tabula vera
+\begin{center}\begin{tabular}{l@{ }l}
+Planetae distantia a sole media&$=a$.\\
+Excentricitas orbitae&$=k+dk$\\
+Longitudo Aphelii heliocentrica&$=p+dp$\\
+Longitudo nodi asc. heliocentrica&$=q+dq$\\
+Inclinatio orbitae planetae ad Eclipt.&$=n+dn$
+\end{tabular}\end{center}
+Tabula autem mediorum motuum planetae ita corrigi debebit, vt anomalia media, quam tabulae ad quodvis tempus monstrant, augeatur angulo
+$dm$. Atque hoc pacto tabulae, nisi enormiter a veritate aberrauerint, ita emendabuntur, vt tum perpetuo cum obseruationibus quam
+exactissime consentire debeant.
+
+\sect{29} Obseruationes autem, quibus ad hoc propositum vti expedit, summa diligentia adhibita exquisitissimis instrumentis factas esse
+oportet, vt de vero planetae \page[19]{127}loco obseruato omnino certi esse queamus, quamobrem hae obseruationes a refractionibus ante
+penitus purgari debent, quam ex iis longitudo ac latitudo geocentrica planetae concludatur. Praeter has autem vsitatas cautiones maxime
+ratio propagationis lucis haberi debet, qua longitudo planetae obseruata modo augetur modo diminuitur. Nisi enim haec correctio
+habeatur, motus planetae nequidem talis spectabitur, qualis cum theoria planetarum Kepleriana congruit: hancque praecipuam esse causam
+existimo, quod etiamnunc per exactissimas obseruationes tabulae astronomicae cum obseruationibus penitus conciliari non potuerint.
+Vicissim autem si tabulae prorsus sint correctae, loca planetarum ex iis per calculum deducta non immediate cum obseruationibus comparari
+conuenit, verum ea quoque in loca apparentia antea conuerti debent, adhibita ea correctione, quam propagatio lucis suppeditat: qua de re
+in ea dissertatione, qua phaenomena a propagatione lucis successiua oriunda exposui, fusius egi.
+
+\sect{30} Aequatio autem ex propagatione lucis orta pro terra ita se habet, vt longitudo terrae obseruata perpetuo augeri debeat $20''$
+quo facto is prodit terrae vel solis locus, in quo appareret, si lumen in instanti propagaretur. Ex cuiusuis autem planetae loco
+obseruato locus verus, in quo conspiceretur, si lumen in instanti ad nos perueniret, per sequentem regulam eruetur. A loco planetae in
+ecliptica obseruato, seu eius longitudine geocentrica obseruata subtrahatur longitudo terrae, quam eo tempore obtinet, residuique arcus
+sinus sit $=\mu$, cosinus $=m$: tum quaeratur angulus cuius sinus est $=\frac{\mu a}b$ eiusdemque anguli capiatur cosinus, qui sit $=q$:
+seu a \page[20]{128}longitudine planetae geocentrica subtrahatur longitudo planetae heliocentrica et residui arcus capiatur cosinus, qui
+erit $q$, quo facto ad longitudinem planetae obseruatam addi oportebit angulum, cuius sinus est $\frac scq-\frac rcm$. In his
+expressionibus denotat $a$ distantiam terrae mediam a sole, $b$ distantiam planetae mediam a sole; estque posito $la=6,0000000$, pro
+singulis planetis vt sequitur.
+\begin{center}\begin{tabular}{l@{ }l}
+pro Saturno&$lb=6,9794600$\\
+pro Ioue&$lb=6,7160965$\\
+pro Marte&$lb=6,1829850$\\
+pro Venere&$lb=5,8593365$\\
+pro Mercurio&$lb=5,5878232$
+\end{tabular}\end{center}
+Praeterea habet fractio $\frac cr$ valorem constantem; quo est $l\frac cr=4,0201540$
+
+\noindent altera autem fractio $\frac sc$ pro singulis planetis peculiares induit valores, erit enim
+\begin{center}\renewcommand{\arraystretch}{1.25}\begin{tabular}{l@{ }l}
+pro Saturno&$l\frac cs=4,5098840$\\
+pro Ioue&$l\frac cs=4,3782022$\\
+pro Marte&$l\frac cs=4,1116465$\\
+pro Venere&$l\frac cs=3,9498222$\\
+pro Mercurio&$l\frac cs=3,8140656$
+\end{tabular}\end{center}
+Calculus autem pro angulo illo addendo fiet facilior, si a logarithmis sinuum $\frac scq$ et $\frac rcm$ subtrahatur hic logarithmus
+constans $4,6855749$, residuorumque logarithmorum quaerantur numeri respondentes, qui praebebunt partes aequationis \sic{$\frac
+cs$}\,$q$ et $\frac rcm$ in minutis secundis.\note{Read $\frac scq$.}
+
+\sect{31} Accommodemus nunc methodum hanc tabulas astronomicas corrigendi ad theoriam motus solis seu
+\page[21]{129}terrae emendandam; sitque pro dato tempore longitudo terrae obseruata $=\m F$, latitudo vero erit nulla. Si nunc ponatur
+in tabulis
+\begin{center}\begin{tabular}{l@{ }l}
+Terrae distantia media a sole&$=a$\\
+Excentricitas orbitae terrae&$=k$\\
+Longitudo aphelii&$=p$.
+\end{tabular}
+
+Quae est longitudo perigaei solis.\end{center}
+Ad tempus obseruationis sit porro
+\begin{center}\begin{tabular}{l@{ }l}
+Anomalia media solis&$=x$\\
+Anomalia excentri&$=v$\\
+Anomalia vera solis&$=z$
+\end{tabular}\end{center}
+Ex his ergo erit longitudo terrae $=p+z$, quae posita est $=f$. Est autem vt vidimus $x=v+k\sn v$ vel $v=x-k\sn(x-k\sn$\sic{)}$(x-k\sn
+(x-k\sn(x-\etc)$ et $\cs z=\frac ay(k+\cs v)$ existente $y$ terrae a sole distantia hoc tempore, quae est $y=a(1+k\cs v)$.
+
+\sect{32} Ponamus autem tabulas has esse vitiosas, atque ad consensum cum veritate impetrandum anomalias medias augeri debere angulo
+$dm$; excentricitatem $k$ elemento $dk$, et longitudinem aphelii $p$ arculo $dp$. His autem correctionibus in tabulas introductis
+prodibit ad tempus obseruationis
+\begin{center}\renewcommand{\arraystretch}{1.3}\begin{tabular}{l@{ }l}
+anomalia media solis&$=x+dx=x+dm$\\
+anomalia excentri&$=v+dv=v+\frac{dm-dk\sn v}{1+k\cs v}$.\\
+distantia a terra&$=y+dy=y+\sic{$e$}\,dk\cs z-\frac{ak\,dm\sn v}{1+k\cs v}$\\
+anomalia vera&$=z+dz=z+\frac{a\,dm\sn z}{y\sn v}-\frac{a\,dk\sn z}y-\frac{dk\sn z}{1-kk}$
+\end{tabular}\end{center}
+longitudo\note{For $e\,dk$ read $a\,dk$.} igitur terrae ex his tabulis correctis prodibit $=p+z+dp+dz=f+df$, quae cum longitudine
+\page[22]{130}obseruata $\m F$ congruere debet. Ex obseruatione ergo habebitur $df=\m F-f=dp+dz=dp+\frac{a\,dm\sn z}{y\sn
+v}-\frac{a\,dk\sn z}y-\frac{dk\sn z}{1-kk}$. Obseruatio igitur cum calculo secundum tabulas instituto comparata dat $df=\m F-f$, vnde ad
+tabulas corrigendas obtinetur sequens aequatio
+\[df=dp+\tfrac{a\,dm\sn z}{y\sn v}-\tfrac{a\,dk\sn z}y-\tfrac{dk\sn z}{1-kk}.\]
+Tres igitur huiusmodi aequationes ex tribus obseruationibus solis formatae sufficient ad aberrationes tabularum ternas $dm$, $dk$ et
+$dp$ indicandas, atque adeo ad tabulas corrigendas.
+
+\sect{33} Similis fere correctio adhiberi potest pro tabulis cuiuscunque planetae primarii, si eius loca heliocentrica obseruare liceat.
+Si enim ad datum tempus obseruata sit longitudo planetae heliocentrica $\m F$ vna cum latitudine heliocentrica $\m G$; ad idem tempus ex
+tabulis corrigendis supputetur longitudo heliocentrica $f$ et latitudo pariter heliocentrica $g$, ponaturque $\m F-f=df$ et $\m G-g=dg$.
+\begin{center}\begin{tabular}{l@{ }l|l}
+Exhibeant autem tabulae:&&reuera autem esse\\
+Distantiam planetae mediam a sole&$=a$&$=a$\\
+Excentricitatem&$=k$&$=k+dk$\\
+Aphelii longitud. heliocentricam&$=p$&$=p+dp$\\
+Nodi ascendentis long. heliocentr.&$=q$&$=q+dq$\\
+orbitae inclinationem&$=n$&$=n+dn$
+\end{tabular}\end{center}
+anomaliam mediam vero tabularem ad quoduis tempus augeri debere angulo $=dm$.
+
+\noindent Ad tempus autem obseruationis sit
+\page[23]{131}\begin{center}\begin{tabular}{l@{ }l|l}
+\quad Ex tabulis non correctis&&\ ex tabulis correctis\\
+Anomalia media&$=x$&$=x+dx$\\
+Anomalia excentri&$=v$&$=v+dv$\\
+Distantia a sole&$=y$&$=y+dy$\\
+Anomalia vera&$=z$&$=z+dz$\\
+Distantia aphelii a nodo&$=e$&$=e+de$\\
+Longitudo planetae a nodo&$=r$&$=r+dr$\\
+Longitudo heliocentrica&&\\
+planetae a prima $*♈$&$=f$&$=f+df$\\
+Latitudo heliocentrica&$=g$&$=g+dg$
+\end{tabular}\end{center}
+Erit autem vt supra vidimus:
+\begin{align*}
+&v=x-k\sn(x-k\sn(x-k\sn(x-\etc)\\
+&y=a(1+k\cs v)\\
+&\cs z\supplied{=}\tfrac ay(k+\cs v)\text{ vel saepe commodius}\\
+&z=v-k\sn v+\tfrac14k^2\sn2v-\tfrac1{12}k^3(\sn3v+3\sn v)+\etc\\
+&\tg e=\tfrac{\tg(p-q)}{\cs n}\\
+&\tg r=\cs n\tg(e+z)\\
+&f=q+r\\
+&\sn g=\sn n\cdot\sn(e+z)
+\end{align*}
+Valores autem differentiales, qui ex correctionibus oriuntur ita se habebunt
+\begin{align*}
+dx&=dm\\
+dv&=\tfrac{a\,dm}y-\tfrac{a\,dk\sn v}y\\
+dy&=a\,dk\cs z-\tfrac{aak\,dm\sn v}y\\
+dz&=\tfrac{a\,dm\sn z}{y\sn v}-\tfrac{a\,dk\sn z}y-\tfrac{dk\sn z}{1-kk}.\\
+de&=\tfrac{(dp-dq)(\cs e)^2}{\cs n(\cs(p-q))^2}+\tfrac{dn\tg n\tg(p-q)(\cs e)^2}{\cs n}\\
+dr&=\tfrac{(de+dz)\cs n(\cs r)^2}{(\cs(e+z))^2}-dn\sn n\tg(e+z)(\cs r)^2\\
+df&=dq+dr\\
+dg&=\tfrac{dn\cs n\sn(e+z)}{\cs g}+\tfrac{(de+dz)\sn n\cs(e+z)}{\cs g}.
+\end{align*}
+\page[24]{132}quae duae vltimae aequationes inseruient ad tabulas corrigendas; si tres accipiantur obseruationes; vt iam ostendimus.
+
+\sect{34} Quodsi nunc haec praecepta ad vsum accommodare velimus, necesse est vt ante omnia primam illam stellam arietis determinemus,
+quoniam ab ea non solum planetarum longitudines computamus, sed etiam aphelia eorum et nodos constantem distantiam seruare ponimus.
+Assumimus igitur initio anni 1701 longitudinem huius stellae ab aequinoctio fuisse $29°$, $0′$, $30″$, quae siue vera sit eius longitudo
+siue secus, non multum curamus; ab hoc enim eclipticae puncto, siue stella quaedam eo referatur siue secus, cum longitudines planetarum,
+tum apheliorum et nodorum situs describemus. Praeterea aequinoctia quotannis $50″$ regredi ponimus, ex quo ad praecipuas epochas sequens
+tabella longitudinem istius nostrae primae stellae arietis ab aequinoctio verno sumtam indicabit.
+\begin{longtable}{r|r@{, }r@{, }r@{, }r}
+Anno Christi&\multicolumn{4}{l}{Longitudo primae stellae arietis}\\
+&\multicolumn{4}{c}{ab aequinoctio verno}\\
+1&0 S&5°&23′&50″\\
+1601&0&27&37&10\\
+1621&0&27&53&50\\
+1641&0&28&10&30\\
+1661&0&28&27&10\\
+1681&0&28&43&50\\
+1701&0&29&0&30\\
+1721&0&29&17&10\\
+1741&0&29&33&50\\
+1761&0&29&50&30\\
+\pagetab[25]{133}1781&1&0&7&10\\
+1801&1&0&23&50\\
+1821&1&0&40&30\\
+1841&1&0&57&10\\
+1861&1&1&13&50\\
+1881&1&1&30&30\\
+1901&1&1&47&10\\
+1921&1&2&3&50\\
+1941&1&2&20&30\\
+1961&1&2&37&10\\
+1981&1&2&53&50
+\end{longtable}
+\noindent Quantum autem aequinoctia dato tempore recedant, cognoscetur ex hac tabula
+\begin{longtable}{r|r@{, }r||r|r@{, }r@{, }r@{, }r}
+Anni&\multicolumn{2}{l||}{Praecessio aequin.}&Anni&\multicolumn{4}{l}{Praecessio aequin.}\\
+1&0′&50″&20&0 S&0°&16′&40″\\
+2&1&40&40&0&0&33&20\\
+3&2&30&60&0&0&50&0\\
+4&3&20&80&0&1&6&40\\
+5&4&10&100&0&1&23&20\\
+6&5&0&200&0&2&46&40\\
+7&5&50&300&0&4&10&0\\
+8&6&40&400&0&5&33&20\\
+9&7&30&500&0&6&56&40\\
+10&8&20&600&0&8&20&0\\
+11&9&10&700&0&9&43&20\\
+12&10&0&800&0&11&6&40\\
+13&10&50&900&0&12&30&0\\
+14&11&40&1000&0&13&53&20\\
+15&12&30&2000&0&27&46&40\\
+\pagetab[26]{134}16&13&20&3000&1&11&40&0\\
+17&14&10&4000&1&25&33&20\\
+18&15&0&5000&2&9&26&40\\
+19&15&50&&\multicolumn{4}{l}{}\\
+20&16&40&&\multicolumn{4}{l}{}\\\hline
+\end{longtable}
+\noindent Ex hac igitur tabula ad quoduis tempus distantia aequinoctii verni ab hac prima stella arietis poterit assignari; id quod
+omnino necesse est, cum in obseruationibus longitudines planetarum ab aequinoctio verno soleant exhiberi.
+
+\sect{35} His praemissis, quia ad theoriam motus planetarum singulorum emendandam ante omnia accurata tabula pro motu solis requiritur;
+methodum nostram primum ad tabulas solares corrigendas accommodare iuuabit. Tabulae autem, quarum correctionem suscipimus ad obseruatorium
+Greenwicense et stilum veterem sunt accommodatae, eaeque ponunt longitudinem aphelii orbitae terrae heliocentricam ab assumta prima stella
+arietis $=8\,\m S$, $8°$, $39′$, $40″$, atque excentricitatem orbitae terrae $=\frac{1700}{100000}$; distantiam terrae a sole mediam
+$=100000$: vnde erit ex his tabulis $a=100000$; $k=\frac{17}{1000}$ et $p=248°$, $39′$, $40″$.
+
+\noindent Anomaliam autem mediam eaedem tabulae ostendunt pro praecipuis epochis, vt sequitur.
+\begin{longtable}{r|r@{, }r@{, }r@{, }r@{\qquad}l}
+Initio anni&\multicolumn{4}{l}{Anomalia media terrae}&\\
+1601&6 S&13°&41′&40″&Hae anomaliae\\
+1621&6&13&34&4&referendae sunt ad\\
+1641&6&13&26&28&meridiem diei postremi\\
+1661&6&13&18&52&anni cuiusque praeteriti.\\
+\pagetab[27]{135}1681&6&13&11&16&\\
+1701&6&13&3&40&\\
+1721&6&12&56&4&\\
+1741&6&12&48&28&\\
+1761&6&12&40&52&\\
+1781&6&12&33&16&\\
+1801&6&12&25&41&
+\end{longtable}
+\noindent Pro annis vero singulis Iulianis anomalia media augetur vt sequens tabella indicat.
+\begin{longtable}{r|r@{, }r@{, }r@{, }r}
+Anni Iuliani&\multicolumn{4}{l}{Anomalia media}\\
+expansi\ \ &\multicolumn{4}{c}{Terrae}\\
+1&11 S&29°&44′&50″\\
+2&11&29&29&40\\
+3&11&29&14&30\\
+4&11&29&58&28\\
+5&11&29&43&18\\
+6&11&29&28&8\\
+7&11&29&12&58\\
+8&11&29&56&56\\
+9&11&29&41&46\\
+10&11&29&26&37\\
+11&11&29&11&27\\
+12&11&29&55&26\\
+13&11&29&40&16\\
+14&11&29&25&6\\
+15&11&29&9&56\\
+16&11&29&53&54\\
+17&11&29&38&44\\
+18&11&29&23&34\\
+19&11&29&8&24\\
+20&11&29&52&24
+\end{longtable}
+\noindent\page[28]{136}Mutationes\note{The catchword of p.~135 has « Multa- ».} autem anomaliae mediae, quae singulis anni partibus
+respondent ex tabulis desumere licet.
+
+\sect{36} Proposita nobis primum sit ista obseruatio Greenouici instituta, qua A. 1690 Martii die 7, $12^h$, $8′$, $24″$, tempore medio
+longitudo solis ab aequinoctio obseruata fuit.
+
+$11\,\m S$, $27°$, $21′$, $27″$. Ob propagationem lucis autem haec longitudo obseruata augeri debeat $20″$, ita vt sol, si lux in instanti
+propagaretur, eo tempore visus fuisset in longitudine $11\,\m S$, $27°$, $21′$, $47″$. Pro hoc nunc tempore quaeratur longitudo primae
+stellae arietis, ita
+\begin{calc}
+1681&0$^s$, 28°, 43′, 50″&\\
+9&7′, 30″&\\\R
+1690&0, 28°, 51′, 20″&\\
+Mart. 7&9&\\\R
+Subtrahatur&0, 28, 51, 29&\\
+ab&11, 27, 21, 47&\\\R
+&10, 28, 30, 18&
+\end{calc}
+\noindent quae est longitudo solis a prima stella arietis sumta vnde longitudo terrae ex sole visa hoc tempore fuit $\m F=4\,\m S$, $28°$,
+$30′$, $18″$. Quaeratur nunc pro hoc tempore anomalia terrae vel solis media, quod tempus astronomice expressum est 1690 Mart. 7 d. 0 h,
+$8′$, $24″$
+\begin{calc}
+Anni&\multicolumn{2}{l}{Anomalia media terrae}\\
+1681&6 S, 13°, 11′, 16″&\\
+9&11, 29, 41, 46&\\
+Mart. d. 7&2, 5, 3, 1&\\
+8′&20&\\
+24″&1&\\\R
+&8 S, 17, 56, 24&
+\end{calc}
+
+\par\smallskip\page[29]{137}\S.~37.\ Ad computum ergo instituendum erit $x=257°$, $56′$, $24″$; et $\sn x=-\sn77°$, $56′$, $24″$. Sinus
+autem in arcum commutatur, si a logarithmo sinus subtrahatur $4,6855749$, numerus enim residuo logarithmo respondens dabit arcum in
+minutis secundis expressum: at quia sinus insuper per $k=\frac{17}{1000}$ debent multiplicari insuper subtrahi debet
+$l\frac{1000}{17}=1,7695510$; a logarithmo sinus ad anomaliam excentri $v$ inueniendam, omnino subtrahi debet iste logarithmus
+$6,4551259$. Cum igitur sit $v=x-k\sn(x-k\sn(x-k\sn(x-\etc$ calculus ita institui debet.
+\begin{calc}
+$l\sn x=$&9,9902967&\note{This is the logarithm of the sine of 77° 56′, as the next one is of 78° 53′: the odd seconds are neglected,
+which does not touch the result, the sines being multiplied by $k$.}\\
+subtrahatur&6,4551259&\\\R
+&3,5351708&\\
+numerus&3429″ seu 57′ 9″&$=-k\sn x$\\
+&257°, 56, 24&$=x$ addatur\\\R
+&258°, 53′, 33″&$=x-k\sn x$\\
+&180&\\\R
+&78°, 53′, 33″&\\\R
+$l\sn$&9,9917737&\\
+subtr.&6,4551259&\\\R
+&3,5366478&\\
+numerus&3441″ seu 57′, 21″&\\
+&257°, 56′, 24&addatur $x$\\\R
+&258°, 53′, 45″&\\
+&180°&\\\R
+&78°, 53′, 45″&\\\R
+\pagetab[30]{138}$l\sn$&9,9917737&\\
+subtr.&6,4551259&\\\R
+&\sic{3,5360478}&\note{Read 3,5366478, as before.}\\
+numerus&3441″ seu 57′, 21″&\\
+&257°, 56′, 24&\\\R
+$v=$&258°, 53′, 45″&
+\end{calc}
+
+\par\smallskip\S~38.\ Hinc quaeratur distantia terrae a sole $y=a+ka\cs v$. Est vero $\cs v=-\cs78°$, $53′$, $45″$ vnde
+\begin{calc}
+$l\cs$ 78°, 53′, 45″ $=$&9,2846411&\\
+$lak=$&3,2304489&\\\R
+&2,5150900&\\
+ergo $ka\cs v=$&$-327$&\\
+addatur $a=$&100000&\\\R
+$y=$&99672&et $ly=4,9985732$
+\end{calc}
+\noindent Quoniam vero posita anomalia vera $=z$ est $\cs z=\frac{ak\sn\text{tot.}}y+\frac{a\cs v}y$, calculus ita se habebit:
+\begin{calc}
+$lak\sn$ tot. $=$&13,2304489&\\
+$ly=$&4,9985732&\\\R
+&8,2318757&\\
+numerus ex tabula sinuum&170559&\\
+$l\cs v=$&9,2846411&\\
+$la=$&5,0000000&\\\R
+&14,2846411&\\
+subtr. $ly=$&4,9985732&\\\R
+&9,2860679&\\
+%CONT
+\pagetab[31]{139}numerus ex tabulis sinuum&1932270&$=-\frac{a\cs v}y$\\
+subtr.&170559&\\\R
+&$-1761711$&
+\end{calc}
+\noindent At numerus 1761711 est sinus anguli huius
+\begin{calc}
+&10°, 8′, 48″&qui subtractus a tribus rectis\\
+&270°\phantom{, 8′, 48″}&\\\R
+dat&259°, 51′, 12″&pro anomalia vera $z$. ergo\\
+$z=$&8 S, 19°, 51′, 12″&addatur\\
+$p=$&8, 8, 39, 40″&\\\R
+$f=$&4 S. 28°, 30′, 52″&
+\end{calc}
+\noindent haecque est longitudo terrae ex tabulis inuenta a prima stella arietis computata. Quare cum sit
+\begin{calc}
+$\m F=$&4 S, 28°, 30′, 18″&et\\
+$f=$&4 S, 28°, 30′, 52″&erit $\m F-f=$\\
+$df=$&$-34″$.&
+\end{calc}
+
+\sect{39} Quoniam vero est $df=dp+\frac{a\,dm\sn z}{y\sn v}-\frac{a\,dk\sn z}y-\frac{dk\sn z}{(1-kk)}$ haec aequatio ad nostram
+obseruationem sequenti modo accommodabitur. Est $\sn z=-\sn79°$, $51′$, $12″$; $\sn v=-\sn78°$, $53′$, $45″$ et
+$l\frac1{1-kk}=l\frac{1000000}{983\cdot1017}=0,0001254$. Hinc fiat
+\begin{calc}
+$l\sn z=$&9,9931539&negatio vero postea in\\
+$l\sn v=$&9,9917924&computum duci debet.\\
+$l\frac ay=$&0,0014267&
+\end{calc}
+\noindent vnde valor ipsius $df$ sequenti modo definietur
+\begin{calc}
+$l\sn z=$&9,9931539&\\
+$l\frac ay=$&0,0014267&\\\R
+\pagetab[32]{140}&9,9945806&$=l\frac{-a\sn z}y$\\
+$l\sn v=$&9,9917924&\\\R
+&0,0027882&\\
+numerus respondens $=$&1,0064&$=\frac{a\sn z}{y\sn v}$\\
+$l\frac{-a\sn z}y=$&9,9945806&\\
+$l\sn$ tot. $=$&10,0000000&\\\R
+&(−1),9945806&\\
+numerus respondens $=$&0,9876&$=-\frac{a\sn z}{y\sn\text{tot.}}$\\
+$l\sn z=$&9,9931539&\\
+$l\frac1{1-kk}=$&0,0001254&\\\R
+&9,9932793&\\
+$l\sn$ tot. $=$&10,0000000&\\\R
+&(−1),9932793&\\
+numerus respondens $=$&0,9846&$=-\frac{\sn z}{1-kk}$
+\end{calc}
+\noindent Ex his erit $df=-34″=dp+1,0064\,dm+1,9722\,dk$. $(406795″\cdot dk)$
+
+\sect{40} Sumamus aliam obseruationem solis etiam Grenouici factam Anno 1690, M. Sept. d. 15, 11 $h$, $51′$, $27″$ tempore medio, seu
+astronomico more Anno 1690, d. 14. Sept. 23 $h$, $51′$, $27″$, quo tempore solis longitudo ab aequinoctio verno obseruata fuit $6\,\m S$,
+$2°$, $45′$, $37″$, quae ob lucis propagationem $20″$ aucta fit $6\,\m S$, $2°$, $45′$, $57″$. Ad hoc tempus longitudo primae stellae
+arietis quaeratur
+\begin{calc}
+&\multicolumn{2}{l}{Longitudo primae stellae Arietis}\\
+A. 1690&0 S, 28°, 51′, 20″&\\
+14 Sept.&35&\\\R
+\pagetab[33]{141}subtrahatur&0 S, 28°, 51′, 55″&\\
+ab&6 S, 2°, 45′, 57″&\\\R
+&5 S, 3°, 54′, 2″&
+\end{calc}
+\noindent quae est longitudo solis a prima stella arietis sumta vnde longitudo terrae ex sole visa erat $\m F=11\,\m S$, $3°$, $54′$, $2″$.
+Quaeratur nunc pro hoc tempore anomalia media solis vel terrae:
+\begin{calc}
+&\multicolumn{2}{l}{Anomalia Terrae media}\\
+A. 1690&6 S, 12°, 53′, 2″&\\
+d. 14. Sept.&8 S, 13, 18, 6&\\
+23 $h$.&56, 40&\\
+51′&2, 6&\\
+27″&1&\\\R
+&2 S, 27°, 9′, 55″&
+\end{calc}
+\noindent vnde erit anomalia media $x=87°$, $9′$, $55″$
+
+\sect{41} Ad anomaliam excentri inueniendam iterum a logarithmis sinuum subtrahi debet iste logarithmus $6,4551259$, eritque calculus vt
+sequitur.
+\begin{calc}
+$l\sn x=$&9,9994683&\\
+subtr.&6,4551259&\\\R
+&3,5443424&\\
+numerus&3502″ $=$ 58′, 22″&$=k\sn x$ subtrahatur\\
+&87°, 9′, 55″&ab $x$\\\R
+&86°, 11′, 33″&$=x-k\sn x$\\
+$l\sn=$&9,9990402&\\
+&6,4551259&\\\R
+&3,5439143&\\
+\pagetab[34]{142}numerus $=$&3499″ $=$ 58′, 19″&subtrahatur\\
+ab&87°, 9′, 55″&\\\R
+&86°, 11′, 36″&\\
+$l\sn=$&9,9990405&\\
+&6,4551259&\\\R
+&3,5439146&\\
+numerus $=$&3499″ $=$ 58′, 19″&\\
+ab $x=$&87°, 9′, 55″&\\\R
+$v=$&86°, 11′, 36″&
+\end{calc}
+\noindent Cum nunc sit distantia Terrae a sole $y=a+ka\cs v$ fiat
+\begin{calc}
+$l\cs$ 86°, 11′, 36″ $=$&8,8221016&\\
+$lak=$&3,2304489&\\\R
+&12,0525505&\\
+ergo $ka\cs v=$&113&\\
+addatur $a=$&100000&\\\R
+$y=$&100113&et $ly=5,0004905$
+\end{calc}
+\noindent Quoniam porro ad anomaliam veram $z$ inueniendam est $\cs z=\frac{ak\sn\text{\sic{tob}}}y+\frac{a\cs v}y$ fiat
+\begin{calc}
+$lak\sn$ tot. $=$&13,2304489&\\
+$ly=$&5,0004905&\\\R
+&8,2299584&\\
+numerus ex tabula sinuum&169808&\\
+$l\cs v=$&8,8221016&\\
+$la=$&5,0000000&\\\R
+&13,8221016&\\
+$ly=$&5,0004905&\\\R
+&8,8216111&\\
+\pagetab[35]{143}numerus ex tabula sinuum $=$&663149&\\
+&169808&\\\R
+$\cs z=$&832957&\\
+ergo $z=$&85°, 13′, 20″&\\
+seu anomalia vera $z=$&2 S, 25°, 13′, 20″&\\
+addatur $p=$&8, 8, 39, 40&\\\R
+long. terrae $f=$&11 S, 3°, 53′, 0″&\\
+at est $\m F=$&11 S, 3, 54, 2&\\\R
+ergo $\m F-f=df=$&62″.&
+\end{calc}
+
+\sect{42} Quoniam vero est $df=dp+\frac{a\,dm\sn z}{y\sn v}-\frac{a\,dk\sn z}y-\frac{dk\sn z}{1-kk}$, atque $df$, $dp$ et $dm$ arcus
+denotant in secundis exprimendos, $dk$ vero fit numerus absolutus, eius coefficientes in arcus transformari atque in minutis secundis
+exprimi debent, quod fit si a logarithmis sinuum subtrahatur $4,6855749$; residuorum enim logarithmorum numeri respondentes dabunt arcus
+in minutis secundis expressos; quam reductionem etiam in prima obseruatione adhibuimus.
+\begin{calc}
+$l\sn z=$&9,9984883&\\
+$la=$&5,0000000&\\\R
+$la\sn z=$&14,9984883&\\\R
+$l\sn v=$&9,9990408&\\
+$ly=$&5,0004905&\\\R
+&14,9995313&\\
+$l\frac{a\sn z}{y\sn v}=$&(−1)9989570&\\
+ergo $\frac{a\sn z}{y\sn v}=$&0,9976&\\
+\pagetab[36]{144}$la\sn z=$&14,9984883&\\
+$ly=$&5,0004905&\\\R
+&9,9979978&\\
+&4,6855749&\\\R
+&5,3124229&\\
+ergo $\frac{a\sn z}y=$&205316″&\\
+Porro $l\sn z=$&9,9984883&\\
+$l\frac1{1-kk}=$&0,0001254&\\\R
+&9,9986137&\\
+&4,6855749&\\\R
+&5,3130388&\\
+ergo $\frac{\sn z}{1-kk}=$&205607″&\\
+&205316&\\\R
+$\frac{a\sn z}y+\frac{\sn z}{1-kk}=$&410923″&
+\end{calc}
+\noindent Ergo $df=62″=dp+0,9976\cdot dm-410923″\cdot dk$
+
+\sect{43} Pro tertia obseruatione assumamus talem, quae cum alio loco, tum tempore aliquantum remoto sit facta. Parisiis nimirum A. 1716
+Maii d. 12, $11^h$ $55′$, $53″$, tempore medio stili noui locus solis ab aequinoctio distare deprehensus est $1\,\m S$, $21°$, $44′$,
+$35″$, quae longitudo ob lucis propagationem $20″$ aucta fit $1\,\m S$ $21°$, $44′$, $55″$. Tempus autem obseruationis ad stilum veterem
+reductum est A. 1716 Maii d. 1, $11^h$, $55′$, $53″$. Deinde quia Lutetia Parisiorum $9′$ temp. orientalior est quam Londinum, hoc tempus
+Londini erat A. 1716 Maii d. 1, $11^h$, $46′$, $53″$ tempore ciuili, quod secundum tempus Astro\page[37]{145}nomicum dat A. 1716 Apr. 30
+d. $23^h$, $46′$, $53″$; at quia hic annus est bissextilis, dies adiici debet ita vt habeatur A. 1716 Maii 1 d. $23^h$, $46′$, $53″$. Ad
+hoc igitur tempus primum longitudo primae stellae arietis supputetur,
+\begin{calc}
+&\multicolumn{2}{l}{Longitudo primae stellae arietis.}\\
+A. 1701&0 S, 29°, 0′, 30″&\\
+-- -- 15&12′, 30″&\\
+Mai. 1 d.&17″&\\\R
+subtrahatur ab&0 S, 29°, 13′, 17″&\\
+&1 S, 21°, 44′, 55″&\\\R
+&0 S, 22°, 31′, 38″&
+\end{calc}
+\noindent quae est longitudo solis a prima stella arietis; vnde longitudo terrae ex sole visa ab eadem prima stella arietis erit $\m
+F=6\,\m S$, $22°$, $31′$, $38″$.
+
+\sect{44} Quaeratur nunc ad hoc tempus solis vel terrae anomalia media ex tabulis assumtis.
+\begin{calc}
+&\multicolumn{2}{l}{Anomalia media terrae}\\
+A. 1701&6 S, 13°, 3′, 40″&\\
+Anni. 15&11, 29, 9, 56&\\
+Mai. 1 d.&3, 29, 15, 31&\\
+23 h.&56, 40&\\
+46′&1, 53&\\
+53″&2&\\\R
+&10 S, 12°, 27′, 42″&
+\end{calc}
+\noindent Erit ergo $x=312°$, $27′$, $42″$ et $\sn x=-\sn47°$, $32′$, $18″$ \page[38]{146}quare\note{The catchword of p.~145 has « qua ».}
+calculus ad anomaliam excentri $v$ inueniendam instituetur vt supra \S.~37;
+\begin{calc}
+$l-\sn x=$&9,8678950&\\
+subtr.&6,4551259&\\\R
+&3,4127691&\\
+numerus&2587″ $=$ 43′, 7″&$=-k\sn x$\\
+$x=$&312°, 27′, 42″&addatur\\\R
+&313°, 10, 49″&a\\
+&360°\phantom{, 10, 49″}&subtr.\\\R
+&46°, 49′, 11″&\\\R
+$l\sn=$&9,8628490&\\
+&6,4551259&\\\R
+&3,4077231&\\
+numerus&2557″, 42′, 37″&\\
+$x=$&312°, 27′, 42″&\\\R
+&313°, 10′, 19″&\\
+&360\phantom{°, 10′, 19″}&\\\R
+&46°, 49′, 41″&\\
+$l\sn=$&9,8629065&\\
+&6,4551259&\\\R
+&3,4077806&\\
+numerus;&2557″ $=$ 42′, 37″&\\
+$x=$&312°, 27′, 42″&\\\R
+$v=$&313°, 10′, 19″&
+\end{calc}
+
+\sect{45} Distantia Solis a terra $y=a+ka\cs v$ ita reperietur $\cs v=\cs46°$, $49′$, $41″=\sn43°$, $10′$, $19″$
+\begin{calc}
+\pagetab[39]{147}$l\cs v=$&9,8351791&\\
+$lak=$&3,2304489&\\\R
+$lka\cs v=$&3,0656280&\\
+ergo $ka\cs v=$&1163&\\
+$a=$&100000&\\\R
+$y=$&101163&et $ly=5,0050216$
+\end{calc}
+\noindent Porro est cosinus anomaliae verae $z=\frac{ak\sn\text{tot.}}y+\frac{a\cs v}y$
+\begin{calc}
+$lak\sn$ tot. $=$&13,2304489&\\
+$ly=$&5,0050216&\\\R
+&8,2254273&\\
+numerus ex tabulis sinuum $=$&168046&\\
+$la\cs v=$&14,8351791&\\
+$ly=$&5,0050216&\\\R
+&9,8301575&\\
+numerus ex tabulis sinuum $=$&6763284&\\
+&168046&\\\R
+$\cs z=$&6931330&\\
+qui est $\sn$&43°, 52′, 43″&addantur tres recti\\
+&270°\phantom{, 52′, 43″}&\\\R
+$z=$&313°, 52′, 43″&seu\\
+$z=$&10 S, 13°, 52′, 43″&\\
+$p=$&8, 8, 39′, 40&\\\R
+$f=$&6 S, 22°, 32′, 23″&\\
+$\m F=$&6 S, 22°, 31′, 38″&\\\R
+$\m F-f=df=$&$-45″$&
+\end{calc}
+
+\par\smallskip\page[40]{148}\S.~46.\ Cum nunc sit $df=dp+\frac{a\,dm\sn z}{y\sn v}-dk(\frac{a\sn z}y+\frac{\sn z}{1-kk}$ instituatur
+sequens calculus; existente $\sn z=-\sn46°$, $7′$, $17″$ et $\sn v=-\sn46°$, $49′$, $41″$.
+\begin{calc}
+$l-\sn z=$&9,8578207&\\
+$l\frac ya=$&0,0050216&\\\R
+&9,8527991&\\
+$l-\sn v=$&9,8629065&\\\R
+&(−1),9898926&\\
+$\frac{a\sn z}{y\sn v}=$&0,97700&\\
+$l-\sn z=$&9,8578207&\\
+$l\frac ya=$&0,0050216&\\\R
+&9,8527991&\\
+&4,6855749&\\\R
+&5,1672242&\\
+$-\frac{a\sn z}y=$&146969″&\\
+$l-\sn z=$&9,8578207&\\
+$l\frac1{1-kk}=$&0,0001254&\\\R
+&9,8579461&\\
+&4,6855749&\\\R
+&5,1723712&\\
+$-\frac{\sn z}{1-kk}=$&148721″&\\
+&146969&\\\R
+&295690″&$=-\frac{a\sn z}y-\frac{\sn z}{1-kk}$.
+\end{calc}
+\noindent Quare erit $df=-45″=dp+0,97700\,dm+295690″\cdot dk$
+
+
+\par\smallskip\page[41]{149}\S.~47.\ Ex his tribus aequationibus nacti sumus ad tabulas solares assumtas corrigendas tres sequentes
+aequationes.
+\begin{align*}
+\text{I.}\quad&-34″=dp+1.0064\,dm+406795″\cdot dk\\
+\text{II.}\quad&\phantom{-}62″=dp+0,9976\,dm-410923″\cdot dk\\
+\text{III.}\quad&-45″=dp+0;9770\,dm+295690″\cdot dk
+\end{align*}
+quae praebent eliminato $dp$ has duas
+\begin{center}\begin{tabular}{r@{}l|l}
+$-96″$&$=0,0088\,dm+817718″\cdot dk$&per. 10\\
+$+11″$&$=0,0294\,dm+111105″\cdot dk$&per. 3.
+\end{tabular}\end{center}
+hincque $-993″=7843865″\cdot dk$ ex quo reperitur $dk=\frac{-993}{7843865}=\frac{-126}{1000000}$. Cum igitur excentricitas $k$ posita
+esset $=\frac{17}{1000}=\frac{17000}{1000000}$ erit excentricitas vera $k+dk=\frac{16873}{1000000}$. Porro quia est
+$dk=\frac{-126}{1000000}$ erit $11″=0,0294\,dm-14″$. seu $dm=\frac{250000″}{294}=14′$, $10″=850″$. Ex quo anomaliae mediae tabularum ad
+quoduis tempus augeri debent angulo $14′$, $10″$. His autem valoribus loco $dk$ et $dm$ substitutis inuenitur $dp=-838″=-13′$, $58″$.
+Quare cum aphelii orbitae terrae longitudo a prima stella arietis in tabulis sit posita $p=8\,\m S$. $8°$, $39′$, $40″$ erit vera aphelii
+longitudo $p+dp=8\,\m S$, $8°$, $25′$, $42″$. Cum ergo longitudo primae stellae arietis ab aequinoctio verno Anni 1701 initio esset
+$0\,\m S$, $29°$, $0′$, $30″$, fuit hoc tempore aphelii terrae ab aequinoctio verno longitudo $=9\,\m S$, $7°$, $26′$, $12″$, hinc
+apogaei solis eo tempore longitudo ab aequinoctio $=3\,\m S$, $7°$, $26′$, $12″$. Haeque correctiones satis \sic{propre} conueniunt cum iis,
+quas in Tomo VII. Comment. altera methodo vsus exhibui. Tabulae autem solares hoc modo correctae non ad quoduis tempus solis locum
+ostendunt, in quo reuera conspicietur, \page[42]{150}sed in quo conspicuus foret, si lumen in instanti ad nos pertingeret: quamobrem a
+loco solis ex his tabulis correctis eruto perpetuo subtrahi oportet $20″$, vt locus apparens obtineatur.
+
+\sect{48} En igitur tabulas solares, quibus terra in orbita sua circa solem mouetur, maxime exactas, si quidem obseruationes, quibus sum
+vsus, sint summa cura institutae. Est igitur, a prima nostra stella arietis longitudines computando, aphelii terrae longitudo constans
+$=8\,\m S$, $8°$, $25′$, $42″$. Deinde orbitae terrae excentricitas seu distantia solis a centro ellipsis terrenae
+$\frac{=16873}{1000000}$, ita vt sit distantia terrae a sole media ad solis a centro orbitae distantiam vt 1000000 ad 16873. Hinc
+inuenitur per regulam Tomo VII. Comment. p.~98 datam maxima aequatio hoc modo
+\begin{calc}
+&5,6154596&\\
+$l\,16873=$&4,2271923&\\\R
+&3,8426519&demto $l\,1000000$\\
+\end{calc}
+\noindent Ergo aequatio maxima est $6961″=1°$, $56′$, $1″$
+
+Tabulae autem anomaliarum mediarum ad praecipuas epochas sequentes, vbi semper eae respondent meridiei postremi diei anni eum, quem
+tabulae monstrant, praecedentis, pro obseruatorio Londinensi seu potius Grenouicensi ita se habebunt
+\begin{longtable}{r|r@{, }r@{, }r@{, }r}
+A. C.&\multicolumn{4}{l}{Anomalia terrae media}\\
+1601&6 S&13°&55′&50″\\
+1621&6&13&48&14\\
+1641&6&13&40&38\\
+1661&6&13&33&2\\
+\pagetab[43]{151}A. C.&\multicolumn{4}{l}{Anomalia terrae media}\\
+1681&6 S&13°&25′&26″\\
+1701&6&13&17&50\\
+1721&6&13&10&14\\
+1741&6&13&2&38\\
+1761&6&12&55&2\\
+1781&6&12&47&26\\
+1801&6&12&39&51
+\end{longtable}
+\noindent Tabula vero pro mutatione anomaliae pro dato annorum numero, et pro datis anni partibus manet vt ante, cum ea, quia tempore
+periodico terrae in orbita sua nititur, correctione non egeat. Ex his igitur tabulis correctis ad quoduis tempus locum solis in ecliptica
+exactissime assignare licebit, qui tutissime in inuestigandis reliquorum planetarum locis adhiberi poterit.
+
+\sect{49} Orbita terrae nunc stabilita pergo ad vsum huius methodi monstrandum in orbita cuiuscunque planetae per loca Geocentrica
+determinanda. Eligo autem ad hoc ex planetis Mercurium potissimum, cum quod eius loca heliocentrica rarissime obseruare licet, tum quod
+tabulae astronomicae pro hoc planeta maxime differunt, ideoque correctione prae ceteris indigent. Tabulas autem hic eas corrigendas
+suscipio, quae lexico Technico Harrisii sunt insertae, atque ad obseruatorium Londinense accommodatae. Statuitur autem in his tabulis
+
+\noindent Distantia mercurii media a sole $a=38710$\\
+existente terrae distantia media $=100000$\\
+Distantia solis a centro orbitae Mercurii $=7970$\\
+Vnde excentricitas $k=\frac{797}{3871}=\frac{205889}{1000000}$ \page[44]{152}atque a prima stella arietis statuitur\\
+Longitudo aphelii $p=7\,\m S$, $13°$, $48′$\\
+Longitudo nodi asc. $q=0\,\m S$, $15°$, $42′$\\
+Inclinatio orbitae ad eclipticam $n=6°$, $54′$\\
+Anomaliae mediae autem ad quoduis tempus in iis tabulis exhibentur, quas huc transscribere non est opus, cum vero fuerint correctae, eas
+hic indicabo. Pono autem ad quoduis tempus anomaliam mediam, quam hae tabulae monstrant, augeri debere angulo $dm$; excentricitatem $k$
+vero fractione $dk$, longitudinem aphelii $p$ arculo $dp$, longitudinem nodi $q$ arculo $dq$ atque inclinationem orbitae $n$ angulo $dn$
+augendam esse; quas correctiones quinque ex tribus sequentibus obseruationibus deducam.
+
+\sect{50} Tres istae obseruationes, quibus in hoc negotio vti visum est, institutae sunt Parisiis, atque tam longitudo quam latitudo
+mercurii geocentrica ad tempora terna notata obseruata est vt sequitur.
+\begin{center}\small\begin{tabular}{l@{ }r@{ }l|r@{, }r@{, }r@{, }r|r@{, }r@{, }r@{ }l}
+\multicolumn{3}{l|}{Tempore apparente stili noui}&\multicolumn{4}{c|}{Longitudo ☿}&\multicolumn{4}{c}{Latitudo}\\
+A. 1715 Mai.&20&d. $22^h$ 39′&1 S&8°&36′&0″&2°&23′&55″&Austr.\\
+A. 1716 Aug.&18&d. $22^h$ 51′&4 S&8°&56′&30″&0°&13′&30″&Bor.\\
+A. 1717 Mai.&6&d. $23^h$ 48′&1 S&13°&42′&20″&0°&18′&30″&Austr.
+\end{tabular}\end{center}
+Tempora autem haec triplici correctione opus habent, primum scilicet a stilo nouo ad veterem debent reduci, deinde ad meridianum
+Londinensem transferri; ac tertio, quia sunt tempora apparentia, in media transformari debent. Hoc facto tempore medio Londinensi
+obseruationes ita se habebunt
+
+\page[45]{153}\begin{center}\small\begin{tabular}{l@{ }r@{ }l|r@{, }r@{, }r@{, }r|r@{, }r@{, }r@{ }l}
+\multicolumn{3}{l|}{}&\multicolumn{4}{c|}{Longitudo ☿}&\multicolumn{4}{c}{Latitudo}\\
+A. 1715 Mai.&9&d. $22^h$, 25′, 55″&1 S&8°&36′&0″&2°&23′&55″&Austr.\\
+A. 1716 Aug.&7&d. $22^h$, 45′, 6″&4 S&8°&56′&30″&0°&13′&30&Bor.\\
+A. 1717 Apr.&25&d. $23^h$, 35′, 7″&1 S&13°&42′&20″&0°&18′&30&Austr.
+\end{tabular}\end{center}
+Longitudines mercurii autem hae ab aequinoctio verno sunt computatae, quae ideo ad primam stellam arietis sunt reducendae: facta autem hac
+reductione obseruationes ita se habebunt.
+\begin{center}\small\begin{tabular}{l@{ }r@{ }l|r@{, }r@{, }r@{, }r|r@{, }r@{, }r@{ }l}
+\multicolumn{3}{c|}{Tempus medium}&\multicolumn{4}{c|}{Long. ☿ a 1 $*$ ♈}&\multicolumn{4}{c}{Latitudo}\\
+A. 1715 Mai.&9&d. 22 h. 25′, 55″&0 S&9°&23′&32″&2°&23′&55″&Austr.\\
+A. 1716 Aug.&7&d. 22 h. 45′, 6″&3 S&9°&43′&0″&0°&13′&30″&Bor.\\
+A. 1717. Apr.&25&d. 23 h. 35′, 7″&0 S&14°&28′&14″&0°&18′&30″&Austr.
+\end{tabular}\end{center}
+Hae longitudines obseruatae porro correctione opus habent ex lucis propagatione orta, ad quam inueniendam oportet, vt ad singula
+obseruationum tempora loca terrae in orbita sua supputemus; quae loca vna cum distantiis terrae a sole his temporibus necessaria sunt, ad
+loca mercurii geocentrica ex tabulis computanda.
+
+\sect{51} Ad tempus igitur primae obseruationis locus terrae in sua orbita, seu eius longitudo heliocentrica a prima stella arietis
+sequenti calculo ex tabulis nostris correctis eruetur.
+\begin{calc}
+Anno&\multicolumn{2}{l}{Anomalia media terrae}\\
+1701&6 S, 13°, 17′, 50″&\\
+14 A.&11, 29, 25, 6&\\
+Mai. 9 d.&4, 7, 8, 36&\\
+22 h.&54, 13&\\
+25′, 55″&1, 4&\\\R
+&10 S, 20°, 46′, 59″&\note{The sum of the five numbers is 10 S, 20°, 46′, 49″. The five numbers are right and $x$ is used as printed, so that the place of the earth comes out about 10″ too far on.}\\
+\end{calc}
+\noindent \page[46]{154}Calculus ergo instituatur vt supra: eritque anomalia media terrae $x=320°$, $46′$, $59″$. ex qua anomalia excentri inuenietur
+$v=x-k\sn(x-k\sn(x-k\sn(x$ etc. at est $lk=(-2),2271923$ et $l\frac1k=1,7728076$. ex quo a logarithmis sinuum, vt ii in arcus conuertantur
+\begin{calc}
+subtrahi debet&1,7728076&\\
+&$+$ 4,6855749&\\\R
+hic logarithmus.&6,4583825&\\
+\end{calc}
+\noindent Atqui est $\sn x=-\sn39°$, $13′$, $1″$
+\begin{calc}
+$l-\sn x=$&9,8008947&\\
+subtr.&6,4583825&\\\R
+&3,3425122&\\
+numerus.&2201″ $=$ 36′, 41″&$=-k\sn x$\\
+$x=$&320°, 46′, 59″&addatur\\\R
+&321°, 23′, 40″&subtr.\\
+ab&360\phantom{°, 23′, 40″}&\\\R
+&38°, 36′, 20″&\\
+$l\sn=$&9,7951536&\\
+&6,4583825&\\\R
+&3,3367711&\\
+numerus&2171″ $=$ 36′, 11″&addatur ad\\
+$x=$&320°, 46′, 59″&\\\R
+$v=$&321°, 23′, 10″&anomalia excentri.\\
+\end{calc}
+\noindent Hinc reperitur distantia terrae a sole $y=a+ka\cs v$ existente $a=100000$ et $\cs v=\sn51°$ $23′$, $10″$.
+\begin{calc}
+\pagetab[47]{155}%
+$lka=$&3,2271923&\\
+$l\cs v=$&9,8928563&\\\R
+&3,1200486&\\
+numerus $=$&1318&\\
+\end{calc}
+\noindent Ergo distantia terrae a sole $y=101318$ et $ly=5,0056867$.
+
+\noindent Anomalia vera $z$ commodissime reperietur ex hac aequatione $z=v-k\sn v+\frac14k^2\sn2v$. vbi est
+\begin{align*}
+\sn v&=-\sn38°, 36′, 50″\\
+\sn2v&=-\sn57°, 13′, 40″\\
+l\tfrac14k&=-2,3748676.
+\end{align*}
+Calculus ergo ita instituetur:
+\begin{calc}
+$l-\sn v=$&9,7952327&\\
+&6,4583825&\\\R
+&3,3368502&\\
+$-k\sn v=$&2172″ $=$ 36′, 12″&\\
+$l-\sn2v=$&9,9246535&\\
+&6,4583825&\\\R
+&3,4662710&\\
+$l\frac14k=$&$-$ 2,3748676&\\\R
+&1,0914034&\\
+$-\frac14k^2\sn2v=$&12″.&\\
+Ergo $z=v+36′$,&$=$ 321°, 59′, 10″&\\
+seu $z=$&10 S, 21°, 59′, 10″&\\
+addatur $p=$&8 S, 8°, 25′, 42″&\\\R
+longit. terrae $=$&7 S, 0°, 24′, 52″&\\
+\end{calc}
+\noindent a prima stella arietis computata.
+
+\par\smallskip\page[48]{156}\S~52. Instituatur simili modo inuestigatio longitudinis terrae tempore secundae obseruationis, qui annus cum
+sit bissextilis pro Aug. d. 7 sumi debet d.~8.
+\begin{calc}
+Anno&\multicolumn{2}{l}{Anomalia media}\\
+1701&6 S, 13°, 17′, 50″&\\
+15&11, 29, 9, 56&\\
+Aug. 8 d.&7, 6, 50, 2&\\
+22 h&54, 13&\\
+45′, 6″&1, 51&\\\R
+&1 S, 20°, 13′, 52″&\\
+\end{calc}
+\noindent Ergo anomalia media terrae $x=50°$, $13′$, $52″$
+\begin{calc}
+$l\sn x=$&9,8857300&\\
+&6,4583825&\\\R
+&3,4273475&\\
+$k\sn x=$&2675″ $=$ 44′, 35″&subtrahatur\\
+ab $x=$&50°, 13′, 52″&\\\R
+&49°, 29′, 17″&\\
+$l\sn=$&9,8809376&\\
+&6,4583825&\\\R
+&3,4225551&\\
+numerus $=$&2646″ $=$ 44′, 6″&subtrahatur\\
+ab $x=$&50°, 13′, 52″&\\\R
+$v=$&49°, 29′, 46″&\\
+$l\cs v=$&9,8125789&\\
+$lka=$&3,2271923&\\\R
+&3,0397712&\\
+numerus $=$&1096&\\
+\end{calc}
+\noindent \page[49]{157}Ergo distantia terrae a sole $y=101096$ atque $ly=5,0047340$
+\begin{calc}
+Nunc $l\sn v=$&9,8810206&\\
+&6,4583825&\\\R
+&3,4226381&\\
+$k\sn v=$&2646″ $=$ 44′, 6″&\\
+$2v=$&98°, 59′, 32″&\\
+$\sn2v=$&$\cs$ 8°, 59′, 32″&\\
+$l\sn2v=$&9,9946400&\\
+&6,4583825&\\\R
+&3,5362575&\\
+$l\frac14k=$&$-$ 2,3748676&\\\R
+&1,1613899&\\
+$\frac14k^2\sn2v=$&14″&\\
+Ergo $z=v-43′$, $52″=$&48°, 45′, 54″&\\
+Ergo anomalia terrae vera $=$&1 S, 18°, 45′, 54″&\\
+longitudo aphelii $p=$&8, 8, 25, 42&\\\R
+longitudo terrae a 1 $*$ ♈ $=$&9 S, 27°, 11′, 36″&\\
+\end{calc}
+
+\sect{53} Peruenimus tandem ad tertiam obseruationem, ad quam locus terrae sequenti modo reperietur.
+\begin{calc}
+Anno&\multicolumn{2}{l}{Anomalia media terrae}\\
+1701&6 S, 13°, 17′, 50″&\\
+16 A.&11, 29, 53, 54&\\
+Apr. 25. d.&3, 23, 20, 42&\\
+23 h.&56, 40&\\
+35′, 7″&1, 27&\\\R
+&10 S, 7°, 30′, 33″&\\
+\end{calc}
+\noindent \page[50]{158}Ergo anomalia media $x=307°$, $30′$, $33″$ et $\sn x=-\sn52°$, $29′$, $27″$
+\begin{calc}
+$l-\sn x=$&9,8993697&\\
+&6,4583825&\\\R
+&3,4409872&\\
+$-k\sn x=$&2760″ $=$ 46′, 0″&\\
+$x=$&307°, 30′, 33″&\\\R
+&308°, 16′, 33″&ab\\
+&360\phantom{°, 16′, 33″}&\\\R
+&51°, 43′, 27″&\\
+$l\sn=$&9,8948900&\\
+&6,4583825&\\\R
+&3,4365075&\\
+numerus $=$&2732″ $=$ 45′, 32″&\\
+$x=$&307°, 30′, \sic{23″}&\note{For 33″, as above; the sum is right.}\\\R
+$v=$&308°, 16′, 5″&\\
+$\cs v=$&$\sn$ 38°, 16′, 5″&\\
+$l\cs v=$&9,7919200&\\
+$lka=$&3,2271923&\\\R
+&3,0191123&\\
+$ka\cs v=$&1045&\\
+\end{calc}
+\noindent Ergo distantia terrae a sole $y=101045$ et $ly=5,0045148$\\
+Porro est $-k\sn v=45′$, $32″$ atque $\sn2v=-\sn76°$, $32′$, $10″$
+\begin{calc}
+Ergo $l-\sn2v=$&9.9878921&\\
+&6,4583825&\\\R
+&&\\\pagetab[51]{159}%
+&3,5295096&\\
+$l\frac14k=$&$-$ 2,3748676&\\\R
+&1,1546420&\\
+$-\frac14k^2\sn2v=$&14″&\\
+\end{calc}
+\noindent hincque $z=v+45′+18″=309°$, $1′$, $23″$
+\begin{calc}
+seu anomalia vera $z=$&10 S, 9°, 1′, 23″&\\
+addatur longitudo aph. $\m p=$&8 S, 8°, 25′, 42″&\\\R
+Longitudo terrae $=$&6 S, 17°, 27′, 5″&\\
+\end{calc}
+
+\par\smallskip\S~54. Inuentis terrae locis heliocentricis ad singularum obseruationum momenta, poterimus loca mercurii obseruata per
+luminis propagationem corrigere secundum regulam \S.~30. datam. Erat autem pro obseruatione prima
+\begin{calc}
+longitudo ☿ obseruata&0 S, 9°, 23′, 32″&\\
+longitudo terrae&7 S, 0°, 24′, 52″&subtr.\\\R
+&5 S, 8°, 58′, 40″&\\
+\end{calc}
+\noindent qui arcus est $158°$, $58′$, $40″$ vnde erit
+\begin{calc}
+$\mu=$&$\sn$ 21°, 1′, 20″&\\
+$m=$&$-\sn$ 68°, 58′, 40″&\\
+$l\mu=$&9,5546581&\\
+$la=$&6,0000000&\\\R
+&15,5546581&\\
+$lb=$&5,5878232&\\\R
+$l\frac{\mu a}b=$&9,9668349&\\
+\end{calc}
+\noindent angulus cuius sinus est $\frac{\mu a}b$ est $67°$, $54′$
+\begin{calc}
+\pagetab[52]{160}%
+$q=\cs$ 67°. 54′ et $lq=$&9,5754468&\\
+$l\frac cs=$&3,8140656&\\\R
+$l\frac{sq}c=$&5,7613812&\\
+subtr.&4,6855749&\\
+&1,0758063&\\
+Ergo $\frac scq=$&12″&\\
+Porro est \quad $l-m=$&9,9700900&\\
+$l\frac cr=$&4,0201540&\\\R
+&5,9499360&\\
+&4,6855749&\\\R
+&1,2643611&\\
+Ergo $-\frac{rm}c=$&18″&\\
+\end{calc}
+\noindent Ad longitudinem mercurii obseruatam ob propagationem lucis addi debent $12″+18″$ seu $30″$, ita vt vera mercurii longitudo in prima
+obseruatione sit $0\,\m S$, $9°$, $24′$, $2″$.
+
+\sect{55} Simili modo pro obseruatione secunda correctio ex propagatione lucis orta inuestigetur.
+\begin{calc}
+Longitudo mercurii obseruata&3 S, 9°, 43′, 0″&\\
+Longitudo terrae helioc.&9 S, 27°, 11′, 36″&\\\R
+&5 S, 12°, 31′, 24″&\\
+\end{calc}
+\noindent qui arcus est $162°$, $31′$, $24″$
+\begin{calc}
+vnde erit $\mu=$&$\sn$ 17°, 28′, 36″&\\
+$m=$&$-\sn$ 72°, 31′, 24″&\\
+$la\mu=$&15,4775000&\\
+$lb=$&5,5878232&\\\R
+&9,8896768&\\
+\end{calc}
+\noindent \page[53]{161}angulus cuius sinus est $\frac{a\mu}b$ est $50°$, $52′$
+\begin{calc}
+$q=$&$\cs$ 50°, 52′, $=\sn$ 39°, 8′&\\
+$lq=$&9,8001169&\\
+$l\frac cs=$&3,8140656&\\\R
+&5,9860513&\\
+&4,6855749&\\\R
+&1,3004764&\\
+Ergo $\frac scq=$&20″&\\
+Porro $l-m=$&9,9794593&\\
+$l\frac cr=$&4,0201540&\\\R
+&5,9593053&\\
+&4,6855749&\\\R
+&1,2737304&\\
+Ergo $-\frac rcm=$&18″ $\frac34$&\\
+\end{calc}
+\noindent Ad longitudinem mercurii obseruatam addi debent $38″$ ita vt vera longitudo mercurii tempore secundae obseruationis a prima stella arietis
+sit $3\,\m S$, $9°$, $43′$, $38″$.
+
+\sect{56} Pro tertia denique obseruatione correctio ad longitudinem mercurii obseruatam addenda sequenti modo inuenietur.
+\begin{calc}
+Longitudo mercurii obseruata.&0 S, 14°, 28′, 14″&\\
+Longitudo terrae a 1 $*$ ♈ $=$&6 S, 17°, 27′, 5″&\\\R
+&5 S, 27°, 1′, 9″&\\
+\end{calc}
+\noindent Qui arcus est $177°$, $1′$, $9″$
+\begin{calc}
+vnde $\mu=$&$\sn$ 2°, 58′ 51″&\\
+et $m=$&$-\sn$ 87°, 1′, 9″&\\
+\pagetab[54]{162}%
+$la\mu=$&14,7163829&\\
+$lb=$&5,5878232&\\\R
+&9,1285597&\\
+\end{calc}
+\noindent angulus cuius sinus $\frac{a\mu}b$ est, $7°$, $44′$
+\begin{calc}
+$q=$&$\cs$ 7°, 44′, $=\sn$ 82°, 16′&\\
+$lq=$&9,9960321&\\
+$l\frac cs=$&3,8140656&\\\R
+&6,1819665&\\
+&4,6855749&\\\R
+&1,4963916&\\
+Ergo $\frac scq=$&$31\frac13″$&\\
+Porro est $l-m=$&9,9994110&\\
+$l\frac cr=$&4,0201540&\\\R
+&5,9792570&\\
+&4,6855749&\\\R
+&1,2936821&\\
+Ergo $-\frac rcm=$&$19\frac23″$&\\
+\end{calc}
+\noindent Ad longitudinem mercurii obseruatam addi debent $51″$ ita vt tertia obseruatione longitudo mercurii fuerit $0\,\m S$, $14°$, $29′$, $5″$
+
+\noindent Haec ita se habent, quando mercurius a terra longius distat quam sol: quodsi autem mercurius terrae propior esset quam sol, tum
+aequatio non erit, vt hic posuimus $-\frac rcm+\frac scq$ sed erit $-\frac rcm-\frac scq$. Hoc autem apparebit, si cum mercurii locus
+heliocentricus fuerit inuentus, distantia mercurii et terrae heliocentrica minor fuerit quam 90 gra\page[55]{163}duum. Cum igitur partes
+aequationis inuenerimus, postmodum apparebit, vtrum eae partes addi, an a se inuicem subtrahi debeant; quare plenam correctionem ex
+propagatione luminis ortam eo vsque differemus, quoad longitudo mercurii heliocentrica fuerit determinata.
+
+\sect{57} His \sic{praepatatis} primam mercurii obseruationem consideremus, atque ad hoc tempus ex tabulis locum mercurii supputemus. Erat
+igitur\\
+Tempore medio A. 1715 Mai. 9 d. 22 h, $25′$, $55″$\\
+Longitudo ☿ obseruata a 1 $*$ ♈ $=0\,\m S$, $9°$, $23$, $32″$ quae longitudo, si distantia mercurii et terrae heliocentrica maior sit
+$90°$, augeri debet $18″+12″$. E contrario autem, si haec distantia heliocentrica minor fuerit $90°$, augeri debet $18″-12″$\\
+Latitudo ☿ obseruata est $2°$, $23′$, $55″$ Australis.
+\begin{center}Hoc porro tempore inuenta est\\[2pt]
+\begin{tabular}{l@{ }l}
+Longitudo terrae a 1 $*$ ♈&$=7\,\m S$, $0°$, $24′$, $52″$.\\
+Distantia terrae a sole&$=101318$\\
+Log. distantiae terrae a sole&$=5,0056867$.
+\end{tabular}\\[4pt]
+Deinde ex tabulis mercurii est\\[2pt]
+\begin{tabular}{l@{ }l}
+Distantia mercurii a sole media $a$&$=38710$\\
+Log. huius distantiae seu $la$&$=4,5878232$\\
+Excentricitas orbitae mercurii $k$&$=\dfrac{205889}{1000000}$\\[6pt]
+hincque \hfill $lk$&$=(-1),3136332$\\
+Longitudo Aphelii ☿ a 1 $*$ ♈ $p$&$=7\,\m S$, $13°$, $48′$\\
+Longitudo Nodi asc. \hfill $q$&$=0\,\m S$, $15°$, $42′$\\
+Inclinatio orbitae ad Eclipt. $n$&$=6°$, $54′$.
+\end{tabular}\end{center}
+Iam ex tabulis ad tempus obseruationis supputetur anomalia media.
+\begin{calc}
+\pagetab[56]{164}%
+A. 1701&8 S, 4°, 2′, 0″&\\
+Anni 14&1, 14, 6′, 14&\\
+Mai.&4, 11, 4, 48&\\
+9 d.&1, 6, 49, 52&\\
+22 h.&3, 45, 5&\\
+25′, 55″&4, 25&\\\R
+&3 S, 9°, 52′, 24″&\\
+\end{calc}
+
+\sect{58} Cum igitur \S.~22. anomalia media posita sit $x$, erit pro hoc tempore $x=99°$, $52′$, $24″$, ex qua anomalia excentri $v$
+reperietur per hanc aequationem $v=x-k\sn(x-k\sn(x-k\sn(x-\etc)$. Cum autem sit $lk=(-1).3136332$, atque a logarithmis sinuum subtrahi
+debeat, $4,6855749$, coniunctim subtrahi debebit $5,3719417$, vt sinus per $k$ multiplicati in arcus conuertantur. Calculus ergo ita se
+habebit
+\begin{calc}
+$l\sn x=$&9,9935285&\\
+&5,3719417&\\\R
+&4,6215868&\\
+$k\sn x=41839″=697′\ 19″=$&11°, 37′, 19″&\\
+subtr. ab $x=$&99°, 52′, 24″&\\\R
+$x-k\sn x=$&88°, 15′, 5″&\\
+$l\sn=$&9,9997974&\\
+&5,3719417&\\\R
+&4,6278557&\\
+numerus: \sic{42248″} $=707′$, $28″=$&11°, 47′, 28″&\note{Read 42448″, which is 707′ 28″.}\\
+subtrahatur ab $x=$&99°, 52′, 24″&\\\R
+&88°, 4′, 56″&\\
+\pagetab[57]{165}%
+$l\sn=$&9,9997566&\\
+&5,3719417&\\\R
+&4,6278149&\\
+numerus: $42444″=707′$, $24″=$&11°, 47′, 24″&\\
+subtr. ab $x=$&99°, 52′, 24″&\\
+Anomalia excentri $v=$&88°, 5′, 0″&\\
+\end{calc}
+\noindent Hinc est distantia mercurii a sole $y=a+ak\cs v$
+\begin{calc}
+$la=$&4,5878232&\\
+$lk=$&(−1),3136332&\\\R
+$lak=$&3,9014564&\\
+$l\cs v=$&8,5243430&\\\R
+&2,4257994&\\
+$ak\cs v=$&266&\\
+$a=$&38710&\\\R
+$y=$&38976&Distantia \sic{mercutii} a sole\\
+$ly=$&4,5907973.&\\
+\end{calc}
+\noindent Ex his inuenitur anomalia vera $z$ ope huius aequationis $\cs z=\frac{ak\sn\text{tot.}}y+\frac{a\cs v}y$, quae praebet hunc calculum
+\begin{calc}
+$lak\sn\text{tot.}=$&13,9014564&\\
+$ly=$&4,5907973&\\\R
+&9,3106591&\\
+$\frac{ak\sn\text{tot.}}y=$&2044839&\\
+$l\cs v=$&8,5243430&\\
+$la=$&4,5878232&\\\R
+&13,1121662&\\
+$ly=$&4,5907973&\\\R
+&8,5213689&\\
+\pagetab[58]{166}%
+$\frac{a\cs v}y=$&332176&\\
+&2044839&\\\R
+$\cs z=$&2377015&$=\sn13°$, $45′$, $3″$\\
+\end{calc}
+\noindent Ergo anomalia vera $z=76°$, $14′$, $57″$.
+
+\sect{59} Nunc ordo postulat vt in distantiam aphelii a nodo inquiramus, quae posita est $e$, ex aequatione $\tg e=\frac{\tg(p-q)}{\cs
+n}$.
+\begin{calc}
+$p=$&7 S, 13°, \sic{40′}&\note{Read 48′, as on p.~163; the difference is right.}\\
+$q=$&0 S, 15°, 42′&\\\R
+$p-q=$&6 S, 28°, 6′&$=208°$, $6′$\\
+$\tg(p-q)=$&$\tg$ 28°, 6′&\\
+$l\tg(p-q)=$&9,7275008&\\
+$l\cs n=$&9,9968431&\\\R
+$l\tg e=$&9,7306577&$=l\tg28°$, $16′$, $24″$\\
+\end{calc}
+\noindent Ergo $e=6\,\m S$, $28°$, $16′$, $24″=208°$, $16′$, $24″$ qui valor pro omnibus obseruationibus idem manet. Sequitur longitudo planetae
+a nodo $r$, estque $\tg r=\cs n\tg(e+z)$
+\begin{calc}
+$e=$&6 S, 28°, 16′, 24″&\\
+$z=$&2 S, 16°, 14′, 57″&\\\R
+$e+z=$&9 S, 14°, 31′, 21″&\\
+$\tg(e+z)=$&$-\tg$ 75°, 28′, 39″&\\
+$l-\tg(e+z)=$&10,5866389&\\
+$l\cs n=$&9,9968431&\\\R
+$l-\tg r=$&10,5834820&\\
+Ergo $r=$&9 S, 14°, 37′, 26″&\\
+\end{calc}
+\noindent Ad longitudinem planetae a nodo $r$ addatur longitudo \page[59]{167}nodi a prima stella arietis $q$, et summa erit longitudo mercurii
+heliocentrica a prima stella arietis
+\begin{calc}
+$r=$&9 S, 14°, 37′, 36″&\note{A slip of 10″: p.~166 has, rightly, 37′ 26″. The sum, with 36″, is used in what follows.}\\
+$q=$&0 S, 15°, 42′\phantom{, 36″}&\\\R
+$r+q=$&10 S, 0°, 19′, 36″&\\
+\end{calc}
+\noindent Cum igitur longitudo terrae sit $7\,\m S$, $0°$, $24′$, $52″$ longitudo heliocentrica mercurii a longitudine geocentrica subtracta
+relinquitur
+\begin{calc}
+&0 S, 9°, 23′, 32″&\\
+&10 S, 0°, 19′, 36″&\\\R
+&2 S, 9°, 3′, 56″&\\
+\end{calc}
+\noindent ergo $q=\cs69°$, $4′$ et $\frac scq=11″$, cum nunc sit $-\frac rcm=18″$ erit $\frac scq-\frac rcm=29″$; hincque longitudo mercurii
+obseruata ob lucis propagationem augeri debet $29″$ etc. vt ea sit $0\,\m S$, $9°$, $24′$, $1″$
+
+\noindent Latitudo autem heliocentrica $s$ ad boream respiciens ex hac aequatione $\sn s=\sn n\cdot\sn(e+z)$ definietur, estque
+$\sn(e+z)=-\sn75°$, $28′$, $39″$ vnde
+\begin{calc}
+$l-\sn(e+z)=$&9,9858974&\\
+$l\sn=$&9,0796762&\\\R
+$l-\sn s=$&9,0655736&\\
+\end{calc}
+\noindent ergo $s=-6°$, $40′$, $42″$; ex quo latitudo heliocentrica mercurii erit australis atque $=6°$, $40′$, $42″$.
+
+\sect{60} Definito loco heliocentrico pergo ad locum mercurii geocentricum supputandum, ad quod erit distantia terrae a sole
+\begin{calc}
+$c=$&101318&\\
+$lc=$&5,0056867&\\
+longitudo terrae $u=$&7 S, 0°, 24′, 52″&\\
+\end{calc}
+\noindent \page[60]{168}Nunc quaeratur angulus $p\m T\m V=t$, ex aequatione \[\ct t=\ct(u-q-r)-\frac c{y\cs s\sn(u-q-r)}\]
+\begin{calc}
+Est vero $u=$&7 S, 0°, 24′, 52″&\\
+$q+r=$&10 S, 0°, 19′, 36″&\\\R
+$u-q-r=$&9 S, 0°, 5′, 16″&\\
+\end{calc}
+\noindent ergo $\ct(u-q-r)=-\tg0°$, $5′$, $16″=-15319$
+\begin{calc}
+Porro $ly=$&4,5907973&\\
+$l\cs s=$&9,9974701&\note{A slip: this is the logarithm of cos.\ 6° 10′ 42″, whereas $s$ is 6° 40′ 42″, of which it is 9,9970431. With the right one $f$ becomes 0 S, 9° 29′ 33″ instead of 9° 28′ 25″, and the error of the tables $df$ becomes −332″ instead of −264″.}\\
+$l-\sn(u-q-r)=$&9,9999994&\\\R
+$l-y\cs s.\,\sn(u-q-r)=$&24,5882668&\\
+$lc(\sn\text{tot.})^3=$&35,0056867&\\
+$l-y\cs s\sn(u-q-r)=$&24,5882668&\\\R
+&10,4174199&\\
+ergo $\frac{-c}{y\cs s\sn(u-q-r)}=$&26146880&\\
+$+\ct(u-q-r)=$&$-\quad15319$&\\\R
+$\ct t=$&26131561&\\
+\end{calc}
+\noindent Ergo $t$ est $20°$, $56′$, $27″$ vna cum sex signis, vti conditio problematis requirit, quod figurae \sic{repraesentio} facile
+commonstrat. Quare cum sit $t=6\,\m S$, $20°$, $56′$, $27″$, hinc longitudo mercurii geocentrica $f$ innotescit ex hac aequatione $f=u-t$
+\begin{calc}
+Est vero $u=$&7 S, 0°, 24′, 52″&\\
+$t=$&6 S, 20°, 56′, 27″&\\
+$f=$&0 S, 9°, 28′, 25″&\\
+\end{calc}
+\noindent Actu autem longitudo mercurii ad hoc tempus obseruata est $\m F=0\,\m S$, $9°$, $24′$, $1″$\\
+Ex quo est $\m F-f=df=-4′$, $24″=-264″$\\
+qui est error tabularum in longitudine commissus.
+
+
+\par\smallskip\page[61]{169}\S.~61.\ Latitudo denique Geocentrica $g$ reperietur ex hac aequatione $\tg g=\frac{\sn t\cdot\tg
+s}{\sn(u-q-r)}$
+\begin{calc}
+$l-\sn t=$&9,5531590&\\
+$l-\tg s=$&9,0685182&\\\R
+&18,6216772&\\
+$l-\sn(u-q-r)=$&9,9999994&\\
+$l-\tg g=$&8,6216778&\\
+\end{calc}
+\noindent Ergo $g=-2°$, $23′$, $46″$. Latitudo ergo Geocentrica erit australis atque aequalis $2°$, $23′$, $46″$
+\begin{calc}
+Latitudo autem obseruata est $=$&2°, 23′, 55″&\\
+Erit ergo $\m G=$&$-$ 2°, 23′, 55″&\\
+$g=$&$-$ 2°, 23′, 46″&\\\R
+Atque $\m G-g=dg=$&$-$ 9″&\\
+\end{calc}
+\noindent Qui est error tabularum in latitudine commissus.
+
+\sect{62} Quod si nunc, vt supra fecimus, tabulas ponamus correctas, valores inuenti $df$ et \sic{$dq$}\note{Read $dg$.} per aberrationes
+tabularum inueniendas $dm$, $dp$, $dq$, $dn$ et $dk$ sequenti modo determinabuntur.
+\begin{align*}
+df&=\tfrac{(dq+dr)\sn t)^2}{(\sn(u-q-r))^2}+\tfrac{ac\,dk\cs z(\sn t)^2}{yy\cs s\cdot\sn(u-q-r)}-\tfrac{a^2ck\,dm\sn v(\sn t)^2}{y^3\cs
+s\cdot\sn(u-q-r)}\\
+&\quad-\tfrac{c\,ds\,\tg s(\sn t)^2}{y\cs s\sn(u-q-r)}-\tfrac{c(dq+dr)\ct\sic{\scriptstyle t}(u-q-r)(\sn t)^2}{y\cs s\sn(u-q-r)}\\
+dg&=\tfrac{ds\sn t(\cs g)^2}{(\cs s)^2\sn(u-q-r)}-\tfrac{df\cs t\cdot\tg s(\cs g)^2}{\sn(u-q-r)}+\tfrac{(dq+dr)\sn t\cdot\tg s(\cs
+g)^2}{\sn(u-q-r)\tg(u-q-r)}
+\end{align*}
+\begin{center}Aequationes autem subsidiariae sunt hae:\end{center}
+\begin{align*}
+ds&=\tfrac{dn\cs n\cdot\sn(e+z)}{\cs s}+\tfrac{(de+dz)\sn n\cs(e+z)}{\cs s}\\
+dr&=\tfrac{(de+dz)\cs n(\cs r)^2}{(\cs(e+z))^2}-dn\sn n\tg(e+z(\cs r)^2\\
+de&=\tfrac{(dp-dq)(\cs e)^2}{\cs n(\cs(p-q))^2}+\tfrac{dn\sn n\tg(p-q)(\cs e)^2}{(\cs n)^2}\\
+dz&=\tfrac{a\,dm\sn z}{y\sn v}-\tfrac{a\,dk\sn z}y-\tfrac{dk\sn z}{1-kk}
+\end{align*}
+\page[62]{170}Quantitatum autem finitarum valores, quae in his formulis insunt, ita se habent
+\begin{center}\begin{tabular}{r@{ }l}
+$a$&$=38710\,.\ la=4,5878232$\\
+$c$&$=101318\,.\ lc=5,0056867$\\
+$\frac1{1-kk}$&$=\frac{1000000\cdot1000000}{794111\cdot1205889}\,.\ l\frac1{1-kk}=0,0188112$\\
+$n$&$=6°$, $54′$\\
+$v$&$=88°$, $5′$\\
+$y$&$=38976$. $ly=4,5907973$\\
+$z$&$=76°$, $14′$, $57″$\\
+$p-q$&$=6\,\m S$, $28°$, $6′$\\
+$e$&$=6\,\m S$, $28°$, $16′$, $24″$\\
+$e+z$&$=9\,\m S$, $14°$, $31′$, \sic{$26″$}\note{For 21″, as on p.~166; the logarithms that follow are taken with 21″.}\\
+$r$&$=9\,\m S$, $14°$, $37′$, $26″$\\
+$s$&$=-6°$, $40′$, $42″$\\
+$u-q-r$&$=9\,\m S$, $0°$, $5′$, $16″$\\
+$t$&$=6\,\m S$, $20°$, $56′$, $27″$\\
+$g$&$=-2°$, $23′$, $46″$
+\end{tabular}\end{center}
+
+\sect{63} Quaeramus primum $dz$ ex aequatione: \[dz=\tfrac{a\,dm\sn z}{y\sn v}-\tfrac{a\,dk\sn z}y-\tfrac{dk\sn z}{1-kk}\]
+vbi notandum est coefficientes. ipsius $dk$ in minutis secundis exprimi oportere, quia reliqua differentialia omnia $dm$, $dp$, $dq$, et
+$dn$ in minutis secundis definiri debent. Erit ergo
+\begin{calc}
+$la=$&4,5878232&\\
+$l\sn z=$&9,9873707&\\\R
+&14,5751939&\\
+$ly=$&4,5907973&\\\R
+&9,9843966&\\
+\pagetab[63]{171}%
+$l\sn v=$&9,9997570&\\\R
+&(−1),9846396&$l$ coeff. $dm$\\
+numerus $=$&0,9652&$=$ coeff. $dm$\\
+$l\frac{a\sn z}y=$&9,9843966&\\
+&4,6855749&\\\R
+&5,2988217&$=l\frac{a\sn z}y$ in sec.\\
+$\frac{a\sn z}y=$&198985″&\\
+$l\sn z=$&9,9873707&\\
+$l\frac1{1-kk}=$&0,0188112&\\\R
+&10,0061819&\\
+&4,6855749&\\\R
+&5,3206070&$=l\frac{\sn z}{1-kk}$ in sec.\\
+$\frac{\sn z}{1-kk}=$&209222″&\\\R
+&408207″&$=$ coeff. $dk$\\
+\end{calc}
+\noindent Ergo $dz=0,9652\cdot dm-408207″\cdot dk$
+\begin{calc}
+$l\,0,9652=$&(−1),9846396&\\
+$l\,408207′=$&5,6108805.&\\
+\end{calc}
+
+\sect{64} Deinde quaeratur expressio, cui $de$ est aequalis ex hac aequatione \[de=\tfrac{(dp-dq)(\cs e)^2}{\cs
+n(\cs(p-q))^2}+\tfrac{dn\sn n\tg(p-q)(\cs e)^2}{(\cs n)^2}\]
+\begin{center}\small\begin{tabular}{r@{ }r|r@{ }r}
+$l-\cs e=$&9,9448270&$l\sn n=$&9,0796762\\
+$l(\cs e)^2=$&19,8896540&$l\tg(p-q)=$&9,7275008\\
+$l\cs n=$&9,9968431&$l-\cs p-q)=$&9,9455310\\
+$l\cs n)^2=$&19,9936862&$l(\cs(p-q))^2=$&19,8910620
+\end{tabular}\end{center}
+\begin{calc}
+\pagetab[64]{172}%
+$l(\cs e)=$&19,8896540&\note{The square is meant.}\\
+$\cs n=$&9,9968431&\\\R
+&19,8928109&\\
+$l\cs(p-q))^2=$&19,8910620&\\\R
+&0,0017489&\\
+coeffic. $(dp-dq)=$&1,0040&\\
+Porro $l\sn n=$&9,0796762&\\
+$l\tg(p-q)=$&9,7275008&\\
+$l\cs e)^2=$&19,8896540&\\\R
+&38,6968310&\\
+$l(\cs n)^2=$&19,9936862&\\\R
+&(−2),7031448&\\
+coeff. $dn=$&0,0505&\\
+\end{calc}
+\noindent Ergo $de=1,0040\cdot dp-1,0040\,dq+0,0505\cdot dn$\\
+\hspace*{1em}$l\,1,0040=0,0017489$; $l\,0,0505=(-2),7031448$
+
+\sect{65} Sequitur differentiale ipsius $dr$ ex hac aequatione definiendum:
+\[dr=\tfrac{(de+dz)\cs n(\cs r)^2}{(\cs(e+z))^2}-dn\sn n\cdot\tg(e+z)(\cs r)^2\]
+\begin{calc}
+$l-\tg(e+z)=$&10,5866389&\\
+$l\cs r=$&9,4022145&\\
+$l(\cs r)^2=$&18,8044290&\\
+$l\cs(e+z)=$&9,3992584&\\
+Ergo $l\cs n=$&9,9968431&\\
+$l(\cs r)^2=$&18,8044290&\\\R
+&28,8012721&\\
+$l(\cs(e+\sic{2})^2=$&18,7985168&\\\R
+&0,0027553&\\
+\pagetab[65]{173}%
+coeff. $(de+dz)=$&1,0064&\\
+Porro $l\sn n=$&9,0796762&\\
+$l-\tg(e+z)=$&10,5866389&\\
+$l(\cs r)^2=$&18,8044290&\\\R
+&(−2),4707441&\\
+coeff. $-dn=$&0,0296.&\\
+\end{calc}
+\noindent Ergo $dr=1,0064\cdot dz+1,0064\cdot de+0,0296\cdot dn$\\
+\hspace*{1em}$l\,1,0064=0,0027553$; $l\,0,0296=(-2),4707441$\\
+Valoribus autem ipsorum $dz$ et $de$ substitutis prodit $dr=0,9714\cdot dm-410805″\cdot dk+1,0104\cdot dp-1,0104\cdot dq+0,0804\cdot dn$
+\begin{calc}
+$l\,0,9714=$&(−1),9873949&\\
+$l\,410805″=$&5,6136358&\\
+$l\,1,0104=$&0,0045042&\\
+$l\,0.0804=$&(−2),9052560&\\
+\end{calc}
+
+\sect{66} Habetur praeterea haec aequatio: \[ds=\tfrac{dn\cs n\cdot\sn(e+z)}{\cs s}+\tfrac{(de+dz)\sn n\cdot\cs(e+z)}{\cs s}\]
+\begin{calc}
+$l-\sn(e+z)=$&9,9858973&\\
+$l\cs n=$&9,9968431&\\\R
+&19,9827404&\\
+$l\cs s=$&9,9974701&\\\R
+&(−1),9852703&\\
+coeff. $-dn=$&0,9667&\\
+Porro $l\sn n=$&9,0796762&\\
+$l\cs(e+z=$&9,3992584&\\\R
+&18,4789346&\\
+$l\cs s=$&9,9974701&\\\R
+&(−2),4814645&\\
+\pagetab[66]{174}%
+coeff. $(de+dz)=$&0,0303&\\
+\end{calc}
+\noindent Ergo $ds=-0,9667\cdot dn+0,0303\cdot dz+0,0303\cdot de$. Substitutis autem loco $dz$ et $de$ valoribus erit: $ds=0,0292\cdot
+dm-12369″\cdot dk+0,0304\cdot dp-0,0304\cdot dq-0,9652\cdot dn$
+\begin{calc}
+$l\,0,0304=$&(−2),4832134&\\
+$l\,0,0292=$&(−2),4661041&\\
+$l\,12369″=$&4,0923450&\\
+$l\,0,9652=$&(−1),9846173&\\
+\end{calc}
+
+\sect{67} His praeparatis poterimus tandem definire $df$ ex hac aequatione.
+\begin{align*}
+df&=\tfrac{(dq+dr)(\sn t)^2}{(\sn(u-q-r)^2}+\tfrac{ac\,dk\cs z(\sn t)^2}{yy\cs s\cdot\sn(u-q-r)}-\tfrac{a^2ck\,dm\sn v(\sn
+t)^{\supplied{2}}}{y^3\cs s\cdot\sn(u-q-r)}\\
+&\quad\tfrac{-c\,ds\,\tg s(\sn t)^2}{y\cs s\cdot\sn(u-q-r)}-\tfrac{c(dq+dr)\ct(u-q-r)(\sn t)^2}{y\cs s\cdot\sn(u-q-r)}
+\end{align*}
+\begin{calc}
+Estque $l-\sn(u-q-r)=$&9,9999994&\\
+$l-\ct(u-q-r)=$&\sic{21852304}&\note{Read 7,1852304, as on p.~175.}\\
+$l-\sn t=$&9,5531590&\\
+$l\cs z=$&9,3760292&\\
+$l\sn v=$&9,9997570&\\
+$l-y\cs s\cdot\sn(u-q-r)=$&24,5882668&\\
+$lk=$&(−1),3136332&\\
+Hinc habetur: $l(\sn t)^2=$&19,1063180&\\
+$l(\sic{\smallint}(u-q-r))^2=$&19,9999988&\note{Read sin.\ for the single long~s.}\\\R
+$l$ coeff. $(dq+dr)=$&(−1),1063192&$:n.=0,1277$\\
+Porro: $lac=$&9,5935099&\\
+$l\cs z=$&9,3760292&\\
+$l(\sn t)^2=$&19,1063180&\\\R
+&38,0758571&\\
+\pagetab[67]{175}%
+$ly=$&4,5907973&\\\R
+&33,4850598&\\
+$l-y\cs s\sn(u-q-r)=$&24.5882668&\\\R
+&8,8967930&\\
+&4,6855749&\\\R
+$l$ coeff. $-dk=$&4,2112181&$n:=16264″$\\
+Porro $lac(\sn t)^2=$&28,6998279&\\
+$la=$&4,5878232&\\
+$lk=$&(−1) 3136332&\\
+$l\sn v=$&9,9997570&\\\R
+&42,6010413&\\
+$ly^2=$&9,1815946&\\\R
+&33,4194467&\\
+$l-y\cs s\sn(u-q-r)=$&24,5882668&$+10$\\\R
+$l$ coeff. $+dm=$&(−2),8311799&$n:=0,0678$\\
+Porro \quad $lc=$&5,0056867&\\
+$l-\tg s=$&9,0685182&\\
+$l(\sn t)^2=$&19,1063180&\\\R
+&33,1805229&\\
+$l-y\cs s\sn(u-q-r)=$&24,5882668&$+10$\\\R
+$l$ coeff. $-ds=$&(−2),5922561&$n=0,0391$\\
+Denique $lc(\sn t)^2=$&24,1120047&\\
+$l-\ct(u-q-r)=$&7,1852304&\\\R
+$l-y\cs s\sn(u-q-r)=$&31,2972351&\note{The label belongs to the next line.}\\
+&24,5882668&\\\R
+$l$ coeff. $-dq-dr=$&(−4),7089683&$n:=0,0005$.\\
+\end{calc}
+\noindent \page[68]{176}Erit ergo $df=0,1272\cdot dq+0,1272\cdot dr-16264″\cdot dk+0,0678\cdot dm-0,0391\cdot ds$\\
+Atque substitutis loco $dr$ et $ds$ valoribus inuentis; erit $df=0,1902\cdot dm-68035″\cdot dk+0,1273\cdot dp-0,0001\cdot dq+0,0479\cdot
+dn$
+
+\sect{68} Restat denique vt pari modo alteram aequationem ad hanc obseruationem accommodemus, quae est haec.
+\[dg=\tfrac{ds\sn t(\cs g)^2}{(\cs s)^2\sn(u-q-r)}-\tfrac{df\cs t\,\tg s(\cs g)^2}{\sn(\sic{\scriptstyle v}-q-r)}+\tfrac{(dq+dr)\sn t\,\tg
+s(\cs g)^2}{\sn(u-q-r)\tg(u-q-r)}\]
+\begin{calc}
+$l\cs g=$&9,9996201&\\\R
+$l\cs g)^2=$&19,9992402&\\
+$l-\sn t=$&9,5531590&\\\R
+&29,5523992&\\
+$l\cs s)^2=$&19,9949402&\\\R
+&9,5574590&\\
+$l-\sn(u-q-r)=$&9.9999994&\\\R
+$l$ coeff. $+ds=$&(−1),5574596&num $:=0,36096$\\
+Porro $l-\cs t=$&9,9703236&\\
+$l-\tg s=$&9,0685182&\\
+$l\cs g)^2=$&19,9992402&\\\R
+&39,0380820&\\
+$l-\sn(u-q-\sic{1})=$&9,9999994&$+30$\\
+$l$ coeff. $+df=$&(−1),0380826&num $:=0,10916$\\
+Deinde $l-\sn t=$&9,5531590&\\
+$l-\tg s=$&9,0685182&\\
+$l(\cs g)^2=$&19,9992402&\\\R
+&38,6209174&\\
+\pagetab[69]{177}%
+$l-\sn(u-q-r)=$&9,9999994&\\\R
+&28,6209180&\\
+$l-\ct(u-q-r)=$&7,1852304&$-40$\\\R
+$l$ coeff. $+dq+dr=$&(−5),8061484&num $:0,00006$\\
+\end{calc}
+\noindent Quamobrem erit.
+\[dg=0,36096\cdot ds+0,10916\cdot df+0,00006\cdot dq+0,00006\cdot dr.\]
+substitutis autem loco $dr$ et $ds$ valoribus inuentis erit
+\begin{align*}
+dg&=0,10916\cdot df+0,01062\cdot dm-4491″\cdot dk\\
+&\quad+0,01104\cdot dp-0,01098\cdot dq-0,3480\cdot dn
+\end{align*}
+Cum igitur sit $df=-264″$, et $dg=-9″$, vt supra inuenimus \S.~\S.~60 et 61, erit $0,10916\cdot df=-29″$ atque ex hac prima obseruatione
+habebuntur istae duae aequationes pro correctione tabularum:
+\begin{align*}
+-264″&=0,1902\cdot dm-68035″dk+0,1273\cdot dp\\
+&\quad-0,0001\cdot dq+0,0479\cdot dn\\
+\text{et}\qquad\qquad&\\
+20″&=0,01062\cdot dm-4491″\cdot dk+0,01104\cdot dp\\
+&\quad-0,01098\cdot dq-0,3480\cdot dn
+\end{align*}
+
+\sect{69} Progrediamur iam ad secundam mercurii obseruationem, quae ita se habet:\\
+Tempore medio A. 1716. Aug. 7 d. 22 h. $45′$, $6″$\\
+Longitudo ☿ a 1 $*$ ♈ obseruata est $3\,\m S$, $9°$, $43′$, $0″$ quam ob lucis propagationem postmodum corrigemus.\\
+Latitudo ☿ obseruata fuit: $0°$, $13′$, $30″$, Borealis\\
+Pro hoc autem tempore inuenta est\\
+Longitudo terrae a 1 $*$ ♈ $=9\,\m S$, $27°$, $11′$, $36″=u$\\
+Distantia terrae a Sole $=101096=c$ vnde $lc=5,0047340$\\
+Data autem, quibus tabulae corrigendae sunt superstructae \page[70]{178}supra \S.~57. exhibuimus. Iam ad hoc tempus ex tabulis supputemus
+anomaliam mediam.
+\begin{calc}
+A. 1701&8 S, 4°, 2′, 0″&\\
+Anni 15&3, 7, 48, 21&\\
+Aug. Mensis&4, 27, 34, 29&\\
+ob bissext: 8. d.&1, 2, 44, 19&\\
+22 h&3, 45, 5&\\
+45′ 6″&7, 41&\\\R
+&5 S, 16°, 1′, 55″&\\
+\end{calc}
+\noindent Erit igitur anomalia media $x=166°$, $1′$, $55″$ et $\sn x=\sn13°$, $58′$, $5″$. Hinc reperietur anomalia \sic{media}\note{Read
+excentri.} $v=162°$, $28′$, $52″$; et ex hac porro distantia mercurii a sole:
+\begin{calc}
+$lak=$&3,9014564&\\
+$l-\cs v.=$&9,9793743&\\\R
+&3,8808307&\\
+$ak\cs v=$&$-7600$&\\
+$a=$&38710&\\\R
+Ergo distantia ☿ a Sole $y=$&31110,&et $ly=4,4929000$\\
+\end{calc}
+\noindent Deinde hinc colligitur anomalia vera mercurii, $z$
+\begin{calc}
+$lak\sn\text{tot.}=$&13,9014564&\\
+$ly=$&4,4929000&\\\R
+&9,4085564&\\
+$\frac{ak\sn\text{tot.}}y=$&2561867&\\
+\sic{Porr} $l-\cs v=$&9,9793743&\\
+$la=$&4,5878232&\\\R
+&14,5671975&\\
+$ly=$&4,4929000&\\\R
+&10,0742975&\\
+&&\\\pagetab[71]{179}%
+$-\frac{a\cs v}y=$&11865817&\\
+$+\frac{ak\sn\text{tot.}}y=$&2561867&\\\R
+$\cs z=$&$-$ 9303950&$=-\sn68°$, $29′$, $49″$\\
+\end{calc}
+\noindent Ergo $z=158°$, $29′$, $49″$
+
+\sect{70} Distantia aphelii a nodo $e$ manet perpetuo eadem, estque $e=6\,\m S$, $28°$, $16′$, $24″$. Ex hac vero reperietur longitudo
+mercurii a nodo $\tg r=\cs n\tg(e+z)$
+\begin{calc}
+$e=$&6 S, 28°, 16′, 24″&\\
+$z=$&5 S, 8°, 29′, 49″&\\\R
+$e+z=$&0 S, 6°, 46′, 13″&\\
+$l\tg(e+z)=$&9,0745115&\\
+$l\cs n=$&9,9968431&\\\R
+$l\tg r=$&9,0713546&\\
+Ergo $r=$&0 S, 6°, 43′, 18″&\\
+at \qquad $q=$&0 S, 15°, 42′, 0″&\\\R
+$r+q=$&0 S, 22°, 25′, 18″&\\
+\end{calc}
+\noindent quae est longitudo planetae heliocentrica: Latitudo autem heliocentrica ita inuenietur.
+\begin{calc}
+$l\sn(e+z)=$&9,0714725&\\
+$l\sn n=$&9,0796762&\\\R
+$l\sn s=$&8,1511487&\\
+\end{calc}
+\noindent Ergo $s=0°$, $48′$, $41″$ Latitudo ergo heliocentrica est borealis, atque $=0°$, $48′$, $41″$. Sic itaque inuentus est locus mercurii
+heliocentricus ad tempus secundae obseruationis.
+
+\par\smallskip\page[72]{180}\S.~71.\ Antequam hinc ad locum mercurii geocentricum inuestigandum procedam, correctionem ex propagatione
+lucis ortam definire conueniet, quae cum sit $=\frac scq-\frac rc$ atque iam supra inuentum sit $\frac rcm=-18″\frac34$: quaeratur $q$
+\begin{calc}
+long. ☿ geocentrica $=$&3 S, 9°, 43′, 0″&\\
+long. ☿ heliocentrica $=$&0 S, 22°, 25′, 18″&\\\R
+diff.&2 S, 17°, 17′, 42″&\\
+\end{calc}
+\noindent Ergo $q=\cs77°$, $17′$, $42″$
+\begin{calc}
+$lq=$&9,3421190&\\
+subtr.&8,4996405&\\\R
+&0,8424785&\\
+Ergo $\frac scq=$&7″&\\
+\end{calc}
+\noindent Quamobrem longitudo mercurii obseruata augeri debet $26″$ ita vt sit vera longitudo mercurii $\m F=3\,\m S$, $9°$, $43′$, $26″$ atque
+latitudo $\m G=0°$, $13′$, $30″$.
+
+\sect{72} Vt nunc locum mercurii geocentricum definiamus, quaerendus primum est angulus $p\m T\m V$ ex hac aequatione
+$\ct t=\ct(u-q-r)-\frac c{y\cs s\sn(u-q-r)}$.
+\begin{calc}
+at est \quad $u=$&9 S, 27°, 11′, 36″&\\
+$q+r=$&0 S, 22°, 25′, 18″&\\\R
+$u-q-r=$&9 S, 4°, 46′, 18″&\\
+$\ct(u-q-r)=-\tg4°, 46′, 18″=$&$-834743$&\\
+$ly=$&4,4929000&\\
+$l\cs s=$&9,9999564&\\
+$l-\sn(u-q-r)=$&9,9984921&\\\R
+\pagetab[73]{181}%
+$l-y\cs s\sn(u-q-r)=$&24,4913485&\\
+$a\,l(\sn$ tot.$)^3=$&35,0047340&\\\R
+&10,5133855&\\
+$\frac{-c}{y\cs s\sn(u-q-r)}=$&32612610&\\
+$+\ct(u-q-r)=$&$-834743$&\\\R
+$\ct t=$&31777867&$=\tg72°$, $31′$, $55″$\\
+\end{calc}
+\noindent Ergo $t=17°$, $28′$, $5″$ vna cum 6 signis. Cum igitur inuentus sit valor anguli $p\m T\m V=t$; ita longitudo geocentrica reperietur
+\begin{calc}
+$t=$&6 S, 17°, 28′, 5″&\\
+$u=$&9 S, 27°, 11′, 36″&\\\R
+$u-t=$&3 S, 9°, 43′, 31″&\\
+\end{calc}
+\noindent Erit igitur ob $f=u-t$ longitudo geocentrica ex tabulis inuenta $f=3\,\m S$, $9°$, $43′$, $31″$\\
+Quare cum vera longitudo hoc tempore ex obseruationibus deducta sit:
+\begin{calc}
+$\m F=$&3 S, 9°, 43, 26″&\\
+Erit $\m F-f=df=$&$-5″$.&\\
+\end{calc}
+
+\sect{73} Latitudo $g$ denique geocentrica $g$ obtinebitur ex hac aequatione $\tg g=\frac{\sn t\,\tg s}{\sn(u-q-r}$
+\begin{calc}
+vnde \quad $l-\sn t=$&9,4773730&\\
+$l\tg s=$&8,1511923&\\\R
+&17,6285653&\\
+$l-\sn(u-q-r)=$&9,9984921&\\\R
+$l\tg g=$&\sic{7,9300732}&\note{Read 7,6300732; so the subtraction, and so the value of $g$ that follows.}\\
+\pagetab[74]{182}%
+Ergo $g=$&0°, 14′, 40″&At est latitudo\\
+vera $\m G=$&0, 13′, 30″&Quare erit\\
+$\m G-g=dg=$&$-$, 70″&\\
+\end{calc}
+
+\sect{74} Definiamus nunc ordine valores differentialium $dz$, $de$, $dr$, $ds$, $df$ et $dg$. ac primo quidem differentiale $dz$ ad
+modum \S.~63.
+\begin{calc}
+$la=$&4,5878232&\\
+$l\sn z=$&9,5641341&\\\R
+&14,1519573&\\
+$ly=$&4,4929000&\\\R
+&9,6590573&\\
+$l\sn v=$&9,4785956&\\\R
+$l$ coeff. $dm=$&0,1804617&\\
+coeff. $+dm=$&1,5151&\\
+Porro est $l\frac{a\sn z}y=$&9,6590573&\\
+&4,6855749&\\\R
+&4,9734824&\\
+Num. in secundis $=$&94077&\\
+$l\sn z=$&9,5641341&\\
+$l\frac1{1-kk}=$&0,0188112&\\\R
+&9,5829453&\\
+&4,6855749&\\\R
+&4,8973704&\\
+Numerus in secundis $=$&78954″&\\
+&94077&\\\R
+Coeff. $dk=$&173031″.&\\
+\end{calc}
+\noindent \page[75]{183}Ergo $dz=1,5151\cdot dm-173031″\cdot dk$
+\begin{calc}
+$l\,1,5151=$&0,1804617&\\
+$l\,173031=$&5,2381230&\\
+\end{calc}
+\noindent Deinde $de$ retinet valorem suum vt ante \S.~64. $de=1,0040\cdot dp-1,0040\cdot dq+0,0505\cdot dn$
+\begin{calc}
+$l\,1,0040=$&0,0017489&\\
+$l\,0,0505=$&(−2),7031448&\\
+\end{calc}
+
+\sect{75} Hunc ad modum \S.~65 quaeramus $dr$.
+\begin{calc}
+$l\cs r=$&9,9970045&\\
+$l\cs(e+z)=$&9,9969610&\\
+Ergo $l\cs n=$&9,9968431&\\
+$l(\cs r)^2=$&19,9940090&\\\R
+&29,9908521&\\
+$l\cs(e+z)^2=$&19,9939220&\\\R
+&(−1),9969301&$=l$ coeff. $(de+dz)$\\
+$l\sn n=$&9,0796762&\\
+$l\tg(e+z)=$&9,0745115&\\
+$l(\cs r)^2=$&19,9940090&\\\R
+&(−2),1481967&\\
+coeff. $-dn=$&0,01406&\\
+\end{calc}
+\noindent Ergo $dr=1,5045\cdot dm-171812″\cdot dk+0,99696\cdot dp-0,99696\cdot dq-0,03606\cdot dn$\note{A slip of sign in the last term: it is
+$0,99296\times0,0505-0,01406=+0,0361$. It passes into $df$, §.~76.}
+\begin{center}\begin{tabular}{l|l}
+$l\,1,5045=0,1773918$&$l\,0,99696=(-1),9986790$\\
+$l\,171812″=5,2350531$&$l\,0,03606=(-2),5570257$
+\end{tabular}\end{center}
+Ad modum \S.~66 quaeratur valor ipsius $ds$ vt sequitur
+\begin{calc}
+\pagetab[76]{184}%
+$l\sn(e+z)=$&9,0714725&\\
+$l\cs n=$&9,9968431&\\\R
+&19,0683156&\\
+$l\cs s=$&9,9999564&\\\R
+$l$ coeff. $dn=$&(−1),0683592&\\
+coeff. $dn=$&0,11704&\\
+$l\sn n=$&9,0796762&\\
+$l\cs(e+z)=$&9,9969610&\\\R
+&19,0766372&\\
+$l\cs s=$&9,9999564&\\\R
+$l$ coeff. $(de+dz)=$&(−1),0766808&\\
+\end{calc}
+\noindent Ergo $ds=0,18078\cdot dm-20644″\cdot dk+0,1198\cdot dp-0,1198\cdot dq+0,12306\cdot dn$
+\begin{calc}
+$l\,0,18078=$&(−1),2571425&\\
+$l\,20644″=$&4,3148038&\\
+$l\,0,1198=$&(−1),0784297&\\
+$l\,0,12306=$&(−1),0901170&\\
+\end{calc}
+
+\sect{76} His praemissis determinetur valor ipsius $df$ secundum \S.~67:
+\begin{calc}
+$l(\sn t)^2=$&18,9547460&\\
+$l(\sn(u-q-r))^2=$&19,9969842&\\\R
+&(−2),9577618&\\
+coeff. $+dq+dr=$&0,09073&\\
+$l$ ac $=$&9,5925572&\\
+\pagetab[77]{185}%
+$l-\cs z=$&9,9686688&\\
+$l(\sn t)^2=$&18,9547460&\\\R
+&38,5159720&\\
+$ly=$&4,4929000&\\\R
+&34,0230720&\\
+$l-y\cs s\sn(u-q-r)=$&24,4913485&\\\R
+&9,5317235&\\
+&4,6855749&\\\R
+$l$ coeff. $+dk=$&4,8461486&\\
+coeff. $+dk=$&70169″&\\
+$l$ ac $(\sn t)^2=$&28,5473032&\\
+$la=$&4,5878232&\\
+$lk=$&(−1),3136332&\\
+$l\sn v=$&9,4785956&\\\R
+&41,9273552&\\
+$l-y^3\cs s\sn(u-q-r)=$&33,4771485&\\\R
+$l$ coeff. $+dm=$&(−2),4502067&\\
+coeff. $+dm=$&0,02819&\\
+$lc=$&5,0047340&\\
+$l\tg s=$&8,1511923&\\
+$l(\sn t)^2=$&18,9547460&\\\R
+&32,1106723&\\
+$-y\cs s\cdot\sn(u-q-r)=$&24,4913485&\\\R
+$l$ coeff. $+ds=$&(−3),6193238&\\
+$lc(\sn t)^2=$&23,9594800&\\
+\pagetab[78]{186}%
+$l-\ct(u-q-r)=$&8,9215526&\\\R
+&32,8710326&\note{A slip in the addition: the sum is 32,8810326. The coefficient below should be 0,02453, not 0,02397, and the next one 0,06620, not 0,06676; then $df=0,1286\cdot dm+58709″\cdot dk+0,0665\cdot dp-0,0003\cdot dq+0,0029\cdot dn$, the sign of $dr$ in §.~75 being corrected as well.}\\
+$l-y\cs s\sn(u-q-r)=$&24,4913485&\\\R
+&(−2),3796841&\\
+coeff. $-dq-dr=$&0,02397&\\
+coeff. $+dq+dr=$&0,09073&\\\R
+coeff. $+dq+dr=$&0,06676&log. $=(-2),8245163$\\
+\end{calc}
+\noindent Ergo $df=0,1294\cdot dm+58612″\cdot dk+0,0670\cdot dp-0,00028\cdot dq-0,0019\cdot dn$
+
+\sect{77} Restat denique valor $dg$, ex \S.~68. inueniendus
+\begin{calc}
+$l(\cs g)^2=$&19,9999922&\\
+$l-\sn t=$&9,4773730&\\\R
+&29,4773652&\\
+$l(\cs s)^2=$&19,9999128&\\\R
+&9,4774524&\\
+$l-\sn(u-q-r)=$&\sic{9,9983921}&$-10$\note{Read 9,9984921, with which the difference is right.}\\\R
+$l$ coeff. $+ds=$&(−1),4789603&\\\R
+$l-\cs t=$&9,9794958&\\
+$l\tg s=$&8,1511923&\\
+$l(\cs g)^2=$&19,9999922&\\\R
+&38,1306803&\\
+$l-\sn(u-q-r)=$&9,9984921&$+30$\\\R
+&(−2),1321882&\\
+coeff. $-df=$&0,01356&\\\R
+\pagetab[79]{187}%
+$l-\sn t(\cs g)^2=$&29,4773652&\\
+$l\tg s=$&8,1511923&\\
+$l-\ct(u-q-r)=$&8,9215526&\\\R
+&46,5501101&\\
+$l-\sn(u-q-r)=$&9,9984921&$+40$\\\R
+$l$ coeff. $-dq-dr=$&(−4),5516180&\\
+coeff. $-dq-dr=$&0,00036.&\\
+\end{calc}
+\noindent Hinc itaque prodit
+\begin{align*}
+dg&=-0,01356\cdot df+0,0539\cdot dm-6158″\cdot dk\\
+&\quad+0,03574\cdot dp-0,0361\cdot dq+\sic{0,3708}\cdot dn.
+\end{align*}
+Cum nunc sit $df=-5″$ et $dg=-70″$ habebuntur ex obseruatione secunda hae duae aequationes:\note{In the last coefficient of $dg$ read
+0,03708, as in the equation below.}
+\begin{align*}
+-5″&=0,1294\cdot dm+58612″\cdot dk+0,0670\cdot dp-0,00028\cdot dq-0,0019\cdot dn\\
+\text{et}\qquad&\\
+-70″&=0,0539\,dm-6158″\cdot dk+0,0357\cdot dp-0.0361\cdot dq+0,03708\cdot dn.
+\end{align*}
+
+\sect{78} Residua est vltima obseruatio, quae ita se habet:\\
+Tempore medio A. 1717. April. 25 d. \supplied{23} h. \sic{$33′$}, $7″$\note{For 35′, as on p.~153 and in the calculation that follows.}\\
+Longitudo ☿ a 1 $*$ ♈ obseruata est $0\,\m S$, $14°$, $28′$, $14″$\\
+Latitudo ☿ obseruata est $0°$, $18′$, \sic{$30′$}. Australis.\\
+Pro hoc autem tempore inuenta est\\
+Longitudo terrae a 1 $*$ ♈: $u=6\,\m S$, $17°$, $27′$, $5″$\\
+Distantia terrae a sole $c=101045$ et $lc=5,0045148$.
+
+\par\smallskip\noindent\page[80]{188}Ex tabulis igitur assignemus ad hoc tempus anomaliam mercurii mediam:
+\begin{calc}
+A. 1701&\uncertain{8} S, 4°, 2′, 0″&\\
+Anni: \uncertain{16}&5, 5, 36, 0&\\
+April.&0, 8, 18, 36&\\
+25 d&3, 12, 18, 30&\\
+23 h&3, 55, 19&\\
+35′, 7″&5, 59&\\\R
+&5 S, 4°, \uncertain{16′}, 25″&\\
+\end{calc}
+\noindent Est ergo $x=154°$, $16′$, $25″$. et $\sn x=\sn25°$, $43′$, $35″$, vnde inuenitur anomalia excentri $v$.
+\begin{calc}
+$l\sn x=$&9,6375000&\\
+&5,3719417&\\\R
+&4,2655583&\\
+num: $=$&18431″ $=$ 5°, 7′, 11″&\\
+$x=$&154°, 16′, 25\phantom{″}&\\\R
+&149°, 9′, 14″&$\vert$ 30°, 50′, 46″\\
+$l\sn=$&9,7099000&\\
+&5,3719417&\\\R
+&4,3379583&\\
+num. $=$&21775″ $=$ 6°, 2′, 55″&\\
+$x=$&154°, 16′, 25″&\\\R
+&148°, 13′, 30″&$\vert$ 31°, 46′, 30″\\
+$l\sn=$&9,7214684&\\
+&5,3719417&\\\R
+&\sic{5},3495267&\note{Read 4,3495267.}\\
+&&\\\pagetab[81]{189}%
+num. $=$&22363″ $=$ 6°, 12′, 43″&\\
+$x=$&154°, 16′, 25″&\\\R
+&148°, 3′, 42″&$\vert$ 31°, 56′, 18″\\
+$l\sn=$&9,7234607&\\
+&5,3719417&\\\R
+&4,3515190&\\
+num. $=$&22475″ $=$ 6°, 14′, 35″&\\
+$x=$&154°, 16′, 25″&\\\R
+&148°, 1′, 50″&$\vert$ 31°, 58′, 10″\\
+$l\sn=$&9,7238388&\\
+&5,3719417&\\\R
+&4,3518971&\\
+num. $=$&22485″ $=$ 6°, 14′, 45″&\\
+$x=$&154°, 16′, 25″&\\\R
+&148°, 1′, 40″&$\vert$ 31°, 58′, 20″\\
+$l\sn=$&9,7238726&\\
+&5,3719417&\\\R
+&4,3519309&\\
+num. $=$&22487″ $=$ 6°, 14′, 47″&\\
+$x=$&154°, 16′, 25\phantom{″}&\\\R
+$v=$&148°, 1′, 38″&\\
+Ergo anomalia excentri $v=$&4 S, 28°, 1′, 38″&\\
+et $l\sn v=$&9,7238793&et\\
+$l-\cs v=$&9,9285494&\\
+$lak=$&3,9014564&\\\R
+&3,8300058&\\
+\pagetab[82]{190}%
+$+ak\cs v=$&$-$ 6761&\\
+$a=$&38710&\\\R
+$y=$&31949&et $ly=4,5044573$\\\R
+$lak\sn\text{tot.}=$&13,9014564&\\
+$ly=$&4,5044573&\\\R
+&9,3969991&\\
+$\frac{ak\sn\text{tot.}}y=$&2494589&\\
+Porro $l-\cs v=$&9,9285494&\\
+$la=$&4,5878232&\\\R
+&14,5163726&\\
+$ly=$&4,5044573&\\\R
+&10,0119153&\\
+$\frac{-a\cs v}y=$&10278160&\\
+$\frac{ak\sn\text{tot.}}y=$&2494589&\\
+$\cs z=$&$-$ 7783571&$=-\sn51°$, $6′$, $38″$\\
+vnde $l-\cs z=$&9,8911799&\\
+Ergo $z=$&4 S, 21°, 6′, 38″&\\
+et $l\sn z=$&9,7978349&\\
+\end{calc}
+
+\par\smallskip\S.~79\ Pergamus ad longitudinem mercurii a nodo, $r$ definiendam:
+\begin{calc}
+$e=$&6 S, 28°, 16′, 24″&\\
+$z=$&4 S, 21°, 6′, 38″&\\\R
+$e+z=$&11 S, 19°, 23′, 2″&\\
+$l-\tg(e+z)=$&9,2728529&\\
+$l\cs n=$&9,9968431&\\\R
+$l\tg-r=$&9,2696960&\\
+\pagetab[83]{191}%
+Ergo $r=$&11 S, 19°, 27′, 32″&\\
+$q=$&0 S, 15°, 42′, 0″&\\\R
+$r+q=$&0 S, 5°, 9′, 32″&\\
+\end{calc}
+\noindent quae est longitudo mercurii heliocentrica.
+\begin{calc}
+Longitudo ☿ geocentrica&0 S, 14°, 28′, 14″&\\
+-- -- -- -- -- -- heliocentrica&0 S, 5°, 9′, 32″&\\\R
+&9°, 18′, 42″&\\
+\end{calc}
+\noindent Ergo ad correctionem a lucis propagatione oriundam est
+\begin{calc}
+$q=$&$\cs$ 9°, 18′, 42″&\\
+et $lq=$&9,9942537&\\
+$l\frac cs=$&3,8140656&\\\R
+&6,1801881&\\
+&4,6855749&\\\R
+&1,4946132&\\
+\end{calc}
+\noindent Ergo $\frac sc=31″$ et $-\frac rcm=19″$. Ergo longitudo obseruata augeri debet \sic{$56″$}\note{Read $50″$, with which the longitude that
+follows agrees.}, ita vt ea futura sit $\m F=0\,\m S$, $14°$, $29′$, $4″$
+
+\sect{80} Latitudo heliocentrica $s$ obtinebitur ad modum \S.~59. ex aequatione $\sn s=\sn n.\,\sn(e+z)$
+\begin{calc}
+At est $l-\sn(e+z)=$&9,2653550&\\
+$l\sn n=$&9,0796762&\\\R
+$l-\sn s=$&8,3450312&\\
+\end{calc}
+\noindent Ergo $s=-1°$, $16′$, $5″$\\
+Quare latitudo heliocentrica est australis, atque $=1°$, $16′$, $5″$.
+
+\par\smallskip\page[84]{192}\S.~81.\ Ad locum geocentricum mercurii definiendum sequamur operationes \S.~60. institutas.
+\begin{calc}
+$u=$&6 S. 17°, 27′, 5″&\\
+$q+r=$&0 S, 5°, 9′, 32″&\\\R
+$u-q-r=$&6 S, 12°, 17′, 33″&\\
+$\ct(u-q-r)=\tg77°, 42′, 27″=$&45893023&\\
+Porro $ly=$&4,5044573&\\
+$l\cs s=$&9,9998937&\\
+$l-\sn(u-q-r)=$&9,3281807&\\\R
+&23,8325317&$=l-y\cs s\sn(u-q-r)$\\
+$lc(\sn\text{tot.})^3=$&35,0045148&\\\R
+&11,1719831&\\
+$\frac{-c}{y\cs s\sn(u-q-r)}=$&148587800&\\
+$\ct(u-q-r)=$&45893023&\\\R
+$\ct t=$&194480823&\\
+$l\ct t=$&11,2888767&$=l\tg87°$, $3′$, $2″$\\
+\end{calc}
+\noindent et $t=2°$, $56′$, $58″$\note{A slip: the tangent 19,4480823 belongs to 87°, 3′, 23″, so that $t=2°$, $56′$, $37″$, the longitude $f$ becomes
+0 S, 14°, 30′, 28″, and $df$ becomes $-84″$ instead of $-63″$.} vna cum 6 signis: ex quo ita longitudo geocentrica prodibit
+\begin{calc}
+$u=$&6 S, 17°, 27′, 5″&\\
+$t=$&6 S, 2°, 56′, 58″&\\\R
+$u-t=$&0 S, 14°, 30′, 7″&$=f$.\\
+\end{calc}
+\noindent Haecque est longitudo geocentrica, quam tabulae praebent, quae cum obseruata comparata dabit valorem ipsius $df$.
+\begin{calc}
+$\m F=$&0 S, 14°, 29′, 4″&\\
+$f=$&0 S, 14°, 30′, 7″&\\\R
+$\m F-f$ \sic{$-$}$\;=$&$-1′$, 3″&$=-63″=df$.\\
+\end{calc}
+\noindent qui est error tabularum in longitudine commissus.
+
+\par\smallskip\page[85]{193}\S.~82.\ Latitudo geocentrica $g$ ita inuenietur secundum \S.~61.
+\begin{calc}
+$l-\sn t=$&8,7114246&\\
+$l-\tg s=$&8,3451375&\\\R
+&17,0565621&\\
+$l-\sn(u-q-r)=$&9,3281807&\\\R
+$l-\tg g=$&7,7283814&\\
+Ergo $g=$&$-$ 0°, 18′, 24″&latitudo geocentrica\\
+At est $\m G=$&$-$ 0°, 18′, 30″&vnde\\\R
+$\m G-g=dg=$&$-$ 6″.&error latitudinis.\\
+\end{calc}
+
+\sect{83} Definiamus nunc ordine valores differentiales $dz$, $dr$, $ds$, $df$ et $dg$, ac primum $dz$ ad modum \S.~63
+\begin{calc}
+$la=$&4,5878232&\\
+$l\sn z=$&9,7978349&\\\R
+&14,3856581&\\
+$ly=$&4,5044573&\\\R
+&9,8812008&\\
+$l\sn v=$&9,7238793&\\\R
+&0,1573215&\\
+coeff. $dm=$&1,4366&\\
+$l\frac{a\sn z}y=$&9,8812008&\\
+&4,6855749&\\\R
+&5,1956259&\\
+num: $=$&156901″&\\
+$l\sn z=$&9,7978349&\\
+\pagetab[86]{194}%
+$l\frac1{1-kk}=$&0,0188112&\\\R
+&9,8166461&\\
+&4,6855749&\\\R
+&5,1310712&\\
+num: $=$&135229″&\\
+&156901&\\\R
+&292130″&$=$ coeff. $-dk$\\
+\end{calc}
+\noindent Ergo $dz=1,4366\cdot dm-292130″\cdot dk$
+\begin{calc}
+$l\,1,4366=$&0,1573215&\\
+$l\,292130″=$&5,4655762&\\
+\end{calc}
+\noindent Atque vt hactenus manet: \[de=1,0040\cdot dp-1,0040\cdot dq+0,0505\cdot dn\]
+\begin{calc}
+$l\,1,0040=$&0,0017489&\\
+$l\,0,0505=$&(−2),7031448&\\
+\end{calc}
+
+\sect{84} Definiatur nunc differentialis $dr$ valor
+\begin{calc}
+$l-\tg(e+z)=$&9,2728529&\\
+$l\sn n=$&9,0796762&\\
+$l(\cs r)^2=$&19,9852164&\\\R
+&38,3377455&$-40$\\
+$l$ coeff. $dn=$&(−2),3377455&\\
+coeff. $dn=$&0,02176&\\\R
+$l\cs n=$&9,9968431&\\
+$l(\cs r)^2=$&19,9852164&\\\R
+&29,9820595&\\
+$l(\cs(e+z))^2=$&19,9850042&\\
+$l$ coeff. $de+dz=$&(−1),9970553&hincque\\
+\end{calc}
+\noindent \page[87]{195}\begin{align*}
+dr&=1,4268\cdot dm-290156\cdot dk+0,9974\cdot dp\\
+&\quad-0,9974\cdot dq+0,0719\cdot dn
+\end{align*}
+\begin{calc}
+$l\,1,4268=$&0,1543768&\\
+$l\,290156=$&5,4626315&\\
+$l\,0,9974=$&(−1),9988042&\\
+$l\,0,0719=$&(−2),8567289&\\
+Porro $l-\sn(e+z)=$&9,2653550&\\
+$l\cs n=$&9,9968431&\\\R
+&19,2621981&\\
+$l\cs s=$&9,9998937&\\\R
+$l$ coeff. $-dn=$&(−1),2623044&\\
+coeff. $-dn=$&0,1829&\\\R
+$l\cs(e+z)=$&9,9925021&\\
+$l\sn n=$&9,0796762&\\\R
+&19,0721783&\\
+$l\cs s=$&9,9998937&\\\R
+$l$ coeff. $de+dz=$&(−1),0722846&hincque\\
+\end{calc}
+\noindent \begin{align*}
+ds&=0,16967\cdot dm-34503\cdot dk+0,1186\cdot dp\\
+&\quad-0,1186\cdot dq-0,1770\cdot dn
+\end{align*}
+\begin{calc}
+$l\,0,16967=$&(−1),2296061&\\
+$l\,34503=$&4,5378608&\\
+$l\,0,1186=$&(−1),0740335&\\
+$l\,0,1770=$&(−1),2479733.&\\
+\end{calc}
+
+\sect{85} His praeparatis quaeramus valorem ipsius $df$
+\begin{calc}
+$l(\sn\sic{b})^2=$&17,4228492&\\
+$l(\sn(u-q-r))^2=$&18,6563614&\\\R
+$l$ coeff. $dq+dr=$&(−2),7664878&\\
+\pagetab[88]{196}%
+coeff $dq+dr=$&0,05841&\\\R
+$la=$&4,5878232&\\
+$lc=$&5,0045148&\\
+$l-\cs z=$&9,8911799&\\
+$l(\sn t)^2=$&17,4228492&\\\R
+&36,9063671&\\
+$ly=$&4,5044573&\\\R
+&32,4019098&\\
+$l-y\cs s\sn(u-q-r)=$&23,8325317&\\\R
+&8,5693781&\\
+&4,6855749&\\\R
+$l$ coeff. $+dk=$&3,8838032&\\
+coeff. $+dk=$&7653″&\\\R
+$lac(\sn t)^2=$&27,0151872&\\
+$lak=$&3,9014564&\\
+$l\sn v=$&9,7238793&\\\R
+&40,6405229&\\
+$ly^2=$&9,0089146&\\\R
+&31,6316083&\\
+$l-y\cs s\sn(u-q-r)=$&23,8325317&$+10$\\\R
+$l$ coeff. $+dm=$&(−3),7990766&\\
+coeff. $+dm=$&0,0063&\\\R
+$lc=$&5,0045148&\\
+$l-\tg s=$&8,3451375&\\
+\pagetab[89]{197}%
+$l(\sn t)^2=$&17,4228492&\\\R
+&30,7725015&\\
+$l-y\cs s\sn(u-q-r)=$&23,8325317&$+10$\\\R
+$l$ coeff. $-ds=$&(−4),9399698&\\\R
+$lc(\sn t)^2=$&22,4273640&\\
+$l\ct(u-q-r)=$&10,6617465&\\\R
+&33,0891105&\\
+$l-y\cs s\sn(u-q-r)=$&23,8325317&$+10$\\\R
+$l$ coeff. $+dq+dr=$&(−1),2565788&\\
+coeff. $+dq+dr=$&\sic{0,14055}&\note{Read 0,18055; the sum is right.}\\
+&0,05841&\\\R
+coeff. $+dq+dr=$&0,23896&: log. $=(-1),3783252$\\
+\end{calc}
+\noindent Ex his inuenitur:
+\begin{align*}
+df=-63″&=0,3471\cdot dm-60074″\cdot dk+0,2382\cdot dp\\
+&\quad+0,00056\cdot dq+0,01733\cdot dn
+\end{align*}
+\par\noindent\note{The coefficient of $dk$ is a slip: $0,23896\times290156-7653-30=61653$. The equation with 60074 is the one used in
+what follows.}
+
+\sect{86} Restat vt $dg$ definiamus secundum \S.~68.
+\begin{calc}
+$l(\cs g)^2=$&19,9999876&\\
+$l-\sn t=$&8,7114246&\\\R
+&28,7114122&\\
+$l(\cs s)^2=$&19,9997874&\\\R
+&8,7116248&\\
+$l-\sn(u-q-r)=$&9,3281807&\\\R
+$l$ coeff. $+ds=$&(−1),3834441&\\\R
+$l(\cs g)^2=$&19,9999876&\\
+\pagetab[90]{198}%
+$l-\tg s=$&8,3451375&\\
+$l-\cs t=$&9,9994244&\\\R
+&38,3445495&\\
+$l-\sn(u-q-r)=$&9,3281807&$+30$\\\R
+$l$ coeff. $+df=$&(−1),0163688&\\
+coeff. $+df=$&0,10384&\\\R
+$l(\cs g).^2-\tg s=$&28,3451251&\\
+$l-\sn t=$&8,7114246&\\\R
+&37,0565497&\\
+$l-\sn(u-q-r)=$&9,32818\supplied{0}7&\\\R
+&27,7283690&\\
+$l\ct(u-q-r)=$&10,6617465&\\\R
+$l$ coeff: $-dq-dr=$&(−2),3901155&\\
+coeff: $-dq-dr=$&0,02455&hincque\\
+\end{calc}
+\noindent \begin{align*}
+dg=-6″&\supplied{=}\,0,10384\cdot df+0,006\cdot dm-1219″\cdot dk\\
+&\quad+0,0042\cdot dp-0,0287\cdot dq-0,0445\cdot dn
+\end{align*}
+atque loco $df$ restituto valore $63″$ prodibit
+\begin{align*}
+0&=0,006\cdot dm-1219″\cdot dk+0,0042\cdot dp\\
+&\quad-0,0287\cdot dq-0,0445\cdot dn
+\end{align*}
+
+\sect{87} Ex his igitur tribus obseruationibus, earumque cum tabulis comparatione assecuti sumus sequentes sex aequationes:
+\begin{align*}
+\text{I.}\ -264″&=0,1902\cdot dm-68035″\cdot dk+0,1273\cdot dp\\
+&\quad-0,0001\cdot dq+0,0479\cdot dn\\
+\text{II.}\quad\ 20″&=0,01062\cdot dm-4491″\cdot dk+0,01104\cdot dp\\
+&\quad-0,01098\cdot dq-0,3480\cdot dn
+\end{align*}
+\noindent\page[91]{199}\vspace{-\baselineskip}
+\begin{align*}
+\text{III.}\ \ -5″&=0,1294\cdot dm+58612″\cdot dk+0,0670\cdot dp\\
+&\quad-0,00028\cdot dq-0,0019\cdot dn\\
+\text{IV.}\ -70″&=0,0539\cdot dm-6158″\cdot dk+0,0357\cdot dp\\
+&\quad-0,0361\cdot dq+0,03708\cdot dn\\
+\text{V.}\ -63″&=0,3471\cdot dm-60074″\cdot dk+0,2382\cdot dp\\
+&\quad+0,00056\cdot dq+0,01733\cdot dn\\
+\text{VI.}\qquad\ 0&=0,006\cdot dm-1219″\cdot dk+0,0042\cdot dp\\
+&\quad-0,0287\cdot dq-0,0445\cdot dn.
+\end{align*}
+inter quas aequationes quarta nobis aliquantum suspecta esse debet, eo quod orta est ex discrimine latitudinis obseruatae, et per
+tabulas inuentae, satis enormi scilicet $70″$: quamobrem reliquis quinque aequationibus vti conueniet. Vltima autem aequatio praebet:
+\[dm=203166″\cdot dk-0,7\cdot dp+4,783\cdot dq+7,416\cdot dn\]
+quae in prima substituta dat hanc:
+\[-264″=-29393″\cdot dk-0,0058\,dp+0,9096\cdot dq+1,4585\cdot dn\]
+ex qua deducitur
+\begin{align*}
+dn&=-181″+20153″\cdot dk+0,00398\,dp-0,62363\,dq\\
+\text{et}\qquad&\\
+dm&=-1342″+352622″\cdot dk-0,67\,dp+0,158\,dq
+\end{align*}
+Hi valores in aequatione secunda substituti dabunt\note{A small slip: the two values put into equation II give
+$dq=-138″+37355″\cdot dk-0,01223\cdot dp$. The values of $dn$ and $dm$ that follow agree with the $dq$ printed.}
+\begin{align*}
+dq&=-148″+39647″\cdot dk-0,01277\cdot dp\\
+dn&=-89″-4572″\cdot dk+0,01194\cdot dp\\
+dm&=-1365″+358886\cdot dk-0,67202\cdot dp
+\end{align*}
+In subsidium vocentur aequationes tertia et quinta, atque habebitur
+\begin{align*}
+0&=-177″+105050″\cdot dk\mathbin{\sic{+}}0,01968\cdot dp\\
+\text{et}\qquad&\\
+0&=-410″+64439″\cdot dk+0,00518\cdot dp
+\end{align*}
+ex quibus si eliminetur $dp$, deducetur\note{In the first of the two equations the sign of $dp$ must be $-$, as the substitution in
+equation III shows and as the denominator below requires. But the numerator is a slip of Euler's: with the sign $-$ one finds
+$dk=\frac{1735}{349868}=0,00496$, not $0,003635$. The values $dk=0,003635$, $dp=10417″$ satisfy the first equation, but in the second
+they leave $-122″$, and equation V, from which the second comes, is missed by $125″$. The five equations as printed give, solved
+exactly, $dk=0,00501$, $dp=17739″$, $dm=-11492″$, $dq=-167″$, $dn=95″$. All that is said below of the corrected tables rests on the wrong
+$dk$.}
+
+\noindent\page[92]{200}\vspace{-\baselineskip}
+\[dk=\frac{\uncertain{1271}}{349915}=0,003635\]
+hincque retrogrediendo obtinebitur
+\begin{align*}
+dp&=10417″=2°,\ 53′,\ 37″\\
+dm&=-7061″=-1°,\ 57′,\ 40″\\
+dq&=-137″=-\phantom{1°,\ 5}2′,\ 17″\\
+dn&=\phantom{-1}19″=+\phantom{1°,\ 57′,\ }19″
+\end{align*}
+
+\sect{88} His igitur correctionibus inuentis Tabulae mercurii sequenti modo se habebunt. Primo scilicet tabula motus medii mercurii,
+quam assumsimus, vsurpari poterit, verum ab anomalia media ad quoduis tempus ex his tabulis inuenta constanter subtrahi debet $1°$,
+$57′$, $40″$, ita vt ad initium huius seculi A. 1701 pro meridiano Londinensi fuerit anomalia media mercurii $8\,\m S$, $2°$, $4′$,
+$20″$. Secundo excentricitas orbitae mercurii vera excedit eam, quae in tabulis est assumta, eritque ea $=\frac{209524}{1000000}$ atque
+huius excentricitatis logarithmus est $=(-1),3212338$. Tertio longitudo aphelii a prima stella arietis erit $=7\,\m S$, $16°$, $41′$,
+$37″$. Quarto longitudo nodi ascendentis ab eodem termino est $=0\,\m S$, $15°$, $39′$. $43″$; et quinto inclinatio orbitae $=6°$,
+$54′$, $19″$.
+
+\sect{89} Cum nunc hae tabulae correctae cum veritate exactissime consentire debeant, si quidem obseruationes, quibus sum vsus, summa
+cura sint factae; earum ope ad quod vis tempus locus mercurii verus poterit assignari, isque adeo geocentricus, si tabulae solares supra
+correctae simul adhibeantur. Quo igitur certitudo harum tabularum tam mercurii, quam solis ad obseruationes examinari queat, inuestigabo
+per illas transitum mercurii per solem, qui huius anni mense Aprili intra dies 21 et 22 \page[93]{201}contingere debet: quem in finem
+ante omnia tam loca solis quam mercurii ad meridiem vtriusque diei determinari oportet, vt quo inter illos meridies momento transitus
+mercurii per solem celebretur, colligi queat: computabo autem haec loca ad tempus medium pro meridiano Londinensi, quia inde conclusio ad
+quascunque regiones transferri potest.
+
+\sect{90} Incipiamus a loco solis, quem ad meridiem cum diei 21 tum 22 Aprilis huius anni 1740 quaeramus, qui annus cum sit bisextilis,
+dies computari debent 22 et 23. Erit igitur
+\begin{calc}
+&\multicolumn{2}{l}{Anomalia media solis}\\
+A. 1721 .&6 S, 13°, 10′, 14″&\\
+Anni 19 .&11, 29, 8, 24&\\
+April. d. 22 .&3, 20, 23, 18&\\\R
+&10, 2°, 41′, 56″&\\
+&59′, 8″&\\\R
+April. d. 23.&10, 3°, 41′, 4″&\\
+\end{calc}
+\noindent Erit ergo pro meridiano Londinensi et stilo veteri
+\begin{center}\small\begin{tabular}{l|r@{\ }r@{\ }r@{\ }r}
+\multicolumn{1}{c|}{A. 1740}&\multicolumn{4}{c}{Anomalia media terrae}\\
+meridie Aprilis 21&10 S,&2°,&41′,&56″\\
+meridie Aprilis 22&10 S,&3,&41,&4
+\end{tabular}\end{center}
+\noindent Ad has anomalias medias quaerantur iam anomaliae excentri per excentricitatem orbitae terrae correctam methodo supra tradita.
+Priore nempe die erit $x=10\,\m S$, $2°$, $41′$, $56″$, atque $\sn x=-\sn57°$, $18′$, $4″$, vnde sequens orietur calculus:
+\begin{calc}
+\pagetab[94]{202}%
+$l-\sic{x}=$&9,9250651&\note{Read $l-\sn x$.}\\
+subtr.&6,4583825&\\\R
+&3,4666826&\\
+num. 2929″ $=$&48′, 49″&\\
+addatur $x=$&10 S, 2°, 41′ 56″&\\\R
+&10 S, 3°, 30′, 45″&\\
+ab&12 S\phantom{, 3°, 30′, 45″}&\\\R
+&56°, 29′, 15″&\\
+$l-\sn=$&9,9210438&\\
+subtr.&6,4583825&\\\R
+&3,4626613&\\
+num. 2902″ $=$&48′, 22″&\\
+$x=$&10 S, 2°, 41′, 56″&\\\R
+$v=$&10 S, 3° 30′, 19″&anomalia excentri.\note{The sum is $10\,\m S$, $3°$, $30′$, $18″$.}\\
+\end{calc}
+\noindent Pro sequente meridie est $x=10\,\m S$, $3°$, $41′$, $4″$, et $\sn x=-\sn56°$, $18′$, $56″$
+\begin{calc}
+$l-\sn x=$&9,9201836&\\
+&6,4583825&\\\R
+&3,4618011&\\
+num. 2896″ $=$&48′, 16″&\\
+$x=$&10 S, 3°, 41′, 4″&\\\R
+&10 S, 4°, 29′, 20″&\\
+ab&12 S\phantom{, 4°, 29′, 20″}&\\\R
+&55°, 30′, 40″&\\
+$l-\sn=$&9,9160516&\\
+\pagetab[95]{203}%
+&6,4583825&\\\R
+&3,4576691&\\
+num. 2868″ $=$&47′, 48″&\\
+$x=$&10 S, 3°, 41′, 4″&\\\R
+&10 S, 4°, 28′, 52″&\\
+&12 S\phantom{, 4°, 28′, 52″}&\\\R
+&55°, 31′, 8″&\\
+$l-\sn=$&9,9160900&\\
+&6,4583825&\\\R
+&3,4577075&\\
+num. 2869″ $=$&47′, 49″&\\
+$x=$&10 S, 3°, 41′, 4″&\\\R
+$v=$&10 S, 4°, 28′, 53″&Anomalia excentri.\\
+\end{calc}
+
+\sect{91} Hinc ad haec tempora reperitur distantia terrae a sole $y=a+ka\cs v$. At est pro priore meridie $\cs v=\cs56°$, $29′$,
+$41″=\sn33°$, $30′$, $19″$;\\
+pro posteriore meridie vero $\cs v=\cs55°$, $31′$, $7″=\sn34°$, $28′$, $53″$.
+\begin{calc}
+&\multicolumn{2}{l}{Pro priore meridie}\\
+$l\cs v=$&9,7419500&\\
+$lka=$&3,2271923&\\\R
+&2,9691423&\\
+num. $=$&931.&\\
+\end{calc}
+\noindent Ergo distantia terrae a sole $y=100931$ et $ly=5,0040203$
+\begin{calc}
+\pagetab[96]{204}%
+&\multicolumn{2}{l}{Pro altero meridie}\\
+$l\cs v=$&9,7529228&\\
+$lka=$&3,2271923&\\\R
+&2,9801151&\\
+numerus $=$&955.&\\
+\end{calc}
+\noindent Ergo distantia terrae a sole $y=100955$ et $ly=5,0041278$
+
+\sect{92} Anomalia vera $z$ reperietur ex hac aequatione $\cs z=\frac{ka\sn\text{tot.}}y+\frac{a\cs v}y$
+\begin{calc}
+&\multicolumn{2}{l}{Ergo pro priore meridie}\\
+$lka\sn\text{tot.}=$&13,2271923&\\
+$ly=$&5,0040203&\\\R
+&8,2231720&\\
+num. $=$&167175&\\
+$l\cs v=$&9,7419500&\\
+$la=$&5,0000000&\\\R
+&14,7419500&\\
+$ly=$&5,0040203&\\\R
+&9,7379297&\\
+num. $=$&5469274&\\
+&167175&\\\R
+$\cs z=$&5636449&$=\sn34°$, $18′$, $29″$\\
+Ergo $z=$&10 S, 4°, 18′, 29″&\\
+addatur $p=$&8 S, 8, 25, 42&\\\R
+longitudo terrae $=$&6 S, 12°, 44′, 11″&a prima stella arietis,\\
+hinc longitudo solis $=$&0 S, 12°, 44′, 11″&vera\\
+\pagetab[97]{205}%
+ob lucis \sic{propogationem} subtr.&20″&hinc\\
+longitudo solis apparens $=$&0 S, 12°, 43′, 51″&\\
+\end{calc}
+\begin{calc}
+&\multicolumn{2}{l}{Pro meridie sequente.}\\
+$lka\sn\text{tot.}=$&13,2271923&\\
+$ly=$&5,0041278&\\\R
+&8,2230645&\\
+numerus $=$&167134&\\
+$l\cs v=$&9,7529228&\\
+$l\frac ya=$&0,0041278&\\\R
+&9,7487950&\\
+num: $=$&5607833&\\
+&167134&\\\R
+$\cs z=$&5774967&$=\sn35°$, $16′$, $29″$\\
+Ergo $z=$&10 S, 5°, 16′, 29″&\\
+addatur $p=$&8, 8, 25, 42&\\\R
+longitudo terrae $=$&6 S, 13°, 42′, 11″&\\
+hinc longitudo solis $=$&0 S, 13°, 42′, 11″&vera\\
+ob lucis propagationem subtr.&20″&\\\R
+longitudo solis $=$&0 S, 13°, 41′, 51″&apparens\\
+\end{calc}
+
+\sect{93} Definitis locis solis progrediamur ad mercurii loca inuestiganda, ac primo quidem anomaliae mediae ita prodibunt ex tabulis
+correctis.
+\begin{calc}
+\pagetab[98]{206}%
+A. 1721&8 S, 16° 34′, 20″&\\
+19&10, 16\sic{′}, 42, 21&\note{Read $16°$, $42′$, $21″$.}\\
+April.&0, 8, 18, 36&\\\R
+&7 S, 11°, 35′, 17″&\\
+d. 22&3, 0, 14, 53&\\\R
+&10 S, 11, 50′, 10″&Anom. media\\
+d. 23&3, 4, 7′, 25&\note{To be added to $7\,\m S$, $11°$, $35′$, $17″$, not to the line before.}\\\R
+&10 S, 15, 42, 42&Anom. media\\
+\end{calc}
+\noindent Pro priore meridie erit ergo $x=10\,\m S$, $11°$, $50′$, $10″$ et $\sn x=-\sn48°$, $9′$, $50″$\\
+pro sequente vero meridie $x=10\,\m S$, $15°$, $42′$, $42″$ et $\sn x=-\sn44°$, $17′$, $18″$\\
+Hinc \sic{reperietut} anomalia excentri sequenti modo pro priore meridie.
+\begin{calc}
+$l-\sn x=$&9,8721888&\\
+subtr.&5,3643411&\\\R
+&4,5078477&\\
+num: $=$ 32199″ $=$&8°, 56′, 39″&\\
+$x=$&10 S, 11°, 50′, 10″&\\\R
+&10 S, 20°, 46′, 49″&\\
+ab&12 S\phantom{, 20°, 46′, 49″}&\\\R
+&39°, 13′, 11″&\\
+$\supplied{l}-\sn=$&9,8009204&\\
+&5,3643411&\\\R
+&4,4365793&\\
+\pagetab[99]{207}%
+num. $=$ 27326″ $=$&7°, 35′, 26″&\\
+$x=$&10 S, 11, 50, 10&\\\R
+&10 S, 19°, 25′, 36″&\\
+ab&12 S\phantom{, 19°, 25′, 36″}&\\\R
+&40°, 34′, 24″&\\
+$l-\sn=$&9,8131944&\\
+&5,3643411&\\\R
+&4,4488533&\\
+num. $=$ 28110″ $=$&7°, 48′, 30″&\\
+$x=$&10 S, 11, 50, 10&\\\R
+&10 S, 19°, 38′, 40″&\\
+ab&12 S\phantom{, 19°, 38′, 40″}&\\\R
+&40°, 21′, 20″&\\
+$l-\sn=$&9,8112592&\\
+&5,3643411&\\\R
+&4,4469181&\\
+num. $=$ 27984\sic{′} $=$&7°, 46′, 24″&\\
+$x=$&10 S 11, 50, 10&\\\R
+&10 S, 19°, 36′, 34″&\\
+ab&12\phantom{ S, 19°, 36′, 34″}&\\\R
+&40°, 23′, 26″&\\
+$l-\sn=$&9,8115712&\\
+&5,3643411&\\\R
+&4,4472301&\\
+\pagetab[100]{208}%
+num. $=$ 28005″ $=$&7°, 46′, 45″&\\
+$x=$&10 S, 11, 50, 10&\\\R
+&10 S, 19°, 36′, 55″&\\
+ab&12 S\phantom{, 19°, 36′, 55″}&\\\R
+&40°, 23′, 5″&\\
+$l-\sn=$&9,8115193&\\
+&5,3643411&\\\R
+&4,4471782&\\
+num: $=$ 28001″ $=$&7°, 46′, 41″&\\
+$x=$&10 S, 11, 50, 10&\\\R
+&10 S, 19, 36, 51″&\\
+ab&12 S\phantom{, 19, 36, 51″}&\\\R
+&40°, 23′, 9″&\\
+$l-\sn=$&9,8115288&\\
+&5,3643411&\\\R
+&4,4471877&\\
+num: $=$ 28002″ $=$&7°, 46′, 42″&\\
+$x=$&10 S, 11, 50, 10&\\\R
+$v=$&10 S, 19°, 36′, 52″&anomalia excentri\\
+\end{calc}
+\begin{calc}
+&\multicolumn{2}{l}{Pro sequente meridie}\\
+assumatur prior differentia&7°, 46′, 42″&\\
+$x=$&10 S, 15, 42, 42&\\\R
+&10 S, 23°, 29′, 24″&\\
+ab&12 S\phantom{, 23°, 29′, 24″}&\\\R
+&36°, 30′, 36″&\\
+&&\\\pagetab[101]{209}%
+$l-\sn=$&9,7744899&\\
+&5,3643411&\\\R
+&4,4101488&\\
+num. 25712″ $=$&7°, 8′, 32″&\\
+$x=$&10 S, 15, 42, 42&\\\R
+&10 S, 22°, 51′, 14″&\\
+ab&12 S\phantom{, 22°, 51′, 14″}&\\\R
+&37°, 8′, 46″&\\
+$l-\sn=$&9,7806760&\note{For $37°$, $8′$, $46″$ the logarithm is 9,7809288, which gives 26097″ below; the steps that follow correct this of themselves.}\\
+&5,3643411&\\\R
+&4,4163349&\\
+num. $=$ 26081″ $=$&7°, 14′, 41″&\\
+$x=$&10 S, 15, 42, 42&\\\R
+&10 S, 22, 57, 23″&\\
+ab&12 S\phantom{, 22, 57, 23″}&\\\R
+&37° 2′ 37″&\\
+$\supplied{l}-\sn=$&9,7799013&\\
+&5,3643411&\\\R
+&4,4155602&\\
+num. $=$ 26035″ $=$&7°, 13′, 55″&\\
+$x=$&10 S, 15, 42, 42&\\\R
+&10 S, 22°, 56′, 37″&\\
+ab&12 S\phantom{, 22°, 56′, 37″}&\\\R
+&37°, 3′, 23″&\\
+$l-\sn=$&9,7800296&\\
+&5,3643411&\\\R
+&4,4156885&\\
+\pagetab[102]{210}%
+num. $=$ 26043″ $=$&7°, 14′, 3″&\\
+$x=$&10 S, 15, 42, 42&\\\R
+&10 S, 22°, 56′, 45″&\\
+ab&12 S\phantom{, 22°, 56′, 45″}&\\\R
+&37°, 3′, 15″&\\
+$l-\sn=$&9,7800073&\\
+&5,3643411&\\\R
+&4,4156662&\\
+num. $=$ 26042″ $=$&7°, 14′, 2″&\\
+$x=$&10 S, 15, 42, 42&\\\R
+$v=$&10 S, 22°, 56′, 44″&anomalia excentri\\
+\end{calc}
+
+\sect{94} Ex anomalia excentri reperietur primo distantia mercurii a sole $y=a+ka\cs v$
+\begin{calc}
+&\multicolumn{2}{l}{Pro priore meridie}\\
+$\cs v=\sn$&49°, 36′, 52″&\\
+$la=$&4,5878232&\\
+$lk=$&(−1),3212338&\\\R
+$lka=$&3,9090570&\\
+$l\cs v=$&9,8817849&\\\R
+&3,7908419&\\
+$ka\cs v=$&6178&\\
+$a=$&38710&\\\R
+$y=$&44888&distantia Mercurii a sole\\
+$ly=$&4,6521303&\\
+&\multicolumn{2}{l}{Pro sequente meridie}\\
+$\cs v=\sn$&52°, 56′, 44″&\\
+$lka=$&3,9090570&\\
+\pagetab[103]{211}%
+$l\cs v=$&9,9020390&\\\R
+&3,8110960&\\
+$ka\cs v=$&6472&\\
+$a=$&38710&\\\R
+$y=$&45182&distantia Mercurii a sole\\
+$ly=$&4,6549654&\\
+\end{calc}
+
+\sect{95} Nunc reperietur anomalia vera $z$ ex hac aequatione $\cs z=\frac{ka\sn\text{tot.}}y+\frac{a\cs v}y$
+\begin{calc}
+&\multicolumn{2}{l}{Pro priore meridie}\\
+$lka\sn\text{tot.}=$&13,9090570&\\
+$ly=$&4,6521303&\\\R
+&9,2569267&\\
+$\frac{ka\sn\text{tot.}}y=$&1806869&\\
+$la=$&4,5878232&\\
+$l\cs v=$&9,8817849&\\\R
+&14,4696081&\\
+$ly=$&4,6521303&\\\R
+&9,8174778&\\
+$\frac{a\cs v}y=$&6568676&\\
+&1806869&\\\R
+$\cs z=$&8375545&$=\sn56°$, $52′$, $57″$\\
+Ergo $z=$&10 S, 26°, 52′, 57″&anomalia vera\\
+&\multicolumn{2}{l}{Pro sequente meridie}\\
+$lka\sn\text{tot.}=$&13,9090570&\\
+$ly=$&4,6549654&\\\R
+&9,2540916&\\
+$\frac{ka\sn\text{tot.}}y=$&1795113&\\
+\pagetab[104]{212}%
+$la=$&4,5878232&\\
+$l\cs v.=$&9,9020390&\\\R
+&14,4898622&\\
+$ly=$&4,6549654&\\\R
+&9,8348968&\\
+$\frac{a\cs v}y=$&6837492&\\
+&1795113&\\\R
+$\cs z=$&8632605&$=\sn59°$, $41′$, $5″$\\
+\end{calc}
+\noindent Ergo $z=10\,\m S$, $29°$, $41′$, $5″$ Anomalia vera.
+
+\sect{96} Antequam vlterius progrediamur, necesse est vt in distantiam aphelii a nodo ascendente inquiramus, quae posita est $=e$, et ex
+hac aequatione inuenitur. $\tg e=\frac{\tg(p-q)}{\cs n}$
+\begin{calc}
+Est vero $p=$&7 S, 16°, 41′, 37″&\\
+$q=$&0 S, 15°, 39′, 43″&\\\R
+$p-q=$&7 S, 1°, 1′, 54″&\\
+$n=$&6°, 54′, 19″&\\
+$\tg(p-q)=\tg$&31°, 1′, 54″&\\
+$l\tg(p-q)=$&9,7793173&\\
+$l\cs n=$&9,9968382&\\\R
+$l\tg e=$&9,7824791&$=l\tg31°$, $12′$, $58″$\\
+\end{calc}
+\noindent Ergo $e=7\,\m S$, $1°$, $12′$, $58″$\\
+Hicque valor est constans, et pro omni tempore idem manet.
+
+\sect{97} Sequitur iam determinanda longitudo mercurii a nodo ascendente $r$ per hanc aequationem:
+\[\tg r=\cs n\tg(e+z)\]
+\begin{calc}
+\pagetab[105]{213}%
+&\multicolumn{2}{l}{Pro priore meridie}\\
+$e=$&7 S, 1°, 12′, 58″&\\
+$z=$&10 S, 26°, 52′, 57″&\\\R
+$e+z=$&5 S, 28°, 5′, 55″&\\
+$\tg(e+z)=-\tg$&1°, 54′, 5″&\\
+$l-\tg(e+z)=$&8,5211068&\\
+$l\cs n=$&9,9968382&\\\R
+$l-\tg r=$&8,5179450&$=l\tg1°$, $53′$, $15″$\\
+Ergo $r=$&5 S, 28°, 6′, 45″&\\
+&\multicolumn{2}{l}{Pro sequente meridie}\\
+$e=$&7 S, 1°, 12′, 58″&\\
+$z=$&10 S, 29°, 41′, 5″&\\\R
+$e+z=$&6 S, 0°, 54′, 3″&\\
+$l\tg(e+z)=$&8,1965556&\\
+$l\cs n=$&9,9968382&\\\R
+$l\tg r=$&8,1933938&$=l\tg0°$, $53′$, $39″$\\
+Ergo $r=$&6 S, 0°, 53′, 39″&\\
+\end{calc}
+
+\sect{98} Quod si ad longitudinem mercurii a nodo $r$ addatur longitudo nodi a prima stella arietis $q$, obtinebitur mercurii longitudo
+heliocentrica a prima stella arietis.
+\begin{calc}
+&\multicolumn{2}{l}{Pro primo meridie}\\
+$q=$&0 S, 15°, 39′, 43″&\\
+$r=$&5 S, 28°, 6′, 45″&\\\R
+longitudo $=$&6 S, 13°, 46, 28″&mercurii heliocentrica\\
+&\multicolumn{2}{l}{Pro altero meridie}\\
+$q=$&0 S, 15°, 39′, 43″&\\
+$r=$&6 S, 0°, 53′, 39″&\\\R
+longitudo $=$&6 S, 16°, 33′, 22″&mercurii heliocentrica\\
+\end{calc}
+\noindent \page[106]{214}Latitudo autem heliocentrica ad boream respiciens $s$ inuenietur ex hac aequatione $\sn s=\sn n\sn(e+z)$ Quare erit
+\begin{calc}
+&\multicolumn{2}{l}{Pro meridie priore.}\\
+$\sn(e+z)=\sn$&1°, 54′, 5″&\\
+$l\sn(e+z)=$&8,5208680&\\
+$l\sn n=$&9,0800068&\\\R
+$l\sn s=$&7,6008748&$=l\sn0°$, $13′$, $43″$\\
+\end{calc}
+\noindent Ergo $s=0°$, $13′$, $43″$ latitudo heliocentrica.
+\begin{calc}
+&\multicolumn{2}{l}{Pro meridie sequente.}\\
+$\sn(e+z)=-\sn$&0°, 54′, 3″&\\
+$l-\sn(e+z)=$&8,1965020&\\
+$l\sn n=$&9,0800068&\\\R
+$l-\sn s=$&7,2765088&$=l\sn0°$, $6′$, $30″$\\
+\end{calc}
+\noindent Ergo $s=-0°$, $6′$, $30″$, latitudo heliocentrica australis.
+
+\sect{99} Inuentis mercurii locis heliocentricis, pergo ad eius loca geocentrica definienda. Ac primo quidem pro meridie priore erit
+\begin{calc}
+Distantia terrae a sole $c=$&100931&\\
+et\quad $lc=$&5,0040203&\\
+longitudo terrae $u=$&6 S, 12°, 44′, 11″.&\\
+\end{calc}
+\noindent Nunc angulus quaeratur $p\,\m{TV}=t$, ex aequatione
+\[\ct t=\ct(u-q-r)-\frac c{y\cs s\sn(u-q-r)}\]
+\begin{calc}
+cum autem sit $u=$&6 S, 12°, 44′, 11″&\\
+subtrahatur $q+r=$&6 S, 13°, 46′, 28″&\\\R
+erit $u-q-r=$&11 S, 28°, 57′, 43″&\\
+$\tg(u-q-r)=-\tg$&1°, 2′, 17″&\\
+\pagetab[107]{215}%
+$\sn(u-q-r)=-\sn$&1°, 2′, 17″&\\
+$\ct(u-q-r)=$&−551919660&\\
+$lc=$&5,0040203&\\
+$ly=$&4,6521303&\\\R
+&30,3518900&\\
+$l\cs s=$&9,9999965&\\\R
+&20,3518935&\\
+$l\text{-}\sn(u-q-r)=$&8,2580776&\\\R
+&12,0938159&\\
+$-\frac c{y\cs s\sn(u-q-r)}=$&1241126000&\\
+&−551919660&\\\R
+$\ct t\ \sic{-}$&689206340&$=\tg89°$, $10′$, $7″$\note{Read $\ct t=689206340$.}\\
+Ergo $t=$&6 S, 0°, 49′, 53″&\\
+&\multicolumn{2}{l}{Pro sequente meridie}\\
+Distantia terrae a sole $c=$&100955&\\
+et $lc=$&5,0041278&\\
+Longitudo terrae $u=$&6 S, 13°, 42′, 11″&\\
+subtr. $q+r=$&6 S, 16°, 33′, 22″&\\\R
+$u-q-r=$&11 S, 27°, 8′, 49″&\\
+$\ct(u-q-r)=-\tg$&87°, 8′, 49″&\\
+$\sn(u-q-r)=-\sn$&2°, 51′, 11″&\\
+$\ct(u-q-r)=$&−200657567&\\\R
+$lc=$&5,0041278&\\
+$ly=$&4,6549654&\\\R
+&30,3491624&\\
+\pagetab[108]{216}%
+$l\cs s=$&9,9999992&\\\R
+&20,3491632&\\
+$l\text{-}\sn(u-q-r)$&8,6970069&\\\R
+&11,6521563&\\
+$-\frac c{y\cs s\sn(u-q-r)}=$&\sic{−}448907000&\note{The number is positive, as it is taken in the sum below.}\\
+&−200657567&\\\R
+$\ct t=$&248249433&$=\tg87°$, $41′$, $35″$.\\
+Ergo $t=$&6 S, 2°, 18′, 25″&\\
+\end{calc}
+
+\sect{100} Ex his reperitur longitudo mercurii geocentrica $=u-t$. Quare erit
+\begin{calc}
+&\multicolumn{2}{l}{Pro priori meridie}\\
+$u=$&6 S, 12°, 44′, 11″&\\
+$t=$&6 S, 0°, 49′, 53″&\\\R
+$u-t=$&0 S, 11°, 54′, 18″&quae est longitudo\\
+\end{calc}
+\noindent mercurii geocentrica a prima stella arietis.
+\begin{calc}
+&\multicolumn{2}{l}{Pro sequenti meridie}\\
+$u=$&6 S, 13°, 42′, 11″&\\
+$t=$&6 S, 2°, 18′, 25″&\\\R
+$u-t=$&0 S, 11°, 23, 46″&quae est longitudo\\
+\end{calc}
+\noindent mercurii geocentrica.\\
+Latitudo autem geocentrica $g$, orietur ex hac aequatione $\tg g=\frac{\sn t.\tg s}{\sn(u-q-r)}$
+\begin{calc}
+&\multicolumn{2}{l}{Ergo pro priori meridie}\\
+$l-\sn t=$&8,1616658&\\
+$l\tg s=$&7,6008779&\\\R
+&15,7625437&\\
+\pagetab[109]{217}%
+$l-\sn(u-q-r)=$&8,2580776&\\\R
+$l\tg g=$&7,4044661&$=l\tg0°$, $8′$, $44″$.\\
+\end{calc}
+\noindent Ergo latitudo geocentrica $=0°$ $8′$, $44″$ Borealis\note{A slip of Euler's: $15,7625437-8,2580776=7,5044661$, which is the logarithm of
+$\tg0°$, $10′$, $59″$. The latitude at the first noon is $10′$, $59″$, not $8′$, $44″$, and this wrong value is used in \S\S~102, 103.}
+\begin{calc}
+&\multicolumn{2}{l}{pro altero meridie}\\
+$l-\sn t=$&8,6047970&\\
+$l\text{-}\tg s=$&7,2765095&\\\R
+&15,8813065&\\
+$l\text{-}\sn(u-q\ r)=$&8,6970069&\\\R
+$l-\tg g=$&7,1842996&$=l-\tg0°$, $5′$, $15″$\\
+\end{calc}
+\noindent Ergo latitudo geocentrica $=0°$, $5′$, $15″$ Australis.
+
+\sect{101} Longitudines istae inuentae geocentricae sunt verae, in quibus mercurius conspiceretur, si lumen in instanti propagaretur:
+quamobrem eae ad longitudines apparentes per sequentem aequationem reducentur.
+\begin{calc}
+&\multicolumn{2}{l}{Pro primo meridie}\\
+longitudo ☿ geocentrica $=$&0 S, 11°, 54′, 18″&\\
+longitudo ☿ heliocentrica $=$&6 S, 13°, 46′, 28″&\\\R
+&6 S, 1°, 52′, 10″&\\
+$l\text{-}\cs1°,\,52′=l-q=$&9,9997720&\\
+$l\frac cs=$&3 8140656&\\\R
+&6,1857064&\\
+&4,6855749&\\\R
+&1,5001315&\\
+Ergo $\frac scq=$&−32″&\\
+\pagetab[110]{218}%
+longitudo ☿ geocentrica $=$&0 S, 11°, 54′, 18″&\\
+longitudo terrae&6 S, 12°, 44′, 11″&\\\R
+&6 S, 0°, 49′, 53&\\
+$l\text{-}\cs0°,\,50′=l\text{-}m=$&9,9999541&\\
+$l\frac cr=$&4,0201540&\\\R
+&5,9798001&\\
+&4,6855749&\\\R
+&1,2942252&\\
+Ergo $-\frac rcm=$&20″&\\
+$+\frac scq=$&−32″&\\\R
+Aequatio $=$&−12″&\\
+\end{calc}
+\noindent quae $12″$ a longitudine obseruata subtrahi deberent; et hanc obrem ad longitudinem veram mercurii addi debebunt. Quocirca priori meridie
+fuit apparens mercurii longitudo $=0\,\m S$, $11°$, $54′$, $30″$.
+\begin{calc}
+&\multicolumn{2}{l}{Pro sequente meridie}\\
+longitudo ☿ geocentrica $=$&0 S, 11°, 23′, 46″&\\
+longitudo ☿ heliocentrica $=$&6 S, 16°, 33′, 22″&\\\R
+Differentia $=$&6 S, 5°, 9′, 36″&\\
+$l\cs\text{diff.}=l\text{-}q=$&9,9982433&\\
+$l\frac cs=$&3,8140656&\\\R
+&6,1841777&\\
+&4,6855749&\\\R
+&1,4986028&\\
+$\sic{\frac sr}\,q=$&−31″, 5&\note{Read $\frac scq$. The upper letter is worn.}\\
+\pagetab[111]{219}%
+longitudo ☿ geocentrica $=$&0 S, 11°, 23′, 46″&\\
+longitudo terrae $=$&6 S, 13°, 42′, 11″&\\\R
+Diff.&6 S, 2°, 18′, 25″&\\
+$l\cs\text{diff}=l-m=$&9,9996500&\\
+$l\frac cr=$&4,0201540&\\\R
+&5,9794960&\\
+&4,6855749&\\\R
+&1,2939211&\\
+Ergo $-\frac rcm=$&+19″ 6&\\
+$+\frac scq=$&−31″, 5&\\\R
+Aequatio $=$&−12″&\\
+\end{calc}
+\noindent Longitudo ergo geocentrica inuenta augeri debebit $12″$, vnde longitudo mercurii apparens pro sequente meridie prodibit $=0\,\m S$,
+$11°$, $23′$, $58″$
+
+\sect{102} His inuentis erit ad meridiem diei 21 Aprilis A. 1740 tempore medio sub meridiano Londinensi, vt sequitur.\\
+Longitudo solis apparens $0\,\m S$, $12°$, $43′$, $51″$\\
+Longitudo ☿ geocentrica $0\,\m S$, $11°$, $54′$, $30″$\\
+Latitudo mercurii geocentrica $0°$, $8′$, $44″$ Borealis.\\
+At ad meridiem diei sequentis, qui est 22 Aprilis tempore medio sub meridiano Londinensi pariter erit\\
+Longitudo solis apparens $0\,\m S$, $13°$, $41′$, $51″$\\
+Longitudo ☿ geocentrica $0\,\m S$, $11°$, $23′$, $58″$\\
+Latitudo ☿ geocentrica $0°$, $5′$, $15″$ australis.\\
+Vt inueniatur tempus coniunctionis ☉ et ☿, quo longitudines vtriusque fient aequales, apparet primum coniunctionem ante meridiem
+diei 21 Aprilis contingere debere. \page[112]{220}Namque excessus longitudinis solis super longitudinem mercurii illo meridie est $49′$,
+$21″$, sequenti vero meridie est excessus $2°$, $17′$, $\sic{83″}$.\note{Read $53″$: from $13°$, $41′$, $51″$ take $11°$, $23′$, $58″$;
+the difference used below, $1°$, $28′$, $32″$, agrees.} Tempore ergo 24 horarum mercurius a sole secundum longitudinem recedit per $1°$,
+$28′$, $32$. Hinc inueniri poterit tempus ante meridiem diei 21 Aprilis, quo ☿ a sole per spatium $49′$, $21″$ iam recessit per
+regulam auream
+\[1°,\ 28′,\ 32″:24^h=49′,\ 21″:13^h,\ 22′\]
+sub meridiano Londinensi ergo coniunctio ☿ cum sole continget Aprilis die $20:10^h$, $38′$ ideoque nocte cum sol iam occidit, ex quo
+haec coniunctio Londini non erit conspicua. Hic autem Petropoli haec coniunctio incidet in diem 21 Aprilis mane $0^h$. $58′$, hoc est mox
+post mediam noctem, tempore ciuili.\note{This takes $2^h$, $20′$ between the meridians of London and Petersburg; the difference is $2^h$,
+$1′$, which gives $0^h$, $39′$.} Verum Obdorae, quo Cel. De l'Isle Noster huius coniunctionis causa est profectus, haec coniunctio incidet
+in eundem diem 21 Aprilis secundum tempus ciuile mane $3^h$, $18′$ quo tempore isto loco sol iam supra horizontem versatur: ita vt ista
+coniunctio Obdorae conspicua esse debeat.
+
+\sect{103} Videamus iam, an in hac coniunctione ☿ vere in discum solis intret, et quousque se in solem immergere debeat. Ex locis
+computatis autem patet, latitudinis mutationem tempore 24 horarum esse $13′$, $59″$, vnde tempore $13^h$. $22′$ mutatio latitudinis erit
+$7′$, $47″$. Tempore igitur coniunctionis mercurii et solis, latitudo mercurii erit $16′$, $31″$;\note{With the latitude $10′$, $59″$ at
+the first noon (see the note to \S~100) the daily change is $16′$, $14″$ and the latitude at the conjunction $20′$, $1″$: by Euler's own
+elements Mercury passes well outside the sun.} vix igitur ac ne vix quidem mercurius solis discum attinget, quia latitudo mercurii minor
+non est, quam semidiameter solis apparens. Hoc autem intelligendum, quando spectator in centro terrae versaretur: quod si is autem in loco
+boreali constituatur, vbi hoc \page[113]{221}tempore solem prope horizontem cernit, propter parallaxin latitudo mercurii aliquantulum minor
+ipsi apparebit, atque differentia exsurget prope ad $8″$. Quamobrem Obdorae, vbi haec coniunctio, sole horizontem tenente, contingit,
+latitudo mercurii apparebit $16′$, $23″$. vnde si diameter solis apparens maior fuerit $32′$, $46″$, mercurius per solis discum transire
+conspicietur. Tabulae autem Astronomicae apparentem diametrum solis hoc tempore maiorem non ostendunt quam $32′$, ex quo concludendum est
+mercurium in hac coniunctione extra limbum solis versari debere. Scilicet momento coniunctionis, quo mercurius et centrum solis eandem
+tenent longitudinem; post coniunctionem autem, quia latitudo mercurii decrescit singulis horis $35″$; vna hora post coniunctionem latitudo
+mercurii erit $15′$, $48″$; atque tum mercurius secundum longitudinem a centro solis distabit $3′$, $41″$, in qua distantia solis latitudo
+adhuc maior quam $15′$, $34″$. Quod si autem inuestigemus, quam prope post coniunctionem mercurius ad centrum solis accedat, inueniemus
+minimam distantiam esse $16′$, $11″$, idque Obdorae, vbi sol prope horizontem hoc tempore spectatur, atque per parallaxin latitudo mercurii
+apparens diminuitur, quae distantia cum adhuc maior sit, quam semidiameter solis apparens, sequitur omnino secundum istas tabulas
+correctas, quibus sum vsus, mercurium per discum solis non esse transiturum.\note{The transit did take place. The mean elements of the
+planets as now known, used without perturbations, put the least distance of the centres at about $14′$, $44″$, inside a semidiameter of
+about $15′$, $53″$, near $23^h$ London time on 21 April old style (2 May 1740 new style): about a day later than the time found here.}
+
+\bigskip\hrule
+\end{document}

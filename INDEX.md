@@ -109,6 +109,7 @@
 | [128](transcripts/E128/E128.tex) | Methodus facilis computandi angulorum sinus ac tangentes tam naturales quam artificiales | Comm. Acad. Petrop. 11 (1750) | 194–230 | Claude, 2026-12-24 | 43 | 0 |
 | [129](transcripts/E129/E129.tex) | Investigatio curvarum quae evolutae sui similes producunt | Comm. Acad. Petrop. 12 (1750) | 3–52 | Claude, 2026-12-24 | 43 | 2 |
 | [130](transcripts/E130/E130.tex) | De seriebus quibusdam considerationes | Comm. Acad. Petrop. 12 (1750) | 53–96 | Claude, 2026-12-24 | 79 | 8 |
+| [131](transcripts/E131/E131.tex) | Emendatio tabularum astronomicarum per loca planetarum geocentrica | Comm. Acad. Petrop. 12 (1750) | 109–221 | Claude, 2026-12-24 | 55 | 4 |
 | [132](transcripts/E132/E132.tex) | Methodus viri celeberrimi Leonhardi Euleri determinandi gradus meridiani pariter ac paralleli telluris (by de Winsham) | Comm. Acad. Petrop. 12 (1750) | 224–231 | Claude, 2026-12-22 | 2 | 0 |
 | [133](transcripts/E133/E133.tex) | De superficie conorum scalenorum aliorumque corporum conicorum | Novi Comm. Acad. Petrop. 1 (1750) | 3–19 | Claude, 2026-12-22 | 10 | 2 |
 | [134](transcripts/E134/E134.tex) | Theoremata circa divisores numerorum | Novi Comm. Acad. Petrop. 1 (1750) | 20–48 | Claude, 2026-12-24 | 14 | 1 |
@@ -649,6 +650,7 @@
 | [707](transcripts/E707/E707.tex) | De insigni usu calculi imaginariorum in calculo integrali | Nova Acta Acad. Petrop. 12 (1801) | 3–21 | Claude (API), 2026-12-22 | 20 | 19 |
 | [708](transcripts/E708/E708.tex) | De formulis speciei mxx + nyy ad numeros primos explorandos idoneis earumque mirabilibus proprietatibus | Nova Acta Acad. Petrop. 12 (1801) | 22–46 | Opus 5.5, 2026-12-06 | 5 | 3 |
 | [709](transcripts/E709/E709.tex) | De evolutione potestatis polynomialis cuiuscunque (1 + x + x<sup>2</sup> + x<sup>3</sup> + x<sup>4</sup> + etc.)<sup>n</sup> | Nova Acta Acad. Petrop. 12 (1801) | 47–57 | Claude (API), 2026-12-22 | 5 | 5 |
+| [710](transcripts/E710/E710.tex) | Specimen transformationis singularis serierum | Nova Acta Acad. Petrop. 12 (1801) | 58–70 | Claude, 2026-12-24 | 11 | 3 |
 | [711](transcripts/E711/E711.tex) | Methodus nova ac facilis omnium aequationum algebraicarum radices non solum ipsas sed etiam quascumque earum potestates per series concinnas exprimendi | Nova Acta Acad. Petrop. 12 (1801) | 71–90 | Claude (API), 2026-12-22 | 12 | 19 |
 | [712](transcripts/E712/E712.tex) | De corporibus cylindricis incurvatis | Nova Acta Acad. Petrop. 12 (1801) | 91–100 | Claude (API), 2026-12-22 | 5 | 2 |
 | [713](transcripts/E713/E713.tex) | Investigatio trianguli in quo distantiae angulorum ab eius centro gravitatis rationaliter exprimantur | Nova Acta Acad. Petrop. 12 (1801) | 101–113 | Claude (API), 2026-12-22 | 11 | 4 |
