@@ -60,6 +60,7 @@
 | [62](transcripts/E062/E062.tex) | De integratione aequationum differentialium altiorum graduum | Miscellanea Berolinensia 7 (1743) | 193–242 | Claude, 2026-12-24 | 27 | 0 |
 | [63](transcripts/E063/E063.tex) | Démonstration de la somme de cette suite 1 + 1/4 + 1/9 + 1/16 + … | Journal littéraire d'Allemagne 2 (1743), read in Stäckel's reprint (Bibl. Math. 8, 1907) | 115–127 | Opus 5.5, 2026-12-06 | 5 | 2 |
 | [64](transcripts/E064/E064.tex) | Leonhardus Eulerus mathematicus acutissimus ad auctorem | Johannis Bernoulli Opera omnia 4 (1742) | 389 | Opus 5.6, 2026-12-22 | 0 | 0 |
+| [66](transcripts/E066/) | Theoria motuum planetarum et cometarum | Berlin, Ambrosius Haude (1744) | 1–188 | Claude, 2026-12-24 | 133 | 16 |
 | [67](transcripts/E067/E067.tex) | Beantwortung verschiedener Fragen über die Beschaffenheit, Bewegung und Würckung der Cometen | Berlin (1744) | 1–56 | Claude, 2026-12-24 | 9 | 0 |
 | [68](transcripts/E068/E068.tex) | Fortgesetzte Beantwortung der Fragen über die Beschaffenheit, Bewegung und Würckung der Cometen | Berlin, Haude, 1744 | 1–92 | Claude, 2026-12-24 | 17 | 4 |
 | [69](transcripts/E069/E069.tex) | De communicatione motus in collisione corporum sese non directe percutientium | Comm. Acad. Petrop. 9 (1744) | 50–76 | Opus 5.6, 2026-12-22 | 24 | 2 |
