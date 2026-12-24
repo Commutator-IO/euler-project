@@ -196,7 +196,7 @@
 | [232](transcripts/E232/E232.tex) | De motu corporum coelestium a viribus quibuscunque perturbato | Novi Comm. Acad. Petrop. 4 (1758) | 161–196 | Claude, 2026-12-24 | 11 | 1 |
 | [234](transcripts/E234/E234.tex) | Expériences pour déterminer la réfraction de toutes sortes de liqueurs transparentes | Mém. Acad. Berlin 12 (1758) | 235–266 | Claude, 2026-12-24 | 14 | 0 |
 | [235](transcripts/E235/E235.tex) | Sur l'action des scies | Mémoires de l'académie des sciences de Berlin 12 (1758) | 267–Tab. III | Claude (API), 2026-12-22 | 15 | 6 |
-| [236](transcripts/E236/E236.tex) | Exposition de quelques paradoxes dans le calcul intégral | Mém. Acad. Berlin 12 (1758) | 300–321 | Claude, 2026-12-24 | 32 | 0 |
+| [236](transcripts/E236/E236.tex) | Exposition de quelques paradoxes dans le calcul intégral | Mém. Acad. Berlin 12 (1758) | 300–321 | Claude, 2026-12-24 | 31 | 0 |
 | [238](transcripts/E238/E238.tex) | Sur la force des colonnes | Mém. Acad. Berlin 13 (1759) | 252–282 | Claude, 2026-12-24 | 29 | 23 |
 | [239](transcripts/E239/E239.tex) | Règles générales pour la construction des télescopes et des microscopes, de quelque nombre de verres qu'ils soient composés | Mém. Acad. Berlin 13 (1759) | 283–322 | Claude, 2026-12-24 | 25 | 2 |
 | [240](transcripts/E240/E240.tex) | Recherches sur les lunettes à trois verres qui représentent les objets renversés | Mém. Acad. Berlin 13 (1759) | 323–372 | Claude, 2026-12-24 | 61 | 0 |
