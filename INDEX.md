@@ -128,6 +128,7 @@
 | [183](transcripts/E183/E183.tex) | Part of a letter to the Rev. Mr. Caspar Wetstein, concerning the gradual approach of the Earth to the Sun | Phil. Trans. (1752) | 203–205 | Claude, 2026-12-22 | 0 | 0 |
 | [184](transcripts/E184/E184.tex) | Part of a Letter from Mr. Professor Euler to the Reverend Mr. Wetstein, concerning the Contraction of the Orbits of the Planets | Phil. Trans. 46 (1749–1750) | 356–359 | Claude, 2026-12-22 | 0 | 0 |
 | [190](transcripts/E190/E190.tex) | Consideratio quarumdam serierum, quae singularibus proprietatibus sunt praeditae | Novi Comment. Acad. Petrop. 3 (1750/1), 1753 | 86–108 | Claude (API), 2026-12-22 | 18 | 12 |
+| [191](transcripts/E191/E191.tex) | De partitione numerorum | Novi Comm. Acad. Petrop. 3 (1753) | 125–169 | Claude, 2026-12-24 | 41 | 4 |
 | [192](transcripts/E192/E192.tex) | Solutio problematis geometrici | Novi Comment. Acad. Petrop. 3 (1753) | 224–Tab. IV | Claude (API), 2026-12-22 | 6 | 1 |
 | [193](transcripts/E193/E193.tex) | De perturbatione motus planetarum ab eorum figura non sphaerica oriunda | Novi Comm. Acad. Petrop. 3 (1753) | 235–253 (238–239, 244–245 not in the scan) | Claude, 2026-12-24 | 22 | 4 |
 | [194](transcripts/E194/E194.tex) | De machinis in genere | Novi Comm. Acad. Petrop. 3 (1753) | 254–285 | Claude, 2026-12-24 | 27 | 0 |
@@ -170,6 +171,7 @@
 | [253](transcripts/E253/E253.tex) | De problematibus indeterminatis quae videntur plus quam determinata | Novi Comm. Acad. Petrop. 6 (1761) | 85–114 | Claude, 2026-12-24 | 12 | 2 |
 | [254](transcripts/E254/E254.tex) | De expressione integralium per factores | Novi Comm. Acad. Petrop. 6 (1761) | 115–154 | Claude, 2026-12-24 | 46 | 10 |
 | [255](transcripts/E255/E255.tex) | Solutio generalis quorundam problematum Diophantaeorum quae vulgo nonnisi solutiones speciales admittere videntur | Novi Comm. Acad. Petrop. 6 (1761) | 155–184 | Claude, 2026-12-24 | 36 | 7 |
+| [256](transcripts/E256/E256.tex) | Specimen de usu observationum in mathesi pura | Novi Comm. Acad. Petrop. 6 (1761) | 185–230 | Claude, 2026-12-24 | 28 | 1 |
 | [258](transcripts/E258/E258.tex) | Principia motus fluidorum | Novi Comm. Acad. Petrop. 6 (1761) | 271–311 | Claude, 2026-12-24 | 35 | 0 |
 | [259](transcripts/E259/E259.tex) | De motu et reactione aquae per tubos mobiles transfluentis | Novi Comment. Acad. Petrop. 6 (1756/7), 1761 | 312–Tab. V | Claude (API), 2026-12-22 | 11 | 6 |
 | [262](transcripts/E262/E262.tex) | Theoremata circa residua ex divisione potestatum relicta | Novi Comm. Acad. Petrop. 7 (1761) | 49–82 | Claude, 2026-12-24 | 10 | 4 |
