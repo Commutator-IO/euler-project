@@ -156,6 +156,7 @@
 | [241](transcripts/E241/E241.tex) | Demonstratio theorematis Fermatiani omnem numerum primum formae 4n+1 esse summam duorum quadratorum | Novi Comment. Acad. Petrop. 5 (1760) | 3–13 | Claude (API), 2026-12-22 | 2 | 2 |
 | [243](transcripts/E243/E243.tex) | Observatio de summis divisorum | Novi Commentarii Acad. Petrop. 5 (1760) | 59–74 | Claude (API), 2026-12-22 | 5 | 4 |
 | [244](transcripts/E244/E244.tex) | Demonstratio theorematis circa ordinem in summis divisorum observatum | Novi Comm. Acad. Petrop. 5 (1760) | 75–83 | Claude, 2026-12-22 | 10 | 2 |
+| [246](transcripts/E246/E246.tex) | Subsidium calculi sinuum | Novi Comm. Acad. Petrop. 5 (1760) | 164–204 | Claude, 2026-12-24 | 35 | 1 |
 | [247](transcripts/E247/E247.tex) | De seriebus divergentibus | Novi Comm. Acad. Petrop. 5 (1760) | 205–237 | Claude, 2026-12-24 | 22 | 5 |
 | [249](transcripts/E249/E249.tex) | De aptissima figura rotarum dentibus tribuenda | Novi Comm. Acad. Petrop. 5 (1760) | 299–Tab. III | Claude (API), 2026-12-22 | 12 | 6 |
 | [251](transcripts/E251/E251.tex) | De integratione aequationis differentialis (m dx)/√(1–x<sup>4</sup>) = (n dy)/√(1–y<sup>4</sup>) | Novi Comment. Acad. Petrop. 6 (1761) | 37–57 | Claude (API), 2026-12-22 | 5 | 10 |
@@ -166,6 +167,7 @@
 | [259](transcripts/E259/E259.tex) | De motu et reactione aquae per tubos mobiles transfluentis | Novi Comment. Acad. Petrop. 6 (1756/7), 1761 | 312–Tab. V | Claude (API), 2026-12-22 | 11 | 6 |
 | [262](transcripts/E262/E262.tex) | Theoremata circa residua ex divisione potestatum relicta | Novi Comm. Acad. Petrop. 7 (1761) | 49–82 | Claude, 2026-12-24 | 10 | 4 |
 | [264](transcripts/E264/E264.tex) | Demonstratio theorematis et solutio problematis in actis erud. Lipsiensibus propositorum | Novi Comm. Acad. Petrop. 7 (1761) | 128–162 | Claude, 2026-12-24 | 23 | 1 |
+| [265](transcripts/E265/E265.tex) | De aequationibus differentialibus secundi gradus | Novi Comm. Acad. Petrop. 7 (1761) | 163–202 | Claude, 2026-12-24 | 16 | 7 |
 | [267](transcripts/E267/E267.tex) | Extrait d'une lettre de M. Euler, écrite à M. du Hamel le 3 Février 1756 | Mém. Acad. Paris 1756 (1762) | 214–216 | Claude, 2026-12-22 | 0 | 0 |
 | [268](transcripts/E268/E268.tex) | Lettre de M. Euler à M. de la Grange | Mélanges de philosophie et de mathématique de la société royale de Turin 2 (1762) | 1–10 | Claude (API), 2026-12-22 | 6 | 3 |
 | [270](transcripts/E270/E270.tex) | Solutio problematis de investigatione trium numerorum, quorum tam summa quam productum nec non summa productorum ex binis sint numeri quadrati | Novi Comment. Acad. Petrop. 8 (1763) | 64–73 | Claude (API), 2026-12-22 | 2 | 2 |
@@ -222,6 +224,7 @@
 | [340](transcripts/E340/E340.tex) | Éclaircissemens plus détaillés sur la génération et la propagation du son, et sur la formation de l'écho | Mém. Acad. Berlin 21 (1767) | 335–363 | Claude, 2026-12-24 | 12 | 2 |
 | [345](transcripts/E345/E345.tex) | Integratio aequationis dx/√(A+Bx+Cx²+Dx³+Ex⁴) = dy/√(A+By+Cy²+Dy³+Ey⁴) | Novi Comm. Acad. Petrop. 12 (1768) | 3–16 | Claude, 2026-12-23 | 4 | 3 |
 | [346](transcripts/E346/E346.tex) | De arcubus curvarum aeque amplis eorumque comparatione | Novi Comm. Acad. Petrop. 12 (1768) | 17–41 | Claude, 2026-12-23 | 5 | 3 |
+| [347](transcripts/E347/E347.tex) | Evolutio generalior formularum comparationi curvarum inservientium | Novi Comm. Acad. Petrop. 12 (1768) | 42–86 | Claude, 2026-12-24 | 20 | 4 |
 | [349](transcripts/E349/E349.tex) | Disquisitio de vera lege refractionis radiorum diversicolorum | Novi Comm. Acad. Petrop. 12 (1768) | 166–194 | Claude, 2026-12-24 | 16 | 20 |
 | [350](transcripts/E350/E350.tex) | De novo microscopiorum genere ex sex lentibus composito | Novi Comm. Acad. Petrop. 12 (1768) | 195–223 | Claude, 2026-12-24 | 15 | 207 |
 | [352](transcripts/E352/E352.tex) | Remarques sur un beau rapport entre les séries des puissances tant directes que réciproques | Mémoires de l'académie des sciences de Berlin 17 (1768) | 83–106 | Claude (API), 2026-12-22 | 14 | 5 |
@@ -243,6 +246,7 @@
 | [390](transcripts/E390/E390.tex) | Considerationes de traiectoriis orthogonalibus | Novi Comm. Acad. Petrop. 14 (1770) | 46–71 | Claude, 2026-12-24 | 12 | 0 |
 | [391](transcripts/E391/E391.tex) | De formulis integralibus duplicatis | Novi Comm. Acad. Petrop. 14 (1770) | 72–103 (92–93 not in the scan) | Claude, 2026-12-24 | 7 | 2 |
 | [392](transcripts/E392/E392.tex) | Evolutio insignis paradoxi circa aequalitatem superficierum | Novi Comm. Acad. Petrop. 14 (1770) | 104–128 | Claude, 2026-12-24 | 15 | 3 |
+| [393](transcripts/E393/E393.tex) | De summis serierum numeros Bernoullianos involventium | Novi Comm. Acad. Petrop. 14 (1770) | 129–167 | Claude, 2026-12-24 | 23 | 0 |
 | [394](transcripts/E394/E394.tex) | De partitione numerorum in partes tam numero quam specie datas | Novi Comm. Acad. Petrop. 14 (1770) | 168–187 | Claude, 2026-12-23 | 6 | 2 |
 | [395](transcripts/E395/E395.tex) | De inventione quotcunque mediarum proportionalium citra radicum extractionem | Novi Comm. Acad. Petrop. 14 (1770) | 188–214 | Claude, 2026-12-24 | 11 | 2 |
 | [399](transcripts/E399/E399.tex) | Réflexions sur les diverses manières dont on peut représenter le mouvement de la lune | Mémoires de l'académie des sciences de Berlin [19] (1770) | 180–193 | Claude (API), 2026-12-22 | 6 | 0 |
@@ -395,6 +399,7 @@
 | [595](transcripts/E595/E595.tex) | Summatio fractionis continuae cuius indices progressionem arithmeticam constituunt dum numeratores omnes sunt unitates ubi simul resolutio aequationis Riccatianae per huiusmodi fractiones docetur | Opuscula analytica 2 (1785) | 217–239 | Claude, 2026-12-23 | 22 | 5 |
 | [596](transcripts/E596/E596.tex) | De summa seriei ex numeris primis formatae 1/3 – 1/5 + 1/7 + 1/11 – 1/13 – 1/17 + 1/19 + 1/23 – 1/29 + 1/31 etc. ubi numeri primi formae 4n–1 habent signum positivum, formae autem 4n+1 signum negativum | Opuscula analytica 2 (1785) | 240–256 | Claude, 2026-12-23 | 10 | 13 |
 | [597](transcripts/E597/E597.tex) | De seriebus potestatum reciprocis methodo nova et facillima summandis | Opusc. Anal. 2 (1785) | 257–274 | Opus 5.5, 2026-12-06 | 6 | 6 |
+| [598](transcripts/E598/E598.tex) | De insigni promotione scientiae numerorum | Opuscula analytica 2 (1785) | 275–314 | Claude, 2026-12-24 | 29 | 7 |
 | [599](transcripts/E599/E599.tex) | Solutio quaestionis ad calculum probabilitatis pertinentis: Quantum duo coniuges persolvere debeant, ut suis haeredibus post utriusque mortem certa argenti summa persolvatur | Opuscula analytica 2 (1785) | 315–330 | Claude, 2026-12-23 | 14 | 1 |
 | [600](transcripts/E600/E600.tex) | Solutio quarundam quaestionum difficiliorum in calculo probabilium | Opuscula analytica 2 (1785) | 331–346 | Claude, 2026-12-23 | 14 | 3 |
 | [601](transcripts/E601/E601.tex) | De symptomatibus quatuor punctorum, in eodem plano sitorum | Acta academiae scientiarum Petropolitanae 1782: I (1786) | 3–18 | Claude (API), 2026-12-22 | 11 | 1 |
