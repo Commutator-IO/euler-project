@@ -146,12 +146,14 @@
 | [220](transcripts/E220/E220.tex) | Réflexions sur un problème de geométrie traité par quelques geométres et qui est néanmoins impossible | Mémoires de l'académie des sciences de Berlin [10] (1756) | 173–199 | Claude (API), 2026-12-22 | 6 | 4 |
 | [221](transcripts/E221/E221.tex) | Recherches physiques sur la diverse réfrangibilité des rayons de lumière | Mémoires de l'académie des sciences de Berlin [10] (1756) | 200–226 | Claude (API), 2026-12-22 | 5 | 1 |
 | [224](transcripts/E224/E224.tex) | Avertissement | Mém. Acad. Berlin 10 (1756) | 346 | Claude, 2026-12-22 | 2 | 0 |
+| [230](transcripts/E230/E230.tex) | Elementa doctrinae solidorum | Novi Comm. Acad. Petrop. 4 (1758) | 109–140 | Claude, 2026-12-24 | 5 | 0 |
 | [231](transcripts/E231/E231.tex) | Demonstratio nonnullarum insignium proprieatatum, quibus solida hedris planis inclusa sunt praedita | Novi Comm. Acad. Petrop. 4 (1758) | 140–Tab. III | Claude (API), 2026-12-22 | 2 | 3 |
 | [235](transcripts/E235/E235.tex) | Sur l'action des scies | Mémoires de l'académie des sciences de Berlin 12 (1758) | 267–Tab. III | Claude (API), 2026-12-22 | 15 | 6 |
 | [238](transcripts/E238/E238.tex) | Sur la force des colonnes | Mém. Acad. Berlin 13 (1759) | 252–282 | Claude, 2026-12-24 | 29 | 23 |
 | [241](transcripts/E241/E241.tex) | Demonstratio theorematis Fermatiani omnem numerum primum formae 4n+1 esse summam duorum quadratorum | Novi Comment. Acad. Petrop. 5 (1760) | 3–13 | Claude (API), 2026-12-22 | 2 | 2 |
 | [243](transcripts/E243/E243.tex) | Observatio de summis divisorum | Novi Commentarii Acad. Petrop. 5 (1760) | 59–74 | Claude (API), 2026-12-22 | 5 | 4 |
 | [244](transcripts/E244/E244.tex) | Demonstratio theorematis circa ordinem in summis divisorum observatum | Novi Comm. Acad. Petrop. 5 (1760) | 75–83 | Claude, 2026-12-22 | 10 | 2 |
+| [247](transcripts/E247/E247.tex) | De seriebus divergentibus | Novi Comm. Acad. Petrop. 5 (1760) | 205–237 | Claude, 2026-12-24 | 22 | 5 |
 | [249](transcripts/E249/E249.tex) | De aptissima figura rotarum dentibus tribuenda | Novi Comm. Acad. Petrop. 5 (1760) | 299–Tab. III | Claude (API), 2026-12-22 | 12 | 6 |
 | [251](transcripts/E251/E251.tex) | De integratione aequationis differentialis (m dx)/√(1–x<sup>4</sup>) = (n dy)/√(1–y<sup>4</sup>) | Novi Comment. Acad. Petrop. 6 (1761) | 37–57 | Claude (API), 2026-12-22 | 5 | 10 |
 | [252](transcripts/E252/E252.tex) | Observationes de comparatione arcuum curvarum irrectificabilium | Novi Comm. Acad. Petrop. 6 (1761) | 58–84 | Claude, 2026-12-24 | 20 | 1 |
