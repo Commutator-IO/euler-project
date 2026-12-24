@@ -1,0 +1,966 @@
+% Transcription — Leonhard Euler, E603, « De descensu baculi super hypomochlio cylindrico fixo delabentis », Acta
+% Academiae Scientiarum Imperialis Petropolitanae 1782: I (written 1775, published 1786), pp. 117–156; Opera Omnia II.9,
+% pp. 239–270. The print has CYLINDRICO; the Euler Archive lists the work with « cylindro ».
+% From the scan of the original printing: Euler Archive,
+% https://scholarlycommons.pacific.edu/euler-works/603/ (archives/E603.pdf, 40 PDF pages: PDF p. n = p. n+116; order and
+% numbers checked on the running heads; no page missing). The plate with the figures is not in the scan.
+% Pass: Claude, 2026-12-24 — first pass, unchecked against the scan by a human.
+% Normalised: long s; words broken across lines and pages joined; capital letters of points and of quantities set in
+% italics like the rest of the formulas, though the print has them upright; the two forms of phi in the print set as one.
+% Signatures and catchwords left out. The printer's marginal references to the plate stand after the paragraph beside
+% which they are printed.
+% Scan: clear, small type of the fractions worn; readings in doubt: the coefficient 2 in the denominator of lambda, p. 146
+% (2 required by the calculation), and one digit of the table, p. 143.
+% Checked: the equations of §§. 1–23 and 51–73 derived again (sympy for §§. 62, 63, 69); every number of the two
+% approximate calculations §§. 24–34 and 40–50 and of §§. 71–72 computed again.
+% The equations of §. 23 integrated with steps of 0.0001'': the beam leaves the cylinder at t = 1.0998 (Euler 1.1815).
+% By the same integration it begins to creep forwards at about 0.3'', not « elapso demum dimidio minuto secundo » (p. 136).
+% Not checked: the figures; the Opera Omnia text.
+% Slips that seem Euler's own: p. 149, §. 62: in the denominator of lambda, after ddphi is eliminated, the coefficient of
+% dphi^2 should be (a-b)(bb+kk) - bss; the term -bss is lost, here, in the next two formulas and in the denominator of
+% §. 63. His special case §. 69, worked out directly, has it. P. 150, §. 63: +2aab should be -2aab. P. 144, §. 50:
+% dy/dt = 7.7785 should be 3.5635 (the term s dphi/dt sin phi added instead of subtracted). P. 137, §§. 36–38: the mean
+% rates of change over the interval are equated with the accelerations at its end, so that beta and B come out twice too
+% great; no consequence, since they are dropped (note).
+% Small errors of calculation: pp. 132 ff., 140–143 (notes).
+% Misprints kept with sic: see the notes.
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\enestrom{603}
+\worktitle{De descensu baculi super hypomochlio cylindrico fixo delabentis}
+\source{Acta Academiae Scientiarum Imperialis Petropolitanae 1782: I (1786)}
+\pages{117}{156}
+\newcommand{\head}[1]{\begin{center}{\large #1}\end{center}}
+\newcommand{\Cos}{\operatorname{cos.}}\newcommand{\Sin}{\operatorname{sin.}}
+\newcommand{\Tang}{\operatorname{tang.}}\newcommand{\Atag}{\operatorname{A\,tang.}}
+\newcommand{\pd}[2]{\left(\frac{#1}{#2}\right)}
+\raggedbottom\vfuzz=1pt
+\allowdisplaybreaks
+\emergencystretch=2.5em
+\begin{document}
+\page[1]{117}\begin{center}
+DE\\[3pt]
+{\LARGE DESCENSV BACVLI}\\[3pt]
+{\large SVPER HYPOMOCHLIO CYLINDRICO FIXO\\ DELABENTIS.}\\[8pt]
+Auctore\\[2pt]
+\textit{L. EVLERO.}
+\end{center}
+
+\head{\S.~1.}
+
+\noindent Referat tabula planum verticale, in quo detur circulus $CcA$, sectionem \sic{circuli}\note{Read \textup{cylindri}: it is the
+cylinder which is horizontal and fixed, as the next lines have it.} horizontalis fixi exhibens, super quo baculus $FfGg$ incumbens
+delabatur, qui elapso tempore $t$ situm teneat in figura repraesentatum, vbi circulum tangat in puncto $A$, ita vt, ducta per centrum
+circuli $C$ recta verticali $cCP$, baculus ab ea declinet angulo $cCA=\varphi$, ac ponatur radius huius circuli seu cylindri $CA=a$. Tum vero
+reperiatur baculi centrum grauitatis in $M$, vnde intra baculum secundum longitudinem ducatur recta $MB$, ita vt interuallum $AB$
+referat semicrassitiem baculi, quae vocetur $AB=b$, at breuitatis gratia ponatur distantia $CB=a+b=c$. Praeterea vero vocetur distantia
+$MB=s$, ex \page[2]{118}qua intelligitur, quovsque baculus labendo iam peruenerit; quandoquidem manifestum est, si tam angulus $cCA=\varphi$
+quam istud interuallum $MB=s$ euanescerent, tum baculum in puncto $c$ cylindro incumbere et in aequilibrio fore constitutum. Quibus
+positis quaestio huc redit, vt ad datum quoduis tempus $t$ tam angulus $\varphi$ quam interuallum $s$ assignari possit.
+
+\figureplace{Tab. I. Fig. 10 (in the margin beside the first lines of §.~1, p.~117).}
+
+\S.~2. Longitudinem baculi hic non in computum duco, quoniam per se euidens est, cum eius superior terminus $F$ cylindrum fuerit
+praetergressus, tum motum, cuius inuestigatio hic nobis est proposita, esse cessaturum, et baculum per solam grauitatem deorsum
+delapsurum. At vero in calculum potissimum ingreditur massa seu pondus totius baculi, quod littera $M$ designetur, quo ergo centrum
+grauitatis $M$ verticaliter deorsum nitetur. Praeter hanc vero vim baculus quoque sustinet pressionem, qua in puncto $A$ ad cylindrum
+apprimitur, et qua cylindrus in baculum secundum directionem $AB$ reagit, quae, quia non aliter nisi toto calculo absoluto determinari
+potest, tantisper littera $\Pi$ indicetur, ita vt iam baculus a duabus viribus sollicitari sit censendus: altera scilicet, qua centrum
+grauitatis $M$ deorsum vrgetur, quam posuimus $=M$; altera vero, qua in puncto $A$ secundum directionem $AB$ ad baculum normalem
+repellitur, quamque posuimus $=\Pi$. Insuper autem, nisi tam cylindrus quam baculus habeat superficiem perfectissime politam in $A$, vbi
+baculus super cylindro prorepit, dabitur frictio certae parti pressionis $\Pi$ aequalis, quae statuatur $=\lambda\Pi$, cuius directio
+erit recta $AF$. Denique ad motum gyratorium, quo baculus ciebitur, definiendum, sit eius mo\page[3]{119}mentum inertiae respectu axis
+horizontalis per centrum grauitatis $M$ transeuntis $=Mkk$.
+
+\S.~3. Quo autem motus, quem istae vires in baculo generabunt, per principia mechanica determinari possit, eum ad binas directiones
+fixas reuocari oportet; quem in finem ad rectam verticalem $cCP$ ex $M$ normaliter ducatur recta horizontalis $MP$, ita vt situs puncti
+$M$ determinetur per has duas coordinatas: $CP=x$ et $PM=y$, quibus scilicet opus est ad motum progressiuum centri grauitatis $M$
+inuestigandum. Pro motu autem gyratorio perspicuum est, praesentem baculi inclinationem ad horizontem aequalem esse ipsi angulo
+$cCA=\varphi$, qui, vti facile intelligitur, a viribus sollicitantibus continuo augetur.
+
+\S.~4. Hic autem primo videndum est, quomodo binae coordinatae $x$ et $y$ per binas variabiles stabilitas $\varphi$ et $s$ determinentur. Vbi
+quidem facile patet, fore
+\begin{gather*}
+CP=x=s\Sin\varphi-c\Cos\varphi\ \text{et}\\
+PM=y=s\Cos\varphi+c\Sin\varphi.
+\end{gather*}
+Deinde autem ad has duas directiones etiam vires sollicitantes reduci conuenit. Ac primo quidem vis grauitatis iam secundum ipsam
+directionem $CP$ agit: at vis $AB=\Pi$ per resolutionem praebet vim sursum tendentem $\Pi\Cos\varphi$, et vim secundum $PM$ agentem $=\Pi\Sin\varphi$;
+tertia vero vis frictionis $\lambda\Pi$ etiam vim praebet sursum vrgentem $=\lambda\Pi\Sin\varphi$ et vim horizontalem retro secundum $MP$ agentem
+$=\lambda\Pi\Cos\varphi$, sicque pro motu progressiuo centri grauitatis determinando secundum directionem verticalem $CP$ habebimus totam vim
+$=M-\Pi\Cos\varphi-\lambda\Pi\Sin\varphi$ et secundum directionem $PM=\Pi\Sin\varphi-\lambda\Pi\Cos\varphi$. Iam \page[4]{120}vero ex his viribus deducuntur sequentes binae
+aequationes differentio-differentiales:
+\begin{gather*}
+\text{I.}\ \frac{Mddx}{2gdt^2}=M-\Pi\Cos\varphi-\lambda\Pi\Sin\varphi;\\
+\text{II.}\ \frac{Mddy}{2gdt^2}=\Pi\Sin\varphi-\lambda\Pi\Cos\varphi;
+\end{gather*}
+vbi elementum temporis $dt$ sumtum est constans, et litera $g$ denotat altitudinem, ex qua grauia vno minuto secundo delabuntur,
+siquidem tempora in minutis secundis exprimere velimus.
+
+\S.~5. Deinde vero pro motu gyratorio determinando colligi debent momenta virium sollicitantium respectu centri grauitatis $M$, vbi
+quidem ex pondere $M$ nullum momentum oritur. Ex pressione autem $\Pi$ secundum directionem $\sic{MB}$\note{The pressure acts along
+$AB$, as in §§.~2 and 4; $MB$ is the arm of its moment.} agente momentum nascitur $=\Pi MB=\Pi s$, quo inclinatio ad horizontem
+augebitur. Ex frictione vero $\lambda\Pi$ secundum directionem $AF$ vrgente nascetur momentum $\lambda\Pi Mm=\lambda\Pi b$, quo adhuc
+inclinatio augeri est censenda. Atque hinc secundum principia motus, habebitur sequens aequatio differentialis secundi gradus:
+\[ \text{III.}\ \frac{Mkkdd\varphi}{2gdt^2}=\Pi s+\lambda\Pi b. \]
+
+\S.~6. Ante omnia igitur ex duabus prioribus aequationibus elidi oportet binas coordinatas $x$ et $y$; quare cum posuerimus
+\begin{align*}
+x&=s\Sin\varphi-c\Cos\varphi,\ \text{erit}\\
+dx&=ds\Sin\varphi+sd\varphi\Cos\varphi+cd\varphi\Sin\varphi\ \text{et}\\
+ddx&=dds\Sin\varphi+2dsd\varphi\Cos\varphi+sdd\varphi\Cos\varphi\\
+&\quad-sd\varphi^2\Sin\varphi+cdd\varphi\Sin\varphi+cd\varphi^2\Cos\varphi.
+\end{align*}
+\page[5]{121}Simili modo cum sit
+\begin{align*}
+y&=s\Cos\varphi+c\Sin\varphi,\ \text{erit}\\
+dy&=ds\Cos\varphi-sd\varphi\Sin\varphi+cd\varphi\Cos\varphi\ \text{et}\\
+ddy&=dds\Cos\varphi-2dsd\varphi\Sin\varphi-sdd\varphi\Sin\varphi\\
+&\quad-sd\varphi^2\Cos\varphi+cdd\varphi\Cos\varphi-cd\varphi^2\Sin\varphi.
+\end{align*}
+Quia autem hae formulae nimis sunt complicatae, quam vt in aequationes nostras priores eas induci consultum esset, per certas
+combinationes hinc concinniores formulas deriuemus; ac primo quidem erit
+\[ ddx\Sin\varphi+ddy\Cos\varphi=dds-sd\varphi^2+cdd\varphi, \]
+similique modo altera combinatio dabit
+\[ ddx\Cos\varphi-ddy\Sin\varphi=2dsd\varphi+sdd\varphi+cd\varphi^2. \]
+
+\S.~7. Pari vero modo binae aequationes priores inter se combinentur, ac prior combinatio dabit
+\[ \frac{M(ddx\Sin\varphi+ddy\Cos\varphi)}{2gdt^2}=M\Sin\varphi-\lambda\Pi, \]
+altera vero combinatio producet
+\[ \sic{M(ddx\Cos\varphi-ddy\Sin\varphi)}=M\Cos\varphi-\Pi. \]
+Quodsi\note{The divisor $2gdt^2$ of the first member has been left out.} ergo in his aequationibus valores ante inuentos
+substituamus, binae aequationes priores in formas abibunt sequentes:
+\begin{gather*}
+\text{I.}\ \frac{Mdds-Msd\varphi^2+Mcdd\varphi}{2gdt^2}=M\Sin\varphi-\lambda\Pi;\\
+\text{II.}\ \frac{2Mdsd\varphi+Msdd\varphi+Mcd\varphi^2}{2gdt^2}=M\Cos\varphi-\Pi;
+\end{gather*}
+quibus adiungi opportet tertiam iam ante inuentam
+\[ \text{III.}\ \frac{Mkkdd\varphi}{2gdt^2}=\Pi s+\lambda\Pi b. \]
+\page[6]{122}\S.~8. Tres igitur adepti sumus aequationes, ex quibus etiam tres incognitas, scilicet $s$, $\varphi$ et $\Pi$ definiri oportet.
+Ac primo quidem pressio $\Pi$ commodissime ex tertia aequatione ita determinatur, vt sit $\Pi=\frac{Mkkdd\varphi}{2gdt^2(s+\lambda b)}$, qui
+valor si in prioribus aequationibus substituatur, per $M$ diuidi poterit et ambae aequationes sequentes induent formas, postquam per
+$2gdt^2$ multiplicauerimus:
+\begin{gather*}
+\text{I.}\ dds-sd\varphi^2+cdd\varphi=2gdt^2\Sin\varphi-\frac{\lambda kkdd\varphi}{s+\lambda b};\\
+\text{II.}\ 2dsd\varphi+sdd\varphi+cd\varphi^2=2gdt^2\Cos\varphi-\frac{kkdd\varphi}{s+\lambda b};
+\end{gather*}
+sicque totum negotium huc est reductum, vt ex his duabus aequationibus binae nostrae incognitae $s$ et $\varphi$ eliciantur.
+
+\S.~9. Hic statim apparet elementum temporis $dt$ commode ex calculo extrudi posse. Prior enim aequatio per $\Cos\varphi$ et posterior per
+$-\Sin\varphi$ multiplicata iunctim praebent
+\begin{multline*}
+dds\Cos\varphi-sd\varphi^2\Cos\varphi+cdd\varphi\Cos\varphi-2dsd\varphi\Sin\varphi\\
+-sdd\varphi\Sin\varphi-cd\varphi^2\Sin\varphi=\frac{kkdd\varphi}{s+\lambda b}(\Sin\varphi-\lambda\Cos\varphi)
+\end{multline*}
+Verum etiamsi hinc tempus $t$ eliminatum videtur: tamen adhuc eius ratio reuera inest, quia eius elementum $dt$ constans est assumtum;
+quandoquidem ex hac demum conditione differentialia secunda $dds$ et $dd\varphi$ valores determinatos adipiscuntur; et hanc ob rem haec
+aequatio nullum nobis vsum praestari prorsus poterit.
+
+\S.~10. Cum igitur resolutio binarum aequationum inuentarum sine dubio maxime abstrusa sit censenda, plurimum intererit statum quaestionis
+ad maiorem simplicitatem reduci. Statuamus ergo ambas constantes $b$ et $c$ nihilo aequales; tum vero etiam a frictione mentem
+ab\page[7]{123}strahamus, ita vt sit $\lambda=0$; atque hoc casu binae aequationes resoluendae erunt
+\begin{gather*}
+\text{I.}\ dds-sd\varphi^2=2gdt^2\Sin\varphi;\\
+\text{II.}\ 2dsd\varphi+sdd\varphi=2gdt^2\Cos\varphi-\frac{kkdd\varphi}{s}.
+\end{gather*}
+
+\S.~11. Attendenti autem mox patebit, si harum aequationum prior per $2ds$, posterior vero per $2sd\varphi$ multiplicetur, summam earum, quae
+erit
+\begin{multline*}
+2dsdds+2sdsd\varphi^2+2ssd\varphi dd\varphi\\
+=4gdt^2(ds\Sin\varphi+sd\varphi\Cos\varphi)-2kkd\varphi dd\varphi
+\end{multline*}
+fore integrabilem, quippe integrale erit
+\begin{gather*}
+ds^2+ssd\varphi^2=4gsdt^2\Sin\varphi-kkd\varphi^2,\ \text{siue}\\
+ds^2+(ss+kk)d\varphi^2=4gdt^2(s\Sin\varphi+C)
+\end{gather*}
+in qua aequatione principium conseruationis virium viuarum continetur.
+
+\S.~12. Huic aequationi addatur prima in $s$ ducta et summa erit
+\[ d.\,sds+kkd\varphi^2=2gdt^2(3s\Sin\varphi+2C), \]
+quae ducatur in $2sds$, vt prodeat haec forma:
+\[ d.\,ssds^2+2kksdsd\varphi^2=2gdt^2(6s\Sin\varphi+4C)sds. \]
+At vero secunda aequatio ducta in $s$ praebet
+\[ d.\,ssd\varphi+kkdd\varphi=2gdt^2s\Cos\varphi, \]
+haec porro ducatur in $2ssd\varphi$, vt prodeat
+\[ d.\,s^4d\varphi^2+2kkssd\varphi dd\varphi=2gdt^2.\,2s^3d\varphi\Cos\varphi, \]
+quae aequatio ad praecedentem adiecta praebet
+\page[8]{124}\begin{align*}
+&d.\,ssds^2+d.\,s^4d\varphi^2+kkd.\,ssd\varphi^2\\
+&\quad=2gdt^2(2s^3d\varphi\Cos\varphi+6ssds\Sin\varphi+4Csds)\\
+&\quad=2gdt^2(d.\,2s^3\Sin\varphi+d.\,2Css),
+\end{align*}
+vnde manifesto deducitur hoc integrale:
+\[ ssds^2+s^4d\varphi^2+kkssd\varphi^2=4gdt^2(s^3\Sin\varphi+Css+D) \]
+sicque iam nacti sumus duas aequationes differentiales primi gradus, in quas introductae sunt duae constantes arbitrariae $C$ et $D$.
+
+\S.~13. Quaeramus ex vtraque aequatione inuenta valorem \sic{$2gdt^2$},\note{It is $4gdt^2$ that is drawn from both.} qui erit ex priore
+\[ 4gdt^2=\frac{ds^2+(ss+kk)d\varphi^2}{s\Sin\varphi+C}; \]
+ex posteriore vero colligitur
+\[ 4gdt^2=\frac{ssds^2+ss(ss+kk)d\varphi^2}{s^3\Sin\varphi+Css+D}, \]
+qui valores inter se aequati producent hanc aequationem:
+\begin{multline*}
+ds^2(s^3\Sin\varphi+Css+D)+(ss+kk)d\varphi^2(s^3\Sin\varphi+Css+D)\\
+=ssds^2(s\Sin\varphi+C)+ss(ss+kk)d\varphi^2(s\Sin\varphi+C).
+\end{multline*}
+Transferantur nunc termini ita, vt ex altera parte tantum $ds$, ex altera vero $d\varphi$ tantum reperiantur, eritque
+\[ D(ss+kk)d\varphi^2=\sic{Dds^2} \]
+quae\note{The transfer gives $D(ss+kk)d\varphi^2=-Dds^2$; it is this sign that makes the equation impossible unless $D=0$.} aequatio
+consistere nequit nisi sit $D=0$, hocque casu ambae aequationes a se inuicem non discrepant
+
+\S.~14. Talis autem aequatio integralis, principio virium viuarum innixa, nequidem generalius, admissa cylindri magnitudine et crassitie
+baculi erui potest, si scilicet etiam frictionis ratio habeatur. Verum, quamuis etiam alia combinatione integratio succederet: tamen
+hinc nihil \page[9]{125}plane emolumenti redundaret ad problema propositum resoluendum, quandoquidem ad solutionem perfectam ad minimum
+duplex integratio requireretur. Cum autem talem solutionem hactenus frustra tentassem, mihi quidem nulla alia via superesse videtur ad
+hunc motum cognoscendum, nisi vt ex ipsis aequationibus differentio-differentialibus solutionem per approximationes elicere conemur.
+
+\head{Determinatio motus quaesiti sine subsidio\\ integrationis.}
+
+\S.~15. Quoniam hoc Problema duabus aequationibus differentialibus secundi gradus continetur, eae quatuor constantes arbitrarias
+inuoluunt; vnde intelligimus, ad Problema penitus determinandum quatuor requiri conditiones ab arbitrio nostro pendentes, id quod etiam
+ipsa quaestionis natura declarat. Cum enim status initialis tanquam cognitus spectari debeat, is vtique quatuor rebus determinari
+deprehenditur. Primo enim non solum interuallum $BM=s$ datum habuerit valorem necesse est, sed etiam eius motus, quo primum procedere
+inceperit. Scilicet si motus a quiete inceperit, tum erit $\frac{ds}{dt}=0$; sin autem baculo initio iam certus motus fuerit impressus,
+hinc formula $\frac{ds}{dt}$ certum valorem nanciscetur. Deinde in ipso initio non solum angulum $cCA=\varphi$ certum valorem habuisse necesse
+est, sed etiam, ob motum impressum, celeritas angularis $\frac{d\varphi}{dt}$ datum quendam valorem accipiet: sicque valores initiales harum
+quatuor quantitatum: 1°.) $s$, 2°.) $\frac{ds}{dt}$, 3°.) $\varphi$, 4°.) $\frac{d\varphi}{dt}$, determinationem Problematis exhaurient, quibus
+cognitis totum negotium huc redit, vt ad quoduis tempus sequens valores earundem quatuor quantitatum assignentur.
+
+\page[10]{126}\S.~16. Constituto igitur statu initiali continuationem motus successiue per gradus prosequi conueniet, quem in finem tempus
+in particulas satis exiguas diuisum concipiamus, quarum singulas charactere differentiali $dt$ designare liceat, quas quidem tam paruas
+accipi oportet, vt variatio motus in singulis producta quasi infinite parua spectari possit. Cum igitur tempus in minutis secundis
+exprimi sumserimus, elementum $dt$ certam quandam partem exiguam vnius minuti secundi denotet, cuiusmodi pars si vna decima sufficere
+videatur, perpetuo nobis erit $dt=\frac{1}{10}$; fortassin etiam sufficiet ipsi $dt$ majorem fractionem tribui, nisi solutionem magis
+exactam desiderauerimus. Quo minus enim a veritate aberrare voluerimus, eo minores fractiones pro $dt$ assumi debebunt. Hoc enim modo,
+si pro initio cuiusque talis exigui interualli temporis quatuor memoratae quantitates $s$, $\frac{ds}{dt}$, $\varphi$, $\frac{d\varphi}{dt}$ fuerint
+cognitae, tum ex ipsis aequationibus differentialibus secundi gradus earundem quantitatum valores pro fine huius tempusculi colligere
+licebit, quorum ope deinceps sequentia tempuscula simili modo percurri poterunt.
+
+\S.~17. Quo autem haec operatio facilius institui liceat, ponamus $\frac{ds}{dt}=p$ et $\frac{d\varphi}{dt}=\theta$, vt sit $ds=pdt$ et
+$d\varphi=\theta dt$; tum vero ad quoduis tempus $t$ hos quatuor valores $s$, $p$, $\varphi$, $\theta$ tanquam cognitos tractemus, et ad tempus
+$t+dt$ eos per $s'$, $p'$, $\varphi'$ et $\theta'$ indicemus, atque ex natura differentialium statim patet fore
+\[ s'=s+ds=s+pdt\ \text{et}\ \varphi'=\varphi+\theta dt, \]
+qui ergo iam erunt cogniti. At vero simili modo erit
+\[ p'=p+dp\ \text{et}\ \theta'=\theta+d\theta \]
+\page[11]{127}vbi haec duo differentialia $dp$ et $d\theta$ ex aequationibus differentio-differentialibus elicere oportebit, ita vt hoc
+modo nulla plane integratione indigeamus. His autem valoribus inuentis eadem operatio facile pro sequentibus temporis particulis $dt$
+expediri poterit.
+
+\S.~18. Consideremus igitur nostras binas aequationes differentiales secundi gradus generalissimas, nulla plane adhibita restrictione,
+quae, posito $ds=pdt$, $d\varphi=\theta dt$, hincque
+\[ dds=dpdt=(p'-p)dt, \]
+similique modo
+\[ dd\varphi=d\theta dt=(\theta'-\theta)dt, \]
+ad sequentes formas redigentur:
+\begin{gather*}
+\text{I.}\ \frac{(p'-p)}{dt}-s\theta\theta+\frac{c(\theta'-\theta)}{dt}=2g\Sin\varphi-\frac{\lambda kk(\theta'-\theta)}{dt(s+\lambda b)},\\
+\text{II.}\ 2p\theta+\frac{s(\theta'-\theta)}{dt}+c\theta\theta=2g\Cos\varphi-\frac{kk(\theta'-\theta)}{dt(s+\lambda b)},
+\end{gather*}
+quae reducantur ad has:
+\begin{gather*}
+\text{I.}\ \frac{p'-p}{dt}+\frac{\theta'-\theta}{dt}\Bigl(c+\frac{\lambda kk}{s+\lambda b}\Bigr)=2g\Sin\varphi+s\theta\theta,\\
+\text{II.}\ \frac{\theta'-\theta}{dt}\Bigl(s+\frac{kk}{s+\lambda b}\Bigr)=2g\Cos\varphi-c\theta\theta-2p\theta,
+\end{gather*}
+ex quarum posteriore statim habetur
+\[ \frac{\theta'-\theta}{dt}=\frac{2g\Cos\varphi-c\theta\theta-2p\theta}{s+\frac{kk}{s+\lambda b}}
+=\frac{(2g\Cos\varphi-c\theta\theta-2p\theta)(s+\lambda b)}{s(s+\lambda b)+kk}, \]
+vnde colligitur valor ipsius $\theta'$. Tum vero si iste valor pro $\frac{\theta'-\theta}{dt}$ in priore aequatione substituatur, etiam
+quantitas $p'$ per mera elementa cognita cognoscetur, ita vt pro tempusculo sequente habeamus iterum quaternas quantitates $s'$, $\varphi'$,
+$p'$ et $\theta'$, quae cum per meros numeros exprimantur, eas iterum simpliciter per litteras $s$, $\varphi$, $p$ et $\theta$
+de\page[12]{128}signare licebit, ex quibus simili modo earum valores pro tempusculo insequente, siue ad tempus $t+2dt$ definiri poterunt.
+Tales igitur operationes haud difficulter eo vsque continuare licebit, donec baculus a cylindro penitus fuerit delapsus.
+
+\S.~19. Hic autem duo occurrunt casus, quibus motus iste complicatus cessabit: alter locum habet si interuallum $BM=s$ toti portioni
+baculi $MF$ euadit aequalis, quod si euenerit, baculus cylindrum deserens motum conceptum libere prosequetur, quatenus scilicet a sola
+grauitate sollicitabitur. At vero etiam euenire potest, si portio baculi $MF$ fuerit longior, vt baculus etiam, antequam punctum $F$ vsque
+ad $A$ pertingat, cylindrum deserat, id quod continget, quando pressio in puncto $A$, quam posuimus $=\Pi$, euanescet; quare cum
+inuenerimus
+\[ \Pi=\frac{Mkkdd\varphi}{2gdt^2(s+\lambda b)}=\frac{Mkk(\theta'-\theta)}{2gdt(s+\lambda b)}, \]
+hoc eueniet quando fiet $\theta'-\theta=0$; motus igitur hoc casu eo vsque durabit, quoad fiat
+\begin{gather*}
+(2g\Cos\varphi-c\theta\theta-2p\theta)(s+\lambda b)=0,\ \text{siue}\\
+2g\Cos\varphi-c\theta\theta-2p\theta=0,\ \text{siue}\\
+2g\Cos\varphi=\theta(c\theta+2p),
+\end{gather*}
+quod, cum angulus $\varphi$ continuo crescat, ideoque $\Cos\varphi$ decrescat, ex altera vero parte tam $\theta$ quam $p$ continuo crescant, mox
+euenire debebit, nisi forte iam ante terminus $F$ supra $A$ fuerit praeterlapsus.
+
+\S.~20. Cum hic sit $p=\frac{ds}{dt}$, littera $p$ denotabit celeritatem progressiuam centri grauitatis baculi $M$, quatenus
+\page[13]{129}secundum longitudinem $BM$ promouetur, quam, ob gravitatem, continuo crescere manifestum est; tum vero
+$\frac{dds}{dt^2}=\frac{(p'-p)}{dt}$ exprimet accelerationem huius motus; deinde vero littera $\theta=\frac{d\varphi}{dt}$ exprimit celeritatem
+angularem, qua baculus circa centrum cylindri $C$ quouis momento gyratur siue supra horizontem eleuatur; tum vero formula
+$\frac{\theta'-\theta}{dt}$ accelerationem huius motus gyratorii denotabit. Quando ergo ista acceleratio cessabit, baculus non amplius
+cylindro incumbet, sed motu gyratorio iam concepto cylindrum penitus deseret, totusque baculus a vi grauitatis praecipitabitur, cuius
+motus determinatio nulla amplius laborat difficultate.
+
+\S.~21. Denique etiam circa frictionem quaedam hic sunt animaduertenda, quoniam frictio eatenus tantum habet locum, quatenus baculus super
+puncto $A$ prorepit; si enim tantum voluendo super cylindro procederet, nullam frictionem pateretur. Quamobrem hic necesse est in
+celeritatem inquirere, qua baculus super cylindro prorepit. Ad tempus igitur $t$ tangat baculus cylindrum in $A$, sitque $Am=s$; elapso
+autem tempore $dt$ fiat contactus in $a$, existente angulo $ACa=d\varphi$, sitque $am'=s+ds$, eritque, ob radium cylindri $CA=a$ et arculum
+$Aa=ad\varphi$, distantia $Am'=s+ds+ad\varphi$, vnde si aufferatur distantia $Am=s=\alpha m'$, remanebit spatiolum
+$a\alpha$,\note{What remains is $A\alpha=ds+ad\varphi$, not $a\alpha=ds$; the condition which follows is drawn from $A\alpha$.} per quod punctum
+baculi $A$ interea processit; vnde patet, frictionem tum demum cessare, quando fuerit $ad\varphi+ds=0$, quod igitur nunquam eueniet, nisi
+initio baculo motus contrarius fuerit impressus. Hoc enim casu excluso vtraque celeritas $\frac{ds}{dt}$ et $\frac{d\varphi}{dt}$ positiuum
+habebit valorem.
+
+\figureplace{Tab. I. Fig. 9 (in the margin of p.~129, beside the words \textup{Ad tempus igitur $t$}).}
+
+\page[14]{130}\S.~22. Quod si iam haec calculi praecepta ad casus determinatos, quibus scilicet omnia elementa status initialis per
+numeros absolutos fuerint data, accommodare velimus, circa quantitates singulas, quae hic occurrunt, ratione vnitatum, ad quas
+referantur, quaedam sunt monenda. Ac primo quidem mensuram temporis iam stabiliuimus, quippe quam in minutis secundis exprimi assumimus.
+Deinde vero angulos $\varphi$ et $\theta$ in partibus radii, qui etiam vnitate designari solet, exprimi sumamus, quos ergo, dum eorum sinus et
+cosinus accipiuntur, ante ad mensuras solitas per gradus et minuta exprimi oportebit. Quantitates tandem longitudinales $s$ et $p$,
+pariter ac altitudinem $g$, in mensuris consuetis, veluti pedibus, exhibere licebit; vbi quidem, in gratiam calculi, eiusmodi pedes
+assumi conueniet, quorum 16 praebeant altitudinem lapsus $g$. His igitur praenotatis aliquem casum specialem per calculum euoluamus,
+cuius fortasse tractatio sternere viam poterit ad solutionem completam nostri Problematis propositi.
+
+\head{Descriptio casus specialis\\[2pt] {\normalsize hac methodo euoluendi.}}
+
+\S.~23. Sit baculus, seu potius trabs, parallelepipedum 12 pedes longum, cuius dimidia crassities sit semipedis (latitudo enim non in
+computum ingreditur). Centrum grauitatis autem in medium cadat, ita vt eius distantia ab vtroque termino sit 6 pedum, cuius quadrati
+triens 12 dabit valorem ipsius $kk$,\note{Strictly $kk=12+\frac13bb=12\frac{1}{12}$ for the thickness here assumed; the difference is
+neglected.} existente dimidia crassitie $b=0{,}5$ pedis; tum vero sit etiam diameter cylindri horizontalis, super quo trabs delabitur,
+vnius pedis, eiusque radius $CA=0{,}5$ et interuallum $BC=a+b=c=1$ ped.\ \page[15]{131}existente altitudine $g=16$ pedum; tum vero trabs
+initio cylindro ita horizontaliter in puncto $c$ imponatur, vt eius centrum grauitatis $M$ ad dextram promineat, interuallo $=0{,}5$ ped.\
+ex quo situ dimissa, incipiat delabi, ita vt initio ipso fuerit $s=0{,}5$; $p=0$; $\varphi=0$ et $\theta=0$. Pro quouis ergo tempore elapso $=t$
+habebuntur istae duae aequationes:
+\begin{gather*}
+\text{I.}\ \frac{\theta'-\theta}{dt}=\frac{(32\Cos\varphi-\theta\theta-2p\theta)s}{ss+12};\\
+\text{II.}\ \frac{p'-p}{dt}=32\Sin\varphi+s\theta\theta-\Bigl(\frac{\theta'-\theta}{dt}\Bigr);
+\end{gather*}
+vbi frictionem calculi commodioris gratia penitus negleximus.
+
+\S.~24. Incipiamus igitur ab ipso initio motus, quo sit tempus $t=0$, et quia hoc momento habetur $s=0{,}5$, $p=0$ $\varphi=0$ et $\theta=0$,
+habebimus $\frac{\theta'-\theta}{dt}=\frac{64}{49}=1{,}306$, hincque $\frac{p'-p}{dt}=-1{,}306$, sicque erit $p'=-1{,}306.\,dt$ et
+$\theta'=+1{,}306.\,dt$, tum vero erit $s'=0{,}5$ et $\varphi'=0$.
+
+\S.~25. Sumamus nunc primum temporis interuallum $dt=\frac{1}{10}$ sec.\ et quatuor elementa pro tempusculo sequente erunt
+\[ s=0{,}5;\ p=-0{,}1306,\ \varphi=0,\ \theta=0{,}1306, \]
+vnde colligetur
+\[ \frac{\theta'-\theta}{dt}=\sic{1{,}3601},\ \frac{p'-p}{dt}=-1{,}2976, \]
+hinc igitur fiet
+\begin{align*}
+s'&=s+pdt=0{,}5-0{,}1306.\,dt;\\
+p'&=-0{,}1306-1{,}2976.\,dt;\\
+\varphi'&=0+0{,}1306.\,dt;\\
+\theta'&=0{,}1306+1{,}3061.\,dt.
+\end{align*}
+
+\S.~26. Sumamus denuo $dt=\frac{1}{10}$, atque ad tempus $t=\frac15$ sec.\ elementa nostri calculi erunt
+\page[16]{132}\[ s=0{,}4869,\ p=-0{,}2603,\ \varphi=0{,}0131,\ \theta=0{,}2612, \]
+sicque erit $\varphi=\sic{45°}$.\note{Read $45'$: $0{,}0131$ of the radius is 45 minutes, and the calculation is made with that angle.}
+Calculum igitur vt ante prosequendo reperiemus
+\[ \frac{\theta'-\theta}{dt}=1{,}2759,\ \frac{p'-p}{dt}=-0{,}8235, \]
+erit ergo
+\begin{align*}
+s'&=0{,}4869-0{,}2603.\,dt;\\
+p'&=-0{,}2603-0{,}8235.\,dt;\\
+\varphi'&=0{,}0131+0{,}2612.\,dt;\\
+\theta'&=0{,}2612+1{,}2759.\,dt.
+\end{align*}
+
+\S.~27. Sumamus nunc denuo $dt=\frac{1}{10}$, et ad tempus $t=\frac{3}{10}''$ elementa calculi erunt
+\[ s=0{,}4609,\ p=-0{,}3426,\ \varphi=0{,}0392,\ \theta=0{,}3888, \]
+sicque erit $\varphi=2°.\,15'$, quia portio $0{,}026$ respondet $1°.\,30'$. Hinc igitur reperietur
+\[ \frac{\theta'-\theta}{dt}=1{,}2111,\ \frac{p'-p}{dt}=0{,}1149. \]
+Hinc ergo erit
+\begin{align*}
+s'&=0{,}4609-0{,}3426.\,dt;\\
+p'&=-0{,}3426+0{,}1149.\,dt;\\
+\varphi'&=2°.\,15\supplied{'}+0{,}3888.\,dt;\\
+\theta'&=0{,}3888+1{,}2111.\,dt.
+\end{align*}
+
+\S.~28. Statuamus denuo $dt=\frac{1}{10}$, vt tempus ab initio elapsum sit $\frac25''$, et elementa nostra erunt
+\[ s=0{,}4266,\ p=-0{,}3311,\ \varphi=0{,}0781,\ \theta=0{,}5099, \]
+vnde calculo instituto reperitur
+\[ \frac{\theta'-\theta}{dt}=1{,}1199\ \text{et}\ \frac{p'-p}{dt}=1{,}4942,\ \text{vnde fit} \]
+\page[17]{133}\begin{align*}
+s'&=0{,}4266-0{,}3311.\,dt;\\
+p'&=-0{,}3311+1{,}4942.\,dt;\\
+\varphi'&=4°.\,29'+0{,}5099.\,dt;\\
+\theta'&=0\supplied{,}5099+1{,}1199.\,dt.
+\end{align*}
+
+\S.~29. Statuatur denuo $dt=\frac{1}{10}$, et elementa pro tempore $t=\frac{5}{10}''$ ita se habebunt:
+\[ s=0{,}3935,\ p=-0{,}1817,\ \varphi=7°.\,25',\ \theta=0{,}6219, \]
+quibus inuentis calculo consueto instituto fiet
+\[ \frac{\theta'-\theta}{dt}=1{,}0221\ \text{et}\ \frac{p'-p}{dt}=3{,}2608, \]
+vnde fit
+\begin{align*}
+s'&=0{,}3935-0{,}1817.\,dt\\
+p'&=-0{,}1817+3{,}2608.\,dt,\\
+\varphi'&=7°.\,25'+0{,}6219.\,dt,\\
+\theta'&=0{,}6219+1{,}0221.\,dt.
+\end{align*}
+
+\S.~30. Denuo statuatur $dt=\frac{1}{10}$, et pro tempore $=\frac{6}{10}''$ elementa ita erunt comparata:
+\[ s=0{,}3753,\ p=0{,}1444,\ \varphi=10°.\,59',\ \theta=0{,}7241, \]
+quibus inuentis calculo pro inuestigandis nouis $p'$ et $\theta'$ instituto habemus
+\[ \frac{\theta'-\theta}{dt}=0{,}9484\ \text{et}\ \frac{p'-p}{dt}=5{,}3451, \]
+vnde colligitur
+\begin{align*}
+s'&=0{,}3753+0{,}1444.\,dt,\\
+p'&=0{,}1444+5{,}3451.\,dt,\\
+\varphi'&=10°.\,59'+0{,}7241.\,dt,\\
+\theta'&=0{,}7241+0{,}9484.\,dt.
+\end{align*}
+
+\page[18]{134}\S.~31. Sumatur iterum $dt=\frac{1}{10}$, vt pro temporis momento $\frac{7}{10}''$ elementa fiant
+\[ s=0{,}3897,\ p=0{,}6789,\ \varphi=15°.\,8'\ \text{et}\ \theta=0{,}8189. \]
+Calculum ergo vt ante prosequendo elicimus
+\[ \frac{\theta'-\theta}{dt}=0{,}9334,\ \frac{p'-p}{dt}=7{,}6821, \]
+vnde orietur
+\begin{align*}
+s'&=0{,}3897+0{,}6789.\,dt,\\
+p'&=0{,}6789+7{,}6821.\,dt,\\
+\varphi'&=15°.\,8'+0{,}8189.\,dt,\\
+\theta'&=0{,}8189+0{,}9334.\,dt.
+\end{align*}
+
+\S.~32. Quoniam motus iam regularior fieri incipit quam initio, nunc interuallum $dt$ augere poterimus: sumamus ergo $dt=\frac15''$,
+atque elapso tempore $\frac{9}{10}''$ erit
+\[ s=0{,}5255,\ p=2{,}2153,\ \varphi=24°.\,33',\ \theta=1{,}0056, \]
+vnde fit
+\[ \frac{\theta'-\theta}{dt}=1{,}0141\ \text{et}\ \frac{p'-p}{dt}=12{,}8129, \]
+quocirca fiet
+\begin{align*}
+s'&=0{,}5255+2{,}2153.\,dt,\\
+\varphi'&=24°.\,33'+1{,}0056.\,dt,\\
+p'&=2{,}2153+12{,}8129.\,dt,\\
+\theta'&=1{,}0056+1{,}0141.\,dt.
+\end{align*}
+
+\S.~33. Sit iterum $dt=\frac15''$, ita vt elapso tempore $t=1\frac{1}{10}$ elementa nostra sint
+\[ s=0{,}9686,\ p=4{,}7779,\ \varphi=36°.\,9',\ \theta=1{,}2084, \]
+quibus inuentis porro colligitur
+\[ \frac{\theta'-\theta}{dt}=0{,}9606\ \text{et}\ \frac{p'-p}{dt}=19{,}3306, \]
+hinc porro nanciscemur
+\page[19]{135}\begin{align*}
+s'&=0{,}9686+4{,}7779.\,dt,\\
+p'&=4{,}7779+19{,}3306.\,dt,\\
+\varphi'&=36°.\,9'+1{,}2084.\,dt,\\
+\theta'&=1{,}2084+0{,}9606.\,dt.
+\end{align*}
+
+\S.~34. Adhuc sumatur $dt=\frac15''$, et elapso tempore $1\frac{3}{10}''$ elementa nostra erunt
+\[ s=1{,}9242,\ p=8{,}6440,\ \varphi=50°.\,8',\ \theta=1{,}4005, \]
+ex quibus, si secundum praecepta data computemus, formula
+\[ 32\Cos\varphi-\theta(\theta+2p) \]
+iam fit negatiua; vnde intelligitur, trabem iam ante hoc tempus $1\frac{3}{10}''$ cylindrum penitus deseruisse et nunc motu libero per
+solam grauitatem delabi, pro motu quem centrum grauitatis hoc momento iam concepit; tum vero etiam motum gyratorium, quem hoc momento
+habuit, perpetuo conseruabit, cuius celeritas angularis cum sit
+\[ \frac{d\varphi}{dt}=\theta=1{,}4005, \]
+singulis minutis secundis angulum conficiet hoc numero expressum. Quamobrem singulis minutis secundis motu angulari per angulum
+$80°.\,12'$ gyrabitur.
+
+\S.~35. Haec quidem determinatio motus non mediocriter a veritate aberrabit, propterea quod temporis interualla nimis magna sunt assumta,
+quandoquidem circa finem nostra elementa nimis magnas mutationes sunt passa, quam vt motus vniformis per vnum interuallum pro aequabili
+haberi posset. Interim tamen, neglectis minutiis, hinc satis distinctam nanciscimur ideam motus quo nostra trabs delabetur. Hinc enim
+discimus, statim ab initio trabem tardissime ad motum concitari, atque adeo, dum su\page[20]{136}per cylindro inclinatur, in contactu $A$
+retro repere. Cum enim celeritas prorepens supra inuenta sit
+\[ \frac{ds}{dt}+\frac{\frac12d\varphi}{dt}=p+\tfrac12\theta, \]
+ab initio per aliquod tempus haec quantitas, seu eius duplum $\theta+2p$ mansit negatiuum, atque videmus elapso demum dimidio minuto
+secundo baculum antrorsum repere incipere, a quo tempore satis prompte descendendo prolabitur. Caussa huius phoenomeni in eo est sita:
+quod centrum grauitatis $M$ circa initium alium motum concipere nequit, nisi verticalem, eumque adeo lentissimum; tum enim demum, quando
+trabs iam satis notabilem inclinationem est nacta, motum horizontalem recipere potest.
+
+\head{Emendatio Solutionis praecedentis.}
+
+\S.~36. Quo autem aberratio istius methodi a veritate diminuatur, calculum sequenti modo institui conueniet, vbi quidem eidem exemplo
+determinato insistemus. Ponamus ad tempus $=t$ ab initio elapsum iam hos valores esse inuentos: $p=e$, $s=f$, $\theta=\varepsilon$ et
+$\varphi=\zeta$, tum vero elapso insuper tempusculo $=\tau$ haec elementa abire in $p'$, $s'$, $\theta'$ et $\varphi'$, ad quorum valores
+inuestigandos statuamus $p'=e+A\tau+B\tau\tau$, vnde cum sit $s'=\int p'd\tau$, fiet
+\[ \sic{s}=f+e\tau+\tfrac12A\tau\tau+\tfrac13B\tau^3. \]
+Simili\note{Read $s'$ in the first member.} modo sit $\theta'=\varepsilon+\alpha\tau+\beta\tau\tau$, vnde colligitur
+\[ \varphi'=\zeta+\varepsilon\tau+\tfrac12\alpha\tau\tau+\tfrac13\beta\tau^3, \]
+vbi quidem sumamus angulum $\zeta$ more solito in gradibus et minutis dari, partes autem adiectas
+$\varepsilon\tau+\sic{\frac12\tau\tau}+\frac13\beta\tau^3$\note{Read $\frac12\alpha\tau\tau$.} in partibus radii exprimi, vt hinc fiat
+\page[21]{137}\begin{align*}
+\Sin\varphi'&=\Sin\zeta\Cos(\varepsilon\tau+\tfrac12\alpha\tau\tau+\tfrac13\beta\tau^3)\\
+&\quad+\Cos\zeta\Sin(\varepsilon\tau+\tfrac12\alpha\tau\tau+\tfrac13\beta\tau^3)\ \text{et}\\
+\Cos\varphi'&=\Cos\zeta\Cos(\varepsilon\tau+\tfrac12\alpha\tau\tau+\tfrac13\beta\tau^3)\\
+&\quad-\Sin\zeta\Sin(\varepsilon\tau+\tfrac12\alpha\tau\tau+\tfrac13\beta\tau^3).
+\end{align*}
+
+\S.~37. Quia autem in hac euolutione non vltra secundam potestatem ipsius $\tau$ ascendere conuenit, erit
+\begin{gather*}
+\Cos(\varepsilon\tau+\tfrac12\alpha\tau\tau+\tfrac13\beta\tau^3)=1-\tfrac12\varepsilon\varepsilon\tau\tau\ \text{et}\\
+\Sin(\varepsilon\tau+\tfrac12\alpha\tau\tau+\tfrac13\beta\tau^3)=\varepsilon\tau+\tfrac12\alpha\tau\tau,
+\end{gather*}
+sicque habebimus
+\begin{gather*}
+\Sin\varphi'=(1-\tfrac12\varepsilon\varepsilon\tau\tau)\Sin\zeta+(\varepsilon\tau+\tfrac12\alpha\tau\tau)\Cos\zeta\ \text{et}\\
+\Cos\varphi'=(1-\tfrac12\varepsilon\varepsilon\tau\tau)\Cos\zeta-(\varepsilon\tau+\tfrac12\alpha\tau\tau)\Sin\zeta,
+\end{gather*}
+quibus substitutis in ambabus nostris aequationibus supra exhibitis et ad hunc casum accommodatis:
+\begin{gather*}
+\frac{\theta'-\theta}{\tau}=\frac{(32\Cos\varphi'-\theta'(\theta'+2p'))s'}{s's'+12}\ \text{et}\\
+\frac{p'-p}{\tau}=32\Sin\varphi'+s'\theta'\theta'-\frac{(\theta'-\theta)}{\tau},
+\end{gather*}
+habebimus
+\[ \frac{\theta'-\theta}{\tau}=\alpha+\beta\tau\ \text{et}\ \frac{p'-p}{\tau}=A+B\tau. \]
+
+\S.~38. Incipiamus\note{The two equations just set up put the mean rates
+$\frac{\theta'-\theta}{\tau}$, $\frac{p'-p}{\tau}$ over the interval equal to the accelerations at its end, which are
+$\alpha+2\beta\tau$ and $A+2B\tau$; $\beta$ and $B$ would come out twice too great. Nothing depends on it, since these terms are
+thrown away below.} igitur a formula
+\[ \frac{\theta'-\theta}{\tau}=\frac{(32\Cos\varphi'-\theta'(\theta'+2p')\supplied{)}s'}{s's'+12}, \]
+vbi cum ad partem sinistram tempus $\tau$ non vltra primam dimensionem assurgat, etiam in dextra parte altiores potestates reiiciamus.
+Hinc cum sit
+\begin{gather*}
+32\Cos\varphi'=32\Cos\zeta-32\varepsilon\tau\Sin\zeta\ \text{et}\\
+\theta'+2p'=\varepsilon+2e+(\alpha+2A)\tau,
+\end{gather*}
+\page[22]{138}ducatur postrema aequatio in $\theta'=\sic{\varepsilon}$\note{Read $\theta'=\varepsilon+\alpha\tau$: the product is made with it.}
+prodibitque
+\[ \theta'(\theta'+2p')=\varepsilon\varepsilon+2e\varepsilon+\tau(2\alpha\varepsilon+2A\varepsilon+2\alpha e). \]
+Quia vero etiam haec euolutio nimis fieret molesta, etiam primam potestatem $\tau$ reiiciamus, atque hinc obtinebimus
+\[ \frac{\theta'-\theta}{\tau}=\alpha=\frac{(32\Cos\zeta-\varepsilon(\varepsilon+2e))f}{ff+12}. \]
+Ex priore vero aequatione eodem modo elicimus
+\[ \sic{p'-p}=A=32\Sin\zeta+\varepsilon\varepsilon f-\alpha. \]
+Inuentis\note{Read $\frac{p'-p}{\tau}$.} autem his duobus valoribus $\alpha$ et $A$ habebimus pro tempore $t+\tau$ ista elementa:
+\begin{align*}
+s'&=f+e\tau+\tfrac12A\tau\tau;\\
+\varphi'&=\zeta+\varepsilon\tau+\tfrac12\alpha\tau\tau;\\
+p'&=e+A\tau;\\
+\theta'&=\varepsilon+\alpha\tau.
+\end{align*}
+
+\S.~39. Hac ergo methodo praecedens solutio ita rectificatur, vt cum supra tantum sumsissemus $s'=s+pdt$, vbi $s$ respondet ipsi $f$ et
+$dt$ ipsi $\tau$, siue $s'=f+e\tau$: hic valore accuratiore vtamur, scilicet
+\[ s'=f+e\tau+\tfrac12\sic{\alpha}\tau\tau; \]
+similique\note{Read $\frac12A\tau\tau$, as in §.~38.} modo cum ante habuissemus $\varphi'=\varphi+\theta dt$, nunc habemus
+\[ \varphi'=\zeta+\varepsilon\tau+\tfrac12\alpha\tau\tau, \]
+vnde etiam sine errore interuallo temporis $\tau$ fortasse maiores valores tribuere licebit, id quod ex quantitate terminorum
+$\frac12A\tau\tau$ et $\frac12\alpha\tau\tau$ diiudicari poterit, vt scilicet altiores potestates sequentes sine errore negligi queant.
+
+\S.~40. Quod si ergo hac methodo correcta ipsum praecedentem casum euoluere velimus et ab ipso initio inchoemus, vbi erat $f=\frac12$,
+$e=0$, $\zeta=0$ et $\varepsilon=0$, ex no\page[23]{139}stris formulis colligemus $\alpha=1{,}3061$ et $A=-1{,}3061$, sicque pro tempore
+$\tau$ habebimus:
+\begin{align*}
+s'&=\tfrac12-0{,}6530.\,\tau\tau;&p'&=-1{,}3061.\,\tau,\\
+\varphi'&=0{,}6530.\,\tau\tau;&\theta'&=1{,}3061.\,\tau.
+\end{align*}
+
+\S.~41. Hic igitur videtur statim tuto assumi posse $\tau=\frac15''$, vnde elementa pro tempore $t=\frac15''$ erunt
+\[ f=0{,}4739,\ e=-0{,}2612,\ \zeta=0{,}0261=1°.\,30',\ \varepsilon=0{,}2612, \]
+quibus inuentis colligitur
+\[ \alpha=1{,}2427\ \text{et}\ A=-0{,}3728, \]
+quocirca fit
+\begin{align*}
+s'&=0{,}4739-0{,}2612.\,\tau-0{,}1864.\,\tau\tau;\\
+p'&=-0{,}2612-0{,}3728.\,\tau;\\
+\varphi'&=1°.\,30'+0{,}2612.\,\tau+0{,}6213.\,\tau\tau;\\
+\theta'&=0{,}2612+1{,}2427.\,\tau.
+\end{align*}
+
+\S.~42. Sumamus iterum $\tau=\frac15$, et pro tempore ab initio elapso $t=\frac25''$ elementa nostra ita se habebunt:
+\[ f=0{,}4142,\ e=-0{,}3357,\ \zeta=5°.\,55'\ \text{et}\ \varepsilon=0{,}5097, \]
+ex quibus erit
+\[ \alpha=1{,}0860\ \text{et}\ A=2{,}3202, \]
+vnde fit
+\begin{align*}
+s'&=0{,}4142-0{,}3357.\,\tau+1{,}1601.\,\tau\tau;\\
+p'&=-0{,}3357.+2{,}3202.\,\tau;\\
+\varphi'&=5°.\,55'+0{,}5097.\,\tau+0{,}5430.\,\tau\tau;\\
+\theta'&=0{,}5097+1{,}0860.\,\tau.
+\end{align*}
+
+\S.~43. Statuatur denuo $\tau=\frac15$, vnde pro tempore $t=\frac35''$ ab initio elapso elementa nostra erunt
+\page[24]{140}\[ f=0{,}3935,\ e=0{,}1283,\ \zeta=13°.\,1',\ \varepsilon=0{,}7269, \]
+quibus inuentis porro colligitur
+\[ \sic{\alpha'}=0{,}9862,\ A=6{,}4292. \]
+Sicque erit
+\begin{align*}
+s'&=0{,}3935+0{,}1283.\,\tau+3{,}2146.\,\tau\tau;\\
+p'&=0{,}1283+6{,}4292.\,\tau;\\
+\varphi'&=13°.\,1'+0{,}7269.\,\tau+0{,}4931.\,\tau\tau;\\
+\theta'&=0{,}7269+0{,}9862.\,\tau.
+\end{align*}
+
+\S.~44. Sit iterum $\tau=\frac15$, ita vt elementa nostra pro tempore $t=\frac45$ fiant
+\[ f=0{,}5477,\ e=1{,}4141,\ \zeta=22°\,31',\ \varepsilon=0{,}9241. \]
+Calculo\note{By the formulas of §.~43 the angle is $22°.\,29'$; and in the same way $34°.\,26'$ for the $34°.\,31'$ of §.~45, and
+$49°.\,17'$ for the $49°.\,28'$ of §.~46. The later numbers are all calculated with the angles printed.} igitur vt hactenus instituto
+reperietur
+\[ \alpha=1{,}1619,\ A=11{,}5603, \]
+quocirca orietur
+\begin{align*}
+s'&=0{,}5477+1{,}4141.\,\tau+5{,}7801.\,\sic{\tau\tau^2};\\
+p'&=1{,}4141+11{,}5603.\,\tau;\\
+\varphi'&=22°.\,31'+0{,}9241.\,\tau+0{,}5809.\,\tau\tau;\\
+\theta'&=0{,}9241+1{,}1619.\,\tau.
+\end{align*}
+
+\S.~45. Sumamus adhuc $\tau=\frac15$ et quatuor elementa nostra ita se habebunt pro tempore $t=1''$:
+\[ f=1{,}0617,\ e=3{,}7262,\ \zeta=34°.\,31',\ \varepsilon=1{,}1565, \]
+calculo igitur vt ante prosecuto elicitur
+\[ \alpha=1{,}3273\ \text{et}\ A=18{,}2254, \]
+vnde porro fit
+\page[25]{141}\begin{align*}
+s'&=1{,}0617+3{,}7262.\,\tau+9{,}1127.\,\tau\tau;\\
+p'&=3{,}7262+18{,}2254.\,\tau;\\
+\varphi'&=34°.\,31'+1{,}1565.\,\tau+0{,}6636.\,\tau\tau;\\
+\theta'&=1{,}1565+1{,}3273\tau.
+\end{align*}
+
+\S.~46. Sit iterum $\tau=\frac15$ et elapso ab initio tempore $t=\frac65''$, elementa erunt
+\[ f=2{,}1714,\ e=7{,}3713,\ \zeta=49°.\,28',\ \varepsilon=1{,}4219, \]
+ex quibus porro colligitur
+\[ 32\Cos\zeta-\varepsilon(\varepsilon+2e)=-2{,}1878 \]
+qui valor cum sit negatiuus, sequitur trabem iam cylindrum deseruisse, quare ad momentum inueniendum, quo hoc contigit, ipsi $\tau$
+valorem aliquanto minorem tribui opportet, quem ex praecedentibus formulis haud difficulter colligere licet. Quaeratur scilicet tempus
+$\tau$, quo fit
+\[ 32\Cos\varphi'=\theta'(\theta'+2\sic{p}), \]
+quem\note{Read $2p'$.} ergo calculum expediamus.
+
+\S.~47. Cum sit
+\begin{align*}
+\varphi'&=34°.\,31'+1{,}1565.\,\tau+\sic{0{,}6661}.\,\tau\tau,\ \text{erit}\\
+\Cos\varphi'&=\Cos34°.\,31'(1-\tfrac12(1{,}1565)^2.\,\tau\tau)\\
+&\quad-\Sin34°.\,31'\sic{(1{,}1565.\,\tfrac12(1{,}3273)^2\tau\tau}
+\end{align*}
+qui\note{In the first line read $0{,}6636$, as in §.~45. The last member should be
+$-\Sin34°.\,31'(1{,}1565.\,\tau+\frac12.\,1{,}3273.\,\tau\tau)$; it is with this that the next line is calculated.} valor euolutus
+praebet
+\[ \Cos\varphi'=0{,}82396-0{,}65533.\,\tau-\sic{0{,}92795}.\,\tau\tau, \]
+ideoque\note{Read $0{,}92705$: thirty-two times this is the $29{,}66560$ of the next line, and the calculation gives $0{,}92708$.}
+\[ 32\Cos\varphi'=26{,}36672-20{,}97050.\,\tau-29{,}66560.\,\tau\tau. \]
+Pro altera autem parte quia est
+\begin{gather*}
+\theta'=1{,}1565+1{,}3273.\,\tau\ \text{et}
+\end{gather*}
+\page[26]{142}\begin{gather*}
+\theta'+2p'=8{,}6089+37{,}7781.\,\tau,\ \text{erit}\\
+\theta'(\theta'+2p')=9{,}9562+\sic{55{,}1570}.\,\tau+50{,}1429.\,\tau\tau
+\end{gather*}
+vnde\note{The product gives $55{,}1170$. The error goes on into the next equation, but changes $\tau$ by $0{,}0001$ only.} pro tempore
+$\tau$ definiendo haec habebitur aequatio:
+\[ 16{,}4105=76{,}1276.\,\tau+79{,}8085.\,\tau\tau. \]
+
+\S.~48. Quia iam nouimus incognitam $\tau$ paullo minorem esse quam $\frac15$, ponamus
+\[ \tau=\tfrac15-z,\ \text{vt sit}\ \tau\tau=\tfrac{1}{25}-\tfrac25z \]
+quibus valoribus substitutis fiet
+\[ 16{,}4105=18{,}4178-108{,}0508.\,z \]
+vnde concluditur
+\[ z=\tfrac{2}{108}=0{,}0185,\ \text{ideoque}\ \tau=0{,}1815, \]
+ita vt tempus ab initio elapsum sit $1{,}1815$; tum vero erit
+\[ f=2{,}0381,\ e=7{,}0341,\ \zeta=47°.\,44',\ \varepsilon=1{,}3974, \]
+et quia hinc per hypothesin fit $\alpha=0$, fiet $A=27{,}6605$.
+
+\S.~49. His inuentis praecipua Phaenomena huius motus mirabilis clarius aspectui exponamus; atque vt iisdem elementis vtamur, quibus
+aequationes differentiales secundi gradus continentur, meminisse oportet, nos hic ad quoduis tempus posuisse $s=f$; deinde
+$\frac{ds}{dt}=p=e$, tum vero $\frac{dds}{dt^2}=\frac{p'-p}{dt}=A$. Pro angulo autem $\varphi$ nobis erat $\varphi=\zeta$,
+$\frac{d\varphi}{dt}=\theta=\varepsilon$, ac denique $\frac{dd\varphi}{dt^2}=\frac{\theta'-\theta}{dt}=\alpha$, quibus valoribus introductis
+phaenomena istius motus in sequente tabula sumus complexi.
+
+\page[27]{143}\head{Repraesentatio motus, quo trabs \S.~23.\ descripta\\ super axe cylindrico delabitur.}
+
+\begin{center}\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{c|c|r|r||r|c|c}
+Temp.\ $t$&$s$&\multicolumn{1}{c|}{$\dfrac{ds}{dt}$}&\multicolumn{1}{c||}{$\dfrac{dds}{dt^2}$}&\multicolumn{1}{c|}{$\varphi$}&$\dfrac{d\varphi}{dt}$&$\dfrac{dd\varphi}{dt^2}$\\[8pt]
+\hline\hline
+0,000&0,500&0,000&$-$ 1,306&0°.\ 0$'$&0,000&1,306\\
+0,200&0,474&$-$ 0,261&$-$ 0,373&1.\ 30\phantom{$'$}&0,261&1,243\\
+0,400&0,414&$-$ 0,336&$+$ 2,320&5.\ 55\phantom{$'$}&0,509&1,086\\
+0,600&0,393&$+$ 0,128&$+$ 6,429&13.\ \phantom{0}1\phantom{$'$}&0,727&0,986\\
+0,800&0,548&$+$ 1,414&$+$ 11,560&22.\ 31\phantom{$'$}&0,924&1,162\\
+1,000&1,062&$+$ 3,726&$+$ 1\uncertain{8},225&34.\ 31\phantom{$'$}&1,156&1,327\\
+1,181&2,038&$+$ 7,034&$+$ 27,660&47.\ 44\phantom{$'$}&1,397&0,000
+\end{tabular}
+\end{center}
+
+\S.~50. Elapso\note{Table recalculated from §§.~40--48, and found right. The equations of §.~23 themselves, integrated with steps of
+$0{,}0001$, let the beam leave the cylinder sooner: at $t=1{,}100$, with $s=2{,}276$, $\varphi=43°.\,27'$, $\frac{ds}{dt}=7{,}958$,
+$\frac{d\varphi}{dt}=1{,}346$. At $t=1$ they give $s=1{,}602$, $\varphi=35°.\,52'$.} igitur tempore $t=1{,}181$ trabs a cylindro penitus recedere
+incipiet et dehinc libere motu acquisito delabetur; vbi quidem centrum grauitatis motum in parabola prosequetur, dum motus gyratorius,
+quem iam concepit, manebit vniformis, cuius scilicet celeritas angularis erit $=1{,}397$, qua ergo singulis minutis secundis gyrabitur
+per angulum $\sic{80°.\,10'}$.\note{The angle $1{,}397$ is $80°.\,2'$.} At si pro hoc momento locus centri grauitatis $M$ desideretur, is
+binis coordinatis istis determinatur:
+\begin{gather*}
+x=s\Sin\varphi-\Cos\varphi=0{,}836=CP\ \text{et}\\
+y=s\Cos\varphi+\Sin\varphi=2{,}1108=PM.
+\end{gather*}
+Quin etiam ipse motus, quem centrum grauitatis $M$ hoc modo acquisierit, hinc assignari potest: erit enim celeritas verticalis
+\[ \frac{dx}{dt}=\frac{ds}{dt}\Sin\varphi+\frac{sd\varphi}{dt}\Cos\varphi+\frac{d\varphi}{dt}\Sin\varphi=8{,}1550, \]
+quae ergo celeritas deinceps vniformiter augebitur et singulis minutis secundis incrementum accipiet $=32$ pedum. Celeritas denique
+horizontalis erit
+\page[28]{144}\[ \frac{dy}{dt}=\frac{ds}{dt}\Cos\varphi-\frac{sd\varphi}{dt}\Sin\varphi+\frac{d\varphi}{dt}\Cos\varphi=\sic{7{,}7785} \]
+quam\note{The formula gives $3{,}5635$. The number printed is what comes out when the second term, $2{,}1075$, is added instead of
+subtracted.} celeritatem deinceps constanter inuariatam seruabit.
+
+\figureplace{Tab. I. Fig. 10 (in the margin of p.~143, beside the values of $x$ and $y$).}
+
+\head{Considerationes\\ super quaestione in genere proposita.}
+
+\S.~51. Ex exemplo allato, quod euoluimus, satis liquet, quo modo alios quoscunque huiusmodi casus determinatos calculo expediri
+conueniat, vbi quidem inprimis est tenendum, interualla temporis eo minora accipi debere, quo minus a veritate aberrare voluerimus. Tum
+vero etiam, si frictionem negligere voluerimus, aequatio integralis, ex principio virium viuarum fluens, haud leue subsidium afferre
+poterit; quam ob rem istam aequationem integralem hic adhuc adiiciamus.
+
+\S.~52. Omissa autem frictione ambae aequationes differentiales secundi gradus, quibus solutio problematis continetur, ita erant
+comparatae:
+\begin{gather*}
+\text{I.}\ dds-sd\varphi^2+cdd\varphi=2gdt^2\Sin\varphi,\\
+\text{II.}\ 2dsd\varphi+sdd\varphi+cd\varphi^2=2gdt^2\Cos\varphi-\frac{kkdd\varphi}{s}.
+\end{gather*}
+Iam ducatur prima in $2ds+2cd\varphi$, altera vero in $2sd\varphi$ et in vnam summam collectae dabunt
+\begin{align*}
+&2dsdds+2sdsd\varphi^2+2ssd\varphi dd\varphi+2(cc+kk)d\varphi dd\varphi\\
+&\quad+2cdsdd\varphi+2cd\varphi dds\\
+&\quad=4gdt^2(ds\Sin\varphi+cd\varphi\Sin\varphi+sd\varphi\Cos\varphi),
+\end{align*}
+cuius integrale sponte se prodit
+\begin{align*}
+&ds^2+ssd\varphi^2+(cc+kk)d\varphi^2+2cd\varphi ds\\
+&\quad=4gdt^2(s\Sin\varphi-c\Cos\varphi+C)
+\end{align*}
+vbi constantem $C$ ex statu initiali definiri oportet.
+
+\page[29]{145}\S.~53. Aequatio haec integralis concinnius hoc modo repraesentari poterit:
+\[ (ds+cd\varphi)^2+(kk+ss)d\varphi^2=4gdt^2(s\Sin\varphi-c\Cos\varphi+C) \]
+quae, si vt supra faciamus $\frac{ds}{dt}=p$ et $\frac{d\varphi}{dt}=\theta$, accipiet hanc formam:
+\[ (p+c\theta)^2+(kk+ss)\theta\theta=4g(s\Sin\varphi-c\Cos\varphi+C) \]
+ex qua aequatione pro quouis tempore, si iam innotuerit valor ipsius $\theta$ praeter variabiles principales $s$ et $\varphi$, valor litterae
+$p$ commode assignari poterit, quo pacto calculus supra adhibitus ad maiorem certitudinem euehi poterit.
+
+\S.~54. Quod si vero etiam frictionis rationem habere lubuerit, vnice aequationibus differentialibus secundi gradus inhaerere cogimur,
+quae erant:
+\begin{gather*}
+\text{I.}\ dds-sd\varphi^2+cdd\varphi+\frac{\lambda kkdd\varphi}{s+\lambda b}=2gdt^2\Sin\varphi;\\
+\text{II.}\ 2dsd\varphi+sdd\varphi+cd\varphi^2+\frac{kkdd\varphi}{s+\lambda b}=2gdt^2\Cos\varphi;
+\end{gather*}
+vbi littera $\lambda$ ex quantitate frictionis definiri oportet, cuius valor vulgo aestimari solet $=\frac13$, qui autem, si superficies
+magis minusue fuerint politae, etiam siue minor siue maior accipi debebit. Hic autem valor tantum locum habet, quando reuera datur
+attritus. At si minor valor sufficiat ad attritum auertendum, tum etiam ipsi $\lambda$ minor iste valor tribui debebit, hancque cautelam
+in singulis temporis interuallis sollicite obseruasse necesse est. Cum igitur sit celeritas attritus $=\frac{ds}{dt}+\frac{ad\varphi}{dt}$,
+valor huius formulae in tempore expressus nihilo aequetur, indeque eliciatur valor litterae $\lambda$, qui si minor prodeat quam
+$\frac13$, is in calculum introducatur, eritque tum $\frac{ds}{dt}=-\frac{ad\varphi}{dt}$; sin autem maior pro\page[30]{146}dierit, tum sumi
+oportet $\lambda=\frac13$, quo casu aderit attritus.
+
+\head{Inuestigatio motus trabis, quamdiu ob frictionem\\ attritus in contactu $A$ auertitur.}
+
+\S.~55. Si status initialis trabis super cylindro ita fuerit comparatus, vt in contactu nullus detur attritus; tum vel minima frictio
+valebit attritum per aliquod tempus impedire, quamdiu scilicet ad hoc praestandum minor valor litterae $\lambda$ sufficit quam $\frac13$,
+siquidem hanc fractionem $\frac13$ pro maxima vi, quam frictio exerere valet, assumamus. Quamdiu autem nullus ad fuerit attritus,
+singulari prorsus commodo vsu venit, vt motus trabis, qui sine frictione foret inperscrutabilis, expediri possit, id quod vtique operae
+pretium erit luculentius ostendisse.
+
+\S.~56. Cum celeritas attritus in contactu $A$ sit $=\frac{ds}{dt}+\frac{ad\varphi}{dt}$, ponamus eam initio motus fuisse nullam, et videamus,
+per quantum temporis spatium ea euanescens sit mansura. Hunc in finem in nostris aequationibus statim ponamus $ds=-ad\varphi$, hincque
+$dds=-add\varphi$ et $s=f-a\varphi$. His autem valoribus substitutis binae nostrae aequationes sequentes induent formas:
+\begin{gather*}
+\text{I.}\ -add\varphi-sd\varphi^2+cdd\varphi-2gdt^2\Sin\varphi=-\frac{\lambda kkdd\varphi}{s+\lambda b};\\
+\text{II.}\ -2ad\varphi^2+sdd\varphi+cd\varphi^2-2gdt^2\Cos\varphi=-\frac{kkdd\varphi}{s+\lambda b};
+\end{gather*}
+quarum prior per posteriorem diuisa statim dat
+\[ \lambda=\sic{-}\frac{(c-a)dd\varphi-sd\varphi^2-2gdt^2\Sin\varphi}{(c-\uncertain{2}a)d\varphi^2+sdd\varphi-2gdt^2\Cos\varphi}, \]
+qui\note{The minus before the fraction should not be there; the value in §.~57 is right.} valor quamdiu minor fuerit quam $\frac13$, motus
+quem inuestigamus reuera locum habebit; simulac vero maiorem \page[31]{147}obtinebit valorem, tum eius loco fractio $\frac13$ scribi
+debebit, et resolutio aequationum prorsus alio modo erit instituenda; quandoquidem tum trabs super cylindro prorepere incipiet.
+
+\S.~57. Cum posuerimus $c=a+b$, valor ipsius $\lambda$ hoc modo concinnius exprimetur:
+\[ \lambda=\frac{-bdd\varphi+sd\varphi^2+2gdt^2\Sin\varphi}{(a-b)d\varphi^2-sdd\varphi+2gdt^2\Cos\varphi}, \]
+vbi litteram $s$ loco $f-a\varphi$ breuitatis gratia relinquimus. Hinc igitur colligimus
+\[ s+\lambda b=\sic{-}\frac{(bb+ss)dd\varphi+asd\varphi^2+2bgdt^2\Sin\varphi+2gsdt^2\Cos\varphi}{(a-b)d\varphi^2-sdd\varphi+2gdt^2\Cos\varphi}. \]
+
+\S.~58. Hoc\note{The minus stands in the print before the whole fraction of §.~57, but it belongs to $(bb+ss)dd\varphi$ alone, as in the
+equation below.} valore pro $s+\lambda b$ inuento, eum in posteriore aequatione substituamus, quae cum hanc induat formam:
+\[ kkdd\varphi=(s+\lambda b)[(a-b)d\varphi^2-sdd\varphi+2gdt^2\Cos\varphi] \]
+facta substitutione obtinebimus
+\begin{align*}
+kkdd\varphi&=-(bb+ss)dd\varphi+asd\varphi^2\\
+&\quad+2bgdt^2\Sin\varphi+2sgdt^2\Cos\varphi,
+\end{align*}
+quae est aequatio duas tantum continens variabiles $\varphi$ et $t$, in qua elementum $dt$ constans est assumtum.
+
+\S.~59. Quoniam hic ipsa quantitas $t$ non inest, hanc aequationem commode ad differentialem primi gradus reducere licebit. Ponatur enim
+$dt=pd\varphi$, et quia $ddt=0$, erit $pdd\varphi+dpd\varphi=0$, hincque $dd\varphi=-\frac{dpd\varphi}{p}$; quo valore substituto adipiscemur sequentem
+aequationem:
+\begin{align*}
+0&=\frac{kkdp}{p}+\frac{(bb+ss)dp}{p}+asd\varphi\\
+&\quad+2bgppd\varphi\Sin\varphi+2gsppd\varphi\Cos\varphi,
+\end{align*}
+\page[32]{148}quae reducatur ad hanc formam:
+\[ -(bb+kk+ss)\frac{dp}{p}=d\varphi(as+2bgpp\Sin\varphi+2gspp\Cos\varphi). \]
+Ponamus insuper $p=\frac1q$, vt fiat $\frac{dp}{p}=-\frac{dq}{q}$, et nostra aequatio erit:
+\[ (bb+kk+ss)qdq=d\varphi(asqq+2bg\Sin\varphi+2gs\Cos\varphi). \]
+
+\S.~60. Transferamus nunc terminum $asqqd\varphi$ in alteram partem, et quia $ad\varphi=-ds$, habebimus hanc aequationem sponte integrabilem:
+\[ (bb+kk+ss)qdq+sqq\sic{dds}=2gd\varphi(b\Sin\varphi+s\Cos\varphi), \]
+quippe\note{Read $sqqds$.} cuius integrale est:
+\begin{align*}
+(bb+kk+ss)qq&=4g\smallint(bd\varphi\Sin\varphi+sd\varphi\Cos\varphi)\\
+&=-4gb\Cos\varphi+4g\smallint sd\varphi\Cos\varphi,
+\end{align*}
+quare cum sit $s=f-a\varphi$, postremum membrum dabit
+\[ 4gf\Sin\varphi-4ga\smallint\varphi d\varphi\Cos\varphi. \]
+Est vero
+\[ \smallint\varphi d\varphi\Cos\varphi=\varphi\Sin\varphi+\Cos\varphi, \]
+ita vt iam nostra aequatio integrata sit
+\[ (bb+kk+ss)qq=4g(f\Sin\varphi-a\varphi\Sin\varphi-(a+b)\Cos\varphi+C), \]
+siue
+\[ (bb+kk+ss)qq=4g(s\Sin\varphi-(a+b)\Cos\varphi+C), \]
+quam constantem $C$ ex statu initiali definiri oportet.
+
+\S.~61. Quoniam igitur posuimus
+\[ dt=pd\varphi=\frac{d\varphi}{q}\ \text{erit}\ q=\frac{d\varphi}{dt}, \]
+quo valore substituto impetrabimus sequentem determi\page[33]{149}nationem:
+\[ (bb+kk+ss)\frac{d\varphi^2}{dt^2}=4g(s\Sin\varphi-(a+b)\Cos\varphi+C), \]
+vnde porro deducimus
+\[ dt=\frac{d\varphi\sqrt{(bb+kk+ss)}}{2\sqrt{g(s\Sin\varphi-(a+b)\Cos\varphi+C)}}, \]
+cuius quidem formulae integratio haud patet, sed facile per quadraturas construitur; et inde plurimum praestitisse vtique videmur, quod
+saltem partem istius quaestionis abstrusissimae tam optato successu perficere contigerit.
+
+\S.~62. Cum autem iste motus non diutius durare sit censendus, quam donec valor litterae $\lambda$ vsque ad limitem constitutum $\frac13$
+assurgat, per valores integrales modo inuentos etiam valorem litterae $\lambda$ definiri oportet. Quoniam igitur inuenimus:
+\[ \lambda=\frac{-bdd\varphi+sd\varphi^2+2gdt^2\Sin\varphi}{(a-b)d\varphi^2-sdd\varphi+2gdt^2\Cos\varphi}, \]
+hinc primo differentialia secundi gradus excludamus ope aequationis inuentae:
+\[ dd\varphi=\frac{asd\varphi^2+2bgdt^2\Sin\varphi+2gsdt^2\Cos\varphi}{bb+kk+ss}, \]
+ac reperiemus
+\[ \lambda=\frac{\scriptstyle-absd\varphi^2+(bb+kk+ss)sd\varphi^2-\sic{(}2bgsdt^2\Cos\varphi+2g(kk+ss)dt^2\Sin\varphi}
+{\scriptstyle\sic{(a-b)(bb+kk)d\varphi^2}-2bgsdt^2\Sin\varphi+2g(bb+kk)dt^2\Cos\varphi}, \]
+quae\note{The bracket marked in the numerator is not closed in the print and should be left out. In the denominator a term is lost: the
+substitution gives $((a-b)(bb+kk)-bss)d\varphi^2$, since $(a-b)ss-ass=-bss$. The omission goes on into the two formulas that follow.} formula
+per positionem $d\varphi=qdt$ vlterius reducitur ad hanc:
+\[ \lambda=\frac{\scriptstyle(bb+kk+ss)sqq-absqq-2bgs\Cos\varphi+2g(kk+ss)\Sin\varphi}{\scriptstyle\sic{(a-b)(bb+kk)qq}-2bgs\Sin\varphi+2g(bb+kk)\Cos\varphi}, \]
+vbi cum inuenerimus
+\[ qq=\frac{4g(s\Sin\varphi-(a+b)\Cos\varphi+C)}{bb+kk+ss}, \]
+hoc valore substituto concluditur tandem
+\[ \lambda=\frac{\scriptstyle2s(bb+kk+ss-ab)(s\Sin\varphi-(a+b)\Cos\varphi+C)-(bb+kk+ss)(bs\Cos\varphi-(kk+ss)\Sin\varphi)}
+{\scriptstyle\sic{2(a-b)(bb+kk)}(s\Sin\varphi-(a+b)\Cos\varphi+C)-(bb+kk+ss)(bs\Sin\varphi-(bb+kk)\Cos\varphi)}. \]
+\page[34]{150}\S.~63. Hoc igitur modo valor ipsius $\lambda$ per solum angulum $\varphi$ exprimitur. In huius autem fractionis tam numeratore
+quam denominatore triplicis generis membra occurrunt, quorum primum continet $\Sin\varphi$, secundum $\Cos\varphi$ et tertium constantem $C$. Sic in
+numeratore membrum primi generis dat
+\[ (3bbss+4kkss+3s^4-2abss+bbkk+k^4)\Sin\varphi, \]
+membrum secundi generis:
+\[ -s\Cos\varphi(2ass+3bss+3bkk+3b^3+2akk\sic{{}+2aab}), \]
+et\note{Read $-2aab$: the product $2s(bb+kk+ss-ab)(a+b)$ of §.~62 gives $-2aab-2abb$ in the bracket, of which $-2abb$ is cancelled.}
+membrum tertii generis:
+\[ 2s(bb+kk+ss-ab)C. \]
+Simili modo pro denominatore erit membrum primi generis:
+\[ s\Sin\varphi.(2abb+2akk-3b^3-3bkk-bss), \]
+secundi generis:
+\[ (3b^4+4bbkk+bbss-2aabb-2aakk+kkss+k^4)\Cos\varphi, \]
+tertii generis:
+\[ (2abb+2akk-2b^3-2bkk)C. \]
+
+\S.~\sic{84}. Totum\note{Read §.~64. The three members of the denominator in §.~63 agree with the last formula of §.~62 as printed, and
+so lack the same term.} negotium hic eo redit, vt quouis casu oblato dispiciatur, quousque angulum $\varphi$ augere liceat, ante quam valor
+iste pro $\lambda$ inuentus limitem $\frac13$ superare incipiat, hoc enim vbi contigerit, motus, quem hic definimus, natura subito mutatur
+et trabs super axe prorepere incipiet, quem motum aliter nisi per ipsas aequationes differentiales secundi gradus definire non licebit.
+
+\page[35]{151}\head{Applicatio huius inuestigationis ad casum specialem\\ supra descriptum.}
+
+\S.~65. Hic igitur iterum in motum eiusdem trabis inquiremus, quam supra iam sumus contemplati; verum hoc discrimine, vt hic etiam
+frictionis rationem simus habituri; ipsum autem motum vlterius hac methodo prosequi non licebit, quam donec trabs super cylindro prorepere
+incipiat. Habebimus igitur pro isto casu sequentes valores:
+\[ a=\tfrac12,\ b=\tfrac12,\ c=1,\ \text{et}\ kk=12, \]
+sumamusque vt ante $2g=32$, tum vero pro motus initio sit
+\[ s=\tfrac12,\ \varphi=0,\ \frac{ds}{dt}=0,\ \text{et}\ \frac{d\varphi}{dt}=0, \]
+vnde cum hic sumserimus $s=f-a\varphi$, erit $f=\frac12$, et quia erat $d\varphi=qdt$, ipso initio etiam erit $q=0$.
+
+\S.~66. His igitur valoribus admissis erit
+\[ ds=-\tfrac12d\varphi;\ dds=-\tfrac12dd\varphi\ \text{et}\ s=\tfrac12-\tfrac12\sic{d\varphi}, \]
+vnde\note{Read $s=\frac12-\frac12\varphi$, as in §.~68.} aequationes pro motu fient
+\begin{gather*}
+\text{I.}\ -\tfrac12dd\varphi+sd\varphi^2+32dt^2\Sin\varphi=\frac{12\lambda dd\varphi}{s+\frac12\lambda}.\\
+\text{II.}\ -sdd\varphi+32dt^2\Cos\varphi=\frac{12dd\varphi}{s+\frac12\lambda},
+\end{gather*}
+quarum illa per hanc diuisa praebet
+\[ \lambda=\frac{-\frac12dd\varphi+sd\varphi^2+32dt^2\Sin\varphi}{-sdd\varphi+32dt^2\Cos\varphi}, \]
+vnde fit
+\[ s+\tfrac12\lambda=\frac{-ssdd\varphi-\frac14dd\varphi+\frac12sd\varphi^2+32sdt^2\Cos\varphi+16dt^2\Sin\varphi}{-sdd\varphi+32dt^2\Cos\varphi}. \]
+
+\page[36]{152}\S.~67. Cum igitur ex aequatione secunda sit
+\[ 12dd\varphi=(s+\tfrac12\lambda)(32dt^2\Cos\varphi-sdd\varphi), \]
+si valorem modo inuentum substituamus, habebimus
+\begin{align*}
+12dd\varphi&=-ssdd\varphi-\tfrac14dd\varphi+\tfrac12sd\varphi^2\\
+&\quad+32sdt^2\Cos\varphi+16dt^2\Sin\varphi\ \text{siue}\\
+(\tfrac{49}4+ss)dd\varphi&=\tfrac12sd\varphi^2+32sdt^2\Cos\varphi+16dt^2\Sin\varphi\sic{)},
+\end{align*}
+quae\note{The last bracket has no fellow in the print.} aequatio, vti ex praecedentibus colligere licet, integrabilis reddetur si per
+$2d\varphi$ multiplicetur; prodibit enim
+\begin{align*}
+&2(\tfrac{49}4+ss)d\varphi dd\varphi-sd\varphi^3\\
+&\quad=32dt^2(2sd\varphi\Cos\varphi+d\varphi\Sin\varphi),
+\end{align*}
+vbi in secundo membro loco $d\varphi$ scribatur $-2ds$, vt habeatur
+\begin{align*}
+&(\tfrac{49}4+ss)2d\varphi dd\varphi+2sdsd\varphi^2\\
+&\quad=32dt^2(2sd\varphi\Cos\varphi+d\varphi\Sin\varphi),
+\end{align*}
+cuius integrale manifesto est
+\[ (\tfrac{49}4+ss)d\varphi^2=32dt^2(-\Cos\varphi+2\smallint sd\varphi\Cos\varphi). \]
+Est vero
+\begin{align*}
+\smallint sd\varphi\Cos\varphi&=s\Sin\varphi-\smallint ds\Sin\varphi\\
+&=s\Sin\varphi+\tfrac12\smallint d\varphi\Sin\varphi=s\Sin\varphi-\tfrac12\Cos\varphi,
+\end{align*}
+consequenter aequatio nostra integralis erit
+\[ (\tfrac{49}4+ss)d\varphi^2=64dt^2(s\Sin\varphi-\Cos\varphi+C). \]
+
+\S.~68. Quoniam igitur haec aequatio differentialis est primi gradus et duas tantum variabiles $t$ et $\varphi$ complectitur, propter
+$s=\frac12-\frac12\varphi$, hinc solutio per quadraturas absolui poterit: erit enim
+\[ 64dt^2=\frac{(\frac{49}4+ss)d\varphi^2}{s\Sin\varphi-\Cos\varphi+C}. \]
+\page[37]{153}Hic autem ex cognito initio motus constans $C$ determinari debet. Cum enim initio fuerit $\varphi=0$, $\frac{d\varphi}{dt}=0$ et
+$s=\frac12$, constans ista ita definietur vt sit $C=1$, ita vt habeamus hanc aequationem:
+\[ 64dt^2=\frac{(\frac{49}4+ss)d\varphi^2}{s\Sin\varphi-\Cos\varphi+1}, \]
+siue si vt ante ponamus $\frac{d\varphi}{dt}=q$, erit
+\[ (\tfrac{49}4+ss)qq=64(s\Sin\varphi-\Cos\varphi+1). \]
+
+\S.~69. Resumamus nunc valorem pro $\lambda$ primo inuentum, qui erat
+\[ \lambda=\frac{-\frac12dd\varphi+sd\varphi^2+32dt^2\Sin\varphi}{-sdd\varphi+32dt^2\Cos\varphi}, \]
+modo autem inuenimus
+\[ dd\varphi=\frac{\frac12sd\varphi^2+32sdt^2\Cos\varphi+16dt^2\Sin\varphi}{\frac{49}4+ss}, \]
+vbi si loco $d\varphi$ scribamus $qdt$ erit
+\[ dd\varphi=\frac{dt^2(\frac12sqq+32s\Cos\varphi+16\Sin\varphi)}{\frac{49}4+ss}. \]
+Ac si pariter in valore $\lambda$ loco $d\varphi$ scribamus $qdt$, habebimus
+\[ \lambda=\frac{-\frac12dd\varphi+sqqdt^2+32dt^2\Sin\varphi}{-sdd\varphi+32dt^2\Cos\varphi}, \]
+vbi si loco $\frac{dd\varphi}{dt^2}$ valorem modo inuentum substituamus, reperiemus
+\[ \lambda=\frac{48sqq-64s\Cos\varphi+1536\Sin\varphi+4s^3qq+128ss\Sin\varphi}{-2ssqq-64s\Sin\varphi+1568\Cos\varphi}, \]
+\page[38]{154}vbi\note{This value is right, and its term $-2ssqq$ is the term $-bssqq$ (four times over) that is lacking in the general
+formula of §.~62.} iam pro lubitu loco $qq$ scribi poterit valor inuentus
+\[ qq=\frac{64(s\Sin\varphi-\Cos\varphi+1)}{\frac{49}4+ss}. \]
+
+\S.~70. Quo autem calculum sequentem pro maximo angulo $\varphi$ inueniendo, cui conueniat $\lambda=\frac13$, faciliorem reddamus, ponamus
+praeter $\frac{d\varphi}{dt}=q$ etiam $\frac{dd\varphi}{dt^2}=r$, ita vt sit
+\[ (\tfrac{49}4+ss)r=\tfrac12sqq+32s\Cos\varphi+16\Sin\varphi, \]
+ideoque
+\[ r=\frac{sqq+64s\Cos\varphi+32\Sin\varphi}{\frac{49}2+2ss}, \]
+existente
+\[ qq=\frac{64(s\Sin\varphi-\Cos\varphi+1)}{\frac{49}4+ss}. \]
+Computatis autem pro quouis angulo $\varphi$ valoribus $qq$ et $r$ erit
+\[ \lambda=\frac{-r+2sqq+64\Sin\varphi}{-2rs+64\Cos\varphi}, \]
+vnde, si pro lubitu aliquot valores angulo $\varphi$ tribuantur, inde haud difficulter is angulus $\varphi$ concluditur, cui respondeat
+$\lambda=\frac13$.
+
+\S.~71. Faciamus periculum, ponendo $\varphi=18^\circ$, siue sit in partibus radii $\varphi=0{,}31416$, hincque erit $s=0{,}34292$, vnde colligimus
+$qq=0{,}80163$, hincque $r=1{,}25474$, vnde conficitur $\lambda=0{,}31783$, ideoque tantillo minus quam $\frac13$, quamobrem si tota vis
+frictionis fuerit $=0{,}3178\,\Pi$, denotante $\Pi$ pressionem, motus trabis per angulum $\varphi=18^\circ$ \page[39]{155}sine attritu fieri
+poterit. Sin autem velimus vt prodeat $\lambda=\frac13$, angulum $\varphi$ aliquantillum vltra $18^\circ$ augeri oportebit.
+
+\S~72. Quoniam angulus $\varphi$ non adeo magnus prodiit, vt eius sinus notabiliter ab ipso arcu discrepet, ita vt sine sensibili errore sumi
+possit $\Sin\varphi=\varphi$ et $\Cos\varphi=1-\frac12\varphi\varphi$, ob $ss$ prae $\frac{49}4$ valde exiguum satis exacte erit $qq=\frac{128}{49}\varphi$; quare cum
+$qq=\frac{d\varphi^2}{dt^2}$, erit $dt^2=\frac{49d\varphi^2}{128\varphi}$ ideoque $dt=\frac{7d\varphi}{8\sqrt{2\varphi}}$, vnde integrando elicitur
+$t=\frac78\sqrt{2\varphi}$. Hinc si, vti assumsimus sit $\varphi=\sic{0{,}31316}$\note{Read $0{,}31416$, as in §.~71.} et $2\varphi=0{,}62832$, sequitur
+fore $t=0{,}69359$, id quod egregie conuenit cum motu huius trabis supra definito; vnde patet, elapso tempore $=\frac7{10}''$ fore angulum
+$\varphi$ propemodum $18^\circ$, neque enim frictio in tempore sensibilem producit mutationem.
+
+\S.~73. Quin etiam in genere pro quouis angulo $\varphi$, per quem trabs sine attritu procedet, tempus satis exacte assignari poterit,
+quandoquidem iste arcus $\varphi$ tam est paruus, vt eius potestates superiores negligi queant. Cum enim in genere inuenerimus
+\[ qq=\frac{4g(s\Sin\varphi-(a+b)\Cos\varphi+C)}{bb+kk+ss}, \]
+si constantem $C$ ita definiamus, vt initio, vbi fuerit $\varphi=0$, etiam $q=\frac{d\varphi}{dt}$ euanescat, tum ob $s=f-a\varphi$; $\Sin\varphi=\varphi$ et
+$\Cos\varphi=1-\frac12\varphi\varphi$ erit
+\[ qq=\frac{4g(f\varphi-\frac12(a-b)\varphi\varphi)}{bb+kk+ss}. \]
+Quare si in numeratore $\frac12(a-b)\varphi\varphi$, in denominatore au\page[40]{156}tem $ss$ negligamus, fiet
+\[ qq=\frac{4fg\varphi}{bb+kk}=\frac{d\varphi^2}{dt^2}, \]
+hincque deducitur:
+\[ dt=\frac{d\varphi.\sqrt{(bb+kk)}}{2\sqrt{fg\varphi}}, \]
+cuius integrale est
+\[ t=\frac{\sqrt{fg\varphi}\sqrt{(bb+kk)}}{fg}=\sqrt{\frac{\varphi(bb+kk)}{fg}}, \]
+hocque tempus iam in minutis secundis erit expressum.
+\end{document}

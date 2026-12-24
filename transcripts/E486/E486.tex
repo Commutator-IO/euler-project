@@ -1,0 +1,657 @@
+% Transcription — Leonhard Euler, E486, « Réponse à la question proposée par l'Académie royale des sciences de Paris, pour
+% l'année 1772 » (inner title: « Nouvelles recherches sur le vrai mouvement de la Lune »), Recueil des pièces qui ont
+% remporté les prix de l'Académie royale des sciences 9 (1777), pp. 1–38; Opera Omnia II.24, pp. 167–190 (Euler Archive page,
+% checked 2026-12-24; it gives no date of writing). The « Mémoire couronné en 1770 » on which it builds is an earlier prize memoir.
+% From the scan of the original printing: Euler Archive, https://scholarlycommons.pacific.edu/euler-works/486/
+% (archives/E486.pdf, 36 PDF pages: PDF p. n = p. n for pp. 1–35, PDF p. 36 = p. 38).
+% GAP: pages 36 and 37 are not in the scan; they held Table IX (the numerical value of y). Marked in the text.
+% P. 2 is blank. Scan in black and white, 200 dpi: some exponents and accents have not come out.
+% Pass: Claude, 2026-12-24 — first pass, unchecked against the scan by a human.
+% Normalised: long s; the two forms of italic z; words broken across lines and pages joined; capitals in formulas italic, as
+% mostly printed. The arrangement of the lines of the equations is kept; signs of the Sun, Earth, Moon and Aries as printed.
+% The letter kappa (eccentricity of the orbit of the Sun) is printed right on pp. 7 and 9 only; elsewhere the printer sets x, and
+% on pp. 18–20 k. Kept, with \sic at the first in each formula or table, not at each.
+% Otherwise as printed: the spelling and accents are uneven (déja, réquise, troisieme / troisième).
+% Checked by computation:
+%  - Tables I–III derived again (sympy, exact) from the attractions of Earth and Sun, to the 6th dimension of x, y, z and the
+%    first power of a and kappa: all terms right, save the misprints noted;
+%  - Table IV derived again in the same way, all coefficients right, save the misprints noted;
+%  - Tables V–VII: the equations solved again numerically, order by order (harmonic balance): see below;
+%  - Tables VIII, X: recomputed from Tables V, VII with the k, i, a, kappa of the text; differences given in the notes;
+%  - the motions n and l of apogee and node, which Euler takes from the tables, satisfy the equations with his k and i
+%    (the terms that fix them close to 0,0001 and 0,0002, for parts of 0,04 and 0,01);
+%  - the numbers in §§ V, VI, XVI, XIX.
+% Second reading: every page compared again with its reopened image, text and formulas.
+% Not checked: the Opera Omnia text; the comparison with observations (§ XV), which is not given in the text.
+% Slips that seem Euler's own or his calculators' (§ XIV):
+%  - p. 7: lambda = (m+1)^2 + 1/2 is 179,227567 with the m given, not 179,228928;
+%  - p. 30, T: coefficient of sin(p-q) 1,8056, recomputed 0,646 (some 33'' in longitude; small divisor), against § XX, where
+%    no inequality of more than ten seconds is said to be left out;
+%  - pp. 28–31: smaller differences in Q, R, V, W, Y, Z, see the notes there;
+%  - pp. 34, 35, 38: some terms do not follow from Tables V and VII; the term -178 sin(4p-q-r) is left out.
+%  - p. 15 (§ XX), not a slip but refuted later: that attraction can give no secular equation of the Moon.
+% Misprints kept with sic, with a note where not plain: pp. 4, 7, 10, 12, 13, 17, 18, 19, 20, 23, 24, 26, 27, 28, 30, 32, 35.
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\babelprovide[import]{french}
+\enestrom{486}
+\worktitle{Réponse à la question proposée par l'Académie royale des sciences de Paris, pour l'année 1772}
+\source{Recueil des pièces qui ont remporté les prix de l'Académie royale des sciences 9 (1777)}
+\pages{1}{38}
+\newcommand{\head}[1]{\par\medskip\begin{center}{\large #1}\end{center}\par\noindent\ignorespaces}
+\newcommand{\Cos}{\mathop{\mathit{cos.}}\nolimits}
+\newcommand{\Sin}{\mathop{\mathit{sin.}}\nolimits}
+\newcommand{\notetext}[1]{\footnotetext{\textit{#1}}} % text of a \note whose mark stands inside a display
+\raggedbottom\vfuzz=1pt
+\setlength{\jot}{5pt}
+\allowdisplaybreaks
+\emergencystretch=2.5em
+\begin{document}
+\selectlanguage{french}
+\page[1]{1}
+\begin{center}
+{\LARGE RÉPONSE}\\[6pt]
+{\large\textsc{A la} Question proposée par l'\textsc{Académie Royale des Sciences} de Paris, pour l'année 1772.}
+\end{center}
+
+\noindent\textit{De perfectionner les methodes sur lesquelles est fondée la théorie de la Lune, de fixer par ce moyen celles des équations de ce Satellite, qui sont encore incertaines, \& d'examiner en particulier si l'on peut rendre raison, par cette théorie de l'équation séculaire du mouvement moyen de la Lune.}
+
+\begin{center}
+\rule{8cm}{.4pt}\\[2pt]
+\textsc{Par M.} EULER.\\[-3pt]
+\rule{7.5cm}{1pt}
+\end{center}
+
+\page[2]{2}\note{This page, the back of the title page, is blank.}
+
+\page[3]{3}
+\begin{center}
+{\LARGE NOUVELLES}\\[3pt]
+{\large\itshape RECHERCHES}\\[3pt]
+\textsc{sur le vrai mouvement}\\[3pt]
+{\large\itshape DE LA LUNE.}\\[5pt]
+\textit{Où l'on détermine toutes les inégalités auxquelles\\ il est assujetti.}\\[6pt]
+{\footnotesize\rule{6.5cm}{1pt}\\
+Hic labor extremus, longarum hæc meta viarum,\\
+hinc jam digressi, vestris appellimus oris.\note{The device under which the memoir was entered for the prize: Virgil, Aeneid \textup{III}, 714--715, changed (Virgil: \textup{Hinc me digressum vestris deus appulit oris}).}\\[-3pt]
+\rule{6.5cm}{1pt}}
+\end{center}
+
+\noindent\textsc{La} théorie de la Lune étant un objet qui demande les plus longs \& pénibles calculs, qui pourroient remplir un Volume tout entier, il me sera permis de n'en rapporter ici que les points essentiels avec les résultats que j'en ai déduits: je supprimerai donc tous les détails que je regarde toujours comme superflus, lorsqu'on a à comparoître devant des Juges aussi éclairés \page[4]{4}que sont ceux qui composent l'Académie-Royale des Sciences de Paris. Je prendrai pour base le Mémoire qui a été couronné en 1770 sur cette même question, \& je commencerai par y faire quelques réflexions.
+
+\head{II.}
+D'abord il est indubitable que la manière dont cette recherche a été développée dans le susdit Mémoire, par le moyen des trois coordonnées, mérite à bien des égards la préférence sur toutes les autres méthodes, que les Géomètres ont employées jusqu'ici pour déterminer les inégalités dans le mouvement de la Lune. Cependant je ne me servirai ici que l'idée\note{\textup{Que l'idée}, so printed; one expects \textup{que de l'idée}.} générale, qui y constitue le fonds \sic{de de} la solution, ayant trouvé à propos d'y faire plusieurs changemens, tant à l'égard de la situation des trois coordonnées, que dans la résolution même des équations qui en déterminent les valeurs.
+
+\head{III.}
+D'ailleurs il s'en faut beaucoup que le développement du calcul, qui est rapporté dans ledit Mémoire, soit exécuté avec toute la justesse réquise, \& il paroît que l'Auteur n'a pas eu assez de tems, ou peut-être de patience pour achever un travail aussi fatiguant que l'est surtout le calcul numérique, calcul auquel on ne sauroit même se fier, à moins qu'on ne l'ait réfait à diverses reprises, \& avec tout le soin imaginable.
+
+\head{IV.}
+Que le plan de la figure représente le plan de l'écliptique, où je suppose le centre du Soleil immobile en ☉, \page[5]{5}\& pour un tems proposé quelconque le centre de la Terre en ♁, la droite ☉\,♈ marquant le lieu de l'équinoxe du printems. Soit ensuite hors de ce plan, ☾ le centre de la Lune, d'où j'abaisse sur ce plan de l'écliptique la perpendiculaire $☾V$, de sorte que la droite $♁V$ marque la longitude vraie de la Lune, \& l'angle $☾♁V$ sa latitude, que je suppose boréale. Je tire ensuite dans le plan de l'écliptique la droite $♁M$ qui doit indiquer la longitude moyenne de la Lune, sur laquelle j'abaisse enfin de $V$ la perpendiculaire $VL$, pour avoir les trois coordonnées orthogonales $♁L$, $LV$, \& $V☾$, dont il s'agit de déterminer les valeurs. On voit d'abord que cette disposition est un peu différente de celle qui a été employée dans le Mémoire susmentionné; mais aussi verra-t-on bientôt que j'en retire l'avantage, que mes formules deviennent par-là plus simples \& leurs applications au calcul moins embarrassantes. Cependant la conduite du calcul reste à peu près la même, de sorte qu'il seroit superflu de les déduire de nouveau des premiers principes de la méchanique.
+
+\figureplace{(foot of p.~5, woodcut in the text) the Sun ☉ at the left, with the line to ♈; the Earth ♁; the Moon ☾, joined to ☉ and to ♁; its foot $V$ in the plane of the ecliptic, $♁V$; the line $♁LM$ of the mean longitude, and $VL$ perpendicular to it.}
+
+\page[6]{6}
+\head{V.}
+Suivant le Mémoire couronné, les trois coordonnées ont été nommées: $♁L=a(1+x)$, $LV=ay$ \& $V☾=az$, où la lettre $a$ marque une certaine distance moyenne de la Lune à la Terre, l'unité exprimant la distance moyenne de la Terre au Soleil. Mais pour rendre le calcul plus aisé, je nommerai ici la
+\[ 1^{\text{ere}}.\ ♁L=1+x;\quad 2^{\text{de}}.\ LV=y;\quad 3^{\text{me}}.\ V☾=z, \]
+\& maintenant la distance moyenne de la Terre au Soleil sera exprimée par $\frac{1}{a}$, où il est bon de remarquer que la derniere détermination de la parallaxe du Soleil donne à connoître, que la valeur de cette lettre $a$ est fort à peu près $\frac{1}{390}$ \& par conséquent $\frac{1}{a}=390$.
+
+\head{VI.}
+Il s'agit donc de trouver les équations différentio-différentielles, qui déterminent les valeurs de ces trois coordonnées $1+x$, $y$, $z$, où je suppose qu'on emploie la même méthode qui est détaillée dans le Mémoire déja cité, où il convient de remarquer, que les tems y sont exprimés par le mouvement de l'anomalie moyenne du Soleil, qui y est nommé $t$, de sorte que sa différentielle $dt$ soit constante. Ensuite il entrera dans ces équations l'angle $p$, qui marque l'élongation moyenne de la Lune au Soleil, \& qu'on tire aisément des Tables des moyens mouvemens, en soustrayant la longitude moyenne du Soleil de celle de la Lune. Or, pour le rapport entre ces deux angles $p$ \& $t$, je pose, comme dans ledit Mémoire \page[7]{7}$\frac{dp}{dt}=m$, de sorte que $m=12{,}368903$, au moins pour le siécle présent, en cas que la résistance de l'éther soit capable d'y causer, avec le tems, quelque changement. Outre cela, il se trouvera dans ces équations encore un autre nombre constant $\lambda$, dont la valeur doit être supposée conformément aux raisons alléguées dans ledit Mémoire $\lambda=(m+1)^2+\frac12$, ou bien $\lambda=\sic{179{,}228928}$.\note{\label{lam}With the $m$ given, $(m+1)^2+\frac12=179{,}227567$; the printed value would need $m=12{,}368954$. The $n$ and $l$ given below fit the equations with $179{,}2276$ better than with the printed value.} Enfin, l'excentricité de l'orbite du Soleil, que je nommerai ici $\varkappa$, s'introduit aussi dans nos équations, dont la valeur est $\varkappa=0{,}01678$.
+
+\head{VII.}
+Après ces explications, ayant réduit le calcul à ces trois nouvelles coordonnées, \& développé les formules irrationelles, de la même manière qu'on l'avoit déja fait dans le Mémoire susdit, on trouvera enfin les trois équations différentio-différentielles, telles que je les ai représentées sur les feuilles détachées ci-jointes, Table première, seconde \& troisième, où la différentielle du tems $dt$ est supposé constante.
+
+\head{VIII.}
+On verra par là que j'ai poussé ici beaucoup plus loin l'évolution des formules irrationnelles, \& même jusqu'à la sixième dimension des trois inconnues $x$, $y$ \& $z$, puisque j'ai trouvé dans la suite que quelques inégalités de la Lune demandent absolument la cinquième dimension, sans quoi leur détermination deviendroit tout a fait fausse. Aussi les petits termes affectés par les lettres $a$ \& \sic{$x$}\note{For $\varkappa$, the eccentricity of the orbit of the Sun, a letter which the printer often lacks: he sets $x$ for it here, on pp.~10--12, 17, 19 and in the later tables, and an ordinary $k$ on pp.~18--20.} sont ici plus soigneusement développés, \& dans les derniers on remarquera d'abord une grande différence par rapport à \page[8]{8}ceux du Mémoire allégué, dont la raison est, que les coordonnées sont rapportées ici à un autre axe que là. Mais à l'égard des autres membres on découvrira une belle harmonie.
+
+\head{IX.}
+En considêrant la grande prolixité de ces équations, on conviendra aisément qu'il faut entiérement renoncer à toute espérance de les intégrer, \& tous nos soins ne doivent aboutir qu'à chercher par des convenables approximations les justes valeurs de nos trois inconnues $x$, $y$ \& $z$, \& qui renferment même les constantes arbitraires que les intégrations actuelles y introduiroient.
+
+\head{X.}
+Parmi ces constantes, il se présente d'abord l'excentricité de l'orbite lunaire, que je désignerai ici par la lettre $k$, à laquelle se rapporte un nouvel angle $q$, qui est l'anomalie moyenne de la Lune, \& dont le rapport à l'angle $t$ est supposé $\frac{dq}{dt}=n=13{,}25604$, \& je ne répete pas ici tout ce qui est rapporté à cette occasion sur le mouvement de l'apogée de la Lune. Ensuite une autre constante renfermera l'inclinaison de l'orbite lunaire à l'écliptique, que je marquerai dans la suite par la lettre $i$, à laquelle se rapporte aussi un certain angle $r$, nommé l'argument de latitude, qu'on trouve en ôtant la longitude moyenne du nœud ascendant de celle de la Lune; tout comme l'angle précédent $q$ se trouve en ôtant la longitude moyenne de l'apogée lunaire de celle de la Lune, de sorte que ces deux angles sont aussi proportionels au tems: or pour ce dernier je pose $\frac{dr}{dt}=l$, dont la valeur se tire des tables \page[9]{9}qui donnent $l=13{,}42263$. Outre ces deux constantes $k$ \& $i$, les angles $q$ \& $r$ même renferment encore deux constantes: car puisque nous n'avons posé que leurs différentielles $dq=n\,dt$, \& $dr=l\,dt$, leurs intégrales, où les angles $q$ \& $r$ même renfermeront sans doute chacun une constante. Il en est de même de l'angle $p$, parce que l'intégration de la formule $dp=m\,dt$ reçoit aussi une constante. Enfin la sixième constante se trouve déja dans la lettre $a$, entant qu'elle se rapporte à la quantité de l'orbite lunaire. Voilà donc toutes les six constantes, que les doubles intégrations de nos trois équations introduiroient dans le calcul, \& dont les valeurs doivent être tirées de l'état actuel où se trouve le mouvement de la Lune.
+
+\head{XI.}
+En réfléchissant bien sur la forme des valeurs qui ont été trouvées pour nos trois inconnues $x$, $y$ \& $z$, on verra d'abord que les deux premières $x$ \& $y$ contiennent quelques termes indépendans des constantes $k$, $i$, $a$ \& $\varkappa$, qu'on comprend communément sous le nom de \textsc{Variation}. Ensuite on y trouve des termes affectés simplement par la lettre $k$, \& il est bon d'en distinguer ceux qui sont affectés par le quarré $k^2$, ou même le cube $k^3$. Or, ces derniers deviennent déja si extrêmement petits, qu'on peut hardiment négliger ceux qui seroient affectés par des plus hautes puissances de $k$. Il y aura aussi des termes affectés simplement par la lettre $a$, \& ensuite aussi par $ak$ \& $a\varkappa$; enfin des termes multipliés par $\varkappa$ \& $\varkappa k$, en négligeant tous les autres termes $akk$, \&c, qui à cause de leur petitesse ne seroient également d'aucune conséquence. Pour ce qui regarde la troisième inconnue $z$, elle renfermera principalement des termes affectés par la constante $i$ simplement, \& ensuite aussi par $ik$, $ia$ \& $i\varkappa$, \page[10]{10}enfin des termes multipliés par $ik^2$ \& $i^3$ en négligeant d'autres combinaisons qui meneroient à des inégalités trop petites, pour mériter quelque attention.
+
+\head{XII.}
+Mais puisque les deux premières équations renferment aussi le quarré de la troisième inconnue, $zz$, il s'ensuit que les quantités $x$ \& $y$ doivent aussi renfermer des parties affectées premièrement par $ii$, \& ensuite aussi par $iik$ \& \sic{$iix$}, en négligeant des combinaisons plus compliquées. Or, ayant bien réfléchi sur tous les différens ordres des termes, dont nos trois inconnues $x$, $y$ \& $z$ seront composées; j'ai trouvé que les termes de chaque ordre se peuvent déterminer à part, ce qui m'a fourni un très-grand secours pour déterminer exactement les valeurs cherchées, \& pour m'assurer de leur justesse. Pour cet effet je distribue les valeurs de $x$, $y$ \& $z$ conformément à ces classes que je viens d'établir: en supposant
+\begin{align*}
+x={}&O'+k.P'+k^2.Q'+k^3.R'+a.S'+ak.T'\\
+&+\sic{x}.U'+xk.V'+ax.W'+i^2.X'+i^2k.Y'\\
+&+i^2x.Z'.\\
+y={}&O+k.P+k^2.Q+k^3.R+a.S+ak.T\\
+&+\sic{x}.U+xk.V+ax.W+i^2.X+i^2k.Y\\
+&+i^2x.Z.\\
+z={}&i.p+ik.q+ik^2.r+i\sic{x}.u+\sic{s^3}.t+ia.\sic{r}.\footnotemark
+\end{align*}\notetext{In the right-hand sides every $x$ stands for $\varkappa$ (marked once in each formula); in the last formula $s^3$ is for $i^3$. The functions of $z$ are written $p'$, $q'$, $r'$, $s'$, $t'$, $u'$ in Tables IV \textup{d} and VII, where $s'$ belongs to $i\varkappa$ and $u'$ to $ia$; the last $r$ here is thus wrong, for $s$ or for $u$.}
+
+\head{XIII.}
+Concevons à présent qu'on substitue réellement ces valeurs au lieu de $x$, $y$ \& $z$, dans nos trois équations générales, \& qu'on distingue pour chacune les membres \page[11]{11}de chacun des ordres que je viens d'établir, en rejettant ceux qui monteroient à des ordres plus compliqués, comme ne méritant aucune attention, \& on pourra séparément égaler à zero les membres de chaque ordre, ce qui nous fournira une multitude d'équations particulières, dont je ne rapporterai ici que celles des cinq premiers ordres (*)\note{Euler's own note, at the foot of the page: \textup{(*) J'y ai ajouté encore les équations particulières du septième \& onzième ordre, comme les moins compliqués, ne renfermant que les inégalités qui dépendent de l'excentricité de la Terre $x$ \& du quarré de l'inclinaison $i^2$.} Here too $x$ is for $\varkappa$.}, vu que les autres ont toutes des formes semblables,\note{In the margin: \textup{\textsc{Table IV} $a$, $b$, $c$, $d$.}} \& que leur résolution demande la même méthode qui est enseignée dans le Mémoire cité, en y employant certains artifices qui ont rendu la solution plus aisée \& en même tems plus certaine; de sorte qu'il ne reste plus aucun doute sur les coëfficiens de tous les termes qui en ont été trouvés.
+
+\head{XIV.}
+Je passe maintenant aux résultats même de ces recherches pénibles, que je me contenterai d'avoir mis ici sous les yeux de l'Académie, tels que je les ai trouvé avec l'assistance de trois habiles Calculateurs, dont chacun s'est donné la peine de les calculer selon les différentes méthodes que je leur ai fournies, \& répéter ces calculs plusieurs fois de suite; de sorte que je puis répondre parfaitement de l'exactitude \& de la justesse des valeurs trouvées pour les coëfficiens $O$, $P$, $Q$, \&c. $p$, $q$, $r$, \&c. \& qui sont représentés dans les Tables V\textsuperscript{me}. VI\textsuperscript{me}. VII\textsuperscript{me}. Les recherches même \& les artifices analytiques, qu'il m'a fallu employer pour y parvenir, remplissent un assez grand volume, que je ne manquerai cependant pas de mettre en son tems sous les yeux du Public.
+
+\page[12]{12}
+\head{XV.}
+En substituant toutes ces valeurs, pour avoir celles de nos trois inconnues $x$, $y$ \& $z$, je comparai d'abord ces formules avec celles que Messieurs Mayer \& Clairaut ont employées pour construire leurs Tables lunaires: je m'assurai par ce moyen des justes valeurs qu'il faut donner aux deux constantes $k$ \& $i$, \& je les trouvai
+\[ k=0{,}05449;\ i=0{,}08944. \]
+Mais ayant ensuite comparé mes formules trouvées avec plusieurs observations actuelles, sur lesquelles j'avois fait le calcul, j'ai remarqué que l'erreur, dans quelques-unes, montoit à presque une minute; de sorte que pour obtenir un plus juste accord entre les formules trouvées \& les observations, il m'a fallu apporter encore quelques légères corrections aux valeurs de $k$ \& $i$, que j'ai enfin trouvé
+\[ k=0{,}05450;\ i=0{,}08964. \]
+
+\head{XVI.}
+Substituons donc en effet ces valeurs pour $k$ \& $i$, \& supposons $a=\frac{\sic{i}}{390}$ \& $\sic{x}=0{,}01678$, pour obtenir les\note{The numerator is an italic $i$ for 1; $x$ is for $\varkappa$.} valeurs entiérement développées en nombres de nos trois coordonnées $♁L=1+x$, $LV=y$ \& $V☾=z$, que je mettrai ici devant les yeux dans les VIII\textsuperscript{me}. IX\textsuperscript{me}. \& X\textsuperscript{me}. Table, où au lieu des fractions décimales, j'ai exprimé tous les coëfficiens en dix millionièmes parties de l'unité. Ces parties sont si petites que 100 ne sauroient \sic{produier} que 2 secondes dans le lieu de la Lune.
+
+\page[13]{13}
+\head{XVII.}
+Pour se servir de ces formules, d'où l'on pourroit aisément construire des Tables ordinaires, on n'a qu'à tirer des bonnes Tables des moyens mouvemens, pour un tems proposé quelconque, les cinq élémens suivans
+
+\begin{quote}
+1°. Longitude moyenne de la Lune = L.\\
+2°. Longitude de son apogée . . . . = P.\\
+3°. Longitude du nœud ascendant . = N.\\
+4°. Longitude moyenne du Soleil . . = $\Lambda$.\\
+5°. Longitude de son apogée . . . . = $\Pi$.
+\end{quote}
+
+\noindent Et de former de là les quatre argumens suivans:
+
+\begin{quote}
+I°. $p=L-\Lambda$;\\
+II°. $q=L-P$;\\
+III°. $r=L-N$;\\
+IV°. $t=\sic{\Delta}-\Pi$.\note{For $\Lambda$, the mean longitude of the Sun.}
+\end{quote}
+
+D'où l'on trouvera aisément les justes valeurs de nos trois coordonnées
+\[ ♁L=1+x;\ LV=y;\ V☾=z. \]
+
+\head{XVIII.}
+Ayant trouvé ces trois valeurs, qu'on \sic{cherehe} les deux angles suivans
+\[ L♁V=\varphi\ \&\ V♁☾=\psi. \]
+
+\page[14]{14}Par le moyen de ces simples formules:
+\[ \mathit{tang.}\ \varphi=\frac{y}{1+x};\quad \mathit{tang.}\ \psi=\frac{z\,.\,\Cos\varphi}{1+x} \]
+
+Et alors l'angle $\varphi$ ou ajouté, ou retranché de la longitude moyenne de la Lune $=L$, selon que $y$ provient \textit{positif} ou \textit{négatif}, donnera d'abord la vraie longitude de la Lune, pendant que l'autre angle $\psi$, montre sur le champ sa vraie latitude ou \textit{boréale}, ou \textit{méridionale}, selon que $z$ est \textit{positif} ou \textit{négatif}. Ce calcul paroît d'autant plus aisé, qu'il ne s'agit ici que des angles, connus par les seules Tables des moyens mouvemens, sans s'embarrasser ni d'aucune correction dans le lieu des nœuds, ou dans l'inclinaison de l'orbite lunaire, ni même de la réduction à l'écliptique. Car tous ces articles, d'ailleurs assez embarrassans, se trouvent déja renfermés dans nos formules.
+
+\head{XIX.}
+Enfin, il est fort aisé de tirer de-là la vraie distance de la Lune à la Terre, en calculant cette formule
+\[ (1+x)\ \text{sec}\ \varphi\ \text{sec}\ \psi. \]
+Ou bien pour connoître la vraie parallaxe équatorienne de la Lune, elle sera exprimée par cette formule
+\[ \frac{10{,}000{,}000}{1+x}\times 56'\,35''\times\Cos\varphi\times\Cos\psi, \]
+où je remarque que j'ai conclu cette parallaxe moyenne de $56'\,35''$, qui répond à la distance moyenne 1, ou plu\page[15]{15}tôt 10,000,000 de l'éclipse du Soleil de l'année 1769; de sorte qu'on en peut être assuré à quelques secondes près. On reconnoîtra aisément que cette détermination de la parallaxe doit être infiniment plus exacte que celle qu'on tire des Tables ordinaires, vu qu'elle dépend ici ouvertement de toutes les inégalités de la Lune, pendant que les Tables, dont on se sert, n'y employent que quelques inégalités qui y influent principalement.
+
+\head{XX.}
+Par là, j'espère avoir pleinement satisfait aux vues de l'illustre \textsc{Académie Royale des Sciences}, ayant entiérement développé \& fixé toutes les inégalités, auxquelles le mouvement de ce satellite est assujetti, sans en excepter aucune, qui pourroit influer sur le lieu de la Lune pour plus de dix secondes, \& ayant enfin fait voir que, comme aucune de ces inégalités ne sauroit produire une équation séculaire, dans le moyen mouvement de la Lune, on n'en pourra non plus rendre raison par la seule attraction du Soleil \& de tout autre Corps céleste; de sorte qu'il ne reste plus aucun doute que cette équation séculaire, qu'on observe, ne soit l'effet de la résistance du milieu, dans lequel les planètes se meuvent.\note{Laplace found the cause in 1787, after Euler's death: the slow decrease of the eccentricity of the orbit of the Earth under the attraction of the planets, which acts on the mean motion of the Moon through the mean of the perturbing force of the Sun (of the order $\varkappa^2$, neglected here). A part of the observed acceleration is due to the tides.}
+
+Au reste, je ne doute pas, qu'en corrigeant tant soit peu les lieux moyens de l'apogée \& du nœud dans les Tables ordinaires, on ne puisse, par ce moyen, par\page[16]{16}venir à déterminer le lieu de la Lune à 30 secondes près. Or, pour un plus haut degré de précision, on ne sauroit jamais l'espérer à cause de l'action des autres planètes à laquelle la Lune est assujettie.
+
+\begin{center}\textit{F\,I\,N.}\end{center}
+
+\page[17]{17}
+\begin{center}
+{\LARGE TABLE}\\[3pt]
+{\large\itshape PREMIÈRE.}\\[5pt]
+\S\ 7.\\[3pt]
+\textit{Première Équation générale.}\note{Tables I--III have been derived again by computer algebra, from the attraction of the Earth and of the Sun, to the sixth dimension of $x$, $y$, $z$ and to the first power of $a$ and $\varkappa$: every term agrees with the text here when the misprints noted are corrected.}
+\end{center}
+\begin{align*}
+&\frac{ddx}{dt^2}-\frac{2(m+1)dy}{dt}-3\lambda x\\
+&-\tfrac32\Cos 2p\\
+&-\tfrac32x\Cos 2p+\tfrac32y\Sin 2p\\
+&+3\lambda x^2-\tfrac32\lambda(y^2+z^2)\\
+&-4\lambda x^3+6\lambda x(y^2+z^2)\\
+&+5\lambda x^4-15\lambda x^2(y^2+\sic{z^2}+\tfrac{15}{8}\lambda(y^2+z^2)^2\\
+&-6\lambda x^5+30\lambda x^3(y^2+z^2)-\tfrac{45}{4}\lambda x(y^2+z^2)^2\\
+&+7\lambda x^6-\tfrac{105}{2}\lambda x^4(y^2+z^2)+\tfrac{315}{8}\lambda x^2(y^2+z^2)^2\\
+&\qquad-\sic{\tfrac{35}{16}}(y^2+z^2)^3\\
+&-\tfrac38a(3\Cos p+5\Cos 3p)\\
+&-\sic{\tfrac24}ax(3\Cos p+5\Cos 3p)+\tfrac34ay(\Sin p+5\Sin 3p)\\
+&-\tfrac38ax^2(3\Cos p+5\Cos 3p)+\tfrac34axy(\Sin p+5\Sin 3p)\\
+&\qquad-\tfrac38ay^2(\Cos p-5\Cos 3p)+\tfrac32az^2\Cos p\\
+&+\tfrac34\sic{x}(2\Cos t+7\Cos(2p-t)-\Cos(2p+t))\footnotemark
+\end{align*}\notetext{In this page: a bracket is missing after the first $z^2$ of the line in $5\lambda x^4$; $\frac{35}{16}$ wants its factor $\lambda$; $\frac24$ should be $\frac34$; in the last line $x$ is for $\varkappa$.}
+\page[18]{18}
+\begin{align*}
+&+\tfrac34\sic{k}x(2\Cos t+7\Cos(2p-t)-\Cos\sic{2p}+t))\\
+&\qquad-\tfrac34ky(7\Sin(2p-t)-\Sin(2p+t))\\
+&+\tfrac38ak(9\Cos(p-t)+3\Cos\sic{p}+t)+25\Cos(3p-t)\\
+&\qquad-5\Cos(3p+t))\\
+&+\tfrac34akx(9\Cos(p-t)+3\Cos(p+t)+25\Cos(3p-t)\\
+&\qquad-5\Cos(3p+t))-\tfrac34aky(3\Sin(p-t)+\Sin(p+t)\\
+&\qquad+25\Sin(3p-t)-5\Sin(3p+t))\\
+&+\tfrac38akx^2(9\Cos(p-t)+3\Cos(p+t)+25\Cos(3p-t)\\
+&\qquad-5\Cos(3p+t))-\tfrac34akxy(3\Sin(p-t)+\Sin(p+t)\\
+&\qquad+25\Sin(3p-t)-5\Sin(3p+t))\\
+&+\tfrac38aky^2(3\Cos(p-t)+\Cos(p+t)-25\Cos(3p-t)\\
+&\qquad+5\Cos(3p+t))-\tfrac32akz^2(3\Cos(p-t)+\Cos(p+t))\\
+&\qquad=0.\footnotemark
+\end{align*}\notetext{On this page and the two next, $k$ is not the eccentricity of the Moon but stands everywhere for $\varkappa$ (marked once in each table). A bracket is missing twice before $p$, in the first and third lines.}
+\begin{center}
+{\large TABLE II.}\\[4pt]
+\S\ 7.\\[3pt]
+\textit{Seconde Equation générale.}
+\end{center}
+\begin{align*}
+&\frac{ddy}{dt^2}+\frac{2(m+1)dx}{dt}\\
+&+\tfrac32\Sin 2p\\
+&+\tfrac32x\Sin 2p+\tfrac32y\Cos 2p\\
+&-3\lambda xy\\
+&+6\lambda x^2y-\tfrac32\lambda y(y^2+z^2)
+\end{align*}
+\page[19]{19}
+\begin{align*}
+&-10\lambda x^3y+\tfrac{15}{2}\lambda xy(y^2+z^2)\\
+&+15\lambda x^4y-\tfrac{45}{2}\lambda x^2y(y^2+z^2)+\tfrac{15}{8}\lambda y(y^2+z^2)^2\\
+&-21\lambda x^5y+\tfrac{105}{2}\lambda x^3y(y^2+z^2)\sic{+}\tfrac{105}{8}\lambda xy(y^2+z^2)^2\\
+&+\tfrac38a(\Sin p+5\Sin 3p)\\
+&+\tfrac34ax(\Sin p+5\Sin 3p)-\tfrac34ay(\Cos p-5\Cos 3p)\\
+&+\tfrac38ax^2(\Sin p+5\Sin 3p)-\tfrac34axy(\Cos p-5\Cos 3p)\\
+&\qquad+\tfrac38ay^2(3\Sin p-5\Sin 3p)-\tfrac32az^2\Sin p\\
+&-\tfrac34\sic{k}(7\Sin(2p-t)-\Sin(2p+t))\\
+&-\tfrac34kx(7\Sin(2p-t)-\Sin(2p+t))+\tfrac34ky(2\Cos t\\
+&\qquad-7\Cos(2p-t)+\Cos(2p+t))\\
+&-\tfrac38ak(3\Sin(p-t)+\Sin(p+t)+25\Sin(3p-t)\\
+&\qquad-5\Sin(3p+t))\\
+&-\tfrac34a\sic{x}x(3\Sin(p-t)+\Sin(p+t)+25\Sin(3p-t)\\
+&\qquad-5\Sin(3p+t))+\tfrac34aky(3\Cos(p-t)+\Cos(p+t)\\
+&\qquad-25\Cos(3p-t)+5\Cos(3p+t))\\
+&-\tfrac38akxx(3\Sin(p-t)+\Sin(p+t)+25\Sin(3p-t)\\
+&\qquad-5\Sin(3p+t))+\tfrac34akxy(3\Cos(p-t)+\Cos(p+t)\\
+&\qquad-25\Cos(3p-t)+5\Cos(3p+t))\\
+&-\tfrac38akyy(9\Sin(p-t)+3\Sin(p+t)-25\Sin(3p-t)\\
+&\qquad+5\Sin(3p+t))+\tfrac32akzz(3\Sin(p-t)+\Sin(p+t))\\
+&\qquad=0.\footnotemark
+\end{align*}\notetext{The sign of $\frac{105}{8}\lambda xy(y^2+z^2)^2$ should be $-$, as in the corresponding term of Table III. In $axx$ the first $x$ is for $\varkappa$.}
+\page[20]{20}
+\begin{center}
+{\large TABLE III.}\\[4pt]
+\S\ 7.\\[3pt]
+\textit{Troisième Equation générale.}
+\end{center}
+\begin{align*}
+&\frac{ddz}{dt^2}+(\lambda+1)z\\
+&-3\lambda xz\\
+&+6\lambda x^2z-\tfrac32\lambda z(y^2+z^2)\\
+&-10\lambda x^3z+\tfrac{15}{2}\lambda xz(y^2+z^2)\\
+&+15\lambda x^4z-\tfrac{45}{2}\lambda x^2z\sic{(y^2+\tfrac{15}{8}\lambda z(y^2+z^2)+z^2)^2}\\
+&-21\lambda x^5z+\tfrac{105}{2}\lambda x^3z(y^2+z^2)-\tfrac{105}{8}\lambda xz(y^2+z^2)^2\\
+&+3az\Cos p\\
+&+3axz\Cos p-3ayz\Sin p\\
+&-3\sic{k}z\Cos t\\
+&-3akz(3\Cos(p-t)+\Cos(p+t))\\
+&-3akxz(3\Cos(p-t)+\Cos(p+t))+3akyz\\
+&\qquad(3\Sin(p-t)+\Sin(p+t))=0.\footnotemark
+\end{align*}\notetext{In the line in $15\lambda x^4z$ the pieces have been displaced: read $(y^2+z^2)+\frac{15}{8}\lambda z(y^2+z^2)^2$. As before $k$ is for $\varkappa$.}
+\page[21]{21}
+\begin{center}
+{\large TABLE IV. \textit{a}.}\\[4pt]
+\S\ 13.\note{Table IV also has been derived again by algebra, putting the forms of \S\ XII into Tables I--III and keeping the squares of $O'$ and $O$: every coefficient agrees, the misprints noted being corrected.}\\[5pt]
+\textit{Equations particulières du premier ordre, pour déterminer\\ les valeurs de} $O'$ \& $O$
+\end{center}
+\begin{align*}
+1.\ &\frac{ddO'}{dt^2}-\frac{2(m+1)dO}{dt}-3\lambda O'-\tfrac32\Cos 2p-\tfrac32O'\Cos 2p\\
+&\qquad+\tfrac32O\Sin 2p+3\lambda O'^2-\tfrac32\lambda O^2=0.\\
+2.\ &\frac{ddO}{dt^2}+\frac{2(m+1)dO'}{dt}+\tfrac32\Sin 2p+\tfrac32O'\Sin 2p+\tfrac32O\Cos 2p\\
+&\qquad-3\lambda O'O=0.
+\end{align*}
+\begin{center}
+\textit{Equations particulières du second ordre, pour déterminer\\ les valeurs de} $P'$ \& $P$.
+\end{center}
+\begin{align*}
+1.\ &\frac{ddP'}{dt^2}-\frac{2(m+1)dP}{dt}-3\lambda P'+P'.(-\tfrac32\Cos 2p+6\lambda O'\\
+&\qquad-12\lambda O'^2+6\lambda O^2)+P.(+\tfrac32\Sin 2p-3\lambda O\\
+&\qquad+12\lambda O'O)=0.\\
+2.\ &\frac{ddP}{dt^2}+\frac{2(m+1)dP'}{dt}+P'.(+\tfrac32\Sin 2p-3\lambda O+12\lambda O'O)\\
+&\qquad+P.(+\tfrac32\Cos 2p-3\lambda O'+6\lambda O'^2-\tfrac92\lambda O^2)=0.
+\end{align*}
+\page[22]{22}
+\begin{center}
+\textit{Equations particulières du troisième ordre, pour déterminer\\ les valeurs de} $Q'$ \& $Q$.
+\end{center}
+\begin{align*}
+1.\ &\frac{ddQ'}{dt^2}-\frac{2(m+1)dQ}{dt}-3\lambda Q'\\
+&\qquad+Q'.(-\tfrac32\Cos 2p+6\lambda O'-12\lambda O'^2+6\lambda O^2)\\
+&\qquad+Q.(+\tfrac32\Sin 2p-3\lambda O+12\lambda.O'O)\\
+&\qquad+P'^2.(3\lambda-12\lambda O'+30\lambda O'^2-15\lambda O^2)\\
+&\qquad+P'.P.(12\lambda O-60\lambda O'O)\\
+&\qquad+P^2.(-\tfrac32\lambda+6\lambda O'-15\lambda O'^2+\tfrac{45}{4}\lambda O^2)=0.\\
+2.\ &\frac{ddQ}{dt^2}+\frac{2(m+1)dQ'}{dt}\\
+&\qquad+Q'.(\tfrac32\Sin 2p-3\lambda O+12\lambda O'O)\\
+&\qquad+Q.(\tfrac32\Cos 2p-3\lambda O'+6\lambda O'^2-\tfrac92\lambda O^2)\\
+&\qquad+P'^2.(6\lambda O-30\lambda O'O)\\
+&\qquad+P'.P.(-3\lambda+12\lambda O'-30\lambda O'^2+\tfrac{45}{2}\lambda O^2)\\
+&\qquad+P^2.(-\tfrac92\lambda O+\tfrac{45}{2}\lambda O'O)=0.
+\end{align*}
+\page[23]{23}
+\begin{center}
+{\large\textsc{Table iv.} \textit{b}. \S\ 13.}\\[5pt]
+\textit{Equations particulières du quatrième ordre, pour déterminer\\ les valeurs de} $R'$ \& $R$.
+\end{center}
+\begin{align*}
+1.\ &\frac{ddR'}{dt^2}-\frac{2(m+1)dR}{dt}-3\lambda R'\\
+&\qquad+R'(-\tfrac32\Cos 2p+6\lambda O'-12\lambda O'^2+6\lambda O^2)\\
+&\qquad+R(\tfrac32\Sin 2p-3\lambda O+12\lambda O'O)\\
+&\qquad+2P'\sic{Q}(3\lambda-12\lambda O'+30\lambda O'^2-15\lambda O^2)\\
+&\qquad+(P'Q+PQ')(12\lambda O-60\lambda O'O)\\
+&\qquad+2PQ(-\tfrac32\lambda+6\lambda O'-15\lambda O'^2+\tfrac{45}{4}\lambda O^2)\\
+&\qquad+P'^3(-4\lambda+20\lambda O'-60\lambda O'^2+30\lambda O^2)\\
+&\qquad+3P'^2P(-10\lambda O+60\lambda O'O)\\
+&\qquad+3P'P^2(\sic{3\lambda}-10\lambda O'+30\lambda\sic{O'}-\tfrac{45}{2}\lambda O^2)\\
+&\qquad+P^3(\tfrac{15}{2}\lambda O-45\lambda O'O)=0.\\
+2.\ &\frac{ddR}{dt^2}+\frac{2(m+1)dR'}{dt}\\
+&\qquad+R'(\tfrac32\Sin 2p-3\lambda O+12\lambda O'O)\\
+&\qquad+R(\tfrac32\Cos 2p-3\lambda O'+6\lambda O'^2-\tfrac92\lambda O^2)\\
+&\qquad+2P'Q'(6\lambda O-30\lambda O'O)\\
+&\qquad+(P'Q+PQ')(-3\lambda+12\lambda O'-30\lambda O'^2+\tfrac{45}{2}\lambda O^2)\\
+&\qquad+2PQ(-\tfrac92\lambda O+\tfrac{45}{2}\lambda O'O)\\
+&\qquad+P'^3(-10\lambda O+60\lambda O'O)\\
+&\qquad+3P'^2P(2\lambda-10\lambda O'+30\lambda O'^2-\tfrac{45}{2}\lambda O^2)\\
+&\qquad+3P'P^2(\tfrac{15}{2}\lambda O-45\lambda O'O)\\
+&\qquad+P^3(-\tfrac32\lambda+\tfrac{15}{2}\lambda O'-\tfrac{45}{2}\lambda O'^2+\tfrac{75}{4}\lambda O^2)=0.\footnotemark
+\end{align*}\notetext{In the first equation read $2P'Q'$ for $2P'Q$; and in the factor of $3P'P^2$, $2\lambda$ for $3\lambda$ (as in the second equation) and $30\lambda O'^2$, of which the exponent has not come out.}
+\page[24]{24}
+\begin{center}
+{\large\textsc{Table iv.} \textit{c}. \S\ 13.}\\[5pt]
+\textit{Equations particulières du cinquième ordre, pour déterminer\\ les valeurs de} $S'$ \& $S$.
+\end{center}
+\begin{align*}
+1.\ &\frac{ddS'}{dt^2}-\frac{2(m+1)dS}{dt}-3\lambda S'\\
+&\qquad+S'(-\tfrac32\Cos 2p+6\lambda O'-12\lambda O'^2+6\lambda O^2)\\
+&\qquad+S(\tfrac32\Sin 2p-3\lambda O+12\lambda O'O)\\
+&\qquad-\tfrac38(3\Cos p+5\Cos 3p)(1+2O'+O'^2)\\
+&\qquad+\tfrac34(\Sin p+5\Sin 3p)(O+O'O)\\
+&\qquad-\tfrac38(\Cos p-5\Cos 3p)O^2=0.\\
+2.\ &\frac{ddS}{dt^2}+\frac{2(m+1)dS'}{dt}\\
+&\qquad+S'(\tfrac32\Sin 2p-3\lambda O+12\lambda O'O)\\
+&\qquad+S(\tfrac32\Cos 2p-3\lambda O'+6\lambda O'^2-\tfrac92\lambda O^2)\\
+&\qquad+\tfrac38(\Sin p+5\Sin 3p)(1+2O'+O'^2)\\
+&\qquad-\tfrac34(\Cos p-5\Cos 3p)(O+O'O)\\
+&\qquad+\tfrac38(3\Sin p-\sic{\Sin 3p})O^2=0.
+\end{align*}
+\begin{center}
+\textit{Equations particulières du septième ordre, pour déterminer\\ les valeurs de} $U'$ \& $U$.\note{On this page read $-5\,\textup{sin.}\,3p$ in the last line of the fifth order (Table II), and $dU$ for $dU'$ in the first equation of the seventh.}
+\end{center}
+\begin{align*}
+1.\ &\frac{ddU'}{dt^2}-\frac{2(m+1)\sic{dU'}}{dt}-3\lambda U'\\
+&\qquad+U'(-\tfrac32\Cos 2p+6\lambda O'-12\lambda O'^2+6\lambda O^2)\\
+&\qquad+U(\tfrac32\Sin 2p-3\lambda O+12\lambda O'O)\\
+&\qquad+\tfrac34(2\Cos t+7\Cos(2p-t)-\Cos(2p+t))(1+O')\\
+&\qquad-\tfrac34(7\Sin(2p-t)-\Sin(2p+t))O=0.
+\end{align*}
+\page[25]{25}
+\begin{align*}
+2.\ &\frac{ddU}{dt^2}+\frac{2(m+1)dU'}{dt}\\
+&\qquad+U'(\tfrac32\Sin 2p-3\lambda O+12\lambda O'O)\\
+&\qquad+U(\tfrac32\Cos 2p-3\lambda O'+6\lambda O'^2-\tfrac92\lambda O^2)\\
+&\qquad-\tfrac34(7\Sin(2p-t)-\Sin(2p+t))(1+O')\\
+&\qquad+\tfrac34(2\Cos t-7\Cos(2p-t)+\Cos(2p+t))O\\
+&\qquad=0.
+\end{align*}
+\begin{center}
+\textit{Equations particulières du onzième ordre, pour déterminer\\ les valeurs de} $X'$ \& $X$.\note{In these equations $zz'$ stands for $p'^2$, the square of the function of the first order of $z$ (Table IV \textup{d}).}
+\end{center}
+\begin{align*}
+1.\ &\frac{ddX'}{dt^2}-\frac{2(m+1)dX}{dt}-3\lambda X'\\
+&\qquad+X'(-\tfrac32\Cos 2p+6\lambda O'-12\lambda O'^2+6\lambda O^2)\\
+&\qquad+X.(\tfrac32\Sin 2p-3\lambda O+12\lambda O'O)\\
+&\qquad+zz'(-\tfrac32\lambda+6\lambda O'-15\lambda O'^2+\tfrac{15}{4}\lambda O^2)=0.\\
+2.\ &\frac{ddX}{dt^2}+\frac{2(m+1)dX'}{dt}\\
+&\qquad+X'(\tfrac32\Sin 2p-3\lambda O+12\lambda O'O)\\
+&\qquad+X(\tfrac32\Cos 2p-3\lambda O'+6\lambda O'^2-\tfrac92\lambda O^2)\\
+&\qquad+zz'(-\tfrac32\lambda O+\tfrac{15}{2}\lambda O'O)=0.
+\end{align*}
+\page[26]{26}
+\begin{center}
+{\large\textsc{Table iv.} \textit{d}. \S\ 13.}\\[4pt]
+Pour la troisieme Coordonnée $z$.\\[5pt]
+\textit{Equation particulière du premier ordre, pour déterminer\\ la valeur de} $p'$.
+\end{center}
+\[ \frac{ddp'}{dt^2}+(\lambda+1)p'+p'(-3\lambda O'+6\lambda O'^2-\tfrac32\lambda O^2)=0. \]
+\begin{center}
+\textit{Equation particulière du second ordre, pour déterminer\\ la valeur de} $q'$.
+\end{center}
+\begin{align*}
+&\frac{ddq}{dt^2}+(\lambda+1)q+q(-3\lambda O'+6\lambda O'^2-\tfrac32\lambda O^2)\\
+&\qquad+P'.p'(-3\lambda+12\lambda O'-30\lambda O'^2+\tfrac{15}{2}\lambda O^2)\\
+&\qquad+P.p'(-3\lambda O+15\lambda O'\sic{O}=0.
+\end{align*}
+\begin{center}
+\textit{Equation particulière du troisième ordre, pour déterminer\\ la valeur de} $r'$
+\end{center}
+\begin{align*}
+&\frac{ddr'}{dt^2}+(\lambda+1)r'+r'(-3\lambda O'+6\lambda O'^2-\tfrac32\lambda\sic{O^2}\\
+&\qquad+(P'q'+Q'p')(-3\lambda+12\lambda O'-30\lambda \sic{o'^2}+\tfrac{15}{2}\lambda O^2)\\
+&\qquad+(Pq'+\sic{Q'}p')(-3\lambda O+\sic{14}\lambda O'O)\\
+&\qquad+P'^2.p'(6\lambda-30\lambda O'+90\lambda O'^2-\tfrac{45}{2}\lambda O^2)\\
+&\qquad+P'.P.p'(15\lambda O-90\lambda O'O)\\
+&\qquad+P^2.\sic{p}(-\tfrac32\lambda+\tfrac{15}{2}\lambda O'-\tfrac{45}{2}\lambda O'^2+\tfrac{45}{4}\lambda O^2)\\
+&\qquad=0.\footnotemark
+\end{align*}\notetext{On this page: $q$ without accent is $q'$; a bracket is missing after $15\lambda O'O$ and after the first $\frac32\lambda O^2$ of the third order; $o'$ is for $O'$; read $(Pq'+Qp')(-3\lambda O+15\lambda O'O)$, as in the second order, and $P^2.p'$.}
+\page[27]{27}
+\begin{center}
+\textit{Equation particulière du quatrième ordre, pour déterminer\\ la valeur de} $s'$.
+\end{center}
+\begin{align*}
+&\frac{dds'}{dt^2}+(\lambda+1)s'+s'.(-3\lambda O'+6\lambda O'^2-\tfrac32\lambda O^2)\\
+&\qquad+U'p'(-3\lambda+12\lambda O'-30\lambda O'^2+\tfrac{15}{2}\lambda O^2)\\
+&\qquad+Up'(-3\lambda O+15\lambda O'\sic{O}\\
+&\qquad-3p'.\Cos t=0.\footnotemark
+\end{align*}\notetext{A bracket is missing after $15\lambda O'O$.}
+\page[28]{28}
+\begin{center}
+{\large TABLE V.}\\[4pt]
+\S\ 14.\note{\label{V}The equations have been solved again for Tables V--VII, order by order, by harmonic balance, with the $m$, $n$, $l$ of the text. The variation and the orders of $k$, $k^2$, $i$, $ik$, $i^2$ agree to a few units of the last figure (save the misprints noted); the others less closely, and the terms with small divisors badly: see the notes to $T$, $V$ and $W$.}\\[3pt]
+Pour la première Coordonnée.
+\end{center}
+\begin{align*}
+x={}&O'+k.P'+k^2.Q'+k^3.R'+a.S'+ak.T'+\sic{x}.U'\\
+&+xk.V'+ax.W'+i^2.X'+i^2k.Y'+i^2x.Z'.
+\end{align*}
+\noindent On trouve\note{In the right-hand side every $x$ is for $\varkappa$; so in Tables VI and VII.}
+\begin{align*}
+O'\sic{-}{}&+0{,}0000240-0{,}0071801\,.\Cos 2p\\
+&+0{,}0000060\,.\Cos 4p.\\
+P'={}&+\Cos q+0{,}187695\,.\Cos(2p-q)\\
+&-0{,}000514\,.\Cos(4p-q)-0{,}002703\,.\Cos(2p+q)\\
+&-0{,}000021\Cos(4p+q)\\
+Q'={}&-0{,}53896\sic{-}0{,}21903\,.\Cos 2p\\
+&+0{,}00195\,.\Cos 4p+0{,}50967\,.\Cos\sic{q}\\
+&-0{,}20179\,.\Cos(2p-2q)+0{,}02278\,.\Cos(4p-2q)\\
+&+0{,}00482\,.\Cos(2p+2q)+0{,}00004\,.\Cos(4p+2q)\\
+R'={}&0\,.\Cos q-0{,}1908\,.\Cos(2p-q)\\
+&-0{,}0482\,.\Cos(4p-q)-0{,}3807\,.\Cos 3q\\
+&-0{,}2300\,.\Cos(2p+q)-0{,}0058\,.\Cos(4p+q)\\
+&+0{,}2623\,.\Cos(2p-3q)-0{,}0239\,.\Cos(4p-3q)\\
+&-0{,}0068\,.\Cos(2p+3q)+0{,}0000\,.\Cos(4p+3q)\\
+S'={}&+0{,}11419\,.\Cos p-0{,}00289\,.\Cos 3p\\
+T'={}&-0{,}0813\,.\Cos(p-q)+0{,}1205\,.\Cos(p+q)\\
+&-0{,}0088\,.\Cos(3p-q)+0{,}0015\,.\Cos(3p+q)\footnotemark
+\end{align*}\notetext{Read $O'=$. In $Q'$ the coefficient of $\textup{cos.}\,2p$ is $+0{,}21903$ (recomputed: $+0{,}21901$; and with $+$ the $-63746$ of Table VIII comes out exactly), and $0{,}50967$ belongs to $\textup{cos.}\,2q$ (Table VIII: $15139$).}
+\page[29]{29}
+\begin{align*}
+U'={}&-0{,}006829\,.\Cos t+0{,}029397\,.\Cos(2p-t)\\
+&+0{,}000046\,.\Cos(4p-t)-0{,}003452\,.\Cos(2p+t)\\
+&-0{,}000004\,.\Cos(4p+t)\\
+V'={}&-0{,}17091\,.\Cos(q-t)+0{,}02943\,.\Cos(2p-q+t)\\
+&-0{,}43632\,.\Cos(2p-q-t)+0{,}10743\,.\Cos(q+t)\\
+&+0{,}01372\,.\Cos(2p+q-t)-0{,}00037\,.\Cos(2p+q+t)\\
+W'={}&+0{,}1164\,.\Cos(p-t)+0{,}6135\,.\Cos(p+t)\\
+&+0{,}0162\,.\Cos(3p-t)-0{,}0048\,.\Cos(3p+t)\\
+X'={}&-0{,}25019+0{,}01928\,.\Cos 2p+0{,}24728\,.\Cos 2r\\
+&-0{,}01255\,.\Cos(2p-2r)+0{,}00025\,.\Cos(4p-2r)\\
+&+0{,}00002\,.\Cos 4p+0{,}00038\,.\Cos(2p+2r)\\
+&+0{,}00000\,.\Cos(4p+2r)\\
+Y'={}&+0\,.\Cos q-0{,}0709\,.\Cos(2p-q)-0{,}0755\,.\Cos(q-2r)\\
+&-0{,}0268\,.\Cos(2p-q+2r)-0{,}0847\,.\Cos(2p+q-2r)\\
+&-0{,}0046\,.\Cos(2p+q)-0{,}1261\,.\Cos(q+2r)\\
+&+0{,}0252\,.\Cos(2p-q-2r)-0{,}0010\,.\Cos(2p+q+2r)\\
+Z'={}&+0{,}0098\,.\Cos t-0{,}0584\,.\Cos(2p-t)\\
+&+0{,}0189\,.\Cos(t-2r)+0{,}0220\,.\Cos(2p+t)\\
+&-0{,}0108\,.\Cos(t+2r)-0{,}0017\,.\Cos(2p-t+2r)\\
+&-0{,}0096\,.\Cos(2p+t-2r)+0{,}0288\,.\Cos(2p-t-2r)\\
+&+0{,}0001\,.\Cos(2p+t+2r)\footnotemark
+\end{align*}\notetext{Recomputed from Table IV and the like: in $U'$, $-0{,}000054$ for $(4p-t)$ and $+0{,}000008$ for $(4p+t)$; in $V'$, $-0{,}1905$ for $(q-t)$ and $+0{,}1036$ for $(q+t)$; in $W'$, $-0{,}004$ for $(p-t)$ and $+0{,}995$ for $(p+t)$ (see the note to $W$, p.~31). Each of these differences is less than 5''.}
+\page[30]{30}
+\begin{center}
+{\large TABLE VI.}\\[4pt]
+\S\ 14.\\[3pt]
+Pour la seconde Coordonnée.
+\end{center}
+\begin{align*}
+y={}&O+k.P+k^2.Q+k^3.R+a.S+ak.T+\sic{x}.U\\
+&+xk.V+ax.W+i^2.X+i^2k.Y+i^2x.Z.
+\end{align*}
+\noindent On trouve
+\begin{align*}
+O={}&+0{,}0102117\,.\Sin 2p+0{,}0000057\,.\Sin 4p.\\
+P={}&-2{,}012639\,.\Sin q-0{,}411247\,.\Sin(2p-q)\\
+&-0{,}000724\,.\Sin(4p-q)-0{,}003212\,.\Sin(2p+q)\\
+&-0{,}000019\,.\Sin(4p+q)\\
+Q={}&+0{,}09800\,.\Sin 2p+0{,}00175\,.\Sin 4p\\
+&+0{,}25209\,.\Sin 2q+0{,}31159\,.\Sin(2p-2q)\\
+&+0{,}01183\,.\Sin(4p-2q)+0{,}00428\,.\Sin(2p+2q)\\
+&+0{,}00005\,.\Sin(4p+2q)\\
+R={}&+1{,}3662\,.\Sin q+0{,}4255\,.\Sin(2p-q)\\
+&-0{,}0377\,.\Sin(4p-q)-0{,}2955\,.\Sin 3q\\
+&-0{,}0353\,.\Sin(2p+q)+0{,}0010\,.\Sin(4p+q)\\
+&-0{,}2211\,.\Sin(2p-3q)-0{,}0071\,.\Sin(4p-3q)\\
+&-0{,}0061\,.\Sin(2p+3q)-0{,}0001\,.\Sin(4p+3q)\\
+S={}&-0{,}24035\,.\Sin p+0{,}00285\,.\Sin 3p\\
+T={}&+1{,}8056\,.\Sin(p-q)+0{,}0603\,.\Sin(p+q)\\
+&+0{,}0720\,.\Sin(3p-q)-0{,}0008\,.\Sin(3p+q)\footnotemark
+\end{align*}\notetext{Recomputed: $Q$ has $0{,}3216$ for $(2p-2q)$; $R$ has $-0{,}1764$ for $(2p+q)$, which here is $-0{,}0353$; $T$ has $+0{,}646$ for $(p-q)$, a term of long period with the small divisor $(m-n)^2=0{,}787$, which much enlarges the errors of the values that enter it. The difference of $1{,}16\,ak$ in $y$ makes some 33'' in longitude; that of $Q$, 6''.}
+\page[31]{31}
+\begin{align*}
+U={}&+0{,}190587\,.\Sin t-0{,}043312\,.\Sin(2p-t)\\
+&-0{,}000143\,.\Sin(4p-t)+0{,}005525\,.\Sin(2p+t)\\
+&+0{,}000005\,.\Sin(4p+t)\\
+V={}&+0{,}66190\,.\Sin(q-t)-0{,}12631\,.\Sin(2p-q+t)\\
+&+1{,}08068\,.\Sin(2p-q-t)-0{,}41712\,.\Sin(q+t)\\
+&+0{,}01372\,.\Sin(2p+q-t)-0{,}00441\,.\Sin(2p+q+t)\\
+W={}&-0{,}1093\,.\Sin(p-t)-1{,}2630\,.\Sin(p+t)\\
+&-0{,}0167\,.\Sin(3p-t)+0{,}0015\,.\Sin(3p+t)\\
+X={}&-0{,}02145\,.\Sin 2p-0{,}24645\,.\Sin 2r+0{,}03407\,.\\
+&\Sin(2p-2r)-0{,}00014\,.\Sin(4p-2r)-0{,}00003\,.\\
+&\Sin 4p-0{,}00037\,.\Sin(2p+2r)+0{,}00000\,.\\
+&\Sin(4p+2r)\\
+Y={}&+0{,}0014\,.\Sin q+0{,}1917\,.\Sin(2p-q)-0{,}4966\,.\\
+&\Sin(q-2r)+0{,}0289\,.\Sin(2p-q+2r)+0{,}1802\,.\\
+&\Sin(2p+q-2r)+0{,}0095\,.\Sin(2p+q)+0{,}1249\,.\\
+&\Sin(q+2r)-0{,}0590\,.\Sin(2p-q-2r)+0{,}0009\,.\\
+&\Sin(2p+q+2r)\\
+Z={}&-0{,}2496\,.\Sin t+0{,}0697\,.\Sin(2p-t)\\
+&+0{,}0204\,.\Sin(t-2r)-0{,}0247\,.\Sin(2p+t)\\
+&+0{,}0099\,.\Sin(t+2r)+0{,}0017\,.\Sin(2p-t+2r)\\
+&+0{,}1016\,.\Sin(2p+t-2r)-0{,}0755\,.\\
+&\Sin(2p-t-2r)-0{,}0004\,.\Sin(2p+t+2r).\footnotemark
+\end{align*}\notetext{Recomputed: $V$ has $+0{,}7045$ for $(q-t)$ and $-0{,}4798$ for $(q+t)$; $W$ has $-2{,}03$ for $(p+t)$, whose motion $13{,}3689$ is nearly that of $q$, so that the divisor almost vanishes; $Y$ has $-0{,}5589$ for $(q-2r)$ and $+0{,}1005$ for $(2p+q-2r)$; $Z$ has $+0{,}0512$ for $(2p+t-2r)$. The largest of these, in $V$, make 8'' and 12''.}
+\page[32]{32}
+\begin{center}
+{\large TABLE VII.}\\[4pt]
+\S\ 14.\\[3pt]
+Pour la troisième Coordonnée.
+\end{center}
+\[ \sic{Z}=i.p'+ik.q'+ik^2.r'+i\sic{x}.s'+i^3.t'+ia.u' \]
+\noindent On trouve\note{$Z$ is for $z$, $x$ for $\varkappa$.}
+\begin{align*}
+p'={}&\Sin r+0{,}036982\,.\Sin(2p-r)+0{,}001513\,.\\
+&\Sin(2p+r)+0{,}000047\,.\Sin(4p-r)+0{,}000006\,.\\
+&\Sin(4p+r)\\
+q'={}&-1{,}48323\,.\Sin(q-r)-0{,}11149\,.\Sin(2p-q+r)\\
+&-0{,}01634\,.\Sin(2p+q-r)-0{,}50496\,.\Sin(q+r)\\
+&-0{,}24129\,.\Sin(2p-q-r)-0{,}00296\,.\\
+&\Sin(2p+q+r)-0{,}00063\,.\Sin(4p-q+r)\\
+&-0{,}00364\,.\Sin(4p-q-r)-0{,}00008\,.\\
+&\Sin(4p+q-r)-0{,}00002\,.\Sin(4p+q+r)\\
+r'={}&0\,.\Sin r+0{,}0363\,.\Sin(2p-r)+0{,}3425\,.\\
+&\Sin(2q-r)+0{,}1701\,.\Sin(2p-2q-r)+0{,}0126\,.\\
+&\Sin(2p+2q-r)+0{,}1589\,.\Sin(2p+r)+0{,}3799\,.\\
+&\Sin(2q+r)+0{,}0498\,.\Sin(2p-2q+r)+0{,}0046\,.\\
+&\Sin(2p+2q+r)\\
+s'={}&-0{,}02384\,.\Sin(r-t)+0{,}03864\,.\Sin(2p-r+t)\\
+&-0{,}00681\,.\Sin(2p+r-t)+0{,}02022\,.\\
+&\Sin(r+t)-0{,}10985\,.\Sin(2p-r-t)\\
+&+0{,}00089\,.\Sin(2p+r+t)
+\end{align*}
+\page[33]{33}
+\begin{align*}
+t'={}&0\,.\Sin r+0{,}0035\,.\Sin(2p-r)+0{,}0001\,.\\
+&\Sin(4p-r)-0{,}0006\,.\Sin(2p+r)+0{,}0000\,.\\
+&\Sin(4p+r)+0{,}0004\,.\Sin 3r+0{,}0172\,.\\
+&\Sin(2p-3r)+0{,}0009\,.\Sin(4p-3r)+0{,}0001\,.\\
+&\Sin(2p+3r)+0{,}0000\,.\Sin(4p+3r)\\
+u'={}&-0{,}1583\,.\Sin(p-r)-0{,}0616\,.\Sin(p+r)\\
+&-0{,}0036\,.\Sin(3p-r)-0{,}0000\,.\Sin(3p+r).
+\end{align*}
+\pagebreak
+\page[34]{34}
+\begin{center}
+{\large TABLE VIII.}\\[4pt]
+\S\ 16.\note{Tables VIII and X have been recomputed from Tables V and VII with $k=0{,}05450$, $i=0{,}08964$, $a=\frac{1}{390}$, $\varkappa=0{,}01678$ (\S\S\ XV, XVI). In Table VIII all terms agree to a unit or two except these, for which the printed values of Table V give: $2p+q$, $-1866$; $q+t$, $+983$; $q-t$, $-1563$; $2p+q+t$, $-3$; $2p-q-t$, $-3990$; $2p-q+t$, $+269$; $4p-2r$, $+20$; $q-2r$, $-331$; $2p-q-2r$, $+110$; $2p+q-2r$, $-371$. The terms in $3p-q$ ($-12$), $3p+q$ ($+2$) and $4p+2q$ ($+1$) are left out. For these arguments the two tables thus do not rest on the same calculation.}\\[3pt]
+Valeur de la première Coordonnée $♁L=1+x$.
+\end{center}
+\[\begin{array}{r@{\ }r@{}l@{\qquad}r@{\ }r@{}l}
++ & 9964129 & . & + & 424 & .\,\Cos 2p-3q\\
++ & 2928 & .\,\Cos p & - & 38 & .\,\Cos 4p-3q\\
+- & 63746 & .\,\Cos 2p & - & 1133 & .\,\Cos t\\
+- & 74 & .\,\Cos 3p & + & 264 & .\,\Cos p+t\\
++ & 120 & .\,\Cos 4p & + & 50 & .\,\Cos p-t\\
++ & 545000 & .\,\Cos q & - & 549 & .\,\Cos 2p+t\\
++ & 15139 & .\,\Cos 2q & + & 4854 & .\,\Cos 2p-t\\
+- & 616 & .\,\Cos 3q & - & 2 & .\,\Cos 3p+t\\
++ & 168 & .\,\Cos p+q & + & 7 & .\,\Cos 3p-t\\
++ & 143 & .\,\Cos 2p+2q & - & 1 & .\,\Cos 4p+t\\
+- & 114 & .\,\Cos p-q & + & 7 & .\,\Cos 4p-t\\
+- & 5994 & .\,\Cos 2p-2q & + & 771 & .\,\Cos q+t\\
+- & 1875 & .\,\Cos 2p+q & - & 1663 & .\,\Cos q-t\\
++ & 101675 & .\,\Cos 2p-q & - & 8 & .\,\Cos 2p+q+t\\
++ & 677 & .\,\Cos 4p-2q & - & 3727 & .\,\Cos 2p-q-t\\
+- & 20 & .\,\Cos 4p+q & + & 126 & .\,\Cos 2p+q-t\\
+- & 358 & .\,\Cos 4p-q & + & 282 & .\,\Cos 2p-q+t\\
+- & 11 & .\,\Cos 2p+3q & + & 19870 & .\,\Cos 2r
+\end{array}\]
+\page[35]{35}
+\[\begin{array}{r@{\ }r@{}l@{\qquad}r@{\ }r@{}l}
++ & 30 & .\,\Cos 2p+2r & - & 118 & .\,\Cos 2p-q+2r\\
+- & 1008 & .\,\Cos 2p-2r & - & 14 & .\,\Cos t+2r\\
++ & 4 & .\,\Cos 4p-2r & + & 25 & .\,\Cos t-2r\\
+- & 553 & .\,\Cos q+2r & + & 1 & .\,\Cos 2p+t+2r\\
+- & 267 & .\,\Cos q-2r & + & 38 & .\,\Cos 2p-t-2r\\
+- & 4 & .\,\Cos 2p+\sic{p}+2r & - & 13 & .\,\Cos 2p+t-2r\\
++ & 113 & .\,\Cos 2p-q-2r & - & 2 & .\,\Cos 2p-t+2r\\
+- & 457 & .\,\Cos 2p+q-2r &  &  & 
+\end{array}\]
+\noindent\note{In $2p+p+2r$ the second $p$ is for $q$ (Table V, $Y'$).}
+
+\bigskip
+\noindent\textcolor{gray!60!black}{[Pages 36 and 37 are missing in the scan. They held Table IX, the value of the second coordinate $LV=y$, announced in \S\ XVI.]}\note{The scan passes from p.~35 to p.~38. The lost table can be formed again from Table VI in the same way as Tables VIII and X from Tables V and VII.}
+
+\pagebreak
+\page[36]{38}
+\begin{center}
+{\large TABLE X.}\\[4pt]
+\S\ 16.\\[3pt]
+Valeur de la troisieme Coordonnée $V☾=z$.\note{Recomputed as Table VIII (see the note there): all terms agree to about three units except these, for which Table VII gives: $2p-r$, $+33272$; $3p-r$, $-8$; $2p-3r$, $+124$; $r+t$, $+304$; $r-t$, $-359$; $2p-r-t$, $-1652$; $2p-r+t$, $+581$. The terms of $q'$ in $4p-q-r$ ($-178$), $4p-q+r$ ($-31$), $4p+q-r$ ($-4$) and $4p+q+r$ ($-1$), and that of $t'$ in $4p-3r$ ($+6$), are left out here; the first amounts to nearly 4'' in latitude.}
+\end{center}
+\[\begin{array}{r@{\ }r@{}l@{\qquad}r@{\ }r@{}l}
++ & 896400 & .\,\Sin r & - & 145 & .\,\Sin 2p+q+r\\
++ & 3 & .\,\Sin 3r & - & 11787 & .\,\Sin 2p-q-r\\
+- & 139 & .\,\Sin p+r & - & 798 & .\,\Sin 2p+q-r\\
+- & 363 & .\,\Sin p-r & - & 5447 & .\,\Sin 2p-q+r\\
++ & 1774 & .\,\Sin 2p+r & + & 12 & .\,\Sin 2p+2q+r\\
++ & 33265 & .\,\Sin 2p-r & + & 453 & .\,\Sin 2p-2q-r\\
+- & 1 & .\,\Sin 3p-r & + & 33 & .\,\Sin 2p+2q-r\\
++ & 5 & .\,\Sin 4p+r & + & 132 & .\,\Sin 2p-2q+r\\
++ & 42 & .\,\Sin 4p-r & + & 252 & .\,\Sin r+t\\
++ & 127 & .\,\Sin 2p-3r & - & 302 & .\,\Sin r-t\\
+- & 24669 & .\,\Sin q+r & + & 13 & .\,\Sin 2p+r+t\\
+- & 72460 & .\,\Sin q-r & - & 1649 & .\,\Sin 2p-r-t\\
++ & 1012 & .\,\Sin 2q+r & - & 103 & .\,\Sin 2p+r-t\\
++ & 912 & .\,\Sin 2q-r & + & 601 & .\,\Sin 2p-r+t
+\end{array}\]
+
+\begin{center}\textit{F\,I\,N.}\end{center}
+
+\end{document}

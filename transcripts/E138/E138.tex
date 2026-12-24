@@ -1,0 +1,825 @@
+% Transcription — Leonhard Euler, E138, « De motu nodorum lunae eiusque inclinationis ad eclipticam variatione », Novi
+% Commentarii academiae scientiarum Petropolitanae 1 (written 1748, publ. 1750), pp. 387–427; Opera Omnia II.23,
+% pp. 11–48 (Euler Archive page, read 2026-12-24).
+% From the scan of the original printing: Euler Archive,
+% https://scholarlycommons.pacific.edu/euler-works/138/ (archives/E138.pdf, 44 PDF pages: PDF p. n = p. n+386 up to p. 41;
+% PDF p. 42 is Tab. XVI, whose figures 1 and 2 belong to this work; PDF pp. 43, 44 are a plate of other papers. No page missing).
+% Pass: Claude, 2026-12-24 — first pass, unchecked against the scan by a human.
+% Normalised: long s; the printer's -+ as +; words broken across lines and pages joined; sin., cos., tang. set in roman with a
+% full stop, where the print has roman or italic, with or without the stop, by the size of the type; the small fractions as
+% ordinary fractions; formulas too long for the line broken otherwise than in the print; "Hancobrationem" (p. 423) spaced;
+% brackets and signs that are worn but leave a trace restored without a mark. The running head of p. 403 has NODORE.
+% Slips that seem Euler's own (each with a note, each tested by computation; scripts not kept):
+% – p. 425, §. 33: dPhi is taken as 3dω/4λ(1 + cos + cos + cos) against his own §. 22; so p. 426 has 1 + 3/4λ + 3/8λλ and
+%   1 + 3/8λ + 3/4λλ where the signs should be minus. The greatest change of the inclination is therefore about 8'7" and not
+%   9'9", and the discrepancy of nearly two minutes with the tables (p. 427) disappears (greatest inclination 5°17'4").
+% – pp. 418, 421: the equation in sin. ξ has the divisor 2λ^3 for 2λ^2; its maximum is 4'5" with his m, not 18".
+% – p. 415: signs of Qd Phi; compensated in the final formula. p. 417: signs of the terms in q – Phi (in dq) and r – Phi (in
+%   dr); the change of q forgotten in the integral for dr. p. 418: signs of the terms in r – Phi and q – Phi. These terms are
+%   not used afterwards.
+% – p. 398: the divisor that turns ∫dX/√V into seconds is 250, not 125.
+% – p. 421: 475" for 453,7". p. 412: 59'''' for 49'''' (this one may be the printer's).
+% – p. 417: m = 0,1414 for the moon's excentricity (about 0,055).
+% – p. 419 says that the ellipticity does not touch the mean motion of the node; true to the first power of m only (numerical
+%   integration of his equation: 19,62° a year for m = 0, 19,73° for m = 0,055).
+% Checked: every derivation of §§. 6–33 by hand, the numbers of §§. 14, 20, 26–31, 34 by computation; the final formula for
+% Phi (p. 418) and that for tang. θ (p. 426) against a numerical integration of the differential equations of §§. 21 and 33.
+% Second reading: all 41 pages against the scan images, reopened page by page beside the text. Pp. 423–427 were first typed with
+% their images closed; their words were then typed afresh with the images open (no difference) and their formulas compared at 2x.
+% Not checked: the figures taken from Newton, Leadbetter and the tables; the Opera Omnia text; the English translation
+% (E138en.pdf) offered by the Euler Archive, not consulted.
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\enestrom{138}
+\worktitle{De motu nodorum lunae eiusque inclinationis ad eclipticam variatione}
+\source{Novi Commentarii academiae scientiarum Petropolitanae 1 (1750)}
+\pages{387}{427}
+% Capitals upright in formulas, as printed.
+\makeatletter
+\@tfor\eu@l:=ABCDEFGHIJKLMNOPQRSTUVWXYZ\do{%
+  \expandafter\DeclareMathSymbol\expandafter{\eu@l}{\mathalpha}{operators}{\expandafter`\eu@l}}
+\makeatother
+\newcommand{\Sin}{\operatorname{sin.}}
+\newcommand{\Cos}{\operatorname{cos.}}
+\newcommand{\Tan}{\operatorname{tang.}}
+\setlength{\jot}{6pt}
+\setlength{\lineskip}{3pt}
+\setlength{\lineskiplimit}{2pt}
+\allowdisplaybreaks
+\raggedbottom
+\emergencystretch=3em
+\begin{document}
+\page[1]{387}\begin{center}
+{\LARGE DE MOTV NODORVM LVNAE}\\[4pt]
+{\large EIVSQVE INCLINATIONIS AD ECLIPTICAM}\\[2pt]
+{\large VARIATIONE.}\\[6pt]
+{\small AVCTORE}\\[2pt]
+\textit{Leonh.\ Eulero.}\\[8pt]
+§. 1.
+\end{center}
+
+\noindent Quanquam\note{In the margin: Tab.\ XVI.} luna inter omnia corpora coelestia nobis est proxima, eiusque adeo distantia a terra ope
+parallaxeos satis notabilis quouis tempore sine sensibili errore assignari potest, quo subsidio astronomia ratione solis ac planetarum,
+imprimis vero ratione stellarum fixarum etiamnunc caret: tamen motus lunae tantopere est implicatus, totque perturbationibus obnoxius, vt
+nullo adhuc modo certis legibus circumscribi, atque ope tabularum exacte definiri potuerit. Cum enim quilibet planeta primarius in eodem
+plano motum suum absoluat, atque per perimetrum ellipsis secundum leges a Keplero obseruatas circa solem circumferatur, ex loco medio ope
+vnicae aequationis ab excentricitate orbitae pendentis, eius locus verus ad quoduis tempus definiri potest. Luna vero ab ista motus
+vniformitate maxime recedit: primum enim motum suum non in eadem planitie perficit, et, si quouis tempore planum per centrum terrae ductum
+concipiatur, in quo via a luna descripta sit sita, non solum intersectio huius plani cum ecliptica, quae linea nodorum appellari solet,
+continuo mutatur, atque modo antrorsum modo retrorsum procedit, sed etiam ipsa \page[2]{388}istius plani inclinatio ad eclipticam est
+variabilis, alioque tempore maior alio minor obseruatur. Tum vero luna in ista mutabili semita neque motu vniformi progreditur, neque eandem
+a centro terrae seruat distantiam, quae quidem inaequalitas quoque in planetas primarios cadit; verum cum in planetarum orbitis ea puncta,
+in quibus soli sunt vel proximi, vel ab eo maxime remoti, constanter in easdem coeli regiones dirigantur; ita ratione longe diuersa ea
+puncta orbitae lunaris, quae a terra vel maxime vel minime sunt dissita, non quiescunt, neque etiam minimae eius a terra distantiae, quibus
+locis luna in perigaeo versari dicitur, omnes sunt inter se aequales, neque maximae, quibus locis luna in apogaeo versari dicitur, hincque
+tam distantia perigaei seu apogaei a terra, quam eius locus in coelo est variabilis; cuiusmodi inconstantia in nullo planeta primario
+deprehenditur. Praeterea quoque motus lunae ab apogaeo vel perigaeo mobili nulli tali constanti legi adstringitur, vti fit in planetis, sed
+pro eadem ab apogaeo elongatione locus verus a loco medio modo magis modo minus discrepat. Quare cum astronomi ad similitudinem planetarum
+primariorum lunae motum per ellipsin repraesentare velint, in cuius alterutro foco centrum terrae versetur, non solum positionem huius
+ellipsis seu lineam apsidum continuo mutare, sed etiam eius magnitudinem et excentricitatem variabilem statuere sunt coacti. Neque vero
+etiam hoc modo inaequalitatem motus ad vnicam correctionem, quae a sola excentricitate et quantitate fictae istius ellipsis penderet,
+revocare licuit, sed plures insuper tabulas aequationum \page[3]{389}condere oportuit: quae quamuis calculum lunae molestissimum efficiant,
+tamen neutiquam cum veritate perfecte consentiunt.
+
+§. 2. Quo magis autem motus lunae perturbatus obseruatur, eo magis theoriam motuum coelestium, quam Vir summus Neutonus primus in lucem
+produxit, confirmat et \sic{corrobarat}.\note{Read: corroborat.} Postquam enim Neutonus leges a Keplero ex obseruationibus erutas calculo subiecisset, atque secundum
+veras motus regulas examinasset: omnes planetas perinde moueri demonstrauit, ac moveri deberent, si ad solem vrgerentur viribus, quae
+quadratis distantiarum a sole reciproce essent proportionales. Hinc enim ostendit, planetas in ellipsibus moueri, quarum alterum focum sol
+occupet, hocque motu areas temporibus proportionales circa solem emetiri debere: praeterea vero quadrata temporum periodicorum cubis axium
+transversorum cuiusque ellipsis proportionalia fore. Quae conclusiones cum phaenomenis accuratissime satisfaciant, non dubitauit Neutonus
+tanquam principium certissimum stabilire, omnes planetas perpetuo ad solem vrgeri viribus, quae quadratis distantiarum reciproce sint
+proportionales, et cum deinceps inuenisset, motum cometarum ad eandem legem esse comparatum, eo magis veritas principii assumti ipsi
+confirmabatur. Quoniam porro omne coeli spatium omni materia vacuum statuit, ne a resistentia medii motus planetarum retardarentur, huius
+vis, qua planetae ad solem sollicitentur, nullam causam physicam admittere valuit. Hancque ob causam ipse quidem tacite, at sectatores eius
+aperte profiteri sunt ausi, solem ista vi \page[4]{390}immediate a Creatore esse donatum, eaque omnia coeli corpora ad se allicere atque
+attrahere. Cum autem nullum corpus ab alio attrahi posse agnoscerent, nisi hoc simul ab illo pari vi attrahatur, similem vim attrahendi
+singulis planetis et cometis attribuerunt, quia vero non constabat, ipsum solem ab istis planetarum viribus sensibiliter impelli, inertiam
+atque adeo materiam, qua sol constat, multo maximam statuerunt, vt effectus a viribus illis ortus produceretur quam minimus. Hanc opinionem
+comprobabat quoque stupenda solis magnitudo, qua omnes planetas longissime superat. Praeterea vero ipsa grauitas, qua omnia corpora ad
+terram vrgeri sentimus, atque nisus, quo luna manifesto terram versus impellitur, talem vim attractiuam in terra euincebat: similique modo
+motus satellitum Iouis et Saturni, hos planetas vi attractiua praeditos esse docebant. Denique ex phaenomenis aestus marini clarissime
+apparebat, vti terra lunam ad se attraheret, ita vicissim terram cunctasque eius partes a luna attrahi. Cum igitur hoc modo euicissent omnia
+corpora mundi se mutuo attrahere, eandem vim ad omnia prorsus corpora extendere sunt conati, atque adeo attractionem proprietatibus materiae
+adnumerauerunt; quae vltima conclusio, vti nimis est temeraria, ita quoque praecedentis ratiocinii vim non infringit, neque summum vsum,
+quem Philosophia Neutoni Astronomiae affert, suspectum reddere debet. Cum enim reliqua omnia obseruationibus et indubitatis argumentis sint
+confirmata, hoc solo excepto, quod attractio sit proprietas materiae essentialis, dubitare profecto non licet, quin omnia corpora mundi
+reuera ad
+\page[5]{391}se mutuo impellantur, etiamsi causa huius vis ignoretur. Pro vsu autem astronomico sufficit nosse eiusmodi vires in mundo reipsa
+existere, quarum effectus cum solus spectetur, perinde est, quaecunque earum sit causa siue cognita siue incognita, neque in ipsam
+astronomiam multum inde incrementi redundaret, licet huius phaenomeni causa abscondita innotesceret.
+
+§. 3. Stabilito ergo hoc principio, quo omnia corpora coelestia se mutuo attrahere statuuntur, determinatio omnium motuum qui in coelo fiunt,
+ad resolutionem problematum mechanicorum reducitur: mechanica enim est quaestio, qua ex cognitis viribus, quibus duo pluraue corpora in se
+inuicem agunt, variatio vnius cuiusque motus inde oriunda definiri debet. Ac pro motu planetarum primariorum quidem determinando, etsi ii
+non solum ad solem vrgentur, sed etiam quilibet a reliquis trahitur, tamen vires a planetis ortae tam sunt exiguae ratione vis, quae ad
+solem tendit, vt in hoc negotio sine errore sensibili praetermitti queant. Hancob causam inuestigatio motus cuiusque planetae primarii ad
+solutionem huius problematis perducitur, vt duorum corporum, quae se mutuo attrahunt in ratione reciproca duplicata distantiarum, motus ac
+situs ad quoduis tempus assignetur. Quod problema vti non est difficile solutu, ita quoque planetarum primariorum motus facile ope calculi
+definiuntur, ac tabulae in vsum astronomicum construuntur. Pro luna autem calculus, ad quem haec theoria deducit, tantopere fit molestus,
+totque difficultatibus implicatus, vt vix quicquam certi ad eius motum determinandum \page[6]{392}ex eo elici possit. Cum enim luna non
+solum ad terram attrahatur, sed etiam ad solem, harumque virium neutra tam sit parua, vt respectu ad alteram habito pro nulla haberi queat,
+problema hinc occurrit longe difficillimum, quo motus trium corporum se mutuo attrahentium inuestigandi proponuntur: hicque trium virium
+ratio haberi debet, vnius, qua ipsa terra ad solem vrgetur, secundae, qua luna ad terram, et tertiae, qua luna ad solem sollicitatur. Hoc
+igitur problema, si commode solui posset, determinatio motus lunae in promtu esset, verum hoc casu defectu analyseos, certaeque methodi
+huiusmodi intricatos calculos euoluendi, fit vt theoria vix plus circa motum lunae patefaciat, quam ex obseruationibus colligere licuit.
+Quicquid autem adhuc astronomi ex his theoriae tenebris deducere, et quasi per transennam dignoscere potuerunt, tam accurate cum experientia
+conspirat, vt nullum prorsus dubium supersit, quin vniuersus lunae motus, cunctis conclusionibus, quae vnquam ex calculo formari queant,
+exactissime sit responsurus. Neutonus, qui ipse primus hoc negotium est adgressus, incredibile studium in hac quaestione enodanda collocasse
+videtur, hocque ipso non parum adiumenti in Astronomiam attulisse merito indicatur: tabulae enim astronomicae, quae ad eius mentem sunt
+conditae multo propius verum lunae locum quouis tempore exhibent, quam reliquae. Interim tamen tantum abest, vt Neutonus opus quod suscepit,
+confecerit, vt potius summas difficultates, quibus iste calculus etiamnunc laborat, luculenter ob oculos ponat, atque cum cetera sit
+obscurissima atque maxima \page[7]{393}caligine involuta, tum imprimis ea, quae de motu lineae nodorum et de variatione inclinationis ad
+eclipticam disseruit, non vbique rigorem geometricum prae se ferre videntur. Qui autem post Neutonum huic eidem negotio se applicuerunt,
+non solum non vlterius sunt progressi, sed ne id quidem fere praestiterunt, in quo Neutonum satis feliciter praeuntem habuerunt.
+
+§. 4. Saepenumero quoque ipse istum laborem tentaui, semper autem calculi taediosissimi difficultates me vel deterruerunt vel impediuerunt,
+quo minus saltem Neutonum assequerer. Neque vero tum adhuc ad discrepantiam orbitae lunaris ab ecliptica respexeram, ne statim ab initio
+obstacula nimis augerem, hincque mihi quidem recte colligere visus sum, si ipsius plani, in quo luna fertur, mutabilitatis rationem in
+calculum introducere voluissem, laborem penitus insuperabilem proditurum fuisse. Methodus autem, qua tum temporis eram vsus, impedimenta non
+mediocriter multiplicabat, resolutis enim viribus lunam vrgentibus, quemadmodum vulgo fieri solet, in tangentiales et normales, ex illis
+celeritatis lunae vel incrementum vel decrementum, ex his vero curuaturam orbitae inuestigaui; sicque ad aequationes sum deductus
+differentiales, quae non solum integratu erant difficillimae, sed etiamsi integrari facile potuissent, tamen adhuc longissime a perfecta et
+commoda motus determinatione fuissent remotae. In astronomia enim neque ipsa lunae celeritas, neque curuatura viae, in qua incedit, per se
+desideratur, sed calculum ita accommodari oportet, vt ad quoduis tempus, punctum coeli, in quo luna \page[8]{394}versari videtur, eiusque
+vera a terra distantia assignari possit; quae res ex illis, quas methodus immediate suppeditat, non nisi molestissimo computo deriuari
+possunt. His impedimentis probe perpensis in eam cogitationem incidi, vtrum determinatio huiusmodi motuum non alia methodo tractari posset,
+quae non per memoratas celeritatis et \sic{curauturae}\note{Read: curuaturae.} ambages ad optatum finem perduceret? et, cum iam nonnullis
+problematibus mechanicis alias difficillimis singularem modum ea resoluendi detexissem, quo similia impedimenta maximam partem remouerentur,
+eandem methodum non sine ingenti calculi contractione ad praesens institutum adhiberi posse perspexi. Imprimis autem hoc modo lineae nodorum
+motum et inclinationis ad eclipticam variationem, quae res aliis methodis vix calculo comprehendi possunt, mihi satis commode definire
+licuit, neque dubito, quin eandem viam persequendo reliqua motus lunae phaenomena multo felicius explicari queant.
+
+§. 5. Quo autem vis et vsus huius methodi clarius perspiciatur, expediet primo eius periculum in resolutione problematis facilioris, quo
+duorum tantum corporum se mutuo attrahentium motus requiritur, fecisse: cum enim hoc casu reliquae methodi sine difficultate in vsum vocari
+possint, eo facilius patebit, quantum subsidii a noua methodo in problemate multo abstrusiori expectare queamus. Praeterea vero, quia motus
+lunae sine motu solis cognosci non potest, ob hoc ipsum necesse erit, vt solis motum eadem methodo ante definiam, quam complicatissimos lunae
+motus aggrediar: hocque modo non solum istius methodi
+\page[9]{395}specimen, ex quo eius indoles intelligi poterit, exhibebitur, sed etiam determinatio motus solis viam praeparabit ad motum
+lunae definiendum. Quanquam autem reuera terra circa solem circumfertur; tamen quoniam in astronomia non tam motus veri, quam apparentes
+spectantur, quaestionem ita proponamus, vt motus relativus determinari debeat, quo sol ex terra, quae tanquam quiescens spectatur, moueri
+cernitur. Hoc ergo casu secundum praecepta mechanicae necesse est, vt primo motum, quo terra reuera progreditur, in opposita directione in
+solem transferamus: seu vt toti spatio, in quo sol et terra continetur, motum aequalem et contrarium ei quo terra mouetur, imprimi
+concipiamus: quo pacto terra ad quietem redigetur. Deinde vero ne a viribus continuo sollicitantibus terra ex hoc statu deturbetur, simili
+modo requiritur, vt totum illud spatium quouis momento a viribus contrariis et aequalibus sollicitari imaginemur; siue vt perpetuo in ipsum
+solem easdem vires, quibus terram impelli nouimus, sed in directionibus contrariis mente transferamus. Haec eadem praecepta erunt
+obseruanda, si deinceps nostras inuestigationes ad lunam quoque extendemus; semper scilicet, quia spectatorem in terra concipimus, eiusque
+respectu motus omnes diiudicamus, motum terrae tam in solem, quam lunam contrario modo inducere oportet; tum vero singulae vires, quibus
+terra sollicitatur, pariter in contrariis directionibus tam soli quam lunae affingi debebunt. Hacque ratione tam in sole, quam in luna eos
+ipsos motus obtinebimus, non quibus reuera mouentur, sed quibus spectatori in centro terrae posito et tanquam immobili considerato, moueri
+apparituri essent.
+
+\figureplace{Tab.~XVI, Fig.~1: the earth $G$ in the fixed line $GA$; the path $AFf$ of the sun with the infinitely near places $F$, $f$, the
+perpendiculars $FP$, $fp$ on $GA$, and the lines $Fr$, $fs$ parallel to $GA$}
+
+\page[10]{396}§. 6.\note{In the margin: Fig.\ 1.} Sit igitur centrum terrae in $G$ positum, eoque tanquam immobili spectato sol moueatur in
+linea curva $AFf$, ita vt planum tabulae planum eclipticae repraesentet. Sumatur in hoc plano linea fixa $GA$, ad quam quouis tempore locus
+solis, qui sit in $F$, per angulum $AGF$ referatur; quem in finem linea $GA$ vel ad apogaeum vel ad perigaeum solis commodissime ducetur.
+Elapso igitur tempore $=T$ peruenerit sol ex $A$ in $F$, ponaturque angulus $AGF=r$, qui erit anomalia vera, dum anomalia media est
+angulus, qui se habet ad $360°$, vti est tempus $T$ ad totum tempus periodicum, seu ad annum sidereum, qui est $365^d$, $6^h$, $8'$, $30''$.
+Ponatur porro distantia solis a terra $FG=v$, ductoque ex $F$ ad rectam $GA$ perpendiculo $FP$, si sinus totus vnitate designetur, erit
+$FP=v\Sin r$, et $GP=v\Cos r$. Vocetur autem breuitatis gratia $FP=v\Sin r=y$ et $GP=v\Cos r=x$. Quod si iam tempusculo infinite paruo $dT$
+sol elementum $Ff$ conficiat, atque ex $f$ ad $AG$ pariter perpendicularis $fp$ ducatur, et $Fr$ atque $fs$ rectae $AG$ parallelae
+constituantur, habebitur $Pp=-dx=-dv\Cos r+vdr\Sin r$ et $fr=dy=dv\Sin r+vdr\Cos r$; hincque erit $Ff^2=dx^2+dy^2=dv^2+v^2dr^2$: atque si
+recta $Gf$ ducta concipiatur, erit trianguli minimi $FGf$ area $=\frac12vvdr$.
+
+§. 7 Nunc vires sunt perpendendae, quibus motus solis in quouis puncto $F$ perturbatur, ac primo quidem occurrit vis attractiua terrae, quae
+cum in superficie abeat in grauitatem naturalem, cuius effectus sunt notissimi, merito instar mensurae reliquarum virium attractiuarum
+assumitur. Posito ergo radio terrae $=g$, quia vis \page[11]{397}attractiva terrae in distantia a centro $=g$, aequalis est grauitati, quam
+vnitate designemus, in quacunque alia distantia puta $=v$, erit vis attractiua terrae $=\frac{gg}{vv}$; propterea quod haec vis quadratis
+distantiarum a centro reciproce est proportionalis; sicque in proposito casu sol in $F$ ad terram in $G$ secundum directionem $FG$
+sollicitabitur vi acceleratrice $=\frac{gg}{vv}$. Vis autem solis se habet ad vim terrae, si distantiae sint aequales, vt massa solis ad
+massam terrae: vnde si ponamus massam terrae $=G$, et massam solis $=F$, erit in distantia $=v$ vis attractiva solis $=\frac{Fgg}{Gvv}$,
+hacque ipsa vi terra in $G$ solem versus in $F$ pelletur. Quoniam igitur ob terram in quiete consideratam, vis qua terra sollicitatur in
+solem sub directione contraria transferri debet, sol hinc in directione $FG$ vrgebitur vi acceleratrice $=\frac{Fgg}{Gvv}$; et cum ante in
+eadem directione sollicitari sit repertus vi $=\frac{gg}{vv}$, nunc omnino in directione $FG$ sollicitabitur vi $=\frac{(F+G)gg}{Gvv}$.
+Ceterum hic notandum est, in hac disquisitione, quoties virium mentio occurrit, id semper de viribus acceleratricibus intelligendum esse;
+atque vim grauitatis acceleratricem perpetuo vnitate indicari, quod ideo monendum est, ne istae vires pro motricibus habeantur, quae ante
+per massam corporis mouendi diuidi debent, quam vis acceleratrix prodeat. Hic igitur quoniam statim vires acceleratrices obtinemus, non opus
+est massas corporum mouendorum nosse; cum omnia corpora, quantumuis fuerint magna vel parua, ab eadem vi acceleratrice aequaliter
+accelerentur.
+
+\page[12]{398}§. 8. Quantus autem cuiusque vis acceleratricis sit effectus in alterando corporum motu ex primis mechanicae principiis facile
+intelligitur. Si enim corpus moueatur celeritate tanta, quantam acquirit corpus cadendo ex altitudine $=V$, atque interea, dum spatii
+elementum $=dX$ percurrit, sollicitetur in eadem directione, secundum quam mouetur vi acceleratrice $=P$ seu quae se habeat ad vim grauitatis
+vt $P$ ad \sic{$t$},\note{Read $1$, the force of gravity having been made the unit in §.~7.} tum vtique erit $dV=PdX$. Verum si praeterea
+temporis ratio sit habenda, atque tempusculum, quo spatiolum $dX$ percurritur ponatur $=dT$, erit $\frac{dX}{dT}$ celeritati corporis
+proportionale, quae per radicem quadratam ex altitudine $V$ exprimi potest. Cum autem vnitas, ad quam tempus referatur, sit arbitraria, ea
+ita assumi potest, vt fiat $\frac{dX}{dT}=\surd V$, sicque elementum temporis $dT$ exprimatur per fractionem $\frac{dX}{\surd V}$ et ipsum
+tempus $T$ per integrale $\int\!\frac{dX}{\surd V}$. Ostendi autem in meo tractatu de motu, si in expressione $\int\!\frac{dX}{\surd V}$
+longitudines exhibeantur in partibus millesimis pedis rhenani, tum istam expressionem in numeris expositam, atque per \sic{$125$}\note{Read $250$. By $2ddX=PdT^2$ a body falling from rest under $P=1$ describes $X=\frac14TT$; in the first second it falls $15625$ thousandths of a Rhenish foot, whence $T=250$ for one second. ($125$ goes with $\surd V$, the time of fall through $V$ being $\frac{1}{125}\surd V$ seconds.) The divisor is not used in what follows.}
+diuisam, praebituram esse tempus in minutis secundis. Quodsi ergo iste modus tempus exprimendi recipiatur, erit $dT=\frac{dX}{\surd V}$, ac
+propterea $\surd V=\frac{dX}{dT}$, vnde fit $V=\frac{dX^2}{dT^2}$, et si elementum temporis $dT$ constans assumatur, erit
+$dV=\frac{2dXddX}{dT^2}$: quo valore in aequatione $dV=PdX$ substituto, habebitur $\frac{2dXddX}{dT^2}=PdX$, ideoque $2ddX=PdT^2$: seu
+differentiale secundum spatii emensi bis sumtum aequabitur producto ex vi acceleratrice $P$ in quadratum elementi temporis interea elapsi.
+Hoc ita
+\page[13]{399}se habet, si corpus secundum eandem directionem in qua mouetur, sollicitetur, sin autem sollicitatio secundum directionem
+contrariam agat, tum erit $2ddX=-PdT^2$: vtroque autem casu directio corporis a vi sollicitante non variatur. Verum si vis oblique ageret in
+corpus, tum non solum celeritas, sed etiam directio motus afficeretur. Hoc autem casu in praesente instituto non indigemus, quoniam tam
+motum corporis, quam ipsas vires sollicitantes perpetuo secundum constantes directiones sum resoluturus, ita vt quiuis motus a nullis aliis
+viribus vnquam afficiatur, nisi quae eandem habeant directionem.
+
+§. 9. Cum igitur sol in directione $Ff$ moueatur celeritate $=\frac{Ff}{dT}$, resoluatur iste motus in binos secundum directiones $Fr$ et
+$Fs$, eritque illius celeritas $=\frac{Fr}{dT}=\frac{-dx}{dT}$ huius vero $=\frac{Fs}{dT}=\frac{dy}{dT}$. Nempe tempusculo $dT$ sol per
+motum priorem absoluet spatiolum $Fr=-dx$, per posteriorem vero spatiolum $Fs=dy$. Nunc simili modo vis sollicitans $\frac{(F+G)gg}{Gv^2}$
+secundum directiones $Fr$ et $FP$ resoluatur, eritque vis secundum $Fr=\frac{(F+G)ggx}{Gv^3}$ et vis secundum
+$FP=\frac{-(F+G)ggy}{G\text{\sic{$v^2$}}}$\note{Read $v^3$, as in the equation that follows. The sign minus belongs to the direction $Fs$, in
+which $y$ grows.} ex quibus per lemma praeced.\ §. praemissum sequentes prodeunt aequationes.
+\[ -2ddx\mathrel{\text{\sic{$-$}}}\frac{(F+G)ggxdT^2}{Gv^3}\text{ et }2ddy=-\frac{(F+G)ggydT^2}{Gv^3} \]
+quarum\note{In the first equation read $=$ for the second sign minus.} si illa per $y$, haec vero per $x$ multiplicetur, ambaeque aequationes
+addantur, habebitur $yddx-xddy=0$, cuius integrale est $ydx-xdy=CdT$. At vero ob $y=v\Sin r$ et $x=v\Cos r$ erit $ydx-xdy=-v^2dr$ ob
+$\Sin r^2+\Cos r^2=1$, ideoque nacti sumus hanc primam aequationem:
+\[ vvdr=CdT. \]
+\page[14]{400}Deinde binarum inuentarum aequationum multiplicetur prior per $dx$, posterior per $dy$, alteraque ab altera subtracta
+remanebit:
+\[ \frac{2dxddx+2dyddy}{dT^2}=\frac{-(F+G)gg}{Gv^3}(xdx+ydy) \]
+Cum autem sit $vv=xx+yy$ erit $xdx+ydy=vdv$ ideoque
+\[ \frac{2dxddx+2dyddy}{dT^2}=\frac{-(F+G)ggdv}{Gv^2} \]
+cuius integrale est: $\frac{dx^2+dy^2}{dT^2}=\frac{(F+G)gg}{Gv}+a$. Supra autem notauimus esse $dx^2+dy^2=dv^2+v^2dr^2$, vnde fiet haec
+altera aequatio:
+\[ dv^2+v^2dr^2=adT^2+\frac{(F+G)ggdT^2}{Gv} \]
+quae cum priori $vvdr=CdT$ coniuncta ad datum quodvis tempus $T$ determinabit ambas incognitas $v$ et $r$, quae solae in astronomia
+desiderantur. Quia autem $\frac12vvdr$ exprimit elementum areae $AGF$, fiet ipsa area $AGF=\frac12\int vvdr=\frac12CT$; vnde patet areas,
+quas sol circa terram emetiri videtur, temporibus esse proportionales, quam proprietatem Keplerus primus pro sole circa terram, ac pro
+omnibus planetis primariis circa solem obseruauit.
+
+§. 10. Inuentis ergo his duabus aequationibus.
+\[ vvdr=CdT\text{ et }dv^2+v^2dr^2=\Bigl(a+\frac{(F+G)gg}{Gv}\Bigr)dT^2 \]
+prior dat $dr=\frac{CdT}{vv}$, qui valor in altera substitutus praebebit:
+\[ dv^2+\frac{C^2dT^2}{v^2}=adT^2+\frac{(F+G)gg}{Gv}dT^2 \]
+Ponatur breuitatis gratia $\frac{(F+G)gg}{G}=cc$ eritque
+\[ v^2dv^2+C^2dT^2=av^2dT^2+ccvdT^2\text{ siue} \]
+\[ dT=\frac{vdv}{\surd(-C^2+ccv+av^2)} \]
+hincque
+\[ dr=\frac{Cdv}{v\surd(-C^2+ccv+av^2)} \]
+\page[15]{401}Ad constantes definiendas, perpendantur casus, quibus fit $dv=0$, id quod in apogaeo ac perigaeo euenire oportet. Erit autem
+his casibus $av^2+ccv-C^2=0$, cuius aequationis, cum altera radix sit affirmatiua, altera negatiua distantia autem $v$ reuera nunquam
+negatiua fieri possit: perspicuum est, si radix affirmatiua perigaeum denotet, solem nunquam ad apogaeum peruenturum esse, vnde constat,
+orbitam hoc casu hyperbolam fore. Hoc autem accidit, si $a$ fuerit quantitas affirmatiua; quare vt ellipsin obtineamus, necesse est, vt $a$
+sit quantitas negatiua: namque reliqui coefficientes $cc$ et $C^2$, quia sunt quadrata, negatiui fieri nequeunt. Sit igitur $a=-a$, et
+aequatio $avv=ccv-CC$ hos dabit valores $v=\frac{cc\pm\surd(c^4-4aCC)}{2a}$; quorum minor dabit distantiam perigaei solis a terra, quae erit
+$=\frac{cc-\surd(c^4-4aCC)}{2a}$ maior vero dabit $\frac{cc+\surd(c^4-4aCC)}{2a}$ distantiam apogaei: summa ergo $\frac{cc}{a}$ erit axis
+transuersus, et differentia $\frac{\surd(c^4-4aCC)}{a}$ erit distantia focorum, ita vt excentricitas futura sit
+$=\frac{\surd(c^4-4aCC)}{cc}$; et axis coniugatus $=\frac{2C}{\surd a}$, ideoque parameter seu latus rectum $=\frac{4CC}{cc}$. Ponamus axem
+transuersum $=2a$, et latus rectum $=2b$; fiet littera ante adhibita $a=\frac{-cc}{2a}$ et $4CC=2bcc$, atque $C=c\surd\frac b2$. Aequationes
+ergo differentiales primum inuentae erunt:
+\[ vvdr=cdT\surd\frac b2\text{ et }dv^2+v^2dr^2=\frac{-ccdT^2}{2a}+\frac{ccdT^2}{v}. \]
+Aequationes vero ex his erutae erunt:
+\[ dT=\frac{vdv\surd2a}{c\surd(-ab+2av-vv)}\text{ et }dr=\frac{dv\surd ab}{v\surd(-ab+2av-vv)} \]
+existente $cc=\frac{(F+G)gg}{G}$; excentricitas vero erit $=\surd\frac{a-b}{a}$
+
+\page[16]{402}§. 11. Aequatio autem $dr=\frac{dv\surd ab}{v\surd(-ab+2av-vv)}$, si integretur, dabit
+$r=A\Cos\frac{(b-v)\surd a}{v\surd(a-b)}$, vnde fit $\Cos r=\frac{(b-v)\surd a}{v\surd(a-b)}$, eritque $r$ angulus, quem sol circa terram iam
+a perigaeo descripsit, si enim ponatur angulus $r=0$, fiet $\Cos r=1=\frac{(b-v)\surd a}{v\surd(a-b)}$; et
+$v=\frac{b\surd a}{\surd a+\surd(a-b)}=a-\surd(aa-ab)$, quae est distantia perigaei a terra. Quare si punctum $A$ orbitae solaris denotet
+perigaeum, ex angulo $AGF=r$ seu anomalia vera inuenietur hinc distantia solis a terra $v=\frac{b\surd a}{\surd a+\Cos r\surd(a-b)}$ atque
+si excentricitas $\surd\frac{a-b}{a}$ statuatur $=n$; fiet $v=\frac{b}{1+n\Cos r}$. Maneat $\surd\frac{a-b}{a}=n$, erit
+$a=\frac{b}{1-nn}$, atque altera aequatio transibit in hanc
+\[ dT=\frac{vdv\surd2b}{c\surd(-bb+2bv-vv+nnvv)} \]
+vnde fit:
+\[ T=\frac{-\surd2b}{c(1-nn)}\surd\bigl(-bb+2bv-(1-nn)vv\bigr)+\frac{b\surd2b}{(1-nn)c}\int\!\frac{dv}{\surd(-bb+2bv-(1-nn)v^2)} \]
+at
+\[ \int\!\frac{dv}{\surd(-bb+2bv-(1-nn)vv)}=\frac{1}{\surd(1-nn)}A\Sin\frac{v(1-nn)-b}{nb} \]
+seu
+\[ \int\!\frac{dv}{\surd(-bb+2bv-(1-nn)vv)}=\frac{1}{\surd(1-nn)}A\Cos\frac{\surd(1-nn)}{nb}\surd\bigl(-bb+2bv-(1-nn)v^2\bigr). \]
+Sit $A\Sin\frac{v(1-nn)-b}{nb}=\omega$ erit $v=\frac{\text{\sic{$nbv$}}+b}{1-nn}$\note{Read $nb\,\mathrm{sin.}\,\omega$ for $nbv$.} et
+$\surd\bigl(-bb+2bv-(1-nn)v^2\bigr)=\frac{nb\Cos\omega}{\surd(1-nn)}$, vnde fit
+$T=\frac{b\omega\surd2b}{(1-nn)^{\frac32}c}-\frac{nb\surd2b}{(1-nn)^{\frac32}c}\Cos\omega$ siue
+$T=\frac{b\surd2b}{(1-nn)^{\frac32}c}(\omega-n\Cos\omega)$, constans autem addi debet, vt posito $r=0$ seu $v=\frac{b}{1+n}$ tempus euanescat,
+facto autem $v=\frac{b}{1+n}$ fit $\omega=A\Sin-1=-\frac\pi2$, vnde oritur
+$T=\frac{b\surd2b}{(1-nn)^{\frac32}c}\bigl(\frac\pi2+\omega-n\Cos\omega\bigr)$ sit $\frac\pi2+\omega=\Phi$, erit
+\page[17]{403}$\omega=-\frac\pi2+\Phi$ et $\Cos\omega=\Sin\Phi$, ita vt sit:
+\[ T=\frac{b\surd2b}{(1-nn)^{\frac32}c}(\Phi-n\Sin\Phi)=\frac{a\surd2a}{c}(\Phi-n\Sin\Phi) \]
+Cum vero sit $\Sin\omega=-\Cos\Phi$, fiet $v=\frac{b-nb\Cos\Phi}{1-nn}=a(1-n\Cos\Phi)$ atque $\Cos r=\frac{\Cos\Phi-n}{1-n\Cos\Phi}$: vnde
+ratio tabularum solarium facile colligitur.
+
+\figureplace{Tab.~XVI, Fig.~2: the earth $G$, the fixed line $GA$ and the sun $F$ in the plane of the ecliptic; the moon $E$ outside it,
+with the perpendicular $EM$ to the plane and $MP$ to $GA$, and its next place $e$ with $m$, $p$; $HEI$ and $ML$ parallel to $FG$; the line of
+the nodes $\text{☊}G$ with $MQ$ and $EQ$ perpendicular to it. (The plate also has a Fig.~3, a semicircle $ATB$ with centre $S$.)}
+
+§. 12.\note{In the margin: Fig.; the number is cut off in the scan (2).} Expeditis hoc modo, quae ad motum solis spectant, et vnde vis
+methodi, qua vtor, clare perspicitur, ad lunam progrediar. Repraesentetur vt ante planum eclipticae ipso tabulae plano, in eoque sit $G$
+centrum terrae, quod tanquam fixum maneret, spectatur, et $GA$ recta pro lubitu assumta fixa. Tempore quocunque $T$, ab initio quodam stato,
+elapso versetur sol in $F$, luna vero extra eclipticam in $E$, vnde ad planum eclipticae demittatur perpendiculum $EM$, atque ex $M$ in $GA$
+porro normalis $MP$, iunganturque rectae $GE$ et $GM$. Quibus factis angulus $MGE$ dabit latitudinem lunae, anguli vero $AGF$ et $AGM$ sunt
+longitudines solis et lunae a puncto eclipticae fixo $A$ computatae. Vocentur nunc distantia solis a terra $GF=f$
+\sic{distantiae}\note{Read: distantia.} lunae a terra $GE=v$, et anguli $AGF=r$, $AGM=q$; et $EGM=p$, eritque $EM=v\Sin p$; $GM=v\Cos p$;
+hincque porro $PM=v\Cos p\Sin q$ et $GP=v\Cos p\Cos q$. Vocentur autem quoque lineae rectae, quae tanquam coordinatae spectantur,
+$GP=v\Cos p\Cos q=x$; $PM=v\Cos p\Sin q=y$ et $ME=v\Sin p=z$ vt sit $xx+yy+zz=vv$. Promoueatur porro luna tempusculo infinite paruo $=dT$ per
+orbitae suae elementum $Ee$, demissoque ex $e$ in planum eclipticae perpendiculo $em$, et ex $m$ in $GA$ \page[18]{404}normali $mp$,
+compleantur rectangula $Mtem$; $Psmp$; ductaque $Mr$ parallela ipsi $GA$, motus lunae resoluetur sponte in tres laterales, quorum duo erunt
+in plano eclipticae alter secundum $Mr$ celeritate $=\frac{Mr}{dT}=\frac{-dx}{dT}$, alter secundum $Ms$ celeritate
+$=\frac{Ms}{dT}=\frac{dy}{dT}$ tertii autem motus, quo luna a plano eclipticae recedit, directio erit $Et$, et celeritas
+$=\frac{Et}{dT}=\frac{dz}{dT}$.
+
+§. 13. Consideremus nunc quoque vires, quibus luna sollicitatur. Ac primo quidem a terra vrgebitur sol in directione $FG$ vi
+$=\frac{gg}{ff}$; et luna in directione $EG$ vi $=\frac{gg}{vv}$; vti ex ante expositis patet. Deinde posita massa terrae $=G$, si solis massa
+statuatur $=F$, a sole vrgebitur terra in directione $GF=\frac{Fgg}{Gff}$; et ducta recta $EF$ positaque $EF=u$, luna ad solem sollicitabitur
+in directione $EF$ vi $=\frac{Fgg}{Guu}$. Denique si massa lunae ponatur $=E$, a luna trahetur terra secundum directionem $GE$ vi
+$=\frac{Egg}{Gvv}$, sol vero a luna trahetur in directione $EF$ vi $=\frac{Egg}{Guu}$; sicque habentur vires, quibus sol, terra et luna in se
+mutuo agunt, ex quibus hic eas, quae solem afficiunt, negligimus, propterea quod motum solis tanquam cognitum neque a luna perturbari
+assumimus. Vires autem, quibus terra incitatur, quoniam terram, tanquam in $G$ quiesceret, spectamus, in directionibus contrariis in lunam
+sunt transferendae, quemadmodum supra ostendimus sicque fiet, vt luna reuera a quatuor viribus impelli sit consideranda. Primo scilicet luna
+vrgebitur in directione $EG$ vi $=\frac{gg}{vv}$, secundo in directione \page[19]{405}$EF$ vi $=\frac{Fgg}{Guu}$, quae sunt vires proprie in
+lunam agentes, tertio luna sollicitabitur in directione $EG$ vi $=\frac{Egg}{Gvv}$, et quarto si per $E$ ducatur recta $HEI$ ipsi $FG$
+parallela, luna sollicitabitur in directione $EI$ vi $=\frac{Fgg}{Gff}$. Hoc modo vires quae in lunam agunt ad tres directiones reducuntur;
+prima erit in directione $EG=\frac{(E+G)gg}{Gvv}$. Secunda in directione $EF=\frac{Fgg}{Guu}$; et tertia in directione
+$EI=\frac{Fgg}{Gff}$. Media vero in directione $EF$ denuo resolui potest secundum directiones $EG$ et $EH$, eritque illa secundum
+$EG=\frac{Fggv}{Gu^3}$, et haec secundum $EH=\frac{Fggf}{Gu^3}$; vnde vires lunam afficientes ad duas directiones perducuntur. Primo scilicet
+luna trahetur in directione $EG$ vi $=\frac{(E+G)gg}{Gv^2}+\frac{Fggv}{Gu^3}$; praeterea vero in directione $EH$ vi
+$=\frac{Fggf}{Gu^3}-\frac{Fgg}{Gff}=\frac{Fgg}{G}\bigl(\frac{f}{u^3}-\frac{1}{ff}\bigr)$.
+
+§. 14. Cum sit angulus $AGM=q$, et angulus $AGF=r$, ponamus breuitatis gratia angulum $FGM=q-r=s$, qui distantiam lunae a sole secundum
+longitudinem exhibebit, et quoniam angulus $EGM=p$, erit ex trigonometricis cosinus anguli $EGF=\Cos p\cdot\Cos s$; hincque in triangulo
+$FGE$ prodibit ex lateribus $FG$, $EG$ cum angulo intercepto $FGE$ tertium latus $FE=u=\surd(ff-2fv\Cos p\Cos s+vv)$. Quare cum linea $f$
+respectu \uncertain{$v$} sit vehementer magna, erit proxime
+\[ \frac{1}{u^3}=(ff-2fv\Cos p\Cos s+vv)^{-\frac32}=\frac{1}{f^3}+\frac{3v\Cos p\Cos s}{f^4}+\frac{3vv(5\Cos p^2\cdot\Cos s^2-1)}{2f^5}, \]
+cuius expressionis vltimus terminus iam est tantopere exiguus, vt in computo lunae sine errore \page[20]{406}praetermitti possit, si enim
+ponamus parallaxin solis horizontalem $=12''$, fiet distantia terrae a sole media $=17189g$ et cum distantia lunae a terra media sit circiter
+$=60g$; fiet $v:f=1:286$, quae ratio est tam parua, vt eius potestates superiores tuto reiici queant. Hancobrem erit vis qua luna in
+directione $EG$ vrgetur $=\frac{(E+G)gg}{Gv^2}+\frac{Fggv}{Gf^3}$, et vis qua luna in directione $EH$ vrgetur
+$=\frac{3Fggv\Cos p\Cos s}{Gf^3}$. Ne autem, antequam necessitas postulet, quicquam negligamus, tantisper priores expressiones, in quibus
+littera $u$ inest, retineamus.
+
+§. 15. Resoluamus nunc porro has vires secundum directiones, in quas motum lunae iam dissoluimus, et vis in directione
+$EG=\frac{(E+G)gg}{Gv^2}+\frac{Fggv}{Gu^3}$ tres sequentes vires suppeditabit; quarum
+\begin{align*}
+&\text{prima in directione }Mr=\frac{(E+G)ggx}{Gv^3}+\frac{Fggx}{Gu^3}\\
+&\text{secunda in directione }MP=\frac{(E+G)ggy}{Gv^3}+\frac{Fggy}{Gu^3}\\
+&\text{tertia in directione }EM=\frac{(E+G)ggz}{Gv^3}+\frac{Fggz}{Gu^3}
+\end{align*}
+Altera vis in directione $EH=\frac{Fggf}{Gu^3}-\frac{Fgg}{Gff}$, quia plano eclipticae est parallela, tertium motum in directione $EM$ non
+afficit: transferatur ergo in planum eclipticae, et habebit directionem $ML$ parallelam ipsi $GF$, ex qua resultabit vis
+\begin{align*}
+&\text{in directione }Mr=\frac{-Fggf\Cos r}{Gu^3}+\frac{Fgg\Cos r}{Gff}\\
+&\text{in directione }Ms=\frac{Fggf\Sin r}{Gu^3}-\frac{Fgg\Sin r}{Gff}.
+\end{align*}
+His ergo viribus coniunctis terni lunae motus ita mutabuntur, vt secundum praecepta supra tradita oriantur tre\supplied{s} istae aequationes:
+\page[21]{407}
+\begin{align*}
+\frac{2ddx}{dT^2}&=-\frac{(E+G)ggx}{Gv^3}-\frac{Fggx}{Gu^3}+\frac{Fggf\Cos r}{Gu^3}-\frac{Fgg\Cos r}{Gff}\\
+\frac{2ddy}{dT^2}&=-\frac{(E+G)ggy}{Gv^3}-\frac{Fggy}{Gu^3}+\frac{Fggf\Sin r}{Gu^3}-\frac{Fgg\Sin r}{Gff}\\
+\frac{2ddz}{dT^2}&=-\frac{(E+G)ggz}{Gv^3}-\frac{Fggz}{Gu^3}.
+\end{align*}
+Ex quibus eliminando terminos $\frac{(E+G)gg}{Gv^3}$ nascuntur tres sequentes aequationes.
+\begin{align*}
+\frac{2(zddx-xddz)}{dT^2}&=\frac{Fggfz\Cos r}{Gu^3}-\frac{Fggz\Cos r}{Gff}\\
+\frac{2(zddy-yddz)}{dT^2}&=\frac{Fggfz\Sin r}{Gu^3}-\frac{Fggz\Sin r}{Gff}\\
+\frac{2(yddx-xddy)}{dT^2}&=\frac{Fggf(y\Cos r-x\Sin r)}{Gu^3}-\frac{Fgg(y\Cos r-x\Sin r)}{Gff}
+\end{align*}
+Cum autem sit $x=v\Cos p\Cos q$ et $y=v\Cos p\Sin q$ erit $y\Cos r-x\Sin r=v\Cos p(\Sin q\Cos r-\Cos q\Sin r)=v\Cos p\Sin s$ ob $q-r=s$.
+Atque ob $z=v\Sin p$, erit $z\Cos r=v\Sin p\Cos r$ et $z\Sin r=v\Sin p\Sin r$. Ex quo inuentae aequationes transmutabuntur in has:
+\begin{align*}
+\frac{2d\cdot(zdx-xdz)}{dT^2}&=\frac{Fggv\Sin p\Cos r}{G}\Bigl(\frac{f}{u^3}-\frac{1}{ff}\Bigr)\\
+\frac{2d\cdot(zdy-ydz)}{dT^2}&=\frac{Fggv\Sin p\Sin r}{G}\Bigl(\frac{f}{u^3}-\frac{1}{ff}\Bigr)\\
+\frac{2d\cdot(ydx-xdy)}{dT^2}&=\frac{Fggv\Cos p\Sin s}{\supplied{G}}\Bigl(\frac{f}{u^3}-\frac{1}{ff}\Bigr)
+\end{align*}
+
+§. 16. Cum autem sit $x=v\Cos p\Cos q$; $y=v\Cos p\Sin q$ et $z=v\Sin p$ erit vt sequitur:
+\begin{align*}
+dx&=dv\Cos p\Cos q-vdp\Sin p\Cos q-vdq\Cos p\Sin q\\
+dy&=dv\Cos p\Sin q-vdp\Sin p\Sin q+vdq\Cos p\Cos q\\
+dz&=dv\Sin p\qquad\quad+vdp\Cos p
+\end{align*}
+Hinc itaque efficietur
+\begin{align*}
+zdx-xdz&=-vvdp\Cos q-vvdq\Sin p\Cos p\Sin q\\
+zdy-ydz&=-vvdp\Sin q+vvdq\Sin p\Cos p\Cos q\\
+ydx-xdy&=-vvdq\Cos p^2
+\end{align*}
+Quae expressiones si in aequationibus ante inuentis substituantur, \page[22]{408}prodibunt tres aequationes inter quatuor variabiles $T$. $v$.
+$p$ et $q$. quarum ope ternae ex quarta definiri poterunt. Praeterea autem ex his elementorum $dx$, $dy$ et $dz$ valoribus notari oportet,
+fore summam quadratorum eorundem $dx^2+dy^2+dz^2=dv^2+v^2dp^2+v^2dq^2\Cos p^2$; quae formula nouae aequationi ex primo inuentis tribus
+aequationibus eruendae inseruit. Si enim prima per $dx$ secunda per $dy$ et tertia per $dz$ multiplicetur ob $xdx+ydy+zdz=vdv$ habebimus
+hanc aequationem
+\begin{multline*}
+\frac{2dxddx+2dyddy+2dzddz}{dT^2}=\frac{d\cdot(dv^2+v^2dp^2+v^2dq^2\Cos p^2)}{dT^2}=\\
+-\frac{(E+G)ggdv}{Gv^2}-\frac{Fggvdv}{Gu^3}+\frac{Fgg}{G}\Bigl(\frac{f}{u^3}-\frac{1}{ff}\Bigr)(dx\Cos r+dy\Sin r).
+\end{multline*}
+Est vero $dx\Cos r+dy\Sin r=dv\Cos p\Cos s-vdp\Sin p\Cos s-vdq\Cos p\Sin s$ quae cum superioribus coniuncta investigationem orbitae lunaris
+faciliorem reddet.
+
+17 Quoniam vero hic non tam motus lunae ipsos, quam lineae nodorum motionem et inclinationis ad eclipticam variationem indagare constitui,
+hae duae res imprimis mihi erunt considerandae. Dum igitur luna orbitae suae elementum $Ee$ percurrit, sit recta $G\text{☊}$ linea nodorum,
+seu intersectio plani eclipticae et plani per punctum $G$ et elementum $Ee$ producti: voceturque angulus $AG\text{☊}=\Phi$. Porro ex $M$ ad
+$G\text{☊}$ ducatur normalis $MQ$ iunctaque $EQ$ erit angulus $EQM$ inclinationi orbitae lunaris ad eclipticam aequalis. Sit igitur iste
+angulus \sic{$EGM$}\note{Read: $EQM$; the angle $EGM$ is $p$.} $=\theta$; atque ob angulum $\text{☊}GM=q-\Phi$, erit $MQ=v\Cos p\Sin(q-\Phi)$
+et $GQ=v\Cos p\Cos(q-\Phi)$: vnde fit $\frac{ME}{MQ}=\frac{v\Sin p}{v\Cos p\Sin(q-\Phi)}=\Tan\theta$, seu
+$\Tan\theta=\frac{\Tan p}{\Sin(q-\Phi)}$. Quoniam vero positio lineae \page[23]{409}nodorum et inclinatio ad ambo puncta $E$ et $e$ aeque
+pertinent, manifestum est, differentiatis $p$ et $q$ angulos $\Phi$ et $\theta$ inuariatos manere debere: hinc obtinetur ex aequatione
+$\Tan\theta=\frac{\Tan p}{\Sin(q-\Phi)}$ differentiando.
+\[ 0=\frac{dp}{\Cos p^2\cdot\Sin(q-\Phi)}-\frac{dq\Tan p\Cos(q-\Phi)}{\Sin(q-\Phi)^2} \]
+vnde oritur $dp=\frac{dq\Sin p\Cos p\Cos(q-\Phi)}{\Sin(q-\Phi)}$ quo valore supra substituto fit
+\begin{align*}
+zdx-xdz&=-\frac{vvdq\Sin p\Cos p\Cos\Phi}{\Sin(q-\Phi)}\\
+zdy-ydz&=-\frac{vvdq\Sin p\Cos p\Sin\Phi}{\Sin(q-\Phi)}\\
+ydx-xdy&=-vvdq\text{\sic{$\Cos p$}}
+\end{align*}
+
+§. 18.\note{In the last formula above read $\mathrm{cos.}\,p^2$, as in §.~16 and in the equations below.} Substituantur iam hi valores in
+aequationibus supra inuentis eritque:
+\begin{align*}
+d\cdot\frac{vvdq\Sin p\Cos p\Cos\Phi}{\Sin(q-\Phi)}&=\frac{FggvdT^2\Sin p\Cos r}{2G}\Bigl(\frac{1}{ff}-\frac{f}{u^3}\Bigr)\\
+d\cdot\frac{vvdq\Sin p\Cos p\Sin\Phi}{\Sin(q-\Phi)}&=\frac{FggvdT^2\Sin p\Sin r}{2G}\Bigl(\frac{1}{ff}-\frac{f}{u^3}\Bigr)\\
+d\cdot vvdq\Cos p^2&=\frac{FggvdT^2\Cos p\Sin s}{2G}\Bigl(\frac{1}{ff}-\frac{f}{u^3}\Bigr)
+\end{align*}
+Vel differentialibus expeditis, et per $v$ vbique diuisione instituta
+{\small\begin{align*}
+\frac{2dvdq\Sin p\Cos p\Cos\Phi}{\Sin(q-\Phi)}+vd\cdot\frac{dq\Sin p\Cos p\Cos\Phi}{\Sin(q-\Phi)}&=\frac{Fgg\supplied{d}T^2\Sin p\Cos r}{2G}\Bigl(\frac{1}{ff}-\frac{f}{u^3}\Bigr)\\
+\frac{2dvdq\Sin p\Cos p\Sin\Phi}{\Sin(q-\Phi)}+vd\cdot\frac{dq\Sin p\Cos p\Sin\Phi}{\Sin(q-\Phi)}&=\frac{FggdT^2\Sin p\Sin r}{2G}\Bigl(\frac{1}{ff}-\frac{f}{u^3}\Bigr)\\
+2dvdq\Cos p^2+vd\cdot dq\Cos p^2&=\frac{FggdT^2\Cos p\Sin s}{2G}\Bigl(\frac{1}{ff}-\frac{f}{u^3}\Bigr)
+\end{align*}}
+quae transformantur in has:
+\begin{align*}
+\frac{2dv}{v}+d\cdot l\frac{dq\Sin p\Cos p\Cos\Phi}{\Sin(q-\Phi)}&=\frac{FggdT^2\Cos r\Sin(q-\Phi)}{2Gvdq\Cos p\Cos\Phi}\Bigl(\frac{1}{ff}-\frac{f}{u^3}\Bigr)\\
+\frac{2dv}{v}+d\cdot l\frac{dq\Sin p\Cos p\Sin\Phi}{\Sin(q-\Phi)}&=\frac{FggdT^2\Sin r\Sin(q-\Phi)}{2Gvdq\Cos p\Sin\Phi}\Bigl(\frac{1}{ff}-\frac{f}{u^3}\Bigr)\\
+\frac{2dv}{v}+dldq\Cos p^2&=\frac{FggdT^2\Sin s}{2Gvdq\Cos p}\Bigl(\frac{1}{ff}-\frac{f}{u^3}\Bigr)
+\end{align*}
+\page[24]{410}Harum si binae a se inuicem subtrahantur, remanebunt:
+\begin{align*}
+d\cdot l\Tan\Phi&=\frac{FggdT^2\Sin(r-\Phi)\Sin(q-\Phi)}{2Gvdq\Cos p\Sin\Phi\Cos\Phi}\Bigl(\frac{1}{ff}-\frac{f}{u^3}\Bigr)\\
+d\cdot l\frac{\Tan p\Sin\Phi}{\Sin(q-\Phi)}&=\frac{FggdT^2(\Sin r\Sin(q-\Phi)-\text{\sic{siu}}.\,s\Sin\Phi)}{2Gvdq\Cos p\Sin\Phi}\Bigl(\frac{1}{ff}-\frac{f}{u^3}\Bigr)
+\end{align*}
+Cum\note{In the second equation read \textup{sin.}\ for \textup{siu.}} autem sit $\Sin A\cdot\Sin B=\frac12\Cos(A-B)-\frac12\Cos(A+B)$ erit,
+$\Sin r\Sin(q-\Phi)=\frac12\Cos(s-\Phi)-\frac12\Cos(q+r-\Phi)$ et $\Sin s$\sic{$-$}$\Sin\Phi=\frac12\Cos(s-\Phi\supplied{)}-\frac12\Cos(q-r+\Phi)$\note{Read
+$\mathrm{sin.}\,s\,\mathrm{sin.}\,\Phi$, a product.} ob $s=q-r$: ideoque
+$\Sin r\Sin(q-\Phi)-\Sin s\Sin\Phi=\frac12\Cos(q-r+\Phi)-\frac12\Cos(q+r-\Phi)=\Sin q\Sin(r-\Phi)$; quia vicissim est
+$\frac12\Cos A-\frac12\Cos B=\Sin\frac{A+B}{2}\cdot\Sin\frac{B-A}{2}$ Quocirca posterior aequatio transmutabitur in hanc:
+\[ d\cdot l\frac{\Tan p\Sin\Phi}{\Sin(q-\Phi)}=\frac{FggdT^2\Sin q\Sin(r-\Phi)}{2Gvdq\Cos p\Sin\Phi}\Bigl(\frac{1}{ff}-\frac{f}{u^3}\Bigr) \]
+
+§. 19. Cum igitur sit $d\cdot l\Tan\Phi=\frac{d\Phi}{\Sin\Phi\Cos\Phi}$ prior ambarum aequationum inuentarum abibit in hanc,
+\[ d\Phi=\frac{FggdT^2\Sin(r-\Phi)\Sin(q-\Phi)}{2Gvdq\Cos\text{\sic{$\Phi$}}}\Bigl(\frac{1}{ff}-\frac{f}{u^3}\Bigr) \]
+Hucusque\note{In the denominator read $\mathrm{cos.}\,p$, as in the equation from which this one is drawn; the next step uses it so.} ergo
+aequatione perducta consideremus quod iam supra inuenimus, esse proxime $\frac{1}{u^3}=\frac{1}{f^3}+\frac{3v\Cos p\Cos s}{f^4}$. ideoque
+$\frac{1}{ff}\text{\sic{$=-$}}\frac{f}{u^3}=-\frac{3v\Cos p\Cos s}{f^3}$,\note{Read
+$\frac{1}{ff}-\frac{f}{u^3}=-\frac{3v\,\mathrm{cos.}\,p\,\mathrm{cos.}\,s}{f^3}$.} quo valore introducto habebimus:
+\[ d\Phi=\frac{-3FggdT^2\Cos s\Sin(r-\Phi)\Sin(q-\Phi)}{2Gf^3dq} \]
+quia ergo celeritas lineae nodorum exprimitur per $\frac{d\Phi}{dT}$. erit
+\[ \frac{d\Phi}{dT}=-\frac{3FggdT\Cos s\Sin(r-\Phi)\Sin(q-\Phi)}{2G\text{\sic{$f^2$}}dq} \]
+vbi\note{Read $f^3$, as in the equation before and in the words that follow.} notandum est, esse $\frac{dq}{dT}$ celeritatem lunae secundum
+longitudinem. Hinc igitur erit celeritas lineae nodorum retrograda directe, vt cosinus distantiae lunae a sole, sinus distantiae solis a
+nodo, et sinus distantiae lunae a nodo coniunctim, reciproce vero, vt cubus distantiae
+\page[25]{411}solis a terra, et celeritas lunae secundum longitudinem, ita vt motus lineae nodorum ab his quinque rebus memoratis pendeat.
+Haec expressio mirifice congruit cum determinatione Neutoni, quam tradit prop. XXX. lib. III. Princip. et quia hinc quouis momento
+celeritas lineae nodorum assignari potest, simul patebit motus horarius nodorum; propterea quod tempus vnius horae sine errore pro elemento
+temporis $dT$ sumi potest. Si enim ponamus, solem motu medio in distantia a terra mediocri reuolui, quae distantia mediocris sit $=a$,
+ponamusque $\frac{(F+G)gg}{G}=cc$, et tempusculo $=dT$ solem angulum conficere $=d\omega$ erit per §. 11: $dT=\frac{ad\omega\surd2a}{c}$ et
+$dT^2=\frac{2a^3d\omega^2}{cc}=\frac{2Ga^3d\omega^2}{(F+G)gg}$, qui valor in superiori aequatione substitutus dabit
+$d\Phi=-\frac{3Fa^3d\omega^2}{(F+G)f^3dq}\Cos s\cdot\Sin(r-\Phi)\Sin(q-\Phi)$ ex qua expressione, si $d\omega$ sumatur pro motu horario medio
+solis nempe $2'$, $27''$, $50'''$, $37''''$ et $dq$ pro motu horario lunae vero secundum longitudinem, tum $d\Phi$ dabit motum horarium
+verum nodorum lunae.
+
+§. 20. Secundum Neutonum est ratio $F$ ad $G=227512:1$ vnde pro fractione $\frac{F}{F+G}$ tuto vnitas scribi poterit: eritque ergo
+$d\Phi=-\frac{3a^3d\omega^2}{f^3dq}\Cos s\Sin(r-\Phi)\Sin(q-\Phi)$, Quo hinc facilius motum nodorum eruamus, ponamus primum tam solem quam
+lunam circa terram motu vniformi moueri, eritque $f=a$; et $dq$ denotabit motum medium horarium lunae secundum longitudinem, eritque
+$dq=32'$, $56''$, $27'''$, $13^{\mathrm{IV}}$, vnde ob $d\omega=2'$, $27''$, $50'''$, $37''''$, fiet $d\omega=532237^{\mathrm{IV}}$ et
+$dq=7115233^{\mathrm{IV}}$ ideoque $\frac{3d\omega^2}{dq}=119437^{\mathrm{IV}}=33''$, $10'''$, $37^{\mathrm{IV}}$ \page[26]{412}ita vt sit
+motus horarius nodorum. $d\Phi=-\Cos s\Sin(r-\Phi)\Sin(q-\Phi)$, $33''$, $10'''$, $37^{\mathrm{IV}}$. Nodi ergo celerrime mouentur, si
+singuli isti sinus sinui toti fiant aequales, quod primum euenit, si luminaria fuerint in coniunctione, et linea nodorum cum recta ad solem
+ducta $GF$ angulum rectum constituat; tum vero idem contingit, si luminaria fuerint in oppositione, et linea nodorum ad $GF$ pariter
+normalis: vtroque casu linea nodorum regreditur singulis horis $33''$, $10'''$, $37^{\mathrm{IV}}$; hicque est motus celerrimus retrogradus
+lineae nodorum. Tum vero motus nodorum prorsus euanescit tribus casibus, primo si luminaria quadrato aspectu se mutuo aspiciant, secundo si
+sol, et tertio, si luna in ipsa linea nodorum versetur. Fieri vero etiam potest, vt nodi in consequentia progrediantur, quod euenit, si
+$\Cos s\Sin(r-\Phi)\Sin(q-\Phi)$ negatiuum induit valorem; qui, quantus euadere possit, dum fit maximus, per methodum maximorum et minimorum
+inuenietur. Apparebit autem hoc euenire, primo si ambo luminaria sextilem aspectum teneant, et linea nodorum angulum $FGE$ bifariam secet,
+secundo si luminaria in trigono fuerint constituta, et linea nodorum complementum anguli $FGE$ ad duos rectos bisecet: vtroque casu
+celeritas nodorum in consequentia fiet maxima, et quia singuli sinus semissi radii fuerint aequales, motus horarius maximus in consequentia
+erit octaua pars motus celerrimi in antecedentia, atque id circo $=4''$, $8'''$, \sic{$59''''$}.\note{Read $49''''$ (or $50''''$): the
+eighth part of $119437''''$ is $14929\frac58''''=4''\,8'''\,49\frac58''''$.}
+
+§. 21. Cum igitur nodi multo celerius et saepius in antecedentia regrediantur, quam motu contrario in \page[27]{413}consequentia, hinc
+efficietur motus nodorum retrogradus; ad quem accurate definiendum necesse est, vt aequationis supra inuentae integrale inuestigemus, hoc
+enim reperto facile erit ad quoduis tempus positionem lineae nodorum assignare. Hunc in finem tam motum verum solis quam lunae in calculum
+introduci oportet. Sit ergo distantia media solis a terra $=a$, excentricitas $=n$, et tempore proposito anomalia excentrica solis $=\varrho$;
+quoniam angulus $\omega$ supra ad motum solis medium designandum est assumtus, erit primo $d\varrho(1-n\Cos\varrho)=d\omega$ ideoque
+$d\varrho=d\omega(1+n\Cos\varrho)$ neglectis terminis, in quibus fractio $n$ plures obtinet dimensiones, porro cum sit anomalia vera
+proxime $=\varrho+n\Sin\varrho$ erit $dr=d\varrho(1+n\Cos\varrho)$ ideoque $dr=d\omega(1+2n\Cos\varrho)$ atque $f=a(1-n\Cos\varrho)$. Deinde
+quamuis motus lunae non sit adeo certus, ponamus eam in ellipsi vniformiter mobili circa terram ferri, discrepantia enim huius hypothesis a
+veritate in \sic{praesenit}\note{Read: praesenti.} negotio non nisi minimum et prorsus insensibilem errorem parere potest. Sit ergo distantia
+lunae a terra media $=\alpha$; excentricitas $=m$, anomalia excentrica $=\xi$, et distantia vera a terra $=v$; sit porro motus medius lunae
+ad motum medium terrae seu solis vt $\lambda$ ad $1$, erit vti ex obseruationibus constat $\lambda=13{,}3685$. Hinc orietur
+$d\xi(1-m\Cos\xi)=\lambda d\omega$ ideoque $d\xi=\lambda d\omega(1+m\Cos\xi)$, et anomalia vera $=\xi+m\Sin\xi$; vnde si motus absidum
+medium statuatur ad motum medium solis vt $x$ ad $1$, vbi ex motu apogaei medio fit $x=0{,}112996$, cuius motus si ratio habeatur, fiet
+$dq=\lambda d\omega+2(\lambda-x)md\omega\Cos\xi$.\note{This letter is printed as an italic $x$ on this page and as a Greek $\varkappa$ from the
+next page on.} His \page[28]{414}ergo valoribus in superiori aequatione substitutis fit
+\[ d\Phi\supplied{=}\frac{-3d\omega}{(1-n\Cos\varrho)^3(\lambda+2(\lambda-\varkappa)m\Cos\xi)}\Cos(q-r)\Sin(r-\Phi)\Sin(q-\Phi) \]
+vbi notandum est anomalias excentricas $\varrho$ et $\xi$ non ab apogaeo vt vulgo fieri solet, sed a perigaeo esse acceptas.
+
+§. 22. Sublatis autem fractionibus et neglectis terminis, in quibus excentricitates $m$ et $n$ vtpote valde paruae, plures habent
+dimensiones, habebitur:
+\[ d\Phi\mathrel{\text{\sic{$=$}}}\frac{3d\omega}{\lambda}(1+3n\Cos\varrho)\Bigl(1-\frac{2(\lambda-\varkappa)m}{\lambda}\Cos\xi\Bigr)\Cos(q-r)\Sin(r-\Phi)\Sin(q-\Phi) \]
+cuius\note{The sign minus is missing before the fraction; it stands before and after.} integrale vt indagemus, consideremus quantitatem
+$(1+3n\Cos\varrho)\bigl(1-\frac{2(\lambda-\varkappa)m}{\lambda}\Cos\xi\bigr)$ tanquam constantem, quoniam nunquam sensibiliter ab vnitate
+discrepat, sitque breuitatis gratia:
+\[ (1+3n\Cos\varrho)\Bigl(1-\frac{2(\lambda-\varkappa)m}{\lambda}\Cos\text{\sic{$\varrho$}}\Bigr)=i\text{ erit} \]
+\[ d\Phi=\frac{-3id\omega}{\lambda}\Cos(q-r)\Sin(r-\Phi)\Sin(q-\Phi) \]
+Quoniam\note{In the value of $i$ read $\mathrm{cos.}\,\xi$ in the second factor.} vero, vt supra vidimus, est
+$\Sin A\Sin B=\frac12\Cos(B-A\supplied{)}-\frac12\Cos(A+B)$ erit $\Sin(r-\Phi)\Sin(q-\Phi)=\frac12\Cos(q-r)-\frac12\Cos(q+r-2\Phi)$, quo
+valore substituto erit
+\[ d\Phi=\frac{-3id\omega}{2\lambda}\bigl(\Cos(q-r)\Cos(q-r)-\Cos(q-r)\Cos(q+r-2\Phi)\bigr) \]
+Porro cum sit $\Cos A\Cos B=\frac12\Cos(B-A)+\frac12\Cos(B+A)$ fiet:
+\begin{align*}
+&\Cos(q-r)\Cos(q-r)=\tfrac12\mathbin{\text{\sic{$+$}}}\Cos2(q-r)\\
+&\Cos(q-r)\Cos(q+r-2\Phi)=\tfrac12\Cos2(r-\Phi)+\tfrac12\Cos2(q-\Phi)
+\end{align*}
+ideoque\note{In the first line the factor $\frac12$ of the cosine is missing: read $\frac12+\frac12\mathrm{cos.}\,2(q-r)$, as the next
+equation supposes.} habebimus:
+\[ d\Phi=\frac{-3id\omega}{4\lambda}\bigl(1+\Cos2(q-r)-\Cos2(r-\Phi)-\Cos2(q-\Phi)\bigr). \]
+Quoniam nouimus, variabilitatem ipsius $\Phi$ longe minorem esse, quam ipsorum $q$ et $r$, fingamus initio angulum
+\page[29]{415}$\Phi$ esse constantem in his cosinibus, et cum proxime sit $dq=\lambda d\omega$ et $dr=d\omega$ prodibit hoc integrale:
+\[ \Phi=C-\frac{3i}{4\lambda}\Bigl(\omega+\frac{\Sin2(q-r)}{2(\lambda-1)}-\frac{\Sin2(r-\Phi)}{2}-\frac{\Sin2(q-\Phi)}{2\lambda}\Bigr) \]
+quod autem adhuc multiplici correctione indiget, primo quod angulum $\Phi$ constantem assumsimus, deinde quod sumsimus $dq=\lambda d\omega$ et
+$dr=d\omega$ cum reuera sit $dq=\lambda d\omega+2(\lambda-\varkappa)md\omega\Cos\xi$ et $dr=d\omega+2nd\omega\Cos\varrho$ tertio vero quod
+assumsimus quantitatem $i$ constantem quae reuera est variabilis.
+
+§. 23. Sit valor iste pro $\Phi$ inuentus veritati iam satis propinquus $=P$ ita vt sit
+\[ P=C-\frac{3i}{4\lambda}\Bigl(\omega+\frac{\Sin2(q-r)}{2(\lambda-1)}-\frac{\Sin2(r-\Phi)}{2}-\frac{\Sin2(q-\Phi\supplied{)}}{2\lambda}\Bigr). \]
+Quo iam correctio a variabilitate ipsius $\Phi$ oriunda inueniatur, differentietur $P$ posito solo $\Phi$ variabili, sitque differentiale
+$=Qd\Phi$, erit vti ex natura integralium patet $\Phi=P-\int Qd\Phi$. At facta hac differentiatione fiet:
+\[ Qd\Phi=\frac{3id\Phi}{4\lambda}\Bigl(\Cos2(r-\Phi)\mathbin{\text{\sic{$-$}}}\frac{\Cos2(q-\Phi)}{\lambda}\Bigr) \]
+Substituatur\note{Differentiating $P$ gives $Qd\Phi=-\frac{3id\Phi}{4\lambda}\bigl(\mathrm{cos.}\,2(r-\Phi)+\frac1\lambda\mathrm{cos.}\,2(q-\Phi)\bigr)$.
+The two wrong signs run through §.~23. The first is made good on the next page, where $\int Qd\Phi$ is added to $P$ instead of being
+subtracted; with the second all the terms divided by $16\lambda^3$ here and on p.~416 have the wrong sign. The final value of $\Phi$ on
+p.~416 nevertheless has all its signs right (checked by computation), as if they had been taken correctly.} hic loco $d\Phi$ valor ante
+inuentus; eritque
+\begin{multline*}
+Qd\Phi=\frac{-9ii}{16\lambda^2}d\omega\bigl(\Cos2(r-\Phi)+\Cos2(r-\Phi)\Cos2(q-r)-\Cos2(r-\Phi)\cdot\Cos2(r-\Phi)\\
+-\Cos2(r-\Phi)\Cos2(q-\Phi)\bigr)
+\end{multline*}
+\begin{multline*}
++\frac{9ii}{16\lambda^3}d\omega\bigl(\Cos2(q-\Phi)+\Cos2(q-\Phi)\Cos2(q-r)-\Cos2(q-\Phi)\Cos2(r-\Phi)\\
+-\Cos2(q-\Phi)\Cos2(q-\Phi)\bigr)
+\end{multline*}
+At per reductionem supra adhibitam, qua erat $\Cos A\Cos B=\frac12\Cos(B-A)+\frac12\Cos(B+A)$ fiet:
+{\small\begin{multline*}
+Qd\Phi=\frac{+9ii}{16\lambda^2}d\omega\bigl(\tfrac12+\tfrac12\Cos4(r-\Phi)-\Cos2(r-\Phi)-\tfrac12\Cos2(q-2r+\Phi)-\tfrac12\Cos2(q-\Phi)\\
++\tfrac12\Cos2(q-r)+\tfrac12\Cos2(q+r-2\Phi)\bigr)
+\end{multline*}
+\begin{multline*}
+\frac{-9ii}{16\lambda^3}d\omega\bigl(\tfrac12+\tfrac12\Cos4(q-\Phi)-\Cos2(q-\Phi)-\tfrac12\Cos2(r-\Phi)-\tfrac12\Cos2(2q-r-\Phi)\\
++\tfrac12\Cos2(q-r)+\tfrac12\Cos2(q+r-2\Phi)\bigr)
+\end{multline*}}
+\page[30]{416}Si nunc iterum vt ante in his angulis, quorum cosinus occurrunt, $\Phi$ tanquam constans spectetur ac sumatur $dq=\lambda
+d\omega$ et $dr=d\omega$ fiet integrando:
+\begin{multline*}
++\int Qd\Phi=\frac{9ii}{16\lambda^2}\Bigl(\frac12\omega+\frac{\Sin4(r-\Phi)}{8}-\frac{\Sin2(r-\Phi)}{2}-\frac{\Sin2(q-2r+\Phi)}{4(\lambda-2)}\\
+-\frac{\Sin2(q-\Phi)}{4\lambda}+\frac{\Sin2(q-r)}{4(\lambda-1)}+\frac{\Sin2(q+r-2\Phi)}{4(\lambda+1)}\Bigr)
+\end{multline*}
+\begin{multline*}
+\frac{-9ii}{16\lambda^3}\Bigl(\frac12\omega+\frac{\Sin4(q-\Phi)}{8\lambda}-\frac{\Sin2(q-\Phi)}{2\lambda}-\frac{\Sin2(r-\Phi)}{4}\\
+-\frac{\Sin2(2q-r-\Phi)}{4(2\lambda-1)}+\frac{\Sin2(q-r)}{4(\lambda-1)}+\frac{\Sin2(q+r-2\Phi)}{4(\lambda+1)}\Bigr)
+\end{multline*}
+quae quantitas ad superiorem valorem ipsius $P$ addi debet, vt prodeat valor ipsius $\Phi$ per variabilitatem ipsius $\Phi$ correctus.
+Perspicuum autem hic est plerosque terminos ob $\lambda$ numerum $=13{,}3685$ fieri vehementer parvos. Maximus enim inter sinus nempe
+$\frac{9ii}{32\lambda^2}\Sin2(r-\Phi)$ quando iste sinus fit radio aequalis, praebet tantum circiter $5'$. Quia vero $\omega$ data quantitate
+maius fieri potest, isti termini negligi nequeunt. Hinc itaque neglectis terminis nimis paruis fiet:
+\begin{align*}
+\Phi=C&-\frac{3i\omega}{4\lambda}\Bigl(1-\frac{3}{8\lambda}-\frac{3}{8\lambda^2}\supplied{\Bigr)}\\
+&-\frac{3i\Sin2(q-r)}{8\lambda(\lambda-1)}\Bigl(1-\frac{3}{8\lambda}-\frac{3}{8\lambda^2}\Bigr)\\
+&+\frac{3i\Sin2(r-\Phi)}{8\lambda}\Bigl(1-\frac{3}{4\lambda}-\frac{3}{8\lambda^2}\Bigr)+\frac{9}{128\lambda^2}\Sin4(r-\Phi)\\
+&+\frac{3i\Sin2(q-\Phi)}{8\lambda^2}\Bigl(1-\frac{3}{8\lambda}-\frac{3}{4\lambda^2}\Bigr)
+\end{align*}
+posito scilicet in terminis exiguis $i=1$.
+
+§. 24. Quia autem differentialia ipsorum $q$ et $r$ hactenus non sunt assumta completa, inquiramus, quanta correctio exinde oriatur.
+Hancobrem differentiemus primo quantitatem $P$ posito solo $q$ variabili, et loco $dq$ scribamus $2(\lambda-\varkappa)md\omega\Cos\xi$ seu ob
+$\varkappa$ respectu $\lambda$ satis parvum \page[31]{417}ponamus $dq=2\lambda md\omega\Cos\xi$, eritque
+\[ dP=\frac{-3i}{4\lambda}d\omega\Bigl(\frac{2\lambda m\Cos\xi}{\lambda-1}\Cos2(q-r)\mathbin{\text{\sic{$+$}}}2m\Cos\xi\Cos2(q-\Phi)\Bigr) \]
+cuius\note{Read $-2m\,\mathrm{cos.}\,\xi\,\mathrm{cos.}\,2(q-\Phi)$, the sine of $2(q-\Phi)$ being negative in the bracket of $P$. The terms in
+$2q-2\Phi$ keep the wrong sign to the end of this correction. An integration of the differential equation of §.~21 by computer gives them a
+sign contrary to that of the terms in $2q-2r$.} integrale subtrahi debet a iam inuento. Productis autem his cosinuum ad simplices cosinus
+reductis fiet
+\[ dP=\frac{-3imd\omega}{4\lambda}\Bigl(\frac{\lambda}{\lambda-1}\Cos(2q-2r-\xi)+\frac{\lambda}{\lambda-1}\Cos(2q-2r+\xi)+\Cos(2q-\xi-2\Phi)+\Cos(2q+\xi-2\Phi)\Bigr) \]
+Cum iam proxime sit $dq=\lambda d\omega$ et $d\xi=\lambda d\omega$ fiet integrale $=$
+\[ \frac{-3im}{4\lambda}\Bigl(\frac{\Sin(2q-2r-\xi)}{\lambda-1}+\frac{\Sin(2q-2r+\xi)}{3(\lambda-1)}+\frac{\Sin(2q-\xi-2\Phi)}{\lambda}+\frac{\Sin(2q+\xi-2\Phi)}{3\lambda}\Bigr) \]
+quae expressiones, cum sit $m=0{,}1414$,\note{So printed, and so used: the $18''$ of §.~28 suppose it. The excentricity of the moon's orbit
+is about $0{,}055$.} dum fiunt maximae vix duo minuta producunt. Posito ergo $i=1$, ad expressionem supra inuentam insuper addi debet.
+\[ \frac{3m}{4\lambda}\Bigl(\frac{4\Sin2(q-r)\Cos\xi-2\Cos2(q-r)\Sin\xi}{3(\lambda-1)}+\frac{4\Sin2(q-\Phi)\Cos\xi-2\Cos2(q-\Phi\supplied{)}\Sin\xi}{3\lambda}\Bigr) \]
+Simili modo differentietur $P$ posito tantum $r$ variabili, at pro $dr$ ponatur $2nd\omega\Cos\varrho$; prodibitque
+\[ dP=\frac{-3i}{4\lambda}\Bigl(\frac{-2nd\omega\Cos\varrho}{\lambda-1}\Cos2(q-r)\mathbin{\text{\sic{$+$}}}2nd\omega\Cos\varrho\Cos2(r-\Phi)\Bigr)\text{ seu} \]
+\[ dP=\frac{-3ind\omega}{4\lambda}\Bigl(\frac{-\Cos(2q-2r-\varrho)-\Cos(2q-2r+\varrho)}{\lambda-1}+\Cos(2r-\varrho-2\Phi)+\Cos(2r+\varrho-2\Phi)\Bigr) \]
+cuius\note{In the first form read $-2nd\omega\,\mathrm{cos.}\,\varrho\,\mathrm{cos.}\,2(r-\Phi)$, for the same reason as above; the sign stays
+wrong in what follows.} integrale ob $dr=d\omega$ et $d\varrho=d\omega$ erit.
+\begin{multline*}
+-\frac{3in}{4\lambda}\Bigl(\frac{\Sin(2q-2r-\varrho)}{\text{\sic{$3(\lambda-1)$}}}+\frac{\Sin(2q-2r+\varrho)}{\text{\sic{$\lambda-1$}}}+\Sin(2r-\varrho-2\Phi)\\
++\frac{\Sin(2r+\varrho-2\Phi)}{3}\Bigr)
+\end{multline*}
+Ergo\note{In the first two terms the change of $q$ is forgotten. As $d(2q-2r\mp\varrho)=(2\lambda-2\mp1)d\omega$, they should be
+$-\frac{\mathrm{sin.}(2q-2r-\varrho)}{(\lambda-1)(2\lambda-3)}-\frac{\mathrm{sin.}(2q-2r+\varrho)}{(\lambda-1)(2\lambda-1)}$; the divisors
+$2\lambda-3$ and $2\lambda-1$ stand rightly in the integral of §.~25. The terms concerned are very small and are left out in the end.} ex hoc
+capite ad valorem ipsius $\Phi$ ante inuentum insuper addi debebit
+\[ \frac{3n}{4\lambda}\Bigl(\frac{4\Sin2(q-r)\Cos\varrho+2\Cos2(q-r)\Sin\varrho}{3(\lambda-1)}+\frac{4\Sin2(r-\Phi)\Cos\varrho-2\Cos2(r-\Phi)\Sin\varrho}{3}\Bigr) \]
+
+§. 25. Restat denique vt correctionem ex variabilitate ipsius $i$ oriundam inuestigemus. Quoniam ergo est
+$i=1+3n\Cos\varrho-\frac{2(\lambda-\varkappa)}{\lambda}m\Cos\xi$ erit $di=-3nd\omega\Sin\varrho+2(\lambda-\varkappa)md\omega\Sin\xi$.
+Differentiato ergo ipso $P$ posito tantum $i$ variabili, proueniet
+\page[32]{418}
+\begin{multline*}
+dP=+\frac{3d\omega}{4\lambda}\Bigl(+3n\omega\Sin\varrho\mathbin{\text{\sic{$-$}}}\frac{3n\Sin\varrho\Sin2(q-r)}{2(\lambda-1)}\mathbin{\text{\sic{$+$}}}\frac{3n\Sin\varrho\Sin2(r-\Phi)}{2}\\
+\mathbin{\text{\sic{$+$}}}\frac{3n\Sin\varrho\Sin2(q-\Phi)}{2\lambda}\supplied{\Bigr)}
+\end{multline*}
+\begin{multline*}
+-\frac{3(\lambda-\varkappa)md\omega}{4\lambda}\Bigl(2\omega\Sin\xi\supplied{+}\frac{\Sin\xi\Sin2(q-r)}{\lambda-1}\mathbin{\text{\sic{$+$}}}\Sin\xi\Sin2(r-\Phi)\\
+\mathbin{\text{\sic{$+$}}}\frac{\Sin\xi\Sin2(q-\Phi)}{\lambda}\supplied{\Bigr)}
+\end{multline*}
+cuius\note{In both brackets the last three terms should have the signs $+$, $-$, $-$, as in $P$ itself. In the second bracket no sign is printed
+before the term in $q-r$. The next form of $dP$ has the right sign $+$ in the terms in $q-r$, but still the wrong one in the four others.}
+integrale quoque a valore ipsius $\Phi$ supra inuento subtrahi debet. Est autem ob $d\varrho=d\omega$:
+$\int\omega d\omega\Sin\varrho=-\omega\Cos\varrho+\Sin\varrho$ et
+$\int\omega d\omega\Sin\xi\supplied{=}-\frac{\omega}{\lambda}\Cos\xi+\frac{\Sin\xi}{\lambda\lambda}$. Cum igitur sit
+{\small\begin{multline*}
+dP=\frac{9nd\omega}{4\lambda}\Bigl(\omega\Sin\varrho+\frac{\Cos(2q-2r-\varrho)-\Cos(2q-2r+\varrho)}{4(\lambda-1)}\\
++\frac{\Cos(2r-\varrho-2\Phi)-\Cos(2r+\varrho-2\Phi)}{4}+\frac{\Cos(2q-\varrho-2\Phi)-\Cos(2q+\varrho-2\Phi)}{4\lambda}\Bigr)
+\end{multline*}
+\begin{multline*}
+-\frac{3(\lambda-\varkappa)md\omega}{2\lambda}\Bigl(\omega\Sin\xi+\frac{\Cos(2q-2r-\xi)-\Cos(2q-2r+\xi)}{4(\lambda-1)}\\
++\frac{\Cos(2r-\xi-2\Phi)-\Cos(2r+\xi-2\Phi)}{4}+\frac{\Cos(2q-\xi-2\Phi)-\Cos(2q+\xi-2\Phi)}{4\lambda}\Bigr)
+\end{multline*}}
+Huius integrale erit:
+{\small\begin{multline*}
+\frac{9n}{4\lambda}\Bigl(-\omega\Cos\varrho+\Sin\varrho+\frac{\Sin(2q-2r-\varrho)}{4(\lambda-1\supplied{)}(2\lambda-3)}-\frac{\Sin(2q-2r+\varrho)}{4(\lambda-1)(2\lambda-1)}\\
++\frac{\Sin(2r-\varrho-2\Phi)}{4}-\frac{\Sin(2r+\varrho-2\Phi)}{12}+\frac{\Sin(2q-\varrho-2\Phi)}{4\lambda(2\lambda-1)}-\frac{\Sin(2q+\varrho-2\Phi)}{4\lambda(2\lambda+1)}\Bigr)
+\end{multline*}
+\begin{multline*}
+\frac{-3(\lambda-\varkappa)m}{2\lambda}\Bigl(\frac{-\omega\Cos\xi}{\text{\sic{$\varkappa$}}}+\frac{\Sin\xi}{\lambda\lambda}+\frac{\Sin(2q-2r-\xi)}{4(\lambda-1)(\lambda-2)}-\frac{\Sin(2q-2r+\xi)}{4(\lambda-1)(3\lambda-2)}\\
++\frac{\Sin(2r-\xi-2\Phi)}{4(2-\lambda)}-\frac{\Sin(2r+\xi-2\Phi)}{4(2+\lambda)}+\frac{\Sin(2q-\xi-2\Phi)}{4\lambda\lambda}-\frac{\Sin(2q+\xi-2\Phi)}{12\lambda\lambda}\Bigr)
+\end{multline*}}
+His\note{In the first term of the second bracket read $\lambda$ for $\varkappa$.} autem debite dispositis et terminis nimis paruis reiectis
+reperietur
+\begin{align*}
+\Phi=C&-\frac{3\omega}{4\lambda}\Bigl(1-\frac{3}{8\lambda}-\frac{3}{8\lambda\lambda}\Bigr)-\frac{9n\Sin\varrho}{4\lambda}+\frac{3m\Sin\xi}{2\text{\sic{$\lambda^3$}}}\\
+&-\frac{3\Sin2(q-r)}{8\lambda(\lambda-1)}\Bigl(\supplied{1}-\frac{3}{8\lambda}-\frac{3}{8\lambda^2}\Bigr)\\
+&+\frac{3\Sin2(r-\Phi)}{8\lambda}\Bigl(1-\frac{3}{4\lambda}-\frac{3}{8\lambda\lambda}\Bigr)+\frac{9}{128\lambda^2}\Sin4(r-\Phi)\\
+&+\frac{3\Sin2(q-\Phi)}{8\lambda\lambda}\Bigl(1-\frac{3}{8\lambda}-\frac{3}{4\lambda\lambda}\Bigr).
+\end{align*}
+
+§. 26.\note{The term in $\mathrm{sin.}\,\xi$ should be $\frac{3m\,\mathrm{sin.}\,\xi}{2\lambda^2}$: the integral above gives
+$\frac{3(\lambda-\varkappa)m\,\mathrm{sin.}\,\xi}{2\lambda^3}$, where the factor $\lambda-\varkappa$ is nearly $\lambda$. The slip is Euler's own, for
+the value of $18''$ in §.~28 supposes $\lambda^3$. A numerical integration of the equation of §.~21 for a small $m$ confirms $\lambda^2$.} Huius
+expressionis pars prior $C-\frac{3\omega}{4\lambda}\bigl(1-\frac{3}{8\lambda}-\frac{3}{8\lambda\lambda}\bigr)$ pendet a solo tempore a data
+epocha iam elapso; ideoque \page[33]{419}dat motum nodorum medium; reliqui termini, qui pendent ab anomaliis solis et lunae, itemque horum
+corporum situ tum inter se tum respectu lineae nodorum, exhibebunt correctiones loci nodorum medii seu eius aequationes, quas perpendemus,
+postquam, motum medium definiuerimus. Primum autem posito $\omega=360°$, prodibit motus nodorum medius tempore vnius anni siderei: cum autem
+sit $\lambda=13{,}3685$ erit $1-\frac{3}{8\lambda}-\frac{3}{8\lambda\lambda}=0{,}9698506$ fiet motus nodorum annuus $=19{,}5878$ graduum in
+antecedentia, quod est $=19°$, $35'$, $16''$. Tabulae autem astronomicae pro hoc tempore plus non exhibent quam $19°$, $20'$, $32''$, ideoque
+motus ex theoria definitus superat obseruatum $14'$, $44''$, seu eius parte \uncertain{$\frac{1}{78}$} fere.\note{The second figure of $78$ is
+blotted. The excess is $\frac{1}{78{,}8}$ of the motion observed and $\frac{1}{79{,}8}$ of the motion computed; the next page has twice
+$\frac{1}{79}$.} Differentia haec nimis quidem exigua est, quam vt theoriam in suspicionem adducere possit; interim tamen eo magis operae
+pretium est hanc discrepantiam perpendere, quod Neutonus suo, quo vtitur ratiocinio, eum ipsum motum nodorum medium adipiscitur, quem
+obseruationes exhibent. Considerat autem primum orbitam lunae tanquam circularem, hincque fere eundem motum medium nimis magnum deducit,
+quem hic inuenimus, vti patet ex eius prop. XXX. lib. III. propositione vero sequente vbi ellipsin in locum circuli substituit, motum
+priorem diminuit in ratione axis transuersi ad coniugatum nempe $70$ ad $69$, sicque ad consensum cum experientia proxime accedit.
+Praeterquam autem quod lunam in ellipsi, in cuius centro, non foco alterutro, posita sit terra, moueri assumit, in quo ipso ab experientia
+recedit, integratio nostra clare euincit motum medium ab ellipticitate orbitae lunaris non affici; si quidem \page[34]{420}terra in foco
+ellipsis collocetur. Neque vero etiam termini in integratione omissi hunc motum medium diminuerent, quin potius si quantitas superior
+$\int Qd\Phi$ accuratius inuestigetur, accederent termini motum nodorum medium adhuc aliquantillum, sed insensibiliter, adaugentes. Quare in
+nulla alia re causa dissensus calculi nostri ab obseruationibus situs esse potest, nisi in valore ipsius $dq$, quem contra indolem motus
+lunae ex ellipsi deduximus. Hinc iste defectus perfecte suppleri ante non poterit, quam ipse motus lunae in sua orbita ad calculum fuerit
+reuocatus. Sufficiat ergo hic annotasse, motum nodorum medium hic inuentum parte sua $\frac{1}{79}$ diminui oportere, quo cum veritate
+conspirans reddatur. Coefficiens ergo $1-\frac{3}{8\lambda}-\frac{3}{8\lambda\lambda}$, qui erat $=0{,}9698506$, sua parte $\frac{1}{79}$
+minui debebit, eritque propterea $=0{,}957693$; cuius logarithmus est $=9{,}9812263$.
+
+§. 27. Inuento ergo loco medio lineae nodorum ad quoduis tempus propositum ex aequatione
+$\Phi=C-\frac{3\omega}{4\lambda}\bigl(1-\frac{3}{8\lambda}-\frac{3}{8\lambda\lambda}\bigr)$, ad quod negotium tabula mediorum motuum lineae nodorum
+est accommodata; iste locus pluribus aequationibus corrigi debet, quo verus obtineatur. Prima scilicet aequatio oritur ex termino
+$\frac{-n9\Sin\varrho}{4\lambda}$, pendetque ab anomalia excentrica solis, quae est medium arithmeticum proxime inter anomaliam mediam et
+veram. Quia autem discrimen inter anomaliam mediam et veram solis est vehementer exiguum, pro $\varrho$ sine errore adhiberi poterit anomalia
+media solis a perigaeo computata. Quodsi autem more consueto anomalia media ab apogaeo sumatur, eius sinus negatiue sumi debet. Hinc si
+$\varrho$ denotet \page[35]{421}anomaliam mediam solis ad locum nodi medium, addi debet angulus ex ista expressione
+$\frac{9n\Sin\varrho}{4\lambda}$ oriundus; sicque haec aequatio ab apogaeo solis vsque ad perigaeum fit addenda, a perigaeo autem ad apogaeum
+subtrahenda. Haec aequatio ergo fit maxima, si anomalia media solis fit $90°$, vel $270°$, tumque ob $n=0{,}01690$ et $\lambda=13{,}3685$,
+valebit $586''$ seu $9'$, $46''$ pro aliis autem anomaliis decrescit in ratione earum sinuum. In tabulis Leadbetteri haec aequatio sinui
+anomaliae mediae solis proportionalis quoque occurrit, maxima vero aequatio ibi est tantum $9'$, $30''$, a nostra deficiens $16''$.
+
+§. 28. Secunda aequatio $\frac{3m\Sin\xi}{2\text{\sic{$\lambda^3$}}}$ proportionalis est sinui anomaliae excentricae seu mediae lunae, quae si
+ab apogaeo computetur, subtrahi debet a loco nodi dum luna ab apogaeo ad perigaeum progreditur, dum autem a perigaeo ad apogaeum reuertitur,
+addi debet. Maxima aequatio hinc oriunda est tantum \sic{$18''$},\note{With the right divisor $2\lambda^2$ (see §.~25) this equation is
+$4'\,5''$ for Euler's $m=0{,}1414$, and $1'\,35''$ for $m=0{,}055$; it is then no longer a quantity to be passed over beside those of
+§§.~29--31.} et hancobrem in calculo astronomico sine sensibili errore praetermittitur, neque etiam eius mentio in vllis tabulis
+astronomicis occurrit.
+
+§. 29. Tertia aequatio oritur ex termino
+$\frac{-3\Sin2(q-r)}{8\lambda(\lambda-1)}\bigl(1-\frac{3}{8\lambda}-\frac{3}{8\lambda\lambda}\bigr)$ ac propterea proportionalis est sinui duplae
+distantiae lunae a sole, subtrahatur scilicet locus solis a loco lunae, et differentia duplicata dabit eum angulum, cuius sinui haec aequatio
+est proportionalis. Haec ergo aequatio erit maxima in octantibus, atque tum valebit \sic{$475$} seu \sic{$7'$, $55''$},\note{The expression just
+given is $453{,}7''=7'\,34''$.} ex qua pro reliquis aspectibus aequationes facile definiuntur. Ceterum a nouilunio vsque ad primam
+quadraturam haec aequatio debet subtrahi, indeque ad oppositionem addi, porro transeundo ab oppositione ad \page[36]{422}quadraturam iterum
+debet subtrahi, et ab vltima quadratura ad coniunctionem addi. Vel breuius hoc modo: dum luna a syzygiis ad quadraturas procedit, haec
+aequatio debet subtrahi, dum autem luna a quadraturis ad syzygias transit, debet addi. Occurrit quidem in tabulis Leadbetteri aequatio sub
+hoc nomine, quae sinui duplae distantiae solis a luna est proportionalis, cuius maxima correctio est $1°$, $45'$, $0''$. Verum haec aequatio
+confundi videtur cum sequente, quae a distantia solis a nodo pendet; vt mox videbimus. Praetermittitur ergo vulgo haec aequatio, etsi ea
+locum nodi ad $8'$ fere mutare possit. Verum quoniam haec aequatio in syzygiis, vbi locum nodi quam accuratissime nosse oportet, euanescit,
+in reliquis autem occasionibus locum lunae non sensibiliter afficit, error ex eius praetermissione oriundus non sentitur.
+
+§. 30. Quartam aequationem nodi lunae suppeditat iste terminus,
+$\frac{+3\Sin2(r-\Phi)}{8\lambda}\bigl(1-\frac{3}{4\lambda}-\frac{3}{8\lambda\lambda}\bigr)$, cum quo ob similitudinem nominis iste
+$\frac{9}{128\lambda^2}\Sin4(r-\Phi)$ coniungi potest: quia ambo a distantia solis a nodo pendent, prior quidem ab eius duplo, alter ab eius
+quadruplo. Huius aequationis pars prior, postquam sol a nodo est progressus vsque ad nonagesimum gradum, debet addi, a nonagesimo vero gradu
+vsque ad sequentem nodum, aequatio debet subtrahi, maxima autem fit aequatio dum sol a linea nodorum angulo $45°$ distat; tumque est
+$5449''$ seu $1°$, $30'$, $49''$, cum qua aequatione sine dubio confunditur ea, quam Leadbetter refert ad distantiam lunae a sole. Altera
+pars huius aequationis, quae cum priori in
+\page[37]{423}eadem tabula comprehendi potest, addi debet a transitu solis vel a nodo vel a quadrato nodi vsque ad $45°$, reliquis casibus
+subtrahi: maxima autem est dum sol vel a linea nodorum vel a recta illam normaliter secante distat angulo $22°$, $30'$, hocque casu est
+$1'$, $21''$.
+
+§. 31. Quinta aequatio petenda est ex termino
+$\frac{+3\Sin2(q-\Phi)}{8\lambda\lambda}\bigl(1-\frac{3}{8\lambda}-\frac{3}{4\lambda\lambda}\bigr)$ ideoque pendet a distantia lunae a nodo
+et quia sinui huius duplae distantiae est proportionalis, dum luna a nodo recedit vsque ad maximam inclinationem, ad locum medium addi
+debet, a quadrato autem nodi vsque ad ipsam lineam nodorum debet subtrahi. Maxima autem fit haec aequatio, dum luna a linea nodorum angulo
+semirecto distat, quo casu est: $6'$, $58''$. Cum igitur hae tres vltimae aequationes, si singulae fiant maximae, coniunctim constituant
+$1°$, $45'$, $42''$, verisimile est eas in tabulis Leadbetteri, in vnicam sub titulo duplae distantiae solis a luna esse collectas, qui
+error tolerari posset, si modo isti tabulae titulus duplae distantiae solis a nodo praefigeretur; quoniam aequatio hinc oriunda est maxima.
+Ceterum plures aliae aequationes insuper huc adduci possent, quae autem, quoniam tantum in minutis secundis, merito
+praetermittuntur:\note{The verb of the clause \textup{quoniam tantum in minutis secundis} is missing in the print.} cum ipsa formula
+differentialis et integratio iam sit ita comparata, vt ad veritatem tantum proxime accedat, ibique iam minuta secunda sint neglecta. Hanc ob
+rationem hic quoque correctio ex anomalia media lunae resultans tuto omittitur, reliquae autem quatuor aequationes necessario retinentur;
+quoniam locum nodorum ad plura minuta prima mutare valent. Ex his quatuor correctionibus \page[38]{424}duae tantum vt iam notauimus, in
+tabulis astronomicis recentissimis reperiuntur insertae, hincque ex hoc capite tabulae astronomicae non mediocri emendatione indigent.
+
+§. 32. Determinato loco nodi superest, vt variationem inclinationis orbitae lunae ad eclipticam, quam vocauimus $=\theta$, inuestigemus. Ad
+hoc in subsidium vocanda est posterior aequatio, quae §. 18 erat inuenta:
+\[ d\cdot l\frac{\Tan p\cdot\Sin\Phi}{\Sin(q-\Phi)}=\frac{FggdT^2\Sin q\cdot\Sin(r-\Phi)}{2Gvdq\Cos p\Sin\Phi}\Bigl(\frac{1}{ff}-\frac{f}{u^3}\Bigr) \]
+seu cum proxime sit $\frac{1}{ff}-\frac{f}{u^3}=\frac{-3v\Cos p\Cos s}{f^3}$, erit
+\[ d\cdot l\frac{\Tan p\cdot\Sin\Phi}{\Sin(q-\Phi)}=\frac{-3FggdT^2\Sin q\Cos s\Sin(r-\Phi)}{2Gf^3dq\Sin\Phi} \]
+At ante ostendimus esse $\frac{\Tan p}{\Sin(q-\Phi)}=\Tan\theta$, vnde fiet
+\[ d\cdot l\Tan\theta\cdot\Sin\Phi=d\cdot l\Tan\theta+\frac{d\Phi\Cos\Phi}{\Sin\Phi}=\frac{-3FggdT^2\Sin q\Cos s\Sin(r-\Phi)}{2Gf^3dq\Sin\Phi} \]
+Quod si autem ponamus solem secundum motum medium circa terram in distantia $=a$, tempore $dT$ angulum $d\omega$ absoluere, fiet
+$dT^2=\frac{2Ga^3d\omega^2}{Fgg}$; ideoque
+\[ d\cdot l\Tan\theta=\frac{-d\Phi\Cos\Phi}{\Sin\Phi}\mathbin{\text{\sic{$=$}}}\frac{3a^3d\omega^2\Sin q\Cos s\Sin(r-\Phi)}{f^3dq\Sin\Phi} \]
+At\note{For the second sign of equality read the sign minus.} in §. 20 erat:
+\[ d\Phi=\frac{-3a^3d\omega^2\Cos s\Sin(r-\Phi)\Sin(q-\Phi)}{f^3dq}\text{ hincque obtinebitur} \]
+\[ d\cdot l\Tan\theta=\frac{3a^3d\omega^2\Cos s\Sin(r-\Phi)}{f^3dq\Sin\Phi}\bigl(\Cos\Phi\Sin(q-\Phi)-\Sin q\bigr) \]
+at est $\Sin q=\Sin(q-\Phi)\Cos\Phi+\Cos(q-\Phi\supplied{)}\Sin\Phi$, quo substituto fit
+\[ d\cdot l\Tan\theta=\frac{-3a^3d\omega^2\Cos s\Sin(r-\Phi)\Cos(q-\Phi)}{f^3dq} \]
+Quia vero est $\Sin A\Cos B=\frac12\Sin(A+B)-\frac12\Sin(B-A)$ erit $\Sin(r-\Phi)\Cos(q-\Phi)=\frac12\Sin(q+r-2\Phi)-\frac12\Sin(q-r)$ quod per
+$\Cos s=\Cos(q-r)$ multiplicatum \page[39]{425}dat: $\frac14\Sin2(q-\Phi)+\frac14\Sin2(r-\Phi)-\frac14\Sin2(q-r)$: hincque erit
+\[ d\cdot l\Tan\theta=\frac{-3a^3d\omega^2}{4f^3dq}\bigl(\Sin2(q-\Phi)+\Sin2(r-\Phi)-\Sin2(q-r)\bigr) \]
+Cuius formulae integrale si fuerit $=R$ erit $l\Tan\theta=C+R$ et $\Tan\theta=Ce^R$, et quia $R$ erit quantitas valde parua, erit proxime
+$\Tan\theta=C(1+R)$
+
+§. 33. Si ponamus vt supra $\lambda:1$ pro ratione medii motus lunae ad medium motum solis, atque statuamus $dr=d\omega$ et $dq=\lambda
+d\omega$ neglectis aberrationibus exiguis ab his valoribus, erit
+\[ d\cdot l\Tan\theta=\frac{-3d\omega}{4\lambda}\bigl(\Sin2(q-\Phi)+\Sin2(r-\Phi)-\Sin2(q-r)\bigr) \]
+cuius integrale, si $\Phi$ tanquam constans consideretur erit.
+\[ l\Tan\theta=lC+\frac{3}{8\lambda}\Bigl(\frac{\Cos2(q-\Phi)}{\lambda}+\Cos2(r-\Phi)-\frac{\Cos2(q-r)}{\lambda-1}\Bigr) \]
+Variabilitas autem ipsius $\Phi$ hic parum mutat, quia angulus $\theta$ ipse est satis paruus, interim tamen si eius rationem habere
+velimus, differentiemus expressionem inuentam posito $\Phi$ tantum variabili, eritque
+$\frac{3d\Phi}{4\lambda}\bigl(\frac{\Sin2(q-\Phi)}{\lambda}+\Sin2(r-\Phi)\supplied{\bigr)}$. Cum autem sit
+\[ d\Phi=\text{\sic{$\frac{3d\omega}{4\lambda}\bigl(1+\mathrm{cos.}\,2(q-r)+\mathrm{cos.}\,2(q-\Phi)+\mathrm{cos.}\,2(r-\Phi)\bigr)$}} \]
+abibit\note{In §.~22 it was found that
+$d\Phi=-\frac{3d\omega}{4\lambda}\bigl(1+\mathrm{cos.}\,2(q-r)-\mathrm{cos.}\,2(r-\Phi)-\mathrm{cos.}\,2(q-\Phi)\bigr)$. The wrong signs are
+Euler's own and run through to the numbers of §.~34; see the note on the final formula.} illud differentiale in hanc formam:
+\begin{multline*}
+\frac{9d\omega}{16\lambda\lambda}\Bigl(\frac{\Sin2(q-\Phi)}{\lambda}+\Sin2(r-\Phi)+\frac{\Sin2(2q-r-\Phi)}{2\lambda}+\frac{\Sin2\supplied{(}r-\Phi)}{2\lambda}+\frac{\Sin2(q-\Phi)}{2}\\
+-\frac{\Sin2(q-2r+\Phi)}{2}+\frac{\Sin4(q-\Phi)}{2\lambda}+\frac{\Sin2(q+r-2\Phi)}{2}-\frac{\Sin2(q-r)}{2}\\
++\frac{\Sin2(q+r-2\Phi)}{2\lambda}+\frac{\Sin2(q-r)}{2\lambda}+\frac{\Sin4(r-\Phi)}{2}\Bigr)
+\end{multline*}
+\sic{Cuins}\note{Read: Cuius.} integrale, quod a superiore valore ipsius $l\Tan\theta$ subtrahi debet est
+\begin{multline*}
+\frac{-9}{16\lambda\lambda}\Bigl(\frac{\Cos2(q-\Phi)}{4\lambda}+\frac{\Cos2(q-\Phi)}{2\lambda\lambda}+\frac{\Cos2(r-\Phi)}{2}+\frac{\Cos2(r-\Phi)}{4\lambda}\\
+-\frac{\Cos2(q-\text{\sic{$1$}})}{4(\lambda-1)}+\frac{\Cos2(q-r)}{4\lambda(\lambda-1)}\Bigr)
+\end{multline*}
+neglectis\note{In the fifth term read $q-r$.} reliquis terminis vtpote vehementer exiguis. \page[40]{426}Hinc ergo erit
+\begin{align*}
+l\Tan\theta=lC&+\frac{3}{8\lambda}\Cos2(r\supplied{-}\Phi)\Bigl(1\mathbin{\text{\sic{$+$}}}\frac{3}{4\lambda}\mathbin{\text{\sic{$+$}}}\frac{3}{8\lambda\lambda}\Bigr)\\
+&+\frac{3}{8\lambda\lambda}\Cos2(q-\Phi\supplied{)}\Bigl(1\mathbin{\text{\sic{$+$}}}\frac{3}{8\lambda}\mathbin{\text{\sic{$+$}}}\frac{\text{\sic{$2$}}}{4\lambda\lambda}\Bigr)\\
+&-\frac{3}{8\lambda(\lambda-1)}\Cos2(q-r)\Bigl(1+\frac{3}{8\lambda}-\frac{3}{8\lambda\lambda}\Bigr)
+\end{align*}
+Posito\note{In the second bracket read $3$ for $2$, as in the value of $u$ below. With the value of $d\Phi$ found in §.~22 the first bracket is $1-\frac{3}{4\lambda}-\frac{3}{8\lambda\lambda}$ and the second
+$1-\frac{3}{8\lambda}-\frac{3}{4\lambda\lambda}$; the third stays as it is. A numerical integration of the equations for $d\Phi$ and
+$d\cdot l\,\mathrm{tang.}\,\theta$ confirms the signs minus: it gives, for the numbers $0{,}014831$, $0{,}001082$, $0{,}001164$ which follow,
+$0{,}01326$, $0{,}00102$, $0{,}00116$; the corrected formulas give $0{,}01321$, $0{,}00102$, $0{,}00116$.} ergo breuitatis gratia
+$l\Tan\theta=lC+R$ erit ob $R$ valde paruum $\Tan\theta=C(1+R)$. Si $R=0$ fiat inclinatio $\theta=k$, reliquis casibus sit $\theta=k+u$,
+erit $C=\Tan k$ et $\Tan\theta=\Tan k+\frac{u}{\Cos k^2}=\Tan k+R\Tan k$; vnde fit $u=R\Sin k\Cos k=\frac12R\Sin2k$. Cognito ergo valore
+medio inclinationis $k$ ad quoduis tempus correctio, quae ad eam vel addi vel ab ea subtrahi debet inuenietur: quae aequatio addenda si
+ponatur $=u$, erit
+\begin{align*}
+u=&\tfrac{3}{16\lambda}\bigl(1+\tfrac{3}{4\lambda}+\tfrac{3}{8\lambda\lambda}\bigr)\Sin2k\Cos2(r-\Phi)=0{,}014831\Sin2k\Cos2(r-\Phi)\\
+&+\tfrac{3}{16\lambda\lambda}\bigl(1+\tfrac{3}{8\lambda}+\tfrac{3}{4\lambda\lambda}\bigr)\Sin2k\Cos2(q-\Phi)+0{,}001082\Sin2k\Cos2(q-\Phi)\\
+&-\tfrac{3}{16\lambda(\lambda-1)}\bigl(1+\tfrac{3}{8\lambda}-\tfrac{3}{8\lambda\lambda}\bigr)\Sin2k\Cos2(q-r)-0{,}001164\Sin2k\Cos2(q-r)
+\end{align*}
+
+§. 34.\note{The numerical columns of the three lines above belong together: $u=0{,}014831\ldots+0{,}001082\ldots-0{,}001164\ldots$. Computed
+from Euler's own formulas the coefficients are $0{,}014842$, $0{,}001083$ and $0{,}001163$.} Si et sol et luna versentur in linea nodorum,
+omnes hi anguli euanescunt, fitque $u=0{,}014749\Sin2k$, hocque casu inclinatio orbitae ad eclipticam erit maxima. Sin autem et sol et luna
+a linea nodorum distent angulo recto, ita vt sit $q-\Phi=90°$ et $r-\Phi=90°$, et $q-r=0$, inclinatio omnium erit minima, fit autem
+$u=-0{,}017077\Sin2k$. Differentia ergo inter inclinationem maximam et minimam erit $0{,}031826\Sin2k$. In plerisque autem tabulis
+astronomicis statuitur minima lunae inclinatio $=4°$, $59'$, $35''$; vnde fit $k-0{,}017077\Sin2k=4°$, $59'$, $35''$, hincque $k=5°$, $10'$,
+$7''$, et $l\Sin2k=9{,}2539340$. Maxima \page[41]{427}ergo inclinatio, dum ambo luminaria in linea nodorum versantur erit $=5°$, $19'$,
+$13''$. Ceterum ad inclinationem quouis tempore definiendam triplici aequatione erit opus, quae vel addi debent vel subtrahi ab inclinatione
+media $5°$, $10'$, $7''$. Harum aequationum prima, quae reliquas binas magnitudine multum excedit, pendet a distantia solis a nodo,
+huiusque duplae distantiae cosinui est proportionalis, quae aequatio dum fit maxima erit $9'$, $9''$. Secunda aequatio proportionalis est
+cosinui duplae distantiae lunae a nodo, et dum fit maxima praebet $40''$. Tertia aequatio cosinui duplae distantiae solis a luna est
+proportionalis, et dum fit maxima, erit $43''$, vnde patet has duas posteriores aequationes sine sensibili errore in praxi omitti posse, ita
+vt prima sola a distantia solis a nodo pendens sufficere possit. Cum autem tabulae maximam inclinationem orbitae lunaris tantum $5°$, $17'$,
+$20''$ constituant, valor ipsius $k$ diminui debet, statuamus ergo $k=5°$, $8'$, $45''$, vt sit $l\Sin2k=9{,}2520250$, eritque inclinatio
+maxima $=5°$, $17'$, $48''$, et minima $=4°$, $58'$, $16''$. Quamuis autem haec differentia inter inclinationem maximam ac minimam sit maior
+quam tabulae exhibent, duobus fere minutis primis, tamen ideo non in suspicionem cadit, cum quoniam in tabulis binae reliquae aequationes
+negliguntur, tum quia per obseruationes vehementer est difficile hos limites exactissime constituere.\note{The excess comes from the wrong
+signs of §.~33. With the right coefficients ($0{,}01321$, $0{,}00102$, $0{,}00116$) the least inclination $4°\,59'\,35''$ of the tables gives
+$k=5°\,9'\,3''$ and the greatest $5°\,17'\,4''$, within $16''$ of the $5°\,17'\,20''$ of the tables; the first equation becomes $8'\,7''$.}
+
+\begin{center}\rule{3cm}{0.4pt}\end{center}
+
+\figureplace{PDF pp.~42--44: the plates Tab.~XVI (described above) and, in two halves, one that belongs to other papers of the volume (stars of
+the Swan; spots and eclipses of the sun)}
+\end{document}

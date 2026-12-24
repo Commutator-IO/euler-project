@@ -1,0 +1,827 @@
+% Transcription — Leonhard Euler, E232, « De motu corporum coelestium a viribus quibuscunque perturbato », Novi Commentarii
+% academiae scientiarum Petropolitanae 4 (written 1750, publ. 1758), pp. 161–196; Opera Omnia II.25, pp. 175–209.
+% From the scan of the original printing: Euler Archive,
+% https://scholarlycommons.pacific.edu/euler-works/232/ (archives/E232.pdf, 37 PDF pages: PDF p. n = p. n+160, and p. 37 the
+% plate, Tab. III, whose Figs. 6–8 belong here; no page missing). Dates and Opera Omnia pages from the Euler Archive's page.
+% Pass: Claude, 2026-12-24 — first pass, unchecked against the scan by a human.
+% Normalised: long s; words broken across lines and pages joined; capital letters of points and quantities set in italics like the
+% rest of the formulas, though the print has them upright; the curled phi, beta (ϐ) and kappa of the print set as \varphi, \beta,
+% \varkappa. Signatures and catchwords are not transcribed (the signature of pp. 177 and 193 reads „Tom. VI“ for IV).
+% Checked: every formula by hand; the series of §§. 6, 7 and 22 and the powers of the cosine by exact computation (sympy); the
+% differentials db, dk, dω, ds of §. 23 and df of §. 26 against a numerical integration of the perturbed motion, for five random
+% cases (agreement to 1e-7 or better); the advance of the apsides of §. 30 against the exact limit for small eccentricity (agrees).
+% Not checked: the Opera Omnia text.
+% Slip that seems Euler's own:
+% – §§. 6, 7, 16, 22 (pp. 169, 176, 184): in the equation of time the coefficient of k^5 sin 5s is given as 1/16 and should be 3/40,
+%   being the 3/8 of p. 168 divided by 5 (Euler seems to have divided by 6). It is repeated five times.
+% Misprints kept with sic or a note: pp. 168 (root sign lost), 171 (exponent 3/2 under the root for 3), 180 (§. 28 for 21), 182 and 186
+% (a bracket not closed), 185 (k/1 for 1/k), 186 (dN for dn), 190 (a factor left out in df). P. 193: latus rectum for semi-latus rectum.
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\enestrom{232}
+\worktitle{De motu corporum coelestium a viribus quibuscunque perturbato}
+\source{Novi Commentarii academiae scientiarum Petropolitanae 4 (1758)}
+\pages{161}{196}
+\newcommand{\head}[1]{\begin{center}#1\end{center}}
+\newcommand{\cs}{\operatorname{cos.}}
+\newcommand{\sn}{\operatorname{sin.}}
+\newcommand{\tg}{\operatorname{tang.}}
+\newcommand{\ct}{\operatorname{cot.}}
+\newcommand{\fA}{\mathfrak{A}}
+\newcommand{\fB}{\mathfrak{B}}
+\newcommand{\fC}{\mathfrak{C}}
+\newcommand{\fD}{\mathfrak{D}}
+\newcommand{\fE}{\mathfrak{E}}
+\raggedbottom\vfuzz=1pt
+\allowdisplaybreaks
+\emergencystretch=3em
+\begin{document}
+\page[1]{161}\begin{center}
+{\large DE MOTV}\\[4pt]
+{\LARGE CORPORVM COELESTIVM}\\[3pt]
+{\large A VIRIBVS QVIBVSCVNQVE PERTVRBATO.}\\[8pt]
+AVCT.\ L.\ EVLERO.
+\end{center}
+
+\begin{center}1.\end{center}
+
+\noindent MOtus corporum coelestium censetur regularis, nullisque inaequalitatibus perturbatus, si ea ita reuoluuntur in
+ellipsi aliaue sectione conica, vt circa alterutrum focum areas temporibus proportionales describant. Notum autem est,
+huiusmodi motum regularem oriri, si corpora ad istum focum continuo sollicitentur viribus, quae sint quadratis distantiarum
+reciproce proportionales. Ex quo intelligitur, si vires sollicitantes ab hac lege recedant, motum proditurum esse
+irregularem, ita vt vel orbita non amplius sit ellipsis, vel areae circa focum descriptae rationem temporum non amplius
+sequantur. In motu ergo planetarum primariorum perturbatio oriri debet, si praeter vim quadratis distantiarum reciproce
+proportionalem, qua ad solem vrgentur, aliis quoque viribus quibuscunque sollicitantur; in planetis autem secundariis seu
+satellitibus motus perturbatio aestimanda est ex viribus, quibus praeter eam vim quadratis distantiarum reciproce
+proportionalem, qua ad suos planetas principales pelli concipiuntur, insuper sollicitantur.
+
+\page[2]{162}2. Si planeta motu regulari fertur, seu per ellipsis perimetrum ita progreditur, vt circa alterutrum eius focum
+areas temporibus proportionales conficiat, eius motus sequenti modo ad certas leges reuocatur. Primo scilicet tam positio,
+quam longitudo axis transuersi ellipsis definiri debet; tum vero species eius, quae siue axe coniugato, siue parametro, siue
+excentricitate determinatur; tertio ad quodvis tempus propositum anomaliam planetae mediam assignare oportet, quae inuenitur,
+si a longitudine media longitudo aphelii seu summae absidis subtrahatur. Sicque, si tam tempus periodicum fuerit cognitum,
+quam momentum, quo planeta semel in abside summa fuerit versatus, inde ad quoduis tempus propositum anomalia media colligi
+poterit. Ex anomalia autem media porro et specie ellipsis per problema \textit{Keplerianum} definitur anomalia vera, atque
+distantia planetae a foco; vnde si ad anomaliam veram longitudo absidis summae addatur, orietur tandem longitudo vera; quae
+eadem quoque obtinetur, si excessus anomaliae verae supra anomaliam mediam ad longitudinem mediam addatur, siue defectus ab ea
+subtrahatur; qui excessus, vel defectus ab Astronomis Prostaphaeresis appellari solet.
+
+3. In motu regulari tam positio lineae absidum seu axis transuersi, quam eius quantitas vna cum excentricitate perpetuo manent
+eadem, ita vt, si hae res semel fuerint cognitae, eae nulli deinceps immutationi sint obnoxiae. Harum ergo rerum constantia
+primarium constituit discrimen inter motum regularem, et irregularem; ita vt, si vel positio axis transuersi, vel eius
+quantitas,
+\page[3]{163}vel excentricitas mutabilis existeret, motus non amplius esset regularis, sed irregularis. Atque hinc motus
+quicunque irregularis ita saltem ad speciem motus regularis reuocari poterit, vt istae res tanquam variabiles considerentur.
+Vtcunque enim motus fuerit perturbatus, quaeuis eius portio minima ad motum regularem referri potest, dummodo situs, quantitas,
+et species ellipsis definiatur, ad quam spatii elementum a corpore descriptum pertineat.
+
+4. Effectus ergo virium motum alias regularem perturbantium in hoc consistet, vt vel positionem lineae absidum immutet, vel
+axem ellipsis transuersum, vel eius excentricitatem. Atque si constet, quantam mutationem vires quaecunque perturbantes his
+tribus rebus pro quouis tempore induxerint, locus planetae inde aeque facile definietur, atque in motu regulari. Quocirca iste
+modus effectum virium perturbantium determinandi aptissimus atque ad vsum Astronomiae accommodatissimus videtur. Eo autem
+Astronomi iam reipsa vtuntur, dum in planetis principalibus loca apheliorum mobilia statuunt, et in luna non solum apogaeo, sed
+etiam excentricitati mutationem continuam tribuere solent. Quo igitur facilius effectum virium quarumcunque perturbantium hoc
+modo per calculum definire liceat, motum primo regularem, qui oritur a viribus reciproce quadrato distantiae proportionalibus
+ad calculum reuocabo, quo facto problemata ad motus perturbationem spectantia commodius tractari poterunt.
+
+\head{PROBLEMA. 1.}
+
+5. \textit{Determinare motum corporis, quod ad punctum
+\page[4]{164}fixum $C$ perpetuo sollicitatur viribus distantiae eius ab hoc puncto quadratis reciproce proportionalibus.}%
+\note{In the margin of p.~163: TAB.~III. Fig.~6.}
+
+\head{SOLVTIO.}
+
+In plano orbitae, quam corpus circa punctum fixum $C$ describit, ducatur recta $Ca$ ad punctum coeli fixum, a quo elongatio
+seu longitudo corporis quouis tempore computetur. Elapso tempore $t$ peruenerit corpus in $M$, ac ponatur eius a puncto $C$
+distantia $CM=x$, et longitudo seu angulus $ACM=\varphi$. Vis autem acceleratrix, qua corpus hic ad $C$ vrgetur, sit
+$=\frac{C}{xx}$; vbi $C$ denotat quantitatem constantem, qua intensitas absoluta huius vis determinatur. His positis ex legibus
+motus colligitur, motum huius corporis sequentibus binis aequationibus differentio-differentialibus exprimi, sumto elemento
+temporis $dt$ constante:
+\[\text{I. } 2dxd\varphi+xdd\varphi=0;\quad \text{II. } ddx-xd\varphi^2+\tfrac12dt^2\cdot\frac{C}{xx}=0.\]
+Minus autem conuenit in his aequationibus elemento temporis $dt$ vti; atque ad homogeneitatem seruandam praestabit loco temporis
+absoluti motum solis medium introducere, quippe qui aptissimam temporis mensuram suppeditat. Sit igitur distantia solis media a
+terra $=a$; eius longitudo media tempori $t$ respondens $=\zeta$; et pro distantia $x$ vis solis in terram $=\frac{A}{xx}$, quae
+si pro $\frac{C}{xx}$ scribatur, ponaturque $x=a$, et $\varphi=\zeta$, vt formulae traditae motum solis medium referant, ob
+$dx=0$, et $dd\varphi=0$, erit $-ad\zeta^2+\tfrac12dt^2\cdot\frac{A}{aa}=0$, ideoque $\frac12dt^2=\frac{a^3}{A}d\zeta^2$; qui
+valor si substituatur, aequatio secunda abit in:
+
+\page[5]{165}\[ddx-xd\varphi^2+\frac{Ca^3}{Axx}d\zeta^2=0.\]
+At prima aequatio integrata, ob $d\zeta$ iam constans, praebet $xxd\varphi=Ed\zeta$, vnde fit $d\varphi=\frac{Ed\zeta}{xx}$, et
+$xd\varphi^2=\frac{EEd\zeta^2}{x^3}$; substituatur hic valor in illa aequatione, vt habeatur:
+\[ddx-\frac{EEd\zeta^2}{x^3}+\frac{Ca^3d\zeta^2}{Axx}=0,\]
+quae multiplicata per $2dx$, et integrata dabit
+\[dx^2+\frac{EEd\zeta^2}{xx}-\frac{2Ca^3d\zeta^2}{Ax}+Fd\zeta^2=0,\]
+ex qua elicitur:
+\[d\zeta=\frac{xdx}{\surd\bigl(-EE+\frac{2Ca^3x}{A}-Fxx\bigr)};\]
+\[\text{et } d\varphi=\frac{Edx}{x\surd\bigl(-EE+\frac{2Ca^3x}{A}-Fxx\bigr)};\]
+vbi $E$, et $F$ sunt quantitates constantes ex natura orbitae definiendae. Ponatur $x=\frac bz$, vt sit $dx=\frac{-bdz}{zz}$, et
+$\frac{dx}{x}=\frac{-dz}{z}$, eritque:
+\[d\zeta=\frac{-bbdz}{zz\surd\bigl(-EEzz+\frac{2Ca^3bz}{A}-Fbb\bigr)},\text{ et}\]
+\[d\varphi=\frac{-Edz}{\surd\bigl(-EEzz+\frac{2Ca^3b}{A}z-Fbb\bigr)},\]
+quae postrema aequatio a quadratura circuli aperte pendet, ad eamque integrandam notandum est, $z$ maximum et minimum valorem
+obtinere posse, quorum vtroque formula irrationalis in nihilum abeat. Sit igitur ad constantes $E$ et $F$ definiendas, $1+k$ valor
+ipsius $z$ maximus, et $1-k$ valor minimus, vt $1$ sit eius valor medius; atque
+
+\page[6]{166}\noindent$(1+k-z)(z-1+k)=-(1-kk)+2z-zz$ debebit esse factor quantitatis post signum radicale constitutae, altero
+factore existente $EE$, vnde oritur
+\[\frac{Ca^3b}{A}=EE,\text{ et }Fbb=EE(1-kk),\]
+fietque $\surd\bigl(-EEzz+\frac{2Ca^3bz}{A}-Fbb\bigr)=E\surd(1+k-z)\times(z-1+k)=E\surd[kk-(z-1)^2]$; Ergo, ob
+$E=\surd\frac{Ca^3b}{A}$, erit
+\[d\zeta=\frac{-bbdz}{zz\surd\frac{Ca^3b}{A}[kk-(z-1)^2]}=\frac{-dz\surd\frac{Ab^3}{Ca^3}}{zz\surd[kk-(z-1)^2]};\]
+\[d\varphi=\frac{-dz}{\surd[kk-(z-1)^2]}.\]
+Quia $z=1+k$ est maximus, et $z=1-k$ minimus valor, quilibet medius ita exprimetur commode $z=1+k\cs s$, eritque
+$\surd[kk-(z-1)^2]=k\sn s$, et $dz=-kds\sn s$: vnde fit
+\[d\zeta=\frac{ds\surd\frac{Ab^3}{Ca^3}}{(1+k\cs s)^2},\text{ et }d\varphi=ds,\]
+atque $x=\frac{b}{1+k\cs s}$; hincque $\varphi=D+s$. Quia angulus $ACM=\varphi$, capiatur angulus $ACP=$ quantitati constanti $D$,
+eritque angulus $PCM=s$; qui qualis sit respectu orbitae ex distantia $x=\frac{b}{1+k\cs s}$ colligi poterit. Nam si sit $s=0$,
+quo casu $CM$ abit in $CP$, erit $CP=\frac{b}{1+k}$; erit ergo $P$ id orbitae punctum, vbi corpus minime a puncto $C$ distat,
+ideoque est absis ima, seu perihelium, si $C$ sit sol. Cum igitur distantia minima sit $=\frac{b}{1+k}$, et prodeat, si $s=0$;
+distantia maxima prodibit ponendo $s=180°$, fitque $=\frac{b}{1-k}$; sicque distantiae minimae e diametro erit opposita:
+\page[7]{167}vnde summa harum ambarum distantiarum maximae et minimae, $=\frac{2b}{1-kk}$ dabit axem transuersum orbitae, et cum,
+posito $s=90°$, distantia fiat semilateri recto aequalis, erit semilatus rectum $=b$; hincque axis coniugatus
+$=\frac{2b}{\surd(1-kk)}$. Porro axis transuersus cum sit $=\frac{2b}{1-kk}$, et distantia focorum, (quae est excessus
+distantiae maximae supra minimam) $=\frac{2bk}{1-kk}$, haec per axem transuersum diuisa dabit excentricitatem $=k$. Tum vero
+manifestum est, angulum $PCM=s$ referre anomaliam veram ab abside ima computatam, cuius longitudo seu angulus $ACP$ si ponatur
+$=\omega$; erit longitudo corporis $ACM=\varphi=\omega+s$. Vnde haec nascitur problematis solutio:
+
+Corpus mouebitur in sectione conica, cuius si fuerit 1$^\circ$. semi-latus rectum $=b$; 2$^\circ$. excentricitas $=k$;
+3$^\circ$. locus absidis imae seu angulus $ACP=\omega$; ad quodvis tempus locus corporis in orbita ita assignabitur. Pro
+tempore proposito, cui respondeat longitudo solis $=\zeta$, quaeratur corporis anomalia vera $=s$, ex hac aequatione:
+$d\zeta=\frac{ds}{(1+k\cs s)^2}\surd\frac{Ab^3}{Ca^3}$, qua inuenta erit longitudo corporis seu angulus
+$ACM=\varphi=\omega+s$, et distantia eius $CM=x=\frac{b}{1+k\cs s}$. Q. E. I.
+
+\head{COROLL. 1.}
+
+6. Cum ergo sit $d\zeta\surd\frac{Ca^3}{Ab^3}=\frac{ds}{(1+k\cs s)^2}$, totum negotium redit ad integrationem formulae huius
+differentialis, quae euoluitur in hanc formam:
+
+\page[8]{168}\noindent$d\zeta\surd\frac{Ca^3}{Ab^3}=ds(1-2k\cs s+3k^2\cs s^2-4k^3\cs s^3+5k^4\cs s^4-\text{etc.})$,
+qui termini, nisi excentricitas $k$ sit valde magna, tantopere conuergunt, vt sufficiat aliquot ab initio assumsisse. Verum ad
+integrationem absoluendam conueniet, potestates cosinus anguli $s$ in cosinus angulorum multiplorum convertere, secundum has
+formulas:
+\begin{align*}
+\cs s&=\cs s\\
+\cs s^3&=\tfrac34\cs s+\tfrac14\cs 3s\\
+\cs s^5&=\tfrac{3\cdot5}{4\cdot6}\cs s+\tfrac5{16}\cs 3s+\tfrac1{16}\cs 5s\\
+\cs s^7&=\tfrac{3\cdot5\cdot7}{4\cdot6\cdot8}\cs s+\tfrac{21}{64}\cs 3s+\tfrac7{64}\cs 5s\text{ etc.}\\
+\cs s^9&=\tfrac{3\cdot5\cdot7\cdot9}{4\cdot6\cdot8\cdot10}\cs s+\tfrac{21}{64}\cs 3s+\tfrac9{64}\cs 5s\text{ etc.}\\
+&\qquad\text{etc.}
+\end{align*}
+\begin{align*}
+\cs s^2&=\tfrac12+\tfrac12\cs 2s\\
+\cs s^4&=\tfrac{1\cdot3}{2\cdot4}+\tfrac12\cs 2s+\tfrac18\cs 4s\\
+\cs s^6&=\tfrac{1\cdot3\cdot5}{2\cdot4\cdot6}+\tfrac{15}{32}\cs 2s+\tfrac3{16}\cs 4s+\tfrac1{32}\cs 6s\\
+\cs s^8&=\tfrac{1\cdot3\cdot5\cdot7}{2\cdot4\cdot6\cdot8}+\tfrac7{16}\cs 2s+\tfrac7{32}\cs 4s+\tfrac1{16}\cs 6s\text{ etc.}\\
+\cs s^{10}&=\tfrac{1\cdot3\cdot5\cdot7\cdot9}{2\cdot4\cdot6\cdot8\cdot10}+\tfrac{105}{256}\cs 2s+\tfrac{15}{64}\cs 4s
++\tfrac{45}{512}\cs 6s\text{ etc.}\\
+&\qquad\text{etc.}
+\end{align*}
+Erit ergo:
+\begin{align*}
+\sic{d\zeta\tfrac{Ca^3}{Ab^3}}=\ &ds\bigl(1+\tfrac32kk+\tfrac{3\cdot5}{2\cdot4}k^4+\tfrac{3\cdot5\cdot7}{2\cdot4\cdot6}k^6
++\tfrac{3\cdot5\cdot7\cdot9}{2\cdot4\cdot6\cdot8}k^8+\text{etc.}\bigr)\\
+-\,2&ds\cs s\bigl(k+\tfrac32k^3+\tfrac{3\cdot5}{2\cdot4}k^5+\tfrac{3\cdot5\cdot7}{2\cdot4\cdot6}k^7
++\tfrac{3\cdot5\cdot7\cdot9}{2\cdot4\cdot6\cdot8}k^9+\text{etc.}\bigr)\\
++\,&ds\cs 2s\bigl(\tfrac32k^2+\tfrac52k^4+\tfrac{105}{32}k^6+\tfrac{63}{16}k^8+\text{etc.}\bigr)\\
+-\,&ds\cs 3s\bigl(k^3+\tfrac{15}8k^5+\tfrac{21}8k^7+\tfrac{105}{32}k^9+\text{etc.}\bigr)\\
++\,&ds\cs 4s\bigl(\tfrac58k^4+\tfrac{21}{16}k^6+\tfrac{63}{32}k^8+\text{etc.}\bigr)\\
+-\,&ds\cs 5s\bigl(\tfrac38k^5+\tfrac78k^7+\tfrac{45}{32}k^9+\text{etc.}\bigr)\\
++\,&ds\cs 6s\bigl(\tfrac7{32}k^6+\tfrac9{16}k^8+\text{etc.}\bigr)
+\end{align*}%
+\note{In the first member the sign of the root is missing: $d\zeta\surd\frac{Ca^3}{Ab^3}$, as at the top of the page and at the
+head of the next.}%
+\page[9]{169}et integrando habebitur $\zeta\surd\frac{Ca^3}{Ab^3}=$
+\begin{align*}
+=\text{const.}&+s\bigl(1+\tfrac32k^2+\tfrac{3\cdot5}{2\cdot4}k^4+\tfrac{3\cdot5\cdot7}{2\cdot4\cdot6}k^6+\text{etc.}\bigr)\\
+&-2k\sn s\bigl(1+\tfrac32k^2+\tfrac{3\cdot5}{2\cdot4}k^4+\tfrac{3\cdot5\cdot7}{2\cdot4\cdot6}k^6+\text{etc.}\bigr)\\
+&+\tfrac34k^2\sn 2s\bigl(1+\tfrac53k^2+\tfrac{35}{16}k^4+\tfrac{21}8k^6+\text{etc.}\bigr)\\
+&-\tfrac13k^3\sn 3s\bigl(1+\tfrac{15}8k^2+\tfrac{21}8k^4+\text{etc.}\bigr)\\
+&+\tfrac5{32}k^4\sn 4s\bigl(1+\tfrac{21}{10}k^2+\tfrac{63}{20}k^4+\text{etc.}\bigr)\\
+&-\sic{\tfrac1{16}}k^5\sn 5s\bigl(1+\tfrac73k^2+\text{etc.}\bigr)\\
+&+\tfrac7{192}k^6\sn 6s\bigl(1+\tfrac{18}7k^2+\text{etc.}\bigr)\\
+&\qquad\text{etc.}
+\end{align*}%
+\note{The coefficient of $k^5\sin 5s$ should be $\frac{3}{40}$: it comes from $\frac38k^5\cos 5s$, rightly given on p.~168, by
+division by 5; $\frac1{16}$ is $\frac38$ divided by 6. The slip is repeated twice in §.~7, so it is hardly the printer's.}
+
+\head{COROLL. 2.}
+
+7. Patet hic coefficientem ipsius $s$ esse $=\frac{1}{(1-kk)\surd(1-kk)}$. Quare si aequatio nostra per $(1-kk)^{\frac32}$
+multiplicetur, orietur $\zeta\surd\frac{Ca^3(1-kk)^3}{Ab^3}=$
+\begin{align*}
+=\text{Const.}+s-2k\sn s&+\tfrac34k^2\bigl(1+\tfrac16k^2+\tfrac1{16}k^4+\tfrac1{32}k^6\bigr)\sn 2s\\
+&-\tfrac13k^3\sn 3s\bigl(1+\tfrac38k^2+\tfrac3{16}k^4\bigr)+\tfrac5{32}k^4\bigl(1+\tfrac35k^2+\tfrac38k^4\bigr)\sn 4s\\
+&-\sic{\tfrac1{16}}k^5\bigl(1+\tfrac56kk\bigr)\sn 5s+\tfrac7{192}k^6\bigl(1+\tfrac{15}{14}kk\bigr)\sn 6s\\
+&\qquad\text{etc.}
+\end{align*}%
+\note{Here and in the value of $s$ below, $\frac3{40}$ for $\frac1{16}$; all the other coefficients of §§.~6 and 7 are right.}%
+vbi notari conuenit, fractionem $\frac{b}{1-kk}$ exprimere semiaxem transuersum. Erit ergo
+$\zeta\surd\frac{Ca^3(1-kk)^3}{Ab^3}-\text{Const.}$ anomalia media, quippe quae tempori est proportionalis, vnde si anomalia media
+ponatur $=r$, quae pariter ab abside ima computetur, erit $r=\zeta\surd\frac{Ca^3(1-kk)^3}{Ab^3}-\text{Const.}$ atque
+\begin{align*}
+s=r+2k\sn s&-\tfrac34k^2\bigl(1+\tfrac16k^2+\tfrac1{16}k^4+\tfrac1{32}k^6\bigr)\sn 2s\\
+&+\tfrac13k^3\bigl(1+\tfrac38k^2+\tfrac3{16}k^4\bigr)\sn 3s-\tfrac5{32}k^4\bigl(1+\tfrac35k^2+\tfrac38k^4\bigr)\sn 4s\\
+&+\sic{\tfrac1{16}}k^5\bigl(1+\tfrac56kk\bigr)\sn 5s-\tfrac7{192}k^6\bigl(1+\tfrac{15}{14}kk\bigr)\sn 6s
+\end{align*}
+quae formula ad excentricitates satis notabiles se extendit,
+\page[10]{170}ex eaque leui negotio per approximationes ad datam quamuis anomaliam mediam $r$, ei respondens anomalia vera $s$,
+poterit inuestigari. Quod si forte difficile videatur; ad singulos gradus anomaliae verae $s$ quaeratur anomalia media $r$, qua
+tabula constructa sine labore inde tabula inuersa formabitur, quae ad singulos gradus anomaliae mediae $r$ respondentes anomalias
+veras $s$ exhibeat.
+
+\head{COROLL. 3.}
+
+8. Inventa autem anomalia vera $s$, quia longitudo absidis imae posita est $=\omega$, erit longitudo vera seu angulus
+$ACM=\varphi=\omega+s$. Hinc porro eruitur distantia $CM=x=\frac{b}{1+k\cs s}$; pro qua, cum ex anomalia media $r$ constet vera
+$s$, ad singulos gradus anomaliae mediae $r$ tabula distantiarum $x$ poterit concinnari. Diameter autem corporis ex $C$ spectati
+apparens, vt et eius parallaxis horizontalis, erit, vt $1+k\cs s$.
+
+\head{COROLL. 4.}
+
+9. Motus quoque huius corporis horarius ex aequatione differentiali colligi poterit, quae est
+$d\zeta=\frac{ds\surd Ab^3:Ca^3}{(1+k\cs s)^2}$. Nam si $d\zeta$ denotat motum horarium solis medium, erit $d\varphi$ seu $ds$
+motus horarius corporis verus, quatenus ex puncto $C$ spectatur. Hinc ergo erit motus horarius solis medius, qui est $148''$ ad
+motum horarium corporis, vt $1$ ad $(1+k\cs s)^2\surd\frac{Ca^3}{Ab^3}$: vnde motus horarius corporis erit
+$=148''(1+k\cs s)^2\surd\frac{Ca^3}{Ab^3}$. Seu cum sit $x=\frac{b}{1+k\cs s}$, erit $(1+k\cs s)^2=\frac{bb}{xx}$, ideoque motus
+horarius erit $=148''\surd\frac{Ca^3b}{Ax^4}$.
+
+\head{\page[11]{171}COROLL. 5.}
+
+10. Per excentricitatem $k$ cognoscitur species sectionis conicae, quam corpus percurrit; si enim fuerit $k=0$, orbita corporis
+erit circulus, cuius radius $=b$. Sin autem valor ipsius $k$ sit vnitate minor, siue sit affirmatiuus, siue negatiuus, orbita
+erit ellipsis, cuius semilatus rectum $=b$, et semi-axis transuersus $=\frac{b}{1-kk}$, et distantia absidis imae
+$=\frac{b}{1+k}$, et summae $=\frac{b}{1-k}$. Verum, si tertio sit $k$ vnitati aequalis, ita vt $1-kk$ fiat $=0$, orbita erit
+parabola, seu ellipsis in infinitum elongata: sin autem quarto valor ipsius $k$ sit vnitati maior, ita, vt sit $1-kk$ numerus
+negatiuus, tum orbita erit hyperbola. His autem duobus posterioribus casibus, et quando orbita est ellipsis admodum longa, vbi $k$
+prope ad vnitatem accedit, series ante inuenta, quae valorem ipsius $\zeta$ exhibebat, vel fit nimis parum conuergens, vel etiam
+si $k>1$ diuergens et imaginaria, quibus casibus peculiari modo integratio aequationis differentialis est instituenda, cui autem
+non immoror.
+
+\head{COROLL. 6.}
+
+11. Ex aequatione integrali §. 7. inuenta, facile colligitur tempus periodicum corporis, siquidem in ellipsi reuoluitur. Ponatur
+enim $s=360°$, ita, vt corpus ad eandem absidem, vnde est egressum, reuertatur, et quia sinus omnium angulorum $s$, $2s$, $3s$,
+$4s$ etc.\ euanescunt, erit $\zeta\surd\frac{Ca^3(1-kk)^{\sic{\frac32}}}{Ab^3}=360°$;\note{Under the sign of the root the
+exponent should be $3$, as in §.~7 and in the next formula.} vnde constat, eodem tempore, quo corpus vnam periodum absoluit,
+solem motu medio conficere angulum $\zeta=360°\surd\frac{Ab^3}{Ca^3(1-kk)^3}$,
+\page[12]{172}seu cum sit semi-axis transuersus $=\frac{b}{1-kk}$, ponatur is $=f$: at tempus periodicum aequabitur illi tempori,
+quo sol motu medio absoluit angulum $=360°\surd\frac{Af^3}{Ca^3}$. Haec formula, si ponatur $f=a$, et $C=A$, praebebit tempus
+periodicum solis, seu quantitatem anni medii, quae exprimetur per $360°$. Vnde tempus periodicum corporis erit ad tempus vnius
+anni, vt $\surd\frac{Af^3}{Ca^3}$ ad $1$, seu vt $\surd\frac{f^3}{C}$ ad $\surd\frac{a^3}{A}$; vel tempus periodicum corporis
+propositi erit $=\surd\frac{Af^3}{Ca^3}$ annis. Hinc apparet, si plura corpora circa diuersa centra virium motu regulari in
+ellipsibus reuoluantur, fore eorum tempora periodica in ratione composita ex directa sesquiplicata axium transuersorum et inuersa
+subduplicata virium absolutarum, seu earum virium, quas centra in aequalibus distantiis exerunt.
+
+\head{PROBLEMA II.}
+
+12. \textit{Si corpus in} $M$, \textit{data celeritate et secundum datam directionem} $Mm$, \textit{proiiciatur, inuenire eius
+orbitam, quam ad centrum virium} $C$ \textit{attractum, describit, si quidem vis, ad} $C$ \textit{tendens, ponatur quadratis
+distantiarum reciproce proportionalis.}
+
+\head{SOLVTIO.}
+
+Sit distantia $CM=x$, quae cognita assumitur, et vis in $M$, ad $C$ tendens, $=\frac{C}{xx}$: deinde cum detur celeritas corporis
+in $M$, eiusque directio $Mm$, ne angulo $CMm$ opus habeamus, resoluatur motus secundum $Mm$ in duos laterales secundum $M\mu$ et
+$Mn$, quorum illius directio $M\mu$ sit in $CM$ producta, huius $Mn$ ad $CM$
+\page[13]{173}normalis. Sint autem $M\mu$ et $Mn$ ea spatiola, quae a corpore confici concipiuntur, dum Sol motu medio angulum
+$d\zeta$ seu spatiolum $ad\zeta$ percurrit; ac ponatur $M\mu=md\zeta$ et $Mn=nd\zeta$, ita, vt celeritas motus secundum $M\mu$
+sit ad solis celeritatem mediam vt $m$ ad $a$, et celeritas motus secundum $Mn$ ad celeritatem solis mediam vt $n$ ad $a$.
+Praeter $x$ et $C$ igitur dantur quoque quantitates $m$ et $n$; tum vero etiam datur angulus $ACM=\varphi$, seu positio lineae
+$CM$ respectu lineae fixae $CAa$: hinc cum angulus $MCm$ sit $=d\varphi$, qui tempusculo $d\zeta$ absoluitur, erit
+$d\varphi=\frac{nd\zeta}{x}$, et $dx=mn=md\zeta$:\note{In $mn$ the letters are those of points of the figure, not the quantities
+$m$ and $n$.} actio enim vis $\frac{C}{xx}$, quatenus corpus de via $Mm$ retrahit, in elementis $d\varphi$ et $dx$ tantum
+differentialia secundi gradus producit.
+
+His positis, quae sunt cognita, sit $P$ orbitae, quam corpus est descripturum, absis ima et angulus $ACP=\omega$, anomalia vera seu
+angulus $PCM=s$; semi-latus rectum orbitae $=b$, et excentricitas $=k$. Quae quantitates, cum quaerantur, habebimus ex problemate
+praecedente primo $x=\frac{b}{1+k\cs s}$ deinde $d\zeta=\frac{ds}{(1+k\cs s)^2}\surd\frac{Ab^3}{Ca^3}$; et tertio
+$d\varphi=ds$, ob $\varphi=\omega+s$ et angulum $\omega$ constantem; ideoque $ds=\frac{nd\zeta}{x}$: quo valore substituto fiet
+$x=\frac{n}{(1+k\cs s)^2}\surd\frac{Ab^3}{Ca^3}=\frac{b}{1+k\cs s}$; hincque $n\surd\frac{Ab}{Ca^3}=1+k\cs s$. Praeter ea ob
+$dx=md\zeta$ aequatio $x=\frac{b}{1+k\cs s}$ differentiata dat
+$dx=\frac{bkds\sn s}{(1+k\cs s)^2}=md\zeta=\frac{nbkd\zeta\sn s}{x(1+k\cs s)^2}$. Ergo $m(1+k\cs s)=nk\sn s$. Tres ergo nacti
+sumus aequationes, ex quibus tres nostras incognitas $b$, $s$ et $k$ definire oportet. Scilicet $b=x(1+k\cs s)$;
+$n\surd\frac{Ab}{Ca^3}=1+k\cs s$ atque $m(1+k\cs s)=nk\sn s$; at valor ipsius $1+k\cs s$
+\page[14]{174}ex prima, qui est $\frac bx$ in secunda surrogatus dat $n\surd\frac{Ab}{Ca^3}=\frac bx$ seu $Annxx=Ca^3b$, vnde fit
+$b=\frac{Annxx}{Ca^3}$; sicque iam constat latus rectum orbitae. Porro ob $\frac{Annxx}{Ca^3}=x(1+k\cs s)$ habebimus
+$1+k\cs s=\frac{Annx}{Ca^3}=\frac{nk\sn s}{m}$; vnde obtinemus $k=\frac{Amnx}{Ca^3\sn s}$: sicque erit
+$1+\frac{Amnx\cs s}{Ca^3\sn s}=\frac{Annx}{Ca^3}$; vnde elicitur
+$\frac{\cs s}{\sn s}=\ct s=\frac nm-\frac{Ca^3}{Amnx}=\frac{Annx-Ca^3}{Amnx}$
+\begin{align*}
+\text{et }\sn s&=\frac{Amnx}{\surd[A^2m^2n^2xx+(Annx-Ca^3)^2]},\text{ atque}\\
+\cs s&=\frac{Annx-Ca^3}{\surd[A^2m^2n^2xx+(Annx-Ca^3)^2]}.
+\end{align*}
+Ex quibus definitur excentricitas:
+\[k=\tfrac1{Ca^3}\surd[A^2m^2n^2xx+(Annx-Ca^3)^2]\]
+Ex datis ergo $m$, $n$, $x$, quibus motus, corpori initio impressus, determinatur et vi $\frac{C}{xx}$, orbita quam corpus
+describet, ita definietur, vt sit
+
+1$^\circ$. Eius semi-latus rectum $b=\frac{Annxx}{Ca^3}$.
+
+2$^\circ$. Eius excentricitas $k=\frac1{Ca^3}\surd[A^2m^2n^2xx+(Annx-Ca^3)^2]$
+
+3$^\circ$. Situs lineae absidum $CP$ ex angulo $PCM=s$ cognoscitur, cum sit $\tg s=\frac{Amnx}{Annx-Ca^3}$: erit enim longitudo
+absidis imae seu angulus $ACP=ACM-s$. Denique motus corporis in hac orbita cognoscetur, seu ad motum solis medium comparabitur, ope
+huius formulae:
+\[d\zeta\surd\frac{Ca^3}{Ab^3}=\frac{ds}{(1+k\cs s)^2}.\quad\text{Q. E. I.}\]
+
+\head{SCHOLION.}
+
+13. Quia excentricitas $k$ formula irrationali exprimitur, dubium relinquitur, vtrum valor ipsius $k$ sit affirmatiue accipiendus,
+an negatiue; vel quod eodem redit, an angulus $PCM=s$ elongationem corporis ab abside
+\page[15]{175}ima exhibeat, an ab abside summa? Verum hoc dubium cessabit, si ad directionem motus secundum $M\mu$ attendamus, seu
+ad valorem ipsius $m$, qui, si fuerit affirmatiuus, indicat, corporis a puncto $C$ distantiam augeri, ex quo manifestum est, id
+ab abside ima ad summam progredi, ideoque punctum $P$ absidem imam referre, vnde angulus $PCM$ duobus rectis erit minor, hincque
+$\sn s$ affirmatiuus: quam ob rem excentricitas $k$ affirmatiue erit accipienda. Quodsi autem anomaliam semper ab abside ima
+computare instituamus, semper quoque valor excentricitatis $k$ positiuus capi debet, atque tum ex expressione sinus et cosinus
+ipsius $s$ intelligetur, vtrum angulus $PCM$ sit duobus rectis maior an minor: cum sit $\sn s=\frac{Amnx}{Ca^3k}$ et
+$\cs s=\frac{Annx-Ca^3}{Ca^3k}$.
+
+\head{COROLL. 1.}
+
+14. Si corpus in $M$ perpendiculariter ad $CM$ proiiciatur, vt motus $md\zeta$ euanescat, in ipso puncto $M$ erit absis vel summa
+vel ima: Vtra autem ibi existat, sic explorabitur. Cum posito $m=0$ sit $k=\pm\frac{Annx-Ca^3}{Ca^3}$, prout $Annx$ sit vel maius
+vel minus quam $Ca^3$; ita vt valor ipsius $k$ prodeat affirmatiuus; fiet $\cs s=+1$ si $Annx>Ca^3$, et $\cs s=-1$ si $Annx<Ca^3$.
+Priori ergo casu si $Annx>Ca^3$ in $M$ erit absis ima, sin autem $Annx<Ca^3$ in $M$ erit absis summa. At si $Annx=Ca^3$ planum est,
+orbitam fore circulum ob excentricitatem $k$ euanescentem, hoc ergo casu, quia celeritas corporis secundum $Mn$ est $=nd\zeta$,
+existente celeritate solis media $=ad\zeta$, erit celeritas corporis ad celeritatem solis vt $\surd Ca$ ad
+$\surd Ax=\surd\frac Cx:\surd\frac Aa$.
+
+\head{\page[16]{176}COROLL. 2.}
+
+15. Cum sit semi-latus rectum $b=\frac{Annxx}{Ca^3}$, patet in tantum a motu corpori secundum $Mn$ impresso pendere, atque quadrato
+huius celeritatis esse proportionale, ita, vt motus secundum $M\mu$ impressus valorem lateris recti plane non immutet. Semi-axis
+transuersus vero $f$, quia est $=\frac{b}{1-kk}$, ob $1-kk=\frac{2ACa^3nnx-(mm+nn)AAnnxx}{CCa^6}$ seu
+$1-kk=\frac{Annx}{CCa^6}[2Ca^3-Ax(mm+nn)]$, fiet $f=\frac{Ca^3x}{2Ca^3-Ax(mm+nn)}$.
+
+\head{COROLL. 3.}
+
+16. Cum corpus nunc versetur in $M$, definiri poterit tempus, quo ante per absidem imam $P$ transire debuit, si iam ante hunc motum
+esset prosecutum. Tempus hoc designabitur angulo $\zeta$, quem inter ea sol motu medio absoluit, et qui per integrationem huius
+aequationis
+\[d\zeta\surd\frac{Ca^3}{Ab^3}=\frac{ds}{(1+k\cs s)^2}\text{ elici debet.}\]
+Supra autem vidimus (7) esse integratione per approximationem instituta
+\begin{align*}
+\zeta\surd\frac{Ca^3(1-kk)^3}{Ab^3}=s-2k\sn s&+\fA kk\sn 2s-\fB k^3\sn 3s\\
+&+\fC k^4\sn 4s-\fD k^5\sn 5s+\fE k^6\sn 6s-\text{etc.}
+\end{align*}
+vbi porro breuitatis gratia:
+\begin{align*}
+&\fA=\tfrac34\bigl(1+\tfrac16k^2+\tfrac1{16}k^4+\tfrac1{32}k^6\bigr);\ \fB=\tfrac13\bigl(1+\tfrac38k^2+\tfrac3{16}k^4\bigr)\\
+&\fC=\tfrac5{32}\bigl(1+\tfrac35k^2+\tfrac38k^4\bigr);\ \fD=\sic{\tfrac1{16}}\bigl(1+\tfrac56k^2\bigr);\
+\fE=\tfrac7{192}\bigl(1+\tfrac{15}{14}kk\bigr).
+\end{align*}%
+\note{For $\frac1{16}$ read $\frac3{40}$, as in §§.~6 and 7.}%
+Constantem autem ibi adiectam hic negligo, quia posito angulo $s=0$ simul tempus, quod angulo $\zeta$ refertur, euanescere debet.
+Tempus ergo hoc quaesitum tantum est, cuius interuallo sol motu medio percurrit angulum
+$\zeta=(s-2k\sn s+\fA k^2\sn 2s-\fB k^3\sn 3s+\fC k^4\sn 4s-\text{etc.})\surd\frac{Ab^3}{Ca^3(1-kk)^3}$. vnde hoc tempus facile
+assignatur.
+
+\head{\page[17]{177}PROBLEMA III.}
+
+17. \textit{Si corpus, quod motu regulari} $APM$ \textit{circa} $C$ \textit{descripsit, cum peruenerit in} $M$ \textit{hic impetu
+quocunque percutiatur, vt eius celeritas et directio in} $M$ \textit{inde subito mutetur, inuenire orbitam, quam post hunc ictum
+acceptum prosequetur.}\note{In the margin: Fig.~7.}
+
+\head{SOLVTIO.}
+
+Quia orbita, quam corpus ante ictum in $M$ describit, ponitur data, sit $CP$ eius absis ima et angulus $ACP=\omega$; tum sit
+orbitae semi-latus rectum $=b$; excentricitas $=k$, et anomalia vera seu angulus $PCM=s$, tempus autem, quo ab abside ima ad $M$
+peruenerit, exprimatur angulo $\zeta$, quem sol interea motu medio descripserit. Sit porro angulus $ACM=\omega+s=\varphi$, et
+distantia $CM=x$, erit $x=\frac{b}{1+k\cs s}$ et
+$\zeta=(s-2k\sn s+\fA k^2\sn 2s-\fB k^3\sn 3s+\fC k^4\sn 4s-\text{etc.})\surd\frac{Ab^3}{Ca^3(1-kk)^3}$ posita vi centrali in
+$M=\frac{C}{xx}$. Nunc consideretur motus verus, quem corpus in $M$ habebit, qui resoluatur, vt ante secundum directiones $M\mu$ et
+$Mn$, quorum illius celeritas seu spatium tempusculo $d\zeta$ percursum sit $M\mu=md\zeta$, huius vero $Mn=nd\zeta$, erit, vti ex
+problemate praecedenti colligere licet $n=(1+k\cs s)\surd\frac{Ca^3}{Ab}$ et $m=k\sn s\surd\frac{Ca^3}{Ab}$. Nunc autem ictu in $M$
+subito facto motus corporis in $M$ ita immutetur, vt eius celeritas secundum $M\mu$ fiat $M\mu'=m'd\zeta$, et celeritas secundum
+$Mn$ fiat $Mn'=n'd\zeta$; hac vero motus mutatione facta, corpus in alia orbita progredi perget, quae sit $A'P'M$, cuius absidis
+imae $P'$ longitudo sit $A'CP'=\omega'$, semi-latus rectum $=b'$, excentricitas $=k'$, et anomalia
+\page[18]{178}vera seu angulus $P'CM=s'$. Tempus autem, quo ex $P'$ in $M$ peruenisset, si iam ante in orbita hac noua
+cucurrisset, sit $=\zeta'$ et $\fA'$, $\fB'$, $\fC'$ etc.\ sint valores harum litterarum, quas ob mutatum excentricitatis $k$
+valorem in $k'$ induent: eritque
+$\zeta'=(s'-2k'\sn s'+\fA'k'^2\sn 2s'-\fB'k'^3\sn 3s'+\text{etc.})\surd\frac{Ab'^3}{Ca^3(1-k'k')^3}$. Verum ob angulum $ACM$ et
+distantiam $CM$ eadem, nunc ac ante percussionem erit $\omega+s=\omega'+s'$ et
+$\frac{b}{1+k\cs s}=\frac{b'}{1+k'\cs s'}$. Praeterea vero ob motum corpori in $M$ de nouo impressum erit
+$n'=(1+k'\cs s')\surd\frac{Ca^3}{Ab'}$ et $m'=k'\sn s'\surd\frac{Ca^3}{Ab'}$ vnde ob
+$x=\frac{b}{1+k\cs s}=\frac{b'}{1+k'\cs s'}$ per problema praecedens reperitur.
+
+\noindent Primo $b'=\frac{An'n'xx}{Ca^3}$
+
+\noindent Secundo $k'=\frac1{Ca^3}\surd[A^2m'm'n'n'xx+(An'n'x-Ca^3)^2]$
+
+\noindent Tertio $\tg s'=\frac{Am'n'x}{An'n'x-Ca^3}$ siue
+
+\noindent $\sn s'=\frac{Am'n'x}{Ca^3k'}$ et $\cs s'=\frac{An'n'x-Ca^3}{Ca^3k'}$.
+
+\noindent Hincque ergo noua orbita, in qua corpus post acceptum impetum feretur, innotescet vna cum positione lineae absidum seu
+angulo $\omega'=\omega+s-s'$. Et quia tempus ab abside ima $P'$ elapsum constat $\zeta'$, etiam post hac pro quouis tempore dato, si
+angulus solaris interea descriptus ad $\zeta'$ addatur, anomalia vera illi tempori respondens inuestigari, sicque locus corporis in
+noua orbita ad quodvis tempus assignari poterit. Q. E. I.
+
+\head{COROLL. 1.}
+
+18. Quia est pro orbita, in qua ante percussionem factam corpus mouebatur, $b=\frac{Annxx}{Ca^3}$, et pro noua
+$b'=\frac{An'n'xx}{Ca^3}$ erit $\frac{b'}{b}=\frac{n'n'}{nn}$ seu $b'=\frac{n'n'}{nn}b$. Vnde
+\page[19]{179}patet, si motus secundum normalem $Mn$ ab ictu non fuerit immutatus, tum etiam latus rectum orbitae nullum neque
+augmentum, neque decrementum recipere. Verum si ab ictu motus secundum $Mn$ acceleretur, latus rectum augebitur in duplicata ratione
+auctae celeritatis, contra in eadem ratione diminuetur, si motus secundum $Mn$ retardetur ab ictu.
+
+\head{COROLL. 2.}
+
+19. Inuento semi-latere recto nouae orbitae $b'$, quia est $Ca^3=\frac{An'n'xx}{b'}$, anomalia vera noua $s'$, quae per hanc
+formulam $\tg s'=\frac{Am'n'x}{An'n'x-Ca^3}$ est definita, etiam hoc simpliciori modo determinari poterit per hanc formulam
+$\tg s'=\frac{b'm'}{n'(b'-x)}$. Angulo autem $s'$ inuento excentricitas nouae orbitae $k'$ colligetur ex formula
+$x=\frac{b'}{1+k'\cs s'}$, vnde fit $k'=\frac{b'-x}{x\cs s'}$.
+
+\head{COROLL. 3.}
+
+20. Hinc ergo si planeta, qui alias circa solem motu regulari ferretur, a causa quacunque subito percutiatur, atque ab hoc ictu eius
+vterque motus tam secundum $M\mu$ quam secundum $Mn$, quae est recta ad $CM$ normalis, alteretur orbita, quam post ictum sequetur,
+determinabitur. Hoc enim problemate orbitae immutatae tam latus rectum $b'$ cum excentricitate $k'$, quam longitudo perihelii
+$A'CP'=\omega'=\omega+s-s'$ assignari poterit. Tum vero momento, quo percussio fit, tempus a perihelio, quod angulo solari $\zeta'$
+definitur, per formulam erutam, reperitur: ad quod si deinceps tempus quodcunque
+\page[20]{180}elapsum in angulo pariter solari addatur, et summa pro $\zeta'$ scribatur, ex eadem formula anomalia vera seu longitudo
+planetae a nouo perihelio eruetur. Quae autem hic de percussionibus subitaneis sunt dicta, ad sollicitationes continuas facile
+transferri possunt, cum quaeuis sollicitatio continua in infinitas percussiones subitaneas, quae infinite paruis temporis interuallis
+se inuicem insequantur, resolui possit; ad quod negotium sequentis problematis solutione erit opus.
+
+\head{PROBLEMA IV.}
+
+\sic{28}.\note{For 21: the sections before and after are 20 and 22.} \textit{Si ictus, quem corpus, quod adhuc in orbita} $APM$
+\textit{motu regulari ferebatur, subito in} $M$ \textit{patitur, fuerit infinite paruus, definire tam orbitae, quam motus, quo corpus
+post ictum feretur, mutationem.}
+
+\head{SOLVTIO.}
+
+Quia ictus ponitur infinite paruus, mutatio, quae inde in motu corporis secundum directiones $M\mu$ et $Mn$ resoluto, orietur, erit
+infinite parua. Sic cum ante ictum celeritas corporis secundum $M\mu$ fuerit $=md\zeta$ et secundum $Mn=nd\zeta$, ponatur ictu facto
+celeritas secundum $M\mu=(m+dm)d\zeta$ et secundum $Mn=(n+dn)d\zeta$, erit solutione praecedentis problematis huc translata,
+$m'=m+dm$ et $n'=n+dn$. Tum sit ante ictum locus absidis imae seu angulus $ACP=\omega$; orbitae semi-latus rectum $=b$, excentricitas
+$=k$, anomalia vera seu angulus $PCM=s$, et tempus ab abside ima $=t$, quod in arcu solari eodem tempore confecto exprimatur. Loco
+$\zeta$ autem hic malo vti littera $t$, quia postea $\zeta$ ad tempus quodcunque denotandum adhibebitur. Porro sit distantia
+\page[21]{181}$CM=x$; et angulus seu longitudo vera $ACM=\varphi$; eritque $x=\frac{b}{1+k\cs s}$; $\varphi=\omega+s$; et
+$t=(s-2k\sn s+\fA k^2\sn 2s-\fB k^3\sn 3s+\text{etc.})\surd\frac{Ab^3}{Ca^3(1-kk)^3}$ posita vi centrali $=\frac{C}{xx}$, vi solis
+$=\frac{A}{xx}$ et distantia solis a terra media $=a$. Pro orbita autem, quam corpus post ictum describet, sit, quia omnes mutationes
+erunt infinite paruae, longitudo absidis imae $A'CP'=\omega'=\omega+d\omega$; orbitae semi-latus rectum $b'=b+db$; excentricitas
+$k'=k+dk$, anomalia vera $P'CM=s'=s+ds$; et tempus ab abside ima $=t'=t+dt$, quod pro $\zeta'$ scribi debet.
+
+Erit ergo $d\omega=-ds$, et $ds$ cum reliquis mutationibus $db$, $dk$ et $dt$ sequenti modo inuenietur. Cum sit
+$m=k\sn s\surd\frac{Ca^3}{Ab}$ et $n=(1+k\cs s)\surd\frac{Ca^3}{Ab}$, quia inuenimus $b'=\frac{n'n'}{nn}b$, posito $b+db$ pro $b'$ et
+$n+dn$ pro $n'$ habebimus $db=\frac{2ndn}{nn}b=\frac{2dn}{1+k\cs s}\surd\frac{Ab^3}{Ca^3}$. Deinde ob $\tg s'=\frac{b'm'}{n'(b'-x)}$
+erit $l\,\tg s'=lb'+lm'-ln'-l(b'-x)$ ideoque differentiando
+$\frac{ds}{\sn s\cs s}=\frac{db}{b}+\frac{dm}{m}-\frac{dn}{n}-\frac{db}{b-x}$, et ob $db=\frac{2bdn}{n}$ erit
+$\frac{ds}{\sn s\cs s}=\frac{dm}{m}+\frac{dn}{n}-\frac{2bdn}{n(b-x)}=\frac{dm}{m}-\frac{(b+x)dn}{n(b-x)}$, vnde pro $m$ et $n$
+substitutis valoribus erit
+\[\frac{ds}{\sn s\cs s}=\Bigl(\frac{dm}{k\sn s}-\frac{(b+x)dn}{(1+k\cs s)(b-x)}\Bigr)\surd\frac{Ab}{Ca^3}.\]
+et quia $x=\frac{b}{1+k\cs s}$ et $\frac{b+x}{b-x}=\frac{2+k\cs s}{k\cs s}$, erit
+\[\frac{ds}{\sn s\cs s}=\Bigl(\frac{dm}{k\sn s}-\frac{dn(2+k\cs s)}{(1+k\cs s)k\cs s}\Bigr)\surd\frac{Ab}{Ca^3},\text{ ideoque}\]
+\[ds=-d\omega=\tfrac1k\Bigl(dm\cs s-\frac{dn(2+k\cs s)\sn s}{1+k\cs s}\Bigr)\surd\frac{Ab}{Ca^3}.\]
+Denique ob $k'=\frac{b'-x}{x\cs s}$ seu $lk'=l(b'-x)-lx-l\cs s$,\note{In both places $s$ stands for $s'$, as in §.~19; the
+differentiation that follows takes it so.} erit $\frac{dk}{k}=\frac{db}{b-x}+\frac{ds\sn s}{\cs s}=\frac{2bdn}{n(b-x)}+
+\frac{ds\sn s}{\cs s}$, et ob $\frac{b}{b-x}=\frac{1+k\cs s}{k\cs s}$ et $n=(1+k\cs s)\surd\frac{Ca^3}{Ab}$.
+\[\frac{dk}{k}=\frac{2dn}{k\cs s}\surd\frac{Ab}{Ca^3}+\frac{\sn s}{k\cs s}\Bigl(dm\cs s-\frac{dn(2+k\cs s)\sn s}{1+k\cs s}\Bigr)
+\surd\frac{Ab}{Ca^3}\]
+
+\page[22]{182}\noindent seu $dk=\frac{1}{\cs s}\Bigl(dm\sn s\cs s+2dn-\frac{dn(2+k\cs s\supplied{)}\sn s^2}{1+k\cs s}\Bigr)\surd
+\frac{Ab}{Ca^3}$
+
+\noindent vel $dk=\Bigl(dm\sn s+\frac{dn(2\cs s+k+k\cs s^2)}{1+k\cs s}\Bigr)\surd\frac{Ab}{Ca^3}$
+
+\noindent Sicque iam haec tria differentialia $db$, $dk$ et $ds$ seu $d\omega$ elicuimus; restat ergo, vt mutationem in tempore $t$ ab
+abside ortam eruamus; quod fiet differentiatione aequationis
+\[t\surd\frac{Ca^3}{Ab^3}=(1-kk)^{-\frac32}(s-2k\sn s+\fA k^2\sn 2s-\fB k^3\sn 3s+\text{etc.})\]
+ponendis $b$, $k$, $s$ et $t$ variabilibus, et scribendis pro $db$, $dk$ et $ds$ valoribus iam inuentis. At est, vt ex superioribus
+constat $(1-kk)^{-\frac32}(s-2k\sn s+\fA k^2\sn 2s-\fB k^3\sn 3s+\text{etc.})=\int\frac{ds}{(1+k\cs s)^2}$ si in hac integratione tantum
+$s$, vt quantitas variabilis tractetur. Vicissim ergo huius formulae differentiale, si $k$ constans sumatur, erit
+$=\frac{ds}{(1+k\cs s)^2}$, at si simul $k$ pro variabili habeatur, ponamus, esse differentiale completum
+$=\frac{ds}{(1+k\cs s)^2}+Sdk$ atque constat differentiale primi termini $\frac{ds}{(1+k\cs s)^2}$ posito $k$ tantum variabili aequale
+esse debere differentiali posterioris termini $Sdk$ posito tantum $s$ variabili, sit igitur $dS=Vds$, eritque
+$-\frac{2dkds\cs s}{(1+k\cs s)^3}=Vdsdk$, ac proinde $V=-\frac{2\cs s}{(1+k\cs s)^3}$: et $S=\int-\frac{2ds\cs s}{(1+k\cs s)^3}$. Quare
+huius formulae
+\[(1-kk)^{-\frac32}(s-2k\sn s+\fA k^2\sn 2s-\fB k^3\sn 3s+\text{etc.})\]
+differentiale plenum, si tam $k$ quam $s$ varientur, erit
+\[\frac{ds}{(1+k\cs s)^2}-2dk\int\frac{ds\cs s}{(1+k\cs s)^3}\]
+Verum est $\int\frac{ds\cs s}{(1+k\cs s)^3}=\frac1k\int\frac{ds(k\cs s+1-1)}{(1+k\cs s)^3}=\frac1k\int\frac{ds}{(1+k\cs s)^2}
+-\frac1k\int\frac{ds}{(1+k\cs s)^3}$, atque huius formulae posterioris valor integralis perinde reperietur ac prioris. Ponamus igitur,
+quoniam haec integralia, tanquam cognita, spectare licet:
+
+\page[23]{183}\[\left.\begin{aligned}\int\frac{ds}{(1+k\cs s)^2}&=P\\ \text{et }\int\frac{ds}{(1+k\cs s)^3}&=Q\end{aligned}\right.
+\quad\begin{minipage}{0.5\textwidth}vbi quidem $k$, vt quantitas constans spectatur, et integralia $P$ et $Q$ ita capiuntur, vt euanescant
+posito $s=0$.\end{minipage}\]
+eritque $t\surd\frac{Ca^3}{Ab^3}=P$ seu $t=P\surd\frac{Ab^3}{Ca^3}$, vnde cum sumto tam $k$ quam $s$ variabili sit
+$dP=\frac{ds}{(1+k\cs s)^2}-\frac{2dk}{k}(P-Q)$ erit
+\[dt=\Bigl[\frac{ds}{(1+k\cs s)^2}-\frac{2dk}{k}(P-Q)+\frac{3Pdb}{2b}\Bigr]\surd\frac{Ab^3}{Ca^3}\]
+quod est incrementum temporis ab abside ima elapsi, ab effectu percussionis oriundum, vbi autem pro $db$, $ds$ et $dk$ valores ante
+inuenti scribi debent, scilicet:
+\begin{align*}
+db&=\frac{2dn}{1+k\cs s}\surd\frac{Ab^3}{Ca^3}\text{ seu }\frac{db}{b}=\frac{2dn}{1+k\cs s}\surd\frac{Ab}{Ca^3}\\
+ds&=\tfrac1k\Bigl(dm\cs s-\frac{dn(2+k\cs s)\sn s}{1+k\cs s}\Bigr)\surd\frac{Ab}{Ca^3}\\
+dk&=\Bigl(dm\sn s+\frac{dn(2\cs s+k+k\cs s^2)}{1+k\cs s}\Bigr)\surd\frac{Ab}{Ca^3}
+\end{align*}
+qua facta substitutione, erit
+\[dt=\left\{\begin{aligned}&\frac{dm\cs s}{k(1+k\cs s)^2}-\frac{dn(2+k\cs s)\sn s}{k(1+k\cs s)^3}-\frac{2(P-Q)dm\sn s}{k}\\
+&-\frac{2(P-Q)dn(2\cs s+k+k\cs s^2)}{k(1+k\cs s)}+\frac{3Pdn}{1+k\cs s}\end{aligned}\right\}\frac{Abb}{Ca^3}\]
+At hoc impulsu mutatio in loco absidis imae facta erit
+\[d\omega=\tfrac1k\Bigl(\frac{dn(2+k\cs s)\sn s}{1+k\cs s}-dm\cs s\Bigr)\surd\frac{Ab}{Ca^3}\]
+Quibus formulis tota mutatio tam in orbita quam in motu, quae ab impulsu infinite paruo oritur, continetur. Q. E. I.
+
+\head{SCHOLION.}
+
+22. Quod ad valores formularum $P$ et $Q$ attinet priorem $P$ iam supra inuenimus esse:
+
+\page[24]{184}\begin{align*}
+P=\ &s\bigl(1+\tfrac32k^2+\tfrac{15}8k^4+\tfrac{35}{16}k^6+\tfrac{315}{128}k^8+\text{etc.}\bigr)\\
+&-2k\sn s\bigl(1+\tfrac32k^2+\tfrac{15}8k^4+\tfrac{35}{16}k^6+\text{etc.}\bigr)\\
+&+\tfrac34k^2\sn 2s\bigl(1+\tfrac53k^2+\tfrac{35}{16}k^4+\tfrac{21}8k^6+\text{etc.}\bigr)\\
+&-\tfrac13k^3\sn 3s\bigl(1+\tfrac{15}8k^2+\tfrac{21}8k^4+\text{etc.}\bigr)\\
+&+\tfrac5{32}k^4\sn 4s\bigl(1+\tfrac{21}{10}k^2+\tfrac{63}{20}k^4+\text{etc.}\bigr)\\
+&-\sic{\tfrac1{16}}k^5\sn 5s\bigl(1+\tfrac73k^2+\text{etc.}\bigr)\\
+&+\tfrac7{192}k^6\sn 6s\bigl(1+\tfrac{18}7k^2+\text{etc.}\bigr)\\
+&\qquad\text{etc.}
+\end{align*}%
+\note{For $\frac1{16}$ read $\frac3{40}$, as in §§.~6 and 7.}%
+Simili autem modo inueniemus $Q=\int\frac{ds}{(1+k\cs s)^3}$, sed cum in nostra aequatione occurrat
+$\frac1k(P-Q)=\int\frac{ds\cs s}{(1+k\cs s)^3}$, praestabit statim huius formulae valorem integralem inuestigare. Cum igitur sit
+\begin{align*}
+\frac{\cs s}{(1+k\cs s)^3}=\cs s-3k\cs s^2+6k^2\cs s^3-10k^3\cs s^4+15k^4\cs s^5&\\
+{}-21k^5\cs s^6+28k^6\cs s^7-36k^7\cs s^8&\text{ etc.}
+\end{align*}
+reductis potestatibus $\cs s$ ad cosinus angulorum multiplorum erit
+\begin{align*}
+\frac{\cs s}{(1+k\cs s)^3}=\ &-k\bigl(\tfrac32+\tfrac{15}4k^2+\tfrac{105}{16}k^4+\tfrac{315}{32}k^6+\text{etc.}\bigr)\\
+&\supplied{$+$}\cs s\bigl(1+\tfrac92kk+\tfrac{75}8k^4+\tfrac{245}{16}k^6+\text{etc.}\bigr)\\
+&-k\cs 2s\bigl(\tfrac32+5k^2+\tfrac{315}{32}k^4+\tfrac{63}4k^6+\text{etc.}\bigr)\\
+&+k^2\cs 3s\bigl(\tfrac32+\tfrac{75}{16}k^2+\tfrac{147}{16}k^4+\text{etc.}\bigr)\\
+&-k^3\cs 4s\bigl(\tfrac54+\tfrac{63}{16}k^2+\tfrac{63}8k^4+\text{etc.}\bigr)\\
+&+k^4\cs 5s\bigl(\tfrac{15}{16}+\tfrac{49}{16}k^2+\text{etc.}\bigr)\\
+&-\uncertain{$k^5$}\cs 6s\bigl(\tfrac{21}{32}+\tfrac94k^2+\text{etc.}\bigr)
+\end{align*}%
+\note{In the last line the exponent is filled in and might be a 6; the calculation requires 5. The $+$ before $\cos s$ is not in the
+print.}%
+\page[25]{185}vnde integratione peracta reperietur:
+\begin{align*}
+\sic{\tfrac k1}(P-Q)=&-\tfrac32ks\bigl(1+\tfrac52k^2+\tfrac{35}8k^4+\tfrac{105}{16}k^6+\text{etc.}\bigr)\\
+&+\sn s\bigl(1+\tfrac92k^2+\tfrac{75}8k^4+\tfrac{245}{16}k^6+\text{etc.}\bigr)\\
+&-\tfrac34k\sn 2s\bigl(1+\tfrac{10}3k^2+\tfrac{105}{16}k^4+\tfrac{21}2k^6+\text{etc.}\bigr)\\
+&+\tfrac12k^2\sn 3s\bigl(1+\tfrac{25}8k^2+\tfrac{49}8k^4+\text{etc.}\bigr)\\
+&-\tfrac5{16}k^3\sn 4s\bigl(1+\tfrac{63}{20}k^2+\tfrac{63}{10}k^4+\text{etc.}\bigr)\\
+&+\tfrac3{16}k^4\sn 5s\bigl(1+\tfrac{49}{15}k^2+\text{etc.}\bigr)\\
+&-\tfrac7{64}k^5\sn 6s\bigl(1+\tfrac{24}7k^2+\text{etc.}\bigr)
+\end{align*}%
+\note{The fraction before the bracket is turned over in the print: it should be $\frac1k(P-Q)$, as on p.~184. The coefficients of
+the three series of this section, but for the one marked on p.~184, are right.}
+
+\head{PROBLEMA V.}
+
+23. \textit{Si corpus, quod ad centrum virium} $C$ \textit{attrahitur in ratione reciproca duplicata distantiarum, insuper in singulis
+punctis} $M$ \textit{sollicitetur viribus quibuscunque, inuenire continuam, tam orbitae, quam motus variationem, quae ab his viribus
+perturbantibus producetur.}\note{In the margin: Fig.~8.}
+
+\head{SOLVTIO.}
+
+Exprimat $\frac{C}{xx}$ vim, qua corpus continuo ad centrum $C$ vrgetur, quae si sola ageret, corpus motu regulari circa $C$ gyraretur.
+Vis autem quae praeter ea in corpus agit, eiusque motum perturbat, in singulis punctis $M$ resoluatur secundum directiones $MC$ et $MN$,
+quarum haec ad illam sit normalis. Ponatur vis acceleratrix secundum $MC=M$ et vis acceleratrix secundum $MN=N$, quas vires $M$ et $N$
+perturbantes vocabo. Peruenerit corpus ab his viribus sollicitatum in $M$, existente $CM=x$, et $ACM=\varphi$; atque si nunc vires
+perturbantes cessarent, corpusque posthac a sola vi $\frac{C}{xx}$ traheretur; id motu regulari incederet, orbitamque ellipticam esset
+descripturum; pro quo motu regulari ponamus
+
+Longitudinem absidis imae seu angulum $ACP=\omega$
+
+\page[26]{186}semi-latus rectum orbitae $=b$
+
+excentricitatem $=k$
+
+\noindent Corporis, dum in $M$ versatur, anomaliam veram $PCM=s$ et tempus ab abside ima elapsum $=t$.
+
+\noindent Quibus positis, erit $x=\frac{b}{1+k\cs s}$; $\varphi=\omega+s$, atque $t=P\surd\frac{Ab^3}{Ca^3}$, existente
+$P=\int\frac{ds}{(1+k\cs s)^2}$, cuius valorem iam ante inuenimus. Nunc vero, quia corpus, dum in $M$ versatur, a duabus viribus $M$ et
+$N$ perturbantibus sollicitatur, a vi $M$ eius motus secundum $M\mu$ diminuetur ita, vt secundum hunc motum tempusculo $d\zeta$ non
+spatium $md\zeta$, sed spatium $md\zeta-\frac12Mdt^2=md\zeta-\frac{Ma^3}{A}d\zeta^2$ percurrat; ob vim autem $N$ secundum $Mn$ spatium
+conficiet eodem tempusculo $=nd\zeta-\frac{Na^3}{A}d\zeta^2$. Qui effectus quanquam tempusculo $d\zeta$ eduntur, concipiamus tamen eos
+subito corpori in $M$ imprimi; eritque propterea, solutione praecedentis problematis huc translata, $dm=-\frac{Ma^3}{A}d\zeta$, et
+\sic{$dN$}$\,=-\frac{Na^3}{A}d\zeta$.\note{For $dn$.} Hanc ob rem nunc quidem corpus in alia orbita $apm$ progredi pergeret, nisi deinceps
+a viribus perturbantibus afficeretur atque noua haec orbita a praecedente ita differet, vt nunc sit
+
+\noindent semi-latus rectum $=b-\frac{2Nd\zeta}{1+k\cs s}\surd\frac{a^3b^3}{AC}$
+
+\noindent excentricitas $=k-d\zeta\Bigl(M\sn s+\frac{N(2\cs s+k+k\cs s^2)}{1+k\cs s}\Bigr)\surd\frac{a^3b}{AC}$
+
+\noindent locus absidis $=\omega+\frac{d\zeta}{k}\Bigl(M\cs s-\frac{N(2+k\cs s)\sn s}{1+k\cs s}\Bigr)\surd\frac{a^3b}{AC}$
+
+\noindent anomalia vera $=s-\frac{d\zeta}{k}\Bigl(M\cs s-\frac{N(2+k\cs s)\sn s}{1+k\cs s}\Bigr)\surd\frac{a^3b}{AC}$
+
+\noindent At tempus ab abside ima $p$ ad $M$ vsque elapsum erit
+\begin{multline*}
+=t-d\zeta\Bigl(\frac{M\cs s}{k(1+k\cs s)^2}-\frac{N(2+k\cs s\supplied{)}\sn s}{k(1+k\cs s)^3}
+-\frac{2N(P-Q)(2\cs s+k+k\cs s^2)}{k(1+k\cs s)}\\
+-\tfrac2kM(P\supplied{-}Q)\sn s+\frac{3NP}{1+k\cs s}\Bigr)\frac{bb}{C}
+\end{multline*}%
+\note{In the print the bracket closes at the end of the first line, before $\frac{bb}{C}$; the two terms of the second line belong
+inside it.}%
+Verum quia haec mutatio re vera tempusculo $d\zeta$ absoluitur,
+\page[27]{187}ea tum demum, cum corpus elapso tempusculo $d\zeta$ in $m$ peruenerit, perfecta est statuenda, sicque cum corpus in $m$
+versatur, quod fit confecto angulo $MCm=d\varphi=d\zeta(1+k\cs s)^2\surd\frac{Ca^3}{Ab^3}$, vti ex problemate primo, ob $ds=d\varphi$,
+colligere licet, locus absidis imae, semilatus rectum et excentricitas eos habebunt valores, quos modo assignauimus, at anomalia vera
+ante inuenta nunc augebitur angulo $MCm=d\zeta(1+k\cs s)^2\surd\frac{Ca^3}{Ab^3}$, et tempus ab abside ima elapsum augebitur tempusculo
+$d\zeta$: ideoque nunc, dum corpus in $m$ versatur, erit
+\[\text{anomalia vera}=s+d\zeta(1+k\cs s)^2\surd\frac{Ca^3}{Ab^3}
+-\frac{d\zeta}{k}\Bigl(M\cs s-\frac{N(2+k\cs s)\sn s}{1+k\cs s}\Bigr)\surd\frac{a^3b}{AC},\]
+et tempus ab abside ima elapsum nunc erit
+\[t+d\zeta-\frac{bbd\zeta}{C}\left(\begin{aligned}&\frac{M\cs s}{k(1+k\cs s)^2}-\frac{N(2+k\cs s)\sn s}{k(1+k\cs s)^3}\\
+&-\tfrac2kM(P-Q)\sn s+\frac{3NP}{1+k\cs s}-\frac{2N(P-Q)(2\cs s+k+k\cs s^2)}{k(1+k\cs s)}\end{aligned}\right)\]
+Hinc si tum, cum corpus in $m$ existit secundum legem continuitatis, ponamus
+
+\begin{tabular}{@{\quad}l@{\qquad}l}
+locum Absidis imae & $aCp=\omega+d\omega$\\
+semi-latus rectum & $\phantom{aCp}=b+db$\\
+excentricitatem & $\phantom{aCp}=k+dk$\\
+anomaliam veram & $\phantom{aCp}=s+ds$\\
+tempus ab abside & $\phantom{aCp}=t+dt$
+\end{tabular}
+
+\noindent habebimus harum differentialium sequentes valores,
+\begin{align*}
+db&=-\frac{2Nd\zeta}{1+k\cs s}\surd\frac{a^3b^3}{AC}\\
+dk&=-d\zeta\Bigl(M\sn s+\frac{N(2\cs s+k+k\cs s^2)}{1+k\cs s}\Bigr)\surd\frac{a^3b}{AC}\\
+d\omega&=\frac{d\zeta}{k}\Bigl(M\cs s-\frac{N(2+k\cs s)\sn s}{1+k\cs s}\Bigr)\surd\frac{a^3b}{AC}\\
+ds&=d\zeta(1+k\cs s)^2\surd\frac{Ca^3}{Ab^3}-\frac{d\zeta}{k}\Bigl(M\cs s-\frac{N(2+k\cs s)\sn s}{1+k\cs s}\Bigr)\surd\frac{a^3b}{AC}
+\end{align*}
+ac si breuitatis gratia ponamus $\frac1k(P-Q)=R$, erit
+\[dt=d\zeta-\frac{bbd\zeta}{C}\left(\begin{aligned}&\frac{M\cs s}{k(1+k\cs s)^2}-\frac{N(2+k\cs s)\sn s}{k(1+k\cs s)^3}
++\frac{3NP}{1+k\cs s}\\&-2MR\sn s-\frac{2NR(2\cs s+k+k\cs s^2)}{1+k\cs s}\end{aligned}\right)\]
+\page[28]{188}Supra autem vidimus, si quantitas $P\surd\frac{Ab^3}{Ca^3}$ differentietur sumtis $b$, $k$ et $s$ variabilibus, eius
+differentiale fore
+$\Bigl(\frac{ds}{(1+k\cs s)^2}-2Rdk+\frac{3Pdb}{2b}\Bigr)\surd\frac{Ab^3}{Ca^3}$ ob $R=\frac1k(P-Q)$ in quo, si pro $ds$, $dk$ et $db$
+valores modo inuenti substituantur, eadem emergit expressio, quam pro valore $dt$ eruimus, vnde sequitur, fore
+$dt=d\mathbin{.}P\surd\frac{Ab^3}{Ca^3}$, ideoque integrando $t=P\surd\frac{Ab^3}{Ca^3}$. Deinde continua tam orbitae, quam motus
+mutatio per integrationes formularum $db$, $dk$, $d\omega$ et $ds$ debet investigari, quo facto ad quoduis tempus propositum orbita, in
+qua corpus tum mouetur, eiusque in ea locus definiri poterit. Erit autem $dx=kd\zeta\sn s\surd\frac{Ca^3}{Ab}$ et
+$ddx=kd\zeta^2\cs s(1+k\cs s)^2\frac{Ca^3}{Abb}-\frac{Ma^3d\zeta^2}{A}$ qui valor, cum
+$d\varphi=d\zeta(1+k\cs s)^2\surd\frac{Ca^3}{Ab^3}$, satisfacit aequationibus $2dxd\varphi+xdd\varphi=-\frac{Na^3}{A}d\zeta^2$, et
+$ddx-xd\varphi^2=-\frac{Ca^3d\zeta^2}{Axx}-\frac{Ma^3}{A}d\zeta^2$. Q. E. I.
+
+\head{COROLL. 1.}
+
+24. Quia $t$ indicat tempus, quo corpus ab abside ima $p$ in $M$ peruenturum fuisset, si motu regulari ita esset ingressum, vt in $M$
+eam, quam ibi iam actu habet, celeritatem acquisiuisset, patet, cum corpus iam, antequam in $M$ peruenit, a viribus $M$ et $N$ fuerit
+in motu suo perturbatum, id re vera nunquam in puncto $p$ esse versatum, ideoque tempore $t$ plane non erit opus ad motum corporis
+cognoscendum. Atque hinc patet cum tempus $t$ a sola corporis celeritate in $M$ eiusque ibi directione pendeat, id quoque per solas
+quantitates $b$, $k$ et $s$, quae hoc momento locum habent, determinari, neque harum
+\page[29]{189}quantitatum immutationes a viribus perturbantibus $M$ et $N$ profectas in valorem ipsius $t$ ingredi. Quae etiam causa
+est, quod formulam differentialem pro $dt$ inuentam tam expedite licuit integrare. Quin etiam sine respectu ad variationes litterarum
+$b$, $k$ et $s$ habito, valor ipsius $t$ statim ex ipsa rei natura elici potuisset, cum sumtis $b$ et $k$ constantibus esse debeat
+$t\surd\frac{Ca^3}{Ab^3}=\int\frac{ds}{(1+k\cs s)^2}=P$.
+
+\head{COROLL. 2.}
+
+25. Pro quouis ergo tempore tam orbita, quam locus corporis in ea ex formulis differentialibus, quae valores elementorum $db$, $dk$,
+$d\omega$ et $ds$ exhibent, debet definiri, in quibus formulis, etsi variabiles, $b$, $k$ et $s$ sunt maxime inter se permixtae, tamen
+si vires $M$ et $N$ sint admodum exiguae prae vi $\frac{C}{xx}$, ac propter ea earum effectus valde parui, facile eiusmodi methodus
+approximandi reperietur, cuius ope ad quoduis tempus propositum, quod littera $\zeta$ indicatur, valores $b$, $k$, et $s$, itemque
+$\omega$ inueniri queant; praecipue si excentricitas $k$ fuerit valde parua. Peruenietur autem tandem ad huiusmodi aequationem
+integralem.
+\[\zeta=S+\text{Const.}\]
+in qua, si constans, ita definiatur, vt posito $s=0$, fiat $\zeta=0$, valor ipsius $\zeta$ indicabit tempus, quo corpus postquam de
+abside ima vera, ubi erat $s=0$, excesserit, ad anomaliam veram $s$ pertigerit, vnde, si constet momentum, quo fuerit semel $s=0$, ad
+quoduis tempus inde elapsum, quod angulo solari $\zeta$ exprimetur, ope superioris aequationis anomalia vera $s$ definietur, quae si
+addatur ad angulum $\omega$ seu longitudinem praesentem
+\page[30]{190}absidis imae, obtinebitur longitudo vera seu angulus $ACM$. Ex reliquis enim aequationibus rite tractatis pro eodem
+tempore valores litterarum $b$, $k$ et $\omega$ elicientur, qui simul in aequationem $\zeta=S+\text{Const.}$ ingredientur, quibus
+inuentis erit vera corporis a centro $C$ distantia $CM=x=\frac{b}{1+k\cs s}$. Verum notandum est pro casuum diuersitate saepe numero
+methodos diuersas has aequationes tractandi adhiberi debere.
+
+\head{COROLL. 3.}
+
+26. Si axis orbitae transuersus, qui pariter erit variabilis, ponatur $=f$, cum sit $f=\frac{b}{1-kk}$, erit
+$df=\frac{(1-kk)db+2bkdk}{(1-kk)^2}$. Hic si pro $db$ et $dk$ valores ante inuenti substituantur, reperietur:
+$df=\frac{-2d\zeta}{(1-kk)^2}[Mk\sn s+N(1+k\cs s)]\surd\frac{a^3b^3}{AC}$, vnde patet, axem transuersum ab vtraque vi perturbante $M$
+et $N$ immutari, cum contra latus rectum tantum a vi $N$, cuius directio est ad radium $CM$ normalis, varietur.
+
+\head{COROLL. 4.}
+
+27. Si vis haec perturbans $N$ euanescat, vt motus corporis a sola vi $M$, quae continuo ad centrum $C$ tendit, perturbetur, latus
+rectum orbitae ob $db=0$, perpetuo eiusdem quantitatis manebit. Pro axe transverso autem erit
+\sic{$df=\frac{-2Mkd\zeta\sn s}{(1-kk)^2}$},\note{The factor $\surd\frac{a^3b^3}{AC}$ of the formula of §.~26 is left out.} qui ergo
+perinde atque excentricitas $k$ et longitudo absidis $\omega$ continuas mutationes perpetietur. Atque excentricitas quidem $k$
+diminuetur, dum corpus ab abside ima ad summam progreditur, contra vero rursus augebitur, dum corpus ab abside
+\page[31]{191}summa ad imam reuertitur: sicque, prout vis $M$ fuerit comparata fieri potest, vt post quamuis reuolutionem integram
+excentricitas ad pristinam quantitatem reducatur. Linea autem absidum promouebitur, quando $\cs s$ est affirmativus, contra
+retrocedet: fierique simili modo potest, vt linea absidum post integram reuolutionem in situm pristinum redigatur: quo casu linea
+absidum inuariabilis erit censenda, quia linea absidum eatenus tantum mobilis aestimari solet, quatenus post quamque reuolutionem
+integram de loco suo mota deprehenditur. Pe\supplied{r}spicuum est, hoc euenire debere, si vis perturbans $M$ quoque sit quadratis
+distantiarum a puncto $C$ reciproce proportionalis; quia tum corpus motu regulari in ellipsi immobili incedet.
+
+\head{SCHOLION 1.}
+
+28. Quodsi autem ponatur $M=\frac{B}{xx}=\frac{B(1+k\cs s)^2}{bb}$ existente $N=0$, erit $b$ quantitas constans, et
+\begin{align*}
+dk&=-\frac{Bd\zeta(1+k\cs s)^2\sn s}{bb}\surd\frac{a^3b}{AC}\\
+d\omega&=\frac{Bd\zeta(1+k\cs s)^2\cs s}{bbk}\surd\frac{a^3b}{AC}\\
+ds&=d\zeta(1+k\cs s)^2\surd\frac{Ca^3}{Ab^3}-\frac{Bd\zeta(1+k\cs s)^2\cs s}{bbk}\surd\frac{a^3b}{AC};
+\end{align*}
+vnde fit $\frac{ds}{dk}=-\frac{C}{B\sn s}+\frac{\cs s}{k\sn s}$, seu $Bkds\sn s=-Ckdk+Bdk\cs s$, cuius integrale est
+$\frac12Ckk=Bk\cs s+D$; vnde sequens calculus facile expeditur. Erit enim $k=\frac{B\cs s+\surd(B^2\cs s^2+2CD)}{C}$, hincque fit
+$d\omega=\frac{Bds\cs s}{\surd(B^2\cs s^2+2CD)}$, et integrando, $\sn\omega=\frac{B\sn s}{\surd(B^2+2CD)}$, ex quo patet, integra
+reuolutione absoluta, tam excentricitatem $k$, quam locum lineae absidum in statum pristinum restitui. Verum hic mirum videbitur, quod
+tam excentricitas,
+\page[32]{192}quam linea absidum mutabilis reperiatur, cum tamen constet, motum corporis esse regularem: sed notandum est, hoc calculo
+non veram corporis orbitam, quae conuenit vi $=\frac{C+B}{xx}$ exhiberi, sed quouis tempore eam per calculum orbitam indicari, quam
+corpus motu suo prosecuturum esset, si vis $B$ subito cessaret. Simili modo respondebitur ad dubium, quod forte ex casu petetur, quo vis
+$M$ est reciproce, vt cubus distantiae, quoniam motus fieri in ellipsi mobili est demonstratus, cuius axis et excentricitas nullam
+mutationem subeant: cum tamen hic vtrinque variatio prodeat: scilicet iste modus, quo hic vtimur ad motum definiendum, prorsus est
+diuersus ab eo, quo hoc casu motus vulgo determinari solet. Verum modus hic traditus motus quoscunque perturbatos ad calculum
+reuocandi, tum in primis insignem habet vsum, quando subinde vires perturbantes intermittunt, motuique regulari locus conceditur; quem
+calculus noster statim manifestabit. Interim tamen nullum est dubium, quin etiam in perturbationibus continuis saepe vtiliter in vsum
+vocari possit.
+
+\head{SCHOLION 2.}
+
+29. Casus, quem hic sum contemplatus, quo altera vis perturbans erat $M=\frac{B}{xx}$, altera $N=0$, meretur vlteriorem euolutionem,
+quoniam deducit ad aequationem maxime perplexam, cum tamen motus re vera sit regularis. Quoniam inuenimus
+$d\omega=\frac{Bds\cs s}{\surd(B^2\cs s^2+2CD)}=\frac{Bd\zeta(1+k\cs s)^2\cs s}{bbk}\surd\frac{a^3b}{AC}$, hinc habebimus:
+$d\zeta\surd\frac{a^3}{ACb^3}=\frac{kds}{(1+k\cs s)^2\surd(B^2\cs s^2+2CD)}$, vbi si pro $k$ valor inuentus substituatur,
+$\frac{B\cs s+\surd(B^2\cs s^2+2CD)}{C}$, prodibit
+\[d\zeta\surd\frac{a^3}{ACb^3}=\frac{Cds[B\cs s+\surd(B^2\cs s^2+2CD)]}{[C+B\cs s^2+\cs s\surd(B^2\cs s^2+2CD)]^2
+\surd(B^2\cs s^2+2CD)},\]
+\page[33]{193}cuius integratio maxime ardua videtur. Verum cum certum sit, hunc motum esse regularem, quia a vi $=\frac{B+C}{xx}$
+oritur, iuuabit conformitatem huius formulae complicatae cum motu regulari monstrasse. Sit igitur verae orbitae, quam motu regulari
+corpus describit, latus rectum $=\beta$;\note{In fact the semi-latus rectum, as the next formula shows.} excentricitas $=\varkappa$,
+et anomalia vera $=\sigma$: erit $x=\frac{\beta}{1+\varkappa\cs\sigma}$; et distantia minima $=\frac{\beta}{1+\varkappa}$, maxima vero
+$=\frac{\beta}{1-\varkappa}$; Motus autem per problema primum ita erit comparatus, vt sit
+$d\zeta\surd\frac{(B+C)a^3}{A\beta^3}=\frac{d\sigma}{(1+\varkappa\cs\sigma)^2}$. At ex formulis, pro motu perturbato, inuentis est
+distantia $x=\frac{Cb}{C+B\cs s^2+\cs s\surd(B^2\cs s^2+2CD)}$, vnde, si ponatur $s=0$, prodit distantia minima, maxima vero si
+$s=180°$, sicque erit
+\[\frac{\beta}{1+\varkappa}=\frac{Cb}{C+B+\surd(B^2+2CD)}\text{ et }\frac{\beta}{1-\varkappa}=\frac{Cb}{C+B-\surd(B^2+2CD)}\]
+ex quibus elicitur $\beta=\frac{Cb}{C+B}$ et $\varkappa=\frac{\surd(B^2+2CD)}{C+B}$. Hinc porro obtinemus
+\[x=\frac{Cb}{C+B+\cs\sigma\cdot\surd(B^2+2CD)}=\frac{Cb}{C+B\cs s^2+\cs s\surd(B^2\cs s^2+2CD)}\]
+itaque erit $\cs\sigma=\frac{\cs s\surd(B^2\cs s^2+2CD)-B\sn s^2}{\surd(B^2+2CD)}$ et
+$1+\varkappa\cs\sigma=\frac{C+B\cs s^2+\cs s\surd(B^2\cs s^2+2CD)}{C+B}$. Cum autem sit
+$\sn\omega=\frac{B\sn s}{\surd(B^2+2CD)}$ et $\cs\omega=\frac{\surd(BB\cs s^2+2CD)}{\surd(BB+2CD)}$, manifestum est, esse
+$\cs\sigma=\cs s\cs\omega-\sn s\sn\omega$, ideoque $\sigma=s+\omega$, vnde intelligitur angulum $\sigma$ a loco fixo esse computatum,
+prorsus vt in motu regulari fieri solet; sumitur scilicet anomalia vera $\sigma$ a linea absidum, quae est immobilis. Deinde quia est
+$d\sigma=ds+d\omega$, at $d\omega\cs\omega=\frac{Bds\cs s}{\surd(BB+2CD)}$, erit $d\omega=\frac{Bds\cs s}{\surd(B^2\cs s^2+2CD)}$ et
+$d\sigma=\frac{ds[B\cs s+\surd(B^2\cs s^2+2CD)]}{\surd(B^2\cs s^2+2CD)}$. Quibus valoribus pro $\beta$, $d\sigma$ et
+$1+\varkappa\cs\sigma$ substitutis
+\page[34]{194}aequatio ex motu regulari deducta $d\zeta\surd\frac{(B+C)a^3}{A\beta^3}=\frac{d\sigma}{(1+\varkappa\cs\sigma)^2}$ induet
+hanc formam:
+\[\frac{(B+C)^2}{CC}d\zeta\surd\frac{Ca^3}{Ab^3}=\frac{(B+C)^2ds[B\cs s+\surd(B^2\cs s^2+2CD)]}{[C+B\cs s^2+\cs s\surd(B^2\cs s^2+2CD)]^2
+\surd(B^2\cs s^2+2CD)}\]
+quae multiplicata per $\frac{C}{(B+C)^2}$ eadem plane fit, quam ex consideratione motus perturbati elicuimus.
+
+\head{SCHOLION 3.}
+
+30. Quem ad modum calculus etiam secundum nostras formulas facillimus euasisset, si vim perturbantem $\frac{B}{xx}$, quia est
+reciproce, vt quadratum distantiae, statim cum vi centrali $\frac{C}{xx}$ coniunxissemus, quo facto vires perturbantes euanuissent,
+motusque regularis sponte prodiisset: ita quoque si in aliis casibus vis perturbans $M$ partem contineat, quae fuerit quadrato distantiae
+reciproce proportionalis, conueniet eam partem cum vi centrali coniungere, et reliquam partem solum in $M$ relinquere; ita vt vis $M$
+discrepantiam tantum vis secundum $MC$ perturbantis a ratione reciproca duplicata distantiarum complectatur. Hoc etiam latius patet atque
+ad vires applicari potest, quae abhac ratione prorsus diuersae videntur: Sic si vis perturbans secundum directionem $MC$ fuerit
+$=\frac{B}{x^n}=\frac{B}{b^n}(1+k\cs s)^n$ ea in huiusmodi duas partes resoluta concipi potest $\frac{E}{bb}(1+k\cs s)^2$ et
+$\frac{E}{bb}(1+k\cs s)^n-\frac{E}{bb}(1+k\cs s)^2$, existente $E=\frac{Bbb}{b^n}$. Tum igitur pro $C$ scribi debebit $C+E$, et
+litterae $M$ tribuatur valor $\frac{E}{bb}(1+k\cs s)^2\times{}$%
+\page[35]{195}$[(1+k\cs s)^{n-2}-1]$; qui si excentricitas $k$ non sit notabilis, multo erit minor, atque minores aberrationes a motu
+regulari producere reperietur. Ita si excentricitas $k$ fuerit valde parua, erit $M=\frac{(n-2)Ek\cs s}{bb}(1+k\cs s)^2$ et scripto $C$
+pro $C+E$ breuitatis ergo, posito $N=0$, erit $b$ quantitas constans et
+\begin{align*}
+dk&=-\frac{(n-2)Ekd\zeta\sn s\cs s}{bb}(1+k\cs s)^2\surd\frac{a^3b}{AC}\\
+d\omega&=\frac{(n-2)Ed\zeta\cs s^2}{bb}(1+k\cs s)^2\surd\frac{a^3b}{AC}\\
+ds&=d\zeta(1+k\cs s)^2\surd\frac{Ca^3}{Ab^3}-\frac{(n-2)Ed\zeta\cs s^2}{bb}(1+k\cs s)^2\surd\frac{a^3b}{AC}
+\end{align*}
+Hinc ergo elicitur $\frac{dk}{d\omega}=-\frac{k\sn s}{\cs s}$, et $\frac{ds}{dk}=\frac{-C}{(n-2)Ek\sn s\cs s}+\frac{\cs s}{k\sn s}$,
+vnde fit $\frac{Cdk}{(n-2)E}=dk\cs s^2-kds\sn s\cs s$, quae per $k$ multiplicata et integrata dat
+$\frac{Ckk}{(n-2)E}=kk\cs s^2+\frac{D}{(n-2)E}$, vnde obtinetur $k=\surd\frac{D}{C-(n-2)E\cs s^2}$. Cum iam sit
+$\frac{ds}{d\omega}=\frac{C}{(n-2)E\cs s^2}-1$, erit $d\omega=\frac{(n-2)Eds\cs s^2}{C-(n-2)E\cs s^2}$ seu
+\[d\omega+ds=\frac{+Cds}{C-(n-2)E\cs s^2}=\frac{+Cds}{C-\frac12(n-2)E-\frac12(n-2)E\cs 2s}\]
+At huius formulae integrale, quatenus a solo angulo $s$ pendet, erit $+s\surd\frac{C}{C-(n-2)E}$; ideoque
+$\omega=s\bigl(-1+\surd\frac{C}{C-(n-2)E}\bigr)$, neglectis inaequalitatibus, quae a sinibus angulorum $2s$, $4s$, etc.\ pendent: qui
+sinus, cum euanescant, si $s=0$, $s=90$, $s=180°$, etc.\ patet singulis reuolutionibus anomaliae, lineam absidum promoueri angulo
+$=\frac{\surd C-\surd[C-(n-2)E]}{\surd[C-(n-2)E]}360°$. Quare si corpus ad centrum $C$ attrahatur vi $=\frac{C}{xx}+\frac{B}{x^n}$,
+fueritque excentricitas quam minima, si semi-latus rectum orbitae, seu quod hoc
+\page[36]{196}casu eodem redit, distantia corporis media ponatur $=b$, fiatque $E=\frac{B}{b^{n-2}}$; linea absidum orbitae, in qua
+corpus mouebitur, erit mobilis atque singulis reuolutionibus anomaliae conficiet angulum
+$=\biggl[\frac{1}{\surd\bigl(1-\frac{(n-2)E}{C+E}\bigr)}-1\biggr]360°$ quia pro $C$ scribi oportet $C+E$. Vnde patet, si sit $n=2$,
+lineam absidum quiescere, progredi vero, si $n-2>0$, at regredi, si $n-2<0$ vel si $n<2$. Pro motu autem ipso definiendo, quo corpus in
+hac orbita mutabili proferetur, peruenitur ad hanc aequationem:
+\[d\zeta\surd\frac{Ca^3}{Ab^3}=\frac{Cds}{[\surd(C-(n-2)E\cs s^2)+\cs s\surd D]^2}\]
+cuius resolutio non est difficilis.
+
+31. Hanc autem methodum effectus virium perturbantium definiendi eum potissimum in finem excogitaui, vt eius opera perturbationes, quae in
+motibus planetarum ob eorum actionem mutuam euenire obseruantur, commodius indagari atque assignari queant. Hinc igitur quantum motus
+Saturni a Ioue, et motus Iouis a vi Saturni perturbetur, meliori cum successu inuestigari poterit, quam aliis methodis, quae adhuc
+adhiberi sunt solitae. Deinde si vis Iouis ad Saturnum vsque porrigitur, nullum est dubium, quin ab ea motus Martis, et Terrae, ac
+fortasse etiam inferiorum planetarum non nihil afficiatur. Denique etiam inuestigatio inaequalitatum motus Lunae hac methodo non parum
+promoueri videtur, quia vires Solis partim ad vim regularem, partim ad vires perturbantes $M$ et $N$ commode reuocare licet. Sed
+vnaquaeque harum inuestigationum tanti est momenti, vt peculiarem tractationem mereatur. Quam ob rem nunc quidem in ipsa methodi
+explicatione acquiesco.
+
+\figureplace{Tab.~III, a plate bound after the article (scan p.~37), headed „Comment. Nov. Ac. Imp. Sc. Petrop. Tom. IV. Tab III.''; its
+Figs.~1--5 belong to other articles}
+\figureplace{Fig.~6: the axis $CAa$, the arc $APM$ with the radii $CP$, $CM$; at $M$ the element $Mm$ resolved into $M\mu$ along $CM$
+produced and $Mn$ perpendicular to it}
+\figureplace{Fig.~7: the arc $APM$ and the dotted arc $A'P'M$ of the orbit after the blow, with $CP$, $CP'$, $CM$; at $M$ the rectangles
+$M\mu mn$ and $M\mu'm'n'$}
+\figureplace{Fig.~8: the arc $APMm$ and the dotted arc $apM$, with the radii $CP$, $Cp$, $CM$, $Cm$; at $M$ the lines $M\mu$, $Mn$, and
+$MN$ perpendicular to $CM$, opposite to $Mn$}
+
+\end{document}

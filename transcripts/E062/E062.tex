@@ -1,0 +1,876 @@
+% Transcription — Leonhard Euler, E62, « De integratione aequationum differentialium altiorum graduum », Miscellanea
+% Berolinensia 7 (1743), pp. 193–242 (Num. V of the mathematical part); written 1742; Opera Omnia I.22, pp. 108–149
+% (Euler Archive page).
+% From the scan of the original printing at archive.org, item euler-e062 (archives/E062-ia.pdf, 50 PDF pages: PDF p. n =
+% p. n+192, checked on the running heads; no page missing); see https://scholarlycommons.pacific.edu/euler-works/62/.
+% Pass: Claude, 2026-12-24 — first pass, unchecked against the scan by a human.
+% Normalised: long s; words broken across lines and pages joined; the capitals A, B, C … of the formulas, upright in the
+% print, set in italics (the A of « sin A », arcus, stays upright); the exponents, printed high above the line, set as
+% exponents. The stop now and then printed after the A of « sin A. » is not kept. Signatures and catchwords left out.
+% The coefficient b of §§. XLII–XLVII is printed with two sorts mixed at random, one of them like an h; set b throughout.
+% Scan: 150 dpi, clear; small fractions checked by the calculation.
+% Checked with sympy and numerically: the derivatives of §. XII, the integrals of §§. VI–VII, the solution forms of
+%   §§. XVII–XXIV, the examples 1–8 (factors and integrals), the tables of §§. XXXIX and XLI, the factorisations and the
+%   integrals drawn from them in problems II–X for n = 1 to 8; the terms of the integral of § L.
+% Not checked: the Opera Omnia text; Euler's references to his other papers; in §. L the claim that the series is the
+%   complete integral of the equation of infinite order (each term was checked, not the completeness).
+% No slip that seems Euler's own; in §§. XLII–XLV b is used for two different quantities (see the note).
+% Misprints kept with sic, with a note where the reading is not obvious: pp. 195, 197, 199, 201, 203, 205, 206, 207, 210, 214, 215, 221, 228, 229, 230, 231,
+%   232, 234, 235, 236, 237, 242; signs supplied on pp. 195, 235, 240.
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\enestrom{62}
+\worktitle{De integratione aequationum differentialium altiorum graduum}
+\source{Miscellanea Berolinensia 7 (1743)}
+\pages{193}{242}
+\newcommand{\sect}[1]{\begin{center}§. #1.\end{center}\nopagebreak}
+\newcommand{\cosA}{\mathrm{cos\,A}\,}
+\newcommand{\sinA}{\mathrm{sin\,A}\,}
+\newcommand{\ep}{e^{\int pdx}}
+\newcommand{\cp}{\cosA\varphi}
+\newcommand{\sip}{\sinA\varphi}
+\newcommand{\fs}{fx\,\sip}
+\newcommand{\ef}{e^{fx\,\cp}}
+\newcommand{\ri}{\surd-1}
+% \tm{coefficient}{angle}{letter}: member a e^{x cos A angle} sin A (x sin A angle + letter)
+\newcommand{\tm}[3]{#1 e^{x\,\cosA #2}\sinA\bigl(x\,\sinA #2+\mathfrak #3\bigr)}
+% \tn{a}{coefficient}{angle}{letter}: the same with ax for x
+\newcommand{\tn}[4]{#2 e^{#1x\,\cosA #3}\sinA\bigl(#1x\,\sinA #3+\mathfrak #4\bigr)}
+\newcommand{\etc}{\text{\&c.}}
+\newcommand{\D}[3]{\frac{#1\,d^{#2}#3}{dx^{#2}}}
+\newcommand{\trait}{\begin{center}\rule{5cm}{0.4pt}\end{center}}
+\newcommand{\exe}[1]{\begin{center}Exemplum.~#1.\end{center}\nopagebreak}
+\newcommand{\head}[1]{\begin{center}\Large #1\end{center}\nopagebreak}
+\raggedbottom\vfuzz=1pt
+\allowdisplaybreaks
+\emergencystretch=2.5em
+\begin{document}
+\page[1]{193}\begin{center}
+{\Large\textsc{Num. V.}}\\[4pt]
+Ejusdem\\[4pt]
+{\LARGE De Integratione}\\[3pt]
+{\Large Æquationum Differentialium altiorum graduum.}
+\end{center}
+
+\sect{I}
+
+\noindent QUanquam ad resolvendas æquationes differentiales primi gradus plurimæ adhuc excogitatæ sunt methodi, atque in hoc negotio
+summi Geometræ operam ac studium collocaverunt; tamen parum etiam nunc subsidii attulerunt ad æquationes differentiales altiorum
+graduum tractandas, easque vel construendas vel integrandas. Æquationes quidem differentiales secundi gradus ita resolvi solent, ut
+per idoneam substitutionem ad æquationes primi gradus reducantur, quo facto earum resolutio ad viam magis tritam \& cognitam revocatur:
+atque in hoc negotio nonnulla subsidia ante complures annos excogitavi, quorum ope innumerabiles æquationes differentiales secundi
+gradus ad primum gradum deprimi, atque adeo sive construi sive integrari possunt. At vero in æquationibus differentialibus tertii,
+altiorisve gradus, similia artificia, quibus eæ ad gradum inferiorem traduci queant, parum ac plerumque nihil prosunt, cum hoc pacto
+ad æquationes differentiales secundi vel etiam altioris gradus tam complicatas perveniatur, ut ulterius \page[2]{194}tractari omnino
+nequeant. Quamobrem in hoc negotio non parum utilitatis afferet methodus, quam hic sum expositurus, cujus beneficio plurimæ
+æquationes differentiales altiorum graduum sine prævia reductione ad gradus inferiores statim integrari, atque æquationes integrales
+in terminis finitis exhiberi possunt.
+
+\sect{II}
+
+Sint $y$ \& $x$ variabiles, quibus æquatio differentialis cujuscunque gradus contineatur, in qua differentiale $dx$ assumtum sit
+constans: atque habeat altera variabilis $y$ cum suis differentialibus $dy$, $ddy$, $d^3y$, \&c. in singulis terminis unicam
+dimensionem, ita ut æquatio, cujuscunque demum sit gradus, sequentem induat formam:
+\[ 0=Ay+\frac{B\,dy}{dx}+\frac{C\,ddy}{dx^2}+\D D3y+\D E4y+\D F5y+\etc \]
+in qua litteræ $A$, $B$, $C$, $D$, \&c. significent quantitates vel constantes, vel alteram variabilem $x$ utcunque involventes.
+Manifestum autem est, hanc æquationem latissime patere, non solum enim ob coefficientes indeterminatos $A$, $B$, $C$, $D$, \&c. quos simul
+functiones quascunque ipsius $x$ assumimus, maxime est generalis, sed etiam æquationes differentiales cujuscunque gradus in se
+complectitur. Hanc igitur æquationem, quibus casibus integrationem admittat, in hac dissertatione evolvam.
+
+\sect{III}
+
+Primum quidem perspicuum est, æquationem integralem completam præter quantitates constantes in ipsa \page[3]{195}æquatione differentiali
+contentas, tot novas constantes arbitrarias in se complecti oportere, quoti fuerit gradus æquatio differentialis proposita. Quodsi enim
+ponamus, eam æquationem esse differentialem gradus $n$, ita ut ultimus illius terminus sit $\dfrac{N\,d^ny}{dx^n}$; per unam
+integrationem ea reducetur ad gradum $n-1$. per duas integrationes successive institutas ad gradum $n-2$; per tres ad gradum $n-3$; \&
+ita porro. Ex quo intelligitur, demum post $n$ integrationes ad æquationem integralem terminis finitis expressam
+perveniri\supplied{.} Quoniam vero per unamquamque integrationem una constans arbitraria in integrale ingreditur, manifestum est,
+integrale completum $n$ constantes arbitrarias complecti oportere.
+
+\sect{IV}
+
+Æquatio igitur integralis completa tot constantes arbitrarias in se complectitur, quot exponens $n$ continebit unitates; hæcque
+æquatio integralis æque late patere censenda est, atque ipsa æquatio differentialis gradus $n$: ita ut nullus valor finitus pro $y$
+assumtus æquationi differentiali satisfacere queat, qui non contineatur in æquatione integrali completa. Quodsi autem in ista
+æquatione integrali completa una pluresves illarum constantium arbitrariarum pro lubitu determinentur, tum habebitur quidem æquatio
+quæsito \sic{safaciens},\note{For \emph{satisfaciens}; the word is broken at the end of a line.} at ea non amplius erit completa, sed
+tantum æquatio integralis particularis, quæ non omnes possibiles valores ipsius $y$ æquationi differentiali satisfacientes in se
+complectitur. Probe igitur discerni oportet æquationem integralem \page[4]{196}completam a particulari; atque si æquationi
+differentiali perfecte satisfacere velimus, æquationem integralem completam inveniri oportet.
+
+\sect{V}
+
+Ad cognoscendum autem, utrum æquatio integralis exhibita sit completa, nec ne, criterium ex allatis facile colligitur. Primum enim ea
+æquationi propositæ differentiali satisfacere debet, quod fit, dum facta substitutione æquatio identica resultat; alioquin enim illa
+æquatio nequidem foret integralis. Præterea vero necesse est, ut æquatio integralis tot contineat quantitates constantes arbitrarias,
+quoti fuerit gradus æquatio differentialis proposita. Si enim pauciores in ea insint constantes, tum æquatio integralis data non erit
+completa, sed tantum particularis. In enumeratione autem constantium arbitrariarum probe cavendum est, ne per numerum diversarum
+litterarum fallamur, neque pro diversis quantitatibus habeamus, quæ per se invicem determinantur.
+
+\sect{VI}
+
+Quo discrimen inter æquationes integrales completas \& incompletas clarius intelligatur, juvabit rem exemplo illustrasse. Sit igitur
+proposita hæc æquatio differentialis $aady+yydx=(aa+xx)dx$; cui satisfacere patet hunc valorem $y=x$, quippe qui substitutus producit
+æquationem identicam. Est igitur $y=x$ æquatio integralis, at minime completa, cum ea neque constantem $a$, quæ in æquatione
+differentiali inest, neque præterea aliam constantem
+ar\page[5]{197}bitrariam contineat, quemadmodum æquatio differentialis primi gradus postulat. Vehementer igitur falleretur, qui hanc
+æquationem $y=x$ pro integrali completa hujus $aady+yydx=(aa+xx)dx$ venditare vellet: æquatio enim integralis completa est
+\[ y=x+\frac{aabe^{\frac{-xx}{aa}}}{aa+b\int e^{\frac{-xx}{aa}}dx}: \]
+quæ faciendo constantem \sic{arbitariam} $b=0$ utique reddit integralem particularem $y=x$.
+
+\sect{VII}
+
+Simili modo videmus huic æquationi differentio-differentiali $y=\dfrac{xdy}{dx}+\dfrac{axddy}{dx^2}$ satisfacere hanc æquationem finitam
+$y=x$; procul autem abest, quominus sit integralis completa, omnemque vim æquationis differentio-differentialis exhauriat, quoniam
+æquatio integralis completa præter constantem $a$ duas quantitates arbitrarias continere debet. Videmus vero etiam hanc æquationem
+$y=nx$ satisfacere, quæ autem, quia unicam constantem $n$ continet, tantum modo est particularis. Æquatio autem integralis completa est
+$\displaystyle y=nx+bx\int\frac{e^{\frac{-x}{a}}dx}{xx}$, quæ præter constantem $a$ duas continet constantes arbitrarias $b$ \& $n$; uti
+natura rei postulat.
+
+\sect{\page[6]{198}VIII}
+
+Cum autem omnes æquationes integrales particulares in completa contineantur, patet ex pluribus integralibus particularibus completam
+constare; atque adeo ex integralibus particularibus integrale completum conflabitur. Sæpe numero quidem æque difficile est ex cognitis
+aliquot integralibus particularibus integrale completum vel saltem integrale latius patens, atque idem ex ipsa æquatione
+differentiali per integrationem colligere. At vero æquatio quam tractare suscepimus
+\[ 0=Ay+\frac{B\,dy}{dx}+\frac{C\,ddy}{dx^2}+\D D3y+\D E4y+\etc \]
+ita est comparata, ut cognitis valoribus particularibus ipsius $y$ duobus pluribusve, ex iis facile valor latius patens illos nempe
+valores in se complectens ipsius $y$ formari queat. Hocque pacto ex sufficienti numero valorum particularium pro $y$ inventorum valor
+completus, seu æquatio integralis completa concinnari poterit.
+
+\sect{IX}
+
+Primo autem perspicitur si $p$ fuerit valor conveniens ipsius $y$, ita ut sit $y=p$, tum etiam fore $y=\alpha p$; namque si valor $p$
+loco $y$ substitutus reddit $Ay+\dfrac{B\,dy}{dx}+\dfrac{C\,ddy}{dx^2}+\etc=0$, tum valor $\alpha p$ loco $y$ substitutus eandem
+expressionem evanescentem efficiet: hocque modo una constans arbitraria $\alpha$ in æquationem integralem particularem
+\page[7]{199}$y=p$ introduci potest. Sin autem præterea hæc æquatio $y=q$ satisfaciat propositæ, tum pari modo quoque satisfaciet
+$y=\beta q$: ex his autem duobus valoribus particularibus $y=\alpha p$ \& $y=\beta q$, colligetur hic latius patens
+$y=\alpha p+\beta q$. Si enim expressio $Ay+\dfrac{B\,dy}{dx}+\dfrac{C\,ddy}{\sic{dx}}+\D D3y+\etc$\note{Read $dx^2$ under $C\,ddy$.}
+nihilo æqualis redditur, posito tam $\alpha p$ quam $\beta q$ loco $y$, manifestum est, eandem expressionem nihilo æqualem fieri debere,
+si loco $y$ ponatur $\alpha p+\beta q$.
+
+\sect{X}
+
+Simili modo si $p$, $q$, $r$, $s$, \&c. fuerint ejusmodi \sic{functionis}\note{For \emph{functiones}.} ipsius $x$, ut singulæ seorsim
+loco $y$ substitutæ expressionem $Ay+\dfrac{B\,dy}{dx}+\dfrac{C\,ddy}{dx^2}+\etc$ evanescentem efficiant, tum etiam hic valor $\alpha
+p+\beta q+\gamma r+\delta s+\etc$ loco $y$ substitutus eandem expressionem nihilo æqualem producet. Quare si $p$, $q$, $r$, $s$, \&c.
+fuerint valores particulares ipsius $y$, qui ipsi ex æquatione proposita conveniunt, tum ex iis colligitur iste valor longe latius
+patens $y=\alpha p+\beta q+\gamma r+\delta s+\etc$ æquationi propositæ pariter satisfaciens. Hicque valor adeo erit completus, si tot
+affuerint constantes arbitrariæ $\alpha$, $\beta$, $\gamma$, $\delta$, \&c. quoti fuerit gradus æquatio differentialis proposita. Facilem
+igitur nacti sumus modum, ex pluribus valoribus particularibus ipsius $y$, ejus valorem completum assignandi, qui omnes omnino valores
+ipsius $y$ æquationi satisfacientes in se complectatur: sicque \page[8]{200}habebitur æquatio integralis in terminis finitis completa.
+
+\sect{XI}
+
+Totum ergo negotium pro inveniendo integrali completo æquationis propositæ
+\[ 0=Ay+\frac{B\,dy}{dx}+\frac{C\,ddy}{dx^2}+\D D3y+\cdots\cdots+\D Nny \]
+huc reducitur, ut valores particulares investigemus, qui pro $y$ substituti æquationem identicam reddant. Tot autem ejusmodi valoribus
+particularibus erit opus, quoad iis præscripto modo colligendis tot constantes arbitrariæ affuerint, quot exponens maximus $n$
+continet unitates. Quare si singulæ æquationes particulares unam secum gerant constantem arbitrariam, ejusmodi æquationes numero $n$
+requiruntur, ad æquationem integralem completam constituendam. Sin autem quædam harum æquationum particularium plures una constantes
+arbitrarias implicent, tum eo paucioribus opus erit æquationibus particularibus ad completam ex iis colligendam.
+
+\sect{XII}
+
+Denotent jam omnes litteræ $A$, $B$, $C$, $D$, \&c. quantitates constantes, ita ut integrari debeat hæc æquatio differentialis gradus $n$
+\[ 0=Ay+\frac{B\,dy}{dx}+\frac{C\,ddy}{dx^2}+\D D3y+\cdots\cdots+\D Nny. \]
+Quoniam $y$ cum suis differentialibus ubique unicam dimensionem complet, secundum methodum meam in Tomo III.
+\page[9]{201}Comment.\ Academiæ Petropol.\ traditam hæc æquatio differentialis uno gradu deprimetur, si ponamus $y=\ep$: unde singula
+differentialia ipsius $y$ erunt
+\begin{align*}
+\frac{dy}{dx}&=\ep p\\
+\frac{ddy}{dx^2}&=\ep\Bigl(pp+\frac{dp}{dx}\Bigr)\\
+\frac{d^3y}{dx^3}&=\ep\Bigl(p^3+\frac{\sic{2}pdp}{dx}+\frac{ddp}{dx^2}\Bigr)\\
+\frac{d^4y}{dx^4}&=\ep\Bigl(p^4+\frac{6ppdp}{dx}+\frac{4pddp}{dx^2}+\frac{3dp^2}{dx^2}+\frac{d^3p}{dx^3}\Bigr)
+\end{align*}
+\begin{center}\&c.\end{center}
+qui valores si in proposita substituantur,\note{In the value of $d^3y$ read $3pdp$ for $2pdp$; the value of $d^4y$ is right.} ea dividi
+poterit per $\ep$, atque remanebit æquatio differentialis gradus $n-1$.
+
+\sect{XIII}
+
+Hic autem primum patet, si capiatur $p$ constans, ita ut ejus differentialia $dp$, $ddp$, $d^3p$, \&c. evanescant, tum ob $A$, $B$, $C$,
+$D$, \&c. constantes, variabilem $x$ prorsus ex æquatione esse excessuram; atque in hac hypothesi orietur sequens æquatio algebraica:
+\[ 0=A+Bp+Cp^2+Dp^3+Ep^4\cdots\cdots+Np^n: \]
+ex qua si valor aliquis pro $p$ eruatur, simul habebitur æquatio integralis particularis $y=e^{px}$, æquationi differentiali propositæ
+satisfaciens; satisfaciet ergo etiam uti vidimus hæc \page[10]{202}æquatio $y=\alpha e^{px}$, quoties $p$ fuerit quantitas constans ac
+radix hujus æquationis algebraicæ $0=A+Bp+Cp^2+Dp^3+\cdots\cdots+Np^n$.
+
+\sect{XIV}
+
+Perduximus ergo inventionem valorum particularium pro variabili $y$, ad resolutionem æquationis algebraicæ $n$ dimensionum, pro qua
+sumamus hanc
+\[ 0=A+Bz+Cz^2+Dz^3+\cdots\cdots+Nz^n \]
+hujusque æquationis singulæ radices seu divisores dabunt totidem valores particulares ipsius $y$. Si enim fuerit $pz-q$ divisor istius
+æquationis, ex quo oritur $z=\dfrac qp$, erit $y=\alpha e^{\frac{qx}{p}}$; qui valor particularis unam continet constantem arbitrariam
+$\alpha$. Cum autem illa æquatio algebraica $n$ dimensionum contineat $n$ radices seu divisores, hinc quoque orientur $n$ valores
+particulares pro $y$; qui junctim sumti dabunt valorem universalem pro $y$; hicque simul erit valor completus, eo quod $n$ contineat
+constantes arbitrarias; quod est criterium æquationis integralis completæ.
+
+\sect{XV}
+
+Si ergo æquationis istius algebraicæ $n$ dimensionum omnes radices fuerint reales, tum prodibit valor completus pro $y$ in terminis
+realibus expressus, eritque aggregatum $n$ formularum exponentialium hujus speciei $\alpha e^{qx:p}$: hocque
+\page[11]{203}adeo casu integrale completum per solam logarithmicam seu quadraturam hyperbolæ exprimi poterit. Quodsi autem aliquot
+radicum illius æquationis algebraicæ fuerint imaginariæ, tum in integrale completum ingredientur formulæ exponentiales imaginariæ; quas
+infra per quadraturam circuli construere docebo. Præcipua difficultas in hoc versatur, quando duæ pluresve radices æquationis sint
+inter se æquales, tum enim ob plures formulas exponentiales æquales, numerus constantium arbitrariarum diminuitur; atque ob hanc causam
+integrale inventum non amplius erit completum.
+
+\sect{XVI}
+
+Utrique incommodo medelam afferemus, si nexum inter æquationem differentialem propositam
+\[ 0=Ay+\frac{B\,dy}{dx}+\frac{C\,ddy}{dx^2}+\D D3y+\cdots\cdots+\frac{\sic{N\,d^n}}{dx^n} \]
+atque inter æquationem algebraicam formatam\note{In the last term of the first equation read $N\,d^ny$.}
+\[ 0=A+Bz+Cz^2+Dz^3+\cdots\cdots+Nz^n \]
+attentius contemplemur. Quemadmodum enim ex hac illa oritur, si loco $z^0$ ponatur $y$, loco $z$ vero $\dfrac{dy}{dx}$, \& generaliter
+loco $z^k$ scribatur $\dfrac{d^ky}{dx^k}$: ita similimodo ex factoribus singulis æquationis algebraicæ formabuntur æquationes
+differentiales, quæ necessario in æquatione differentiali proposita continebuntur, atque ex quibus proinde valores particulares pro $y$
+reperientur. Sic si $pz-q$ vel $q-pz$ fuerit divisor æquationis algebraicæ, ex hoc per legem ne\page[12]{204}xus oritur hæc æquatio
+differentialis $qy-\dfrac{pdy}{dx}=0$ quæ integrata dat $y=\alpha e^{\frac{qx}{p}}$, quæ est ea ipsa, quam ex eodem factore $pz-q$
+elicuimus.
+
+\sect{XVII}
+
+Hinc intelligitur si habeatur divisor quicunque æquationis illius algebraicæ puta, $p+qz+rzz$ tum æquationem ex hoc divisore oriundam
+$py+\dfrac{qdy}{dx}+\dfrac{rddy}{dx^2}=0$ dare valorem pro $y$, qui etiam satisfacit æquationi differentiali propositæ. Ex hoc ergo
+illam difficultatem tollere poterimus, quæ locum habet, si æquatio algebraica habeat duos pluresve factores æquales. Sit igitur
+$(p-qz)^2$ divisor æquationis algebraicæ, ex hocque evoluto resultabit hæc æquatio differentio-differentialis
+$ppy-\dfrac{2pqdy}{dx}+\dfrac{qqddy}{dx^2}=0$. Ponamus $y=e^{\frac{px}{q}}u$, facta que substitutione habebimus $ddu=0$, hincque
+$u=\alpha+\beta x$. Quare ex factore quadrato $(p-qz)^2$ oritur sequens valor $y=e^{\frac{px}{q}}(\alpha+\beta x)$, qui duas constantes
+arbitrarias complectitur.
+
+\sect{XVIII}
+
+Si æquatio algebraica habeat divisorem cubicum $(p-qz)^3$, tum in æquatione differentiali proposita continebitur hæc
+\page[13]{205}
+\[ p^3y-\frac{3ppqdy}{dx}+\frac{3pqqddy}{dx^2}-\frac{q^3d^3y}{dx^3}=0 \]
+quæ posito $y=e^{\frac{px}{q}}u$, transmutabitur in hanc: $d^3u=0$; unde oritur $u=\alpha+\beta x+\gamma xx$, ex quo æquationi
+propositæ satisfaciet iste valor particularis $y=e^{\frac{px}{q}}(\alpha+\beta x+\gamma xx)$. Simili modo si æquatio algebraica
+$0=A+Bz+Cz^2+Dz^3+\cdots\cdots+Nz^n$ habeat divisorem biquadratum $(p-qz)^4$, tum ex eo nascetur ista æquatio particularis satisfaciens
+$y=e^{\frac{px}{q}}(\alpha+\beta x+\gamma xx+\delta x^3)$. Atque generaliter si divisor sit $(p-qz)^k$, erit valor inde ortus
+$y=e^{\frac{px}{q}}(\alpha+\beta x+\gamma xx+\delta x^3+\cdots\cdots kx^{k-1})$. ita ut is $k$ constantes
+\sic{imaginarias}\note{For \emph{arbitrarias}.} involvat.
+
+\sect{XIX}
+
+Si cui dubium supersit, an hoc modo ex divisoribus compositis, in quibus $z$ plures una habet dimensiones, æquationis
+$0=A+Bz+Cz^2+Dz^3+\cdots\cdots+Nz^n$ recte deducantur valores pro $y$, qui æquationi propositæ:
+\[ 0=Ay+\frac{B\,dy}{dx}+\frac{C\,ddy}{dx^2}+\D D3y+\cdots\cdots+\D Nny \]
+hoc dubium ex natura rei facile tolli poterit. Sit divisor utcunque compositus $p+qz+rzz+sz^3+\etc$ ex \sic{ex}\note{The word is
+printed twice, at the end of one line and at the head of the next.} eoque formetur æquatio
+$0=py+\dfrac{qdy}{dx}+\dfrac{rddy}{dx^2}+\dfrac{sd^3y}{dx^3}$ \page[14]{206}$+\;\etc$ atque patebit valorem completum ipsius $y$ pro hac
+æquatione prodire, si omnes valores ipsius $y$ quos divisores simplices æquationis $0=p+qz+rzz+sz^3+\etc$ suppeditant, in unam summam
+colligantur; at divisores simplices hujus æquationis simul sunt divisores simplices illius $0=A+Bz+Cz^2+Dz^3+\cdots\cdots+Nz^n$; \&
+hanc obrem valor ipsius $y$ ex \sic{illa}\note{For \emph{illo}.} factore composito ortus, simul est valor conveniens æquationis
+propositæ differentialis
+\[ 0=Ay+\frac{B\,dy}{dx}+\frac{C\,ddy}{dx^2}+\D D3y+\cdots\cdots+\D Nny. \]
+
+\sect{XX}
+
+Inventis autem valoribus ipsius $y$, qui ex aliquot divisoribus simplicibus inter se æqualibus æquationis
+$0=A+Bz+Cz^2+Dz^3+\cdots\cdots+Nz^n$ oriuntur, altera difficultas solvenda restat, si hæc æquatio habeat radices imaginarias. Constat
+autem, si quæpiam æquatio habeat radices imaginarias, earum numerum semper esse parem; atque ego alibi ostendi has radices imaginarias
+perpetuo binis conjungendis in ejusmodi paria dispesci posse, quarum tam summa quam productum fiat quantitas realis. Hinc loco
+divisorum imaginariorum prodibunt divisores compositi duarum dimensionum hujus formæ $p-qz+rzz$ reales, qui autem divisores simplices
+habeant imaginarios. Erit ergo in tali divisore composito $qq<4pr$; unde $\dfrac{q}{2\surd pr}$ \page[15]{207}$<1$. Posito ergo sinu toto
+$=1$ erit $\dfrac{q}{2\surd pr}$ cosinus cujuspiam anguli realis, qui sit $=\varphi$; fietque $q=2\surd pr.\ \cp$, ex quo generalis forma
+divisorum compositorum, qui divisores imaginarios in se contineant, erit hujusmodi $p-2z\surd pr.\ \cp+rzz$.
+
+\sect{XXI}
+
+Sit igitur æquationis $0=A+Bz+Cz^2+\etc$ ejusmodi divisor $p-2z\surd pr.\ \cp+rzz$; ex quo inveniri debeat conveniens valor ipsius $y$. At
+ex hoc divisore nascitur ista æquatio differentio-differentialis
+\[ 0=py-\frac{2dy\surd pr}{dx}\,\cp+\frac{rddy}{\sic{dx}} \]
+ad quam integrandam\note{In the last term read $dx^2$.} ponatur $y=\ef u$ posito brevitatis gratia $f=\surd\dfrac pr$ fietque
+$ffudx^2(\sip)^2+ddu=0$. Multiplicetur per $2du$ \& integretur erit $ffuudx^2(\sip)^2+du^2=\alpha^2ffdx^2(\sip)^2$, unde
+$fdx\,\sip=\dfrac{du}{\surd(\alpha^2-u^2)}$; quæ integrata dat $\fs+\beta=\mathrm{A\,sin.}\,\dfrac u\alpha$. Ex qua æquatione fit
+$u=\alpha\,\sinA(\fs+\beta)$. Consequenter habetur $y=\alpha\ef\sinA(\fs+\beta)$ qui erit valor conveniens ipsius $y$ pro æquatione
+proposita.
+
+\sect{\page[16]{208}XXII}
+
+Eadem vel æquivalens expressio pro $y$ colligitur ex factoribus simplicibus etsi imaginariis æquationis $0=p-2z\surd pr.\ \cp+rzz$: quæ
+posito $f=\surd\dfrac pr$ abit in hanc $0=ff-2fz\,\cp+zz$, cujus radices sunt $z=f\,\cp\pm f\ri.\ \sip$. Hinc pro $y$ resultant valores
+$e^{fx\,\cp+fx\ri.\,\sip}$ \& $e^{fx\,\cp-fx\ri.\,\sip}$ quibus conjunctis fit
+\[ y=\ef\bigl(\eta e^{+fx\ri.\,\sip}+\theta e^{-fx\ri.\,\sip}\bigr) \]
+His autem exponentialibus in series conversis prodibit
+\[ y=\ef\begin{cases}
+(\eta+\theta)\Bigl(1-\dfrac{ffxx(\sip)^2}{1\cdot2}+\dfrac{f^4x^4(\sip)^4}{1\cdot2\cdot3\cdot4}+\etc\Bigr)\\[10pt]
+(\eta-\theta)\ri\Bigl(\fs-\dfrac{f^3x^3(\sip)^3}{1\cdot2\cdot3}+\etc\Bigr)\end{cases} \]
+Posito ergo $\eta+\theta=\alpha$ \& $(\eta-\theta)\ri=\beta$, orietur summatis his seriebus infinitis
+$y=\ef(\alpha\,\cosA\fs+\beta\,\sinA\fs)$: quæ expressio ad priorem facile reducitur.
+
+\sect{XXIII}
+
+Hinc adipiscimur modum inveniendi valorem ipsius $y$, si duo pluresve hujusmodi divisores compositi fuerint inter se æquales. Sit enim
+$(ff-2fz\,\cp+zz)^2$ divisor æquationis algebraicæ: quoniam is reducitur ad $(z-f\,\cp-f\ri.\ \sip)^2(z-f\,\cp+f\ri.\ \sip)^2$,
+\page[17]{209}erit per præcedentia valor ipsius $y$ hinc oriundus:
+\[ y=e^{fx\,\cp+fx\ri.\,\sip}(\eta+\theta x)+e^{fx\,\cp-fx\ri.\,\sip}(\iota+\varkappa x) \]
+Cum autem sit $e^{+fx\ri.\,\sip}\eta+e^{-fx\ri.\,\sip}\iota=\alpha\,\cosA\fs+\beta\,\sinA\fs$, hinc colligitur fore
+\[ y=\ef\bigl((\alpha+\beta x)\cosA\fs+(\gamma+\delta x)\sinA\fs\bigr) \]
+
+\sect{XXIV}
+
+Quod si autem cubus aliave potestas ipsius $ff-2fz\,\cp+zz$ fuerit divisor æquationis algebraicæ
+$0=A+Bz+Czz+Dz^3+\cdots\cdots+Nz^n$, tum ex potestatibus iisdem factorum simplicium imaginariorum valores ipsius $y$ eruantur secundum
+§.~18. \& in unam summam conjiciantur. Quo facto quantitates exponentiales imaginariæ in sinus \& cosinus arcuum circularium converti
+possunt ope hujus lemmatis
+\[ e^{+fx\ri.\,\sip}\eta x^k+e^{-fx\ri.\,\sip}\theta x^k=\alpha x^k\,\cosA\fs+\beta x^k\,\sinA\fs. \]
+Sic si $(ff-2fz\,\cp+zz)^4$ fuerit divisor æquationis algebraicæ, tum ex eo sequens nascetur æquatio integralis
+\[ y=\ef\bigl((\alpha+\beta x+\gamma x^2+\delta x^3)\cosA\fs+(\varepsilon+\zeta x+\eta x^2+\theta x^3)\sinA\fs\bigr). \]
+
+\sect{XXV}
+
+Expressiones istæ pluribus modis immutari possunt, pro\page[18]{210}ut constantes aliis atque aliis modis exprimantur. Commodissima autem
+videtur hæc transmutatio, qua valores ipsius $y$ ad formam §.~21. inventam reducuntur. Ita hæc forma $\mu x^k\,\cosA\fs+\nu
+x^k\,\sinA\fs$ si ponatur $\mu=\lambda\,\sinA p$, \& $\nu=\lambda\,\cosA p$, transmutabitur in hanc $\lambda x^k\,\sinA(\fs+p)$.
+\sic{Qamobrem} ex factore indefiniti exponentis $(ff-2fz\,\cp+zz)^k$ formabitur sequens valor ipsius $y$;
+\begin{align*}
+y=\ef\bigl(&\alpha\,\sinA(\fs+\mathfrak A)+\beta x\,\sinA(\fs+\mathfrak B)\\
+&+\gamma x^2\,\sinA(\fs+\mathfrak C)+\cdots\cdots+\varkappa x^{k-1}\,\sinA(\fs+\mathfrak K)\bigr)
+\end{align*}
+Hocque pacto ex omnibus divisoribus, utcunque fuerint comparati, valores reales pro variabili $y$ inveniuntur.
+
+\sect{XXVI}
+
+Quod jam ad constantes arbitrarias, quæ in valores ipsius $y$ hoc modo inveniendos ingrediuntur, attinet; patet primo, ex factoribus
+simplicibus formæ $f-z$, oriri valores ipsius $y$ unicam constantem arbitrariam continentes: deinde valor ipsius $y$, qui oritur ex
+factore $(f-z)^k$, continet $k$ constantes arbitrarias. Porro ex factore composito $ff-2fz\,\cp+zz$ prodit valor ipsius $y$ duas
+constantes arbitrarias complectens: atque ex hujusmodi factorum potestate quacunque $(ff-2fz\,\cp+zz)^k$ formatur valor ipsius $y$, in
+quo $2k$ constantes arbitrariæ insunt; ita ut numerus constantium arbitrariarum æqualis sit numero dimensionum ipsius $z$, quas hæc
+variabilis in divisore obtinet, ex quo valor ipsius $y$ est erutus.
+
+\sect{\page[19]{211}XXVII}
+
+Quodsi ergo æquatio algebraica, quam ex æquatione differentiali proposita formavimus
+\[ 0=A+Bz+Cz^2+Dz^3+Ez^4+\cdots\cdots+Nz^n \]
+in factores suos sive simplices sive compositos reales, sive tales, qui sint potestates simplicium compositorumve, resolvatur, atque
+modo descripto ex singulis valores convenientes ipsius $y$ formentur, tum hi omnes ipsius $y$ valores junctim considerati tot
+continebunt constantes arbitrarias, quot in exponente $n$ insunt unitates. Omnes igitur isti valores in unam summam collecti non solum
+valorem præbebunt pro $y$, qui æquationi propositæ
+\[ 0=Ay+\frac{B\,dy}{dx}+\frac{C\,ddy}{dx^2}+\D D3y+\cdots\cdots+\D Nny \]
+satisfaciat, verum etiam iste ipsius $y$ erit valor completus, qui omnes possibiles valores huic æquationi convenientes in se
+complectetur. Hoc ergo pacto æquatio ista differentialis perfecte integratur in terminis finitis, neque integrale unquam alias præter
+hyperbolæ atque circuli quadraturas requirit.
+
+\head{Problema.\ I.}
+
+\sect{XXVIII}
+
+Si proposita fuerit æquatio differentialis gradus $n$ hujus formæ
+\[ 0=Ay+\frac{B\,dy}{dx}+\frac{C\,ddy}{dx^2}+\D D3y+\cdots\cdots+\D Nny \]
+in qua elementum $dx$ positum est constans, ac litteræ $A$, $B$, \page[20]{212}$C$, $D$ $\cdots\cdots$ $N$ denotant coefficientes
+constantes quoscunque: invenire hujus æquationis integrale in terminis finitis realibus.
+
+\begin{center}Solutio.\end{center}\nopagebreak
+
+Scribatur $1$ loco $y$; $z$ loco $\dfrac{dy}{dx}$; $z^2$ loco $\dfrac{ddy}{dx^2}$; \& generaliter $z^k$ loco $\dfrac{d^ky}{dx^k}$; hincque
+formetur sequens æquatio algebraica $n$ dimensionum.
+\[ 0=A+Bz+Cz^2+Dz^3+\cdots\cdots+Nz^n \]
+Hujus æquationis porro quærantur omnes divisores simplices reales, quos quidem involvit; \&, si habeat divisores imaginarios, eorum loco
+capiantur divisores compositi reales, in quibus $z$ habeat duas dimensiones, quoniam semper bini factores imaginarii unum factorem
+compositum realem constituunt. Ex singulis divisoribus deinceps formentur sequenti modo valores particulares pro $y$. Ex factore
+scilicet quolibet simplici, qui alios non habet sui æquales, hujus formæ $f-z$, oritur iste valor $y=\alpha e^{fx}$. Ex duobus autem
+pluribusve factoribus æqualibus conjunctim sumtis valores ipsius $y$ determinari debent. Nempe ex factore $(f-z)^2$ oritur
+$y=(\alpha+\beta x)e^{fx}$: ex factore $(f-z)^3$ oritur $y=(\alpha+\beta x+\gamma xx)e^{fx}$; atque generaliter ex factore $(f-z)^k$
+deducitur $y=e^{fx}(\alpha+\beta x+\gamma xx+\cdots\cdots+\varkappa x^{k-1})$.
+
+\page[21]{213}Quod ad factores compositos attinet, si illa æquatio algebraica habeat factorem $ff-2fz\,\cp+zz$, qui sui similem inter
+reliquos non habeat, erit valor ex eo oriundus $y=\ef\alpha\,\sinA(\fs+\mathfrak A)$. Si æquatio algebraica duos hujusmodi factores
+habeat æquales, ita ut sit divisibilis per $(ff-2fz\,\cp+zz)^2$ tum ex divisore quadrato oritur sequens valor
+$y=\alpha\ef\sinA(\fs+\mathfrak A)+\beta x\ef\sinA(\fs+\mathfrak B)$. Sin autem hujus factoris potestas quæcunque puta
+$(ff-2fz\,\cp+zz)^k$ fuerit divisor æquationis algebraicæ, tum ex eo resultat sequens valor
+\begin{align*}
+y={}&\alpha\ef\sinA(\fs+\mathfrak A)+\beta x\ef\sinA(\fs+\mathfrak B)\\
+&+\gamma x^2\ef\sinA(\fs+\mathfrak C)+\delta x^3\ef\sinA(\fs+\mathfrak D)\\
+&+\cdots\cdots+\varkappa x^{k-1}\ef\sinA(\fs+\mathfrak K)
+\end{align*}
+Inventis autem hoc modo ex singulis divisoribus æquationis algebraicæ convenientibus valoribus ipsius $y$, nihil aliud superest, nisi ut
+omnes isti valores in unam summam collocentur, hocque modo prodibit valor ipsius $y$ completus; atque is ipse, qui proditurus esset, si
+æquatio differentialis gradus $n$ proposita $n$ vicibus integraretur. Q.\ E.\ J.
+
+\exe{\page[22]{214}1}
+
+§ XXIX. \textit{Hujus æquationis differentialis secundi gradus}
+\[ 0=ay+\frac{bdy}{dx}+\frac{cddy}{dx^2}\quad\textit{integrale invenire:} \]
+
+Positis uti præcepimus $1$ pro $y$; $z$ pro $\dfrac{dy}{dx}$, \& $zz$ pro $\dfrac{ddy}{dx^2}$, oritur hæc æquatio $0=a+bz+czz$; quæ vel
+ambas radices habebit reales, vel imaginarias: prius evenit, si $bb>4ac$, posterius si $bb<4ac$. Sit igitur primo $bb>4ac$, ac duæ
+radices erunt $z=\dfrac{-b\pm\surd(bb-4ac)}{2c}$ \sic{hæque}\note{For \emph{hocque}.} casu erit integrale quæsitum.
+\[ y=\alpha e^{\frac{-bx+x\surd(bb-4ac)}{2c}}+\beta e^{\frac{-bx-x\surd(bb-4ac)}{2c}} \]
+Casus hic seorsim est perpendendus, quo $bb=4ac$, tum enim erit $a+2z\surd ac+czz$ quadratum nempe $(\surd a+z\surd c)^2$, quod
+comparatum cum forma $(f-z)^2$ dat $f=-\surd\dfrac ac$, ex quo integrale erit $y=(\alpha+\beta x)e^{-x\surd\frac ac}$, quod est integrale
+æquationis $0=ay+\dfrac{2dy\surd ac}{dx}+\dfrac{cddy}{dx^2}$. Sit jam $bb<4ac$, atque æquatio $0=a+bz+czz$ non habebit radices reales,
+comparata ergo cum forma $ff-2fz\,\cp+zz$ dat $\dfrac bc=-2f\,\cp$, \& $\dfrac ac=ff$; un\page[23]{215}de erit $f=\surd\dfrac ac$ \&
+$\cp=\dfrac{-b}{2\surd ac}$ hincque $\sip=\dfrac{\surd(4ac-bb)}{2\surd ac}$, ex quo oritur integrale
+$y=\alpha e^{\frac{-bx}{2c}}\sinA\Bigl(\dfrac{x\surd(4ac-bb)}{2c}+\mathfrak A\Bigr)$.
+
+\exe{2}
+
+§. XXX. \textit{Hujus æquationis differentialis tertii gradus}
+\[ 0=y-\frac{3a^2ddy}{dx^2}+\frac{2a^3d^3y}{dx^3}\quad\textit{integrale invenire.} \]
+
+Ex hac æquatione ergo oritur ista algebraica $0=1-3a^2zz+2a^3z^3$, quæ resolvitur in hos factores $(1+2az)(1-az)^2$. Prior factor
+$1+2az$ cum forma $f-z$ comparatus dat $f=\dfrac{-1}{2a}$ unde oritur $y=\alpha e^{\frac{-x}{2a}}$; Posterior factor $(1-az)^2$
+comparari debet cum \sic{cum}\note{The word is printed twice.} $(f-z)^2$, ex quo fit $f=\dfrac1a$ hincque nascitur
+$y=(\beta+\gamma x)e^{\frac xa}$. Æquationis ergo propositæ integrale completum erit
+\[ y=\alpha e^{\frac{-x}{2a}}+(\beta+\gamma x)e^{\frac xa}. \]
+
+\exe{3}
+
+§. XXXI. \textit{Hujus æquationis differentialis tertii gradus}
+\[ 0=y-\frac{a^3d^3y}{dx^3}\quad\textit{integrale invenire.} \]
+
+\page[24]{216}Æquatio algebraica ex hac æquatione orta erit $0=1-a^3z^3$, quæ resolvitur in hos factores: $(1-az)(1+az+a^2zz)$ ita ut
+ejus divisores sint hi $\dfrac1a-z$ \& $\dfrac1{aa}+\dfrac za+zz$ quorum iste in simplices reales resolvi nequit. Ille igitur divisor
+$\dfrac1a-z$ dat pro integrali $y=\alpha e^{\frac xa}$; alter vero divisor $\dfrac1{aa}+\dfrac za+zz$ cum forma $ff-2fz\,\cp+zz$
+comparatus dat $f=\dfrac1a$ \& $\dfrac{-2\,\cp}{a}=\dfrac1a$, ita ut fiat $\cp=\dfrac{-1}2$ \& $\sip=\dfrac{\surd3}2$ hinc ex isto
+divisore resultat $y=\beta e^{\frac{-x}{2a}}\sinA\Bigl(\dfrac{x\surd3}{2a}+\mathfrak A\Bigr)$. Æquationis ergo propositæ integrale
+completum erit
+\[ y=\alpha e^{\frac xa}+\beta e^{\frac{-x}{2a}}\sinA\Bigl(\frac{x\surd3}{2a}+\mathfrak A\Bigr). \]
+
+\exe{4}
+
+§. XXXII. \textit{Hujus æquationis differentialis quarti gradus}
+\[ 0=y-\frac{a^4d^4y}{dx^4}\quad\textit{integrale invenire.} \]
+
+Ex hac æquatione formabitur ista æquatio algebraica $0=1-a^4z^4$, quæ duos habet divisores simplices reales $\dfrac1a-z$ \&
+$\dfrac1a+z$, reliqui duo imaginarii continentur in
+\page[25]{217}hoc composito $\dfrac1{aa}+zz$. Bini divisores simplices pro integrali dant $y=\alpha e^{\frac xa}+\beta e^{\frac{-x}a}$.
+Divisor autem $\dfrac1{aa}+zz$ cum forma $ff-2fz\,\cp+zz$ comparatus dat $f=\dfrac1a$, \& $\cp=0$, hincque $\sip=1$: Terminus ergo
+exponentialis $\ef$ ob exponentem $=0$ abit in unitatem, eritque $y=\gamma\,\sinA\Bigl(\dfrac xa+\mathfrak A\Bigr)$. Integrale ergo
+completum erit:
+\[ y=\alpha e^{\frac xa}+\beta e^{\frac{-x}a}+\gamma\,\sinA\Bigl(\frac xa+\mathfrak A\Bigr) \]
+
+\exe{5}
+
+§. XXXIII. \textit{Hujus æquationis differentialis quarti gradus}
+\[ 0=y+\frac{a^4d^4y}{dx^4}\quad\textit{integrale invenire.} \]
+
+Resolvi ergo oportebit istam æquationem algebraicam $0=1+a^4z^4$, quæ cum nullum habeat divisorem simplicem realem, resolvitur in hos
+binos factores compositos reales $1+az\surd2+aazz$ \& $1-az\surd2+aazz$, qui divisi per $aa$, ut cum forma $ff-2fz\,\cp+zz$ comparari
+queant, dabunt $\dfrac1{aa}+\dfrac{z\surd2}{a}+zz$ \& $\dfrac1{aa}-\dfrac{z\surd2}{a}+zz$ \page[26]{218}pro utraque fit $f=\dfrac1a$; pro
+illa autem, $f\,\cp=\dfrac{-1}{a\surd2}$, at pro hac $f\,\cp=\dfrac1{a\surd2}$; hincque iterum pro utraque $f\,\sip=\dfrac1{a\surd2}$.
+Ex quibus oritur integrale completum æquationis propositæ
+\[ y=\alpha e^{\frac{-x}{a\surd2}}\sinA\Bigl(\frac x{a\surd2}+\mathfrak A\Bigr)
++\beta e^{\frac{x}{a\surd2}}\sinA\Bigl(\frac x{a\surd2}+\mathfrak B\Bigr) \]
+
+\exe{6}
+
+§. XXXIV. \textit{Hujus æquationis differentialis septimi gradus}
+\[ 0=y+\frac{ddy}{dx^2}+\frac{d^3y}{dx^3}+\frac{d^4y}{dx^4}+\frac{d^5y}{dx^5}+\frac{d^7y}{dx^7} \]
+\textit{integrale completum invenire.}
+
+Nascitur hinc ista æquatio algebraica $7^{\text{mi}}$ ordinis
+\[ 0=1+zz+z^3+z^4+z^5+z^7 \]
+quæ resolvitur in sequentes factores reales tam simplices quam compositos: $(1+z)(1+z+zz)(1-z+zz)^2$. Horum primus cum forma $f-z$
+comparatus dat $f=-1$, hincque oritur $y=\alpha e^{-x}$. Factor autem alter $1+z+zz$ comparatus cum $ff-2fz\,\cp+zz$ dat $f=1$ \&
+$\cp=-\tfrac12$, unde $\sip=\dfrac{\surd3}2$, \& integrale hinc natum
+$y=\beta e^{\frac{-x}2}\sinA\Bigl(\dfrac{x\surd3}2+\mathfrak A\Bigr)$. Tertius factor $(1-z+zz)^2$ \page[27]{219}comparari debet cum forma
+$(ff-2fz\,\cp+zz)^2$, unde fit $f=1$, $\cp=\tfrac12$ \& $\sip=\dfrac{\surd3}2$. Ex eo igitur prodit integrale
+$y=\gamma e^{\frac x2}\sinA\Bigl(\dfrac{x\surd3}2+\mathfrak B\Bigr)+\delta xe^{\frac x2}\sinA\Bigl(\dfrac{x\surd3}2+\mathfrak C\Bigr)$.
+Quamobrem æquationis differentialis propositæ integrale completum erit
+\begin{align*}
+y={}&\alpha e^{-x}+\beta e^{\frac{-x}2}\sinA\Bigl(\frac{x\surd3}2+\mathfrak A\Bigr)
++\gamma e^{\frac x2}\sinA\Bigl(\frac{x\surd3}2+\mathfrak B\Bigr)\\
+&+\delta xe^{\frac x2}\sinA\Bigl(\frac{x\surd3}2+\mathfrak C\Bigr)
+\end{align*}
+in quo utique septem constantes arbitrariæ continentur.
+
+\exe{7}
+
+§. XXXV. \textit{Hujus æquationis differentialis octavi gradus}
+\[ 0=\frac{d^3y}{dx^3}-\frac{3d^4y}{dx^4}+\frac{4d^5y}{dx^5}-\frac{4d^6y}{dx^6}+\frac{3d^7y}{dx^7}-\frac{d^8y}{dx^8} \]
+\textit{integrale completum invenire.}
+
+Æquatio algebraica octavi gradus, quam resolvi oportet, erit $0=z^3-3z^4+4z^5-4z^6+3z^7-z^8$: quam primum divisibilem esse constat per
+$z^3$: qui divisor cum forma $(f-z)^3$ comparatus dat $f=0$, hincque pro integrali invenitur $y=\alpha+\beta x+\gamma xx$. Divisore hoc
+in computum ducto superest resolvenda hæc æquatio $0=1$ \page[28]{220}$-3z+4zz-4z^3+3z^4-z^5$, quæ per $1+zz$ divisibilis deprehenditur,
+quo cum forma $ff-2fz\,\cp+zz$ comparato fit $f=1$ \& $\cp=0$ unde $\sip=1$; ideoque resultat $y=\delta\,\sinA(x+\mathfrak A)$. Divisione
+porro per $1+zz$ instituta remanet æquatio $1-3z+3zz-z^3=0=(1-z)^3$; in forma ergo $(f-z)^3$ fit $f=1$, atque integrale hinc oriundum
+est $y=(\varepsilon+\zeta x+\eta xx)e^x$. Consequenter completum integrale æquationis propositæ est
+$y=\alpha+\beta x+\gamma xx+\delta\,\sinA(x+\mathfrak A)+(\varepsilon+\zeta x+\eta xx)e^x$.
+
+\exe{8}
+
+§. XXXVI. \textit{Hujus æquationis differentialis indefiniti gradus} $0=\dfrac{d^ny}{dx^n}$ \textit{integrale invenire.}
+
+Hinc resultat ista æquatio algebraica $z^n=0$, cujus cum omnes radices sint æquales, ea comparari debet cum factore $(f-z)^k$, fietque
+$k=n$ \& $f=0$ ex quo statim prodit integrale quæsitum
+\[ y=\alpha+\beta x+\gamma x^2+\delta x^3+\cdots\cdots+\nu x^{n-1} \]
+Hoc vero idem integrale facile invenitur integrationem $n$ vicibus successive instituendo. Prima enim integratione oritur
+$\alpha=\dfrac{d^{n-1}y}{dx^{n-1}}$; multiplicetur per $dx$ \& integretur secundo erit $\alpha x+\beta=\dfrac{d^{n-2}y}{dx^{n-2}}$. Quæ
+per $dx$ multiplicata \&
+\page[29]{221}tertio integrata dabit $\dfrac{\alpha xx}2+\beta x+\gamma=\dfrac{d^{n-3}y}{dx^{n-3}}$. Atque ita porro, si integratio $n$
+vicibus repetatur, prodibit mutatis constantium expressionibus id ipsum integrale, quod per nostram regulam invenimus.
+
+\sect{XXXVII}
+
+Hujus methodi beneficio possunt etiam plurimæ aliæ æquationes differentialis gradus indefiniti integrari, quæ quidem ad æquationes
+algebraicas deducunt, quarum factores reales sive simplices sive compositi actu exhiberi possunt. Cum autem hujus loci non sit modum
+tradere, divisores hujusmodi æquationum indefiniti dimensionum numeri investigandi, hic ejusmodi æquationes differentiales insuper
+tractabimus, quæ ad æquationes algebraicas perducunt, quarum factores jam aliunde sunt cogniti. Hujusmodi æquationes autem sunt
+$f^n\pm z^n=0$, \& $f^{2n}\pm2pf^nz^n\pm z^{2n}=0$; harum enim expressionum factores reales tam simplices quam compositi seu trinomiales
+omnes exhibiti sunt a Viris de Analysi meritissimis Cotesio \& Moivræo, quos proinde tanquam cognitos in solutione sequentium
+problematum assumemus.
+
+\head{Problema.\ II.}
+
+\sect{\sic{XXVVIII}}
+
+Si proposita fuerit ista æquatio differentialis gradus $n$;\note{The number of the section is for XXXVIII.}
+\page[30]{222}$0=y-\dfrac{d^ny}{dx^n}$, in qua elementum $dx$ ponitur constans, ejus integrale completum invenire.
+
+\begin{center}Solutio.\end{center}\nopagebreak
+
+Posito uti præscripsimus $1$ loco $y$ \& $z^n$ loco $\dfrac{d^ny}{dx^n}$ habebitur ista æquatio algebraica $0=1-z^n$, cujus æquationis
+divisor simplex perpetuo $1-z$, \&, si $n$ fuerit numerus par, divisor simplex quoque est $1+z$. Reliqui divisores simplices omnes sunt
+imaginarii, iique continentur in hac forma generali $1-2z\,\cosA\dfrac{2k\pi}n+zz$; (ubi $\pi$ denotat semicircumferentiam circuli cujus
+radius $=1$) qui cum divisore trinomiali generali $ff-2fz\,\cp+zz$ comparatus dat $f=1$ \& $\varphi=\dfrac{2k\pi}n$, ita ut hic divisor
+det valorem integralem $y=\tm\alpha{\frac{2k\pi}n}A$ Quodsi jam loco $2k$ successive omnes numeri pares exponentem $n$ non excedentes
+substituantur, prodibunt omnes possibiles valores, qui pro $y$ substituti satisfaciunt. Continetur vero etiam in hac generali forma
+valor ipsius $y$, qui oritur ex factore simplici $1-z$ qui est $y=\alpha e^x$; posito enim $k=0$, fit $\cosA\dfrac{2k\pi}n=1$. \&
+$\sinA\dfrac{2k\pi}n=0$, hincque $y$ \page[31]{223}$=\alpha e^x$, ob $\sinA\mathfrak A$ constantem in $\alpha$ complexum. Simili modo,
+si $n$ sit numerus par, valor ipsius $y$ ex factore $1+z$ oriundus, qui est $y=\alpha e^{-x}$, ex factore generali resultat facto
+$2k=n$, fit enim tum $\cosA\dfrac{2k\pi}n=-1$ \& $\sinA\dfrac{2k\pi}n=0$, ita ut valor ex factore generali oriundus $y=\alpha e^{-x}$.
+Integrale ergo completum obtinebitur, si in forma generali $y=\tm\alpha{\frac{2k\pi}n}A$ successive loco $2k$ omnes numeri pares a $0$
+usque ad $n$ substituantur, hique valores in unam summam conjiciantur: Prodibit ergo integrale quæsitum \& completum
+\begin{align*}
+y={}&\alpha e^x+\tm\beta{\frac{2\pi}n}B\\
+&+\tm\gamma{\frac{4\pi}n}C\\
+&+\tm\delta{\frac{6\pi}n}D\\
+&+\tm\varepsilon{\frac{8\pi}n}E+\etc
+\end{align*}
+quæ membra eousque debent continuari, quoad $n$ constantes arbitrariæ habeantur, vel quod eodem redit, quoad coefficiens ipsius $\pi$
+major unitate evadat. Fiet autem, si $n$ sit \page[32]{224}numerus impar ultimum membrum $=\tm\nu{\frac{(n-1)\pi}n}N$; at si $n$ sit
+numerus par, erit ultimum membrum $=\nu e^{-x}$; \& penultimum $=\tm\mu{\frac{(n-2)\pi}n}M$. Pro quovis ergo valore ipsius $n$
+integrale completum expedite assignabitur. Q.\ E.\ J.
+
+\sect{XXXIX}
+
+Quo ista integralia clarius ob oculos ponantur pro singulis valoribus ipsius $n$ ab unitate incipiendo integralia æquationis
+$0=y-\dfrac{d^ny}{dx^n}$ exhibeamus:
+
+I. Hujus æquationis $0=y-\dfrac{dy}{dx}$ integrale est:
+\[ y=\alpha e^x \]
+
+II. Hujus æquationis $0=y-\dfrac{ddy}{dx^2}$ integrale est:
+\[ y=\alpha e^x+\beta e^{-x} \]
+
+III. Hujus æquationis $0=y-\dfrac{d^3y}{dx^3}$ integrale est:
+\[ y=\alpha e^x+\tm\beta{\frac23\pi}B \]
+
+IV. Hujus æquationis $0=y-\dfrac{d^4y}{dx^4}$ integrale est:
+\page[33]{225}
+\[ y=\alpha e^x+\beta\,\sinA(x+\mathfrak B)+\gamma e^{-x} \]
+
+V. Hujus æquationis $0=y-\dfrac{d^5y}{dx^5}$ integrale est:
+\[ y=\alpha e^x+\tm\beta{\frac25\pi}B+\tm\gamma{\frac45\pi}C \]
+
+VI. Hujus æquationis $0=y-\dfrac{d^6y}{dx^6}$ integrale est:
+\[ y=\alpha e^x+\tm\beta{\frac13\pi}B+\tm\gamma{\frac23\pi}C+\delta e^{-x} \]
+
+VII. Hujus æquationis $0=y-\dfrac{d^7y}{dx^7}$ integrale est.
+\begin{align*}
+y={}&\alpha e^x+\tm\beta{\frac27\pi}B+\tm\gamma{\frac47\pi}C\\
+&+\tm\delta{\frac67\pi}D
+\end{align*}
+
+VIII. Hujus æquationis $0=y-\dfrac{d^8y}{dx^8}$ integrale est:
+\begin{align*}
+y={}&\alpha e^x+\tm\beta{\frac14\pi}B+\gamma\,\sinA(x+\mathfrak C)\\
+&+\tm\delta{\frac34\pi}D+\varepsilon e^{-x}\quad\etc
+\end{align*}
+
+\head{Problema.\ III.}
+
+§. XL. Si proposita fuerit ista æquatio differentialis gradus indefiniti $n$; $0=y+\dfrac{d^ny}{dx^n}$, posito elemento $dx$ constante,
+ejus integrale invenire.
+
+\begin{center}\page[34]{226}Solutio.\end{center}\nopagebreak
+
+Posito secundum regulam $1$ pro $y$, \& $z^n$ pro $\dfrac{d^ny}{dx^n}$, prodibit ista æquatio algebraica $0=1+z^n$, quæ si $n$ fuerit
+numerus impar, divisorem simplicem realem habet $1+z$, ex quo oritur $y=\alpha e^{-x}$. Reliqui divisores simplices omnes sunt
+imaginarii; horum vero bini continentur in hoc factore trinomiali reali: $1-2z\,\cosA\dfrac{2k-1}n\pi+zz$, hæcque expressio omnes prorsus
+divisores formæ $1+z^n$ suggerit, si loco $2k-1$ omnes numeri impares ipso $n$ non majores successive substituantur. Collata autem hac
+formula $1-2z\,\cosA\dfrac{2k-1}n\pi+zz$ cum factore generali $ff-2fz\,\cp+zz$ fit $f=1$ \& $\varphi=\dfrac{2k-1}n\pi$; hinc ergo
+enascitur sequens pro $y$ valor generalis $y=\tm\alpha{\frac{2k-1}n\pi}A$. Atque in hoc valore generali etiam continetur valor ipsius
+$y$ ex factore simplici $1+z$, si quidem $n$ fuerit numerus impar, oriundus; prodit enim hoc casu $y=\alpha e^{-x}$, si fiat $2k-1=n$,
+tum enim fit $\cosA\dfrac{2k-1}n\pi=\cosA\pi=-1$, ejusque sinus $=0$. Integrale ergo completum æquationis propositæ invenietur, si in
+hac forma generali $y=$ \page[35]{227}$\tm\alpha{\frac{2k-1}n\pi}A$ loco $2k-1$ successive omnes numeri impares 1, 3, 5, 7, \&c. qui
+quidem exponente $n$ non sunt majores, substituantur, istique valores cuncti in unam summam colligantur. Prodibit ergo hoc modo
+integrale quæsitum \& completum:
+\begin{align*}
+y={}&\tm\alpha{\frac1n\pi}A\\
+&+\tm\beta{\frac3n\pi}B\\
+&+\tm\gamma{\frac5n\pi}C\\
+&+\tm\delta{\frac7n\pi}D+\etc
+\end{align*}
+quæ membra eousque continuari debent, quoad $n$ constantes arbitrariæ fuerint ingressæ; quod eveniet, si ex serie fractionum $\dfrac1n$,
+$\dfrac3n$, $\dfrac5n$, $\dfrac7n$ \&c. omnes unitatem non superantes capiantur. Fiet autem, si $n$ sit numerus par, membrum ultimum
+$\tm\nu{\frac{n-1}n\pi}N$. \page[36]{228}At si $n$ numerus impar, membrum ultimum erit: $\nu e^{-x}$, penultimum vero
+$\tm\mu{\frac{n-2}n\pi}M$ unde nullo negotio integrale completum quovis casu assignatur. Q.\ E.\ J.
+
+\sect{XLI}
+
+Ad integrale hoc distinctius explicandum aliquot casus simpliciores evolvamus, loco $n$ ponendo, ut in præcedente problemate fecimus,
+numeros integros 1, 2, 3 $\cdots$ 8; quo vis hujus integrationis penitius perspiciatur.
+
+I. Hujus æquationis $0=y+\dfrac{dy}{dx}$ integrale est:
+\[ y=\alpha e^{-x} \]
+
+II. Hujus æquationis $0=y+\dfrac{ddy}{dx^2}$ integrale est:
+\[ y=\alpha\,\sinA(x+\mathfrak A) \]
+
+III. Hujus æquationis $0=y+\dfrac{d^3y}{dx^3}$ integrale est:
+\[ y=\tm\alpha{\frac13\pi}A+\beta e^{-x} \]
+
+IV. Hujus æquationis $0=y+\dfrac{d^4y}{dx^4}$ integrale est:
+\[ y=\tm\alpha{\frac14\pi}A+\beta e^{x\,\cosA\frac34\pi}\sinA\bigl(x\,\sic{\mathrm{sin}}\,\tfrac34\pi+\mathfrak B\bigr) \]
+
+V. Hujus æquationis\note{In the last formula the A of $\sinA$ is wanting in the print.} $0=y+\dfrac{d^5y}{dx^5}$ integrale est:
+\page[37]{229}
+\[ y=\tm\alpha{\frac15\pi}A+\tm\beta{\frac35\pi}B+\gamma e^{-x} \]
+
+VI. Hujus æquationis $0=y+\dfrac{d^6y}{dx^6}$ integrale est:
+\begin{align*}
+y={}&\tm\alpha{\frac16\pi}A+\beta\,\sinA(x+\mathfrak B)\\
+&+\tm\gamma{\frac56\pi}C
+\end{align*}
+
+VII. Hujus æquationis $\sic{=}\,y+\dfrac{d^7y}{dx^7}$\note{Read $0=y+\etc$} integrale est:
+\begin{align*}
+y={}&\tm\alpha{\frac17\pi}A+\tm\beta{\frac37\pi}B\\
+&+\tm\gamma{\frac57\pi}C+\delta e^{-x}
+\end{align*}
+
+VIII. Hujus æquationis: $0=y+\dfrac{d^8y}{dx^8}$ integrale est:
+\begin{align*}
+y={}&\tm\alpha{\frac18\pi}A+\tm\beta{\frac38\pi}B\\
+&+\tm\gamma{\frac58\pi}C+\tm\delta{\frac78\pi}D
+\end{align*}
+
+\head{Problema.\ IV.}
+
+\sect{XLII}
+
+Si proposita fuerit æquatio differentialis gradus $2n$ hæc: $0=y+\dfrac{2bd^ny}{dx^n}+\dfrac{d^{2n}y}{dx^{2n}}$ posito elemento $dx$
+constante; ejus integrale invenire; existente $bb>1$.
+
+\page[38]{230}Si secundum regulam ponamus $1$ pro $y$;\note{The heading \emph{Solutio}, announced by the catchword of p.~229, is wanting.}
+$z^n$ pro $\dfrac{d^ny}{dx^n}$, \& $z^{2n}$ pro $\dfrac{d^{2n}y}{dx^{2n}}$, prodit ista æquatio algebraica $0=1+2bz^n+z^{2n}$, quæ ob
+$bb>1$ in hos duos factores resolvitur:
+\[ (z^n+b+\surd(bb-1))(z^n+b-\surd(bb-1)) \]
+Ponimus autem hic $b$ quantitatem affirmativam; \& hanc obrem tam $b+\surd(bb-1)$ quam $b-\surd(bb-1)$ erunt quantitates affirmativæ.
+Sit ergo $b+\surd(bb-1)=a^n$ \& $b-\surd(bb-1)=b^n$, ita ut sit $ab=1$.\note{From here to the end of the next problem $b$ stands both for
+the given coefficient and for the $n$-th root of $b-\surd(bb-1)$.} Habebimus igitur istam æquationem in duos factores reales resolutam:
+$0=(z^n+a^n)(z^n+b^n)$: atque prioris factoris singuli factores trinomiales reales continebuntur in hac forma:
+$aa-2az\,\cosA\dfrac{2k-1}n\pi+zz$: posterioris vero in hac: $bb-2bz\,\cosA\dfrac{2k-1}n\pi+zz$: Omnesque factores habebuntur, si in
+utraque forma successive pro $2k-1$ ponantur omnes numeri impares 1, 3, 5, 7, \&c. qui exponente $n$ non sint majores. Integrale ergo
+quæsitum ex his factoribus ita formabitur:\note{In the exponent of the second member read $\frac3n\pi$.}
+\begin{align*}
+y={}&\tn aA{\frac1n\pi}A+Be^{ax\,\cosA\sic{\frac3n}}\sinA\bigl(ax\,\sinA\tfrac3n\pi+\mathfrak B\bigr)\\
+&+\tn aC{\frac5n\pi}C+\tn aD{\frac7n\pi}D+\etc
+\end{align*}
+\page[39]{231}
+\begin{align*}
+&+\tn b\alpha{\frac1n\pi}a+\tn b\beta{\frac3n\pi}b\\
+&+\tn b\gamma{\frac5n\pi}c+\etc\quad\text{Q.\ E.\ J.}
+\end{align*}
+
+\head{Problema.\ V.}
+
+\sect{XLIII}
+
+Si proposita fuerit æquatio differentialis gradus \sic{indefiti}\note{For \emph{indefiniti}; the word is broken at the end of a line.
+In the last term of the equation read $d^{2n}y$.} $2n$ hæc: $0=y-\dfrac{2bd^ny}{dx^n}+\dfrac{\sic{d^{n2}y}}{dx^{2n}}$ sumto $dx$
+constante, \& existente $bb>1$; ejus integrale invenire.
+
+\begin{center}Solutio.\end{center}\nopagebreak
+
+Secundum regulam supra datam orietur hinc sequens æquatio algebraica $0=1-2bz^n+z^{2n}$; quæ in hos duos factores reales primum resolvitur:
+\[ 0=(z^n-b+\surd(bb-1))(z^n-b-\surd(bb-1)) \]
+Cum autem $b$ denotet quantitatem positivam, ponatur $b+\surd(bb-1)=a^n$, \& $b-\surd(bb-1)=b^n$, ita ut sit $ab=1$; hincque orietur ista
+æquatio:
+\[ 0=(z^n-a^n)(z^n-b^n) \]
+Prioris factoris $z^n-a^n$ omnes factores trinomiales reales continentur in hac forma $aa-2az\,\cosA\dfrac{2k}n\pi+zz$; posterioris vero
+$z^n-b^n$ in hac forma $bb-2bz\,\cosA\dfrac{2k}n\pi+{}$\page[40]{232}$zz$: omnesque factores habebuntur, si in utraque forma loco $2k$
+successive ponantur omnes numeri pares 0, 2, 4, 6, \&c. numero $n$ non majores. Ex his itaque factoribus cognitis integrale quæsitum
+colligitur fore:\note{In the third member, inside the parenthesis, read $\sinA$ for $\cosA$, as in all the others.}
+\[ y=\left\{\begin{aligned}
+Ae^{ax}&+\tn aB{\frac2n\pi}B\\
+&+Ce^{ax\,\cosA\frac4n\pi}\sinA\bigl(ax\,\sic{\mathrm{cos\,A}}\,\tfrac4n\pi+\mathfrak C\bigr)\\
+&+\tn aD{\frac6n\pi}D+\etc\\
+\alpha e^{bx}&+\tn b\beta{\frac2n\pi}b\\
+&+\tn b\gamma{\frac4n\pi}c\\
+&+\tn b\delta{\frac6n\pi}d+\etc
+\end{aligned}\right. \]
+\begin{center}Q.\ E.\ J.\end{center}
+
+\head{Problema.\ VI.}
+
+§. XLIV. Si proposita fuerit æquatio differentialis gradus indefiniti hæc:
+$0=y+\dfrac{2bd^ny}{dx^n}-\dfrac{d^{2n}y}{dx^{2n}}$ sumto elemento $dx$ constante; ejus integrale invenire.
+
+\begin{center}\page[41]{233}Solutio.\end{center}\nopagebreak
+
+Æquatio algebraica, quæ secundum præcepta hinc oritur: $0=1+2bz^n-z^{2n}$ in hos duos factores reales primum resolvitur:
+\[ 0=(b+\surd(bb+1)-z^n)(-b+\surd(bb+1)+z^n) \]
+Fiat, id quod ob $b$ quantitatem positivam semper fieri potest $\surd(bb+1)+b=a^n$, \& $\surd(bb+1)-b=b^n$ ita ut sit
+$ab=1$;\note{Here and in the next problem too $b$ stands for two different quantities.} hincque nascetur ista æquatio:
+\[ 0=(a^n-z^n)(b^n+z^n) \]
+Prioris factoris $a^n-z^n$ factores trinomiales reales omnes continentur in hac forma $aa-2az\,\cosA\dfrac{2k}n\pi+zz$, posterioris vero
+in hac: $bb-2bz\,\cosA\dfrac{2k-1}n\pi+zz$, omnesque factores habebuntur, si in priori loco $2k$ omnes numeri pares 0, 2, 4, 6, \&c. in
+posteriori vero loco $2k-1$ omnes impares 1, 3, 5, 7, \&c. numerum $n$ non excedentes successive substituantur. Ex his ergo factoribus
+cognitis integrale quæsitum colligitur:
+\[ y=\left\{\begin{aligned}
+&Ae^{ax}+\tn aB{\frac2n\pi}B\\
+&+\tn aC{\frac4n\pi}C\\
+&+\tn aD{\frac6n\pi}D+\etc
+\end{aligned}\right. \]
+\page[42]{234}
+\[ y=\left\{\begin{aligned}
+&\tn b\alpha{\frac1n\pi}a+\tn b\beta{\frac3n\pi}b\\
+&+\tn b\gamma{\frac5n\pi}c+\etc
+\end{aligned}\right. \]
+\begin{center}Q.\ E.\ J.\note{The two braces, on two pages, are the two parts of one sum, as in the other problems.}\end{center}
+
+\head{Problema.\ 7.}
+
+§. XLV. Si proposita fuerit æquatio differentialis gradus indefiniti $2n$ hæc:
+$0=y-\dfrac{2bd^ny}{dx^n}-\dfrac{d^{2n}y}{dx^{2n}}$, in qua positum est elementum $dx$ constans: ejus integrale invenire.
+
+\begin{center}Solutio.\end{center}\nopagebreak
+
+Per substitutionem per regulam supra datam faciendam nascitur hinc ista æquatio algebraica ordinis $2n$:
+\[ 0=1-2bz^n-z^{2n} \]
+quæ primum in hos duos factores reales discerpitur
+\[ 0=(-b+\surd(bb+1)-z^n)(b+\surd(bb+1)+z^n) \]
+Ob $b$ quantitatem positivam ponatur $\surd(bb+1)+b=a^n$ \& $\sic{(bb+1)}-b=b^n$;\note{Read $\surd(bb+1)-b=b^n$.} ita ut sit $ab=1$.
+Atque sequens habebitur æquatio resolvenda:
+\[ 0=(a^n+z^n)(b^n-z^n) \]
+cujus prioris factoris $a^n+z^n$ omnes factores trinomiales continentur in hac forma: $aa-2az\,\cosA\dfrac{2k-1}n\pi+zz$
+po\page[43]{235}sterioris vero in hac: $bb-2bz\,\cosA\dfrac{2k}n\pi+zz$; omnesque factores habebuntur, si in illa forma ponantur
+successive omnes numeri impares 1, 3, 5, 7, \&c. loco $2k-1$; in hac vero loco $2k$ omnes numeri pares 0, 2, 4, 6, \&c. numero $n$ non
+majores. Ex his itaque factoribus colligetur \sic{intetegrale}\note{For \emph{integrale}; the word is broken at the end of a line. In the
+formula a $+$ is wanting before $\alpha e^{bx}$, where the second part of the sum begins on a new line.} quæsitum \& completum:
+\begin{align*}
+y={}&\tn aA{\frac1n\pi}A\\
+&+\tn aB{\frac3n\pi}B\\
+&+\tn aC{\frac5n\pi}C+\etc\\
+&\supplied{+}\,\alpha e^{bx}+\tn b\beta{\frac2n\pi}b\\
+&+\tn b\gamma{\frac4n\pi}c\\
+&+\tn b\delta{\frac6n\pi}d+\etc
+\end{align*}
+\begin{center}Q.\ E.\ J.\end{center}
+
+\head{\page[44]{236}Problema VIII.}
+
+§. \sic{XLVIII}. Si proposita fuerit hæc æquatio gradus indefiniti:\note{The number of the section should be XLVI; in the equation read
+$dx^n$ under $2bd^ny$.} $0=y+\dfrac{2bd^ny}{\sic{dx^{2n}}}+\dfrac{d^{2n}y}{dx^{2n}}$, posito elemento $dx$ constante, \& existente $bb<1$.
+ejus integrale completum invenire.
+
+\begin{center}Solutio.\end{center}\nopagebreak
+
+Æquatio algebraica ordinis $2n$ quæ hinc oritur est $0=1+2bz^n+z^{2n}$, ad cujus factores trinomiales reales omnes inveniendos,
+capiatur in circulo, cujus radius $=1$ arcus $\omega$ cujus cosinus sit $=b$, ita ut sit $b=\cosA\omega$. Arcu hoc invento unusquisque
+factor trinomialis continebitur in hac forma:
+\[ 1-2z\,\cosA\frac{k\pi-\omega}n+zz \]
+substituendo loco $k$ omnes numeros impares 1, 3, 5, 7, $\cdots\cdots$ $(2n-1)$; ita ut horum factorum numerus futurus sit $n$, uti
+numerus dimensionum requirit. Ex his igitur factoribus cognitis reperietur secundum præcepta data integrale quæsitum æquationis
+propositæ:
+\begin{align*}
+y={}&\tm\alpha{\frac{\pi-\omega}n}a\\
+&+\tm\beta{\frac{3\pi-\omega}n}b\\
+&+\tm\gamma{\frac{5\pi-\omega}n}c\\
+&+\cdots\cdots+\nu e^{x\,\cosA\frac{(2n-1)\pi-\omega}n}\sinA\bigl(x\,\sinA\tfrac{(2n-1)\pi-\omega}n+\sic{n}\bigr)
+\end{align*}
+\page[45]{237}Numerus scilicet membrorum hoc integrale constituentium est $n$, indeque numerus constantium arbitrariarum ingredientium est $2n$, uti
+gradus differentialium æquationis propositæ requirit.\note{The last constant of the formula, an italic $n$ in the print, should be the
+German letter $\mathfrak n$, as on p.~238. Page~237 begins in the second member, after $\sinA$.} Q.\ E.\ J.
+
+\head{Problema.\ IX.}
+
+§. XLVII. Existente iterum $bb<1$. si proposita fuerit hæc æquatio differentialis gradus indefiniti $2n$:
+$0=y-\dfrac{2bd^ny}{dx^n}+\dfrac{d^{2n}y}{dx^{2n}}$, sumto elemento $dx$ constante, ejus integrale completum invenire.
+
+\begin{center}Solutio.\end{center}\nopagebreak
+
+Æquatio algebraica, quæ secundum præcepta tradita hinc deducitur, est $0=1-2bz^n+z^{2n}$, cujus singuli factores trinomiales reales,
+quorum numerus est $n$ continentur in hac forma generali:
+\[ 1-2z\,\cosA\frac{\sic{h}\pi-\omega}n+zz \]
+\page[46]{238}si loco $k$ successive omnes numeri pares 2, 4, 6, 8, \&c. usque ad $2n$ inclusive substituantur.\note{In the formula read
+$k\pi-\omega$ for $h\pi-\omega$.} Denotat hic autem uti ante $\omega$ arcum circuli, cujus cosinus est $b$, qui ob $b<1$. semper assignari
+potest, ita ut sit $b=\cosA\omega$. Cognitis autem factoribus omnibus æquationis $0=1-2bz^n+z^{2n}$, æquationis differentialis
+propositæ integrale completum erit:
+\begin{align*}
+y={}&\tm\alpha{\frac{2\pi-\omega}n}a\\
+&+\tm\beta{\frac{4\pi-\omega}n}b\\
+&+\tm\gamma{\frac{6\pi-\omega}n}c\\
+&+\tm\delta{\frac{8\pi-\omega}n}d\\
+&+\cdots\cdots\tm\nu{\frac{2n\pi-\omega}n}n
+\end{align*}
+Ingrediuntur enim in hanc expressionem $2n$ constantes arbitrariæ. Q.\ E.\ J.
+
+\head{\page[47]{239}Problema.\ X.}
+
+§. XLVIII. Si proposita fuerit æquatio differentialis indefiniti gradus hæc:
+$0=y\pm\dfrac{2d^ny}{dx^n}+\dfrac{d^{2n}y}{dx^{2n}}$ in qua differentiale $dx$ positum est constans: ejus integrale invenire.
+
+\begin{center}Solutio.\end{center}\nopagebreak
+
+Æquatio algebraica quæ hinc formatur est: $0=1\pm2z^n+z^{2n}=(1\pm z^n)^2$, quæ cum sit quadratum omnes ejus factores erunt quadrati: pro
+signo ergo superiori hæc forma $\Bigl(1-2z\,\cosA\dfrac{2k-1}n\pi+zz\Bigr)^2$ omnes continet factores; pro signo inferiori autem hæc
+forma $\Bigl(1-2z\,\cosA\dfrac{2k}n\pi+zz\Bigr)^2$. Ex his factoribus cognitis reperietur pro signo inferiori seu æquationis
+$0=y-\dfrac{2d^ny}{dx^n}+\dfrac{d^{2n}y}{dx^{2n}}$ integrale completum:
+\[ y=\left\{\begin{aligned}
+&Ae^x+\tm B{\frac2n\pi}B\\
+&\quad+\tm C{\frac4n\pi}C+\etc\\
+&\alpha xe^x+\tm{\beta x}{\frac2n\pi}b\\
+&\quad+\tm{\gamma x}{\frac4n\pi}c+\etc
+\end{aligned}\right. \]
+\page[48]{240}Hujus vero æquationis $0=y+\dfrac{2d^ny}{dx^n}+\dfrac{d^{2n}y}{dx^{2n}}$ integrale erit
+\[ y=\left\{\begin{aligned}
+&\tm A{\frac1n\pi}A\\
+&+\tm B{\frac3n\pi}B\\
+&+\tm C{\frac5n\pi}C+\etc\\
+&\tm{\alpha x}{\frac1n\pi}a\\
+&+\tm{\beta x}{\frac3n\pi}b\\
+&\supplied{+}\,\tm{\gamma x}{\frac5n\pi}c+\etc
+\end{aligned}\right. \]
+\begin{center}Q.\ E.\ J.\end{center}
+
+§. XLIX. Ex his allatis exemplis jam abunde perspicitur quemadmodum omnes æquationes differentiales cujus\page[49]{241}cunque gradus,
+quæ quidem contineantur in hac forma
+\[ 0=Ay+\frac{B\,dy}{dx}+\frac{C\,ddy}{dx^2}+\D D3y+\D E4y+\etc \]
+denotantibus litteris $A$, $B$, $C$, $D$, \&c. coefficientes constantes, tractari; earum integralia completa inveniri oporteat. Unica
+nimirum difficultas residet in resolutione æquationum algebraicarum in factores reales sive simplices sive trinomiales; quam autem in
+hoc negotio, quippe ab algebra pendentem merito tanquam datam assumere possumus. At vero hæc eadem methodus adhiberi potest quoque in
+æquationibus hujusmodi, quarum termini in infinitum progrediuntur, dummodo æquationum algebraicarum, quæ inde formantur, omnes assignari
+queant radices. Hunc igitur usum unico exemplo declarabimus, alia forte occasione hanc æquationum differentialium infiniti gradus
+integrationem fusius exposituri.
+
+\head{Problema.\ XI.}
+
+§. L. Si proposita fuerit ista æquatio differentialis in infinitum excurrens:
+\[ 0=y-\frac{ddy}{2dx^2}+\frac{d^4y}{24dx^4}-\frac{d^6y}{720dx^6}+\frac{d^8y}{40320dx^8}-\etc \]
+in qua differentiale $dx$ positum est constans; ejus integrale completum invenire.
+
+\begin{center}Solutio.\end{center}\nopagebreak
+
+Scripto $1$ pro $y$, \& $z^k$ pro differentiali cujusvis gradus \page[50]{242}$\dfrac{d^ky}{dx^k}$, orietur ista æquatio in infinitum
+excurrens
+\[ 0=1-\frac{z^2}{1\cdot2}+\frac{z^4}{1\cdot2\cdot3\cdot4}-\frac{z^6}{1\cdot2\cdot3\cdot4\cdot5\cdot6}+\frac{z^8}{1\cdot2\cdots8}-\etc \]
+quæ convenit cum hac $0=\cosA z$. Hujus ergo æquationis radices sunt omnes arcus circuli radii $=1$; quorum cosinus evanescunt. Quocirca
+omnes possibiles valores ipsius $z$ erunt sequentes:
+\[ \pm\frac\pi2;\quad\pm\frac{3\pi}2;\quad\pm\frac{5\pi}2;\quad\pm\frac{7\pi}2;\quad\pm\frac{9\pi}2\quad\etc \]
+His igitur radicibus ac proinde divisoribus simplicibus æquationis illius cognitis, qui omnes sunt reales; æquationis differentialis
+propositæ integrale completum erit:\note{In the second exponent read $2$ for the denominator $x$.}
+\begin{align*}
+y={}&\alpha e^{\frac{\pi x}2}+\mathfrak a e^{\frac{-\pi x}{\sic{x}}}+\beta e^{\frac{3\pi x}2}+\mathfrak b e^{\frac{-3\pi x}2}
++\gamma e^{\frac{5\pi x}2}+\mathfrak c e^{\frac{-5\pi x}2}\\
+&+\delta e^{\frac{7\pi x}2}+\mathfrak d e^{\frac{-7\pi x}2}+\etc\text{ in infinitum.}
+\end{align*}
+Atque unus quisque terminus seorsim sumtus, vel plures juncti dabunt integrale particulare æquationis differentialis propositæ. Q.\ E.\ J.
+\end{document}

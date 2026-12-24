@@ -1,0 +1,1302 @@
+% Transcription — Leonhard Euler, E472, « Commentatio hypothetica de periculo, a nimia cometae appropinquatione metuendo »,
+% Novi Commentarii academiae scientiarum Petropolitanae 19 (1774, publ. 1775), pp. 499–548; Opera Omnia II.29, pp. 293–335
+% (Euler Archive page, read 2026-12-24).
+% From the scan of the original printing: Euler Archive, https://scholarlycommons.pacific.edu/euler-works/472/
+% (archives/E472.pdf, 50 PDF pages: PDF p. n = p. n+498; running heads checked, no page missing). Table XXIV with figures 1–4 is
+% not in the scan.
+% Pass: Claude, 2026-12-24 — first pass, unchecked against the scan by a human.
+% Pages 509–516 were first typed without the page images open (only some formulas in view), then compared with them.
+% Second reading: all 50 page images reopened beside the text, formulas and numbers included.
+% Normalised: long s; words broken across lines and pages joined; ligatures; the sign of Aries set as an upsilon; the vinculum of the
+% roots as printed, and none where the print has none; in numbers the comma, printed now and then as a point or left out, kept as printed;
+% capital letters of quantities, upright in the print, set in italics. In the logarithmic reckonings "a" is the preposition (from), "s." and
+% "subtr." subtract; 10 is thrown out of the characteristics; the rows of the three columns are aligned to one another.
+% Doubtful: digits under a blot (pp. 524, 526, 527, 529, 532, 533) read by the calculation; the tiny fractions of p. 547.
+% Checked: every formula by hand; every step of the numerical integration (§§. 23–34) recomputed from Euler's own elements, with all
+% logarithms; the orbits of §§. 52–55; Euler's four equations integrated accurately (Runge-Kutta, variable step) from the values of §. 23.
+% Not checked: the mass ratio and the parallax taken over by Euler; the figures; the Opera Omnia text.
+% Slips and errors that seem Euler's own (each in a note):
+% – §. 28, p. 525: the mutual action after the meeting is said to cancel that before it. True only for a comet passing through the earth's
+%   centre. From his values at the epoch the centres would be 2 semidiameters apart, in contact, at 1,9970 days.
+% – §§. 52–55: the changes found in the orbits (earth's year longer by 7 hours, comet's period 2716 years) come from the finite steps:
+%   the same steps without any mutual action give 24019 for 24012,7 and a period still longer than the comet's 2716 years.
+% – slips of reckoning carried on: p. 520 lv used for lx; p. 522 sign of 0,213 in dY'; ddx 7,666 for 7,580; p. 524 Y 799,943 for 799,949;
+%   p. 528 l(y-Y); p. 531 dX 17,792 for 17,729 and dx 586,685 for 586,985; p. 533 dy 20,372 for 20,327; p. 538 X 23943,733 for 23943,195
+%   (so the comparison of §. 38 is false in X); p. 548 2716 for 2702.
+% – pp. 503, 504: sign of the last term of the comet's second equation; p. 545 signs in phi = theta + eta - omega; sign of e.
+% Misprints kept with sic, with a note where not plain.
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\enestrom{472}
+\worktitle{Commentatio hypothetica de periculo, a nimia cometae appropinquatione metuendo}
+\source{Novi Commentarii academiae scientiarum Petropolitanae 19 (1775)}
+\pages{499}{548}
+\usepackage{graphicx}
+\newcommand{\Cos}{\operatorname{cos.}}\newcommand{\Sin}{\operatorname{sin.}}
+\newcommand{\Tang}{\operatorname{tang.}}\newcommand{\Sec}{\operatorname{sec.}}
+\newcommand{\Ar}{\Upsilon}% the sign of Aries
+\newcommand{\head}[1]{\begin{center}\large #1\end{center}}
+% the reckonings: columns "quantity = number"; \ec: a number alone, \ee: an empty pair
+\newcommand{\calc}[2]{\begin{center}\leavevmode\setlength{\arraycolsep}{2.5pt}\renewcommand{\arraystretch}{1.22}%
+  \setbox0\hbox{$\begin{array}{#1}#2\end{array}$}%
+  \ifdim\wd0>\textwidth\resizebox{\textwidth}{!}{\box0}\else\box0\fi\end{center}}
+\newcommand{\ec}{\multicolumn{1}{r@{\phantom{\,=\,}}}{}&}
+\newcommand{\ee}{\multicolumn{2}{r|}{}}
+\newcommand{\DXu}{\frac{\Delta X}{u^3}}\newcommand{\DYu}{\frac{\Delta Y}{u^3}}
+\newcommand{\Dxv}{\frac{\Delta x}{v^3}}\newcommand{\Dyv}{\frac{\Delta y}{v^3}}
+\newcommand{\dwx}{\frac{\delta(x-X)}{w^3}}\newcommand{\dwy}{\frac{\delta(y-Y)}{w^3}}
+\raggedbottom\vfuzz=1pt
+\allowdisplaybreaks
+\emergencystretch=2.5em
+\begin{document}
+\page[1]{499}\begin{center}
+{\large COMMENTATIO}\\[3pt]
+{\LARGE HYPOTHETICA}\\[3pt]
+{\large DE PERICVLO, A NIMIA COMETAE\\ APPROPINQVATIONE METVENDO.}\\[8pt]
+Auctore\\[2pt]
+\textit{L. EVLERO.}
+\end{center}
+
+\noindent Cum haec quaestio sine dubio maximi sit momenti, neque tamen ob summas calculi difficultates quicquam certi adhuc definiri
+potuerit, laborem haud ingratum me suscepturum esse arbitror, si hypothetice casum finxero, quo cometa proxime ad terram esset
+accessurus; atque omnes mutationes, \sic{quos} tam terra quam cometa in motu forent passuri, accuratius determinauero. Quod quo facilius
+exsequi liceat, cometam in ipso plano eclipticae moueri assumam, vt saltem difficultates calculi ex diuersitate planorum oriundas
+remoueam. Hunc in finem ante omnia formulas generales pro motu tam cometae quam terrae quatenus in se inuicem agunt perpendi conueniet.
+
+\figureplace{T. XXIV. Fig. 1 (named in the margin; the plate is not in the scan): the sun $S$, the earth $T$ and the comet $Z$, the fixed
+direction $S\Ar$ and the perpendiculars $TX$, $Zx$}
+
+\S.~1. Sit igitur $S$ centrum solis pro fixo habendum, eiusque massa sit $=A$; tum vero ad tempus quodcunque $=t$ reperiatur centrum terrae
+in $T$, cometa vero in $Z$, ac ponatur massa terrae $=B$, cometae autem $=C$: vbi ex parallaxi solis nuper
+ac\page[2]{500}curatissime determinata compertum est esse propemodum $A:B=360000:1$. Iam ponantur distantiae a Sole $ST=u$ et $SZ=v$; at
+distantiae terram inter et cometam $TZ=w$. Et assumta directione fixa $S\Ar$, quae in plano eclipticae ad initium arietis tendat, ad eam ex
+$T$ et $Z$ perpendicula demittantur $TX$ et $Zx$, vocenturque coordinatae pro terra $SX=X$ et $XT=Y$; at pro cometa $Sx=x$ et $xZ=y$.
+Praeterea ponantur anguli $\Ar ST=\varphi$ et $\Ar SZ=\omega$, vt hinc obtineamus coordinatas
+\[SX=X=u\Cos\varphi\ \text{et}\ XT=Y=u\Sin\varphi.\]
+Tum vero
+\[Sx=x=v\Cos\omega\ \text{et}\ xZ=y=v\Sin\omega,\]
+hincque duplici modo erit
+\[TZ=w=\surd\overline{(x-X)^2+(y-Y)^2};\]
+deinde vero etiam
+\[w=\surd\overline{uu+vv-2uv\Cos(\omega-\varphi)}.\]
+
+\S.~2. His constitutis erit vis qua sol terram attrahit $=\frac{A}{uu}$, vnde oritur vis secundum
+\[XS=\frac{AX}{u^3}=\frac{A\Cos\varphi}{uu}\ \text{et vis secundum}\ TX=\frac{AY}{u^3}=\frac{A\Sin\varphi}{uu}.\]
+Deinde quia cometa ad solem vrgetur vi $\frac{A}{vv}$, hinc nascentur vires secundum
+\[xS=\frac{Ax}{v^3}=\frac{A\Cos\omega}{vv}\ \text{et secundum}\ Zx=\frac{Ay}{v^3}=\frac{A\Sin\omega}{vv}.\]
+Porro quia terra trahitur versus cometam in $Z$ vi $=\frac{C}{ww}$, hinc oritur vis secundum
+\begin{align*}
+SX&=\frac{C(x-X)}{w^3}=\frac{C(v\Cos\omega-u\Cos\varphi)}{w^3},\ \text{et vis secundum}\\
+XT&=\frac{C(y-Y)}{w^3}=\frac{C(v\Sin\omega-u\Sin\varphi)}{w^3}.
+\end{align*}
+\page[3]{501}Vicissim autem cometa ad terram vrgetur vi $=\frac{B}{ww}$, vnde nascitur vis secundum
+\begin{align*}
+xS&=\frac{B(x-X)}{w^3}=\frac{B(v\Cos\omega-u\Cos\varphi)}{w^3}\ \text{et secundum}\\
+Zx&=\frac{B(y-Y)}{w^3}=\frac{B(v\Sin\omega-u\Sin\varphi)}{w^3}.
+\end{align*}
+His igitur viribus coniunctis terra sollicitabitur his viribus acceleratricibus:
+\begin{align*}
+&\text{vi secundum }XS=\frac{A\Cos\varphi}{uu}-\frac{C(v\Cos\omega-u\Cos\varphi)}{w^3}\\
+&\text{vi secundum }TX=\frac{A\Sin\varphi}{uu}-\frac{C(v\Sin\omega-u\Sin\varphi)}{w^3}
+\end{align*}
+cometa autem sollicitabitur
+\begin{align*}
+&\text{vi secundum }xS=\frac{A\Cos\omega}{vv}+\frac{B(v\Cos\omega-u\Cos\varphi)}{w^3}\ \text{et}\\
+&\text{vi secundum }Zx=\frac{A\Sin\omega}{vv}+\frac{B(v\Sin\omega-u\Sin\varphi)}{w^3}.
+\end{align*}
+
+\S~3. Quia vero etiam sol ad terram trahitur vi secundum $ST=\frac{B}{uu}$, quae resoluta dat secundum directionem $SX$ vim
+$\frac{B\Cos\varphi}{uu}$ et secundum directionem $XT$ vim $\frac{B\Sin\varphi}{uu}$, pari modo etiam sol ad cometam vrgetur vi
+$\frac{C}{vv}$, quae resoluta dat pro directione $Sx$ vim $\frac{C\Cos\omega}{vv}$ et pro directione $xZ$ vim $\frac{C\Sin\omega}{vv}$.
+Quare cum solem in quiete statuamus, has vires mutatis signis insuper ad vires quibus terra et cometa sollicitantur adiici oportet, vnde pro
+terra habebuntur vires sequentes:
+\begin{align*}
+&\text{secundum }XS\text{ vim }\frac{(A+B)\Cos\varphi}{uu}-\frac{C(v\Cos\omega-u\Cos\varphi)}{w^3}+\frac{C\Cos\omega}{vv}\\
+&\text{secundum }TX\text{ vim }\frac{(A+B)\Sin\varphi}{uu}-\frac{C(v\Sin\omega-u\Sin\varphi)}{w^3}+\frac{C\Sin\omega}{vv}.
+\end{align*}
+At vero cometa vrgebitur sequentibus viribus:
+\[\text{secundum }xS\text{ vi }\frac{(A+C)\Cos\omega}{vv}+\frac{B(v\Cos\omega-u\Cos\varphi)}{w^3}+\frac{B\Cos\varphi}{uu}\]
+\page[4]{502}
+\[\text{secundum }Zx\text{ vi }\frac{(A+C)\Sin\omega}{vv}+\frac{B(v\Sin\omega-u\Sin\varphi)}{w^3}+\frac{B\Sin\varphi}{uu}\]
+quae vires iam sunt acceleratrices, ita vt non opus sit eas per massas in quas agunt diuidere.
+
+\S.~4. His igitur viribus inuentis pro motu terrae sequentes binas adipiscimur aequationes:
+\begin{align*}
+\frac{ddX}{2g\,dt^2}&=-\frac{(A+B)\Cos\varphi}{uu}+\frac{C(v\Cos\omega-u\Cos\varphi)}{w^3}-\frac{C\Cos\omega}{vv}\\
+\frac{ddY}{2g\,dt^2}&=-\frac{(A+B)\Sin\varphi}{uu}+\frac{C(v\Sin\omega-u\Sin\varphi)}{w^3}-\frac{C\Sin\omega}{vv}
+\end{align*}
+simili autem modo pro motu cometae habebimus sequentes duas aequationes:
+\begin{align*}
+\frac{ddx}{2g\,dt^2}&=-\frac{(A+C)\Cos\omega}{vv}-\frac{B(v\Cos\omega-u\Cos\varphi)}{w^3}-\frac{B\Cos\varphi}{uu}\\
+\frac{ddy}{2g\,dt^2}&=-\frac{(A+C)\Sin\omega}{vv}-\frac{B(v\Sin\omega-u\Sin\varphi)}{w^3}-\frac{B\Sin\varphi}{uu}.
+\end{align*}
+In his aequationibus differentio-differentialibus elementum temporis $dt$ assumtum est constans, et secundum regulas in Mechanica traditas
+$g$ denotat altitudinem lapsus grauium vno minuto secundo, si quidem tempora in minutis secundis exprimere velimus; qui computus cum hic
+foret nimis prolixus, mox aliam temporum mensuram introducemus, ex motu scilicet terrae medio petitam.
+
+\S.~5. Quoniam autem hic coordinatas orthogonales $X$, $Y$ et $x$, $y$ ideo in calculum induximus, vt principia motus in Mechanica tradita,
+quae ad certas directiones fixas respiciunt, applicare licuerit, nunc in gratiam calculi astronomici eas iterum elidi conueniet; quem in
+finem pro terra sequentibus combinationibus vtamur:
+
+\page[5]{503}
+\begin{align*}
+\text{I. }\frac{ddX\Cos\varphi+ddY\Sin\varphi}{2g\,dt^2}&=-\frac{(A+B)}{uu}+\frac{C(v\Cos(\omega-\varphi)-u)}{w^3}-\frac{C\Cos(\omega-\varphi)}{vv}\\
+\text{II. }\frac{ddY\Cos\varphi-ddX\Sin\varphi}{2g\,dt^2}&=\frac{Cv\Sin(\omega-\varphi)}{w^3}-\frac{C\Sin(\omega-\varphi)}{vv}.
+\end{align*}
+Simili modo pro cometa adhibeamus sequentes combinationes:
+\begin{align*}
+\text{I. }\frac{ddx\Cos\omega+ddy\Sin\omega}{2g\,dt^2}&=-\frac{(A+C)}{vv}-\frac{B(v-u\Cos(\omega-\varphi)}{w^3}-\frac{B\Cos(\omega-\varphi)}{uu}\\
+\text{II. }\frac{ddy\Cos\omega-ddx\Sin\omega}{2g\,dt^2}&=-\frac{Bu\Sin(\omega-\varphi)}{w^3}\sic{-}\frac{B\Sin(\omega-\varphi)}{uu}.
+\end{align*}
+
+\S.~6. Verum\note{In the last equation, and again in §.~7, the last term should have the sign $+$: from the equations of §.~4,
+$-\frac{B}{uu}(\Sin\varphi\Cos\omega-\Cos\varphi\Sin\omega)=+\frac{B\Sin(\omega-\varphi)}{uu}$. In I the bracket after
+$\Cos(\omega-\varphi)$ is not closed, here and in §.~7. The slip has no effect in §.~12, where the action of the earth is left out.} ad
+literas $X$, $Y$, $x$ et $y$ penitus extrudendas notemus esse
+\[X\Cos\varphi+Y\Sin\varphi=u\ \text{et}\ Y\Cos\varphi-X\Sin\varphi=0,\]
+hinc differentiando erit
+\[dX\Cos\varphi+dY\Sin\varphi-X\,d\varphi\Sin\varphi+Y\,d\varphi\Cos\varphi=du\]
+hincque
+\begin{align*}
+&dX\Cos\varphi+dY\Sin\varphi=du.\ \text{Deinde}\\
+&dY\Cos\varphi-dX\Sin\varphi-Y\,d\varphi\Sin\varphi-X\,d\varphi\Cos\varphi=0,\ \text{ergo}\\
+&dY\Cos\varphi-dX\Sin\varphi=+u\,d\varphi,
+\end{align*}
+Ac denuo differentiando fiet
+\[ddX\Cos\varphi+ddY\Sin\varphi-dX\,d\varphi\Sin\varphi+dY\,d\varphi\Cos\varphi=ddu,\]
+ergo
+\begin{align*}
+&ddX\Cos\varphi+ddY\Sin\varphi=ddu-u\,d\varphi^2.\ \text{Porro}\\
+&ddY\Cos\varphi-ddX\Sin\varphi=\sic{u\,d\varphi}+dY\,d\varphi\Sin\varphi+\sic{dx}\,d\varphi\Cos\varphi
+\end{align*}
+siue\note{Read $u\,dd\varphi+du\,d\varphi+dY\,d\varphi\Sin\varphi+dX\,d\varphi\Cos\varphi$; the next line is right.}
+\[ddY\Cos\varphi-ddX\Sin\varphi=u\,dd\varphi+2\,du\,d\varphi.\]
+His igitur valoribus substitutis pro motu terrae has duas obtinebimus aequationes:
+\begin{align*}
+\text{I. }\frac{ddu-u\,d\varphi^2}{2g\,dt^2}&=-\frac{(A+B)}{uu}+\frac{C(v\Cos(\omega-\varphi)-u)}{w^3}-\frac{C\Cos(\omega-\varphi)}{vv}\\
+\text{II. }\frac{u\,dd\varphi+2\,du\,d\varphi}{2g\,dt^2}&=\frac{Cv\Sin(\omega-\varphi)}{w^3}-\frac{C\Sin(\omega-\varphi)}{vv}.
+\end{align*}
+
+\page[6]{504}\S.~7. Simili modo pro cometa cum sit
+\[x\Cos\omega+y\Sin\omega=v\ \text{et}\ y\Cos\omega-x\Sin\omega=0\]
+erit differentiando
+\[dx\Cos\omega+dy\Sin\omega=dv\ \text{et}\ dy\Cos\omega-dx\Sin\omega=v\,d\omega\]
+ac denuo differentiando
+\begin{align*}
+&ddx\Cos\omega+ddy\Sin\omega=ddv-v\,d\omega^2\ \text{et}\\
+&ddy\Cos\omega-ddx\Sin\omega=v\,dd\omega+2\,dv\,d\omega
+\end{align*}
+vnde motus cometae his sequentibus aequationibus exprimetur:
+\begin{align*}
+\frac{ddv-v\,d\omega^2}{2g\,dt^2}&=-\frac{(A+C)}{vv}-\frac{B(v-u\Cos(\omega-\varphi)}{w^3}-\frac{B\Cos(\omega-\varphi)}{uu}\\
+\frac{v\,dd\omega+2\,dv\,d\omega}{2g\,dt^2}&=-\frac{Bu\Sin(\omega-\varphi)}{w^3}\sic{-}\frac{B\Sin(\omega-\varphi)}{uu}.
+\end{align*}
+Sicque omnia reducuntur ad binas distantias $u$ et $v$ et binos angulos $\varphi$ et $\omega$, quae ad quoduis tempus determinari oportet.
+
+\S.~8. Quod si vero omnia potius per ipsas coordinatas $X$, $Y$ et $x$, $y$ exprimere malimus, ita vt sit
+\[u=\surd\overline{X^2+Y^2};\ v=\surd\overline{xx+yy}\ \text{et}\ \sic{\omega}=\surd\overline{(x-X\supplied{)}^2+(y-Y)^2};\]
+tum\note{Read $w$ for $\omega$.} vero pro angulis
+\[\Cos\varphi=\frac Xu,\quad\Sin\varphi=\frac Yu,\quad\Cos\omega=\frac xv,\quad\Sin\omega=\frac yv\]
+aequationes immediate ex principiis mechanicis deductae dabunt primo pro terra
+\begin{align*}
+\frac{ddX}{2g\,dt^2}&=-\frac{(A+B)X}{u^3}+\frac{C(x-X)}{w^3}-\frac{Cx}{v^3}\\
+\frac{ddY}{2g\,dt^2}&=-\frac{(A+B)Y}{u^3}+\frac{C(y-Y)}{w^3}-\frac{Cy}{v^3}
+\end{align*}
+similique modo pro motu cometae
+\begin{align*}
+\frac{ddx}{2g\,dt^2}&=-\frac{(A+C)x}{v^3}-\frac{B(x-X)}{w^3}-\frac{BX}{u^3}\\
+\frac{ddy}{2g\,dt^2}&=-\frac{(A+C)y}{v^3}-\frac{B(y-Y)}{w^3}-\frac{BY}{u^3}.
+\end{align*}
+
+\page[7]{505}\S.~9. Praemissis igitur his formulis generalibus, quibus tam motus terrae quam cometae ob actionem mutuam perturbatur, vtrumque
+motum seorsim neglecta actione mutua euoluamus, et cursum cometae in plano eclipticae ita instituamus, vt, vbi per orbitam terrae est
+transiturus, ibi simul ipsam terram offendat, et quasi contingat. Ante vero quam hoc eueniat, cum cometa iam terrae ita
+\sic{apropinquauerit}, vt actio mutua iam satis notabilis euadat ac fortasse actionem Solis superet, tum nobis erit inuestigandum, quantam
+mutationem vterque motus sit subiturus, vt inde Phaenomena definire liceat, quae tam ante quam post hanc coniunctionem apparere debeant.
+
+\S.~10. Primo igitur cum inaequalitates motus terrae ex excentricitate oriundae nihil ad hanc inuestigationem conferant, ipsam terram in
+circulo circa solem motu vniformi circumferri assumamus, cuius circuli radius sit distantia media terrae a sole $=a$; tum vero tempore $t$
+circa solem conficiat angulum $=\vartheta$, quem pro tempore vnius diei nouimus esse $=59'.\,8''$ siue in partibus radii spatium
+$=0{,}017204$, posito scilicet sinu toto $=1$. Quamobrem reiectis terminis ab actione cometae ortis habebimus primo eius distantiam a sole
+$u=a$, tum vero pro tempore $t$ angulum $\varphi=\vartheta$; quibus valoribus substitutis formulae (\S.~6.) datae ob $dd\varphi=dd\vartheta=0$,
+quia motus est vniformis, erunt
+\[\text{prima }-\frac{a\,d\vartheta^2}{2g\,dt^2}=-\frac{A+B}{aa}\ \text{altera vero }0=0.\]
+\page[8]{506}Hinc igitur loco temporis $t$ angulum seu arcum $\vartheta$ in calculum introducere poterimus, dum ex ista aequalitate obtinemus
+$2g\,dt^2=\frac{a^3d\vartheta^2}{A+B}$; quare si hunc valorem introducamus, et aequationes generales per $2g\,dt^2$ multiplicemus, eae
+sequentes formas induent:
+\begin{align*}
+\text{I. }ddu-u\,d\varphi^2&=-\frac{a^3d\vartheta^2}{uu}+\frac{a^3C\,d\vartheta^2(v\Cos(\omega-\varphi)-u)}{w^3(A+B)}
+  -\frac{a^3C\,d\vartheta^2\Cos(\omega-\varphi)}{vv(A+B)}\\
+\text{II. }u\,dd\varphi+2\,du\,d\varphi&=\frac{a^3Cv\,d\vartheta^2\Sin(\omega-\varphi)}{w^3(A+B)}-\frac{Ca^3d\vartheta^2\Sin(\omega-\varphi)}{vv(A+B)}.
+\end{align*}
+Quia autem massa $C$ prae massa solis $A$ est quam minima, ponamus breuitatis gratia fractionem $\frac{C}{A+B}=m$, vt habeamus has
+aequationes:
+\begin{align*}
+\text{I. }ddu-u\,d\varphi^2&=-\frac{a^3d\vartheta^2}{uu}+\frac{ma^3d\vartheta^2(v\Cos(\omega-\varphi)-u)}{w^3}
+  -\frac{ma^3d\vartheta^2\Cos(\omega-\varphi)}{vv}\\
+\text{II. }u\,dd\varphi+2\,du\,d\varphi&=\frac{ma^3\supplied{v}\,d\vartheta^2\Sin(\omega-\varphi)}{w^3}-\frac{ma^3d\vartheta^2\Sin(\omega-\varphi)}{vv}.
+\end{align*}
+
+\S.~11. At si ipsas coordinatas $X$ et $Y$ in calculo retinere velimus, aequationes supra \S.~8. exhibitae, si etiam per $2g\,dt^2$
+multiplicentur induent has formas:
+\begin{align*}
+ddX&=-\frac{a^3X\,d\vartheta^2}{u^3}+\frac{ma^3d\vartheta^2(x-X)}{w^3}-\frac{ma^3x\,d\vartheta^2}{v^3}\\
+ddY&=-\frac{a^3Y\,d\vartheta^2}{u^3}+\frac{ma^3d\vartheta^2(y-Y)}{w^3}-\frac{ma^3y\,d\vartheta^2}{v^3}
+\end{align*}
+hae scilicet aequationes erunt euoluendae, postquam actio mutua terram inter et cometam sensibilis fieri coeperit; ante vero hunc
+terminum, quamdiu motus terrae adhuc fuerit vniformis, ob $u=a$ et $\varphi=\vartheta$, erit $X=a\Cos\vartheta$ et $Y=a\Sin\vartheta$,
+hincque porro $\frac{dX}{d\vartheta}=-a\Sin\vartheta$ et $\frac{dY}{d\vartheta}=a\Cos\vartheta$; vbi istae formulae
+$\frac{dX}{d\vartheta}$ et $\frac{dY}{d\vartheta}$ denotant celeritates terrae secundum directionem coordinatarum; vnde ipso momento, quo
+terra per di\page[9]{507}rectionem fixam $S\Ar$ transit, quandoquidem in hoc loco actionem cometae incipere statuemus, erit
+\[X=a,\ Y=0\ \text{et}\ \frac{dX}{d\vartheta}=0\ \text{et}\ \frac{dY}{d\vartheta}=a.\]
+
+\S.~12. Nunc vero pro motu cometae in plano eclipticae, quo calculus simplicior reddatur, ponamus cometam recta versus solem cursum suum
+tendere, quoniam obliquitas cursus ad nostrum institutum nihil confert. Hoc modo remota actione terrae angulus $\Ar SZ=\omega$ erit constans
+puta $=\alpha$, vnde aequationes pro cometa (\S.~7.) erunt
+\[\frac{ddv}{2g\,dt^2}=-\frac{A+C}{vv}\ \text{et}\ 0=0,\]
+vnde si loco $2g\,dt^2$ valorem supra stabilitum substituamus habebimus
+\[ddv=-\frac{a^3d\vartheta^2(A+C)}{vv(A+B)};\]
+quia vero massa $A$ prae $B$ et $C$ est quasi infinita, erit
+\[\frac{A+C}{A+B}=1,\ \text{ideoque}\ ddv=-\frac{a^3d\vartheta^2}{vv},\]
+qua aequatione motus cometae per lineam rectam $ZS$ exprimitur. Eam igitur per $2dv$ multiplicemus et integremus, atque ob $d\vartheta$
+constans obtinebimus
+\[dv^2=\frac{2a^3d\vartheta^2}{v},\ \text{siue}\ \frac{dv^2}{d\vartheta^2}=\frac{2a^3}{v}+C,\]
+vbi $\frac{dv}{d\vartheta}$ denotat celeritatem, qua cometa a sole recederet. Verum ex theoria cometarum constat, eos ita moueri ac si ex
+distantia infinita motum incepissent; vnde patet, constantem hanc esse $=0$; quare cum cometam ad solem accedere assumamus eius celeritas
+erit $\frac{dv}{d\vartheta}=-\surd\frac{2a^3}{v}$.
+
+\figureplace{T. XXIV. Fig. 2 (named in the margin of p. 508, partly cut off in the scan): the earth going from $B$ to $O$ on its circle, the
+comet from $C$ to $O$ on the straight line $CS$}
+
+\page[10]{508}\S.~13. Pro motu autem penitus determinando ex hac aequatione deducimus $d\vartheta=-\frac{dv\surd v}{\surd2a^3}$, cuius integrale
+est $\vartheta=C-\frac{2v\surd v}{3\surd2a^3}$. Ad constantem autem determinandam ponamus initio, quo terra transiit per directionem fixam
+$S\Ar$ in puncto $B$ (quoniam hoc tempore actionem mutuam incipere deinceps statuemus) cometam fuisse in $C$, existente distantia $SC=c$,
+ac tempus quo ex $C$ in $Z$ vsque perueniet erit $\vartheta=\frac{2c\surd c-2v\surd v}{3\surd2a^3}$. Quare si iam ponatur $v=SO=a$, habebimus
+tempus, quo cometa ex $C$ vsque ad eclipticam in $O$ pertingit $=\frac{2c\surd c-2a\surd a}{3\surd2a^3}$.
+
+\S.~14. Cum igitur angulus \sic{$BOC$}\note{Read $BSC$, as at the end of this paragraph.} positus sit $=\alpha$, tempus quo terra ex $B$ ad
+eundem locum $O$ perueniet erit $\vartheta=\alpha$; necesse igitur est vt fiat
+\[\alpha=\frac{2c\surd c-2a\surd a}{3\surd2a^3},\]
+vnde colligimus
+\[2c\surd c=3\alpha\surd2a^3+2a\surd a=(3\alpha\surd2+2)a\surd a\]
+hincque nanciscimur ipsam distantiam
+\[SC=c=a\left(\frac{3\alpha}{\surd2}+1\right)^{\frac23}.\]
+Quocirca si initio statuamus terram fuisse in $B$, existente distantia $SB=a$: simul vero cometam fuisse in $C$, existente angulo
+$BSC=\alpha$, et distantia
+\[SC=c=a\left(\frac{3\alpha+\surd2}{\surd2}\right)^{\frac23}\]
+tum tam terra quam cometa ob motum proprium, neglecta scilicet mutua perturbatione, elapso tempore $=\alpha$ simul peruenient in idem
+punctum $O$, ibi\page[11]{509}que idcirco conflictum exercerent, quem autem fortasse ob actionem mutuam euitabunt, propterea quod vtriusque motus ob mutuam actionem non
+mediocriter immutabitur.
+
+\S.~15. Quod si igitur assumamus, actionem mutuam terrae et cometae tum demum fieri sensibilem, cum terra versata fuerit in puncto $B$,
+cometa autem in puncto $C$, quod temporis momentum tanquam epocham accipiamus, vnde vtrumque motum deinceps prosequamur; hinc elapso tempore
+$=\vartheta$ cometa peruenerit in $Z$, ita vt sit distantia $SZ=v$, et angulus $\Ar SZ=\omega$. Vt supra ergo demisso perpendiculo $Zx$,
+positisque coordinatis $Sx=x$ et $Zx=y$, aequationes pro motu cometae inter coordinatas $x$ et $y$ erunt sequentes, siquidem fractionem
+minimam ponamus $\frac{B}{A+B}=n$
+\begin{align*}
+ddx&=-\frac{a^3x\,d\vartheta^2}{v^3}-\frac{na^3d\vartheta^2(x-X)}{w^3}-\frac{na^3d\vartheta^2X}{u^3}\ \text{et}\\
+ddy&=-\frac{a^3y\,d\vartheta^2}{v^3}-\frac{na^3d\vartheta^2(y-Y)}{w^3}-\frac{na^3d\vartheta^2Y}{u^3}
+\end{align*}
+pro quarum aequationum resolutione notandum est, initio, quo cometa adhuc haesit in $C$, existente distantia $SC=c$ et angulo
+$\Ar SC=\alpha$, fore coordinatas $x=c\Cos\alpha$ et $y=c\Sin\alpha$. Deinde cum supra inuenerimus
+$\frac{dv}{d\vartheta}=-\frac{a\surd2a}{\surd v}$, erunt celeritates laterales pro initio
+\[\frac{dx}{d\vartheta}=\frac{dv}{d\vartheta}\Cos\alpha=-a\Cos\alpha\surd\frac{2a}{c}\ \text{et}\
+\frac{dy}{d\vartheta}\supplied{=\frac{dv}{d\vartheta}}\Sin\alpha=-a\Sin\alpha\surd\frac{2a}{c}\]
+supra vero pro eadem epocha iam pro terra dedimus
+\[X=a;\ Y=0;\ \frac{dX}{d\vartheta}=0;\ \frac{dY}{d\vartheta}=a.\]
+
+\page[12]{510}\S.~16. Nunc angulum $\alpha$ tantum accipiamus, vt tum demum actio mutua terrae et cometae euadat sensibilis, id quod ob
+summam paruitatem terrae et cometae respectu solis non ante contingere statuamus, quam duobus circiter diebus ante coniunctionem in $O$,
+quamobrem statuamus angulum
+\[BSC=\alpha=2(59'.\,8'')=1^\circ.\,58'.\,17'',\]
+cuius valor in partibus radii est $0{,}034408$; hinc igitur colligetur distantia
+\[SC=c=\left(\frac{\sic{\alpha}\alpha}{\surd2}+1\right)^{\frac23}a=1{,}048086.a\]
+vnde\note{Read $\frac{3\alpha}{\surd2}$, as in §.~14; so it was reckoned.} fit $OC=0{,}048086.a$, existente angulo
+\[BSC=1^\circ.\,58'.\,17''.\]
+Hinc igitur pro initio huius epochae habebimus
+\[x=1{,}047472.a\ \text{et}\ y=0{,}036054.a\]
+porro $\frac{dx}{d\vartheta}=-1{,}380581\,a$; $\frac{dy}{d\vartheta}=-0{,}047520\,a$.\note{Reckoned again from $\alpha=0{,}034408$:
+$x=1{,}047466.a$, $y=0{,}036055.a$, velocities $-1{,}380573$ and $-0{,}047521$.}
+
+\S.~17. Constituta igitur hac epocha, vbi terra et cometa primum in se inuicem agere concipiuntur, si ponamus hinc elapsum esse tempus
+$=\vartheta$, primo pro motu terrae sequentes binas nacti sumus aequationes:
+\begin{align*}
+ddX&=-\frac{a^3X\,d\vartheta^2}{u^3}+\frac{ma^3d\vartheta^2(x-X)}{w^3}-\frac{ma^3x\,d\vartheta^2}{v^3}\\
+ddY&=-\frac{a^3Y\,d\vartheta^2}{u^3}+\frac{ma^3d\vartheta^2(y-Y)}{w^3}-\frac{ma^3y\,d\vartheta^2}{v^3}.
+\end{align*}
+Pro motu cometae autem istas binas:
+\begin{align*}
+ddx&=-\frac{a^3x\,d\vartheta^2}{v^3}-\frac{na^3d\vartheta^2(x-X)}{w^3}-\frac{na^3X\,d\vartheta^2}{u^3}\\
+ddy&=-\frac{a^3y\,d\vartheta^2}{v^3}-\frac{na^3d\vartheta^2(y-Y)}{w^3}-\frac{na^3Y\,d\vartheta^2}{u^3}.
+\end{align*}
+\page[13]{511}Has autem aequationes non solum nullo modo integrare licet, sed etiam solita methodus appropinquandi inde petita, quod
+perturbationes tanquam minimae spectari queant, hic locum habere nequit; quandoquidem hic euenire potest, vt actio mutua terrae et cometae
+adeo superet actionem solis, cum scilicet satis prope ad se inuicem accesserint. Quamobrem alia via non superest, nisi vt per gradus satis
+exiguos vtrumque motum ex ipsis formulis differentio-differentialibus prosequamur, dum elemento temporis $d\vartheta$ successiue valores satis
+exiguos tribuemus vt hinc nullus error sit metuendus.
+
+\head{Praeparatio harum aequationum ad calculum sequentem.}
+
+\S.~18. Primum hic necesse est omnia elementa quae in has formulas ingrediuntur ad mensuras determinatas magisque cognitas reduci. Primo
+igitur distantiam terrae mediam $=a$ per semidiametros terrestres exprimamus, quoniam haec mensura maxime idonea videtur ad distantiam cometae
+a terra definiendam. Hinc ex parallaxi solis nuper inuenta statuamus $a=24000$ semidiametris terrae. Deinde cum fractio $n=\frac{B}{A+B}$ sit
+satis exacte $\frac{1}{360000}$, tribuamus cometae etiam massam terrae aequalem, vt sit quoque $m=\frac1{360000}$, atque hinc per logarithmos
+hab\supplied{e}bimus
+\[la^3=13{,}1406336,\ lma^3=lna^3=7{,}5843311.\]
+Porro autem mensura temporis, quam hic introduxi\page[14]{512}mus per angulum $\vartheta$, qui respondet motui medio terrae, nimis est
+incommoda et non satis clara; eius ergo loco potius conueniet tempus ab epocha nostra elapsum per dies naturales exprimere, quorum numerum
+ponamus $=\tau$. Tum igitur ob motum diurnum $=59'.\,8''=0{,}017204$ erit $\vartheta=0{,}017204\tau$ ideoque
+\[d\vartheta=0{,}017204\,d\tau.\]
+Quod si nunc breuitatis gratia ponamus
+\[a^3d\vartheta^2=\Delta\,d\tau^2\ \text{et}\ ma^3d\vartheta^2=na^3d\vartheta^2=\delta\,d\tau\supplied{{}^2}\]
+habebimus
+\[l\Delta=9{,}6118924\ \text{et}\ l\delta=4{,}0555899:\]
+quibus valoribus substitutis quatuor nostrae aequationes erunt:
+\begin{align*}
+ddX&=-\frac{\Delta X\,d\tau^2}{u^3}+\frac{\delta(x-X)d\tau^2}{w^3}-\frac{\delta x\,d\tau^2}{v^3}\\
+ddY&=-\frac{\Delta Y\,d\tau^2}{u^3}+\frac{\delta(y-Y)d\tau^2}{w^3}-\frac{\delta\sic{x}\,d\tau^2}{v^3}\\
+ddx&=-\frac{\Delta x\,d\tau^2}{v^3}-\frac{\delta(x-X)d\tau^2}{w^3}-\frac{\delta X\,d\tau^2}{u^3}\\
+ddy&=-\frac{\Delta\sic{Y}d\tau^2}{v^3}-\frac{\delta(y-Y)d\tau^2}{w^3}-\frac{\delta Y\,d\tau^2}{u^3}
+\end{align*}
+vbi\note{In the last term of $ddY$ and the first of $ddy$ read $y$.} membra postrema ob nimiam paruitatem tuto omitti possunt: media enim
+membra eatenus tantum in sensum veniunt, quatenus distantia continuo diminuitur.
+
+\S.~19. Haec etiam mensura temporis nobis multo clariorem ideam et mensuram celeritatum suppeditat quam ante, vbi verbi gratia
+$\frac{dX}{d\vartheta}$ exprimebat spatium quod hac celeritate percurri posset tempo\page[15]{513}re $\vartheta=1$, siue per angulum
+$\vartheta=57^\circ.\,17'$. cui respondet tempus circiter 60 dierum. Nunc igitur easdem celeritates exprimemus per formulas
+\[\frac{dX}{d\tau},\ \frac{dY}{d\tau};\ \frac{dx}{d\tau}\ \text{et}\ \frac{dy}{d\tau},\]
+quae formulae expriment spatia, quae his celeritatibus tempore vnius diei percurrentur, haecque spatia in semidiametris terrae dabuntur. His
+igitur nouis mensuris introductis, pro initio nostrae epochae nanciscemur sequentes mensuras penitus determinatas in semidiametris terrae
+expressas
+\begin{gather*}
+X=24000;\ Y=0;\ \frac{dX}{d\tau}=0,\ \frac{dY}{d\tau}=412{,}896\\
+x=25139{,}328;\ y=865{,}296\\
+\frac{dx}{d\tau}=-570{,}036\ \text{et}\ \frac{dy}{d\tau}=-19{,}621
+\end{gather*}
+his igitur praemissis sequens problema principale perpendamus.
+
+\figureplace{T. XXIV. Fig. 3 (named in the margin): the places $T$, $Z$ and the next ones, with the angles $\varphi$, $\omega$, $\psi$}
+
+\head{Problema.}
+
+\S.~20. \textit{Si ad tempus $\tau$ dierum ab epocha elapsum dentur distantiae $X$ et $Y$ pro terra, et $x$, $y$ pro cometa; tum vero etiam
+celeritates $\frac{dX}{d\tau}$ et $\frac{dY}{d\tau}$ pro terra, atque $\frac{dx}{d\tau}$ et $\frac{dy}{d\tau}$ pro cometa, inuenire pro
+tempore $\tau+d\tau$ dierum ab epocha elapso valores earundem litterarum qui sint $X'$ $Y'$ $x'$ $y'$, vna cum celeritatibus}
+\[\frac{dX'}{d\tau},\ \frac{dY'}{d\tau},\ \frac{dx'}{d\tau},\ \frac{dy'}{d\tau}.\]
+
+\head{Solutio.}
+
+Cum $d\tau$ sit elementum quod pro minimo haberi queat, erit ex natura differentialium
+\page[16]{514}
+\begin{align*}
+&X'=X+dX+\tfrac12ddX;\ Y'=Y+dY+\tfrac12ddY\\
+&x'=x+dx+\tfrac12ddx;\ y'=y+dy+\tfrac12ddy
+\end{align*}
+deinde vero pro celeritatibus
+\begin{align*}
+&\frac{dX'}{d\tau}=\frac{dX}{d\tau}+\frac{ddX}{d\tau};\ \frac{dY'}{d\tau}=\frac{dY}{d\tau}+\frac{ddY}{d\tau}\\
+&\frac{dx'}{d\tau}=\frac{dx}{d\tau}+\frac{ddx}{d\tau};\ \frac{dy'}{d\tau}=\frac{dy}{d\tau}+\frac{ddy}{d\tau}
+\end{align*}
+vbi valores differentiales secundi gradus ex nostris aequationibus supra datis elici debent. Primo igitur ex elementis datis quaeri debent
+distantiae $ST=u$ et $SZ=v$, quod commodissime fiet per angulos $BST=\varphi$ et $BSZ=\omega$, quos quidem per se nosse iuuabit: hic autem
+reperientur ex his formulis
+\[\Tang\varphi=\frac YX\ \text{et}\ \Tang\omega=\frac yx,\ \text{quibus inuentis erit}\]
+\[u=\frac{X}{\Cos\varphi}=\frac{Y}{\Sin\varphi}\ \text{et}\ v=\frac{x}{\Cos\omega}=\frac{y}{\Sin\omega}.\]
+Deinde pro distantia $TZ=w$ inuenienda ducatur axi parallela $TV$, quae erit $x-X$, et $VZ=y-Y$; tum vero ponatur angulus $VTZ=\psi$, qui
+designabit longitudinem cometae ex terra visi eritque $\Tang\psi=\frac{y-Y}{x-X}$; atque hinc obtinebitur ipsa distantia
+\[TZ=w=\frac{x-X}{\Cos\psi}=\frac{y-Y}{\Sin\psi};\]
+His autem valoribus definitis ex superioribus aequationibus habebimus
+\begin{align*}
+ddX&=-\frac{\Delta X\,d\tau^2}{u^3}+\frac{\delta(x-X)d\tau^2}{w^3}\\
+ddY&=-\frac{\Delta Y\,d\tau^2}{u^3}+\frac{\delta(y-Y)d\tau^2}{w^3}\\
+ddx&=-\frac{\Delta x\,d\tau^2}{v^3}-\frac{\delta(x-X)d\tau^2}{w^3}\\
+ddy&=-\frac{\Delta y\,d\tau^2}{v^3}-\frac{\delta(y-Y)d\tau^2}{w^3}.
+\end{align*}
+
+\page[17]{515}\S.~21. Hic autem non amplius elementum $d\tau$ pro infinite paruo habemus, sed potius ei valorem satis exiguum dabimus, quem
+tam paruum sufficit assumi, vt interea membra nostrarum aequationum nullam mutationem sensibilem subeant. Atque hic facile intelligitur,
+statim ab initio pro $d\tau$ integri vnius diei interuallum tuto assumi posse, ita vt sit $d\tau=1$; deinceps vero, cum cometa multo propius
+ad terram accesserit, interualla $d\tau$ paullatim diminui conueniet, prouti ex circumstantiis facile erit diiudicare.
+
+\S.~22. Hoc igitur modo ab ipsa nostra epocha successiue per gradus progrediamur, atque pro primo quidem spatium vnius diei assumere licebit.
+Atque hac ratione ad quoduis tempus ab epocha nostra elapsum poterimus tam situm terrae et cometae quam vtriusque motum assignare; quam ob rem
+calculum pro istis temporis interuallis hic apponamus.
+
+\head{Calculus pro ipsa epocha, vbi $\tau=0$.}
+
+\S.~23. Elementa igitur pro hoc calculo erunt:
+\[\begin{array}{r@{\,=\,}r@{\qquad}r@{\,=\,}r}
+X&24000{,}000&Y&0{,}000\\
+x&25139{,}328&y&865{,}296\\\cline{2-2}\cline{4-4}
+x-X&1139{,}328&y-Y&865{,}296\\
+dX&0\,d\tau&dY&412{,}896.d\tau\\
+dx&-570{,}036.d\tau;&dy&-19{,}621.d\tau
+\end{array}\]
+\page[18]{516}vnde statim habemus $\varphi=0$ et $u=a=24000$; tum vero $\omega=1^\circ.\,58'.\,\sic{17'}$ et $v=c=25154{,}08$. Primo igitur
+tantum quaeratur angulus $\psi$ cum distantia $w$ hoc modo:
+\calc{r@{\,=\,}r||r@{\,=\,}r}{
+\text{a }l(y-Y)&2{,}9371647&\text{ad }l(x-X)&3{,}0566489\\
+\text{subtr. }l(x-X)&3{,}0566489&\text{add. }l\Sec\psi&10{,}0988986\\\cline{2-2}\cline{4-4}
+l\Tang\psi&9{,}8805158&lw&3{,}1555475\\
+\text{ideoque }\psi&37^\circ.\,13\tfrac14\sic{''}&\text{ideoque }w&1430{,}697}
+\sic{Nuncm embra} nostrarum aequationum ita computentur
+\calc{r@{\,=\,}r|r@{\,=\,}r|r@{\,=\,}r}{
+l\Delta&9{,}6118924&l\Delta&9{,}6118924&l\delta&4{,}0555899\\
+lX&4{,}3802112&lx&4{,}4003537&l(x-X)&3{,}0566489\\\cline{2-2}\cline{4-4}\cline{6-6}
+&3{,}9921036&\ec{4{,}0122461}&\ec{7{,}1122388}\\
+lu^3&3{,}1406336&lv^3&3{,}2018252&lw^3&9{,}4666425\\\cline{2-2}\cline{4-4}\cline{6-6}
+l\frac{\Delta X}{u^3}&0{,}8514700&l\frac{\Delta x}{v^3}&0{,}8104209&l\frac{\delta(x-X)}{w^3}&7{,}6455963\\
+\ee&l\Tang\omega&8{,}5368175&l\Tang\psi&9{,}8805158\\\cline{4-4}\cline{6-6}
+\text{hinc }\frac{\Delta X}{u^3}&7{,}103&l\frac{\Delta y}{v^3}&9{,}3472384&l\frac{\delta(y-Y)}{w^3}&7{,}5261121\\
+\text{et }\frac{\Delta Y}{u^3}&0&\text{ergo }\frac{\Delta x}{v^3}&6{,}463&\text{ergo }\frac{\delta(x-X)}{w^3}&0{,}004\\
+\ee&\text{et }\frac{\Delta y}{v^3}&0{,}222&\text{et }\frac{\delta(y-Y)}{w^3}&0{,}003}
+hinc igitur colligitur
+\calc{r@{\,=\,}r||r@{\,=\,}r}{
+ddX&-7{,}099\,d\tau^2&ddx&-6{,}467.d\tau^2\\
+ddY&+0{,}003\,d\tau^2&ddy&-0{,}225.d\tau^2}
+quocirca habebimus
+\begin{align*}
+X'&=24000+0.d\tau-3{,}549.d\tau^2\\
+Y'&=0+412{,}896.d\tau+0{,}001.d\tau^2\\
+x'&=25139{,}328-570{,}036.d\tau-3{,}233.d\tau^2\\
+y'&=865{,}296-19{,}621.d\tau-0{,}112.d\tau^2
+\end{align*}
+\page[19]{517}deinde
+\begin{align*}
+dX'&=0{,}00.d\tau-7{,}099.d\tau^2\\
+dY'&=412.896.d\tau+0{,}003.d\tau^2\\
+dx'&=-570{,}036.d\tau-6{,}467.d\tau^2\\
+dy'&=-19{,}621.d\tau-0{,}225.d\tau^2.
+\end{align*}
+
+\head{Calculus pro tempore $\tau=1\,d$ post epocham.}
+
+\S.~24. Sumto igitur $d\tau=1$ elementa huius calculi erunt
+\calc{r@{\,=\,}r||r@{\,=\,}r}{
+X&23996{,}451&Y&412{,}897\\
+x&24566{,}059&y&845{,}563\\\cline{2-2}\cline{4-4}
+x-X&569{,}608&y-Y&432{,}666\\
+dX&-7{,}099\,d\tau&dY&412{,}899\,d\tau\\
+dx&-576{,}503\,d\tau&dy&-19{,}846\,d\tau}
+super his igitur elementis calculus ita instituatur
+\calc{r@{\,=\,}r|r@{\,=\,}r|r@{\,=\,}r}{
+\text{a }lY&2{,}6158417&\text{a }ly&2{,}9271460&\text{a }l(y-Y)&2{,}6361527\\
+\text{subtr }lX&4{,}3801469&\text{s. }lx&4{,}3903354&\text{s. }l(x-X)&2{,}7555761\\\cline{2-2}\cline{4-4}\cline{6-6}
+l\Tang\varphi&8{,}2356948&l\Tang\omega&8.5368106&l\Tang\psi&9{,}8805766\\
+\text{ergo }\varphi&59'.\,8''&\text{ergo }\omega&1^\circ.\,58'.\,17&\text{ergo }\psi&37^\circ.\,13\tfrac15'\\\hline
+\text{ad }lX&4{,}3801469&\text{ad }lx&4{,}3903354&\text{ad }l(x-X)&2{,}7555761\\
+l\Sec\varphi&10{,}0000642&l\Sec\omega&10{,}0002571&l\Sec\psi&10{,}0989130\\\cline{2-2}\cline{4-4}\cline{6-6}
+lu&4{,}3802111&lv&4{,}3905925&lw&2{,}8544891\\
+\text{ergo }u&24000&\text{ergo }v&24580{,}600&\text{ergo }w&715{,}302\\\hline}
+\page[20]{518}
+\calc{r@{\,=\,}r|r@{\,=\,}r|r@{\,=\,}r}{
+\text{ad }l\Delta&9{,}6118924&\text{ad }l\Delta&9{,}6118924&\text{ad }l\delta&4{,}0555899\\
+lX&4{,}3801469&lx&4{,}3903354&l(x-X)&2{,}7555761\\\cline{2-2}\cline{4-4}\cline{6-6}
+\ec{3{,}9920393}&\ec{4{,}0022278}&\ec{6{,}8111660}\\
+\text{s }lu^3&3{,}1406333&\text{s. }lv^3&3{,}1717775&lw^3&8{,}5634673\\\cline{2-2}\cline{4-4}\cline{6-6}
+l\DXu&0{,}8514060&l\Dxv&0{,}8304503&l\dwx&8{,}2476987\\
+l\Tang\varphi&8{,}2356948&l\Tang\omega&8{,}5368106&l\Tang\psi&9{,}8805766\\\cline{2-2}\cline{4-4}\cline{6-6}
+l\DYu&9{,}0871008&l\Dyv&9{,}3672609&l\dwy&8{,}1282753\\
+\text{ergo }\DXu&7{,}102&\text{ergo }\Dxv&6{,}768&\text{ergo }\dwx&0{,}018\\
+\text{et }\DYu&0{,}122&\text{et }\Dyv&0{,}233&\text{et }\dwy&0{,}013.}
+\textit{Annotatio.} Membra postrema litera $\delta$ affecta continent perturbationem ex actione mutua ortam, quatenus scilicet nascitur ex
+distantia cometae a terra tempore $\tau=1$ diei. Quod si ergo hinc progrediamur per tempus $\frac12d$, statuendo $d\tau=\frac12$, in fine
+huius temporis distantia illa ad semissem reducetur, vnde quadruplo maior perturbatio nasceretur. Quamobrem cum labente hoc interuallo
+$d\tau=\frac12d$ perturbatio continuo fiat maior, conuenit medium sumere, quod \sic{quadruplo} maius erit quam inuentum,\note{Read
+``duplo'': the values that follow are the double of those found, as §§.~25 to 27 also have it.} sicque statuamus
+\[\dwx=0{,}036\ \text{et}\ \dwy=0{,}026\]
+quocirca habebimus
+\begin{align*}
+&ddX=-7{,}066.d\tau^2&&ddx=-6{,}804.d\tau^2\\
+&ddY=-0{,}096.d\tau^2&&ddy=-0{,}259.d\tau^2
+\end{align*}
+hincque oriuntur sequentes valores:
+\begin{align*}
+X'&=23996{,}451-7{,}099.d\tau-3{,}533.d\tau^2\\
+Y'&=412{,}897+412{,}899.d\tau-0{,}048.d\tau^2\\
+x'&=24566{,}059-576{,}503.d\tau-3{,}402.d\tau^2\\
+y'&=845{,}563-19{,}846.d\tau-0{,}129.d\tau^2
+\end{align*}
+\page[21]{519}porro
+\begin{align*}
+dX'&=-7{,}099.d\tau-7{,}066.d\tau^2\\
+dY'&=+412{,}899.d\tau-0{,}096.d\tau^2\\
+dx'&=-576{,}503.d\tau-6{,}804.d\tau^2\\
+dy'&=-19{,}846.d\tau-0{,}259.d\tau^2
+\end{align*}
+hinc autem sumi debet $d\tau=\frac12$, vnde producitur.
+
+\head{Calculus pro tempore $\tau=1\tfrac12\,d$ post epocham.}
+
+\S.~25. Sumto igitur $d\tau=\frac12$ et $d\tau^2=\frac14$, sequentia habebuntur elementa:
+\calc{r@{\,=\,}r||r@{\,=\,}r}{
+X&23992{,}019&Y&619{,}334\\
+x&24276{,}957&y&835{,}608\\\cline{2-2}\cline{4-4}
+x-X&284{,}938&y-Y&216{,}274\\
+dX&-10{,}632.d\tau&dY&+412{,}850.d\tau\\
+dx&-579{,}904.d\tau&dy&-19{,}976.d\tau}
+et hinc calculus vti supra sequenti modo instituitur
+\calc{r@{\,=\,}r|r@{\,=\,}r|r@{\,=\,}r}{
+\text{a }lY&2{,}7919249&\text{a }ly&2{,}9220026&\text{a }l(y-Y)&2{,}3350043\\
+lX&4{,}3800669&\text{subtr. }lx&4{,}3851942&\text{s. }l(x-X)&2{,}4547504\\\cline{2-2}\cline{4-4}\cline{6-6}
+l\Tang\varphi&8{,}4118580&l\Tang\omega&8{,}5368084&l\Tang\psi&9{,}8802539\\
+\text{ergo }\varphi&1^\circ.\,28'.\,43&\text{ergo }\omega&1^\circ.\,58'.\,17''&\text{ergo }\psi&37^\circ.\,12'\\\hline
+\text{ad }lX&4{,}3800669&\text{ad }lx&4{,}3851942&\text{ad }l(x\supplied{{}-{}}X)&2{,}4547504\\
+l\Sec\varphi&10{,}0001429&l\Sec\omega&10{,}0002569&l\Sec\psi&10{,}0987979\\\cline{2-2}\cline{4-4}\cline{6-6}
+lu&4{,}3802098&lv&4{,}3854511&l\sic{\omega}&2{,}5535483\\
+\text{ergo }u&24000&\text{ergo }v&24291{,}320&\text{ideoque }w&357{,}724\\\hline}
+\page[22]{520}
+\calc{r@{\,=\,}r|r@{\,=\,}r|r@{\,=\,}r}{
+\text{ad }l\Delta&9{,}6118924&\text{ad }l\Delta&9{,}6118924&\text{ad }l\delta&4{,}0555899\\
+lX&4{,}3800\sic{9}69&lx&\sic{4{,}3854511}&l(x-X)&2{,}45447\sic{00}\\\cline{2-2}\cline{4-4}\cline{6-6}
+\ec{3{,}9919593}&\ec{3{,}9973435}&\ec{6{,}5100599}\\
+\text{subtr. }lu^3&3{,}1406294&\text{s. }lv^3&3{,}1563533&\text{s. }l\sic{u}^3&7{,}6606449\\\cline{2-2}\cline{4-4}\cline{6-6}
+l\DXu&0{,}8513299&l\Dxv&0{,}8409902&l\dwx&8{,}8494150\\
+l\Tang\varphi&8{,}4118588&l\Tang\omega&8{,}5368084&l\Tang\psi&9{,}8802539\\\cline{2-2}\cline{4-4}\cline{6-6}
+l\DYu&9{,}2631887&l\frac{\Delta\sic{Y}}{v^3}&9{,}3777986&l\dwy&8{,}7296689\\
+\text{ergo }\DXu&7{,}101&\text{ergo }\Dxv&6{,}934&\text{ergo }\dwx&0{,}071\\
+\text{et }\DYu&0{,}183&\text{et }\Dyv&0{,}239&\text{et }\dwy&0{,}054}
+ista\note{On p.~519 $lX=4{,}3800669$, $lx=4{,}3851942$ and $l(x-X)=2{,}4547504$; for $lx$ Euler has here put $lv$, whence $6{,}934$ for $6{,}930$.}
+ergo perturbatio respondet tempori $\tau=1\frac12d$: at vero tempori $\tau=1\frac34d$ sumendo $d\tau=\frac14$, perturbatio fiet quadruplo
+maior, vnde medium sumendo istos valores duplicemus statuendo
+\[\dwx=0{,}142\ \text{et}\ \dwy=0{,}108\]
+vnde colligimus\note{From the values just found $ddX=-6{,}959.d\tau^2$.}
+\begin{align*}
+&ddX=\sic{-6{,}957}.d\tau^2&&ddx=-7{,}076.d\tau^2\\
+&ddY=-0{,}075.d\tau^2&&ddy=-0{,}347.d\tau^2
+\end{align*}
+quocirca oriuntur
+\begin{align*}
+X'&=23992{,}019-10{,}632.d\tau-3{,}478.d\tau^2\\
+Y'&=619{,}334+412{,}850.d\tau-0{,}037.d\tau^2\\
+x'&=24276{,}957-579{,}904.d\tau-3{,}538.d\tau^2\\
+y'&=835{,}608-19{,}976.d\tau-0{,}173.d\tau^2
+\end{align*}
+deinde
+\begin{align*}
+dX'&=-10{,}632.d\tau-6{,}957.d\tau^2\\
+dY'&=+412{,}850.d\tau-0{,}075.d\tau^2\\
+dx'&=-579{,}904.d\tau-7{,}076.d\tau^2\\
+dy'&=-19{,}976.d\tau-0{,}347.d\tau^2
+\end{align*}
+\page[23]{521}vbi iam sumi debet $d\tau=\frac14$, vnde oritur
+
+\head{Calculus pro tempore $\tau=1\tfrac34\,d$ post epocham.}
+
+\S.~26. Sumto igitur $d\tau=\frac14$ et $d\tau^2=\frac1{16}$ sequentia habebuntur elementa:
+\calc{r@{\,=\,}r|r@{\,=\,}r}{
+X&23989{,}144&Y&722{,}544\\
+x&24131{,}760&y&830{,}603\\\cline{2-2}\cline{4-4}
+x-X&142{,}616&y-Y&108{,}059\\
+dX&-12{,}371.d\tau&dY&+412{,}831.d\tau\\
+dx&-581{,}673\,d\tau&dy&-20{,}063.d\tau}
+hincque sequens calculus
+\calc{r@{\,=\,}r|r@{\,=\,}r|r@{\,=\,}r}{
+\text{a }l\sic{y}&2{,}8588643&\text{a }ly&2{,}9193935&\text{a }l(y-Y)&2{,}0336609\\
+lX&4{,}3800147&lx&4{,}3825890&l(x-X)&2{,}1541683\\\cline{2-2}\cline{4-4}\cline{6-6}
+l\Tang\varphi&8{,}4788496&l\Tang\omega&8{,}5368045&l\Tang\psi&9{,}8794926\\
+\text{ergo }\varphi&1^\circ.\,43'.\,31''&\text{ergo }\omega&1^\circ.\,58'.\,17''&\text{ergo }\psi&37^\circ.\,9'\\\hline
+\text{ad }lX&4{,}3800147&\text{ad }lx&4{,}3825890&\text{ad }l(x-X)&2{,}1541683\\
+l\Sec\varphi&10{,}0001976&l\Sec\omega&10{,}0002569&l\Sec\psi&10{,}0985105\\\cline{2-2}\cline{4-4}\cline{6-6}
+lu&4{,}3802123&lv&4{,}3828459&lw&2{,}2526788\\
+\text{hinc }u&24000&\text{hinc }v&24146{,}00&\text{hinc }w&178{,}928\\\hline
+\text{ad }l\Delta&9{,}6118924&\text{ad }l\Delta&9{,}6118924&\text{ad }l\delta&4{,}0555899\\
+lX&4{,}3800147&lx&4{,}3825890&l(x-X)&2{,}1541683\\\cline{2-2}\cline{4-4}\cline{6-6}
+\ec{3{,}9919071}&\ec{3{,}9944814}&\ec{6{,}2097582}\\
+\text{s. }lu^3&3{,}1406369&\text{s. }lv^3&3{,}1485377&\text{s. }lw^3&6{,}7580364\\\cline{2-2}\cline{4-4}\cline{6-6}
+l\DXu&0{,}8512702&l\Dxv&0{,}8459437&l\dwx&9{,}4517218\\
+l\Tang\varphi&8{,}4788496&l\Tang\omega&8{,}5368045&l\Tang\psi&9{,}8794926\\\cline{2-2}\cline{4-4}\cline{6-6}
+l\DYu&9{,}3301198&l\Dyv&9{,}3827482&l\,\sic{\delta(y-Y)}&9{,}3312144}
+\page[24]{522}
+\calc{r@{\,=\,}r|r@{\,=\,}r|r@{\,=\,}r}{
+\text{ergo }\DXu&7{,}100&\text{ergo }\Dxv&7{,}014&\text{ergo }\dwx&0{,}283\\
+\text{et }\DYu&0{,}214&\text{et }\Dyv&0{,}241&\text{et }\dwy&0{,}214.}
+Nunc iterum valores tertiae columnae $\dwx$ et $\dwy$ duplicentur, siquidem ponatur $d\tau=\frac18$, hincque habebimus
+\calc{r@{\,=\,}r|r@{\,=\,}r}{
+ddX&-6{,}534.d\tau^2&ddx&\sic{-7{,}666}.d\tau^2\\
+ddY&+0{,}213.d\tau^2&ddy&-0{,}669.d\tau^2}
+hincque nanciscimur\note{$7{,}014+2.0{,}283$ gives $ddx=-7{,}580.d\tau^2$; the half, $3{,}833$, follows the value $7{,}666$.}
+\begin{align*}
+X'&=23989{,}144-12{,}371.d\tau-3{,}267.d\tau^2\\
+Y'&=722{,}544\sic{-}412{,}831.d\tau+0{,}106.d\tau^2\\
+x'&=24131{,}760-581{,}673.d\tau-3{,}833.d\tau^2\\
+y'&=830{,}603-20{,}063.d\tau-0{,}334.d\tau^2
+\end{align*}
+deinde\note{In $Y'$ read $+412{,}831$. In $dY'$ the sign of $0{,}213$ should be $+$, as in $ddY$; but it was reckoned with $-$: $412{,}831-0{,}027=412{,}804$
+in §.~27, where $412{,}858$ should stand, and $Y=774{,}146$ for $774{,}149$.}
+\begin{align*}
+dX'&=-12{,}371.d\tau-6{,}534.d\tau^2\\
+dY'&=+412{,}831.d\tau\sic{-}0{,}213.d\tau^2\\
+dx'&=-581{,}673.d\tau-7{,}666.d\tau^2\\
+dy'&=-20{,}063.d\tau-0{,}669.d\tau^2
+\end{align*}
+vnde iam aggrediamur sequentem calculum.
+
+\head{Calculus pro tempore $\tau=1\tfrac78\,d$ post epocham.}
+
+\S.~27. Sumto igitur $d\tau=\frac18$ et $d\tau^2=\frac1{64}$ sequentia elementa prodibunt:
+\calc{r@{\,=\,}r|r@{\,=\,}r}{
+X&23987{,}546&Y&774{,}146\\
+x&24058{,}992&y&828{,}090\\\cline{2-2}\cline{4-4}
+x-X&71{,}446&y-Y&53{,}944\\
+dX&-13;188.d\tau&dY&+412{,}804.d\tau\\
+dx&-582{,}631.d\tau&dy&-20{,}147\,d\tau}
+\page[25]{523}calculus igitur ad modum praecedentis ita procedit
+\calc{r@{\,=\,}r|r@{\,=\,}r|r@{\,=\,}r}{
+\text{a }lY&2{,}8888229&\text{a }ly&2{,}9180775&\text{a }l(y-Y)&1{,}7319431\\
+lX&4{,}3799857&lx&4{,}3812774&\text{s. }l(x-X)&1{,}8539799\\\cline{2-2}\cline{4-4}\cline{6-6}
+l\Tang\varphi&8{,}5088372&l\Tang\omega&8{,}5368001&l\Tang\psi&9{,}8779632\\
+\text{ideoque }\varphi&1^\circ.50'.54''&\text{ideoque }\omega&1^\circ.58'.17''&\text{ergo }\psi&37^\circ.\,3'.\,9''\\\hline
+\text{ad }lX&4{,}3799857&\text{ad }lx&4{,}3812774&\text{ad }l(x-X)&1{,}8539799\\
+l\Sec\varphi&10{,}0002260&l\Sec\omega&10{,}0002569&l\Sec\psi&10{,}0979467\\\cline{2-2}\cline{4-4}\cline{6-6}
+lu&4{,}3802117&lv&4{,}3815343&lw&1{,}9519266\\
+\text{hinc }u&24000{,}03&\text{hinc }v&24073{,}23&\text{hinc }w&89{,}521\\\hline
+\text{ad }l\Delta&9{,}6118924&\text{ad }l\Delta&9{,}6118924&\text{ad }l\delta&4{,}0555899\\
+\text{add. }lX&4{,}3799857&lx&4{,}3812774&l(x-X)&1{,}8539799\\\cline{2-2}\cline{4-4}\cline{6-6}
+\ec{3{,}9918781}&\ec{3{,}9931698}&\ec{5{,}9095698}\\
+\text{s. }lu^3&3{,}1406351&\text{s. }lv^3&3{,}1446029&\text{s. }lw^3&5{,}8557798\\\cline{2-2}\cline{4-4}\cline{6-6}
+l\DXu&0{,}8512430&l\Dxv&0{,}8485669&l\dwx&0{,}0537900\\
+l\Tang\varphi&8{,}5088372&l\Tang\omega&8{,}5368001&l\Tang\psi&9{,}8779632\\\cline{2-2}\cline{4-4}\cline{6-6}
+l\DYu&9{,}3600802&l\Dyv&9{,}3853670&l\dwy&9{,}9317532\\
+\text{ergo }\DXu&7{,}100&\text{ergo }\Dxv&7{,}056&\text{ergo }\dwx&1{,}132\\
+\text{et }\DYu&0{,}229&\text{et }\Dyv&0{,}243&\text{et }\dwy&0{,}854}
+Nunc adhuc duplicentur valores $\dwx$ et $\dwy$ vt sit
+\calc{r@{\,=\,}r|r@{\,=\,}r}{
+ddX&-4{,}836.d\tau^2&ddx&-9{,}320\,d\tau^2\\
+ddY&+1{,}479.d\tau^2&ddy&-1{,}951\,d\tau^2}
+hincque colligimus
+\begin{align*}
+X'&=23987{,}546-13{,}188.d\tau-2{,}418.d\tau^2\\
+Y'&=774{,}146+412{,}804.d\tau+0{,}739.d\tau^2\\
+x'&=24058{,}992-582{,}631.d\tau-4{,}660.d\tau^2\\
+y'&=828{,}090-20{,}147.d\tau-0{,}975.d\tau^2
+\end{align*}
+\page[26]{524}deinde
+\begin{align*}
+dX'&=-13{,}188.d\tau-4{,}836.d\tau^2\\
+dY'&=+412{,}804.d\tau+1{,}479.d\tau^2\\
+dx'&=-582{,}631.d\tau-9{,}320.d\tau^2\\
+dy'&=-20{,}147.d\tau-1{,}951.d\tau^2
+\end{align*}
+vbi pro calculo sequente sumi debet $d\tau=\frac{1}{16}$.
+
+\head{Calculus pro tempore $\tau=1\tfrac{15}{16}\,d$ post epocham.}
+
+\S.~28. Elementa igitur huius calculi ita se habebunt
+\calc{r@{\,=\,}r|r@{\,=\,}r}{
+X&23986{,}713&Y&799{,}9\sic{4}3\\
+x&24022{,}560&y&826{,}8\sic{3}7\\\cline{2-2}\cline{4-4}
+x-X&35{,}847&y-Y&26{,}884\\
+dX&-13{,}490.d\tau&dY&+412{,}896.d\tau\\
+dx&-583{,}213.d\tau&dy&-20{,}269.d\tau}
+quibus\note{The formulas give $Y=799{,}949$ and $y=826{,}827$. For $y$ the print is at fault, the value $826{,}827$ having served for $y-Y$
+and for $ly$; $799{,}943$ was used throughout.} inuentis calculum sequenti modo prosequamur
+\calc{r@{\,=\,}r|r@{\,=\,}r}{
+\text{a }lY&2{,}9030590&\text{a }ly&2{,}9174147\\
+\text{subtr. }lX&4{,}379\sic{6}707&\text{subtr. }lx&4{,}380\sic{6092}\\\cline{2-2}\cline{4-4}
+l\Tang\varphi&8{,}5230883&l\Tang\omega&8{,}5368055\\
+\text{ideoque }\varphi&1^\circ\,54\sic{''}.36''&\text{ideoque }\omega&1^\circ.\,58'.\,17''\\\hline
+l\Sec\varphi&10{,}0002413&l\Sec\omega&10{,}0002569\\
+\text{ad }lX&4{,}3799707&\text{ad }lx&4{,}3806092\\\cline{2-2}\cline{4-4}
+lu&4{,}3802120&lv&4{,}380866\uncertain{1}\\
+\text{hinc }u&24000{,}04&\text{hinc }v&24036{,}22.\\\hline}
+\noindent\note{$lx$ is $4{,}3806193$ for $x=24022{,}560$, whence $v=24036{,}785$; no later figure is changed by it.}%
+\page[27]{525}
+\calc{r@{\,=\,}r|r@{\,=\,}r}{
+\text{ad }l\Delta&9{,}6118924&\text{ad }l\Delta&9{,}6118924\\
+\text{add. }lX&4{,}3799707&\text{add. }l\sic{X}&4{,}3806092\\\cline{2-2}\cline{4-4}
+\ec{3{,}9918631}&\ec{3{,}9925016}\\
+\text{s. }lu^3&3{,}1406360&\text{s }lv^3&3{,}1425983\\\cline{2-2}\cline{4-4}
+l\DXu&0{,}8512271&l\Dxv&0{,}8499033\\
+l\Tang\varphi&8{,}5230883&l\Tang\omega&8{,}5368055\\\cline{2-2}\cline{4-4}
+l\DYu&9{,}3743154&l\Dyv&9{,}3867088\\
+\text{ergo }\DXu&7{,}099&\text{ergo }\Dxv&7{,}078\\
+\text{et }\DYu&0{,}237&\text{et }\Dyv&0{,}243.}
+Si hinc vlterius progredientes sumeremus $d\tau=\frac1{32}$, termini litera $\delta$ affecti fierent quadruplo maiores; at si sumeremus
+$d\tau=\frac1{16}$ hi termini adeo in immensum excrescerent. Verum si minimum $d\tau$ vlterius augeamus, hi termini adeo euaderent negatiui,
+et effectus in contrarium vergeret; vnde si sumamus $d\tau=\frac18$, vt fiat $\tau+d\tau=2\frac1{16}$, isti termini modo inuentis aequales
+prodibunt, sed signo contrario affecti. Quamobrem posito $d\tau=\frac18$ totus effectus actionis mutuae ad nihilum redigetur, vnde pro
+sequente calculo hos terminos penitus negligere opportebit, quam ob causam in hoc calculo tertiam columnam ne quidem
+adiecimus;\note{Two corrections. Integrated accurately from the values of §.~23, these equations bring the centres to a distance of $2$
+semidiameters, that is to contact, at $\tau=1{,}9970$. And the effects before and after the meeting destroy one another only when the comet
+goes straight through the earth's centre: if it passes at the distance $p$ (in semidiameters) their relative path is turned by
+$2\operatorname{arc.tang.}\frac{0{,}0444}{p}$, that is $2\frac12$ degrees for $p=2$, and the earth's velocity is changed by some $16$
+semidiameters a day.} erit autem
+\calc{r@{\,=\,}r|r@{\,=\,}r}{
+ddX&-7{,}099.d\tau^2&ddx&-7{,}078.d\tau^2\\
+ddY&-0{,}237.d\tau^2&ddy&-0{,}243.d\tau^2}
+ex quibus valoribus eliciuntur sequentes:
+\begin{align*}
+X'&=23986{,}713-13{,}490.d\tau-3{,}549.d\tau^2\\
+Y'&=799{,}943+412{,}896.d\tau-0{,}118.d\tau^2
+\end{align*}
+\noindent\page[28]{526}\vspace{-\baselineskip}
+\begin{align*}
+x'&=24022{,}560-583{,}213.d\tau-3{,}539.d\tau^2\\
+y'&=826{,}827-20{,}269.d\tau-0{,}121.d\tau^2\\
+dX'&=-13{,}490.d\tau-7{,}099.d\tau^2\\
+dY'&=+412{,}896.d\tau-0{,}237.d\tau^2\\
+dx&=-583{,}213.d\tau-7{,}078.d\tau^2\\
+dy&=-20{,}269.d\tau-0{,}243.d\tau^2.
+\end{align*}
+
+\head{Calculus pro tempore $\tau=2\tfrac1{16}\,d$ post epocham.}
+
+\S.~29. Nunc igitur in praecedentibus valoribus statui debet $d\tau=\frac18$ et prodibunt sequentia elementa:
+\calc{r@{\,=\,}r|r@{\,=\,}r}{
+X&23984{,}972&Y&851{,}552\\
+x&23949{,}603&y&824{,}291\\\cline{2-2}\cline{4-4}
+x-X&-35{,}369&y-Y&-27{,}261\\
+dX&-14{,}377.d\tau&dY&+412{,}867.d\tau\\
+dx&-584{,}098.d\tau&dy&-20{,}298.d\tau}
+hinc sequens calculus
+\calc{r@{\,=\,}r|r@{\,=\,}r|r@{\,=\,}r}{
+\text{a }l\sic{y}&2{,}9302112&\text{ad }ly&2{,}9160805&l(y-Y)&(-)1{,}4355418\\
+\text{s. }lX&4{,}3799391&\text{s. }lx&4{,}3792983&\text{s. }l(x-X)&(-)1,\sic{1548622}\\\cline{2-2}\cline{4-4}\cline{6-6}
+l\Tang\varphi&8{,}5502721&l\Tang\omega&8{,}5367822&l\Tang\psi&(+)9{,}8869190\\
+\text{ergo }\varphi&2^\circ.\,2'.\,0''&\text{ergo }\omega&1^\circ.\,58'\,17&\text{ergo }\psi&37^\circ.37'.23''\\\hline
+\text{ad }lX&4{,}3799391&\text{ad }lx&4{,}3792983&\text{ad }l(x-X)&(-)1{,}5486229\\
+l\Sec\varphi&10{,}0002735&l\Sec\omega&10{,}0002569&l\Sec\psi&(+)10{,}1012458\\\cline{2-2}\cline{4-4}\cline{6-6}
+lu&4{,}3802126&lv&4{,}3795552&lw&(-)1{,}64\uncertain{9}8686\\
+\text{hinc }u&24000{,}07&\text{hinc }v&23963{,}77&\text{hinc }w&44{,}654\\\hline}
+\page[29]{527}
+\calc{r@{\,=\,}r|r@{\,=\,}r|r@{\,=\,}r}{
+\text{ad }l\Delta&9{,}6118924&\text{ad }l\Delta&9{,}6118924&\text{ad }l\delta&(+)4{,}0555899\\
+lX&4{,}3799391&lx&4{,}3792983&l(x-X)&(-)1{,}5486228\\\cline{2-2}\cline{4-4}\cline{6-6}
+\ec{3{,}9918315}&\ec{3{,}9911907}&\ec{(-)5{,}6042127}\\
+\text{s. }lu^3&3{,}1406378&\text{s. }lv^3&3{,}1386656&\text{s. }lw^3&(+)4{,}9496058\\\cline{2-2}\cline{4-4}\cline{6-6}
+l\DXu&0{,}8\uncertain{5}11937&l\Dxv&0{,}8525251&l\frac{\supplied{\delta}(x-X)}{w^3}&(-)0{,}6546069\\
+l\Tang\varphi&8{,}55\uncertain{0}27\sic{7}1&l\Tang\omega&8{,}5367822&l\Tang\psi&9{,}8869190\\\cline{2-2}\cline{4-4}\cline{6-6}
+l\DYu&9{,}4014708&l\Dyv&9{,}3893073&l\frac{\supplied{\delta}(y-Y)}{w^3}&(-)0{,}5415259\\
+\text{ergo }\DXu&7{,}099&\text{ergo }\Dxv&7{,}121&\text{ergo }\dwx&-4{,}514\\
+\text{et }\DYu&0{,}252&\text{et }\Dyv&0{,}245&\text{et }\dwy&-3{,}479.}
+Vti hic effectus in tertia columna inuenti labente tempore continuo fiunt minores, et sumto interuallo $d\tau=\frac1{16}$ adeo fiunt quadruplo
+minores, pro hoc interuallo hos effectus ad dimidium reduci conueniet, ita vt fiat
+\[\dwx=-2{,}257\ \text{et}\ \dwy=-1{,}739\]
+vnde nanciscimur
+\begin{align*}
+&ddX=-9{,}356\,d\tau^2&&ddx=-4{,}864.d\tau^2\\
+&ddY=-1{,}991\,d\tau^2&&ddy=+1{,}494.d\tau^2
+\end{align*}
+vnde deducuntur sequentes
+\begin{align*}
+X'&=23984{,}972-14{,}377.d\tau-4{,}678\,d\tau^2\\
+Y'&=851{,}552+412{,}867.d\tau-0{,}996.d\tau^2\\
+x'&=23949{,}603-584{,}098.d\tau-2{,}4\sic{23}.d\tau^2\\
+y'&=824{,}291-20{,}298.d\tau+0{,}747.d\tau^2
+\end{align*}
+\noindent\page[30]{528}\vspace{-\baselineskip}
+\begin{align*}
+dX'&=-14{,}377\,d\tau-9{,}356.d\tau^2\\
+dY'&=+412.867.d\tau\sic{+}1{,}991.d\tau^2\\
+dx'&=-584{,}0\sic{89}.d\tau-4{,}864.d\tau^2\\
+dy'&=-20{,}298.d\tau\sic{-}1{,}494.d\tau^2.
+\end{align*}
+
+\head{Calculus pro tempore $\tau=2\tfrac18\,d$ post epocham.}
+
+\S.~30. In\note{Read $-2{,}432.d\tau^2$ in $x'$, and in the last lines $-1{,}991$, $584{,}098$, $+1{,}494$; so it was reckoned in §.~30.} vltimis
+igitur formulis inuentis sumamus $d\tau=\frac1{16}$ et obtinebimus
+\calc{r@{\,=\,}r|r@{\,=\,}r}{
+X&23984{,}055&Y&877{,}352\\
+x&23913{,}088&y&823{,}026\\\cline{2-2}\cline{4-4}
+x-X&-70{,}967&y-Y&-54{,}326\\
+dX&-14{,}961\,d\tau&dY&+412{,}743\,d\tau\\
+dx&-584{,}402\,d\tau&dy&-20{,}205\,d\tau}
+hinc sequens calculus
+\calc{r@{\,=\,}r|r@{\,=\,}r|r@{\,=\,}r}{
+\text{a }lY&2{,}9431739&\text{a }ly&2{,}9154135&\text{a }l(y-Y)&1{,}73\sic{4}0077\\
+\text{subtr. }lX&4{,}3799226&\text{s. }lx&4{,}3786356&\text{s. }l(x-X)&1{,}8510564\\\cline{2-2}\cline{4-4}\cline{6-6}
+l\Tang\varphi&8{,}5632513&l\Tang\omega&8.5367779&l\Tang\psi&9{,}8829513\\
+\text{ergo }\varphi&2^\circ.\,5'.\,42''&\text{ergo }\omega&1^\circ.\,58'.\,17&\text{ergo }\psi&37^\circ.22'.16''\\\hline
+\text{ad }lX&4{,}3799226&\text{ad }lx&4{,}3786356&\text{ad }l(x-X)&1{,}8510564\\
+l\Sec\varphi&10{,}0002904&l\Sec\omega&10{,}0002569&l\Sec\psi&10{,}0997838\\\cline{2-2}\cline{4-4}\cline{6-6}
+lu&4{,}3802130&lv&4{,}3788925&lw&1{,}9508402\\
+\text{hinc }u&24000{,}10&\text{hinc }v&\sic{32}927{,}24&\text{hinc }w&89{,}298\\\hline}
+\page[31]{529}\noindent\note{$l\,54{,}326=1{,}7350077$, whence $\psi=37^\circ.\,26'.\,4''$ and $w=89{,}374$: a slip in Euler's table work without
+effect on the third decimal, save $1{,}130$ for $1{,}133$. For $32927$ read $23927$.}%
+\calc{r@{\,=\,}r|r@{\,=\,}r|r@{\,=\,}r}{
+\text{ad }l\Delta&9{,}6118924&\text{ad }l\Delta&9{,}6118924&\text{ad }l\delta&4{,}0555899\\
+\text{add. }lX&4{,}3799226&\text{add. }lx&4{,}3786356&l(x-X)&1{,}8510564\\\cline{2-2}\cline{4-4}\cline{6-6}
+\ec{3{,}9918150}&\ec{3{,}9905280}&\ec{5{,}9066463}\\
+\text{s. }lu^3&3{,}1406390&\text{s. }lv^3&3{,}1366775&lw^3&5{,}8525206\\\cline{2-2}\cline{4-4}\cline{6-6}
+l\DXu&0{,}8511760&l\Dxv&0{,}8538505&l\dwx&0{,}0541257\\
+l\Tang\varphi&8{,}563\uncertain{2}513&l\Tang\omega&8{,}5367779&l\Tang\psi&9{,}8829513\\\cline{2-2}\cline{4-4}\cline{6-6}
+l\DYu&9{,}4144273&l\Dyv&9{,}3906284&l\dwy&9{,}9370770\\
+\text{ergo }\DXu&7{,}099&\text{ergo }\Dxv&7{,}142&\text{ergo }\dwx&-1{,}133\\
+\text{et }\DYu&0{,}260&\text{et }\Dyv&0{,}246&\text{et }\dwy&-0{,}865}
+quod si iam sumamus interuallum $d\tau=\frac18$, effectus tertiae columnae ad semissem redigi opportet, vnde fiet;
+\begin{align*}
+&ddX=-7{,}665.d\tau^2&&ddx=-6{,}576.d\tau^2\\
+&ddY=-0{,}692.d\tau^2&&ddy=+0{,}186.d\tau^2
+\end{align*}
+vnde colliguntur sequentes valores:
+\begin{align*}
+X'&=23984{,}055-14{,}961.d\tau-3{,}832.d\tau^2\\
+Y'&=877{,}352+412{,}743.d\tau-0{,}346.d\tau^2\\
+x'&=23913{,}088-584{,}402.d\tau-3{,}288.d\tau^2\\
+y'&=823{,}026-20{,}205.d\tau+0{,}093.d\tau^2\\
+dX'&=-14{,}961.d\tau-7{,}665.d\tau^2\\
+dY'&=+412{,}743.d\tau-0{,}692.d\tau^2\\
+dx'&=-584{,}402.d\tau-6{,}576.d\tau^2\\
+dy'&=-20{,}205.d\tau+0{,}186.d\tau^2
+\end{align*}
+
+\head{Calculus pro tempore $\tau=2\tfrac14\,d$ post epocham.}
+
+\S.~31. Posito igitur $d\tau=\frac18$ sequentia elementa prodibunt:
+\page[32]{530}
+\calc{r@{\,=\,}r||r@{\,=\,}r}{
+X&23982{,}125&Y&928{,}940\\
+x&23839{,}987&y&820{,}501\\\cline{2-2}\cline{4-4}
+x-X&-142{,}138&y-Y&-108{,}439\\
+dX&-15{,}919.d\tau&dx&\sic{+}585{,}224.d\tau\\
+dY&+412{,}656.d\tau&dy&-20{,}182.d\tau}
+quibus inuentis sequens calculus instituatur
+\calc{r@{\,=\,}r|r@{\,=\,}r|r@{\,=\,}r}{
+\text{a }lY&2{,}9679877&\text{a }ly&2{,}9140791&\text{a }l(y-Y)&2{,}0351856\\
+\text{s. }lX&4{,}3798876&\text{subtr. }lx&4{,}3773059&\text{s. }l(x-X)&2{,}1527102\\\cline{2-2}\cline{4-4}\cline{6-6}
+l\Tang\varphi&8{,}5881001&l\Tang\omega&8{,}5367732&l\Tang\psi&9{,}8824754\\
+\text{ergo }\varphi&2^\circ.13'.\,6''&\text{ergo }\omega&1^\circ.58'.17''&\text{ergo }\psi&37^\circ.20'.25''\\\hline
+\text{ad }lX&4{,}3798876&\text{ad }lx&4{,}3773059&\text{ad }l(x\supplied{{}-{}}X)&2{,}1527102\\
+l\Sec\varphi&10{,}0003256&l\Sec\omega&10{,}0002569&l\Sec\psi&10{,}0996069\\\cline{2-2}\cline{4-4}\cline{6-6}
+lu&4{,}3802132&lv&4{,}3775628&lw&2{,}2523171\\
+\text{hinc }u&24000{,}11&\text{hinc }v&23854{,}04&\text{hinc }w&-178{,}780\\\hline
+\text{ad }l\Delta&9{,}6118924&\text{ad }l\Delta&9{,}6118924&\text{ad }l\delta&4{,}0555899\\
+lX&4{,}3798876&lx&4{,}3773059&l(x-X)&2{,}1527102\\\cline{2-2}\cline{4-4}\cline{6-6}
+\ec{3{,}9917800}&\ec{3{,}9891983}&\ec{6{,}2083001}\\
+\text{subtr. }lu^3&3{,}1406396&\text{s. }lv^3&3{,}1326884&\text{s. }lw^3&6{,}7569513\\\cline{2-2}\cline{4-4}\cline{6-6}
+l\DXu&0{,}8511404&l\Dxv&0{,}8565099&l\dwx&9{,}4513488\\
+l\Tang\varphi&8{,}5881001&l\Tang\omega&8{,}5367732&l\Tang\psi&9{,}8824754\\\cline{2-2}\cline{4-4}\cline{6-6}
+l\DYu&9{,}4392405&l\frac{\Delta\sic{Y}}{v^3}&9{,}39328\sic{6}1&l\dwy&9{,}3338242\\
+\text{ergo }\DXu&7{,}098&\text{ergo }\Dxv&7{,}186&\text{ergo }\dwx&-0{,}283\\
+\text{et }\DYu&0{,}275&\text{et }\Dyv&0{,}247&\text{\uncertain{et} }\dwy&-0{,}215.}
+\page[33]{531}Effectus tertiae columnae iam iterum ad semissem reducantur, siquidem deinceps ponere velimus $d\tau=\frac14$, sicque
+obtinebimus
+\begin{align*}
+&ddX=-7{,}239.d\tau^2&&ddx=-7{,}045.d\tau^2\\
+&ddY=-0{,}382.d\tau^2&&ddy=-0{,}140.d\tau^2
+\end{align*}
+vnde obtinebi\uncertain{mu}s sequentes valores:
+\begin{align*}
+X'&=23982{,}125-15{,}919.d\tau-3{,}619\,d\tau^2\\
+Y'&=928{,}940+412{,}656.d\tau-0{,}191.d\tau^2\\
+x'&=23839{,}987-585{,}224.d\tau-3{,}522\,d\tau^2\\
+y'&=820{,}501-20{,}182.d\tau-0{,}070.d\tau^2\\
+dX'&=-15{,}919.d\tau-7{,}239.d\tau^2\\
+dY'&=+412{,}656.d\tau-0{,}382.d\tau^2\\
+dx'&=-585{,}224.d\tau-7{,}045.d\tau^2\\
+dy'&=-20{,}182.d\tau-0{,}140.d\tau^2.
+\end{align*}
+
+\head{Calculus pro tempore $\tau=2\tfrac12\,d$ post epocham.}
+
+\S.~32. Ponendo in formulis modo inuentis $d\tau=\frac14$ hosce obtinebimus valores:
+\calc{r@{\,=\,}r|r@{\,=\,}r}{
+X&23977{,}919&Y&1032{,}092\\
+x&23693{,}461&y&815{,}452\\\cline{2-2}\cline{4-4}
+(x-X)&-284{,}458&y-Y&-216{,}640\\
+dX&-17{,}7\sic{92}.d\tau&dY&+412{,}561.d\tau\\
+dx&-586,\sic{6}85.d\tau&dy&-20{,}216.d\tau}
+super\note{$15{,}919+\frac14.7{,}239=17{,}729$ and $585{,}224+\frac14.7{,}045=586{,}985$. Both wrong values, $17{,}792$ and $586{,}685$, were used
+in the sequel; the second makes the comet slower by $0{,}300$ semidiameters a day.} his igitur elementis calculus ita instituatur
+\calc{r@{\,=\,}r|r@{\,=\,}r|r@{\,=\,}r}{
+\text{a }lY&3{,}0137383&\text{a }ly&2{,}9113985&\text{a }l(y-Y)&(-)2{,}3357386\\
+\text{s. }lX&4{,}3798113&\text{s. }lx&4{,}3746285&\text{s. }l(x-X)&(-)2{,}4540181\\\cline{2-2}\cline{4-4}\cline{6-6}
+l\Tang\varphi&8{,}6339270&l\Tang\omega&8{,}5367700&l\Tang\psi&9{,}8817205\\
+\text{ergo }\varphi&2^\circ.27'.52''&\text{ergo }\omega&1^\circ.58'.17''&\text{ergo }\psi&37^\circ.17'.10''\\\hline}
+\page[34]{532}
+\calc{r@{\,=\,}r|r@{\,=\,}r|r@{\,=\,}r}{
+\text{ad }lX&4{,}3798113&\text{ad }lx&4{,}3746285&l(x-X)&2{,}454\sic{6}181\\
+l\Sec\varphi&10{,}0004025&l\Sec\omega&10{,}0002569&l\Sec\psi&10{,}0989420\\\cline{2-2}\cline{4-4}\cline{6-6}
+lu&4{,}3802138&lv&4{,}3748854&lw&2{,}5529601\\
+\text{ergo }u&24000{,}14&\text{ergo }v&23707{,}511&\text{ergo }w&-357{,}240\\\hline
+\text{ad }l\Delta&9{,}6118924&\text{ad }l\Delta&9{,}6118924&\text{ad }l\delta&4{,}055\sic{4}899\\
+lX&4{,}3798113&lx&4{,}3746285&l(x-X)&2{,}4540181\\\cline{2-2}\cline{4-4}\cline{6-6}
+\ec{3{,}9917037}&\ec{3{,}9865209}&\ec{6{,}5095080}\\
+\text{s. }lu^3&3{,}1406414&lv^3&3{,}1246562&lw^3&7{,}6588803\\\cline{2-2}\cline{4-4}\cline{6-6}
+l\DXu&0{,}8510623&l\Dxv&0{,}8618647&l\dwx&8{,}8506277\\
+l\Tang\varphi&8{,}6339270&l\Tang\omega&8{,}5367700&l\Tang\psi&9{,}8817205\\\cline{2-2}\cline{4-4}\cline{6-6}
+l\DYu&9{,}4849893&l\Dyv&9{,}3986347&l\dwy&8{,}7323482\\
+\text{ergo }\DXu&7{,}097&\text{ergo }\Dxv&7{,}276&\text{ergo }\dwx&0{,}071\\
+\text{et }\DYu&0{,}305&\text{et }\Dyv&0{,}250&\text{et }\dwy&0{,}054}
+hinc\note{$l\Sec\psi$ should be $10{,}0993$ and $w=-357{,}56$; the values $0{,}071$ and $0{,}054$ are negative, and so they were used.} sumto dimidio
+valorum $\dwx$ et $\dwy$ obtinebimus
+\calc{r@{\,=\,}r|r@{\,=\,}r}{
+ddX&-7{,}132.d\tau^2&ddx&-7{,}241.d\tau^2\\
+ddY&-0{,}332.d\tau^2&ddy&-0{,}223.d\tau^2}
+vnde etiam sequentes deducuntur
+\begin{align*}
+X'&=23977{,}919-17{,}792.d\tau-3{,}566.d\tau^2\\
+Y'&=1032{,}092+412{,}561.d\tau-0{,}166.d\tau^2\\
+x'&=23693{,}461-586{,}685.d\tau-3{,}620.d\tau^2\\
+y'&=815{,}452-20{,}216.d\tau-0{,}111.d\tau^2\\
+dX'&=-17{,}792.d\tau-7{,}132.d\tau^2\\
+dY'&=+412{,}561.d\tau-0,\uncertain{33}2.d\tau^2\\
+dx'&=-586{,}685.d\tau-7,\uncertain{2}41.d\tau^2\\
+dy'&=-20{,}216.d\tau-0{,}223.d\tau^2.
+\end{align*}
+
+\page[35]{533}\head{Calculus pro tempore $\tau=3\,d$ post epocham.}
+
+\S.~33. Posito $d\tau=\frac12$ huius calculi elementa ita se habebunt
+\calc{r@{\,=\,}r|r@{\,=\,}r}{
+X&23968{,}132&Y&1238{,}331\\
+x&23399{,}214&y&805{,}316\\\cline{2-2}\cline{4-4}
+x-X&-568,\uncertain{91}8&y-Y&-433{,}015\\
+dX&-21{,}358.d\tau&dY&+412{,}395.d\tau\\
+dx&-590{,}305.d\tau&dy&-20{,}3\sic{72}.d\tau}
+quibus\note{$20{,}216+\frac12.0{,}223=20{,}327$; the interchanged $20{,}372$ was used in the sequel.} inuentis calculum ita prosequamur
+\calc{r@{\,=\,}r|r@{\,=\,}r|r@{\,=\,}r}{
+\text{a }lY&3{,}0928368&\text{a }ly&2{,}9059663&l(y-Y)&(-)2{,}6365020\\
+\text{s. }lX&4{,}3796341&\text{s. }lx&4\ 3692012&\text{s. }l(x-X)&(-)2{,}7550497\\\cline{2-2}\cline{4-4}\cline{6-6}
+l\Tang\varphi&8{,}7132027&l\Tang\omega&8{,}5367651&l\Tang\psi&9{,}8814523\\
+\text{ergo }\varphi&2^\circ.\,57'.\,27''&\text{ergo }\omega&1^\circ.58'.16''&\text{ergo }\psi&37^\circ.16'.32''\\\hline
+\text{ad }lX&4{,}3796341&\text{ad }lx&4{,}3692012&\text{ad }l(x-X)&2{,}7550497\\
+l\Sec\varphi&10{,}0005790&l\Sec\omega&10{,}0002569&l\Sec\psi&10{,}0992300\\\cline{2-2}\cline{4-4}\cline{6-6}
+lu&4{,}3802131&lv&4{,}3694581&lw&2{,}8542797\\
+\text{ergo }u&24000{,}11&\text{ergo }v&23413{,}05&\text{ergo }w&-714{,}957\\\hline
+\text{ad }l\Delta&9{,}6118924&\text{ad }l\Delta&9{,}6118924&\text{ad }l\delta&4{,}0555899\\
+lX&4{,}3796341&lx&4{,}3692012&l(x-X)&2{,}7550497\\\cline{2-2}\cline{4-4}\cline{6-6}
+\ec{3{,}9915265}&\ec{3{,}9810936}&\ec{6{,}8106396}\\
+\text{s. }lu^3&3{,}1406511&\text{s. }lv^3&3{,}1083743&\text{subtr. }lw^3&8{,}5628391\\\cline{2-2}\cline{4-4}\cline{6-6}
+l\DXu&0{,}8508754&l\Dxv&0{,}8727193&l\frac{\supplied{\delta}(x-X)}{w^3}&8{,}2478005\\
+l\Tang\varphi&8{,}7132027&l\Tang\omega&8{,}5367651&l\Tang\psi&9{,}8814528\\\cline{2-2}\cline{4-4}\cline{6-6}
+l\DYu&9{,}5640781&l\Dyv&9{,}4094844&l\frac{\supplied{\delta}(y-Y)}{w^3}&8{,}1292533\\
+\text{ergo }\DXu&7{,}094&\text{ergo }\Dxv&7{,}460&\text{ergo }\dwx&-0{,}017\\
+\text{et }\DYu&0{,}366&\text{et }\Dyv&0{,}257&\text{et }\dwy&-0{,}013}
+\page[36]{534}vbi iterum effectus actionis mutuae ad semissem reducuntur, quo obseruato fit
+\begin{align*}
+&ddX=-7{,}102\,d\tau^2&&ddx=-7{,}452.d\tau^2\\
+&ddY=-0{,}372\,d\tau^2&&ddy=-0{,}251.d\tau^2
+\end{align*}
+vnde sequentes nanciscimur valores
+\begin{align*}
+X'&=23968{,}132-21{,}358.d\tau-3{,}551\,d\tau^2\\
+Y'&=1238{,}331+412{,}395.d\tau-0{,}186.d\tau^2\\
+x'&=23399{,}214-590{,}305.d\tau-3{,}726.d\tau^2\\
+y'&=805{,}316-20{,}372.d\tau-0{,}125.d\tau^2\\
+dX'&=-21{,}358.d\tau-7{,}102.d\tau^2\\
+dY'&=+412{,}395.d\tau-0{,}372.d\tau^2\\
+dx'&=-590{,}305.d\tau-7{,}452.d\tau^2\\
+dy'&=-20{,}372.d\tau-0{,}251.d\tau^2.
+\end{align*}
+
+\head{Calculus pro tempore $\tau=4\,d$ post epocham.}
+
+\S.~34. Calculi huius elementa posito $d\tau=1$ ita erunt comparata
+\calc{r@{\,=\,}r|r@{\,=\,}r}{
+X&23943{,}223&Y&1650{,}540\\
+x&22805{,}183&y&784{,}819\\\cline{2-2}\cline{4-4}
+x-X&-1138{,}040&y-Y&-865{,}721\\
+dX&-28{,}460.d\tau&d\uncertain{Y}&+412{,}023.d\tau\\
+dx&-597{,}757.d\tau&dy&-20{,}623.d\tau}
+hincque calculum sequenti modo prosequamur. Et quia actio mutua penitus cessare est censenda, tantum superest, vt valores $\varphi$, $u$,
+$\omega$, $v$, $\psi$, $w$ definiamus
+\page[37]{535}
+\calc{r@{\,=\,}r|r@{\,=\,}r|r@{\,=\,}r}{
+\text{a }lY&3{,}2176260&\text{a }ly&2{,}8947694&\text{a }l(y-Y)&2{,}9373780\\
+\text{subtr }lX&4{,}3791826&\text{s. }lx&4{,}3580335&\text{s. }l(x-X)&3{,}0561576\\\cline{2-2}\cline{4-4}\cline{6-6}
+l\Tang\varphi&8{,}8384434&l\Tang\omega&8{,}5367359&l\Tang\psi&9{,}8812204\\
+\text{ergo }\varphi&3^\circ.\,56'.\,37''&\text{ergo }\omega&1^\circ.\,58'.\,16&\text{ergo }\psi&37^\circ.15'.40''\\\hline
+\text{ad }lX&4{,}3791826&\text{ad }lx&4{,}3580335&\text{ad }l(x-X)&3{,}0561576\\
+l\Sec\varphi&10{,}0010287&l\Sec\omega&10{,}0002581&l\Sec\psi&10{,}0991489\\\cline{2-2}\cline{4-4}\cline{6-6}
+lu&4{,}3802113&lv&4{,}3582916&lw&3{,}1553065\\
+\text{hinc }u&24000{,}01&\text{hinc }\uncertain{v}&22818{,}74&\text{hinc }w&-1429{,}903.}
+
+\S.~35. Quo haec quae his calculis inuenimus clarius ob oculos ponamus, omnia in sequenti tabella referamus in septem distributa columnas.
+I\textsuperscript{a}. Columna continet tempora ab epocha elapsa in diebus et horis expressa, scilicet valores literae $\tau$.
+II\textsuperscript{a}. Longitudinem terrae ex sole visam, seu angulum $\varphi$. III. Distantiam terrae a sole in semidiametris terrae
+expressam, seu literam $u$. IV. Longitudinem cometae heliocentricam, seu \sic{angulam} $\omega$. V. Distantiam cometae a sole, seu literam
+$v$. VI. longitudinem cometae geocentricam, seu angulum $\psi$. VII. Distantiam cometae a terra itidem in semidiametris terrae seu literam
+$w$.
+
+\page[38]{536}
+\begin{center}
+\textbf{Tabula}\\
+motum tam terrae quam cometae exhibens\\[1ex]
+\small\setlength{\tabcolsep}{4pt}\setlength{\arrayrulewidth}{.4pt}
+\begin{tabular}{r@{. }l|r@{. }r@{. }r|r|r@{. }r@{. }r|r|r@{. }r@{. }r@{. }r|r}
+\multicolumn{2}{c|}{$\tau$}&\multicolumn{3}{c|}{$\varphi$}&\multicolumn{1}{c|}{$u$}&\multicolumn{3}{c|}{$\omega$}&\multicolumn{1}{c|}{$v$}&
+\multicolumn{4}{c|}{$\psi$}&\multicolumn{1}{c}{$w$}\\\hline
+D&h.&g&m&s.&&g&m&s.&&S&g&m&s.&\\
+0&0&0&0&0&24000{,}00&1&58&17&25154, 08&1&7&12&57&1430{,}697\\
+1&0&0&59&8&24000{,}01&1&58&17&24580, 60&1&7&13&11&715{,}302\\
+1&12&1&28&43&24000{,}02&1&58&17&24291, 32&1&7&11&57&357{,}724\\
+1&18&1&43&31&24000{,}03&1&58&17&24146, 00&1&7&9&3&178{,}928\\
+1&21&1&50&54&24000{,}04&1&58&17&24073, 23&1&7&3&9&89{,}521\\
+1&22$\tfrac12$&1&54&36&24000{,}04&1&58&17&24036, 22&1&7&0&3&44{,}808\\
+2&1$\tfrac12$&2&2&0&24000{,}06&1&58&17&23963, 77&7&7&37&23&44{,}657\\
+2&3&2&5&42&24000{,}10&1&58&17&23927, 24&7&\sic{17}&22&16&89{,}298\\
+2&6&2&13&6&24000{,}12&1&58&17&23854, 04&7&7&20&25&178{,}780\\
+2&12&2&27&52&24000{,}14&1&58&17&23707, 51&7&7&17&10&357{,}240\\
+3&0&2&57&27&24000{,}10&1&58&16&23413, 05&7&7&16&32&714{,}957\\
+4&0&3&56&37&24000{,}01&1&58&16&22818, 74&7&7&15&40&1429{,}903
+\end{tabular}
+\end{center}
+\noindent\note{In the column $\psi$ read $7.\,7.\,22.\,16$. For $\tau=1.\,22\frac12$ the elements of §.~28 give $\psi=1.\,6.\,52.\,44$ and
+$w=44{,}814$.}%
+
+\S.~36. Non obstantibus leuiusculis erroribus, quos in talibus calculis euitare non licet, conclusiones maximi momenti hinc tuto deducere
+possumus. Primo enim motus cometae respectu terrae manifesto distingui debet in accessum et recessum. Accessus durat vsque ad dies 2 quo
+cometa continuo propius ad terram accedit, ac fortasse vsque ad contactum appropinquaret, quo casu vtique collisio contingeret effectum maxime
+funestum producens. Verum assumamus cometam non prorsus ad contactum vsque appropinquasse, id qu\uncertain{od} quam minima facta mutatione in
+nostra hypothesi euenisset. Semota igitur collisione intelligimus, cometam fere pari mo\page[39]{537}tu iterum a terra recedere quo
+accesserat, neque adeo in cursu suo multum turbari. Vnde statim eorum opinio manifesto reuellitur, qui putarunt, talem cometam ad terram
+proxime accedentem in satellitem vel lunam abire posse. Quin potius euidens est, neque terram neque \uncertain{com}etam in motu suo hinc
+enormem perturbationem perpeti, sed potius vtrumque cursum suum sine admodum notabili mutatione esse prosecuturum. Interim tamen nullum est
+dubium, quin ob maximam vicinitatem phaenomena satis notabilia tam in aestu maris quam in statu Atmosphaerae se sint oblatura. Sed quoniam
+ista vicinitas quasi tantum per momentum durat, vix vllum inde periculum metuendum videtur.
+
+\S.~37. Deinde etiam ex hoc calculo patet, omnem effectum qui in accessu cometae ad terram fuerit productus in recessu fere maximam partem
+iterum destrui; quandoquidem tam situs quam motus terrae et cometae postquam actio mutua cessauit non multum discrepat ab eo qui remota
+actione mutua locum habuisset. Quo autem hanc ipsam mutationem accuratius determinemus, comparemus vtriusque statum, quo tam terra quam cometa
+quarto die vbi actio mutua cessasse est censenda versabantur cum eo statu in quo remota actione mutua fuissent reperti, vt hinc deinceps motum
+vtriusque futurum determinare queamus.
+
+\S.~38. Primo igitur si terra motum suum sine vlla alteratione continuasset, etiamnunc foret $u=24000$, \page[40]{538}et elapso tempore
+$\tau=4$ foret \sic{angulos} $\varphi=3^\circ.\,56'.\,33\sic{'}$ vnde prodit
+\begin{gather*}
+X=24000\Cos\varphi\ \text{et}\ Y=24000\Sin\varphi\ \text{h. e.}\\
+X=23943,\sic{733}\ \text{et}\ Y=1650{,}239.
+\end{gather*}
+Pro celeritatibus vero habebimus
+\[dX=-24000\,d\varphi\Sin\varphi\ \text{et}\ dY=+24000\,d\varphi\Cos\varphi.\]
+Supra autem vidimus esse $d\varphi=0{,}017204\,d\tau$, sicque erit
+\begin{align*}
+\frac{dX}{d\tau}&=-0{,}017204.24000\Sin\varphi=-28{,}391\\
+\frac{dY}{d\tau}&=+0{,}017204.24000\Cos\varphi=+411{,}9\sic{28}
+\end{align*}
+qui\note{$\varphi=4.0{,}017204=0{,}068816$ gives $X=23943{,}195$, $Y=1650{,}281$, $\frac{dY}{d\tau}=411{,}919$. So the mutual action has changed $X$ by
+$+0{,}028$ only, not by $-0{,}510$, in the numbers of §.~34.} valores quo facilius cum iis quos vltimus calculus suppeditauit conferri queant hic
+coniunctim repraesentemus
+\calc{r@{\,=\,}r|r@{\,=\,}r}{
+\multicolumn{2}{c|}{\text{Remota actione mutua}}&\multicolumn{2}{c}{\text{Accedente actione mutua}}\\\hline
+X&23943{,}733&X&23943{,}223\\
+Y&1650{,}239&Y&1650{,}540\\
+\frac{dX}{d\tau}&-28{,}391&\frac{dX}{d\tau}&-28{,}460\\
+\frac{dY}{d\tau}&+411{,}928&\frac{dY}{d\tau}&+412{,}023.}
+
+\S.~39. Pro motu autem cometae supra inuenimus hanc aequationem
+\[\frac{dv}{d\vartheta}=-\surd\frac{2a^3}{v}\ \text{et}\ \vartheta=\frac{2c\surd c-2v\surd v}{3\surd2a^3}\]
+vbi inuenimus esse
+\[c\surd c=\frac{(3\uncertain{\alpha+{}}\surd2)}{\surd2}\,a\surd a.\]
+Quare cum sumserimus
+\[a=24000\ \text{et}\ \alpha=1^\circ.\,58'.\,17''=0{,}034408\]
+\page[41]{539}nunc vero fit
+\[2v\surd v=(3\alpha\surd2+2)a\surd a-3\vartheta\surd2a^3\]
+hic capiamus pro quatuor diebus
+\[\vartheta=2\uncertain{\alpha}\ \text{erit}\ 2v\surd v=2a\surd a-\sic{2}\alpha a\surd2a\]
+vnde\note{Read $-3\alpha a\surd2a$, from which the number $3446680$ was reckoned.} in numeris fit $v\surd v=3446680$, hincque porro
+\[l\surd v=2{,}1791337\ \text{et}\ lv=4{,}3582674\ \text{hincque}\]
+$v=22817{,}470$ vnde colligitur
+\[x=v\Cos\alpha=22803{,}963\ \text{et}\ y=v\Sin\alpha=784{,}925.\]
+Tum vero pro celeritatibus ob
+\[\frac{dv}{d\vartheta}=\surd\frac{2\sic{h}^3}{v}=34809{,}532\ \text{erit}\ l\frac{dv}{d\tau}=2{,}7773275\]
+fietque\note{Read $2a^3$ under the root, and the sign $-$ before it, as in §.~39.}
+\begin{align*}
+\frac{dx}{d\tau}&=\frac{dv}{d\tau}\Cos\alpha=-598{,}512\\
+\frac{dy}{d\tau}&=\frac{dv}{d\tau}\Sin\alpha=-20{,}601.
+\end{align*}
+Quod si igitur istos valores comparemus cum iis quos cometa habuisset eodem tempore sublata actione mutua, comparatio ita se habebit.
+\calc{r@{\,=\,}r|r@{\,=\,}r}{
+\multicolumn{2}{c|}{\text{Sublata actione mutua}}&\multicolumn{2}{c}{\text{Accedente actione mutua}}\\\hline
+x&22803{,}963&x&22805{,}18\sic{0}\\
+y&784{,}925&y&784{,}819\\
+\frac{dx}{d\tau}&-598{,}512&\frac{dx}{d\tau}&-597{,}757\\
+\frac{dy}{d\tau}&-20{,}601&\frac{dy}{d\tau}&-20{,}623.}
+
+\S.~40.\note{Accurate integration from the values of §.~23 without mutual action gives $x=22804{,}083$, $y=784{,}915$,
+$-598{,}511$, $-20{,}601$, near Euler's first column. The differences between the columns come from the steps of the calculation, not from the
+earth: see the note to §.~53.} Nunc igitur quaestio huc redit, quanam lege tam terra quam cometa motum suum deinceps sint prosecuturi, postquam actio
+mutua cessauit. Quae quaestio cum latissime pateat, eam generatim in sequenti problemate complectamur.
+
+\page[42]{540}\head{Problema.}
+
+\textit{Si ad datum tempus cognitus fuerit tam locus quam motus siue planetae siue cometae, determinare eius orbitam et motum quo deinceps
+circa solem reuoluetur.}
+
+\head{Solutio.}
+
+\figureplace{T. XXIV. Fig. 4 (named in the margin): the place $Y$, the line $S\Ar$ and the perpendicular $YX$}
+
+\S.~41. Elapso tempore $\tau$ dierum planeta siue cometa versatur in $Y$, vnde ad rectam $S\Ar$ ex sole ad initium arietis ductam demittatur
+perpendiculum $YX$ et vocentur coordinatae
+\[SX=x\ \text{et}\ XY=y.\]
+Praeterea vero ponatur distantia a Sole $SY=u$ et angulus $\Ar SY=\varphi$, ita vt sit $uu=xx+yy$ et $\Tang\varphi=\frac yx$; tum vero
+vicissim $x=u\Cos\varphi$, $y=u\Sin\varphi$. Quibus positis principia motus sequentes suppeditant aequationes:
+\[\text{I. }\frac{ddx}{d\tau^2}=-\frac{\Delta x}{u^3}\ \text{et II. }\frac{ddy}{d\tau^2}=-\frac{\Delta y}{u^3}\]
+vbi si omnes distantiae in semidiametris terrae exprimantur inuenitur litera $\Delta$ ita vt sit $l\Delta=9{,}6118924$ siquidem distantia media
+terrae a sole assumatur 24000 semidiametris terrae.
+
+\S.~42. Iam pro statu planetae initiali qui ad datum tempus vt cognitus spectatur fuerit $x=a$, $y=b$; tum vero pro motu
+$\frac{dx}{d\tau}=\alpha$, $\frac{dy}{d\tau}=\beta$; vnde pro eodem initio erat $u=\surd\overline{aa+bb}$ et $\Tang\varphi=\frac ba$.
+Statuamus autem breuitatis gratia pro initio $\uncertain{u}=f$ et $\varphi=\vartheta$, ita vt sit $f=\surd\overline{aa+bb}$ et
+$\Tang\vartheta=\frac ba$. Hinc porro fiat
+\[\frac{dx^2+dy^2}{d\tau^2}=\alpha\alpha+\beta\beta=\zeta\zeta.\]
+
+\page[43]{541}Deinde cum sit
+\[u\,du=x\,dx+y\,dy\ \text{erit}\ \frac{u\,du}{d\tau}=a\alpha+b\beta=g;\]
+vbi notetur esse
+\[dx^2+dy^2=du^2+uu\,d\varphi^2.\]
+
+\S.~43. Nunc aggrediamur aequationes nostras differentiales secundi gradus et haec combinatio I. $2dx$ $+$ II. $2dy$ dat
+\[\frac{2dx\,ddx+2dy\,ddy}{d\tau^2}=-\frac{2\Delta(x\,dx+y\,dy)}{u^3}=-\frac{2\Delta\,du}{uu}\]
+cuius integrale est
+\[\frac{dx^2+dy^2}{d\tau^2}=\frac{2\Delta}{u}+C.\]
+Pro quae constante determinanda quia in statu initiali fit
+\[\frac{dx^2+dy^2}{d\tau^2}=\zeta\zeta\ \text{et}\ u=f\ \text{erit}\ C=\zeta\zeta-\frac{2\Delta}{\sic{u}}\]
+ita vt habeamus\note{In the constant read $\frac{2\Delta}{f}$, as it stands in the next formula.}
+\[\frac{dx^2+dy^2}{d\tau^2}=\zeta\zeta-\frac{2\Delta}{f}+\frac{2\Delta}{u}.\]
+
+\S.~44. Consideretur nunc ista combinatio: I. $x$ $+$ II. $y$, quae dat
+\[\frac{x\,ddx+y\,ddy}{d\tau^2}=-\frac{\Delta(xx+yy)}{u^3}=-\frac{\Delta}{u};\]
+cui addatur aequatio modo inuenta integralis, eritque
+\[\frac{x\,ddx+dx^2+y\,ddy+dy^2}{d\tau^2}=\zeta\zeta-\frac{2\Delta}{f}+\frac{\Delta}{u}.\]
+Cum autem sit
+\[x\,ddx+dx^2=d.\,x\,dx\ \text{et}\ y\,ddy+dy^2=d.\,y\,dy\]
+habebimus
+\[\frac{d.x\,dx+d.y\,dy}{d\tau^2}=\frac{d.u\,du}{d\tau^2}=\zeta\zeta-\frac{2\Delta}{f}+\frac{\Delta}{u}\]
+\page[44]{542}quae multiplicata per $2u\,du$ et integrata praebet
+\[\frac{uu\,du^2}{d\tau^2}=C+2\Delta u-\frac{2\Delta uu}{f}+\zeta\zeta uu\]
+vbi cum initio fuerit $u=f$ et $\frac{u\,du}{d\tau}=g$, constans ita definitur vt sit $C=gg-\zeta\zeta ff$, vnde obtinebimus
+\[\frac{uu\,du^2}{d\tau^2}=gg-\zeta\zeta ff+2\Delta u-\frac{2\Delta uu}{f}+\zeta\zeta uu\]
+quae est altera aequatio integralis duas tantum continens variabiles.
+
+\S.~45. In hac formula notetur fore
+\[gg-\zeta\zeta ff=-(a\beta-b\alpha)^2\]
+vnde si statuamus $a\beta-b\alpha=h$, aequatio inuenta, posito adhuc breuitatis ergo $\frac{2\Delta}{f}-\zeta\zeta=F$, hanc induet
+formam:
+\[\frac{uu\,du^2}{d\tau^2}=-hh+2\Delta u-Fuu\]
+vnde radice extracta reperitur
+\[d\tau=\frac{\pm u\,du}{\surd\overline{-hh+2\Delta u-Fuu}}.\]
+Vbi notari oportet, signorum ambiguorum valere superius si planeta a sole remoueatur, siue si motus a perihelio computetur: sin autem ad solem
+accedat, siue si motus ab aphelio computetur vti moris est pro Planetis, inferius signum capi debebit. Notum autem est huius formulae integrale
+partim algebraice \sic{partem} per arcum circuli exprimi posse, ita vt hinc ad quoduis tempus $\tau$ distantia $u$ per notas tabulas astronomicas
+assignari possit.
+
+\uncertain{\S.}~46. Quoniam ex hac aequatione ratio $\frac{du}{d\tau}$ constat ex aequatione integrali primum inuenta, ob
+\[dx^2+dy^2=du^2+uu\,d\varphi^2\]
+\page[45]{543}etiam ratio $\frac{d\varphi}{d\tau}$ colligi posset. Verum hoc facilius ex ista combinatione I $y$ $-$ II $x$ fieri potest, ex
+qua fit
+\[\frac{y\,ddx-x\,ddy}{d\tau^2}=0\ \text{cuius integrale est}\ \frac{y\,dx-x\,dy}{d\tau}=C\]
+ex statu autem initiali concluditur $=b\alpha-a\beta=-h$ ita vt sit $\frac{x\,dy-y\,dx}{d\tau}=h$. Cum vero sit
+\[x=u\Cos\varphi\ \text{et}\ y=u\Sin\varphi\]
+hincque
+\[dx=du\Cos\varphi-u\,d\varphi\Sin\varphi\ \text{et}\ dy=du\Sin\varphi+u\,d\varphi\Cos\varphi\]
+erit $x\,dy-y\,dx=uu\,d\varphi$ sicque aequatio nostra erit
+\[\frac{uu\,d\varphi}{d\tau}=h\ \text{siue}\ d\varphi=\frac{h\,d\tau}{uu}\]
+quare loco $d\tau$ valore substituto habebimus
+\[d\varphi=\frac{\pm h\,du}{u\surd\overline{-hh+2\Delta u-Fuu}}.\]
+
+\S.~47. Ad hanc formulam simpliciorem reddendam ponamus $u=\frac1z$ vt fiat $\frac{du}{u}=-\frac{dz}{z}$ ac reperietur
+\[d\varphi=\frac{\sic{\pm}h\,dz}{\surd\overline{-hhzz+2\Delta z-F}}.\]
+Nunc\note{Read $\mp h\,dz$, since $\frac{du}{u}=-\frac{dz}{z}$; the next formula has the right sign.} post signum radicale secundum membrum
+$2\Delta z$ elidamus, ponendo $z=s+\frac{\Delta}{hh}$ ac prodibit
+\[d\varphi=\frac{\mp h\,ds}{\surd\overline{-hhss+\frac{\Delta\Delta}{hh}-F}}\]
+vbi ponatur
+\[\frac{\Delta\Delta}{hh}-F=nnhh\ \text{ita vt}\]
+\[n=\surd\frac{\Delta\Delta}{h^4}-\frac{F}{hh}=\frac{1}{hh}\surd\Delta\Delta-Fhh\]
+\page[46]{544}et impetremus
+\[d\varphi=\frac{\mp ds}{\surd nn-ss}\ \text{cuius integrale manifesto est}\]
+\[\varphi=C\mp A\Sin\frac sn,\ \text{vel etiam}\ \varphi=C\pm A\Cos\frac sn\]
+vbi iterum constans ex statu initiali determinari debet, pro quo fit $\varphi=\vartheta$. Deinde ob $u=f$ erit $z=\frac1f$ et
+$s=\frac1f-\frac{\Delta}{hh}$, vnde pro initio fit
+\[\vartheta=C\pm A\Cos\frac{hh-\Delta f}{nfhh},\ \text{ideoque}\ C=\vartheta\mp A\Cos\frac{hh-\Delta f}{nfhh}.\]
+Quare si iste arcus cuius cosinus $\frac{hh-\Delta f}{nfhh}$ ponatur $=\eta$ erit
+\[C=\vartheta\mp\eta,\ \text{ideoque}\ \varphi=\vartheta\mp\eta\pm A\Cos\frac sn.\]
+Quare cum sit $z=\frac1u$ et $s=\frac1u-\frac{\Delta}{hh}$ erit
+\[\varphi=\vartheta\mp\eta\pm A\Cos\frac{hh-\Delta u}{nhhu}.\]
+
+\S.~48. Sumamus hic signum superius valere, quia casu contrario mutatio facile instituitur, et cum sit
+\[\varphi-\vartheta+\eta=A\Cos\frac{hh-\Delta u}{nhhu}\]
+ponamus breuitatis gratia
+\[\varphi-\vartheta+\eta=\omega\ \text{eritque}\ \Cos\omega=\frac{hh-\Delta u}{nhhu}\]
+vnde colligitur $u=\frac{hh}{nhh\Cos\omega+\Delta}$. Fiat nunc $\frac{hh}{\Delta}=c$ vt prodeat $u=\frac{c}{1+nc\Cos\omega}$; fiat porro
+$nc=-e$, vt sit $e=-\frac1\Delta\surd\overline{\Delta^2-Fhh}$, sicque habebitur $u=\frac{c}{1-e\Cos\omega}$, ex qua formula intelligitur
+orbitam esse ellipsin cuius semiparameter $=c$ et excentricitas $=e$, angulus vero $\omega$ anomalia vera.
+
+\page[47]{545}\S.~49. Quodsi ergo sumamus $\omega=0$, reperietur distantia aphelii a sole $=\frac{c}{1-e}$: at sumto $\omega=180^\circ$
+fit distantia perihelii a sole $=\frac{c}{1+e}$, vnde axis transversus orbitae colligitur $=\frac{2c}{1-ee}$, et semiaxis transversus
+$=\frac{c}{1-ee}=\frac{\Delta}{\sic{f}}$. Tum vero erit $\varphi=\vartheta\sic{+}\eta\sic{-}\omega$,\note{Read $\frac{\Delta}{F}$ for the
+semiaxis, and $\varphi=\vartheta-\eta+\omega$ by §.~48; so §.~50 has it for $\omega=0$. And $\omega=0$ is the aphelion only if $e$ is
+positive, that is with the other sign of the root; in §.~52 Euler takes $e=+\surd\ldots$ without a word.} vbi est
+$\Cos\omega=\frac{u-c}{eu}$; vnde cum initio vbi $u=f$ fiebat $\omega=\eta$, hic angulus $\eta$ commodius ita definietur, vt sit
+\[\Cos\eta=\frac{f-c}{ef},\ \text{existente}\ c=\frac{hh}{\Delta}\ \text{et}\ e=-\frac1\Delta\surd(\Delta^2-Fhh).\]
+
+\S.~50. Superest autem adhuc vt positionem lineae \sic{adsidum} respectu axis $S\Ar$ determinemus. Hunc in finem statuamus planetam in suo
+aphelio, vbi vt vidimus fit $u=\frac{c}{1-e}$, et angulus $\varphi$ ipsam dabit inclinationem lineae absidum ad rectam $S\Ar$. Posito autem
+$u=\frac{c}{1-e}$ fiet $\Cos\omega=1$, ideoque $\omega=0$, vnde fit $\varphi=\vartheta-\eta$.
+
+\S.~51. Colligamus nunc breuiter omnia quae ad determinationem orbitae sunt inuenta, et ex datis quantitatibus principalibus $\sic{\alpha}$, $b$ et
+$\alpha$, $\beta$, quaeramus primo angulum $\vartheta$, vt sit $\Tang\vartheta=\frac ba$, hincque porro distantia
+\[f=\surd\overline{aa+bb}=a\Sec\vartheta.\ \text{Praeterea capiatur}\]
+\[h=a\beta-b\alpha\ \text{et}\ \zeta\zeta=\alpha\alpha+\beta\beta\]
+vnde definiatur $F=\frac{2\Delta}{f}-\zeta\zeta$. Quibus elementis constitutis erit orbitae ellipticae semi-axis transuersus
+$=\frac{\Delta}{F}$, semiparameter $c=\frac{hh}{\Delta}$ et excentricitas
+\[e=-\frac1\Delta\surd\Delta^2-Fhh.\]
+\page[48]{546}Deinde quaeratur angulus $\eta$, vt sit $\Cos\eta=\frac{f-c}{ef}$, hincque erit longitudo lineae absidum siue angulus sub quo ea
+ad rectam fixam $\Ar S$ inclinatur $=\vartheta-\eta$; sicque omnia innotescunt quae ad nouam orbitam determinandam requiruntur.
+
+\head{Determinatio orbitae terrae post cometae actionem.}
+
+\S.~52. Ex \S.~38. postquam actio cometae cessauit habebimus
+\begin{align*}
+a&=23943{,}223&\alpha&=-28{,}460\\
+b&=1650{,}540&\beta&=+412{,}023
+\end{align*}
+vnde supra iam inuenimus
+\[\vartheta=3^\circ.\,56'.\,37''\ \text{et}\ f=24000{,}01\]
+Hinc erit
+\begin{gather*}
+h=\sic{\alpha}\beta-b\alpha=9912134{,}37\ \text{ideoque}\\
+lh=6{,}9961672\ \text{et}\ lhh=13{,}9923344.
+\end{gather*}
+Porro quaeratur
+\begin{gather*}
+\zeta\zeta=\alpha\alpha+\beta\beta=170572{,}97\ \text{denique}\\
+\frac\Delta f=170483{,}04\ \text{vnde colligitur}\\
+F=\frac{2\Delta}{f}-\zeta\zeta=170393{,}11\ \text{et}\ lF=5{,}2314519.
+\end{gather*}
+Praeterea
+\[c=\frac{hh}{\Delta}=24012{,}76\ \text{et}\ e=+\surd1-\frac{Fhh}{\Delta\Delta}=+0{,}0044\]
+siue\note{By an exact reckoning from Euler's numbers $e=0{,}00055$; with his rounded logarithms the quantity under the root is even
+slightly negative.} excentricitas tam est parua, vt ob errores calculi ineuitabiles ne definiri quidem queat; ita vt terra etiamnunc in circulo
+moueri sit censenda, vnde \page[49]{547}etiam nulla datur linea absidum, cuius positionem inuestigari oportet. Postremo autem erit semiaxis
+transuersus $\frac\Delta F=24012{,}70$.
+
+\S.~53.\note{The steps of §§.~23 to 34, gone through again without any mutual action ($\delta=0$) and without the slips noted above, give
+$\frac\Delta F=24019{,}06$ for the earth and $F=536$ for the comet, for which $24000$ and $0$ should come. So the new orbits of
+§§.~52 to 55 come from the finite steps, through which $ddX$, $ddY$ etc. are held constant, and not from the action of the comet.} Postquam igitur actio mutua cessauit, terra adhuc in circulo reuoluetur, cuius radius $=\frac\Delta F=24012{,}70$, cum
+ante assumserimus circulum cuius radius $=24000$ semidiametris terrae. Nunc igitur tempus periodicum aliquantillum augebitur in ratione
+sesquiplicata axium transuersorum: hoc est in ratione $1:\frac{240\uncertain{16}}{24000}$ seu vt $1:1\frac{\uncertain{30}}{24000}$.
+Augebitur igitur tempus periodicum sui parte $\frac{1}{12\uncertain{5}1}$, quod est augmentum circiter 7 horar.,\note{The small figures are
+nearly illegible in the scan. By computation $(24012{,}70:24000)^{\frac32}=1:1\frac{19}{24000}$, the part $\frac{1}{1260}$, and $6^h.\,57'$.}
+quod discrimen profecto satis est exiguum, dum ex tali occursu subuersio totalis metuenda videretur.
+
+\head{Determinatio orbitae cometae post actionem mutuam.}
+
+\S.~54. Applicemus nunc etiam nostrum problema generale ad determinationem motus cometae, quo cessante actione mutua deinceps feretur, atque ex
+\S.~39. habebimus pro hoc casu
+\begin{align*}
+a&=22805{,}180:\ b=784{,}819\\
+\alpha&=-597{,}757:\ \beta=-20{,}623
+\end{align*}
+vnde iam in postremo calculo deduximus $f=22818{,}74$ et angulum $\vartheta=1^\circ.\,58'.\,16''$. Porro vero reperimus
+$h=a\beta-b\alpha=-1180{,}33$, ideoque $lh=(-)3{,}0720034$ et $lhh=6{,}1440068$. Porro $\zeta\zeta=\alpha\alpha+\beta\beta=357738{,}64$ et
+$\frac\Delta f=179308{,}45$, vnde fit $F=\frac{2\Delta}{f}-\zeta\zeta=878{,}26$ \page[50]{548}hincque fit $\frac\Delta F=4658750{,}00$.
+Praeterea vero
+\[c=\frac{hh}{\Delta}=0{,}0003405\ \text{et}\ e=+\surd\left(1-\frac{Fhh}{\Delta\Delta}\right)=1\]
+tam parum enim ab vnitate discrepat, vt error vltra decimam figuram fractionis decimalis demum occurrat. Denique fiet
+\[\Cos\eta=\frac{f-c}{ef}=1\ \text{ideoque}\ \eta=0.\]
+
+\S.~55. Hinc igitur patet, post actionem mutuam orbitae cometae semiaxem transuersum fore
+\[\frac\Delta F=4658750\]
+cum ante fuisset infinitus. Sicque cometa nunc habebit tempus periodicum, quod reperietur diuidendo istum semiaxem transuersum per 24000 vnde
+prodit 194; quocirca periodus cometae erit $=194\surd194$ annis $=27\sic{16}$.\note{$194\surd194=2702$, and with $194{,}1146$ it is $2704$.}
+Deinde cum sit semiparameter $c=0{,}0003405$ patet, hanc orbitam a linea recta vix discrepare, id quod etiam inde intelligitur quod sit
+excentricitas $e=1$. Denique cum prodierit $\eta=0$ linea absidum cometae inclinabitur ad directionem fixam $S\Ar$ sub angulo
+$\vartheta=1^\circ.\,58'.\,17''$ prorsus vt ante actionem mutuam. Secundum hypothesin autem quam fecimus hic cometa recta in Solem se esset
+immersurus rediturus igitur nunquam inde foret. Hoc igitur modo omnia sunt expedita quae super casu proposito \sic{desiderarii} possunt. Hinc igitur
+manifestum est id quod iam supra innuimus, ambos effectus actionis mutuae cum in accessu tum in recessu ortos se mutuo fere penitus destruere.
+\end{document}

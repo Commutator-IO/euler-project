@@ -1,0 +1,808 @@
+% Transcription — Leonhard Euler, E348, « Methodus facilis motus corporum coelestium utcunque perturbatos ad rationem calculi
+% astronomici revocandi », Novi Commentarii academiae scientiarum Petropolitanae 12 (written 1765, publ. 1768), pp. 129–165;
+% Opera Omnia II.25, pp. 305–331. Running title: „De calculo motus perturbati planetarum“.
+% From the scan of the original printing: Euler Archive,
+% https://scholarlycommons.pacific.edu/euler-works/348/ (archives/E348.pdf, 19 PDF pages, two printed pages on each, lying on their
+% side: PDF p. 1 = p. 129 beside a blank page, PDF p. n = pp. 2n+126 and 2n+127; no page of text missing. The plate, Tab. II, with
+% Figs. 1–3, is not in the scan). Dates and Opera Omnia pages from the Euler Archive's page.
+% Pass: Claude, 2026-12-24 — first pass, unchecked against the scan by a human.
+% Normalised: long s; words broken across lines and pages joined; capital letters of points and quantities set in italics like the
+% rest of the formulas, though the print has them upright; the curled phi of the print set as \varphi. The true anomaly is printed with
+% the o-u ligature and set so. Signatures and catchwords are not transcribed.
+% Checked: every formula by hand; the differentials of §. XXVIII (dp, d(1/r), dq, the anomaly, dψ, dω, dσ), dv/vv of §. XXVI and the
+% formula for ww of §. XV against a perturbed motion computed numerically from the equations of §. XIV, for four random cases (agreement
+% to 1e-25 or better); the series of §. XXXIII and the formulas of p. 165 by exact computation (sympy): they agree up to terms of
+% higher order in v/u, which Euler leaves out.
+% Not checked: the Opera Omnia text.
+% No slip in the results. Wrong signs in single lines, each beside right formulas, so slips of pen or press: p. 136 (−dψ for
+% +dψ), p. 150 (minus printed twice), p. 155 (D+nP for D−nP), p. 157 (1−2q cos −qq cos² for 1+2q cos +qq cos²), p. 158 (+q d.anomaly for −).
+% Misprints kept with sic or a note: pp. 130 (eam), 135 (§. IV for VI), 144 (XY for YX; XZ for YZ), 146 (smmam; φ for ψ), 153
+% (denominationis), 155 (a bracket too many), 163 (φ for ψ), 164 (q for p), 165 (n too many; n for u). Brackets left open are supplied
+% on pp. 145, 146, 147, 148.
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\enestrom{348}
+\worktitle{Methodus facilis motus corporum coelestium vtcunque perturbatos ad rationem calculi astronomici reuocandi}
+\source{Novi Commentarii academiae scientiarum Petropolitanae 12 (1768)}
+\pages{129}{165}
+\newcommand{\head}[1]{\begin{center}#1\end{center}}
+\newcommand{\cs}{\operatorname{cos.}}
+\newcommand{\sn}{\operatorname{sin.}}
+\newcommand{\tg}{\operatorname{tang.}}
+\newcommand{\ou}{\text{\eulersymbols ȣ}} % the o-u ligature the print uses for the true anomaly
+\newcommand{\sg}{^{\mathrm s}} % signs of the zodiac
+\raggedbottom\vfuzz=1pt
+\allowdisplaybreaks
+\emergencystretch=3em
+\begin{document}
+\page[1]{129}\begin{center}
+METHODVS FACILIS\\[4pt]
+{\LARGE MOTVS CORPORVM}\\[3pt]
+{\large COELESTIVM VTCVNQVE PERTVRBATOS AD\\
+RATIONEM CALCVLI ASTRONOMICI\\
+REVOCANDI.}\\[8pt]
+Auctore\\[3pt]
+\textit{L. EVLERO.}
+\end{center}
+
+\head{I.}
+
+\noindent Cum hanc inuestigationem, quomodo motus corporum coelestium ob actionem mutuam perturbentur, iam saepius essem aggressus, in
+calculos plerumque nimis prolixos et operosos sum delapsus, quos vero denique post multas ambages ad formulas multo simpliciores
+reducere licuit. Causa autem huius prolixitatis manifesto in multitudine elementorum, quae in calculum introduci oportet, est sita:
+neque enim solum ad cunctas determinationes, quibus motus corporis perturbantis continetur, est respiciendum, sed etiam ipsa motus
+perturbatio, quatenus non fit in eodem plano, plurima postulat elementa, quibus ea pro more apud Astronomos recepto ad variationes inde
+in linea nodorum et orbitae inclinatione oriundas referatur. Quodsi omnes istae considerationes simul in
+\page[2]{130}calculum ingerantur; mirum sane non est, maximam hinc molestiam et confusionem oriri debere, cui euitandae aliud remedium
+non superesse videtur, nisi vt omnia elementa sollicite distinguantur, et singulae operationes ita instituantur, vt in eas non plura
+admittantur elementa, quam in \sic{eam}\note{For „eas''.} necessario ingrediuntur. Ita enim commodissime cauebitur, ne attentio nostra
+nimia elementorum multitudine obruatur.
+
+\head{II.}
+
+Praecipua quidem huius inuestigationis pars ad mechanicam est referenda, cum motus perturbatio ex viribus corporis perturbantis sit
+definienda; principia autem mechanica ita sunt comparata, vt ex iis locus corporis, cuius motus quaeritur, ad quoduis tempus per ternas
+coordinatas inuicem normales commodissime determinetur; verum altera pars haud leuiorem euolutionem requirit, qua locus in priori parte
+definitus ad morem in Astronomia receptum reduci debet, quo scilicet diuersa coeli loca per longitudinem et latitudinem exprimi solent.
+Atque hanc posteriorem partem, quam geometricam appellare licet, probe distingui conuenit a priori, quae tota mechanicae est
+tribuenda\supplied{.} Obseruaui autem, has duas partes non solum commode a se inuicem separari, sed etiam vtramque tum multo faciliori
+negotio pertractari posse, quam si ambas coniunctim expedire vellemus. Quamuis
+\page[2]{131}autem inuestigatio mechanica geometricam praecedere debere videatur, tamen satis concinne a parte geometrica
+exordi\uncertain{ri}\note{The last letters are blotted in the scan.} licet, cum nihil impediat, quominus locum corporis, cuius motum
+quaerimus, tanquam cognitum, ac per ternas coordinatas definitum spectemus. Hanc ordinis inuersionem ideo sequi est visum, quod euolutio
+partis geometricae plura insignia suppeditet subsidia, quibus deinceps in parte mechanica calculi labor non mediocriter subleuabitur. Hoc
+scilicet modo id potissimum lucri consequimur, quod dum partem geometricam tractamus, nullae quantitates ad vires perturbantes relatae in
+calculum ingrediantur.
+
+\head{{\large\textit{Pars Geometrica.}}\\[4pt] III.}
+
+Motum igitur corporis $Z$ iam ita determinatum assumo, vti per principia mechanica immediate definiri solet.\note{In the margin: Tab.~II.
+Fig.~1.} Primum scilicet motus ad certum quoddam punctum $A$, quod vt fixum spectatur, etiamsi forte ipsum versetur in motu referri
+solet, tum vero consideratur planum quoddam per id punctum transiens pariter vti fixum, quod ipso tabulae plano repraesentetur, in quo
+accepta linea fixa $AB$, ad quoduis tempus locus corporis $Z$ per ternas coordinatas inter se normales $AX$, $XY$ et $YZ$ ita definitur,
+vt primo ex loco $Z$ in planum illud fixum demittatur perpendiculum $ZY$, tum vero
+\page[3]{132}ex $Y$ ad rectam $AB$ ducatur normalis $YX$. Vocemus ergo has coordinatas:
+\[AX=X,\quad XY=Y\text{ et }YZ=Z\]
+quarum valores ad quoduis tempus elapsum $=t$ vt cogniti spectantur. Hinc igitur statim habetur distantia corporis $Z$ a puncto fixo $A$
+quae si breuitatis gratia dicatur $AZ=v$ erit $vv=XX+YY+ZZ$.
+
+Tum vero momento temporis $dt$ corpus ex $Z$ in $z$ progredi concipiamus, vt sit $Az=v+dv$, et angulus elementaris $ZAz=d\varphi$, quem
+corpus $Z$ interea ex $A$ in orbita sua conficere cernitur, eritque vti constat, $Zz=\surd(dv^2+vvd\varphi^2)$, at per coordinatarum
+elementa est etiam $Zz=\surd(dX^2+dY^2+dZ^2)$, vnde fit
+\[dv^2+vvd\varphi^2=dX^2+dY^2+dZ^2\]
+sicque patet, quomodo angulum elementarem $d\varphi$ per coordinatas exprimi conueniat, quod vero mox succinctius ostendetur.
+
+\head{IV.}
+
+Per elementum $Zz$ cum puncto fixo $A$ certum planum determinatur, in quo nunc quidem corpus $Z$ moueri censetur: hoc planum alicubi
+secabit planum tabulae fixum; fiat ergo haec intersectio secundum rectam $AN$, quae in Astronomia linea nodorum appellatur, et cuius
+variatio ob perturbationem motus corporis $Z$ potissimum est inuestiganda; deinde etiam angulum, quo planum $NAZ$ ad
+\page[3]{133}planum fixum inclinatur, notari conuenit, qui simpliciter in Astronomia inclinatio vocatur, et ob motus perturbationem
+insignes mutationes subire potest. Pro his ergo nouis elementis ponamus:
+
+Longitudinem lineae nodorum seu angulum $BAN=\psi$
+
+Inclinationem orbitae $ZAN$ ad planum fixum $=\omega$
+
+et argumentum latitudinis seu angulum $NAZ=\sigma$
+
+\noindent quae vt ad coordinatas reuocemus, tam ex $Y$ quam ex $Z$ ad lineam nodorum $AN$ agamus normales $YO$ et $ZO$, sicque angulus
+$YOZ$ ipsam inclinationem $\omega$ metietur. At ob angulum $NAZ=\sigma$ et distantiam $AZ=v$ habebimus:
+\[AO=v\cs\sigma\quad\text{et}\quad ZO=v\sn\sigma\]
+hincque porro
+\[ZY=v\sn\sigma\sn\omega\quad\text{et}\quad OY=v\sn\sigma\cs\omega\]
+vnde ob angulum $BAN=\psi=XYO$, concludimus:
+\begin{align*}
+AX&=v\cs\sigma\cs\psi-v\sn\sigma\cs\omega\sn\psi\\
+\text{et }XY&=v\cs\sigma\sn\psi+v\sn\sigma\cs\omega\cs\psi.
+\end{align*}
+Quare ternae nostrae coordinatae ita hinc definiuntur, vt sit
+\begin{align*}
+X&=v(\cs\sigma\cs\psi-\sn\sigma\cs\omega\sn\psi)\\
+Y&=v(\cs\sigma\sn\psi+\sn\sigma\cs\omega\cs\psi)\\
+\text{et }Z&=v\sn\sigma\sn\omega
+\end{align*}
+\page[4]{134}vbi praeterea notetur esse $\tg$ anguli $NAY=\tg\sigma\cs\omega$, qui angulus dicitur longitudo puncti $Z$ a nodo.
+
+\head{V.}
+
+Cum nunc angulus $BAY$ in Astronomia exhibeat longitudinem, angulus vero $ZAY$ latitudinem puncti $Z$, siquidem planum tabulae eclipticam
+referat, et recta $AB$ ad principium arietis sit porrecta; quas denominationes autem quoque in latiori sensu accipere licet: habebimus
+
+\noindent longitudinem puncti $Z$ seu angulum $BAY=\psi+NAY$
+\[\text{existente }\tg NAY=\tg\sigma\cs\omega\]
+pro latitudine vero seu angulo $ZAY$ erit
+\[\sn ZAY=\tfrac{ZY}{AZ}=\sn\sigma\sn\omega\]
+quae eaedem formulae vulgo ex trigonometria sphaerica elici solent.\note{In the margin: Tab.~II. Fig.~2.} In superficie scilicet
+sphaerica centro $A$ descripta circulus maximus $BNY$ repraesentet planum fixum, et punctum $B$ sit initium, a quo longitudo computatur.
+Porro sit $N$ nodus et $NZ$ orbita, ad quam nunc motus corporis $Z$ refertur, tum ex $Z$ ad circulum $BNY$ ducatur arcus normalis $ZY$;
+quo facto arcus $BNY$ praebet longitudinem, arcus vero $ZY$ latitudinem puncti $Z$, ad quas inueniendas primo habemus:
+
+arcum $BN$, seu longitudinem nodi $=\psi$
+
+angulum $ZNY$ seu inclinationem $=\omega$
+
+et arcum $NZ$ seu argumentum latitudinis $=\sigma$.
+
+\page[4]{135}\noindent Ex his resolutio trianguli sphaerici rectanguli $NYZ$ dat
+\[\sn ZY=\sn\sigma\sn\omega\quad\text{et}\quad\tg NY=\tg\sigma\cs\omega\]
+prorsus vt ante.
+
+\head{\sic{IV.}\note{For VI.}}
+
+Quamuis autem tam linea nodorum, quam inclinatio sit variabilis; tamen quia ambo puncta $Z$ et $z$ ad idem planum $NAZ$ pertinent, per
+differentiationem a puncto $Z$ ad $z$ perueniri debet, etiamsi angulus $BAN=\psi$ et inclinatio $\omega$ pro constantibus habeantur, dum
+scilicet angulus $NAZ=\sigma$ angulo elementari $ZAz=d\varphi$ crescere sumatur vt sit $d\sigma=d\varphi$. Deinde vero etiam per
+differentiationem ad idem punctum $z$ perueniri necesse est, si tam linea nodorum, quam inclinatio variabiles statuantur, quoniam punctum
+$z$ quoque ad orbitam variatam pertinere debet, hic vero non amplius differentiale $d\sigma$ ipsi $d\varphi$ aequale est ponendum, sed
+ipsi proprius valor est tribuendus, qui simul ab orbitae mutatione pendet. Cum igitur haec duplex differentiatio eodem perducere debeat,
+aequationes hinc adipiscemur, quibus certae relationes inter variationes in orbita ortas definiuntur, quae in sequenti calculo maximum
+praestabunt vsum. Neque vero hoc solum in differentialibus ipsarum coordinatarum locum habet, sed etiam quantitatum inde deriuatarum,
+cuiusmodi sunt:
+\[\tfrac XZ=\tfrac{\cs\sigma\cs\psi}{\sn\sigma\sn\omega}-\tfrac{\cs\omega\sn\psi}{\sn\omega}\text{ et }
+\tfrac YZ=\tfrac{\cs\sigma\sn\psi}{\sn\sigma\sn\omega}+\tfrac{\cs\omega\cs\psi}{\sn\omega}\]
+\page[5]{136}quarum ergo differentialia duobus illis modis sumta eosdem valores praebere debent.
+
+\head{VII.}
+
+Prima igitur differentiatio sumtis angulis $\psi$ et $\omega$ constantibus et $d\sigma=d\varphi$ dat:
+\[d.\tfrac XZ=\tfrac{-d\varphi\cs\psi}{\sn\sigma^2\sn\omega}\text{ et }d.\tfrac YZ=\tfrac{-d\varphi\sn\psi}{\sn\sigma^2\sn\omega}.\]
+Pro altera differentiatione notentur primo hae formulae:
+\[\tfrac XZ\cs\psi+\tfrac YZ\sn\psi=\tfrac{\cs\sigma}{\sn\sigma\sn\omega}\text{ et }
+\tfrac YZ\cs\psi-\tfrac XZ\sn\psi=\tfrac{\cs\omega}{\sn\omega}\]
+quae more consueto differentiatae praebent:
+\begin{multline*}
+\cs\psi d.\tfrac XZ+\sn\psi d.\tfrac YZ\,\sic{$-$}\,d\psi\bigl(\tfrac YZ\cs\psi-\tfrac XZ\sn\psi\bigr)
+=\tfrac{-d\sigma}{\sn\sigma^2\sn\omega}\\
+-\tfrac{d\omega\cs\sigma\cs\omega}{\sn\sigma\sn\omega^2}
+\end{multline*}
+\[\cs\psi d.\tfrac YZ-\sn\psi d.\tfrac XZ-d\psi\bigl(\tfrac XZ\cs\psi+\tfrac YZ\sn\psi\bigr)=\tfrac{-d\omega}{\sn\omega^2}\]%
+\note{In the first of these two equations the sign before $d\psi$ should be $+$, as it stands in the next formula.}%
+vnde prioribus valoribus substitutis colligitur:
+\begin{gather*}
+-\tfrac{d\varphi\cs\psi^2}{\sn\sigma^2\sn\omega}-\tfrac{d\varphi\sn\psi^2}{\sn\sigma^2\sn\omega}+\tfrac{d\psi\cs\omega}{\sn\omega}
+=\tfrac{-d\sigma}{\sn\sigma^2\sn\omega}-\tfrac{d\omega\cs\sigma\cs\omega}{\sn\sigma\sn\omega^2}\\
+-\tfrac{d\varphi\sn\psi\cs\psi}{\sn\sigma^2\sn\omega}+\tfrac{d\varphi\sn\psi\cs\psi}{\sn\sigma^2\sn\omega}
+-\tfrac{d\psi\cs\sigma}{\sn\sigma\sn\omega}=\tfrac{-d\omega}{\sn\omega^2}
+\end{gather*}
+quae formae contrahuntur in has:
+\begin{gather*}
+-\tfrac{d\varphi}{\sn\sigma^2\sn\omega}+\tfrac{d\psi\cs\omega}{\sn\omega}=\tfrac{-d\sigma}{\sn\sigma^2\sn\omega}
+-\tfrac{d\omega\cs\sigma\cs\omega}{\sn\sigma\sn\omega^2}\\
+\text{et }-\tfrac{d\psi\cs\sigma}{\sn\sigma\sn\omega}=\tfrac{-d\omega}{\sn\omega^2}\text{ seu }
+\tfrac{d\omega}{\sn\omega}=\tfrac{d\psi}{\tg\sigma}
+\end{gather*}
+qui posterior valor in illa substitutus suppeditat
+\[\tfrac{d\sigma-d\varphi}{\sn\sigma^2\sn\omega}=\tfrac{-d\psi\cs\omega}{\sn\omega}
+-\tfrac{d\psi\cs\sigma^2\cs\omega}{\sn\sigma^2\sn\omega}=\tfrac{-d\psi\cs\omega}{\sn\sigma^2\sn\omega}\]
+seu $d\psi\cs\omega=d\varphi-d\sigma$.
+
+\page[5]{137}\head{VIII.}
+
+Hinc igitur primo discimus variationem in inclinatione orbitae ortam $d\omega$ semper ita pendere a variatione lineae nodorum $d\psi$ vt
+sit $d\omega=\frac{d\psi\sn\omega}{\tg\sigma}$; seu incrementum inclinationis se habebit ad promotionem lineae nodorum, vt sinus
+inclinationis ad tangentem argumenti latitudinis; vnde sequentia consectaria deducuntur:
+
+1°. Si argumentum latitudinis $\sigma$ sit vel nullum vel $6\sg$ vbi latitudo est nulla, lineam nodorum quiescere, quantumuis interea
+varietur inclinatio.
+
+2°. Si argumentum latitudinis $\sigma$ sit vel $3\sg$ vel $9\sg$, seu $\tg\sigma=\infty$ vbi latitudo est maxima, tum inclinationem
+nullam mutationem pati; quantumuis interea linea nodorum vel progrediatur vel regrediatur.
+
+3°. Si argumentum latitudinis $\sigma$ vel intra limites $0\sg$ et $3\sg$ vel intra $6\sg$ et $9\sg$ continetur, hoc est dum latitudo
+crescit, tum inclinationem $\omega$ crescere, siquidem linea nodorum progrediatur, sin autem regrediatur, inclinationem decrescere.
+
+4°. Si argumentum latitudinis $\sigma$ vel intra limites $3\sg$ et $6\sg$ vel intra $9\sg$ et $12\sg$ continetur, hoc est dum latitudo
+decrescit, tum progrediente linea nodorum inclinationem imminui, ea vero regrediente augeri.
+
+\page[6]{138}\head{IX.}
+
+Deinde obseruandum est, augmentum argumenti latitudinis $\sigma$ promotioni in propria orbita seu elemento $d\varphi$ non esse aequale,
+nisi linea nodorum maneat immota; cum inuenerimus $d\sigma=d\varphi-d\psi\cs\omega$, solo excepto casu, quo inclinatio $\omega$ foret
+angulus rectus. Haec vero phaenomena per trigonometriam sphaericam magis perspicua reddentur.\note{In the margin: Tab.~II. Fig.~3.} Si
+enim circulus $BNY$ vt ante repraesentet planum fixum, ad quod motus puncti $Z$ refertur, eiusque motus praesens fiat secundum circulum
+$NZ$, vt sit $BN=\psi$; $YNZ=\omega$ et arcus $NZ=\sigma$; at postquam punctum $Z$ per elementum $Zz=d\varphi$ fuerit progressum, eius
+motus fiat secundum circulum $nz$, erit promotio lineae nodorum $Nn=d\psi$ inclinatio variata $Ynz=\omega+d\omega$, et argumentum
+latitudinis $nz=\sigma+d\sigma$. Ducto ergo arculo $n\nu$ ad $NZ$ normali erit $N\nu=d\psi\cs\omega$ et $n\nu=d\psi\sn\omega$; inde
+autem colligitur $Zn=\sigma-d\psi\cs\omega$, ideoque $nz=\sigma-d\psi\cs\omega+d\varphi=\sigma+d\sigma$ et consequenter
+$d\sigma=d\varphi-d\psi\cs\omega$ vt ante; simul autem intelligimus ob $d\psi\cs\omega=d\varphi-d\sigma=N\nu$, formulam
+$d\varphi-d\sigma$ exhibere promotionem lineae nodorum in propria orbita, quia cum nodus fuisset in orbitae $NZ$ puncto $N$; is iam in
+eius punctum $n$ seu $\nu$ esset translatus. Praeterea ex triangulo sphaerico $NnZ$ colligimus:
+\[\sn\omega:\sn(\omega+d\omega)=\sn(\sigma-d\psi\cs\omega):\sn\sigma\]
+\page[6]{139}seu $\sn\omega:\sn\omega+d\omega\cs\omega=\sn\sigma-d\psi\cs\sigma\cs\omega:\sn\sigma$\\
+et diuidendo $\sn\omega:d\omega\cs\omega=\sn\sigma-d\psi\cs\sigma\cs\omega:d\psi\cs\sigma\cs\omega$\\
+vnde fit $d\omega\sn\sigma=d\psi\sn\omega\cs\sigma$ seu $\frac{d\omega}{\sn\omega}=\frac{d\psi}{\tg\sigma}$ prorsus vt ante.
+
+\head{X.}
+
+Formulae autem differentiales, ante §.~7.\ inuentae, si euoluantur praebent:
+\[\tfrac{XdZ-ZdX}{ZZ}=\tfrac{d\varphi\cs\psi}{\sn\sigma^2\sn\omega}\text{ et }
+\tfrac{YdZ-ZdY}{ZZ}=\tfrac{d\varphi\sn\psi}{\sn\sigma^2\sn\omega}\]
+vnde ob $Z=v\sn\sigma\sn\omega$ nanciscimur has formulas notatu dignas:
+\begin{align*}
+XdZ-ZdX&=vvd\varphi\sn\omega\cs\psi\text{ et}\\
+YdZ-ZdY&=vvd\varphi\sn\omega\sn\psi.
+\end{align*}
+Hinc vt $dZ$ eliminemus, si priorem multiplicemus per $Y$ posteriorem vero per $X$, hoc productum ab illo ablatum relinquet:
+\[Z(XdY-YdX)=vvd\varphi\sn\omega(Y\cs\psi-X\sn\psi).\]
+Cum autem sit vt vidimus §.~7.\ $Y\cs\psi-X\sn\psi=\frac{Z\cs\omega}{\sn\omega}$ haec formula ad insignem simplicitatem contrahitur:
+\[XdY-YdX=vvd\varphi\cs\omega.\]
+Hae formulae cum illis, quas statim ab initio inuenimus, coniunctae scilicet hisce:
+\[XX+YY+ZZ=vv\text{ et }dX^2+dY^2+dZ^2=dv^2+vvd\varphi^2\]
+\page[7]{140}in parte mechanica maximum praestabunt vsum, ad coordinatas ex calculo eiiciendas, vt is deinceps eiusmodi quantitatibus,
+quae in Astronomia vsu sunt receptae, contineatur.
+
+\head{XI.}
+
+Istae autem reductiones Geometricae latissime patent nihilque interest, ad quodnam punctum $A$, planumque fixum $BAY$, motum puncti $Z$
+referre velimus.\note{In the margin: Tab.~II. Fig.~1.} Verum si ad vsum astronomicum spectemus, plurimum refert, quomodo tam illud
+punctum $A$, quod quasi est centrum motus, quam illud planum, ad quod motus puncti $Z$ per longitudinem et latitudinem refertur,
+accipiatur, quoniam hinc potissimum simplicitas determinationis pendet. Ad quam electionem instituendam ante omnia notari oportet, cuncta
+artificia, quae adhuc sunt excogitata, tum solum cum aliquo successu adhiberi posse, cum motus corporis, qui quaeritur, non multum a
+legibus \textit{Keplerianis} discrepet, ideoque perturbationes admodum fuerint exiguae. Quando autem motus ita est comparatus, vt areae
+circa quodpiam punctum descriptae sint satis prope tempori proportionales, in hoc puncto aptissime punctum illud fixum $A$ statuitur. Quod
+cum eueniat, si inter vires corpus sollicitantes, vna reliquas multum superet, in eo puncto, ad quod haec vis dirigitur, punctum $A$
+accipi conueniet: Ita si quaestio fuerit de perturbationibus planetae cuiusdam principalis seu
+\page[7]{141}cometae, punctum $A$ commodissime in centro solis capietur: sin autem perturbationes in motu lunae, vel alius planetae
+secundarii factae definiri debeant; tum punctum $A$ in centro terrae vel planetae primarii accipi oportet, ita vt vis corpus propositum
+$Z$ ad $A$ pellens reliquas vires, quibus hoc corpus simul vrgetur, multum superet.
+
+\head{XII.}
+
+Si corpus $Z$ hac sola vi principali sollicitaretur, corpus omnino regulariter circa punctum $A$ in sectione conica reuolueretur, idque
+perpetuo in eodem plano, ita vt quomodocunque planum fixum $BAY$ acciperetur, neque in linea nodorum neque in inclinatione vnquam vlla
+mutatio oriretur; interim tamen calculus sine dubio simplicissimus euaderet, si planum fixum in ipso plano motus acciperetur. Verum si
+motus ab alio corpore coelesti perturbetur, cuiusquidem motum in hac inuestigatione tanquam cognitum assumi oportet, planum fixum
+conuenientissime cum orbita illius corporis perturbantis congruens sumetur. Ita si perturbationes lunae a sole oriundae quaerantur, planum
+eclipticae, in quo sol ex terra tanquam centro motus $A$ moueri cernitur, dabit planum fixum $BAY$; et a quocunque alio corpore
+perturbatio efficiatur, id planum, in quo hoc corpus ex centro motus $A$ moueri cernitur, erit eligendum. At si hoc corpus ipsum non in
+eodem plano moueatur, tum planum
+\page[8]{142}aliquod medium, commodissime assumetur; vix autem opus videtur, calculum ad istum casum accommodari, quod quidem si vsus
+postulauerit facile praestabitur.
+
+\head{{\large\textit{Pars Mechanica.}}\\[4pt] XIII.}
+
+In mechanica tractatione tria corpora veniunt consideranda.\note{In the margin: Tab.~II. Fig.~1.} Primum est id, quod in centro motus $A$
+positum vim praecipuam exerit in corpus $Z$, cuius motum inuestigamus, qualis spectatori in ipso puncto $A$ constituto apparet, huius
+igitur corporis in $A$ siti massam vocemus $=A$.
+
+Alterum corpus, a cuius actione motus corporis $Z$ perturbatur, in ipso plano fixo $BAY$ vtcunque moueri assumimus, ita vt eius locus ad
+quoduis tempus assignari possit. Sit massa huius corporis $=B$, idque nunc quidem versetur in $S$, ita vt sit eius distantia a corpore
+centrali $AS=u$, et longitudo seu angulus $BAS=\theta$, vnde ex $S$ in rectam fixam $AB$ demisso perpendiculo $SP$ fit
+$AP=u\cs\theta$ et $PS=u\sn\theta$.
+
+Tertium corpus est id ipsum in $Z$, in cuius motum inquirimus, sit eius massa $=C$, et vt ante posuimus, distantia a centro motus $AZ=v$,
+vocatis ternis coordinatis orthogonalibus $AX=X$,
+\page[8]{143}$XY=Y$ et $YZ=Z$, quas vero ex calculo exuimus introducendo sequentia elementa:
+
+1°. longitudinem lineae nodorum $BAN=\psi$
+
+2°. Inclinationem orbitae praesentem $YOZ=\omega$
+
+3°. argumentum latitudinis seu $NAZ=\sigma$.
+
+\noindent Denique tempusculo $dt$ a corpore $Z$ angulum elementarem $ZAz=d\varphi$ absolui statuimus. Horum autem elementorum relationes
+ex parte geometrica sunt repetendae.
+
+\head{XIV.}
+
+Quoniam corpus $Z$ ad $A$ vrgetur vi $=\frac{A}{vv}$, contra vero $A$ ad $Z$ trahitur vi $=\frac{C}{vv}$, vt punctum $A$ tanquam
+quiescens considerari possit, corpus $Z$ ad $A$ attrahi censendum est vi $=\frac{A+C}{vv}$, quae secundum directiones ternarum
+coordinatarum resoluta dat vires:
+\[\text{sec. }XA=\tfrac{A+C}{v^3}.X;\text{ sec. }YX=\tfrac{A+C}{v^3}.Y;\text{ sec. }ZY=\tfrac{A+C}{v^3}.Z.\]
+Deinde pro vi, qua corpus $Z$ ad $S$ sollicitatur, vocemus breuitatis gratia distantiam $SZ=w$, vt vis $ZS$ sit $=\frac{B}{ww}$, quae
+resoluitur statim in vires sec.\ $ZY=\frac{B}{w^3}.Z$ et sec.\ $YS=\frac{B}{w^3}.YS$, haec vero porro ob $XP=u\cs\theta-X$ et
+$PS-XY=u\sn\theta-Y$ in vires:
+\[\text{sec. }XP=\tfrac{B}{w^3}(u\cs\theta-X)\text{ et sec. }XY=\tfrac{B}{w^3}(u\sn\theta-Y).\]
+\page[9]{144}Denique quia corpus $A$ quoque ad $S$ vrgetur vi $=\frac{B}{uu}$ haec contrarie in $Z$ translata dabit insuper vires
+\[\text{secundum }XA=\tfrac{B}{uu}\cs\theta\text{ et secundum }YX=\tfrac{B}{uu}\sn\theta\]
+quae vires in corpus $Z$ agentes collectae praebent:
+\begin{align*}
+&1°.\text{ Vim sec. }XA=\tfrac{A+C}{v^3}X+\tfrac{B}{w^3}(X-u\cs\theta)+\tfrac{B}{uu}\cs\theta\\
+&2°.\text{ Vim sec. }\sic{XY}=\tfrac{A+C}{v^3}Y+\tfrac{B}{w^3}(Y-u\sn\theta)+\tfrac{B}{uu}\sn\theta\\
+&3°.\text{ Vim sec. }ZY=\tfrac{A+C}{v^3}Z+\tfrac{B}{w^3}Z,
+\end{align*}%
+\note{In 2° the direction is $YX$, as on p.~143 and just above.}%
+quibus cum accelerationes corporis $Z$ secundum easdem directiones sint proportionales, statuamus pro temporis elemento $dt$ constanti
+sumto:
+\begin{align*}
+ddX&=-\alpha dt^2\bigl(\tfrac{A+C}{v^3}X+\tfrac{B}{w^3}X-Bu\cs\theta(\tfrac1{w^3}-\tfrac1{u^3})\bigr)\\
+ddY&=-\alpha dt^2\bigl(\tfrac{A+C}{v^3}Y+\tfrac{B}{w^3}Y-Bu\sn\theta(\tfrac1{w^3}-\tfrac1{u^3})\bigr)\\
+ddZ&=-\alpha dt^2\bigl(\tfrac{A+C}{v^3}Z+\tfrac{B}{w^3}Z\bigr)
+\end{align*}
+vbi constans $\alpha$ ex vnico motu huius generis cognito, veluti ex motu solis apparente, definiri potest.
+
+\head{XV.}
+
+Antequam autem has formulas euoluamus, distantiam $SZ=w$ in calculum de nouo introductam accuratius definire debemus. Cum autem manifesto
+sit:
+\[SZ^2=\sic{XZ^2}+XP^2+(PS-XY)^2\]%
+\note{For $YZ^2$, as the next formula shows.}%
+habebimus:
+\[ww=ZZ+XX+YY+uu-2uX\cs\theta-2uY\sn\theta\]
+\page[9]{145}quae forma ob $XX+YY+ZZ=vv$ reducitur ad hanc:
+\[ww=vv+uu-2u(X\cs\theta+Y\sn\theta).\]
+Ex valoribus autem pro $X$ et $Y$ supra §.~4.\ inuentis colligimus:
+\[X\cs\theta+Y\sn\theta=v(\cs\sigma\cs(\theta-\psi)+\sn\sigma\cs\omega\sn(\theta-\psi)\supplied{)}\]
+vbi angulus $\theta-\psi$ exprimit distantiam corporis perturbantis $S$ a linea nodorum seu angulum $NAS=\theta-\psi$, ita vt sit
+\[ww=vv+uu-2vu\supplied{(}\cs\sigma\cs(\theta-\psi)+\sn\sigma\cs\omega\sn(\theta-\psi))\]
+Verum si iam breuitatis gratia vocemus ang.\ $SAZ=\mu$ quo distantia corporis $Z$ a corpore perturbante $S$ ex $A$ visa designatur, ob
+$AZ=v$ et $AS=u$ constat fore
+\[ww=vv+uu-2vu\cs\mu\]
+vnde concluditur esse:
+\[\cs\sigma\cs(\theta-\psi)+\sn\sigma\cs\omega\sn(\theta-\psi)=\cs\mu\]
+id quod facillime per trigonometriam sphaericam probatur. Cum enim in fig.~2.\ sit $BN=\psi$, $NZ=\sigma$ et ang.\ $YNZ=\omega$ si
+capiatur $BS=\theta$, erit $NS=\theta-\psi$, et in triangulo sphaerico latus $SZ=\mu$ ex lateribus $NZ=\sigma$, $NS=\theta-\psi$ cum
+angulo intercepto $ZNS=\omega$ hoc ipso modo determinatur.\note{In the margin: Fig.~2.}
+
+\page[10]{146}\head{XVI.}
+
+Cum tres aequationes ex principiis mechanicis deductae totidem determinationes suppeditent, totum artificium in hoc constat,
+quemadmodum eas inde commodissime deriuemus. Ac primo quidem statim se offert haec ratio, qua prima per $2dX$ secunda per $2dY$ et tertia
+per $2dZ$ multiplicatae in vnam \sic{smmam}\note{For „summam''.} colliguntur; quia enim vt supra vidimus est
+\begin{align*}
+&dX^2+dY^2+dZ^2=dv^2+vvd\varphi^2\\
+\text{et }&XX+YY+ZZ=vv\\
+\text{erit }&2dXddX+2dYddY+2dZddZ=d.(dv^2+vvd\varphi^2)\\
+\text{et }&XdX+YdY+ZdZ=vdv.
+\end{align*}
+Quare memorata ratione peruenietur ad hanc aequationem:
+\begin{multline*}
+d.(dv^2+vvd\varphi^2)=-2\alpha dt^2\bigl(\tfrac{A+C}{vv}dv+\tfrac{B}{w^3}vdv-Bu(dX\cs\theta\\
++dY\sn\theta)(\tfrac1{w^3}-\tfrac1{u^3})\bigr)
+\end{multline*}
+vbi formulam $dX\cs\theta+dY\sn\theta$ euolui conuenit. Verum ex formulis supra §.~10.\ erutis colligimus:
+\[dX=\tfrac{XdZ}{Z}-\tfrac{vd\varphi\cs\psi}{\sn\sigma}\text{ et }dY=\tfrac{YdZ}{Z}-\tfrac{vd\varphi\sn\psi}{\sn\sigma}\]
+ob $Z=v\sn\sigma\sn\omega$ vnde fit
+\[dX\cs\theta+dY\sn\theta=\tfrac{dZ}{Z}(X\cs\theta+Y\sn\theta)-\tfrac{vd\varphi\cs(\theta-\psi\supplied{)}}{\sn\sigma}\]
+modo autem vidimus esse
+\[X\cs\theta+Y\sn\theta=v(\cs\sigma\cs(\theta-\psi)+\sn\sigma\cs\omega\sn(\theta-\sic{\varphi}))=v\cs\mu\]%
+\note{In the last sine $\varphi$ stands for $\psi$; compare p.~145.}%
+\page[10]{147}tum vero est $\frac{dZ}{Z}=\frac{dv}{v}+\frac{d\sigma\cs\sigma}{\sn\sigma}+\frac{d\omega\cs\omega}{\sn\omega}$, vel
+\[\tfrac{dZ}{Z}=\tfrac{dv}{v}+\tfrac{d\sigma\cs\sigma}{\sn\sigma}+\tfrac{d\psi\cs\omega}{\tg\sigma}\text{ ob }
+d\omega=\tfrac{d\psi\sn\omega}{\tg\sigma}.\]
+Cum igitur sit $d\varphi=d\sigma+d\psi\cs\omega$, adipiscimur
+\[\tfrac{dZ}{Z}=\tfrac{dv}{v}+\tfrac{d\varphi}{\tg\sigma},\text{ ita vt sit}\]
+\begin{gather*}
+dX\cs\theta+dY\sn\theta=dv\cs\mu+\tfrac{vd\varphi\cs\mu}{\tg\sigma}-\tfrac{vd\varphi\cs(\theta-\psi)}{\sn\sigma}=\\
+dv\cs\mu+\tfrac{vd\varphi}{\sn\sigma}(\sn\sigma\cs\sigma\cs\omega\sn(\theta-\psi)+\cs\sigma^2\cs(\theta-\psi)-\cs(\theta-\psi))
+\end{gather*}
+ideoque
+\[dX\cs\theta+dY\sn\theta=dv\cs\mu-vd\varphi(\sn\sigma\cs(\theta-\psi)-\cs\sigma\cs\omega\sn(\theta-\psi)).\]
+Quocirca aequatio nostra inuenta erit:
+\begin{align*}
+d.(dv^2+vvd\varphi^2)=&-2\alpha dt^2dv\bigl(\tfrac{A+C}{vv}+\tfrac{Bv}{w^3}-Bu\cs\mu(\tfrac1{w^3}-\tfrac1{u^3})\supplied{\bigr)}\\
+&-2\alpha Bdt^2d\varphi.uv(\sn\sigma\cs(\theta-\psi)-\cs\sigma\cs\omega\sn(\theta-\psi))(\tfrac1{w^3}-\tfrac1{u^3}).
+\end{align*}
+
+\head{XVII.}
+
+Hanc euolutionem formulae $dX\cs\theta+dY\sn\theta$ nimis prolixam multo concinnius ex ipsis valoribus pro $X$ et $Y$ inuentis conficere
+licet. Cum enim eorum differentialia rite prodeant, si anguli $\psi$ et $\omega$ vt constantes tractentur et pro $d\sigma$ scribatur
+$d\varphi$ haec differentiatio praebet:
+\begin{align*}
+dX&=dv(\cs\sigma\cs\psi-\sn\sigma\cs\omega\sn\psi)-vd\varphi(\sn\sigma\cs\psi+\cs\sigma\cs\omega\sn\psi)\\
+dY&=dv(\cs\sigma\sn\psi+\sn\sigma\cs\omega\cs\psi)-vd\varphi(\sn\sigma\sn\psi-\cs\sigma\cs\omega\cs\psi)
+\end{align*}
+\page[11]{148}vnde statim colligitur:
+\begin{multline*}
+dX\cs\theta+dY\sn\theta=dv(\cs\sigma\cs(\theta-\psi)+\sn\sigma\cs\omega\sn(\theta-\psi)\supplied{)}\\
+-vd\varphi(\sn\sigma\cs(\theta-\psi)-\cs\sigma\cs\omega\sn(\theta-\psi))
+\end{multline*}
+ad quam formam magis contrahendam obseruo in fig.~2.\ vbi $NS=\theta-\psi$; $NZ=\sigma$ $SNZ=\omega$ et $SZ=\mu$ fore primo vt
+supra\note{In the margin: Fig.~2.} $\cs\sigma\cs(\theta-\psi)+\sn\sigma\cs\omega\sn(\theta-\psi)=\cs\mu$, deinde vero si ponatur angulus
+$NZS=\xi$, reperiri
+\[\operatorname{cot.}\xi=\tfrac{\sn\sigma\cs(\theta-\psi)-\cs\sigma\cs\omega\sn(\theta-\psi)}{\sn\omega\sn(\theta-\psi)}\]
+vnde concluditur:
+\[\sn\sigma\cs(\theta-\psi)-\cs\sigma\cs\omega\sn(\theta-\psi)=\tfrac{\sn\omega\sn(\theta-\psi)\cs\xi}{\sn\xi}=\sn\mu\cs\xi\]
+ob $\sn\xi:\sn(\theta-\psi)=\sn\omega:\sn\mu$. Ex his ergo impetramus
+\[dX\cs\theta+dY\sn\theta=dv\cs\mu-vd\varphi\sn\mu\cs\xi.\]
+Vel si in $Z$ ad arcum $NZ$ alium arcum normalem ducamus in eumque ex $S$ perpendiculum in superficie sphaerica demittamus, quod vocemus
+$=\nu$ erit $\sn\nu=\sn\mu\cs\xi$ seu
+\[\sn\sigma\cs(\theta-\psi)-\cs\sigma\cs\omega\sn(\theta-\psi)=\sn\nu\]
+aequatio primam determinationem continens ita se habebit
+\begin{multline*}
+d.(dv^2+vvd\varphi^2)=-2\alpha dt^2\bigl(\tfrac{A+C}{vv}dv+\tfrac{Bvdv}{w^3}-Bu(dv\cs\mu\\
+-vd\varphi\sn\nu)(\tfrac1{w^3}-\tfrac1{u^3})\bigr).
+\end{multline*}
+
+\page[11]{149}\head{XVIII.}
+
+Binas reliquas determinationes, quas aequationes differentio-differentiales ex principiis motus deductae suppeditant, commodissime per
+sequentes combinationes obtinebimus: Primo ergo harum aequationum §.~14 inuentarum prima per $Y$ multiplicata a secunda per $X$
+multiplicata subtrahatur vt prodeat:
+\[XddY-YddX=-\alpha dt^2Bu(Y\cs\theta-X\sn\theta)(\tfrac1{w^3}-\tfrac1{u^3})\text{ seu}\]
+valoribus pro $x$ et $y$ substitutis
+\[XddY-YddX=\alpha Bvudt^2(\cs\sigma\sn(\theta-\psi)-\sn\sigma\cs\omega\cs(\theta-\psi))(\tfrac1{w^3}-\tfrac1{u^3}).\]
+Cum igitur sit $XddY-YddX$ differentiale ipsius $XdY-YdX$ hanc habebimus aequationem:
+\[d.vvd\varphi\cs\omega=\alpha Bvudt^2(\cs\sigma\sn(\theta-\psi)-\sn\sigma\cs\omega\cs(\theta-\psi))(\tfrac1{w^3}-\tfrac1{u^3}).\]
+Simili modo ex prima ac tertia colligimus
+\begin{align*}
+XddZ-ZddX&=-\alpha BuZdt^2\cs\theta(\tfrac1{w^3}-\tfrac1{u^3})\text{ seu}\\
+XddZ-ZddX&=-\alpha Bvudt^2\cs\theta\sn\sigma\sn\omega(\tfrac1{w^3}-\tfrac1{u^3})
+\end{align*}
+sicque habebitur:
+\[d.vvd\varphi\sn\omega\cs\psi=-\alpha Bvudt^2\cs\theta\sn\sigma\sn\omega(\tfrac1{w^3}-\tfrac1{u^3}).\]
+Pari modo secunda aequatio cum tertia coniuncta dat:
+\begin{gather*}
+YddZ-ZddY=-\alpha Bvudt^2\sn\theta\sn\sigma\sn\omega(\tfrac1{w^3}-\tfrac1{u^3})\text{ seu}\\
+d.vvd\varphi\sn\omega\sn\psi=-\alpha Bvudt^2\sn\theta\sn\sigma\sn\omega(\tfrac1{w^3}-\tfrac1{u^3})
+\end{gather*}
+\page[12]{150}verum probe est notandum, in his tribus aequationibus tantum duas determinationes contineri, cum in binis tertia iam sponte
+includatur.
+
+\head{XIX.}
+
+Binas postremas ita tractemus, vt cum membra priora differentiari debeant, pars communis $vvd\varphi\sn\omega$ tanquam vnica quantitas
+spectetur, sicque fiet:
+\begin{gather*}
+\cs\psi d.vvd\varphi\sn\omega-d\psi\sn\psi.vvd\varphi\sn\omega=-\alpha Bvudt^2\cs\theta\sn\sigma\sn\omega(\tfrac1{w^3}-\tfrac1{u^3})\\
+\sn\psi d.vvd\varphi\sn\omega+d\psi\cs\psi.vvd\varphi\sn\omega=-\alpha Bvudt^2\sn\theta\sn\sigma\sn\omega(\tfrac1{w^3}-\tfrac1{u^3})
+\end{gather*}
+vnde $d.vvd\varphi\sn\omega$ eliminando colligitur
+\[d\psi.vvd\varphi\sn\omega=-\alpha Bvudt^2\sn\sigma\sn\omega\sn(\theta-\psi)(\tfrac1{w^3}-\tfrac1{u^3})\]
+sicque variatio lineae nodorum ita definitur vt sit
+\[d\psi=\sic{-}\tfrac{-\alpha Budt^2\sn\sigma\sn(\theta-\psi)}{vd\varphi}(\tfrac1{w^3}-\tfrac1{u^3})\]%
+\note{The minus sign is printed twice, before the fraction and in its numerator; only one belongs there, as the preceding formula shows.}%
+vnde simul variatio inclinationis innotescit ob $\frac{d\omega}{\sn\omega}=\frac{d\psi}{\tg\sigma}$ sin autem ex illis binis formis
+membrum $vvd\varphi\sn\omega$ eliminetur, obtinetur
+\[d.vvd\varphi\sn\omega=-\alpha Bvudt^2\sn\sigma\sn\omega\cs(\theta-\psi)(\tfrac1{w^3}-\tfrac1{u^3})\]
+quae iam cum prima exuendo angulum $\omega$ comparata praebet
+\[\cs\omega d.vvd\varphi-d\omega\sn\omega vvd\varphi
+=\alpha Bvudt^2(\cs\sigma\sn(\theta-\psi)-\sn\sigma\cs\omega\cs(\theta-\psi))(\tfrac1{w^3}-\tfrac1{u^3})\]
+\page[12]{151}\[\sn\omega d.vvd\varphi+d\omega\cs\omega.vvd\varphi
+=-\alpha Bvudt^2(\sn\sigma\sn\omega\cs(\theta-\psi))(\tfrac1{w^3}-\tfrac1{u^3})\]
+vnde concludimus:
+\[d.vvd\varphi=-\alpha Bvudt^2(\sn\sigma\cs(\theta-\psi)-\cs\sigma\cs\omega\sn(\theta-\psi))(\tfrac1{w^3}-\tfrac1{u^3})\]
+seu $d.vvd\varphi=-\alpha Bvudt^2\sn\nu(\frac1{w^3}-\frac1{u^3})$\\
+quae est altera determinatio, quam quaeri oportebat.
+
+\head{XX.}
+
+Postremam hanc aequationem multiplicemus per $2vvd\varphi$ et, integrali saltem indicato, fiet
+\[v^4d\varphi^2=-2\alpha Bdt^2\int v^3ud\varphi\sn\nu(\tfrac1{w^3}-\tfrac1{u^3})\]
+qua aequatione relatio inter angulum elementarem $d\varphi$ et tempusculum $dt$ continetur, vbi quidem manifestum est, si massa corporis
+perturbantis $B$ euanesceret, futurum esse $v^2d\varphi$ tempori $dt$ proportionale, seu areas circa $A$ descriptas tempori
+proportionales. Ad hanc aequationem si adiungatur primo §.~17.\ inuenta, pariter integrata quatenus fieri potest erit
+\begin{multline*}
+dv^2+vvd\varphi^2=2\alpha dt^2(A+C)(\tfrac1v-\tfrac1f)-2\alpha Bdt^2\int\tfrac{vdv}{w^3}\\
++2\alpha Bdt^2\int u(dv\cs\mu-vd\varphi\sn\nu)(\tfrac1{w^3}-\tfrac1{u^3})
+\end{multline*}
+quae aequatio insuper variationem distantiae $v$ cum elemento $d\varphi$ vel tempusculo $dt$ comparat, quae duae res proprie ad motum
+corporis $Z$ in sua orbita
+\page[13]{152}spectant. Praeterea vero pro ipsius orbitae variatione, habemus:
+\begin{gather*}
+d\psi=\tfrac{-\alpha Budt^2\sn\sigma\sn(\theta-\psi)}{vd\varphi}(\tfrac1{w^3}-\tfrac1{u^3})\\
+\tfrac{d\omega}{\sn\omega}=\tfrac{-\alpha Budt^2\cs\sigma\sn(\theta-\psi)}{vd\varphi}(\tfrac1{w^3}-\tfrac1{u^3})=\tfrac{d\psi}{\tg\sigma}.
+\end{gather*}
+Ac denique argumentum latitudinis $\sigma$ ad eadem elementa reuocatur ope huius aequationis $d\sigma=d\varphi-d\psi\cs\omega$.
+
+\head{XXI.}
+
+Elementum temporis $dt$ cum quantitate constante $\alpha$ commodissime ex calculo tolletur, si motus quidam regularis et cognitus
+introducatur, veluti motus medius solis, vel alius corporis, quod circa centrum virium in circulo vniformiter reuoluitur. Ponamus ergo
+circa corpus in $A$ positum cuius massa sit $=\mathfrak A$ aliud corpus, cuius massa $=\mathfrak C$ ad distantiam $=a$ in circulo ita
+circumferri vt tempore $t$ angulum ipsi proportionalem $\tau$ absoluat, atque nostrae formulae ad hunc casum accommodabuntur statuendo
+$A=\mathfrak A$, $C=\mathfrak C$ et $B=0$, ita vt tum fiat $v=a$ et $d\varphi=d\tau$. Motus igitur, quem cognitum assumimus, his duabus
+aequationibus continetur:
+\[v^4d\varphi^2=2\alpha Ddt^2\text{ et }dv^2+vvd\varphi^2=2\alpha dt^2(\mathfrak A+\mathfrak C)(\tfrac1v-\tfrac1f)\]
+vbi primum constantes $D$ et $f$ huic casui conuenienter definiri oportet. Hunc in finem ex priori valor
+$2\alpha dt^2=\frac{v^4d\varphi^2}{D}$ in altera substitutus dat:
+\[dv^2+vvd\varphi^2=\tfrac{(\mathfrak A+\mathfrak C)v^4d\varphi^2}{D}(\tfrac1v-\tfrac{\uncertain{1}}{f})\]%
+\note{The numerator of the last fraction is blurred in the scan and looks rather like an n or a D; the calculation requires 1.}%
+\page[13]{153}seu $Dfdv^2+Dfvvd\varphi^2=(\mathfrak A+\mathfrak C)v^3d\varphi^2(f-v)$ vnde colligitur
+\[d\varphi=\tfrac{dv\surd Df}{v\surd((\mathfrak A+\mathfrak C)v(f-v)-Df)}\]
+cui aequationi differentiali satis fit tribuendo ipsi $v$ eiusmodi valorem constantem, quo denominator euanescat, verum alio loco
+ostendi, hanc solutionem in integrali admitti non posse, nisi iste \sic{denominationis}\note{For „denominatoris''.} factor euanescens ad
+minimum vnius sit dimensionis, vnde necesse est, vt post signum radicale idem factor occurrat geminatus seu quadratus, vel quod eodem
+redit, vt etiam differentiale quantitatis post signum positae eundem inuoluat factorem. Posito ergo hoc differentiali $=0$, fit
+$v=\frac12f$ quare cum per hypothesin esse debeat $v=a$, erit $f=2a$, quo casu ipse denominator fit
+$(\mathfrak A+\mathfrak C)aa-2Da$ nihilo aequandus, ita vt sit $D=\frac12(\mathfrak A+\mathfrak C)a$. Iam in alterutra aequatione
+statuatur $v=a$ et $d\varphi=d\tau$, eritque $a^4d\tau^2=\alpha(\mathfrak A+\mathfrak C)adt^2$ seu
+$\alpha dt^2=\frac{a^3d\tau^2}{\mathfrak A+\mathfrak C}$.
+
+\head{XXII}
+
+Cum igitur ob motum istum cognitum ad datum quoduis tempus $t$ innotescat motus medius $\tau$, hic loco temporis in nostrum calculum
+introducetur, si modo vbique loco $\alpha dt^2$ scribatur valor modo inuentus $\frac{a^3d\tau^2}{\mathfrak A+\mathfrak C}$. Statuamus
+ergo ad nostras formulas simpliciores reddendas primo $\frac{A+C}{\mathfrak A+\mathfrak C}=m$, deinde $B=n(A+C)$, vt fiat
+$\alpha dt^2(A+C)=ma^3d\tau^2$ et $\alpha Bdt^2=mna^3d\tau^2$ vbi notandum est,
+perturbationes\page[14]{154} fore minimas, si termini numero $n$ affecti fuerint minimi. Nostrae ergo aequationes sequentes induent
+formas:
+\begin{align*}
+1°.\ &v^4d\varphi^2=-2mna^3d\tau^2\int v^3ud\varphi\sn\nu(\tfrac1{w^3}-\tfrac1{u^3})\\
+2°.\ &dv^2+vvd\varphi^2=2ma^3d\tau^2(\tfrac1v-\tfrac1f)-2mna^3d\tau^2\int\tfrac{vdv}{w^3}\\
+&\qquad+2mna^3d\tau^2\int u(dv\cs\mu-vd\varphi\sn\nu)(\tfrac1{w^3}-\tfrac1{u^3})\\
+3°.\ &d\psi=-mna^3d\tau^2.\tfrac{u\sn\sigma\sn(\theta-\psi)}{vd\varphi}(\tfrac1{w^3}-\tfrac1{u^3})\\
+4°.\ &\tfrac{d\omega}{\sn\omega}=-mna^3d\tau^2.\tfrac{u\cs\sigma\sn(\theta-\psi)}{vd\varphi}(\tfrac1{w^3}-\tfrac1{u^3})
+=\tfrac{d\psi}{\tg\sigma}\\
+5°.\ &d\sigma=d\varphi+mna^3d\tau^2\cs\omega.\tfrac{u\sn\sigma\sn(\theta-\psi)}{vd\varphi}(\tfrac1{w^3}-\tfrac1{u^3})
+=d\varphi-d\psi\cs\omega.
+\end{align*}
+Hisque aequationibus totus corporis $Z$ motus cum omnibus perturbationibus ab actione corporis $S$ oriundis determinatur: vbi imprimis
+obseruetur formulas integrales, quibus binae priores aequationes sunt affectae, ad perturbationes tantum pertinere ideoque sufficere si
+earum valores proxime veri colligantur, ex quo his integrationibus negotium approximationis vix impediri est censendum. Mox autem
+methodum exponam calculum adeo ab his integralibus liberandi.
+
+\head{XXIII.}
+
+Statuamus tantisper ad abbreuiandum:
+\begin{gather*}
+\int v^3ud\varphi\sn\nu(\tfrac1{w^3}-\tfrac1{u^3})=P\\
+\int\tfrac{vdv}{w^3}=Q\\
+\int u(dv\cs\mu-vd\varphi\sn\nu)(\tfrac1{w^3}-\tfrac1{u^3})=R
+\end{gather*}
+\page[14]{155}vt binae aequationes priores contrahantur in has formas:
+\begin{align*}
+1°.\ &v^4d\varphi^2=2ma^3d\tau^2(D-nP)\\
+2°.\ &dv^2+v^2d\varphi^2=2ma^3d\tau^2(\tfrac1v-\tfrac1f-n(Q-R))
+\end{align*}
+quae solae totum negotium conficerent, si corpus $Z$ in eodem plano mouetur, in quo corpus perturbans $S$ circumferri assumimus; reliquae
+aequationes ad motum, vt dicitur, latitudinis pertinent, earumque resolutio multo minoribus laborat difficultatibus, vnde omne studium in
+binis prioribus est consumendum. Inde autem eliminato elemento $d\tau$ haec nascitur aequatio
+\[(D-nP)(dv^2+vvd\varphi^2)=v^4d\varphi^2(\tfrac1v-\tfrac1f\sic{)}-n(Q-R))\]%
+\note{The bracket after $\frac1f$ is one too many.}%
+vnde elicitur:
+\[d\varphi=\frac{dv\surd(D-nP)}{v\surd(v-\frac{vv}{f}-nvv(Q-R)-D+nP)}\]
+\[\text{hincque porro }2ma^3d\tau^2=\frac{vvdv^2}{v-\frac{vv}{f}-nvv(Q-R)-D+nP}\]
+\[\text{seu }ad\tau\surd2ma=\frac{vdv}{\surd(-D+nP+v-vv(\frac1f+nQ-nR))}\]
+quarum formularum integratio foret in promtu, si fractio $n$ vel perturbationes in nihilum abirent.
+
+\head{XXIV.}
+
+Aequationem illam hac forma repraesentemus:
+\[\tfrac{dv}{vv}\surd(D-nP)=d\varphi\surd(-\tfrac1f+n(R-Q)+\tfrac1v-\tfrac{D\,\sic{$+$}\,nP}{vv})\]%
+\note{In the last numerator $D-nP$ is required, as the preceding formulas and §.~XXV show.}%
+\page[15]{156}ex qua discimus distantiam $AZ=v$ tum fieri maximam vel minimam, quando quantitas posteriori signo radicali inuoluta
+euanescit. Haec autem loca non solum in Astronomia maximi sunt momenti, quia tum corpus $Z$ in absidibus versari dicitur, sed etiam inde
+eiusmodi egregia subsidia petere licet, quibus motus perturbatus admodum concinne cum motu regulari comparari, eiusque aberrationes ab eo
+assignari queant. Commodissime hoc praestabitur introducendo in calculum nouum angulum $\ou$, qui in Astronomia anomalia vera appellatur,
+et ita est comparatus, vt eo vel euanescente vel ad duos rectos excrescente distantia $v$ fiat vel minima vel maxima. Quo igitur motus
+propius ad similitudinem motus regularis in ellipsi facti reducatur, statuamus $v=\frac{p}{1+q\cs\ou}$, ita vt nunc motus conformis sit
+motui regulari in eiusmodi ellipsi, cuius semiparameter sit $=p$, excentricitas $=q$, ideoque semi-axis transuersus $=\frac{p}{1-qq}$,
+anomalia vera seu angulo ab axe existente $=\ou$. Facile autem perspicitur ob perturbationes hanc ellipsis speciem continuo mutari, vnde
+non solum anomalia $\ou$ sed etiam litterae $p$ et $q$ vt variabiles sunt spectandae, quarum variationes iam sum inuestigaturus.
+
+\head{XXV.}
+
+Quo haec inuestigatio facilior reddatur, ponamus breuitatis gratia:
+\[\tfrac1f-n(R-Q)=M\text{ et }D-nP=N\]
+\page[15]{157}vt habeamus hanc formam euoluendam:
+\[\tfrac{dv}{vv}\surd N=d\varphi\surd(-M+\tfrac1v-\tfrac{N}{vv}).\]
+Quoniam igitur nunc ponimus $v=\frac{p}{1+q\cs\ou}$ seu $\frac1v=\frac{1+q\cs\ou}{p}$ per hypothesin tam casu $\ou=0$, quo fit
+$\frac1v=\frac{1+q}{p}$, quam casu $\ou=180°$, quo casu fit $\frac1v=\frac{1-q}{p}$ quantitas $-M+\frac1v-\frac{N}{vv}$ in nihilum abire
+debet, ex quo hae duae nascuntur aequationes:
+\begin{gather*}
+-M+\tfrac{1+q}{p}-\tfrac{N(1+q)^2}{pp}=0\text{ et}\\
+-M+\tfrac{1-q}{p}-\tfrac{N(1-q)^2}{pp}=0
+\end{gather*}
+quarum differentia dat $\frac{2q}{p}-\frac{4Nq}{pp}=0$, ita vt sit $p=2N$, seu $N=\frac12p$, vnde fit
+$M=\frac{1+q}{p}-\frac{(1+q)^2}{2p}=\frac{1-qq}{2p}$.
+
+\noindent Quodsi ergo nostrae ellipsis semiaxis transuersus ponatur $=r$ vt sit $r=\frac{p}{1-qq}$, erit $M=\frac1{2r}$, ideoque:
+\[\tfrac1f-n(R-Q)=\tfrac{1-qq}{2p}=\tfrac1{2r}\text{ et }D-nP=\tfrac12p.\]
+
+\head{XXVI.}
+
+His valoribus in nostra aequatione substitutis habebimus:
+\[\tfrac{dv}{vv}\surd\tfrac12p=d\varphi\surd(\tfrac{-1+qq}{2p}+\tfrac1v-\tfrac{p}{2vv})\]
+in cuius posteriori membro primum pro $\frac1v$ valorem $\frac{1+q\cs\ou}{p}$ scribamus, vt fiat:
+\[\tfrac{dv}{vv}\surd\tfrac12p=d\varphi\surd(\tfrac{-1+qq}{2p}+\tfrac{1+q\cs\ou}{p}
+-\tfrac{\sic{1-2q\cs\ou-qq\cs\ou^2}}{2p})\text{ ideoque}\]
+\[\tfrac{dv}{vv}\surd\tfrac12p=d\varphi\surd\tfrac{qq-qq\cs\ou^2}{2p}=\tfrac{qd\varphi\sn\ou}{\surd2p}\]%
+\note{In the first of these two equations the last numerator should be $1+2q\cs\ou+qq\cs\ou^2$: the signs of its second and third terms are changed twice. The second equation is
+right.}%
+\page[16]{158}ita vt sit $\frac{dv}{vv}=\frac{qd\varphi}{p}\sn\ou$; vnde vtique quod nobis erat propositum, agnoscimus, scilicet quoties
+anomaliae $\ou$ sinus euanescit, simul distantiae $v$ differentiale in nihilum abire, eamque propterea vel maximam vel minimam euadere.
+Tum vero hinc in genere incrementum distantiae $v$ ad elementum $d\varphi$ reducitur, quod ipsum iam cum elemento cognito $d\tau$ ita
+comparatur, vt ob $D-nP=\frac12p$ sit
+\[v^4d\varphi^2=ma^3pd\tau^2,\text{ seu }vvd\varphi=ad\tau\surd map.\]
+Cum autem sit $\frac1v=\frac{1+q\cs\ou}{p}$ erit
+\[\tfrac{dv}{vv}=\tfrac{dp(1+q\cs\ou)}{pp}-\tfrac{dq\cs\ou\,\sic{$+$}\,qd\ou\sn\ou}{p}\]%
+\note{The sign in the last numerator should be $-$, as $d.\frac{1+q\cs\ou}{p}$ requires; the next formula is right.}%
+quae forma ipsi $\frac{qd\varphi}{p}\sn\ou$ aequalis facta, praebet
+\[q(d\varphi-d\ou)\sn\ou=\tfrac{dp}{p}(1+q\cs\ou)-dq\cs\ou=\tfrac{dp}{v}-dq\cs\ou\]
+qua noua differentialium relatio continetur.
+
+\head{XXVII.}
+
+Reliquas determinationes peti oportet ex formulis supra inuentis:
+\[p=2D-2nP\text{ et }\tfrac1r=\tfrac{1-qq}{p}=\tfrac2f-2n(R-Q)\]
+quae differentiatae et loco $P$, $Q$, $R$ valores supra exhibitos restituendo suppeditant,
+\begin{align*}
+dp&=-2ndP=-2nv^3ud\varphi\sn\nu(\tfrac1{w^3}-\tfrac1{u^3})\\
+d.\tfrac1r&=d.\tfrac{1-qq}{p}=2ndQ-2ndR=\\
+&\qquad\tfrac{2nvdv}{w^3}-2nu(dv\cs\mu-vd\varphi\sn\nu)(\tfrac1{w^3}-\tfrac1{u^3}).
+\end{align*}
+\page[16]{159}Cum autem sit $dv=\frac{qvvd\varphi\sn\ou}{p}=\frac{qvd\varphi\sn\ou}{1+q\cs\ou}$ etiam hoc posterius differentiale ad
+elementum $d\varphi$ reducitur fietque:
+\[d\tfrac1r=d.\tfrac{1-qq}{p}=\tfrac{2nqv^3d\varphi\sn\ou}{pw^3}-2nvud\varphi(\tfrac{q\cs\mu\sn\ou}{1+q\cs\ou}-\sn\nu)
+(\tfrac1{w^3}-\tfrac1{u^3}).\]
+Est vero $d.\frac{1-qq}{p}=\frac{-dp}{pp}(1-qq)-\frac{2qdq}{p}$, ideoque
+\begin{align*}
+qdq&=-\tfrac{dp}{2p}(1-qq)-\tfrac p2d.\tfrac{1-qq}{p}\text{ vnde colligitur}\\
+qdq&=+\tfrac{n(1-qq)}{p}v^3ud\varphi\sn\nu(\tfrac1{w^3}-\tfrac1{u^3})-\tfrac{nqv^3d\varphi\sn\ou}{w^3}\\
+&\qquad+npvud\varphi(\tfrac{q\cs\mu\sn\ou}{1+q\cs\ou}-\sn\nu)(\tfrac1{w^3}-\tfrac1{u^3})
+\end{align*}
+quae ob $v=\frac{p}{1+q\cs\ou}$ contrahitur in hanc
+\begin{multline*}
+qdq=nv^2ud\varphi(\tfrac1{w^3}-\tfrac1{u^3})\bigl(q\cs\mu\sn\ou-\tfrac{q\sn\nu(q+2\cs\ou+q\cs\ou^2)}{1+q\cs\ou}\bigr)\\
+-\tfrac{nqv^3d\varphi\sn\ou}{w^3}
+\end{multline*}
+quae per $q$ diuisa dat
+\begin{multline*}
+dq=nv^2ud\varphi(\tfrac1{w^3}-\tfrac1{u^3})\bigl(\cs\mu\sn\ou-\tfrac{\sn\nu(q+2\cs\ou+q\cs\ou^2)}{1+q\cs\ou}\bigr)\\
+-\tfrac{nv^3d\varphi\sn\ou}{w^3}.
+\end{multline*}
+Denique his valoribus in formula $q(d\varphi-d\ou)\sn\ou=\frac{dp}{v}-dq\cs\ou$ substitutis obtinebitur per $\sn\ou$ diuisione facta
+\begin{multline*}
+q(d\varphi-d\ou)=\tfrac{nv^3d\varphi\cs\ou}{w^3}-nv^2ud\varphi(\tfrac1{w^3}-\tfrac1{u^3})\bigl(\cs\mu\cs\ou\\
++\tfrac{\sn\nu\sn\ou(2+q\cs\ou)}{1+q\cs\ou}\bigr).
+\end{multline*}
+
+\head{XXVIII.}
+
+Nunc igitur omnium quantitatum, quae in nostrum calculum ingrediuntur, incrementa momentanea ad idem elementum $d\varphi$, quod eodem
+tempusculo\page[17]{160} $dt$, quo secundum motum medium hic introductum angulus $d\tau$ absoluitur, reduximus, vnde pro quouis tempore
+minimo illa incrementa facile assignari poterunt. Primo igitur relatio inter angulum elementarem $d\varphi$ et $d\tau$ hac formula
+exprimitur:
+\[vvd\varphi=ad\tau\surd map\text{ vnde fit }ma^3d\tau^2=\tfrac1pv^4d\varphi^2\]
+secundo si statuamus $v=\frac{p}{1+q\cs\ou}$ et $r=\frac{p}{1-qq}$ erit
+\begin{align*}
+1°.\ &dp=-2nv^3ud\varphi\sn\nu(\tfrac1{w^3}-\tfrac1{u^3})\\
+2°.\ &d.\tfrac1r=\tfrac{2nqv^3d\varphi\sn\ou}{pw^3}-\tfrac{2nv^2ud\varphi}{p}(q\cs\mu\sn\ou-(1+q\cs\ou)\sn\nu)
+(\tfrac1{w^3}-\tfrac1{u^3})\\
+3°.\ &dq=nv^2ud\varphi(\tfrac1{w^3}-\tfrac1{u^3})\bigl(\cs\mu\sn\ou-\tfrac{(q+2\cs\ou+q\cs\ou^2)\sn\nu}{1+q\cs\ou}\bigr)
+-\tfrac{nv^3d\varphi\sn\ou}{w^3}\\
+4°.\ &d\ou=d\varphi-\tfrac{nv^3d\varphi\cs\ou}{qw^3}+\tfrac{nv^2ud\varphi}{q}(\tfrac1{w^3}-\tfrac1{u^3})\bigl(\cs\mu\cs\ou\\
+&\qquad+\tfrac{(2+q\cs\ou)\sn\nu\sn\ou}{1+q\cs\ou}\bigr)
+\end{align*}
+existente
+\begin{align*}
+\cs\mu&=\cs\sigma\cs(\theta-\psi)+\sn\sigma\cs\omega\sn(\theta-\psi)\\
+\text{et }\sn\nu&=\sn\sigma\cs(\theta-\psi)-\cs\sigma\cs\omega\sn(\theta-\psi)
+\end{align*}
+vbi notetur $d\varphi-d\ou$ designare promotionem momentaneam lineae absidum in ipsa orbita.
+
+\noindent Tertio pro motu in latitudinem has habebimus formulas:
+\begin{align*}
+1°.\ &d\psi=-\tfrac{nv^3ud\varphi\sn\sigma\sn(\theta-\psi)}{p}(\tfrac1{w^3}-\tfrac1{u^3})\\
+2°.\ &\tfrac{d\omega}{\sn\omega}=-\tfrac{nv^3ud\varphi\cs\sigma\sn(\theta-\psi)}{p}(\tfrac1{w^3}-\tfrac1{u^3})
+=\tfrac{d\psi}{\operatorname{tan.}\sigma}\\
+3°.\ &d\sigma=d\varphi+\tfrac{nv^3ud\varphi\cs\omega\sn\sigma\sn(\theta-\psi)}{p}(\tfrac1{w^3}-\tfrac1{u^3})
+\end{align*}
+seu $d\sigma=d\varphi-d\psi\cs\omega$.
+
+\page[17]{161}\head{XXIX.}
+
+Si integratio harum formularum absolui posset, nihil amplius in hac inuestigatione esset desiderandum, cum exinde omnis generis
+perturbationes, quantumuis fuerint magnae, definire liceret. Cum autem vires Analyseos nondum eousque increuerint, ad approximationes
+confugere conuenit, quae quidem eo feliciori successu suscipi poterunt, quo minores fuerint perturbationes: quia enim tunc valores
+quantitatum $p$ et $q$ pauxillulum mutantur, eas in integratione formularum littera $n$ affectarum sine errore tanquam constantes
+spectare licet, quin etiam postmodum methodis vsitatis correctiones necessariae haud difficulter elicientur. Interim tamen si
+excentricitas $q$ fuerit valde magna, difficultates occurrunt, quas tamen certis artificiis adhibendis superare licebit, quae quidem res
+optime succedit, si excentricitas $q$ parum ab vnitate discrepat, vti fit in orbitis fere parabolicis cometarum. Maiores autem
+difficultates se exerunt, quando excentricitas $q$ est quam minima, quia tum variationes anomaliae $\ou$ maxime increscunt, verumtamen si
+vsus veniat, et hic remedium sperari posset. Maxime vero hae operationes ob partem $\frac1{w^3}$ impediuntur, quam nisi commode in seriem
+satis conuergentem conuertere liceat, de integratione omnino erit desperandum, neque tum alia via superesse videtur, nisi vt ex ipsis his
+formulis differentialibus singulae variationes pro temporis interuallis satis exiguis definiantur,\page[18]{162} earumque summatione
+integrationis negotium compensetur, vti alia occasione fusius docui.
+
+\head{{\large Applicatio huius Theoriae ad motum Lunae.}\\[4pt] XXX.}
+
+Statuatur in $A$ centrum terrae, cuius massa sit $=A$, et dum tabula planum eclipticae refert sit nunc quidem sol in $S$ cuius massa sit
+$=B$, pro quo loco definiendo dirigatur recta $AB$ ad coeli punctum fixum veluti primam stellam arietis, ac ponatur
+
+longitudo solis seu angulus $BAS=\theta$
+
+et distantia solis a terra seu $AS=u$.
+
+\noindent Quae elementa vt ex theoria solis definiantur, ponatur semiaxis transuersus orbitae solis $=a$, semiparameter orbitae solis
+$=b$, excentricitas orbitae eius $=e$, et anomalia vera $=v$;\note{In this section $v$ is the true anomaly of the Sun, elsewhere the
+distance $AZ$; the print has the same letter.} eritque $u=\frac{b}{1-e\cs v}$. Tum vero si sol secundum motum medium tempore infinite
+paruo angulum $d\tau$ percurrere statuatur erit $uud\theta=ad\tau\surd ab$, et $dv=d\theta$, nisi ad motum apogei solis respicere velimus.
+Est vero $b=a(1-ee)$; vnde fit
+\[u=\tfrac{a(1-ee)}{1-e\cs v},\text{ et }d\tau=\tfrac{d\theta(1-ee)^{\frac32}}{(1-e\cs v)^2}\text{ atque }dv=d\theta\text{ proxime,}\]
+\page[18]{163}vbi notetur, neglecta excentricitate orbitae solaris fore $u=a$ et $d\theta=d\tau$.
+
+\head{XXXI.}
+
+Sit porro in $Z$ luna, cuius massa $=C$, ac ponatur $\frac{B}{A+C}=n$ existente $\frac{A+C}{A+B}=m$, quoniam angulus elementaris $d\tau$
+ex motu medio solis est desumtus, ita, vt sit $\mathfrak A=A$ et $\mathfrak C=B$; vnde prodit $\frac{B}{A+B}=mn$ seu $m=\frac1n$,
+siquidem massa solis $B$ prae massa terrae $A$ vt infinita spectari potest. Iam pro loco lunae statuatur:
+
+longitudo nodi ascendentis seu angulus $BAN=\psi$
+
+inclinatio orbitae lunae ad eclipticam seu $YOZ=\omega$
+
+et argumentum latitudinis seu $NAZ=\sigma$
+
+\noindent vnde fit:
+
+longitudo lunae $=\psi+\operatorname{Ang.}\tg(\tg\sigma\cs\omega)$
+
+et latitudo borealis $=\operatorname{Ang.}\sn(\sn\sigma\sn\omega)$.
+
+\noindent Deinde sit distantia lunae a terra $AZ=v$ et distantia lunae a sole $SZ=w$, ac definitis hinc duobus angulis $\mu$ et $\nu$ vt
+sit
+\begin{align*}
+\cs\mu&=\cs\sigma\cs(\theta-\psi)+\sn\sigma\cs\omega\sn(\theta-\psi)\\
+\sn\nu&=\sn\sigma\cs(\theta-\sic{\varphi})-\cs\sigma\cs\omega\sn(\theta-\psi)
+\end{align*}%
+\note{In the second formula $\varphi$ stands for $\psi$; compare p.~160.}%
+erit $ww=vv+uu-2vu\cs\mu$ seu $w=\surd(vv+uu-2vu\cs\mu)$.
+
+\head{XXXII.}
+
+His positis si ponamus pro tempore praesente $v=\frac{p}{1-q\cs\ou}$ vt $p$ denotet orbitae lunaris parametrum\page[19]{164} dimidiam, $q$
+eius excentricitatem, et angulus $\ou$ eius anomaliam veram; ideoque iam $q$ negatiue accipi debeat; tum vero sit $d\varphi$ angulus a
+luna circa terram eodem tempore descriptus, quo sol conficit angulum $d\tau$, motu medio. Hinc ergo pro motu lunae definiendo hae
+habebuntur aequationes:
+\begin{align*}
+1°.\ &vvd\varphi=ad\tau\surd map=ad\tau\surd\tfrac{ap}{n}\\
+2°.\ &dp=-2nv^3ud\varphi\sn\nu(\tfrac1{w^3}-\tfrac1{u^3})\\
+3°.\ &dq=-nv^2ud\varphi\bigl(\cs\mu\sn\ou+\tfrac{(q-2\cs\ou+q\cs\ou^2)\sn\nu}{1-q\cs\ou}\bigr)(\tfrac1{w^3}-\tfrac1{u^3})
++\tfrac{nv^3d\varphi\sn\ou}{w^3}\\
+4°.\ &\tfrac{dv}{vv}=-\tfrac{qd\varphi\sn\ou}{p}\text{ seu }d.\tfrac1v=+\tfrac{qd\varphi\sn\ou}{p}\\
+5°.\ &d\ou=d\varphi+\tfrac{nv^3d\varphi\cs\ou}{qw^3}-\tfrac{nv^2ud\varphi}{q}\bigl(\cs\mu\cs\ou
++\tfrac{(2-q\cs\ou)\sn\nu\sn\ou}{1-q\cs\ou}\bigr)(\tfrac1{w^3}-\tfrac1{u^3})
+\end{align*}
+denotante $d\varphi-d\ou$ promotionem momentaneam lineae absidum seu apogei lunae in sua orbita:\note{In 7° the denominator should be $p$, as in 6° and on p.~160.}
+\begin{align*}
+6°.\ &d\psi=\tfrac{-nv^3ud\varphi\sn\sigma\sn(\theta-\psi)}{p}(\tfrac1{w^3}-\tfrac1{u^3})\\
+7°.\ &\tfrac{d\omega}{\sn\omega}=\tfrac{d\psi}{\tg\sigma}=\tfrac{-nv^3ud\varphi\cs\sigma\sn(\theta-\psi)}{\sic{q}}
+(\tfrac1{w^3}-\tfrac1{u^3})\\
+8°.\ &d\sigma=d\varphi-d\psi\cs\omega=d\varphi+\tfrac{nv^3ud\varphi\sn\sigma\cs\omega\sn(\theta-\psi)}{p}(\tfrac1{w^3}-\tfrac1{u^3}).
+\end{align*}
+
+\head{XXXIII.}
+
+Incipiamus ab euolutione formulae $\frac1{w^3}-\frac1{u^3}$: quae inde facile instituitur, quod distantia $u$ semper est praemagna prae
+distantia $v$; vnde fit
+\[\tfrac1{w^3}=(uu-2vu\cs\mu+vv)^{-\frac32}=\tfrac1{u^3}+\tfrac{3v\cs\mu}{u^4}+\tfrac{3vv(5\cs\mu^2-1)}{2u^5}\]
+ideoque $\frac1{w^3}-\frac1{u^3}=\frac{3v\cs\mu}{u^4}+\frac{3vv(5\cs\mu^2-1)}{2u^5}$.
+
+\noindent\page[19]{165}Atque formulae $n°$.\ 3 et $n°$.\ 5 abibunt in has:
+\begin{align*}
+3°.\ dq&=\tfrac{nv^3d\varphi\sn\ou}{u^3}(1-3\cs\mu^2+\tfrac{3v\cs\mu}{2u}(3-5\cs\mu^2))\\
+&\quad-\tfrac{nvvd\varphi\sn\nu}{1-q\cs\ou}(q-2\cs\ou+q\cs\ou^2)(\tfrac{3v\cs\mu}{u^3}+\tfrac{3vv(5\cs\mu^2-1)}{2u^4})\\
+5°.\ d\ou&=d\varphi+\tfrac{nv^3d\varphi\cs\ou}{qu^3}(1-3\cs\mu^2+\tfrac{3v\cs\mu}{2u}(3-5\cs\mu^2))\\
+&\quad-\tfrac{nvvd\varphi\sn\nu\sn\ou}{q(1-q\cs\ou)}(\tfrac{3v\cs\mu}{u^3}+\tfrac{3vv(5\cs\mu^2-1)}{2u^4})(2-q\cs\ou).
+\end{align*}
+Ita vt hinc sit
+\[dq\cs\ou+q(d\varphi-d\ou)\sn\ou=2nvv\sic{n}d\varphi\sn\nu(\tfrac{3v\cs\mu}{u^3}+\tfrac{3vv(5\cs\mu^2-1)}{2\sic{n}^4})\]%
+\note{The second $n$ before $d\varphi$ is superfluous, and in the last denominator $n$ is a turned $u$; so the two preceding formulas
+require.}%
+quae expressio satis simplex deinceps vsum habere poterit.
+
+\head{XXXIV.}
+
+Deinde etiam notetur, cum inclinatio $\omega$ sit satis exigua ideoque $\cs\omega=1-\frac12\omega\omega$ fore proxime:
+\begin{align*}
+\cs\mu&=\cs(\sigma-\theta+\psi)-\tfrac12\omega\omega\sn\sigma\sn(\theta-\psi)\\
+\sn\nu&=\sn(\sigma-\theta+\psi)+\tfrac12\omega\omega\cs\sigma\sn(\theta-\psi).
+\end{align*}
+
+\figureplace{Tab.~II, Figs.~1--3, referred to in the margins: the plate is not in the scan}
+
+\end{document}
