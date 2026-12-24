@@ -123,6 +123,7 @@
 | [147](transcripts/E147/E147.tex) | Sur une contradiction apparente dans la doctrine des lignes courbes | Mém. Acad. Berlin 4 (1750) | 219–233 | Claude, 2026-12-22 | 16 | 0 |
 | [148](transcripts/E148/E148.tex) | Démonstration sur le nombre des points, où deux lignes des ordres quelconques peuvent se couper | Mém. Acad. Berlin 4 (1750) | 234–248 | Claude, 2026-12-22 | 22 | 1 |
 | [149](transcripts/E149/E149.tex) | Réflexions sur l'espace et le tems | Mém. Acad. Berlin 4 (1750) | 324–333 | Claude, 2026-12-22 | 2 | 0 |
+| [150](transcripts/E150/E150.tex) | Meditationes in quaestionem observationibus temporis momentum determinandi | Pièces prix Acad. roy. des sciences 1747 (1750) | 113–167 | Claude, 2026-12-24 | 21 | 7 |
 | [151](transcripts/E151/E151.tex) | Coniectura physica circa propagationem soni ac luminis | Opuscula varii argumenti 2 (1750) | 1–22 | Claude (API), 2026-12-22 | 8 | 31 |
 | [153](transcripts/E153/E153.tex) | Demonstratio gemina theorematis Neutoniani, quo traditur relatio inter coefficientes cuiusvis aequationis algebraicae et summas potestatum radicum eiusdem | Opuscula varii argumenti 2 (1750) | 108–120 | Claude, 2026-12-22 | 10 | 2 |
 | [154](transcripts/E154/E154.tex) | Animadversiones in rectificationem ellipsis | Opuscula varii argumenti 2 (1750) | 121–166 | Claude, 2026-12-24 | 48 | 1 |
@@ -185,6 +186,7 @@
 | [221](transcripts/E221/E221.tex) | Recherches physiques sur la diverse réfrangibilité des rayons de lumière | Mémoires de l'académie des sciences de Berlin [10] (1756) | 200–226 | Claude (API), 2026-12-22 | 5 | 1 |
 | [223](transcripts/E223/E223.tex) | De la variation de la latitude des étoiles fixes et de l'obliquité de l'écliptique | Mém. Acad. Berlin 10 (1756) | 296–336 | Claude, 2026-12-24 | 28 | 0 |
 | [224](transcripts/E224/E224.tex) | Avertissement | Mém. Acad. Berlin 10 (1756) | 346 | Claude, 2026-12-22 | 2 | 0 |
+| [225](transcripts/E225/E225.tex) | Principes généraux de l'état d'équilibre des fluides | Mém. Acad. Berlin 11 (1757) | 217–273 | Claude, 2026-12-24 | 33 | 3 |
 | [226](transcripts/E226/E226.tex) | Principes généraux du mouvement des fluides | Mém. Acad. Sci. Berlin 11 (1757) | 274–315 | Claude, 2026-12-24 | 28 | 0 |
 | [227](transcripts/E227/E227.tex) | Continuation des recherches sur la théorie du mouvement des fluides | Mém. Acad. Sci. Berlin 11 (1757) | 316–361 | Claude, 2026-12-24 | 51 | 0 |
 | [228](transcripts/E228/E228.tex) | De numeris, qui sunt aggregata duorum quadratorum | Novi Comm. Acad. Petrop. 4 (1758) | 3–40 | Claude, 2026-12-24 | 13 | 0 |
@@ -196,6 +198,7 @@
 | [236](transcripts/E236/E236.tex) | Exposition de quelques paradoxes dans le calcul intégral | Mém. Acad. Berlin 12 (1758) | 300–321 | Claude, 2026-12-24 | 32 | 0 |
 | [238](transcripts/E238/E238.tex) | Sur la force des colonnes | Mém. Acad. Berlin 13 (1759) | 252–282 | Claude, 2026-12-24 | 29 | 23 |
 | [239](transcripts/E239/E239.tex) | Règles générales pour la construction des télescopes et des microscopes, de quelque nombre de verres qu'ils soient composés | Mém. Acad. Berlin 13 (1759) | 283–322 | Claude, 2026-12-24 | 25 | 2 |
+| [240](transcripts/E240/E240.tex) | Recherches sur les lunettes à trois verres qui représentent les objets renversés | Mém. Acad. Berlin 13 (1759) | 323–372 | Claude, 2026-12-24 | 61 | 0 |
 | [241](transcripts/E241/E241.tex) | Demonstratio theorematis Fermatiani omnem numerum primum formae 4n+1 esse summam duorum quadratorum | Novi Comment. Acad. Petrop. 5 (1760) | 3–13 | Claude (API), 2026-12-22 | 2 | 2 |
 | [242](transcripts/E242/E242.tex) | Demonstratio theorematis Fermatiani omnem numerum sive integrum sive fractum esse summam quatuor pauciorumve quadratorum | Novi Comm. Acad. Petrop. 5 (1760) | 13–58 | Claude, 2026-12-24 | 20 | 3 |
 | [243](transcripts/E243/E243.tex) | Observatio de summis divisorum | Novi Commentarii Acad. Petrop. 5 (1760) | 59–74 | Claude (API), 2026-12-22 | 5 | 4 |
@@ -214,6 +217,7 @@
 | [257](transcripts/E257/E257.tex) | De frictione corporum rotantium | Novi Comm. Acad. Petrop. 6 (1761) | 233–270 | Claude, 2026-12-24 | 21 | 0 |
 | [258](transcripts/E258/E258.tex) | Principia motus fluidorum | Novi Comm. Acad. Petrop. 6 (1761) | 271–311 | Claude, 2026-12-24 | 35 | 0 |
 | [259](transcripts/E259/E259.tex) | De motu et reactione aquae per tubos mobiles transfluentis | Novi Comment. Acad. Petrop. 6 (1756/7), 1761 | 312–Tab. V | Claude (API), 2026-12-22 | 11 | 6 |
+| [260](transcripts/E260/E260.tex) | Tentamen theoriae de frictione fluidorum | Novi Comm. Acad. Petrop. 6 (1761) | 338–388 | Claude, 2026-12-24 | 60 | 2 |
 | [261](transcripts/E261/E261.tex) | Specimen alterum methodi novae quantitates transcendentes inter se comparandi; de comparatione arcuum ellipsis | Novi Comm. Acad. Petrop. 7 (1761) | 3–48 | Claude, 2026-12-24 | 48 | 0 |
 | [262](transcripts/E262/E262.tex) | Theoremata circa residua ex divisione potestatum relicta | Novi Comm. Acad. Petrop. 7 (1761) | 49–82 | Claude, 2026-12-24 | 10 | 4 |
 | [263](transcripts/E263/E263.tex) | Specimen novae methodi curvarum quadraturas et rectificationes aliasque quantitates transcendentes inter se comparandi | Novi Comm. Acad. Petrop. 7 (1761) | 83–127 | Claude, 2026-12-24 | 27 | 0 |
@@ -312,6 +316,7 @@
 | [373](transcripts/E373/E373.tex) | Investigatio accuratior phaenomenorum quae in motu terrae diurno a viribus coelestibus produci possunt | Novi Comm. Acad. Petrop. 13 (1769) | 202–241 | Claude, 2026-12-24 | 19 | 0 |
 | [374](transcripts/E374/E374.tex) | De aequilibrio et motu corporum flexuris elasticis iunctorum | Novi Comm. Acad. Petrop. 13 (1769) | 259–304 | Claude, 2026-12-24 | 10 | 0 |
 | [376](transcripts/E376/E376.tex) | Considérations sur les difficultés qu'on rencontre dans l'exécution des verres objectifs délivrés de toute confusion | Mémoires de l'académie des sciences de Berlin 18 (1769) | 117–142 | Claude (API), 2026-12-22 | 10 | 1 |
+| [377](transcripts/E377/E377.tex) | Recherches sur les télescopes à réflexion et les moyens de les perfectionner | Mém. Acad. Berlin 18 (1769) | 143–184 | Claude, 2026-12-24 | 42 | 1 |
 | [378](transcripts/E378/E378.tex) | Recherches sur un autre construction des télescopes à réflexion | Mémoires de l'académie des sciences de Berlin 18 (1769) | 185–Pl. VI | Claude (API), 2026-12-22 | 2 | 2 |
 | [379](transcripts/E379/E379.tex) | Sur la confusion que cause dans les instrumens dioptriques la diverse réfrangibilité des rayons | Mém. Acad. Berlin 18 (1769) | 195–225 | Claude, 2026-12-24 | 11 | 4 |
 | [380](transcripts/E380/E380.tex) | Considérations sur les nouvelles lunettes d'Angleterre de Mr. Dollond et sur le principe qui en est le fondement | Mémoires de l'académie des sciences de Berlin [18] (1769) | 226–248 | Claude (API), 2026-12-22 | 10 | 3 |
@@ -388,6 +393,7 @@
 | [469](transcripts/E469/E469.tex) | De motu oscillatorio binarum lancium ex libra suspensarum | Novi Comm. Acad. Petrop. 19 (1775) | 302–324 | Claude (API), 2026-12-22 | 23 | 17 |
 | [470](transcripts/E470/E470.tex) | Explicatio motus oscillatorii mirabilis in libra maiore observati | Novi Comm. Acad. Petrop. 19 (1775) | 325–339 | Claude (API), 2026-12-22 | 8 | 13 |
 | [471](transcripts/E471/E471.tex) | De motu turbinatorio chordarum musicarum; ubi simul universa theoria tam aequilibrii quam motus corporum flexibilium simulque etiam elasticorum breviter explicatur | Novi Comm. Acad. Petrop. 19 (1775) | 340–370 | Claude, 2026-12-24 | 22 | 21 |
+| [472](transcripts/E472/E472.tex) | Commentatio hypothetica de periculo, a nimia cometae appropinquatione metuendo | Novi Comm. Acad. Petrop. 19 (1775) | 499–548 | Claude, 2026-12-24 | 70 | 21 |
 | [474](transcripts/E474/E474.tex) | Solutio quorundam problematum Diophanteorum | Novi Comm. Acad. Petrop. 20 (1776) | 48–58 | Claude (API), 2026-12-22 | 16 | 9 |
 | [475](transcripts/E475/E475.tex) | Speculationes analyticae |  | 59–79 | Claude (API), 2026-12-22 | 20 | 19 |
 | [476](transcripts/E476/E476.tex) | Observationes circa novum et singulare progressionum genus | Novi commentarii academiae scientiarum Petropolitanae 20 (1776) | 123–139 | Claude (API), 2026-12-22 | 8 | 3 |

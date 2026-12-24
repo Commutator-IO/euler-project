@@ -1,0 +1,987 @@
+% Transcription — Leonhard Euler, E377, « Recherches sur les télescopes à réflexion et les moyens de les perfectionner »,
+% Mémoires de l'académie des sciences de Berlin 18 (read 1762, publ. 1769), pp. 143–184; Opera Omnia III.8, pp. 26–63
+% (Euler Archive page, read 2026-12-24).
+% From the scan of the original printing: Euler Archive,
+% https://scholarlycommons.pacific.edu/euler-works/377/ (archives/E377.pdf, 42 PDF pages: PDF p. n = p. n+142; order and
+% numbers checked on the running heads; no page missing). Planche VI with figures 1–3 is not in the scan.
+% Pass: Claude, 2026-12-24 — first pass, unchecked against the scan by a human.
+% Normalised: long s; the printer's -+ as +; words broken across lines and pages joined; capital letters of points and quantities,
+% upright in the print, set in italics; the curled beta as beta; the lying s for infinity as the modern sign; the cube root, printed
+% as V with a 3 and no bar, with a bar over what it governs; the dagger-like + of the crowded tables as +. The tables of three
+% columns keep their columns, but the rows are aligned to one another. In numbers the comma, printed twice as a point, is a comma.
+% Spelling and accents uneven and kept (réflêchir, afinque, entant, d'avantage, proportionel).
+% Scan: page images of 600 x 743 pixels only, so that enlarging adds little; turned letters that leave no doubt (qne) are not marked.
+% Doubtful: the small fraction in AB = BC of p. 172 (1/3 by the calculation).
+% Checked: every formula by hand, and those of §§. 43–50 with exact numbers by tracing rays through the five lenses; all the numerical
+% examples recomputed from the formulas.
+% Not checked: the rules taken over from the Mémoires, vol. XIII (field, colours), beyond their consistency; the rule p = m m^(1/3)/10
+% for the confusion; the measures of the English telescope; the figures; the Opera Omnia text.
+% Slips that seem Euler's own (each in a note):
+% – p. 178, §. 44: d – gamma(1+c) should have 1 – zeta – gamma zeta, not + gamma zeta. The slip passes into CD on pp. 179, 180, 181; so in the
+%   « cas remarquable » of §. 47 CD is really 0, and in the final construction of §. 50 (zeta = 1) CD = – mu p/m: it cannot be made.
+% – p. 182, §. 48: in CD the factor (1 – zeta – gamma zeta)/gamma is moreover forgotten (also §. 49); p. 181: r and CR are too great in the ratio 1 : zeta.
+% – p. 183: the condition on eta lacks the factor mu.
+% – pp. 160, 167, 170, 172: q = 0,7205 for 0,9071 (and AB, BC); s = 0,901 for 0,914 and DO without the factor s; CD = 4,400 for 5,400,
+%   CR = 0,276 for 0,293; s = 1/4 for 0,624 (with DS, CD, DO). pp. 172, 173, 175: DO = 4s/5 or 3s/4, a factor (m+mu)/m left out.
+% – p. 172: – 3 in the approximate r and CR, where – 2 is nearer.
+% Misprints kept with sic, with a note where not plain: pp. 145, 148, 150, 152–155, 159, 162, 166, 171, 176, 177, 179, 181–184; p. 167 has
+% 1/2 CR for 1/3 CR (note).
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\enestrom{377}
+\worktitle{Recherches sur les télescopes à réflexion et les moyens de les perfectionner}
+\source{Mémoires de l'académie des sciences de Berlin 18 (1769)}
+\pages{143}{184}
+\newcommand{\cu}[1]{\sqrt[3]{#1}}
+% the tables of three columns: focal distances, apertures, intervals
+\newcommand{\devis}[2][l|l|l]{\begin{center}\leavevmode\setbox0\hbox{$\begin{array}{#1}#2\end{array}$}%
+  \ifdim\wd0>\textwidth\resizebox{\textwidth}{!}{\box0}\else\box0\fi\end{center}}
+\newcommand{\devist}[1]{\devis{\multicolumn1{c|}{\text{Dist. de foyer,}} & \multicolumn1{c|}{\text{Ouvertures,}} &
+  \multicolumn1{c}{\text{Intervalles,}}\\[6pt]#1}}
+\newcommand{\exemple}[3]{\begin{center}\if\relax\detokenize{#1}\relax\else#1\\[3pt]\fi$\begin{array}{l|l|l}#2\end{array}$\if\relax\detokenize{#3}\relax\else\\[3pt]#3\fi\end{center}}
+\newcommand{\espece}[2]{\begin{center}\textit{#1}\\[3pt]#2\end{center}}
+\newcommand{\ABBC}{\left.\begin{matrix}AB\\BC\end{matrix}\right\}}
+\newcommand{\lABv}[1]{\smash{\raisebox{-1.6ex}{$\left.\begin{matrix}AB\\BC\end{matrix}\right\}=#1$}}}
+\newcommand{\lBC}{}
+\usepackage{graphicx}
+\babelprovide[import]{french}
+\raggedbottom\vfuzz=1pt
+\allowdisplaybreaks
+\emergencystretch=3em
+\begin{document}
+\selectlanguage{french}
+\page[1]{143}\begin{center}
+{\LARGE RECHERCHES}\\[4pt]
+SUR LES\\[4pt]
+{\Large TÉLESCOPES À RÉFLEXION ET LES MOYENS}\\[3pt]
+DE LES PERFECTIONNER. (*)\\[7pt]
+{\large PAR M. L. EULER.}\\[8pt]
+1.
+\end{center}
+
+\noindent Quelque grands que soient les avantages que ces Télescopes ont procurés à l'Astronomie \& pour les autres besoins de la vie, on
+a pourtant raison de se plaindre du trop petit champ qu'ils découvrent; ce qui rend aussi leur usage fort pénible, en nous
+obligeant de les tenir si fixes, qu'il est impossible de s'en servir sur la mer, où des lunettes ordinaires peuvent souvent être
+employées avec succès, pourvu qu'elles ne soient pas trop longues. On s'imagine communément, que ce petit champ est une suite
+nécessaire de l'usage des miroirs, \& le préjugé est presque général, qu'il est impossible de remédier à ce défaut. Il faut bien que
+les Anglois, qui ont d'ailleurs parfaitement bien réussi dans la construction de ces Télescopes, soient dans ce sentiment,
+puisqu'il ne paroit pas qu'ils ayent travaillé à les délivrer de ce grand inconvénient.\note{The printer's note to the title, at the
+foot of the page: « (*) Lu le 25 Février 1762. »}
+
+2. Or, nonobstant cette grande autorité, je suis persuadé que l'usage des miroirs n'est pas nécessairement assujetti à ce défaut,
+mais que c'est uniquement à l'arrangement peu avantageux des verres oculaires avec les miroirs, qu'il faut attribuer la cause du
+petit champ apparent; \& si l'on vouloit s'arrêter à un semblable arrangement dans les lunettes, on tomberoit dans le même défaut. On
+trouve dans tous les télescopes presque la même disposition des verres oculaires, \& on \page[2]{144}n'en découvre aucune autre raison, si
+ce n'est que les objets sont par ce moyen représentés sans les couleurs d'iris. Mais il y a une infinité d'autres arrangemens qui
+produisent le même effet, parmi lesquels il y en aura sans doute qui découvrent un plus grand champ; \& j'ose même assurer, qu'il
+seroit possible de pousser l'augmentation du champ aussi loin qu'on voudra, tout comme j'en ai fait voir la possibilité dans les
+lunettes.
+
+3. D'ailleurs il est clair, au premier coup d'œil, que la disposition des oculaires dans les meilleurs télescopes d'Angleterre est
+fort peu propre à fournir un champ raisonnable. On n'a qu'à examiner le dernier oculaire, qui est pour la plupart un ménisque
+tournant sa face concave vers l'œil: je ne saurois deviner, quel préjugé a pu conduire à cette figure, qui est certainement la moins
+propre à tous égards, \& principalement par rapport au champ apparent, qui demande sans aucun doute des oculaires également convexes des
+deux côtés, afin qu'ils soient susceptibles de la plus grande ouverture, d'où le champ apparent dépend principalement. Dans les verres
+oculaires, il ne s'agit plus de remédier à la confusion, mais aussi à cet égard un ménisque seroit fort peu propre.
+
+4. Comme il est impossible que l'expérience ait décidé pour l'usage d'un ménisque au lieu de l'oculaire, à moins qu'un hazard n'en
+soit la cause, je crois plutôt que quelques raisonnemens illusoires ont donné naissance à ce préjugé: ce qui est d'autant plus
+vraisemblable, que les véritables principes de la Dioptrique, sur lesquels la construction de ces sortes d'instrumens devroit-être
+fondée, ne sont pas encore suffisamment développés, \& qu'on s'est souvent laissé séduire par des raisonnemens tout à fait équivoques.
+Si je puis me flatter d'avoir établi la vraie Théorie, d'où la perfection de tous les télescopes \& microscopes doit être puisée; je me
+propose d'entreprendre ici les mêmes recherches pour la perfection des Télescopes à réflexion, que j'ai déjà exposées à l'égard des
+Lunettes \& des Microscopes.
+
+\page[3]{145}5. Or je remarque d'abord que la construction des télescopes à réflexion est fondée sur les mêmes principes que celle des
+lunettes ordinaires, \& qu'on y peut appliquer les mêmes formules générales que j'ai données dans le XIII Volume de nos Mémoires pour
+perfectionner les Lunettes \& les Microscopes, pourvu qu'on ait égard à quelques circonstances, que la nature des miroirs \& leur
+disposition exige. Les miroirs concaves répondent aux verres convexes, \& leurs distances de foyer, qui sont égales à la moitié de
+leurs rayons de courbure, entrent de la même maniere dans le calcul que celles des verres: \& pour les miroirs convexes, ils font le
+même service que les verres concaves, \& leur distance de foyer doit être considérée comme négative. La seule différence à laquelle il
+faut réflêchir dans l'application de mes regles, est que les miroirs n'ont aucune part à l'engendrement des couleurs d'iris.
+
+\sic{7.}\note{For 6: the number 7 stands twice.} Je commencerai donc par examiner en général la disposition des miroirs \& des verres
+dont on se sert ordinairement, pour voir à quel point il est possible d'augmenter le champ apparent; \& ensuite je chercherai d'autres
+arrangemens, qui peuvent fournir encore un plus grand champ. Or la disposition ordinaire convient avec celle des lunettes à quatre
+verres, qui représentent les objets debout: \& comme ces lunettes découvrent un assez grand champ, lorsque les verres sont bien arrangés,
+il semble que les télescopes devroient produire le même effet. Mais la circonstance des miroirs exige nécessairement une certaine
+limitation dans l'arrangement des verres, qui n'est pas favorable au champ; \& une lunette à quatre verres, dont l'arrangement seroit
+semblable à celui qui a lieu dans les télescopes, n'en découvriroit pas un plus grand. Il est donc bien important de considérer
+soigneusement cette limitation que l'usage des miroirs exige dans la disposition des verres.
+
+\figureplace{Planche VI, Fig.~1 (named in the margin; the plate is not in the scan): the telescope: the concave mirror $PAP$ pierced by
+the opening $oo$, the small concave mirror $QBQ$, the lens $RCR$ and the eyepiece $SDS$, with the images $ap$, $bq$, $cr$ and the place
+$O$ of the eye}
+
+7. Or, dans les télescopes, au lieu de l'objectif, on se sert d'un miroir concave $PAP$, dont la distance de foyer soit $=p$, qui est
+égale à la moitié du rayon du bassin convexe sur lequel il est formé:
+\page[4]{146}ce miroir est au milieu percé d'un trou $oo$, qui ne doit pas être trop grand, afin que la surface polie réflêchisse assez
+de rayons pour représenter en $a$ l'image $ap$, la distance $Aa$ étant $=p$. Mais, au delà de cette image en $B$, on dispose encore un
+miroir concave $QBQ$, dont la distance de foyer soit $=q$, \& partant le rayon de sa courbure $=2q$; la distance $aB$ est ordinairement
+un peu plus grande que $q$, de sorte que ce miroir transporte l'image $ap$ par le trou du grand miroir quelque part en $bq$. Or,
+derriere le trou en $C$, est un verre convexe $RCR$, dont la distance de foyer soit $=r$, qui rapproche l'image $bq$ en $cr$: \& enfin,
+au delà se trouve l'oculaire $SDS$, dont la distance de foyer soit $=s$, qui est à peu près égale à la distance $cD$, \& derriere ce
+verre le point $O$ marque le lieu de l'œil.
+
+\figureplace{Fig.~2 (named in the margin): the corresponding refractor with four convex lenses $PP$, $QQ$, $RR$, $SS$ at $A$, $B$, $C$,
+$D$, the images $ap$, $bq$, $cr$ and the eye at $O$}
+
+8. Maintenant la seconde figure représente une lunette à quatre verres, qui répond parfaitement à ce télescope; où premierement, au
+lieu des miroirs, on a les verres convexes $PP$ \& $QQ$ également éloignés par l'intervalle $AB$, dont les distances de foyer sont
+aussi $p$ \& $q$. Les autres verres $RR$ \& $SS$ sont aussi les mêmes que ceux du télescope, \& disposés par les mêmes intervalles $BC$
+\& $CD$. Supposons outre cela que les ouvertures des verres \& miroirs soient aussi les mêmes de part \& d'autre; \& puisque les images
+$ap$, $bq$ \& $cr$, dont la premiere est renversée \& les autres debout, sont également situées, non seulement le grossissement sera le
+même de part \& d'autre, mais aussi le lieu de l'œil $O$ sera également éloigné du dernier oculaire $SS$, \& la lunette découvrira le
+même champ que le télescope. Ce n'est qu'à l'égard de ces trois articles que la lunette produit le même effet que le télescope; mais
+ils constituent presque aussi l'essence de la construction.
+
+9. Considérons donc aussi la différence qui regne entre ces deux instrumens; \& d'abord il est évident, que le télescope est
+considérablement plus court que la lunette, \& cela de la distance $AB$, de sorte que dans les grands instrumens la longueur du
+télescope se trouve presque réduite à la moitié. Ensuite, quoique la grandeur des
+\page[5]{147}miroirs soit aussi grande que l'ouverture des verres qui leur répondent, le télescope fournira beaucoup moins de clarté;
+puisque d'un côté les miroirs ne réflêchissent pas tant de lumiere, que les verres n'en transmettent, \& que de l'autre côté la lumiere
+est diminuée par le trou dans le grand miroir, aussi bien que par l'interception des rayons causée par le petit miroir; \& c'est la
+raison pourquoi les télescopes ne fournissent jamais tant de clarté que les lunettes, à moins qu'on ne veuille renoncer au grossissement.
+
+10. Mais il n'y a aucun doute que le télescope n'ait un très grand avantage sur la lunette, parce que les miroirs ne sont pas assujettis
+à la différente réfrangibilité des rayons: \& c'est à cet égard qu'ils sont très préférables aux lunettes ordinaires. Cependant, pour ce
+qui regarde les couleurs d'iris, dont les objets paroissent environnés, elles ne manquent pas d'être causées par les verres oculaires;
+\& l'objectif, quoiqu'il soit de verre, n'y a aucune part. Pour délivrer la représentation des objets de ces couleurs d'iris, les verres
+oculaires doivent être arrangés d'une certaine maniere que j'ai enseignée dans ma Théorie insérée au XIII Volume de nos Mémoires: \& il
+faut prendre à cet égard la même précaution dans la construction des Télescopes, que des Lunettes, avec cette différence, que dans le
+télescope il n'y a que les deux verres $RR$ \& $SS$ qui engendrent les couleurs d'iris, pendant que dans la lunette le second verre $QQ$
+y concourt aussi. Et partant, si l'on veut appliquer mes regles aux télescopes, il faut considérer le second verre $QQ$, comme ne
+contribuant rien à la production des couleurs d'iris.
+
+11. Comme tout télescope peut être transformé dans une lunette de la maniere que je viens d'expliquer, si l'on pouvoit réciproquement
+transformer une lunette donnée dans un télescope, on lui procureroit aussi le même champ apparent que la lunette découvre, \& on n'auroit
+aucune raison de se plaindre d'un champ trop étroit. Mais il est très évident que cette derniere transformation ne sauroit avoir lieu, à
+moins que la distance $BC$ entre le second \& le troisieme verre ne soit,
+\page[6]{148}ou égale à la distance $AB$, ou plus grande, puisque dans le télescope aucun verre ne sauroit être placé \sic{entre entre}
+les points $A$ \& $B$. Ensuite, l'ouverture du second verre $QQ$, qui répond au petit miroir $QQ$, doit être très petite, pour ne pas
+intercepter trop de rayons: \& enfin, l'ouverture du troisieme verre $RR$ ne sauroit être plus grande que le trou dont le grand miroir est
+percé, qu'il est bon de faire aussi petit qu'il est possible.
+
+12. Il semble qu'on pourroit remédier à cet inconvénient, en donnant au miroir une plus grande étendue, pour qu'une assez grande quantité
+de lumiere en puisse être réflêchie, quoiqu'on y fasse un trou très considérable; \& alors on ne seroit plus astreint, ni à faire le
+second miroir $QQ$ si petit, ni à donner au verre $RR$ une trop petite ouverture. Mais il n'y a aucun doute que l'expérience n'ait fait
+abandonner cet expédient, qui n'est pas certainement échappé à l'attention de ceux qui ont travaillé sur cette matiere; \& on s'est
+aussi convaincu par la Théorie, que vers le centre d'un miroir la réflexion est beaucoup plus réguliere pour former une image distincte,
+que vers les bords; de sorte qu'une figure annulaire ne produit jamais un aussi bon effet qu'une circulaire de la même aire. Par cette
+raison, je suivrai dans ces recherches la même regle, de percer le grand miroir d'un très petit trou, \& de ne faire le petit miroir que
+tant soit peu plus grand, comme cela se pratique dans tous les télescopes d'Angleterre.
+
+13. Voilà donc bien des limitations pour la lunette, que je substitue ici à la place du télescope. D'abord la distance $BC$ ne sauroit
+être plus petite que $AB$, \& ensuite l'ouverture des verres $QQ$ \& $RR$ doit être très petite. Si nous consultons la pratique des
+meilleurs Artistes Anglois, le diametre du trou $oo$ n'est qu'un quart du diametre du miroir $PP$; \& dans les grands instrumens il en est
+une partie encore plus petite, comme $\tfrac15$, ou même $\tfrac16$: mais toujours le diametre du petit miroir $QQ$ est un peu plus grand
+en raison de $2:3$ ou de $3:4$. Or, en observant ces limitations dans la construction de la lunette, on comprend aisément, qu'elle ne
+sauroit plus découvrir un si grand
+\page[7]{149}champ, que si nous avions la pleine liberté d'arranger les verres à notre gré. C'est aussi la raison pourquoi les télescopes
+découvrent un si petit champ, qui est principalement borné par la trop petite ouverture du verre $RR$; ce qu'il sera bon de prouver par
+l'exemple d'un tel télescope, qui est d'ailleurs très excellent.
+
+14. Ayant examiné ce télescope, j'ai trouvé les mesures suivantes en pouces.
+\begin{align*}
+&\text{Dist. de foyer} & p&=18; & q&=3; & r&=4; & s&=1\tfrac13.\\
+&\text{Ouvertures} & AP&=1\tfrac58; & BQ&=\tfrac12; & CR&=\tfrac13; & DS&=\tfrac14.\\
+&\text{Distances} & AB&=21\tfrac25; & BC&=21\tfrac12; & CD&=3; \text{ environ.}
+\end{align*}
+De là cherchons d'abord les images pour juger par-là du grossissement, \& posant le demi-diametre du champ apparent $=\varphi$, nous
+trouverons:
+\begin{align*}
+&\text{Distances}\quad Aa=18;\quad Ba=3\tfrac25;\quad Bb=25\tfrac12;\quad Cb=4;\quad Cc=2;\\
+&\text{Images}\quad ap=18\varphi;\quad bq=135\varphi;\quad cr=67\tfrac12\varphi.
+\end{align*}
+Donc, puisque la distance $cD$ est $1\tfrac13$,\note{With $Cc=2$ this makes $CD=3\tfrac13$; above it stands « 3 environ », and §.~15 again
+takes 3 ($DN=CN-CD=2\tfrac17$).} cette image sera vue sous un angle $=50\varphi$, \& partant 50 fois plus grande que l'objet même,
+de sorte que le grossissement peut être estimé $m=50$; ce qui semble assez bien d'accord avec l'expérience, quoique le plus léger
+changement dans le lieu du petit miroir, en changeant ensuite convenablement la distance $CD$, puisse très considérablement varier le
+grossissement.
+
+\figureplace{Fig.~3 (named in the margin): the course of the ray through the centre $A$ of the objective, by $Q$, $M$, $R$, $N$ and $S$ to
+the eye at $O$}
+
+15. Pour juger maintenant du champ apparent même, considérons dans la lunette la route d'un rayon qui, venant de l'extrémité visible de
+l'objet, passe par le centre de l'objectif $A$, puisque l'ouverture de l'objectif ne contribue rien au champ. Ce rayon donc passera par le
+point $Q$ du second verre, de sorte que $BQ=21\tfrac25\varphi$, où il sera rompu, \& passera l'axe en $M$, de sorte que $BM=3\tfrac12$ \&
+$CM=18$; donc $CR=110\varphi$. Or en $R$ se fait une nouvelle réfraction, qui dirige le rayon en $N$, en sorte que $CN=5\tfrac17$ \&
+$DN=2\tfrac17$, donc $DS=46\varphi$. Enfin en $S$ le rayon est rompu pour aller en $O$,
+\page[8]{150}de sorte que $DO=\tfrac{60}{73}$, \& en $O$ est le lieu de l'œil. A présent il ne reste qu'à comparer ces valeurs $BQ$, $CR$,
+\& $DS$, avec les réelles, \& la moindre valeur qui en résulte pour $\varphi$ donnera le demi-diametre du champ apparent.
+
+16. Le second verre, ou le petit miroir $QQ$, donne $21\tfrac25\varphi=\tfrac12$, \& partant $\varphi=\tfrac{5}{214}$, ou bien
+$\varphi=\tfrac{1}{43}$: de la même maniere le verre $RR$ \sic{donnne} $110\varphi=\tfrac13$; donc $\varphi=\tfrac{1}{330}$: \& enfin
+l'oculaire $SS$ donne $46\varphi=\tfrac14$; donc $\varphi=\tfrac{1}{184}$. C'est donc le verre $RR$ qui borne le champ apparent, \& si les
+circonstances permettoient de donner au verre $RR$ une plus grande ouverture, le champ apparent en recevroit une augmentation
+proportionelle. Mais il seroit bien inutile de vouloir donner dans cette vue à l'oculaire $SS$ une plus grande ouverture, puisque
+maintenant ce n'est qu'environ la moitié qui y concourt, \& le reste est tout à fait superflu. On en pourroit resserrer l'ouverture
+presque jusqu'à la moitié, sans diminuer le champ; \& partant il est fort indifférent, quelle figure on donne à ce verre; mais je ne
+saurois croire, que celle d'un ménisque ait la moindre préférence. Je regarde plutôt comme un grand défaut de cet arrangement des verres,
+que l'ouverture de l'oculaire $SS$ n'entre point dans la détermination du champ, qui par un autre arrangement pourroit être porté
+presqu'au double.
+
+17. Comparons maintenant ce champ apparent, dont le demi-diametre est $\varphi=\tfrac{1}{330}$, avec celui que les lunettes ordinaires
+découvrent pour le même grossissement $m=50$. Or celles qui sont composées de deux verres convexes, en donnant à l'oculaire une ouverture
+dont le diametre est égal à la moitié de sa distance de foyer, donnent pour ce grossissement $\varphi=\tfrac{1}{204}$; \& une bonne lunette
+à quatre verres peut bien donner le double $\varphi=\tfrac{1}{102}$, de sorte que le diametre du champ seroit trois fois plus grand que
+dans le télescope, \& partant le champ même 9 fois plus grand. Par là il est clair qu'on a bien raison de se plaindre, que ces télescopes
+découvrent un trop petit champ; \& j'en ai trouvé aussi des devis, qui donnent encore un moindre champ.
+
+\page[9]{151}18. Rien ne seroit plus aisé que de procurer à ce télescope un plus grand champ, \& de le porter même au double; on n'auroit
+qu'à faire le trou du grand miroir deux fois plus grand, \& augmenter également l'ouverture du verre $RR$. Il est vrai qu'on perdroit
+quelque chose sur la clarté; mais ce qu'on gagneroit dans le champ ne seroit pas à mépriser; d'ailleurs, une petite augmentation dans la
+grandeur des miroirs pourroit réparer ce défaut. Mais je ne disconviens pas, que ce remede ne puisse être sujet à d'autres inconvéniens;
+\& partant, sans augmenter le trou du miroir, ne seroit-il pas possible de trouver une autre disposition dans les verres, tant à l'égard
+de leurs distances de foyer, que de leurs distances entr'eux, qui produisît un plus grand champ? On n'en sauroit douter, \& quelques
+essais nous découvriroient bien d'autres dispositions. Mais on ne manqueroit pas de tomber dans un autre inconvénient, celui des couleurs
+d'iris; \& c'est peut-être la raison pourquoi l'on n'ose presque rien changer dans l'arrangement une fois établi. Voici donc mes
+recherches, où je tiens compte de toutes les conditions qu'on doit remplir dans la construction de ces télescopes.
+
+19. Après avoir nommé les distances de foyer de nos quatre verres $p$, $q$, $r$, $s$, soient les demi-diametres de leurs ouvertures:
+\[AP=x;\quad BQ=\pi q;\quad CR\supplied{=}\pi' r\quad\&\quad DS=\pi'' s,\]
+\& ensuite les nombres exposans pour les lieux des images:
+\[B=\frac{b}{1-b};\quad C=\frac{-c}{1+c};\quad D=\infty,\quad\text{\& de là}\]
+\[\mathfrak B=b;\quad \mathfrak C=-c\quad\&\quad\mathfrak D=1.\]
+Cela posé, que $m$ signifie le grossissement, \& $\varphi$ le demi-diametre du champ apparent, \& on aura
+$\varphi=\dfrac{-\pi+\pi'-\pi''}{m-1}$. Que $\omega$ soit la plus grande valeur que les fractions $\pi$, $\pi'$, $\pi''$ puissent recevoir,
+\& posons $\pi=\beta\omega$; $\pi'=\gamma\omega$ \& $\pi''=-\omega$, où l'on peut prendre $\tfrac14$
+\page[10]{152}pour $\omega$, si le verre est également convexe des deux côtés; or $\beta$ \& $\gamma$ sont des fractions plus petites que 1.
+Alors, posant pour abréger $M=\dfrac{1+\gamma-\beta}{m-1}$, nous aurons $\varphi=M\omega$, où il est clair que, pour augmenter le champ
+apparent, il seroit bon de prendre $\gamma=1$, \& de diminuer $\beta$ autant qu'il est possible. Mais, puisque nous sommes gênés par les
+circonstances exposées ci-dessus, nous sommes obligés de prendre $\gamma<1$; mais l'oculaire $SS$ influera toujours par toute son ouverture
+sur le champ apparent, d'où il doit être fait également convexe des deux côtés.
+
+20. En faisant maintenant l'application de mes regles générales, on trouve les déterminations suivantes pour la construction de ces
+lunettes.
+\devis{
+q=\dfrac{bM}{\beta b-M}\,p & AP=x & AB=\dfrac{\beta b}{\beta b-M}\,p,\\[12pt]
+r=\dfrac{bc}{1-b}\cdot\dfrac{M}{\gamma c+\beta-M}\,p & BQ=\dfrac{M}{\beta b-M}\,x+\beta\omega q
+  & BC=\dfrac{b}{1-b}\cdot\dfrac{M(\beta(1-b)+\gamma c)}{(\beta b-M)(\gamma c+\beta-M)}\,p,\\[12pt]
+s=\dfrac{bc}{(1-b)(1+c)}\cdot\dfrac{M}{1-\beta+\gamma+M}\,p & CR=\gamma\omega r
+  & CD=\dfrac{bc}{(1-b)(1+c)}\cdot\dfrac{M(1+\gamma(1+c))}{(\gamma c+\beta-M)(1-\beta+\gamma+M)}\,p,\\[12pt]
+ & DS=\omega s & \text{\& }DO=\dfrac{s}{Mm}.}
+Mais, pour détruire les couleurs d'iris, puisque le second verre $QQ$, comme tenant lieu d'un miroir, ne doit pas entrer en compte, nous
+aurons cette équation à remplir:
+\[\frac{\gamma}{\gamma c+\beta-M}=\frac{1}{1-\beta+\gamma+M},\quad\text{\sic{doù} nous tirons }\gamma c+\beta-M=\gamma(1-\beta+\gamma+M).\]
+Ensuite il faut observer que $BC$ ne sauroit être plus petit que $AB$, \& que tant $BQ$ que $CR$ doivent être très petits.
+
+\page[11]{153}21. Posons, pour abréger, $\beta-\gamma-M=\nu M$, \& partant $Mm=1-\nu M$; donc $M=\dfrac{1}{m+\nu}$ \&
+$\varphi=\dfrac{\omega}{m+\nu}$. Soit de plus \sic{$\beta=M$}, \& partant $\gamma=(\mu-\nu)M$, de sorte que
+\sic{$\mu>\nu(\mu+1)$};\note{The factor $\mu+1$ has slipped into the line below its own: read $\beta=(\mu+1)M$, and $\mu>\nu$. All that
+follows has $\beta=(\mu+1)M$.} alors la destruction des couleurs d'iris donne
+$(\mu-\nu)c+\mu=(\mu-\nu)(1-\nu M)=(\mu-\nu)\dfrac{m}{m+\nu}$; donc $c=\dfrac{m}{m+\nu}-\dfrac{\mu}{\mu-\nu}$, \&
+$1+c=\dfrac{m}{m+\nu}-\dfrac{\nu}{\mu-\nu}$; \& de là
+\devis{
+q=\dfrac{b}{(\mu+1)b-1}\,p & AP=x & AB=\dfrac{(\mu+1)b}{(\mu+1)b-1}\,p,\\[12pt]
+r=\dfrac{bc}{1-b}\cdot\dfrac{m+\nu}{\mu-\nu}\cdot\dfrac pm & BQ=\dfrac{1}{(\mu+1)b-1}\,x+\dfrac{\mu+1}{m+\nu}\,\omega q
+  & BC=\dfrac{b}{1-b}\cdot\dfrac{(\mu+1)(1-b)+(\mu-\nu)c}{(\mu+1)b-1}\cdot\dfrac{\text{\sic{$(\mu+\nu)$}}p}{m(\mu-\nu)},\\[12pt]
+s=\dfrac{bc}{(1-b)(1+c)}\cdot\dfrac pm & CR=\dfrac{\mu-\nu}{m+\nu}\,\omega r
+  & CD=\dfrac{bc}{(1-b)(1+c)}\cdot\dfrac{m+\mu}{\mu-\nu}\cdot\dfrac pm,\\[12pt]
+ & DS=\omega s & DO=\dfrac{m+\nu}{m}\,s;}
+\noindent où\note{In $BC$ read $(m+\nu)p$, as §.~22 has it.} il est clair, puisque $c$ doit être un nombre positif, qu'il faut prendre
+$\nu$ négativement, ce qui est fort avantageux, parce que le champ apparent en devient plus grand.
+
+22. Remplissons maintenant la condition par laquelle l'intervalle $BC$ ne sauroit être plus petit que $AB$; \& posons pour cet effet
+$BC=AB$, puisque rien n'empêche qu'on ne mette le verre $RR$ dans le trou même du miroir, ou qu'on n'en puisse considérer la distance comme
+nulle. Alors on aura
+\[(\mu+1)(1-b)m(\mu-\nu)=(\mu+1)(1-b)(m+\nu)+(\mu-\nu)(m+\nu)c,\]
+\& partant $\dfrac{c}{1-b}=\dfrac{(\mu+1)((\mu-\nu-1)m-\nu)}{(\mu-\nu)(m+\nu)}$;
+\page[12]{154}où, si nous substituons la valeur de $c=\dfrac{-\nu(m+\mu)}{(\mu-\nu)(m+\nu)}$, nous aurons
+$1-b=\dfrac{-\nu(m+\mu)}{(\mu+1)((\mu-\nu-1)m-\nu)}$, d'où nous tirons aussi \supplied{la} valeur de $b$.
+
+23. Posons donc $-n$ au lieu de $\nu$, pour avoir $\varphi=\dfrac{\omega}{m-n}$, \& nous aurons
+\[c=\frac{n(m+\mu)}{(\mu+n)(m-n)};\quad 1-b=\frac{n(m+\mu)}{(\mu+1)((\mu+n-1)m+n)}.\]
+Soit ensuite, pour abréger,
+\[(\mu+1)b-1=\zeta=\frac{m(\mu-1)(\mu+n)}{(\mu+n-1)m+n},\quad\&\]
+\[\frac{c}{1-b}=\theta=\frac{(\mu+1)((\mu+n-1)m+n)}{(\mu+n)\text{\sic{$(m+n)$}}},\]
+\& les\note{In $\theta$ read $(m-n)$, by the values of $c$ and $1-b$ just given.} déterminations pour la construction du télescope seront
+\devis{
+q=\dfrac b\zeta\,p & AP=x & AB=\dfrac{(\mu+1)b}{\zeta}\,p,\\[12pt]
+r=b\theta\cdot\dfrac{m-n}{\mu+n}\cdot\dfrac pm & BQ=\dfrac x\zeta+\dfrac{\mu+1}{m-n}\,\omega q & BC=\dfrac{(\mu+1)b}{\zeta}\,p,\\[12pt]
+s=\dfrac{b\theta}{1+c}\cdot\dfrac pm & CR=b\theta\omega\cdot\dfrac pm & CD=\dfrac{b\theta}{1+c}\cdot\dfrac{m+\mu}{\mu+n}\cdot\dfrac pm,\\[12pt]
+ & DS=\omega s & DO=\dfrac{m-n}{m}\,s;}
+\noindent où $CR$ marquant le demi-diametre du trou, doit être une certaine partie comme $\tfrac14$ ou $\tfrac15$ de $x$, \& alors la
+lettre $\zeta$ doit aussi être ou 4 ou 5. Le demi-diametre du trou à l'œil doit être plus petit que
+\page[13]{155}
+\[\frac{m\mu+2mn-nn}{m(\mu+n)}\,s\cdot\text{ang. }BCQ,\]
+pour écarter les rayons étrangers. Or
+\[\text{ang. }BCQ=\frac{\zeta}{1+\zeta}\cdot\frac{BQ}{p},\]
+d'où la dite formule devient $=\dfrac{\mu-1}{m}\cdot BQ$.
+
+24. Posant $n=0$, on aura pour le champ $\varphi=\dfrac\omega m$, ou bien prenant $\omega=\tfrac14$ en minutes $\varphi=\dfrac{859}{m}$
+minutes, qui est déjà plus grand que dans les lunettes astronomiques ordinaires. Or alors nous aurons $c=0$, $1-b=0$, donc $b=1$, \&
+\[\zeta=\mu\quad\&\quad\theta=\frac{\mu\mu-1}{\mu}.\]
+Par conséquent, prenant $\omega=\tfrac14$, nous obtiendrons les déterminations suivantes:
+\devis{
+q=\dfrac p\mu & AP=x & AB=\dfrac{\mu+1}{\mu}\,p,\\[10pt]
+r=\dfrac{\mu\mu-1}{\mu\mu}\,p & BQ=\dfrac x\mu+\dfrac{(\mu+1)p}{4m\mu} & BC=\dfrac{\mu+1}{\mu}\,p,\\[10pt]
+s=\dfrac{\mu\mu-1}{\mu}\cdot\dfrac pm & CR=\dfrac{(\mu\mu-1)p}{4m\mu} & CD=\dfrac{\mu\mu-1}{\mu\mu}\cdot\dfrac{(m+\mu)}{\sic{\mu}}\,p,\\[10pt]
+ & DS=\dfrac s4 & DO=s.}
+Il\note{In $CD$ the last denominator should be $m$, as §§.~23 and 25 show.} faut donc prendre $\mu=4$, ou plus grand, \& puisque l'ouverture
+du miroir doit être proportionelle au grossissement, supposons en général $x=\dfrac m\eta$ pouces, \& soit $CR=\dfrac x\mu$; par conséquent
+$\dfrac{(\mu\mu-1)p}{4m\mu}=\dfrac{m}{\mu\eta}$; donc $p=\dfrac{4mm}{\eta(\mu\mu-1)}$ pouces.
+
+\page[14]{156}25. Donnons donc ces valeurs aux quantités $x$ \& $p$, \& nos mesures seront exprimées en pouces de cette sorte:
+\devist{
+p=\dfrac{4mm}{\eta(\mu\mu-1)} & AP=\dfrac m\eta & AB=\dfrac{4mm}{\eta\mu(\mu-1)},\\[10pt]
+q=\dfrac{4mm}{\eta\mu(\mu\mu-1)} & BQ=\dfrac{m}{\eta(\mu-1)} & BC=\dfrac{4mm}{\eta\mu(\mu-1)},\\[10pt]
+r=\dfrac{4mm}{\eta\mu\mu} & CR=\dfrac{m}{\eta\mu} & CD=\dfrac{4m(m+\mu)}{\eta\mu\mu},\\[10pt]
+s=\dfrac{4m}{\eta\mu} & DS=\dfrac{m}{\eta\mu} & DO=\dfrac{4m}{\eta\mu};}
+où $CR$ exprime en même tems le demi-diametre du trou dont il faut percer le grand miroir $PP$; \& $BQ$ devient un peu plus grand que $CR$.
+Or le demi-diametre du champ apparent sera $\varphi=\dfrac{859}{m}$ minutes.
+
+26. Dans les lunettes on prend communément, selon la regle de Huygens, $\eta=60$; mais, puisqu'ici le miroir $PP$ est percé d'un trou, \&
+qu'il réflêchit moins de rayons qu'un verre n'en transmet, il faut bien prendre $\eta=40$. Supposons donc $\mu=4$, \& nous aurons les
+mesures suivantes pour la construction des Télescopes:
+\devist{
+p=\dfrac{mm}{150} & AP=\dfrac m{40} & AB=\dfrac{mm}{120},\\[10pt]
+q=\dfrac{mm}{600} & BQ=\dfrac m{120} & BC=\dfrac{mm}{120},\\[10pt]
+r=\dfrac{mm}{160} & CR=\dfrac m{160} & CD=\dfrac{m(m+4)}{160},\\[10pt]
+s=\dfrac{m}{40} & DS=\dfrac m{160} & DO=\dfrac{m}{40}.}
+
+\page[15]{157}Or, posant $\mu=5$, on aura
+\devist{
+p=\dfrac{mm}{240} & AP=\dfrac m{40} & AB=\dfrac{mm}{200},\\[10pt]
+q=\dfrac{mm}{1200} & BQ=\dfrac m{160} & BC=\dfrac{mm}{200},\\[10pt]
+r=\dfrac{mm}{250} & CR=\dfrac m{200} & CD=\dfrac{m(m+5)}{250},\\[10pt]
+s=\dfrac{m}{50} & DS=\dfrac m{200} & DO=\dfrac{m}{50}.}
+Posons aussi $\mu=6$ pour avoir
+\devist{
+p=\dfrac{mm}{350} & AP=\dfrac m{40} & AB=\dfrac{mm}{300},\\[10pt]
+q=\dfrac{mm}{2100} & BQ=\dfrac m{200} & BC=\dfrac{mm}{300},\\[10pt]
+r=\dfrac{mm}{360} & CR=\dfrac m{240} & CD=\dfrac{m(m+6)}{360},\\[10pt]
+s=\dfrac{m}{60} & DS=\dfrac m{240} & DO=\dfrac{m}{60}.}
+
+27. Or, pour rendre insensible la confusion causée par l'ouverture du miroir, il faut prendre à peu près $p=\tfrac1{10}m\cu{m}$ pouces;
+d'où l'on devroit prendre à peu près $\mu=\cu m$; mais rien n'empêche de prendre $\mu$ plus petit; la confusion deviendra encore moins
+sensible. Donc la premiere forme aura lieu tant que $m>64$, la seconde tant que $m>125$, \& la troisieme tant que $m>216$. Donc, pour de
+moindres grossissemens, il faut encore ajouter cette forme $\mu=3$:
+
+\page[16]{158}
+\devist{
+p=\dfrac{mm}{80} & AP=\dfrac m{40} & AB=\dfrac{mm}{60},\\[10pt]
+q=\dfrac{mm}{240} & BQ=\dfrac m{80} & BC=\dfrac{mm}{60},\\[10pt]
+r=\dfrac{mm}{90} & CR=\dfrac m{120} & CD=\dfrac{m(m+3)}{90},\\[10pt]
+s=\dfrac{m}{30} & DS=\dfrac m{120} & DO=\dfrac{m}{30};}
+où le grossissement doit être plus grand que 27. Mais, en général prenant $p=\tfrac1{10}m\cu m$ pouces, \& $x=\dfrac m{40}$ pouce, on
+détermine la valeur du nombre $\mu$ ainsi: $\mu\mu=1+\cu{mm}$, ayant posé $\eta=40$; mais laissant le nombre $\eta$ indéterminé, il faut
+prendre $\mu\mu=1+\dfrac{40\cu{mm}}{\eta}$.
+
+28. Commençons donc plutôt par la valeur de $p$, qui doit être $p=\tfrac1{10}m\cu m$ pouces, \& de là nous tirons
+$\eta=\dfrac{40\cu{mm}}{\mu\mu-1}$. Or cette valeur doit être tout au plus 40, \& si elle est plus petite, on jouira d'une lumiere
+d'autant plus grande. Par cette raison, posons $\eta<40$, \& nous aurons $\cu{mm}<\mu\mu-1$; donc $m<(\mu\mu-1)\surd(\mu\mu-1)$. Par
+conséquent, prenant successivement pour $\mu$ les nombres 3, 4, 5, 6, on n'aura qu'à observer les conditions suivantes:
+\begin{alignat*}{4}
+&\text{si }\mu=3;&\quad& m<23;&\quad&\text{\& }\eta=\frac{40\cu{mm}}{8}&&=5\cu{mm},\\
+&\text{si }\mu=4;&& m<58;&&\text{\& }\eta=\frac{40\cu{mm}}{15}&&=\tfrac83\cu{mm},
+\end{alignat*}
+\page[17]{159}
+\begin{alignat*}{4}
+&\text{si }\mu=5;&\quad& m<118;&\quad&\text{\& }\eta=\frac{40\cu{mm}}{24}&&=\tfrac53\cu{mm},\\
+&\text{si }\mu=6;&& m<207;&&\text{\& }\eta=\frac{40\cu{mm}}{35}&&=\tfrac87\cu{mm},\\
+&\text{si }\mu=7;&& m<333;&&\text{\& }\eta=\frac{40\cu{mm}}{48}&&=\tfrac56\cu{mm},\\
+&\text{si }\mu=8;&& m<500;&&\text{\& }\eta=\frac{40\cu{mm}}{63}&&=\tfrac{40}{63}\cu{mm}.
+\end{alignat*}
+Mais, ayant trouvé ces valeurs, \& pris $p$ ou égal ou plus grand que $\tfrac1{10}m\cu m$, les autres mesures seront:
+\devis{
+p=\dfrac{4mm}{\eta(\mu\mu-1)} & AP=\dfrac m\eta=x & AB=\dfrac{\mu+1}{\mu}\,p=p+q.\\[10pt]
+q=\dfrac p{\sic{m}} & BQ=\dfrac{x}{\mu-1} & BC=\dfrac{\mu+1}{\mu}\,p=p+q.\\[10pt]
+r=\dfrac{\mu\mu-1}{\mu\mu}\,p & CR=\dfrac x\mu=\tfrac14 s & CD=r+s.\\[10pt]
+s=\dfrac\mu m\,r & DS=\tfrac14 s & DO=s.}
+Or\note{In $q$ read $p:\mu$, as in §§.~24 and 29.} pour le champ apparent on a toujours $\varphi=\dfrac{859}{m}$ minutes.
+
+29. Mais tenons-nous-en aux formules du §.~25, \& prenons $\mu\mu=1+\cu{mm}$, posant $\eta=40$, afin que $p=\tfrac1{10}m\cu m$, \& nos
+mesures seront:
+
+\page[18]{160}
+\devis{
+p=\tfrac1{10}m\cu m & AP=\dfrac m{40} & AB=p+q,\\[10pt]
+q=\dfrac p\mu & BQ=\dfrac{m}{40(\mu-1)} & BC=p+q,\\[10pt]
+r=\dfrac{mm}{10\mu\mu} & CR=\dfrac{m}{40\mu} & CD=r+s,\\[10pt]
+s=\dfrac{m}{10\mu} & DS=\dfrac{m}{40\mu} & DO=s;}
+d'où l'on voit que plus le grossissement $m$ est grand, plus aussi sera augmenté le nombre $\mu$, de sorte que le trou devient de plus en
+plus petit par rapport au miroir même. En voici quelques exemples.
+
+\exemple{I. Exemple $m=10$, où $\mu=2{,}3752$:}{
+p=2{,}1544 & AP=0{,}2500 & AB=\text{\sic{2{,}8749}},\\
+q=\text{\sic{0{,}7205}} & BQ=0{,}1818 & BC=\text{\sic{2{,}8749}},\\
+r=1{,}7725 & CR=0{,}1053 & CD=2{,}1935,\\
+s=0{,}4210 & DS=0{,}1052 & DO=0{,}4210,}{\& le demi-diametre du champ $\varphi=86'=1°,26'$.\note{A slip of calculation:
+$q=2{,}1544:2{,}3752=0{,}9071$, whence $AB=BC=3{,}0615$. In the other examples the measures are right to a few units of the last place, but
+for $s$, $CR$, $DS$, $CD$, $DO$ of the sixth, which should be $2{,}1061$; $0{,}5265$; $0{,}5265$; $46{,}4631$; $2{,}1061$.}}
+
+\exemple{II. Exemple $m=20$, où $\mu=2{,}8928$:}{
+p=5{,}4288 & AP=0{,}5000 & AB=7{,}3059,\\
+q=1{,}8771 & BQ=0{,}2642 & BC=7{,}3059,\\
+r=4{,}7800 & CR=0{,}1729 & CD=5{,}4714,\\
+s=0{,}6914 & DS=0{,}1729 & DO=0{,}6914,}{\& le demi-diametre du champ $\varphi=43'$.}
+
+\exemple{III. Exemple $m=30$, où $\mu=3{,}2642$:}{
+p=9{,}3217 & AP=0{,}7500 & AB=12{,}1774,\\
+q=2{,}8557 & BQ=0{,}3313 & BC=12{,}1774,\\
+r=8{,}4468 & CR=0{,}2298 & CD=9{,}3659,\\
+s=0{,}9191 & DS=0{,}2298 & DO=0{,}9191,}{\& le demi-diametre du champ $\varphi=29'$.}
+
+\page[19]{161}
+\exemple{IV. Exemple $m=50$, où $\mu=3{,}8173$:}{
+p=18{,}4201 & AP=1{,}2500 & AB=23{,}2455,\\
+q=4{,}8254 & BQ=0{,}4437 & BC=23{,}2455,\\
+r=17{,}1561 & CR=0{,}3274 & CD=18{,}4659,\\
+s=1{,}3098 & DS=0{,}3274 & DO=1{,}3098,}{\& le demi-diametre du champ $\varphi=17'$.}
+
+\exemple{V. Exemple $m=75$, où $\mu=4{,}3341$:}{
+p=31{,}6287 & AP=1{,}8750 & AB=38{,}9263,\\
+q=7{,}2976 & BQ=0{,}5624 & BC=38{,}9263,\\
+r=29{,}9449 & CR=0{,}4326 & CD=31{,}6754,\\
+s=1{,}7305 & DS=0{,}4326 & DO=1{,}7305,}{\& le demi-diametre du champ $\varphi=11\tfrac12'$.}
+
+\exemple{VI. Exemple $m=100$, où $\mu=4{,}7481$:}{
+p=46{,}4159 & AP=2{,}5000 & AB=56{,}1916,\\
+q=9{,}7757 & BQ=0{,}6670 & BC=56{,}1916,\\
+r=44{,}3571 & CR=0{,}5261 & CD=46{,}4615,\\
+s=2{,}1044 & DS=0{,}5261 & DO=2{,}1044,}{\& le demi-diametre du champ $\varphi=8\tfrac12'$.}
+
+30. Quoique le champ que cet arrangement découvre soit déjà assez considérable, voyons s'il n'est pas possible de le porter à un plus haut
+degré encore. Dans cette vue, posons dans les formules du §.~20, $\gamma=1$, \& soit $\beta=(\mu+1)M$, pour avoir
+$M(m-1)=2-(\mu+1)M$, donc $M\supplied{=}\dfrac{2}{m+\mu}$; \& $\varphi=\dfrac{1718}{m+\mu}$ minutes, prenant $\omega=\tfrac14$. Or la
+destruction des couleurs d'iris donne $c+\mu M=2-\mu M$, ou $c=2-2\mu M=\dfrac{2(m-\mu)}{m+\mu}$. De là nous aurons:
+
+\page[20]{162}
+\begin{gather*}
+\beta b-M=M((\mu+1)b-1);\quad \gamma c+\beta-M=2-\mu M;\quad 1-\beta+\gamma+M=2-\mu M=mM;\\
+\beta(1-b)+\gamma c=M(m+1-(\mu+1)b);\quad 1+\gamma(1+c)=2mM,
+\end{gather*}
+\& partant ces mesures pour la construction des télescopes:
+\devis{
+p=\tfrac1{10}m\cu m\text{ pouces} & AP=x=\dfrac m{40}\text{ pouces} & AB=\dfrac{(\mu+1)b}{(\mu+1)b-1}\,p\\[10pt]
+q=\dfrac{b}{(\mu+1)b-1}\cdot p & BQ=\dfrac{x}{(\mu+1)b-1}+\dfrac{\mu+1}{2(\sic{\mu}+\mu)}\,q
+  & BC=\dfrac{b}{1-b}\cdot\dfrac{m+1-(\mu+1)b}{(\mu+1)b-1}\cdot\dfrac pm,\\[10pt]
+r=\dfrac{b}{1-b}\cdot\dfrac{2(m-\mu)}{m+\mu}\cdot\dfrac pm & CR=\tfrac14 r
+  & CD=\dfrac{b}{1-b}\cdot\dfrac{4(m-\mu)}{3m-\mu}\cdot\dfrac pm=2s\\[10pt]
+s=\dfrac{b}{1-b}\cdot\dfrac{2(m-\mu)}{3m-\mu}\cdot\dfrac pm & DS=\tfrac14 s & DO=\dfrac{m+\mu}{2m}\,s;}
+où\note{In $BQ$ read $2(m+\mu)$ here, and $\mu+1$ for $m+1$ in the next table: the term is $\beta\omega q$ with $\omega=\tfrac14$.} il faut
+faire $BC=AB$, ce qui fournit $b=\dfrac{\mu m-1}{(\mu+1)(m-1)}$, \& $1-b=\dfrac{m-\mu}{(\mu+1)(m-1)}$, \&
+$(\mu+1)b-1=\dfrac{(\mu-1)m}{m-1}$; d'où résultent les mesures suivantes:
+\devis{
+p=\tfrac1{10}m\cu m\text{ pouces} & AP=x=\dfrac m{40}\text{ pouces} & AB=\dfrac{\mu m-1}{(\mu-1)m}\,p\\[10pt]
+q=\dfrac{\mu m-1}{\mu\mu-1}\cdot\dfrac pm & BQ=\dfrac{m-1}{(\mu-1)m}\,x+\dfrac{\sic{m}+1}{2(m+\mu)}\,q & BC=\dfrac{\mu m-1}{(\mu-1)m}\,p\\[10pt]
+r=\dfrac{2(\mu m-1)}{m+\mu}\cdot\dfrac pm & CR=\tfrac14 r & CD=2s\\[10pt]
+s=\dfrac{2(\mu m-1)}{3m-\mu}\cdot\dfrac pm & DS=\tfrac14 s & DO=\dfrac{m+\mu}{2m}\,s,}
+\& le demi-diametre du champ $\varphi=\dfrac{1718}{m+\mu}$ minutes.
+
+\page[21]{163}31. Mais ici, à moins que le grossissement $m$ ne soit très grand, on ne sauroit satisfaire aux conditions prescrites. Car,
+prenant pour $\mu$ un nombre petit, afin que $CR$ ou le demi-diametre du trou devienne petit, le petit miroir devient trop grand, \&
+intercepte une trop grande portion de lumiere: mais, si l'on augmente le nombre $\mu$, il faut faire le trou trop grand, d'où la clarté
+souffre encore une perte considérable. Pour mieux éclaircir cela, considérons le cas où $m=50$, \& prenons $p=18$, comme nous avons trouvé
+ci-dessus, \& nous aurons:
+\devis{
+p=18 & AP=1{,}25=\tfrac54 & AB=\dfrac{50\mu-1}{50(\mu-1)}\cdot18\\[10pt]
+q=\dfrac{50\mu-1}{\mu\mu-1}\cdot\dfrac{18}{50} & BQ=\dfrac{49}{40(\mu-1)}+\dfrac{\mu+1}{2(50+\mu)}\,q & BC=\dfrac{50\mu-1}{50(\mu-1)}\cdot18\\[10pt]
+r=\dfrac{2(50\mu-1)}{50+\mu}\cdot\dfrac{18}{50} & CR=\dfrac{50\mu-1}{50+\mu}\cdot\dfrac{9}{50} & CD=2s\\[10pt]
+s=\dfrac{2(50\mu-1)}{150-\mu}\cdot\dfrac{18}{50} & DS=\tfrac14 s & DO=\dfrac{50+\mu}{100}\,s.}
+Maintenant posons $\mu=3\tfrac12$, afin que $CR$ devienne égal à peu près à la premiere partie de $BQ$, \& nous trouverons les mesures
+suivantes:
+\exemple{}{
+p=18\text{ pouces} & AP=1{,}25 & AB=25{,}056\\
+q=5{,}568 & BQ=0{,}724 & BC=25{,}056\\
+r=2{,}341 & CR=0{,}585 & CD=1{,}710\\
+s=0{,}855 & DS=0{,}214 & DO=0{,}457,}{\& le demi-diametre du champ $\varphi=32'$,}
+\noindent qui dans le premier cas n'étoit que de $17'$. Mais c'est ici un grand inconvénient, que le diametre du petit miroir surpasse la
+moitié de celui du grand, \& que le diametre du trou lui est presque égal.
+
+32. Développons aussi le cas où $m=100$; il faudra prendre $\mu=4$, pour remplir les conditions prescrites. Or pour $p$ je mettrai 45
+pouces, d'où nous tirons les mesures suivantes:
+
+\page[22]{164}
+\exemple{}{
+p=45\text{ pouces} & AP=2{,}500 & AB=59{,}850\\
+q=11{,}970 & BQ=1{,}113 & BC=59{,}850\\
+r=3{,}453 & CR=0{,}863 & CD=2{,}426\\
+s=1{,}213 & DS=0{,}303 & DO=0{,}630,}{\& le demi-diametre du champ $\varphi=16\tfrac12$ minutes.}
+\noindent Si nous comparons cet arrangement avec celui du premier cas, le demi-diametre du champ est presque ici le double, mais le petit
+miroir est presque deux fois plus grand selon le diametre, \& le diametre du trou est au précédent comme 5 à 3. Or déjà auparavant le trou
+est plus grand qu'on ne le fait ordinairement. Cependant il semble que ce cas où $m=100$ pourroit bien être exécuté dans la pratique,
+puisque la grandeur du champ compenseroit la diminution de la clarté, quand même il ne seroit pas possible de donner au grand miroir une
+plus grande ouverture, que la grandeur du trou semble pourtant bien admettre. Aussi n'est-il pas absolument nécessaire, que le petit miroir
+soit aussi grand qu'il est marqué ici; \& il suffit que $BQ$ surpasse un peu $CR$.
+
+33. Pour remédier à cet inconvénient du trop grand trou dans les moindres grossissemens, il faut rabattre quelque chose du champ apparent,
+qui restera néanmoins plus grand que le premier cas, \& par conséquent beaucoup plus grand que dans les télescopes ordinaires. Il faut donc
+donner à $\gamma$ une moindre valeur que 1, que je laisserai indéterminée, \& posant comme auparavant $\beta=(\mu+1)M$, nous aurons
+$M=\dfrac{1+\gamma}{m+\mu}$; \& la destruction des couleurs d'iris fournit $c=\dfrac{(1+\gamma)(\gamma m-\mu)}{\gamma(m+\mu)}$. Or l'égalité
+entre les intervalles $AB$ \& $BC$ donne $1-b=\dfrac{\gamma m-\mu}{(1+\mu)(\gamma m-1)}$, \& $b=\dfrac{\gamma\mu m-1}{(1+\mu)(\gamma m-1)}$.
+De là nous tirons les mesures suivantes:
+
+\page[23]{165}
+\devis{
+p=\alpha m\cu m\text{ pouces} & AP=x=\tfrac14\alpha m & AB=\dfrac{\gamma\mu m-1}{(\mu-1)\gamma m}\,p\\[10pt]
+q=\dfrac{\gamma\mu m-1}{\gamma(\mu\mu-1)}\cdot\dfrac pm & BQ=\dfrac{\gamma m-1}{(\mu-1)\gamma m}\,x & BC=\dfrac{\gamma\mu m-1}{(\mu-1)\gamma m}\,p\\[10pt]
+r=\dfrac{(1+\gamma)(\gamma\mu m-1)}{\gamma(m+\mu)}\cdot\dfrac{p}{\gamma m} & \qquad{}+\dfrac{(\mu+1)(1+\gamma)}{4(m+\mu)}\,q
+  & CD=\dfrac{1+\gamma}{\gamma}\,s\\[10pt]
+s=\dfrac{(1+\gamma)(\gamma\mu m-1)}{\gamma(\gamma+2)m-\mu}\cdot\dfrac pm & CR=\dfrac\gamma4\,r & DO=\dfrac{m+\mu}{(1+\gamma)m}\,s\\[10pt]
+ & DS=\tfrac14 s &}
+\begin{center}\& le demi-diametre du champ $\varphi=\dfrac{3437(1+\gamma)}{4(m+\mu)}$ minutes;\end{center}
+\noindent où $\alpha$ est écrit pour $\tfrac1{10}$, afin que les formules soient plus générales, en cas qu'on veuille prendre $AP=x$ plus
+grand ou plus petit.
+
+34. Avant que de faire l'application, je remarque que, dans la valeur de $BQ$, la derniere partie, qui est plus petite que la premiere, y est
+ajoutée, afin que le même degré de clarté regne par tout le champ apparent; \& si on négligeoit cette partie, il n'en résulteroit d'autre
+inconvénient, sinon que les extrémités du champ paroitroient moins lumineuses que le milieu. Donc, puisque cet inconvénient est peu
+considérable, il suffit de donner à $BQ$ une étendue tant soit peu plus grande que la premiere partie; mais à celle-ci il faut égaler le
+demi-diametre du trou $CR$, ce qui nous donne cette équation:
+\[\frac{(1+\gamma)(\gamma\mu m-1)}{(m+\mu)}\cdot\frac{\alpha\cu m}{4\gamma}=\frac{\gamma m-1}{\mu-1}\cdot\frac{\alpha}{4\gamma},\]
+ou bien $(1+\gamma)(\mu-1)(\gamma\mu m-1)\cu m=(m+\mu)(\gamma m-1)$.
+
+Maintenant on peut donner à $\mu$ une valeur, qu'on jugera convenable pour rendre le trou assez petit, \& ensuite il faut chercher par cette
+équation la valeur de $\gamma$.
+
+\page[24]{166}35. Il se présente ici une solution particuliere fort commode en posant $\gamma=\dfrac1\mu$, qui donne
+\[(\mu\mu-1)(m-1)\cu m=mm-\mu\mu,\quad\text{\& partant}\]
+\[\mu\mu=\frac{mm+(m-1)\cu m}{1+(m-1\sic{(}\,\cu m},\]
+d'où\note{The bracket in the denominator is turned the wrong way: read $1+(m-1)\cu m$.} l'on tire à peu près
+$\mu=\cu m+\dfrac{1}{2\cu m}$; où je remarque que la valeur de $\mu$ ne sauroit être rendue beaucoup plus grande; car, posant $\mu=\cu m+1$,
+la valeur de $\gamma$ en résulteroit négative.\note{For $m$ = 50, 100 or 200 the two values of $\gamma$ are even imaginary; from $m=500$ on
+they are both negative. The remark is right: the greatest $\mu$ with a positive $\gamma$ is $3{,}914$ for $m=50$, where the particular
+solution gives $3{,}843$.} Par cette raison je m'arrête à cette solution particuliere, puisqu'on ne sauroit espérer d'augmenter $\mu$
+beaucoup au delà: \& dès que le grossissement monte à 50 \& au delà, le trou ne devient plus trop grand, \& pourtant le champ apparent est
+encore très considérable. Cependant il n'est pas nécessaire d'observer si soigneusement ces valeurs de $\gamma$ \& $\mu$, puisqu'il suffit que
+les ouvertures $BQ$ \& $CR$ deviennent assez petites.
+
+36. Je considérerai donc le grossissement $m=50$, où je prends $p=18$ pouces \& $x=1\tfrac14$ pouce; mais, pour faire le petit miroir plus
+petit que ci-dessus (§.~31), je poserai $\mu=4$, \& j'aurai
+\devis{
+p=18\text{ pouces} & AP=1\tfrac14 & \left.\begin{matrix}AB\\BC\end{matrix}\right\}=\dfrac{3(200\gamma-1)}{25\gamma}\\[12pt]
+q=\dfrac{3(200\gamma-1)}{125\gamma} & BQ=\dfrac{50\gamma-1}{120\gamma}+\dfrac{(1+\gamma)(200\gamma-1)}{1800\gamma} & CD=\dfrac{1+\gamma}{\gamma}\,s\\[10pt]
+r=\dfrac{(1+\gamma)(200\gamma-1)}{150\gamma\gamma} & CR=\dfrac{(1+\gamma)(200\gamma-1)}{600\gamma} & DO=\dfrac{27}{25(1+\gamma)}\,s\\[10pt]
+s=\dfrac{9(1+\gamma)(200\gamma-1)}{1250\gamma(\gamma+2)-100} & DS=\tfrac14 s & \varphi=16(1+\gamma)\text{ min.}}
+
+\page[25]{167}Maintenant, puisque $BQ=\dfrac{50\gamma-1}{120\gamma}+\tfrac12 CR$,\note{Since $BQ$ has $1800\gamma$ where $CR$ has
+$600\gamma$, the second part is $\tfrac13CR$; so it is taken in the examples ($0{,}400+\tfrac13\cdot0{,}495=0{,}565$).} \&
+$CR=\dfrac{(1+\gamma)(200\gamma-1)}{600\gamma}$, développons ces valeurs pour plusieurs hypotheses de $\gamma$.
+\[\renewcommand{\arraystretch}{1}\begin{array}{l|l|l}
+\multicolumn1{c|}{\text{Si}} & \dfrac{50\gamma-1}{120\gamma} & \dfrac{(1+\gamma)(200\gamma-1)}{600\gamma}\\[12pt]
+\gamma=1 & \dfrac{49}{120}=0{,}408 & \dfrac{2\cdot199}{600}=0{,}663\\[10pt]
+\gamma=\tfrac12 & \dfrac{48}{120}=0{,}400 & \dfrac{3\cdot198}{2\cdot600}=0{,}495\\[10pt]
+\gamma=\tfrac13 & \dfrac{47}{120}=0{,}392 & \dfrac{4\cdot197}{3\cdot600}=0{,}438\\[10pt]
+\gamma=\tfrac14 & \dfrac{46}{120}=0{,}383 & \dfrac{5\cdot196}{4\cdot600}=0{,}408\\[10pt]
+\gamma=\tfrac15 & \dfrac{45}{120}=0{,}375 & \dfrac65\cdot\dfrac{195}{600}=0{,}390\\[10pt]
+\gamma=\tfrac1{10} & \dfrac{40}{120}=0{,}333 & \dfrac{11}{10}\cdot\dfrac{190}{600}=0{,}348;
+\end{array}\]
+d'où l'on voit, qu'en diminuant $\gamma$, ces nombres vont en décroissant, mais aussi le champ apparent en devient plus petit. Posons donc
+$\gamma=\tfrac12$, \& nous aurons les déterminations suivantes:
+\exemple{}{
+p=18\text{ pouces} & AP=1{,}250 & AB=23{,}760\\
+q=4{,}752 & BQ=0{,}565 & BC=23{,}760\\
+r=3{,}960 & CR=0{,}495 & CD=2{,}741\\
+s=\text{\sic{0{,}901}} & DS=\text{\sic{0{,}225}} & DO=\text{\sic{0{,}720}},}{\& le demi-diametre du champ apparent
+$\varphi=24'$,\note{By the formulas of §.~36, $s=0{,}914$ (so $CD=3s=2{,}741$ rightly), $DS=0{,}228$ and $DO=0{,}72\,s=0{,}658$: the factor
+$s$ was forgotten.}}
+\noindent \page[26]{168}où les valeurs de $BQ$ \& $CR$ peuvent bien être admises dans la pratique. Mais considérons aussi le cas
+$\gamma=\tfrac14$, qui donne
+\exemple{}{
+p=18\text{ pouces} & AP=1{,}250 & AB=23{,}520\\
+q=4{,}704 & BQ=0{,}519 & BC=23{,}520\\
+r=6{,}533 & CR=0{,}408 & CD=4{,}570\\
+s=0{,}914 & DS=0{,}229 & DO=0{,}790,}{\& le demi-diametre du champ apparent $\varphi=20'$.}
+
+37. Pour la pratique il ne reste donc que d'exposer ici les mesures trouvées pour quelques valeurs du nombre $\gamma$:
+\begin{center}I. $\gamma=1$; $\quad\varphi=\dfrac{1718}{m+\mu}$ min:\end{center}
+\devis{
+p=\alpha m\cu m & AP=x=\tfrac14\alpha m & \ABBC=\dfrac{\mu m-1}{\mu-1}\cdot\dfrac pm\\[12pt]
+q=\dfrac{\mu m-1}{\mu\mu-1}\cdot\dfrac pm & BQ=\dfrac{m-1}{\mu-1}\cdot\dfrac xm+\dfrac{\mu+1}{2(m+\mu)}\,q & CD=2s\\[10pt]
+r=\dfrac{2(\mu m-1)}{m+\mu}\cdot\dfrac pm & CR=\tfrac14r & DO=\dfrac{m+\mu}{2m}\,s\\[10pt]
+s=\dfrac{2(\mu m-1)}{3m-\mu}\cdot\dfrac pm & DS=\tfrac14s &}
+\begin{center}II. $\gamma=\tfrac12$; $\quad\varphi=\dfrac{1289}{m+\mu}$ min:\end{center}
+\devis{
+p=\alpha m\cu m & AP=x=\tfrac14\alpha m & \ABBC=\dfrac{\mu m-2}{\mu-1}\cdot\dfrac pm\\[12pt]
+q=\dfrac{\mu m-2}{\mu\mu-1}\cdot\dfrac pm & BQ=\dfrac{m-2}{\mu-1}\cdot\dfrac xm+\dfrac{3(\mu+1)}{8(m+\mu)}\,q & CD=3s\\[10pt]
+r=\dfrac{3(\mu m-2)}{m+\mu}\cdot\dfrac pm & CR=\tfrac18r & DO=\dfrac{2(m+\mu)}{3m}\,s.\\[10pt]
+s=\dfrac{3(\mu m-2)}{5m-4\mu}\cdot\dfrac pm & DS=\tfrac14s &}
+
+\begin{center}\page[27]{169}III. $\gamma=\tfrac13$; $\quad\varphi=\dfrac{1146}{m+\mu}$ min:\end{center}
+\devis{
+p=\alpha m\cu m & AP=x=\tfrac14\alpha m & \ABBC=\dfrac{\mu m-3}{\mu-1}\cdot\dfrac pm\\[12pt]
+q=\dfrac{\mu m-3}{\mu\mu-1}\cdot\dfrac pm & BQ=\dfrac{m-3}{\mu-1}\cdot\dfrac xm+\dfrac{\mu+1}{3(m+\mu)}\,q & CD=4s\\[10pt]
+r=\dfrac{4(\mu m-3)}{m+\mu}\cdot\dfrac pm & CR=\tfrac1{12}r & DO=\dfrac{3(m+\mu)}{4m}\,s.\\[10pt]
+s=\dfrac{4(\mu m-3)}{7m-9\mu}\cdot\dfrac pm & DS=\tfrac14s &}
+\begin{center}IV. $\gamma=\tfrac14$; $\quad\varphi=\dfrac{1074}{m+\mu}$ min:\end{center}
+\devis{
+p=\alpha m\cu m & AP=x=\tfrac14\alpha m & \ABBC=\dfrac{\mu m-4}{\mu-1}\cdot\dfrac pm\\[12pt]
+q=\dfrac{\mu m-4}{\mu\mu-1}\cdot\dfrac pm & BQ=\dfrac{m-4}{\mu-1}\cdot\dfrac xm+\dfrac{5(\mu+1)}{16(m+\mu)}\,q & CD=5s\\[10pt]
+r=\dfrac{5(\mu m-4)}{m+\mu}\cdot\dfrac pm & CR=\tfrac1{16}r & DO=\dfrac{4(m+\mu)}{5m}\,s.\\[10pt]
+s=\dfrac{5(\mu m-4)}{9m-16\mu}\cdot\dfrac pm & DS=\tfrac14s &}
+
+38. De ces différens arrangemens on peut choisir, pour chaque cas proposé, celui qui conviendra le mieux avec les circonstances qu'on aura
+en vue. Pour en faire mieux voir l'application, choisissons le III cas, \& supposons $\mu=5$, pour avoir ces mesures:
+
+\page[28]{170}
+\devis{
+p=\alpha m\cu m & AP=x=\tfrac14\alpha m & \ABBC=\dfrac{5m-3}{4m}\,p=6q\\[12pt]
+q=\dfrac{5m-3}{24m}\,p & BQ=\dfrac{m-3}{4m}\,x+\dfrac{2q}{m+5} & CD=4s\\[10pt]
+r=\dfrac{4(5m-3)}{(m+5)m}\,p & CR=\tfrac1{12}r=\dfrac{8q}{m+5} & DO=\dfrac{3(m+5)}{4m}\,s,\\[10pt]
+s=\dfrac{4(5m-3)}{7m-45}\cdot\dfrac pm & DS=\tfrac14s &}
+\begin{center}\& le demi-diametre du champ apparent $\varphi=\dfrac{1146}{m+5}$ min.,\end{center}
+\noindent d'où je tirerai les devis suivans, en supposant $p=\tfrac1{12}m\cu m$ pouce, \& $x=\dfrac m{36}$ pouces, conformément à quelques
+constructions angloises, qui paroissent fort bonnes.
+
+\exemple{I. Devis $m=10$. $\quad\varphi=76'$.}{
+p=1{,}795 & AP=0{,}278 & \lABv{2{,}112}\\
+q=0{,}352 & BQ=0{,}095 & \lBC\\
+r=2{,}250 & CR=0{,}187 & CD=\text{\sic{4{,}400}}\\
+s=1{,}350 & DS=0{,}338 & DO=1{,}519}{}
+
+\exemple{II. Devis $m=15$. $\quad\varphi=57'$.}{
+p=3{,}083 & AP=0{,}417 & \lABv{3{,}702}\\
+q=0{,}617 & BQ=0{,}145 & \lBC\\
+r=2{,}959 & CR=0{,}247 & CD=3{,}944\\
+s=0{,}986 & DS=0{,}247 & DO=0{,}986.}{}
+
+\exemple{III. Devis $m=20$. $\quad\varphi=46'$.}{
+p=4{,}524 & AP=0{,}556 & \lABv{5{,}484}\\
+q=0{,}914 & BQ=0{,}192 & \lBC\\
+r=3{,}511 & CR=\text{\sic{0{,}276}} & CD=3{,}696\\
+s=0{,}924 & DS=0{,}231 & DO=0{,}866.}{}
+
+\noindent\page[29]{171}Cet\note{In the first devis read $CD=4s=5{,}400$, in the third $CR=0{,}293$; the other measures agree with the
+formulas to 2 units of the last place.} arrangement ne convient donc point aux petits grossissemens, puisque le trou du miroir devient trop
+grand; il faut pour ces cas donner à $\mu$ une plus petite valeur. Mais, pour les grands grossissemens, cette forme y paroit fort propre.
+
+39. Or, en considérant bien toutes les circonstances, \& en particulier que le petit miroir devienne un peu plus grand que le trou, afin
+qu'aucun rayon direct n'y puisse passer, je trouve que la quatrieme hypothese peut être appliquée à tous les grossissemens, en supposant
+$\mu=1+\cu m$. Donc, pour ôter les irrationalités, je pose
+\[\gamma=\tfrac14;\quad m=n^3;\quad\mu=n+1,\quad\text{de sorte que }\varphi=\frac{1074}{n^3+n+1}\text{ min:},\]
+\& je trouve ces mesures:
+\devis{
+p=\dfrac{n^4}{12} & AP=\dfrac{n^{\sic{2}}}{36} & \ABBC=\dfrac{n^3(n+1)-4}{12}\\[12pt]
+q=\dfrac{n^3(n+1)-4}{12(n+2)} & BQ=\dfrac{n^3-4}{36n}+\dfrac{r}{16n} & CD=5s\\[10pt]
+r=\dfrac{n^3(n+1)-4}{n^3+n+1}\cdot\dfrac{5n}{12} & CR=\dfrac{r}{16} & DO=\tfrac45\left(1+\dfrac{n+1}{n^3}\right)s.\\[10pt]
+s=\dfrac{n^3(n+1)-4}{9n^3-16(n+1)}\cdot\dfrac{5n}{12} & DS=\dfrac s4 &}
+Le\note{In $AP$ read $n^3$, as in the next table.} demi-diametre du trou auquel on applique l'œil, doit être plus petit que
+$\dfrac{BQ}{nn}$, afin que les rayons étrangers en soient exclus:
+
+Mais, puisqu'il n'est pas nécessaire d'observer ces mesures avec une exactitude scrupuleuse, il suffit de prendre des valeurs approchantes
+pour la commodité du calcul: d'où l'on aura
+
+\page[30]{172}
+\devis{
+p=\dfrac{n^4}{12} & AP=\dfrac{n^3}{36} & \ABBC=\dfrac{n^3(n+1)}{12}-\uncertain{\tfrac13}\\[12pt]
+q=\dfrac{n^3-nn+2n-3}{12} & BQ=\dfrac{nn}{36}+\dfrac{5(n+1)}{192} & CD=5s\\[10pt]
+r=\dfrac{5(nn+n-3)}{12} & CR=\dfrac{5(nn+n-3)}{192} & DO=\dfrac{nn+n+2}{27};\\[10pt]
+s=\dfrac{5(nn+n+2)}{108} & DS=\tfrac14s &}
+d'où\note{In $r$ and $CR$ the number $-3$ is too great: $\frac{n^4+n^3-4}{n^3+n+1}\,n=nn+n-1-\frac{2nn+4n-1}{n^3+n+1}$, that is,
+$nn+n-2$ nearly, for the $n$ of the examples; these are reckoned with the exact formula.} je tire les devis suivans:
+
+\exemple{I. Devis $n=2\tfrac12$; donc $m=15\tfrac12$, $\varphi=56'$.}{
+p=3\tfrac14 & AP=0{,}43 & \lABv{4{,}22}\\
+q=1 & BQ=0{,}25 & \lBC\\
+r=2\tfrac12 & CR=0{,}16 & CD=\text{\sic{1{,}25}}\\
+s=\sic{\tfrac14} & DS=\text{\sic{0{,}06}} & DO=\text{\sic{0{,}20}}.}{}
+
+\exemple{II. Devis $n=3$; donc $m=27$ \& $\varphi=36'$.}{
+p=6{,}750 & AP=0{,}750 & \lABv{8{,}667}\\
+q=1{,}733 & BQ=0{,}316 & \lBC\\
+r=4{,}194 & CR=0{,}262 & CD=3{,}630\\
+s=0{,}726 & DS=0{,}182 & DO=0{,}581,}{}
+
+\exemple{III. Devis $n=3\tfrac12$; donc $m=43$ \& $\varphi=21'$.}{
+p=12{,}505 & AP=1{,}196 & \lABv{15{,}752}\\
+q=2{,}864 & BQ=0{,}412 & \lBC\\
+r=5{,}818 & CR=0{,}364 & CD=4{,}390\\
+s=0{,}878 & DS=0{,}220 & DO=0{,}702.}{}
+
+\exemple{IV. Devis $n=4$; donc $m=64$ \& $\varphi=15\tfrac12$ min.\page[31]{173}}{
+p=21{,}333 & AP=1{,}778 & \lABv{26{,}333}\\
+q=4{,}389 & BQ=0{,}536 & \lBC\\
+r=7{,}632 & CR=0{,}477 & CD=5{,}310\\
+s=1{,}062 & DS=0{,}265 & DO=0{,}850.}{}
+
+\exemple{V. Devis $n=4\tfrac12$; donc $m=91$ \& $\varphi=11'$.}{
+p=34{,}172 & AP=2{,}531 & \lABv{41{,}432}\\
+q=6{,}374 & BQ=0{,}672 & \lBC\\
+r=9{,}648 & CR=0{,}603 & CD=6{,}365\\
+s=1{,}273 & DS=0{,}318 & DO=1{,}018.}{}
+
+\exemple{VI. Devis $n=5$; donc $m=125$ \& $\varphi=8\tfrac14'$.}{
+p=52{,}083 & AP=3{,}472 & \lABv{62{,}167}\\
+q=8{,}881 & BQ=0{,}816 & \lBC\\
+r=11{,}864 & CR=0{,}742 & CD=7{,}550\\
+s=1{,}510 & DS=0{,}378 & DO=1{,}208.}{}
+
+\exemple{VII. Devis $n=6$; donc $m=216$ \& $\varphi=4\tfrac34$ min.}{
+p=108{,}000 & AP=6{,}000 & \lABv{125{,}667}\\
+q=15{,}708 & BQ=1{,}157 & \lBC\\
+r=16{,}906 & CR=1{,}057 & CD=10{,}290\\
+s=2{,}058 & DS=0{,}512 & DO=1{,}646.}{}
+
+40. Or\note{Reckoned again with the formulas of p.~171. In devis I, $s=0{,}624$, not $\frac14$, whence $CD=3{,}12$, $DS=0{,}16$; also
+$r=2{,}76$, $CR=0{,}17$ and $BQ=0{,}20$. The half-field is $34\frac12'$ in II and $22\frac12'$ in III. In II–VII $DO$ has been taken as
+$\frac45s$, without the factor $1+\frac{n+1}{n^3}$ of the formula: it should be 0{,}61; 0{,}667; 0{,}776; 0{,}916; 1{,}080; 1{,}266;
+1{,}700 in the seven devis. The other numbers are right to a few units of the last place, but for $BQ$ in II ($0{,}300$) and VI
+($0{,}820$).} j'ai déjà remarqué ci-dessus, que pour les grands grossissemens on peut même poser $\gamma=1$, d'où le champ apparent
+devient d'autant plus considérable. Et partant on peut établir les especes suivantes.
+
+\espece{I. Espece,}{depuis $m=8$ jusqu'à $m=27$; $\varphi=\dfrac{1074}{m+3}$ min:}
+
+\page[32]{174}
+\devis{
+p=\text{. . . .} & AP=x=\text{. . .} & \ABBC=\dfrac{3m-4}{2}\cdot\dfrac pm\\[12pt]
+q=\dfrac{3m-4}{8}\cdot\dfrac pm & BQ=\dfrac{m-4}{2}\cdot\dfrac xm+\tfrac12CR & CD=5s\\[10pt]
+r=\dfrac{5(3m-4)}{m+3}\cdot\dfrac pm & CR=\tfrac1{16}r & DO=\dfrac{4(m+3)}{5m}\,s.\\[10pt]
+s=\dfrac{5(3m-4)}{9m-48}\cdot\dfrac pm & DS=\tfrac14s &}
+
+\espece{II. Espece,}{depuis $m=27$ jusqu'à $m=64$; $\varphi=\dfrac{1146}{m+4}$ min:}
+\devis{
+p=\text{. . . .} & AP=x=\text{. . .} & \ABBC=\dfrac{4m-3}{3}\cdot\dfrac pm\\[12pt]
+q=\dfrac{4m-3}{15}\cdot\dfrac pm & BQ=\dfrac{m-3}{3}\cdot\dfrac xm+\tfrac13CR & CD=4s\\[10pt]
+r=\dfrac{4(4m-3)}{m+4}\cdot\dfrac pm & CR=\tfrac1{12}r & DO=\dfrac{3(m+4)}{4m}\,s.\\[10pt]
+s=\dfrac{4(4m-3)}{7m-36}\cdot\dfrac pm & DS=\tfrac14s &}
+
+\espece{III. Espece,}{depuis $m=64$ jusqu'à $m=125$; $\varphi=\dfrac{1289}{m+5}$ min:}
+\devis{
+p=\text{. . . .} & AP=x=\text{. . . .} & \ABBC=\dfrac{5m-2}{4}\cdot\dfrac pm\\[12pt]
+q=\dfrac{5m-2}{24}\cdot\dfrac pm & BQ=\dfrac{m-2}{4}\cdot\dfrac xm+\tfrac14CR & CD=3s\\[10pt]
+r=\dfrac{3(5m-2)}{m+5}\cdot\dfrac pm & CR=\tfrac18r & DO=\dfrac{2(m+5)}{3m}\,s.\\[10pt]
+s=\dfrac{3(5m-2)}{5m-20}\cdot\dfrac pm & DS=\tfrac14s &}
+
+\espece{\page[33]{175}IV. Espece,}{depuis $m=125$ jusqu'à 216; $\varphi=\dfrac{1718}{m+6}$ minutes:}
+\devis{
+p=\text{. . . .} & AP=x=\text{. . .} & \ABBC=\dfrac{6m-1}{5}\cdot\dfrac pm\\[12pt]
+q=\dfrac{6m-1}{35}\cdot\dfrac pm & BQ=\dfrac{m-1}{5}\cdot\dfrac xm+\tfrac15CR & CD=2s\\[10pt]
+r=\dfrac{2(6m-1)}{m+6}\cdot\dfrac pm & CR=\tfrac14r & DO=\dfrac{m+6}{2m}\,s.\\[10pt]
+s=\dfrac{2(6m-1)}{3m-6}\cdot\dfrac pm & DS=\tfrac14s &}
+
+41. De là il sera aisé de corriger la construction du télescope dont j'ai parlé ci-dessus, en sorte que le champ devienne considérablement
+plus grand. On y avoit
+\[p=18\text{ pouces},\quad x=1\tfrac12\quad\&\quad m=50,\]
+\& le demi-diametre du champ $\varphi$ n'étoit que $10'$: or maintenant la seconde espece nous fournit cette construction:
+\exemple{}{
+p=18\text{ pouces} & AP=1{,}5 & \lABv{23{,}64}\\
+q=4{,}73 & BQ=0{,}61 & \lBC\\
+r=5{,}25 & CR=0{,}44 & CD=3{,}64\\
+s=0{,}91 & DS=0{,}23 & DO=\text{\sic{0{,}68}},}{\& le demi-diametre du champ $\varphi=21'$.\note{By the second species,
+$DO=\frac{3\cdot54}{200}\,s=0{,}73$; $0{,}68$ is $\frac34s$, without the factor $\frac{m+4}{m}$. The last figures of $s$ ($0{,}904$) and $CD$
+($3{,}61$) are a little too great.}}
+Outre cela il n'y a aucun doute, que de cette façon la représentation ne soit plus nette, \& entierement délivrée des couleurs d'iris, au
+lieu que la construction ordinaire ne remplit qu'à peu près cette condition.
+
+\begin{center}\rule{4cm}{0.8pt}\\[14pt]
+\page[34]{176}{\Large MOYENS}\\[4pt]
+\textit{de procurer aux Télescopes à réflexion un plus grand\\ champ encore.}\end{center}
+
+42. Pour augmenter d'avantage le champ apparent de ces télescopes, on n'a qu'à ajouter encore un verre oculaire. On pourroit bien le placer
+dans le foyer même du dernier oculaire, où tombe l'image $cr$; mais, comme ce verre deviendroit alors lui-même un objet de la vision,
+entant qu'il n'est pas parfaitement transparent, \& que ses parties visibles se confondroient avec la véritable image, il vaudra mieux
+placer ce nouveau verre avant le foyer, plus près du verre $RCR$. Ayant donc à considérer, après avoir fait la réduction à une lunette
+ordinaire, cinq verres, soient $p$, $q$, $r$, $s$, $t$ leurs distances de foyer, \& les demi-diametres de leurs ouvertures $x$, $\pi q$,
+$\pi'r$, $\pi''s$, $\pi'''t$. Cela posé, nommant le grossissement $=m$ \& le demi-diametre du champ $\varphi$, on aura
+$\varphi=\dfrac{-\pi+\pi'-\pi''+\pi'''}{m-1}$. Maintenant posons $\pi=\beta\omega$; $\pi'=\gamma\omega$; $\pi''=-\omega$ \&
+$\pi'''=\omega$; \& soit, pour abréger, $M=\dfrac{2+\gamma-\beta}{m-1}$, afinque nous ayons $\varphi=M\omega$, laquelle valeur est
+considérablement plus grande qu'auparavant.
+
+43. Soient de plus les nombres qui déterminent tant les distances de foyer des verres, que leurs intervalles,
+\[\begin{array}{llll}
+B=\dfrac{+b}{1-b}; & C=\dfrac{-c}{1+c}; & D=\dfrac{-d}{1+d}; & E=\infty\\[10pt]
+\mathfrak B=+b; & \mathfrak C=-c; & \mathfrak D=-d; & \mathfrak E=1;
+\end{array}\]
+\& de là nous aurons:
+\begin{align*}
+&\mathfrak B\pi-\varphi=+(\beta b-M)\omega\\
+&\mathfrak C\pi'-\pi+\varphi=-(\gamma c+\beta-M)\omega\\
+&\mathfrak D\pi''-\pi'+\pi-\varphi=+(d-\gamma+\beta-M)\omega\\
+&\pi'''-\pi''+\pi'-\pi+\varphi=+(2+\gamma\sic{+}\beta+M)\omega,
+\end{align*}
+\page[35]{177}d'où\note{In the last line read $2+\gamma-\beta+M$, as in all that follows.} nous tirons les formules suivantes:
+\devis[l|l]{
+p=\text{. . . . :} & AB=\dfrac{\beta b}{\beta b-M}\,p\\[12pt]
+q=\dfrac{bM}{\beta b-M}\,p & BC=\dfrac{b}{1-b}\cdot\dfrac{M(\gamma c+\beta(1-b))}{(\beta b-M)(\gamma c+\beta-M)}\,p\\[12pt]
+r=\dfrac{bc}{1-b}\cdot\dfrac{M}{\gamma c+\beta-M}\,p & CD=\dfrac{bc}{(1-b)(1+c)}\cdot\dfrac{M(d-\gamma(1+c))}{(\gamma c+\beta-M)(d-\gamma+\beta-M)}\,p\\[12pt]
+s=\dfrac{bcd}{(1-b)(1+c)}\cdot\dfrac{M}{d-\gamma+\beta-M}\,p & DE=\dfrac{bdc}{(1-b)(1+c)(1+d)}\cdot\dfrac{M(2+d)}{(d-\gamma+\beta-M)(2+\gamma-\beta+M)}\,p\\[12pt]
+t=\dfrac{bcd}{(1-b)(1+c)(1+d)}\cdot\dfrac{M}{2+\gamma-\beta+M}\,p & EO=\dfrac{\sic{s}}{2+\gamma-\beta+M}.}
+Or,\note{In $EO$, here and in §.~45, read $t$ for $s$: the ray falls on the last lens, whose focal distance is $t$, as in §.~20, where the last
+lens is $s$, $DO=\frac{s}{Mm}$.} pour les ouvertures des verres, en tenant compte tant du champ apparent que de la clarté dans tous les verres,
+nous aurons, en prenant $\omega=\tfrac14$,
+\begin{align*}
+&AP=x\\
+&BQ=\frac{M}{\beta b-M}\,x+\tfrac14\beta q\\
+&CR=\frac{M}{\gamma c+\beta-M}\,x+\tfrac14\gamma r\\
+&DS=\frac{M}{d-\gamma+\beta-M}\,x+\tfrac14s\\
+&ET=\frac{M}{2+\gamma-\beta+M}\,x+\tfrac14t.
+\end{align*}
+où pour les trois derniers verres la premiere partie est si petite, qu'on peut aisément la négliger par rapport à l'autre.\note{This sentence
+stands in the print at the right of the formulas.}
+
+44. Maintenant la destruction des couleurs d'iris exige cette équation:
+\[\frac{\gamma}{\gamma c+\beta-M}+\frac{1}{d-\gamma+\beta-M}=\frac{1}{2+\gamma-\beta+M}.\]
+\page[36]{178}Pour cet effet nous pourrions égaler chaque partie du premier membre à la moitié de l'autre, pour avoir:
+\begin{align*}
+&\gamma c+\beta-M=2\gamma(2+\gamma-\beta+M)\quad\&\\
+&d-\gamma+\beta-M=2(2+\gamma-\beta+M).
+\end{align*}
+Mais, pour arriver à une solution plus générale, posons
+\begin{align*}
+&\gamma c+\beta-M=\frac{\gamma}{1-\zeta}(2+\gamma-\beta+M)\quad\&\\
+&d-\gamma+\beta-M=\frac1\zeta(2+\gamma-\beta+M).
+\end{align*}
+Or mettons comme ci-dessus $\beta=(\mu+1)M$, \& nous aurons:
+\[M=\frac{2+\gamma}{m+\mu};\quad\&\quad\beta=\frac{(\mu+1)(2+\gamma)}{m+\mu};\]
+\[\text{ensuite }2+\gamma-\beta+M=\frac{(2+\gamma)m}{m+\mu},\quad\&\quad\frac{M}{2+\gamma-\beta+M}=\frac1m;\]
+\& partant
+\begin{align*}
+&\gamma c+\mu M=\frac{\gamma(2+\gamma)m}{(1-\zeta)(m+\mu)},\quad\text{\& }c=\frac{2+\gamma}{\gamma}\cdot\frac{\gamma m-(1-\zeta)\mu}{(1-\zeta)(m+\mu)}\\
+&d-\gamma+\mu M=\frac{(2+\gamma)m}{\zeta(m+\mu)},\quad\text{\& }d=\frac{(2+\gamma+\gamma\zeta)m-2\zeta\mu}{\zeta(m+\mu)};
+\end{align*}
+outre cela
+\[d-\gamma(1+c)=\frac{1-\zeta\sic{+}\gamma\zeta}{\zeta(1-\zeta)}\cdot\frac{(2+\gamma)m}{m+\mu}\quad\text{\& }
+2+d=\frac{(2+\gamma)(1+\zeta)m}{\zeta(m+\mu)}.\]
+
+45. Ayant\note{The sign is false: $d-\gamma(1+c)=(d-\gamma+\mu M)-(\gamma c+\mu M)$ has the numerator $1-\zeta-\gamma\zeta$. The slip passes
+into $CD$ of §.~45, where the same must be read, and with $1-\zeta-\gamma\zeta<0$ the interval $CD$ would be negative.} donc trouvé les justes
+valeurs pour les lettres $c$ \& $d$, si nous faisons ces substitutions, nous aurons d'abord pour le champ apparent:
+$\varphi=\dfrac{2+\gamma}{4(m+\mu)}$, ou bien $\varphi=\dfrac{859(2+\gamma)}{m+\mu}$ minutes, \& ensuite les mesures suivantes:
+
+\page[37]{179}
+\devis{
+p=\text{. . . . .} & AP=x & AB=\dfrac{(\mu+1)b}{(\mu+1)b-1}\,p\\[12pt]
+q=\dfrac{b}{(\mu+1)b-1}\,p & BQ=\dfrac{x}{(\mu+1)b-1}+\dfrac{(\mu+1)(2+\gamma)q}{4(m+\mu)}
+  & BC=\dfrac{b}{1-b}\cdot\dfrac{\gamma c+\beta(1-b)}{\beta b-M}\cdot\dfrac{(1-\zeta)p}{\gamma m}\\[12pt]
+r=\dfrac{bc}{1-b}\cdot\dfrac{(1-\zeta)p}{\gamma m} & CR=\dfrac{(1-\zeta)x}{\gamma m}+\tfrac14\gamma r
+  & CD=\dfrac{bc}{(1-b)(1+c)}\cdot\dfrac{1-\zeta\sic{+}\gamma\zeta}{\gamma}\cdot\dfrac pm\\[12pt]
+s=\dfrac{bcd}{(1-b)(1+c)}\cdot\dfrac{\zeta p}{m} & DS=\dfrac{\zeta x}{m}+\tfrac14s
+  & DE=\dfrac{bcd}{(1-b)(1+c)(1+d)}\cdot(1+\zeta)\dfrac pm\\[12pt]
+t=\dfrac{bcd}{(1-b)(1+c)(1+d)}\cdot\dfrac pm & ET=\dfrac xm+\tfrac14t & EO=\dfrac{m+\mu}{(2+\gamma)m}\,\sic{s}.}
+Mais la nature du télescope exige, qu'il soit $BC=AB$, ce qui donne
+$\beta(1-b)=\dfrac{M(\gamma c+\beta(1-b))}{\gamma c+\beta\sic{+}M}=\dfrac{1-\zeta}{\gamma m}(\gamma c+\beta(1-b))$, \& partant
+$\beta(1-b)(\gamma m-1+\zeta)=(1-\zeta)\gamma c=\dfrac{(2+\gamma)(\gamma m-(1\sic{+}\zeta)\mu)}{m+\mu}$;\note{Read $\gamma c+\beta-M$ in the
+first denominator, and $(1-\zeta)\mu$ here, as the next line has it.} donc; $(\mu+1)(\gamma m-1+\zeta)(1-b)=\gamma m-(1-\zeta)\mu$; par
+conséquent $1-b=\dfrac{\gamma m-(1-\zeta)\mu}{(\mu+1)(\gamma m-1+\zeta)}$, \& $b=\dfrac{\gamma\mu m-1+\zeta}{(\mu+1)(\gamma m-1+\zeta)}$,
+d'où $(\mu+1)b-1=\dfrac{\gamma(\mu-1)m}{\gamma m-1+\zeta}$, \& $\dfrac{b}{(\mu+1)b-1}=\dfrac{\gamma\mu m-1+\zeta}{\gamma(\mu\mu-1)m}$.
+
+46. Il faut donc prendre les lettres $b$, $c$, $d$ de la maniere suivante:
+\begin{align*}
+&b=\frac{\gamma\mu m-1+\zeta}{(\mu+1)(\gamma m-1+\zeta)};\quad 1-b=\frac{\gamma m-(1-\zeta)\mu}{(\mu+1)(\gamma m-1+\zeta)};\\
+&c=\frac{2+\gamma}{m+\mu}\cdot\frac{\gamma m-(1-\zeta)\mu}{\gamma(1-\zeta)};\quad
+1+c=\frac{\gamma(3+\gamma-\zeta\sic{(}m-2(1-\zeta)\mu}{\gamma(1-\zeta)(m+\mu)};
+\end{align*}
+
+\page[38]{180}
+\[d=\frac{(2+\gamma+\zeta\gamma)m-2\zeta\mu}{\zeta(m+\mu)};\quad 1+d=\frac{(2+\gamma+\zeta+\gamma\zeta)m-\zeta\mu}{\zeta(m+\mu)};\]
+\& $\beta=\dfrac{(\mu+1)(2+\gamma)}{m+\mu}$;\note{In $1+c$ the second bracket is turned the wrong way: read
+$\gamma(3+\gamma-\zeta)m-2(1-\zeta)\mu$.} d'où nous aurons:
+\devis{
+p=\text{. . . .} & AP=x & \ABBC=\dfrac{\gamma\mu m-1+\zeta}{\gamma(\mu-1)}\cdot\dfrac pm\\[12pt]
+q=\dfrac{\gamma\mu m-1+\zeta}{\gamma(\mu\mu-1)}\cdot\dfrac pm & BQ=\dfrac{\gamma m-1+\zeta}{\gamma(\mu-1)m}\,x+\tfrac14\beta q
+  & CD=\dfrac{bc}{(1-b)(1+c)}\cdot\dfrac{1-\zeta\sic{+}\zeta\gamma}{\gamma}\cdot\dfrac pm\\[12pt]
+r=\dfrac{bc}{1-b}\cdot\dfrac{1-\zeta}{\gamma}\cdot\dfrac pm & CR=\dfrac{(1-\zeta)x}{\gamma m}+\tfrac14\gamma r
+  & DE=\dfrac{bcd}{(1-b)(1+c)(1+d)}\cdot(1+\zeta)\cdot\dfrac pm\\[12pt]
+s=\dfrac{bcd}{(1-b)(1+c)}\cdot\zeta\cdot\dfrac pm & DS=\dfrac{\zeta x}{m}+\tfrac14s & EO=\dfrac{m+\mu}{(2+\gamma)m}\,t,\\[12pt]
+t=\dfrac{bcd}{(1-b)(1+c)(1+d)}\cdot\dfrac pm & ET=\dfrac xm+\tfrac14t &}
+\begin{center}\& le demi-diametre du champ $\varphi=\dfrac{859(2+\gamma)}{m+\mu}$ min.,\end{center}
+\noindent où il est évident qu'on peut omettre les termes affectés par $\dfrac xm$ comme extrêmement petit.
+
+47. Il se présente ici un cas bien remarquable, en posant $\zeta=\dfrac{1}{1+\gamma}$, d'où ces formules deviennent beaucoup plus simples, que
+voici:
+
+\page[39]{181}
+\devis{
+p=\text{. . . . .} & AP=x & \ABBC=\dfrac{\mu m-\zeta}{\mu-1}\cdot\dfrac pm\\[12pt]
+q=\dfrac{\mu m-\zeta}{\mu\mu-1}\cdot\dfrac pm & BQ=\dfrac{\supplied{m}-\zeta}{\mu-1}\cdot\dfrac xm+\dfrac{\zeta}{\mu-1}\cdot CR
+  & CD=\dfrac{2\zeta(1+\zeta)(\mu m\sic{+}\zeta)}{(1+2\zeta-\zeta\zeta)m-2\zeta\zeta\mu}\cdot\dfrac pm\\[12pt]
+r=\dfrac{(1+\zeta)(\mu m-\zeta)}{\zeta(1\sic{+}\zeta)(m+\mu)}\cdot\dfrac pm & CR=\dfrac{(1+\zeta)(\mu m-\zeta)}{4\zeta\zeta(m+\mu)}\cdot\dfrac pm
+  & DE=(1+\zeta)t\\[12pt]
+s=\dfrac{(1+\zeta)(\mu m-\zeta)}{\zeta(m+\mu)}\cdot\dfrac pm & DS=\tfrac14s & EO=\dfrac{\zeta(m+\mu)}{(1+\zeta)m}\,t.\\[12pt]
+t=\dfrac{(1+\zeta)(\mu m-\zeta)}{(1+2\zeta)m-\zeta\zeta\mu}\cdot\dfrac pm & ET=\tfrac14t &}
+\begin{center}\& $\varphi=\dfrac{859(1+\zeta)}{\zeta(m+\mu)}$ min:\end{center}
+\noindent Car\note{Two slips. (1) Since $1-\zeta-\gamma\zeta=0$ in this case, the true interval $CD$ is nothing: the fourth lens touches the
+third. The value printed comes from the false sign of §.~44 (and has, besides, $\mu m+\zeta$ for $\mu m-\zeta$). (2) In $r$ the denominator
+should be $(1-\zeta)(m+\mu)$, and in $CR$ $4\zeta(m+\mu)$, by the values of $b$, $c$, $\gamma$ given below: the factor
+$\frac{1-\zeta}{\gamma}=\zeta$ was forgotten (and $1+\zeta$ is printed for $1-\zeta$). Verified by tracing the rays through the five lenses
+with exact numbers.} posant $\gamma=\dfrac{1-\zeta}{\zeta}$, on aura $\beta=\dfrac{(1+\zeta)(\mu+1)}{\zeta(m+\mu)}$, \&
+\begin{align*}
+&b=\frac{\mu m-\zeta}{(\mu+1)(m-\zeta)};\quad c=\frac{(1+\zeta)(m-\zeta\mu)}{\zeta(1-\zeta)(m+\mu)};\quad
+d=\frac{(1+2\zeta-\zeta\zeta)m-2\zeta\zeta\mu}{\zeta\zeta(m+\mu)};\\
+&1-b=\frac{m-\zeta\mu}{(\mu+1)(m-\zeta)};\quad 1+c=\frac{(1+2\zeta-\zeta\zeta)m-2\zeta\zeta\mu}{\zeta(1-\zeta)(m+\mu)};\quad
+1+d=\frac{(1+2\zeta)m-\zeta\zeta\mu}{\zeta\zeta(m+\mu)};
+\end{align*}
+où il faut observer que, puisque $\gamma<1$, il faut prendre $\zeta>\tfrac12$, \& pourtant $\zeta<1$.
+
+48. Mais, quoique ce cas rende les formules plus simples, il n'est pas propre à notre dessein, puisque le trou du miroir devient trop grand;
+\& partant il s'en faut tenir aux formules générales, que je m'en vais développer, \& premierement les distances de foyer:
+\begin{align*}
+&p=\text{. . . . .}\\
+&q=\frac{\gamma\mu m-1+\zeta}{\gamma(\mu\mu\sic{+}1)}\cdot\frac pm,\\
+&r=\frac{(2+\gamma)(\gamma\mu m-1+\zeta)}{\gamma\gamma(m+\mu)}\cdot\frac pm,
+\end{align*}
+\page[40]{182}
+\begin{align*}
+&s=\frac{(2+\gamma)\supplied{(}\gamma\mu m-1+\zeta)((2+\gamma+\gamma\zeta)m-2\zeta\mu)}{(m+\mu)(\gamma(3+\gamma-\zeta)m-2(1-\zeta)\mu\supplied{)}}\cdot\frac pm,\\
+&t=\frac{(2+\gamma)(\gamma\mu m-1+\zeta)((2+\gamma+\gamma\zeta)m-2\zeta\mu)}{(\gamma(3+\gamma-\zeta)m-2(1-\zeta)\mu)((2+\gamma+\zeta+\gamma\zeta)m-\zeta\mu)}\cdot\frac pm;
+\end{align*}
+ensuite\note{In $q$ of the last page read $\mu\mu-1$.} les demi-diametres des ouvertures:
+\begin{align*}
+&AP=x=\text{. . . . .}\\
+&BQ=\frac{\gamma m-1+\zeta}{\gamma(\mu-1)m}\,x+\frac{(2+\gamma)(\gamma\mu m-1+\zeta)}{4\gamma(\mu-1)(m+\mu)}\cdot\frac pm,\\
+&CR=\frac{(2+\gamma)(\gamma\mu m-1+\zeta)}{4\gamma(m+\mu)}\cdot\frac pm+\frac{(1-\zeta)x}{\gamma m},\\
+&DS=\tfrac14s,\\
+&ET=\tfrac14t;
+\end{align*}
+\& enfin les intervalles:
+\begin{align*}
+&\ABBC=\frac{\gamma\mu m-1+\zeta}{\gamma(\mu-1)}\cdot\frac pm,\\
+&CD=\frac{(2+\gamma)(\gamma\mu m-1+\zeta\supplied{)}}{\gamma(3+\gamma-\zeta)m-2(1-\zeta)\mu}\cdot\frac pm,\\
+&DE=(1+\zeta)t,\\
+&EO=\frac{m+\mu}{(2+\gamma)m}\,t,\quad\&\quad\varphi=\frac{859(2+\gamma)}{m+\mu}\text{ min.}
+\end{align*}
+
+49. Maintenant\note{In $CD$ the factor $\frac{1-\zeta-\gamma\zeta}{\gamma}$ is forgotten (in the notation of §.~46, with its false sign,
+$\frac{1-\zeta+\zeta\gamma}{\gamma}$). The slip remains in §§.~49 and 50.} le trou du miroir ne sauroit devenir assez petit, à moins qu'on ne
+prenne $\gamma$ très petit. Pour cet effet, posons $\gamma m=\eta$, ou $\gamma=\dfrac\eta m$, \& nous aurons:
+\begin{align*}
+&p=\text{. . . .}
+\end{align*}
+\page[41]{183}
+\begin{align*}
+&q=\frac{\eta\mu-1+\zeta}{\eta(\mu\mu-1)}\,p,\\
+&r=\frac{(2m+\eta)(\eta\mu-1+\zeta)}{\eta\eta(m+\mu)}\,p,\\
+&s=\frac{(2m+\eta)(\eta\mu-1+\zeta)(2m+(1+\zeta)\eta-2\zeta\mu)}{m(m+\mu)(\eta(3-\zeta)m+\eta\eta-2(1-\zeta)m\mu\supplied{)}}\,p,\\
+&t=\frac{(2m+\eta)(\eta\mu-1+\zeta)(2m+(1+\zeta)\eta-2\zeta\mu)}{m(\eta(3-\zeta)m+\eta\eta-2(1-\zeta)m\mu)((2+\zeta)m+(1+\zeta)\eta-\zeta\mu)}\,p;
+\end{align*}
+ensuite:
+\begin{align*}
+&AP=x=\text{. . . . .}\\
+&BQ=\frac{\eta-1+\zeta}{\eta(\mu-1)}\,x+\frac{(2m+\eta)(\eta\mu-1+\zeta)}{4\eta m(\mu-1)(m+\mu)}\,p,\\
+&CR=\frac{1-\zeta}{\eta}\,x+\frac{(2m+\eta)(\eta\mu-1+\zeta)}{4\eta m(m+\mu)}\,p,\\
+&DS=\tfrac14s,\\
+&ET=\tfrac14t;
+\end{align*}
+\& enfin:
+\begin{align*}
+&\ABBC=\frac{\eta\mu-1+\zeta}{\eta(\mu-1)}\,p,\\
+&CD=\frac{(2m+\eta)(\eta\mu-1+\zeta)}{m(\eta(3-\zeta)m+\eta\eta-2(1-\zeta)\mu m)}\,p,\\
+&DE=(1+\zeta)t,\\
+&\sic{ED}=\frac{m+\mu}{2m+\eta}\,t\quad\&\quad\varphi=\frac{859(2m+\eta)}{m(m+\mu)}\text{ min:}
+\end{align*}
+où\note{For $ED$ read $EO$. In $CD$ the factor $\frac{(1-\zeta)m-\eta\zeta}{\eta}$ is missing (see §.~48).} il faut que
+$\eta(3-\zeta)>2(1-\zeta)$, ou bien $\eta>\dfrac{2(1-\zeta)}{3-\zeta}$.\note{The factor $\mu$ has been lost: for $s$, $t$ to be positive one
+needs $\eta(3-\zeta)m+\eta\eta>2(1-\zeta)\mu m$, or nearly $\eta>\frac{2(1-\zeta)\mu}{3-\zeta}$.}
+\page[42]{184}Or, afin que $CR$ \sic{deviennne} beaucoup plus petit que $x$, il faut bien que $\eta>1-\zeta$.
+
+50. Pour éloigner le nouveau verre du lieu de la derniere image autant qu'il est possible, posons $\zeta=1$, \& nous aurons les mesures
+suivantes:
+\devis{
+p=\text{. . . . .} & AP=x=\text{. . .} & \ABBC=\dfrac{\mu}{\mu-1}\,p,\\[12pt]
+q=\dfrac{\mu}{\mu\mu-1}\,p, & BQ=\dfrac{x}{\mu-1}+\dfrac{\mu(2m+\sic{\mu})}{4m(\mu-1)(m+\mu)}\,p, & CD=\dfrac\mu m\,p,\\[12pt]
+r=\dfrac{\mu(2m+\eta)}{\eta(m+\mu)}\,p, & CR=\dfrac{\mu(2m+\eta)}{4m(m+\mu)}\cdot p, & DE=2t,\\[12pt]
+s=\dfrac{2\mu(m+\eta-\mu)}{m(m+\mu)}\,p, & DS=\tfrac14s, & EO=\dfrac{m+\mu}{2m+\eta}\,t,\\[12pt]
+t=\dfrac{2\mu(m+\eta-\mu)}{m(3m+2\eta-\mu)}\,p, & ET=\tfrac14t, &}
+\begin{center}\& le demi-diametre du champ $\varphi=\dfrac{859(2m+\eta)}{m(m+\mu)}$ min:\end{center}
+\noindent Puisque\note{In $BQ$ read $2m+\eta$. More serious: with the right sign (§.~44) $CD=-\frac\mu m\,p$ when $\zeta=1$, so that this
+instrument cannot be made. In general $CD>0$ requires $\zeta<\frac{1}{1+\gamma}$. Test by tracing the rays, for $m=100$, $\mu=4$, $\eta=5$,
+$p=45$: with $CD=-\frac\mu mp$ parallel rays come out parallel and the magnification is 100; with $CD=+\frac\mu mp$, as printed, they do
+not come out parallel.} $\mu$ ne sauroit être pris plus petit que 4, en supposant $p=\dfrac{m\cu m}{10}$ \& $x=\dfrac m{30}$; la valeur de $CR$ ne
+sauroit être égalée à $\dfrac{x}{\mu-1}$, à moins que $m$ ne soit plus grand que 64. Mais, pour de semblables grands grossissemens, on peut dans
+le cas précédent prendre $\gamma=1$, \& le champ apparent devient là aussi grand qu'ici, de sorte que le nouveau verre ne nous apporte aucun
+avantage.
+
+\begin{center}\rule{4cm}{0.8pt}\end{center}
+\end{document}
