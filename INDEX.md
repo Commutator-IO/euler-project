@@ -210,6 +210,7 @@
 | [321](transcripts/E321/E321.tex) | Observationes circa integralia formularum ∫ x<sup>p-1</sup> dx (1–x<sup>n</sup>)<sup>q/n - 1</sup> posito post integrationem x=1 | Mélanges de philosophie et de mathématique de la société royale de Turin 3 (1766) | 156–177 | Claude (API), 2026-12-22 | 13 | 30 |
 | [322](transcripts/E322/E322.tex) | De usu functionum discontinuarum in analysi | Novi Comm. Acad. Petrop. 11 (1767) | 3–27 | Claude, 2026-12-24 | 4 | 1 |
 | [323](transcripts/E323/E323.tex) | De usu novi algorithmi in problemate Pelliano solvendo | Novi Comm. Acad. Petrop. 11 (1767) | 28–66 | Claude, 2026-12-24 | 26 | 0 |
+| [324](transcripts/E324/E324.tex) | Proprietates triangulorum, quorum anguli certam inter se tenent rationem | Novi Comm. Acad. Petrop. 11 (1767) | 67–102 | Claude, 2026-12-24 | 33 | 9 |
 | [325](transcripts/E325/E325.tex) | Solutio facilis problematum quorundam geometricorum difficillimorum | Novi Comm. Acad. Petrop. 11 (1767) | 103–123 | Claude (API), 2026-12-22 | 22 | 4 |
 | [326](transcripts/E326/E326.tex) | Observationes analyticae | Novi Comm. Acad. Petrop. 11 (1767) | 124–143 | Claude (API), 2026-12-22 | 10 | 4 |
 | [327](transcripts/E327/E327.tex) | De motu rectilineo trium corporum se mutuo attrahentium | Novi Comm. Acad. Petrop. 11 (1767) | 144–151 | Claude, 2026-12-22 | 12 | 2 |
@@ -264,6 +265,7 @@
 | [419](transcripts/E419/E419.tex) | De solidis quorum superficiem in planum explicare licet | Novi Comm. Acad. Petrop. 16 (1772) | 3–34 | Claude, 2026-12-24 | 9 | 1 |
 | [422](transcripts/E422/E422.tex) | Problematis cuiusdam geometrici prorsus singularis evolutio | Novi Comm. Acad. Petrop. 16 (1772) | 140–159 | Claude (API), 2026-12-22 | 3 | 2 |
 | [423](transcripts/E423/E423.tex) | Considerationes cyclometricae |  | 160–170 | Claude (API), 2026-12-22 | 2 | 5 |
+| [427](transcripts/E427/E427.tex) | Problematis cuiusdam Diophantei evolutio | Novi Comm. Acad. Petrop. 17 (1773) | 24–63 | Claude, 2026-12-24 | 44 | 3 |
 | [428](transcripts/E428/E428.tex) | Observationes circa bina biquadrata, quorum summam in duo alia biquadrata resolvere liceat | Novi Comm. Acad. Petrop. 17 (1773) | 64–69 | Claude, 2026-12-22 | 5 | 0 |
 | [429](transcripts/E429/E429.tex) | De variis integrabilitatis generibus | Novi Comm. Acad. Petrop. 17 (1773) | 70–104 | Claude, 2026-12-24 | 26 | 1 |
 | [430](transcripts/E430/E430.tex) | Observationes circa aequationem differentialem y dy + My dx + N dx = 0 | Novi Comm. Acad. Petrop. 17 (1773) | 105–124 | Claude (API), 2026-12-22 | 8 | 1 |
