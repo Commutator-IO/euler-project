@@ -53,6 +53,8 @@
 | [55](transcripts/E055/E055.tex) | Methodus universalis series summandi ulterius promota | Comm. Acad. Petrop. 8 (1741) | 147–158 | Opus 5.5, 2026-12-06 | 13 | 8 |
 | [56](transcripts/E056/E056.tex) | Curvarum maximi minimive proprietate gaudentium inventio nova et facilis | Comm. Acad. Petrop. 8 (1741) | 159–190 | Opus 5.5, 2026-12-13 | 17 | 3 |
 | [57](transcripts/E057/E057.tex) | Inquisitio physica in causam fluxus ac refluxus maris | Pièces qui ont remporté le prix de l'Académie royale des sciences 1740 (1741) | 235–350 | Opus 5.5, 2026-12-13 | 21 | 1 |
+| [61](transcripts/E061/E061.tex) | De summis serierum reciprocarum ex potestatibus numerorum naturalium ortarum dissertatio altera, in qua eaedem summationes ex fonte maxime diverso derivantur | Miscellanea Berolinensia 7 (1743) | 172–192 | Claude, 2026-12-24 | 7 | 0 |
+| [62](transcripts/E062/E062.tex) | De integratione aequationum differentialium altiorum graduum | Miscellanea Berolinensia 7 (1743) | 193–242 | Claude, 2026-12-24 | 27 | 0 |
 | [63](transcripts/E063/E063.tex) | Démonstration de la somme de cette suite 1 + 1/4 + 1/9 + 1/16 + … | Journal littéraire d'Allemagne 2 (1743), read in Stäckel's reprint (Bibl. Math. 8, 1907) | 115–127 | Opus 5.5, 2026-12-06 | 5 | 2 |
 | [64](transcripts/E064/E064.tex) | Leonhardus Eulerus mathematicus acutissimus ad auctorem | Johannis Bernoulli Opera omnia 4 (1742) | 389 | Opus 5.6, 2026-12-22 | 0 | 0 |
 | [69](transcripts/E069/E069.tex) | De communicatione motus in collisione corporum sese non directe percutientium | Comm. Acad. Petrop. 9 (1744) | 50–76 | Opus 5.6, 2026-12-22 | 24 | 2 |
@@ -68,6 +70,7 @@
 | [83](transcripts/E083/E083.tex) | Sur quelques proprietés des sections coniques, qui conviennent à une infinité d'autres lignes courbes | Mém. Acad. Sci. Berlin 1 (1746) | 71–98 | Opus 5.6, 2026-12-22 | 54 | 1 |
 | [84](transcripts/E084/E084.tex) | Leonhardi Euleri animadversio ad libri praecedentis sec. 83 et seq. de curvis elasticis | Nova Acta Eruditorum (1746) | 92–95 | Opus 5.6, 2026-12-22 | 2 | 0 |
 | [85](transcripts/E085/E085.tex) | Solutio problematis catoptrici in his actis A. 1745 Mense Septembri P. I pag. 523 propositi | Nova Acta Eruditorum (1746) | 230–233 | Opus 5.6, 2026-12-22 | 0 | 0 |
+| [87](transcripts/E087/E087.tex) | Tabulae astronomicae solis et lunae | Opuscula varii argumenti 1 (1746) | 137–168 | Claude, 2026-12-24 | 41 | 6 |
 | [89](transcripts/E089/E089.tex) | De relaxatione motus planetarum | Opuscula varii argumenti 1 (1746) | 245–276 | Claude, 2026-12-24 | 18 | 3 |
 | [90](transcripts/E090/E090.tex) | Enodatio quaestionis utrum materiae facultas cogitandi tribui possit necne | Opuscula varii argumenti 1 (1746) | 277–286 | Claude, 2026-12-22 | 0 | 1 |
 | [91](transcripts/E091/E091.tex) | Recherches physiques sur la nature des moindres parties de la matière | Opuscula varii argumenti 1 (1746) | 287–300 | Claude, 2026-12-22 | 5 | 9 |
@@ -123,6 +126,7 @@
 | [155](transcripts/E155/E155.tex) | Auszug eines Briefs von Hrn. Euler über die Vorstellung der Sternenbilder auf der Himmelskugel | Göttingische Zeitungen von gelehrten Sachen (1750) | 475–477 | Claude, 2026-12-22 | 0 | 0 |
 | [157](transcripts/E157/E157.tex) | De extractione radicum ex quantitatibus irrationalibus | Comm. Acad. Petrop. 13 (1751) | 16–60 | Claude, 2026-12-24 | 78 | 0 |
 | [158](transcripts/E158/E158.tex) | Observationes analyticae variae de combinationibus | Comm. Acad. Petrop. 13 (1751) | 64–93 | Claude, 2026-12-24 | 61 | 2 |
+| [159](transcripts/E159/E159.tex) | De motu oscillatorio corporum flexibilium | Comm. Acad. Petrop. 13 (1751) | 124–166 | Claude, 2026-12-24 | 43 | 1 |
 | [160](transcripts/E160/E160.tex) | De descensu corporum super plano inclinato aspero | Commentarii acad. sc. Petrop. 13 (1751) | 197–Tab. IV | Claude (API), 2026-12-22 | 31 | 2 |
 | [161](transcripts/E161/E161.tex) | De motu corporum super plano horizontali aspero | Comm. Acad. Petrop. 13 (1751) | 220–254 | Claude, 2026-12-24 | 36 | 1 |
 | [163](transcripts/E163/E163.tex) | Methodus facilior atque expeditior integrandi formulas differentiales rationales | Comm. Acad. Petrop. 14 (1751) | 99–150 | Claude, 2026-12-24 | 35 | 4 |
@@ -190,6 +194,7 @@
 | [244](transcripts/E244/E244.tex) | Demonstratio theorematis circa ordinem in summis divisorum observatum | Novi Comm. Acad. Petrop. 5 (1760) | 75–83 | Claude, 2026-12-22 | 10 | 2 |
 | [246](transcripts/E246/E246.tex) | Subsidium calculi sinuum | Novi Comm. Acad. Petrop. 5 (1760) | 164–204 | Claude, 2026-12-24 | 35 | 1 |
 | [247](transcripts/E247/E247.tex) | De seriebus divergentibus | Novi Comm. Acad. Petrop. 5 (1760) | 205–237 | Claude, 2026-12-24 | 22 | 5 |
+| [248](transcripts/E248/E248.tex) | De cochlea Archimedis | Novi Comm. Acad. Petrop. 5 (1760) | 259–298 | Claude, 2026-12-24 | 49 | 3 |
 | [249](transcripts/E249/E249.tex) | De aptissima figura rotarum dentibus tribuenda | Novi Comm. Acad. Petrop. 5 (1760) | 299–Tab. III | Claude (API), 2026-12-22 | 12 | 6 |
 | [250](transcripts/E250/E250.tex) | Methodus inveniendi infinitas curvas isoperimetras aliave communi proprietate praeditas | Novi Comm. Acad. Petrop. 6 (1761) | 3–36 | Claude, 2026-12-24 | 18 | 5 |
 | [251](transcripts/E251/E251.tex) | De integratione aequationis differentialis (m dx)/√(1–x<sup>4</sup>) = (n dy)/√(1–y<sup>4</sup>) | Novi Comment. Acad. Petrop. 6 (1761) | 37–57 | Claude (API), 2026-12-22 | 5 | 10 |
@@ -227,6 +232,7 @@
 | [286](transcripts/E286/E286.tex) | De motu vibratorio fili flexilis, corpusculis quotcunque onusti | Novi Comm. Acad. Petrop. 9 (1764) | 215–245 | Claude, 2026-12-24 | 40 | 3 |
 | [288](transcripts/E288/E288.tex) | Cogitationes de aggeribus construendis | Novi commentarii academiae scientiarum Petropolitanae 9, (1762/3) (1764) | 352–378 | Claude (API), 2026-12-22 | 25 | 7 |
 | [291](transcripts/E291/E291.tex) | Recherches sur la connoissance mécanique des corps | Mémoires de l'académie des sciences de Berlin 14 (1758) | 131–153 | Claude (API), 2026-12-22 | 17 | 3 |
+| [292](transcripts/E292/E292.tex) | Du mouvement de rotation des corps solides autour d'un axe variable | Mém. Acad. Berlin 14 (1765) | 154–193 | Claude, 2026-12-24 | 18 | 0 |
 | [293](transcripts/E293/E293.tex) | Remarques générales sur le mouvement diurne des planètes | Mémoires de l'académie des sciences de Berlin [14] (1758) | 194–218 | Claude (API), 2026-12-22 | 13 | 6 |
 | [294](transcripts/E294/E294.tex) | Remarques de M. Euler sur quelques passages qui se trouvent dans le troisieme volume des Opuscules Mathématiques de M. d'Alembert | Journal encyclopédique 2, 3 (1765) | 114–127 | Claude (API), 2026-12-22 | 7 | 5 |
 | [296](transcripts/E296/E296.tex) | Elementa calculi variationum | Novi Comm. Acad. Petrop. 10 (1766) | 51–93 | Claude, 2026-12-24 | 15 | 0 |
@@ -247,9 +253,11 @@
 | [313](transcripts/E313/E313.tex) | Sur l'avantage du banquier au jeu de Pharaon | Mémoires de l'académie des sciences de Berlin 20 (1766) | 144–164 | Claude (API), 2026-12-22 | 8 | 7 |
 | [314](transcripts/E314/E314.tex) | Conjecture sur la raison de quelques dissonances généralement reçues dans la musique | Mém. Acad. Berlin 20 (1766) | 165–173 | Claude, 2026-12-22 | 8 | 0 |
 | [315](transcripts/E315/E315.tex) | Du véritable caractère de la musique moderne | Mémoires de l'académie des sciences de Berlin [20] (1766) | 174–199 | Claude (API), 2026-12-22 | 15 | 2 |
+| [316](transcripts/E316/E316.tex) | Des lunettes à trois verres qui représentent les objets debout | Mém. Acad. Berlin 20 (1766) | 200–239 | Claude, 2026-12-24 | 33 | 4 |
 | [317](transcripts/E317/E317.tex) | Éclaircissemens sur le mouvement des cordes vibrantes | Mélanges de philosophie et de mathématique de la société royale de Turin 3 (1762/5), 1766 | 1–26 | Claude (API), 2026-12-22 | 25 | 5 |
 | [318](transcripts/E318/E318.tex) | Recherches sur le mouvement des cordes inégalement grosses | Mélanges de philosophie et de mathématique de la société royale de Turin 3 (1766) | 27–59 | Claude, 2026-12-24 | 29 | 6 |
 | [319](transcripts/E319/E319.tex) | Recherches sur l'intégration de l'équation (ddz/dt²) = aa(ddz/dx²) + (b/x)(dz/dx) + (c/xx) z | Mélanges de philosophie et de mathématique de la société royale de Turin 3 (1766) | 60–91 | Claude, 2026-12-24 | 44 | 4 |
+| [320](transcripts/E320/E320.tex) | Recherches sur la construction des nouvelles lunettes à 5 et 6 verres et leur perfection ultérieure | Mélanges de philosophie et de mathématique de la société royale de Turin 3 (1766) | 92–151 | Claude, 2026-12-24 | 77 | 9 |
 | [321](transcripts/E321/E321.tex) | Observationes circa integralia formularum ∫ x<sup>p-1</sup> dx (1–x<sup>n</sup>)<sup>q/n - 1</sup> posito post integrationem x=1 | Mélanges de philosophie et de mathématique de la société royale de Turin 3 (1766) | 156–177 | Claude (API), 2026-12-22 | 13 | 30 |
 | [322](transcripts/E322/E322.tex) | De usu functionum discontinuarum in analysi | Novi Comm. Acad. Petrop. 11 (1767) | 3–27 | Claude, 2026-12-24 | 4 | 1 |
 | [323](transcripts/E323/E323.tex) | De usu novi algorithmi in problemate Pelliano solvendo | Novi Comm. Acad. Petrop. 11 (1767) | 28–66 | Claude, 2026-12-24 | 26 | 0 |
@@ -264,6 +272,7 @@
 | [333](transcripts/E333/E333.tex) | Recherches sur la courbure des surfaces | Mém. Acad. Berlin 16 (1767) | 119–143 | Claude, 2026-12-24 | 20 | 1 |
 | [334](transcripts/E334/E334.tex) | Recherches générales sur la mortalité et la multiplication du genre humain | Mémoires de l'académie des sciences de Berlin 16 (1767) | 144–164 | Claude (API), 2026-12-22 | 12 | 7 |
 | [335](transcripts/E335/E335.tex) | Sur les rentes viagères | Mémoires de l'académie des sciences de Berlin [16] (1767) | 165–175 | Claude (API), 2026-12-22 | 3 | 5 |
+| [336](transcripts/E336/E336.tex) | Du mouvement d'un corps solide quelconque lorsqu'il tourne autour d'un axe mobile | Mém. Acad. Berlin 16 (1767) | 176–227 | Claude, 2026-12-24 | 35 | 5 |
 | [337](transcripts/E337/E337.tex) | Probleme. Un corps étant attiré en raison réciproque quarrée des distances vers deux points fixes donnés trouver les cas où la courbe décrite par ce corps sera algébrique | Mémoires de l'académie des sciences de Berlin 16 (1767) | 228–249 | Claude (API), 2026-12-22 | 20 | 4 |
 | [338](transcripts/E338/E338.tex) | Sur la probabilité des séquences dans la lotterie génoise | Mém. Acad. Berlin 21 (1767) | 191–230 | Claude, 2026-12-24 | 11 | 1 |
 | [339](transcripts/E339/E339.tex) | Sur le mouvement d'une corde, qui au commencement n'a été ébranlée que dans une partie | Mém. Acad. Berlin 21 (1767) | 307–334 | Claude, 2026-12-24 | 10 | 5 |
@@ -286,6 +295,7 @@
 | [369](transcripts/E369/E369.tex) | Quomodo numeri praemagni sint explorandi, utrum sint primi nec ne | Novi Comm. Acad. Petrop. 13 (1769) | 67–88 | Opus 5.5, 2026-12-06 | 2 | 1 |
 | [370](transcripts/E370/E370.tex) | Nova criteria radices aequationum imaginarias dignoscendi | Novi Comm. Acad. Petrop. 13 (1769) | 89–119 | Claude, 2026-12-24 | 11 | 2 |
 | [373](transcripts/E373/E373.tex) | Investigatio accuratior phaenomenorum quae in motu terrae diurno a viribus coelestibus produci possunt | Novi Comm. Acad. Petrop. 13 (1769) | 202–241 | Claude, 2026-12-24 | 19 | 0 |
+| [374](transcripts/E374/E374.tex) | De aequilibrio et motu corporum flexuris elasticis iunctorum | Novi Comm. Acad. Petrop. 13 (1769) | 259–304 | Claude, 2026-12-24 | 10 | 0 |
 | [376](transcripts/E376/E376.tex) | Considérations sur les difficultés qu'on rencontre dans l'exécution des verres objectifs délivrés de toute confusion | Mémoires de l'académie des sciences de Berlin 18 (1769) | 117–142 | Claude (API), 2026-12-22 | 10 | 1 |
 | [378](transcripts/E378/E378.tex) | Recherches sur un autre construction des télescopes à réflexion | Mémoires de l'académie des sciences de Berlin 18 (1769) | 185–Pl. VI | Claude (API), 2026-12-22 | 2 | 2 |
 | [379](transcripts/E379/E379.tex) | Sur la confusion que cause dans les instrumens dioptriques la diverse réfrangibilité des rayons | Mém. Acad. Berlin 18 (1769) | 195–225 | Claude, 2026-12-24 | 11 | 4 |
@@ -324,6 +334,7 @@
 | [431](transcripts/E431/E431.tex) | Consideratio aequationis differentio-differentialis (a+bx)ddz + (c+ex)dxdz/x + (f+gx)zdx²/xx = 0 | Novi Comm. Acad. Petrop. 17 (1773) | 125–154 | Claude, 2026-12-24 | 46 | 5 |
 | [432](transcripts/E432/E432.tex) | Exercitationes analyticae | Novi Comm. Acad. Petrop. 17 (1773) | 173–204 | Claude, 2026-12-24 | 45 | 4 |
 | [433](transcripts/E433/E433.tex) | Digressio de traiectoriis tam orthogonalibus quam obliquangulis | Novi Comm. Acad. Petrop. 17 (1773) | 205–248 | Claude, 2026-12-24 | 34 | 1 |
+| [434](transcripts/E434/E434.tex) | De collisione corporum gyrantium | Novi Comm. Acad. Petrop. 17 (1773) | 272–314 | Claude, 2026-12-24 | 36 | 1 |
 | [435](transcripts/E435/E435.tex) | De collisione corporum pendulorum, tam obliqua, quam motu gyratorio perturbata | Novi Comm. Acad. Petrop. 17 (1773) | 315–332 | Claude (API), 2026-12-22 | 15 | 3 |
 | [436](transcripts/E436/E436.tex) | De vera tautochrona in fluido | Novi Comm. Acad. Petrop. 17 (1773) | 333–348 | Claude (API), 2026-12-22 | 6 | 7 |
 | [437](transcripts/E437/E437.tex) | De tautochrona in medio rarissimo, quod resistit in ratione multiplicata quacunque celeritatis | Novi Comment. Acad. Petrop. 17 (1773) | 349–361 | Claude (API), 2026-12-22 | 11 | 6 |
@@ -344,6 +355,7 @@
 | [453](transcripts/E453/E453.tex) | Insignes proprietates serierum sub hoc termino generali contentarum x = ½(a+b/√k)(p+q√k)^n + ½(a−b/√k)(p−q√k)^n | Novi Comm. Acad. Petrop. 18 (1774) | 198–217 | Opus 5.5, 2026-12-06 | 11 | 9 |
 | [454](transcripts/E454/E454.tex) | De resolutione irrationalium per fractiones continuas, ubi simul nova quaedam et singularis species minimi exponitur | Novi Comm. Acad. Petrop. 18 (1774) | 218–244 | Claude, 2026-12-24 | 19 | 72 |
 | [455](transcripts/E455/E455.tex) | Determinatio motus oscillatorii in praecedente dissertatione pertracti, ex primus mechanicae principiis petita | Novi Commentarii Acad. Petrop. 18 (1774) | 268–288 | Claude (API), 2026-12-22 | 15 | 9 |
+| [456](transcripts/E456/E456.tex) | De pressione ponderis in planum cui incumbit | Novi Comm. Acad. Petrop. 18 (1774) | 289–329 | Claude, 2026-12-24 | 23 | 11 |
 | [457](transcripts/E457/E457.tex) | De harmoniae veris principiis per speculum musicum repraesentatis | Novi Comm. Acad. Petrop. 18 (1774) | 330–353 | Claude (API), 2026-12-22 | 3 | 6 |
 | [458](transcripts/E458/E458.tex) | Nova methodus motus planetarum principalium ad tabulas astronomicas reducendi | Novi Comment. Acad. Petrop. 18 (1774) | 354–376 | Claude (API), 2026-12-22 | 18 | 14 |
 | [461](transcripts/E461/E461.tex) | Extrait d'une lettre de M. Euler le Pere à M. Bernoulli, concernant le Mémoire imprimé parmi ceux de 1771. p. 318 | Nouv. Mém. Acad. Berlin 1772 (1774) | 35–36 | Claude, 2026-12-22 | 2 | 0 |
@@ -479,6 +491,7 @@
 | [605](transcripts/E605/E605.tex) | De miris proprietatibus curvae elasticae sub aequatione y = ∫ xx dx / √(1 − x⁴) contentae | Acta Acad. Petrop. 1782: II (1786) | 34–61 | Claude, 2026-12-24 | 16 | 3 |
 | [606](transcripts/E606/E606.tex) | Speculationes super formula integrali ∫(x<sup>n</sup>dx)/√(aa–2bx+cxx), ubi simul egregiae observationes circa fractiones continuas occurrunt | Acta Acad. Petrop. 1782: II (1786) | 62–84 | Claude (API), 2026-12-22 | 8 | 9 |
 | [608](transcripts/E608/E608.tex) | Accuratior evolutio formularum pro filorum flexibilium aequilibrio et motu inventarum | Acta Acad. Petrop. 1782: II (1786) | 148–169 | Claude (API), 2026-12-22 | 25 | 3 |
+| [609](transcripts/E609/E609.tex) | Considerationes super traiectoriis tam rectangulis quam obliquangulis | Nova Acta Acad. Petrop. 1 (1787) | 3–46 | Claude, 2026-12-24 | 27 | 6 |
 | [610](transcripts/E610/E610.tex) | Novae demonstrationes circa divisores numerorum formae xx + nyy | Nova Acta Acad. Petrop. 1 (1787) | 47–74 (48–51 missing from the scan) | Opus 5.5, 2026-12-06 | 13 | 3 |
 | [611](transcripts/E611/E611.tex) | Investigatio curvarum quae similes sint suis evolutis vel primis, vel secundis, vel tertiis, vel adeo ordinis cuiuscunque | Nova Acta Acad. Petrop. 1 (1787) | 75–116 | Claude, 2026-12-24 | 31 | 5 |
 | [612](transcripts/E612/E612.tex) | De motu globi heterogenei super plano horizontali, una cum dilucidationibus necessariis super motu vacillatorio | Nova Acta Acad. Petrop. 1 (1787) | 119–Tab. VII | Claude (API), 2026-12-22 | 10 | 9 |
