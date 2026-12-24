@@ -87,6 +87,7 @@
 | [98](transcripts/E098/E098.tex) | Theorematum quorundam arithmeticorum demonstrationes | Comm. Acad. Petrop. 10 (1747) | 125–146 | Opus 5.6, 2026-12-22 | 24 | 0 |
 | [99](transcripts/E099/E099.tex) | Solutio problematis cuiusdam a celeberrimo Daniele Bernoullio propositi | Comm. Acad. Petrop. 10 (1747) | 164–180 | Claude, 2026-12-22 | 17 | 0 |
 | [100](transcripts/E100/E100.tex) | De numeris amicabilibus | Nova Acta Erud. (1747) | 267–269 | Claude, 2026-12-22 | 6 | 0 |
+| [101](transcripts/E101/) | Introductio in analysin infinitorum, tomus primus | Lausannæ, Bousquet (1748) | 1–320 | Claude, 2026-12-24 | 158 | 7 |
 | [103](transcripts/E103/E103.tex) | Recherches physiques sur la cause de la queüe des cometes, de la lumière boréale, et de la lumière zodiacale | Mémoires de l'académie des sciences de Berlin [2] (1748) | 117–140 | Claude (API), 2026-12-22 | 12 | 5 |
 | [104](transcripts/E104/E104.tex) | Mémoire sur l'effet de la propagation successive de la lumiere dans l'apparition tant des planetes que des cometes | Mém. Acad. Berlin 2 (1748) | 141–181 | Claude, 2026-12-24 | 38 | 0 |
 | [105](transcripts/E105/E105.tex) | Mémoire sur la plus grande équation des planètes | Mémoires de l'académie des sciences de Berlin [2] (1746), 1748 | 225–248 | Claude (API), 2026-12-22 | 19 | 2 |
