@@ -18,6 +18,7 @@
 | [14](transcripts/E014/E014.tex) | Solutio problematis astronomici ex datis tribus stellae fixae altitudinibus et temporum differentiis invenire elevationem poli et declinationem stellae | Comm. Acad. Petrop. 4 (1735) | 98–101 | Opus 5.5, 2026-12-13 | 6 | 0 |
 | [15](transcripts/E015/) | Mechanica sive motus scientia analytice exposita | Tomus I, Petropoli, ex typographia Academiae scientiarum (1736) | 1–480 | Claude, 2026-12-24 | 316 | 6 |
 | [16](transcripts/E016/) | Mechanica sive motus scientia analytice exposita | Tomus II, Petropoli, ex typographia Academiae scientiarum (1736) | 1–500 | Claude, 2026-12-24 | 335 | 9 |
+| [17](transcripts/E017/) | Einleitung zur Rechen-Kunst zum Gebrauch des Gymnasii bey der Kayserlichen Academie der Wissenschafften in St. Petersburg | St. Petersburg, Gedruckt in der Academischen Buchdruckerey (1738) | 1–277 | Claude, 2026-12-24 | 64 | 6 |
 | [18](transcripts/E018/E018.tex) | De Indorum anno solari astronomico | T. S. Bayer, Historia Regni Graecorum Bactriani (1738) | 201–213 | Opus 5.6, 2026-12-22 | 7 | 4 |
 | [19](transcripts/E019/E019.tex) | De progressionibus transcendentibus seu quarum termini generales algebraice dari nequeunt | Comm. Acad. Petrop. 5 (1738) | 36–57 | Opus 5.5, 2026-12-20 | 8 | 2 |
 | [20](transcripts/E020/E020.tex) | De summatione innumerabilium progressionum | Comm. Acad. Petrop. 5 (1738) | 91–105 | Opus 5.5, 2026-12-20 | 17 | 3 |
