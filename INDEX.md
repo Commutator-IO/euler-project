@@ -89,6 +89,7 @@
 | [104](transcripts/E104/E104.tex) | Mémoire sur l'effet de la propagation successive de la lumiere dans l'apparition tant des planetes que des cometes | Mém. Acad. Berlin 2 (1748) | 141–181 | Claude, 2026-12-24 | 38 | 0 |
 | [105](transcripts/E105/E105.tex) | Mémoire sur la plus grande équation des planètes | Mémoires de l'académie des sciences de Berlin [2] (1746), 1748 | 225–248 | Claude (API), 2026-12-22 | 19 | 2 |
 | [107](transcripts/E107/E107.tex) | Extract of a letter to the Rev. Mr. Cha. Wetstein, concerning the discoveries of the Russians on the north-east coast of Asia | Phil. Trans. 44 (1748) | 421–423 | Claude, 2026-12-22 | 1 | 1 |
+| [108](transcripts/E108/E108.tex) | De observatione inclinationis magneticae dissertatio | Pièces qui ont remporté le prix de l'Acad. roy. des sciences (1748), Prix 1743 | 63–96 | Claude, 2026-12-24 | 6 | 0 |
 | [109](transcripts/E109/E109.tex) | Dissertatio de magnete | Pièces qui ont remporté le prix de l'Acad. roy. des sciences (1748), Prix 1744 | 1–47 | Claude, 2026-12-24 | 7 | 1 |
 | [112](transcripts/E112/E112.tex) | Recherches sur le mouvement des corps célestes en général | Mém. Acad. Berlin 3 (1749) | 93–143 | Claude, 2026-12-24 | 52 | 2 |
 | [113](transcripts/E113/E113.tex) | Méthode pour trouver les vrais momens tant des nouvelles que des pleines lunes | Mémoires de l'académie des sciences de Berlin 3 (1749) | 154–173 | Claude (API), 2026-12-22 | 26 | 13 |
@@ -454,6 +455,7 @@
 | [524](transcripts/E524/E524.tex) | Trigonometria sphaerica universa, ex primis principiis breviter et dilucide derivata | Acta Acad. Petrop. 1779: I (1782) | 72–86 | Claude (API), 2026-12-22 | 5 | 3 |
 | [525](transcripts/E525/E525.tex) | De motu oscillatorio mixto plurium pendulorum ex eodem corpore mobili suspensorum | Acta Acad. Petrop. 1779: I (1782) | 89–102 | Claude (API), 2026-12-22 | 8 | 2 |
 | [526](transcripts/E526/E526.tex) | Investigatio motuum, quibus laminae et virgae elasticae contremiscunt | Acta Acad. Petrop. 1779: I (1782) | 103–161 | Claude, 2026-12-24 | 53 | 1 |
+| [527](transcripts/E527/E527.tex) | Coniectura circa naturam aeris, pro explicandis phaenomenis in atmosphaera observatis | Acta Acad. Petrop. 1779: I (1782) | 162–187 | Claude, 2026-12-24 | 13 | 1 |
 | [528](transcripts/E528/E528.tex) | Annotatio in praecendentem dissertationem. | Acta Acad. Petrop. 1779: I (1782) | 201–202 | Claude (API), 2026-12-22 | 0 | 0 |
 | [529](transcripts/E529/E529.tex) | Theoria parallaxeos, ad figuram terrae sphaeroidicam accommodata | Acta Acad. Petrop. 1779: I (1782) | 241–278 | Claude, 2026-12-24 | 33 | 2 |
 | [532](transcripts/E532/E532.tex) | De serie Lambertina plurimisque eius insignibus proprietatibus | Acta Acad. Petrop. 1779: II (1783) | 29–51 | Claude (API), 2026-12-22 | 13 | 4 |
