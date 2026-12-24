@@ -337,6 +337,7 @@
 | [381](transcripts/E381/E381.tex) | Sur les avantages des verres objectifs composés de deux verres simples | Mémoires de l'académie des sciences de Berlin [18] (1769) | 249–Pl. VIII | Claude (API), 2026-12-22 | 1 | 2 |
 | [382](transcripts/E382/E382.tex) | Remarques sur l'effet du frottement dans l'équilibre | Mémoires de l'académie des sciences de Berlin 18 (1769) | 265–278 | Claude (API), 2026-12-22 | 9 | 0 |
 | [383](transcripts/E383/E383.tex) | Méthode pour porter les verres objectifs des lunettes à un plus haut degré de perfection | Mém. Acad. Berlin 23 (1769) | 131–164 | Claude, 2026-12-24 | 27 | 0 |
+| [384](transcripts/E384/E384.tex) | Recherches sur les inégalités de Jupiter et de Saturne | Recueil des pièces qui ont remporté les prix de l'Académie royale des sciences 7 (1769) | 1–84 | Claude, 2026-12-24 | 117 | 1 |
 | [390](transcripts/E390/E390.tex) | Considerationes de traiectoriis orthogonalibus | Novi Comm. Acad. Petrop. 14 (1770) | 46–71 | Claude, 2026-12-24 | 12 | 0 |
 | [391](transcripts/E391/E391.tex) | De formulis integralibus duplicatis | Novi Comm. Acad. Petrop. 14 (1770) | 72–103 | Claude, 2026-12-24 | 8 | 2 |
 | [392](transcripts/E392/E392.tex) | Evolutio insignis paradoxi circa aequalitatem superficierum | Novi Comm. Acad. Petrop. 14 (1770) | 104–128 | Claude, 2026-12-24 | 15 | 3 |
