@@ -116,6 +116,7 @@
 | [167](transcripts/E167/E167.tex) | Solutio problematis difficillimi a Fermatio propositi | Novi Comment. Acad. Petrop. 2 (1751) | 49–67 | Claude (API), 2026-12-22 | 18 | 8 |
 | [169](transcripts/E169/E169.tex) | Sur le point de rebroussement de la seconde espèce de Mr. le Marquis de l'Hôpital | Mémoires de l'académie des sciences de Berlin 5 (1751) | 203–221 | Claude (API), 2026-12-22 | 8 | 6 |
 | [172](transcripts/E172/E172.tex) | De la parallaxe de la lune tant par rapport à sa hauteur qu'à son azimuth, dans l'hypothèse de la terre sphéroidique | Mémoires de l'académie des sciences de Berlin 5 (1751) | 326–338 | Claude (API), 2026-12-22 | 11 | 3 |
+| [173](transcripts/E173/E173.tex) | Nova methodus inveniendi trajectorias reciprocas algebraicas | Opuscula varii argumenti 3 (1751) | 54–87 | Claude, 2026-12-24 | 16 | 3 |
 | [175](transcripts/E175/E175.tex) | Découverte d'une loi tout extraordinaire des nombres, par rapport à la somme de leurs diviseurs | Opera postuma 1 (1862); first in Bibliothèque impartiale 3 (1751), 10–31 | 76–84 | Claude, 2026-12-23 | 3 | 0 |
 | [178](transcripts/E178/E178.tex) | Réflexions sur les divers dégrés de lumière du soleil et des autres corps célestes | Mém. Acad. Berlin 6 (1752) | 280–310 | Claude, 2026-12-24 | 16 | 0 |
 | [179](transcripts/E179/E179.tex) | Recherches sur l’effet d’une machine hydraulique proposée par Mr. Segner professeur à Göttingue | Mém. Acad. Berlin 6 (1752) | 311–354 | Claude, 2026-12-24 | 38 | 0 |
