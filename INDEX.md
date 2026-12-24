@@ -789,6 +789,7 @@
 | [831](transcripts/E831/E831.tex) | De oscillationibus annulorum elasticorum | Opera postuma 2 (1862) | 129–131 | Claude, 2026-12-22 | 0 | 1 |
 | [832](transcripts/E832/E832.tex) | Von der Kraft der Rammen, Pfähle einzuschlagen | Opera Postuma 2 (1862) | 132–145 | Claude (API), 2026-12-22 | 5 | 25 |
 | [833](transcripts/E833/E833.tex) | Détermination de l’effet d’une machine hydraulique inventée par Mr. Segner, Prof. à Gottingue | Opera postuma 2 (1862) | 146–173 | Claude, 2026-12-24 | 32 | 19 |
+| [834](transcripts/E834/E834.tex) | Astronomia mechanica | Opera postuma 2 (1862) | 177–316 | Claude, 2026-12-24 | 119 | 0 |
 | [835](transcripts/E835/E835.tex) | Solutio duorum problematum, Astronomiam mechanicam spectantium | Opera Postuma 2 (1862) | 317–332 | Claude (API), 2026-12-22 | 5 | 88 |
 | [836](transcripts/E836/E836.tex) | Nouvelles Tables astronomiques pour calculer la place du soliel | Opera Postuma 2 (1862) | 335–353 | Claude (API), 2026-12-22 | 9 | 195 |
 | [837](transcripts/E837/E837.tex) | De emendatione tabularum lunarium per observationes eclipsium lunae | Opera Postuma 2 (1862) | 354–364 | Claude (API), 2026-12-22 | 4 | 109 |
