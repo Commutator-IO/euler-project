@@ -95,6 +95,7 @@
 | [124](transcripts/E124/E124.tex) | Determinatio caloris et frigoris graduum pro singulis terrae locis ac temporibus. | Commentarii Acad. Petrop. 11 (1750) | 82–Tab. I | Claude (API), 2026-12-22 | 13 | 7 |
 | [125](transcripts/E125/E125.tex) | Consideratio progressionis cuiusdam ad circuli quadraturam inveniendam idoneae | Comm. Acad. Petrop. 11 (1750) | 116–127 | Opus 5.5, 2026-12-06 | 1 | 2 |
 | [126](transcripts/E126/E126.tex) | De novo genere oscillationum | Commentarii academiae scientiarum Petropolitanae 11 (1750) | 128–149 | Claude (API), 2026-12-22 | 15 | 13 |
+| [128](transcripts/E128/E128.tex) | Methodus facilis computandi angulorum sinus ac tangentes tam naturales quam artificiales | Comm. Acad. Petrop. 11 (1750) | 194–230 | Claude, 2026-12-24 | 43 | 0 |
 | [132](transcripts/E132/E132.tex) | Methodus viri celeberrimi Leonhardi Euleri determinandi gradus meridiani pariter ac paralleli telluris (by de Winsham) | Comm. Acad. Petrop. 12 (1750) | 224–231 | Claude, 2026-12-22 | 2 | 0 |
 | [133](transcripts/E133/E133.tex) | De superficie conorum scalenorum aliorumque corporum conicorum | Novi Comm. Acad. Petrop. 1 (1750) | 3–19 | Claude, 2026-12-22 | 10 | 2 |
 | [134](transcripts/E134/E134.tex) | Theoremata circa divisores numerorum | Novi Comm. Acad. Petrop. 1 (1750) | 20–48 | Claude, 2026-12-24 | 14 | 1 |
