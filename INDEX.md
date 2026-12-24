@@ -370,6 +370,7 @@
 | [571](transcripts/E571/E571.tex) | De eclipsibus solaribus in superficie terrae per proiectionem repraesentandis | Acta Acad. Petrop. 1780: II (1784) | 308–323 | Claude, 2026-12-24 | 12 | 2 |
 | [573](transcripts/E573/E573.tex) | De duplici genesi tam epicycloidum quam hypocycloidum | Acta Acad. Petrop. 1781: I (1784) | 48–59 | Claude (API), 2026-12-22 | 3 | 0 |
 | [574](transcripts/E574/E574.tex) | De curvis rectificabilibus in superficie coni recti ducendis | Acta Acad. Petrop. 1781: I (1784) | 60–73 | Claude (API), 2026-12-22 | 5 | 2 |
+| [575](transcripts/E575/E575.tex) | De mirabilibus proprietatibus unciarum, quae in evolutione binomii ad potestatem quamcunque evecti occurrunt | Acta Acad. Petrop. 1781: I (1784) | 74–111 | Claude, 2026-12-24 | 18 | 1 |
 | [576](transcripts/E576/E576.tex) | De oscillationibus minimis funis libere suspensi | Acta Acad. Petrop. 1781: I (1784) | 157–177 | Claude (API), 2026-12-22 | 11 | 2 |
 | [577](transcripts/E577/E577.tex) | De perturbatione motus chordarum ab earum pondere oriunda | Acta Acad. Petrop. 1781: I (1784) | 178–190 | Claude (API), 2026-12-22 | 7 | 1 |
 | [579](transcripts/E579/E579.tex) | Calculs sur les ballons aérostatiques faits par feu M. Léonard Euler | Mém. Acad. sci. Paris 1781 (1784) | 264–268 | Claude, 2026-12-22 | 4 | 0 |
@@ -413,6 +414,7 @@
 | [626](transcripts/E626/E626.tex) | De motu trium corporum se mutuo attrahentium super eadem linea recta | Nova Acta Acad. Petrop. 3 (1788) | 126–141 | Claude (API), 2026-12-22 | 13 | 3 |
 | [628](transcripts/E628/E628.tex) | Éclaircissemens sur le mémoire de Mr. de La Grange concernant la méthode de prendre le milieu entre les résultats de plusieurs observations | Nova Acta Acad. Petrop. 3 (1788) | 289–297 | Claude, 2026-12-22 | 8 | 0 |
 | [629](transcripts/E629/E629.tex) | Evolutio formulae integralis ∫∂x∙(1/(1–x) + 1/log(x)) a termino x=0 ad x=1 extensae | Nova Acta Acad. Petrop. 4 (1789) | 3–Tab. I | Claude (API), 2026-12-22 | 6 | 7 |
+| [630](transcripts/E630/E630.tex) | Uberior explicatio methodi singularis nuper expositae integralia alias maxime abscondita investigandi | Nova Acta Acad. Petrop. 4 (1789) | 17–54 | Claude, 2026-12-24 | 33 | 0 |
 | [631](transcripts/E631/E631.tex) | Analysis facilis et plana ad eas series maxime abstrusas perducens, quibus omnium aequationum algebraicarum non solum radices ipsae sed etiam quaevis earum potestates exprimi possunt | Nova Acta Acad. Petrop. 4 (1789) | 55–73 | Claude (API), 2026-12-22 | 29 | 6 |
 | [632](transcripts/E632/E632.tex) | De innumeris generibus serierum maxime memorabilium, quibus omnium aequationum algebraicarum non solum radices ipsae sed etiam quaecumque earum potestates exprimi possunt | Nova Acta Acad. Petrop. 4 (1789) | 74–95 | Claude (API), 2026-12-22 | 12 | 6 |
 | [633](transcripts/E633/E633.tex) | De binis curvis algebraicis inveniendis, quarum arcus indefinite inter se sint aequales | Nova Acta Acad. Petrop. 4 (1789) | 96–103 | Claude, 2026-12-22 | 1 | 0 |
