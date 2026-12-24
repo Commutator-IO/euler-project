@@ -477,6 +477,7 @@
 | [582](transcripts/E582/E582.tex) | Uberior evolutio comparationis, quam inter arcus sectionum conicarum instituere licet | Acta Acad. Petrop. 1781: II (1785) | 23–44 | Claude (API), 2026-12-22 | 21 | 3 |
 | [583](transcripts/E583/E583.tex) | De numero memorabili in summatione progressionis harmonicae naturalis occurrente | Acta Acad. Petrop. 1781: II (1785) | 45–75 | Claude, 2026-12-24 | 18 | 1 |
 | [584](transcripts/E584/E584.tex) | De insignibus proprietatibus unciarum binomii ad uncias quorumvis polynomiorum extensis | Acta Acad. Petrop. 1781: II (1785) | 76–89 | Claude (API), 2026-12-22 | 10 | 4 |
+| [585](transcripts/E585/E585.tex) | De effectu frictionis in motu volutorio | Acta Acad. Petrop. 1781: II (1785) | 131–175 | Claude, 2026-12-24 | 35 | 1 |
 | [586](transcripts/E586/E586.tex) | Considerationes super theoremate Fermatiano de resolutione numerorum in numeros polygonales | Opusc. anal. 2 (1785) | 3–15 | Opus 5.5, 2026-12-06 | 2 | 2 |
 | [587](transcripts/E587/E587.tex) | Observationes in aliquot theoremata illustrissimi de la Grange | Opuscula analytica 2 (1785) | 16–41 | Claude, 2026-12-23 | 12 | 2 |
 | [588](transcripts/E588/E588.tex) | Investigatio formulae integralis ∫ xᵐ⁻¹dx/(1+xᵏ)ⁿ casu, quo post integrationem statuitur x = ∞ | Opuscula analytica 2 (1785) | 42–54 | Claude, 2026-12-23 | 10 | 8 |
@@ -497,6 +498,7 @@
 | [604](transcripts/E604/E604.tex) | De traiectoriis reciprocis tam rectangulis quam obliquangulis | Acta Acad. Petrop. 1782: II (1786) | 3–33 | Claude, 2026-12-24 | 26 | 1 |
 | [605](transcripts/E605/E605.tex) | De miris proprietatibus curvae elasticae sub aequatione y = ∫ xx dx / √(1 − x⁴) contentae | Acta Acad. Petrop. 1782: II (1786) | 34–61 | Claude, 2026-12-24 | 16 | 3 |
 | [606](transcripts/E606/E606.tex) | Speculationes super formula integrali ∫(x<sup>n</sup>dx)/√(aa–2bx+cxx), ubi simul egregiae observationes circa fractiones continuas occurrunt | Acta Acad. Petrop. 1782: II (1786) | 62–84 | Claude (API), 2026-12-22 | 8 | 9 |
+| [607](transcripts/E607/E607.tex) | De motu globi circa axem obliquum quemcunque gyrantis et super plano horizontali incedentis | Acta Acad. Petrop. 1782: II (1786) | 107–147 | Claude, 2026-12-24 | 67 | 0 |
 | [608](transcripts/E608/E608.tex) | Accuratior evolutio formularum pro filorum flexibilium aequilibrio et motu inventarum | Acta Acad. Petrop. 1782: II (1786) | 148–169 | Claude (API), 2026-12-22 | 25 | 3 |
 | [609](transcripts/E609/E609.tex) | Considerationes super traiectoriis tam rectangulis quam obliquangulis | Nova Acta Acad. Petrop. 1 (1787) | 3–46 | Claude, 2026-12-24 | 27 | 6 |
 | [610](transcripts/E610/E610.tex) | Novae demonstrationes circa divisores numerorum formae xx + nyy | Nova Acta Acad. Petrop. 1 (1787) | 47–74 (48–51 missing from the scan) | Opus 5.5, 2026-12-06 | 13 | 3 |
