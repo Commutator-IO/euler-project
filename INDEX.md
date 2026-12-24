@@ -281,6 +281,7 @@
 | [445](transcripts/E445/E445.tex) | Novae demonstrationes circa resolutionem numerorum in quadrata | Acta Acad. Petrop. 1777: II (1780) | 48–69 | Claude (API), 2026-12-22 | 9 | 29 |
 | [447](transcripts/E447/E447.tex) | Summatio progressionum sin(φ<sup>λ</sup>) + sin(2φ<sup>λ</sup>) + sin(3φ<sup>λ</sup>) + ... + sin(nφ<sup>λ</sup>); cos(φ<sup>λ</sup>) + cos(2φ<sup>λ</sup>) + cos(3φ<sup>λ</sup>) + ... + cos(nφ<sup>λ</sup>) | Novi Comm. Acad. Petrop. 18 (1774) | 24–36 | Claude (API), 2026-12-22 | 11 | 1 |
 | [448](transcripts/E448/E448.tex) | Nova series infinita maxime convergens perimetrum ellipsis exprimens | Novi Comm. Acad. Petrop. 18 (1774) | 71–84 | Claude (API), 2026-12-22 | 8 | 9 |
+| [450](transcripts/E450/E450.tex) | Nova ratio quantitates irrationales proxime exprimendi | Novi Comm. Acad. Petrop. 18 (1774) | 136–170 | Claude, 2026-12-24 | 16 | 15 |
 | [451](transcripts/E451/E451.tex) | Solutio problematis de inveniendo triangulo, in quo rectae ex singulis angulis latera opposita bisecantes sint rationales | Novi Comm. Acad. Petrop. 18 (1774) | 171–184 | Claude, 2026-12-23 | 47 | 0 |
 | [452](transcripts/E452/E452.tex) | Resolutio aequationis Ax<sup>2</sup> + 2Bxy + Cy<sup>2</sup> + 2Dx + 2Ey + F = 0 per numeros tam rationales quam integros | Novi Comm. Acad. Petrop. 18 (1774) | 185–197 | Claude (API), 2026-12-22 | 24 | 2 |
 | [453](transcripts/E453/E453.tex) | Insignes proprietates serierum sub hoc termino generali contentarum x = ½(a+b/√k)(p+q√k)^n + ½(a−b/√k)(p−q√k)^n | Novi Comm. Acad. Petrop. 18 (1774) | 198–217 | Opus 5.5, 2026-12-06 | 11 | 9 |
@@ -291,6 +292,7 @@
 | [461](transcripts/E461/E461.tex) | Extrait d'une lettre de M. Euler le Pere à M. Bernoulli, concernant le Mémoire imprimé parmi ceux de 1771. p. 318 | Nouv. Mém. Acad. Berlin 1772 (1774) | 35–36 | Claude, 2026-12-22 | 2 | 0 |
 | [462](transcripts/E462/E462.tex) | De valore formulae integralis ∫ (z^(m−1) ± z^(n−m−1))/(1 ± z^n) dz casu quo post integrationem ponitur z = 1 | Novi Comm. Acad. Petrop. 19 (1775) | 3–29 | Claude, 2026-12-24 | 23 | 18 |
 | [463](transcripts/E463/E463.tex) | De valore formulae integralis ∫ (z^(λ−ω) ± z^(λ+ω))/(1 ± z^(2λ)) dz/z (lz)^μ casu quo post integrationem ponitur z = 1 | Novi Comm. Acad. Petrop. 19 (1775) | 30–65 | Claude, 2026-12-24 | 53 | 6 |
+| [464](transcripts/E464/E464.tex) | Nova methodus quantitates integrales determinandi | Novi Comm. Acad. Petrop. 19 (1775) | 66–102 | Claude, 2026-12-24 | 49 | 6 |
 | [465](transcripts/E465/E465.tex) | Demonstratio theorematis Neutoniani de evolutione potestatum binomii pro casibus, quibus exponentes non sunt numeri integri | Novi Comm. Acad. Petrop. 19 (1775) | 103–111 | Claude, 2026-12-22 | 2 | 2 |
 | [466](transcripts/E466/E466.tex) | Problema Diophanteum singulare | Novi Comm. Acad. Petrop. 19 (1775) | 112–131 | Opus 5.5, 2026-12-06 | 18 | 17 |
 | [468](transcripts/E468/E468.tex) | De oscillationibus minimis penduli quotunque pondusculis onusti | Novi Comm. Acad. Petrop. 19 (1775) | 285–301 | Claude (API), 2026-12-22 | 13 | 11 |
