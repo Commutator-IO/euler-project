@@ -194,6 +194,7 @@
 | [202](transcripts/E202/E202.tex) | Application de la machine hydraulique de M. Segner à toutes sortes d’ouvrages et de ses avantages sur les autres machines hydrauliques dont on se sert ordinairement | Mém. Acad. Berlin 7 (1753) | 271–304 | Claude, 2026-12-24 | 18 | 1 |
 | [203](transcripts/E203/E203.tex) | Recherche sur une nouvelle manière d'élever de l'eau proposée par M. de Mour | Mém. Acad. Berlin 7 (1753) | 305–330 | Claude, 2026-12-24 | 24 | 6 |
 | [204](transcripts/E204/E204.tex) | Extract of a Letter from Professor Euler, of Berlin, to the Rev. Mr. Caspar Wetstein | Phil. Trans. 47 (1753) | 263–264 | Claude, 2026-12-22 | 2 | 0 |
+| [205](transcripts/E205/E205.tex) | Atlas geographicus omnes orbis terrarum regiones in XLI tabulis exhibens: Præfatio – Préface | Atlas geographicus (Berlin, 1753) | III–XII | Claude, 2026-12-24 | 6 | 0 |
 | [206](transcripts/E206/E206.tex) | Sur le mouvement de l'eau par des tuyaux de conduite | Mém. Acad. Berlin 8 (1754) | 111–148 | Claude, 2026-12-24 | 15 | 0 |
 | [207](transcripts/E207/E207.tex) | Discussion plus particulière de diverses manières d'élever de l'eau par le moyen des pompes avec le plus grand avantage | Mém. Acad. Berlin 8 (1754) | 149–184 | Claude, 2026-12-24 | 16 | 0 |
 | [208](transcripts/E208/E208.tex) | Maximes pour arranger le plus avantageusement les machines destinées à élever de l'eau par le moyen des pompes | Mém. Acad. Berlin 8 (1754) | 185–232 | Claude, 2026-12-24 | 18 | 0 |
@@ -802,6 +803,7 @@
 | [839](transcripts/E839/E839.tex) | De atmosphaera lunae ex eclipsi colis annulari evicta | Opera Postuma 2 (1862) | 391–401 | Claude (API), 2026-12-22 | 1 | 250 |
 | [840](transcripts/E840/E840.tex) | De motu cometarum in orbitis parabolicis, solem in foco habentibus | Opera Postuma 2 (1862) | 402–415 | Claude (API), 2026-12-22 | 2 | 88 |
 | [841](transcripts/E841/E841.tex) | Recherche des inégalités causées au mouvement des planètes par des forces quelconques | Opera postuma 2 (1862) | 416–446 | Claude, 2026-12-24 | 34 | 12 |
+| [842](transcripts/E842/E842.tex) | Anleitung zur Naturlehre | Opera postuma 2 (1862) | 449–560 | Claude, 2026-12-24 | 26 | 48 |
 | [843](transcripts/E843/E843.tex) | Constructio Manometri densitatem aëris quovis tempore accurate monstrantis | Opera postuma 2 (1862) | 561–566 | Claude, 2026-12-22 | 2 | 14 |
 | [844](transcripts/E844/E844.tex) | Théorie générale de la Dioptrique | Opera postuma 2 (1862) | 567–604 | Claude, 2026-12-24 | 34 | 2 |
 | [845](transcripts/E845/E845.tex) | Sept chapitres d'un ouvrage de dioptrique | Opera postuma 2 (1862) | 605–667 | Claude, 2026-12-24 | 65 | 0 |
