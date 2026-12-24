@@ -1,0 +1,2334 @@
+% Transcription — Leonhard Euler, E418, « Theoria motuum lunae, nova methodo pertractata », Petropoli, typis Academiae
+% Imperialis Scientiarum, 1772, part 07: pp. 536–625, §§. 504–584 (end of the first book; second book, Pars prima,
+% Capita I, II and the beginning of Caput III). P. 625 ends with § 584; no word or sentence is cut there.
+% From the scan of the original printing: digitale-sammlungen.de, bsb10049120 (archives/E418-ia.pdf: PDF p. = printed
+% p. + 16, checked on the running heads; every page is there, once). P. 586 is blank.
+% Pass: Claude, 2026-12-24 — first pass, unchecked against the scan by a human.
+% Normalised: long s; words broken across lines and pages joined; the space after the decimal comma dropped; the drop
+% capitals of the chapter openings set as plain letters; roman capitals of quantities in italics, Fraktur letters kept;
+% the rows of dots before a multiplier set as three dots, their number not kept. Broken or half-printed types are read
+% silently where the sum or the logarithm leaves no doubt. Signatures, catchwords, running heads and ornaments left out.
+% Checked: every page typed with its image open, then a second reading of every page beside its image reopened, tables
+% and formulas included. By computation: sums and logarithms of the tables of pp. 536–583; the products of pp. 552–576;
+% the solutions of §§. 508–514, 532–538, 541–547; the coefficients of pp. 588–595 against their places in the first book;
+% the products by a and by kappa on pp. 591–598; all values for p = 0 on pp. 606–625, Clairaut's formulas included.
+% Not checked: Clairaut's own tables, the Opera Omnia, the Euler Archive page.
+% Slips of calculation that seem Euler's own or his assistants' (each with sic and a note):
+% – p. 537, § 506: –7,89984 for –6,89984; gamma, c should be +0,0429, –0,0300, not +0,0258, –0,0597.
+% – p. 556, § 522: sign of 0,15334; p. 558, § 524, and p. 560: wrong Log. mu^2 and L. Den. (right on p. 299); p. 562, § 528:
+%   +0,0344.b leaves out –0,0272.b. Together: beta = +0,0096, gamma = –0,0565, delta = +0,0217, b = –0,2314 (printed
+%   –0,2496), c = +0,0673, d = –0,0245.
+% – p. 573: a wrong logarithm of M, without effect. P. 575, § 539: –8,62230 for –8,92230; gamma, c should be +0,0306,
+%   –0,0603, not +0,0288, –0,0755. Pp. 576, 582, 583: three slips without effect on the results.
+% – p. 592: 0,01162 for 0,01092, and the sign of 0,0000007. P. 607: 0,33522 for 0,33552, carried on to p. 622.
+% – p. 611: Clairaut's parallax for p = 0 leaves out +28'',1 cos 2p + 0'',3 cos 4p; all parallaxes of pp. 611–625 are too
+%   small by 28'',4. The number 0,0897779 is there the arc of 5° 8' 38'', not its sine.
+% – p. 619: 9'',9 for 9'',6. P. 621: the term +0,2135 iKK lacks the factor sin r, so that it stands wrongly on pp. 623–625.
+% Small differences without a note: p. 545, L.Num. –9,7277527 (9,7278339); p. 556, 10,67027 (10,67073); p. 561, L.Num.
+% 0,6794097 (0,6794006); p. 566, –0,01044 (–0,00931); p. 596, 0,04418 (0,04416); p. 624, psi 5'',4 (4'',7).
+% Misprints, with sic and a note, or a note only: pp. 539, 541, 546–548, 550–553, 559, 567, 570, 573, 577, 589, 591, 598, 603,
+% 610, 611, 613, 623–625. The coefficient of sin (2p – 2q + t) is missing in the print on pp. 594 and 596.
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\enestrom{418}
+\worktitle{Theoria motuum lunae, nova methodo pertractata}
+\source{Petropoli, typis Academiae Imperialis Scientiarum, 1772, part 07}
+\pages{536}{625}
+\newcommand{\G}[1]{\mathfrak{#1}}
+\makeatletter
+\@tfor\x:=ABCDEFGHIJKLMNOPQRSTUVWXYZabcdfhijklmnopqrstuvwxyz\do{\expandafter\edef\csname g\x\endcsname{\noexpand\mathfrak{\x}}}
+\makeatother
+\newcommand{\kk}{\varkappa}
+\newcommand{\cs}{\operatorname{cos.}}\newcommand{\sn}{\operatorname{sin.}}
+% a centred line that stays with what follows it
+\newcommand{\cent}[1]{\par\addvspace{9pt}{\centering #1\par}\nopagebreak\vspace{9pt}}
+\newcommand{\sect}[1]{\cent{\S.~#1.}}
+\newcommand{\chap}[2]{\begin{center}{\Large #1}\\[5pt]{\large #2}\end{center}}
+\newcommand{\head}[1]{\cent{{\large #1}}}
+\newcommand{\pro}[1]{\cent{#1}}
+\newcommand{\rul}{\begin{center}\rule{5cm}{0.4pt}\end{center}}
+% the tables: numbers in columns; \ru is the line drawn over the sum; \qm and \qM recur in the first column
+\newenvironment{tab}[1]{\[\begin{array}{#1}}{\end{array}\]}
+\newcommand{\ru}[1]{\cline{#1}}
+\newcommand{\qm}{\tfrac{2(m+1)}{\mu}}
+\newcommand{\qM}[1]{\tfrac{2(m+1)#1}{\mu}}
+\newcommand{\T}[1]{\text{#1}}
+% the multipliers of the first and of the second equation
+\newcommand{\mlt}[2]{\[\left.\begin{aligned}\text{I.}\\\text{II.}\end{aligned}\right\{\begin{aligned}&#1\\&#2\end{aligned}\]}
+\newcommand{\mult}{\par\noindent\hspace*{\fill}\textit{Multiplic.}\hspace*{1cm}\par\nobreak\vspace{-10pt}}
+% a row of dots before the multiplier; their number is not kept
+\newcommand{\dl}{\;.\;.\;.\;}
+\newcommand{\da}{\text{ - }}
+% notes of a displayed formula: the mark stands in the formula, the text after it
+\newcommand{\nm}{\footnotemark}\newcommand{\nt}[1]{\footnotetext{\textit{#1}}}
+\raggedbottom\vfuzz=1pt
+\allowdisplaybreaks
+\emergencystretch=2.5em
+\begin{document}
+\mathcode`\,="013B % the decimal comma, without a space after it
+\renewcommand{\arraystretch}{1.12}
+\page[552]{536}\sect{504}
+Quare quum fieri debeat $\gN=\beta$ et $N=b$ erit
+\begin{align*}
+\beta&=-0,1483+0,0027.\,\beta-0,1762.\,b\\
+b&=-0,6701+0,0051.\,\beta-0,3503.\,b
+\end{align*}
+ex posteriori concludimus
+\[b=-0,49626+0,0038.\,\beta,\]
+qui valor in priore substitutus producit
+\begin{gather*}
+\beta=-0,0609+0,0020\,\beta\text{ vnde}\\
+\beta=-0,0610\text{ et }b=-0,4965.
+\end{gather*}
+
+\sect{505}
+Retrogrediendo igitur nanciscemur
+\begin{align*}
+\gamma&=-0,0268;\ c=+0,0289;\\
+\delta&=-0,1044;\ d=+0,1805;
+\end{align*}
+ita vt haec euolutio nobis largiatur
+\begin{align*}
+\gY&=-0,0610.\cs(q-2r)-0,0268.\cs(2p-q+2r)\\
+&\qquad-0,1044.\cs(2p+q-2r)\\
+Y&=-0,4965.\sn(q-2r)+0,0289.\sn(2p-q+2r)\\
+&\qquad+0,1805.\sn(2p+q-2r).
+\end{align*}
+
+\page[553]{537}\head{III. Euolutio terminorum angulum $q+2r$ inuoluentium.}
+\sect{506}
+Primum valorem litterae $\gM$ euoluamus:
+\begin{tab}{l|r|r|r}
+&q+2r&2p-q-2r&2p+q+2r\\
+2\gP\gX(537,63)\da&+133,00036&+18,27424&-0,15591\\
+&+0,26245&+1,91009&+1,91009\\
+2\gP\gX(+15,442.\cs2p)&-0,00224&&\\ \ru{2-4}
+&+133,26057&+20,18433&+1,75418\\ \ru{2-4}
+&-0,25466&-4,08453&+4,08453\\
+\Pi(+21,962.\sn2p)&-0,00692&&\\ \ru{2-2}
+&-0,26158&&\\ \ru{2-4}
+&+132,99899&+16,09980&+5,83871\\ \ru{2-4}
+2PX(-268,78)\da&+133,31574&-8,81604&+0,40586\\
+&-0,12672&+1,91620&+1,91620\\
+2PX(-7,721.\cs2p)&+0,00583&&\\ \ru{2-4}
+&+133,19485&\sic{-7,89984}\nm&+2,32206\\ \ru{2-4}
+&+266,19384&+8,19996&+8,16077\\ \ru{2-4}
+♄\gP(+1075,55)\da&-269,06012&-30,57794&-0,08604\\
+♄\gP(+38,606.\cs2p)&-0,54879&-4,82889&-4,82889\\
+&-0,01544&&\\ \ru{2-4}
+&-269,62435&-35,40683&-4,91493\\ \ru{2-4}
+&-3,43051&-27,20687&+3,24584\\ \ru{2-4}
+♄P(+13,726.\sn2p)&+0,96094&+3,45042&-3,45042\\
+&+0,01592&&\\ \ru{2-2}
+&+0,97686&&\\ \ru{2-4}
+&-2,45365&-23,75645&-0,20458\\ \ru{2-4}
+♃(-268,85)\da&-135,63303&+69,89072&-1,00013\\
+&+1,00431&-1,94900&-1,94900\\
+♃(-7,721.\cs2p)&-0,01437&&\\ \ru{2-4}
+&-134,64309&+67,94172&-2,94913\\ \ru{2-4}
+\hfill\gM=&-137,09674&+44,18527&-3,15371
+\end{tab}
+\nt{The two numbers above give $-6,89984$ ($-8,81604$ is confirmed by $-0,12672$ in the first column, which is $-3,8605$
+times $+0,03282$). The slip of one unit goes on into $\gM$, which should be $+45,18527$, and from there into §§. 509 to 511:
+the numerator becomes $-2,33009$, and in the result $\gamma$ and $c$ become $+0,0429$ and $-0,0300$ instead of $+0,0258$ and $-0,0597$.}
+
+\page[554]{538}\sect{507}
+Simili modo euoluamus valores litterae $M$:
+\begin{tab}{l|r|r|r}
+&q+2r&2p-q-2r&2p+q+2r\\
+2\gP\gX(+10,98.\sn2p)&+0,18663&+1,35829&+1,35829\\
+&+0,00159&&\\ \ru{2-2}
+&+0,18822&&\\ \ru{2-4}
+\Pi(-537,56)\da&+199,94678&+12,46610&+0,33867\\
+&-0,17947&-2,87194&+2,87194\\
+\Pi(-15,44\,\cs2p)&+0,00487&&\\ \ru{2-4}
+&+199,77218&+9,59416&+3,21061\\ \ru{2-4}
+&+199,96040&+10,95245&+4,56890\\ \ru{2-4}
+2PX(-8,236.\sn2p)&-0,13507&+2,04254&+2,04254\\
+&-0,00622&&\\ \ru{2-2}
+&-0,14129&&\\ \ru{2-4}
+&+199,81911&+12,99499&+6,61144\\ \ru{2-4}
+♄\gP(+13,726.\sn2p)&-0,19512&-1,71694&-1,71694\\
+&+0,00055&&\\ \ru{2-2}
+&-0,19457&&\\ \ru{2-4}
+&+199,62454&+11,27805&+4,89450\\ \ru{2-4}
+♄P(-268,809)\da&-135,13878&-37,63607&-0,62364\\
+&+0,67566&+2,42607&-2,42607\\
+♄P(-9,651.\cs2p)&-0,01120&&\\ \ru{2-4}
+&-134,47432&-35,21000&-3,04971\\ \ru{2-4}
+&+65,15022&-23,93195&+1,84479\\ \ru{2-4}
+♃(-2,745.\sn2p)&+0,35684&-0,69250&-0,69250\\
+&+0,00511&&\\ \ru{2-2}
+&+0,36195&&\\ \ru{2-4}
+\hfill M=&+65,51217&-24,62445&+1,15229
+\end{tab}
+
+\page[555]{539}\sect{508}
+Nunc ergo elementa numerica exhibeamus:
+\begin{tab}{r|r|r|r}
+\omega=&q+2r&2p-q-2r&2p+q+2r\\
+\mu=&n+2l&2m-n-2l&2m+n+2l\\
+\T{seu }\mu=&+40,10130&-15,36346&+64,83914\\
+\T{Log.}2(m+1)=&+1,4271258&+1,4271258&+1,4271258\\
+\T{Log. }\mu=&+1,6031585&-1,1864890&+1,8118372\\ \ru{2-4}
+\T{Log. }\qm=&+9,8239673&-0,2406368&+9,6152886\\
+\T{Log. }\mu^2=&+3,2063170&+2,3729780&+3,6236744\\
+\lambda-2=&+177,22893&+177,22893&+177,22893\\
+-\mu^2=&-1608,11444&-236,03589&-4204,11388\\ \ru{2-4}
+\T{Denom.}=&-1430,88551&\sic{-58,80496}\nm&-4026,88495\\
+\T{Log. Den.}=&-3,1556047&-1,7694140&-3,6049692
+\end{tab}
+\nt{The subtraction gives $-58,80696$, with the logarithm $1,7694287$; the difference has no effect on the results.}
+
+\page[556]{540}\sect{509}
+Calculum litterarum $\gN$ et $N$ vt hactenus, tantum pro binis columnis posterioribus instituamus:
+\begin{tab}{r|r|r}
+&2p-q-2r&2p+q+2r\\
+\T{L. }M&-1,3913665&+0,0615618\\
+\T{L.}\qm&-0,2406368&+9,6152886\\ \ru{2-3}
+\T{l.}\qM{M}&+1,6320033&+9,6768504\\
+\qM{M}&+42,85518&+0,47517\\
+-\gM&-44,18527&+3,15371\\ \ru{2-3}
+\T{Num.}&-1,33009&+3,62888\\
+\T{L.Num.}&-0,1238811&+0,5597726\\
+\T{L. Den.}&-1,7694140&-3,6049692\\ \ru{2-3}
+\T{L. }\gN&+8,3544671&-6,9548034\\
+\T{L.}\qm&-0,2406368&+9,6152886\\ \ru{2-3}
+\T{L. P. II.}&-8,5951039&-6,5700920\\
+\T{L. }M&-1,3913665&+0,0615618\\
+\T{L. }\mu^2&+2,3729780&+3,6236744\\ \ru{2-3}
+\T{L. P. I.}&-9,0183885&+6,4378874\\
+\T{P. I.}&-0,1043&+0,00027\\
+-\T{P. II.}&+0,0394&+0,00037\\ \ru{2-3}
+N&-0,0649&+0,0006\\
+\gN&+0,0226&-0,0009
+\end{tab}
+
+\page[557]{541}\sect{510}
+Pro partibus incognitis statuamus:
+\begin{align*}
+\gY&=\beta.\cs(q+2r)+\gamma.\cs(2p-q-2r)\\
+&\qquad+\delta.\cs(2p+q+2r)\\
+Y&=b.\sn(q+2r)+c.\sn(2p-q-2r)\\
+&\qquad+d.\sn(2p+q+2r)
+\end{align*}
+quibus respondent litterae $\gM'$ et $M'$ ita definiendae:
+\pro{Pro $\gM'$:}
+\begin{tab}{l|r|r|r}
+&q+2r&2p-q-2r&2p+q+2r\\
+\gY(-9,221.\cs2p)&-4,6106.(\gamma+\delta)&-4,6106.\beta&-4,6106\,\beta\\
+\gY(+0,0264)&+0,0264.\beta&+0,0264\,\gamma&+0,0264.\delta\\
+Y(-3,990.\sn2p)&-1,9953.(c+d)&-1,9953.b&-1,9953.b
+\end{tab}
+\pro{Pro $M'$:}
+\begin{tab}{l|r|r|r}
+\gY(-3,990.\sn2p)&-1,9953.(\gamma-\delta)&-1,9953.\beta&-1,9953.\beta\\
+Y(\sic{-5,3606}\nm.\cs2p)&-2,6803.(c-d)&-2,6803.b&+2,6803.b\\
+Y(-0,0272)&-0,0273.b&-0,0273.c&-0,0273.d
+\end{tab}
+\nt{Read $+5,3606$, as the products and the same table in §.~525 show.}
+
+\page[558]{542}\sect{511}
+Omissa iterum prima columna, pro secunda quaeramus $\gN'$ et $N'$:
+\pro{Pro angulo $2p-q-2r$.}
+\begin{tab}{r|r|r|r|r}
+&\beta&b&\gamma&c\\
+\T{Log. }M'&-0,3000187&-0,4281868&&-8,4351545\\
+\T{L.}\qm&-0,2406368&-0,2406368&&-0,2406368\\ \ru{2-3}\ru{5-5}
+\T{l.}\qM{M'}&+0,5406555&+0,6688236&&+8,6757913\\
+\qM{M'}&+3,4726&+4,6647&&+0,0474\\
+-\gM'&+4,6106&+1,9953&-0,0264&\\ \ru{2-5}
+\T{Num.}&+8,0832&+6,6600&-0,0264&+0,0474\\
+\T{L.Num.}&+0,9075833&+0,8234742&-8,4216&+8,6757\\
+\T{L. Den.}&-1,7694140&-1,7694140&-1,7694&-1,7694\\ \ru{2-5}
+\T{Log. }\gN'&-9,1381693&-9,0540602&+6,6522&-6,9063\\
+\T{L.}\qm&-0,2406368&-0,2406368&-0,2406&-0,2406\\ \ru{2-5}
+\T{L. P. II.}&+9,3788061&+9,2946970&-6,8928&+7,1469\\
+\T{Log. }M'&-0,3000187&-0,4281868&&-8,4351\\
+\T{Log. }\mu^2&+2,3729780&+2,3729780&&+2,3729\\ \ru{2-3}\ru{5-5}
+\T{Log. P. I.}&-7,9270407&-8,0552088&&-6,0622\\
+\T{P. I.}&-0,0084&-0,0114&&-0,0001\\
+-\T{P. II.}&-0,2392&-0,1971&+0,0008&-0,0014\\ \ru{2-5}
+N'&-0,2476&-0,2085&+0,0008&-0,0015\\
+\gN'&-0,1375&-0,1133&+0,0005&-0,0008
+\end{tab}
+hinc prodit
+\begin{align*}
+\gamma&=+0,0226-0,1375.\beta-0,1133\,b+0,0005.\gamma-0,0008.c\\
+c&=-0,0649-0,2476\,\beta-0,2085.b+0,0008.\gamma-0,0015.c\\
+\text{vnde deducitur }\gamma&=+0,0226-0,1374\,\beta-0,1132.b;\\
+c&=-0,0649-0,2473.\beta-0,2083\,b.
+\end{align*}
+
+\page[559]{543}\sect{512}
+Pro angulo vero $2p+q+2r$ facile praeuidemus, ex litteris $\delta$ et $d$ nihil plane oriri, vnde calculum tantum pro
+litteris $\beta$ et $b$ faciamus:
+\pro{Pro angulo $(2p+q+2r)$}
+\begin{tab}{r|r|r}
+&\beta&b\\
+\T{L. }M'&-0,30002&+0,42818\\
+\T{L.}\qm&+9,61529&+9,61529\\ \ru{2-3}
+\T{l.}\qM{M'}&-9,91531&+0,04347\\
+\qM{M'}&-0,8228&+1,1053\\
+-\gM'&+4,6106&+1,9953\\ \ru{2-3}
+\T{Numer.}&+3,7878&+3,1006\\
+\T{L.Num.}&+0,57839&+0,49145\\
+\T{L. Den.}&-3,60497&-3,60497\\ \ru{2-3}
+\T{Log. }\gN'&-6,97342&-6,88648\\
+\T{L.}\qm&+9,61529&+9,61529\\ \ru{2-3}
+\T{L. P II.}&-6,58871&-6,50177\\
+\T{Log.}M'&-0,30002&+0,42818\\
+\T{Log. }\mu^2&+3,62367&+3,62367\\ \ru{2-3}
+\T{L. P. I.}&-6,67635&+6,80451\\
+\T{P. I.}&-0,0005&+0,0007\\
+-\T{P. II.}&+0,0004&+0,0003\\ \ru{2-3}
+N'&-0,0001&+0,0010\\
+\gN'&-0,0009&-0,0008
+\end{tab}
+
+\noindent\page[560]{544}hinc
+\begin{align*}
+\delta&=-0,0009-0,0009.\,\beta-0,0008.\,b\\
+d&=+0,0006-0,0001.\,\beta+0,0010.\,b.
+\end{align*}
+
+\sect{513}
+Nunc angulum $(q+2r)$ adgressi, quoniam
+\begin{align*}
+\gamma+\delta&=+0,0217-0,1383.\,\beta-0,1140.\,b\\
+c+d&=-0,0643-0,2474.\,\beta-0,2073.\,b
+\end{align*}
+colligimus
+\begin{align*}
+\gM+\gM'&=-137,06849+1,15774.\,\beta\\
+&\qquad+0,93925.\,b=\gM
+\end{align*}
+tum vero quia
+\begin{align*}
+\gamma-\delta&=+0,0235-0,1365.\,\beta-0,1124.\,b\\
+c-d&=-0,0655-0,2472.\,\beta-0,2093.\,b
+\end{align*}
+reperitur
+\begin{align*}
+M+M'&=+65,64084+0,93494.\,\beta\\
+&\qquad+0,75796.\,b=M.
+\end{align*}
+
+\noindent\page[561]{545}his ergo valoribus subnectimus sequentem calculum
+\pro{Pro angulo $(q+2r)$}
+\begin{tab}{r|r|r|r}
+&\T{1.}&\beta&b\\
+\T{L. }M&+1,8171741&+9,9707837&+9,8796463\\
+\T{L.}\qm&+9,8239673&+9,8239673&+9,8239673\\ \ru{2-4}
+\T{L.}\qM{M}&+1,6411414&+9,7947510&+9,7036136\\
+\qM{M}&+43,76645&+0,62338&+0,50537\\
+-\gM&+137,06849&-1,15774&-0,93925\\ \ru{2-4}
+\T{Numer.}&+180,83494&-0,53436&-0,43388\\
+\T{L.Num.}&+2,2572823&-9,7277527&-9,6373696\\
+\T{L. Den.}&-3,1556047&-3,1556047&-3,1556047\\ \ru{2-4}
+\T{Log. }\gN&-9,1016776&+6,5721480&+6,4817649\\
+\T{L.}\qm&+9,8239673&+9,8239673&+9,8239673\\ \ru{2-4}
+\T{L. P. II.}&-8,9256449&+6,3961153&+6,3057322\\
+\T{Log. }M&+1,8171741&+9,9707837&+9,8796463\\
+\T{Log. }\mu^2&+3,2063170&+3,2063170&+3,2063170\\ \ru{2-4}
+\T{L. P. I.}&+8,6108571&+6,7644667&+6,6733293\\
+\T{P. I}&+0,0408&+0,0006&+0,0005\\
+-\T{P. II.}&+0,0843&-0,0003&-0,0002\\ \ru{2-4}
+N&+0,1251&+0,0003&+0,0003\\
+\gN&-0,1264&+0,0004&+0,0003
+\end{tab}
+
+\noindent\page[562]{546}hinc fit
+\begin{align*}
+\beta&=-0,1264+0,0004.\,\beta+0,0003.\,b\text{ atque}\\
+b&=+0,1251+0,0003.\,\beta+0,0003.\,b
+\end{align*}
+perinde
+\[\beta=-0,1264\text{ et }b=+0,1251,\]
+reliquae vero litterae prodibunt
+\begin{align*}
+\gamma&=+0,0258;\ c=-0,0597;\\
+\delta&=-0,0009;\ d=+0,0007.
+\end{align*}
+
+\head{Conclusio.}
+\sect{514}
+Valores igitur completi, quos hoc capite inuestigauimus, ita se habent:
+\begin{align*}
+\gY={}&+0,\cs q\nm-0,0716.\cs(2p-q)\\
+&\qquad-0,0067.\cs(2p+q)\\
+&-0,0610.\cs(q-2r)-0,0268.\cs(2p-q+2r)\\
+&\qquad-0,1044.\cs(2p+q-2r)\\
+&-0,1264.\cs(q+2r)+0,0258.\cs(2p-q-2r)\\
+&\qquad-0,0009.\cs(2p+q+2r)\\
+Y={}&+0,0014.\sn q+0,1917.\sn(2p-q)\\
+&\qquad+0,0095.\sn(2p+q)\\
+&-0,4965.\sn(q-2r)+0,0289.\sn(2p-q+2r)\\
+&\qquad+0,1805.\sn(2p+q-2r)\\
+&+0,1251.\sn(q+2r)-0,0597.\sn(2p-q-2r)\\
+&\qquad+0,0007.\sn(2p+q+2r).
+\end{align*}
+\nt{So printed, here and on pp. 589 and 591: this coefficient is $0$, the term with $\operatorname{cos.}q$ being wholly contained in $K\mathfrak P$.}
+\rul
+
+\page[563]{547}\chap{CAPVT III.}{EVOLVTIO ORDINIS $iikk$ SEV\\ TERMINORVM $\gZ$, $Z$.}
+\sect{515}
+Partes annexae harum aequationum ita exhibentur:
+\begin{align*}
+\text{I. }0=\ldots{}&\gZ\gA+Z\gB+2(\gP\gY+\gQ\gX)\gC\\
+&+(\gP Y+P\gY+\gQ X+Q\gX)\gD+2(PY+QX)\gE\\
+&+3\gP^2\gX\gF+(\gP^2X+2\gP P\gX)\gG+(P^2\gX+2\gP PX)\gH\\
+&+3P^2X\gI+(♄\gQ+♃\gP)(6\lambda-30\lambda\gO+90\lambda\gO^2-\sic{\tfrac{45}4}\nm\lambda O^2)\\
+&+(♄Q+♃P)(\tfrac{15}2\lambda O-\sic{\tfrac{45}2}\nm\lambda\gO O)\\
+&+\gP^2♄(-15\lambda+90\lambda\gO-\sic{\tfrac{315}2}\nm\lambda\gO^2+\tfrac{315}4\lambda O^2)\\
+&+\gP P♄(-45\lambda O+315\lambda\gO O)\\
+&+P^2♄(+\tfrac{15}4\lambda-\tfrac{45}2\lambda\gO+\tfrac{315}4\lambda\gO^2-\tfrac{315}8\lambda O^2)\\
+&+♂(-\tfrac32\lambda+6\lambda\gO-15\lambda\gO^2+\tfrac{15}4\lambda O^2).
+\end{align*}
+\addtocounter{footnote}{-2}\footnotetext{\textit{The coefficients of this and of the next equation come from the terms with
+$z^2$ in $\lambda(1+x)\bigl((1+x)^2+y^2+z^2\bigr)^{-3/2}$ and $\lambda y\bigl((1+x)^2+y^2+z^2\bigr)^{-3/2}$; the expansion gives
+$\tfrac{45}2$ here.}}%
+\stepcounter{footnote}\footnotetext{\textit{The expansion gives $45$, as is printed in §.~520.}}%
+\stepcounter{footnote}\footnotetext{\textit{The expansion gives $315$.}}
+
+\page[564]{548}
+\begin{align*}
+\text{II. }0=\ldots{}&\gZ A+ZB+2(\gP\gY+\gQ\gX)C\\
+&+(\gP Y+P\gY+\gQ X+Q\gX)D+2(PY+QX)E\\
+&\sic{-3}\nm\gP^2\gX F+(\gP^2X+2\gP P\gX)G+(P^2\gX+2\gP PX)H\\
+&+3P^2XI+(\gP♃+♄\gQ)(\tfrac{15}2\lambda O-\sic{\tfrac{45}2}\nm\lambda\gO O)\\
+&+(♃P+♄Q)(-\tfrac32\lambda+\tfrac{15}2\lambda\gO-\tfrac{45}2\lambda\gO^2+\tfrac{45}4\lambda O^2)\\
+&+\gP^2♄(-\tfrac{45}2\lambda O+\tfrac{315}2\lambda\gO O)\\
+&+\gP P♄(+\tfrac{15}2\lambda-45\lambda\gO+\tfrac{315}2\lambda\gO^2-\tfrac{315}4\lambda O^2)\\
+&+P^2♄(+\tfrac{45}4\lambda O-\tfrac{315}4\lambda\gO O)\\
+&+♂(-\tfrac32\lambda O+\tfrac{15}2\lambda\gO O)
+\end{align*}
+\addtocounter{footnote}{-1}\footnotetext{\textit{Read $+3$, as in the first equation.}}%
+\stepcounter{footnote}\footnotetext{\textit{The expansion gives $45$, as is printed in §.~520.}}%
+vbi ex natura rei coefficientes posteriorum membrorum compleuimus, caeterum meminisse oportet esse $♂=\gq^2+2\gp\gr$.
+
+\sect{516}
+Euolutio harum aequationum, tam ob multitudinem terminorum, quam ob ipsam eorum complicationem, sine dubio immensum laborem
+requireret, quem vix sine vllo calculi errore expedire liceret, minimus autem error in hoc calculo commissus, totum negotium irritum
+esset redditurus, quas ob caussas, hunc laborem suscipere merito pertimescimus, idque eo magis, quod minimae illae particulae, quas
+quidem hactenus negleximus ob crebram replicationem, hic insignis momenti fieri possent, ita vt etiamsi
+\page[565]{549}ipsum calculum sine vllo errore ad finem perducere liceret, vix tamen vllam fiduciam in conclusionibus inde ortis
+ponere possemus.
+
+\sect{517}
+De caetero hic perpendisse iuuabit, characterem huius ordinis $iikk$ vix ad $\frac1{40000}$ assurgere, vnde sequitur si euolutis
+omnibus terminis coefficiens cuiusquam esset vnitas, eius valorem in loco Lunae $5''$ superare non posse, quum ergo coefficientes, qui
+hactenus prodierunt, vix binarium superauerint, si idem in hoc ordine eueniat, eius effectum in Luna non esse $10''$ excessurum, id
+quod sine dubio operae pretium non foret, tam prolixum et taediosum calculum moliri, praecipue quum denique ancipites haerere circa
+certitudinem conclusionis deberemus.
+
+\sect{518}
+Praeterea euolutio omnium productorum in his aequationibus occurrentium insignem terminorum numerum suppeditaret, quos ratione
+angulorum in sequentes quinque classes distribuere licet:
+\[\begin{array}{c|c|c|c|c}
+\text{I.}&\text{II.}&\text{III.}&\text{IV.}&\text{V.}\\
+0&2q&2r&2q-2r&2q+2r\\
+2p&2p-2q&2p-2r&2p-2q+2r&2p-2q-2r\\
+&2p+2q&2p+2r&2p+2q-2r&2p+2q+2r
+\end{array}\]
+inter quos angulos, hic imprimis $2q-2r$ est notatu dignus, quippe pro quo numerus $\mu$ fit $-0,33318$,
+\page[566]{550}hoc est $\mu=-\frac13$, vnde elementa numerica ita se haberent $\frac{2(m+1)}\mu=-80,25036$ et $\frac1{\mu^2}=9$,
+quare cum his tantis numeris quantitas $M$ sit multiplicanda, euidens est minimos errores in litteris $\gM$ et $M$, totum nostrum
+laborem esse subuersuros, quae circumstantia quum potissimum in hoc angulo $\sic{2p-2r}$\note{Read $2q-2r$, the angle of which
+$\mu=-0,33318$ was just said.} locum inveniat, si forte hinc inaequalitas sensibilis in motum Lunae redundet, eam multo tutius et
+certius ex ipsis obseruationibus concludere licebit, si enim omnes reliquae inaequalitates recte se habeant, ex comparatione plurium
+obseruationum, interuallo sesquianni inter se distantium, facile dignoscere poterimus, quantum ista inaequalitas valere queat.
+
+\sect{519}
+Praetermisso ergo hoc ordine atque omnibus reliquis, quorum characteres infra $\frac1{40000}$ cadunt, huic capiti finem imponamus, eius
+vero loco ordinem $ii\kk$ supra non commemoratum pertractemus, quandoquidem eius character $ii\kk$ multo est maior et fere ad
+$\frac1{7000}$ assurgit, hocque modo omnes ordines expediverimus quorum characteres $\frac1{40000}$ superant, dummodo excipiamus
+ordinem $i^4$ ex quo nulla inaequalitas notabilis oriri potest, litterasque $\gZ$ et $Z$ huic capiti destinatas, ordini sequenti
+$ii\kk$ tribuamus.
+\rul
+
+\page[567]{551}\chap{CAPVT IV.}{EVOLVTIO AEQVATIONVM\\ ORDINIS $ii\kk$ PRO LITTERIS\\ $\gZ$ ET $Z$.}
+\sect{520}
+Partes annexae harum aequationum ex aequationibus generalibus facile colliguntur sequentes:
+\begin{align*}
+\text{I. }0=\ldots{}&+\gZ\gA+Z\gB+2\gU\gX\gC+(\gU X+U\gX)\gD\\
+&+2UX\gE+♄\gU(6\lambda-30.\lambda\gO+90.\lambda\gO^2-\sic{\tfrac{45}4}\nm\lambda O^2)\\
+&+♄U(\tfrac{15}2\lambda O-45.\lambda\gO O)\\
+&+♁(-\tfrac32\lambda+6\lambda\gO-15.\lambda\gO^2+\tfrac{15}4\lambda O^2)\\
+&+\tfrac34\gX(2\cs t+7.\cs(2p-t)-\cs(2p+t))\\
+&+\tfrac34X(-7.\sn(2p-t)+\sn(2p+t)).\\
+\text{II. }0=\ldots{}&+\gZ A+ZB+2\gU\gX C+(\gU X+U\gX)D\\
+&+2UXE+♄\gU(\tfrac{15}2\lambda O-45.\lambda\gO O)\\
+&+♄U(-\tfrac32\lambda+\tfrac{15}2\lambda\gO-\tfrac{45}2\lambda\gO^2+\tfrac{45}4\lambda O^2)\\
+&+♁(-\tfrac32\lambda O+\tfrac{15}2\lambda\gO O)\\
+&+\tfrac34\gX(-7.\sn(2p-t)+\sn(2p+t))\\
+&+\tfrac34X(2\cs t-7.\cs(2p-t)+\cs(2p+t))
+\end{align*}
+\nt{Read $\tfrac{45}2$, as in §.~515.}%
+\page[568]{552}vbi $♁=2\gp\gs$, coefficientes vero hic occurrentes, iam in capite penultimo euoluimus.
+
+\sect{521}
+Ante omnia igitur singula producta, quae hic occurrunt euolui conueniet, quae quidem nouem angulos in has tres classes distribuendos
+continebunt:
+\[\begin{array}{c|c|c}
+\text{I.}&\text{II.}&\text{III.}\\
+t&t-2r&t+2r\\
+2p-t&2p-t+2r&2p-t-2r\\
+2p+t&2p+t-2r&2p+t+2r
+\end{array}\]
+His notatis superiores formulas ordine \sic{petractabimus}\note{Read \emph{pertractabimus}.}:
+\pro{I. $2\gU\gX$ dat}
+\begin{align*}
+&+0,00392.\cs t-0,01484.\cs(2p-t)\\
+&\qquad+0,00160.\cs(2p+t)\\
+&-0,00206.\cs(t-2r)+0,00727.\cs(2p-t+2r)\\
+&\qquad-0,00076.\cs(2p+t-2r)\\
+&-0,00164.\cs(t+2r)+0,00736.\cs(2p-t-2r)\\
+&\qquad-0,00085.\cs(2p+t+2r)
+\end{align*}
+eius multiplicator
+\mlt{+537,635924+15,4425816.\cs2p}{+10,9813978.\sn2p.}
+
+\page[569]{553}\pro{II. $(\gU X+U\gX)$ dat}
+\begin{align*}
+&-0,04756.\sn t+0,00907.\sn(2p-t)\\
+&\qquad+0,00102.\sn(2p+t)\\
+&+0,02295.\sn(t-2r)-0,00902.\sn(2p-t+2r)\\
+&\qquad-0,00104.\sn(2p+t-2r)\\
+&+0,02443.\sn(t+2r)-0,00065.\sn(2p-t-2r)\\
+&\qquad+0,00114.\sn(2p+t+2r)
+\end{align*}
+eius multiplicator
+\mlt{+21,9627856.\sn2p}{-537,5635056-\sic{15,4452816}\nm.\cs2p}
+\nt{Read $15,4425816$, as on p.~552.}
+\pro{III. $2UX$ dat}
+\begin{align*}
+&+0,00081.\cs t-0,00409.\cs(2p-t)\\
+&\qquad+0,00409.\cs(2p+t)\\
+&-0,04845.\cs(t-2r)-0,01074.\cs(2p-t+2r)\\
+&\qquad-0,00785.\cs(2p+t-2r)\\
+&+0,04718.\cs(t+2r)+0,01716\,\cs(2p-t-2r)\\
+&\qquad+0,00143.\cs(2p+t+2r)
+\end{align*}
+eius multiplicator
+\mlt{-268,7817528-7,721290.\cs2p}{-8,2360446.\sn2p.}
+\pro{IV. $♄\gU$ dat}
+\begin{align*}
+&-0,00388.\cs t+0,01484.\cs(2p-t)\\
+&\qquad-0,00161.\cs(2p+t)\\
+&+0,00225.\cs(t-2r)-0,00736.\cs(2p-t+2r)\\
+&\qquad+0,00073.\cs(2p+t-2r)\\
+&+0,00162.\cs(t+2r)-0,00748.\cs(2p-t-2r)\\
+&\qquad+0,00087.\cs(2p+t+2r)
+\end{align*}
+\page[570]{554}eius multiplicator
+\mlt{+1075,55190+38,606454.\cs2p}{+13,726741.\sn2p.}
+\pro{V. $♄U$ dat}
+\begin{align*}
+&+0,09455.\sn t-0,01831.\sn(2p-t)\\
+&\qquad-0,00061.\sn(2p+t)\\
+&-0,04684\,\sn(t-2r)+0,01097.\sn(2p-t+2r)\\
+&\qquad+0,00214.\sn(2p+t-2r)\\
+&-0,04757.\sn(t+2r)+0,00731.\sn(2p-t-2r)\\
+&\qquad-0,00152.\sn(2p+t+2r)
+\end{align*}
+eius multiplicator
+\mlt{+13,726741.\sn2p}{-268,809950-9,651614.\cs2p.}
+\pro{VI. $♁$ dat}
+\begin{align*}
+&-0,00592.\cs t+0,10356.\cs(2p-t)\\
+&\qquad-0,03969.\cs(2p+t)\\
+&+0,01991.\cs(t-2r)+0,00678.\cs(2p-t+2r)\\
+&\qquad+0,03920.\cs(2p+t-2r)\\
+&-0,01690.\cs(t+2r)-0,10898.\cs(2p-t-2r)\\
+&\qquad-0,00093.\cs(2p+t+2r)
+\end{align*}
+\page[571]{555}eius multiplicator
+\mlt{-268,8518391-7,7212908.\cs2p}{-2,7453482.\sn2p.}
+Postremae partes aequationis primae dant:
+\begin{align*}
+&-0,28373.\cs t-1,29893.\cs(2p-t)\\
+&\qquad+0,20210.\cs(2p+t)\\
+&+0,06313.\cs(t-2r)+0,00256.\cs(2p-t+2r)\\
+&\qquad-0,19447.\cs(2p+t-2r)\\
+&+0,20288.\cs(t+2r)+1,28673.\cs(2p-t-2r)\\
+&\qquad-0,00002.\cs(2p+t+2r)
+\end{align*}
+Postremae partes secundae aequationis dant
+\begin{align*}
+&+0,12218.\sn t+1,29739\,\sn(2p-t)\\
+&\qquad-0,20373.\sn(2p+t)\\
+&+0,06307.\sn(t-2r)-0,00217.\sn(2p-t+2r)\\
+&\qquad+0,18515\,\sn(2p+t-2r)\\
+&-0,20028.\sn(t+2r)-1,29605.\sn(2p-t-2r)\\
+&\qquad+0,00002.\sn(2p+t+2r).
+\end{align*}
+Hae expressiones singulae manifeste in tres portiones distinguuntur, quas seorsim tractari conuenit.
+
+\page[572]{556}\head{Euolutio I. terminorum angulum $t$ simpliciter continentium.}
+\sect{522}
+Ex partibus cognitis primae aequationis eliciatur $\gM$ hoc modo:
+\begin{tab}{l|r|r|r}
+&t&2p-t&2p+t\\
+2\gU\gX(+537,63)\da&+2,10753&-7,97852&+0,86022\\ \ru{2-2}
+&-0,11459&&\\
+2\gU\gX(+15,442.\cs2p)&+0,01235&+0,03027&+0,03027\\ \ru{2-4}
+&+2,00529&-7,94825&+0,89049\\ \ru{2-4}
+(\gU X+U\gX)(+21.\sn2p)&+0,09960&-0,52227&+0,52227\\
+&+0,01120&&\\ \ru{2-2}
+&+0,11080&&\\ \ru{2-4}
+&+2,11609&-8,47052&+1,41276\\ \ru{2-4}
+2UX(-268,78)\da&-0,21772&+1,09932&-1,09932\\
+2UX(-7,721.\cs2p)&-0,00000&-0,00313&-0,00313\\ \ru{2-4}
+&&+1,09619&-1,10245\\ \ru{2-4}
+&+1,89837&-7,37433&+0,31031\\ \ru{2-4}
+♄\gU(+1075,55)\da&-4,17314&+15,96119&-1,73164\\
+&+0,28646&-0,07489&-0,07489\\
+♄\gU(+38,606.\cs2p)&-0,03108&&\\ \ru{2-4}
+&-3,91776&+15,88630&-1,80653\\ \ru{2-4}
+&-2,01939&+8,51197&-1,49622\\ \ru{2-4}
+♄U(+13,726.\sn2p)&-0,12567&+0,64893&-0,64893\\
+&-0,00419&&\\ \ru{2-2}
+&-0,12986&&\\ \ru{2-4}
+&-2,14925&+9,16090&-2,14515\\ \ru{2-4}
+♁(-268,85)\da\da&+1,59160&-27,84229&+10,67027\\
+♁(-7,721.\cs2p)&-0,40008&+0,02287&+0,02287\\
+&\sic{-0,15334}\nm&&\\ \ru{2-4}
+&+1,03818&-27,81942&+10,69314\\ \ru{2-4}
+&-1,11107&-18,65852&+8,54799\\ \ru{2-4}
+\hfill\T{Pars post.}&-0,28373&-1,29893&+0,20210\\ \ru{2-4}
+\hfill\gM=&-1,39480&-19,95745&+8,75009
+\end{tab}
+\nt{The sign should be $+$: in $♁$ the coefficient of $\cos(2p+t)$ is $-0,03969$, and $-7,721\times-0,03969$ is positive (compare
+the same row in §.~530). The slip goes on: $\gM$ should be $-1,08812$, and in §.~524 the numerator $+4,0060$, $\gN=+0,0227$,
+$N=-0,4987$. For the effect on the result see the note to §.~528.}
+
+\page[573]{557}\sect{523}
+Eodem modo ex secunda aequatione eliciamus $M$:
+\begin{tab}{l|r|r|r}
+&t&2p-t&2p+t\\
+2\gU\gX(+10,981.\sn2p)&-0,08148&+0,02152&+0,02152\\
+&-0,00879&&\\ \ru{2-2}
+&-0,09027&&\\ \ru{2-4}
+(\gU X+U\gX)(-537,56.)&+25,56651&-4,87570&-0,54831\\
+&+0,07003&-0,36723&+0,36723\\
+(\gU X+U\gX)(-15,44.\cs2p)&-0,00788&&\\ \ru{2-4}
+&+25,62866&-5,24293&-0,18108\\ \ru{2-4}
+&+25,53839&-5,22141&-0,15956\\ \ru{2-4}
+2UX(-8,236.\sn2p)&+0,03368&-0,00334&-0,00334\\ \ru{2-4}
+&+25,57207&-5,22475&-0,16290\\ \ru{2-4}
+♄\gU(+13,72.\sn2p)&+0,10185&-0,02663&-0,02663\\
+&+0,01105&&\\ \ru{2-2}
+&+0,11290&&\\ \ru{2-4}
+&+25,68497&-5,25138&-0,18953\\ \ru{2-4}
+♄U(-268,809.)\da&-25,41597&+4,92191&+0,16397\\
+&-0,08836&+0,45628&-0,45628\\
+♄U(-9,65.\cs2p)&+0,00294&&\\ \ru{2-4}
+&-25,50139&+5,37819&-0,29231\\ \ru{2-4}
+&+0,18358&+0,12681&-0,48184\\ \ru{2-4}
+♁(-2,745.\sn2p)&-0,14215&+0,00812&+0,00812\\
+&-0,05448&&\\ \ru{2-2}
+&-0,19663&&\\ \ru{2-4}
+&-0,01305&+0,13493&-0,47372\\ \ru{2-4}
+\hfill\T{Pars poster.}&+0,12218&+1,29739&-0,20373\\ \ru{2-4}
+\hfill M=&+0,10913&+1,43232&-0,67745
+\end{tab}
+
+\page[574]{558}\sect{524}
+Quoniam elementa numerica iam supra Capite VII. sunt tradita, hinc statim quaeramus litteras $\gN$ et $N$:
+\begin{tab}{r|r|r|r}
+&t&2p-t&2p+t\\
+\T{L. }M&+9,0379442&+0,1560400&-9,8308772\\
+\T{L.}\qm&+1,4271258&+0,0516847&+0,0165527\\ \ru{2-4}
+\T{L.}\qM{M}&+0,4650700&+0,2077247&-9,8474299\\
+\qM{M}&+2,9179&+1,6133&-0,7037\\
+-\gM&+1,3948&+19,9574&-8,7501\\ \ru{2-4}
+\T{Numer.}&+4,3127&+21,5707&-9,4538\\
+\T{L. Num.}&+0,6347492&+1,3338642&-0,9756064\\
+\T{L. den.}&+2,2460771&\sic{-2,5722026}\nm&-2,6859274\\ \ru{2-4}
+\T{Log. }\gN&+8,3886721&-8,7616616&+8,2896790\\
+\T{L.}\qm&+1,4271258&+0,0516847&+0,0165527\\ \ru{2-4}
+\T{L. P. II.}&+9,8157979&-8,8133463&+8,3062317\\
+\T{Log. }M&+9,0379442&+0,1560400&-9,8308772\\
+\T{Log. }\mu^2&&\sic{+2,7408822}&+2,8211442\\ \ru{2-4}
+\T{L. P. I.}&+9,0379442&+7,4151578&-7,0097330\\
+\T{P. I.}&+0,1091&+0,0026&-0,0010\\
+-\T{P. II.}&-0,6543&+0,0651&-0,0202\\ \ru{2-4}
+N&-0,5452&+0,0677&-0,0212\\
+\gN&+0,0244&-0,0577&+0,0195
+\end{tab}
+\nt{In Chapter VII (p.~299) $\text{Log. }\mu^2=2,7508822$ for this angle, which is twice $1,3754411$, and the logarithm of the
+denominator is $-2,5868753$. Here a wrong $\mu^2$ has been used, and the denominator $-373,4$ instead of $-386,3$; so in §.~526
+too.}
+
+\page[575]{559}\sect{525}
+Pro partibus autem incognitis statuamus
+\begin{align*}
+\gZ&=\beta.\cs t+\gamma.\cs(2p-t)+\delta.\cs(2p+t)\\
+Z&=b.\sn t+c.\sn(2p-t)+d\,\sn(2p+t)
+\end{align*}
+vnde quaeramus litteras $\gM'$ et $M'$:
+\pro{Pro $\gM'$.}
+\begin{tab}{l|r|r|r}
+&\cs t&\cs(2p-t)&\cs(2p+t)\\
+\gZ(-9,221.\cs2p)=&-4,61064.(\gamma+\delta)&-4,61064\,\beta&-4,61064.\beta\\
+\gZ(+0,02644)=&+0,02644.\beta&+0,02644\,\gamma&+0,02644.\delta\\
+Z(-3,990.\sn2p)=&-1,99534.(c+d)&-1,99534.b&-1,99534.b
+\end{tab}
+\pro{Pro $M'$.}
+\begin{tab}{l|r|r|r}
+&\sn t&\sn(2p-t)&\sn(2p+t)\\
+\gZ(-3,990.\,\sic{\cs}\nm2p)=&-1,995.(\gamma-\delta)&-1,995.\beta&-1,995.\beta\\
+Z(+5,360.\cs2p)=&-2,680.(c-d)&-2,680\,b&+2,680.b\\
+Z(-0,0272.)=&-0,0272.b&-0,0272.c&-0,0272.d
+\end{tab}
+\nt{Read $\operatorname{sin.}$, as in §.~510 and as the products show.}
+
+\page[576]{560}\sect{526}
+Euoluamus igitur vt hactenus secundum angulum $(2p-t)$:
+\begin{tab}{r|r|r|r|r}
+&\beta&b&\gamma&c\\
+\T{L. }M'&-0,3000187&-0,4281870&&-8,43515\\
+\T{L.}\qm&+0,0516847&+0,0516847&&+0,05168\\ \ru{2-3}\ru{5-5}
+\T{L}\qM{M}&-0,3517034&-0,4798717&&-8,48683\\
+\qM{M'}&-2,2475&-3,0191&&-0,0307\\
+-\gM'&+4,6106&+1,9953&-0,0264&\\ \ru{2-5}
+\T{Numer.}&+2,3631&-1,0238&-0,0264&-0,0307\\
+\T{L.Num.}&+0,3734821&-0,0102151&-8,42160&-8,48683\\
+\T{L. Den.}&-2,5722026&-2,5722026&-2,57220&-2,57220\\ \ru{2-5}
+\T{Log. }\gN'&-7,8012795&+7,4380125&+5,84940&+5,91463\\
+\T{L.}\qm&+0,0516847&+0,0516847&+0,05168&+0,05168\\ \ru{2-5}
+\T{L. P. II.}&-7,8529642&+7,4896972&+5,90108&+5,96631\\
+\T{Log. }M'&-0,3000187&-0,4281870&&-8,43515\\
+\T{Log. }\mu^2&+2,7408822&+2,7408822&&+2,74088\\ \ru{2-3}\ru{5-5}
+\T{L. P. I.}&-7,5591365&-7,6873048&&-5,69427\\
+\T{P. I.}&-0,0036&-0,0049&&-0,00005\\
+-\T{P. II.}&+0,0071&-0,0031&-0,00008&-0,00009\\ \ru{2-5}
+N'&+0,0035&-0,0080&-0,00008&-0,00014\\
+\gN'&-0,0063&+0,0027&+0,00007&+0,00008
+\end{tab}
+\begin{align*}
+\text{hinc }\gamma&=-0,0577-0,0063.\,\beta+0,0027.\,b\\
+c&=+0,0677+0,0035\,\beta-0,0080.\,b
+\end{align*}
+impune enim bina postrema membra omittere licet.
+
+\page[577]{561}\sect{527}
+In sequente ergo calculo statim, multo magis binas postremas columnas omittere poterimus:
+\pro{Pro angulo $(2p+t)$}
+\begin{tab}{r|r|r}
+&\beta&b\\
+\T{L. }M'&-0,3000187&+0,4281870\\
+\T{L.}\qm&+0,0165527&+0,0165527\\ \ru{2-3}
+\T{L}\qM{M'}&-0,3165714&+0,4447397\\
+\qM{M'}&-2,0729&+2,7844\\
+-\gM'&+4,6106&+1,9953\\ \ru{2-3}
+\T{Numer.}&+2,5377&+4,7797\\
+\T{L.Num.}&+0,4044403&+0,6794097\\
+\T{L. Den.}&-2,6859274&-2,6859274\\ \ru{2-3}
+\T{L. }\gN'&-7,7185129&-7,9934823\\
+\T{L.}\qm&+0,0165527&+0,0165527\\ \ru{2-3}
+\T{L. P. II.}&-7,7350656&-8,0100350\\
+\T{Log. }M'&-0,3000187&+0,4281870\\
+\T{Log. }\mu^2&+2,8211442&+2,8211442\\ \ru{2-3}
+\T{L. P. I.}&-7,4788745&+7,6070428\\
+\T{Pars I.}&-0,0030&+0,0040\\
+-\T{P. II.}&+0,0054&+0,0102\\ \ru{2-3}
+N'&+0,0024&+0,0142\\
+\gN'&-0,0052&-0,0099
+\end{tab}
+
+\noindent\page[578]{562}hinc
+\begin{align*}
+\delta&=+0,0195-0,0052.\,\beta-0,0099.\,b\\
+d&=-0,0212+0,0024.\,\beta+0,0142.\,b
+\end{align*}
+
+\sect{528}
+Quum iam hinc sit
+\begin{align*}
+\gamma+\delta&=-0,0382-0,0115.\,\beta-0,0072.\,b;\\
+\gamma-\delta&=-0,0772-0,0011.\,\beta+0,0126.\,b;\\
+c+d&=+0,0465+0,0059.\,\beta+0,0062.\,b;\\
+c-d&=+0,0889+0,0011.\,\beta-0,0222.\,b;
+\end{align*}
+pro angulo primo $t$ reperimus
+\begin{align*}
+\gM'&=+0,0833+0,0412.\,\beta+0,0211.\,b\\
+M'&=-0,0842-0,0007.\,\beta+\sic{0,0344}\nm.\,b.
+\end{align*}
+\nt{The term $-0,0272.b$ of §.~525 has been left out here: read $+0,0072.b$ (the corresponding term is counted in §§. 513, 537 and
+546). With the slips of §§. 522, 524 and 528 put right the equations give $\beta=+0,0096$, $\gamma=-0,0565$, $\delta=+0,0217$,
+$b=-0,2314$, $c=+0,0673$, $d=-0,0245$.}
+
+\page[579]{563}\sect{529}
+His igitur quaeramus respondentes $\gN'$ et $N'$:
+\pro{Pro angulo $t$.}
+\begin{tab}{r|r|r|r}
+&\T{1.}&\beta&b\\
+\T{Log. }M'&-8,9253121&-6,8450980&+8,5365584\\
+\T{L.}\qm&+1,4271258&+1,4271258&+1,4271258\\ \ru{2-4}
+\T{L.}\qM{M'}&-0,3524379&-8,2722238&+9,9636842\\
+\qM{M'}&-2,2513&-0,0187&+0,9197\\
+-\gM'&-0,0833&-0,0412&-0,0211\\ \ru{2-4}
+\T{Numer.}&-2,3346&-0,0599&+0,8986\\
+\T{L.Num.}&-0,3682125&-8,7774268&+9,9535664\\
+\T{L. Den.}&+2,2460771&+2,2460771&+2,2460771\\ \ru{2-4}
+\T{L. }\gN'&-8,1221354&-6,5313497&+7,7074893\\
+\T{L.}\qm&+1,4271258&+1,4271258&+1,4271258\\ \ru{2-4}
+\T{L. P. II}&-9,5492612&-7,9584755&+9,1346151\\
+\T{L. P. I.}&-8,92531&-6,84509&+8,53655\\
+\T{P. I.}&-0,0842&-0,0007&+0,0344\\
+-\T{P. II.}&+0,3542&+0,0091&-0,1363\\ \ru{2-4}
+N'&+0,2700&+0,0084&-0,1019\\
+\gN'&-0,0133&-0,0003&+0,0051
+\end{tab}
+
+\noindent\page[580]{564}Hinc
+\begin{align*}
+\beta&=+0,0111-0,0003.\,\beta+0,0051.\,b\\
+b&=-0,2752+0,0084.\,\beta-0,1019.\,b
+\end{align*}
+ex priori fit
+\[\beta=+0,0111+0,0051.\,b,\]
+qui valor in altera substitutus praebet
+\[b=-0,2751-0,1019.\,b,\]
+vnde colligitur
+\begin{gather*}
+b=-0,2496;\text{ ideoque }\beta=+0,0098;\\
+\gamma=-0,0584;\ c=+0,0697;\\
+\delta=+0,0220;\ d=-0,0247;
+\end{gather*}
+ita vt haec euolutio prima nobis exhibeat:
+\begin{align*}
+\gZ&=+0,0098.\cs t-0,0584.\cs(2p-t)\\
+&\qquad+0,0220.\cs(2p+t)\\
+Z&=-0,2496.\sn t+0,0697.\sn(2p-t)\\
+&\qquad-0,0247.\sn(2p+t).
+\end{align*}
+
+\page[581]{565}\head{II. Euolutio terminorum angulum $(t-2r)$ inuoluentium.}
+\sect{530}
+Hinc igitur superiorum formularum partes secundas sumimus, ac primo quidem ex priori aequatione colligamus litteram $\gM$:
+\begin{tab}{l|r|r|r}
+&t-2r&2p-t+2r&2p+t-2r\\
+2\gU\gX(537,63)\da&-1,10753&+3,90861&-0,40860\\
+&+0,05613&-0,01591&-0,01591\\
+2\gU\gX(+15,442.\cs2p)&-0,00587&&\\ \ru{2-4}
+&-1,05727&+3,89270&-0,42451\\ \ru{2-4}
+(\gU X+U\gX)(21.\sn2p)&-0,09905&+0,25202&-0,25202\\
+&-0,01142&&\\ \ru{2-2}
+&-0,11047&&\\ \ru{2-4}
+&-1,16774&+4,14472&-0,67652\\ \ru{2-4}
+2UX(-268,78)\da&+13,02247&+2,88672&+2,10994\\
+&+0,04149&+0,18718&+0,18718\\
+2UX(-7,721.\cs2p)&+0,03033&&\\ \ru{2-4}
+&+13,09429&+3,07390&+2,29712\\ \ru{2-4}
+&+11,92655&+7,21862&+1,62060\\ \ru{2-4}
+♄\gU(+1075,55)\da&+2,41999&-7,91606&+0,78515\\
+&-0,14207&+0,04343&+0,04343\\
+♄\gU(+38,606.\cs2p)&+0,01409&&\\ \ru{2-4}
+&+2,29201&-7,87263&+0,82858\\ \ru{2-4}
+&+14,21856&-0,65401&+2,44918\\ \ru{2-4}
+♄U(+13,726.\sn2p)&+0,07529&-0,32148&+0,32148\\
+&+0,01469&&\\ \ru{2-2}
+&+0,08998&&\\ \ru{2-4}
+&+14,30854&-0,97549&+2,77066\\ \ru{2-4}
+♁(-268,85)\da&-5,35284&-1,82282&-10,53899\\
+&-0,02619&-0,07692&-0,07692\\
+♁(-7,72.\cs2p)&-0,15144&&\\ \ru{2-4}
+&-5,53047&-1,89974&-10,61591\\ \ru{2-4}
+&+8,77807&-2,87523&-7,84525\\ \ru{2-4}
+\hfill\T{Part. poster.}&+0,06313&+0,00256&-0,19447\\ \ru{2-4}
+\hfill\gM=&+8,84120&-2,87267&-8,03972
+\end{tab}
+
+\page[582]{566}\sect{531}
+Simili modo ex secunda aequatione elicimus $M$:
+\begin{tab}{l|r|r|r}
+&t-2r&2p-t+2r&2p+t-2r\\
+2\gU\gX(+10,98.\sn2p)&+0,03991&-0,01131&-0,01131\\
+&+0,00417&&\\ \ru{2-2}
+&+0,04408&&\\ \ru{2-4}
+(\gU X+U\gX)(-537,56)&-12,33709&+4,84882&+0,55906\\
+&-0,06964&+0,17721&-0,17721\\
+(\gU X+U\gX)(-15,44.\mathrm{cs.}2p)&+0,00803&&\\ \ru{2-4}
+&-12,39870&+5,02603&+0,38185\\ \ru{2-4}
+&-12,35462&+5,01472&+0,37054\\ \ru{2-4}
+2UX(-8,236.\sn2p)&+0,04423&+0,19952&+0,19952\\
+&-0,03233&&\\ \ru{2-2}
+&+0,01190&&\\ \ru{2-4}
+&-12,34272&+5,21424&+0,57006\\ \ru{2-4}
+♄\gU(+13,726.\sn2p)&-0,05051&+0,01544&+0,01544\\
+&-0,00501&&\\ \ru{2-2}
+&-0,05552&&\\ \ru{2-4}
+&-12,39824&+5,22968&+0,58550\\ \ru{2-4}
+♄U(-268,809)\da&+12,59106&-2,94884&-0,57525\\
+&+0,05294&-0,22604&+0,22604\\
+♄U(-9,651.\cs2p)&-0,01032&&\\ \ru{2-4}
+&+12,63368&-3,17488&-0,34921\\ \ru{2-4}
+&+0,23544&+2,05480&+0,23629\\ \ru{2-4}
+♁(-2,745.\sn2p)&-0,01044&-0,02733&-0,02733\\
+&+0,05381&&\\ \ru{2-2}
+&+0,04337&&\\ \ru{2-4}
+&+0,27881&+2,02747&+0,20896\\
+\hfill\T{Part. poster.}&+0,06307&-0,00217&+0,18515\\ \ru{2-4}
+\hfill M=&+0,34188&+2,02530&+0,39411
+\end{tab}
+
+\page[583]{567}\sect{532}
+Euoluantur iam pro his angulis elementa numerica:
+\begin{tab}{r|r|r|r}
+\omega=&t-2r&2p-t+2r&2p+t-2r\\
+\mu=&1-2l&2m-1+2l&2m+1-2l\\
+\T{seu }\mu=&-25,84526&+50,58310&-1,10742\\
+\T{Log. }\mu=&-1,4123792&+1,7040055&-0,0443123\\
+\T{Log.}2(m+1)=&+1,4271258&+1,4271258&+1,4271258\\ \ru{2-4}
+\T{Log. }\qm=&-0,0147466&+9,7231203&-1,3828135\\
+\T{Log. }\mu^2=&\sic{-2,8247584}\nm&+3,4080110&+0,0886246\\
+\lambda-2=&177,22893&177,22893&177,22893\\
+-\mu^2=&-667,97275&-2558,65059&-1,22638\\ \ru{2-4}
+\T{Denom.}=&-490,74382&-2381,42166&\sic{-176,00255}\nm
+\end{tab}
+\addtocounter{footnote}{-1}\footnotetext{\textit{The sign $-$, which marks the logarithm of a negative number, should be $+$; so
+in §.~538.}}%
+\stepcounter{footnote}\footnotetext{\textit{Read $+176,00255$; the following calculation has the right sign.}}
+
+\page[584]{568}\sect{533}
+Horum elementorum ope determinemus litteras $\gN$ et $N$ pro binis angulis posterioribus:
+\begin{tab}{r|r|r}
+\T{L. }M&+0,3064894&+9,5956175\\
+\T{L.}\qm&+9,7231203&-1,3828135\\ \ru{2-3}
+\T{L.}\qM{M}&+0,0296097&-0,9784310\\
+\qM{M}&+1,07056&-9,51549\\
+-\gM&+2,87267&+8,03972\\ \ru{2-3}
+\T{Numer.}&+3,94323&-1,47577\\
+\T{L.Num.}&+0,5958521&-0,1690192\\
+\T{L. Den.}&-3,3768361&+2,2455189\\ \ru{2-3}
+\T{L. }\gN&-7,2190160&-7,9235003\\
+\T{L.}\qm&+9,7231203&-1,3828135\\ \ru{2-3}
+\T{L. P. II.}&-6,9421363&+9,3063138\\
+\T{L. }M&+0,3064894&+9,5956175\\
+\T{L. }\mu^2&+3,4080110&+0,0886246\\ \ru{2-3}
+\T{L. P. I.}&+6,8984784&+9,5069929\\
+\T{P. I.}&+0,0008&+0,3214\\
+-\T{P. II.}&+0,0009&-0,2025\\ \ru{2-3}
+N&+0,0017&+0,1189\\
+\T{at }\gN&-0,0017&-0,0084
+\end{tab}
+
+\page[585]{569}\sect{534}
+Pro partibus incognitis ponamus vt hactenus:
+\begin{align*}
+\gZ&=\beta.\cs(t-2r)+\gamma.\cs(2p-t+2r)\\
+&\qquad+\delta.\cs(2p+t-2r)\\
+Z&=b.\sn(t-2r)+c.\sn(2p-t+2r)\\
+&\qquad+d.\sn(2p+t-2r)
+\end{align*}
+vnde quaeramus litteras $\gM'$ et $M'$:
+\pro{Pro $\gM'$:}
+\begin{tab}{l|r|r|r}
+&\cs(t-2r)&\mathrm{cs.}(2p-t+2r)&\cs(2p+t-2r)\\
+\gZ(-9,221.\cs2p)&-4,6106.(\gamma+\delta)&-4,6106.\beta&-4,6106\,\beta\\
+\gZ(+0,0264)&+0,0264.\beta&+0,0264\,\gamma&+0,0264.\delta\\
+Z(-3,990.\sn2p)&-1,995.(c+d)&-1,995.b&-1,995.b
+\end{tab}
+\pro{Pro $M'$:}
+\begin{tab}{l|r|r|r}
+&\sn(t-2r)&\mathrm{si.}(2p-t+2r)&\mathrm{si.}(2p+t-2r)\\
+\gZ(-3,990.\sn2p)&-1,995.(\gamma-\delta)&-1,995.\beta&-1,995.\beta\\
+Z(+5,360.\cs2p)&-2,6803.(c-d)&-2,6803.b&+2,6803.b\\
+Z(-0,0272)&-0,0272.b&-0,0272.c&-0,0272.d
+\end{tab}
+
+\page[586]{570}\sect{535}
+Hinc calculum litterarum $\gN'$ et $N'$ incipiamus ab angulo postremo
+\pro{$2p+t-2r$.}
+\begin{tab}{r|r|r|r|r}
+&\beta&b&\delta&d\\
+\T{Log. }M'&-0,3000187&+0,4281870&&-8,4351545\\
+\T{L.}\qm&-1,3828135&-1,3828135&&-1,3828135\\ \ru{2-3}\ru{5-5}
+\T{l.}\qM{M'}&+1,6828322&-1,8110005&&+9,8179680\\
+\qM{M'}&+48,17616&-64,71434&&+0,65761\\
+-\gM'&+4,61064&+1,99534&-0,02644&\\ \ru{2-5}
+\T{Num.}&+52,78680&-62,71900&-0,02644&+0,65761\\
+\T{L.Num.}&+1,7225253&-1,7973991&-8,4216039&+9,8179680\\
+\T{L. Den.}&+2,2455189&+2,2455189&+2,2455189&+2,2455189\\ \ru{2-5}
+\T{Log. }\gN'&+9,4770064&-9,5518802&-6,1760850&+7,5724491\\
+\T{L.}\qm&-1,3828135&-1,3828135&-1,3828135&-1,3828135\\ \ru{2-5}
+\T{L. P. II.}&-0,8598199&+0,9346937&+7,5588985&-8,9552626\\
+\T{Log. }M'&-0,3000187&+0,4281870&&-8,4351545\\
+\T{Log. }\mu^2&+0,0886246&+0,0886246&&+0,0886246\\ \ru{2-3}\ru{5-5}
+\T{Log. P. I.}&-0,2113941&+0,3395624&&-8,3465299\\
+\T{P. I.}&-1,62702&+2,18556&&-0,02221\\
+\sic{\T{P. II.}}\nm&+7,24135&-8,60387&-0,00362&+0,09021\\ \ru{2-5}
+N'&+5,6143&-6,4183&-0,0036&+0,0680\\
+\gN'&+0,2999&-0,3564&-0,0002&+0,0038
+\end{tab}
+\nt{Read $-\text{P. II.}$, as in the other tables.}
+hinc
+\begin{align*}
+\delta&=-0,0084+0,2999\,\beta-0,3564.b-0,0002\,\delta+0,0038.d\\
+d&=+0,1189+5,6143.\beta-6,4183.b-0,0036.\delta+0,0680.d
+\end{align*}
+\page[587]{571}vnde concludimus
+\begin{align*}
+\delta&=-0,0079+0,3226.\,\beta-0,3825.\,b\\
+d&=+0,1279+6,0225.\,\beta-6,8852.\,b.
+\end{align*}
+
+\sect{536}
+Eodem modo tractemus secundum angulum $2p-t+2r$, vbi facile patet binas postremas columnas $\gamma$ et $c$ praetermitti posse:
+\begin{tab}{r|r|r}
+&\beta&b\\
+\T{L. }M'&-0,3000187&-0,4281870\\
+\T{L.}\qm&+9,7231203&+9,7231203\\ \ru{2-3}
+\T{l.}\qM{M'}&-0,0231390&-0,1513073\\
+\qM{M'}&-1,0547&-1,4168\\
+-\gM'&+4,6106&+1,9953\\ \ru{2-3}
+\T{Numer.}&+3,5559&+0,5785\\
+\T{L.Num.}&+0,5509495&+9,7623034\\
+\T{L. Den.}&-3,3768361&-3,3768361\\ \ru{2-3}
+\T{Log. }\gN'&-7,1741134&-6,3854673\\
+\T{L.}\qm&+9,7231203&+9,7231203\\ \ru{2-3}
+\T{L. P II.}&-6,8972337&-6,1085876\\
+\T{Log. }M'&-0,3000187&-0,4281870\\
+\T{Log. }\mu^2&+3,4080110&+3,4080110\\ \ru{2-3}
+\T{L. P. I.}&-6,8920077&-7,0201760\\
+\T{P. I.}&-0,0008&-0,0010\\
+-\T{P. II.}&+0,0008&+0,0001\\ \ru{2-3}
+N'&-0,0000&-0,0009\\
+\gN'&-0,0015&-0,0002
+\end{tab}
+
+\noindent\page[588]{572}hinc
+\begin{align*}
+\gamma&=-0,0017-0,0015.\,\beta-0,0002.b\\
+c&=+0,0017+0,0000.\,\beta-0,0009.\,b.
+\end{align*}
+
+\sect{537}
+Quum igitur nunc habeamus:
+\begin{align*}
+\gamma+\delta&=-0,0096+0,3211.\,\beta-0,3827.\,b\\
+\gamma-\delta&=+0,0062-0,3241.\,\beta+0,3823.\,b\\
+c+d&=+0,1296+6,0225.\,\beta-6,8861.\,b\\
+c-d&=-0,1262-6,0225.\,\beta+6,8843.\,b
+\end{align*}
+reperiemus pro angulo primo $t-2r$
+\begin{align*}
+\gM+\gM'&=+8,62686-13,47102.\,\beta\\
+&\qquad+15,50467.\,b
+\intertext{et}
+M+M'&=+0,66777+16,78893.\,\beta\\
+&\qquad-19,24220.\,b.
+\end{align*}
+
+\page[589]{573}\sect{538}
+His ergo valoribus sequens calculus superstruatur pro angulo $t-2r$.
+\begin{tab}{r|r|r|r}
+&\T{1.}&\beta&b\\
+\T{L. }M&+9,8246334&\sic{+1,2240233}\nm&-1,2842547\\
+\T{L.}\qm&-0,0147466&-0,0147466&-0,0147466\\ \ru{2-4}
+\T{l.}\qM{M}&-9,8393800&-1,2387699&+1,2990013\\
+\qM{M}&-0,69085&-17,32886&+19,90679\\
+-\gM&-8,62686&+13,47102&-15,50467\\ \ru{2-4}
+\T{Num.}&-9,31771&-3,85784&+4,40212\\
+\T{L.Num.}&-0,9693092&-0,5863443&+0,6436619\\
+\T{L. Den.}&-2,6908549&-2,6908549&-2,6908549\\ \ru{2-4}
+\T{L. }\gN&+8,2784543&+7,8954894&-7,9528070\\
+\T{L.}\qm&-0,0147466&-0,0147466&-0,0147466\\ \ru{2-4}
+\T{L. P. II.}&-8,2932009&-7,9102360&+7,9675536\\
+\T{L. }M&+9,8246334&+1,2240233&-1,2842547\\
+\T{L. }\mu^2&+2,8247584&+2,8247584&+2,8247584\\ \ru{2-4}
+\T{L. P. I.}&+6,9998750&+8,3992649&-8,4594963\\
+\T{P. I.}&+0,0010&+0,0251&-0,0288\\
+-\T{P. II.}&+0,0196&+0,0082&\sic{-0,0073}\nm\\ \ru{2-4}
+N&+0,0206&+0,0333&-0,0381\\
+\gN&+0,0190&+0,0079&-0,0090
+\end{tab}
+\addtocounter{footnote}{-1}\footnotetext{\textit{The logarithm of $16,78893$ is $1,2250230$; the calculation goes on with the wrong one,
+which changes $17,36886$ into $17,32886$, without effect worth notice.}}%
+\stepcounter{footnote}\footnotetext{\textit{Read $-0,0093$, as the logarithm above and the sum below require.}}
+
+\noindent\page[590]{574}hinc
+\begin{align*}
+\beta&=+0,0190+0,0079.\,\beta-0,0090.\,b\text{ et}\\
+b&=+0,0206+0,0333.\,\beta-0,0381.\,b
+\end{align*}
+ex posteriori deducimus
+\[b=+0,0198+0,0321.\,\beta,\]
+qui valor in prima substitutus praebet
+\[\beta=+0,0188+0,0076.\,\beta,\]
+vnde
+\[\beta=+0,0189\text{ et }b=+0,0204,\]
+vnde sequentes deducuntur valores:
+\begin{align*}
+\gamma&=-0,0017;\ c=+0,0017;\\
+\delta&=-0,0096;\ d=+0,1016.
+\end{align*}
+ita vt haec secunda euolutio nobis suppeditet:
+\begin{align*}
+\gZ&=+0,0189.\cs(t-2r)-0,0017.\cs(2p-t+2r)\\
+&\qquad-0,0096.\cs(2p+t-2r)\\
+Z&=+0,0204.\sn(t-2r)+0,0017.\sn(2p-t+2r)\\
+&\qquad+0,1016.\sn(2p+t-2r).
+\end{align*}
+
+\page[591]{575}\head{III. Euolutio terminorum angulum $t+2r$ inuoluentium.}
+\sect{539}
+Calculus pro litteris $\gM$ ita se habet:
+\begin{tab}{l|r|r|r}
+&t+2r&2p-t-2r&2p+t+2r\\
+2\gU\gX(+537,63)\da&-0,88172&+3,95700&-0,45699\\
+&+0,05683&-0,01266&-0,01266\\
+2\gU\gX(+15,442.\cs2p)&-0,00656&&\\ \ru{2-4}
+&-0,83145&+3,94434&-0,46965\\ \ru{2-4}
+(\gU X+U\gX)(+21.\sn2p)&-0,00714&+0,26828&-0,26828\\
+&+0,01252&&\\ \ru{2-2}
+&+0,00538&&\\ \ru{2-4}
+&-0,82607&+4,21262&-0,73793\\ \ru{2-4}
+2UX(-268,78)\da&-12,68110&-4,61230&-0,38436\\
+&-0,06629&-0,18227&-0,18227\\
+2UX(-7,721.\cs2p)&-0,00553&&\\ \ru{2-4}
+&-12,75292&-4,79457&-0,56663\\ \ru{2-4}
+&-13,57899&-0,58195&-1,30456\\ \ru{2-4}
+♄\gU(+1075,55)\da&+1,74239&-8,04513&+0,93573\\
+&-0,14439&+0,03127&+0,03127\\
+♄\gU(+38,606.\cs2p)&+0,01679&&\\ \ru{2-4}
+&+1,61479&-8,01386&+0,96700\\ \ru{2-4}
+&-11,96420&-8,59581&-0,33756\\ \ru{2-4}
+♄U(+13,726.\sn2p)&+0,05017&-0,32649&+0,32649\\
+&-0,01043&&\\ \ru{2-2}
+&+0,03974&&\\ \ru{2-4}
+&-11,92446&\sic{-8,62230}\nm&-0,01107\\ \ru{2-4}
+♁(-268,85)\da\da&+4,54359&+29,29945&+0,25003\\
+♁(-7,721.\cs2p)&+0,42102&+0,06529&+0,06529\\
+&+0,00359&&\\ \ru{2-4}
+&+4,96820&+29,36474&+0,31532\\ \ru{2-4}
+&-6,95626&+20,74244&+0,30425\\ \ru{2-4}
+\hfill\T{Pars post.}&+0,20288&+1,28673&-0,00002\\ \ru{2-4}
+\hfill\gM=&-6,75338&+22,02917&+0,30423
+\end{tab}
+\nt{The sum is $-8,92230$, so that $\gM$ should be $+21,72917$; in the result $\gamma$ and $c$ become $+0,0306$ and $-0,0603$
+instead of $+0,0288$ and $-0,0755$.}
+
+\page[592]{576}\sect{540}
+Simili modo sequens calculus se habebit pro $M$:
+\begin{tab}{l|r|r|r}
+&t+2r&2p-t-2r&2p+t+2r\\
+2\gU\gX(+10,981.\sn2p)&+0,04041&-0,00900&-0,00900\\
+&+0,00467&&\\ \ru{2-2}
+&+0,04508&&\\ \ru{2-4}
+(\gU X+U\gX)(-537,56.)&-13,13268&+0,34942&-0,61282\\
+&-0,00502&+0,18863&-0,18863\\
+(\gU X+U\gX)(-15,44\,\cs2p)&-0,00880&&\\ \ru{2-4}
+&-13,14650&+0,53805&-0,80145\\ \ru{2-4}
+&-13,10142&+0,52905&-0,81045\\ \ru{2-4}
+2UX(-8,236.\sn2p)&-0,07066&-0,19429&-0,19429\\
+&+0,00589&&\\ \ru{2-2}
+&-0,06477&&\\ \ru{2-4}
+&-13,16619&+0,33476&-1,00474\\ \ru{2-4}
+♄\gU(+13,72.\sn2p)&-0,05134&+0,01112&+0,01112\\
+&-0,00597&&\\ \ru{2-2}
+&-0,05731&&\\ \ru{2-4}
+&-13,22350&+0,34588&-0,99362\\ \ru{2-4}
+♄U(-268,809.)\da&+12,78729&-1,96500&+0,40859\\
+&+0,03528&-0,22957&+0,22957\\
+♄U(-9,65.\cs2p)&+0,00734&&\\ \ru{2-4}
+&+12,82991&-2,19457&\sic{+0,53816}\nm\\ \ru{3-4}
+&-0,39359&-1,84869&-0,45546\\ \ru{2-4}
+♁(-2,745.\sn2p)&+0,14959&+0,02320&+0,02320\\
+&-0,00128&&\\ \ru{2-2}
+&+0,14831&&\\ \ru{2-4}
+&-0,24528&-1,82549&-0,43226\\ \ru{2-4}
+\hfill\T{Pars poster.}&-0,20028&-1,29605&+0,00002\\ \ru{2-4}
+\hfill M=&-0,44556&-3,12154&-0,43224
+\end{tab}
+\nt{The sum is $+0,63816$, so that $M$ should be $-0,33224$; the effect on the results is only $0,0001$.}
+
+\page[593]{577}\sect{541}
+Elementa numerica ex praecedentibus facile formantur:
+\begin{tab}{r|r|r|r}
+\omega=&t+2r&2p-t-2r&2p+t+2r\\
+\mu=&1+2l&2m-1-2l&2m+1+2l\\
+\T{seu }\mu=&+27,84526&-3,10742&+52,58310\\
+\T{L. }2(m+1)=&+1,4271258&+1,4271258&+1,4271258\\
+\T{Log. }\mu=&+1,4447512&-0,4924000&+1,7208462\\ \ru{2-4}
+\T{L. }\qm=&+9,9823746&-0,9347258&+9,7062796\\
+\T{Log. }\mu^2=&+2,8895024&+0,9848000&+3,4416924\\
+\lambda-2=&+177,22893&+177,22893&+177,22893\\
+-\mu^2=&-775,35830&-9,65606&-2764,98300\\ \ru{2-4}
+\sic{\T{Log. Den.}}\nm=&-598,12937&+167,57287&-2587,75407
+\end{tab}
+\nt{These are the denominators themselves, not their logarithms.}
+
+\page[594]{578}\sect{542}
+Hic iterum prima columna omissa, calculum pro binis sequentibus faciamus:
+\begin{tab}{r|r|r}
+&2p-t-2r&2p+t+2r\\
+\T{Log. }M&-0,4943689&-9,6357250\\
+\T{Log. }\qm&-0,9347258&+9,7062796\\ \ru{2-3}
+\T{Log. }\qM{M}&+1,4290947&-9,3420046\\
+\qM{M}&+26,85930&-0,21979\\
+-\gM&-22,02917&-0,30423\\ \ru{2-3}
+\T{Numerat.}&+4,83013&-0,52402\\
+\T{Log. Numerat.}&+0,6839588&-9,7193479\\
+\T{Log. Denom.}&+2,2242038&-3,4129220\\ \ru{2-3}
+\T{L. }\gN&+8,4597550&+6,3064259\\
+\T{adde Log. }\qm&-0,9347258&+9,7062796\\ \ru{2-3}
+\T{L. Pars II.}&-9,3944808&+6,0127055\\
+\T{L. }M&-0,4943689&-9,6357250\\
+\T{L. }\mu^2&+0,9848000&+3,4416924\\ \ru{2-3}
+\T{L. P. I.}&-9,5095689&-6,1940326\\
+\T{P. I.}&-0,3232&-0,0002\\
+-\T{P. II.}&+0,2480&-0,0001\\ \ru{2-3}
+N&-0,0752&-0,0003\\
+\T{at }\gN&+0,0288&+0,0002
+\end{tab}
+
+\page[595]{579}\sect{543}
+Pro partibus incognitis ponamus:
+\begin{align*}
+\gZ&=\beta.\cs(t+2r)+\gamma.\cs(2p-t-2r)\\
+&\qquad+\delta.\cs(2p+t+2r)\\
+Z&=b.\sn(t+2r)+c.\sn(2p-t-2r)\\
+&\qquad+d.\sn(2p+t+2r)
+\end{align*}
+vnde quaeramus litteras $\gM'$ et $M'$:
+\pro{Pro $\gM'$.}
+\begin{tab}{l|r|r|r}
+&\cs(t+2r)&\cs(2p-t-2r)&\cs(2p+t+2r)\\
+\gZ(-9,221.\cs2p)&-4,6106.(\gamma+\delta)&-4,6106.\beta&-4,6106.\beta\\
+\gZ(+0,026.)&+0,0264.\beta&+0,0264.\gamma&+0,0264.\delta\\
+Z(-3,990.\sn2p)&-1,9953.(c+d)&-1,9953.b&-1,9953.b
+\end{tab}
+\pro{Pro $M'$.}
+\begin{tab}{l|r|r|r}
+&\sn(t+2r)&\sn(2p-t-2r)&\sn(2p+t+2r)\\
+\gZ(-3,990.\sn2p)&-1,9953.(\gamma-\delta)&-1,9953.\beta&-1,9953.\beta\\
+Z(+5,360\,\mathrm{cs.}2p)&-2,6803.(c-d)&-2,6803.b&+2,6803.b\\
+Z(-0,0272)&-0,0272.b&-0,0272.c&-0,0272.d
+\end{tab}
+
+\page[596]{580}\sect{544}
+Iam calculum litterarum $\gN'$ et $N'$ incipiamus ab angulo $2p-t-2r$:
+\begin{tab}{r|r|r|r|r}
+&\beta&b&\gamma&c\\
+\T{Log. }M'&-0,3000187&-0,4281870&&-8,4351545\\
+\T{L.}\qm&-0,9347258&-0,9347258&&-0,9347258\\ \ru{2-3}\ru{5-5}
+\T{L}\qM{M'}&+1,2347445&+1,3629128&&+9,3698803\\
+\qM{M'}&+17,1690&+23,0629&&+0,2343\\
+-\gM'&+4,6106&+1,9953&-0,0264&\\ \ru{2-5}
+\T{Num.}&+21,7796&+25,0582&-0,0264&+0,2343\\
+\T{L.Num.}&+1,3380498&+1,3989498&-8,4216039&+9,3698803\\
+\T{L. Den.}&+2,2242038&+2,2242038&+2,2242038&+2,2242038\\ \ru{2-5}
+\T{L. }\gN'&+9,1138460&+9,1747460&-6,1974001&+7,1456765\\
+\T{L}\qm&-0,9347258&-0,9347258&-0,9347258&-0,9347258\\ \ru{2-5}
+\T{L. P. II.}&-0,0485718&-0,1094718&+7,1321259&-8,0804023\\
+\T{L. }M'&-0,3000187&-0,4281870&&-8,4351545\\
+\T{L. }\mu^2&+0,9848000&+0,9848000&&+0,9848000\\ \ru{2-3}\ru{5-5}
+\T{L. P. I.}&-9,3152187&-9,4433870&&-7,4503545\\
+\T{P. I.}&-0,2066&-0,2776&&-0,0028\\
+-\T{P. II.}&+1,1183&+1,2867&-0,0014&+0,0120\\ \ru{2-5}
+N'&+0,9117&+1,0091&-0,0014&+0,0092\\
+\T{at }\gN'&+0,1300&+0,1495&-0,0002&+0,0014
+\end{tab}
+hinc
+\begin{align*}
+\gamma&=+0,0288+0,1300\,\beta+0,1495.b-0,0002.\gamma+0,0014.c\\
+c&=-0,0752+0,9117.\beta+1,0091.b-0,0014.\gamma+0,0092.c
+\end{align*}
+\page[597]{581}vnde concludimus
+\begin{align*}
+\gamma&=+0,0287+0,1313.\,\beta+0,1509.\,b\\
+c&=-0,0757+0,9199.\,\beta+1,0182.\,b.
+\end{align*}
+
+\sect{545}
+Pro tertio angulo binas columnas $\delta$ et $d$ praetermittamus, vnde calculus erit:
+\pro{Pro angulo $2p+t+2r$}
+\begin{tab}{r|r|r}
+&\beta&b\\
+\T{Log. }M'&-0,3000187&+0,4281870\\
+\T{L.}\qm&+9,7062796&+9,7062796\\ \ru{2-3}
+\T{L}\qM{M'}&-0,0062983&+0,1344666\\
+\qM{M'}&-1,0146&+1,3629\\
+-\gM'&+4,6106&+1,9953\\ \ru{2-3}
+\T{Numer.}&+3,5960&+3,3582\\
+\T{L. Num.}&+0,5558197&+0,5261066\\
+\T{L. Den.}&-3,4129220&-3,4129220\\ \ru{2-3}
+\T{Log. }\gN'&-7,1428977&-7,1131846\\
+\T{L.}\qm&+9,7062796&+9,7062796\\ \ru{2-3}
+\T{L. P. II.}&-6,8491773&-6,8194642\\
+\T{Log }M'&-0,3000187&+0,4281870\\
+\T{Log. }\mu^2&+3,4416924&+3,4416924\\ \ru{2-3}
+\T{L. P. I.}&-6,8583263&+6,9864946\\
+\T{P. I.}&-0,0007&+0,0009\\
+-\T{P. II.}&+0,0007&+0,0007\\ \ru{2-3}
+N'&-0,0000&+0,0016\\
+\gN'&-0,0014&-0,0013
+\end{tab}
+
+\noindent\page[598]{582}hinc
+\begin{align*}
+\delta&=+0,0002-0,0014.\,\beta-0,0013.\,b\\
+d&=-0,0003-0,0000.\,\beta+0,0016.\,b.
+\end{align*}
+
+\sect{546}
+Quum igitur nunc habeamus:
+\begin{align*}
+\gamma+\delta&=+0,0289+0,1299.\,\beta+0,1496.\,b\\
+\gamma-\delta&=+0,0285+0,1327\,\beta+0,1522.\,b\\
+c+d&=-0,0760+0,9199.\,\beta+1,0198.\,b\\
+c-d&=-0,0754+0,9199.\,\beta+1,0166.\,b
+\end{align*}
+reperiemus pro angulo primo $t+2r$
+\begin{align*}
+\gM&=-6,73498-\sic{2,42600}\nm.\,\beta-2,72476.\,b\\
+M&=-0,30032-2,73042.\,\beta-3,05575.\,b.
+\end{align*}
+\nt{The formula of §.~543 gives $+0,0264-0,5989-1,8355=-2,4080$; the difference has no effect on the results.}
+
+\page[599]{583}\sect{547}
+Iam igitur pro prima columna sequens instituatur calculus:
+\pro{Pro angulo $t+2r$.}
+\begin{tab}{r|r|r|r}
+&\T{1.}&\beta&b\\
+\T{L. }M&-9,4775843&-0,4362295&-0,4851178\\
+\T{L.}\qm&+9,9823746&+9,9823746&+9,9823746\\ \ru{2-4}
+\T{L}\qM{M}&-9,4599589&-0,4186041&-0,4674924\\
+\qM{M}&-0,28837&-2,62183&-2,93422\\
+-\gM&+6,73498&+2,42600&+2,72476\\ \ru{2-4}
+\T{Numer.}&+6,44661&-0,19583&-0,20946\\
+\T{L.Num.}&+0,8093314&-9,2918792&-9,3211011\\
+\T{L. Den.}&-2,7767879&-2,7767879&-2,7767879\\ \ru{2-4}
+\T{Log. }\gN&-8,0325435&+6,5150913&+6,5443132\\
+\T{L.}\qm&+9,9823746&+9,9823746&+9,9823746\\ \ru{2-4}
+\T{L. P. II}&-8,0149181&+6,4974659&+6,5266878\\
+\T{Log }M&-9,4775843&-0,4362295&-0,4851178\\
+\T{Log. }\mu^2&+2,8895024&+2,8895024&+2,8895024\\ \ru{2-4}
+\T{L. P. I.}&-6,5880819&-7,5467271&\sic{-7,3746202}\nm\\
+\T{P. I}&-0,0004&-0,0035&-0,0024\\
+-\T{P. II}&+0,0103&-0,0003&-0,0003\\ \ru{2-4}
+N&+0,0099&-0,0038&-0,0027\\
+\gN&-0,0108&+0,0003&+0,0004
+\end{tab}
+\nt{The subtraction gives $-7,5956154$, hence $-0,0039$ and $N=-0,0042$; the result is not affected.}
+
+\noindent\page[600]{584}hinc
+\begin{align*}
+\beta&=-0,0108+0,0003.\,\beta+0,0004.\,b\\
+\text{et }b&=+0,0099-0,0038\,\beta-0,0027.\,b
+\end{align*}
+ex priori fit $\beta=-0,0108+0,0004.b$ vnde $b=+0,0099-0,0027.\,b$; ideoque
+\begin{align*}
+b&=+0,0099;\ \beta=-0,0108;\\
+\gamma&=+0,0288;\ c=-0,0755;\\
+\delta&=+0,0001;\ d=-0,0004;
+\end{align*}
+vnde tertia euolutio nobis praebet
+\begin{align*}
+\gZ&=-0,0108.\cs(t+2r)+0,0288.\cs(2p-t-2r)\\
+&\qquad+0,0001.\cs(2p+t+2r)\\
+Z&=+0,0099.\sn(t+2r)-0,0755.\sn(2p-t-2r)\\
+&\qquad-0,0004.\sn(2p+t+2r).
+\end{align*}
+
+\sect{548}
+Completi ergo valores nostrarum litterarum $\gZ$ et $Z$ erunt:
+\begin{align*}
+\gZ={}&+0,0098.\cs t-0,0584.\cs(2p-t)\\
+&\qquad+0,0220.\cs(2p+t)\\
+&+0,0189.\cs(t-2r)-0,0017.\cs(2p-t+2r)\\
+&\qquad-0,0096.\cs(2p+t-2r)\\
+&-0,0108.\cs(t+2r)+0,0288.\cs(2p-t-2r)\\
+&\qquad+0,0001.\cs(2p+t+2r)\\
+Z={}&-0,2496.\sn t+0,0697.\sn(2p-t)\\
+&\qquad-0,0247.\sn(2p+t)\\
+&+0,0204.\sn(t-2r)+0,0017.\sn(2p-t+2r)\\
+&\qquad+0,1016.\sn(2p+t-2r)\\
+&+0,0099.\sn(t+2r)-0,0755.\sn(2p-t-2r)\\
+&\qquad-0,0004.\sn(2p+t+2r).
+\end{align*}
+\rul
+
+\page[601]{585}\begin{center}
+{\large NOVAE THEORIAE}\\[3pt]
+{\LARGE MOTVVM LVNAE}\\[4pt]
+{\Large LIBER SECVNDVS}\\[4pt]
+CONTINENS ADPLICATIONEM THEORIAE LVNAE AD CALCVLVM ASTRONOMICVM.
+
+\medskip\rule{5cm}{0.4pt}\medskip
+
+{\large PARS PRIMA.}\\[4pt]
+COMPARATIO FORMVLARVM INVENTARVM CVM TABVLIS CEL. DE CLAIRAVLT.
+\end{center}
+
+% p. 586, the back of the title of the second book, is blank.
+\page[603]{587}\chap{CAPVT I.}{RECAPITVLATIO OMNIVM INAEQVALITATVM LVNAE, QVAE\\ IN PARTE SECVNDA ET TERTIA LIBRI PRIMI SVNT INVENTAE.}
+\sect{549}
+Omnes inaequalitates Lunae, quas hactenus euoluimus, operae pretium erit, simul obtutui exponere, quo facilius in sequentibus iis
+vti queamus; ante omnia autem hic meminisse iuuabit, inter quatuor illas quantitates constantes, $K$, $i$, $a$ et $\kk$, quibus illae
+inaequalitates \page[604]{588}adficiuntur, binas posteriores $a$ et $\kk$ iam satis exacte esse cognitas, quum sit $a=\frac1{390}$ et
+$\kk=0,01678$, dum priorum valores demum ex ipso motu Lunae definiri debent; quamobrem in formulis sequentibus hos valores
+litterarum $a$ et $\kk$ statim introduci conueniet.
+
+\sect{550}
+Quoniam hic motum Lunae per ternas coordinatas $x$, $y$ et $z$ repraesentamus, seorsim singulas percurramus. Pro prima igitur earum
+$x$, quam secundum ordines ita exhibuimus:
+\begin{align*}
+x&=\gO+K\gP+K^2\gQ+K^3\gR+a\gS+aK\gT+\kk\gU\\
+&\qquad+\kk K\gV+\kk K^2\gW+a\kk\gw+ii\gX+iiK\gY\\
+&\qquad+ii\kk\gZ.
+\end{align*}
+Singularum harum litterarum valores ita sunt determinati:
+\mult
+\begin{align*}
+\gO={}&+0,0000240-0,0071801.\cs2p\\
+&\qquad+0,0000060.\cs4p&&(1)\\
+\gP={}&+1,000000.\cs q+0,187695.\cs(2p-q)\\
+&\qquad-0,002703.\cs(2p+q)\\
+&\qquad-0,000514.\cs(4p-q)\\
+&\qquad-0,000021.\cs(4p+q)&&(K)
+\end{align*}
+\page[605]{589}\mult
+\begin{align*}
+\gQ={}&-0,53896+0,21903.\cs2p\\
+&\qquad+0,00195.\cs4p\\
+&+0,50967.\cs2q-0,20179.\cs(2p-2q)\\
+&\qquad+0,00482.\cs(2p+2q)\\
+&\qquad+0,02278.\cs(4p-2q)\\
+&\qquad+0,00004.\cs(4p+2q)&&(K^2)\\
+\gR={}&+0,\cs q-0,1908.\cs(2p-q)\\
+&\qquad-0,2300.\cs(2p+q)\\
+&\qquad-0,0482.\cs(4p-q)\\
+&\qquad-0,0058.\cs(4p+q)\\
+&-0,3807.\cs3q+0,2623.\cs(2p-3q)\\
+&\qquad-0,0068\,\cs(2p+3q)\\
+&\qquad-0,0239.\cs(4p-3q)\\
+&\qquad+0,0000.\cs(4p+3q)&&(K^3)\\
+\gS={}&+0,11419.\cs p-0,00289.\cs3p&&(a)\\
+\gT={}&-0,0813.\cs(p-q)-0,0088.\cs(3p-q)\\
+&+0,1205.\cs(p+q)+0,0015.\cs(3p+q)&&(aK)\\
+\gU={}&-0,006829.\cs t+0,029397\,\cs(2p-t)\\
+&\qquad-0,003452.\cs(2p+t)\\
+&\qquad+0,000046.\cs(4p-t)\\
+&\qquad-0,000004.\cs(4p+t)&&(\kk)
+\end{align*}
+\page[606]{590}\mult
+\begin{align*}
+\gV={}&-0,18182.\cs(q-t)+0,03084.\cs(2p-q+t)\\
+&\qquad+0,01379.\cs(2p+q-t)\\
+&+0,08427\,\cs(q+t)-0,40759.\cs(2p-q-t)\\
+&\qquad-0,00093.\cs(2p+q+t)&&(\kk K)\\
+\gW={}&+0,1278.\cs t-0,6509.\cs(2p-t)\\
+&\qquad+0,1436.\cs(2p+t)\\
+&-0,4431.\cs(2q-t)-0,4322.\cs(2p-2q+t)\\
+&\qquad-0,0253.\cs(2p+2q-t)\\
+&+0,0642.\cs(2q+t)+0,2528.\cs(2p-2q-t)\\
+&\qquad+0,0030.\cs(2p+2q+t)&&(\kk K^2)\\
+\gw={}&+0,1164.\cs(p-t)+0,6135.\cs(p+t)\\
+&\qquad+0,0162.\cs(3p-t)\\
+&\qquad-0,0048.\cs(3p+t)&&(a\kk)\\
+\gX={}&-0,25019+0,01928.\cs2p\\
+&\qquad+0,00002.\cs4p\\
+&+0,24728.\cs2r-0,01242.\cs(2p-2r)\\
+&\qquad+0,00038.\cs(2p+2r)\\
+&\qquad+0,00025.\cs(4p-2r)\\
+&\qquad+0,00000.\cs(4p+2r)&&(ii)
+\end{align*}
+\page[607]{591}\mult
+\begin{align*}
+\gY={}&+0,\cs q-0,0716.\cs(2p-q)\\
+&\qquad-0,0067.\cs(2p+q)\\
+&-0,0610.\cs(q-2r)-0,0268.\cs(2p-q+2r)\\
+&\qquad-0,1044.\cs(2p+q-2r)\\
+&-0,1264.\cs(q+2r)+0,0258.\cs(2p-q-2r)\\
+&\qquad-0,0009.\cs(2p+q+2r)&&(iiK)\\
+\gZ={}&+0,0098.\cs t-0,0584.\cs(2p-t)\\
+&\qquad+0,0220.\cs(2p+t)\\
+&+0,0189.\cs(t-2r)-0,0017.\cs(2p-t+2r)\\
+&\qquad-0,0096.\cs(2p+t-2r)\\
+&-0,0108.\cs(t+2r)+0,0288.\cs(2p-t-2r)\\
+&\qquad+0,0001.\cs(2p+t+2r).&&(ii\kk)
+\end{align*}
+
+\sect{551}
+Quum vero sit $a=\frac1{390}=\frac1{400}(1+\sic{\frac1{93}})$\note{Read $\frac1{39}$: $\frac{400}{390}=1+\frac1{39}$.} et
+$\kk=\frac1{60}(1+\frac1{139})$ formulae illae, in quibus hae litterae occurrunt, commodius sequenti modo exhibentur:
+\mult
+\begin{align*}
+a\gS={}&+0,0002928.\cs p-0,0000074.\cs3p&&(1)\\
+a\gT={}&-0,000208.\cs(p-q)\\
+&+0,000309.\cs(p+q)\\
+&-0,000023.\cs(3p-q)\\
+&+0,000003.\cs(3p+q)&&(K)
+\end{align*}
+\page[608]{592}\mult
+\begin{align*}
+\kk\gU={}&-0,0001146.\cs t\\
+&+0,0004933.\cs(2p-t)\\
+&-0,0000579.\cs(2p+t)\\
+&+0,0000007.\cs(4p-t)\\
+&-0,0000001.\cs(4p+t)&&(1)\\
+\kk\gV={}&-0,003051.\cs(q-t)+0,000518.\cs(2p-q+t)\\
+&\qquad+0,000231.\cs(2p+q-t)\\
+&+0,001414.\cs(q+t)-0,006839.\cs(2p-q-t)\\
+&\qquad-0,000016.\cs(2p+q+t)&&(K)\\
+\kk\gW={}&+0,00215\,\cs t-\sic{0,01162}\nm.\cs(2p-t)\\
+&\qquad+0,00241.\cs(2p+t)\\
+&-0,00744.\cs(2q-t)-0,00726\,\cs(2p-2q+t)\\
+&\qquad-0,00042.\cs(2p+2q-t)\\
+&+0,00108\,\cs(2q+t)+0,00424.\cs(2p-2q-t)\\
+&\qquad+0,00005.\cs(2p+2q+t)&&(K^2)\\
+a\kk\gw={}&+0,0000050.\cs(p-t)\\
+&+0,0000264.\cs(p+t)\\
+&\sic{-0,0000007}\nm.\cs(3p-t)\\
+&-0,0000002.\cs(3p+t)&&(1)\\
+\kk\gZ={}&+0,00016.\cs t-0,00098.\cs(2p-t)\\
+&\qquad+0,00037.\cs(2p+t)\\
+&+0,00032.\cs(t-2r)-0,00003.\cs(2p-t+2r)\\
+&\qquad-0,00016.\cs(2p+t-2r)\\
+&-0,00018.\cs(t+2r)+0,00048.\cs(2p-t-2r)\\
+&\qquad+0,00000.\cs(2p+t+2r)&&(ii)
+\end{align*}
+\addtocounter{footnote}{-1}\footnotetext{\textit{The product $0,01678\times0,6509$ is $0,01092$.}}%
+\stepcounter{footnote}\footnotetext{\textit{The sign should be $+$, as in $\mathfrak w$ on p.~590.}}
+
+\page[609]{593}\sect{552}
+Eodem modo secundae coordinatae $y$ ratio est comparata, postquam enim posuimus:
+\begin{align*}
+y&=O+KP+K^2Q+K^3R+aS+aKT+\kk U\\
+&\qquad+\kk KV+\kk K^2W+a\kk w+iiX+iiKY\\
+&\qquad+ii\kk Z,
+\end{align*}
+sequentes horum ordinum elicuimus valores:
+\mult
+\begin{align*}
+O={}&+0,0102117.\sn2p+0,0000057.\sn4p&&(1)\\
+P={}&-2,012639.\sn q-0,411247.\sn(2p-q)\\
+&\qquad-0,003212.\sn(2p+q)\\
+&\qquad-0,000724.\sn(4p-q)\\
+&\qquad-0,000019.\sn(4p+q)&&(K)\\
+Q={}&+0,09800.\sn2p+0,00175.\sn4p\\
+&+0,25209.\sn2q+0,31159.\sn(2p-2q)\\
+&\qquad+0,00428.\sn(2p+2q)\\
+&\qquad+0,01183.\sn(4p-2q)\\
+&\qquad+0,00005.\sn(4p+2q)&&(K^2)\\
+R={}&+1,3662.\sn q+0,4255.\sn(2p-q)\\
+&\qquad-0,0353.\sn(2p+q)\\
+&\qquad-0,0377.\sn(4p-q)\\
+&\qquad+0,0010.\sn(4p+q)\\
+&-0,2955.\sn3q-0,2211.\sn(2p-3q)\\
+&\qquad-0,0061.\sn(2p+3q)\\
+&\qquad-0,0071.\sn(4p-3q)\\
+&\qquad-0,0001.\sn(4p+3q)&&(K^3)
+\end{align*}
+\page[610]{594}\mult
+\begin{align*}
+S={}&-0,24035.\sn p+0,00285.\sn3p&&(a)\\
+T={}&+1,8056.\sn(p-q)+0,0720.\sn(3p-q)\\
+&+0,0603.\sn(p+q)-0,0008.\sn(3p+q)&&(aK)\\
+U={}&+0,190587.\sn t-0,043312\,\sn(2p-t)\\
+&\qquad+0,005525.\sn(2p+t)\\
+&\qquad-0,000143.\sn(4p-t)\\
+&\qquad+0,000005.\sn(4p+t)&&(\kk)\\
+V={}&+0,68575\,\sn(q-t)-0,13086.\sn(2p-q+t)\\
+&\qquad+0,01518.\sn(2p+q-t)\\
+&-0,44216.\sn(q+t)+1,00824.\sn(2p-q-t)\\
+&\qquad-0,00422.\sn(2p+q+t)&&(\kk K)\\
+W={}&+2,6319.\sn t-0,3130.\sn(2p-t)\\
+&\qquad+0,0952.\sn(2p+t)\\
+&-0,1673\,\sn(2q-t)-0,.\;.\;.\sn(2p-2q+t)\\
+&\qquad-0,0233.\sn(2p+2q-t)\\
+&+0,3349.\sn(2q+t)-1,7240.\sn(2p-2q-t)\\
+&\qquad+0,0076.\sn(2p+2q+t)&&(\kk K^2)\\
+w={}&-0,1093.\sn(p-t)-1,2630.\sn(p+t)\\
+&\qquad-0,0167.\sn(3p-t)\\
+&\qquad+0,0015.\sn(3p+t)&&(a\kk)\\
+X={}&-0,02145.\sn2p-0,00003.\sn4p\\
+&-0,24645.\sn2r+0,03407\,\sn(2p-2r)\\
+&\qquad-0,00037.\sn(2p+2r)\\
+&\qquad-0,00014.\sn(4p-2r)\\
+&\qquad+0,00000.\sn(4p+2r)&&(ii)
+\end{align*}
+\page[611]{595}\mult
+\begin{align*}
+Y={}&+0,0014.\sn q+0,1917.\sn(2p-q)\\
+&\qquad+0,0095.\sn(2p+q)\\
+&-0,4965.\sn(q-2r)+0,0289.\sn(2p-q+2r)\\
+&\qquad+0,1805.\sn(2p+q-2r)\\
+&+0,1251.\sn(q+2r)-0,0597.\sn(2p-q-2r)\\
+&\qquad+0,0007.\sn(2p+q+2r)&&(iiK)\\
+Z={}&-0,2496.\sn t+0,0697.\sn(2p-t)\\
+&\qquad-0,0247.\sn(2p+t)\\
+&+0,0204.\sn(t-2r)+0,0017.\sn(2p-t+2r)\\
+&\qquad+0,1016.\sn(2p+t-2r)\\
+&+0,0099.\sn(t+2r)-0,0755.\sn(2p-t-2r)\\
+&\qquad-0,0004.\sn(2p+t+2r)&&(ii\kk)
+\end{align*}
+
+\sect{553}
+Substituendo hic etiam valores litterarum $a$ et $\kk$, impetrabimus expressiones sequentes:
+\mult
+\begin{align*}
+aS={}&-0,0006163.\sn p+0,0000073.\sn3p&&(1)\\
+aT={}&+0,004630.\sn(p-q)\\
+&+0,000155.\sn(p+q)\\
+&+0,000185.\sn(3p-q)\\
+&-0,000002.\sn(3p+q)&&(K)
+\end{align*}
+
+\page[612]{596}\mult
+\begin{align*}
+\kk U={}&+0,0031981.\sn t-0,0007268.\sn(2p-t)\\
+&\qquad+0,0000928.\sn(2p+t)\\
+&\qquad-0,0000024.\sn(4p-t)\\
+&\qquad+0,0000001\,\sn(4p+t)&&(1)\\
+\kk V={}&+0,011507.\sn(q-t)-0,002196.\sn(2p-q+t)\\
+&\qquad+0,000255.\sn(2p+q-t)\\
+&-0,007420.\sn(q+t)+0,016918.\sn(2p-q-t)\\
+&\qquad-0,000071.\sn(2p+q+t)&&(K)\\
+\kk W={}&+0,04418.\sn t-0,00526.\sn(2p-t)\\
+&\qquad+0,00160.\sn(2p+t)\\
+&-0,00281.\sn(2q-t)\;.\;.\;.\;.\;.\;\sn(2p-2q+t)\\
+&\qquad-0,00039.\sn(2p+2q-t)\\
+&+0,00562.\sn(2q+t)-0,02893.\sn(2p-2q-t)\\
+&\qquad+0,00013.\sn(2p+2q+t)&&(K^2)\\
+a\kk w={}&-0,0000047.\sn(p-t)-0,0000544.\sn(p+t)\\
+&\qquad-0,0000007.\sn(3p-t)\\
+&\qquad+0,0000001.\sn(3p+t)&&(1)\\
+\kk Z={}&-0,00419.\sn t+0,00117.\sn(2p-t)\\
+&\qquad-0,00041.\sn(2p+t)\\
+&+0,00034.\sn(t-2r)+0,00003.\sn(2p-t+2r)\\
+&\qquad+0,00171.\sn(2p+t-2r)\\
+&+0,00017.\sn(t+2r)-0,00127\,\sn(2p-t-2r)\\
+&\qquad-0,00001.\sn(2p+t+2r).&&(ii)
+\end{align*}
+
+\page[613]{597}\sect{554}
+Tertia autem coordinata $z$ plerumque per alios angulos determinatur, quum enim posuissemus:
+\[z=i\gp+iK\gq+iKK\gr+i\kk\gs+i^3\gt+ia\gu.\]
+sequentes adepti sumus determinationes:
+\mult
+\begin{align*}
+\gp={}&\sn r+0,036982.\sn(2p-r)\\
+&\qquad+0,001513.\sn(2p+r)\\
+&\qquad+0,000047.\sn(4p-r)\\
+&\qquad+0,000006.\sn(4p+r)&&(i)\\
+\gq={}&-1,48323.\sn(q-r)-0,11149.\sn(2p-q+r)\\
+&\qquad-0,01634.\sn(2p+q-r)\\
+&-0,50497.\sn(q+r)-0,24129.\sn(2p-q-r)\\
+&\qquad-0,00296.\sn(2p+q+r)\\
+&-0,00063.\sn(4p-q+r)-0,00364.\sn(4p-q-r)\\
+&-0,00008.\sn(4p+q-r)-0,00002.\sn(4p+q+r)&&(iK)\\
+\gr={}&+0,\sn r+0,0363.\sn(2p-r)\\
+&\qquad+0,1589.\sn(2p+r)\\
+&+0,3425.\sn(2q-r)+0,0498.\sn(2p-2q+r)\\
+&\qquad+0,0125.\sn(2p+2q-r)\\
+&+0,3799.\sn(2q+r)+0,1701.\sn(2p-2q-r)\\
+&\qquad+0,0045.\sn(2p+2q+r)&&(iKK)
+\end{align*}
+\page[614]{598}\mult
+\begin{align*}
+\gs={}&-0,02010.\sn(r-t)+0,03994\,\sn(2p-r+t)\\
+&\qquad-0,00686.\sn(2p+r-t)\\
+&+0,01676.\sn(r+t)-0,10960.\sn(2p-r-t)\\
+&\qquad+0,00090.\sn(2p+r+t)&&(i\kk)\\
+\intertext{siue}
+\kk\gs={}&-0,000337.\sn(r-t)+0,000670.\sn(2p-r+t)\\
+&\qquad-0,000115.\sn(2p+r-t)\\
+&+0,000281.\sn(r+t)-0,001839.\sn(2p-r-t)\\
+&\qquad+0,000015.\sn(2p+r+t)&&(i)\\
+\gt={}&0,\sn r+0,0023.\sn(2p-r)\\
+&\qquad-0,0007.\sn(2p+r)\\
+&\qquad+0,0000.\sn(4p-r)\\
+&\qquad+0,0000.\sn(4p+r)\\
+&+0,0004.\sn3r+0,0175.\sn(2p-3r)\\
+&\qquad+0,0000.\sn(2p+3r)\\
+&\qquad+0,0018.\sn(4p-3r)\\
+&\qquad+0,0000.\sn(4p+\sic{3q}\nm)&&(i^3)\\
+\gu={}&-0,1583.\sn(p-r)-0,0604.\sn(p+r)\\
+&\qquad-0,0037.\sn(3p-r)\\
+&\qquad-0,0000.\sn(3p+r)&&(ia)\\
+\intertext{siue}
+a\gu={}&-0,000405\,\sn(p-r)-0,000155.\sn(p+r)\\
+&\qquad-0,000009.\sn(3p-r)\\
+&\qquad-0,000000.\sn(3p+r)&&(i)
+\end{align*}
+\nt{Read $3r$.}
+
+\page[615]{599}\sect{555}
+Quo nunc has formulas commodius ad vsum nostrum accommodare queamus, elementa initio constituta aliquantillum immutari conueniet.
+Ibi enim distantiam mediam telluris a Sole, vnitate designauimus, vnde ternae coordinatae pro motu Lunae fuerant $a(1+x)$, $ay$ et
+$az$; nunc autem quoniam omnia in sola ratione subsistunt, vnitate vtemur ad distantiam mediam Lunae a Terra designandam, ita vt iam
+$\frac1a$ exprimat mediam distantiam Terrae a Sole, ternae autem coordinatae pro loco Lunae futurae sint: I$^\circ$. $1+x$;
+II$^\circ$. $y$ et III$^\circ$. $z$.
+
+\sect{556}
+Quo haec clarius perspiciantur, sit pro tempore quopiam proposito, ♁ centrum Terrae et recta $♁LM$ referat longitudinem mediam Lunae in
+ecliptica, arcu $Mm$ signante ordinem signorum coelestium; tum vero centrum Lunae versetur in ☾, vnde ad planum eclipticae demisso
+perpendiculo $☾l$, hincque ad $♁M$ ducta normali $lL$, ita vt locus Lunae, his tribus coordinatis $♁L$, $Ll$, et $l☾$ determinetur, atque
+nunc habebimus I$^\circ$. $♁L=1+x$, II$^\circ$. $Ll=y$ et III$^\circ$. $l☾=z$, vbi $x$, $y$, $z$ eas ipsas quantitates denotant, quas
+hactenus definiuimus. Ductis igitur rectis $♁l$ et $♁☾$, illa $♁l$ exhibebit longitudinem Lunae veram, haec vero $♁☾$ dabit verum locum
+Lunae in coelo, eiusque \page[616]{600}magnitudo veram distantiam Lunae a Terra cui parallaxis Lunae reciproce est proportionalis.
+
+\sect{557}
+Quod si ergo ponamus angulum $M♁l=\Phi$, statim habemus Tang.~$\Phi=\frac y{1+x}$, vnde ex cognitis $x$ et $y$ innotescet angulus
+$\Phi$, qui additus longitudini mediae statim praebet longitudinem Lunae veram. Porro posito angulo $l♁☾=\psi$, hic ipsam Lunae
+latitudinem definit et quia distantia $♁l=\frac{1+x}{\cs\Phi}$, hinc colligimus Tang.~$\psi=\frac{z\cs\Phi}{1+x}$, vnde patet, quam
+facili negotio ex cognitis ternis quantitatibus $x$, $y$ et $z$, verus Lunae locus in coelo assignari possit, scilicet quaerantur duo
+anguli $\Phi$ et $\psi$, vt sit Tang.~$\Phi=\frac y{1+x}$ et Tang.~$\psi=\frac{z\cs\Phi}{1+x}$, atque si longitudo media Lunae fuerit
+$=\zeta$, statim innotescit longitudo vera $=\zeta+\Phi$ et latitudo $=\psi$.
+
+\sect{558}
+Denique quum ipsa distantia Lunae a Terra sit $☾♁=\frac{1+x}{\cs\Phi.\cs\psi}$, si vocemus parallaxin Lunae aequatoream, quae eius
+distantiae mediae $=1$ conuenit, $=\pi$, pro tempore obseruationis, hinc statim colligitur vera parallaxis aequatorea
+$\frac{\pi\cs\Phi.\cs\psi}{1+x}$, ad quam quum diameter Lunae horizontalis datam teneat rationem ex ipsis obseruationibus cognitam, hinc
+expedite diameter Lunae apparens definiri poterit.
+\rul
+
+\page[617]{601}\chap{CAPVT II.}{DESCRIPTIO TABVLARVM LVNARIVM AB INSIGNI\\ GEOMETRA CLAIRALTIO EDITARVM.}
+\sect{559}
+Antequam nostram Theoriam cum ipsis obseruationibus comparare liceat, conueniet eam cum aliis Tabulis Lunaribus melioris notae conferri,
+quae scilicet a coelo quam minime aberrent. Atque hic quidem statim occurrebant celebratae Tabulae Mayerianae, quae a coelo nunquam vltra
+vnum minutum primum recedere, perhiberi solent; verum quia inter argumenta harum Tabularum, non tam media elongatio Lunae a Sole, quam vera
+inducitur, comparationem cum nostra Theoria non sine taedioso labore instituere liceret, quocirca hic Tabulas Clairaltianas praeferimus, in
+quibus perpetuo ipsa elongatio media Lunae a Sole vsurpatur, ita vt eius argumenta cum \page[618]{602}nostris apprime consentiant, verum etiam
+harum tabularum error tam exiguus deprehenditur, vt nunquam ad duo minuta prima assurgere videatur.
+
+\sect{560}
+Ante omnia igitur huius Auctoris denominationes, ad nostras reuocari oportet, quemadmodum subiecta Tabella declarat
+\begin{center}\begin{tabular}{lc|c}
+&\multicolumn{2}{c}{Denominationes:}\\[3pt]
+&Clairalti&Nostrae\\
+\phantom{II}I. Elongatio media Lunae a Sole&$t$&$p$\\
+\phantom{I}II. Anomalia media Lunae&$y$&$q$\\
+III. Argumentum latitud. medium&$s$&$r$\\
+\hspace{0.5pt}IV. Anomalia media Solis&$z$&$t$
+\end{tabular}\end{center}
+atque hinc eius formulas, quibus suas Tabulas superstruxit facile per nostra elementa exprimere licebit.
+
+\sect{561}
+Ex his vero elementis iste Auctor non statim longitudinem Lunae veram, sed potius eius locum in propria orbita definit, hoc modo, vt si longitudo
+Lunae media ponatur $=\zeta$ eius vero locus in orbita $=\theta$, differentia $\theta-\zeta$, per formulam sequentem exprimatur:
+\page[619]{603}
+\[\begin{array}{rl@{\quad}crl}
+\theta-\zeta=\;-1'.58'',3&\sn p&-&6^\circ.17'.21'',0.&\sn q\\
++39'.52'',9.&\sn2p&+&12.57,8.&\sn2q\\
++27'',0.&\sn4p&-&37.1.&\sn3q\\ \hline
++6,1.&\sn(p+q)&+&11'.25'',0.&\sn t\\
++18,2.&\sn(2p+2q)&+&23,3.&\sn(2p+t)\\
++23,1.&\sn(p-q)&-&2.39,6.&\sn(2p-t)\\
++3'.18,8.&\sn(2p-2q)&-&1.48,2.&\sn(q+t)\\
+-3\;\,19,9.&\sn(2p+q)&+&2.23,7.&\sn(q-t)\\
+-1^\circ.16'.15,7.&\sn(2p-q)&-&11,0.&\sn(2q-t)\\
++33,2.&\sn(4p-2q)&-&26,8.&\sn(2p-q+t)\\
+-17,9.&\sn(2p-3q)&+&20,3.&\sn(2p+q-t)\\
+-1'.8'',1.&\sn(4p-q)&+&3'.18,3.&\sn(2p-q-t)\\
+&&-&11,8.&\sn(\sic{2p-2q\ \;t}\nm)\\ \hline
++1'.1,7.&\sn(2p-2r)&&&\\
+-1.27,8.&\sn(q-2r)&&&
+\end{array}\]
+\nt{The sign before $t$ is missing in the print; read $2p-2q-t$: so the term $+11,8.\operatorname{sin.}(2q+t)$ of p.~610 requires.}
+
+\sect{562}
+Perspicuum autem est hanc formulam nondum conuenire cum angulo nostro $\Phi$, sed illi insuper adjici debere illam particulam, quae ab
+Astronomis vocari solet reductio ad eclipticam ita vt posita hac reductione $=\varrho$, tum demum habeamus $\Phi=\theta-\zeta+\varrho$, verum
+hanc ipsam reductionem Celeb. Clairaut sequenti \page[620]{604}modo definiuit. Primo scilicet quaerit angulum $r'$, ita vt sit
+\[r'=r+2'.5''.\sn q-10'.23''.\sn t+(\theta-\zeta)\]
+quo inuento reductionem ad eclipticam ita exhibet
+\begin{align*}
+\varrho={}&-6'.57'',0.\sn2r'-21'',5.\sn2p-1'',0.\sn2q\\
+&\qquad+2'',1.\sn(2p+q)\\
+&\qquad-2,6.\sn(2p-q)\\
+&-0'',9.\sn(2p-t)-1''.8.\sn(2p-2r)\\
+&-0'',5.\sn(2p+t).
+\end{align*}
+
+\sect{563}
+Denique ope eiusdem anguli $r'$, latitudinem Lunae $\psi$, sequenti modo determinat: postquam angulum $s$ inuestigauit, ita vt sit
+$\sn s=5^\circ.8'.38''.\sn r'$, pro latitudine dat hanc formulam:
+\begin{align*}
+\psi={}&s+8'.46''.\sn(r'+2p-2r)-10'',1.\sn(r'-q)\\
+&\qquad-21,8.\sn(r'-2q)\\
+&\qquad+2,6.\sn(r'-3q)\\
+&\qquad-4,2.\sn(r'+q)\\
+&+17'',2.\sn(r'+2p-q-2r)\\
+&+9,5.\sn(r'+2p+q-2r)\\
+&-1,7.\sn(r'+2p-2q-2r)\\
+&-23'',4\,\sn(r'+2p-t-2r)\\
+&+10,5.\sn(r'+2p+t-2r)\\
+&-4,0.\sn(r'+2p+2t-2r).
+\end{align*}
+
+\page[621]{605}\sect{564}
+Parallaxin autem Lunae Celeb. Auctor sequenti modo determinare docet, definit autem Parallaxin Lunae horizontalem pro obseruatorio Parisino,
+quandoquidem facile est inde Parallaxin aequatoream cognoscere. Quantitatem scilicet huius Parallaxis exprimit sequenti formula:
+\begin{align*}
+57'.3''.&+28'',1.\cs2p-3'.5'',3.\cs q-34'',0.\cs(2p-q)\\
+&+0,3.\cs4p+10,3.\cs2q-0,4.\cs(4p-2q)\\
+&\qquad-10,6.\cs3q-3,0.\cs(2p+q)\\
+&\qquad-0,7.\cs(4p-q)\\
+&\qquad-1,7.\cs(2p-t)\\
+&\qquad+1,2.\cs(q-t)\\
+&\qquad-0,9.\cs(q+t)\\
+&\qquad+1,6.\cs(2p-q-t).
+\end{align*}
+\rul
+
+\page[622]{606}\chap{CAPVT III.}{CONSIDERATIO INAEQVALITATVM LVNAE CIRCA\\ CONIVNCTIONEM SOLIS, VBI $p=0$.}
+\sect{565}
+Quum ergo hic sit $p=0$, inuestigemus valores nostrarum trium coordinatarum ac pro prima quidem quaeramus valores singulorum ordinum:
+\mult
+\begin{align*}
+\gO&=-0,0071501.&&(1)\\
+\gP&=+1,184457.\cs q&&(K)\\
+\gQ&=-0,31798+0,33552.\cs2q&&(K^2)\\
+\gR&=-0,4748.\cs q-0,1491.\cs3q&&(K^3)\\
+a\gS&=+0,0002854.&&(1)\\
+a\gT&=+0,000081.\cs q&&(K)\\
+\kk\gU&=+0,0003214.\cs t&&(1)
+\end{align*}
+\page[623]{607}\mult
+\begin{align*}
+\kk\gV={}&-0,002302.\cs(q-t)\\
+&-0,005441.\cs(q+t)&&(K)\\
+\kk\gW={}&-0,00706.\cs t-0,01512.\cs(2q-t)\\
+&\qquad+0,00537.\cs(2q+t)&&(K^2)\\
+a\kk\gw={}&+0,0000305.\cs t.&&(1)\\
+\gX={}&-0,23089+0,23549.\cs2r&&(ii)\\
+\gY={}&-0,0783.\cs q-0,1922.\cs(q-2r)\\
+&\qquad-0,1015.\cs(q+2r)&&(iiK)\\
+\kk\gZ={}&-0,00045.\cs t+0,00013.\cs(t-2r)\\
+&\qquad+0,00030.\cs(t+2r)&&(ii)
+\end{align*}
+Hinc ergo prima nostra quantitas $x$, sequenti modo satis succincte repraesentari poterit:
+\begin{align*}
+x=-0,0068647&+0,0003519.\cs t\\
+&+\left\{\begin{aligned}1,184538.\cs q&-0,002302.\cs(q-t)\\&-0,005441\,\cs(q+t)\end{aligned}\right\}&&(K)\\
+&+\left\{\begin{aligned}&-0,31798+\sic{0,33522}\nm.\cs2q-0,00706.\cs t\\&-0,01512.\cs(2q-t)+0,00537.\cs(2q+t)\end{aligned}\right\}&&K^2\\
+&+(-0,4748.\cs q-0,1491.\cs3q)&&(K^3)\\
+&+\left\{\begin{aligned}&-0,23089-0,00045.\cs t+0,23549.\cs2r\\&+0,00013.\cs(t-2r)+0,00030.\cs(t+2r)\end{aligned}\right\}&&(ii)\\
+&+\left\{\begin{aligned}-0,0783.\cs q&-0,1922.\cs(q-2r)\\&-0,1015.\cs(q+2r)\end{aligned}\right\}&&(iiK)
+\end{align*}
+\nt{It should be $0,33552$, as on p.~606. The wrong value is kept in all that follows: $+0,01724$ (pp.~612, 614, 616) should be $+0,01754$, and
+$-0,65320$ (pp.~620, 622) should be $-0,65350$.}
+
+\page[624]{608}\sect{566}
+Simili modo pro secunda coordinata $y$, euoluamus primo singulos ordines sequenti modo:
+\mult
+\begin{align*}
+O={}&0.\\
+P={}&-1,603899.\sn q&&(K)\\
+Q={}&-0,06700.\sn2q&&(K^2)\\
+R={}&+0,9441.\sn q-0,0735.\sn3q&&(K^3)\\
+aS={}&0\\
+aT={}&-0,004662.\sn q&&(K)\\
+\kk U={}&+0,0040202.\sn t&&(1)\\
+\kk V={}&+0,013958.\sn(q-t)\\
+&-0,024409.\sn(q+t)&&(K)\\
+\kk W={}&+0,05104.\sn t-0,00320.\sn(2q-t)\\
+&\qquad+0,03468\,\sn(2q+t)&&(K^2)\\
+a\kk w={}&-0,0000489.\sn t&&(1)\\
+X={}&-0,28075\,\sn2r&&(ii)\\
+Y={}&-0,1808.\sn q-0,3449.\sn(q-2r)\\
+&\qquad+0,1855.\sn(q+2r)&&(iiK)\\
+\kk Z={}&-0,00577.\sn t+0,00202.\sn(t-2r)\\
+&\qquad+0,00143.\sn(t+2r)&&(ii)
+\end{align*}
+\page[625]{609}atque hinc consequimur:
+\mult
+\begin{align*}
+y=+0,&0039713.\sn t\\
+&+\left\{\begin{aligned}-1,608561.\sn q&+0,013958.\sn(q-t)\\&-0,024409\,\sn(q+t)\end{aligned}\right\}&&(K)\\
+&+\left\{\begin{aligned}&-0,06700.\sn2q+0,05104.\sn t\\&-0,00320.\sn(2q-t)+0,03468.\sn(2q+t)\end{aligned}\right\}&&(K^2)\\
+&+(+0,9441.\sn q-0,0735.\sn3q)&&(K^3)\\
+&+\left\{\begin{aligned}&-0,28075.\sn2r-0,00577.\sn t\\&+0,00202.\sn(t-2r)+0,00143\,\sn(t+2r)\end{aligned}\right\}&&(ii)\\
+&+\left\{\begin{aligned}-0,1808\,\sn q&-0,3449.\sn(q-2r)\\&+0,1855.\sn(q+2r)\end{aligned}\right\}&&(iiK)
+\end{align*}
+
+\sect{567}
+Pro tertia denique coordinata $z$ euolutis his ordinibus:
+\begin{align*}
+\gp={}&+0,964490.\sn r.&&(i)\\
+\gq={}&-1,38753\,\sn(q-r)\\
+&-0,26302.\sn(q+r)&&(iK)\\
+\gr={}&+0,1226.\sn r+0,3052.\sn(2q-r)\\
+&\qquad+0,2143.\sn(2q+r)&&(iKK)\\
+\kk\gs={}&-0,001122\,\sn(r-t)\\
+&+0,002135.\sn(r+t)&&(i)
+\end{align*}
+\page[626]{610}\mult
+\begin{align*}
+\gt&=-0,0030.\sn r-0,0189.\sn\sic{r}\nm&&(i^3)\\
+a\gu&=+0,000259.\sn r&&(i)
+\end{align*}
+\nt{Read $3r$, as in the formula for $z$ below.}%
+nanciscimur hanc formulam
+\begin{align*}
+z={}&\left\{\begin{aligned}&+0,964749.\sn r\\&-0,001122.\sn(r-t)+0,002135.\sn(r+t)\end{aligned}\right\}&&(i)\\
+&+(-1,38753.\sn(q-r)-0,26302.\sn(q+r))&&(iK)\\
+&+\left\{\begin{aligned}+0,1226.\sn r&+0,3052.\sn(2q-r)\\&+0,2143.\sn(2q+r)\end{aligned}\right\}&&(iKK)\\
+&+(-0,0030.\sn r-0,0189.\sn3r).&&(i^3)
+\end{align*}
+
+\sect{568}
+Pro eadem igitur positione $p=0$, euoluamus formulas a Celeb. Clairaut datas, ac prima quidem hoc modo contrahetur:
+\[\begin{array}{rlcrl}
+\theta-\zeta=-5^\circ.3'.34''.1.&\sn q&+&14'.27'',9.&\sn t\\
++9.24.0&\sn2q&-&5.6,5.&\sn(q+t)\\
+-19.2.&\sn3q&+&3.10,8.&\sn(q-t)\\
+&&+&11,8.&\sn(2q+t)\\
+&&-&11,0.&\sn(2q-t)\\
+-1'.1'',7.&\sn2r&&&\\
+-1.27,8.&\sn(q-2r).&&&
+\end{array}\]
+\page[627]{611}Deinde capere iubet
+\[r'=r+2'.5''.\sn q-10'.23''.\sn t+(\theta-\zeta),\]
+hincque reductionem ita definiuit, vt fiat
+\begin{align*}
+\varrho=-6'.57'',\sn2r'&+4'',7.\sn q-1'',0.\sn2q\\
+&+0'',4.\sn t+1''.8.\sn2r
+\end{align*}
+ita vt sit $\theta-\zeta+\varrho=\Phi$. Deinde pro Latitudine $\psi$ postquam inuentus fuerit angulus $s$, ita vt sit $\sn s
+=5^\circ.8'.38''.\sn r''$. seu potius $\sn s=+0,0897779.\sn r''$,\note{So printed here and on pp. 613--615; it is the angle $r'$ just defined, as in
+\S.~563 and on p.~621. The number $0,0897779$ is the arc of $5^\circ.8'.38''$ in parts of the radius; its sine is $0,0896572$. Hence the $s=5^\circ.9'.3''$ of \S\S.~574
+and 576.} formula Auctoris fit
+\begin{align*}
+\psi={}&s+8'.46''.\sn(r'-2r)-10''.1.\sn(r'-q)\\
+&\qquad-21.8.\sn(r'-2q)\\
+&\qquad+2.6.\sn(r'-3q)\\
+&\qquad-4.2.\sn(r'+q)\\
+&+17'',2.\sn(r'-q-2r)\\
+&+9,5.\sn(r'+q-2r)\\
+&-1,7.\sn(r'-2q-2r)\\
+&-23'',4.\sn(r'-t-2r)\\
+&+10,5.\sn(r'+t-2r)\\
+&-4,0.\sn(r'+2t-2r).
+\end{align*}
+Denique Parallaxis horizontalis Parisina euadet:
+\[\begin{array}{rlrl}
+\sic{57'.3''.}\nm-3'.43'',0.&\cs q&-1'',7.&\cs t\\
++9,9.&\cs2q&+1,2.&\cs(q-t)\\
+-10,6.&\cs3q&+0,7.&\cs(q+t).
+\end{array}\]
+\nt{The terms $+28'',1.\cs2p$ and $+0,3.\cs4p$ of \S.~564, which for $p=0$ add $28'',4$, are forgotten: it should be $57'.31'',4$. (For $p=90^\circ$,
+p.~635, Euler has them: $56'.35''.2=57'.3''-28'',1+0'',3$.) All parallaxes for $p=0$ that follow are therefore too small by $28'',4$.}
+
+\page[628]{612}\sect{569}
+Pro hac iam Lunae positione, duos casus principales statuamus ponentes pro altero $q=0$, pro altero vero $q=90^\circ$, quos ita seorsim
+euoluamus, vt vtrique casus magis speciales, ac prae reliquis memorabiles subiiciamus.
+
+\head{I. Casus Principalis quo $p=0$ et $q=0$.}
+\sect{570}
+Secundum nostram ergo Theoriam, ternae coordinatae sequenti modo definientur:
+\begin{gather*}
+x\\
+\begin{aligned}
+&-0,0068647+0,0003519\,\cs t\\
+&+(+1,184538-0,007743.\cs t)\dl K\\
+&+(+0,01724-0,01681.\cs t)\dl K^2\\
+&\qquad-0,6239.\dl K^3\\
+&+\left\{\begin{aligned}-0,23089&-0,00045.\cs t\\+0,23549.\cs2r&+0,00013.\cs(t-2r)\\&+0,00030.\cs(t+2r)\end{aligned}\right\}ii\\
+&+(-0,0783-0,2937.\cs2r)\dl iiK
+\end{aligned}
+\end{gather*}
+\page[629]{613}
+\begin{gather*}
+y\\
+\begin{aligned}
+&+0,0039713.\sn t\\
+&-0,038367.\sn t\dl K\\
+&+0,\dl\sn t\dl K^2\nm\\
+&+0,00000.\dl K^3\\
+&+\left\{\begin{aligned}&-0,28075.\sn2r\\&-0,00577.\sn t\\&+0,00202.\sn(t-2r)\\&+0,00143.\sn(t+2r)\end{aligned}\right\}ii\\
+&+0,5304.\sn2r\dl iiK
+\end{aligned}\\[6pt]
+z\\
+\begin{aligned}
+&+0,964749.\sn r\dl i\\
+&+1,12451.\sn r\dl iK\\
+&+0,0317.\sn r\dl iKK\\
+&\left.\begin{aligned}&-0,001122.\sn(r-t)\\&+0,002135.\sn(r+t)\end{aligned}\right\}i\\
+&\left.\begin{aligned}&-0,0030.\sn r\\&-0,0189.\sn3r\end{aligned}\right\}i^3
+\end{aligned}
+\end{gather*}
+\nt{So printed, the decimals missing, here and on pp.~614, 617, 620 and 622. From p.~609 the coefficient is $+0,08892$ for $q=0$ and $+0,01316$ for $q=90^\circ$; but the
+term in $2p-2q+t$ is itself missing on p.~594.}%
+Pro hoc autem casu formulae Clairaltianae in sequentes contrahentur:
+\[\theta-\zeta=6'.33'',4.\sn t+26'',1.\sn2r\]
+existente
+\[r'=r-3'.49'',6.\sn t+26'',1.\sn2r,\]
+vnde fit
+\[\varrho=-6'.57'',0.\sn2r''+0'',4.\sn t+1'',8.\sn2r.\]
+\page[630]{614}Denique sumto $\sn s=+0,0897779.\sn r''$ prodit Latitudo:
+\begin{align*}
+\psi=s+9'.11'',0.\sn(r'-2r)&-33,5.\sn r'\\
+&-23'',4.\sn(r'-t-2r)\\
+&+10,5.\sn(r'+t-2r)\\
+&-4,0.\sn(r'+2t-2r)
+\end{align*}
+et Parallaxis $=+53',19'',3+0'',2\,\cs t$, hunc iam casum principalem in duos particulares subdiuidamus, ponendo vel $r=0$, vel $=90$.
+
+\head{I. Casus particularis, quo $p=0$, $q=0$ et $r=0$.}
+Pro hoc casu nostrae formulae sequentes induent formas:
+\begin{gather*}
+x\\
+\begin{aligned}
+&-0,0068647+0,0003519.\cs t\\
+&+(1,184538-0,007743.\cs t)\dl K\\
+&+(+0,01724-0,01681.\cs t)\dl K^2\\
+&\qquad-0,6239.\dl K^3\\
+&(+0,00460-0,00002.\cs t)\dl ii\\
+&-0,3720.\dl iiK
+\end{aligned}\\[6pt]
+y\\
+\begin{aligned}
+&+0,0039713.\sn t\\
+&-0,038367.\sn t\dl K\\
+&+0,\dl\sn t.\dl K^2\\
+&+0,00000.\dl K^3\\
+&-0,00232.\sn t.\dl ii\\
+&+0,00000.\dl iiK
+\end{aligned}
+\end{gather*}
+\page[631]{615}
+\begin{gather*}
+z\\
++0,003257.\sn t.\dl i.
+\end{gather*}
+Clairaltianae vero formulae erunt:
+\begin{align*}
+\theta-\zeta&=6'.33'',4.\sn t;\\
+r'&=-3,49'',6.\sn t;\\
+\varrho&=-6'.57''.0.\sn2r'+0'',4\,\sn t
+\end{align*}
+tum vero
+\begin{align*}
+\sn s&=+0,0897779.\sn r''\text{ et}\\
+\psi&=s+8'.37'',5.\sn r'-23'',4.\sn(r'-t)\\
+&\qquad+10,5.\sn(r'+t)\\
+&\qquad-4,0.\sn(r'+2t)
+\end{align*}
+et parallaxis $=+53'.19'',3+0'',2\,\cs t$. Hinc igitur sequentes casus speciales consideremus.
+
+\sect{571}
+\pro{I$^\circ$. $p=0$; $q=0$; $r=0$; $t=0$.}
+Hoc ergo casu nostrae formulae erunt:
+\begin{align*}
+x&=-0,0065128+1,176795.K+0,00043.K^2\\
+&\qquad-0,6239.K^3+0,00458.ii-0,3720.iiK.\\
+y&=0;\ z=0.
+\end{align*}
+Clairaltianae vero ita erunt comparatae
+\[\theta-\zeta=0;\ r'=0;\ \varrho=0;\ \psi=0\]
+et parallaxis $=53'.19'',5$, vnde patet circa locum Lunae perfectum esse consensum, pro parallaxi autem ob $\Phi=0$ \page[632]{616}et $\psi=0$,
+nostra parallaxis media $\pi$, si etiam Parisios referatur, capi deberet $\pi=53'.19'',5.(1+x)$.
+
+\sect{572}
+\pro{II$^\circ$. $p=0$; $q=0$; $r=0$; $t=180$.}
+Nostrae formulae erunt
+\begin{align*}
+x&=-0,0072166+1,192281.K+0,03405.K^2\\
+&\qquad-0,6239.K^3+0,00462.ii-0,3720.iiK\\
+y&=0,\ z=0.
+\end{align*}
+Clairaltianae vero ita se habebunt:
+\[\theta-\zeta=0,\ r'=0,\ \varrho=0,\ \psi=0\]
+et parallaxis $53'.19''.1$, vnde aeque parum super consensu concludere licet, atque ex casu praecedente.
+
+\head{II. Casus particularis $p=0$, $q=0$, $r=90^\circ$.}
+\sect{573}
+Hoc casu nostrae formulae in sequentes abibunt:
+\begin{gather*}
+x\\
+\begin{aligned}
+&-0,0068647+0,0003519.\cs t\\
+&+(1,184538-0,007743.\cs t)\dl K\\
+&+(0,01724-0,01681.\cs t)\dl K^2\\
+&\qquad-0,6239\dl K^3\\
+&(-0,46638-0,00088\,\cs t)\dl ii\\
+&\qquad+0,2154.\dl iiK
+\end{aligned}
+\end{gather*}
+\page[633]{617}
+\begin{gather*}
+y\\
+\begin{aligned}
+&+0,0039713.\sn t\\
+&-0,038367.\sn t.\dl K\\
+&+0,\dl\sn t.\dl K^2\\
+&+0,0000.\dl K^3\\
+&-0,00922.\sn t.\dl ii
+\end{aligned}\\[6pt]
+z\\
+\begin{aligned}
+&\left.\begin{aligned}&+0,964749\\&+0,001013.\cs t\end{aligned}\right\}\dl i\\
+&+1,12451.\dl iK\\
+&+0,0317.\dl iKK\\
+&+0,0159.\dl i^3
+\end{aligned}
+\end{gather*}
+Formulae autem Clairaltianae euadent:
+\begin{align*}
+\theta-\zeta&=6'.33'',4.\sn t;\\
+r'&=90^\circ-3'.49'',6.\sn t;\\
+\varrho&=-6'.57'',0.\sn2r'+0'',4.\sn t;\\
+\psi&=s-9'.44'',5.\sn r'+23'',4.\sn(r'-t)\\
+&\qquad-10'',5.\sn(r'+t)\\
+&\qquad+4,0.\sn(r'+2t)
+\end{align*}
+et parallaxis $=53'.19'',3+0'',2.\cs t$, vnde sequentes duos casus speciales accuratius perpendamus:
+
+\page[634]{618}\sect{574}
+\pro{I$^\circ$. $p=0$, $q=0$, $r=90$, $t=0$.}
+Nostrae igitur formulae ita se habebunt:
+\begin{align*}
+x&=-0,0065128+1,176795.K+0,00043.K^2\\
+&\qquad-0,6239.K^3-0,46726.ii+0,2154.iiK\\
+y&=0.\\
+z&=+0,965762.i+1,12451.iK+0,0317.iKK\\
+&\qquad+0,0159.i^3.
+\end{align*}
+Clairaltianae vero formulae hic dabunt:
+$\theta-\zeta=0$; $r'=90^\circ$, vnde colligimus $\varrho=0$; tum vero reperitur $s=5^\circ.9'.3''$ ex quo conficitur Latitudo
+$\psi=5^\circ.9'.3''-9'.27''.6=4^\circ.59'.35''\,4$. ac denique parallaxis $=53'.19'',5$.
+
+\sect{575}
+Quoniam $\Phi=0$ et $y=0$, primae aequationi Tang.~$\Phi=\frac y{1+x}$ sponte satisfit, altera vero, Tang.~$\psi=\frac{z\cs\Phi}{1+x}$, siue
+$z-(1+x)$~Tang.~$\psi=0$, nobis suppeditat hanc aequationem
+\begin{align*}
+&+0,965762.i+1,12451.iK+0,0317.iKK\\
+&+0,0159.i^3=+0,0867975+0,102813.K\\
+&+0,00004.K^2-0,0545.K^3-0,04082.ii\\
+&\qquad+0,0188.iiK.
+\end{align*}
+\page[635]{619}De Parallaxi hic non adeo sumus solliciti, quoniam nostra Theoria eam multo certiorem exhibere debet, si modo elementa rite fuerint
+constituta.
+
+\sect{576}
+\pro{II$^\circ$. $p=0$, $q=0$, $r=90$, $t=180^\circ$.}
+Pro hoc ergo casu nostrae formulae erunt:
+\begin{align*}
+x&=-0,0072166+1,192281.K+0,03405.K^2\\
+&\qquad-0,6239.K^3-0,46550.ii+0,2154.iiK\\
+y&=0.\\
+z&=+0,963736.i+1,12451.iK+0,0317.iKK\\
+&\qquad+0,0159.i^3.
+\end{align*}
+Formulae autem Clairaltianae praebent
+\[\theta-\zeta=0;\ r'=90^\circ;\ \varrho=0;\]
+ex quo reperitur
+\begin{align*}
+s&=5^\circ.9'.3''.\text{ et Latitudo}\\
+\psi&=5^\circ.9'.3''-9'.53'',4=4^\circ.59',\sic{9''.9}\nm
+\end{align*}
+\nt{The difference is $4^\circ.59'.9'',6$; the next equation is reckoned with $9'',9$.}%
+et parallaxis $=53'.19''.1$.
+
+\sect{577}
+Quum hic quoque sit tam $y=0$, quam $\Phi=0$, altera aequatio $z=(1+x)$~Tang.~$\psi$ erit:
+\begin{align*}
+&+0,963736.i+1,12451.iK+0,0317.iKK\\
+&+0,0159.i^3=+0,0866148+0,104019.K\\
+&+0,00297.K^2-0,0544.K^3-0,04061.ii\\
+&\qquad+0,0188.iiK.
+\end{align*}
+
+\page[636]{620}\head{II. Casus Principalis quo $p=0$ et $q=90^\circ$.}
+\sect{578}
+Secundum nostram Theoriam, ternae coordinatae sequenti modo definientur:
+\begin{gather*}
+x\\
+\begin{aligned}
+&-0,0068647+0,0003519.\cs t\\
+&+0,003139.\sn t\dl K\\
+&(-0,65320+0,00269.\cs t)\dl K^2\\
+&\qquad0,\dl K^3\\
+&\left\{\begin{aligned}&-0,23089+0,23549.\cs2r\\&-0,00045.\cs t\\&+0,00013.\cs(t-2r)\\&+0,00030.\cs(t+2r)\end{aligned}\right\}ii.\\
+&-0,0907.\sn2r\dl iiK
+\end{aligned}\\[6pt]
+y\\
+\begin{aligned}
+&+0,0039713.\sn t\\
+&(-1,608561-0,010451.\cs t)\dl K\\
+&\qquad\dl\sn t.\dl K^2\\
+&\qquad+1,0176.\dl K^3\\
+&\left\{\begin{aligned}&-0,28075.\sn2r-0,00577.\sn t\\&+0,00202.\sn(t-2r)\\&+0,00143.\sn(t+2r)\end{aligned}\right\}ii\\
+&(-0,1808-0,1594.\cs2r)\dl iiK
+\end{aligned}
+\end{gather*}
+\page[637]{621}
+\begin{gather*}
+z\\
+\begin{aligned}
+&\left.\begin{aligned}&+0,964749.\sn r\\&-0,001122.\sn(r-t)\\&+0,002135.\sn(r+t)\end{aligned}\right\}i\\
+&-1,65055.\cs r.\dl iK\\
+&+\sic{0,2135}.\nm\dl iKK\\
+&(-0,0030.\sn r-0,0189.\sn3r)\dl i^3
+\end{aligned}
+\end{gather*}
+\nt{The factor $\sn r$ is forgotten: for $q=90^\circ$ the terms of $\mathfrak r$ (p.~609) give $(0,1226+0,3052-0,2143).\sn r=+0,2135.\sn r$. For $r=0$ the term
+vanishes, and the $+0,2135.iKK$ of pp.~623--625 ought not to be there.}
+
+\sect{579}
+Pro hoc autem casu formulae Clairaltianae in sequentes contrahentur:
+\begin{align*}
+\theta-\zeta=-5^\circ.3'.14'',9&+14'.5'',1.\sn t\\
+&-1'.55'',7.\cs t\\
+&-1'.1'',7.\sn2r\\
+&-1'.27'',8.\cs2r
+\end{align*}
+Deinde capiatur
+\[r'=r+2'.5''-10'.23''.\sn t+(\theta-\zeta),\]
+hinc fit
+\begin{align*}
+\varrho=-6'.57'',0.\sn2r'&+4'',7.+0'',4.\sn t\\
+&+1'',8.\sn2r.
+\end{align*}
+Deinde sumto
+\[\sn s=0,0897779.\sn r',\]
+\page[638]{622}fit Latitudo
+\begin{align*}
+\psi={}&s+8'.47'',7.\sn(r'-2r)+8'',5.\cs r'\\
+&\qquad+21''.8.\sn r'\\
+&-7''.7.\cs(r'-2r)\\
+&-23.4.\sn(r'-t-2r)\\
+&+10.5.\sn(r'+t-2r)\\
+&-4,0.\sn(r'+2t-2r)
+\end{align*}
+et parallaxis
+\[=56'.53'',1-1''.7.\cs t+0,5.\sn t.\]
+
+\head{I. Casus particularis $p=0$, $q=90$, $r=0$.}
+Hoc igitur casu nostrae formulae euadunt:
+\begin{gather*}
+x\\
+\begin{aligned}
+&-0,0068647+0,0003519.\cs t\\
+&+0,003139.\sn t.\dl K\\
+&(-0,65320+0,00269.\cs t)\dl K^2\\
+&\qquad+0,\dl K^3\\
+&\left.\begin{aligned}&+0,00460.\\&-0,00002.\cs t\end{aligned}\right\}ii
+\end{aligned}\\[6pt]
+y\\
+\begin{aligned}
+&+0,0039713.\sn t\\
+&(-1,608561-0,010451.\cs t)\,K\\
+&\qquad\dl\sn t.\dl K^2\\
+&\qquad+1,0176.\dl K^3\\
+&\qquad-0,00232.\sn t\dl ii\\
+&\qquad-0,3402.\dl iiK
+\end{aligned}
+\end{gather*}
+\page[639]{623}
+\begin{gather*}
+z\\
+\begin{aligned}
+&+0,003257.\sn t.\dl i\\
+&-1,65055.\dl iK\\
+&+0,2135.\dl iKK\\
+&+0,\dl i^3
+\end{aligned}
+\end{gather*}
+Formulae autem Clairaltianae erunt:
+\begin{align*}
+\theta-\zeta=-5^\circ.4'.42'',7&+14'.5'',1.\sn t\\
+&-1'.55'',7.\cs t
+\end{align*}
+vnde
+\begin{align*}
+r'=-5^\circ.2'.37''.7&+3'.42'',1.\sn t\\
+&-1'.55'',7.\cs t
+\end{align*}
+hinc autem
+\[\varrho=-6'\,57'',0.\sn2r'+4'',7+0'',4.\sn t.\]
+Tum vero posito
+\[\sn s=+0,0897779.\sn\sic{2r'}\nm\]
+\nt{Read $r'$, as before; so the values of $s$ in the next sections are reckoned.}%
+prodit Latitudo
+\begin{align*}
+\psi=s+9'.9'',5.\sn r'&+0'',8.\cs r'\\
+&-23'',4.\sn(r'-t)\\
+&+10,5.\sn(r'+t)\\
+&-4,0.\sn(r'+2t)
+\end{align*}
+et parallaxis $56'.53'',1-1''.7.\cs t+0,5.\sn t$.
+
+\sect{580}
+\pro{I$^\circ$. $p=0$, $q=90$, $r=0$, $t=0$.}
+Hic nostrae formulae fiunt:
+\begin{align*}
+x&=-0,0065128+0,000.K-0,65051.K^2\\
+&\qquad+0,K^3+0,00458.ii-0,iiK
+\end{align*}
+\page[640]{624}
+\begin{align*}
+y&=+0,\dl-1,619012.K\dl+0.K^2\\
+&\qquad+1,0176.K^3-0,3402.iiK\\
+z&=-1,65055.iK+0,2135.iKK+0.i^3
+\end{align*}
+formulae autem Clairaltianae
+\[\theta-\zeta=-5^\circ.6'.38'',4;\ r'=-5^\circ.4'.33'',4,\]
+hinc
+\[\varrho=+6'.57'',0.\sn(10^\circ.9'.7'')+4'',7=+1'.18''.2.\]
+Porro colligitur $s=-27'.18'',4$. ideoque Latitudo $\psi=-28'.5'',4$, denique Parallaxis $=56'.51'',4$.
+
+\sect{581}
+Hoc ergo casu fit noster angulus
+\[\Phi=\theta-\zeta+\varrho=-5^\circ.5'.20'',2,\]
+quare quum esse debeat $(1+x)$~Tang.~$\Phi=y$, hinc deducimus istam aequationem:
+\begin{align*}
+&-1,619012.K+1,0176.K^3-0,3402.iiK\\
+&\qquad=-0,0884731+\sic{0,57930}\nm.K^2-0,00041.ii,
+\end{align*}
+\nt{Read $0,057930$, as in the next line.}%
+siue
+\begin{align*}
+&+0,0884731-1,619012.K-0,057930.K^2\\
+&+1,0176.K^3+0,00041.ii-0,3402.iiK=0.
+\end{align*}
+
+\sect{582}
+Porro vero altera aequatio $z=(1+x)$~Tang.~$\psi$. Sec.~$\Phi$; valoribus substitutis suppeditat:
+\begin{align*}
+&-0,0081501+0,00534.K^2-0,00004.ii=\\
+&\qquad-1,65055.iK+0,2135.iKK.
+\end{align*}
+
+\page[641]{625}\sect{583}
+\pro{II$^\circ$. $p=0$, $q=90$, $r=0$, $t=180^\circ$.}
+Hoc casu nostrae formulae erunt:
+\begin{align*}
+x&=-0,0072166-0,65589.K^2+0,00462.ii\\
+y&=-1,598110.K+1,0176.K^3-\sic{0,3416}\nm.iiK\\
+z&=-1,65055.iK+0,2135.iKK
+\end{align*}
+\nt{Read $0,3402$, as on p.~622 and in \S.~584.}%
+formulae autem Clairaltianae
+\[\theta-\zeta=-5^\circ.2'.47'',0,\ r'=-5^\circ.0'.42'',0.\]
+hinc $\varrho=+1'.17'',3$. atque $s=-26',57''.7$. et Latitudo $\psi=-27'.45''.6$, tandem parallaxis $56'.54'',8$.
+
+\sect{584}
+Hinc ergo nanciscimur
+\[\Phi=\theta-\zeta+\varrho=-5^\circ.1'.29''.7,\]
+hinc aequatio $y=(1+x)$~Tang.~$\Phi$ fiet
+\begin{align*}
+&-0,0872924+0,057670.K^2-0,00041.ii=\\
+&\qquad-1,598110.K+1,0176.K^3-0,3402.iiK
+\end{align*}
+siue
+\begin{align*}
+&+0,0872924-1,598110.K-0,057670.K^2\\
+&+1,0176.K^3+0,00041.ii-0,3402.iiK=0.
+\end{align*}
+Altera vero aequatio $z=(1+x)$~Tang.~$\psi$. Sec.~$\Phi$, valoribus substitutis dat
+\begin{align*}
+&-0,0080478+0,00532.K^2-0,00004.ii=\\
+&\qquad-1,65055.iK+0,2135.iKK.
+\end{align*}
+
+\end{document}
