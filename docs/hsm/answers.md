@@ -8,19 +8,21 @@ Each block between the rules can be pasted as it stands (Markdown and MathJax).
 
 https://hsm.stackexchange.com/questions/11076/where-did-euler-derive-the-wave-equation-in-3d
 
-He derives it in the second of his three papers on the propagation of sound, *Supplément aux recherches sur la propagation du son* ([E306](https://scholarlycommons.pacific.edu/euler-works/306/)), Mémoires de l'académie des sciences de Berlin 15, the volume for 1759, published in 1766, pp. 210–240.
+He derives it twice, in nearly the same words: in a letter to Lagrange dated 1 January 1760, and in a Berlin memoir written at about the same time but printed later.
 
-In §§41–42 (pp. 235–236) Euler linearises the equations of motion of the air for small displacements $p, q, r$ along $X, Y, Z$. He then puts, in modern notation,
-$$v = \frac{\partial p}{\partial X}+\frac{\partial q}{\partial Y}+\frac{\partial r}{\partial Z}$$
-and obtains, on p. 236,
-$$\frac{1}{2gh}\left(\frac{ddv}{dt^2}\right)=\left(\frac{ddv}{dX^2}\right)+\left(\frac{ddv}{dY^2}\right)+\left(\frac{ddv}{dZ^2}\right),$$
-"où il n'y a qu'une seule variable inconnue $v$" (where there is only one unknown variable, $v$). The parentheses are his notation for partial derivatives, $2gh$ plays the part of our $c^2$, and $v$ is what we would call the divergence of the displacement.
+**1. The letter to Lagrange**, *Recherches sur la propagation des ébranlemens dans un milieu élastique* ([E268](https://scholarlycommons.pacific.edu/euler-works/268/)), Mélanges de philosophie et de mathématique de la société royale de Turin 2 (1760–61), pp. 1–10. This is the earliest printed version I have found. Euler linearises the equations of motion of the air for small displacements $p, q, r$ along $X, Y, Z$. On p. 7 he puts, in modern notation,
+$$u = \frac{\partial p}{\partial X}+\frac{\partial q}{\partial Y}+\frac{\partial r}{\partial Z}$$
+and concludes
+$$\frac{1}{2gh}\left(\frac{ddu}{dt^2}\right)=\left(\frac{ddu}{dX^2}\right)+\left(\frac{ddu}{dY^2}\right)+\left(\frac{ddu}{dZ^2}\right).$$
+The parentheses are his notation for partial derivatives, $2gh$ plays the part of our $c^2$, and $u$ is what we would call the divergence of the displacement. He then gives plane-wave solutions and, from p. 8, turns to waves spreading from a centre.
 
-The third paper, *Continuation des recherches sur la propagation du son* ([E307](https://scholarlycommons.pacific.edu/euler-works/307/)), same volume, p. 241 onwards, takes up spherical waves. On p. 243 the radial displacement $u$ at distance $V$ from the centre satisfies
+**2. The Berlin memoir**, *Supplément aux recherches sur la propagation du son* ([E306](https://scholarlycommons.pacific.edu/euler-works/306/)), Mémoires de l'académie des sciences de Berlin 15, the volume for 1759, published in 1766, pp. 210–240. The same equation is in §42, p. 236, with $v$ for $u$. It is the second of three papers on sound. The third, *Continuation des recherches sur la propagation du son* ([E307](https://scholarlycommons.pacific.edu/euler-works/307/)), p. 241 onwards, takes up spherical waves: on p. 243 the radial displacement $u$ at distance $V$ from the centre satisfies
 $$\frac{1}{2gh}\left(\frac{ddu}{dt^2}\right)=-\frac{2u}{VV}+\frac{2}{V}\left(\frac{du}{dV}\right)+\left(\frac{ddu}{dV^2}\right),$$
 and he solves it with arbitrary functions of $V\pm t\sqrt{2gh}$.
 
-This does not settle the question of priority with Lagrange, who was working on the same problem at the time, as a comment on the question points out.
+**When he found it.** The letters to Lagrange ([E822](https://scholarlycommons.pacific.edu/euler-works/822/), Opera postuma 1, 1862, pp. 559–561) narrow the date. On 27 October 1759 Euler says he has the fundamental equations in two dimensions only. The next letter, of 1 January 1760, opens by saying that he has since succeeded with all three dimensions.
+
+This does not settle the question of priority with Lagrange, who was working on the same problem at the time, as a comment on the question points out. In the same opening Euler says he does not doubt that Lagrange has got there too, and more happily.
 
 ---
 
