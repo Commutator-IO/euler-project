@@ -374,6 +374,7 @@
 | [421](transcripts/E421/E421.tex) | Evolutio formulae integralis ∫ x^(f−1) dx (lx)^(m/n) integratione a valore x=0 ad x=1 extensa | Novi Comm. Acad. Petrop. 16 (1772) | 91–139 | Claude, 2026-12-24 | 13 | 4 |
 | [422](transcripts/E422/E422.tex) | Problematis cuiusdam geometrici prorsus singularis evolutio | Novi Comm. Acad. Petrop. 16 (1772) | 140–159 | Claude (API), 2026-12-22 | 3 | 2 |
 | [423](transcripts/E423/E423.tex) | Considerationes cyclometricae |  | 160–170 | Claude (API), 2026-12-22 | 2 | 5 |
+| [424](transcripts/E424/E424.tex) | Sectio quarta de motu aeris in tubis | Novi Comm. Acad. Petrop. 16 (1772) | 281–425 | Claude, 2026-12-24 | 52 | 5 |
 | [425](transcripts/E425/E425.tex) | De perturbatione motus terrae ab actione Veneris oriunda | Novi Comm. Acad. Petrop. 16 (1772) | 426–467 | Claude, 2026-12-24 | 23 | 3 |
 | [427](transcripts/E427/E427.tex) | Problematis cuiusdam Diophantei evolutio | Novi Comm. Acad. Petrop. 17 (1773) | 24–63 | Claude, 2026-12-24 | 44 | 3 |
 | [428](transcripts/E428/E428.tex) | Observationes circa bina biquadrata, quorum summam in duo alia biquadrata resolvere liceat | Novi Comm. Acad. Petrop. 17 (1773) | 64–69 | Claude, 2026-12-22 | 5 | 0 |
