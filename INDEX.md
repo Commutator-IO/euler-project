@@ -115,6 +115,7 @@
 | [151](transcripts/E151/E151.tex) | Coniectura physica circa propagationem soni ac luminis | Opuscula varii argumenti 2 (1750) | 1–22 | Claude (API), 2026-12-22 | 8 | 31 |
 | [153](transcripts/E153/E153.tex) | Demonstratio gemina theorematis Neutoniani, quo traditur relatio inter coefficientes cuiusvis aequationis algebraicae et summas potestatum radicum eiusdem | Opuscula varii argumenti 2 (1750) | 108–120 | Claude, 2026-12-22 | 10 | 2 |
 | [155](transcripts/E155/E155.tex) | Auszug eines Briefs von Hrn. Euler über die Vorstellung der Sternenbilder auf der Himmelskugel | Göttingische Zeitungen von gelehrten Sachen (1750) | 475–477 | Claude, 2026-12-22 | 0 | 0 |
+| [157](transcripts/E157/E157.tex) | De extractione radicum ex quantitatibus irrationalibus | Comm. Acad. Petrop. 13 (1751) | 16–60 | Claude, 2026-12-24 | 78 | 0 |
 | [158](transcripts/E158/E158.tex) | Observationes analyticae variae de combinationibus | Comm. Acad. Petrop. 13 (1751) | 64–93 | Claude, 2026-12-24 | 61 | 2 |
 | [160](transcripts/E160/E160.tex) | De descensu corporum super plano inclinato aspero | Commentarii acad. sc. Petrop. 13 (1751) | 197–Tab. IV | Claude (API), 2026-12-22 | 31 | 2 |
 | [161](transcripts/E161/E161.tex) | De motu corporum super plano horizontali aspero | Comm. Acad. Petrop. 13 (1751) | 220–254 | Claude, 2026-12-24 | 36 | 1 |
@@ -311,6 +312,7 @@
 | [440](transcripts/E440/E440.tex) | Animadversiones in solutionem Bernoullianam de motu chordarum ex duabus partibus diversae crassitiei compositarum Tomo XVI Novorum Commentariorum | Novi Comm. Acad. Petrop. 17 (1773) | 410–421 | Claude (API), 2026-12-22 | 6 | 1 |
 | [441](transcripts/E441/E441.tex) | De motu vibratorio chordarum ex partibus quotcunque diversae crassitiei compositarum | Novi Comm. Acad. Petrop. 17 (1773) | 422–431 | Claude (API), 2026-12-22 | 6 | 3 |
 | [442](transcripts/E442/E442.tex) | De motu vibratorio chordarum crassitie utcunque variabili praeditarum | Novi Comm. Acad. Petrop. 17 (1773) | 432–448 | Claude (API), 2026-12-22 | 15 | 2 |
+| [443](transcripts/E443/E443.tex) | De motu vibratorio laminarum elasticarum, ubi plures novae vibrationum species hactenus non pertractatae evolvuntur | Novi Comm. Acad. Petrop. 17 (1773) | 449–487 | Claude, 2026-12-24 | 49 | 2 |
 | [444](transcripts/E444/E444.tex) | De motu gravium citissimo super curvis specie datis | Novi Comm. Acad. Petrop. 17 (1773) | 488–504 | Claude (API), 2026-12-22 | 9 | 4 |
 | [445](transcripts/E445/E445.tex) | Novae demonstrationes circa resolutionem numerorum in quadrata | Acta Acad. Petrop. 1777: II (1780) | 48–69 | Claude (API), 2026-12-22 | 9 | 29 |
 | [447](transcripts/E447/E447.tex) | Summatio progressionum sin(φ<sup>λ</sup>) + sin(2φ<sup>λ</sup>) + sin(3φ<sup>λ</sup>) + ... + sin(nφ<sup>λ</sup>); cos(φ<sup>λ</sup>) + cos(2φ<sup>λ</sup>) + cos(3φ<sup>λ</sup>) + ... + cos(nφ<sup>λ</sup>) | Novi Comm. Acad. Petrop. 18 (1774) | 24–36 | Claude (API), 2026-12-22 | 11 | 1 |
@@ -381,6 +383,7 @@
 | [524](transcripts/E524/E524.tex) | Trigonometria sphaerica universa, ex primis principiis breviter et dilucide derivata | Acta Acad. Petrop. 1779: I (1782) | 72–86 | Claude (API), 2026-12-22 | 5 | 3 |
 | [525](transcripts/E525/E525.tex) | De motu oscillatorio mixto plurium pendulorum ex eodem corpore mobili suspensorum | Acta Acad. Petrop. 1779: I (1782) | 89–102 | Claude (API), 2026-12-22 | 8 | 2 |
 | [528](transcripts/E528/E528.tex) | Annotatio in praecendentem dissertationem. | Acta Acad. Petrop. 1779: I (1782) | 201–202 | Claude (API), 2026-12-22 | 0 | 0 |
+| [529](transcripts/E529/E529.tex) | Theoria parallaxeos, ad figuram terrae sphaeroidicam accommodata | Acta Acad. Petrop. 1779: I (1782) | 241–278 | Claude, 2026-12-24 | 33 | 2 |
 | [532](transcripts/E532/E532.tex) | De serie Lambertina plurimisque eius insignibus proprietatibus | Acta Acad. Petrop. 1779: II (1783) | 29–51 | Claude (API), 2026-12-22 | 13 | 4 |
 | [533](transcripts/E533/E533.tex) | De motu oscillatorio pendulorum ex filo tenso dependentium | Acta Acad. Petrop. 1779: II (1783) | 95–105 | Claude (API), 2026-12-22 | 6 | 0 |
 | [534](transcripts/E534/E534.tex) | Dilucidationes super aliquot casus aequilibrii difficiliores | Acta Acad. Petrop. 1779: II (1783) | 106–115 | Claude (API), 2026-12-22 | 3 | 0 |
@@ -482,6 +485,7 @@
 | [637](transcripts/E637/E637.tex) | Nova demonstratio, quod evolutio potestatum binomii Newtoniana etiam pro exponentibus fractis valeat | Nova Acta Acad. Petrop. 5 (1789) | 52–58 | Claude, 2026-12-22 | 1 | 0 |
 | [638](transcripts/E638/E638.tex) | De innumeris curvis algebraicis, quarum longitudinem per arcus parabolicos metiri licet | Nova Acta Acad. Petrop. 5 (1789) | 59–70 | Claude (API), 2026-12-22 | 6 | 4 |
 | [639](transcripts/E639/E639.tex) | De innumeris curvis algebraicis, quarum longitudinem per arcus parabolicos metiri licet | Nova Acta Acad. Petrop. 5 (1789) | 71–85 | Claude (API), 2026-12-22 | 5 | 5 |
+| [640](transcripts/E640/E640.tex) | Comparatio valorum formulae integralis ∫ x^(p−1)∂x/(1−x^n)^((n−q)/n) a termino x = 0 usque ad x = 1 extensae | Nova Acta Acad. Petrop. 5 (1789) | 86–129 | Claude, 2026-12-24 | 24 | 1 |
 | [641](transcripts/E641/E641.tex) | De motu quodam maxime memorabili, satis quidem simplici, at solutu difficillimo | Nova Acta Acad. Petrop. 5 (1789) | 149–175 | Claude, 2026-12-24 | 30 | 0 |
 | [642](transcripts/E642/E642.tex) | De singulari ratione differentiandi et integrandi, quae in summis serierum occurrit | Nova Acta Acad. Petrop. 6 (1790) | 3–15 | Opus 5.5, 2026-12-06 | 12 | 5 |
 | [643](transcripts/E643/E643.tex) | Methodus generalis investigandi radices omnium aequationum per approximationem | Nova Acta Acad. Petrop. 6 (1790) | 16–24 | Claude (API), 2026-12-22; compared again with the scan by Claude | 9 | 3 |
@@ -541,6 +545,7 @@
 | [698](transcripts/E698/E698.tex) | Variae speculationes super area triangulorum sphaericorum | Nova Acta Acad. Petrop. 10 (1797) | 47–62 | Claude (API), 2026-12-22 | 5 | 2 |
 | [699](transcripts/E699/E699.tex) | Utrum hic numerus 100009 sit primus necne inquiritur | Nova Acta Acad. Petrop. 10 (1797) | 63–73 | Claude (API), 2026-12-22 | 15 | 3 |
 | [700](transcripts/E700/E700.tex) | De formulis differentialibus secundi gradus quae integrationem admittunt | Nova Acta Acad. Petrop. 11 (1798) | 3–26 | Claude (API), 2026-12-22 | 16 | 10 |
+| [701](transcripts/E701/E701.tex) | Formae generales differentialium, quae, etsi nulla substitutione rationales reddi possunt, tamen integrationem per logarithmos et arcus circulares admittunt | Nova Acta Acad. Petrop. 11 (1798) | 27–77 | Claude, 2026-12-24 | 58 | 1 |
 | [702](transcripts/E702/E702.tex) | De novo genere quaestionum arithmeticarum pro quibus solvendis certa methodus adhuc desideratur | Nova Acta Acad. Petrop. 11 (1798) | 78–93 | Claude (API), 2026-12-22 | 6 | 11 |
 | [703](transcripts/E703/E703.tex) | Methodus facilis inveniendi series per sinus sosinusve angulorum multiplorum procedentes, quarum usus in universa theoria astronomiae est amplissimus | Nova Acta Acad. Petrop. 11 (1798) | 94–113 | Claude (API), 2026-12-22 | 12 | 3 |
 | [704](transcripts/E704/E704.tex) | Disquisitio ulterior super seriebus secundum multipla cuiusdam anguli progredientibus | Nova Acta Acad. Petrop. 11 (1798) | 114–132 | Claude (API), 2026-12-22 | 17 | 6 |
