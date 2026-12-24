@@ -1,0 +1,1572 @@
+% Transcription — Leonhard Euler, E342, « Institutionum calculi integralis volumen primum in quo methodus integrandi a primis
+% principiis vsque ad integrationem aequationum differentialium primi gradus pertractatur », Petropoli, Impensis Academiae
+% Imperialis Scientiarum, 1768: part 01, title page, index of the chapters and pp. 1–78 (Praenotanda, cap. I, cap. II to the
+% beginning of §. 120).
+% Source scan: archives/E342-ia.pdf (digitised by Google; the copy carries the inscription « Ex Libris Monasterij B. Mariae de
+% Becco » and a library stamp). PDF page = printed page + 12; title PDF p. 9, index PDF pp. 11–12. PDF pp. 1–8 and 10 are cover and
+% blank leaves; p. 22 (PDF p. 34) is blank. No page of the part is missing or doubled.
+% Read from the scan, without the Opera Omnia or a translation. The metadata of scholarlycommons were not verified; the pages of the
+% Opera Omnia are not given.
+% Pass: Claude, 2026-12-24 — first pass, unchecked against the scan by a human.
+% Second reading: every page of the part was read again with its image reopened beside the text, formulas included.
+%
+% Normalisations. Long s, line breaks, running heads, catchwords and signatures are not kept; u and v as printed. The print's cof.
+% and fin. are typed cos. and sin.; its shortened « fi. » is typed si. Capitals are upright in the formulas, as in the print. The
+% two forms of beta are typed alike. Full points between factors are typed as raised points. Letterspaced headings are set plain.
+% Formulas are at times broken otherwise than in the print. Ornaments are only indicated. Manuscript additions are left out.
+%
+% Checked by computation: the partial fractions and the integral of §. 86; the rules of §§. 77, 80, 82–85 (numerically, n = 2 to 7);
+% §. 87; the integrals of §§. 90–91; the six reductions of p. 76; §§. 104, 108, 119. The other formulas were gone over by hand.
+%
+% Slips that seem Euler's own (each is noted where it stands):
+%  - §. 80 (p. 49): the first member for 2k = n has 2/n for 1/n; the second member is right.
+%  - §. 83 (pp. 52–53): for n odd the last term must be halved (n = 3, m = 1: the rule gives 4/3 l(1+x) for 2/3 l(1+x)).
+%  - §. 85 (p. 54): the same for n even (n = 2, m = 1: 2 l(1+x) for l(1+x)).
+%  - §. 104 (p. 67): the factor 1/b is left out; hence the superfluous b in §. 108 (p. 69). P. 77 has the formula right.
+%  - §. 119 (p. 78), third reduction: exponent −m−n−1 for −m+n−1, and what follows is computed from it.
+%  - §. 119 (p. 78), sixth reduction: exponent μ+ν−1 for μ+2ν−1; this may be the printer's.
+%  - §. 106 (p. 68) holds only for fractions in their lowest terms.
+% Misprints are marked \sic where they stand, and noted where the text does not explain them: pp. 11, 16 (the number 31 twice), 26, 27,
+% 29, 31, 35, 40, 43, 44, 45, 46 (two), 49, 51 (two), 53, 54 (two), 65, 71, 76, 77 (three), 78. A displaced letter p. 26 is in a note.
+% Supplied: a d in the index; a zeta p. 42; a parenthesis p. 58; signs pp. 52, 53, 54, 78.
+% Doubtful: index (two), pp. 27, 42, 56; the exponents of the formula of p. 10 are blurred (note).
+% Limits of the part: p. 78 ends with a complete sentence; no word is broken.
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\enestrom{342}
+\worktitle{Institutionum calculi integralis volumen primum}
+\source{Petropoli, Impensis Academiae Imperialis Scientiarum (1768), part 01}
+\pages{[title]}{78}
+% Capital letters stand upright in the formulas of the print: typed $Xdx$, they come out upright.
+\makeatletter
+\count@=`\A
+\loop\mathcode\count@=\numexpr"7000+\count@\relax\ifnum\count@<`\Z\advance\count@ by 1 \repeat
+\makeatother
+\newcommand{\hd}[1]{\par\pagebreak[1]\vskip 9pt plus 3pt minus 2pt{\centering\large #1\par}\nobreak\vskip 6pt plus 2pt minus 1pt}% Coroll. 1., Scholion, Problema 2., ...
+\newcommand{\chap}[2]{\begin{center}{\LARGE #1}\\[4pt]{\large #2}\end{center}}
+\newcommand{\ind}[1]{\par\noindent\hangindent=4em #1\par}% an entry of the index
+\newcommand{\rt}[1]{\surd(#1)}
+\newcommand{\etc}{\text{etc.}}
+\newcommand{\At}{\text{Arc.\,tang.}\,}
+\newcommand{\As}{\text{Arc.\,sin.}\,}
+\newcommand{\Ac}{\text{Arc.\,cos.}\,}
+\newcommand{\tr}{aa-2abx\cos.\zeta+bbxx}% the trinomial factor of cap. I
+\newcommand{\tang}{\operatorname{tang}}
+\raggedbottom\vfuzz=1pt
+\allowdisplaybreaks
+\emergencystretch=3em
+\newcommand{\kk}{\frac{(2k-1)\pi}n}
+\newcommand{\mk}{\frac{m(2k-1)\pi}n}
+\newcommand{\const}{\text{Const.}}
+% The term of the integrals of cap. I with denominators 1 + x^n, 1 - x^n: #1 = n, #2 and #3 the angles, #4 sin. or si.
+\newcommand{\trm}[4]{-\frac2{#1}\cos.#2\,l\surd\bigl(1-2x\cos.#3+xx\bigr)+\frac2{#1}#4#2\At\frac{x\sin.#3}{1-x\cos.#3}}
+\newcommand{\lgt}[1]{l\surd(1-2x\cos.#1+xx)}
+\newcommand{\att}[1]{\At\frac{x\sin.#1}{1-x\cos.#1}}
+\newcommand{\si}{\text{si.}}% for « sin. », where the line is short
+\newcommand{\Y}[1]{(a+bx^n)^{#1}}% the binomial of cap. II with its exponent
+\newcommand{\mn}{\frac\mu\nu}
+\begin{document}
+\begin{center}
+\page[9]{[title]}{\Large INSTITVTIONVM}\\[4pt]
+{\LARGE CALCVLI INTEGRALIS}\\[4pt]
+{\Large VOLVMEN PRIMVM}\\[4pt]
+{\small IN QVO METHODVS INTEGRANDI A PRIMIS PRINCIPIIS VSQVE AD INTEGRATIONEM AEQVATIONVM DIFFERENTIALIVM PRIMI GRADVS PERTRACTATVR.}\\[4pt]
+\rule{6cm}{0.4pt}\\[4pt]
+{\footnotesize AVCTORE}\\[3pt]
+{\large LEONHARDO EVLERO}\\[3pt]
+{\small ACAD.\ SCIENT.\ BORVSSIAE DIRECTORE VICENNALI ET SOCIO\\
+ACAD.\ PETROP.\ PARISIN.\ ET LONDIN.}\\[6pt]
+[ornament]\\[6pt]
+\textit{PETROPOLI}\\[2pt]
+Impensis Academiae Imperialis Scientiarum\\[2pt]
+1768.
+\end{center}
+
+\bigskip
+\begin{center}
+\page[11]{[index]}{\Large INDEX CAPITVM,}\\[3pt]
+{\large\textit{in Volumine primo contentorum.}}
+\end{center}
+
+\ind{Praenotanda de calculo integrali in genere, p.\ 1.}
+
+\begin{center}{\large Sectio prima, de integratione \textit{formularum} differentialium.}\end{center}
+
+\ind{CAP.\ I. De integratione formularum differentialium rationalium, p.\ 23.}
+\ind{CAP.\ II. De integratione formularum differentialium irrationalium, p.\ 57.}
+\ind{CAP.\ III. De integratione formularum differentialium per series \uncertain{infinitae},\note{So the print seems to have it, under a pen stroke; the sense asks for « infinitas ».} p.\ 87.}
+\ind{CAP.\ IV. De integratione formularum logarithmicarum et exponentialium, p.\ 121.}
+\ind{CAP.\ V. De integratione formularum angulos sinusue angulorum implicantium, p.\ 146.}
+\ind{CAP.\ VI. De euolutione integralium per series secundum sinus cosinusue angulorum multiplorum progredientes, p.\ 174.}
+\ind{CAP.\ VII. Methodus generalis integralia quaecunque proxime inueniendi, p.\ 200.}
+\ind{CAP.\ VIII. De valoribus integralium, quos certis tantum casibus recipiunt, p.\ 230.}
+\ind{CAP.\ IX. De euolutione integralium per producta infinita, p.\ 255.}
+
+\begin{center}{\large \page[12]{[index]}Sectio secunda, de integratione \textit{aequationum} differentialium.}\end{center}
+
+\ind{CAP.\ I. De separatione variabilium, p.\ 287}
+\ind{CAP.\ II. De integratione aequationum differentialium ope multiplicatorum, p.\ 315.}
+\ind{CAP.\ III. De inuestigatione aequationum differentialium, quae per multiplicatores datae formae integrabiles reddantur, p.\ 351.}
+\ind{CAP.\ IV. De integratione particulari aequationum differentialium, p.\ 389.}
+\ind{CAP.\ V. De comparatione quantitatum transcendentium in forma $\int\frac{P\supplied{d}x}{\rt{A+2Bx+Cxx}}$ contentarum, p.\ 421.}
+\ind{CAP.\ VI. De comparatione quantitatum transcendentium in forma $\int\frac{pdz}{\rt{A+2\uncertain{B}z+Czz+2Dz^3+Ez^4}}$ contentarum, p.\ 451.}
+\ind{CAP.\ VII. De integratione aequationum differentialium per approximationem, p.\ 493.}
+
+\medskip
+\noindent\hangindent=4em{\large Sectio tertia, de resolutione aequationum differentialium, in quibus differentialia ad plures dimensiones assurgunt vel adeo
+transcendentes implicantur, p.\ 511.\par}
+
+\bigskip
+\begin{center}
+\page[13]{1}{\LARGE PRAENOTANDA.}\\[4pt]
+{\large DE}\\[3pt]
+{\Large CALCVLO INTEGRALI}\\[3pt]
+{\large IN GENERE.}\\[3pt]
+\rule{6cm}{0.4pt}
+\end{center}
+
+\hd{Definitio 1.}
+
+\begin{center}1.\end{center}
+
+\noindent\textit{Calculus integralis est methodus ex data differentialium relatione inueniendi relationem ipsarum quantitatum: et operatio, qua hoc
+praestatur, integratio vocari solet.}
+
+\hd{Coroll.\ 1.}
+
+2. Cum igitur calculus differentialis ex data relatione quantitatum variabilium, relationem differentialium inuestigare doceat: calculus
+integralis methodum inuersam suppeditat.
+
+\hd{\page[14]{2}Coroll.\ 2.}
+
+3. Quemadmodum scilicet in Analysi perpetuo binae operationes sibi opponuntur, veluti subtractio additioni, diuisio multiplicationi,
+extractio radicum euectioni ad potestates, ita etiam simili ratione calculus integralis calculo differentiali opponitur.
+
+\hd{Coroll.\ 3.}
+
+4. Proposita relatione quacunque inter binas quantitates variabiles $x$ et $y$, in calculo differentiali methodus traditur rationem
+differentialium $dy:dx$ inuestigandi: sin autem vicissim ex hac differentialium ratione ipsa quantitatum $x$ et $y$ relatio sit definienda, hoc
+opus calculo integrali tribuitur.
+
+\hd{Scholion 1.}
+
+5. In calculo differentiali iam notaui, quaestionem de differentialibus non absolute sed relatiue esse intelligendam, ita vt, si $y$ fuerit
+functio quaecunque ipsius $x$, non tam ipsum eius differentiale $dy$, quam eius ratio ad differentiale $dx$ sit definienda. Cum enim omnia
+differentialia per se sint nihilo aequalia, quaecunque functio $y$ fuerit ipsius $x$, semper est $dy=0$, neque sic quicquam amplius absolute
+quaeri posset. Verum quaestio ita rite proponi debet, vt dum $x$ incrementum capit infinite paruum adeoque euanescens $dx$, definiatur ratio
+incrementi functionis $y$, quod inde capiet, ad istud $dx$: etsi enim vtrumque est $=0$, tamen ratio certa inter ea intercedit, quae in calculo
+differentiali proprie inuestigatur. \page[15]{3}Ita si fuerit $y=xx$, in calculo differentiali ostenditur esse $\frac{dy}{dx}=2x$ neque hanc
+incrementorum rationem esse veram, nisi incrementum $dx$, ex quo $dy$ nascitur, nihilo aequale statuatur. Verum tamen hac vera differentialium
+notione obseruata locutiones communes, quibus differentialia quasi absolute enunciantur, tolerari possunt, dummodo semper in mente saltem ad
+veritatem referantur. Recte ergo dicimus, si $y=xx$, fore $dy=2xdx$, tametsi falsum non esset si quis diceret $dy=3xdx$, vel $dy=4xdx$, quoniam
+ob $dx=0$ et $dy=0$, hae aequalitates aeque subsisterent; sed prima sola rationi verae $\frac{dy}{dx}=2x$ est consentanea.
+
+\hd{Scholion 2.}
+
+6. Quemadmodum calculus differentialis apud Anglos methodus fluxionum appellatur, ita calculus integralis ab iis methodus fluxionum inuersa
+vocari solet, quandoquidem a fluxionibus ad quantitates fluentes reuertitur. Quas enim nos quantitates variabiles vocamus, eas Angli nomine
+magis idoneo quantitates fluentes vocant, et earum incrementa infinite parua seu euanescentia fluxiones nominant, ita vt fluxiones ipsis idem
+sint, quod nobis differentialia. Haec diuersitas loquendi ita iam vsu inualuit vt conciliatio vix vnquam sit expectanda, equidem Anglos in
+formulis loquendi lubenter imitarer, sed signa quibus nos vtimur, illorum signis longe anteferenda videntur. Verum cum tot iam libri vtraque
+\page[16]{4}ratione conscripti prodierint, huiusmodi conciliatio nullum vsum esset habitura.
+
+\hd{Definitio 2.}
+
+7. Cum functionis cuiuscunque ipsius $x$ differentiale huiusmodi habeat formam $Xdx$, proposita tali forma differentiali $Xdx$, in qua $X$ sit
+functio quaecunque ipsius $x$, illa functio, cuius differentiale est $=Xdx$, huius vocatur integrale, et praefixo signo $\int$ indicari solet, ita
+vt $\int Xdx$ eam denotet quantitatem variabilem, cuius differentiale est $=Xdx$.
+
+\hd{Coroll.\ 1.}
+
+8. Quemadmodum ergo propositae formulae differentialis $Xdx$ integrale, seu ea functio ipsius $x$, cuius differentiale est $=Xdx$, quae hac
+scriptura $\int Xdx$ indicatur, inuestigari debeat, in calculo integrali est explicandum.
+
+\hd{Coroll.\ 2.}
+
+9. Vti ergo littera $d$ signum est differentiationis, ita littera $\int$ pro signo integrationis vtimur, sicque haec duo signa sibi mutuo
+opponuntur, et quasi se destruunt scilicet $\int dX$ erit $=X$, quia ea quantitas denotatur cuius differentiale est $dX$, quae vtique est $X$.
+
+\hd{Coroll.\ 3.}
+
+10. Cum igitur harum ipsius $x$ functionum $x^2$, $x^n$, $\rt{aa-xx}$ differentialia sint $2xdx$, $nx^{n-1}dx$, $\frac{-xdx}{\rt{aa-xx}}$ signo
+integrationis $\int$ adhibendo patet fore \page[17]{5}$\int 2xdx=xx$; $\int nx^{n-1}dx=x^n$; $\int\frac{-xdx}{\rt{aa-xx}}=\rt{aa-xx}$ vnde vsus
+huius signi clarius perspicitur.
+
+\hd{Scholion 1.}
+
+11. Hic vnica tantum quantitas variabilis in computum ingredi videtur, cum tamen statuamus tam in calculo differentiali quam integrali semper
+rationem duorum pluriumue differentialium spectari. Verum etsi hic vna tantum quantitas variabilis $x$ apparet, tamen reuera duae considerantur;
+altera enim est ipsa illa functio, cuius differentiale sumimus esse $Xdx$, quae si designetur littera $y$ erit $dy=Xdx$, seu
+$\frac{dy}{dx}=X$, ita vt hic omnino ratio differentialium $dy:dx$ proponatur, quae est $=X$, indeque erit $y=\int Xdx$: hoc autem integrale non
+tam ex ipso differentiali $Xdx$, quod vtique est $=0$, quam ex eius ratione ad $dx$ inueniri est censendum. Caeterum hoc signum $\int$ vocabulo
+\textit{summae} efferri solet, quod ex conceptu parum idoneo, quo integrale tanquam summa omnium differentialium spectatur, est natum; neque
+maiore iure admitti potest, quam vulgo lineae ex punctis constare concipi solent.
+
+\hd{Scholion 2.}
+
+12. At calculus integralis multo latius quam ad huiusmodi formulas integrandas patet, quae vnicam variabilem complectuntur. Quemadmodum enim
+hic functio vnius variabilis $x$ ex data differentialis forma inuestigatur; ita calculus integralis quoque \page[18]{6}extendi debet ad functiones
+duarum pluriumue variabilium inuestigandas, cum relatio quaedam differentialium fuerit proposita. Deinde calculus integralis non solum ad
+differentialia primi ordinis adstringitur, sed etiam praecepta tradere debet, quorum ope functiones tam vnius quam duarum pluriumue variabilium
+inuestigari queant, cum relatio quaedam differentialium secundi altiorisue cuiusdam ordinis fuerit data. Atque hanc ob rem definitionem calculi
+integralis ita instruximus, vt omnes huiusmodi inuestigationes in se complecteretur; differentialia enim cuiusque ordinis intelligi debent, et
+voce relationis, quae inter ea proponatur, sum vsus, vt latius pateret voce rationis, quae tantum duorum differentialium comparationem indicare
+videatur. Ex his ergo diuisionem calculi integralis constituere poterimus.
+
+\hd{Definitio 3.}
+
+13. Calculus integralis diuiditur in duas partes, quarum prior tradit methodum functionem vnius variabilis inueniendi ex data quadam relatione
+inter eius differentialia tam primi quam altiorum ordinum.
+
+Pars autem altera methodum continet functionem duarum pluriumue variabilium inueniendi, cum relatio inter eius differentialia siue primi siue
+altioris cuiusdam gradus fuerit proposita.
+
+\hd{Coroll.\ 1.}
+
+14. Prout ergo functio ex data differentialium \page[19]{7}relatione inuenienda vel vnicam variabilem complectitur, vel duas pluresue inde
+calculus integralis commode in duas partes principales dispescitur, quibus exponendis duos libros destinamus.
+
+\hd{Coroll.\ 2.}
+
+15. Semper igitur calculus integralis in inuentione functionum vel vnius vel plurium variabilium versatur, cum scilicet relatio quaepiam inter
+eius differentialia siue altioris cuiuspiam ordinis fuerit proposita.
+
+\hd{Scholion.}
+
+16. Cum hic primam partem calculi integralis in inuestigatione functionum vnicae variabilis ex data differentialium relatione constituamus,
+plures partes pro numero variabilium functionem ingredientium constitui debere videatur, ita vt pars secunda functiones duarum variabilium,
+tertia trium, quarta quatuor etc.\ complectatur. Verum pro his posterioribus partibus methodus fere eadem requiritur, ita vt si inuentio
+functionum duas variabiles inuoluentium fuerit in potestate, via ad eas, quae plures variabiles implicant, satis sit patefacta; vnde inuentionem
+eiusmodi functionum, quae duas pluresue variabiles continent, commode coniungimus, indeque vnicam partem calculi integralis constituimus
+posteriori libro tractandam.
+
+Caeterum haec altera pars in elementis adhuc nusquam est tractata, etiamsi eius vsus in Mechanica \page[20]{8}ac praecipue in doctrina fluidorum
+maximi sit vsus. Quocirca cum in hoc genere praeter prima rudimenta vix quicquam sit exploratum, noster secundus liber de calculo integrali
+admodum erit sterilis, ac praeter commemorationem eorum, quae adhuc desiderantur, parum erit expectandum; verum hoc ipsum ad scientiae
+incrementum multum conferre videtur.
+
+\hd{Definitio 4.}
+
+17. Vterque de calculo integrali liber commode subdiuiditur in partes pro gradu differentialium, ex quorum relatione functionem quaesitam
+inuestigari oportet. Ita prima pars versatur in relatione differentialium primi gradus, secunda in relatione differentialium secundi gradus,
+quorsum etiam differentialia altiorum graduum ob tenuitatem eorum, quae adhuc sunt inuestigata, referri possunt.
+
+\hd{Coroll.\ 1.}
+
+18. Vterque ergo liber constabit duabus partibus, in quarum priore relatio inter differentialia primi gradus proposita considerabitur, in
+posteriore vero eiusmodi integrationes occurrent, vbi relatio inter differentialia secundi altiorumue graduum proponitur.
+
+\hd{Coroll.\ 2.}
+
+19. In primi ergo libri parte prima eiusmodi functio variabilis $x$ inuenienda proponitur, vt posita ea functione $=y$, et $\frac{dy}{dx}=p$,
+relatio quaecunque \page[21]{9}data inter has tres quantitates $x$, $y$ et $p$ adimpleatur: seu proposita quacunque aequatione inter has ternas
+quantitates, vt indoles functionis $y$ seu aequatio inter $x$ et $y$ tantum, exclusa $p$, eruatur.
+
+\hd{Coroll.\ 3.}
+
+20. Posterioris autem partis primi libri quaestiones ita erunt comparatae, vt posito $\frac{dy}{dx}=p$, $\frac{dp}{dx}=q$, $\frac{dq}{dx}=r$
+etc.\ si proponatur aequatio quaecunque inter quantitates $x$, $y$, $p$, $q$, $r$ etc.\ indoles functionis $y$ per $x$, seu aequatio inter $x$ et $y$
+eliciatur.
+
+\hd{Scholion 1.}
+
+21. Quae adhuc in calculo integrali sunt elaborata maximam partem ad libri primi partem primam sunt referenda, in qua excolenda Geometrae
+imprimis operam suam collocarunt: pauca sunt quae in parte posteriore sunt praestita et alter liber, quem secundum fecimus, etiamnunc fere vacuus
+est relictus. Prima autem pars libri primi, in qua potissimum nostra tractatio consumetur, denuo in plures sectiones distinguitur, pro modo
+relationis, quae inter quantitates $x$, $y$ et $p=\frac{dy}{dx}$ proponitur. Relatio enim prae caeteris simplicissima est, quando
+$p=\frac{dy}{dx}$ aequatur functioni cuipiam ipsius $x$, qua posita $=X$, vt sit $\frac{dy}{dx}=X$ seu $dy=Xdx$; totum negotium in integratione
+formulae differentialis $Xdx$ absoluitur: huius operationis iam supra mentionem fecimus, \page[22]{10}quae vulgo sub titulo integrationis
+formularum differentialium simplicium, seu vnicam variabilem inuoluentium tractari solet. Eodem res rediret, si $p=\frac{dy}{dx}$ aequaretur
+functioni ipsius $y$ tantum, quandoquidem quantitates $x$ et $y$ ita inter se reciprocantur, vt altera tanquam functio alterius spectari possit:
+haec ergo ad sectionem primam referentur. Sin autem $p=\frac{dy}{dx}$ aequetur expressioni ambas quantitates $x$ et $y$ inuoluenti, aequatio
+habetur differentialis huius formae $Pdx+Qdy=0$, vbi $P$ et $Q$ sunt expressiones quaecunque ex $x$, $y$ et constantibus conflatae. Quanquam autem
+Geometrae multum in huiusmodi aequationum integratione desudarunt, tamen vix vltra quosdam casus satis particulares sunt progressi. Sin autem $p$
+magis complicate per $x$ et $y$ determinatur, vt eius valor explicite exhiberi nequeat, veluti si fuerit\note{The exponents in the formula are blurred on the scan; they look like 5, 3, 5, 5.}
+\[ p^5=xxp^3-xyp+x^5-y^5 \]
+ne via quidem constat tentanda, quomodo inde relatio inter $x$ et $y$ inuestigari queat, pauca ergo, quae hic tradere licebit, cum praecedentibus
+secundam sectionem primae partis libri primi occupabunt. Ita ex vniuersa nostra tractatione magis patebit, quod adhuc in calculo integrali
+desideretur, quam quid iam sit expeditum, cum hoc prae illo vt minima quaedam particula sit spectandum.
+
+\hd{\page[23]{11}Scholion 2.}
+
+22. In singulis partibus, quas enarrauimus, fieri etiam solet, vt non solum vna quaedam functio, sed etiam simul plures inuestigentur, ita vt
+neutra sine reliquis definiri possit, quemadmodum in Algebra communi vsu venit, vt ad solutionem problematis plures incognitae in calculum
+sint introducendae, quae deinceps per totidem aequationes determinentur. Veluti si eiusmodi binae functiones $y$ et $z$ ipsius $x$ sint
+inueniendae, vt sit
+\[ xdy+azzdx=0\text{ et }xxdz+bxydy=cdy \]
+hinc nouae subdiuisiones nostrae tractationis constitui possent. Verum quia hic vt in Algebra communi totum negotium ad eliminationem vnius
+litterae reuocatur, vt deinceps duae tantum variabiles in vna aequatione supersint, hinc tractatio non multiplicanda videtur.
+
+\hd{Scholion 3.}
+
+23. In secundo libro calculi integralis, quo functio duarum pluriumue variabilium ex data differentialium relatione inuestigatur, multo maior
+quaestionum varietas locum habet. Sit enim $z$ functio binarum variabilium $x$ et $t$ inuestiganda, et cum $\bigl(\frac{dz}{dx}\bigr)$ denotet
+rationem eius differentialis ad $dx$ si sola $x$ pro variabili \sic{habiatur}, at $\bigl(\frac{dz}{dt}\bigr)$ rationem eius differentialis ad
+$dt$, si sola $t$ variabilis sumatur, prima pars eiusmodi continebit quaestiones, in quibus certa quaedam relatio inter quantitates $x$, $t$, $z$
+\page[24]{12}et $\bigl(\frac{dz}{dx}\bigr)$, $\bigl(\frac{dz}{dt}\bigr)$ proponitur, et quaestio huc redit, vt hinc aequatio inter solas
+quantitates $x$, $t$ et $z$ eruatur; inde enim qualis $z$ sit functio ipsarum $x$ et $t$, patebit. In secunda parte praeter has formulas
+$\bigl(\frac{dz}{dx}\bigr)$ et $\bigl(\frac{dz}{dt}\bigr)$ etiam istae $\bigl(\frac{ddz}{dxdx}\bigr)$, $\bigl(\frac{ddz}{dxdt}\bigr)$ et
+$\bigl(\frac{ddz}{dtdt}\bigr)$, in computum ingredientur: quarum significatio ita est intelligenda, vt positis prioribus
+$\bigl(\frac{dz}{dx}\bigr)=p$ et $\bigl(\frac{dz}{dt}\bigr)=q$, vbi $p$ et $q$ iterum certae erunt functiones ipsorum $x$ et $t$, futurum sit
+simili expressionis modo,
+\[ \Bigl(\frac{ddz}{dxdx}\Bigr)=\Bigl(\frac{dp}{dx}\Bigr);\quad\Bigl(\frac{ddz}{dxdt}\Bigr)=\Bigl(\frac{dp}{dt}\Bigr)=\Bigl(\frac{dq}{dx}\Bigr);\quad
+\Bigl(\frac{ddz}{dtdt}\Bigr)=\Bigl(\frac{dq}{dt}\Bigr) \]
+Proposita ergo relatione inter has formulas et praecedentes simulque ipsas quantitates $x$, $t$ et $z$, aequatio inter ternas istas quantitates
+solas $x$, $t$ et $z$ erui debet. Huiusmodi quaestiones frequenter occurrunt in Mechanica et Hydraulica, quando motus corporum flexibilium et
+fluidorum indagatur, ex quo maxime est optandum, vt haec altera sectio secundi libri calculi integralis omni cura excolatur. Neque vero opus erit
+vt hanc inuestigationem ad differentialia altiora extendamus, cum nullae adhuc quaestiones sint tractatae, quae tanta calculi incrementa
+desiderent.
+
+\hd{Definitio 5.}
+
+24. Si functiones, quae in calculo integrali ex relatione differentialium quaeruntur, algebraice exhiberi nequeant, tum eae vocantur
+\textit{transcendentes}, quandoquidem earum ratio vires Analyseos communis transcendit.
+
+\hd{\page[25]{13}Coroll.\ 1.}
+
+25. Quoties ergo integratio non succedit, toties functio quae per integrationem quaeritur, pro transcendente est habenda. Ita si formula
+differentialis $Xdx$ integrationem non admittit, eius integrale, quod ita indicari solet $\int Xdx$ est functio transcendens ipsius $x$.
+
+\hd{Coroll.\ 2.}
+
+26. Hinc intelligitur, si $y$ fuerit functio transcendens ipsius $x$, vicissim fore $x$ functionem transcendentem ipsius $y$, atque ex hac
+conuersione nouae functiones transcendentes oriuntur.
+
+\hd{Coroll.\ 3.}
+
+27. Pro variis partibus et sectionibus calculi integralis nascuntur etiam plura genera functionum transcendentium, quorum adeo numerus in
+infinitum exsurgit, vnde patet quanta copia omnium quantitatum possibilium nobis adhuc sit ignota.
+
+\hd{Scholion 1.}
+
+28. Iam ante quam in Analysin infinitorum penetrauimus, species quasdam functionum transcendentium cognoscere licuit. Primam suppeditauit
+doctrina logarithmorum, si enim $y$ denotet logarithmum ipsius $x$, vt sit $y=lx$, erit $y$ vtique functio transcendens ipsius $x$, sicque
+logarithmi quasi primam speciem functionum transcendentium constituunt. \page[26]{14}Deinde cum ex aequatione $y=lx$ vicissim sit $x=e^y$, erit $x$
+vtique etiam functio transcendens ipsius $y$, ac tales functiones vocantur exponentiales. Porro autem consideratio angulorum aliud genus aperuit,
+veluti si angulus, cuius sinus est $=s$, ponatur $=\varphi$ vt sit $\varphi=\As s$, nullum est dubium, quin $\varphi$ sit functio
+transcendens ipsius $s$ et quidem infinitiformis: hincque cum conuertendo prodeat $s=\sin.\varphi$, erit etiam sinus $s$ functio transcendens
+anguli $\varphi$. Quanquam autem hae functiones transcendentes sine subsidio calculi integralis sunt agnitae, tamen in ipso quasi limine calculi
+integralis ad eas deducimur: earumque indoles ita nobis iam est perspecta, vt propemodum functionibus algebraicis accenseri queant. Quare etiam
+perpetuo in calculo integrali, quoties functiones transcendentes ibi repertas ad logarithmos vel angulos reuocare licet, eas tanquam algebraicas
+spectare solemus.
+
+\hd{Scholion 2.}
+
+29. Cum calculus integralis ex inuersione calculi differentialis oriatur, perinde ac reliquae methodi inuersae ad notitiam noui generis
+quantitatum nos perducit. Ita si a tyrone primorum elementorum nihil praeter notitiam numerorum integrorum positiuorum postulemus, apprehensa
+additione, statim atque ad operationem inuersam, subtractionem scilicet, ducitur, notionem numerorum negatiuorum assequetur. Deinde
+multiplicatione tradita, cum ad diuisionem progreditur, ibi notionem fractionum accipiet. \page[27]{15}Porro postquam euectionem ad potestates
+didicerit, si per operationem inuersam extractionem radicum suscipiat, quoties negotium non succedit, ideam numerorum irrationalium adipiscetur,
+haecque cognitio per totam Analysin communem sufficiens censetur. Simili ergo modo calculus integralis, quatenus integratio non succedit, nouum
+nobis genus quantitatum transcendentium aperit. Non enim, vti omnium differentialia exhiberi possunt, ita vicissim omnium differentialium
+integralia exhibere licet.
+
+\hd{Scholion 3.}
+
+30. Neque vero statim ac primi conatus in integratione expedienda fuerint initi, functiones quaesitae pro transcendentibus sunt habendae; fieri
+enim saepe solet, vt integrale etiam algebraicum nonnisi per operationes artificiosas obtineri queat. Deinde quando functio quaesita fuerit
+transcendens, sollicite videndum est, num forte ad species illas simplicissimas logarithmorum vel angulorum reuocari possit, quo casu solutio
+algebraicae esset aequiparanda. Quod si minus successerit, formam tamen simplicissimam functionum transcendentium, ad quam quaesitam reducere
+liceat, indagari conueniet. Ad vsum autem longe commodissimum est, vt valores functionum transcendentium vero proxime exhibentur, quem in finem
+insignis pars calculi integralis in inuestigationem serierum infinitarum impenditur, quae valores earum functionum contineant.
+
+\hd{\page[28]{16}Theorema.}
+
+31. Omnes functiones per calculum integralem inuentae sunt indeterminatae, ac requirunt determinationem ex natura quaestionis, cuius solutionem
+suppeditant, petendam.
+
+\hd{Demonstratio.}
+
+\sic{31}.\note{The number 31 stands twice in the print, at the theorem and at its demonstration.} Cum semper infinitae dentur functiones, quarum
+idem est differentiale, siquidem functionis $P+C$, quicunque valor constanti $C$ tribuatur, differentiale idem est $=dP$: vicissim etiam proposito
+differentiali $dP$, integrale est $P+C$, vbi pro $C$ quantitatem constantem quamcunque ponere licet, vnde patet eam functionem, cuius
+differentiale datur $=dP$, esse indeterminatam, cum quantitatem constantem arbitrariam in se inuoluat. Idem etiam eueniat necesse est, si functio
+ex quacunque differentialium relatione sit determinanda, semperque complectetur quantitatem constantem arbitrariam, cuius nullum vestigium in
+relatione differentialium apparuit. Determinabitur ergo huiusmodi functio per calculum integralem inuenta, dum constanti illi arbitrariae certus
+valor tribuitur, quem semper natura quaestionis, cuius solutio ad illam functionem perduxerat, suppeditabit.
+
+\hd{Coroll.\ 1.}
+
+32. Si ergo functio $y$ ipsius $x$ ex relatione quapiam differentialium definitur, per constantem arbitrariam ingressam ita determinari potest, vt
+posito \page[29]{17}$x=a$ fiat $y=b$: quo facto functio erit determinata, et pro quouis valore ipsi $x$ tributo functio $y$ determinatum obtinebit
+valorem.
+
+\hd{Coroll.\ 2.}
+
+33. Si ex relatione differentialium secundi gradus functio $y$ definiatur, binas inuoluet constantes arbitrarias, ideoque duplicem determinationem
+admittit, qua effici potest vt posito $x=a$, non solum $y$ obtineat datum valorem $b$ sed etiam ratio $\frac{dy}{dx}$ dato valori $c$ fiat aequalis.
+
+\hd{Coroll.\ 3.}
+
+34. Si $y$ sit functio binarum variabilium $x$ et $t$ ex relatione differentialium eruta, etiam constantem arbitrariam inuoluet, cuius
+determinatione effici poterit, vt posito $t=a$, aequatio inter $y$ et $x$ prodeat data seu naturam datae cuiuspiam curuae exprimat.
+
+\hd{Scholion.}
+
+35. Ista functionum integralium, seu quae per calculum integralem sunt inuentae, determinatio quouis casu ex natura quaestionis tractatae facile
+deducitur, neque vlla difficultate laborat, nisi forte praeter necessitatem solutio ad differentialia fuerit perducta, cum per Analysin communem
+erui potuisset: quo casu perinde atque in Algebra quasi radices inutiles ingeruntur. Cum autem haec determinatio tantum in applicatione ad certos
+casus instituatur, hic vbi integrandi methodum in genere tradimus, \page[30]{18}integralia in omni amplitudine eruere conabimur, ita vt constantes
+per integrationem ingressae maneant arbitrariae, neque nisi conditio quaedam vrgeat, eas determinabimus. Caeterum determinatio functionum ipsius
+$x$ simplicissima est, qua eae casu $x=0$, ipsae euanescentes redduntur.
+
+\hd{Definitio 6.}
+
+36. Integrale \textit{completum} exhiberi dicitur, quando functio quaesita omni extensione cum constante arbitraria representatur. Quando autem
+ista constans iam certo modo est determinata, integrale vocari solet \textit{particulare}.
+
+\hd{Coroll.\ 1.}
+
+37. Quouis ergo casu datur vnicum integrale completum; integralia autem particularia infinita exhiberi possunt. Sic differentialis $xdx$ integrale
+completum est $\frac12xx+C$, integralia autem particularia $\frac12xx$; $\frac12xx+1$, $\frac12xx+2$ etc.\ multitudine infinita.
+
+\hd{Coroll.\ 2.}
+
+38. Integrale ergo completum omnia integralia particularia in se complectitur; ex eoque haec omnia facile formari possunt. Vicissim autem ex
+integralibus particularibus, integrale completum non innotescit. Saepenumero autem, vti deinceps patebit, habetur methodus ex integrali particulari
+completum inueniendi.
+
+\hd{\page[31]{19}Scholion.}
+
+39. Interdum facile est integrale particulare coniectura vel diuinatione assequi. Veluti si eiusmodi functio ipsius $x$, quae sit $y$ quaeritur, vt
+sit $dy+yydx=dx+xxdy$, huic aequationi manifesto satisfit sumendo $y=x$, quod ergo est integrale particulare, quoniam, in eo nulla inest constans
+arbitraria: at integrale completum reperitur $y=\frac{1+Cx}{C+x}$, quod illud particulare in se continet, sumendo $C=\infty$. Simili modo sumendo
+$C=0$, hinc aliud integrale obtinetur $y=\frac1x$, quod superiori aequationi perinde satisfacit ac prius $y=x$. Omnia autem integralia
+particularia, quaecunque satisfaciunt, contineri necesse est in formula generali $y=\frac{1+Cx}{C+x}$, prouti constanti arbitrariae $C$ alii atque
+alii valores tribuantur, ita sumto $C=1$ fit etiam $y=1$. Plerumque autem euenire solet, vt etiamsi integrale quoddam particulare sit algebraicum,
+tamen integrale completum sit transcendens. Veluti si proposita sit haec aequatio $dy+ydx=dx+xdx$, statim patet satisfieri posito $y=x$, quod
+ergo est integrale particulare; verum integrale completum constantem arbitrariam $C$ inuoluens est $y=x+Ce^{-x}$, denotante $e$ numerum cuius
+logarithmus $=1$, nisi ergo hic sumatur $C=0$, functio $y$ semper est transcendens. Haec in genere notasse sufficiat, antequam ad tractationem
+ipsam calculi integralis aggrediamur, quandoquidem ad omnes integrationes pertinent, nunc igitur forma tractationis exposita ad opus tractandum
+pergamus.
+
+\begin{center}
+\page[32]{20}{\large CONSPECTVS}\\[3pt]
+{\Large VNIVERSI OPERIS}\\[3pt]
+DE\\[3pt]
+{\Large CALCVLO INTEGRALI.}\\[3pt]
+\rule{6cm}{0.4pt}
+\end{center}
+
+\ind{LIBER PRIOR: tradit methodum inuestigandi functiones vnius variabilis ex data quadam relatione differentialium, continetque duas partes:}
+
+{\leftskip=2em
+\ind{\textit{Pars prior}: quando relatio illa data tantum differentialia primi gradus complectitur.}
+\ind{\textit{Pars posterior}: quando relatio illa data differentialia secundi altiorumue graduum complectitur.}
+}
+
+\ind{LIBER POSTERIOR: tradit methodum inuestigandi functiones duarum pluriumue variabilium ex data quadam relatione differentialium, continetque
+duas partes:}
+
+{\leftskip=2em
+\ind{\textit{Pars prior}: quando relatio illa data tantum differentialia primi gradus complectitur.}
+\ind{\textit{Pars posterior}: quando relatio illa data differentialia secundi altiorumue graduum complectitur.}
+}
+
+\bigskip
+\begin{center}
+\page[33]{21}{\LARGE CALCVLI INTEGRALIS.}\\[4pt]
+{\Large LIBER PRIOR.}\\[3pt]
+\rule{6cm}{0.4pt}\\[4pt]
+{\Large PARS PRIMA}\\[3pt]
+SEV\\[3pt]
+METHODVS INVESTIGANDI FVNCTIONES VNIVS VARIABILIS EX DATA RELATIONE QVACVNQVE DIFFERENTIALIVM PRIMI GRADVS.\\[8pt]
+{\Large SECTIO PRIMA}\\[3pt]
+DE\\[3pt]
+{\large INTEGRATIONE FORMVLARVM DIFFERENTIALIVM.}
+\end{center}
+% p. 22 (PDF p. 34) is blank
+
+\begin{center}
+\page[35]{23}{\LARGE CAPVT I.}\\[4pt]
+DE\\[3pt]
+{\large INTEGRATIONE FORMVLARVM DIFFERENTIALIVM RATIONALIVM.}
+\end{center}
+
+\hd{Definitio.}
+
+\begin{center}40.\end{center}
+
+\noindent Formula differentialis \textit{rationalis} est, quando variabilis $x$, cuius functio quaeritur, differentiale $dx$ multiplicatur in
+functionem rationalem ipsius $x$, seu si $X$ designet functionem rationalem ipsius $x$, haec formula differentialis $Xdx$, dicitur rationalis.
+
+\hd{Coroll.\ 1.}
+
+41. In hoc ergo capite eiusmodi functio ipsius $x$ quaeritur, quae si ponatur $y$, vt $\frac{dy}{dx}$ aequetur functioni rationali ipsius $x$, seu
+posita tali functione $=X$ vt sit $\frac{dy}{dx}=X$.
+
+\hd{\page[36]{24}Coroll.\ 2.}
+
+42. Hinc quaeritur eiusmodi functio ipsius $x$, cuius differentiale sit $=Xdx$; huius ergo integrale, quod ita indicari solet $\int Xdx$,
+praebebit functionem quaesitam.
+
+\hd{Coroll.\ 3.}
+
+43. Quodsi $P$ fuerit eiusmodi functio ipsius $x$, vt eius differentiale $dP$ sit $=Xdx$, quoniam quantitatis $P+C$ idem est differentiale,
+formulae propositae $Xdx$ integrale completum est $P+C$.
+
+\hd{Scholion 1.}
+
+44. Ad libri primi partem priorem huiusmodi referuntur quaestiones, quibus functiones solius variabilis $x$, ex data differentialium primi gradus
+relatione quaeruntur. Scilicet si functio quaesita $=y$ et $\frac{dy}{dx}=p$, id praestari oportet, vt proposita aequatione quacunque inter ternas
+quantitates $x$, $y$ et $p$, inde indoles functionis $y$, seu aequatio inter $x$ et $y$ elisa littera $p$ inueniatur. Quaestio autem sic in genere
+proposita vires analyseos adeo superare videtur, vt eius solutio nunquam expectari queat. In casibus igitur simplicioribus vires nostrae sunt
+exercendae, inter quos primum occurrit casus, quo $p$ functioni cuipiam ipsius $x$ puta $X$ aequatur, vt sit $\frac{dy}{dx}=X$, seu $dy=Xdx$,
+ideoque integrale $y=\int Xdx$ requiratur, in quo primam sectionem collocamus. Verum et hic casus pro varia indole functionis $X$ latissime patet, ac
+plurimis difficultatibus implicatur, \page[37]{25}vnde in hoc capite eiusmodi tantum quaestiones euoluere instituimus, in quibus ista functio $X$ est
+rationalis deinceps ad functiones irrationales atque adeo transcendentes progressuri. Hinc ista pars commode in duas sectiones subdiuiditur, in
+quarum altera integratio formularum simplicium, quibus $p=\frac{dy}{dx}$ functioni tantum ipsius $x$ aequatur, est tradenda, in altera autem rationem
+integrandi doceri conueniet, cum proposita fuerit aequatio quaecunque ipsarum $x$, $y$ et $p$. Et cum in his duabus sectionibus ac potissimum priore a
+Geometris plurimum sit elaboratum, eae fere maximam partem totius operis complebunt.
+
+\hd{Scholion 2.}
+
+45. Prima autem integrationis principia ex ipso calculo differentiali sunt petenda, perinde ac principia diuisionis ex multiplicatione et principia
+extractionis radicum ex ratione euectionis ad potestates sumi solent. Cum igitur si quantitas differentianda ex pluribus partibus constet, vt
+$P+Q-R$, eius differentiale sit $dP+dQ-dR$, ita vicissim si formula differentialis ex pluribus partibus constet, vt $Pdx+Qdx-Rdx$, integrale erit
+$\int Pdx+\int Qdx-\int Rdx$, singulis scilicet partibus seorsim integrandis. Deinde cum quantitatis $aP$ differentiale sit $adP$, formulae
+differentialis $aPdx$ integrale erit $a\int Pdx$: scilicet per quam quantitatem constantem formula differentialis multiplicatur, per eandem integrale
+multiplicari debet. Ita si formula differentialis sit $aPdx+bQdx$ \page[38]{26}$+cRdx$ quaecunque functiones ipsius $x$ litteris $P$, $Q$, $R$
+designentur, integrale erit $a\int Pdx+b\int Qdx+c\int Rdx$, ita vt integratio tantum in singulis formulis\note{The f of formulis has slipped in the
+print to the head of the line above, before $+c\int Rdx$.} $Pdx$, $Qdx$ et $Rdx$, sit instituenda, hocque facto insuper adiici debet constans
+arbitraria $C$, vt integrale completum obtineatur.
+
+\hd{Problema 1.}
+
+46. Inuenire functionem ipsius $x$, vt eius differentiale sit $=ax^ndx$, seu integrare formulam differentialem $ax^ndx$.
+
+\hd{Solutio.}
+
+Cum potestatis $x^m$ differentiale sit $mx^{m-1}dx$, erit vicissim $\int mx^{m-1}dx=m\int x^{m-1}dx=x^m$, ideoque $\int x^{m-1}dx=\frac1mx^m$; fiat
+$m-1=n$ seu $m=n+1$ erit $\int x^ndx=\frac1{n+1}x^{n+1}$ et $a\int x^ndx=\frac a{n+1}x^{n+1}$. Vnde formulae differentialis propositae $ax^ndx$
+integrale completum erit $\frac{\sic{d}}{n+1}x^{n+1}+C$,\note{Read $\frac a{n+1}$, as just before.} cuius ratio vel inde patet, quod eius
+differentiale reuera fit $=ax^ndx$. Atque haec integratio semper locum habet, quicunque numerus exponenti $n$ tribuatur, siue positiuus siue
+negatiuus, siue integer siue fractus, siue etiam irrationalis.
+
+Vnicus casus hinc excipitur, quo est exponens $n=-1$, seu haec formula $\frac{adx}x$ integranda proponitur. Verum in calculo differentiali iam
+ostendimus, si $lx$ denotet logarithmum hyperbolicum ipsius $x$, fore eius differentiale $=\frac{dx}x$, vnde vicissim concludimus
+\page[39]{27}esse $\int\frac{dx}x=lx$ et $\int\frac{adx}x=alx$. Quare adiecta constante arbitraria, erit formulae $\frac{adx}x$ integrale completum
+$=alx+C=lx^a+C$, quod etiam pro $C$ ponendo $lc$ ita exprimitur $lcx^a$.
+
+\hd{Coroll.\ 1.}
+
+47. Formulae ergo differentialis $ax^ndx$ integrale semper est algebraicum, solo excepto casu quo $n=-1$, et integrale per logarithmos exprimitur,
+qui ad functiones transcendentes sunt referendi. Est scilicet $\int\frac{adx}x=alx+C=lcx^a$.
+
+\hd{Coroll.\ 2.}
+
+48. Si exponens $n$ numeros positiuos denotet, sequentes integrationes vtpote maxime obuiae probe sunt tenendae:
+\begin{gather*}
+\int adx=ax+C;\ \int axdx=\frac a2xx+C;\ \int ax^2dx=\frac a3x^3+C\\
+\int ax^3dx=\frac a4x^4+C;\ \int ax^4dx=\frac a5x^5+C;\ \int ax^5dx=\frac a6x^6+C.
+\end{gather*}
+
+\hd{Coroll.\ 3.}
+
+49. Si $n$ sit numerus negatiuus, posito $n=-m$ fit $\displaystyle\int\frac{adx}{x^m}=\frac a{1-m}x^{1-m}+C=\frac{-a}{(m-1)x^{m-1}}+C$; vnde hi
+casus \sic{simplicores} notentur:
+\begin{gather*}
+\int\frac{adx}{x^2}=\frac{-a}x+C;\ \int\frac{adx}{x^3}=\frac{-a}{2xx}+C;\ \int\frac{adx}{x^4}=\frac{-a}{3x^3}+C\\
+\int\frac{adx}{x^{\uncertain{5}}}=\frac{-a}{4x^4}+C;\ \int\frac{adx}{x^6}=\frac{-a}{5x^5}+C;\ \etc
+\end{gather*}
+
+\hd{\page[40]{28}Coroll.\ 4.}
+
+50. Quin etiam si $n$ denotet numeros fractos, integralia hinc obtinentur. Sit primo $n=\frac m2$, erit
+$\int adx\surd x^m=\frac{2a}{m+2}x\surd x^m+C$, vnde casus notentur:
+\begin{gather*}
+\int adx\surd x=\frac{2a}3x\surd x+C;\ \int axdx\surd x=\frac{2a}5x^2\surd x+C\\
+\int axxdx\surd x=\frac{2a}7x^3\surd x+C;\ \int ax^3dx\surd x=\frac{2a}9x^4\surd x+C.
+\end{gather*}
+
+\hd{Coroll.\ 5.}
+
+51. Ponatur etiam $n=\frac{-m}2$, et habebitur
+\[ \int\frac{adx}{\surd x^m}=\frac{2a}{2-m}\cdot\frac x{\surd x^m}+C=\frac{-2a}{(m-2)\surd x^{m-2}}+C \]
+vnde hi casus notentur:
+\begin{gather*}
+\int\frac{adx}{\surd x}=2a\surd x+C;\ \int\frac{adx}{x\surd x}=\frac{-2a}{\surd x}+C\\
+\int\frac{adx}{xx\surd x}=\frac{-2a}{3x\surd x}+C;\ \int\frac{adx}{x^3\surd x}=\frac{-2a}{5x^2\surd x}+C.
+\end{gather*}
+
+\hd{Coroll.\ 6.}
+
+52. Si in genere ponamus $n=\frac\mu\nu$, fiet
+\[ \int ax^{\frac\mu\nu}dx=\frac{\nu a}{\mu+\nu}x^{\frac{\mu+\nu}\nu}+C\text{, seu per radicalia} \]
+\[ \int adx\sqrt[\nu]{x^\mu}=\frac{\nu a}{\mu+\nu}\sqrt[\nu]{x^{\mu+\nu}}+C \]
+sin autem ponatur $n=\frac{-\mu}\nu$ habebitur:
+\[ \int\frac{adx}{x^{\frac\mu\nu}}=\frac{\nu a}{\nu-\mu}x^{\frac{\nu-\mu}\nu}+C\text{ seu pro radicalia} \]
+\[ \int\frac{adx}{\sqrt[\nu]{x^\mu}}=\frac{\nu a}{\nu-\mu}\sqrt[\nu]{x^{\nu-\mu}}+C. \]
+
+\hd{\page[41]{29}Scholion 1.}
+
+53. Quanquam in hoc capite functiones tantum rationales tractare institueram, tamen istae irrationalitates tam sponte se obtulerunt, vt perinde ac
+rationales tractari possint. Caeterum hinc quoque formulae magis complicatae integrari possunt, si pro $x$ functiones alius cuiuspiam variabilis $z$
+statuantur. Veluti si ponamus $x=f+gz$, erit $dx=gdz$: quare si pro $a$ scribamus $\frac ag$, habebitur
+\[ \int adz(f+gz)^n=\frac a{(n+1)g}(f+gz)^{n+1}+C \]
+casu autem singulari quo $n=-1$,
+\[ \int\frac{adz}{f+gz}=\frac ag\,l(f+gz)+C. \]
+Tum si sit $n=-m$ fiet
+\[ \int\frac{adz}{(f+gz)^m}=\frac{-a}{(m-1)g(f+gz)^{m-1}}+C. \]
+Ac posito $n=\frac\mu\nu$, prodit
+\[ \int adz(f+gz)^{\frac\mu\nu}=\frac{\nu a}{(\nu+\mu)g}(f+gz)^{\frac\mu\nu+1}+C \]
+posito autem $n=-\frac\mu\nu$ obtinetur,
+\[ \int\frac{adz}{(f+gz)^{\frac\mu\nu}}=\frac{\nu a(f+gz)}{(\nu-\mu)g(f+gz)^{\frac\mu\nu}}+C. \]
+
+\hd{Scholion 2.}
+
+54. Caeterum hic insignis proprietas annotari meretur. Cum hic quaeratur functio $y$, vt sit $dy=ax^n\sic{dz}$,\note{Read dx.} si ponamus
+$\frac{dy}{dx}=p$, haec habebitur relatio \page[42]{30}$p=ax^n$, ex qua functio $y$ inuestigari debet. Quoniam igitur est
+$y=\frac a{n+1}x^{n+1}+C$, ob $ax^n=p$ erit quoque $y=\frac{px}{n+1}+C$, sicque casum habemus, vbi relatio differentialium per aequationem quandam
+inter $x$, $y$ et $p$ proponitur, cuique iam nouimus satisfieri per aequationem $y=\frac a{n+1}x^{n+1}+C$. Verum haec non amplius erit integrale
+completum pro relatione in aequatione $y=\frac{px}{n+1}+C$ contenta, sed tantum particulare, quoniam integrale illud non inuoluit nouam constantem,
+quae in relatione differentiali non insit. Integrale autem completum est $y=\frac{aD}{n+1}x^{n+1}+C$: nouam constantem $D$ inuoluens: hinc enim fit
+$\frac{dy}{dx}=aDx^n=p$, ideoque $y=\frac{px}{n+1}+C$. Etsi hoc non ad praesens institutum pertinet, tamen notasse iuuabit.
+
+\hd{Problema 2.}
+
+55. Inuenire functionem ipsius $x$, cuius differentiale sit $=Xdx$, denotante $X$ functionem quamcunque rationalem integram ipsius $x$, seu definire
+integrale $\int Xdx$.
+
+\hd{Solutio.}
+
+Cum $X$ sit functio rationalis integra ipsius $x$ in hac forma contineatur necesse est:
+\[ X=\alpha+\beta x+\gamma x^2+\delta x^3+\varepsilon x^4+\zeta x^5\ \etc \]
+vnde per problema praecedens integrale quaesitum est
+\[ \int Xdx=C+\alpha x+\frac12\beta x^2+\frac13\gamma x^3+\frac14\delta x^4+\frac15\varepsilon x^5+\frac16\zeta x^6\ \etc \]
+\page[43]{31}atque in genere si sit $X=\alpha x^\lambda+\beta x^\mu+\gamma x^\nu$ etc.\ erit
+$\int Xdx=C+\frac\alpha{\lambda+1}x^{\lambda+1}+\frac\beta{\mu+1}x^{\mu+1}+\frac\gamma{\nu+1}x^{\nu+1}$ etc.\ vbi exponentes $\lambda$, $\mu$, $\nu$
+etc.\ etiam numeros tam negatiuos quam fractos significare possunt, dummodo notetur, si fuerit $\lambda=-1$ fore $\int\frac{\alpha dx}x=\alpha lx$, qui
+est vnicus casus ad ordinem transcendentium referendus.
+
+\hd{Problema 3.}
+
+56. Si $X$ denotet functionem quamcunque rationalem fractam ipsius $x$, methodum describere, cuius ope formulae $Xdx$ integrale inuestigari conueniat.
+
+\hd{Solutio.}
+
+Sit igitur $X=\frac MN$, ita vt $M$ et $N$ futurae sint functiones integrae ipsius $x$, ac primo dispiciatur, num summa potestas ipsius $x$ in
+numeratore $M$ tanta sit, vel etiam maior quam in denominatore $N$? quo casu ex fractione $\frac MN$ partes integrae per diuisionem eliciantur, quarum
+integratio, cum nihil habeat difficultatis, totum negotium reducitur ad eiusmodi fractionem $\frac MN$, in cuius numeratore $M$ summa potestas ipsius
+$x$ minor sit quam denominatore $N$.
+
+Tum quaerantur omnes factores ipsius denominatoris $N$; tam simplices si fuerint reales, quam duplices reales, vicem scilicet binorum simplicium
+imaginariorum gerentes; \sic{[}simulque videndum est, vtrum hi factores omnes sint inaequales nec ne? pro factorum enim aequalitate alio modo resolutio
+\page[44]{32}fractionis $\frac MN$ in fractiones simplices est instituenda, quandoquidem ex singulis factoribus fractiones partiales nascuntur, quarum
+aggregatum fractioni propositae $\frac MN$ aequatur. Scilicet ex factore simplici $a+bx$ nascitur fractio $\frac A{a+bx}$; si bini sint aequales seu
+denominator $N$ factorem habeat $(a+bx)^2$, hinc nascuntur fractiones $\frac A{(a+bx)^2}+\frac B{a+bx}$; ex huiusmodi autem factore $(a+bx)^3$ hae
+tres fractiones $\frac A{(a+bx)^3}+\frac B{(a+bx)^2}+\frac C{a+bx}$ et ita porro.
+
+Factor autem duplex, cuius forma est $\tr$ nisi alius ipsi fuerit aequalis, dabit fractionem partialem $\frac{A+Bx}{\tr}$: si autem denominator $N$
+duos huiusmodi factores, aequales inuoluat, inde nascuntur binae huiusmodi fractiones partiales:
+\[ \frac{A+Bx}{(\tr)^2}+\frac{C+Dx}{\tr} \]
+at si cubus adeo $(\tr)^3$ fuerit factor denominatoris $N$, ex eo oriuntur huiusmodi tres fractiones partiales:
+\[ \frac{A+Bx}{(\tr)^3}+\frac{C+Dx}{(\tr)^2}+\frac{E+Fx}{\tr} \]
+et ita porro.
+
+Cum igitur hoc modo fractio proposita $\frac MN$ in omnes suas fractiones simplices fuerit resoluta, omnes continebuntur in alterutra harum formarum
+\[ \text{vel }\frac A{(a+bx)^n}\text{ vel }\frac{A+Bx}{(\tr)^n} \]
+\page[45]{33}ac singulos iam per $dx$ multiplicatos integrari oportet, erit omnium horum integralium aggregatum valor functionis quaesitae
+$\int Xdx=\int\frac MNdx$.
+
+\hd{Coroll.\ 1.}
+
+57. Pro integratione ergo omnium huiusmodi formularum $\frac MNdx$, totum negotium reducitur ad integrationem huiusmodi binarum formularum
+\[ \int\frac{Adx}{(a+bx)^n}\text{ et }\int\frac{(A+Bx)dx}{(\tr)^n} \]
+dum pro $n$ successiue scribuntur numeri 1, 2, 3, 4 etc.
+
+\hd{Coroll.\ 2.}
+
+58. Ac prioris quidem formae integrale iam supra (52) est expeditum, vnde patet fore
+\begin{align*}
+\int\frac{Adx}{a+bx}&=\frac Ab\,l(a+bx)+\text{Const.}\\
+\int\frac{Adx}{(a+bx)^2}&=\frac{-A}{b(a+bx)}+\text{Const.}\\
+\int\frac{Adx}{(a+bx)^3}&=\frac{-A}{2b(a+bx)^2}+\text{Const.}
+\end{align*}
+et generatim:
+\[ \int\frac{Adx}{(a+bx)^n}=\frac{-A}{(n-1)b(a+bx)^{n-1}}+\text{Const.} \]
+
+\hd{Coroll.\ 3.}
+
+59. Ad propositum ergo absoluendum nihil aliud superest, nisi vt integratio huius formulae
+\[ \int\frac{(A+Bx)dx}{(\tr)^n} \]
+\page[46]{34}doceatur, primo quidem casu $n=1$, tum vero casibus $n=2$, $n=3$, $n=4$ etc.
+
+\hd{Scholion 1.}
+
+60. Nisi vellemus imaginaria euitare, totum negotium ex iam traditis confici posset: denominatore enim $N$ in omnes suos factores simplices resoluto,
+siue sint reales siue imaginarii, fractio proposita semper resolui poterit in fractiones partiales huius formae $\frac A{a+bx}$, vel huius
+$\frac A{(a+bx)^n}$, quarum integralia cum sint in promtu, totius formae $\frac MNdx$, integrale habetur. Tum autem non parum molestum foret binas
+partes imaginarias ita coniungere, vt expressio realis resultaret, quod tamen rei natura absolute exigit.
+
+\hd{Scholion 2.}
+
+61. Hic vtique postulamus resolutionem cuiusque functionis integrae in factores nobis concedi, etiamsi algebra neutiquam adhuc eo sit perducta, vt haec
+resolutio actu institui possit. Hoc autem in Analysi vbique postulari solet, vt quo longius progrediamur, ea quae retro sunt relicta, etiamsi non satis
+fuerint explorata, tanquam cognita assumamus: sufficere scilicet hic potest, omnes factores per methodum approximationum quantumuis prope assignari
+posse. Simili modo cum in calculo integrali longius processerimus, integralia omnium huiusmodi formularum \page[47]{35}$Xdx$, quaecunque functio ipsius
+$x$ littera $X$ significetur, tanquam cognita spectabimus, plurimumque nobis praestitisse videbimur, si integralia magis abscondita ad eas formas
+reducere valuerimus: atque hoc etiam in vsu practico nihil turbat, cum \sic{valoros} talium formularum $\int Xdx$, quantumuis prope assignare liceat, vti
+in sequentibus ostendemus. Caeterum ad has integrationes resolutio denominatoris $N$, in suos factores absolute est necessaria, propterea quod singuli hi
+factores in expressionem integralis ingrediuntur: paucissimi sunt casus, iique maxime obuii, quibus ista resolutione carere possumus, veluti si
+proponatur haec formula $\displaystyle\frac{x^{n-1}dx}{1+x^n}$, statim patet posito $x^n=v$ eam abire in $\frac{dv}{n(1+v)}$, cuius integrale est
+$\frac1nl(1+v)=\frac1nl(1+x^n)$ vbi resolutione in factores non fuerat opus. Verum huiusmodi casus per se tam sunt perspicui, vt eorum tractatio nulla
+peculiari explicatione indigeat.
+
+\hd{Problema 4.}
+
+62. Inuenire integrale huius formulae:
+\[ y=\int\frac{(A+Bx)dx}{\tr}. \]
+
+\hd{Solutio.}
+
+Cum numerator duabus constet partibus $Adx+Bxdx$, haec posterior $Bxdx$ sequenti modo tolli poterit. Cum sit
+\[ l(\tr)=\int\frac{-2abdx\cos.\zeta+2bbxdx}{\tr}, \]
+\page[48]{36}multiplicetur haec aequatio per $\frac B{2bb}$ et a proposita auferatur: sic enim prodibit
+\[ y-\frac B{2bb}\,l(\tr)=\int\frac{\bigl(A+\frac{Ba\cos.\zeta}b\bigr)dx}{\tr} \]
+ita vt haec tantum formula integranda supersit. Ponatur breuitatis gratia $A+\frac{Ba\cos.\zeta}b=C$, vt habeatur haec formula:
+\[ \int\frac{Cdx}{\tr}, \]
+quae ita exhiberi potest
+\[ \int\frac{Cdx}{aa\sin.\zeta^2+(bx-a\cos.\zeta)^2}. \]
+Statuatur $bx-a\cos.\zeta=av\sin.\zeta$, hincque $dx=\frac{adv\sin.\zeta}b$ vnde formula nostra erit:
+\[ \int\frac{Cadv\sin.\zeta:b}{aa\sin.\zeta^2(1+vv)}=\frac C{ab\sin.\zeta}\int\frac{dv}{1+vv}. \]
+Ex calculo autem differentiali nouimus esse $\int\frac{dv}{1+vv}=\At v=\At\frac{bx-a\cos.\zeta}{a\sin.\zeta}$; vnde ob $C=\frac{Ab+Ba\cos.\zeta}b$, erit
+nostrum integrale $\frac{Ab+Ba\cos.\zeta}{abb\sin.\zeta}\At\frac{bx-a\cos.\zeta}{a\sin.\zeta}$. Quocirca formulae propositae $\frac{(A+Bx)dx}{\tr}$
+integrale est
+\[ \frac B{2bb}\,l(\tr)+\frac{Ab+Ba\cos.\zeta}{abb\sin.\zeta}\At\frac{bx-a\cos.\zeta}{a\sin.\zeta}, \]
+quod vt fiat completum constans arbitraria $C$ insuper addatur.
+
+\hd{Coroll.\ 1.}
+
+63. Si ad $\At\frac{bx-a\cos.\zeta}{a\sin.\zeta}$ addamus $\At\frac{\cos.\zeta}{\sin.\zeta}$ quippe qui in constante addenda contentus
+\page[49]{37}concipiatur, prodibit $\At\frac{bx\sin.\zeta}{a-bx\cos.\zeta}$, sicque habebimus:
+\begin{multline*}
+\int\frac{(A+Bx)dx}{\tr}=\frac B{2bb}\,l(\tr)\\
++\frac{Ab+Ba\cos.\zeta}{abb\sin.\zeta}\At\frac{bx\sin.\zeta}{a-bx\cos.\zeta}
+\end{multline*}
+adiecta constante $C$.
+
+\hd{Coroll.\ 2.}
+
+64. Si velimus vt integrale hoc euanescat posito $x=0$ constans $C$ sumi debet $=\frac{-B}{2bb}\,laa$, sicque fiet:
+\begin{multline*}
+\int\frac{(A+Bx)dx}{\tr}=\frac B{bb}\,l\frac{\rt{\tr}}a\\
++\frac{Ab+Ba\cos.\zeta}{abb\sin.\zeta}\At\frac{bx\sin.\zeta}{a-bx\cos.\zeta}.
+\end{multline*}
+Pendet ergo hoc integrale partim a logarithmis, partim ab arcubus circularibus seu angulis.
+
+\hd{Coroll.\ 3.}
+
+65. Si littera $B$ euanescat, pars a logarithmis pendens euanescit, fitque
+\[ \int\frac{Adx}{\tr}=\frac A{ab\sin.\zeta}\At\frac{bx\sin.\zeta}{a-bx\cos.\zeta}+C \]
+sicque per solum angulum definitur.
+
+\hd{Coroll.\ 4.}
+
+66. Si angulus $\zeta$ sit rectus, ideoque $\cos.\zeta=0$, et $\sin.\zeta=1$, habebitur:
+\[ \int\frac{(A+Bx)dx}{aa+bbxx}=\frac B{bb}\,l\frac{\rt{aa+bbxx}}a+\frac A{ab}\At\frac{bx}a+C \]
+\page[50]{38}si angulus $\zeta$ sit $60^\circ$, ideoque $\cos.\zeta=\frac12$ et $\sin.\zeta=\frac{\surd3}2$, erit
+\[ \int\frac{(A+Bx)dx}{aa-abx+bbxx}=\frac B{bb}\,l\frac{\rt{aa-abx+bbxx}}a+\frac{2Ab+Ba}{abb\surd3}\At\frac{bx\surd3}{2a-bx}. \]
+At si $\zeta=120^\circ$ ideoque $\cos.\zeta=-\frac12$ et $\sin.\zeta=\frac{\surd3}2$, erit
+\[ \int\frac{(A+Bx)dx}{aa+abx+bbxx}=\frac B{bb}\,l\frac{\rt{aa+abx+bbxx}}a+\frac{2Ab-Ba}{abb\surd3}\At\frac{bx\surd3}{2a+bx}. \]
+
+\hd{Scholion 1.}
+
+67. Omnino hic notatu dignum euenit, quod casu $\zeta=0$, quo denominator $aa-2abx+bbxx$, fit quadratum, ratio anguli ex integrali discedat. Posito
+enim angulo $\zeta$ infinite paruo, erit $\cos.\zeta=1$ et $\sin.\zeta=\zeta$; vnde pars logarithmica fit $\frac B{bb}\,l\frac{a-bx}a$, et altera pars:
+\[ \frac{Ab+Ba}{abb\zeta}\At\frac{bx\zeta}{a-bx}=\frac{(Ab+Ba)x}{ab(a-bx)} \]
+quia arcus infinite parui $\frac{bx\zeta}{a-bx}$ tangens ipsi est aequalis, sicque haec pars fit algebraica. Quocirca erit
+\[ \int\frac{(A+Bx)dx}{(a-bx)^2}=\frac B{bb}\,l\frac{a-bx}a+\frac{(Ab+Ba)x}{ab(a-bx)}+\const \]
+cuius veritas ex praecedentibus est manifesta: est enim
+\[ \frac{A+Bx}{(a-bx)^2}=\frac{-B}{b(a-bx)}+\frac{Ab+Ba}{b(a-bx)^2}. \]
+Iam vero est
+\begin{gather*}
+\int\frac{-Bdx}{b(a-bx)}=\frac B{bb}\,l(a-bx)-\frac B{bb}\,la=\frac B{bb}\,l\frac{a-bx}a\\
+\int\frac{(Ab+Ba)dx}{b(a-bx)^2}=\frac{Ab+Ba}{bb(a-bx)}-\frac{(Ab+Ba)}{abb}=\frac{(Ab+Ba)x}{ab(a-bx)},
+\end{gather*}
+siquidem vtraque integratio ita determinetur vt casu $x=0$, integralia euanescant.
+
+\hd{\page[51]{39}Scholion 2.}
+
+68. Simili modo, quo hic vsi sumus, si in formula differentiali fracta $\frac{Mdx}N$, summa potestas ipsius $x$, in numeratore $M$ vno gradu minor sit
+quam in denominatore $N$, etiam is terminus tolli poterit. Sit enim
+\begin{align*}
+&M=Ax^{n-1}+Bx^{n-2}+Cx^{n-3}\ \etc\\
+\text{et }&N=\alpha x^n+\beta x^{n-1}+\gamma x^{n-2}\ \etc
+\end{align*}
+ac ponatur $\frac{Mdx}N=dy$: Cum iam sit
+\[ dN=n\alpha x^{n-1}dx+(n-1)\beta x^{n-2}dx+(n-2)\gamma x^{n-3}dx\ \etc \]
+erit
+\[ \frac{AdN}{n\alpha N}=\frac{dx}N\Bigl(Ax^{n-1}+\frac{(n-1)A\beta}{n\alpha}x^{n-2}+\frac{(n-2)A\gamma}{n\alpha}x^{n-3}\ \etc\Bigr) \]
+quo valore inde subtracto remanebit
+\[ dy-\frac{AdN}{n\alpha N}=\frac{dx}N\Bigl(\Bigl(B-\frac{(n-1)A\beta}{n\alpha}\Bigr)x^{n-2}+\Bigl(C-\frac{(n-2)A\gamma}{n\alpha}\Bigr)x^{n-3}\ \etc\Bigr) \]
+Quare si breuitatis gratia ponatur
+\[ B-\frac{(n-1)A\beta}{n\alpha}=\mathfrak B;\ C-\frac{(n-2)A\gamma}{n\alpha}=\mathfrak C;\ D-\frac{(n-3)A\delta}{n\alpha}=\mathfrak D\ \etc \]
+obtinebitur,
+\[ y=\frac A{n\alpha}\,lN+\int\frac{dx(\mathfrak Bx^{n-2}+\mathfrak Cx^{n-3}+\mathfrak Dx^{n-4}+\etc)}
+{\alpha x^n+\beta x^{n-1}+\gamma x^{n-2}+\delta x^{n-3}\ \etc}=\int\frac{Mdx}N. \]
+Hoc igitur modo omnes formulae differentiales fractae eo reduci possunt, vt summa potestas ipsius $x$, in numeratore duobus pluribusue gradibus minor
+sit quam in denominatore.
+
+\hd{Problema 5.}
+
+69. Formulam integralem $\displaystyle\int\frac{(A+Bx)dx}{(\tr)^{n+1}}$ \page[52]{40}ad aliam similem reducere, vbi potestas denominatoris sit vno gradu
+inferior.
+
+\hd{Solutio.}
+
+Sit breuitatis gratia $\tr=X$, ac ponatur $\displaystyle\int\frac{(A+Bx)dx}{X^{n+1}}=y$. Cum ob $dX=-2abdx\cos.\zeta+2bbxdx$ sit
+\[ d.\frac{C+Dx}{X^n}=\frac{-n(C+Dx)dX}{X^{n+1}}+\frac{Ddx}{X^n}\text{ ideoque} \]
+\[ \frac{C+Dx}{X^n}=\int\frac{2nb(C+Dx)(a\cos.\zeta-bx)dx}{X^{n+1}}+\int\frac{Ddx}{X^n}, \]
+\sic{habebimns}
+\[ y+\frac{C+Dx}{X^n}=\int\frac{dx\bigl(A+2nCab\cos.\zeta+x(B+2nDab\cos.\zeta-2nCbb)-2nDbbxx\bigr)}{X^{n+1}}+\int\frac{Ddx}{X^n}. \]
+Iam in formula priori litterae $C$ et $D$ ita definiantur, vt numerator per $X$ fiat diuisibilis: oportet ergo sit $=-2nDXdx$ vnde nanciscimur:
+\begin{align*}
+A+2nCab\cos.\zeta&=-2nDaa\text{ et}\\
+B+2nDab\cos.\zeta-2nCbb&=4nDab\cos.\zeta
+\end{align*}
+seu $B-2nCbb=2nDab\cos.\zeta$ hincque $2nDa=\frac{B-2nCbb}{b\cos.\zeta}$ at ex priori conditione est $2nDa=\frac{-A-2nCab\cos.\zeta}a$, quibus aequatis
+fit $Ba+Ab\cos.\zeta-2nCabb\sin.\zeta^2=0$ seu $C=\frac{Ba+Ab\cos.\zeta}{2nabb\sin.\zeta^2}$ vnde
+\[ B-2nCbb=\frac{Ba\sin.\zeta^2-Ba-Ab\cos.\zeta}{a\sin.\zeta^2}=\frac{-Ab\cos.\zeta-Ba\cos.\zeta^2}{a\sin.\zeta^2} \]
+ita vt reperiatur $D=\frac{-Ab-Ba\cos.\zeta}{2naab\sin.\zeta^2}$. Sumtis ergo litteris $C=\frac{Ba+Ab\cos.\zeta}{2nabb\sin.\zeta^2}$ et
+$D=\frac{-Ab-Ba\cos.\zeta}{2naab\sin.\zeta^2}$ erit \page[53]{41}
+\[ y+\frac{C+Dx}{X^n}=\int\frac{-2nDdx}{X^n}+\int\frac{Ddx}{X^n}=-(2n-1)D\int\frac{dx}{X^n} \]
+ideoque
+\[ \int\frac{(A+Bx)dx}{X^{n+1}}=\frac{-C-Dx}{X^n}-(2n-1)D\int\frac{dx}{X^n}\text{ siue} \]
+\begin{multline*}
+\int\frac{(A+Bx)dx}{X^{n+1}}=\frac{-Baa-Aab\cos.\zeta+(Abb+Bab\cos.\zeta)x}{2naabb\sin.\zeta^2X^n}\\
++\frac{(2n-1)(Ab+Ba\cos.\zeta)}{2naab\sin.\zeta^2}\int\frac{dx}{X^n}.
+\end{multline*}
+Quare si formula $\displaystyle\int\frac{dx}{X^n}$ constet, etiam integrale hoc $\displaystyle\int\frac{(A+Bx)dx}{X^{n+1}}$ assignari poterit.
+
+\hd{Coroll.\ 1.}
+
+70. Cum igitur manente $X=\tr$, sit $\int\frac{dx}X=\frac1{ab\sin.\zeta}\At\frac{bx\sin.\zeta}{a-bx\cos.\zeta}+\const$ erit
+\begin{multline*}
+\int\frac{(A+Bx)dx}{X^2}=\frac{-Baa-Aab\cos.\zeta+(Abb+Bab\cos.\zeta)x}{2aabb\sin.\zeta^2X}\\
++\frac{Ab+Ba\cos.\zeta}{2a^3bb\sin.\zeta^3}\At\frac{bx\sin.\zeta}{a-bx\cos.\zeta}+\const
+\end{multline*}
+ideoque posito $B=0$ et $A=1$ fiet
+\[ \int\frac{dx}{X^2}=\frac{-a\cos.\zeta+bx}{2aab\sin.\zeta^2X}+\frac1{2a^3b\sin.\zeta^3}\At\frac{bx\sin.\zeta}{a-bx\cos.\zeta}+\const \]
+Integrale ergo $\int\frac{(A+Bx)dx}{X^2}$ logarithmos non inuoluit.
+
+\hd{Coroll.\ 2.}
+
+71. Hinc ergo cum sit
+\[ \int\frac{dx}{X^3}=\frac{-a\cos.\zeta+bx}{4aab\sin.\zeta^2\cdot X^2}+\frac3{4aa\sin.\zeta^2}\int\frac{dx}{X^2}+\const \]
+\page[54]{42}erit illum valorem substituendo
+\begin{multline*}
+\int\frac{dx}{X^3}=\frac{-a\cos.\zeta+bx}{4aab\sin.\zeta^2\cdot X^2}+\frac{3(-a\cos.\zeta+bx)}{2\cdot4a^4b\sin.\zeta^4\cdot X}
++\frac{1\cdot3}{2\cdot4a^5b\sin.\zeta^5}\\
+\At\frac{bx\sin.\supplied{\zeta}}{a-bx\cos.\uncertain{\zeta}}
+\end{multline*}
+hincque porro concluditur:
+\begin{multline*}
+\int\frac{dx}{X^4}=\frac{-a\cos.\zeta+bx}{6aab\sin.\zeta^2\cdot X^3}+\frac{5(-a\cos.\zeta+bx)}{4\cdot6a^4b\sin.\zeta^4\cdot X^2}
++\frac{3\cdot5(-a\cos.\zeta+bx)}{2\cdot4\cdot6a^6b\sin.\zeta^6\cdot X}\\
++\frac{1\cdot3\cdot5}{2\cdot4\cdot6a^7b\sin.\zeta^7}\At\frac{bx\sin.\zeta}{a-bx\cos.\zeta}.
+\end{multline*}
+
+\hd{Coroll.\ 3.}
+
+72. Sic vlterius progrediendo omnium huiusmodi formularum integralia obtinebuntur:
+\[ \int\frac{dx}X,\ \int\frac{dx}{X^2},\ \int\frac{dx}{X^3},\ \int\frac{dx}{X^4}\ \etc \]
+quorum primum arcu circulari solo exprimitur, reliqua vero praeterea partes algebraicas continent.
+
+\hd{Scholion.}
+
+73. Sufficit autem integralia $\displaystyle\int\frac{dx}{X^{n+1}}$ nosse, quia formula $\displaystyle\int\frac{(A+Bx)dx}{X^{n+1}}$ facile eo reducitur,
+ita enim repraesentari potest:
+\[ \frac1{2bb}\int\frac{2Abbdx+2Bbbxdx-2Babdx\cos.\zeta+2Babdx\cos.\zeta}{X^{n+1}} \]
+quae ob $2bbxdx-2abdx\cos.\zeta=dX$ abit in hanc
+\[ \frac1{2bb}\int\frac{BdX}{X^{n+1}}+\frac1b\int\frac{(Ab+Ba\cos.\zeta)dx}{X^{n+1}}. \]
+\page[55]{43}At $\displaystyle\int\frac{dX}{X^{n+1}}=-\frac1{nX^n}$, vnde habebitur
+\[ \int\frac{(A+Bx)dx}{X^{n+1}}=\frac{-B}{2nbbX^n}+\frac{Ab+Ba\cos.\zeta}b\int\frac{dx}{X^{n+1}} \]
+vnde tantum opus est nosse integralia $\displaystyle\int\frac{\sic{dX}}{X^{n+1}}$,\note{Read dx.} quae modo exhibuimus. Atque haec sunt omnia subsidia
+quibus indigemus ad omnes formulas fractas $\frac MNdx$ integrandas, dummodo $M$ et $N$ sunt functiones integrae ipsius $x$. Quocirca in genere
+integratio omnium huiusmodi formularum $\int Vdx$, vbi $V$ est functio, rationalis ipsius $x$ quaecunque, est in potestate: de quibus notandum est, nisi
+integralia fuerint algebraica, semper vel per logarithmos vel angulos exhiberi posse. Nihil aliud igitur superest, nisi vt hanc methodum aliquot exemplis
+illustremus.
+
+\hd{Exemplum 1.}
+
+74. \textit{Proposita formula differentiali} $\displaystyle\mathrm{\frac{(A+Bx)dx}{\alpha+\beta x+\gamma xx}}$, \textit{definire eius integrale.}
+
+Cum in numeratore variabilis $x$ pauciores habeat dimensiones, quam in denominatore, haec fractio nullas partes integras complectitur. Hinc denominatoris
+indoles perpendatur, vtrum habeat duos factores simplices reales nec ne? ac priori casu num factores sint aequales: ex quo tres habebimus casus euoluendos.
+
+\page[56]{44}I. Habeat denominator ambos factores aequales, sitque $=(a+bx)^2$, et fractio $\frac{A+Bx}{(a+bx)^2}$ resoluitur in has duas,
+$\frac{Ab-Ba}{b(a+bx)^2}+\frac B{b(a+bx)}$, vnde fit
+\[ \int\frac{(A+Bx)dx}{(a+bx)^2}=\frac{Ba-Ab}{bb(a+bx)}+\frac B{bb}\,l(a+bx)+\const \]
+si integrale ita determinetur, vt euanescat posito $x=0$, reperitur
+\[ \int\frac{(A+Bx)dx}{(a+bx)^2}=\frac{(Ab-Ba)x}{ab(a+bx)}+\frac B{bb}\,l\frac{a+bx}a. \]
+
+II. Habeat denominator duos factores inaequales, sitque proposita haec formula $\frac{A+Bx}{(a+bx)(f+gx)}dx$, et haec fractio resoluitur in has partiales:
+\[ \frac{Ab-Ba}{bf-ag}\cdot\frac{dx}{a+bx}+\frac{Ag-Bf}{ag-bf}\cdot\frac{dx}{f+gx}, \]
+vnde obtinetur integrale quaesitum:
+\[ \int\frac{(A+Bx)dx}{(a+bx)(f+gx)}=\frac{Ab-B\sic{A}}{b(bf-ag)}\,l\frac{a+bx}a+\frac{Ag-Bf}{g(ag-bf)}\,l\frac{f+gx}f+\const \]
+Ponatur\note{In the formula before, read $Ab-Ba$, as here.} $\frac{Ab-Ba}{b(bf-ag)}=m+n$ et $\frac{Bf-Ag}{g(bf-ag)}=m-n$ vt integrale fiat
+$ml\frac{(a+bx)(f+gx)}{af}+nl\frac{f(a+bx)}{a(f+gx)}$, erit $2m=\frac{B(bf-ag)}{bg(bf-ag)}=\frac B{bg}$ et $2n=\frac{2Abg-Bag-Bbf}{bg(bf-ag)}$, erit ergo
+\[ \int\frac{(A+Bx)dx}{(a+bx)(f+gx)}=\frac B{2bg}\,l\frac{(a+bx)(f+gx)}{af}+\frac{2Abg-B(ag+bf)}{2bg(bf-ag)}\,l\frac{f(a+bx)}{a(f+gx)}. \]
+
+III. Sint denominatoris factores simplices ambo imaginarii quo casu formam habebit $\tr$; qui casus cum supra iam sit tractatus, erit
+\begin{multline*}
+\int\frac{(A+Bx)dx}{\tr}=\frac B{bb}\,l\frac{\rt{\tr}}a\\
++\frac{Ab+Ba\cos.\zeta}{abb\sin.\zeta}\At\frac{bx\sin.\zeta}{a-bx\cos.\zeta}.
+\end{multline*}
+
+\hd{\page[57]{45}Coroll.\ 1.}
+
+75. Casu secundo quo $f=a$, et $g=-b$, erit
+\[ \int\frac{(A+Bx)dx}{aa-bbxx}=\frac{-B}{2bb}\,l\frac{aa-bbxx}{aa}+\frac A{2ab}\,l\frac{a+bx}{a-bx}, \]
+hinc seorsim sequitur:
+\begin{gather*}
+\int\frac{Adx}{aa-bbxx}=\frac A{2ab}\,l\frac{a+bx}{a-bx}+C\text{ et}\\
+\int\frac{Bxdx}{aa-bbxx}=\frac{-B}{2bb}\,l\frac{aa-bbxx}{aa}=\frac B{bb}\,l\frac a{\rt{aa-bbxx}}+C.
+\end{gather*}
+
+\hd{Coroll.\ 2.}
+
+76. Casu tertio si ponamus $\cos.\zeta=0$, habemus
+\[ \int\frac{(A+Bx)dx}{aa+bbxx}=\frac B{bb}\,l\frac{\rt{aa+bbxx}}a+\frac A{ab}\At\frac{bx}a+C. \]
+hincque sigillatim:
+\begin{gather*}
+\int\frac{Adx}{aa+bbxx}=\frac A{ab}\At\frac{bx}a+C\text{, et}\\
+\int\frac{Bxdx}{aa+bbxx}=\frac B{bb}\,l\frac{\rt{aa+bbxx}}a+C.
+\end{gather*}
+
+\hd{Exemplum 2.}
+
+77. \textit{Proposita formula differentiali} $\displaystyle\mathrm{\frac{x^{m-1}dx}{1+x^n}}$, \textit{siquidem exponens} $\mathrm m-1$ \textit{minor sit
+quam} $\mathrm n$ \textit{integrale definire.}
+
+In capite vltimo Institut.\ Calculi Differential.\ inuenimus fractiones simplices, in quas haec fractio
+$\displaystyle\frac{\sic{x^m}}{1+x^n}$\note{The partial fractions given on the next page are those of $x^{m-1}:(1+x^n)$, which is meant.} resoluitur,
+sumto $\pi$ pro mensura duorum \page[58]{46}angulorum rectorum, in hac forma generali \sic{contineneri}:
+\[ \frac{2\sin.\kk\sin.\mk-2\cos.\mk\Bigl(x-\cos.\kk\Bigr)}{n\Bigl(1-2x\cos.\kk+xx\Bigr)} \]
+vbi pro $k$ \sic{sucessiue} omnes numeros 1, 2, 3, etc.\ substitui conuenit, quoad $2k-1$ numerum $n$ superare incipiat. Hac ergo forma in $dx$ ducta et
+cum generali nostra: $\frac{(A+Bx)dx}{\tr}$ comparata, fit
+\begin{align*}
+&a=1,\ b=1,\ \zeta=\kk;\text{ et}\\
+&A=\frac2n\sin.\kk\sin.\mk+\frac2n\cos.\kk\cos.\mk\\
+\text{seu }&A=\frac2n\cos.\frac{(m-1)(2k-1)\pi}n\\
+\text{et }&B=-\frac2n\cos.\mk\text{, vnde fit}\\
+&Ab+Ba\cos.\zeta=\frac2n\sin.\kk\sin.\mk,
+\end{align*}
+ac propterea huius partis integrale erit
+\begin{multline*}
+-\frac2n\cos.\mk\,l\surd\Bigl(1-2x\cos.\kk+xx\Bigr)\\
++\frac2n\sin.\mk\At\frac{x\sin.\kk}{1-x\cos.\kk}.
+\end{multline*}
+Ac si $n$ sit numerus impar praeterea accedit fractio $\frac{\pm dx}{n(1+x)}$ cuius integrale est $\pm\frac1nl(1+x)$ vbi signum superius valet, si $m$
+impar, inferius vero si $m$ par. Quocirca integrale quaesitum $\displaystyle\int\frac{x^{m-1}dx}{1+x^n}$, sequenti modo exprimetur:
+\page[59]{47}
+\begin{align*}
+&\trm n{\frac{m\pi}n}{\frac\pi n}{\sin.}\\
+&\trm n{\frac{3m\pi}n}{\frac{3\pi}n}{\sin.}\\
+&\trm n{\frac{5m\pi}n}{\frac{5\pi}n}{\sin.}\\
+&\trm n{\frac{7m\pi}n}{\frac{7\pi}n}{\sin.}\\
+&\qquad\etc
+\end{align*}
+secundum numeros impares ipso $n$ minores, sicque totum obtinetur integrale si $n$ fuerit numerus par; sin autem $n$ sit numerus impar, insuper accedit
+haec pars $\pm\frac1nl(1+x)$, prout $m$ sit numerus vel impar vel par: vnde si $m=1$, accedit insuper $+\frac1nl(1+x)$.
+
+\hd{Coroll.\ 1.}
+
+78. Sumamus $m=1$, vt habeatur forma $\displaystyle\int\frac{dx}{1+x^n}$, et pro variis casibus ipsius $n$ adipiscimur:
+\begin{align*}
+\text{I. }\int\frac{dx}{1+x}&=l(1+x)\\
+\text{II. }\int\frac{dx}{1+x^2}&=\At x\\
+\text{III. }\int\frac{dx}{1+x^3}&=\trm3{\frac\pi3}{\frac\pi3}{\sin.}\\
+&\quad+\frac13l(1+x)
+\end{align*}
+\page[60]{48}
+\begin{align*}
+\text{IV. }\int\frac{dx}{1+x^4}&=\left\{\begin{aligned}
+&\trm4{\frac\pi4}{\frac\pi4}{\sin.}\\
+&\trm4{\frac{3\pi}4}{\frac{3\pi}4}{\si}\end{aligned}\right.\\
+\text{V. }\int\frac{dx}{1+x^5}&=\left\{\begin{aligned}
+&\trm5{\frac\pi5}{\frac\pi5}{\sin.}\\
+&\trm5{\frac{3\pi}5}{\frac{3\pi}5}{\si}\\
+&+\frac15l(1+x)\end{aligned}\right.\\
+\text{VI. }\int\frac{dx}{1+x^6}&=\left\{\begin{aligned}
+&\trm6{\frac\pi6}{\frac\pi6}{\sin.}\\
+&\trm6{\frac{3\pi}6}{\frac{3\pi}6}{\si}\\
+&\trm6{\frac{5\pi}6}{\frac{5\pi}6}{\si}.\end{aligned}\right.
+\end{align*}
+
+\hd{Coroll.\ 2.}
+
+79. Loco sinuum et cosinuum valores, vbi commode fieri potest, substituendo obtinemus:
+\[ \int\frac{dx}{1+x^3}=-\frac13\,l\rt{1-x+xx}+\frac1{\surd3}\At\frac{x\surd3}{2-x}+\frac13l(1+x) \]
+seu $\int\frac{dx}{1+x^3}=\frac13\,l\frac{1+x}{\rt{1-x+xx}}+\frac1{\surd3}\At\frac{x\surd3}{2-x}$
+
+Deinde ob $\sin.\frac\pi4=\cos.\frac\pi4=\frac1{\surd2}=\sin.\frac{3\pi}4=-\cos.\frac{3\pi}4$ fit
+\[ \int\frac{dx}{1+x^4}=+\frac1{2\surd2}\,l\frac{\rt{1+x\surd2+xx}}{\rt{1-x\surd2+xx}}+\frac1{2\surd2}\At\frac{x\surd2}{1-xx}, \]
+tum vero
+\[ \int\frac{dx}{1+x^6}=\frac1{2\surd3}\,l\frac{\rt{1+x\surd3+xx}}{\rt{1-x\surd3+xx}}+\frac16\At\frac{3x(1-xx)}{1-4xx+x^4}. \]
+
+\hd{\page[61]{49}Exemplum 3.}
+
+80. \textit{Proposita formula differentiali} $\displaystyle\frac{x^{m-1}dx}{1-x^n}$ \textit{siquidem exponens} $\mathrm m-1$ \textit{sit minor quam}
+$\mathrm n$, \textit{eius integrale definire.}
+
+Functionis fractae $\displaystyle\frac{x^{m-1}}{1-x^n}$ pars ex factore quocunque oriunda hac forma continetur
+\[ \frac{2\sin.\frac{2k\pi}n\sin.\frac{2mk\pi}n-\sic{\cos.}\frac{2mk\pi}n\bigl(x-\cos.\frac{2k\pi}n\bigr)}{n\bigl(1-2x\cos.\frac{2k\pi}n+xx\bigr)} \]
+quae cum forma nostra $\frac{A+Bx}{\tr}$ comparata\note{In the fraction before, read $-2\cos.\frac{2mk\pi}n(\ldots)$; the values of $A$ and $B$ which
+follow have the factor 2.} dat $a=1$, $b=1$, $\zeta=\frac{2k\pi}n$;
+\begin{align*}
+&A=\frac2n\sin.\frac{2k\pi}n\sin.\frac{2mk\pi}n+\frac2n\cos.\frac{2k\pi}n\cos.\frac{2mk\pi}n\\
+&B=-\frac2n\cos.\frac{2mk\pi}n\text{, hincque }Ab+Ba\cos.\zeta=\frac2n\sin.\frac{2k\pi}n\sin.\frac{2mk\pi}n.
+\end{align*}
+Ex quo integrale hinc oriundum erit
+\[ \trm n{\frac{2km\pi}n}{\frac{2k\pi}n}{\sin.} \]
+vbi pro $k$ successiue omnes numeri 0, 1, 2, 3 etc.\ substitui debent, quamdiu $2k$ non superat $n$. At casu $k=0$ fit integralis pars
+$-\frac1nl(1-x)$: et quando $n$ est numerus par, vltima pars oritur ex $2k=n$, quae ergo erit
+\[ \sic{-\frac2n}\cos.m\pi\,l\rt{1+2x+xx}=-\frac{\cos.m\pi}nl(1+x) \]
+ergo\note{As it stands the equation is false: $l\rt{1+2x+xx}=l(1+x)$, and the first member is twice the second. The second member is right. The factor
+$1+x$, like $1-x$ for $k=0$, is simple, so that its part has the coefficient $\frac1n$ and not the $\frac2n$ of the general form.} si $m$ est par erit
+$\cos.m\pi=+1$, at si $m$ impar, fit \page[62]{50}$\cos.m\pi=-1$. Quocirca integrale $\displaystyle\int\frac{x^{m-1}dx}{1-x^n}$, hoc modo exprimitur:
+\begin{align*}
+&-\frac1nl(1-x)\\
+&\trm n{\frac{2m\pi}n}{\frac{2\pi}n}{\sin.}\\
+&\trm n{\frac{4m\pi}n}{\frac{4\pi}n}{\sin.}\\
+&\trm n{\frac{6m\pi}n}{\frac{6\pi}n}{\sin.}\\
+&\qquad\etc
+\end{align*}
+
+\hd{Corollarium.}
+
+81. Sit $m=1$ et pro $n$ successiue numeri 1, 2, 3 etc.\ substituantur, vt nanciscamur sequentes integrationes:
+\begin{align*}
+\text{I. }\int\frac{dx}{1-x}&=-l(1-x)\\
+\text{II. }\int\frac{dx}{1-xx}&=-\frac12l(1-x)+\frac12l(1+x)=\frac12\,l\frac{1+x}{1-x}\\
+\text{III. }\int\frac{dx}{1-x^3}&=-\frac13l(1-x)\\
+&\quad\trm3{\frac23\pi}{\frac23\pi}{\sin.}\\
+\text{IV. }\int\frac{dx}{1-x^4}&=-\frac14l(1-x)\\
+&\quad\trm4{\frac24\pi}{\frac24\pi}{\sin.}\\
+&\quad+\frac14l(1+x)\\
+\text{V. }\int\frac{dx}{1-x^5}&=-\frac15l(1-x)\\
+&\quad\trm5{\frac25\pi}{\frac25\pi}{\sin.}\\
+&\quad\trm5{\frac45\pi}{\frac45\pi}{\sin.}
+\end{align*}
+\page[63]{51}
+\begin{align*}
+\text{VI. }\int\frac{dx}{1-x^6}=&-\frac16l(1-x)-\frac26\cos.\frac26\pi\,l\surd\bigl(1-2x\cos.\frac26\pi+xx\bigr)\\
+&\qquad+\frac26\sin.\frac26\pi\At\frac{x\sin.\frac26\pi}{1-x\cos.\sic{\frac46}\pi}\\
+&+\frac16l(1+x)-\frac26\cos.\frac46\pi\,l\surd\bigl(1-2x\cos.\frac46\pi+xx\bigr)\\
+&\qquad+\frac26\si\frac46\pi\At\frac{x\sin.\sic{\frac26}\pi}{1-x\cos.\frac46\pi}.
+\end{align*}
+
+\hd{Exemplum 4.}
+
+82.\note{In number VI just before, the angles in the first denominator and in the last numerator have been exchanged: read $1-x\cos.\frac26\pi$ and
+$x\sin.\frac46\pi$.} \textit{Proposita formula differentiali} $\displaystyle\mathrm{\frac{(x^{m-1}+x^{n-m-1})dx}{1+x^n}}$ \textit{existente}
+$\mathrm{n>m-1}$, \textit{eius integrale definire.}
+
+Ex exemplo 2 patet integralis partem quamcunque in genere esse, sumto $i$ pro numero quocunque impare non maiore quam $n$,
+\begin{gather*}
+\trm n{\frac{im\pi}n}{\frac{i\pi}n}{\sin.}\\
+\trm n{\frac{i(n-m)\pi}n}{\frac{i\pi}n}{\sin.}
+\end{gather*}
+Verum est
+\begin{gather*}
+\cos.\frac{i(n-m)\pi}n=\cos.\Bigl(i\pi-\frac{im\pi}n\Bigr)=-\cos.\frac{im\pi}n\text{ et}\\
+\sin.\frac{i(n-m)\pi}n=\sin.\Bigl(i\pi-\frac{im\pi}n\Bigr)=+\sin.\frac{im\pi}n
+\end{gather*}
+vnde partes logarithmicae se destruent, eritque pars integralis in genere,
+\[ +\frac4n\sin.\frac{im\pi}n\att{\frac{i\pi}n}. \]
+\page[64]{52}Ponatur commoditatis ergo angulus $\frac\pi n=\omega$, eritque
+\begin{align*}
+\int\frac{(x^{m-1}+x^{n-m-1})dx}{1+x^n}=&+\frac4n\sin.m\omega\att\omega\\
+&+\frac4n\sin.3m\omega\att{3\omega}\\
+&+\frac4n\sin.5m\omega\att{5\omega}\\
+&\qquad\vdots\\
+&+\frac4n\sin.im\omega\att{i\omega}
+\end{align*}
+sumto pro $i$ maximo numero impare, exponentem $n$ non excedente. Si ipse numerus $n$ sit impar pars ex positione $i=n$ oriunda, ob $\sin.m\pi=0$,
+euanescet. Notetur ergo hic totum integrale per meros angulos exprimi.
+
+\hd{Corollarium.}
+
+83. Simili modo sequens integrale elicitur, vbi soli logarithmi relinquentur, manente $\frac\pi n=\omega$.
+\begin{align*}
+\int\frac{(x^{m-1}\supplied{-}x^{n-m-1})dx}{1+x^n}=&-\frac4n\cos.m\omega\,\lgt\omega\\
+&-\frac4n\cos.3m\omega\,\lgt{3\omega}\\
+&-\frac4n\cos.5m\omega\,\lgt{5\omega}\\
+&\qquad\vdots\\
+&-\frac4n\cos.im\omega\,\lgt{i\omega}
+\end{align*}
+\page[65]{53}donec scilicet numerus impar $i$ non superet exponentem $n$.\note{This fails when $n$ is odd: the term $i=n$, which comes from the simple
+factor $1+x$, must be halved, and is $-\frac2n\cos.m\pi\,l(1+x)$ instead of $-\frac4n\cos.m\pi\,l(1+x)$. Thus for $n=3$, $m=1$ the integral of
+$(1-x)dx:(1+x^3)$ contains $\frac23l(1+x)$, and the rule gives $\frac43l(1+x)$. The parts with $\frac1nl(1+x)$ are stated correctly in §. 77.}
+
+\hd{Exemplum 5.}
+
+84. \textit{Proposita formula differentiali} $\displaystyle\mathrm{\frac{(x^{m-1}-x^{n-m-1})dx}{1-x^n}}$ \textit{existente} $\mathrm{n>m-1}$,
+\textit{eius integrale definire.}
+
+Ex exemplo 3.\ integralis pars quaecunque concluditur, siquidem breuitatis gratia $\frac\pi n=\omega$ statuamus:
+\begin{gather*}
+-\frac2n\cos.2km\omega\,\lgt{2k\omega}+\frac2n\sin.2km\omega\att{2k\omega}.\\
++\frac2n\cos.2k(n-m)\omega\,l\surd(1-2\sic{k}\cos.2k\omega+xx)-\frac2n\sin.2k(n-m)\omega\att{2k\omega}.
+\end{gather*}
+At\note{In the second line before, read $1-2x\cos.2k\omega+xx$.} est $\cos.2k(n-m)\omega=\cos.(2k\pi-2km\omega)=\cos.2km\omega$ et
+\[ \sin.2k(n-m)\omega=\sin.(2k\pi-2km\omega)=-\sin.2km\omega, \]
+vnde ista pars generalis abit in $\frac4n\sin.2km\omega\att{2k\omega}$, quare hinc ista integratio colligitur:
+\begin{align*}
+\int\frac{(x^{m-1}\supplied{-}x^{n-m-1})dx}{1-x^n}=&+\frac4n\sin.2m\omega\att{2\omega}\\
+&+\frac4n\sin.4m\omega\att{4\omega}\\
+&+\frac4n\sin.6m\omega\att{6\omega}
+\end{align*}
+numeris paribus tamdiu ascendendo, quoad exponentem $n$ non superent.
+
+\hd{\page[66]{54}Corollarium.}
+
+85. Indidem etiam haec integratio absoluitur, manente $\frac\pi n=\omega$:
+\begin{align*}
+\int\frac{(x^{m-1}+x^{n-m-1})dx}{1-x^n}=&-\frac2nl(1-x)\\
+&-\frac4n\cos.2m\omega\,\lgt{2\omega}\\
+&-\frac4n\cos.4m\omega\,\lgt{4\omega}\\
+&-\frac4n\cos.6m\omega\,\lgt{6\omega}
+\end{align*}
+vbi etiam numeri pares non vltra terminum $n$ sunt continuandi.\note{The same slip as in §. 83, now for $n$ even: the term of the even number $n$ itself
+must be halved. For $n=2$, $m=1$ the integral of $2dx:(1-xx)$ is $-l(1-x)+l(1+x)$, and the rule gives $-l(1-x)+2l(1+x)$.}
+
+\hd{Exemplum 6.}
+
+86. \textit{Proposita formula differentiali} $\mathrm{dy=\frac{dx}{x^3(1+x)(1-x^4)}}$, \textit{eius integrale inuenire.}
+
+Functio fracta per $dx$ affecta secundum denominatoris factores est $\frac1{x^3(1+x)^2(1-x)(1\sic{-}xx)}$,\note{Read $1+xx$ in the last factor, as in the
+decomposition.} quae in has fractiones simplices resoluitur:
+\[ \frac1{x^3}-\frac1{x^{\sic{5}}}+\frac1x-\frac1{4(1+x)^2}-\frac9{8(1+x)}+\frac1{8(1-x)}+\frac{1+x}{4(1+xx)}=\frac{dy}{dx} \]
+vnde\note{The exponent of the second fraction looks like a 5 in the print; read 2.} per integrationem elicitur:
+\begin{multline*}
+y=-\frac1{2x^2}+\frac1x+lx+\frac1{4(1+x)}-\frac98l(1+x)-\frac18l(1-x)\\
++\frac18l(1+xx)+\frac14\At x
+\end{multline*}
+quae expressio in hanc formam transmutatur
+\[ y=C\supplied{+}\frac{-2+2x+5xx}{4xx(1+x)}-l\frac{1+x}x+\frac18\,l\frac{1+xx}{1-xx}+\frac14\At x. \]
+
+\hd{\page[67]{55}Scholion.}
+
+87. Hoc igitur caput ita pertractare licuit, vt nihil amplius in hoc genere desiderari possit. Quoties ergo eiusmodi functio $y$ ipsius $x$ quaeritur,
+vt $\frac{dy}{dx}$ aequetur functioni rationali ipsius $x$, toties integratio nihil habet difficultatis, nisi forte ad denominatoris singulos factores
+eliciendos Algebrae praecepta non sufficiant: verum tum defectus ipsi Algebrae, non vero methodo integrandi, quam hic tractamus, est tribuendus. Deinde
+etiam potissimum notari conuenit, semper, cum $\frac{dy}{dx}$ functioni rationali ipsius $x$ aequale ponitur, functionem $y$, nisi sit algebraica, alias
+quantitates transcendentes non inuoluere praeter logarithmos et angulos: vbi quidem obseruandum est, hic perpetuo logarithmos hyperbolicos intelligi
+oportere, cum ipsius $lx$ differentiale non sit $=\frac{dx}x$, nisi logarithmus hyperbolicus sumatur: at horum reductio ad vulgares est facillima, ita
+vt hinc applicatio calculi ad praxin nulli impedimento sit obnoxia. Quare progrediamur ad eos casus, quibus formula $\frac{dy}{dx}$ functioni irrationali
+ipsius $x$ aequatur, vbi quidem primo notandum est, quoties ista functio per idoneam substitutionem ad rationalitatem perduci poterit, casum ad hoc caput
+reuolui. Veluti si fuerit $dy=\frac{(1+\surd x-\sqrt[3]{xx})}{1+\sqrt[3]x}dx$, euidens est ponendo $x=z^6$, vnde fit $dx=6z^5dz$, fore
+\page[68]{56}$dy=\frac{(1+z^3-z^4)}{1+zz}\cdot6z^5dz$, ideoque
+\[ \frac{dy}{dz}=-6z^7+6z^6+6z^5-6z^4+6zz-6+\frac6{1+zz}, \]
+vnde integrale
+\[ y=-\frac34z^8+\frac67z^7+z^6-\frac65z^5+2z^3-6z+6\At z \]
+et restituto valore
+\[ y=-\frac34x\sqrt[3]x+\frac6{\uncertain{8}}x\sqrt[6]x+x-\frac65\sqrt[6]{x^5}+2\surd x-6\sqrt[6]x+6\At\sqrt[6]x+C. \]
+
+\begin{center}
+\page[69]{57}{\LARGE CAPVT II.}\\[4pt]
+{\large DE INTEGRATIONE FORMVLARVM IRRATIONALIVM.}\note{In the last formula of cap. I the denominator of the second coefficient, blotted in the print, looks
+like an 8; read $\frac67$, as in the line before it. — The index has « formularum differentialium irrationalium ».}\\[3pt]
+\rule{6cm}{0.4pt}
+\end{center}
+
+\hd{Problema 6.}
+
+\begin{center}88.\end{center}
+
+\noindent Proposita formula differentiali $dy=\frac{dx}{\rt{\alpha+\beta x+\gamma xx}}$, eius integrale inuenire.
+
+\hd{Solutio.}
+
+Quantitas $\alpha+\beta x+\gamma xx$, vel habet duos factores reales vel secus.
+
+I. Priori casu formula proposita erit huiusmodi $dy=\frac{dx}{\surd(a+bx)(f+gx)}$: statuatur ad irrationalitatem tollendam $(a+bx)(f+gx)=(a+bx)^2zz$,
+erit $x=\frac{f-azz}{bzz-g}$, ideoque
+\[ dx=\frac{2(ag-bf)zdz}{(bzz-g)^2}\text{ et }\surd(a+bx)(f+gx)=-\frac{(ag-bf)z}{bzz-g} \]
+vnde fit
+\[ dy=\frac{-2dz}{bzz-g}=\frac{2dz}{g-bzz},\text{ atque }z=\surd\frac{f+gx}{a+bx}. \]
+Quare si litterae $b$ et $g$ paribus signis sunt affectae, integrale per logarithmos, sin autem signis disparibus, per angulos exprimetur.
+
+\page[70]{58}II. Posteriori casu habebimus $dy=\frac{dx}{\rt{\tr}}$, statuatur $bbxx-2abx\cos.\zeta+aa=(bx-az)^2$, erit
+$-2bx\cos.\zeta+a=-2bxz+azz$ et $x=\frac{a(1-zz)}{2b(\cos.\zeta-z)}$; hinc
+\[ dx=\frac{adz(1-2z\cos.\zeta+zz)}{2b(\cos.\zeta-z)^2}\text{, et} \]
+\[ \rt{\tr}=\frac{a(1-2z\cos.\zeta+zz)}{2(\cos.\zeta-z)}\text{ ergo} \]
+\[ dy=\frac{dz}{b(\cos.\zeta-z)}\text{, et }y=-\frac1b\,l\supplied{(}\cos.\zeta-z). \]
+At est $z=\frac{bx-\rt{\tr}}a$, ideoque
+\[ y=-\frac1b\,l\frac{a\cos.\zeta-bx+\rt{\tr}}a\text{ vel} \]
+\[ y=\frac1b\,l\bigl(-a\cos.\zeta+bx+\rt{\tr}\bigr)+C. \]
+
+\hd{Coroll.\ 1.}
+
+89. Casus vltimus latius patet, et ad formulam $dy=\frac{dx}{\rt{\alpha+\beta x+\gamma xx}}$, accomodari potest, dummodo fuerit $\gamma$ quantitas
+positiua: namque ob $b=\surd\gamma$ et $a\cos.\zeta=\frac{-\beta}{2\surd\gamma}$ oritur,
+\[ y=\frac1{\surd\gamma}\,l\Bigl(\frac\beta{2\surd\gamma}+x\surd\gamma+\rt{\alpha+\beta x+\gamma xx}\Bigr)+C \]
+seu
+\[ y=\frac1{\surd\gamma}\,l\bigl(\tfrac12\beta+\gamma x+\surd\gamma(\alpha+\beta x+\gamma xx)\bigr)+C. \]
+
+\hd{Coroll.\ 2.}
+
+90. Pro casu priori cum sit $\int\frac{2dz}{g-bzz}=\frac1{\surd bg}\,l\frac{\surd g+z\surd b}{\surd g-z\surd b}$ et
+$\int\frac{2dz}{g+bzz}=\frac2{\surd gb}\At\frac{z\surd b}{\surd g}$, habebimus hos casus:
+\page[71]{59}
+\begin{align*}
+\int\frac{dx}{\surd(a+bx)(f+gx)}&=\frac1{\surd bg}\,l\frac{\surd g(a+bx)+\surd b(f+gx)}{\surd g(a+bx)-\surd b(f+gx)}+C\\
+\int\frac{dx}{\surd(bx-a)(f+gx)}&=\frac1{\surd bg}\,l\frac{\surd g(bx-a)+\surd b(f+gx)}{\surd g(bx-a)-\surd b(f+gx)}+C\\
+\int\frac{dx}{\surd(bx-a)(gx-f)}&=\frac1{\surd bg}\,l\frac{\surd g(bx-a)+\surd b(gx-f)}{\surd g(bx-a)-\surd b(gx-f)}+C\\
+\int\frac{dx}{\surd(a-bx)(f-gx)}&=\frac{-1}{\surd bg}\,l\frac{\surd g(a-bx)+\surd b(f-gx)}{\surd g(a-bx)-\surd b(f-gx)}+C\\
+\int\frac{dx}{\surd(a-bx)(f+gx)}&=\frac2{\surd bg}\At\frac{\surd b(f+gx)}{\surd g(a-bx)}+C\\
+\int\frac{dx}{\surd(a-bx)(gx-f)}&=\frac2{\surd bg}\At\frac{\surd b(gx-f)}{\surd g(a-bx)}+C.
+\end{align*}
+
+\hd{Coroll.\ 3.}
+
+91. Harum sex integrationum quatuor priores omnes in casu Coroll.\ 1.\ continentur, binae autem postremae in hac formula
+$dy=\frac{dx}{\rt{\alpha+\beta x-\gamma xx}}$, continentur: sit enim pro penultima
+\[ af=\alpha,\ ag-bf=\beta,\ bg=\gamma, \]
+vnde colligitur
+\[ y=\frac1{\surd\gamma}\At\frac{2\surd\gamma(\alpha+\beta x-\gamma xx)}{\beta-2\gamma x}; \]
+si scilicet ille arcus duplicetur. Per cosinum autem erit
+\[ y=\frac1{\surd\gamma}\Ac\frac{\beta-2\gamma x}{\rt{\beta\beta+4\alpha\gamma}}+C; \]
+cuius veritas ex differentiatione patet.
+
+\hd{Scholion 1.}
+
+92. Ex solutione huius problematis patet etiam hanc formulam latius patentem $\frac{Xdx}{\rt{\alpha+\beta x+\gamma xx}}$, \page[72]{60}si $X$ fuerit
+functio rationalis quaecunque ipsius $x$, per praecepta capitis praecedentis integrari posse. Introducta enim loco $x$ variabili $z$, qua formula radicalis
+rationalis redditur, etiam $X$ abibit in functionem rationalem ipsius $z$. Idem adhuc generalius locum habet, si posito $\rt{\alpha+\beta x+\gamma xx}=u$,
+fuerit $X$ functio quaecunque rationalis binarum quantitatum $x$ et $u$, tum enim per substitutionem adhibitam, quia tam pro $x$ quam pro $u$ formulae
+rationales ipsius $z$ scribuntur, prodibit formula differentialis rationalis. Hoc idem etiam ita enunciari potest, vt dicamus formulae $Xdx$, si functio
+$X$, nullam aliam irrationalem praeter $\rt{\alpha+\beta x+\gamma xx}$ inuoluat, integrale assignari posse, propterea quod ea ope substitutionis in formulam
+differentialem rationalem transformari potest.
+
+\hd{Scholion 2.}
+
+93. Proposita autem formula differentiali quacunque irrationali, ante omnia videndum est, num ea ope cuiuspiam substitutionis in rationalem transformari
+possit? quod si succedat, integratio per praecepta capitis praecedentis absolui poterit, vnde simul intelligitur, integrale nisi sit algebraicum, alias
+quantitates transcendentes non inuoluere praeter logarithmos et angulos. Quodsi autem nulla substitutio ad hoc idonea inueniri possit, ab integrationis
+labore est desistendum, quandoquidem integrale neque algebraice neque per logarithmos vel angulos \page[73]{61}exprimere valemus. Veluti si $Xdx$ fuerit
+eiusmodi formula differentialis, quae nullo pacto ad rationalitatem reduci queat, eius integrale $\int Xdx$, ad nouum genus functionum transcendentium erit
+referendum, in quo nihil aliud nobis relinquitur, nisi vt eius valorem vero proxime assignare conemur. Admisso autem nouo genere quantitatum
+transcendentium, innumerabiles aliae formulae eo reduci atque integrari poterunt. Imprimis igitur in hoc erit elaborandum vt pro quolibet genere formula
+simplicissima notetur, qua concessa reliquarum formularum integralia definire liceat. Hinc deducimur ad quaestionem maximi momenti, quomodo integrationem
+formularum magis complicatarum ad simpliciores reduci oporteat. Quod antequam aggrediamur, alias eiusmodi formulas perpendamus, quae ope idoneae
+substitutionis ab irrationalitate liberari queant, quemadmodum iam ostendimus, quoties $X$ fuerit functio rationalis quantitatum $x$ et
+$u=\rt{\alpha+\beta x+\gamma xx}$, ita vt alia irrationalitas non ingrediatur praeter radicem quadratam huiusmodi formulae $\alpha+\beta x+\gamma xx$,
+toties formulam differentialem $Xdx$ in rationalem transformari posse.
+
+\hd{Problema 7.}
+
+94. Proposita formula differentiali $Xdx(a+bx)^{\frac\mu\nu}$, in qua $X$ denotet functionem quamcunque rationalem ipsius $x$, eam ab irrationalitate
+liberare.
+
+\hd{\page[74]{62}Solutio.}
+
+Statuatur $a+bx=z^\nu$, vt fiat $(a+bx)^{\frac\mu\nu}=z^\mu$, tum quia $\displaystyle x=\frac{z^\nu-a}b$, facta hac substitutione functio $X$ abibit in
+functionem rationalem ipsius $z$, quae sit $Z$, et ob $dx=\frac\nu bz^{\nu-1}dz$, formula nostra differentialis induet hanc formam
+$\frac\nu bZz^{\mu+\nu-1}dz$, quae cum sit rationalis per caput superius integrari potest, et integrale, nisi sit algebraicum, per logarithmos et angulos
+exprimetur.
+
+\hd{Coroll.\ 1.}
+
+95. Hac substitutione generalius negotium confici poterit, si posito $(a+bx)^{\frac1\nu}=u$, littera $V$ denotet functionem quamcunque rationalem binarum
+quantitatum $x$ et $u$; cum enim posito $\displaystyle x=\frac{u^\nu-a}b$, fiat $V$ functio rationalis ipsius $u$, formula $Vdx=\frac\nu bVu^{\nu-1}du$,
+erit rationalis.
+
+\hd{Coroll.\ 2.}
+
+96. Quin etiam si binae irrationalitates eiusdem quantitatis $a+bx$, scilicet $(a+bx)^{\frac1\nu}=u$ et $(a+bx)^{\frac1n}=v$, ingrediantur in formulam
+$Xdx$, posito $a+bx=z^{n\nu}$ fit $\displaystyle x=\frac{z^{n\nu}-a}b$, $u=z^n$, et $v=z^\nu$;
+\page[75]{63}vnde cum $X$ fiat functio rationalis ipsius $z$, et $dx=\frac{n\nu}bz^{n\nu-1}dz$, hac substitutione formula $Xdx$ euadet rationalis.
+
+\hd{Coroll.\ 3.}
+
+97. Eodem modo intelligitur, si posito $(a+bx)^{\frac1\lambda}=u$, $(a+bx)^{\frac1\mu}=v$, $(a+bx)^{\frac1\nu}=t$ etc.\ littera $X$ denotet functionem
+quamcunque rationalem quantitatum $x$, $u$, $v$, $t$ etc.\ formulam differentialem $Xdx$, rationalem reddi facto $a+bx=z^{\lambda\mu\nu}$; erit enim
+$\displaystyle x=\frac{z^{\lambda\mu\nu}-a}b$; $u=z^{\mu\nu}$; $v=z^{\lambda\nu}$; $t=z^{\lambda\mu}$ etc.\ et
+$dx=\frac{\lambda\mu\nu}bz^{\lambda\mu\nu-1}dz$.
+
+\hd{Exemplum.}
+
+98. Proposita hac formula $\displaystyle dy=\frac{xdx}{\sqrt[3]{(1+x)}-\rt{1+x}}$, facto $1+x=z^6$, reperitur
+$dy=-\frac{6z^3dz(1-z^6)}{1-z}$, seu
+\[ dy=-6dz(z^3+z^4+z^5+z^6+z^7+z^8), \]
+hincque integrando
+\[ y=C-\frac32z^4-\frac65z^5-z^6-\frac67z^7-\frac34z^8-\frac23z^9, \]
+et restituendo
+\begin{multline*}
+y=C-\frac32\sqrt[3]{(1+x)^2}-\frac65\sqrt[6]{(1+x)^5}-1-x-\frac67(1+x)\sqrt[6]{(1+x)}\\
+-\frac34(1+x)\sqrt[3]{(1+x)}-\frac23(1+x)\rt{1+x}
+\end{multline*}
+ita vt integrale adeo algebraice exhibeatur.
+
+\hd{\page[76]{64}Problema 8.}
+
+99. Proposita formula differentiali $Xdx\bigl(\frac{a+bx}{f+gx}\bigr)^{\frac\mu\nu}$ denotante $X$ functionem rationalem quamcunque ipsius $x$, eam ab
+irrationalitate liberare.
+
+\hd{Solutio.}
+
+Posito $\frac{a+bx}{f+gx}=z^\nu$, fit $\bigl(\frac{a+bx}{f+gx}\bigr)^{\frac\mu\nu}=z^\mu$, et $\displaystyle x=\frac{a-fz^\nu}{gz^\nu-b}$ atque
+$\displaystyle dx=\frac{\nu(bf-ag)z^{\nu-1}dz}{(gz^\nu-b)^2}$, sicque loco $X$ prodibit functio rationalis ipsius $z$, qua posita $=Z$ erit formula nostra
+differentialis $\displaystyle=\frac{\nu(bf-ag)Zz^{\mu+\nu-1}dz}{(gz^\nu-b)^2}$, quae cum sit rationalis per praecepta Cap.\ I.\ integrari poterit.
+
+\hd{Coroll.\ 1.}
+
+100. Posito $\bigl(\frac{a+bx}{f+gx}\bigr)^{\frac1\nu}=u$, si $X$ fuerit functio quaecunque rationalis binarum quantitatum $x$ et $u$, formula
+differentialis $Xdx$ per substitutionem vsurpatam in rationalem transformabitur, cuius propterea integratio constat.
+
+\hd{Coroll.\ 2.}
+
+101. Si $X$ fuerit functio rationalis tam ipsius $x$, quam quantitatum quotcunque huiusmodi
+\[ \Bigl(\frac{a+bx}{f+gx}\Bigr)^{\frac1\lambda}=u,\ \Bigl(\frac{a+bx}{f+gx}\Bigr)^{\frac1\mu}=v,\ \Bigl(\frac{a+bx}{f+gx}\Bigr)^{\frac1\nu}=t \]
+\page[77]{65}tum formula differentialis $Xdx$ rationalis reddetur adhibita substitutione $\frac{a+bx}{f+gx}=z^{\lambda\mu\nu}$, vnde fit
+$\displaystyle x=\frac{a-fz^{\lambda\mu\nu}}{gz^{\lambda\mu\nu}-b}$, et $u=z^{\mu\nu}$; $v=z^{\lambda\nu}$; $t=z^{\lambda\mu}$.
+
+\hd{Scholion 1.}
+
+102. His casibus reductio ad rationalitatem ideo succedit, etiamsi plures formulae irrationales insint, quod eae omnes simul per eandem substitutionem
+rationales efficiantur, indeque etiam ipsa quantitas $x$ per nouam variabilem $z$, rationaliter exprimetur. Sin autem differentiale propositum duas
+eiusmodi formulas irrationales contineat, quae non ambae simul ope eiusdem substitutionis rationales reddi queant, etiamsi hoc in vtraque seorsim fieri
+possit, reductio locum non habet, nisi forte ipsum differentiale in duas partes dispesci liceat, quarum vtraque vnam tantum formulam irrationalem
+complectatur. Veluti si proposita sit haec formula differentialis $dy=\frac{dx}{\rt{1+xx}-\rt{1-xx}}$ eius numeratorem ac denominatorem per
+$\rt{1+xx}+\rt{1-xx}$ multiplicando fit $dy=\frac{dx\rt{1+xx}}{2xx}+\frac{dx\rt{1-xx}}{2xx}$, cuius vtraque pars seorsim rationalis reddi et integrari
+potest. Reperitur autem:
+\[ y=C-\frac{\rt{1-xx}\sic{-}\rt{1+xx}}{2x}+\frac12\,l\bigl(x+\rt{1+xx}\bigr)-\frac12\At\frac x{\rt{1-xx}}. \]
+Commodissime\note{The first fraction before must be $\frac{\rt{1-xx}+\rt{1+xx}}{2x}$, as differentiation shows.} autem ibi irrationalitas tollitur, si in
+parte priori ponatur $\rt{1+xx}=px$, in posteriori \page[78]{66}$\rt{1-xx}=qx$. Etsi enim hinc fit $x=\frac1{\rt{pp-1}}$ et $x=\frac1{\rt{1+qq}}$, tamen
+oritur rationaliter
+\[ dy=\frac{-ppdp}{2(pp-1)}-\frac{qqdq}{2(1+qq)}. \]
+
+\hd{Scholion 2.}
+
+103. Circa formulas generales, quae ab irrationalitate liberari queant, vix quicquam amplius praecipere licet: dummodo hunc casum addamus, quo functio
+$X$ binas huiusmodi formulas radicales $\rt{a+bx}$ et $\rt{f+gx}$ complectitur. Posito enim $(a+bx)=(f+gx)tt$, fit $x=\frac{a-ftt}{gtt-b}$ atque
+\[ \rt{a+bx}=\frac{t\rt{ag-bf}}{\rt{gtt-b}};\ \rt{f+gx}=\frac{\rt{ag-bf}}{\rt{gtt-b}} \]
+in formula differentiali vnica tantum formula irrationalis $\rt{gtt-b}$, quae noua substitutione facile tolletur, per ea quae Problemate 6.\ tradidimus.
+Vt igitur ad alia pergamus, imprimis considerari meretur haec formula differentialis $x^{m-1}dx(a+bx^n)^{\frac\mu\nu}$, cuius ob simplicitatem vsus per
+vniuersam analysin est amplissimus; vbi quidem sumimus litteras $m$, $n$, $\mu$, $\nu$ numeros integros denotare, nisi enim tales essent, facile ad hanc
+formam reducerentur. Veluti si haberemus $x^{-\frac13}dx(a+b\surd x)^{\frac\mu\nu}$, statui oportet $x=u^6$ hinc $dx=6u^5du$, vnde prodit
+$6u^3du(a+bu^3)^{\frac\mu\nu}$. Tum vero pro $n$ valorem positiuum assumere licet, si enim esset negatiuus puta $x^{m-1}dx(a+bx^{-n})^{\frac\mu\nu}$,
+\page[79]{67}ponatur $x=\frac1u$ fietque formula $-u^{-m-1}du(a+bu^n)^{\frac\mu\nu}$ similis principali; quae ergo quibus casibus ab irrationalitate
+liberari queat, inuestigemus.
+
+\hd{Problema 9.}
+
+104. Definire casus, quibus formulam differentialem $x^{m-1}dx(a+bx^n)^{\frac\mu\nu}$, ad rationalitatem perducere liceat.
+
+\hd{Solutio.}
+
+Primo patet si fuerit $\nu=1$ seu $\frac\mu\nu$ numerus integer, formulam per se fore rationalem, neque substitutione opus esse. At si $\frac\mu\nu$ sit
+fractio, substitutione est vtendum, eaque duplici.
+
+I. Ponatur $a+bx^n=u^\nu$, vt fiat $(a+bx^n)^{\frac\mu\nu}=u^\mu$, erit $\displaystyle x^n=\frac{u^\nu-a}b$, hinc
+$\displaystyle x^m=\Bigl(\frac{u^\nu-a}b\Bigr)^{\frac mn}$, ideoque
+$\displaystyle x^{m-1}dx=\sic{\frac\nu n}u^{\nu-1}du\Bigl(\frac{u^\nu-a}b\Bigr)^{\frac{m-n}n}$,\note{The factor should be $\frac\nu{nb}$, here and in the
+next formula: for $m=n=\nu=1$ the substitution is $a+bx=u$, and $dx=\frac1bdu$, not $du$. The omission is Euler's own, for it runs on in §. 108. It does not
+touch the condition of rationality.} vnde formula nostra fiet
+$\displaystyle\frac\nu nu^{\mu+\nu-1}du\Bigl(\frac{u^\nu-a}b\Bigr)^{\frac{m-n}n}$. Hinc ergo patet, quoties exponens $\frac{m-n}n$ seu $\frac mn$ fuerit
+numerus integer siue positiuus, siue negatiuus, hanc formulam esse rationalem.
+
+II. Ponatur $a+bx^n=x^nz^\nu$, vt fiat $\displaystyle x^n=\frac a{z^\nu-b}$, et
+$\displaystyle(a+bx^n)^{\frac\mu\nu}=\frac{a^{\frac\mu\nu}z^\mu}{(z^\nu-b)^{\frac\mu\nu}}$; tum
+$\displaystyle x^m=\frac{a^{\frac mn}}{(z^\nu-b)^{\frac mn}}$, \page[80]{68}hinc
+$\displaystyle x^{m-1}dx=\frac{-\nu a^{\frac mn}z^{\nu-1}dz}{n(z^\nu-b)^{\frac mn+1}}$, ideoque formula nostra erit
+$\displaystyle\frac{-\nu a^{\frac mn+\frac\mu\nu}z^{\mu+\nu-1}dz}{n(z^\nu-b)^{\frac mn+\frac\mu\nu+1}}$. Ex quo patet hanc formam fore rationalem, quoties
+$\frac mn+\frac\mu\nu$ fuerit numerus integer. Facile autem intelligitur alias substitutiones huic scopo idoneas excogitari non posse.
+
+Quare concludimus formulam irrationalem hanc $x^{m-1}dx(a+bx^n)^{\frac\mu\nu}$ ab irrationalitate liberari posse, si fuerit vel $\frac mn$ vel
+$\frac mn+\frac\mu\nu$ numerus integer.
+
+\hd{Coroll.\ 1.}
+
+105. Si sit $\frac mn$ numerus integer, casus per se est facilis; ponatur enim $m=in$, et sit $x^n=v$, erit $x^m=v^i$; ideoque formula nostra
+$\frac imv^{i-1}dv(a+bv)^{\frac\mu\nu}$, quae per Problema 7.\ expeditur.
+
+\hd{Coroll.\ 2.}
+
+106. At si $\frac mn$ non est numerus integer, vt reductio ad rationalitatem locum habeat, necesse est vt $\frac mn+\frac\mu\nu$ sit numerus integer: quod
+fieri nequit, nisi sit $\nu=n$, ideoque $m+\mu$ multiplum debet esse ipsius $n=\nu$.\note{The fractions $\frac mn$ and $\frac\mu\nu$ must be understood in
+their lowest terms: $\frac24+\frac12=1$ is an integer although $\nu$ is not equal to $n$.}
+
+\hd{\page[81]{69}Coroll.\ 3.}
+
+107. Quod si ergo haec formula $x^{m-1}dx(a+bx^n)^{\frac\mu\nu}$, ad rationalitatem reduci queat, etiam haec formula
+$x^{m\pm\alpha n-1}dx(a+bx^n)^{\frac\mu\nu\pm\beta}$, eandem reductionem admittet; quicunque numeri integri pro $\alpha$ et $\beta$ assumantur. Vnde ad
+casus reducibiles cognoscendos sufficit ponere $m<n$ et $\mu<\nu$.
+
+\hd{Coroll.\ 4.}
+
+108. Si $m=0$ haec formula $\frac{dx}x(a+bx^n)^{\frac\mu\nu}$ semper per casum primum ad rationalitatem reducitur, ponendo
+$\displaystyle x^n=\frac{u^\nu-a}b$; transformatur enim in hanc
+\[ \frac{\nu\sic{b}u^{\mu+\nu-1}du}{n(u^\nu-a)}. \]
+
+\hd{Scholion 1.}
+
+109.\note{In the last formula of §. 108 strike out the $b$: from $bx^n=u^\nu-a$ follows $\frac{dx}x=\frac{\nu u^{\nu-1}du}{n(u^\nu-a)}$. It comes from the
+factor left out in §. 104.} Quoniam formula $x^{m-1}dx(a+bx^n)^{\frac\mu\nu}$, quoties est $m=in$, denotante $i$ numerum integrum siue positiuum siue
+negatiuum quemcunque, semper ad rationalitatem reduci potest, hique casus per se sunt perspicui, reliquos casus hanc reductionem admittentes accuratius
+contemplari operae pretium videtur. Quem in finem statuamus $\nu=n$ et $m<n$, item $\mu<n$, ac necesse est vt sit $m+\mu=n$: vnde sequentes formae in genere
+suo simplicissimae, quae quidem ad rationalitatem reduci queant, obtinentur.
+\page[82]{70}
+\begin{align*}
+\text{I. }&dx(a+bx^2)^{\frac12}\\
+\text{II. }&dx(a+bx^3)^{\frac23};\ xdx(a+bx^3)^{\frac13}\\
+\text{III. }&dx(a+bx^4)^{\frac34};\ xxdx(a+bx^4)^{\frac14}\\
+\text{IV. }&dx(a+bx^5)^{\frac45};\ xdx(a+bx^5)^{\frac35};\ x^2dx(a+bx^5)^{\frac25};\ x^3dx(a+bx^5)^{\frac15}\\
+\text{V. }&dx(a+bx^6)^{\frac56};\ x^4dx(a+bx^6)^{\frac16}
+\end{align*}
+vnde etiam hae reductionem admittent:
+\begin{align*}
+&x^{\pm2\alpha}dx(a+bx^2)^{\frac12\pm\beta}\\
+&x^{\pm3\alpha}dx(a+bx^3)^{\frac23\pm\beta};\ x^{1\pm3\alpha}dx(a+bx^3)^{\frac13\pm\beta}\\
+&x^{\pm4\alpha}dx(a+bx^4)^{\frac34\pm\beta};\ x^{2\pm4\alpha}dx(a+bx^4)^{\frac14\pm\beta}\\
+&x^{\pm5\alpha}dx(a+bx^5)^{\frac45\pm\beta};\ x^{1\pm5\alpha}dx(a+bx^5)^{\frac35\pm\beta}\\
+&x^{2\pm5\alpha}dx(a+bx^5)^{\frac25\pm\beta};\ x^{3\pm5\alpha}dx(a+bx^5)^{\frac15\pm\beta}\\
+&x^{\pm6\alpha}dx(a+bx^6)^{\frac56\pm\beta};\ x^{4\pm6\alpha}dx(a+bx^6)^{\frac16\pm\beta}.
+\end{align*}
+
+\hd{Scholion 2.}
+
+110. Verum etiamsi formula $x^{m-1}dx(a+bx^n)^{\frac\mu\nu}$, ab irrationalitate liberari nequeat, tamen semper omnium harum formularum
+$x^{m\pm n\alpha-1}dx(a+bx^n)^{\frac\mu\nu\pm\beta}$, integrationem ad eam reducere licet, ita vt illius integrali tanquam cognito spectato, etiam harum
+\page[83]{71}integralia assignari queant. Quae reductio cum in Analysi summam afferat vtilitatem, eam hic exponere necesse erit. Caeterum hic affirmare
+haud dubitamus, praeter eos casus, quos reductionem ad rationalitatem admittere hic ostendimus, nullos alios existere, qui vlla \sic{subsistutione}
+adhibita ab irrationalitate liberari queant. Proposita enim hac formula $\displaystyle\frac{dx}{\rt{a+bx^3}}$, nulla functio rationalis ipsius $z$ loco
+$x$ poni potest, vt $a+bx^3$ extractionem radicis quadratae admittat: obiici quidem potest, scopo satisfieri posse etiamsi loco $x$ functio irrationalis
+ipsius $z$ substituatur; dummodo similis irrationalitas in denominatore $\rt{a+bx^3}$ contineatur, qua illa numeratorem $dx$ afficiens destruatur:
+quemadmodum fit in hac formula $\displaystyle\frac{dx}{\sqrt[3]{(a+bx^3)}}$ adhibendo substitutionem
+$\displaystyle x=\frac{\sqrt[3]a}{\sqrt[3]{(z^3-b)}}$, verum quod hic commode vsu venit, nullo modo perspicitur, quomodo idem illo casu euenire possit.
+Hoc tamen minime pro demonstratione haberi volo.
+
+\hd{Problema 10.}
+
+111. Integrationem formulae $\int x^{m+n-1}dx\Y\mn$, perducere ad integrationem huius formulae $\int x^{m-1}dx\Y\mn$.
+
+\hd{\page[84]{72}Solutio.}
+
+Consideretur functio $x^m\Y{\mn+1}$ cuius differentiale cum sit
+\[ \bigl(max^{m-1}dx+mbx^{m+n-1}dx+\tfrac{n(\mu+\nu)}\nu bx^{m+n-1}dx\bigr)\Y\mn \]
+erit
+\[ x^m\Y{\mn+1}=ma\int x^{m-1}dx\Y\mn+\frac{(m\nu+n\mu+n\nu)b}\nu\int x^{m+n-1}dx\Y\mn \]
+vnde elicitur:
+\begin{multline*}
+\int x^{m+n-1}dx\Y\mn=\frac{\nu x^m\Y{\mn+1}}{(m\nu+n\mu+n\nu)b}\\
+-\frac{m\nu a}{(m\nu+n\mu+n\nu)b}\int x^{m-1}dx\Y\mn.
+\end{multline*}
+
+\hd{Coroll.\ 1.}
+
+112. Cum inde quoque sit
+\[ \int x^{m-1}dx\Y\mn=\frac{x^m\Y{\mn+1}}{ma}-\frac{(m\nu+n\mu+n\nu)b}{m\nu a}\int x^{m+n-1}dx\Y\mn, \]
+loco $m$ scribamus $m-n$, et habebimus hanc reductionem:
+\[ \int x^{m-n-1}dx\Y\mn=\frac{x^{m-n}\Y{\mn+1}}{(m-n)a}-\frac{(m\nu+n\mu)b}{(m-n)\nu a}\int x^{m-1}dx\Y\mn. \]
+
+\hd{\page[85]{73}Coroll.\ 2.}
+
+113. Concesso ergo integrali $\int x^{m-1}dx\Y\mn$, etiam harum formularum $\int x^{m\pm n-1}dx\Y\mn$, similique modo vlterius progrediendo omnium harum
+formularum $\int x^{m\pm\alpha n-1}dx\Y\mn$ integralia exhiberi possunt.
+
+\hd{Problema 11.}
+
+114. Integrationem formulae $\int x^{m-1}dx\Y{\mn+1}$ ad integrationem huius $\int x^{m-1}dx\Y\mn$ perducere.
+
+\hd{Solutio.}
+
+Functionis $x^m\Y{\mn+1}$ differentiale hoc modo exhiberi potest
+\[ \Bigl(ma-\frac{(m\nu+n\mu+n\nu)a}\nu\Bigr)x^{m-1}dx\Y\mn+\frac{m\nu+n\mu+n\nu}\nu x^{m-1}dx\Y{\mn+1} \]
+vnde concluditur
+\[ x^m\Y{\mn+1}=-\frac{(n\mu+n\nu)a}\nu\int x^{m-1}dx\Y\mn+\frac{m\nu+n\mu+n\nu}\nu\int x^{m-1}dx\Y{\mn+1} \]
+quocirca habebimus:
+\[ \int x^{m-1}dx\Y{\mn+1}=\frac{\nu x^m\Y{\mn+1}}{m\nu+n(\mu+\nu)}+\frac{n(\mu+\nu)a}{m\nu+n(\mu+\nu)}\int x^{m-1}dx\Y\mn. \]
+
+\hd{\page[86]{74}Coroll.\ 1.}
+
+115. Deinde ex eadem aequatione elicimus:
+\[ \int x^{m-1}dx\Y\mn=\frac{-\nu x^m\Y{\mn+1}}{n(\mu+\nu)a}+\frac{m\nu+n(\mu+\nu)}{n(\mu+\nu)a}\int x^{m-1}dx\Y{\mn+1} \]
+scribamus iam $\mu-\nu$ loco $\mu$ vt nanciscamur hanc reductionem
+\[ \int x^{m-1}dx\Y{\mn-1}=\frac{-\nu x^m\Y\mn}{n\mu a}+\frac{m\nu+n\mu}{n\mu a}\int x^{m-1}dx\Y\mn. \]
+
+\hd{Coroll.\ 2.}
+
+116. Concesso ergo integrali $\int x^{m-1}dx\Y\mn$, etiam harum formularum $\int x^{m-1}dx\Y{\mn\pm1}$, et vlterius progrediendo harum
+$\int x^{m-1}dx\Y{\mn\pm\beta}$ integralia exhiberi possunt, denotante $\beta$ numerum integrum quemcunque.
+
+\hd{Coroll.\ 3.}
+
+117. His cum praecedentibus coniunctis ad integrationem $\int x^{m-1}dx\Y\mn$ omnia haec integralia \page[87]{75}$\int x^{m\pm\alpha n-1}dx\Y{\mn\pm\beta}$
+reuocari possunt, quae ergo omnia ab eadem functione transcendente pendent.
+
+\hd{Scholion 1.}
+
+118. Ex formae $x^m\Y\mn$ differentiali ita disposito
+\[ mx^{m-1}dx\Y\mn+\frac{n\mu}\nu bx^{m+n-1}dx\Y{\mn-1} \]
+deducimus hanc reductionem
+\[ \int x^{m+n-1}dx\Y{\mn-1}=\frac{\nu x^m\Y\mn}{n\mu b}-\frac{m\nu}{n\mu b}\int x^{m-1}dx\Y\mn \]
+ac praeterea hanc inuersam pro $m$ et $\mu$ scribendo $m-n$ et $\mu+\nu$
+\[ \int x^{m-n-1}dx\Y{\mn+1}=\frac{x^{m-n}\Y{\mn+1}}{m-n}-\frac{n(\mu+\nu)b}{\nu(m-n)}\int x^{m-1}dx\Y\mn. \]
+Hinc scilicet vna operatione absoluitur reductio, cum superiores formulae duplicem reductionem exigant; ex quo sex reductiones sumus nacti, omnino
+memorabiles, quas idcirco coniunctim conspectui exponamus.
+\page[88]{76}
+\begin{align*}
+\text{I. }\int x^{m+n-1}dx\Y\mn&=\frac{\nu x^m\Y{\mn+1}}{(m\nu+n(\mu+\nu))b}\\
+&\qquad-\frac{m\nu a}{(m\nu+n(\mu+\nu))b}\int x^{m-1}dx\Y\mn\\
+\text{II. }\int x^{m-n-1}dx\Y\mn&=\frac{x^{m-n}\Y{\mn+1}}{(m-n)a}\\
+&\qquad-\frac{(m\nu+n\mu)b}{(m-n)\nu a}\int x^{m-1}dx\Y\mn\\
+\text{III. }\int x^{m-1}dx\Y{\mn+1}&=\frac{\sic{-}\nu x^m\Y{\mn+1}}{m\nu+n(\mu+\nu)}\\
+&\qquad+\frac{n(\mu+\nu)a}{m\nu+n(\mu+\nu)}\int x^{m-1}dx\Y\mn\\
+\text{IV. }\int x^{m-1}dx\Y{\mn-1}&=\frac{-\nu x^m\Y\mn}{n\mu a}\\
+&\qquad+\frac{m\nu+n\mu}{n\mu a}\int x^{m-1}dx\Y\mn\\
+\text{V. }\int x^{m+n-1}dx\Y{\mn-1}&=\frac{\nu x^m\Y\mn}{n\mu b}\\
+&\qquad-\frac{m\nu}{n\mu b}\int x^{m-1}dx\Y\mn\\
+\text{VI. }\int x^{m-n-1}dx\Y{\mn+1}&=\frac{x^{m-n}\Y{\mn+1}}{m-n}\\
+&\qquad-\frac{n(\mu+\nu)b}{\nu(m-n)}\int x^{m-1}dx\Y\mn.
+\end{align*}
+
+\hd{\page[89]{77}Scholion 2.}
+
+119.\note{In reduction III before, the first term must have the sign +, as in §. 114.} Circa has reductiones primo obseruandum est, formulam priorem
+algebraice esse integrabilem, si coefficiens posterioris euanescat. Ita fit
+\begin{align*}
+&\text{pro I. si }m=0\ldots\int x^{n-1}dx\Y\mn=\frac{\nu\Y{\mn+1}}{n(\mu+\nu)b}\\
+&\text{pro II. si }\mn=\frac{-m}n\ldots\int x^{m-n-1}dx\Y{\frac{-m}n}=\frac{x^{m-n}\Y{\frac{-m}n+1}}{(m-n)a}\\
+&\text{pro IV. si }\mn=\frac{-m}n\ldots\int x^{m-1}dx\Y{\frac{-m}n-1}=\frac{x^m\Y{\frac{-m}n}}{ma}\\
+&\text{pro V. si }m=0\ldots\int x^{n-1}dx\Y{\mn-1}=\frac{\nu\Y\mn}{n\mu b}.
+\end{align*}
+Deinde etiam casus notari merentur, quibus coefficiens postremae formulae fit infinitus; tum enim reductio cessat, et prior formula peculiare habet
+integrale seorsim euoluendum.
+
+In \sic{prma} hoc euenit si $\frac{\mu\sic{-}\nu}\nu=\frac{-m}n$, et formula $\int x^{m\sic{-}n-1}dx\Y{\frac{-m}n-1}$\note{Read $\mu+\nu$ in the condition
+and $x^{m+n-1}$ in the formula: only with these does the result which follows hold.} posito $a+bx^n=x^nz^n$, seu $\displaystyle x^n=\frac a{z^n-b}$ abit in
+$\displaystyle-\frac{z^{-m-1}dz}{z^n-b}$ cuius integrale per caput primum definiri debet.
+
+In secunda euenit si $m=n$ et formula $\int\frac{dx}x\Y\mn$, posito $a+bx^n=z^\nu$ seu $\displaystyle x^n=\frac{z^\nu-a}b$ abit in
+$\displaystyle\frac{\nu z^{\mu+\nu-1}dz}{n(z^\nu-a)}$.\note{This is right, and differs by the factor $b$ from the same transformation in §. 108.}
+
+\page[90]{78}In tertia euenit si $\mn=\frac{-m}n-1$ et formula $\int x^{m-1}dx\Y{\frac{-m}n}$ posito $a+bx^n=x^nz^n$ seu
+$\displaystyle x^n=\frac a{z^n-b}$ abit in $\displaystyle\int\frac{-z^{\sic{-m-n-1}}dz}{z^n\supplied{-}b}$ seu posito $z=\frac1u$ in
+\[ \int\frac{u^{m+2n-1}du}{1-bu^n}=\frac{-u^{m+n}}{(m+n)b}-\frac{u^m}{mbb}+\frac1{bb}\int\frac{u^{m-1}du}{\sic{a}-bu^n}. \]
+
+In\note{Two faults. In the last denominator read $1-bu^n$ (misprint). But the exponent of $z$ should be $-m+n-1$, and the slip is Euler's own, for the rest
+is computed from it: the formula passes simply into $\int\frac{u^{m-1}du}{1-bu^n}$, without the two algebraic terms and the factor $\frac1{bb}$. For
+$m=n=a=1$ it is $\int\frac{dx}{1+bx}=\frac1b\,l(1+bx)$, and with $u=\frac x{1+bx}$ this is $\int\frac{du}{1-bu}$.} quarta euenit si $\mu=0$ et formula
+$\displaystyle\int\frac{x^{m-1}dx}{a+bx^n}$, per se est rationalis.
+
+In quinta idem euenit si $\mu=0$.
+
+In sexta autem si $m=n$ et formula $\int\frac{dx}x\Y{\mn+1}$, posito $a+bx^n=z^\nu$ abit in
+$\displaystyle\frac\nu n\int\frac{z^{\mu+\sic{\nu}-1}dz}{z^\nu-a}$.\note{The exponent should be $\mu+2\nu-1$: that printed belongs to $\Y\mn$, the case of
+the second reduction. A point stands before the $\nu$ in the print, perhaps the remains of a 2.}
+
+\hd{Exemplum 1.}
+
+120. \textit{Inuenire integrale huius formulae} $\displaystyle\mathrm{\int\frac{x^{m-1}dx}{\rt{1-xx}}}$, \textit{pro numeris positiuis exponenti}
+$\mathrm m$ \textit{datis.}
+
+Hic ob $a=1$, $b=-1$, $n=2$, $\mu=-1$, $\nu=2$, prima reductio dat:
+\[ \int\frac{x^{m+1}dx}{\rt{1-xx}}=\frac{-x^m\rt{1-xx}}{m+1}+\frac m{m+1}\int\frac{x^{m-1}dx}{\rt{1-xx}} \]
+hinc prout pro $m$ sumantur numeri vel impares vel pares, obtinebimus.
+
+\end{document}

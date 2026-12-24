@@ -329,6 +329,7 @@
 | [339](transcripts/E339/E339.tex) | Sur le mouvement d'une corde, qui au commencement n'a été ébranlée que dans une partie | Mém. Acad. Berlin 21 (1767) | 307–334 | Claude, 2026-12-24 | 10 | 5 |
 | [340](transcripts/E340/E340.tex) | Éclaircissemens plus détaillés sur la génération et la propagation du son, et sur la formation de l'écho | Mém. Acad. Berlin 21 (1767) | 335–363 | Claude, 2026-12-24 | 12 | 2 |
 | [341](transcripts/E341/E341.tex) | Nachricht von einem neuen Mittel zur Vermehrung des Getreides, und dem großen Nutzen desselben, welcher in einer außerordentlichen Ersparung des Saamens bestehet | Abh. der freyen oekonomischen Ges. St. Petersburg 6 (1767, German printing 1775) | 109–113 | Claude, 2026-12-24 | 0 | 1 |
+| [342](transcripts/E342/) | Institutionum calculi integralis volumen primum | Petropoli, Impensis Academiae Imperialis Scientiarum (1768) | 1–542 | Claude, 2026-12-24 | 307 | 36 |
 | [345](transcripts/E345/E345.tex) | Integratio aequationis dx/√(A+Bx+Cx²+Dx³+Ex⁴) = dy/√(A+By+Cy²+Dy³+Ey⁴) | Novi Comm. Acad. Petrop. 12 (1768) | 3–16 | Claude, 2026-12-23 | 4 | 3 |
 | [346](transcripts/E346/E346.tex) | De arcubus curvarum aeque amplis eorumque comparatione | Novi Comm. Acad. Petrop. 12 (1768) | 17–41 | Claude, 2026-12-23 | 5 | 3 |
 | [347](transcripts/E347/E347.tex) | Evolutio generalior formularum comparationi curvarum inservientium | Novi Comm. Acad. Petrop. 12 (1768) | 42–86 | Claude, 2026-12-24 | 20 | 4 |
