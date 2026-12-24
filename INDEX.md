@@ -258,6 +258,7 @@
 | [292](transcripts/E292/E292.tex) | Du mouvement de rotation des corps solides autour d'un axe variable | Mém. Acad. Berlin 14 (1765) | 154–193 | Claude, 2026-12-24 | 18 | 0 |
 | [293](transcripts/E293/E293.tex) | Remarques générales sur le mouvement diurne des planètes | Mémoires de l'académie des sciences de Berlin [14] (1758) | 194–218 | Claude (API), 2026-12-22 | 13 | 6 |
 | [294](transcripts/E294/E294.tex) | Remarques de M. Euler sur quelques passages qui se trouvent dans le troisieme volume des Opuscules Mathématiques de M. d'Alembert | Journal encyclopédique 2, 3 (1765) | 114–127 | Claude (API), 2026-12-22 | 7 | 5 |
+| [295](transcripts/E295/E295.tex) | De reductione formularum integralium ad rectificationem ellipsis ac hyperbolae | Novi Comm. Acad. Petrop. 10 (1766) | 3–50 | Claude, 2026-12-24 | 33 | 0 |
 | [296](transcripts/E296/E296.tex) | Elementa calculi variationum | Novi Comm. Acad. Petrop. 10 (1766) | 51–93 | Claude, 2026-12-24 | 15 | 0 |
 | [297](transcripts/E297/E297.tex) | Analytica explicatio methodi maximorum et minimorum | Novi Comm. Acad. Petrop. 10 (1766) | 94–134 | Claude, 2026-12-24 | 37 | 0 |
 | [298](transcripts/E298/E298.tex) | De insigni promotione methodi tangentium inversae | Novi Comm. Acad. Petrop. 10 (1766) | 135–155 | Claude (API), 2026-12-22 | 11 | 5 |
@@ -293,6 +294,7 @@
 | [328](transcripts/E328/E328.tex) | De motu corporis ad duo centra virium fixa attracti | Novi Comm. Acad. Petrop. 11 (1767) | 152–184 | Claude, 2026-12-24 | 28 | 1 |
 | [329](transcripts/E329/E329.tex) | De phaenomenis coeli per segmenta sphaerica diaphana spectati | Novi Comm. Acad. Petrop. 11 (1767) | 185–204 | Claude (API), 2026-12-22 | 2 | 6 |
 | [330](transcripts/E330/E330.tex) | De figura dentium rotarum | Novi Comm. Acad. Petrop. 11 (1767) | 207–231 | Claude, 2026-12-24 | 13 | 2 |
+| [331](transcripts/E331/E331.tex) | De motu fluidorum a diverso caloris gradu oriundo | Novi Comm. Acad. Petrop. 11 (1767) | 232–267 | Claude, 2026-12-24 | 16 | 1 |
 | [332](transcripts/E332/E332.tex) | Recherches sur le mouvement des rivières | Mémoires de l'académie des sciences de Berlin 16 (1767) | 101–118 | Claude (API), 2026-12-22 | 8 | 6 |
 | [333](transcripts/E333/E333.tex) | Recherches sur la courbure des surfaces | Mém. Acad. Berlin 16 (1767) | 119–143 | Claude, 2026-12-24 | 20 | 1 |
 | [334](transcripts/E334/E334.tex) | Recherches générales sur la mortalité et la multiplication du genre humain | Mémoires de l'académie des sciences de Berlin 16 (1767) | 144–164 | Claude (API), 2026-12-22 | 12 | 7 |
