@@ -192,6 +192,7 @@
 | [298](transcripts/E298/E298.tex) | De insigni promotione methodi tangentium inversae | Novi Comm. Acad. Petrop. 10 (1766) | 135–155 | Claude (API), 2026-12-22 | 11 | 5 |
 | [299](transcripts/E299/E299.tex) | Dilucidationes de tautochronis in medio resistente | Novi Comm. Acad. Petrop. 10 (1766) | 156–178 | Claude (API), 2026-12-22 | 21 | 7 |
 | [300](transcripts/E300/E300.tex) | Demonstratio theorematis Bernoulliani quod ex evolutione curvae cuiuscinque rectangulae in infinitum continuata tandem cycloides naxcantur | Novi Commentarii Acad. Petrop. 10 (1766) | 179–198 | Claude (API), 2026-12-22 | 7 | 9 |
+| [301](transcripts/E301/E301.tex) | De motu corporis ad duo centra virium fixa attracti | Novi Comm. Acad. Petrop. 10 (1766) | 207–242 | Claude, 2026-12-24 | 34 | 1 |
 | [302](transcripts/E302/E302.tex) | De motu vibratorio tympanorum | Novi Comm. Acad. Petrop. 10 (1766) | 243–260 | Claude (API), 2026-12-22 | 9 | 9 |
 | [303](transcripts/E303/E303.tex) | Tentamen de sono campanarum | Novi Comm. Acad. Petrop. 10 (1766) | 261–281 | Claude (API), 2026-12-22 | 11 | 19 |
 | [304](transcripts/E304/E304.tex) | Considerationes de motu corporum coelestium | Novi Comm. Acad. Petrop. 10 (1766) | 544–558 | Claude (API), 2026-12-22 | 11 | 10 |
@@ -214,6 +215,7 @@
 | [325](transcripts/E325/E325.tex) | Solutio facilis problematum quorundam geometricorum difficillimorum | Novi Comm. Acad. Petrop. 11 (1767) | 103–123 | Claude (API), 2026-12-22 | 22 | 4 |
 | [326](transcripts/E326/E326.tex) | Observationes analyticae | Novi Comm. Acad. Petrop. 11 (1767) | 124–143 | Claude (API), 2026-12-22 | 10 | 4 |
 | [327](transcripts/E327/E327.tex) | De motu rectilineo trium corporum se mutuo attrahentium | Novi Comm. Acad. Petrop. 11 (1767) | 144–151 | Claude, 2026-12-22 | 12 | 2 |
+| [328](transcripts/E328/E328.tex) | De motu corporis ad duo centra virium fixa attracti | Novi Comm. Acad. Petrop. 11 (1767) | 152–184 | Claude, 2026-12-24 | 28 | 1 |
 | [329](transcripts/E329/E329.tex) | De phaenomenis coeli per segmenta sphaerica diaphana spectati | Novi Comm. Acad. Petrop. 11 (1767) | 185–204 | Claude (API), 2026-12-22 | 2 | 6 |
 | [330](transcripts/E330/E330.tex) | De figura dentium rotarum | Novi Comm. Acad. Petrop. 11 (1767) | 207–231 (215 missing from the scan) | Claude, 2026-12-24 | 13 | 2 |
 | [332](transcripts/E332/E332.tex) | Recherches sur le mouvement des rivières | Mémoires de l'académie des sciences de Berlin 16 (1767) | 101–118 | Claude (API), 2026-12-22 | 8 | 6 |
