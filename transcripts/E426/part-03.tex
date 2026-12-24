@@ -1,0 +1,912 @@
+% Transcription — Leonhard Euler, E426, « Théorie complette de la construction et de la manoeuvre des vaisseaux mise à la
+% portée de ceux qui s'appliquent à la navigation », à St. Petersbourg, de l'Imprimerie de l'Académie Impériale des
+% Sciences, 1773, part 03: pp. 142–212 (Seconde Partie, end of chapter IV from §. 27, chapters V–VIII, chapter IX as far
+% as the middle of §. 66).
+% From the scan archives/E426-ia.pdf (Google Books bub_gb_i65WAAAAcAAJ, British Library): PDF p. n = p. n-24 throughout
+% (PDF pp. 166–236); numbers checked on the running heads; no page missing or double.
+% Pass: Claude, 2026-12-24 — first pass, unchecked against the scan by a human.
+% The part begins and ends inside a sentence (« … il n'en résultera aucune, | qui soit verticale »; « ne rencontroit |
+% aucune résistance »).
+% Normalised: long s; words broken across lines and pages joined; capital letters of points upright and small ones italic, as
+% printed; the script beta of the running text and the ordinary beta of the small fractions both as beta; the low point
+% between factors as a centred one; the stop after sin, cos, Tang always given. Signatures, catchwords, ornaments and the
+% running heads are not transcribed; large initials as ordinary capitals.
+% Accents are uneven in the print (éffet / effet, éspece / espece, différence / difference, regle / régle) and kept so; those
+% that are only blurred (é / è in aisé, aisément, même) are given in the usual form of the book. « des ces » for « de ces »
+% returns several times.
+% Checked by computer: the tables of pp. 157, 158, 161, 162 and 164 (all entries). Checked by hand: the formulas of §§. 28–60,
+% the quartic of §. 31, the maxima of §§. 52, 56, 59 and their examples, the dimensions in §§. 64–66.
+% Slips, perhaps Euler's own:
+% – p. 164: for AB = 4 CD the drift of the greatest difference is printed 23° 45', which does not go with AFY = 80° 6' (it
+%   should be 22° 56'); the difference, 56° 21' for 57° 10', is computed from the wrong value.
+% – pp. 192 and 200: zeta = 90° – (beta–gamma)/2 and 90° – (eta–theta)/2 for (beta+gamma)/2 and (eta+theta)/2; the examples
+%   are computed with the right sign.
+% – p. 151: P and Q exchanged in the force (right on p. 164); p. 175: P/Q for Q/P in Tang. psi.
+% – pp. 190–192: the angle beta is called CBc; it is FBc.
+% Misprints: p. 157 (44° 16' for 44° 6'; 78° 1' for 73° 0'), p. 174 (10aa for 10a, twice), p. 192 (cos. beta for its
+% square), p. 193 (29° 18' for 29° 19'), p. 208 (a for alpha), and small ones of spelling.
+% The other entries of the tables agree with computation: pp. 157, 158 within 1', pp. 161, 162 within 2.3'; in the table of
+% p. 164, apart from the row 4 CD, AFY is off by up to 7' from the value belonging to AFX, and the differences by up to 7'
+% from the true maxima.
+% P. 212: the quantity called the sine of the angular velocity is the angular velocity itself, in parts of the radius; for
+% the small angles meant this makes no difference.
+% Figures: the plates (PDF pp. 391, 393, 395) are folded in the scan and only their right-hand part can be seen.
+% Not checked: the Opera Omnia text; the hidden parts of the figures; the statements on real ships.
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\babelprovide[import]{french}
+\enestrom{426}
+\worktitle{Théorie complette de la construction et de la manoeuvre des vaisseaux}
+\source{St.~Petersbourg, Imprimerie de l'Académie Impériale des Sciences (1773), part 03}
+\pages{142}{212}
+% Capitals upright in formulas, as printed.
+\makeatletter
+\@tfor\eu@l:=ABCDEFGHIJKLMNOPQRSTUVWXYZ\do{%
+  \expandafter\DeclareMathSymbol\expandafter{\eu@l}{\mathalpha}{operators}{\expandafter`\eu@l}}
+\makeatother
+\newcommand{\room}[1]{\par\ifdim\dimexpr\pagegoal-\pagetotal<#1\relax\newpage\fi}
+\newcommand{\sect}[1]{\room{5\baselineskip}\bigskip{\centering §. #1.\par}\nobreak\medskip}
+\newcommand{\sn}{\operatorname{sin.}}
+\newcommand{\cs}{\operatorname{cos.}}
+\newcommand{\tg}{\operatorname{Tang.}}
+\newcommand{\me}{\textsuperscript{me}}
+\newcommand{\etc}{\text{\&c.}}
+\newcommand{\ts}{\textstyle}
+\newcommand{\gap}{\phantom{0}}
+% two tables side by side: heads, ratios, rows
+\newcommand{\paire}[5]{\begin{center}\renewcommand{\arraystretch}{1.15}%
+\begin{tabular}{c|r@{\enspace}l||c|r@{\enspace}l}
+\multicolumn{3}{c||}{#1 Espece}&\multicolumn{3}{c}{#2 Espece}\\
+\multicolumn{3}{c||}{où $AB=#3\,CD$.}&\multicolumn{3}{c}{où $AB=#4\,CD$.}\\\hline
+$AFX$&\multicolumn{2}{c||}{$AFY$}&$AFX$&\multicolumn{2}{c}{$AFY$}\\\hline
+#5
+\end{tabular}\end{center}}
+\raggedbottom\vfuzz=1pt
+\setlength{\lineskip}{3pt}
+\setlength{\lineskiplimit}{2pt}
+\allowdisplaybreaks
+\emergencystretch=3em
+\begin{document}
+\selectlanguage{french}
+
+\noindent
+\page[166]{142}qui soit verticale. Outre cela puisque la direction du mouvement est toujours horizontale, quelque angle
+qu'elle fasse avec le grand axe $AB$, toutes les sections horizontales de cette carine souffriront les mêmes forces de
+la part de l'eau; ce qui nous fournit la commodité de ne considérer que la seule section faite à fleur d'eau $ACBD$, de
+sorte que nous n'aurons dans toutes les courses obliques, qu'à considérer les deux cotés de ce parallelogramme, qui sont
+frappés par l'eau. Or ayant trouvé les éfforts, que l'un \& l'autre de ces deux cotés soutiennent, nous n'avons qu'à les
+multiplier par la profondeur de la carine $FE$, pour avoir la résistance entiere, dont cette carine sera poussée par
+l'eau.
+
+\sect{28}
+
+Soit donc le parallelogramme rectangle\note{In the margin: Tab. II. Fig. 11.} $ACBD$ la section horizontale du vaisseau
+faite à fleur d'eau, la ligne $AB$ son grand axe, $CD$ son \page[167]{143}petit axe, \& nommons pour abréger le demi-grand
+axe $AF = a$, \& le demi-petit axe $CF = b$. Que ce vaisseau coure selon la direction oblique $FX$, qui fait avec le
+grand axe $AB$ l'angle $AFX$, qui est celui qu'on nomme la dérive du vaisseau, qui soit nommé $= \phi$; \& il est clair que
+la face $aAa = 2b$ sera frappée de l'eau sous l'angle $AxF$ ou $axX = 90^\circ - \phi$, dont le sinus est $= \cs\phi$: d'où
+la force de l'eau sera représentée par $2b\cdot\cs\phi^2$. (car en éffet il faudroit multiplier cette formule par la
+profondeur de la carine \& outre cela encore par $\frac{cc}{4g}$: la lettre $c$ marquant la vitesse du vaisseau dans la
+direction $FX$, \& par tout dans la suite il faut sousentendre cette double multiplication) De la même maniere tirant la
+droite $Cc$ parallele à $FX$, on voit que la face $aCb = 2a$ sera frappée de l'eau sous l'angle $aCc = \phi$, d'où la
+force sera $= 2a\cdot\sn\phi^2$. L'une \& l'autre de ces forces agit perpendiculairement \page[168]{144}sur la face qui en
+est frappée, \& passe par le milieu de l'une \& de l'autre. Donc la premiere \sic{des} ces forces $2b\cdot\cs\phi^2$
+poussera selon la direction $AF$, que nous représenterons par la ligne $Fr$, tout comme si elle étoit appliquée au centre
+$F$: pareillement la ligne $Fs = 2a\cdot\sn\phi^2$ représente la force dont la face $aCb$ est frappée; en achevant donc
+le petit rectangle $Frys$, la diagonale $Fy$ représentera la force de la résistance, que le vaisseau souffre dans ce
+mouvement. Cette force entiere sera donc
+\[ y = \surd(4bb\,\cs\phi^4 + 4aa\,\sn\phi^4) \]
+\& l'obliquité de cette force par rapport au grand axe $AB$ sera l'angle $BFy$, dont la tangente est
+$\frac{ry}{Fr} = \frac{a\cdot\sn\phi^2}{b\cdot\cs\phi^2}$.
+
+\figureplace{Tab.~II, Fig.~11: the horizontal section, a rectangle with the corners $a$, $a$, $b$, $b$ and the axis $AB$; the folded plate of the scan shows only the end at $B$, with $y$}
+
+\sect{29}
+
+Ayant trouvé cette force il est évident que pour maintenir le vaisseau dans le mouvement, que nous lui supposons selon la
+direction $FX$, il faut \page[169]{145}le pousser par une force directement contraire à celle de la résistance. Continuons
+donc la diagonale $yF$ vers $Y$, \& cette ligne $FY$ donne la direction de la force, dont le vaisseau doit être poussé pour
+qu'il suive la route proposée $FX$. Or nous venons de voir, que la tangente de l'angle $AFY$ est
+$= \frac{a\cdot\sn\phi^2}{b\cdot\cs\phi^2}$, d'où nous connoîssons déja le rapport entre l'obliquité de la route $FX$ \& de
+la force poussante $FY$, qui est indépendante de la vitesse même $c$ du vaisseau. Mais pour avoir la force même, qui est
+requise pour conserver le vaisseau dans ce mouvement, on n'a qu'à multiplier la formule trouvée
+$\sqrt{4aa\cdot\sn\phi^4 + 4bb\cdot\cs\phi^4}$ tant par la profondeur de la carine que par $\frac{cc}{4g}$; où l'on doit se
+souvenir que $c$ marque l'éspace, que le vaisseau parcourt dans une seconde, \& que $g$ est la hauteur d'où la gravité
+fait tomber les corps dans une seconde, de sorte que cette hauteur $g$ peut être estimée de \page[170]{146}16 pieds de
+Londres. Outre cela on ne doit pas oublier, que nous exprimons cette force par le poids d'une masse d'eau, dont le volume
+est égal à la formule que nous lui assignons.
+
+\sect{30}
+
+Ce qui mérite ici le plus notre attention, c'est le rapport, qui se trouve entre les deux angles $AFX$ \& $AFY$, ou bien
+entre l'obliquité de la course ou la dérive, que nous nommons ici $= \phi$, \& l'obliquité de la force poussante, que nous
+nommerons $AFY = \psi$, de sorte que $\tg\psi = \frac{a\,\sn\phi^2}{b\,\cs\phi^2}$, ou bien
+$\frac ab\cdot\tg\phi^2 = \tg\psi$. D'où sachant le rapport des lettres $a$ \& $b$, il est aisé de trouver tant pour tous
+les angles $\phi$, les angles $\psi$ qui leur répondent; que réciproquement pour tous les angles $\psi$, les angles $\phi$
+qui leur conviennent. Ayant pour ce dernier cas $\tg\phi = \surd\bigl(\frac ba\cdot\tg\psi\bigr)$, puisque la quantité $a$ est
+ordinairement \page[171]{147}beaucoup plus grande que $b$, l'obliquité de la force poussante $AFY$ surpasse pour la pluspart
+assés considérablement la dérive ou l'angle $AFX$. Cependant il est clair de notre formule, que ces deux obliquités
+deviennent égales entr' elles dans le cas, où l'on prend $\tg\phi = \frac ba$; car alors on aura aussi
+$\tg\psi = \frac ba$; d'où il est évident, \sic{qui}\note{Read: que.} si la dérive étoit encore moindre, l'autre obliquité
+$\psi$ deviendroit encore plus petite; mais aussitôt qu'on a $\tg\phi > \frac ba$, il deviendra aussi $\psi > \phi$. Pour
+rendre cela encore plus clair, qu'on se représente un angle $\alpha$, tel que $\tg\alpha = \frac ba$, \& on aura
+$\tg\phi^2 = \tg\alpha\cdot\tg\psi$, ou bien les trois angles, $\alpha$, $\phi$ \& $\psi$, ont toujours entr'eux une telle
+relation, que leurs tangentes sont en proportion géometrique, ou bien $\tg\phi$ est la moyenne proportionelle entre
+$\tg\alpha$ \& $\tg\psi$.
+
+\sect{31}
+
+\page[172]{148}Ayant déja remarqué, que les deux obliquités $\phi$ \& $\psi$ deviennent égales entr'elles au cas
+$\phi = \alpha$, d'où résulte aussi $\psi = \alpha$; il est évident, qu'une telle égalité doit aussi avoir lieu, tant si
+$\phi = 0$, que si $\phi = 90$. Car dans le premier de ces cas la course du vaisseau seroit directe \& dans l'autre le
+vaisseau se mouvroit selon la direction du \sic{petite}\note{Read: petit.} axe $FC$, qu'on poura aussi régarder comme
+directe. Puisque donc dans ces trois cas 1°. $\phi = 0$, 2°. $\phi = \alpha$ \& 3°. $\phi = 90^\circ$, on aura
+$\psi = \phi$, \& que dans tous les autres cas ces deux angles $\phi$ \& $\psi$ seront différens entr' eux, on demandera
+sans doute, dans quel cas la différence \sic{des} ces deux angles deviendra la plus grande, ou bien quand l'angle $XFY$
+sera le plus grand? Or faisant cette recherche selon les regles de l'analyse, on trouve que ce cas arrivera là, où le sinus
+du double angle $2\psi$ est égal à la moitié du sinus \page[173]{149}du double angle $2\phi$, ou bien si
+$\sn 2\psi = \frac12\sn 2\phi$. Mais le développement de cette question dépend de la résolution d'une équation du quatrième
+dégré, qui est $\tg\phi^4 - 2\tg\alpha\cdot\tg\phi^3 - 2\tg\alpha\cdot\tg\phi + \tg\alpha^2 = 0$, dont on ne sçauroit
+assigner les racines que par approximation; de sorte que la résolution de cette question qui paroîssoit d'abord assés
+facile, exige pour chaque valeur de $\alpha$ des calculs assés embarassans.
+
+\sect{32}
+
+Mais comme tout ce que nous venons de rapporter est tiré d'un cas, qui ne sçauroit avoir lieu dans la pratique, on sera
+peut être faché, que nous nous y arretons si longtemps. Cependant nous ferons voir bientôt, que la considération de ce cas
+nous peut conduire à des conclusions assés générales \& appliquables prèsque à tous les vaisseaux: nous n'avons qu'à lier
+avec les lettres $a$ \& $b$, qui marquent les deux
+\page[174]{150}demi-axes de notre figure, des autres notions qui leur peuvent également convenir. Car si notre figure
+courroit directement selon le grand axe $BA$, la résistance seroit $2b$; or si la même figure courroit selon son
+\sic{petite} axe, la résistance deviendroit $= 2a$: d'où l'on peut conclure, que nos formules deviendront appliquables à
+tous les vaisseaux, pourvû qu'au lieu de $2b$ on mette la résistance, qu'un vaisseau souffriroit dans sa course directe,
+que nous nommerons ici $= P$, \& au lieu de $2a$ celle, que le même vaisseau souffriroit, s'il courroit avec la même
+vitesse selon la direction de son petit axe, \& la quelle résistance nous indiquerons par la lettre $Q$. Ainsi pour un
+vaisseau quelconque on n'a qu'à écrire au lieu des lettres $2b$ \& $2a$, les résistances $P$ \& $Q$; \& notre rapport
+trouvé entre les deux obliquités $\phi$ \& $\psi$, aura encore lieu, de sorte que $\tg\psi = \frac QP\cdot\operatorname{Tang}
+\phi^2$. Pour peu qu'on y veuïlle réflechir, on reconnoîtra aisément, \page[175]{151}que les lettres $a$ \& $b$ ne sont
+entrées dans nos formules de cy-dessus, qu'entant qu'elles exprimoient les deux résistances dont nous venons de parler. Par
+consequent aussi la force même selon la direction $FY$ requise pour mainténir le vaisseau dans sa route $FX$, sera
+$= \text{\sic{$\surd(P^2\,\sn\phi^4 + Q^2\cdot\cs\phi^4)$}}$,\note{$P$ and $Q$ are exchanged: $P$ stands for $2b$ and $Q$
+for $2a$, so that the force of §. 28, $\surd(4bb\,\cs\phi^4 + 4aa\,\sn\phi^4)$, becomes
+$\surd(P^2\,\cs\phi^4 + Q^2\,\sn\phi^4)$; in the direct course, $\phi = 0$, it must be $P$, not $Q$. P.~164 cites this
+formula with the letters in their right places.} \& ces formules ne
+sauroient prèsque jamais s'écarter de la verité: au moins ne s'en écarteront-elles pas considérablement. Cette
+considération nous fournit le sujet du chapitre suivant.
+
+\room{8cm}\bigskip
+\begin{center}
+\page[176]{152}{\Large\textit{CHAPITRE V.}}\\[4pt]
+{\large\textit{Sur le rapport entre les obliquités de la route d'un vaisseau \& de la force poussante.}}\\[4pt]
+\rule{5cm}{0.4pt}
+\end{center}
+
+\sect{33}
+
+\noindent Après ces recherches sur le rapport des deux angles $\phi$ \& $\psi$,\note{In the margin: Tab. III. Fig. 12.}
+considérons un vaisseau quelconque, dont les trois axes principaux de la carine soient le grand axe $AB = a$, le petit axe
+$CD = b$, \& la profondeur $FE = e$; \& voyons comment le rapport dont il s'agit ici pourra être exprimé uniquement par ces
+trois dimensions de la carine $a$, $b$ \& $e$. Déterminons d'abord par les principes établis cy-dessus la résistance, que
+ce vaisseau éprouveroit dans sa course directe selon sa longueur $BA$. Pour cet éffet, il faut avoir égard à sa plus
+\page[177]{153}grande section transversale $CED$, dont la base étant $CD = b$, \& la hauteur $FE = e$, son aire sera
+contenue entre les limites $be$ \& $\frac12 be$, que nous supposerons par conséquent $= \frac34 be$. Or on verra bientôt,
+qu'une petite erreur dans ce milieu ne sera presque d'aucune conséquence. Maintenant cette même aire $\frac34 be$ exprimera
+la résistance, qu'elle souffriroit directement dans l'eau, où il faut toujours sousentendre la multiplication par
+$\frac{cc}{4g}$: ce sera donc la valeur de la lettre $R$, que nous avons employé dans le troisième chapitre, pour
+déterminer la résistance dans la course directe. De là puisque la raison $a:b$ est la même, que nous avons indiquée par les
+mêmes lettres, la résistance que ce vaisseau souffrira dans sa course directe sera $= \frac{2bb}{aa+2bb}\cdot\frac34 be$:
+c'est donc la même quantité, que nous venons d'indiquer par la lettre $P$ sur la fin du chapitre précedent, de sorte que
+$P = \frac{2bb}{aa+2bb}\cdot\frac34 be$.
+
+\figureplace{Tab.~III, Fig.~12: the hull with its axes, the course $FX$ and the direction $FY$ of the force; only the end at $A$, with $X$, $Y$ and $D$, can be seen}
+
+\sect{34}
+
+\page[178]{154}Concevons à présent que le même vaisseau coure avec la même vitesse $c$ selon la direction de son petit axe
+$DC$, \& l'on comprend d'abord, qu'il éprouvera une énorme résistance. Or pour la trouver nous n'avons qu'à considérer la
+section diamétrale de la carine $AEB$, comme si elle choquoit directement contre l'eau. Maintenant l'aire de cette section
+étant également comprise entre les limites $ae$ \& $\frac12 ae$, nous la supposerons $= \frac34 ae$, qui nous exprimera de
+la même maniere la résistance de cette section; \& il est aisé de voir, que la courbure du vaîsseau ne diminuera pas
+sensiblement cette résistance; car en éffet, si nous considérons ici $b$ comme le grand axe \& $a$ comme le petit, notre
+regle nous donnera dans ce cas la résistance $= \frac{2aa}{2aa+bb}\cdot\frac34 ae$, ce qui est précisément la résistance que
+nous avions marqué cy-dessus par la lettre $Q$. D'où nous tirons la fraction
+$\frac QP = \frac{a^3}{b^3}\cdot\frac{(aa+2bb)}{(2aa+bb)}$, de sorte que tant la \page[179]{155}profondeur $e$, que le
+coëfficient $\frac34$, est sorti du calcul. Donc si $a$ est plusieurs fois plus grand que $b$, \& à plus forte raison $aa$
+plus grand que $bb$, cette fraction se reduit très à peu près à $\frac{a^3}{2b^3}$, \& comme nous ne sçaurions prétendre à
+un plus haut dégré de précision, nous nous pourrons hardiment servir de cette dernière formule.
+
+\sect{35}
+
+Maintenant il sera très facile de remplir l'objèt, que nous avons ici en vue: car supposons que notre vaisseau coure
+obliquement selon la direction $FX$, \& que pour le maintenir dans cette course il le faille pousser suivant la direction
+$FY$; en \sic{nomment} l'angle de la première obliquité $FX$ ou bien la dérive du vaisseau $AFX = \phi$, \& l'obliquité de
+la force poussante $FY$ ou l'angle $AFY = \psi$, nous aurons pour connoître le rapport entre ces deux angles cette égalité
+\[ \tg\psi = \frac{a^3}{2b^3}\,\tg\phi^2, \]
+d'où l'on tirera aisément l'angle $\psi$, \page[180]{156}l'autre $\phi$ étant donné. Mais si l'angle $\psi$ étoit donné,
+pour l'autre $\phi$ on auroit à résoudre cette égalité
+\[ \tg\phi = \surd\frac{2b^3}{a^3}\cdot\tg\psi. \]
+Il ne sera pas même difficile de calculer des tables pour chaque éspece des vaisseaux, \& un petit nombre de telles tables
+pourra suffire, puisque presque dans tous les vaisseaux le rapport entre leur longueur $a$ \& leur largeur $b$ est compris
+entre les limites $3:1$ \& $6:1$, de sorte que les cas suivans de la raison $a:b$ savoir $3:1$; $3\frac12:1$; $4:1$;
+$4\frac12:1$; $5:1$; $5\frac12:1$; $6:1$ fourniront déja tous les éclaircissemens, qu'on puisse souhaiter. Ensuite comme la
+dérive $\phi$ ne sçauroit jamais monter au delà de 20 ou 30 dégrés, \& qu'il suffira de calculer ces tables de cinq à cinq
+dégrés, elles pourront être réduites à \sic{une} assés petit nombre de termes.
+
+\page[181]{157}\note{In the margin: Tab. III. Fig. 12. In the table of the first kind, at $15^\circ$, computation gives $44^\circ\,6'$ for $44^\circ\,16'$; in that of the fourth, at $15^\circ$, $73^\circ\,0'$ for $78^\circ\,1'$.}
+\paire{I\textsuperscript{re}.}{II\textsuperscript{de}.}{3}{3\frac12}{%
+5° & 5° & 54$'$ & 5° & 9° & 19$'$\\
+10 & 22 & 46 & 10 & 33 & 41\\
+15 & 44 & \sic{16} & 15 & 56 & 59\\
+20 & 60 & 47 & 20 & 70 & 36\\
+25 & 71 & 11 & 25 & 77 & 54\\
+30 & 77 & 28 & 30 & 82 & \gap2\\
+35 & 81 & 24 & 35 & 84 & 34}
+\paire{III\me.}{IV\me.}{4}{4\frac12}{%
+5° & 13° & 46$'$ & 5° & 19° & 14$'$\\
+10 & 44 & 51 & 10 & 54 & 47\\
+15 & 66 & 29 & 15 & \sic{78} & \gap1\\
+20 & 76 & 44 & 20 & 80 & 36\\
+25 & 81 & 49 & 25 & 84 & 14\\
+30 & 84 & 39 & 30 & 86 & 14\\
+35 & 86 & 21 & 35 & 87 & 27}
+
+\page[182]{158}
+\paire{V\me.}{VI\me.}{5}{5\frac12}{%
+5° & 25° & 34$'$ & 5° & 32° & 29$'$\\
+10 & 62 & 46 & 10 & 68 & 51\\
+15 & 77 & 26 & 15 & 80 & 30\\
+20 & 83 & \gap7 & 20 & 84 & 49\\
+25 & 85 & 47 & 25 & 86 & 50\\
+30 & 87 & 15 & 30 & 87 & 56\\
+35 & 88 & \gap8 & 35 & 88 & 36}
+\begin{center}\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{c|r@{\enspace}l}
+\multicolumn{3}{c}{VII\me. Espece}\\
+\multicolumn{3}{c}{où $AB=6\,CD$.}\\\hline
+$AFX$&\multicolumn{2}{c}{$AFY$}\\\hline
+5° & 39° & 35$'$\\
+10 & 73 & 25\\
+15 & 82 & 39\\
+20 & 86 & \gap1\\
+25 & 87 & 34\\
+30 & 88 & 25\\
+35 & 88 & 55
+\end{tabular}\end{center}
+
+\sect{36}
+
+\page[183]{159}Quoique ces tables soient proprement destinées, à en tirer l'obliquité de la force poussante $AFY$ pour
+chaque éspece des vaisseaux, la dérive ou l'angle $AFX$ étant donné; on s'en peut aussi réciproquement servir pour trouver
+la dérive $AFX$, l'obliquité $AFY$ étant donnée. Comme si pour la cinquième éspece, où $AB = 5\cdot CD$, l'obliquité de la
+force poussante étoit $AFY = 62^\circ$, on voit que la dérive ou l'angle $AFX$ seroit alors très à peu près $= 10^\circ$.
+Mais puisque les angles $AFY$ sautent par des trop grands intervalles, il seroit difficile d'y appliquer une juste
+interpolation; donc puisque dans la pratique cette question se rencontre le plus \sic{souvant}, il sera nécessaire de
+calculer encore une table qui nous montre pour chaque éspece des vaisseaux \& pour chaque angle $AFY$, la vraie valeur de la
+dérive $AFX$. Pour cet éffet il suffira de faire croître les angles \page[184]{160}$AFY$ de dix à dix dégrés jusqu'à
+$60^\circ$, \& delà jusqu'à $80^\circ$ de cinq à cinq dégrés; enfin de $80^\circ$ jusqu'à $85^\circ$ par dégrés, \& il
+seroit inutile de monter au delà de $85^\circ$. Pour calculer cette table il faudra se servir de cette formule
+\[ \operatorname{tang.}\phi = \surd\cdot\Bigl(\frac{2b^3}{a^3}\cdot\operatorname{tang.}\psi\Bigr) \]
+de sorte que
+\[ \operatorname{log.}\operatorname{tang.}\phi = \tfrac12\cdot\operatorname{log.}\operatorname{tang.}\psi
+ - \tfrac12\cdot\operatorname{log.}\frac{a^3}{2b^3}. \]
+Nous donnerons donc à cette table la forme suivante:
+
+\begin{center}\renewcommand{\arraystretch}{1.1}
+\page[185]{161}{\large Table pour connoître la dérive des vaisseaux de chaque éspece, l'obliquité de la force poussante
+$AFY$ étant donnée.}\\[6pt]
+\begin{tabular}{c|r@{\enspace}r|r@{\enspace}r|r@{\enspace}r|r@{\enspace}r}
+L'ang.&\multicolumn{8}{c}{Longueur du vaisseau $AB$.}\\
+$AFY$&\multicolumn{2}{c|}{$3\cdot CD$}&\multicolumn{2}{c|}{$3\frac12\cdot CD$}&\multicolumn{2}{c|}{$4\cdot CD$}&
+\multicolumn{2}{c}{$4\frac12\cdot CD$}\\\hline
+10° & 6° & 31$'$ & 5° & 11$'$ & 4° & 14$'$ & 3° & 33$'$\\
+20 & 9 & 19 & 7 & 25 & 6 & 5 & 5 & 7\\
+30 & 11 & 41 & 9 & 19 & 7 & 39 & 6 & 25\\
+40 & 14 & 1 & 11 & 11 & 9 & 12 & 7 & 44\\
+50 & 16 & 33 & 13 & 16 & 10 & 55 & 9 & 11\\
+60 & 19 & 43 & 15 & 52 & 13 & 6 & 11 & 3\\
+65 & 21 & 43 & 17 & 31 & 14 & 29 & 12 & 15\\
+70 & 24 & 17 & 19 & 42 & 16 & 20 & 13 & 48\\
+75 & 27 & 44 & 22 & 39 & 18 & 51 & 15 & 56\\
+80 & 32 & 57 & 27 & 13 & 22 & 50 & 19 & 26\\
+81 & 34 & 22 & 28 & 29 & 23 & 57 & 20 & 25\\
+82 & 35 & 59 & 29 & 57 & 25 & 15 & 21 & 34\\
+83 & 37 & 49 & 31 & 38 & 26 & 45 & 22 & 54\\
+84 & 40 & 1 & 33 & 40 & 28 & 37 & 24 & 33\\
+85 & 42 & 37 & 36 & 9 & 30 & 52 & 26 & 36
+\end{tabular}
+
+\room{11cm}\bigskip
+\page[186]{162}{\large Table pour connoître la dérive des vaisseaux de chaque éspece, l'obliquité de la force poussante
+$AFY$ étant donnée.}\\[6pt]
+\begin{tabular}{c|r@{\enspace}r|r@{\enspace}r|r@{\enspace}r}
+L'angle.&\multicolumn{6}{c}{Longueur du vaisseau $AB$.}\\
+$AFY$&\multicolumn{2}{c|}{$5\cdot CD$}&\multicolumn{2}{c|}{$5\frac12\cdot CD$}&\multicolumn{2}{c}{$6\cdot CD$.}\\\hline
+10° & 3° & 2$'$ & 2° & 38$'$ & 2° & 19$'$\\
+20 & 4 & 22 & 3 & 47 & 3 & 19\\
+30 & 5 & 29 & 4 & 45 & 4 & 11\\
+40 & 6 & 37 & 5 & 44 & 5 & 3\\
+50 & 7 & 52 & 6 & 49 & 5 & 59\\
+60 & 9 & 27 & 8 & 13 & 7 & 13\\
+65 & 10 & 31 & 9 & 7 & 8 & 1\\
+70 & 11 & 50 & 10 & 18 & 9 & 4\\
+75 & 13 & 44 & 11 & 57 & 10 & 32\\
+80 & 16 & 46 & 14 & 38 & 12 & 55\\
+81 & 17 & 38 & 15 & 24 & 13 & 36\\
+82 & 18 & 39 & 16 & 18 & 14 & 24\\
+83 & 19 & 50 & 17 & 22 & 15 & 21\\
+84 & 21 & 19 & 18 & 41 & 16 & 32\\
+85 & 23 & 9 & 20 & 20 & 18 & 1
+\end{tabular}\end{center}
+
+\sect{37}
+
+\page[187]{163}Maintenant à l'aide de cette table il sera aisé de résoudre la question, dont nous avons parlé cy-dessus, où
+il s'agissoit d'assigner pour chaque éspece de vaisseaux les deux obliquités ou angles $AFX$ \& $AFY$, ensorte que leur
+difference, ou l'angle $XFY$ devient le plus grand. Or la résolution de ce problème est de la derniere importance dans l'art
+du pilote, pour bien savoir profiter de tous les vents, comme nous le montrerons plus en détail dans la partie suivante. En
+attendant nous rapporterons ici pour chaque éspece de vaisseaux les deux angles $AFX$ \& $AFY$, dont la différence est la
+plus grande, comme on le verra par la petite table cy-jointe.
+
+\begin{center}\renewcommand{\arraystretch}{1.15}
+\page[188]{164}
+\begin{tabular}{l|r@{\enspace}r|r@{\enspace}r|r@{\enspace}r}
+Espece de&\multicolumn{2}{c|}{L'angle}&\multicolumn{2}{c|}{L'angle}&\multicolumn{2}{c}{Leur différ.}\\
+vaisseaux.&\multicolumn{2}{c|}{$AFX$}&\multicolumn{2}{c|}{$AFY$}&\multicolumn{2}{c}{$XFY$}\\\hline
+$AB=3\,CD$ & 29° & 30$'$ & 76° & 53$'$ & 47° & 23$'$\\
+$AB=3\frac12\,CD$ & 26 & 4 & 78 & 56 & 52 & 52\\
+$AB=4\,CD$ & \sic{23} & \sic{45} & 80 & 6 & \sic{56} & \sic{21}\\
+$AB=4\frac12\,CD$ & 20 & 0 & 80 & 36 & 60 & 36\\
+$AB=5\,CD$ & 18 & 27 & 81 & 53 & 63 & 26\\
+$AB=5\frac12\,CD$ & 16 & 18 & 82 & 6 & 65 & 48\\
+$AB=6\,CD$ & 15 & 4 & 82 & 50 & 67 & 46
+\end{tabular}\end{center}
+\note{Third row: by the formula of §. 35 the angle $AFY = 80^\circ\,6'$ goes with $AFX = 22^\circ\,56'$, not
+$23^\circ\,45'$, and the difference is $57^\circ\,10'$; the wrong value has passed into the printed difference. The exact
+greatest differences are, in order, $47^\circ\,28'$, $52^\circ\,55'$, $57^\circ\,11'$, $60^\circ\,36'$, $63^\circ\,23'$,
+$65^\circ\,42'$, $67^\circ\,39'$ (at $AFX = 29^\circ\,46'$, $25^\circ\,37'$, $22^\circ\,29'$, $20^\circ\,1'$,
+$18^\circ\,3'$, $16^\circ\,26'$, $15^\circ\,4'$).}
+
+\sect{38}
+
+Jusqu'ici nous n'avons fait attention qu'à la direction de la force poussante: or les principes d'où nous l'avons tirée,
+fournissent aussi la force même, qui est requise pour imprimer au vaisseau la vitesse donnée $c$. Car nous avons trouvé
+cy-dessus au §. 32\me. cette formule
+\[ \surd(P^2\cdot\cs\phi^4 + Q^2\cdot\sn\phi^4) \]
+où il est bon de remarquer, que nous avions là cette égalité $\tg\psi = \frac QP\cdot\tg\phi^2$, d'où nous tirons
+\[ P = \frac{Q\,\operatorname{tang.}\phi^2}{\operatorname{tang.}\psi}\ \text{ \& }\
+P\,\cs\phi^2 = \frac{Q\,\sn\phi^2}{\operatorname{tang.}\psi}: \]
+\page[189]{165}de sorte que pour la force résulte cette formule $\frac{Q\,\sn\phi^2}{\sn\psi}$. Or nous avions trouvé au
+§. 34\me. $Q = \frac34 ae\cdot\frac{2aa}{2aa+bb}$, donc puisque l'on doit encore multiplier cette formule par
+$\frac{cc}{4g}$, la vraïe force poussante pour notre cas sera
+\[ \frac{cc}{4g}\cdot\frac34 ae\cdot\frac{2aa}{2aa+bb}\cdot\frac{\sn\phi^2}{\sn\psi}. \]
+Ou parceque l'on peut sans conséquence négliger $bb$ vis à vis de $2aa$, la force cherchée sera simplement
+\[ \frac{cc}{4g}\cdot\frac34 ae\cdot\frac{\sn\phi^2}{\sn\psi}, \]
+exprimée par un pareil volume d'eau. De là donc réciproquement, si la force poussante étoit donnée $= F$, on en
+détermineroit aisément la vitesse, que le vaisseau recevra, à l'aide de cette égalité
+$\frac{cc}{4g} = \frac{4F}{3ae}\cdot\frac{\sn\psi}{\sn\phi^2}$, \& de cette façon nous venons de tenir aussi compte de la
+grandeur de la force poussante. Or pour ce qui regarde le lieu de l'application de cette force, nous en entreprendrons la
+recherche dans le chapitre suivant.
+
+\sect{39}
+
+\page[190]{166}Mais avant de finir ce chapitre, nous remarquerons encore un paradoxe bien singulier sur la formule
+\[ \sqrt{P^2\,\cs\phi^4 + Q^2\,\sn\phi^4} \]
+qui nous exprime la force de la résistance, \& qui devient $= P$ lorsque $\phi = 0$, \& qui est $= Q$, si
+$\phi = 90^\circ$. Le premier \sic{des} ces cas a lieu, quand le vaisseau court dans la direction du grand axe $BA$, \&
+l'autre quand il marche suivant le petit axe $CD$; d'où il semble que puisque $Q$ est plusieurs fois plus grand que $P$, la
+plus petite résistance devroit avoir lieu dans la course directe, où la dérive $\phi$ évanouït. Mais il est certain, que la
+résistance deviendra encore plus petite pour une certaine dérive, qui se trouve en prenant $\operatorname{tang.}\phi =
+\frac PQ$ \& qui sera par conséquent très petite. Car puisqu'on aura alors $\sn\phi = \frac{P}{\sqrt{PP+QQ}}$ \&
+$\cs\phi = \frac{Q}{\sqrt{PP+QQ}}$, il en résulte
+\page[191]{167}
+\begin{align*}
+&PP\,\cs\phi^4 = \frac{PPQ^4}{(PP+QQ)^2}\ \text{ \&}\\
+&QQ\,\sn\phi^4 = \frac{QQP^4}{(PP+QQ)^2}:\ \text{ donc}\\
+&PP\,\cs\phi^4 + QQ\cdot\sn\phi^4 = \frac{PPQ^4+QQP^4}{(PP+QQ)^2} = \frac{PPQQ}{PP+QQ},
+\end{align*}
+dont la racine quarrée donne la résistance $= \frac{PQ}{\sqrt{PP+QQ}}$, qui est plus petite que $P$, parceque
+$\frac{Q}{\sqrt{PP+QQ}}$ est plus petit que 1. Voilà donc ce grand paradoxe: en donnant au vaisseau une petite dérive
+$\phi$, telle que $\operatorname{tang.}\phi = \frac PQ$, la résistance se trouve encore plus petite que dans la course
+directe. Or c'est précisément le cas, que nous avons déjá remarqué cy-dessus, où l'angle $XFY$ évanouït, de sorte que la
+résistance est ici directement contraire à la direction du mouvement $FX$.
+
+\room{8cm}\bigskip
+\begin{center}
+\page[192]{168}{\Large\textit{CHAPITRE VI.}}\\[4pt]
+{\large\textit{Sur le lieu de l'application de la force poussante.}}\\[4pt]
+\rule{5cm}{0.4pt}
+\end{center}
+
+\sect{40}
+
+\noindent De la maniere que nous avons commencé cy-dessus cette recherche, en considérant la carine comme un parallelogramme
+rectangle, la force de la résistance s'est trouvée apliquée au centre\note{In the margin: Tab. II. Fig. 11.} même de la
+carine $F$; \& quand nous avons ensuite généralisé cette hypothése, les conclusions que nous en avons tirées, ne regardèrent
+que la quantité de la résistance $Fy$ \& son obliquité, ou l'angle $rFy$ que la direction fait avec le grand axe du vaisseau
+$AB$; \& l'on se tromperoit beaucoup si l'on vouloit étendre cette généralisation jusqu'au lieu de l'application. Pour
+montrer cela clairement, \page[193]{169}on n'a qu'à supposer à la carine la figure d'un rhombe $ACBD$,\note{In the margin:
+Tab. III. Fig. 13.} dont le grand axe soit $AB$ \& le petit $CD$, \& qu'on le fasse courir dans la direction $FX$, ensorte
+que la dérive $AFX$ soit moindre que l'angle $ABC$. Car d'un coté nous avons vû, que les dérives ne deviennent jamais très
+considérables, \& d'un autre coté il suffit pour notre dessein de trouver le juste lieu de l'application pour les petites
+dérives. Cela posé il est clair, que le vaisseau ne sera frappé de l'eau, que par les deux faces de dévant $AC$ \& $AD$, \&
+puisque sur chacune l'obliquité d'incidence est partout la même, la moyenne direction de la force de l'eau passera par les
+points $M$ \& $N$, où ces deux cotés sont divisés en deux parties égales; \& comme ces forces sont perpendiculaires aux
+faces, qu'on y tire les perpendiculaires $MQ$ \& $NQ$, qui se couperont sur le grand axe en $Q$, \& partant la moyenne
+direction \sic{des} ces deux forces, qui est \page[194]{170}celle de la résistance même, passera indubitablement par ce même
+point $Q$.
+
+\figureplace{Tab.~III, Fig.~13: the rhombus $ACBD$; only the end at $B$ and the point $K$ on the axis can be seen}
+
+\sect{41}
+
+Dans ce cas donc il n'y a aucun doute, que la direction de la force poussante $QY$ ne passe par ce même point $Q$, ou bien
+que la force réquise pour maintenir le vaisseau dans son mouvement oblique, ne doîve être appliquée au point $Q$, ou plustôt
+à un autre point élevé perpendiculairement au dessus de $Q$: car ici nous nous bornons à chercher l'intervalle dépuis le
+milieu du vaisseau $F$, où l'on doit appliquer cette force, sans nous embarasser encore de la hauteur verticale, qui dépend
+des circonstances particulières, que nous développerons dans la suite. Or pour déterminer le point $Q$, tirons au coté $AC$
+la perpendiculaire $CK$, \& il est clair, que le point $Q$ se trouvera au milieu de l'intervalle $AK$. Maintenant ayant
+cette proportion $AF:FC::FC:FK$, \page[195]{171}nous aurons $FK = \frac{FC^2}{AF}$, \& partant $AK = AF + \frac{FC^2}{AF}$,
+dont la moitié donne $AQ = \frac12 AF + \frac{CF^2}{2AF}$. De là on tire l'intervalle
+$FQ = \frac12 AF - \frac{CF^2}{2AF}$. C'est donc devant le centre de la carine $F$ vers $A$ en $Q$, que la force poussante
+doit être appliquée, \& en introduisant la longueur entiere $AB = a$ \& la largeur entiere $CD = b$, nous aurons
+l'intervalle $FQ = \frac14 a - \frac{bb}{4a}$.
+
+\sect{42}
+
+Comparons maintenant ensemble les deux figures, que nous avons données à la carine: la premiere d'un parallelogramme
+rectangle nous avoit fourni l'intervalle $FQ = 0$, pendant que la présente d'un rhombe nous donne cet intervalle
+$FQ = \frac a4 - \frac{bb}{4a}$; d'où nous concluons, que puisque toutes les figures des carines sont également éloignées de
+ces deux figures extrèmes, qu'on peut regarder comme des limites, pour tous les vaisseaux en \page[196]{172}général,
+l'intervalle $FQ$ tiendra un certain milieu entre ces deux valeurs 0 \& $\frac a4 - \frac{bb}{4a}$. Delà nous tirons cette
+conclusion, que nous ne nous tromperons guères beaucoup, en établissant généralement cet intervalle
+$FQ = \frac a8 - \frac{bb}{8a}$. \& quoiqu'il puisse arriver, qu'il devienne quelques fois tantôt un peu plus grand, tantôt
+un peu plus petit, cette différence sera presque toujours insensible, \& pourra bien être négligée dans la pratique.
+
+\sect{43}
+
+Ayant ainsi déterminé l'intervalle $FQ$, puisque c'est au dessus du point $Q$ que la force poussante doit être appliquée
+dans les courses obliques du vaisseau, on voit déja bien, que c'est dans ce point $Q$, que le mât principal du vaisseau, ou
+bien celui qu'on pourroit regarder comme équivalent à tous les mâts pris ensemble, doit être établi; d'où la juste
+détermination de ce point doit être d'autant plus importante. \page[197]{173}Il est donc nécessaire, que le mât principal
+soit plus proche de la proüe $A$ que de la pouppe $B$, \& les constructeurs sont fort scrupuleux sur le juste lieu de ce
+point $Q$, ou sur le rapport entre les distances $AQ$ \& $BQ$, qu'ils établissent presque généralement comme 2 à 3; ce qui
+s'accorde assés bien avec nos déterminations, car ayant
+\[ AQ = \tfrac38 a + \frac{bb}{8a}\ \text{ \& }\ BQ = \tfrac58 a - \frac{bb}{8a}, \]
+d'où le rapport entre $AQ$ \& $BQ$, devient $3 + \frac{bb}{aa} : 5 - \frac{bb}{aa}$, qui conviendroit avec celle de $2:3$,
+s'il y avoit $\frac{bb}{aa} = \frac15$. Mais il faut aussi considérer, que notre supposition par laquelle nous avons assigné
+à l'intervalle $FQ$ le milieu arithmétique \sic{ente} les deux limites, pourroit bien s'écarter un peu de la vérité. Il
+paroît même probable que les figures réelles approchent un peu plus d'un rectangle que d'un rhombe, \& si nous supposions
+$FQ = \frac25\bigl(\frac a4 - \frac{bb}{4a}\bigr)$, nous trouverions
+\page[198]{174}
+\begin{align*}
+&AQ = \tfrac25 a + \frac{bb}{\text{\sic{$10aa$}}}\ \text{ \&}\\
+&BQ = \tfrac35 a - \frac{bb}{\text{\sic{$10aa$}}}.
+\end{align*}
+\note{Both denominators should be $10a$, since $FQ = \frac{a}{10} - \frac{bb}{10a}$. The factor $a$ is taken out in the next
+sentence, where $\frac1{10}\cdot\frac{bb}{aa}$ is right.}Donc en négligeant le très petit terme
+$\frac1{10}\cdot\frac{bb}{aa}$, le rapport sera justement comme $2:3$. Cependant cette belle harmonie suffit tant pour
+éclairer, que pour confirmer la méthode dont nous nous sommes servis.
+
+\sect{44}
+
+Voyons à présent, ce qui arriveroit, si l'on manquoit d'appliquer la force poussante dans son juste lieu; \& d'abord pour ce
+qui regarde le mouvement progressif d'un vaisseau, il est certain, que la résistance produiroit toujours le même éffet, en
+quelque endroit que la force seroit appliquée sous la même direction, \& partant aussi une force contraire en détruiroit
+l'éffet, en quelque lieu qu'elle fût appliquée, de sorte qu'à l'égard du mouvement progressif le lieu de l'application est
+absolument indifférent. Mais il n'en est pas de même \page[199]{175}de l'inclinaison du vaisseau qui dépend du moment de la
+force de la résistance par rapport à quelque axe horizontal, tiré par le centre de gravité du vaisseau; \& partant quoique
+la force contraire fut égale à la résistance, il pourroit bien arriver que l'inclinaison causée par la résistance, n'en fut
+pas détruite, \sic{où} qu'il en nâquit même une nouvelle inclinaison. Or cela arrive ordinairement dans toutes les courses
+obliques, \& il semble presque impossible d'empecher que le vaisseau ne souffre alors une inclinaison très sensible, d'où
+l'on comprend aisément, qu'un vaisseau incliné doit soufrir une autre résistance, que celle que nous lui avons assigné, \&
+il semble que pour la plus part la résistance directe $P$ en doit recevoir quelque augmentation, pendant que la laterale $Q$
+en est un peu diminuée, de sorte que la fraction $\frac PQ$ dans la formule
+\[ \tg\psi = \text{\sic{$\frac PQ$}}\cdot\tg\phi^2 \]
+\note{By §§. 32, 38 the formula is $\tg\psi = \frac QP\cdot\tg\phi^2$. The fraction $\frac PQ$ is indeed augmented when $P$
+grows and $Q$ lessens, and the factor of the formula, $\frac QP$, is diminished; with this last agrees the advice that
+follows, to take the ratio of the length to the breadth a little smaller.}%
+\page[200]{176}sera un peu augmentée. Cependant cette même formule \& les tables que nous en avons dressées, peuvent neanmoins
+avoir lieu, pourvû qu'on diminue un peu le rapport de la longueur à la largeur du vaisseau. Ainsi si le vaisseau apartenoit
+par exemple à la quatrième éspece, on n'auroit qu'à se servir des tables de la troisième éspece.
+
+\sect{45}
+
+Mais ce qui est ici le principal objèt, c'est le moment de la résistance par rapport à l'axe vertical du vaisseau, tiré par
+son centre de gravité, ainsi dans la figure 13\me, où la ligne $Qy$ représente la force de la résistance, \& où l'axe
+vertical passe par le point $F$, le moment de cette force sera $Qy\cdot QF\,\sn FQy$, dont le vaisseau sera tourné autour de
+ce même axe vertical dans le sens $A\alpha$. Donc si la force poussante n'est pas tellement appliquée, que le moment qui en
+résulte en sens contraire, ne soit pas précisément égal \page[201]{177}à celui là, le vaisseau en recevra un mouvement de
+rotation autour de son axe vertical, qu'il est absolument nécessaire de détruire pour maintenir la course proposée; car si la
+différence dans le lieu de l'application étoit assés considérable, le seul gouvernail ne seroit plus suffisant de détruire
+cet éffet. De là on comprend suffisamment la nécessité d'observer la regle, que nous venons de trouver pour le lieu de
+l'application de la force poussante; au moins à peu près, vû que l'éffet qui résulteroit d'une petite aberration pourroit
+aisément être détruit par l'action du gouvernail, outre que les pilotes doivent toujours avoir quelques voiles à \sic{leurs}
+disposition pour suppléer à l'action du gouvernail.
+
+\sect{46}
+
+Jusqu'ici nous avons considéré toutes ces forces comme appliquées à la surface de l'eau; or il est aisé à comprendre, que la
+hauteur à la quelle \page[202]{178}on applique la force poussante, doit être principalement \sic{tiree} en considération,
+lorsqu' il s'agit de l'inclinaison que le vaisseau souffrira tant de la résistance, que de la force poussante, puisqu'il est
+évident, que plus le lieu de l'application est élevé, plus aussi le vaisseau en sera incliné; \& comme dans la course
+oblique la direction de la force poussante $FY$ est presque perpendiculaire au grand axe du vaisseau $AB$, il en résultera un
+moment très fort pour incliner le vaisseau autour de cet axe, dont l'effet sera d'autant plus à craindre, plus la stabilité
+par rapport au même axe sera petite. D'où l'on voit, que pour rendre les vaisseaux propres à des courses obliques, il est
+absolument nécessaire d'augmenter leur stabilité par rapport au grand axe: mais cette matiere sera traitée plus
+particulierement dans la partie suivante.
+
+\room{8cm}\bigskip
+\begin{center}
+\page[203]{179}{\Large\textit{CHAPITRE VII.}}\\[4pt]
+{\large\textit{Sur l'action du gouvernail dans la course directe.}}\\[4pt]
+\rule{5cm}{0.4pt}
+\end{center}
+
+\sect{47}
+
+\noindent Que la planche représente une section horizontale\note{In the margin: Tab. III. Fig. 14.} de la carine, à quelque
+profondeur sous l'eau que ce soit, que $BA$ représente le grand axe, qui convient avec la direction du mouvement dont la
+vitesse soit $= c$, \& que l'axe vertical du vaisseau passe par le point $F$. Cela posé soit $BK$ le gouvernail, fixé à une
+obliquité quelconque, mesurée par l'angle $bBK$, que nous nommerons $= \zeta$; \& il s'agit de trouver l'éffet du gouvernail
+dans cet état, pour faire tourner le vaisseau autour de son axe vertical: vû qu'il est prouvé dans la mechanique, que tous
+les mouvemens de rotation \page[204]{180}doivent toujours être rapportés à un axe qui passe par le centre de gravité du
+corps. Ainsi nous devons premièrement chercher la force, que le gouvernail soutient dans cette situation, \& ensuite nous en
+devons determiner le moment, dont cette force se rapporte à l'axe vertical $FG$, ou bien au point $F$.
+
+\figureplace{Tab.~III, Fig.~14: the horizontal section with $F$, $G$, $A$, $\alpha$, $C$, $D$; the rudder, on the hidden side of the fold, cannot be seen}
+
+\sect{48}
+
+Or pendant que le vaisseau court selon la direction $BA$ avec la vitesse $= c$, le gouvernail $BK$ souffrira le même éffort
+que si l'eau y chocquoit dans une direction contraire avec la même vitesse, entant que ce choc ou sa direction n'est pas
+troublée par la grosseur du vaisseau: car on comprend aisément, que tant le corps du vaisseau que sa figure pourroit bien
+alterer très considérablement, non seulement la direction, mais aussi la vitesse dont l'eau frappera sur le gouvernail. Mais
+pour commencer nos \page[205]{181}recherches sur ce sujet, nous ferons d'abord abstraction de ces irrégularités; nous
+supposerons que l'eau vienne frapper le gouvernail $BK$ dans la direction $AB$ ou $IL$ avec la vitesse $= c$, \& quand nous
+aurons développé ce cas, il ne sera plus difficile d'éstimer les aberrations, qui pourroient être causées par les susdites
+irregularités.
+
+\sect{49}
+
+Puisque le gouvernail est un plan \& que l'eau y coule partout sous la même obliquité $BLI = bBK = \zeta$, la moyenne
+direction des éfforts de l'eau passera par le centre de gravité de l'aire du gouvernail plongée dans l'eau, que nous
+considérerons en $L$, \& posant cette aire entiere $= ff$, nous avons vû cy-dessus que la force de l'eau est égale au poids
+d'une masse d'eau, dont le volume se trouve en multipliant l'aire $ff$ par le quarré du sinus d'incidence $\sn\zeta^2$, \&
+encore par $\frac{cc}{4g}$; de sorte que cette force sera
+\page[206]{182}$= \frac{ccff}{4g}\cdot\sn\zeta^2$, \& cette force sera appliquée au point $L$ selon la direction $Lb$
+perpendiculaire au plan du gouvernail. Or pour mieux juger de l'effet de cette force, nous la décomposerons en deux
+laterales, selon $Lp$ parallele à $AB$, \& $Lq$ qui y est perpendiculaire. Pour cet éffet nommons l'intervalle $BL = l$, \&
+à cause de l'angle $bBL = \zeta$, nous aurons $Bq = l\,\cs\zeta$ \& $Lq = l\,\sn\zeta$: d'où puisque l'angle
+$Lbp = \zeta$, la décomposition nous donne la force selon $Lp = \frac{ccff}{4g}\cdot\sn\zeta^3$ \& la force selon
+$Lq = \frac{ccff}{4g}\cdot\sn\zeta^2\cdot\cs\zeta$, dont celle là $Lp$ s'oppose directement au mouvement du vaisseau, mais
+celle-ci $Lq$ poussera le vaisseau à coté, de la même maniere que si ces deux forces étoient appliquées au centre de gravité
+du vaisseau. C'est donc à quoi se reduit l'action du gouvernail par rapport au mouvement progressif du vaisseau.
+
+\sect{50}
+
+\page[207]{183}Or entant que ces deux forces $Lp$, $Lq$ tombent, ou au dessus, ou au dessous du centre de gravité, elles
+fourniront des momens pour incliner le vaisseau, la premiere $Lp$ autour du petit axe ou transversal du vaisseau, \& l'autre
+$Lq$ \sic{autour} son grand axe. Mais puisque le centre de gravité $G$ du vaisseau se trouve ordinairement plus haut que le point
+$L$, si nous supposons cette hauteur $FG = h$, le moment de la premiere force $Lp$ sera
+$= \frac{ccff\cdot h}{4g}\cdot\sn\zeta^3$, par lequel le vaisseau sera incliné vers la proüe, qui par conséquent en sera
+plongée d'avantage dans l'eau. Ensuite l'autre force $Lq$ donne le moment $\frac{ccffh}{4g}\cdot\sn\zeta^2\,\cs\zeta$, dont
+le vaisseau sera incliné vers le coté droit de la figure, ou bien le vaisseau panchera vers le coté du gouvernail. D'où l'on
+voit que ces éffets seront d'autant moins sensibles, plus le centre de gravité $G$ se trouve abaissé \page[208]{184}dans le
+vaisseau, \& comme la hauteur $FG = h$ ne sçauroit jamais devenir considérable, on comprend aisément, qu'on n'a jamais rien à
+craindre de cet éffet du gouvernail: aussi n'y fait-on ordinairement aucune réflexion.
+
+\sect{51}
+
+Mais l'éffet principal que le gouvernail doit produire, regarde son mouvement autour de l'axe vertical $GF$, que nous
+connoîtrons par le moment de forces trouvé par rapport au même axe vertical $FG$. Or la force selon $Lp$ étant multipliée par
+l'intervalle $Lq = l\,\sn\zeta$, donnera pour l'axe $FG$ le moment $\frac{ccff}{4g}\cdot l\,\sn\zeta^4$, dont la proüe $A$
+sera tournée vers la droite, or l'autre force selon $Lq$, étant multipliée par l'intervalle $qF = Bq + BF$, donne un moment
+exprimé par ces deux membres
+\[ \frac{ccff\cdot l}{4g}\,\sn\zeta^2\cdot\cs\zeta^2 + \frac{ccff}{4g}\cdot\sn\zeta^2\,\cs\zeta\cdot BF, \]
+dont la proüe sera également inclinée \page[209]{185}vers la droite ou vers le gouvernail. Ajoutons donc ces deux momens
+ensemble, pour avoir le moment entier, qui fera tourner le vaisseau autour de l'axe $FG$ dans le sens $A\alpha$, \& qui sera
+par conséquent:
+\[ \frac{ccffl}{4g}\,\sn\zeta^2 + \frac{ccff}{4g}\cdot\sn\zeta^2\cdot\cs\zeta\cdot BF. \]
+D'où l'on voit d'abord, que si l'angle $bBK$ étoit $= 0$, ou le gouvernail dans sa situation naturelle, alors ce moment de
+force évanouïroit entierement. Or si l'on faisoit cet angle $\zeta = 90$, ce même moment deviendroit
+$\frac{ccff\cdot l}{4g}$, \& partant très petit, puisque la ligne $BF$, qui surpasse plusieurs fois l'intervalle $l$, est
+sortie du calcul.
+
+\sect{52}
+
+Donc puisque le gouvernail ne produit aucun éffet dans le cas $\zeta = 0$, \& un très petit lorsque $\zeta = 90^\circ$, il
+est évident qu'il y aura un certain angle mitoyen, où le gouvernail produira le plus grand éffet possible. Pour trouver
+\page[210]{186}cette obliquité la plus éfficace, négligeons d'abord dans notre formule la partie très petite
+$\frac{ccffl}{4g}\cdot\sn\zeta^2$ à l'égard de l'autre, de sorte que nous ayons cette question à résoudre, quelle valeur on
+doive donner à l'angle $\zeta$, à fin que la formule $\frac{ccff}{4g}\cdot\sn\zeta^2\cdot\cs\zeta\cdot BF$, ou simplement
+celle-ci $\sn\zeta^2\cdot\cs\zeta$ devienne la plus grande? Or les regles de l'analyse nous donnent à connoître, que cela
+arrive en prenant $\operatorname{tang.}\zeta = \surd 2$, ou bien $\sn\zeta = \surd\frac23$ \& $\cs\zeta = \surd\frac13$: par
+conséquent l'angle de cette obliquité $bBK$ doit être $= 54^\circ, 44'$, de sorte que c'est sous cet angle que le gouvernail
+produit le plus grand éffet pour tourner le vaisseau; \& alors notre moment en négligeant le petit intervalle $l$, sera
+$= \frac{1}{6\surd 3}\cdot\frac{ccff\cdot BF}{g}$. Mais si nous voulons tenir compte du petit intervalle $BL = l$, posons la
+distance $BF = a$, pour avoir cette formule:
+\begin{align*}
+&\frac{ccffl}{4g}\cdot\sn\zeta^2 + \frac{ccffa}{4g}\,\sn\zeta^2\cdot\cs\zeta\\
+\text{ou }&\frac{ccff}{4g}\,(l\,\sn\zeta^2 + a\,\sn\zeta^2\,\cs\zeta)
+\end{align*}
+\page[211]{187}qui doit être un \textit{maximum}, ou simplement celle-ci $l\,\sn\zeta^2 + a\,\sn\zeta^2\cdot\cs\zeta$. Ici
+les regles de l'analyse nous conduisent à cette égalité:
+\[ 3\,\cs\zeta^2 + \frac{2l}{a}\cdot\cs\zeta - 1 = 0. \]
+Mais puisque $\frac la$ est toujours une petite fraction, on voit bien, que l'angle $\zeta$ ne differera pas beaucoup du
+précedent qui est de $54^\circ, 44'$. De là nous tirons cette simple approximation: On n'a qu'à ajouter à l'angle
+$54^\circ, 44'$, autant de degrés, que la formule $\frac{23\cdot l}{a}$ contient d'unités, ou bien on aura
+$\zeta = 54^\circ.\,44' + \frac{23\cdot l^\circ}{a}$.
+
+\sect{53}
+
+Or cette détermination n'a lieu, que quand l'eau peut couler librement sur le gouvernail dans la direction $AB$ ou $IL$, ce
+qui n'arrive qu'à la plus profonde section horizontale de la carine, où elle est terminée par la quille, qui étant prèsque
+une ligne droite n'empeche point, que l'eau n'y coule \page[212]{188}selon la direction $IL$ avec son entière vitesse $= c$.
+Mais dès que nous coupons la cârine au dessus de la quille, la section horizontale aura vers le milieu une largeur très
+considérable qui empechera l'eau de couler librement sur le gouvernail. On voit bien que si la longueur du gouvernail $BK$
+étoit beaucoup plus grande que la demi-largeur de la section, l'eau y pourroit bien couler librement au moins sur son
+extremité $K$; mais puisque cette longueur $BK$ est ordinairement plus petite que la demi-largeur $FD$, le mouvement de l'eau
+sur le gouvernail sera d'autant plus alteré, plus on approche du point $B$, \& par cette raison la recherche de l'éffet du
+gouvernail deviendra d'autant plus compliquée. Il faut même avoüer ici, que la théorie du mouvement des fluides n'est pas
+encore assés approfondie, pour qu'on puisse determiner, de combien tant la vitesse que la direction d'un fluide, qui passe
+auprès d'un corps solide, en sera alteré; \page[213]{189}cependant nous tâcherons de répandre autant de lumière sur cette
+question, qu'on en pourra être content pour l'usage de la pratique.
+
+\sect{54}
+
+Soit donc $ACBD$ la figure d'une\note{In the margin: Tab. III. Fig. 15.} telle section, dont la longueur soit $AB$ \& la
+largeur $CD$; or la vitesse du vaisseau selon la direction $BA$ soit comme jusqu'ici $= c$, $BK$ la position du gouvernail
+sous l'obliquité $= \zeta$, \& le point $L$ le centre de gravité de la surface du gouvernail, ou du moins d'une partie qui
+répond à cette section. Cela posé il est clair, que l'eau ne sauroit couler sur le gouvernail près du point $B$, que selon la
+direction $cB$, qui est celle des cotés de cette section auprès de la pouppe, \& on comprend aisément que, si cette section
+conservoit sa demi-largeur $FC$ prèsque jusqu'à la pouppe, \& que le coté $CB$ y alloit par une courbure très considérable,
+alors l'eau aux environs de
+\page[214]{190}$B$ n'auroit aucun mouvement, de sorte que le gouvernail ne sauroit produire aucun éffet. Il faut donc que le
+coté $ACB$ n'ait nulle part quelque grande courbure, \& encore moins quelque angulosité; mais que la largeur $FC$ diminue peu
+à peu vers le point $B$, avec aussi peu de courbure que les circonstances le permettent.
+
+\figureplace{Tab.~III, Fig.~15: the stern $B$ with the tangent $Bc$, the rudder $BK$, its middle $L$, $IL$ parallel to the axis and $iL$ parallel to $Bc$}
+
+\sect{55}
+
+Supposons donc que l'eau coule près de $B$ éffectivement suivant la direction $cB$, \& posons l'angle \sic{$CBc$}\note{The angle meant is $FBc$, between the axis and the tangent $Bc$ of the side at $B$: so it is taken in $ILi = \beta$ just below, in ``$CBc$ étoit $45^\circ$ ou l'angle $CBD = 90^\circ$'' on p.~192, and in §. 57, where $\beta = ABM$. The letters $CBc$ return on pp.~191 and 192.} $= \beta$; \&
+puisque la longueur du gouvernail $BK$ est toujours très modique par rapport à la grandeur du vaisseau, nous pourrons bien
+supposer, que l'eau coule selon la même direction sur tout le gouvernail $BK$. Pour cet éffet tirons la ligne $Li$ parallele
+à $Bc$, pour représenter la direction du mouvement de l'eau puisque l'angle $BLI$ étoit $= \zeta$, à cause de
+$ILi = \beta$, l'obliquité sous laquelle le gouvernail est frappé, sera $= \beta + \zeta$; \page[215]{191}or pour la vitesse
+même nous prouverons bientôt, qu'elle n'est plus $= c$ mais plustôt $= c\cdot\cs\beta$, de sorte que la formule trouvée pour
+le cas précedent s'appliquera aisément au cas présent, en écrivant $c\cdot\cs\beta$ au lieu de $c$, \& l'angle
+$\beta + \zeta$ au lieu de $\zeta$; \& de là nous aurons la force, dont le gouvernail sera frappé par l'eau
+\[ \frac{cc\cdot\cs\beta^2}{4g}\cdot ff\cdot\sn(\beta+\zeta)^2;\ \text{(§. 49.)} \]
+D'où l'on voit que plus l'angle $\beta$ approche de $90^\circ$, plus cette force deviendra petite, \& elle évanouïroit
+entierement si l'angle $CBc$ devenoit droit. Or c'est précisement le cas, où nous avons déja remarqué, que l'eau derrière la
+pouppe n'auroit aucun mouvement sur le gouvernail. Pour trouver à présent aussi le moment de cette force par rapport à l'axe
+vertical du vaisseau, nous pourrons bien négliger la petite partie, qui renfermoit cy-dessus la lettre $l$; \& l'autre partie
+qui est la plus grande, se trouvera en multipliant la \page[216]{192}force tant par l'intervalle $BF$ que par le cosinus de
+l'obliquité du gouvernail, ou bien par $\cs\zeta$, de sorte que le moment de force du gouvernail sera pour notre cas
+\[ \frac{cc\cdot\text{\sic{$\cs\beta$}}}{4g}\cdot ff\cdot\sn(\beta+\zeta)^2\cdot\cs\zeta\times BF. \]
+\note{The square of the cosine is wanting: read $cc\cdot\cs\beta^2$, as in the force on p.~191.}
+
+\sect{56}
+
+Maintenant pour trouver l'angle $\zeta$, ou l'obliquité du gouvernail, qui produit le plus grand éffet, l'analyse nous
+fournit cette regle: Qu'on cherche un angle $\gamma$, tel que $\cs\gamma = \frac13\cdot\cs\beta$, \& alors qu'on prenne
+$\zeta = 90^\circ - \frac{\text{\sic{$\beta-\gamma$}}}{2}$.\note{Read $\beta+\gamma$, as in both examples that follow. The
+greatest value of $\sn(\beta+\zeta)^2\,\cs\zeta$ requires $\cs(\beta+2\zeta) = -\frac13\cs\beta$, whence
+$\beta+2\zeta = 180^\circ-\gamma$.} Ainsi si l'angle $\beta$ ou $CBc$ étoit $45^\circ$ ou l'angle $CBD = 90^\circ$, ce qui
+arrive à peu près dans la section d'eau, on auroit $\cs\beta = 7071068$, \& partant
+\[ \tfrac13\,\cs\beta = 2357023 = \cs\gamma \]
+d'où l'on tire
+\[ \gamma = 76^\circ, 22';\ \text{ donc }\ \frac{\beta+\gamma}{2} = 60^\circ, 41'; \]
+par conséquent l'angle $\zeta = 29^\circ, 19'$, qui est donc beaucoup plus petit que pour la plus basse section de la carine
+\page[217]{193}où nous avions $\zeta = 54^\circ, 44'$, \& cette même valeur nous fournit aussi notre regle en prenant
+$\beta = 0$; car ayant alors $\cs\beta = 1{,}0000000$, nous aurons $\cs\gamma = 0{,}3333333$, \& de là
+$\gamma = 70^\circ, 32'$; donc $\frac{\beta+\gamma}{2} = 35^\circ\,16'$, \& partant $\zeta = 54^\circ\,44'$, tout comme il
+\sic{à} été trouvé cy-dessus. De là on pourra tirer une conclusion bien importante pour les pilotes; que pour obtenir le plus
+prompt éffet par le gouvernail, il lui faut donner une obliquité plus petite que celle de $54^\circ\,44'$, qui leur a été
+prescrite jusqu'ici par les géomètres: car si la plus haute section de la carine demande une obliquité de
+$29^\circ\,\text{\sic{$18'$}}$,\note{$29^\circ\,19'$ on p.~192, which is right.} pendant que la plus basse exigeroit
+$54^\circ\,44'$, il faut sans doute choisir quelque milieu entre ces deux limites. Le milieu arithmetique seroit
+$= 42^\circ\,1'$; mais comme le gouvernail est beaucoup plus large en bas qu'au niveau de l'eau, \& que les chocs en bas sont
+beaucoup plus forts qu'en haut, le milieu à prendre doit aussi beaucoup plus approcher de la \page[218]{194}plus grande
+limite. D'où il semble qu'on pourroit établir cette regle, qu'une obliquité de $48^\circ$ environ produira presque toujours le
+meilleur éffet; ou bien pour obtenir ce plus grand éffet, le pilote doit mettre la barre du gouvernail ensorte, qu'elle fasse
+avec l'axe du vaisseau un angle de $48^\circ$, ou au moins de $45^\circ$, puisqu' auprès d'un maximum les differences sont
+prèsque insensibles.
+
+\sect{57}
+
+Il ne nous reste donc qu'à exposer les raisons, qui nous ont déterminé à fixer la vitesse, dont l'eau frappe le gouvernail,
+à $c\cdot\cs\beta$. Pour cet éffet que la position présente d'une section de la carine, que nous considérons, soit représentée
+dans la figure par $ABM$,\note{In the margin: Tab. IV. Fig. 16.} où $AB$ est le grand axe du vaisseau, $BM$ une partie
+quelconque de son coté, \& partant l'angle $ABM = \beta$: ensuite qu'aprés une seconde de tems cette figure soit avancée en
+$abm$, par l'éspace $Bb = c = Mm$; vû que la vitesse $c$ \page[219]{195}est exprimée par l'éspace parcourû dans une seconde. Or
+dans cet état si l'eau qui environnoit le vaisseau dans la position $ABM$, ne suivoit pas le vaisseau dans son mouvement,
+l'espace $BbmM$ resteroit vuide d'eau; mais l'état de pression où l'eau se trouve, l'oblige bien promptement, à suivre le
+vaisseau, \& à remplir l'espace $BbmM$: cette succession se fera même par le plus court chemin; donc tirant du point $m$ sur
+le coté $BM$ la perpendiculaire $mN$, il est clair que l'eau de $N$ ira remplir le vuide près de $m$, \& cette succession se
+faisant dans une seconde par l'espace $Nm$, sa vitesse sera exprimée par ce même intervalle: donc puisque l'intervalle
+$Mm = Bb = c$ \& l'angle $mMN = ABM = \beta$, la vraïe vitesse de l'eau en $N$ sera $= c\cdot\sn\beta$, sa direction étant
+$Nm$. Maintenant pour trouver la vitesse, dont l'eau frappe le gouvernail, il faut envisager le vaisseau comme étant en repos,
+\& toute la mer comme courant contre le vaisseau avec \page[220]{196}sa vitesse $c$ dans la direction $AB$: donc une molecule
+d'eau en $N$ sera outre son propre mouvement, transportée en $n$, en tirant $Nn$ parallele \& égale à $bB$. Par conséquent en
+combinant ce mouvement par $Nn$ avec son propre mouvement par $Nm$, on n'a qu'à achever le parallelogramme $MmNn$, dont la
+diagonale $NM$ représentera tant la direction que la vitesse, dont l'eau en $N$ se meût à l'égard du vaisseau. Donc puisque
+$Mm = c$ \& l'angle $mMN = \beta$, cette diagonale $NM$ est ouvertement $= c\cdot\cs\beta$, de sorte que la vitesse de l'eau
+dont elle frappe le gouvernail, est éffectivement $= c\cdot\cs\beta$, comme nous l'avons supposé cy-dessus, \& comme la
+direction $NM$ est aussi la même, que nous lui avons assignée, cette théorie paroît suffisamment établie.
+
+\figureplace{Tab.~IV, Fig.~16: only the end of the axis with $A$ and, dotted, $a$ can be seen}
+
+\room{8cm}\bigskip
+\begin{center}
+\page[221]{197}{\Large\textit{CHAPITRE VIII.}}\\[4pt]
+{\large\textit{Sur l'action du gouvernail dans les courses obliques.}}\\[4pt]
+\rule{5cm}{0.4pt}
+\end{center}
+
+\sect{58}
+
+\noindent Commençons ici de même par les coupes horizontales\note{In the margin: Tab. IV. Fig. 17.} les plus basses de la
+carine, qui ne contiennent que la quille du vaisseau. Que la ligne droite $AB$ nous représente donc la quille, dont le
+mouvement se fasse selon la direction $A\alpha$, ou selon $FX$ avec une vitesse $= c$, de sorte que l'angle $AFX$ marque la
+dérive du vaisseau, que nous nommons comme cy-dessus $= \phi$, \& que le gouvernail $BK$ fasse avec la quille prolongée
+l'angle $KBS = \zeta$, ensorte que le gouvernail soit dirigé en même sens que la dérive $AFX$. Il s'agit donc de déterminer
+tant la vitesse que la direction, dont l'eau viendra frapper
+\page[222]{198}le gouvernail $BK$. Pour cet éffet considérons le vaisseau comme en répos, \& \sic{que} si l'eau y couroit
+suivant la direction $\alpha A$ ou $XF$ avec la vitesse $= c$; \& il est d'abord clair, que puisque le corps de la quille
+s'oppose à la continuation de ce mouvement, l'eau en y approchant sera obligée de changer peu à peu de direction, ensorte
+qu'auprès de la pouppe en $B$, il suivra exactement la direction de la quille $FB$ \& cela avec une vitesse diminuée, qu'on
+pourra éstimer égale à $c\cdot\cs\phi$. Mais à quelque distance de la quille, la direction de l'eau approchera d'autant plus
+de sa direction naturelle $XF$, qu'on s'éloignera d'avantage de la quille: or comme le gouvernail a peu d'étendue, si nous
+considérons son milieu en $L$, en y tirant la droite $IL$ parallèle à la quille, \& représentant la direction de l'eau par la
+ligne $iL$, l'angle $ILi$ sera toujours plus petit que la dérive $AFX = \phi$; par la même raison la vitesse y sera aussi
+\page[223]{199}plus grande que $c\cdot\cs\phi$, \& comme on ne sauroit rien déterminer avec précision, prennons quelque autre
+angle $\theta$ moindre que $\phi$, supposons l'angle $ILi = \theta$ \& la vitesse de l'eau $= c\cdot\cs\theta$, \& la force
+de l'eau sur le gouvernail deviendra
+\[ \frac{cc\cdot\cs\theta^2}{4g}\cdot ff\cdot\sn(\zeta+\theta)^2 \]
+à cause de l'angle d'incidence $BLi = \zeta+\theta$: où $ff$ marque la surface du gouvernail à cet endroit. Or la ligne $LS$
+qui y est perpendiculaire en indiquera la direction.
+
+\figureplace{Tab.~IV, Fig.~17: the keel with the rudder $BK$ on the side of the drift, $L$, $I$, $i$, and $S$ on the keel produced (cut by the fold on the left)}
+
+\sect{59}
+
+De là il est bien évident, que dans cette récherche il faut recourir à quelque éstime, par laquelle on évaluera la direction
+de l'eau sur le point $L$: mais aussi une exacte détermination n'apporteroit pas un plus grand avantage pour la pratique,
+puisqu'il suffit de connoître en gros, que l'eau frappera éffectivement le gouvernail. Or \page[224]{200}le moment de cette
+force par rapport à l'axe vertical du vaisseau $FG$, en négligeant la petite portion qui dépend de l'intervalle $BL$, se
+trouvera comme cy-dessus
+\[ \frac{cc\cdot\cs\theta^2}{4g}\cdot ff\cdot\sn(\zeta+\theta)^2\cdot\cs\zeta\times BF. \]
+D'où l'on peut déja juger, que pour procurer le plus grand éffet, l'angle $\zeta$ doit être pris plus petit que
+$54^\circ\,44'$, \& si l'on veut connoître cet angle plus exactement, on n'a qu'à chercher un angle $\eta$ tel que
+$\cs\eta = \frac13\,\cs\theta$; \& alors on prendra $\zeta = 90^\circ - \frac{\text{\sic{$\eta-\theta$}}}{2}$.\note{Read
+$\eta+\theta$, with which the example that follows is computed: $90^\circ - \frac12(70^\circ\,50'+10^\circ) =
+49^\circ\,35'$. The same slip stands on p.~192.} Au reste puisque la dérive $\phi$ surpasse rarement 20 dégrés, en prennant
+$\theta = \frac12\phi$, cette formule ne sauroit s'écarter considérablement de la vérité. Donc puisque $\theta$ ne surpasse
+pas 10 dégrés, on voit bien qu'il n'en sauroit résulter quelque erreur sensible, quand même cet angle dévroit être de
+quelques dégrés ou plus grand ou plus pétit. Ainsi en prennant $\theta = 10^\circ$, on trouve $\eta = 70^\circ, 50'$, \&
+$\zeta = 49^\circ\,35'$. Or dans cette même \page[225]{201}hypothèse le premier facteur $cc\cdot\cs\theta^2$, n'est pas
+considérablement diminué par la multiplication de $\cs\theta^2$, de sorte qu'il seroit fort mal à propos de vouloir
+prétendre à un plus haut dégré de précision.
+
+\sect{60}
+
+Mais si le gouvernail étoit tourné du coté opposé de la dérive,\note{In the margin: Tab. IV. Fig. 18.} le cas seroit
+entièrement different du précedent, puisqu'il ne sauroit arriver sur le gouvernail d'autre eau que celle, qui viendroit au
+delà de la \uncertain{proue} $A$ selon la direction $A\alpha$, laquelle si elle conservoit sa direction ne parviendroit pas
+assurément à frapper le gouvernail, quand même il seroit plus long qu'à l'ordinaire. Mais on comprend aisément, que l'eau
+qui a commencé à couler selon la direction $A\alpha$, changera peu à peu de route \& courbera son chémin à peu près selon la
+ligne $\alpha\beta\gamma$, ensorte que quelque portion pourroit bien atteindre l'extremité du \page[226]{202}gouvernail,
+cependant la force qui en résulte sera toujours beaucoup plus petite que dans le cas précedent. Aussi ne sait-on que trop par
+l'expérience, que dans ces cas il est prèsque impossible de faire tourner les vaisseaux en sens contraire de la dérive par le
+moyen du gouvernail. Les pilotes sont ordinairement réduits à se servir au lieu du gouvernail de quelques voiles pour
+atteindre leur bût: \& il ne paroît pas comment il seroit possible de rémedier à cet inconvénient, à moins qu'on ne voulût
+établir un gouvernail à la proüe au bout de l'étrave. Mais il semble que ce moyen rencontreroit d'autres obstacles absolument
+insurmontables.
+
+\figureplace{Tab.~IV, Fig.~18: the rudder $BK$ turned to the other side, $LS$ perpendicular to it, and the end $\beta\gamma$ of the curved path of the water}
+
+\sect{61}
+
+Passons à présent à une section plus élevée\note{In the margin: Tab. IV. Fig. 19.} de la carine, où sa largeur paroit sous la
+ligne $CD$, la longueur étant représentée comme jusqu' ici par la ligne $BA$, \& que le mouvement \page[227]{203}se fasse dans
+la direction $FX$, la dérive étant l'angle $AFX = \phi$. Cela posé, soit le gouvernail $BK$ tourné du même coté de la dérive,
+son obliquité étant l'angle $SBK = \zeta$, \& il est clair que dans ce cas l'eau peut encore plus librement couler sur le
+gouvernail, que dans la course directe, de sorte qu'il ne perdra pas tant de sa vitesse; \& partant les déterminations que
+nous avons trouvées dans le chapitre précédent, auront encore lieu ici. Mais comme l'obliquité d'incidence de l'eau est à
+présent aussi plus grande, même pour la plus basse section de la carine, il s'ensuit, que pour produire le plus grand éffet,
+l'angle $\zeta$ doit être pris encore plus petit que cy-dessus; \& peut être fera-t'on bien, de ne pas augmenter cet angle
+$SBK$ au delà de 40 dégrés. Cependant cette remarque n'est pas d'une grande conséquence dans la pratique, puisque les pilotes
+sentent bien sans difficulté, si le vaisseau obeït au gouvernail ou \page[228]{204}non, \& quelle obliquité lui procure le
+meilleur éffet?
+
+\figureplace{Tab.~IV, Fig.~19: the fore part of a higher section, $CD$, $F$, $A$, the course $FX$ and the line $Aa$; the stern is hidden by the fold}
+
+\sect{62}
+
+Mais la plus grande difficulté se rencontre, lorsque on tourne le gouvernail à l'autre coté $Bk$ opposé à la dérive, où l'on
+reconnoîtra d'abord, que l'eau venant à couler de la proüe selon la direction $Aa$, pourra à peine parvenir sur le
+gouvernail, quoique elle courbe peu à peu sa direction. C'est aussi dans ce cas, que la plus part des vaisseaux se refusent
+entièrement à l'action du gouvernail, \& quand même l'eau atteigneroit le gouvernail $Bk$ son éffet seroit toujours beaucoup
+plus petit que dans la course directe. On n'a qu'à regarder la figure, pour s'assurer que, plus le vaisseau sera court par
+rapport à sa largeur, \& plus ce défaut doit être sensible. Mais si au contraire la longueur du vaisseau surpasse plusieurs
+fois sa largeur, \& que la figure de sa pouppe soit bien taillée \page[229]{205}ou façonnée vers le gouvernail, ensorte que
+l'eau puisse aisément glisser le long des cotés du vaisseau, il pourra bien arriver, que son éffet sur le gouvernail devienne
+encore assés considérable; ce qui sera toujours une très bonne proprieté de ces espéces de vaisseaux. Aussi voyons nous, que
+les constructeurs des vaisseaux sont accoutumés à rétressir insensiblement la figure de la pouppe, \& à y éviter presque toute
+courbure, \& que cette pratique n'est observée que pour procurer aux vaisseaux la grande prérogative d'obeïr au gouvernail.
+Les constructeurs ont encore imaginé un autre moyen très propre à remédier à ce défaut, en donnant à la quille une position
+inclinée à l'horizon; ensorte que la pouppe \& partant aussi le gouvernail sont plongés à une plus grande profondeur que le
+devant du vaisseau; car il est évident que par ce moyen l'eau est moins empechée de frapper le gouvernail en bas. Il arrive
+encore dans ce cas une heureuse circonstance
+\page[230]{206}qui facilite l'action du gouvernail, qui est que dans les courses, où la dérive se trouve par exemple à la
+droite, le vaisseau y panche très considérablement, d'où il arrive que la quille vers la gauche se trouve beaucoup plus à
+découvert, de sorte que le corps du vaisseau n'empeche plus tant les eaux de frapper le gouvernail.
+
+\sect{63}
+
+Au reste il est bon d'avertir encore, que ce que nous avons dit sur la plus grande action du gouvernail, ne doit pas être
+régardé comme une régle absolüe, qu'on doive suivre toutes les fois qu'on \sic{à} bésoin du gouvernail. Car tant qu'un
+vaisseau doit tenir la même route, l'emploi du gouvernail ne devient nécessaire, que quand par quelque accident que ce soit,
+la direction du vaisseau a été un peu changée; de sorte qu'il ne s'agit que de le remettre dans sa juste position. Or pour
+produire un tel éffet, une très \page[231]{207}petite action du gouvernail est pour la plus part suffisante: \& ce seroit bien
+mal à propos, que dans un tel cas on voulût mettre le gouvernail dans la situation requise, pour produire le plus grand
+éffet. Ce n'est donc que quand on est obligé de faire tourner brusquement le vaisseau, qu'on doit recourir à l'action la plus
+éfficace du gouvernail. Or de quelle maniere \& par quel mouvement le vaisseau sera actuellement tourné par la force du
+gouvernail: c'est ce que nous nous proposons d'examiner dans le chapitre suivant.
+
+\room{8cm}\bigskip
+\begin{center}
+\page[232]{208}{\Large\textit{CHAPITRE IX.}}\\[4pt]
+{\large\textit{Sur le mouvement avec lequel l'action du gouvernail fait tourner les vaisseaux.}}\\[4pt]
+\rule{5cm}{0.4pt}
+\end{center}
+
+\sect{64}
+
+\noindent Pour déterminer le mouvement de rotation, qui sera imprimé à un vaisseau autour de son axe vertical par l'action du
+gouvernail, il faut avant toutes choses bien déterminer le moment de cette force par rapport à l'axe vertical du vaisseau. Or
+nous venons de voir, que ce moment est toujours \sic{exprime} par une telle formule
+$\frac{\text{\sic{$a$}}\cdot cc}{4g}\cdot ff\cdot BF$,\note{Read $\alpha$ for the italic $a$: the coefficient named two lines
+below, and in the formula of p.~212.} où $ff$ marque la surface du gouvernail, l'intervalle $BF$ la distance entre le
+gouvernail \& l'axe vertical du vaisseau, $c$ la vitesse du vaisseau, \& $\alpha$ un coëfficient numerique, qui résulte tant
+de l'obliquité du gouvernail, \page[233]{209}que de la dérive du vaisseau \& encore de la figure de la pouppe: ensorte que
+cette expression renferme quatre dimensions linéaires, des quelles trois donnent un volume d'eau, dont le poids représente la
+force, qui étant encore multipliée par la quatrième ligne, donne ce qu'on nomme le moment de force. De là on voit, que ce
+moment est toujours proportionel au quarré de la vitesse, de sorte que plus le mouvement du vaisseau est rapide, plus aussi
+l'éffet du gouvernail deviendra grand; ce qui s'entend de soi-même, vû qu'un vaisseau en repos est toujours insensible au
+gouvernail. Ensuite il est également évident, que cette force doit être proportionelle à la surface du gouvernail $ff$; mais
+outre cela elle est aussi proportionelle à l'intervalle $BF$; d'où l'on voit que plus cet intervalle sera grand, ou plus la
+longueur du vaisseau surpassera sa largeur, plus aussi sera éfficace l'action du gouvernail: de sorte que les longs
+vaisseaux, outre \page[234]{210}les grands avantages, que nous avons déja remarqué, auront encore celui d'obeïr plus aisément
+au gouvernail.
+
+\sect{65}
+
+Mais la connoîssance de ce moment ne suffit pas encore, pour en déterminer le vrai mouvement qui sera imprimé au vaisseau: on
+a besoin encore d'un autre élément, tiré de la masse même du vaisseau; comme s'il s'agissoit du mouvement progressif, pour
+avoir ce qu'on nomme acceleration, il faudroit diviser la force mouvante par la masse du corps. Mais puisque la question roule
+ici sur un mouvement de rotation, il faut diviser le moment de force par une quantité, qu'on nomme le moment d'inertie du
+corps par rapport à l'axe de rotation. Or selon les regles de la mechanique ce moment d'inertie se trouve, en multipliant
+toutes les masses ou les poids, dont le vaisseau est composé, chacun par le quarré de sa distance à \page[235]{211}l'axe de
+rotation. Qu'on multiplie donc tous les poids du vaisseau, chacun par le quarré de sa distance à l'axe vertical $FG$, \& il en
+résultera un produit du poids entier du vaisseau $M$ par le quarré d'une certaine distance moyenne entre les plus grandes \&
+les plus petites distances, qui soit $= k$; ensorte que le moment d'inertie en question sera $= Mkk$. Ou bien si l'on veut
+reduire le poids du vaisseau à un volume d'eau, comme nous l'avons fait dans le moment de force, nous n'avons qu'à écrire au
+lieu de $M$ le volume de la partie submergée ou de la carine, indiquée cy-dessus par la lettre $V$; de sorte que notre moment
+d'inertie sera $= V\cdot kk$. Cette formule renferme donc cinq dimensions linéaires.
+
+\sect{66}
+
+Maintenant pour trouver l'acceleration dans le mouvement de rotation, il faut selon les regles de mechanique multiplier le
+moment de \page[236]{212}forces par $2g$ ou par la double hauteur, dont les corps tombent dans une seconde, \& diviser ce
+produit par le moment d'inertie du vaisseau; de maniere que cette acceleration sera exprimée par cette formule
+$\frac12\cdot\frac{\alpha ccff\cdot BF}{V\cdot kk}$, laquelle ayant en haut \& en bas cinq dimensions linéaires, donne une
+fraction numerique, qui exprimera toujours le sinus de la vitesse angulaire qui sera engendrée dans une seconde: où il faut
+avertir, que nous mésurons une vitesse angulaire par l'angle qu'elle est capable de parcourir dans une seconde. De là on
+comprend que l'angle même par lequel le vaisseau sera tourné dans la première seconde, sera la moitié de la vitesse angulaire
+que nous venons de trouver. Or pour ce qui regarde le mouvement suivant, on sçait que les vitesses angulaires acquises
+seroient proportionelles aux temps, \& les angles mêmes, parcourus par ce mouvement de rotation, aux quarrés des temps écoulés,
+si le vaisseau ne rencontroit
+\end{document}

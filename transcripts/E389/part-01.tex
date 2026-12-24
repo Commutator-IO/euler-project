@@ -1,0 +1,1680 @@
+% Transcription — Leonhard Euler, E389, « Recherches et calculs sur la vraie orbite elliptique de la comete de l'an 1769 et son
+% tems periodique », St. Petersbourg, Imprimerie de l'Academie Impériale des Sciences, 1770; part 01: title page and pp. 3–80
+% (p. 2 is blank). The title page says: carried out under the direction of Euler, by the care of Lexell.
+% From the scan of the original printing: Bayerische Staatsbibliothek, digitale-sammlungen.de, bsb10479542
+% (archives/E389-ia.pdf, 164 PDF pages: PDF p. = printed p.). Tab. I (figures 1–7) is at PDF p. 161; Tab. II (figures 8–13) is
+% missing, with a placeholder of the library at PDF p. 163, so figures 8 and 9 are not described.
+% Pass: Claude, 2026-12-24 — first pass, unchecked against the scan by a human.
+% Normalised: long s; words broken across lines and pages joined; capital letters of points upright as in the print; exponents as
+% exponents (sin. psi^2 is the square of the sine, as printed); stops between degrees, minutes and seconds that failed to print in
+% the tables are set; the short rules in the calculations are set through. Decimal point and decimal comma as printed. The
+% notes in the margin (Tab., Fig.) are in notes. Signatures and catchwords are not transcribed.
+% The part ends inside a sentence: « … la distance [formula] | ou » (p. 80/81).
+% Checked by calculation: the observation table pp. 3–5 (longitude and latitude from right ascension and declination); the
+% interpolations pp. 7–12; the sums and differences of the tables by script; the logarithms and angles of the
+% tables on pp. 17, 25–28, 38, 42–46, 49–51, 53–54 and 61–70; the formulas by hand. Small differences in the last digit are
+% not noted (the largest: p. 26, log. sin. (m+n), 9.1789001 for 9.1789139).
+% Not checked: the places and distances of the sun; the metadata beyond the title page; the Opera Omnia text.
+% Slips that seem to be of the calculation, not of the press:
+% – p. 68, second hypothesis: 11s.25°.15'.30'' + 7°.29'.4'' = 0s.2°.44'.34'', printed 0.3.14.34 (30' too much) and used so to
+%   p. 71; effect in the note there (x = 53' for 57' from the longitude). The conclusion, that no parabola fits, stands.
+% – p. 63, second hypothesis: longitude 11.26.5.10 for the 11.26.5.40 of p. 62, used so on pp. 63–64 (30'' in the longitude).
+% – p. 33: the angle ☉gh « auparavant 5°.42' » is 5°59' on p. 29.
+% – table pp. 4–5: longitudes of 6 Sept. (1' too small) and 20 Nov. (18' too great); five latitudes 1' too great.
+% Misprints kept with sic: pp. 4, 5, 8, 11, 13, 14, 17, 19, 26, 29, 31, 32, 35, 36, 40, 41, 50, 53, 55–60, 62, 63, 67, 68, 71, 72, 75–77, 79, 80.
+% Doubtful: p. 59, an exponent 2 blotted. Supplied: p. 4, two digits 5; p. 7, the numerator n.
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\usepackage{multirow,array}
+\enestrom{389}
+\worktitle{Recherches et calculs sur la vraie orbite elliptique de la comete de l'an 1769 et son tems periodique}
+\source{St.\ Petersbourg, Imprimerie de l'Academie Impériale des Sciences (1770), part 01}
+\pages{[title]}{80}
+\babelprovide[import]{french}
+% Capital letters stand upright in the formulas of the print: typed $Xdx$, they come out upright.
+\makeatletter
+\count@=`\A
+\loop\mathcode\count@=\numexpr"7000+\count@\relax\ifnum\count@<`\Z\advance\count@ by 1 \repeat
+\makeatother
+\mathcode`\,="013B % the decimal comma, without a space after it
+\newcommand{\Log}{\text{Log.}\,}
+\newcommand{\sn}{\text{sin.}\,}
+\newcommand{\cs}{\text{cos.}\,}
+\newcommand{\tg}{\text{tang.}\,}
+\newcommand{\se}{\text{sec.}\,}
+\newcommand{\ct}{\text{cot.}\,}
+\newcommand{\br}[2]{\multirow{#1}{*}{$\left.\rule{0pt}{#1\dimexpr6pt\relax}\right\}$ #2}}% brace over #1 rows
+\newcommand{\hd}[1]{\par\pagebreak[1]\vskip 9pt plus 3pt minus 2pt{\centering\large #1\par}\nobreak\vskip 6pt plus 2pt minus 1pt}% Probleme, Solution, ...
+\newenvironment{calc}[1]{\[\setlength\extrarowheight{2pt}\begin{array}{#1}}{\end{array}\]}% a calculation set in columns
+\raggedbottom\vfuzz=1pt
+\allowdisplaybreaks
+\emergencystretch=3em
+\begin{document}
+\selectlanguage{french}
+\begin{center}
+\page[1]{[1]}{\LARGE RECHERCHES \textsc{et} CALCULS}\\[4pt]
+{\large Sur la vraie orbite elliptique de la Comete de l'An.\ 1769.\ et son tems periodique,}\\[8pt]
+executées sous la direction\\[2pt]
+{\small de}\\[2pt]
+{\large Mr.\ LEONHARD EULER,}\\[6pt]
+{\small par les soins}\\[2pt]
+de Mr.\ LEXELL,\\[2pt]
+{\small Adjoint de l'Academie Imperiale des Sciences de Saint-Petersbourg.}\\[8pt]
+[ornament]\\[8pt]
+A \textsc{St.}\ PETERSBOURG,\\[2pt]
+De l'Imprimerie de l'Academie Impériale des Sciences\\[2pt]
+1770.
+\end{center}
+
+\bigskip
+\begin{center}
+\page[3]{3}[ornament]\\[6pt]
+{\Large Détermination du mouvement de la Comete, qui a paru l'An 1769.\ depuis le mois d'Aout jusqu'au mois de Decembre.}
+\end{center}
+
+\begin{center}I.\end{center}
+
+\noindent Avant que d'entreprendre cette recherche il sera bon, de mettre dévant les yeux toutes les obseruations faites sur cette
+Comete; qui sont parvenues a notre connoissance:
+
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{r|r|r|r|r|l}
+\multicolumn1{c|}{Tems moyen de}&&&&&\multicolumn1{c}{Lieux des observa-}\\
+\multicolumn1{c|}{Paris 1769.\ Aout.}&\multicolumn1{c|}{Asc.\ Droite.}&\multicolumn1{c|}{Declin.\ Bor.}&\multicolumn1{c|}{Longitude}&\multicolumn1{c|}{Latit.\ Aust.}&\multicolumn1{c}{tions et noms des}\\
+&&&&&\multicolumn1{c}{observateurs.}\\
+$8^i.11^h.5'.7''$&$33°.36'.0''$&$11°.59'.0''$&$1^s.5°.24'.35''$&$1°.26'.26''$&\br{12}{\shortstack{Paris.\\[24pt]\textit{Messier.}}}\\
+14.35.6&33.43.50&11.59.0&1.5.31.49&1.28.58&\\
+14.12.34.13&38.35.2&11.49.32&1.9.58.47&3.9.37&\\
+15.15.41.12&39.29.55&11.46.8&1.10.48.54&3.29.29&\\
+16.12.1.44&40.19.20&11.42.58&1.11.34.6&3.47.17&\\
+20.15.21.22&45.6.58&11.23.31&1.15.58.38&5.28.36&\\
+21.13.4.55&46.15.27&11.16.52&1.17.1.33&5.53.46&\\
+22.12.29.26&47.39.23&11.7.21&1.18.18.24&6.26.25&\\
+23.12.17.1&49.10.53&10.58.1&1.19.43.15&6.58.19&\\
+25.12.5.56&52.34.23&10.33.20&1.22.52.3&8.12.52&\\
+26.15.54.14&54.47.0&10.16.29&1.24.56.7&9.0.22&\\
+27.12.10.40&56.33.30&10.1.25&1.26.36.4&9.38.53&\\
+\end{tabular}
+\end{center}
+
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\page[4]{4}\setlength{\tabcolsep}{3pt}\begin{tabular}{r|r|r|r|r|l}
+\multicolumn1{c|}{Tems moyen de}&&&&&\multicolumn1{c}{Lieux des observa-}\\
+\multicolumn1{c|}{Paris 1769.\ Aout}&\multicolumn1{c|}{Asc.\ Droite.}&\multicolumn1{c|}{Declin.\ Bor.}&\multicolumn1{c|}{Longitude.}&\multicolumn1{c|}{Latit.\ Aust.}&\multicolumn1{c}{tions et noms des}\\
+&&&&&\multicolumn1{c}{observateurs}\\
+$27^i.12^h.41'.42''$&$56°.34'.56''$&$9°.59'.9''$&$1^s.26°.36'.56''$&$9°.41'.37''$&\br{2}{\begin{tabular}{@{}l@{}}Bolog.\ \textit{Zanotti.}\\ \textit{Matheucius} et \textit{Canterzani.}\end{tabular}}\\
+28.11.41.56&58.45.2&9.41.7&1.28.40.6&10.26.44&\\[4pt]
+28.13.24.17&\supplied{5}8.54.41&9.37.2&1.28.48.42&10.32.44&\br{2}{\textit{Messier.}}\\
+30.12.26.48&63.55.11&8.48.52&2.3.36.1&12.17.37&\\
+30.13.42.51&64.3.44&8.47.45&2.3.44.19&12.20.14&\br{3}{\textit{Zanotti}}\\
+31.12.8.25&66.43.49&8.18.23&2.6.19.11&13.16.5&\\
+12.24.18&66.46.49&8.17.39&2.6.22.4&13.17.17&\\
+12.25.54&66.44.54&8.14.46&2.6.19.39&13.19.49&Petersbourg \textit{Mayer.}\\
+\multicolumn1{l|}{Septembre.}&&&&&\\
+1.12.52.23&69.59.36&7.40.37&2.9.30.40&14.22.43&\textit{Zanotti.}\\
+2.12.43.16&73.24.35&7.0.38&2.12.53.56&15.28.40&\textit{Messier.}\\
+2.12.45.36&73.23.48&7.2.27&2.12.53.21&15.26.44&\br{2}{\textit{Zanotti.}}\\
+13.8.12&73.26.3&7.1.13&2.12.55.31&15.28.16&\\
+3.12.24.11&77.4.32&6.14.19&2.16.34.56&16.37.48&\textit{Mayer.}\\
+12.31.35&77.6.10&6.16.12&2.16.36.48&16.36.4&\br{3}{\textit{Zanotti.}}\\
+12.45.42&77.7.55&6.15.58&2.16.38.35&16.36.29&\\
+12.56.8&77.9.36&6.15.35&2.16.40.18&16.37.0&\\
+13.35.55&77.15.20&6.13.18&2.16.46.0&16.39.47&\textit{Messier.}\\
+4.13.11.52&81.11.44&5.21.29&2.20.47.19&17.49.25&\br{2}{\textit{Zanotti.}}\\
+13.39.45&81.16.0&5.21.26&2.20.51.44&17.50.12&\\
+13.36.36&81.17.35&5.22.16&2.20.53.28&17.49.22&\textit{Messier.}\\
+5.11.0.35&8\supplied{5}.7.28&4.28.46&2.24.51.42&18.54.10&\textit{Mayer.}\\
+12.52.13&85.28.48&4.25.1&2.25.14.2&18.58.39&\textit{Zanotti.}\\
+14.23.7&85.50.5&4.23.42&2.25.36.25&19.0.38&\textit{Messier.}\\
+6.13.44.22&90.25.3&3.23.33&3.\sic{0.25.37}&20.4.34&\textit{Mayer.}\\
+15.25.38&90.34.33&3.16.50&3.0.36.45&20.11.14&\br{2}{\textit{Zanotti.}}\\
+7.13.24.38&95.0.58&2.13.0&3.5.22.33&21.9.31&\\
+13.53.43&95.6.49&2.12.2&3.5.28.50&21.10.16&\textit{Mayer.}\\
+14.10.7&95.13.51&2.10.44&3.5.36.26&21.11.18&\textit{Zanotti.}\\
+8.14.42.50&100.22.16&1.1.9&3.11.12.7&22.3.47&\textit{Messier.}\\
+15.0.9&100.22.54&0.55.24&3.11.13.0&22.8.14&\textit{Zanotti.}\\
+&&\multicolumn1{c|}{Austr.}&&&\\
+9.13.39.28&105.30.42&0.9.11&3.16.51.13&22.43.6&\textit{Mayer.}\\
+14.26.14&105.31.59&0.16.48&3.16.53.33&22.50.30&\br{2}{\textit{Zanotti.}}\\
+14.32.19&105.32.29&0.16.32&3.16.54.3&22.50.11&\\
+\end{tabular}
+\end{center}
+
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\page[5]{5}\begin{tabular}{r|r|r|r|r|l}
+\multicolumn1{c|}{Tems moyen de}&&&&&\multicolumn1{c}{Lieux des observa-}\\
+\multicolumn1{c|}{Paris 1769.\ Sept.}&\multicolumn1{c|}{Asc.\ Droite.}&\multicolumn1{c|}{Declin.\ Bor.}&\multicolumn1{c|}{Longitude.}&\multicolumn1{c|}{Latit.\ Aust.}&\multicolumn1{c}{tions et noms des}\\
+&&&&&\multicolumn1{c}{observateurs.}\\
+$16^h.14'.58''$&$106°.12'.4''$&$0°.22'.27''$&$3^s.17°.37'.29''$&$22°.51'.23''$&\textit{Messier.}\\
+10.13.42.15&109.58.13&1.28.42&3.21.50.51&23.26.37&\textit{Mayer.}\\
+14.16.50&110.46.41&1.30.20&3.22.43.29&23.21.51&\textit{Zanotti.}\\
+11.14.27.58&116.6.16&2.45.34&3.28.40.32&23.39.51&\br{7}{\textit{Zanotti.}}\\
+14.49.6&116.10.55&2.45.57&3.28.45.48&23.40.13&\\
+14.55.16&116.10.3&2.46.12&3.28.44.56&23.40.38&\\
+12.14.47.19&121.20.21&3.57.7&4.4.31.45&23.44.18&\\
+13.15.26.3&126.24.50&5.2.26&4.10.10.32&23.34.8&\\
+14.15.39.17&131.14.58&6.2.26&4.15.31.8&23.13.19&\\
+16.6.22&131.20.6&6.3.43&4.15.36.52&23.13.8&\\
+15.16.39.40&135.56.26&6.58.38&4.20.39.17&22.43.34&\textit{Messier.}\\
+Apres le&\multicolumn1{l|}{Perihelie.}&&&&\\
+\multicolumn1{l|}{Octobre.}&&\multicolumn1{c|}{Austr.}&&\multicolumn1{c|}{Boreal.}&\\
+22.4.32.50&228.36.50&1.16.34&7.16.30.58&16.9.31&\textit{Mayer.}\\
+24.6.4.41&232.28.14&1.7.54&7.20.21.35&17.19.0&\textit{Messier.}\\
+27.6.0.0&237.43.22&0.57.13&7.25.40.37&18.44.51&\br{8}{\textit{Messier.}}\\
+\multicolumn1{l|}{Novembre.}&&&&&\\
+4.5.39.1&249.32.27&0.41.6&8.7.58.40&21.13.55&\\
+20.5.43.44&266.49.41&0.13.35&\sic{8.26.50.55}&23.12.17&\\
+27.6.22.42&272.34.59&0.1.45&9.2.48.54&23.24.53&\\
+&&\multicolumn1{c|}{Boreal.}&&&\\
+28.5.37.54&273.19.29&0.1.10&9.3.37.28&23.26.48&\\
+\multicolumn1{l|}{Decembre.}&&&&&\\
+1.5.38.22&275.30.4&0.7.22&9.5.59.58&23.28.38&\\
+5.59.53&275.30.13&0.9.59&&&\textit{Maraldi.}\\
+\end{tabular}
+\end{center}
+
+II. De ces lieux observées on peut deduire par interpolation une infinité d'autres, qui seront aussi exactes que celles, qu'on a
+observée actuellement, dont la Methode est expliquée dans le Probleme suivant:\note{The longitudes and latitudes of the table were computed again from the right ascensions and declinations (obliquity
+$23°.28'.9''$); they agree within a few seconds except these. Longitude: 6 September, 13.44.22, the calculation gives 3.0.26.37; 20
+November, 8.26.32.55. Latitude too great by about $1'$, as if the declination were wrong by $1'$: 22 August; 8 September, 14.42.50; 10
+September, 14.16.50; 11 September, 14.49.6 and 14.55.16.}
+
+\hd{\page[6]{6}Probleme.}
+
+Pour un tems proposée quelconque $=T$, ayant le lieu de la Comete $=L$, (qu'on peut prendre tant pour la Longitude, que la Latitude) si
+pour un tems précedent $T-p$ on connoit le lieu de la Comete $=L-m$ et pour un tems suivant $T+q$, le lieu de la Comete $=L+n$,
+trouver le lieu de la Comete pour un tems indeterminée $=T+z$.
+
+\hd{Solution.}
+
+Posons ce lieu qu'on cherche
+\[ L+Mz(z+p)+Nz(z-q) \]
+de sorte que prenant $z=0$, ce lieu dévienne $=L$, mais puisque prenant $z=-p$, le lieu doit etre $=L-m$, nous aurons cette équation
+\[ L-m=L+Np(p+q) \]
+d'ou l'on tire $N=\frac{-m}{p(p+q)}$. De la même maniere puisque posant $z=q$, le lieu doit etre $L+n$, on aura cette équation
+\[ L+n=L+Mq(p+q), \]
+d'ou l'on tire $M=\frac{n}{q(p+q)}$, par consequent pour le tems indeterminée $T+z$ le lieu de la Comete sera
+\[ =L+\frac{nz(z+p)}{q(p+q)}-\frac{mz(z-q)}{p(p+q)} \]
+ou bien
+\[ =L+\frac{(npp+mqq)z}{pq(p+q)}+\frac{(np-mq)zz}{pq(p+q)}. \]
+
+\page[7]{7}Mais pour faciliter le calcul, on n'a que chercher d'abord les quantités
+\[ M=\frac{\supplied{n}}{q(p+q)}\text{ et }N=\frac{-m}{p(p+q)}, \]
+pour avoir ensuite le lieu cherchée
+\[ =L+(Mp-Nq)z+(M+N)zz. \]
+
+III. Cette methode sera tres utile pour le tems, ou le mouvement de la Comete a été tres rapide comme il est arrivé entre le second et
+huitieme Septembre, prenons donc l'observation du 5.\ Septembre de Mr.\ \textit{Messier}, avec la précedente du 2, et la suivante du
+8.\ Septembre, et nous aurons:
+\[ T-p=\text{Sept. }2^i.12^h.43'.16'';\ T=5^i.14^h.23'.7'';\ T+q=8^i.14^h.42'.50'' \]
+d'ou l'on tire
+\[ p=3^i.1^h.39'.51''\text{ et }q=3^i.0^h.19'.43'' \]
+et réduisant ces tems en heures on aura, $p=73,66416$ et $q=72,32861$, donc $p+q=145,99277$ de la nous trouverons deja les
+denominateurs des quantités $M$ et $N$ dont voici les logarithmes:
+\begin{calc}{r@{}l@{\qquad}r@{}l}
+\Log p={}&1.8672562&\Log q={}&1.8593102\\
+\Log(p+q)={}&2.1643314&\Log(p+q)={}&2.1643314\\ \cline{2-2}\cline{4-4}
+\Log p(p+q)={}&4.0315876&\Log q(p+q)={}&4.0236416
+\end{calc}
+
+IV. Faisons a présent le calcul tant pour les Longitudes, que les Latitudes qu'on pourra répresenter fort commodement de la maniere
+suivante:
+
+\page[8]{8}\begin{calc}{r|r|r}
+&\text{Longit.}&\text{Latit.}\\
+L-m=&2^s.12°.53'.56''&15°.28'.40''\\
+L=&2.25.36.25&19.0.38\\
+L+n=&3.11.12.7&22.3.47\\ \cline{2-3}
+m=&12°.42'.29''&3.31.58\\
+n=&15.35.42&3.3.9\\
+\text{en secondes }m=&45749''&12718''\\
+n=&56142&10989\\
+\Log n=&4.7492879&4,0409582\\
+-\Log q(p+q)=&4.0236416&4.0236416\\ \cline{2-3}
+\Log M=&0,7256463&0,0173166\\
++\Log p=&1.8672562&1.8672562\\ \cline{2-3}
+\Log Mp=&2.5929025&1.8845728\\
+\Log m=&4.6603816&4,1044188\\
+-\Log p(p+q)=&4.0315876&4,0315876\\ \cline{2-3}
+\Log-N=&0.6287940&0,0728312\\
++\Log q=&1.8593102&1.8593102\\ \cline{2-3}
+\Log-Nq=&2.4881042&1.9321414\\
+Mp=&391,6540&76,6607\\
+-Nq=&307.6835&85,5345\\ \cline{2-3}
+Mp-Nq=&699.3375&\sic{102,1952}\\
+M=&5,31675&=1,04068\\
+N=&-4.25397&=-1,18258\\ \cline{2-3}
+M+N=&1,06278&=-0,14190
+\end{calc}
+\note{Under $Mp-Nq$ read 162,1952, the sum of the two numbers above, as on p.~9.}\page[9]{9}de la il s'ensuit que pour le tems
+indeterminé
+\[ \text{Sept. }5^i,14^h,23',7''+z^{\text{heur.}} \]
+la Longitude de la Comete a été
+\[ 2^s,25°,36',25''+699,3375\cdot z''+1,06278\cdot zz'' \]
+et la Latitude
+\[ =19°.0'.38''+162,1952\cdot z''-0,14190\cdot zz''. \]
+
+V. Voyons donc maintenant comment les observations du 3 et 4 s'accordent avec cette formule, et comme ces observations sont arrivés, la
+premiere le 3 Septembre $13^h.35'.55''$ et la seconde le 4 Sept. $13^h,36',36''$, on aura $z=-48,78666^h$ pour le 3.\ Sept., mais pour le
+4, $z=-24,77527$ et le calcul se fera de la maniere suivante:
+\begin{calc}{r@{}r|r@{}r}
+\multicolumn{2}{c|}{\text{Pour la Longitude.}}&\multicolumn{2}{c}{\text{Pour la Latitude.}}\\
+\text{Log. coef.}\,z={}&2,8446869&\text{Log. coef.}\,z={}&2,2100379\\
+\text{I. }\Log z={}&1,6883010&\text{I. }\Log z={}&1.6883010\\
+\text{II. }\Log z={}&1,3940184&\text{II. }\Log z={}&1.3940184\\ \cline{2-2}\cline{4-4}
+&4,5329879&&3,8983389\\
+&4.2387053&&3.6040563\\
+\text{Log. coef.}\,zz={}&0,0264433&\text{Log. coef}\,zz={}&9,1519824\\
+\text{I. }\Log zz={}&3.3766020&\text{I. }\Log zz={}&3,3766020\\
+\text{II. }\Log zz={}&2.7880368&\text{II. }\Log zz={}&2.7880368\\ \cline{2-2}\cline{4-4}
+&3,4030453&&2,5285844\\
+&2,8144801&&1.9400192
+\end{calc}
+\begin{calc}{r@{}r|r@{}r|r@{}r|r@{}r}
+&\text{I.}&&\text{II.}&&\text{I.}&&\text{II.}\\
+z={}&34118&z={}&17326&z={}&7913&z={}&4018\\
+zz={}&2529&zz={}&652&zz={}&338&zz={}&87\\ \cline{2-2}\cline{4-4}\cline{6-6}\cline{8-8}
+&31589&&16674&&8251&&4105
+\end{calc}
+
+\page[10]{10}\begin{calc}{r@{\quad}r@{\quad}r}
+&\text{Longit.}&\text{Latit.}\\
+\text{Sept. }5^i.14^h.23'.7''&2^s.25°.36'.25''&19°.0'.38''\\
+-2.0.47.12&8.46.29&2.17.31\\
+-1.0.46.31&4.37.54&1.8.25
+\end{calc}
+ainsi selon ce calcul la longitude auroit dû etre
+\begin{calc}{l@{\ }r@{\ }l@{\ }r}
+\text{le 3 Sept. }13^h.35'.55''&2^s.16°.49'.56''&\text{et la Latit.}&16°.43'.7''\\
+\text{mais elle est}&2.16.46.0&&16.39.46\\ \cline{2-2}\cline{4-4}
+&3'.56''&&3'.21''\\[4pt]
+\text{le 4 Sept. }13^h.36'.36''\text{ Long.}&2^s.20°.58'.31''&\text{et Lat.}&17°.52'.13''\\
+\text{mais l'observée est}&2.20.53.28&&17.49.22\\ \cline{2-2}\cline{4-4}
+&5'.4''&&2'.51''
+\end{calc}
+
+VI. Mais puisque nous avons besoin pour notre premiere recherche de trois observations fort proches entre elles, développons de la même
+maniere les trois observations de Mr.\ \textit{Messier} du 3, 4 et 5 Septembre et puisque
+\[ T-p=\text{Sept. }3^i.13^h.35'.55'';\ T=4^i.13^h.36'.36'';\ T+q=5^i.14^h.23'.7'' \]
+réduisant ces tems en heures on aura
+\[ p=24,011388\text{ et }q=24,775277;\ p+q=48,786665 \]
+de la nous trouverons les denominateurs de $M$ et $N$ dont voici les logarithmes:
+\begin{calc}{r@{}l@{\qquad}r@{}l}
+\Log p={}&1,3804172&\Log q={}&1,3940185\\
+\Log(p+q)={}&1.6883011&\Log(p+q)={}&1.6883011\\ \cline{2-2}\cline{4-4}
+\text{L.}\,p(p+q)={}&3,0687183&\text{L.}\,q(p+q)={}&3.0823196
+\end{calc}
+
+\page[11]{11}VII. A présent faisons le calcul tant pour les longitudes que latitudes comme auparavant:
+\begin{calc}{r|r|r}
+&\text{Longit.}&\text{Latit.}\\
+L-m\phantom{={}}&2^s.16°.46'.0''&16°.39'.46''\\
+L\phantom{={}}&2.20.53.28&17.49.22\\
+L+n\phantom{={}}&2.25.36.25&19.0.38\\
+m\phantom{={}}&4.7.28&1.9.36\\
+n\phantom{={}}&4.42.57&1.11.16\\
+\text{en secondes}\\
+m={}&14848&4176\\
+n={}&16977&4276\\
+\Log n={}&4.2298609&=3.6310377\\
+Lq(p+q)={}&3.0823196&=3.0823196\\ \cline{2-3}
+\Log M={}&1.1475413&=0,5487181\\
+\Log p={}&1.3804172&=1,3804172\\ \cline{2-3}
+\Log Mp={}&2,5279585&=1,9291353\\
+\Log m={}&4.1716680&=3.6207605\\
+Lp(p+q)={}&3.0687183&=3.0687183\\ \cline{2-3}
+L-N={}&1,1029497&=0,5520422\\
+Lq={}&1.3940185&=1.3940185\\ \cline{2-3}
+\Log-Nq={}&2,4969682&=1,9460607\\
+Mp={}&337.2550&=84.9445\\
+-Nq={}&314.0279&=88.3203\\ \cline{2-3}
+Mp-Nq={}&651,2829&=173,2648\\
+M={}&14.0456&=3.53768\\
+N={}&-12.6751&=\sic{3.56486}\\ \cline{2-3}
+M+N={}&1,3705&-0,02718
+\end{calc}
+\note{The sign of $N$ is missing in the column of the latitudes: read $-3.56486$.}\page[12]{12}par consequent pour le tems
+\[ \text{Sept. }4;\ 13^h.36'.36''+z^{\text{heur.}} \]
+nous aurons la Longitude de la Comete
+\[ 2^s.20°.53'.28''+651,2829\cdot z''+1,3705\cdot zz'' \]
+et la Latitude
+\[ =17°.49'.22''.+173,2648\cdot z''-0,02718\cdot zz''. \]
+
+VIII. Prénons maintenant $z=+24^h$. et la valeur de nos formules se trouveront en sorte
+\begin{calc}{r@{}r|r@{}r}
+\multicolumn{2}{c|}{\text{Pour la Longit.}}&\multicolumn{2}{c}{\text{Pour la Latit.}}\\
+\text{Log. coef.}\,z={}&2.8137686&\text{Log. coef.}\,z={}&2.2387103\\
+\Log z={}&1.3802112&\Log z={}&1.3802112\\ \cline{2-2}\cline{4-4}
+L\,15630.8={}&4.1939798&L\,4158,4={}&3.6189215\\
+\text{Log. coef.}\,zz={}&0.1368790&\text{Log. coef.}\,zz={}&8.4342495\\
+\Log zz={}&2.7604224&\Log zz={}&2.7604224\\ \cline{2-2}\cline{4-4}
+L\,789,45={}&2.8973014&L\,15,65={}&1.1946719
+\end{calc}
+Donc posant $z=+24^h$ nous aurons la Longitude
+\[ 2^s.20°.53'.28''+15630,8''+789,4''=2^s.25°.27'.8'' \]
+et la Latitude
+\[ 17°.49'.22''.+4158,4-15,65=18°.58'.25'' \]
+or posant $z=-24^h$ les memes formules nous donnent la Longitude
+\[ =2^s.20°.53'.28''-15630,8''+789,4''=2^s.16°.46'.7'' \]
+et la Latitude
+\[ =17°.49'.22''-4158,4''-15,65''=16°.39'.48'' \]
+
+\page[13]{13}voila donc les trois observations suivantes, qui nous serviront de base pour la recherche, que nous allons entreprendre
+\begin{calc}{r|r|r}
+&\text{Longit.}&\text{Latit.}\\
+\text{I. Sept. }3,13^h.36'.36''&=2^s.16°.46'.7''&16°.39'.48''\\
+\text{II. Sept. }4,13.36.36&=2.20.53.28&17.49.22\\
+\text{III. Sept. }5,13.36.36&=2.25.27.8&18.58.25
+\end{calc}
+
+\begin{center}
+{\LARGE PREMIERE PARTIE}\\[4pt]
+{\Large Sur le mouvement de la Comete dans l'hypothese Parabolique.}\\[8pt]
+{\Large SECTION PREMIERE.}\\[4pt]
+{\large Recherches de l'orbite Parabolique, qui satisfait aux observations du 3\textsuperscript{me} 4\textsuperscript{me} et 5\textsuperscript{me} Septembre.}
+\end{center}
+
+IX. Quoique l'orbite de cette Comete ne soit peut etre pas exactement Parabolique, nous commençons par la supposition d'une parabole,
+qui nous fournira les moyens de déterminer dans la suite la veritable orbite de cette Comete. Pour cet effet nous \sic{choississons} les trois
+observations rapportées dans l'article précedent, dont l'intervalle de tems n'étant que de deux jours il sera permis de régarder le
+mouvement de la Comete tant comme rectiligne qu'uniforme; car quoique cela ne soit pas vrai a la rigueur, il faut remarquer que notre
+but \page[14]{14}n'est, que de connoitre a peu près le mouvement \sic{de de} la Comete, et que nous sommes encore bien éloignés, du
+degrès de précision, au quelle nous esperons d'atteindre. Au reste nous préferons ces trois observations calculés aux actuelles, pour
+avoir la commodité, que les intervalles du tems sont exactement égaux entre eux.
+
+X. Cherchons donc d'abord tant le lieu du Soleil, que sa distance a la terre pour les momens de ces trois observations
+\begin{calc}{r|r|r}
+&&\text{Logarit de}\\
+&\text{Longit. du }☉.&\text{la distance a}\\
+&&\text{la terre.}\\
+\text{I. Sept. }3^i,13^h.36'.36''&=5^s.11°.42'.53''&0.003242\\
+\text{II. Sept. }4,13.36.36&=5.12.41.10&0.003128\\
+\text{III. Sept. }5,13.36.36&=5.13.39.28&0.003010
+\end{calc}
+
+\figureplace{Tab.~I, Fig.~1 (plate at the end of the book): the Sun ☉; the places $A$, $B$, $C$ of the earth; the comet at $F$, $G$, $H$ on a
+straight line and its projections $f$, $g$, $h$ on the ecliptic; $m$, $n$ the points where $Af$ and $Ch$ cut the line $Bg$; $\omega$ on
+$☉A$ produced, $o$ on $☉B$; $p$ the foot of the perpendicular from $f$ on $Bg$, that from $h$ lettered $\gamma$ on the plate for the $q$ of
+the text}
+
+Pour répresenter cela dans une Figure (Fig.\ 1.), soit ☉ le lieu du Soleil et les point $A$, $B$, $C$ les lieux de la terre pour les momens
+de nos trois observations, et posant les distances $☉A=a$; $☉B=b$ et $☉C=c$ nous aurons
+\[ \Log a=0.003242;\ \Log b=0.003128;\ \Log c=0.003010 \]
+et partant
+\[ a=1.00749;\ b=1.00723;\ c=1.00696 \]
+ou il est évident que l'unite marque la distance moyenne de la terre au Soleil. Posons de plus, l'angle $A☉B=\mu$ et $B☉C=\nu$ et puisque
+nous avons pour \page[15]{15}les lieux de la terre
+\begin{align*}
+\text{Longit. }☉A&=11^s.11°.42'.53''\\
+\text{Longit. }☉B&=11^s.12°.41'.10''\\
+\text{Longit. }☉C&=11^s.13°.39'.28''
+\end{align*}
+nous en tirons l'angle $\mu=58'.17''$ et l'angle $\nu=58'.18''$.
+
+XI. Tirons a present aussi sur le plan de l'ecliptique, sélon les longitudes observés de la Comete $Af$, $Bg$ et $Ch$ et nommons les
+angles $☉Af=A$, $☉Bg=B$, $☉Ch=C$ et soustraiant chaque longitude de la Comete, de la longitude correspondente du Soleil nous trouverons ces
+angles en sorte
+\begin{calc}{r@{}r}
+\text{Longit. }A☉={}&5^s.11°.42'.53''\\
+\text{Longit. }Af={}&2.16.46.7\\ \cline{2-2}
+A={}&84°.56'.46''\\[3pt]
+\text{Longit. }B☉={}&5^s.12°.41'.10''\\
+\text{Longit. }Bg={}&2.20.53.28\\ \cline{2-2}
+B={}&81°.47'.42''\\[3pt]
+\text{Longit. }C☉={}&5^s.13°.39'.28''\\
+\text{Longit. }Ch={}&2.25.27.8\\ \cline{2-2}
+C={}&78°.12'.20''.
+\end{calc}
+Ici on voit, que la ligne $Bg$ est coupé par les lignes $Af$ et $Ch$ dans les points $m$ et $n$, donc si nous posons les angles $AmB=m$ et
+$BnC=n$ la difference des longitudes de la Comete, nous donne l'angle $m=4°.7'.21''$ et l'angle $n=4°.33'.40$ et \page[16]{16}partant
+$m+n=8°.41'.1''$, ou il est bon d'observer, qu'on aura $A+\mu=B+m$ et $B+\nu=C+n$.
+
+XII. Maintenant il faut determiner les points $m$ et $n$ pour cet effet qu'on continue les lignes $☉A$, et $mB$ jusqu'à leur concurrence en
+$\omega$ et ayant dans le triangle $☉B\omega$, $1°$ le coté $☉B=b$, l'angle $B☉\omega=\mu$ et $3^{\text{io.}}$ l'angle
+$A\omega B=B-\mu=A-m$, on trouve le coté $☉\omega=\frac{b\cdot\sn B}{\sn(A-m)}$, maintenant ayant dans le triangle $Am\omega$ tous les
+angles avec le coté $A\omega=\frac{b\cdot\sn B}{\sn(A-m)}-a$, nous trouverons le coté $Am=\frac{b\cdot\sn B-a\,\sn(A-m)}{\sn m}$, de la
+meme maniere ayant dans le triangle $☉Ao$ les angles avec le coté $☉A$, nous trouverons le coté $☉o=\frac{a\,\sn A}{\sn(B+m)}$ donc
+$Bo=b-\frac{a\,\sn A}{\sn(B+m)}$ a present le triangle $Bom$ nous fournit le coté
+\[ Bm=\frac{Bo\cdot\sn(B+m)}{\sn m}=\frac{b\cdot\sn(B+m)-a\cdot\sn A}{\sn m}. \]
+De la meme maniere, on trouvera pour le point $n$ les formules suivantes
+\[ Bn=\frac{c\cdot\sn C}{\sn n}-\frac{b\cdot\sn(B-n)}{\sn n}\text{ et }Cn=\frac{c\cdot\sn(C+n)}{\sn n}-\frac{b\cdot\sn B}{\sn n}, \]
+donc pour determiner les points $m$ et $n$ il faut calculer les quatre formules suivantes
+\begin{align*}
+&\text{I}°.\ Am=\frac{b\cdot\sn B}{\sn m}-\frac{a\cdot\sn(A-m)}{\sn m}\\
+&\text{II}°.\ Bm=\frac{b\cdot\sn(B+m)}{\sn m}-\frac{a\cdot\sn A}{\sn m}\\
+&\text{III}°.\ Bn=\frac{c\cdot\sn C}{\sn n}-\frac{b\cdot\sn(B-n)}{\sn n}\\
+&\text{IV}°.\ Cn=\frac{c\cdot\sn(C+n)}{\sn n}-\frac{b\cdot\sn B}{\sn n}.
+\end{align*}
+
+\begin{center}\page[17]{17}I. Calcul pour les intersections $m$ et $n$\end{center}
+\begin{calc}{r@{}r@{\qquad}r@{}r}
+\Log a={}&0.0032420&\Log b={}&0.0031280\\
+\Log\sn m={}&8.8566632&\Log\sn n={}&8.9004892\\ \cline{2-2}\cline{4-4}
+&1.1465788&&1.1026388\\
+\Log\sn(A-m)={}&9.9944061&\Log\sn(B-n)={}&9.9891294\\
+\Log\sn A={}&9.9983083&\Log\sn B={}&9.9955315\\ \cline{2-2}\cline{4-4}
+L\frac{a\cdot\sn(A-m)}{\sn m}={}&1.1409849&L\frac{b\cdot\sn(B-n)}{\sn n}={}&1.0917682\\
+L\frac{a\cdot\sn\sic{n}}{\sn m}={}&1.1448871&L\frac{b\cdot\sn B}{\sn n}={}&1.0981703\\[9pt]
+\Log b={}&0.0031280&\Log c={}&0.0030100\\
+-\Log\sn m={}&8.8566632&-\Log\sn n={}&8.9004892\\ \cline{2-2}\cline{4-4}
+&1.1464648&&1.1025208\\
+\Log\sn B={}&9.9955315&\Log\sn C={}&9.9907327\\
+\Log\sn(B+m)={}&9.9988966&\Log\sn(C+n)={}&9.9965299\\ \cline{2-2}\cline{4-4}
+L.\frac{b\cdot\sn B}{\sn m}={}&1.1419963&L\frac{c\cdot\sn C}{\sn n}={}&1.0932535\\
+L\frac{b\cdot\sn(B+m)}{\sn m}={}&1.1453614&L\frac{c\cdot\sn(C+n)}{\sn n}={}&1.0990507\\[9pt]
+\frac{b\cdot\sn B}{\sn m}={}&13.86744&\frac{b\cdot\sn(B+m)}{\sn m}={}&13.97531\\
+\frac{a\cdot\sn(A-m)}{\sn m}={}&13.83518&\frac{a\cdot\sn A}{\sn m}={}&13.96005\\ \cline{2-2}\cline{4-4}
+Am={}&0.03226&Bm={}&0.01526\\
+\frac{c\cdot\sn C}{\sn n}={}&12.39520&\frac{c\cdot\sn(C+n)}{\sn n}={}&12.56177\\
+\frac{b\cdot\sn(B-n)}{\sn n}={}&12.35288&\frac{b\cdot\sn B}{\sn n}={}&12.53633\\ \cline{2-2}\cline{4-4}
+Bn={}&0.04232&Cn={}&0.02544
+\end{calc}
+\note{In the left column read $L\frac{a\cdot\sn A}{\sn m}$ for $L\frac{a\cdot\sn n}{\sn m}$.}
+
+\page[18]{18}XIII. Après ces determinations faites sur le plan de l'ecliptique soient hors de ce plan les points $F$, $G$, $H$ les lieux de la
+Comete, d'ou baissant sur l'ecliptique les perpendiculaires $Ff$, $Gg$ et $Hh$ et tirant les lignes $AF$, $BG$ et $CH$, posons les angles
+$FAf=\alpha$, $GBg=\beta$ et $HCh=\gamma$ et nous aurons par les observations
+\[ \alpha=16°.39'.48'',\ \beta=17°.49'.22''\text{ et }\gamma=18°.58'.25''. \]
+Maintenant puisque le mouvement de la Comete de $F$ par $G$ en $H$ est supposé rectiligne et uniforme, la ligne $FGH$ sera droite et les
+parties $FG$, $GH$ égales entre elles, puisque les intervalles du tems sont egaux, de la il s'ensuit que les points $f$, $g$, $h$, sont
+aussi disposés en ligne droite et les parties $fg$, $gh$ égales entre elles, dont si l'on connoissoit le point $g$, ce seroit une probleme
+de geometrie de trouver la position de la droite $fgh$; or nous montrerons bientot, de quelle maniere, on peut parvenir a la connoissance
+du point $g$ et en attendant, nous regarderons le point $g$ comme connu et nous chercherons les points $f$ et $h$.
+
+XIV. Pour cet effet ayant tiré des points $f$ et $h$ a la droite $Bg$ les perpendiculaires $fp$ et $hq$, posons les inconnues $mf=x$ et
+$nh=z$, et nous aurons d'abord
+\[ fp=x\cdot\sn m,\ mp=x\cdot\cs m;\ hq=z\,\sn n\text{ et }nq=z\cdot\cs n. \]
+Or puisque $fg=gh$, on aura aussi $fp=hq$ et $gp=gq$ et partant $x\,\sn m=z\,\sn n$ pour la premiere équation, \page[19]{19}ensuite ayant
+\begin{gather*}
+Bp=Bm+mp=\frac{b\cdot\sn(B+m)}{\sn m}-\frac{a\,\sn A}{\sn m}+x\,\cs m\text{ et}\\
+Bq=Bn+nq=\frac{c\cdot\sn C-\sic{b(B-n)}}{\sn n}+z\,\cs n,
+\end{gather*}
+nous\note{In the second formula read $b\cdot\sn(B-n)$, as on p.~16.} aurons
+\begin{gather*}
+gp=Bg-Bp=Bg-Bm-x\cdot\cs m=mg-x\,\cs m\text{ et}\\
+gq=Bn-Bg+nq=z\,\cs n-ng,
+\end{gather*}
+d'ou nous tirons notre seconde équation
+\[ mg-x\,\cs m=z\,\cs n-ng \]
+ou bien
+\[ x\,\cs m+z\,\cs n=mg+ng. \]
+Pour resoudre ces deux équations posons
+\[ x\,\sn m=z\,\sn n=y\,\sn m\cdot\sn n \]
+pour avoir
+\[ x=y\,\sn n\text{ et }z=y\cdot\sn m, \]
+ces valeurs étant substitues dans l'autre équation donnent
+\[ y(\sn n\cdot\cs m+\sn m\cdot\cs n)=y\cdot\sn(m+n)=mg+ng\sic{)}, \]
+et partant $y=\frac{mg+ng}{\sn(m+n)}$, par consequent nos deux inconnues sont trouvées
+\[ mf=x=\frac{(mg+ng)\sn n}{\sn(m+n)}\text{ et }nh=z=\frac{(mg+ng)\sn m}{\sn(m+n)}. \]
+
+XV. Ayant trouvé les points $f$ et $h$ il sera aisé de déterminer tant la position, que la quantité \page[20]{20}de la ligne $fgh$, pour cet
+effet posons l'angle $Bgf=\Phi$, et puisque
+\begin{gather*}
+fp=x\cdot\sn m=y\,\sn m\cdot\sn n.\text{ et}\\
+gp=mg-x\,\cs m=mg-y\,\sn n\cdot\cs m,
+\end{gather*}
+nous aurons
+\begin{multline*}
+\tg\Phi=\frac{y\,\sn m\cdot\sn n}{mg-y\,\sn n\,\cs m}=\frac{x\,\sn m}{mg-x\,\cs m}=\frac{(mg+ng)\sn n\cdot\sn m}{mg\cdot\sn m\cdot\cs
+n-ng\,\sn n\,\cs m}\\
+=\frac{mg+ng}{mg\cdot\ct n-ng\cdot\ct m},
+\end{multline*}
+or ayant trouvé cet angle $Bgf=\Phi$ on en tire l'intervalle $fg=\frac{x\,\sn m}{\sn\Phi}$ et partant l'intervalle entiere
+$fgh=\frac{2x\,\sn m}{\sn\Phi}$. De plus par les latitudes $\alpha$, $\beta$, $\gamma$ nous aurons
+\[ Ff=Af\cdot\tg\alpha,\ Gg=Bg\cdot\tg\beta\text{ et }Hh=Ch\cdot\tg\gamma. \]
+Ici il faut observer, que si le point $G$ se trouvoit, effectivement au milieu de la ligne droite $FH$ il faudroit, qu'il fut
+$Gg=\frac{Ff+Hh}{2}$, ce qui pourroit fournir un moyen de decouvrir le vrai point $g$, mais puisque cela suppose des observations beaucoup
+plus exactes qu'on ne sçauroit esperer, et que d'ailleurs il n'est pas vrai a la rigueur, que le point $G$ soit précisement dans la ligne
+droite $FH$, nous ne nous arreterons point a cette circonstance. Mais cherchons l'inclinaison de la ligne $FH$ a l'ecliptique ou bien
+l'angle, que font entre elles les droites $FH$ et $fh$ continuées, soit cet angle $\theta$ et il est clair, que nous aurons
+$\tg\theta=\frac{Hh-Ff}{fh}$ et enfin l'espace parcouru par la Comete $FH=fh\,\se\theta$.
+
+\page[21]{21}XVI. Maintenant tout revient a découvrir le vrai point $g$, a quoi la nature du mouvement dans une parabole nous conduit,
+puisque la theorie nous fournit une formule tres simple qui exprime la vitesse du chaque point d'une parabole. Pour en profiter, il faut
+faire attention aux remarques suivantes.
+
+1.) Ayant exprimé par l'unité la distance moyenne de la terre au Soleil, que la vitesse de ce mouvement moyen du Soleil, nous serve de
+mesure pour les vitesses, tant des planetes que des Cometes, et dans cette vue, posons aussi la vitesse du moyen mouvement du Soleil
+$=1$.
+
+2.) Ayant établi cette mesure des vitesses, la mesure des tems en sera aussi determiné, car puisque le tems est egal a l'espace divisé par
+la vitesse, on n'a qu'à chercher l'angle decrit par le mouvement moyen du Soleil, pendant un tems proposé, et l'arc d'un cercle don le
+rayon $=1$, qui repond a cet angle, sera la juste mesure du tems.
+
+3.) De là puisque le mouvement moyen du Soleil est connu, il est aisé de reduire chaque tems proposé a cette juste mesure. Car soit $N$ le
+nombre des jours, du tems proposé et que $t$ soit la juste mesure qui convient a ce tems. Et on aura $\Log t=\Log N-1.7644012$, donc pour
+notre cas ou l'intervalle du tems est précisement deux jours et partant $N=2$, nous aurons $Lt=8.5366288$ et partant $t=0.034405$.
+
+\page[22]{22}4.) Aprés ces remarques sur la mesure des vitesses et du tems, soit $G$ le vrai lieu d'une Comete, dans son orbite parabolique,
+et on sçait par la Theorie, que posant la distance au Soleil $☉G=v$, la vitesse de la Comete en $G$, est toujours $=\surd\frac{2}{v}$. Je
+considere ici expres le point moyen $G$ entre $F$ et $H$, pour avoir d'autant plus justement la vitesse, dont la Comete parcourt l'espace
+$FH$.
+
+5.) Donc parceque la vitesse de la Comete, par l'espace $FH$ est $=\surd\frac{2}{v}$ et que le tems est $t=0.034405$ il s'ensuit que l'espace
+parcourû doit etre $=0.034405\cdot\surd\frac{2}{v}=t\surd\frac{2}{v}$ au quel par consequent doit etre egal, l'espace actuellement parcouruë
+$FH$.
+
+XVII. Voila donc une double methode de déterminer l'espace parcouruë $FH$, pour chaque point $g$ pris a volonté sur la droite $Bg$, et quand
+on aura été si heureux de découvrir le juste point $g$, il faut que cette double détermination de l'espace $FH$, se reduise a la même
+quantité. Mais puisque il séroit quasi impossible, de résoudre ce probleme algebriquement, en cherchant la veritable grandeur de la ligne
+$Bg$, le plus sur moyen est de supposer a la ligne $Bg$ successivement differentes valeurs et d'examiner pour chacun, combien les deux
+valeurs pour la ligne $FH$ different entre elles: car de la difference, qu'on y remarque pour quelques suppositions on conclura aisément la
+veritable quantité de la ligne $Bg$.
+
+\page[23]{23}XVIII. Au lieu de donner à la ligne $Bg$ differentes valeurs on peut commencer par l'angle au Soleil $B☉G$, au quel on donnera
+successivement differentes valeurs, dont chacune nous conduit d'abord a la quantité $Bg$, voila donc le cours du calcul qu'on aura à
+développer:
+
+1.) Soit l'angle $B☉g=G$, qu'on prendra pour le commencement a volonté, par éstime et puisque dans le triangle $B☉g$ on connoit le coté
+$☉B=b$ et les angles $☉Bg=B$, $B☉g=G$ et partant l'angle $☉gq=B+G$, on en tire
+\[ ☉g=\frac{b\cdot\sn B}{\sn(B+G)}\text{ et }Bg=\frac{b\cdot\sn G}{\sn(B+G)}. \]
+
+Maintenant cherchons la seconde expression pour l'espace $FH$, pour cet effet ayant la perpendiculaire $Gg=Bg\cdot\tg\beta$, si nous
+posons la latitude heliocentrique ou bien l'angle $g☉G=\eta$ nous trouverons
+\[ \tg\eta=\frac{Gg}{☉g}=\frac{\sn G\cdot\tg\beta}{\sn B}, \]
+donc ayant trouvé cet angle $\eta$, nous aurons la distance
+\[ ☉G=v=\frac{☉g}{\cs\eta}=\frac{b\cdot\sn B\cdot\se\eta}{\sn(B+G)} \]
+d'ou l'on déduit la premiere expression pour l'espace $FH=t\surd\frac{2}{v}$.
+
+2.) Ayant trouvé l'intervalle $Bg$ on aura d'abord les intervalles $mg$ et $ng$, d'ou nous avons trouvé ci dessus:
+\[ mf=x=\frac{(mg+ng)\sn n}{\sn(m+n)},\ nh=z=\frac{(mg+ng)\sn m}{\sn(m+n)}, \]
+\page[24]{24}et posant a présent l'angle $Bgf=\Phi$, on aura $\tg\Phi=\frac{x\,\sn m}{mg-x\,\cs m}$ et de là l'espace
+$fh=\frac{2x\,\sn m}{\sn\Phi}$. Ensuite on a $Af=Am+x$ et $Ch=Cn+z$ et de là $Ff=Af\cdot\tg\alpha$; $Hh=Ch\cdot\tg\gamma$. Enfin qu'on
+cherche l'angle $\theta$ tel que $\tg\theta=\frac{Hh-Ff}{fh}$ et alors on aura l'espace $FH=fh\cdot\se\theta$ ce qui est l'autre valeur
+pour l'espace $FH$.
+
+XIX. S'il arrivoit que ces deux valeurs pour $FH$ fussent égales entre elles, ce seroit une marque, qu'on eut bien pris le point $g$ ou
+l'angle $G$ et alors on n'auroit qu'à proceder a la determination de la parabole, de la maniere qui sera enseigné bientot. Mais si la
+derniere valeur de $FH$ provient plus grande que la premiere, c'est une marque que l'angle $B☉g=G$ a été supposé trop grand et partant il
+faut diminuer cet angle; au contraire, si la derniere valeur pour l'espace $FH$ se trouve plus petite que la premiere il faut augmenter
+l'angle $G$. Ainsi on fera bien de ne supposer d'abord qu'une valeur pour $G$ et de conduire tout le calcul jusqu'a la fin, et alors on
+sçaura s'il faut augmenter ou diminuer l'angle supposé $G$, apres quoi, on ajoutera au calcul précedent par des colonnes y jointes le
+calcul, qui convient a chaque supposition, et apres quelques essais on decouvrira aisément et bientot le veritable angle $B☉g=G$.
+
+\hd{\page[25]{25}II\textsuperscript{de}. Calcul pour trouver le lieu de la Comete G, qui convient a la Parabole.}
+
+\begin{calc}{r@{}r}
+B☉g=G={}&19°.0'\\
+B={}&81.48\\ \cline{2-2}
+B+G={}&100.48\\
+☉gB={}&79.12\\
+\beta={}&17.49\\[6pt]
+\Log b={}&0.0031280\\
+-\Log\sn(B+G)={}&9.9922385\\ \cline{2-2}
+&0.0108895\\
++\Log\sn B={}&9.9955370\\
++\Log\sn G={}&9.5126419\\ \cline{2-2}
+\Log☉g={}&0.0064265\\
+\Log Bg={}&9.5235314\\
++\Log\tg\beta={}&9.5070267\\ \cline{2-2}
+\Log Gg={}&9.0305581\\
+-\Log☉g={}&0.0064265\\ \cline{2-2}
+\Log\tg\eta={}&9.0241316\\
+\eta={}&6°.2'
+\end{calc}
+
+\page[26]{26}\begin{calc}{r@{}r}
+\Log☉g={}&0.0064265\\
++\Log\se\eta={}&10.0024123\\ \cline{2-2}
+\Log v=L.☉G={}&0.0088388\\
+\Log2={}&0.3010300\\ \cline{2-2}
+\Log\frac{2}{☉G}={}&0.2921912\\
+\Log\surd\frac{2}{v}={}&0.1460956\\
++\Log t={}&8.5366288\\ \cline{2-2}
+\Log FH={}&8.6827244\\[6pt]
+Bg={}&0.33384\\
+-Bm={}&0.01526\\
+-Bn={}&0.04232\\ \cline{2-2}
+mg={}&0.31858\\
+ng={}&0.29152\\ \cline{2-2}
+mg+ng={}&0.61010\\[6pt]
+L(mg+ng)={}&9.7854010\\
+-L.\,\sn(m+n)={}&9.1789001\\ \cline{2-2}
+\Log y={}&0.6065009\\
+\Log\sn m={}&8.8566632\\
+\Log\sn n={}&8.9004892\\ \cline{2-2}
+\Log z={}&9.4631641\\
+\Log x={}&9.5069901\\
+\Log\sn m={}&8.8566632\\
+\Log\cs m={}&9.9988749\\ \cline{2-2}
+\Log x\,\sn m={}&8.3636533\\
+\Log x\,\cs\sic{n}={}&9.5058650
+\end{calc}
+\note{Read $\Log x\,\cs m$: the number is the sum of the logarithms of $x$ and of $\cs m$.}
+
+\page[27]{27}\begin{calc}{r@{}r}
+x\,\cs m={}&0.32053\\
+mg={}&0.31858\\ \cline{2-2}
+mg-x\,\cs m={}&-0.00195\\[6pt]
+\Log x\,\sn m={}&8.3636533\\
+L(mg-x\,\cs m)={}&-7.2900346\\ \cline{2-2}
+L-\tg\Phi={}&11.0736187\\
+\Phi={}&94°.49'\\[6pt]
+\Log x\,\sn m={}&8.3636533\\
+\Log\sn\Phi={}&9.9984582\\ \cline{2-2}
+\Log\frac{x\,\sn m}{\sn\Phi}={}&8.3651951\\
+\Log2={}&0.3010300\\ \cline{2-2}
+\Log fh={}&8.6662251\\[6pt]
+x={}&0.32136\\
+Am={}&0.03226\\ \cline{2-2}
+Af={}&0.35362\\
+\Log Af={}&9.5485368\\
+\Log\tg\alpha={}&9.4762233\\ \cline{2-2}
+\Log Ff={}&9.0247601
+\end{calc}
+
+\page[28]{28}\begin{calc}{r@{}r}
+z={}&0.29051\\
+Cn={}&0.02544\\ \cline{2-2}
+Ch={}&0.31595\\
+\Log Ch={}&9.4996184\\
+\Log\tg\gamma={}&9.5361505\\ \cline{2-2}
+\Log Hh={}&9.0357689\\[6pt]
+Ff={}&0.105867\\
+Hh={}&0.108585\\ \cline{2-2}
+Hh-Ff={}&0.002718\\[6pt]
+\Log(Hh-Ff)={}&7.4342495\\
+\Log fh={}&8.6662251\\ \cline{2-2}
+\Log\tg\theta={}&8.7680244\\
+\Log\se\theta={}&10.0007542\\ \cline{2-2}
+\Log FH={}&8.6669793\\[6pt]
+\text{donc }FH={}&0.0464492\\
+\text{or la premiere}\quad&\\
+\text{valeur de }FH={}&0.0481642\\ \cline{2-2}
+\text{difference}={}&0.0017150
+\end{calc}
+
+XX. Dans ce calcul nous avons supposé l'angle $B☉g=G=19°$ et la nature de la parabole exigeoit l'espace $FH=0.0481642$ or nous venons de
+trouver cet espace $FH=0.0464492$ et partant un peu plus petit, qu'il devroit étre. Il faudroit donc \page[29]{29}un peu augmenter l'angle
+$B☉g=G$ puisque alors la parabole conduiroit a un plus petit intervalle $FH$ que $0.0481642$ et la geometrie donneroit un plus grand que
+$0.0464492$, d'ou il seroit fort aisé de déterminer la juste valeur de l'angle $G$, qu'on trouveroit environ de $19°.30'$. Mais il n'est
+pas necessaire de nous donner cette peine, puisque nous pouvons déja etre assuré, que le resultat, que nous trouverons s'écartera tres
+grossierement de la vérite; pour montrer cela nous n'avons qu'à considerer l'angle $☉gh$, qui a cause de l'angle $☉gq=100°.48'$ et de
+l'angle $qgh=Bgf=94°.49'$ devient $=5°59'$; d'ou l'on juge aisément que l'angle $☉GH$ ne sçauroit surpasser $7°$, or posant cet angle
+$=\psi=7°$, on sçait par la nature de la parabole, puisqu'on \sic{on} peut regarder la ligne $GH$ comme la tangente de la parabole au point
+$G$, la distance au Soleil $☉G$ etant $=v$, que la distance du perihelie au Soleil est toujours $=v\,\sn\psi^2$, d'ou faisant le calcul la
+distance du perihelie au Soleil ne seroit que $0.015157$ ou bien environ un $\frac{1}{66}$ de la distance moyenne de la terre au Soleil, ce
+qu'on peut deja regarder comme une grande absurdite, vû qu'on verra dans la suite, que cette distance est environ $=\frac18$. Et quand même
+nous ne sçaurions pas cela, on n'auroit qu'à calculer de cette parabole le lieu de la Comete pour quelques autres tems, tant soit peu
+eloignés de nos trois observations et on ne manqueroit pas d'y decouvrir une erreur tres grossiere. Quoique cette conclusion soit déduite
+de l'angle $G=19°$, dont nous sçavons qu'il est trop petit, \page[30]{30}il est éuident, que si nous augmentions cet angle, l'angle $☉gh$
+deviendroit encore plus petit et partant aussi l'angle $☉GH$, d'ou resulteroit encore une plus grande absurdité.
+
+XXI. Voila donc un terrible embaras ou notre calcul vient de nous jetter, puisque apres avoir examiné le plus soigneusement toutes les
+operations de ce calcul, nous n'y avons point trouvé la moindre faute. Faudroit il donc rejetter la cause de cet inconvenient, sur le
+défaut des observations? Mais on s'assurera aisément, que quand même on y supposeroit des erreurs de plusieurs minutes la conclusion
+demeureroit fort absurde; d'ailleurs ayant bien examiné ces observations et les comparé entre elles mêmes nous y rencontrons toutes les
+marques, d'une tres grande accuratesse, comme on peut se promettre des soins et de l'adresse de Mr.\ de \textit{Messier}. C'est donc une
+question de la plus grande importance, ou l'on doit chercher la source de cette énorme aberration. Or ayant bien reflechi sur toutes les
+circonstances nous trouvons, que cette source reside dans cette circonstance, que la droite $fgh$ est presque perpendiculaire sur les deux
+directions $Af$ $Bg$, et même tout a fait perpendiculaire sur la derniere $Ch$. Répresentons cette position à part dans la Fig.\ 2.\ ou
+l'angle $nhf$ soit de $90°.13'$ et l'angle $mfh=81°.32'$. Cela posé il est d'abord clair, que si l'on tiroit par le point $g$, $f'gh'$ qui
+s'écarteroit de la précedente même de plusieurs degrès \page[31]{31}elle conserveroit à peu près la même quantité et s'accorderoit par
+conséquent également bien avec la quantité que la nature de la parabole exige. Aussi les parties $f'g$ et $gh'$ ne seroient pas trop
+inégales entre elles, qu'on ne les pourroit accorder avec les erreurs inevitables des observations. Voila donc la véritable source de notre
+embaras, attendu que cette circonstance nous laisse dans une tres grande incertitude, sur la veritable position de la ligne $fgh$, \sic{on}
+l'on pourroit bien se tromper de plusieurs degrès: Mais il est aussi clair, que si la ligne $fgh$ traversoit assez obliquement les trois
+directions $Af$, $Bg$ et $Ch$ alors cet accident ne seroit plus a craindre, puisque un petit changement dans la position $fgh$ produiroit
+d'abord une variation tres considerable tant dans la \sic{de la position} ligne $FH$,\note{The words are transposed in the print: read
+« dans la position de la ligne ». Seven lines above, read « ou l'on pourroit ».} que dans l'égalité des lignes $FG$ et $GH$.
+
+\figureplace{Tab.~I, Fig.~2: the three directions, cutting one another in $m$ and $n$, and the line $fgh$ across them with another, $f'gh'$,
+little inclined to it}
+
+XXII. Or cette methode de déterminer les orbites des Cometes par trois observations fort proches entre elles, tire son \sic{origne} du grand
+\textit{Newton} et c'est principalement par son moyen que feu Mr.\ \textit{Halley} et après lui d'autres Astronomes ont determiné les
+orbites d'une tres grande nombre des Cometes. Aussi ne peut on pas douter, que lorsque\sic{.} Mr.\ \textit{de la Lande} a donné ses
+premieres recherches sur l'orbité de cette même Comete, que nous avons en vûe, il ne lui soit arrivé le méme accident facheux, que nous
+venons d'éprouver, vû qu'il a \page[32]{32}aussi trouvé la distance du Perihelie au Soleil de \sic{beaucop} trop petite, mais il a bientot
+après heureusement corrigé cette faute: Il est donc toujours fort important d'avoir découvert un si grand defaut, au quel la Methode
+prèsque géneralement reçue peut étre assujettie en certaines occasions, et même alors quand cet accident ne trouve pas lieu, cette
+découvert nous met en état de juger plus sûrement du degré de précision, que cette Methode nous donne.
+
+XXIII. Mais réprenons la circonstance répresenté dans la 2.\ Figure \sic{on} la ligne\note{Read « ou la ligne ».} $f'g$ est plus petite que
+$gh'$ et considerons que puisque la Comete est porté d'un mouvement acceleré, il s'ensuit, que l'espace $gh$ doit effectivement etre un peu
+plus grand que l'espace $fg$, tout comme il arrivé dans la position $f'h'$ et cette circonstance nous pourroit bien servir a découvrir la
+veritable position de cette ligne, en effet on n'auroit qu'à chercher dans la premiere Figure la quantité de la droite $☉F$ et puisque la
+vitesse en $F$ seroit $=\surd\frac{2}{☉F}$ le rapport entre $\surd\frac{2}{☉F}:\surd\frac{2}{☉G}$ nous donneroit le veritable rapport de
+$f'g:gh'$ ou bien on auroit
+\[ f'g:gh'::\surd☉G:\surd☉F. \]
+Ayant deja trouvé la distance $☉G=v$ prenons la peine de chercher aussi la ligne $☉F$ et nous trouverons $\Log☉F=0.0184117$ d'ou nous tirons
+le rapport
+\[ \surd☉G:\surd☉F::1:1,01108; \]
+
+\page[33]{33}maintenant posons Fig.\ 2.\ l'angle $gfm=\zeta=81°.32'$ et soit l'angle que nous cherchons $fgf'=hgh'=\omega$ et nous aurons
+\[ gf'=\frac{gf\cdot\sn\zeta}{\sn(\zeta+\omega)}\text{ et }gh'=\frac{gh}{\cs\omega} \]
+dont puisque $fg=gh$ nous aurons cette proportion
+\begin{multline*}
+gf':gh'::\frac{\sn\zeta}{\sn(\zeta+\omega)}:\frac{1}{\cs\omega}=1:\frac{\sn(\zeta+\omega)}{\sn\zeta\,\cs\omega}=1:1+\frac{\cs\zeta\,\sn\omega}{\sn\zeta\,\cs\omega}=1:\\
+1+\frac{\tg\omega}{\tg\zeta}
+\end{multline*}
+de là nous aurons cette proportion
+\[ 1:1,01108::1:1+\frac{\tg\omega}{\tg\zeta} \]
+et partant
+\[ \frac{\tg\omega}{\tg\zeta}=0,01108 \]
+d'ou nous tirons l'angle $\omega=4°.15'$, donc l'angle $☉gh$ qui étoit auparavant $5°.42'$\note{On p.~29 the angle $☉gh$ is $5°59'$, the
+difference of $100°.48'$ and $94°.49'$.} étant augmenté de cet angle devient $=9°.57'$ et partant l'angle $☉GH=\psi=14°$ a peu près, d'ou la
+distance du perihelie au Soleil seroit $=0.059729$ ou a peu près $=\frac{1}{16}$, ce qui approche deja beaucoup plus de la verité.
+
+XXIV. Cependant on voit bien, qu'on ne sçauroit beaucoup compter sur cette correction, et partant si l'on vouloit se servir avec succés de
+la methode ordinaire il faudroit choisir trois telles observations, qui fussent considerablement eloignées de celles que nous avons choisi.
+Pour cet effet une \page[34]{34}distance de huit jours pourroit bien etre suffisante, puisque alors les angles des intersections en $f$, $g$
+et $h$ deviendroient de $30°$ plus petits et par ce moyen on peut éviter l'embaras au quel nous avons été exposées. Mais cette methode a
+encore un autre inconvenient, que quand même l'orbite de la Comete seroit en effet une parabole, nous ne sçaurions jamais compter sur la
+justesse de la conclusion, que cette methode nous fourniroit, tant à cause de la methode même, qui laisse toujours quelque incertitude, qu'à
+cause des erreurs inévitables dans les observations, qui quelques petites qu'elles soient, dans chacune des trois observations, elles ne
+laissent pas de dévenir de grande consequence, en les joignant ensemble. Outre cela quand l'orbite trouvée, étant appliqué à d'autres
+observations ne se trouve pas assez bien d'accord, ce qui arrivera presqu'ordinairement, on se trouvera dans un nouvel embaras ne voyant
+point comme il faut s'y prendre pour la corriger. A cause de ces circonstances nous abandonnerons entierement cette Methode et nous
+proposerons une autre, ou l'on ne considere d'abord que deux observations fort proches entre elles, ou il s'agit de chercher seulement deux
+points comme $G$ et $H$ situés dans une parabole et puisque il est encore necessaire d'éviter les cas, ou la ligne $GH$ seroit a peu près
+perpendiculaire sur la direction $CH$ nous choisirons deux observations assez éloignées du terme du 4.\ Septembre. Dans cette vuë nous
+choisirons les observations du \page[35]{35}21.\ et 22.\ du mois d'Aout, comme nous exposerons dans la Section suivante.
+
+\begin{center}
+{\Large II.\ SECTION.}\\[4pt]
+{\large Recherches de toutes les paraboles qui satisfont aux deux observations du 21.\ et 22.\ du mois Aout.}
+\end{center}
+
+XXV. En considerant dans la 1.\ Figure,\note{In the margin: Tab. I. Fig. 1.} les directions $BG$ et $CH$ comme respondantes à nos deux
+observations de la Comete, il faut remarquer, que supposant la Comete au point $G$ pris a volonté, la distance $☉G$ nous donne d'abord la
+vitesse de la Comete, par la proprieté de la parabole alleguée ci dessus (XVI.), et partant aussi l'espace $GH$, qu'elle parcourt depuis la
+premiere observation jusqu'à la suivante, de là on sera en état de determiner la parabole, qui convient, à ce mouvement, ensuite si nous
+concevons que cette recherche ait été executée pour tous les points $G$, ou au moins pour plusieurs \sic{on}\note{Read « ou ».} quelques uns,
+on n'aura qu'à calculer de chacune le lieu de la Comete pour le tems de quelque autre observation tant anterieure que posterieure, pour voir
+lequel de ces differens points $G$ satisfait le mieux à l'observation actuelle. De cette maniere on trouvera la veritable parabole, en cas
+que l'orbite de la Comete soit de cette espece. Or quand même elle seroit ou une hyperbole ou ellipse peu differente de la parabole, le
+calcul devroit pourtant \page[36]{36}asses convenir, pourvû que la nouvelle observation ne soit pas trop eloigné des deux supposées. Au reste
+nous reiterons ici l'avertissement donné au commencement, que notre intention se borne ici uniquement à chercher seulement à peu près
+l'orbite de la Comete, puisque celà nous suffit, pour metre en usage, une toute autre methode, qui nous conduira à la veritable orbite de la
+Comete, et qui nous decouvrira même son tems periodique.
+
+XXVI. Voila donc les deux observations sur lesquelles rouleront nos recherches presentes:
+\begin{calc}{r@{\ }r|r|r}
+&&\text{Longit.}&\text{Latit. Austr.}\\
+\text{I. Aug.}&21^i.13^h.4'.55''&1^s.17°.1'.33''&5°.53'.46''\\
+\text{II.}\phantom{\text{ Aug.}}&22.12.29.26&1.18.18.24&6.26.25\\
+\text{differ.}&23.24.31&1.16.51&
+\end{calc}
+or pour ces momens on trouve tant le lieu que la distance du Soleil:
+\begin{calc}{l@{\ }r|c}
+&\text{Long. du }☉&\text{Log. Distance du }☉\\
+\text{Pour I.}&4^s.29°.6'.25''&0.004578\\
+\text{Pour II.}&5.0.2.54&0.004486\\
+&56.29&
+\end{calc}
+Puisque l'intervalle du tems exprimé en jours est $=0.975358$ si nous posons la juste mesure de ce tems $=t$, nous aurons
+$\Log t=\sic{0.9891640}-1.7644012=8.2247628$\note{Read $9.9891640$, the logarithm of $0.975358$ increased by 10.} et partant $t=0.016779$.
+
+\figureplace{Tab.~I, Fig.~3: the Sun ☉; the earth at $B$ and $C$; the directions $Bb$ and $Cc$ in the ecliptic, meeting backwards in $n$,
+and $B\beta$, $C\gamma$ above it, with the comet at $G$ and $H$ and its projections $g$, $h$}
+
+\page[37]{37}XXVII. Soit maintenant ☉ le lieu du Soleil, $B$ et $C$ les lieux de la terre pour la premiere observation et la suivante et
+posant $☉B=b$ et $☉C=c$, nous aurons $\Log b=0.004578$ et $\Log c=0.004486$ et l'angle $B☉C=\nu=56'.29''$. Tirons ensuite sur le plan de
+l'ecliptique selon les longitudes de la Comete les droites $Bb$ et $Cc$ et nommant les angles $☉Bb=B$ et $☉Cc=C$ nous trouverons comme il
+suit:
+\begin{calc}{r@{}r}
+\text{de Longit. }B☉={}&4^s.29°.6'.25''\\
+\text{soust. Longit. }Bb={}&1.17.1.33\\ \cline{2-2}
+B={}&102.4.52\\[6pt]
+\text{de Longit. }C☉={}&5^s.0°.2'.54''\\
+\text{Long. }Cc={}&1.18.18.24\\ \cline{2-2}
+C={}&101.44.30
+\end{calc}
+Tirons de plus selon les latitudes de la Comete les droites $B\beta$ et $C\gamma$, et nommant les angles
+\[ bB\beta=\beta\text{ et }cC\gamma=\gamma \]
+nous aurons
+\[ \beta=5°.53'.46''\text{ et }\gamma=6°.26'.25''; \]
+or les plans $\beta Bb$ et $\gamma Cc$ seront pérpendiculaires a l'ecliptique.
+
+XXVIII. Soit le point $n$, l'intersection des droites $Bb$ et $Cc$ et nous aurons cet angle
+\[ n=1°.16'.51''\text{ et }B+\nu=C+n=103°.1'.23''. \]
+\page[38]{38}Donc pour trouver le point $n$, nous pourrons nous servir des formules données ci dessus, sçavoir
+\[ Bn=\frac{c\cdot\sn C}{\sn n}-\frac{b\cdot\sn(B-n)}{\sn n}\text{ et }Cn=\frac{c\cdot\sn(C+n)}{\sn n}-\frac{b\cdot\sn B}{\sn n} \]
+dont le calcul sera:
+\begin{calc}{r@{}r@{\qquad}r@{}r}
+\Log b={}&0.0045780&\Log c={}&0.0044860\\
+\Log\sn n={}&8.3493337&\Log\sn n={}&8.3493337\\ \cline{2-2}\cline{4-4}
+&1.6552443&&1.6551523\\
+\Log\sn(B-n)={}&9.9922381&\Log\sn C={}&9.9908160\\
+\Log\sn B={}&9.9902733&\Log\sn C+n={}&9.9886845\\ \cline{2-2}\cline{4-4}
+\Log\frac{b\cdot\sn(B-n)}{\sn n}={}&1.6474824&\Log\frac{c\cdot\sn C}{\sn n}={}&1.6459683\\
+\Log\frac{b\cdot\sn B}{\sn n}={}&1.6455176&\Log\frac{c\cdot\sn(C+n)}{\sn n}={}&1.6438368\\[9pt]
+\frac{c\cdot\sn C}{\sn n}={}&44.25561&\frac{c\cdot\sn(C+n)}{\sn n}={}&44.03894\\
+\frac{b\cdot\sn(B-n)}{\sn n}={}&44.41016&\frac{b\cdot\sn B}{\sn n}={}&44.20970\\ \cline{2-2}\cline{4-4}
+Bn={}&-0.15455&Cn={}&-0.17076
+\end{calc}
+d'ou l'on voit que le point $n$ tombe en arriere, donc decrivant la Figure conformement à ce cas nous aurons $Bn=0.15455$ et $Cn=0.17076$.
+
+XXIX. Considerons maintenant dans la direction\note{In the margin: Tab. I. Fig. 3.} $B\beta$ un point $G$ comme s'il étoit le vrai lieu de
+la Comete, pour la premiere observation, d'ou ayant baissé la perpendiculaire $Gg$ et tiré les droites $☉g$ et $☉G$, posons l'angle $B☉g=G$
+pour avoir dans le triangle $B☉g$ tous les angles, sçavoir $☉Bg=B=102°.4'.52''$, $B☉g=G$ et $☉gb=B+G$, \page[39]{39}avec le coté $☉B=b$
+d'ou l'on trouve
+\[ ☉g=\frac{b\cdot\sn B}{\sn(B+G)}\text{ et }Bg=\frac{b\cdot\sn G}{\sn(B+G)} \]
+et partant $Gg=Bg\cdot\tg\beta$, de plus nommant l'angle $g☉G=\eta$ nous aurons
+$\tg\eta=\frac{Gg}{☉g}=\frac{\tg\beta\cdot\sn G}{\sn B}$ et enfin la distance $☉G=☉g\cdot\se\eta$.
+
+XXX. Ayant trouvé la distance $☉G$, le mouvement dans une parabole, nous donne d'abord la vitesse de la Comete au point
+$G=\surd\frac{2}{☉G}$, avec la quelle la Comete decrira dans le tems $=t$ l'espace $=t\surd\frac{2}{☉G}$, au quel par consequent doit donc
+etre égal l'espace $GH$, que la Comete parcourt actuellement dans cette intervalle de tems.
+
+XXXI. Voila donc a quoi se reduit notre presente recherche, il s'agit de trouver dans la direction $C\gamma$ le point $H$ en sorte que
+l'espace $GH$ devient égal à la quantité trouvé $t\surd\frac{2}{☉G}$. Car puisque le tems n'est que d'un jour et que la Comete est encore
+fort eloigné du Soleil, il est permis de supposer, que tout l'espace $GH$ est parcouru avec la même vitesse; car quoique en effet le
+mouvement soit acceleré et partant l'espace decrit un peu plus grand, il faut considerer, que la Comete à cause de la courbure de son chemin,
+parcourt aussi actuellement une espace plus grand, que la ligne droite $GH$. Au reste il est clair, qu'à moins que la ligne $GH$ ne soit pas
+perpendiculaire a $C\gamma$ on \page[40]{40}trouvera une double position pour la ligne $GH$; or il est évident qu'il faut prendre ici celle
+ou l'angle $CHG$ devient obtuse puisque la Comete s'est tres visiblement approchée de la terre.
+
+\figureplace{Tab.~I, Fig.~4: Fig.~3 with the perpendicular $ge$ to $Cc$, $eE$ equal and parallel to $gG$, and the perpendiculars $EI$ and
+$GI$ to $C\gamma$}
+
+XXXII. Or pour trouver à present ce point $H$, on s'y prendra de la maniere suivante:
+
+1.) Ayant la ligne $gG$ perpendiculaire au plan de l'ecliptique, qu'on tire du point $g$ à la droite $Cc$ la perpendiculaire $ge$ et on aura
+\[ ge=ng\cdot\sn n\text{ et }ne=ng\cdot\cs n. \]
+
+2.) Du point $e$ on éleve dans le plan $cC\gamma$ la perpendiculaire $eE=gG$ à fin que la droite $GE$ tombe perpendiculairement sur le plan
+\sic{$cCG$}, de ce point $E$ tirons sur la ligne $C\gamma$ la perpendiculaire $EI$\note{The plane is $cC\gamma$, named just before; $G$ does
+not lie in the plane to which $GE$ is perpendicular.} et nous aurons à calculer, ces deux formules:
+\[ CI=Ce\cdot\cs\gamma+Gg\,\sn\gamma \]
+et l'autre
+\[ EI=Ce\cdot\sn\gamma-Gg\,\cs\gamma. \]
+
+3.) Ayant trouvé ce point, il est clair que la droite $GI$ sera perpendiculaire a la droite $C\gamma$, or nommant l'angle $EGI=\varepsilon$
+nous aurons
+\[ \tg\varepsilon=\frac{EI}{GE}=\frac{EI}{ge}\text{ et }GI=eg\cdot\se\varepsilon. \]
+
+4.) Or connoissant la ligne $GH$, posons l'angle $IGH=\delta$ et nous aurons $\cs\delta=\frac{GI}{HG}$ ou bien $\se\delta=\frac{GH}{GI}$ et
+de la l'espace $IH=HG\cdot\sn\delta$.
+
+\page[41]{41}5.) Retranchant cet espace $IH$ de la ligne $CI$ il nous reste $CH$, et baissant de $H$ sur $Cc$ la perpendiculaire $Hh$ nous
+aurons
+\[ Hh=CH\cdot\sn\gamma\text{ et }Ch=CH\cdot\cs\gamma. \]
+
+6.) Ayant tiré la droite $gh$ nommant l'angle. $egh=\Lambda$ nous aurons
+\[ \tg\Lambda=\frac{eh}{ge}\text{ et }hg=ge\cdot\se\Lambda, \]
+or $eh=ne-Cn-Ch$. Et enfin on aura l'angle $Bgh=90°-n-\Lambda$ ou bien l'angle $hgb=90°+n+\Lambda$
+
+XXXIII. Ayant établi ces regles, on n'a qu'à choisir quelques valeurs pour l'angle $G$ entre les quelles on estime que la verité soit
+comprise. Or quand on n'a aucune raison de faire cette estime, on n'a qu'à supposer d'abord pour $G$ deux angles assez differens entre eux et
+de faire l'application de chacune à une troisieme observation et de là on tirera aisément des limites plus proches. Mais pour n'étre pas trop
+prolixe, nous avons lieu de soupçonner, que ces trois valeurs s'approchent de la verité, dont la premiere, est $28°.30'$ la seconde
+$G=\sic{20°.30'}$,\note{Read $29°.30'$, the value used in the second column of p.~42.} et la troisieme $G=30°.0'$ d'ou nous formerons trois
+hypotheses, pour chacune desquelles nous ferons le calcul, que nous venons d'enseigner.
+
+\hd{\page[42]{42}I. Calcul pour trouver l'espace GH (XXX.)}
+
+\begin{calc}{r@{}r@{\quad}r@{\quad}r}
+&\text{I. Hypothese.}&\text{II. Hypothese.}&\text{III. Hypoth.}\\
+\text{l'angle }B☉G=G={}&28°.30'&={}29°.30'&={}30°.0'\\
+\text{l'angle }B={}&102.5&={}102.5&={}102.5\\ \cline{2-4}
+B+G={}&130.35&={}131.35&={}132.5\\
+\text{compl. de }B={}&77.55&={}77.55&={}77.55\\
+☉gB={}&49.25&={}48.25&={}47.55\\
+\hline\Log b={}&0.0045780&={}0.0045780&={}0.0045780\\
+L\,\sn B+G={}&9.8805052&={}9.8738965&={}9.8705039\\ \cline{2-4}
+&0.1240728&0.1306815&0.1340741\\
+L\,\sn B={}&9.9902697&={}9.9902697&={}9.9902697\\
+L\,\sn G={}&9.6786629&={}9.6923388&={}9.6989700\\ \cline{2-4}
+L☉g={}&0.1143425&={}0.1209512&={}0.1243438\\
+LBg={}&9.8027357&={}9.8230203&={}9.8330441\\
+L\,\tg\beta={}&9.0139799&={}9.0139799&={}9.0139799\\ \cline{2-4}
+LGg={}&8.8167156&={}8.8370002&={}8.8470240\\
+L☉g={}&0.1143425&={}0.1209512&={}0.1243438\\ \cline{2-4}
+L\,\tg\eta={}&8.7023731&={}8.7160490&={}8.7226802\\
+G☉g=\eta={}&2°.53'.6''&={}2°.58'.37''&={}3°.1'.22''
+\end{calc}
+
+\page[43]{43}\begin{calc}{r@{}r@{\quad}r@{\quad}r}
+L\,\cs\eta={}&9.9994492&={}9.9994135&={}9.9993953\\
+L☉g={}&0.1143425&={}0.1209512&={}0.1243438\\ \cline{2-4}
+L☉G={}&0.1148933&={}0.1215377&={}0.1249485\\
+L2={}&0.3010300&={}0.3010300&={}0.3010300\\ \cline{2-4}
+L\frac{2}{☉G}={}&0.1861367&={}0.1794923&={}0.1760815\\
+L\surd\frac{2}{☉G}={}&0.0930683&={}0.0897461&={}0.0880407\\
+Lt={}&8.2247628&={}8.2247628&={}8.2247628\\ \cline{2-4}
+L.GH={}&8.3178311&={}8.3145089&={}8.3128035
+\end{calc}
+
+\hd{II. Calcul pour trouver le point H voyez (XXXI.).}
+
+\begin{calc}{r@{}r@{\quad}r@{\quad}r}
+Bg={}&0.63494&={}0.66530&={}0.68084\\
+Bn={}&0.15455&={}0.15455&={}0.15455\\ \cline{2-4}
+ng={}&0.78949&={}0.81985&={}0.83539\\[6pt]
+\Log ng={}&9.8973466&={}9.9137344&={}9.9218893\\
+\Log\sn n={}&8.3493337&={}8.3493337&={}8.3493337\\
+\Log\cs n={}&9.9998915&={}9.9998915&={}9.9998915\\ \cline{2-4}
+L.eg={}&8.2466803&={}8.2630681&={}8.2712230\\
+L.ne={}&9.8972381&={}9.9136259&={}9.9217808\\[6pt]
+ne={}&0.78929&={}0.81965&={}0.83518\\
+Cn={}&0.17076&={}0.17076&={}0.17076\\ \cline{2-4}
+Ce={}&0.61853&={}0.64889&={}0.66442
+\end{calc}
+
+\page[44]{44}\begin{calc}{r@{}r@{\quad}r@{\quad}r}
+\Log Ce={}&9.7913608&={}9.8121711&={}9.8224427\\
+L\,\sn\gamma={}&9.0498670&={}9.0498670&={}9.0498670\\
+L\,\cs\gamma={}&9.9972506&={}9.9972506&={}9.9972506\\
+L.Gg={}&8.8167156&={}8.8370002&={}8.8470240\\ \cline{2-4}
+L.Ce\,\sn\gamma={}&8.8412278&={}8.8620381&={}8.8723097\\
+L.Ce\,\cs\gamma={}&9.7886114&={}9.8094217&={}9.8196933\\
+LGg\,\sn\gamma={}&7.8665826&={}7.8868672&={}7.8968910\\
+LGg\,\cs\gamma={}&8.8139662&={}8.8342508&={}8.8442746\\[6pt]
+Ce\,\cs\gamma={}&0.614626&={}0.644795&={}0.660227\\
+Gg\,\sn\gamma={}&0.007355&={}0.007707&={}0.007887\\ \cline{2-4}
+CI={}&0.621981&={}0.652502&={}0.668114\\[6pt]
+Ce\,\sn\gamma={}&0.069379&={}0.072784&={}0.074526\\
+Gg\,\cs\gamma={}&0.065158&={}0.068273&={}0.069867\\ \cline{2-4}
+IE={}&0.004221&={}0.004511&={}0.004659\\[6pt]
+L.IE={}&7.6254154&={}7.6542728&={}7.6682927\\
+L.ge={}&8.2466803&={}8.2630681&={}8.2712230\\ \cline{2-4}
+L\,\tg\varepsilon={}&9.3787351&={}9.3912047&={}9.3970697\\
+\varepsilon={}&13°.27'.6''&\varepsilon=13°.49'.43''&\varepsilon=14°.0'.34''
+\end{calc}
+
+\page[45]{45}\begin{calc}{r@{}r@{\quad}r@{\quad}r}
+L\,\cs\varepsilon={}&9.9879193&L\,\cs\varepsilon=9.9872260&L\,\cs\varepsilon=9.9868864\\
+Leg={}&8.2466803&={}8.2630681&={}8.2712230\\ \cline{2-4}
+L.GI={}&8.2587610&={}8.2758421&={}8.2843366\\
+L.GH={}&8.3178311&={}8.3145089&={}8.3128035\\ \cline{2-4}
+L\,\cs\delta={}&9.9409299&={}9.9613332&={}9.9715331\\
+L\,\sn\delta={}&9.6884419&={}9.6062443&={}9.5447137\\ \cline{2-4}
+L.IH={}&8.0062730&={}7.9207532&={}7.8575172\\[6pt]
+IH={}&0.010145&={}0.008332&={}0.007203\\
+CI={}&0.621981&={}0.652502&={}0.668114\\ \cline{2-4}
+CH={}&0.611836&={}0.644170&={}0.660911\\[6pt]
+L.CH={}&9.7866351&={}9.8090005&={}9.8201430\\
+L\,\sn\gamma={}&9.0498670&={}9.0498670&={}9.0498670\\
+L\,\cs\gamma={}&9.9972506&={}9.9972506&={}9.9972506\\ \cline{2-4}
+L.Hh={}&8.8365021&={}8.8588675&={}8.8700100\\
+L.Ch={}&9.7838857&={}9.8062511&={}9.8173936\\[6pt]
+Ch={}&0.60797&={}0.64011&={}0.65674\\
+Ce={}&0.61853&={}0.64889&={}0.66442\\ \cline{2-4}
+eh={}&0.01056&={}0.00878&={}0.00768\\[6pt]
+L.eh={}&8.0236639&={}7.9434945&={}7.8853612\\
+L.eg={}&8.2466803&={}8.2630681&={}8.2712230\\ \cline{2-4}
+L\,\tg\Lambda={}&9.7769836&={}9.6804264&={}9.6141382\\
+\Lambda={}&30°53'.45''&={}25°.35'.57''&={}22°.21'.23''
+\end{calc}
+
+\page[46]{46}\begin{calc}{r@{}r@{\quad}r@{\quad}r}
+L.eg={}&8.2466803&={}8.2630681&={}8.2712230\\
+L\,\cs\Lambda={}&9.9335390&={}9.9551289&={}9.9660646\\ \cline{2-4}
+\Log hg={}&8.3131413&={}8.3079392&={}8.3051584\\
+90°+n={}&91°.16'.51''&={}91°.16'.51''&={}91°.16'.51''\\
+\Lambda={}&30.53.45&={}25.35.57&={}22.21.23\\ \cline{2-4}
+hgb={}&122.10.36&={}116.52.48&={}113.38.14\\[6pt]
+hgb={}&122°.10'.36''&={}116.52.48&={}113.38.14\\
+☉gb={}&130.34.52&={}131.34.52&={}132.4.52\\ \cline{2-4}
+☉gh={}&8.24.16&={}14.42.4&={}18.26.38
+\end{calc}
+
+XXXIV. Ayant trouvé les lignes $Gg$ et $☉g$\note{In the margin: Tab. II. Fig. 5. In the scan, Figures 5 to 7 stand on Tab. I with
+Figures 1 to 4.} avec l'angle $G☉g=\eta$, et outre cela la ligne $gh$ avec l'angle $☉gh$ et la perpendiculaire $Hh$, il faut à présent
+chercher la position de l'orbite de la Comete, c'est a dire son inclinaison à l'ecliptique avec la ligne des noeuds. Pour cet effet
+continuons l'espace $HG$ jusqu'au plan de l'ecliptique en $N$ ou elle rencontre la ligne prolongé $hg$, maintenant nommons l'angle
+$GNg=\theta$ et nous aurons $\se\theta=\frac{GH}{gh}$, donc puisque l'angle
+$G☉g=\eta$, si nous posons $Gg=u$, nous aurons $☉g=u\,\ct\eta$ et $Ng=u\,\ct\theta$, joignons a présent la ligne $☉N$, qui est la ligne des
+noeuds et considerons le triangle $☉gN$ ou l'on connoit les deux cotés $☉g$ et $Ng$ avec l'angle externe $☉gh$ qui soit $=\omega$, donc
+posant l'angle $g☉N=r$ et l'angle $gN☉=s$, nous aurons $r+s=\omega$ et $\frac{r+s}{2}=\frac{\omega}{2}$
+
+\figureplace{Tab.~I, Fig.~5: the Sun ☉, the comet at $G$ and $H$ with the projections $g$, $h$; $HG$ and $hg$ produced to $N$ in the
+ecliptic, the line of nodes $☉N$ and the perpendicular $gp$ to it}
+
+\page[47]{47}Soit aussi la demi difference $\frac{s-r}{2}=\varkappa$ et on aura par la Trigonometrie
+\[ u(\ct\eta+\ct\theta):u(\ct\eta-\ct\theta)::\tg\tfrac{\omega}{2}:\tg\varkappa \]
+et partant
+\[ \tg\varkappa=\tg\tfrac{\omega}{2}\cdot\frac{\ct\eta-\ct\theta}{\ct\eta+\ct\theta}=\tg\tfrac{\omega}{2}\cdot\frac{\sn(\theta-\eta)}{\sn(\theta+\eta)}, \]
+d'ou l'on aura ensuite les angles
+\[ r=\tfrac{\omega}{2}-\varkappa\text{ et }s=\tfrac{\omega}{2}+\varkappa. \]
+Or l'angle $r$ nous decouvre d'abord la position de la ligne des noeuds $☉N$, car puisque la longitude $☉g=\text{Longit. }☉B+G$, la
+longitude de $☉N$ sera $=\text{Longit. }☉B+G-r$.
+
+XXXV. Du point $g$ tirons sur la ligne $☉N$ la perpendiculaire $gp$ et ayant joint la droite $Gp$, l'angle $Gpg$ donne l'inclinaison de
+l'orbite à l'ecliptique, qui soit $=i$. Or puisque
+\[ gp=☉g\,\sn r=u\,\ct\eta\,\sn r \]
+on aura
+\[ \tg i=\frac{1}{\ct\eta\,\sn r}=\frac{\tg\eta}{\sn r}. \]
+Enfin qu'on cherche encore les angles $G☉N$ et $GN☉$ par le moyen de ces formules:
+\[ \cs G☉N=\cs\eta\cdot\cs r;\ \cs GN☉=\cs\theta\,\cs s \]
+pour avoir l'angle $☉GH=G☉N+GN☉$; car à présent puisque nous connoissons non seulement la distance du point $G$ au Soleil $☉G$, mais aussi
+la position \page[48]{48}de la tangente $GH$, qui touche la parabole au point $G$, on determinera aisément la parabole.
+
+\figureplace{Tab.~I, Fig.~6: the parabola with the Sun, the perihelion $\Pi$ on the axis $\Pi\alpha$, the points $G$, $H$ and the two nodes
+on the line $N$}
+
+XXXVI. Soit donc $☋GH\Pi$ la parabole,\note{In the margin: Tab. II. Fig. 6.} que nous cherchons, la droite $\Pi☉\alpha$ son axe, $\Pi$ le
+perihelie et la droite $☉N$ la ligne des noeuds et puisque nous venons de trouver la distance $☉G=v$ et l'angle $☉GH=\psi$, on sçait par la
+proprieté de la parabole,
+
+1.) que l'angle $\alpha☉G$ est le double de l'angle $☉GH$ ou bien $\alpha☉G=2\psi$ et partant l'angle $\Pi☉G=180°-2\psi$, qui est l'anomalie
+du point $G$.
+
+2.) La distance du perihelie au Soleil se trouve aussi $☉\Pi=v\,\sn\psi^2$, d'ou l'on tire le demiparametre $=2v\,\sn\psi^2$. Enfin ayant
+trouvé ci dessus l'angle $G☉N$, nous connoissons la position de la ligne $☉N$ par rapport à la parabole, et puisque nous connoissons aussi,
+sa position dans l'ecliptique avec l'inclinaison $i$, l'orbite de la Comete est entierement determinée, pourvû qu'on remarque, que la marche
+de la Comete se fait suivant l'ordre des signes de ☋ par $G$ \textit{a} $\Pi$ et que le point ☋ est son noeud descendant, ou la Comete est
+descendu, dans la partie meridionale du ciel.
+
+\hd{\page[49]{49}XXXVII. III. Calcul pour la détermination des orbites paraboliques et de leurs situations par rapport à l'ecliptique.}
+
+\begin{calc}{r@{}r@{\quad}r@{\quad}r}
+\Log GH={}&8.3178311&={}8.3145089&={}8.3128035\\
+Lgh={}&8.3131413&={}8.3079392&={}8.3051584\\ \cline{2-4}
+L\,\cs\theta={}&9.9953102&={}9.9934303&={}9.9923549\\[6pt]
+\theta={}&8°.24'.18''&={}9°.56'.27''&={}10.43.9\\
+\eta={}&2.53.6&={}2.58.37&={}3.1.22\\ \cline{2-4}
+\theta+\eta={}&11.17.24&={}12.55.4&={}13.44.31\\
+\theta-\eta={}&5.31.12&={}6.57.50&={}7.41.47\\
+\tfrac12\omega={}&4.12.8&={}7.21.2&={}9.13.19\\[6pt]
+L\,\tg\tfrac12\omega={}&8.8661361&={}9.1105894&={}9.2104750\\
+L\,\sn(\theta-\eta)={}&8.9831444&={}9.0836594&={}9.1268575\\ \cline{2-4}
+&7.8492805&={}8.1942488&8.3373325\\
+L\,\sn(\theta+\eta)={}&9.2917572&={}9.3493796&={}9.3757538\\ \cline{2-4}
+L\,\tg\varkappa={}&8.5575233&={}8.8448692&={}8.9615787
+\end{calc}
+
+\page[50]{50}\begin{calc}{r@{}r@{\quad}r@{\quad}r}
+\varkappa={}&2°.4'.3''&={}4°.0'.7''&={}5°.13'.48''\\
+\tfrac12\omega={}&4.12.8&={}7.21.2&={}9.13.19\\ \cline{2-4}
+s={}&6.16.11&={}11.21.9&={}14.27.7\\
+r={}&2.8.5&={}3.20.55&={}3.59.31\\
+G={}&28.30.0&={}29.30.0&={}30.0.0\\ \cline{2-4}
+G-r={}&26.21.55&={}26.9.5&={}26.0.29\\
+\sic{\text{Log.}}☉B={}&10^s.29.6.25&10^s.29.6.25&10^s.29.6.25\\ \cline{2-4}
+\sic{\text{Log.}}☋={}&11.25.28.20&={}11.25.15.30&={}11.25.6.54\\[6pt]
+L\,\tg\theta={}&9.1695461&={}9.2436888&={}9.2771471\\
+L\,\sn s={}&9.0382585&={}9.2941235&={}9.3971887\\ \cline{2-4}
+L\,\tg i={}&10.1312876&={}9.9495653&={}9.8799584\\
+i={}&53°.31'.53''&={}41°.40.50''&={}37°.10'.50''\\
+\Log\cs r={}&9.9996984&={}9.9992579&={}9.9989450\\
+\Log\cs\eta={}&9.9994492&={}9.9994135&={}9.9993953\\ \cline{2-4}
+L.\,\cs G☉N={}&9.9991476&={}9.9986714&={}9.9983403\\[6pt]
+\Log\cs s={}&9.9973946&={}9.9914191&={}9.9860356\\
+\Log\cs\theta={}&9.9953102&={}9.9934303&={}9.9923549\\ \cline{2-4}
+L.\,\cs GN☉={}&9.9927048&={}9.9848494&={}9.9783905\\
+G☉N={}&3°.35'.20''&={}4°.28'.46''&={}5°.0'.21''\\
+GN☉={}&10.28.21&={}15.2.47&={}17.55.30\\ \cline{2-4}
+\psi=☉GH={}&14.3.41&={}19.31.33&={}22.55.51\\
+\alpha☉G={}&28.7.22&={}39.3.6&={}45.51.42\\
+\Pi☉G={}&151.52.38&={}140.56.54&={}134.8.18\\
+G☉N={}&3.35.20&={}4.28.46&={}5.0.21\\ \cline{2-4}
+\Pi☉N={}&155.27.58&={}145.25.40&={}139.8.39
+\end{calc}
+\note{« Log. » twice for « Long. »: the longitudes of $☉B$ and of the descending node.}
+
+\page[51]{51}\begin{calc}{r@{}r@{\quad}r@{\quad}r}
+\Log\sn\psi={}&9.3855372&={}9.5240478&={}9.5906408\\
+2L.\,\sn\psi={}&8.7710744&={}9.0480956&={}9.1812816\\
+Lv={}&0.1148933&={}0.1215377&={}0.1249485\\ \cline{2-4}
+L☉\Pi={}&8.8859677&={}9.1696333&={}9.3062301\\
+L2={}&0.3010300&={}0.3010300&={}0.3010300\\ \cline{2-4}
+L2☉\Pi={}&9.1869977&={}9.4706633&={}9.6072601\\
+L\surd b={}&9.5934988&={}9.7353316&={}9.8036301\\ \cline{2-4}
+Lb\surd b={}&8.7804965&={}9.2059949&={}9.4108902\\
+b={}&0.153815&={}0.295572&={}0.404818\\
+☉\Pi={}&0.076907&={}0.147786&={}0.202409
+\end{calc}
+
+XXXVIII. Il ne reste donc, qu'à trouver le tems ou la Comete a dû passer par son Perihelie, pour cet effet sachant le tems, ou la Comete a
+été en $G$, on n'a qu'à chercher le tems, qu'elle met à parcourir l'espace de $G$ et $\Pi$, qui etant proportionel à l'aire du Secteur
+$\Pi☉G$, si nous exprimons ce tems selon la maniere expliqué ci dessus et que nous posions ce tems $=t$, on sçait par la Theorie, que la
+double aire $\Pi☉G$ divisé par $\surd b$, sera égale à cette mesure du tems $t$. Tout revient donc à trouver l'aire du Secteur $\Pi☉G$.
+
+XXXIX. Que la lettre $S$ exprime cette aire $\Pi☉G$ que nous cherchons, et posons l'anomalie ou l'angle $\Pi☉G=\Phi$ et la distance $☉G=v$,
+et nous aurons $2S=\int vvd\Phi$, de sorte que $t=\frac{2S}{\surd b}$, or \page[52]{52}par la nature de la Parabole on a
+\[ v=\frac{b}{1+\cs\Phi}=\frac{b}{2\,\cs\frac{\Phi}{2}^2}, \]
+de sorte qu'il faut integrer cette formule
+\[ 2S=\frac{bb}{4}\int\frac{d\Phi}{\cs\frac{\Phi}{2}^4}, \]
+posons pour cet effet $\tg\frac12\Phi=u$, pour avoir
+\[ \sn\tfrac12\Phi=\frac{u}{\surd(1+uu)}\text{ et }\cs\tfrac12\Phi=\frac{1}{\surd(1+uu)} \]
+mais differentiant $\sn\frac12\Phi$ nous aurons
+\[ \tfrac12d\Phi\cdot\cs\tfrac12\Phi=\frac{du}{(1+uu)^{\frac32}}=\frac{d\Phi}{2\surd(1+uu)} \]
+d'ou l'on tire
+\[ d\Phi=\frac{2du}{1+uu},\text{ or }\cs\tfrac12\Phi^4=\frac{1}{(1+uu)^2}, \]
+par consequent
+\[ 2S=\frac{bb}{2}\int du(1+uu)=\frac{bb}{2}(u+\tfrac13u^3). \]
+Et pour le tems que nous cherchons nous aurons
+\[ t=\frac{b\surd b}{2}(u+\tfrac13u^3). \]
+
+XL. Ajustons cette formule ensorte, qu'elle nous donne d'abord le tems exprimé en jours. Soit donc le nombre des jours $=N$ et puisque nous
+avons vû ci dessus que
+\[ \Log t=\Log N-1,7644012=L\frac{b\surd b}{2}+L(u+\tfrac13u^3), \]
+\page[53]{53}nous aurons
+\[ \Log N=1,7644012+L\frac{b\surd b}{2}+\Log u(1+\tfrac13u^2). \]
+Cherchons donc d'abord la quantite $C$, telle que
+\[ \Log C=1,764402+\Log\frac{b\surd b}{2} \]
+et nous aurons $N=C(u+\frac13u^3)$ ou $N$ marque le tems depuis $\Pi$ en \sic{$N$} exprimé en jours.\note{Read « en $G$ »: $N$ is the number of days, $G$ the place of the comet.}
+
+\hd{IV. Calcul pour trouver le tems du passage par le Perihelie.}
+
+XLI.
+
+\begin{calc}{r@{}r@{\quad}r@{\quad}r}
+\Log b\surd b={}&8.7804965&={}9.2059949&={}9.4108902\\
+\Log2={}&0.3010300&={}0.3010300&={}0.3010300\\ \cline{2-4}
+&8.4794665&={}8.9049649&={}9.1098602\\
+&1.7644012&={}1.7644012&1.7644012\\ \cline{2-4}
+LC={}&0.2438677&={}0.6693661&={}0.8742614\\[6pt]
+\text{L'anom. }\Phi=\Pi☉G={}&151°.52'.38''&={}140°.56'.54''&={}134°.8'.18''\\
+\text{donc }\tfrac12\Phi={}&75.56.19&={}70.28.27&={}67.4.9\\[6pt]
+\Log\tg\tfrac12\Phi={}&0.6012506&={}0.4502294&={}0.3736074\\
+\Log C={}&0.2438677&={}0.6693661&={}0.8742614\\ \cline{2-4}
+\Log Cu={}&0.8451183&={}1.1195955&={}1.2478688\\
+\Log u^2={}&1.2025012&={}0.9004588&={}0.7472148\\ \cline{2-4}
+\Log Cu^3={}&2.0476195&={}2.0200543&={}1.9950836\\
+\Log3={}&0.4771213&={}0.4771213&={}0.4771213\\ \cline{2-4}
+\Log\tfrac13Cu^3={}&1.5704982&={}1.5429330&={}1.5179623
+\end{calc}
+
+\page[54]{54}\begin{calc}{r@{}r@{\quad}r@{\quad}r}
+Cu={}&7.00032&={}13.17029&={}17.69575\\
+\tfrac13Cu^3={}&37.19617&={}34.90864&={}32.95812\\ \cline{2-4}
+N={}&44.19649&={}48.07893&={}50.65387\\
+N={}&44^i.4^h.43'&={}48^i.1^h.53'&={}50^i.15^h.41\\
+\text{Aug.}={}&21.13.5&={}21.13.5&={}21.13.5\\ \cline{2-4}
+\text{Aug.}={}&65.17.48&={}69.14.58&={}71.28.46\\
+\text{partant}\quad&&&\\
+\text{Tems du Perih.}\quad&&&\\
+\text{Octob.}\quad&4^i.17^h.48'&={}8^i.14^h.58'&={}10^i.28^h.46'
+\end{calc}
+
+\begin{center}
+{\Large III.\ SECTION.}\\[4pt]
+{\large Parmi toutes les Paraboles de la Section precedente, on cherche celle, qui satisfait encore à quelque autre observation.}
+\end{center}
+
+XLII. Les trois hypotheses que nous venons de calculer renferment en effet une infinité de paraboles, parceque moyennant l'interpolation, il
+est aisé de determiner pour chaque angle $G$ compris entre les limites $28°,30'$, et $30°,0'$ la parabole qui lui convient. Et il faut bien
+remarquer que toutes ces paraboles satisfont également aux deux observations du 21 et 22 d'Aout. De là il est clair, que si l'on calcule de
+chacune de ces hypotheses le lieu de la Comete pour quelque autre tems, l'aberration du lieu observé sera tantot plus grande tantot plus
+petite, et en comparant bien les erreurs du calcul avec l'observation on sera en état de décider \page[55]{55}la quelle de toutes ces
+paraboles infinies, repond le mieux à l'observation proposé\sic{-} Et si la veritable orbite de la Comete étoit en effet une parabole il
+faudroit, que celle qu'on auroit trouvé par cette Methode satisfit également à toutes les observations, faites tant avant qu'après le
+perihelie. Mais si l'orbite n'est pas tout à fait une parabole, alors en faisant le calcul séparement pour plusieurs observations, on
+trouvera aussi differentes paraboles, et quand cela arrive, on sera en droit de conclure, que la vraie orbite de la Comete n'est pas une
+parabole.
+
+XLIII. Voyons donc à present comment il faut s'y prendre, pour calculer de chacune de nos trois hypotheses, le lieu du ciel ou la Comete
+devroit étre vuë à un tems proposé quelconque, et d'abord si le tems proposé tombe avant le tems de perihelie, il faut le soustraire du tems
+du perihelie. Soit donc cette intervalle de tems exprimé en jours $=N$ et l'on aura d'abord cette équation $N=C(u+\frac13u^3)$ comme nous
+avons vu dans la recherche du tems du perihelie. D'ou il s'agit de trouver la quantite $u$, qui est la tangente de la moitie de l'anomalie;
+qui convient au lieu de la Comete dans son orbite parabolique, pour le tems proposé. Cette recherche revient donc à la resolution de cette
+équation cubique
+\[ \frac{N}{C}=u+\tfrac13u^3\text{ \sic{on} bien }u^3=-3u+\frac{3N}{C}. \]
+\page[56]{56}Pour\note{Read « ou bien » before the second equation.} cet effet posons
+\[ u=\sqrt[3]{p}+\sqrt[3]{q}, \]
+pour avoir
+\[ u^3=p+q+3u\sqrt[3]{pq}; \]
+cette valeur étant substitué nous donne
+\[ p+q+3u\sqrt[3]{pq}=-3u+\frac{3N}{C} \]
+d'ou il est clair que
+\[ 1°.\ \sqrt[3]{pq}=-1\text{ et }2^{\text{do}}.\ p+q=\frac{3N}{C}, \]
+de là on voit, que $pq=-1$, donc posant $p=\sic{-}\tg\alpha$ on aura $q=-\ct\alpha$ et\note{Read $p=\tan\alpha$: then $pq=-1$ and
+$p+q=\tan\alpha-\cot\alpha$, as the text goes on.} partant l'autre équation devient $\tg\alpha-\ct\alpha=\frac{3N}{C}$ ou bien
+\[ \frac{\sn\alpha^2-\cs\alpha^2}{\sn\alpha\,\cs\alpha}=-\frac{2\cdot\cs2\alpha}{\sn2\alpha}=-2\,\ct2\alpha=\frac{3N}{C}=2\,\ct(180°-2\alpha) \]
+de sorte que $\ct(180°-2\alpha)=\frac{3N}{2C}$, posant donc $180°-2\alpha=2\mu$ pour avoir $\ct2\mu=\frac{3N}{2C}$, d'ou l'on trouvera
+aisément l'angle $\mu$ et ensuite on aura $p=\ct\mu$ et $q=-\tg\mu$, qu'on cherche une autre angle $\nu$ de sorte que
+\[ \tg\nu=\sqrt[3]{\tg\mu}\text{ pour avoir} \]
+\[ \sqrt[3]{p}=\ct\nu\text{ et }\sqrt[3]{q}=-\sqrt[3]{\tg\mu}=-\tg\nu \]
+et partant notre quantité cherché
+\[ u=\ct\nu-\tg\nu=\frac{\cs\nu^2-\sn\nu^2}{\sn\nu\,\cs\nu}=\frac{2\,\cs2\nu}{\sn2\nu}=2\,\ct2\nu. \]
+
+\page[57]{57}Voila donc cette regle bien simple pour la resolution de notre équation cubique: $1°$.) Qu'on cherche un angle $\mu$ tel, que
+$\ct2\mu=\frac{3N}{2C}$; $2^{\text{do}}$.) de là on cherche l'angle $\nu$ tel que $\tg\nu=\sqrt[3]{\tg\mu}$ et $3^{\text{io}}$.) on aura
+$\sic{n}=2\,\ct2\nu$.\note{Read $u=2\cot2\nu$.}
+
+\figureplace{Tab.~I, Fig.~7: the parabola with the Sun ☉, the perihelion $\Pi$, the line of nodes $☉N$, the comet at $K$ and its projection
+$k$, the perpendiculars $KP$, $kP$ to $☉N$, and the earth $T$}
+
+XLIV. Ayant \sic{dont} trouvé la quantité $u$\note{In the margin: Tab. I. Fig. 7.} pour le tems proposé, soit $K$ le lieu de la Comete dans son
+orbite, et posant son anomalie ou l'angle $\Pi☉K=\Phi$, a cause de $\tg\frac12\Phi=u$, l'angle $\Phi$ sera connû, d'ou nous trouvons
+d'abord la distance
+\[ ☉K=v=\frac{b}{1+\cs\Phi}=\frac{b}{2\,\cs\frac12\Phi^2}. \]
+Ensuite en retranchant cette angle $\Pi☉K$ de l'angle $\Pi☉N$, on obtiendra l'angle $N☉K$ qui soit $=\xi$. Maintenant rapportant l'orbite de
+la Comete à l'ecliptique et y baissant du point $K$ la perpendiculaire $Kk$ et tirant à la ligne des noeuds $☉N$ les perpendiculaires $kP$ et
+$KP$, nous avons dans cette Figure la distance $☉K=v$ et l'angle $K☉N=\xi$, d'ou à cause de l'angle $KPk=i$ l'on tire $☉P=v\cdot\cs\xi$,
+$KP=v\cdot\sn\xi$, \sic{$PK$}${}=v\cdot\sn\xi\,\cs i$\note{Read $Pk$.} et $Kk=v\cdot\sn\xi\cdot\sn i$, et de là $\tg N☉k=\tg\xi\cdot\cs i$ or
+cette angle étant ajouté à la longitude du noeud $☉N$ donne la longitude heliocentrique de la Comete. Ensuite pour la latitude
+heliocentrique, on aura $\sn K☉k=\sn\xi\cdot\sn i$ et posant cette latitude $=\Lambda$, nous aurons la distance raccourcie
+$☉k=v\cdot\cs\Lambda$. Voila les formules \page[58]{58}suivantes qu'on doit calculer
+\begin{align*}
+&\text{I°.) }\tg N☉k=\tg\xi\cdot\cs i\\
+&\text{II°.) }\sn K☉k=\sn\lambda=\sn\xi\cdot\sn i\text{ et}\\
+&\text{III°.) }☉k=v\cdot\cs\Lambda.
+\end{align*}
+Apres cela on n'a qu'à chercher pour le même tems, le lieu de la terre avec sa distance au Soleil, \sic{pous} en conclure tant la longitude
+que la latitude geocentrique de la Comete; et outre celà encore si l'on veut sa distance à la terre. Pour cet effet ôtez la longitude de la
+terre $☉T$ de la longitude de la Comete $☉k$, pour avoir l'angle au Soleil $T☉k=S$ et soit la distance de la terre au Soleil $☉T=c$. Ensuite
+ayant tiré les droites $Tk$ et $TK$ nommons l'angle à la terre $☉Tk=T$ qui étant retranché de la longitude du Soleil donne la longitude
+geocentrique de la Comete; et soit enfin la latitude geocentrique de la Comete $KTk=l$, et on aura à calculer ces formules:
+\begin{align*}
+&\text{I°. Tang.}\,T=\frac{v\cdot\cs\Lambda\cdot\sn S}{c-v\cdot\cs\Lambda\cdot\cs S}.\\
+&\text{II°. Tang.}\,l=\frac{\tg\Lambda\cdot\sn T}{\sn S}\text{ et}\\
+&\text{III°. la distance }TK=\frac{v\,\sn\Lambda}{\sn l}.
+\end{align*}
+
+XLV. Il est bon de rémarquer ici, que toutes les determinations de ces paraboles ont été tirés de ces deux elemens, dont l'une est la distance
+de la Comete au Soleil $☉K=v$ et l'autre est l'angle \page[59]{59}$\psi=☉GH$, que cette ligne $☉K$ fait avec la tangente au point $G$, car de
+là on tire d'abord le \sic{demidiametre} $b=2v\cdot\sn\psi^2$ et l'anomalie $\Phi=180°-2\psi$ et partant $\frac12\Phi=90°-\psi$, de sorte que
+$\tg\frac12\Phi=u=\ct\sic{\tfrac12}\psi$,\note{Read $u=\cot\psi$, as in the formula for $t$ below; and « demiparametre » above, as on p.~48.} donc si nous posons le tems, pour arriver
+de $G$ au perihelie $=t$, qu'il faut entendre etre égal à un arc de cercle dont le rayon $=1$, le quel arc mesure le mouvement moyen du Soleil
+pour le même intervalle du tems, ce tems se peut fort commodement exprimer, par les deux élemens $v$ et $\psi$, en effet ayant
+$b=2v\,\sn\psi^2$ nous aurons $\frac{b\surd b}{2}=v\surd2v\,\sn\psi^3$ et par consequent le tems
+\[ t=v\surd2v\cdot\sn\psi^3(\ct\psi+\tfrac13\ct\psi^3)=v\surd2v\cdot\cs\psi(\text{si.}\,\psi^2+\tfrac13\cs\psi^{\uncertain{2}}) \]
+ou bien $t=v\surd2v\,(\cs\psi-\frac23\cs\psi^3)$ d'ou nous voyons, que la distance $v$ demeurant la même, l'angle $\psi=0$, donne le tems
+$t=\frac{v\surd2v}{3}$, or l'angle $\psi=90°$ donne le tems $t=0$, ce qui est une marque que le perihelie se trouve dans le point $G$ même.
+Cependant en augmentant l'angle $\psi$ au delà de 0 le \sic{temt} $t$ croit encore jusqu'au terme $\psi=45°$ ou le tems $t$ devient le plus
+grand possible, sçavoir $\frac{2v\surd v}{3}$ et ce n'est qu'au dela de ce terme de $45°$, que le tems $t$ va en diminuant. On peut encore
+donner une autre expression pour l'intervalle de tems $t$, qui paroit encore plus simple, car puisque
+\[ \cs\psi^3=\tfrac34\cs\psi+\tfrac14\cs3\psi \]
+on aura
+\[ t=\frac{v\surd v}{\surd2}(\cs\psi-\tfrac13\cdot\cs3\psi). \]
+
+\page[60]{60}XLVI. Apres ces explications, appliquons nos trois hypotheses à quelques observations actuellement faites, pour voir laquelle de
+ces hypotheses sera le mieux d'accord avec la verité. Mais après quelques essais, on se convaincra aisément que la troisieme hypothese
+s'ecarte trop de la verité, et partant pour nous dispenser d'un travail superflu, nous ne ferons le calcul que pour la premiere et la seconde
+hypothese. Or cela non obstant, on en pourra tirer une conclusion generale, fondé sur le raisonnement suivant: Puisque la seconde hypothese
+est fondé sur l'angle $G=29°,30'$ et la premiere sur l'angle $G=28°,30'$, qui surpasse celuilà de $1°$, concevons qu'il soit en general
+l'angle $G=28°,30'+x'$ position, qui nous represente une hypothese generale. Cela posé, si la premiere hypothese nous conduit à la longitude
+geocentrique de la Comete $=L$ et la seconde hypothese à $L+q$, puisque cet accroissement $q$ est causée par l'accroissement de $1°$ dans les
+hypotheses, on en peut conclure, que l'accroissement indeterminé de $x'$ produira un accroissement dans la longitude $=\frac{qx}{60}$, de
+sorte que pour l'hypothese generale, ou l'angle $G=28°\sic{+}30'+x'$, la longitude de la Comete doit etre $=L+\frac{qx}{60}$, par consequent on n'a,
+qu'à égaler cette longitude \sic{gerale}, à la \sic{latitude} observée,\note{Read « longitude generale, à la longitude observée ».} pour
+découvrir la veritable valeur de $x$, d'ou l'on connoitra parmi toutes les paraboles, qui conviennent aux observations de 21 et 22 d'Aout,
+celles qui conviennent aussi \page[61]{61}à une autre observation quelconque, or ce que nous venons de dire à l'egard de la longitude, doit
+s'entendre aussi de la latitude, comme nous ferons voir dans le calcul suivant.
+
+\hd{XLVII.\\ Calcul pour l'observation du 8 d'Aout.}
+
+\begin{center}Cette observation a été rapporté en sorte\end{center}
+\begin{calc}{r@{\quad}c@{\quad}c}
+\text{Tems moyen de Paris.}&\text{Longit. de la Comete.}&\text{Latitude de la Comete.}\\
+\text{d'Aout le }8,11^h.5'.7''&1^s.5°.24'.35''&1°.26'.26''
+\end{calc}
+pour ce tems on trouve la longitude du Soleil $4^s.16°.31'.14''$ et $\Log c=0,005701$, ou $c$ marque la distance du Soleil à la terre de sorte
+que $c=1,013214$
+\begin{calc}{r@{}r|r}
+&\text{I. Hypothese.}&\text{II. Hypothese.}\\
+\text{Oct.}\quad&4^i.17^h.48'&8^i.14^h.58'\\
+\text{Aout}\quad&8.11.5&8.11.5\\ \cline{2-3}
+\text{donc }N={}&57.6.43&61.3.53\\[6pt]
+N={}&57.27986&={}61.16180\\
+\Log N={}&1.7580018&={}1.7864803\\
+\Log\tfrac32={}&0.1760913&={}0.1760913\\ \cline{2-3}
+&1.9340931&={}1.9625716\\
+\Log C={}&0.2438677&={}0.6693661\\ \cline{2-3}
+L\,\ct2\mu={}&11.6902254&={}11.2932055\\
+2\mu={}&1°.10'.9''&={}2°.54'.52''\\
+\mu={}&0°.35'.4\tfrac12''&={}1.27.26
+\end{calc}
+
+\page[62]{62}\begin{calc}{r@{}r|r}
+L\,\tg\mu={}&8.0087377&={}8.4054966\\
+\tfrac13\Log\tg\mu={}&9.3362459&={}9.4684989\\
+\nu={}&12°.14'.15''&={}16°.23'.19''\\
+2\nu={}&24.28.30&={}32.46.38\\[6pt]
+\Log\ct2\nu={}&10.3417983&={}10.1911860\\
+\Log2={}&0.3010300&={}0.3010300\\ \cline{2-3}
+\Log u={}&10.6428283&={}10.4922160\\
+\tfrac12\Phi={}&77°.10'.41''&={}72°.9.15''\\[6pt]
+L\,\cs\tfrac12\Phi={}&9.3462003&={}9.4863693\\
+2L\,\cs\tfrac12\Phi={}&8.6924006&={}8.9727386\\
+L\tfrac b2={}&8.8859677&={}9.1696333\\ \cline{2-3}
+\Log☉\sic{L}=\Log v={}&0.1935671&={}0.1968947\\[6pt]
+\Pi☉N={}&155°.27'.58''&={}145°.25'.40''\\
+\Phi={}&154.21.22&={}144.18.30\\ \cline{2-3}
+N☉K=\xi={}&1.6.36&={}1.7.10\\[6pt]
+\Log\tg\xi={}&8.2872543&={}8.2909352\\
+L\,\cs i={}&9.7740659&={}9.8732415\\ \cline{2-3}
+\Log\tg N☉k={}&8.0613202&={}8.1641767\\[6pt]
+N☉k={}&0°.39'.35''&={}0°.50'.10''\\
+\text{Long. }☉N={}&11^s.25°.28'.20''&={}11^s.25°.15'.30''\\ \cline{2-3}
+\text{Long. Helior.}\quad&&\\
+\text{Comete}\quad={}&11.26.7.55&={}11.26.5.40
+\end{calc}
+\note{For $☉L$ read $☉K$, the distance $v$ of §.~XLIV.}
+
+\page[63]{63}\begin{calc}{r@{}r|r}
+\Log\sn\xi={}&8.2871727&={}8.2908523\\
+\Log\sn i={}&9.9053547&={}9.8228066\\ \cline{2-3}
+\Log\sn\Lambda={}&8.1925274&={}8.1136589\\
+\Lambda={}&0°.53'.33''&={}0°.44'.40''\\[6pt]
+\Log v={}&0.1935671&={}0.1968947\\
+\Log\sn\Lambda={}&8.1925274&={}8.1136589\\
+\Log\cs\Lambda={}&9.9999473&={}9.9999633\\ \cline{2-3}
+\Log v\,\sn\Lambda={}&8.3860945&={}8.3105536\\
+Lv\,\cs\Lambda={}&0.1935144&={}0.1968580\\[6pt]
+\text{Long. }☉k={}&11^s.26°.7'.55''&={}11^s.26°.\sic{5'.10''}\\
+\text{Long. }☉T={}&10.16.31.14&={}10.16.31.14\\ \cline{2-3}
+S=T☉k={}&39.36.41&={}39.33.56\\[6pt]
+\Log v\,\cs\Lambda={}&0.1935144&={}0.1968580\\
+\Log\sn S={}&9.8045327&={}9.8041125\\
+\Log\cs S={}&9.8867087&={}9.8869960\\ \cline{2-3}
+Lv\,\cs\Lambda\cdot\sn S={}&9.9980471&={}0.0009705\\
+Lv\cdot\cs\Lambda\cdot\cs S={}&0.0802231&={}0.0838540\\[6pt]
+\sic{\nu}\,\cs\Lambda\,\cs S={}&1.202883&={}1.212981\\
+c={}&1.013214&={}1.013214\\ \cline{2-3}
+\text{Denom.}={}&0.189669&={}0.199767
+\end{calc}
+\note{In the second column p.~62 has 11.26.5.40, which is the sum there and serves again on
+p.~66; here $5'.10''$ passes into $S$, which
+should be 39.34.26; the longitude on p.~64 would become 1.5.15.29 (not 1.5.14.53). — For $\nu\,\cs\Lambda\,\cs S$ read $v\,\cs\Lambda\,\cs S$.}
+
+\page[64]{64}\begin{calc}{r@{}r|r}
+Lv\cdot\cs\Lambda\cdot\sn S={}&9.9980471&={}0.0009705\\
+L\text{ Denom.}={}&9.2779986&={}9.3005238\\ \cline{2-3}
+\Log\tg T={}&-10.7200485&={}-10.7004467\\[6pt]
+T={}&100°.47'.13''&={}101°.16'.21''\\
+\text{Long. du }☉={}&4^s.16°.31'.14''&={}4^s.16°.31'.14''\\
+T={}&3.10.47.13&={}3.11.16.21\\ \cline{2-3}
+\text{Long. Geocent.}\quad&&\\
+\text{de la Comete}={}&1.5.44.1&={}1.5.14.53\\[6pt]
+\Log\tg\Lambda={}&8.1925801&={}8.1136956\\
+\Log\sn T={}&9.9922574&={}9.9915400\\ \cline{2-3}
+&8.1848375&={}8.1052356\\
+\Log\sn S={}&9.8045327&={}9.8041125\\ \cline{2-3}
+\Log\tg l={}&8.3803048&={}8.3011231\\
+l={}&1°.22'.30''&={}1°.8'.46''\\[6pt]
+\Log v\,\sn\Lambda={}&8.3860945&={}8.3105536\\
+\Log\sn l={}&8.3801384&={}8.3010751\\ \cline{2-3}
+L.\,TK={}&0.0059561&={}0.0094785\\
+TK={}&1.013809&={}1.022065
+\end{calc}
+
+XLVIII. Cherchons maintenant en general tant la longitude, que la latitude geocentrique de la Comete pour l'hypothese generale
+\[ G=28°,30'+x' \]
+\page[65]{65}et d'abord pour la longitude, nous aurons conformement à l'instruction donné ci dessus
+\[ L=1^s.5°.44'\text{ et }q=-29', \]
+partant la longitude en general sera
+\[ 1^s.5°.44-\frac{29\cdot x'}{60}=1^s.5°.44'-0,4833\cdot x'. \]
+De la même maniere pour la latitude, ayant
+\[ L=1°.22'.30''\text{ et }q=-824'', \]
+la latitude en general sera
+\[ =1°.22'.30''-\frac{824\cdot x}{3600}=1°.22'.30''-0,22888\cdot x''. \]
+Egalons à présent la longitude trouvée en general à l'observée, qui etoit $1^s.5°.25'$, pour avoir cette équation
+\[ 1^s.5°.44'-0,4833x'=1^s.5°.25', \]
+d'ou nous tirons $19=0,4833\cdot x'$ et partant $x=39'$. Or égalant la latitude generale à l'observée nous aurons cette équation
+\[ 1°.22'.30''-0,22888\cdot x''=1°.26'.26'', \]
+d'ou il suit
+\[ 236''=-0,22888\cdot x\text{ et }x=-1031''=-17'.11'' \]
+d'ou l'on voit, qu'en satisfaisant à la longitude, on s'ecarte tres considerablement de la latitude et reciproquement, donc s'il n'y a point
+de faute dans le calcul, ce seroit dejà une marque bien sûre, que l'orbite de la Comete ne sçauroit etre une parabole. Mais voyons encore,
+quelle seroit en general la \page[66]{66}longitude heliocentrique de la Comete. Pour cet effet ayant ici
+\[ L=11^s.26°.7'.55''\text{ et }q=-2'.15''=-135'', \]
+cette longitude en general sera
+\[ 11^s.26°.7'.55''-\frac{135\cdot x''}{3600} \]
+donc quand même $x$ monteroit à $40'$, la longitude heliocentrique de la premiere hypothese n'en seroit diminuée que de $1'.30''$. Or il
+semble qu'on doit ici negliger l'erreur de la latitude, puisque le moindre changement dans la ligne des noeuds, influe beaucoup sur la
+latitude, de sorte que pour satisfaire à l'observation du 8 d'Aout, il faut regarder comme la plus probable cette hypothese $G=29°.9'$ d'ou
+l'on trouve pour ce tems la longitude heliocentrique de la Comete $11^s.26°.6'.30''$.
+
+\hd{XLIX.\\ Calcul pour l'observation du 4 Septembre.}
+
+Pour ce tems nous avons vû, que le lieu de la Comete a été observée en sorte
+\begin{calc}{l@{\quad}l@{\quad}l}
+\text{Tems moyen de Paris.}&\text{Longitude.}&\text{Latitude.}\\
+\text{Sept. }4^i.13^h.36'.36'',&2^s.20°.53'.28'',&17°.49'.22''
+\end{calc}
+or pour ce tems on trouve le lieu du Soleil
+\[ =5^s.12°.41'.9''\text{ et }\Log c=0,003126 \]
+ou $c$ marque la distance du Soleil à la terre de sorte que $c=1,007224$
+
+\page[67]{67}\begin{calc}{r@{}r|r}
+&\text{I. Hypothese.}&\text{II. Hypothese.}\\
+\text{Octob.}\quad&4^i.17^h.48'&={}8^i.14^h.58'\\
+\text{Septemb.}\quad&4.13.37&={}4.13.37\\ \cline{2-3}
+N={}&30.4.11&={}34.1.21\\
+N={}&30.17430&={}34.05625\\[6pt]
+LN={}&1.4796372&={}1.5321967\\
+L\tfrac32={}&0.1760913&={}0.1760913\\ \cline{2-3}
+&1.6557285&={}1.7082880\\
+\Log C={}&0.2438677&={}0.6693661\\ \cline{2-3}
+\Log\ct2\mu={}&11.4118608&={}11.0389219\\
+2\mu={}&2°.13'.6''&2\mu=5°.13'.26''\\
+\mu={}&1.6.33&\mu=2.36.43\\[6pt]
+\Log\tg\mu={}&8.2869281&={}8.6591422\\
+L\,\tg\nu=\tfrac13\,\sic{\text{Long}}\,\tg\mu={}&9.4289760&={}9.5530474\\
+\nu={}&15°.1'.50''&={}19°.39'.45''\\
+2\nu={}&30.3'40&={}39.19.30\\[6pt]
+\Log\ct2\nu={}&10.2374915&={}10.0865998\\
+\Log2={}&0.3010300&={}0.3010300\\ \cline{2-3}
+\Log\tg\tfrac12\Phi={}&10.5385215&={}10.3876298\\
+\tfrac12\Phi={}&73°.51'.37''&={}67°.43'.32''
+\end{calc}
+
+\page[68]{68}\begin{calc}{r@{}r|r}
+\Log\cs\tfrac12\Phi={}&9.4440146&={}9.5786890\\
+2\,\Log\cs\tfrac12\Phi={}&8.8880292&={}9.1573780\\
+L\tfrac b2={}&8.8859677&={}9.1696333\\ \cline{2-3}
+\Log v=\Log☉K={}&9.9979385&={}0.0122553\\[6pt]
+\Pi☉N={}&155°.27'.58''&={}145°.25'.40''\\
+\Phi={}&147.43.14&={}135.27.4\\ \cline{2-3}
+N☉K=\xi={}&7.44.34&={}9.58.36\\[6pt]
+\Log\tg\xi={}&9.1334292&={}9.2452833\\
+\Log\cs i={}&9.7740659&={}9.8732415\\ \cline{2-3}
+\Log\tg N☉k={}&8.9074951&={}9.1185248\\
+N☉k={}&4°.37'.13''&={}7°.29'.4''\\
+\text{Long. }☉N={}&11^s.25°.28'.20''&={}11^s.25°.15'.30''\\ \cline{2-3}
+\text{Long. Helior. }☉k={}&0.0.5.33&={}\sic{0.3.14.34}\\[6pt]
+\sic{\text{Long.}}\,\sn\xi={}&9.1294515&={}9.2386660\\
+\Log\sn i={}&9.9053547&={}9.8228066\\ \cline{2-3}
+L\,\sn\Lambda={}&9.0348062&={}9.0614726\\
+\Lambda={}&6°.13'.12''&={}6°.36'.56''\\[6pt]
+\Log v={}&9.9979385&={}0.0122553\\
+L\,\sn\Lambda={}&9.0348062&={}9.0614726\\
+L\,\cs\Lambda={}&9.9974358&={}9.9970986\\ \cline{2-3}
+Lv\,\sn\Lambda={}&9.0327447&={}9.0737279\\
+Lv\,\cs\Lambda={}&9.9953743&={}0.0093539
+\end{calc}
+\note{« Long. » for « Log. », as on p.~67. — In the second column the sum of
+$7°.29'.4''$ and $11^s.25°.15'.30''$ is $0^s.2°.44'.34''$; the print has $30'$ too much, and the calculation goes on with it to p.~71. With the
+right sum $S=20°.3'.25''$ (not 20.33.25), and the second hypothesis gives the longitude 2.20.23.33 and the latitude 18.31.38 (not 2.20.42.0 and
+18.6.40); on pp.~70 and 71, $q$ becomes $-260'$, $-65'$ and $159'$ (not $-242'$, $-90'$ and $189'$), and $x=53'$ from the longitude,
+$1°.39'$ from the latitude (not $57'$ and $1°.11'.32''$). That the two do not agree remains true.}
+
+\page[69]{69}\begin{calc}{r@{}r|r}
+\text{Long }☉K={}&0^s.0°.5'.33''&={}0^s.3°.14'.34''\\
+\text{Long. }☉T={}&11.12.41.9&={}11.12.41.9\\ \cline{2-3}
+T☉k=S={}&17.24.24&={}20.33.25\\[6pt]
+\Log v\cdot\cs\Lambda={}&9.9953743&={}0.0093539\\
+L\,\sn S={}&9.4758916&={}9.5454780\\
+L\,\cs S={}&9.9796419&={}9.9714260\\ \cline{2-3}
+L.v\cdot\cs\Lambda\cdot\sn S={}&9.4712659&={}9.5548319\\
+Lv\cdot\cs\Lambda\cdot\cs S={}&9.9750162&={}9.9807799\\[6pt]
+v\cdot\cs\Lambda\,\cs S={}&0.944096&={}0.956709\\
+c={}&1.007224&={}1.007224\\ \cline{2-3}
+\text{Denom.}={}&0.063128&={}0.050515\\[6pt]
+Lv\cdot\cs\Lambda\cdot\sn S={}&9.4712659&={}9.5548319\\
+L\text{ Denom.}={}&8.8002220&={}8.7034204\\ \cline{2-3}
+\Log\tg T={}&10.6710439&={}10.8514115\\[6pt]
+T={}&77°.57'.37''&={}81°.59'.9''\\
+\text{Long. }☉={}&5^s.12.41.9&={}5^s.12.41.9\\
+T={}&2.17.57.37&={}2.21.59.9\\ \cline{2-3}
+\text{Long. Geoc. de la}\quad&&\\
+\text{Comete}={}&2.24.43.32&={}2.20.42.0
+\end{calc}
+
+\page[70]{70}\begin{calc}{r@{}r|r}
+\Log\tg\Lambda={}&9.0373704&={}9.0643740\\
+\Log\sn T={}&9.9903402&={}9.9957377\\ \cline{2-3}
+&9.0277106&={}9.0601117\\
+\Log\sn S={}&9.4758916&={}9.5454780\\ \cline{2-3}
+\Log\tg l={}&9.5518190&={}9.5146337\\
+l={}&19°.36'.40''&={}18°.6'.40''\\[6pt]
+Lv\,\sn\Lambda={}&9.0327447&={}9.0737279\\
+L\,\sn l={}&9.5258663&={}9.4925659\\ \cline{2-3}
+\Log TK={}&9.5068784&={}9.5811620\\
+TK={}&0.321276&={}0.381208
+\end{calc}
+
+L. Cherchons maintenant aussi la longitude et la latitude geocentrique en general, ou pour l'Hypothese $28°.30'+x'$, et pour la longitude nous
+aurons
+\[ L=2^s.24°.44'\text{ et }q=-4°.2'=-242' \]
+donc la longitude en general sera
+\[ 2^s.24°.44'-\frac{242\cdot x}{60}=2^s.24°.44'-4,03\cdot x'. \]
+De la même maniere pour la latitude ayant
+\[ L=19°.36'.40''\text{ et }q=-1°.30'=-90', \]
+la latitude en general sera
+\[ 19°.36'.40''-1,5\,x''. \]
+Egalons à présent la longitude trouvée à l'observée, \page[71]{71}qui etoit $2^s.20°.53'$, d'ou nous obtiendrons cette équation
+\[ 2^s.24°.44'-4,03\cdot x'=2^s.20°.53', \]
+d'ou nous tirons $231=4,03\cdot x$ et partant $x=57'$. Or égalant la latitude generale à l'observée nous aurons cette équation
+\[ 19°.36'.40''-1,5\cdot x=17°.49'.22'', \]
+dont
+\[ 6438=1,5\cdot x\text{ et }x=\sic{4292'}.=1°.11'.32'', \]
+donc\note{Read $4292''$.} pour cette observation aussi la longitude et la latitude ne sçauroient etre mises d'accord; mais ici l'aberration
+dans la latitude va dans le sens contraire, d'ou l'on est d'autant plus autorisée de conclure, qu'une orbite parabolique ne sçauroit satisfaire
+à ces differentes observations. Mais voyons encore, quelle seroit en general la longitude heliocentrique de la Comete. Pour cet effet ayant
+ici $L=0^s.0°.6'$ et $q=189$, nous aurons la longitude heliocentrique en general $=0^s.0°.6'+\frac{189x}{60}$ et partant en supposant
+$x=57'$, la longitude heliocentrique provient $=0^s.3°.6'$.
+
+\begin{center}
+\page[72]{72}{\LARGE SECONDE PARTIE.}\\[4pt]
+{\Large Sur le vrai mouvement de la Comete.}\\[8pt]
+{\Large PREMIERE SECTION.}\\[4pt]
+{\large Methode de trouver toutes les Sections Coniques, qui satisfont à deux observations quelquonques.}
+\end{center}
+
+LI. Nous avons vû, qu'on peut trouver une infinité de paraboles, qui satisfont à deux observations quelconques, et nous avons même trouvée
+moyen, de renfermer toutes ces paraboles dans une formule generale. Or maintenant nous admettrons toutes les Sections Coniques en general, pour
+expliquer le mouvement de notre Comete, d'ou l'on comprend aisément qu'en choisissant deux observations quelconques, il est toujours possible
+de leur satisfaire par une infinité infinie de \sic{section} coniques, puisque non seulement toutes les paraboles trouvées ci dessus, y sont
+comprises, mais outre celà chaque espece tant d'ellipse qu'hyperbole y doit étre admise, et partant quand nous reussirons de comprendre toutes
+ces infinies sections coniques, dans une formule generale, cette formule renfermera, deux quantités indeterminées, dont chacune peut etre prise
+à volonté, en sorte que chaque determination fournisse une certaine Section Conique, qui satisfait à deux observations proposées.
+
+\page[73]{73}LII. Or ayant choisi deux observations quelconques, pour trouver toutes les Sections Coniques, qui leurs satisfont, on peut
+supposer à volonté, la longitude heliocentrique de la Comete, tant pour l'une, que pour l'autre observation, et de là resulte, ce Probleme
+generale.
+
+\hd{Probleme.}
+
+Connoissant pour deux tems quelconques, tant la longitude que la latitude geocentrique de la Comete, par les observations, si l'on regarde
+outre celà comme données, les longitudes heliocentriques de la Comete pour l'une et l'autre observation; trouver la Section Conique, qui
+remplit ces conditions.
+
+\figureplace{Tab.~II, Fig.~8 (the plate is not in the scan)}
+
+LIII. Supposant le Soleil en ☉,\note{In the margin: Tab. II. Fig. 8.} soient sur le plan de l'ecliptique les points $A$ et $B$ les lieux de la
+terre pour la premiere et la seconde observation, et qu'on nomme les distances $☉A=a$, et $☉B=b$, or la difference des temps de ces deux
+observations étant reduite à sa juste mesure, comme nous avons enseigné ci dessus, soit $=t$, de sorte que si l'intervalle de ce tems exprimée
+en jours est $=N$, on a $lt=LN-1,7644012$ Ensuite qu'on tire sur le plan de l'ecliptique, les droites $Aa$ et $Bb$ qui représentent les
+longitudes observées de la Comete, et outre cela hors du plan de l'ecliptique, les droites $A\alpha$ et $B\beta$, selon les latitudes observées
+de la Comete, de sorte que les angles $\alpha Aa$ et $\beta Bb$ sont perpendiculaires au plan de l'ecliptique. Cela posée, qu'on ôte la
+longitude de la Comete, de \page[74]{74}celle du Soleil pour l'une et l'autre observation, pour avoir les angles $☉Aa=A$ et $☉Bb=B$, et les
+latitudes observées nous donnerons les angles $\alpha Aa=\alpha$ et $\beta Bb=\beta$.
+
+LIV. Qu'on tire à présent la droite $☉f$ en sorte, qu'elle représente la longitude heliocentrique pour la premiere observation, et de la même
+maniere soit $☉g$ cette longitude pour la seconde observation, et la difference entre ces deux longitudes nous donne d'abord l'angle $f☉g=o$ De
+plus ôtant la longitude de la terre, de la longitude heliocentrique de la Comete pour l'une et l'autre observation, on aura les angles:
+\[ A☉f=F\text{ et }B☉g=G, \]
+et de là on tire ceux-ci:
+\[ ☉fa=A+F\text{ et }☉gb=B+G, \]
+d'ou la resolution des triangles $☉Af$ et $☉Bg$ nous donne:
+\begin{align*}
+Af&=\frac{a\cdot\sn F}{\sn(A+F)},&☉f&=\frac{a\cdot\sn A}{\sn(A+F)}\\
+Bg&=\frac{b\cdot\sn G}{\sn(B+G)},&☉g&=\frac{b\cdot\sn B}{\sn(B+G)}
+\end{align*}
+élevant des points $f$ et $g$ sur le plan de l'ecliptique les perpendiculaires $Ff$ et $Gg$, les points $F$ et $G$ seront les lieux de la
+Comete, et partant nous aurons:
+\[ Ff=\frac{a\cdot\sn F\cdot\tg\alpha}{\sn(A+F)}\text{ et }Gg=\frac{b\cdot\sn G\cdot\tg\beta}{\sn(B+G)}, \]
+donc si nous tirons les droites $☉F$ et $☉G$ et que nous nommions les angles ou latitudes heliocentriques $f☉F=\zeta$, $G☉g=\eta$ et les
+distances $☉F=f$ et $☉G=g$, nous aurons pour la détermination de \page[75]{75}ces quantités, les formules suivantes:
+\begin{align*}
+\tg\zeta&=\frac{\tg\alpha\cdot\sn F}{\sn A};&f&=\frac{☉f}{\cs\zeta}=\frac{a\cdot\sn A}{\cs\zeta\cdot\sn(A+F)}\\
+\tg\eta&=\frac{\tg\beta\cdot\sn G}{\sn B};&g&=\frac{☉g}{\cs\eta}=\frac{b\cdot\sn B}{\cs\eta\cdot\sn(B+G)}.
+\end{align*}
+
+\figureplace{Tab.~II, Fig.~9 (the plate is not in the scan)}
+
+LV. Concévons maintenant une sphere decrite autour du Soleil,\note{In the margin: Tab. II. Fig. 9.} sur la quelle soit le grand cercle
+$♈fg♎$ l'ecliptique, dans la quelle on prenne les points $f$, $g$, selon les longitudes heliocentriques de la Comete, de sorte que
+$Ff=\zeta$ et $Gg=\eta$ et l'arc $fg=o$. Maintenant le grand cercle tirée par les points $F$, $G$ représentera le plan de l'orbite de la Comete,
+dont l'intersection avec l'ecliptique soit au point $N$, qui sera le noeud descendant de l'orbite de la Comete. Il s'agit donc à présent de
+chercher ce point $N$ avec l'angle $FNf$, qui sera l'inclinaison de l'orbite de la Comete à l'ecliptique, et outre cela il faut encore chercher
+les arcs $FN$ et $GN$, pour en conclure l'arc $FG$ ou bien l'angle au Soleil $F☉G$.
+
+LVI. Ayant partagée l'arc $fg$ en deux parties égales en $O$, de sorte que $fO=gO=\frac12O$, posons l'arc $NO=z$, de sorte que
+\[ Nf=z-\tfrac12O\text{ et }Ng=z+\tfrac12O. \]
+Soit de plus l'inclinaison ou l'angle $fNF=i$, et la resolution du triangle spherique $NfF$ nous fournit
+\[ \tg i=\sic{\tg\zeta\cdot\sn(z-\tfrac12O)} \]
+\page[76]{76}de\note{Read $\tan i=\tan\zeta:\sin(z-\frac12o)$, as further down on p.~76. The arc $fg$, there and on p.~74 $o$, is here three
+times $O$, like its middle point.} la même maniere le triangle $NgG$ donne
+\[ \tg i=\frac{\tg\eta}{\sn(z+\tfrac12o)}. \]
+Ces deux valeurs etant égalées donnent
+\[ \tg\zeta\cdot\sn(z+\tfrac12o)-\tg\eta\cdot\sn(z-\sic{o})=0 \]
+ou bien
+\[ \tg z=\frac{\sn\sic{o\tfrac12}(\tg\eta+\tg\zeta)}{\cs\tfrac12o(\tg\eta-\tg\zeta)}=\frac{\tg\tfrac12o\cdot\sn(\eta+\zeta)}{\sn(\eta-\zeta)}, \]
+ayant\note{Read $\sin(z-\frac12o)$ in the first equation and $\sin\frac12o$ in the numerator of the second.} ainsi trouvé l'arc $z$, on aura le
+lieu du noeud $N$ par l'arc $Nf=z-\frac12o$ ou par $Ng=z+\frac12o$, d'ou l'on connoitra ensuite l'inclinaison $i$ par la formule
+\[ \tg i=\frac{\tg\eta}{\sn(z+\tfrac12o)}\text{ ou bien }=\frac{\tg\zeta}{\sn(z-\tfrac12o)}. \]
+Enfin la resolution de ces mêmes triangles nous donnera
+\[ \sn NF=\frac{\sn\zeta}{\sn i}\text{ et }\sn NG=\frac{\sn\eta}{\sn i} \]
+d'ou l'on tire l'angle $F☉G=NG-NF$ que nous nommerons $=\omega$.
+
+LVII. Passons à présent au plan de l'orbite de la Comete dans le quel soit ☉ le lieu du Soleil et la droite $☉N$ dirigée vers le noeud
+descendant, et puisque nous venons de trouver les angles $N☉F$ et $N☉G$, ayant deja determiné les distances $☉F=f$ et $☉G=g$, nous aurons les
+deux points $F$ et $G$, \page[77]{77}par les quels la Section Conique doit passer, l'angle $F☉G=\omega$ étant aussi determiné Mais si nous ne
+connoissions que les deux distances $☉F$ et $☉G$ avec l'angle $F☉G$, la section conique ne seroit pas encore determiné; car il seroit possible
+de faire passer, une infinité de sections coniques par les deux points $F$ et $G$, quoique le foyer en ☉ soit donné. Mais puisque le tems $=t$,
+pendant le quel la Comete passe de $F$ en $G$ est aussi donné, cette circonstance determine entierement la section conique, car supposant l'aire
+du Secteur $F☉G=S$ on sçait par la Theorie du mouvement des corps, qui se meuvent autour du Soleil, si l'on pose le demi-parametre de l'orbite
+$=b$, que le tems $t$ est toujours égal à la formule $\frac{2S}{\surd b}$ et partant on tirera de là $\surd b=\frac{2S}{t}$, d'ou l'on connoitra
+le demi-parametre de l'orbite.
+
+LVIII. Tout revient donc, à trouver l'aire de ce secteur $F☉G=S$, ou l'on remarquera d'abord, que si l'angle $F☉G=\omega$ etoit quasi
+infinement petit, l'aire de ce Secteur seroit exactement $=\frac12fg\,\sn\omega=S$, mais pour peu que l'angle $\omega$ soit plus grand, cette
+expression sera trop petite, à cause de la courbure de l'orbite, donc si nous supposons $S=\frac12fg\cdot\omega$; à cause de
+$\omega>\sn\omega$, cette \sic{forformule} approchera deja plus de la verité, et nous pourra servir à determiner assez exactement, la valeur de
+$\surd b$, pourvû que l'angle $\omega$ ne soit pas \page[78]{78}assez considerable, c'est à dire de plusieurs degrès. Or il faut bien observer,
+que prénant dans cette formule l'angle $\omega$ même, il faut le reduire en parties du rayon, que nous supposons toujours $=1$. Pour cet effet
+ayant reduit l'angle $\omega$ en secondes dont le nombre soit $=n$, on aura toujours
+\[ \Log\omega=\Log n+4,6855749. \]
+
+LIX. Cependant pour peu que l'angle $\omega$ soit considerable, on ne doit regarder la valeur de $b$, qui en resulte, que comme fort approchante
+de la verité, et partant en posant cette valeur $=b'$, nous aurons $\surd b'=\frac{fg\omega}{t}$, or aussi tôt que nous connoissons la valeur de
+$b$ à peu près, la nature des Sections Coniques nous fournit une expression plus approchante pour l'aire du Secteur $F☉G$, sçavoir
+\[ S=\tfrac12fg\omega\Bigl(1+\frac{\omega^2}{6}\Bigl(\frac{f+g}{2b'}-1\Bigr)\Bigr), \]
+de sorte que de cette formule nous aurons assez exactement
+\[ \surd b=\frac{fg\omega}{t}\Bigl(1+\frac{\omega^2}{6}\Bigl(\frac{f+g}{2b'}-1\Bigr)\Bigr). \]
+Ayant trouvée cette valeur de $b$, on la pourra encore ecrire à la place de $b'$, pour avoir plus exactement
+\[ \surd b=\frac{fg\omega}{t}\Bigl(1+\frac{\omega^2}{6}\Bigl(\frac{f+g}{2b}-1\Bigr)\Bigr) \]
+ou bien puisque $\frac{fg\omega}{t}=\surd b'$, nous aurons
+\[ \surd b=\frac{\omega^2}{6}\Bigl(\frac{f+g}{2b}-1\Bigr)\surd b'+\surd b' \]
+de cette maniere on trouvera le demi-parametre \page[79]{79}de l'orbite $b$, aussi exactement qu'on puisse \sic{souhaihaiter}, à cause des
+petites erreurs inévitables dans les quantités $f$, $g$ et $t$, pourvû que l'angle $\omega$ ne monte pas à plusieurs degrès.
+
+LX. Pour faciliter l'invention du demiparametre $b$, considerons plus soigneusement la derniere formule
+\[ \surd b=\surd b'\Bigl(1+\frac{\omega^2}{6}\Bigl(\frac{f+g}{2b'}-1\Bigr)\Bigr), \]
+ou dans le dernier facteur nous n'avons mis $b'$, que puisque la vraie valeur de $b$ n'est pas encore connue et nous devrions poser en effet
+\[ \surd b=\surd b'\Bigl(1+\frac{\omega^2}{6}\Bigl(\frac{f+g}{2b}-1\Bigr)\Bigr); \]
+d'ou il s'agit de trouver la valeur de $b$. Posons pour abreger $\frac{f+g}{2}=h$ et prénons les quarrés en negligeant les termes, ou $\omega$
+monteroit à la quatrieme puissance, et nous obtiendrons cette équation
+\[ b=b'\Bigl(1+\frac{\omega^2}{3}\Bigl(\frac hb-1\Bigr)\Bigr), \]
+multiplions de part et d'autre par $1-\frac13\omega^2\cdot\frac hb$ pour avoir cette équation
+\[ b-\tfrac13h\omega^2=b'(1-\tfrac13\omega^2), \]
+d'ou l'on trouve cette expression
+\[ b=b'(1-\tfrac13\omega^2)+\tfrac13h\omega^2=b'+\tfrac13\omega^2(h-b'), \]
+de sorte qu'ayant trouvée la valeur de $b'$ par la formule $\surd b'=\frac{fg\omega}{t}$, on en peut calculer immediatement la veritable valeur
+de $b$, ou il faut bien remarquer, que $h=\frac{f+g}{2}$.
+
+\page[80]{80}LXI. Pour trouver par approximation l'aire du Secteur, on decouvre encore une autre formule, qui ne differe de la precedente, qu'en
+cela, qu'au lieu de terme $\frac{f+g}{2b}$ il faut mettre $\frac{2fg}{b(f+g)}$ donc posant $\frac{2gf}{f+g}=k$, on parviendra à la fin à cette
+determination
+\[ b=b'(1-\tfrac13\omega^2)+\tfrac13k\omega^2 \]
+ou il est clair que la lettre $k$ est plus petite que $h$, d'ou l'on peut presumer, que si la premiere formule donne la valeur de $b$ trop
+grande, l'autre la donnera trop petite et partant si l'on prend quelque milieu entre \sic{$f$} et $k$ on\note{Read « entre $h$ et $k$ », as in
+the next line.} approchera d'autant plus de la verité, or le milieu geometrique entre $h$ et $k$ est $\surd.fg$, d'ou la formule la plus simple
+pour trouver le demiparametre $b$, sera sans contredit celle-ci
+\[ b=b'(1-\tfrac13\omega^2)+\tfrac13\omega^2\surd fg=b'+\tfrac13\omega^2(\surd fg-b'), \]
+qui est la plus propre pour le calcul.
+
+LXII. Ayant ainsi trouvé le demiparametre de l'orbite $=b$, posons de plus l'eccentricité $=e$ et supposant le perihelie en $\Pi$, nommons pour
+le point $F$ l'anomalie ou l'angle $\Pi☉F=\Phi+\frac12\omega$, et partant pour le point $G$ l'angle $\Pi☉G=\Phi-\frac12\omega$, de là par la
+nature des Sections Coniques, on aura la distance
+\[ ☉F=f=\frac{b}{1+e\sic{(\cs\Phi}+\frac{\omega}{2})} \]
+\note{Read $1+e\cos(\Phi+\frac12\omega)$. The sentence goes on, « ou », at the top of p.~81.}
+\end{document}

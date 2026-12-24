@@ -374,6 +374,8 @@
 | [383](transcripts/E383/E383.tex) | Méthode pour porter les verres objectifs des lunettes à un plus haut degré de perfection | Mém. Acad. Berlin 23 (1769) | 131–164 | Claude, 2026-12-24 | 27 | 0 |
 | [384](transcripts/E384/E384.tex) | Recherches sur les inégalités de Jupiter et de Saturne | Recueil des pièces qui ont remporté les prix de l'Académie royale des sciences 7 (1769) | 1–84 | Claude, 2026-12-24 | 117 | 1 |
 | [385](transcripts/E385/) | Institutionum calculi integralis volumen tertium | Petropoli, Impensis Academiae Imperialis Scientiarum (1770) | 1–639 | Claude, 2026-12-24 | 194 | 13 |
+| [388](transcripts/E388/) | Vollständige Anleitung zur Algebra, zweiter Theil | St. Petersburg, gedruckt bey der Kays. Acad. der Wissenschaften (1770) | 1–532 | Claude, 2026-12-24 | 252 | 8 |
+| [389](transcripts/E389/) | Recherches et calculs sur la vraie orbite elliptique de la comete de l'an 1769 et son tems periodique | St. Petersbourg, Imprimerie de l'Academie Impériale des Sciences (1770) | 1–159 | Claude, 2026-12-24 | 133 | 1 |
 | [390](transcripts/E390/E390.tex) | Considerationes de traiectoriis orthogonalibus | Novi Comm. Acad. Petrop. 14 (1770) | 46–71 | Claude, 2026-12-24 | 12 | 0 |
 | [391](transcripts/E391/E391.tex) | De formulis integralibus duplicatis | Novi Comm. Acad. Petrop. 14 (1770) | 72–103 | Claude, 2026-12-24 | 8 | 2 |
 | [392](transcripts/E392/E392.tex) | Evolutio insignis paradoxi circa aequalitatem superficierum | Novi Comm. Acad. Petrop. 14 (1770) | 104–128 | Claude, 2026-12-24 | 15 | 3 |

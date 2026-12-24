@@ -1,0 +1,2112 @@
+% Transcription — Leonhard Euler, E367, « Dioptricae pars prima », St Petersburg 1769; here part 04, printed pp. 253–337 (end).
+% From the scan of the first printing: archives/E367-ia.pdf (Internet Archive b30415391_0001, Wellcome; 356 PDF pages:
+% PDF p. n = p. n–8, checked on the running heads).
+% Pass: Claude, 2026-12-24 — first pass, unchecked against the scan by a human.
+% Contents: end of §. 319 (Problem 7, begun in part 03) to the end of chapter VI, with Supplements V and VI; chapter VII (§§. 329–364),
+% Supplements VII and VIII. The text ends on p. 337.
+% Normalised: long s; the curled beta set as beta; words broken across lines and pages joined; capitals naming points and quantities set in
+% italics, though the print has them upright; the V of the root as the sign of the root; small fractions set large in displays; spaces
+% after the decimal comma left out (the print uses comma and point for it by turns: both kept); long formulas divided where our line is
+% shorter; the brackets, or their absence, as printed. u and v, « chrystallinum » and « crystallinum » etc. as printed. The printer's notes
+% in the margin are given in [marg. …]. Signatures, catchwords, running heads and ornaments are not transcribed.
+% The small type of the fractions is worn: many a 9 has lost its bowl or its tail (pp. 284, 325, 333–336 above all). These figures were
+% read on enlargements and with the help of the calculation, and are marked only where the shape seen suggests another figure (p. 333).
+% Figures described from the plate in the scan (Tab. III, PDF p. 351): figs. 12, 13 (chapter VII) and 17 (Supplement VIII).
+% Checked: every page read a second time with the scan image reopened beside the text, formulas included. The formulas of pp. 253–337
+% derived again or compared with one another, by hand or by computer algebra; the conditions of colour of §. 335 also tested on numerical
+% examples; the tables and worked numbers of pp. 314–336 computed again.
+% Not checked: the metadata beyond the title page of the scan; the Opera Omnia text and pages; Dollond's measurements.
+% Slips that seem Euler's own:
+% – p. 330: the constant 4177,6081 of the equation for x should be 3908,29: the term mu eta^3 = 299,23 has been taken ten times too
+%   small. Hence x = 14,046 and –14,034 for 14,5220 and –14,5102, and the radii of the two lenses of pp. 330–333 are all wrong.
+% – p. 335: f+g = 2,1289 – 2,3333 = –0,2044, not –0,1044; four of the six radii of p. 336 are wrong, the least one and the aperture right.
+% – p. 324: 0,3895205 is the logarithm of lambda–1, not of its root; the computation goes on with the right value.
+% – p. 319: dm/dn = 0,6611, not 0,6615.
+% – p. 259: with one kind of glass the colours are said never to vanish wholly; two lenses at a distance can do it (see the note).
+% Smaller differences in the last figures are noted on pp. 314, 322, 333.
+% Misprints kept with sic, most with a note: pp. 255, 257, 272 (« sustituatur »), 274, 276, 277, 278, 282, 291, 307, 308, 313, 316,
+% 319 (« coligitur »), 320, 324, 326. On p. 307 the second table lacks a factor in four lines; it is given as printed, with a note.
+% Letters, figures, brackets and signs missing in the print are supplied on pp. 253, 255, 264, 265, 284, 287, 293, 294, 307, 308, 309,
+% 311, 312, 323, 334, 336.
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\enestrom{367}
+\worktitle{Dioptricae pars prima}
+\source{Petropoli, Impensis Academiae Imperialis Scientiarum, 1769, part 04}
+\pages{253}{337}
+\newcommand{\hd}[1]{\begin{center}{\large #1}\end{center}}
+\newcommand{\sub}[1]{\begin{center}#1\end{center}}
+\newcommand{\chap}[2]{\begin{center}{\LARGE #1}\\[4pt]{\Large #2}\end{center}}
+% \faces{lens or label}{radius of the front face}{radius of the back face}, as in part 02
+\newcommand{\faces}[3]{\text{#1}\left\{\begin{aligned}\text{anterioris}&=#2\\ \text{posterioris}&=#3\end{aligned}\right.}
+% the printer's margin note naming the figure
+\newcommand{\tab}[2]{\textup{\footnotesize\color{gray!60!black}\,[marg.\ Tab.~#1. Fig.~#2.]}}
+% \dn['] is dn' : (n' - 1)
+\newcommand{\dn}[1][]{\frac{dn#1}{n#1-1}}
+% \cdn{b}{'} is b dn' : (n' - 1)
+\newcommand{\cdn}[2]{\dfrac{#1dn#2}{n#2-1}}
+\newcommand{\fA}{\mathfrak{A}}\newcommand{\fB}{\mathfrak{B}}\newcommand{\fC}{\mathfrak{C}}
+\newcommand{\fD}{\mathfrak{D}}\newcommand{\fE}{\mathfrak{E}}\newcommand{\fF}{\mathfrak{F}}\newcommand{\fP}{\mathfrak{P}}
+\newcommand{\fa}{\mathfrak{a}}\newcommand{\fb}{\mathfrak{b}}
+% denominators that recur, for the 2nd, 3rd ... 6th lens
+\newcommand{\DB}{\fB\pi-\Phi}
+\newcommand{\DC}{\fC\pi'-\pi+\Phi}
+\newcommand{\DD}{\fD\pi''-\pi'+\pi-\Phi}
+\newcommand{\DE}{\fE\pi'''-\pi''+\pi'-\pi+\Phi}
+\newcommand{\DF}{\fF\pi''''-\pi'''+\pi''-\pi'+\pi-\Phi}
+\AtBeginDocument{\mathcode`\,="013B }% the decimal comma
+\raggedbottom\vfuzz=1pt
+\allowdisplaybreaks
+\emergencystretch=2.5em
+\begin{document}
+\noindent\page[261]{253}Quodsi iam priores valores in posterioribus successiue substituantur, habebimus
+\begin{align*}
+d\alpha&=\frac{-dn}{n-1}\cdot A(A+1)a\\
+d\beta&=\frac{-dn}{n-1}\,B(AB(A+1)a+(B+1)b\supplied{)}\\
+d\gamma&=\frac{-dn}{n-1}\cdot C(AB^2C(A+1)a+BC(B+1)b+(C+1)c)\\
+d\delta&=\frac{-dn}{n-1}\cdot D(AB^2C^2D(A+1)a+BC^2D(B+1)b+CD(C+1)c+(D+1)d)
+\end{align*}
+His igitur valoribus in aequatione differentiali substitutis, et diuisione per $\dfrac{dn}{(n-\supplied{1})a\Phi}$ facta aequatio
+nostra secundum singula membra distributa erit
+\begin{align*}
+&-\frac{\pi B}{(B+1)}\cdot(A+1)a\\
+&-\frac1A\Bigl(\frac{\pi'C}{C+1}-\frac{\pi}{B+1}\Bigr)(AB(A+1)a+(B+1)b)\\
+&-\frac1{AB}\Bigl(\frac{\pi''D}{D+1}-\frac{\pi'}{C+1}\Bigr)(AB^2C(A+1)a+BC(B+1)b+(C+1)c)\\
+&+\frac1{ABC}\cdot\frac{\pi''}{D+1}(AB^2C^2D(A+1)a+BC^2D(B+1)b+CD(C+1)c+(D+1)d)=0
+\end{align*}
+Terna autem priora membra negatiua sola collecta praebent
+\begin{align*}
+&-\frac{BCD(A+1)\pi''}{D+1}a-\frac{CD(B+1)\pi''}{A(D+1)}b-\frac{D(C+1)\pi''}{AB(D+1)}c\\
+&+\frac{\pi}{A}b+\frac{\pi'}{AB}c
+\end{align*}
+quibus si quartum addatur prodit
+\[\frac{\pi}{A}b+\frac{\pi'}{AB}c+\frac{\pi''}{ABC}d\]
+Iam duo hic casus considerari oportet, alterum quo punctum $O$ post lentem vltimam cadit, alterum \page[262]{254}vero, quo ob
+distantiam $O$ negatiuam oculus lenti vltimae immediate applicatur. Pro priori casu, quo distantia $dO=O$ prodit positiua habetur
+ista aequatio si quidem in aequatione modo inuenta pro $b$, $c$, $d$ valores §.~266 inuenti substituantur
+\[\frac{(B+1)\pi}{B\pi-(B+1)\Phi}+\frac{(C+1)\pi'}{C\pi'-(C+1)(\pi-\Phi)}+\frac{(D+1)\pi''}{D\pi''-(D+1)(\pi'-\pi+\Phi)}=0\]
+Pro casu posteriori, quo distantia $O$ euanescens assumitur facta multiplicatione per $\dfrac{D+1}{a\Phi}$.
+\begin{gather*}
+\frac{BCD(A+1)\pi''}{\Phi}+\frac{CD(B+1)^2\pi''}{B\pi-(B+1)\Phi}+\frac{D(C+1)^2\pi''}{C\pi'-(C+1)(\pi-\Phi)}\\
+=\frac{(B+1)(D+1)\pi}{B\pi-(B+1)\Phi}+\frac{(C+1)(D+1)\pi'}{C\pi'-(C+1)(\pi-\Phi)}.
+\end{gather*}
+Hoc modo efficitur, vt obiectum sine margine colorato appareat at omnis confusio tolletur si praeterea fuerit
+\begin{multline*}
+AB^2C^2D(A+1)+\frac{ABC^2D(B+1)^2\Phi}{B\pi-(B+1)\Phi}+\frac{ABCD(C+1)^2\Phi}{C\pi'-(C+1)(\pi-\Phi)}\\
++\frac{ABC(D+1)^2\Phi}{D\pi''-(D+1)(\pi'-\pi+\Phi)}=0
+\end{multline*}
+seu per $ABC$ diuidendo:
+\begin{gather*}
+BCD(A+1)+\frac{CD(B+1)^2\Phi}{B\pi-(B+1)\Phi}+\frac{D(C+1)^2\Phi}{C\pi'-(C+1)(\pi-\Phi)}+\frac{(D+1)^2\Phi}{D\pi''-(D+1)(\pi'-\pi+\Phi)}=0\\
+BCD(A+1)+\frac{CD(B+1)b}{Aa}+\frac{D(C+1)c}{ABa}+\frac{(D+1)d}{ABCa}=0
+\end{gather*}
+
+\hd{Coroll.~1.}
+
+320. Si vtrique conditioni satisfieri potest, vt nec locus nec magnitudo imaginis vllam mutationem patiatur locus oculi non amplius in
+computum ingreditur sed imago, vndecunque cernatur, ab omni confusione prorsus libera erit.
+
+\page[263]{255}\hd{Coroll.~2.}
+
+321. Vt ergo hunc summum perfectionis gradum consequamur, binis his aequationibus satisfieri oportet.
+\[\frac{(B+1)\pi}{B\pi-(B+1)\Phi}+\frac{(C+1)\pi'}{C\pi'-(C+1)(\pi-\Phi)}+\frac{(D+1)\pi''}{D\pi''-(D+1)(\pi'-\pi+\Phi)}=0\]
+et
+\begin{multline*}
+A+1+\frac{(B+1)^2\Phi}{B(B\pi-(B+1)\Phi)}+\frac{(C+1)^2\Phi}{BC(C\pi'-(C+1)(\pi-\Phi))}\\
++\frac{(D+1)^2\Phi}{BCD(D\pi''-(D+1)(\pi'-\pi+\Phi)\supplied{)}}=0.
+\end{multline*}
+
+\hd{Coroll.~3.}
+
+322. Si porro vt supra fecimus ponamus
+\[\frac{A}{A+1}=\fA,\ \frac{B}{B+1}=\fB,\ \frac{C}{C+1}=\fC\text{ et }\frac{D}{D+1}=\fD\]
+istae aequationes sequenti modo simplicius exprimentur:
+\begin{align*}
+&{}+\frac{\pi}{\fB\pi-\Phi}+\frac{\sic{\pi}}{\fC\pi'-\pi+\Phi}+\frac{\pi''}{\fD\pi''-\pi'+\pi-\Phi}=0\text{ et}\\
+&\frac1{\fA}+\frac{\Phi}{A\fB(\fB\pi-\Phi)}+\frac{\Phi}{AB\fC(\fC\pi'-\pi+\Phi)}+\frac{\Phi}{ABC\fD(\fD\pi''-\pi'+\pi-\Phi)}=0
+\end{align*}
+hic\note{In the second fraction of the first equation read $\pi'$ for $\pi$ (§.~321).} prima membra multiplicari debent per $\dn$
+\begin{gather*}
+\text{secunda per }\dn[']\\
+\text{tertia per }\dn['']\\
+\text{etc.}
+\end{gather*}
+
+\hd{Coroll.~4.}
+
+323. Sin autem non liceat has ambas aequationes adimplere, curandum est, vt saltem priori, qua magnitudo apparens a confusione liberatur,
+satis\-\page[264]{256}fiat hoc enim modo obiectum sine margine colorato apparebit vbi quidem ad duos casus respici conuenit prout distantia
+oculi $dO$ prodierit positiua vel negatiua.
+
+\hd{Scholion.}
+
+324. Introducendis ergo rationibus aperturarum quibus supra iam commode sumus vsi ad campum apparentem definiendum aequationes etiam istae
+confusionem a diuersa radiorum refrangibilitate oriundam tollentes satis fiunt simplices, vt sine molestia tractari queant; si quidem
+crassities lentium negligatur. Hoc ergo modo problema generale, quicunque fuerit lentium numerus, expediri conueniet.
+
+\hd{Supplementum V.}
+
+Si ratio refractionis in singulis lentibus discrepet, prodit primo quidem eadem aequatio differentialis
+\[d\alpha\Bigl(\frac1\alpha+\frac1b\Bigr)+d\beta\Bigl(\frac1\beta+\frac1c\Bigr)+d\gamma\Bigl(\frac1\gamma+\frac1d\Bigr)
+\frac{-Od\delta}{\delta(\delta-O)}=0\]
+in qua ergo casu $O=0$ vltimum membrum abiici debet.
+
+I) Si autem $O$ habeat valorem positiuum, erit, vt ante,
+\[\frac{O}{\delta(\delta-O)}=\frac{\pi''}{ABCD(D+1)a\Phi}\]
+atque etiam valores $\dfrac1\alpha+\dfrac1b$; $\dfrac1\beta+\dfrac1c$; $\dfrac1\gamma+\dfrac1d$ manent iidem, vt ante.
+
+\noindent\page[265]{257}At vero ob diuersitatem refractionis habebimus
+\begin{align*}
+d\alpha&=\frac{-dn}{n-1}\cdot A(A+1)a\\
+d\beta&=BBd\alpha-\dn[']\cdot B(B+1)b\\
+d\gamma&=CCd\beta-\dn['']C\cdot(C+1)c\\
+d\delta&=DDd\gamma-\dn[''']\cdot D(D+1)d
+\end{align*}
+Hinc ergo aequatio nostra successiue ita formetur:
+\begin{gather*}
+\frac{-Od\delta}{\delta(\delta-O)}=\frac{-\pi''d\delta}{ABCD(D+1)a\Phi}\\
+=\frac{-\pi''Dd\gamma}{ABC(D+1)a\Phi}+\dn[''']\cdot\frac{\pi''\cdot d}{ABC\cdot a\Phi}
+\end{gather*}
+Addatur $\displaystyle d\gamma\Bigl(\frac1\gamma+\frac1d\Bigr)=\frac{d\gamma\cdot\pi''D}{ABC(D+1)a\Phi}-\frac{\pi'd\gamma}{ABC(C+1)a\Phi}$
+
+\noindent et prodibit $\displaystyle\frac{-\pi'd\gamma}{ABC(C+1)a\Phi}+\dn[''']\cdot\frac{\pi''\cdot d}{ABC\cdot a\Phi}$
+
+\noindent et pro $d\gamma$ substituto valore
+\[\frac{-\pi'Cd\beta}{AB(C+1)a\Phi}+\dn['']\cdot\frac{\pi'c}{ABa\Phi}+\dn[''']\cdot\frac{\pi''\cdot d}{ABC\cdot a\Phi}\]
+Iam addatur
+\[d\beta\Bigl(\frac1\beta+\frac1c\Bigr)=\frac{\pi'Cd\beta}{AB(C+1)a\Phi}-\frac{\pi d\beta}{AB(B+1)a\Phi}\]
+proditque
+\[\frac{-\pi d\beta}{AB(B+1)a\Phi}+\dn['']\cdot\frac{\pi'c}{AB\cdot\sic{\alpha}\Phi}+\dn[''']\cdot\frac{\pi''d}{ABCa\Phi}\]
+\noindent et\note{In the second denominator above read $a$ for $\alpha$.} substituto valore ipsius $d\beta$
+\[\frac{-\pi Bd\alpha}{A(B+1)a\Phi}+\dn[']\cdot\frac{\pi\cdot b}{A\cdot a\Phi}+\dn['']\cdot\frac{\pi'c}{ABa\Phi}
++\dn[''']\cdot\frac{\pi''d}{ABC\cdot a\Phi}\]
+denique addatur $\displaystyle d\alpha\Bigl(\frac1\alpha+\frac1b\Bigr)=\frac{\pi Bd\alpha}{A(B+1)a\Phi}$
+
+\noindent ac aequatio quaesita, qua margo coloratus euanescit, erit
+\[\dn[']\cdot\frac{\pi b}{Aa\Phi}+\dn['']\cdot\frac{\pi'c}{ABa\Phi}+\dn[''']\cdot\frac{\pi''d}{ABCa\Phi}=0\]
+
+\page[266]{258}II) Sin autem $O$ habeat valorem negatiuum: tunc sumi debet $O=0$ et pro eodem scopo aequatio ita formabitur:
+
+\noindent Cum sit
+\[d\gamma\Bigl(\frac1\gamma+\frac1d\Bigr)=\frac{\pi''Dd\gamma}{ABC(D+1)a\Phi}-\frac{\pi'd\gamma}{ABC(C+1)a\Phi}\]
+substituto valore $d\gamma$ fiet
+\begin{align*}
+&CCd\beta\Bigl(\frac{\pi''D}{ABC(D+1)a\Phi}-\frac{\pi'}{ABC(C+1)a\Phi}\Bigr)\\
+&-\dn['']\cdot C(C+1)c\Bigl(\frac{\pi''D}{ABC(D+1)a\Phi}-\frac{\pi'}{ABC(C+1)a\Phi}\Bigr)
+\end{align*}
+Addatur
+\[d\beta\Bigl(\frac1\beta+\frac1c\Bigr)=\frac{\pi'Cd\beta}{AB(C+1)a\Phi}-\frac{\pi d\beta}{AB(B+1)a\Phi}\]
+eritque
+\begin{multline*}
+d\beta\Bigl(\frac{CD\pi''}{AB(D+1)a\Phi}-\frac{\pi}{AB(B+1)a\Phi}\Bigr)\\
+-\dn[''](C+1)c\Bigl(\frac{\pi''D}{AB(D+1)a\Phi}-\frac{\pi'}{AB(C+1)a\Phi}\Bigr)
+\end{multline*}
+et substituto valore ipsius $d\beta$
+\begin{gather*}
+d\alpha\Bigl(\frac{BCD\pi''}{A(D+1)a\Phi}-\frac{B\pi}{A(B+1)a\Phi}\Bigr)\\
+-\dn[']\Bigl(\frac{(B+1)CD.b\pi''}{A(D+1)a\Phi}-\frac{\pi b}{A\cdot a\Phi}\Bigr)
+-\dn[''](C+1)c\Bigl(\frac{\pi''D}{AB(D+1)a\Phi}-\frac{\pi'}{AB(C+1)a\Phi}\Bigr)
+\end{gather*}
+Addatur
+\[d\alpha\Bigl(\frac1\alpha+\frac1b\Bigr)=\frac{\pi Bd\alpha}{A(B+1)a\Phi}\]
+eritque
+\begin{align*}
+&-\dn\cdot\frac{(A+1)BCDa,\pi''}{(D+1)a\Phi}\\
+&-\dn[']\Bigl(\frac{(B+1)CDb\pi''-(D+1)b\pi}{A(D+1)a\Phi}\Bigr)\\
+&-\dn['']\Bigl(\frac{(C+1)Dc\pi''-(D+1)c\pi'}{AB(D+1)a\Phi}\Bigr)
+\end{align*}
+
+\noindent\page[267]{259}Vnde pro casu $O=0$ aequatio, qua margo coloratus destruitur, erit
+\begin{align*}
+0={}&\cdn{a}{}\cdot(A+1)BCD\pi''\\
+&+\cdn{b}{'}\cdot\Bigl(\frac{(B+1)CD\pi''-(D+1)\pi}{A}\Bigr)\\
+&+\cdn{c}{''}\Bigl(\frac{(C+1)D\pi''-(D+1)\pi'}{AB}\Bigr)
+\end{align*}
+III) Vt autem praeterea omnis confusio tollatur, insuper reddi oportet $d\delta=0$; vnde haec aequatio nascitur
+\[0=\left\{\begin{aligned}
+&\cdn{a}{}\cdot A(A+1)B^2C^2D^2\\
+&+\cdn{b}{'}\cdot B(B+1)C^2D^2\\
+&+\cdn{c}{''}\cdot C(C+1)D^2\\
+&+\cdn{d\cdot}{'''}\cdot D(D+1)
+\end{aligned}\right.\]
+quae per $A^2B^2C^2D^2$ diuisa dat
+\[0=\left\{\begin{aligned}
+&\cdn{a}{}\cdot\frac{A+1}{A}\\
+&+\cdn{b}{'}\cdot\frac{B+1}{A^2B}\\
+&+\cdn{c}{''}\cdot\frac{C+1}{A^2B^2C}\\
+&+\cdn{d\cdot}{'''}\cdot\frac{D+1}{A^2B^2C^2D}
+\end{aligned}\right.\]
+Circa hanc autem aequationem inprimis notandum est, si omnes lentes pari facultate refringente sint praeditae, ei satisfieri haud
+posse;\note{Not so in general: with equal refraction the terms are, up to a factor, the squares of the heights of the ray divided by the
+focal lengths, and lenses of both kinds at a distance can make them vanish, e.g.\ two lenses with $a=2$, $\alpha=2$, $b=1$,
+$\beta=-\frac15$, where $a\frac{A+1}A=4$ and $b\frac{B+1}{A^2B}=-4$. In §.~327 below Euler himself leaves the possibility open.} ex quo
+haec aequatio proprie pertinet ad casum, quo diuersae refractiones locum habent.
+
+\page[268]{260}\hd{Problema 8.}
+
+325. Si instrumentum dioptricum ex quotcunque lentibus sit compositum, quarum crassitiem negligere liceat, eam determinare dispositionem,
+vt oculus in eo loco, quem campus apparens postulat positus nullam confusionem sentiat.
+
+\hd{Solutio.}
+
+Sit obiecti ante lentem primam distantia $AE=a$, eiusque magnitudo $E\varepsilon=z$, quae quidem conspici queat, et statuatur
+$\dfrac za=\Phi$. Deinde sint distantiae imaginum a radiis mediae naturae formatarum vt supra:
+\begin{gather*}
+AE=a;\ BF=b;\ CG=c;\ DH=d;\ EI=e\\
+aF=\alpha;\ bG=\beta;\ cH=\gamma;\ dI=\delta;\ eK=\varepsilon\\
+\text{etc.}
+\end{gather*}
+ac vocemus breuitatis gratia
+\[\alpha=Aa,\ \beta=Bb,\ \gamma=Cc,\ \delta=Dd,\ \varepsilon=Ee\text{ etc.}\]
+tum vero etiam
+\[\frac{A}{A+1}=\fA;\ \frac{B}{B+1}=\fB;\ \frac{C}{C+1}=\fC;\ \frac{D}{D+1}=\fD,\ \frac{E}{E+1}=\fE\text{ etc.}\]
+Iam apertura primae lentis $PP$ vt euanescente considerata sit ratio aperturae pro reliquis lentibus
+\[QQ=\pi;\ RR=\pi';\ SS=\pi'';\ TT=\pi'''\text{ etc.}\]
+\page[269]{261}His positis supra vidimus (266) fore praeter $\alpha=Aa$
+\begin{align*}
+b&=\frac{Aa\Phi}{\fB\pi-\Phi}&\beta&=\frac{ABa\Phi}{\fB\pi-\Phi}\\
+c&=\frac{ABa\Phi}{\fC\pi'-\pi+\Phi}&\gamma&=\frac{ABCa\Phi}{\fC\pi'-\pi+\Phi}\\
+d&=\frac{ABCa\Phi}{\fD\pi''-\pi'+\pi-\Phi}&\delta&=\frac{ABCDa\Phi}{\fD\pi''-\pi'+\pi-\Phi}\\
+e&=\frac{ABCDa\Phi}{\fE\pi'''-\pi''+\pi'-\pi+\Phi}&\varepsilon&=\frac{ABCDEa\Phi}{\fE\pi'''-\pi''+\pi'-\pi+\Phi}\\
+&\text{etc.}&&\text{etc.}
+\end{align*}
+Deinde singularum imaginum magnitudo ita se habebit
+\begin{gather*}
+F\zeta=Aa\Phi;\ G\eta=ABa\Phi;\ H\theta=ABCa\Phi;\ I\iota=ABCDa\Phi\\
+\text{etc.}
+\end{gather*}
+et ipsi aperturarum semidiametri:
+\begin{align*}
+\text{Lentis secundae }QQ&=\frac{A\fB a\Phi}{\fB\pi-\Phi}\pi\\
+\text{Lentis tertiae }RR&=\frac{AB\fC a\Phi}{\fC\pi'-\pi+\Phi}\pi'\\
+\text{Lentis quartae }SS&=\frac{ABC\fD a\Phi}{\fD\pi''-\pi'+\pi-\Phi}\pi''\\
+\text{Lentis quintae }TT&=\frac{ABCD\fE a\Phi}{\fE\pi'''-\pi''+\pi'-\pi+\Phi}\cdot\pi'''
+\end{align*}
+Mutata iam refractionis lege $n:1$ infinite parum, distantiae $\alpha$, $b$, $\beta$, $c$; $\gamma$, $d$, $\delta$ etc.\ tales
+mutationes recipiunt.
+\begin{align*}
+d\alpha&=-\dn\cdot Aa(A+1)\\
+d\beta&=\frac{-dn}{n-1}\cdot ABa\Bigl((A+1)B+\frac{(B+1)\Phi}{\fB\pi-\Phi}\Bigr)\\
+d\gamma&=\frac{-dn}{n-1}\cdot ABCa\Bigl((A+1)BC+\frac{(B+1)C\Phi}{\fB\pi-\Phi}+\frac{(C+1)\Phi}{\fC\pi'-\pi+\Phi}\Bigr)\\
+d\delta&=\frac{-dn}{n-1}\cdot ABCDa\Bigl((A+1)BCD+\frac{(B+1)CD\Phi}{\fB\pi-\Phi}+\frac{(C+1)D\Phi}{\fC\pi'-\pi+\Phi}
++\frac{(D+1)\Phi}{\fD\pi''-\pi'+\pi-\Phi}\Bigr)\\
+&\text{etc.}
+\end{align*}
+\page[270]{262}Porro vero habetur:
+\begin{align*}
+\frac1\alpha+\frac1b&=\frac1{Aa\Phi}\cdot\fB\pi\\
+\frac1\beta+\frac1c&=\frac1{ABa\Phi}\Bigl(\fC\pi'-\frac{\fB\pi}{B}\Bigr)\\
+\frac1\gamma+\frac1d&=\frac1{ABCa\Phi}\Bigl(\fD\pi''-\frac{\fC\pi'}{C}\Bigr)\\
+\frac1\delta+\frac1e&=\frac1{ABCDa\Phi}\Bigl(\fE\pi'''-\frac{\fD\pi''}{D}\Bigr)\\
+&\text{etc.}
+\end{align*}
+His positis pro quolibet lentium numero seorsim formulas quaesito satisfacientes expediamus: posita distantia oculi post lentem vltimam
+$=O$.
+
+\sub{I. Pro vnica Lente}
+
+Habetur haec aequatio differentialis $\dfrac{-Od\alpha}{\alpha(\alpha-O)}=0$, pro quo casu tam magnitudo imaginis quam eius locus manebit
+inuariatus si fuerit $d\alpha=0$, hoc est $A(A+1)=0$, vnde deberet esse vel $A=0$ vel $A=-1$: quorum prius visio non admittit posterius
+autem lentem tollit. Tum vero ob campum esse debet $O=0$.
+
+\sub{II. Pro duabus lentibus}
+
+Habetur haec aequatio differentialis, qua margo coloratus tollitur:
+\[d\alpha\Bigl(\frac1\alpha+\frac1b\Bigr)-\frac{Od\beta}{\beta(\beta-O)}=0\]
+at ob campum apparentem est $\dfrac{O}{\beta(\beta-O)}=\dfrac1{BB}\Bigl(\dfrac1\alpha+\dfrac1b\Bigr)$, ita vt habeamus:
+\[d\alpha\Bigl(\frac1\alpha+\frac1b\Bigr)-\frac{d\beta}{BB}\Bigl(\frac1\alpha+\frac1b\Bigr)=0\]
+\page[271]{263}Verum est $d\beta=BBd\alpha-\dn\cdot ABa\cdot\dfrac{(B+1)\Phi}{\fB\pi-\Phi}$
+
+\noindent Quare si $O$ habeat valorem positiuum erit ob
+\[\fB(B+1)=B,\ \frac{\pi}{\fB\pi-\Phi}=0\]
+Sin autem valor $O$ prodeat negatiuus, quo casu capitur $O=0$ erit $\dfrac{(A+1)\fB\pi}{\Phi}=0$.
+
+\noindent Omnis autem confusio penitus tolletur, si insuper fuerit
+\[\frac1{\fA}+\frac{\Phi}{A\fB(\fB\pi-\Phi)}=0\]
+
+\sub{III. Pro tribus Lentibus}
+
+Si calculum eodem modo prosequamur, obiectum sine margine colorato conspicietur:
+
+1. Si ex campo apparente distantia $O$ prodeat positiua hanc aequationem adimplendo:
+\[\frac{\pi}{\fB\pi-\Phi}+\frac{\pi'}{\fC\pi'-\pi+\Phi}=0.\]
+
+2. Si ob distantiam $O$ prodeuntem negatiuam capiatur $O=0$ huic aequationi erit satisfaciendum:
+\[\frac{\pi'}{\fA\Phi}+\frac{\pi'}{A\fB(\fB\pi-\Phi)}=\frac{\pi}{AB\fC(\fB\pi-\Phi)}\]
+Omnis autem confusio penitus tolletur si fuerit insuper
+\[\frac1{\fA}+\frac{\Phi}{A\fB(\fB\pi-\Phi)}+\frac{\Phi}{AB\fC(\fC\pi'-\pi+\Phi)}=0.\]
+
+\sub{IV. Pro quatuor Lentibus}
+
+Vt obiectum sine margine colorato spectetur:
+
+\page[272]{264}1. Si ex campo apparente distantia $O$ prodeat positiua huic aequationi erit satisfaciendum:
+\[\frac{\pi}{\fB\pi-\Phi}+\frac{\pi'}{\fC\pi'-\pi+\Phi}+\frac{\pi''}{\fD\pi''-\pi'+\pi-\Phi}=0\]
+
+2. Sin autem capiatur $O=0$, huic
+\[\frac{\pi''}{\fA\Phi}+\frac{\pi''}{A\fB(\fB\pi-\Phi)}+\frac{\pi''}{AB\fC(\fC\pi'-\pi+\Phi)}
+=\frac{\pi}{ABC\fD(\fB\pi-\Phi)}+\frac{\pi'}{ABC\fD(\fC\pi'-\pi+\Phi)}\]
+Omnis vero confusio penitus tolletur si fuerit praeterea
+\[\frac1{\fA}+\frac{\Phi}{A\fB(\fB\pi-\Phi)}+\frac{\Phi}{AB\fC(\fC\pi'-\pi+\Phi)}+\frac{\Phi}{ABC\fD(\fD\pi''-\pi'+\pi-\Phi)}=0\]
+
+\sub{V. Pro quinque Lentibus}
+
+Vt obiectum tantum sine margine colorato conspiciatur
+
+1. Si ex campo apparente distantia $O$ prodeat positiua, huic aequationi erit satisfaciendum:
+\[\frac{\pi}{\fB\pi-\Phi}+\frac{\pi'}{\fC\pi'-\pi+\Phi}+\frac{\pi''}{\fD\pi''-\pi'+\pi-\Phi}+\frac{\pi'''}{\fE\pi'''-\pi''+\pi'-\pi+\Phi}=0\]
+
+2. Sin autem capiatur $O=0$ huic
+\begin{gather*}
+\frac{\pi'''}{\fA\Phi}+\frac{\pi'''}{A\fB(\fB\pi-\Phi)}+\frac{\pi'''}{AB\fC(\fC\pi'-\pi+\Phi)}+\frac{\pi'''}{ABC\fD(\fD\pi''-\pi'+\pi-\Phi)}\\
+\supplied{=}\ \frac1{ABCD\fE}\Bigl(\frac{\pi}{\fB\pi-\Phi}+\frac{\pi'}{\fC\pi'-\pi+\Phi}+\frac{\pi''}{\fD\pi''-\pi'+\pi-\Phi}\Bigr)
+\end{gather*}
+Omnis autem confusio penitus tolletur, si praeterea satisfiat huic aequationi:
+\begin{multline*}
+\frac1{\fA}+\frac{\Phi}{A\fB(\fB\pi-\Phi)}+\frac{\Phi}{AB\fC(\fC\pi'-\pi+\Phi)}+\frac{\Phi}{ABC\fD(\fD\pi''-\pi'+\pi-\Phi)}\\
++\frac{\Phi}{ABCD\fE(\fE\pi'''-\pi''+\pi'-\pi+\Phi)}=0
+\end{multline*}
+Atque hinc manifesta est progressio ad maiorem lentium numerum.
+
+\page[273]{265}\hd{Coroll.~1.}
+
+326. In casu ergo vnicae lentis licet quidem obiectum a margine colorato liberare neque vero confusionem penitus tollere. Casu autem
+duarum lentium ne margo quidem coloratus tolli potest, siquidem oculus in eo loco, quem campi apparentis conditio postulat, teneatur.
+
+\hd{Coroll.~2.}
+
+327. Quodsi vero plures duabus habeantur lentes sufficiens quantitatum numerus adest, quarum determinatione non solum margo coloratus
+deleri, sed etiam forte omnis confusio penitus auferri posse videtur praecipue si lentium numerus ternarium superet.
+
+\hd{Scholion.}
+
+328. Quod ergo incommodum a diuersa radiorum natura oriundum adeo graue vel summo Neutono est visum, vt instrumenta dioptrica nullo modo
+ab eo liberari posse sit arbitratus, id quidem saltem quod ad marginem coloratum attinet ad quem Neutonus inprimis spectabat, iam satis
+feliciter tolli posse certum est; ita vt saltem ob hanc causam non opus sit ad Telescopia Catoptrica confugere. H\supplied{o}c autem
+vitio sublato si praeterea alterum confusionis fontem obstruamus lentes scilicet nullam confusionem parientes adhibendo, nullum est dubium
+quin instrumenta dioptrica ad summum perfectionis gradum euehi queant. \page[274]{266}Quae igitur hactenus particulatim circa singulas
+horum instrumentorum affectiones proposuimus, ea colligi conueniet, vnde in capite sequente praecepta generalia pro omnium instrumentorum
+dioptricorum constructione tradere est visum.
+
+\hd{Supplementum VI.}
+
+Ex iis, quae ante sunt adiecta, poterimus etiam problematis solutionem pro casu exhibere, quo singulae lentes peculiari refractione sunt
+praeditae, vbi quidem tantum postremae aequationes pro confusione vitanda mutationem quandam postulant; interim tamen etiam priores
+formulas, quibus locus oculi, quem campus apparens requirit, distinctius repraesentemus.
+
+I. \textit{Distantia Oculi post vltimam lentem} pro quouis lentium numero se habebit, vt sequitur.
+\[\renewcommand{\arraystretch}{2.3}\begin{array}{c|l}
+\begin{array}{c}\text{Num.}\\[-10pt]\text{lentium}\end{array}&O\text{ id est, distantia oculi post lentem vltimam}\\
+\text{I.}&0\\
+\text{II.}&\dfrac{A\fB a\pi\Phi}{(\pi-\Phi)(\fB\pi-\Phi)}\text{ seu }\dfrac{\fB b\pi}{\pi-\Phi}\\
+\text{III.}&\dfrac{AB\cdot\fC a\pi'\Phi}{(\pi'-\pi+\Phi)(\fC\pi'-\pi+\Phi)}\text{ seu }\dfrac{\fC c\pi'}{\pi'-\pi+\Phi}\\
+\text{IV.}&\dfrac{ABC\fD\cdot a\pi''\Phi}{(\pi''-\pi'+\pi-\Phi)(\fD\pi''-\pi'+\pi-\Phi)}\text{ seu }\dfrac{\fD d\pi''}{\pi''-\pi'+\pi-\Phi}\\
+\text{V.}&\dfrac{ABCD\fE\cdot a\pi'''\Phi}{(\pi'''-\pi''+\pi'-\pi+\Phi)(\fE\pi'''-\pi''+\pi'-\pi+\Phi)}\text{ seu }
+\dfrac{\fE e\pi'''}{\pi'''-\pi''+\pi'-\pi+\Phi}\\
+&\text{etc.}
+\end{array}\]
+
+\page[275]{267}II. Si valor ipsius $O$ sit positiuus, ad marginem coloratum tollendum sequentes aequationes sunt adimplendae:
+\[\renewcommand{\arraystretch}{2.3}\begin{array}{c|l}
+\begin{array}{c}\text{Num.}\\[-10pt]\text{lentium}\end{array}&\\
+\text{I.}&0=0\\
+\text{II.}&0=\cdn{b}{'}\cdot\dfrac{\pi}{Aa\Phi}\\
+\text{III.}&0=\cdn{b}{'}\cdot\dfrac{\pi}{Aa\Phi}+\cdn{c}{''}\cdot\dfrac{\pi'}{ABa\Phi}\\
+\text{IV.}&0=\cdn{b}{'}\cdot\dfrac{\pi}{Aa\Phi}+\cdn{c}{''}\cdot\dfrac{\pi'}{ABa\Phi}+\cdn{d}{'''}\cdot\dfrac{\pi''}{ABCa\Phi}\\
+&\text{etc.}
+\end{array}\]
+
+III. Si valor ipsius $O$ prodeat negatiuus, quo casu capi debet $O=0$, ad marginem coloratum tollendum sequentes aequationes sunt
+adimplendae.
+\[\renewcommand{\arraystretch}{2.3}\begin{array}{c|l}
+\begin{array}{c}\text{Num.}\\[-10pt]\text{lentium}\end{array}&\\
+\text{I.}&0=0\\
+\text{II.}&0=\cdn{a}{}\cdot(A+1)B\pi\\
+\text{III.}&0=\cdn{a}{}(A+1)BC\pi'+\cdn{b}{'}\cdot\dfrac{(B+1)C\pi'-(C+1)\pi}{A}\\
+\text{IV.}&\begin{aligned}[t]&0=\cdn{a}{}\cdot(A+1)BCD\pi''+\cdn{b}{'}\Bigl(\dfrac{(B+1)CD\pi''-(D+1)\pi}{A}\Bigr)\\
+&\quad+\cdn{c}{''}\Bigl(\dfrac{(C+1)D\pi''-(D+1)\pi'}{AB}\Bigr)\end{aligned}\\
+&\text{etc.}
+\end{array}\]
+
+\page[276]{268}IV. Vt autem insuper omnis confusio huius generis tollatur, sequentes aequationes sunt adimplendae:
+\[\renewcommand{\arraystretch}{2.3}\begin{array}{c|l}
+\begin{array}{c}\text{Num.}\\[-10pt]\text{lentium}\end{array}&\\
+\text{I.}&0=\cdn{a}{}\cdot\dfrac{A+1}{A}\\
+\text{II.}&0=\cdn{a}{}\cdot\dfrac{A+1}{A}+\cdn{b}{'}\cdot\dfrac{B+1}{A^2B}\\
+\text{III.}&0=\cdn{a}{}\cdot\dfrac{A+1}{A}+\cdn{b}{'}\cdot\dfrac{B+1}{A^2B}+\cdn{c}{''}\cdot\dfrac{C+1}{A^2B^2C}\\
+\text{IV.}&0=\cdn{a}{}\cdot\dfrac{A+1}{A}+\cdn{b}{'}\cdot\dfrac{B+1}{A^2B}+\cdn{c}{''}\cdot\dfrac{C+1}{A^2B^2C}
++\cdn{d}{'''}\cdot\dfrac{D+1}{A^2B^2C^2D}.\\
+&\text{etc.}
+\end{array}\]
+
+Quarum formularum ordo hinc distinctius perspicitur, quam in problemate.
+
+\begin{center}\rule{5cm}{.4pt}\end{center}
+
+\page[277]{269}\chap{CAPVT VII.}{DE\\ CONSTRVCTIONE\\ INSTRVMENTORVM DIOPTRICORVM\\ IN GENERE.}
+
+\hd{Problema 1.}
+
+\begin{center}329.\end{center}
+
+\noindent Si instrumentum dioptricum vnica constet lente crassitiei cuiuscunque, $PP$, definire omnia momenta ad visionem
+pertinentia.\tab{III}{12}
+
+\figureplace{Tab.~III, Fig.~12: one thick lens $PP$, its faces cutting the axis $EF$ in $A$ and $a$. At $E$, on the left, stands the object
+$E\varepsilon$, upwards; from $\varepsilon$ a ray meets the front face in $M$, crosses the glass to $N$ on the back face (the broken line
+$Mm$ goes on to a point $m$ a little above $N$), cuts the axis in $O$, where the eye is, and ends in $\zeta$ on the inverted image $F\zeta$.
+A broken line joins $E$ and $M$. Between $O$ and $F$ the small upright $o\omega$ goes down to the same ray.}
+
+\hd{Solutio.}
+
+Quod primo ad ipsius lentis structuram attinet ponatur obiecti $E\varepsilon$ ante eam distantia $AE=a$, imaginisque $F\zeta$ post eam
+proiectae $aF=\alpha$; tum vero lentis crassities $Aa=v$ et quantitas arbitraria $=k$, vnde capiatur $\dfrac{k-v}{k+v}=i$. Hinc facies
+lentis ita erunt formatae, vt sit existente $n=\frac{31}{20}$ Conf.\ §.~68.
+\begin{align*}
+\text{radius faciei anterioris}&=\frac{(n-1)a(k+v)}{k+v+2na}\\
+\text{radius faciei posterioris}&=\frac{(n-1)\alpha(k-v)}{k-v-2n\alpha}.
+\end{align*}
+Ponatur porro semidiameter obiecti conspicui $E\varepsilon=z$, et semidiameter aperturae in facie anteriori $AM=x$, in facie autem
+posteriori semidiameter aperturae non \page[278]{270}sit minor quam $ix$. Denique oculi post lentem distantia vocetur $aO=O$, cuius
+distantia iusta sit $=l$. His positis sequentia momenta perpendi oportet.
+
+1. Debet esse $O=\alpha+l$ vt distantia imaginis visae naturae oculi conueniat.
+
+2. Consideranda venit multiplicatio, quae ex ratione definitur, quam diameter obiecti visus tenet ad eiusdem diametrum visum si nudo
+oculo in distantia data $=h$ spectaretur. Quodsi ergo hic exponens multiplicationis ponatur $=m$ erit
+\[m=\frac1i\cdot\frac{\alpha h}{al}\text{ pro situ inuerso}\]
+
+3. Gradus claritatis determinatur semidiametro coni luminosi, qui a quouis obiecti puncto in oculum immittitur, qui si ponatur $=y$ erit
+\[y=il\cdot\frac x\alpha=\frac{hx}{ma}\]
+
+4. Confusio inquinans visionem mensuratur semidiametro apparente circuli, qui nudo oculo aeque magnus cernitur, ac singula obiecti puncta
+per lentem spectata. Hanc mensuram vocaui (194) semidiametrum confusionis, ad quem definiendum si ponatur:
+\[P=\frac n{2(n-1)^2}\biggl(\Bigl(\frac na+\frac2{k+v}\Bigr)\Bigl(\frac1{ia}+\frac2{k-v}\Bigr)^2
++\Bigl(\frac n\alpha-\frac2{k-v}\Bigr)\Bigl(\frac i\alpha-\frac2{k+v}\Bigr)^2\biggr)\]
+erit semidiameter confusionis $=\frac14i\cdot\dfrac\alpha l x^3P=\frac14i^2\cdot\dfrac{ma}hx^3\cdot P$.
+
+5. Vt oculus maximum campum apparentem percipiat, debet esse $O=\dfrac{-i\alpha v}{n\alpha-iv}$
+
+\page[279]{271}6. Quae distantia si fuerit positiua, semidiameter campi seu obiecti conspicui $E\varepsilon=z$, ita pendet ab apertura
+faciei posterioris, vt posito huius semidiametro $=\fa$ sit $z=\dfrac{na}v\cdot\fa$.
+
+7. Sin autem distantia illa pro $O$ assignata prodierit negatiua, oculum lenti immediate applicari conueniet, vt sit $O=0$; tum vero pro
+$\fa$ posito semidiametro pupillae $\omega$ erit pro campo apparente $z=\dfrac{na}v\omega$.
+
+8. Vt obiectum sine margine colorato appareat, existente distantia $O$ ante inuenta positiua, debet esse $i=\dfrac\alpha{\alpha+v}$. seu
+$k=2\alpha+v$.
+
+9. Sin autem ob illam distantiam negatiuam prodeuntem capiatur $O=0$, vt margo coloratus euitetur, oportet esse $\dfrac va+1-i=0$, vnde
+fit $k=-2a-v$.
+
+10. Omnis denique confusio a diuersa radiorum refrangibilitate oriunda prorsus tolletur, si insuper fieri posset $(\alpha+v)(a+\alpha+v)=0$
+
+\hd{Coroll.~1.}
+
+330. Si exponens multiplicationis $m$ cum gradu claritatis $y$ proponatur, erit $my=\dfrac{hx}a$. quae proprietas ad lentium numerum
+quantumuis magnum patet. Cum ergo $\dfrac ha$ sit quantitas data, erit $x$ vt $my$; tum vero $y$ vt $\dfrac xm$, ac $m$ vt $\dfrac xy$
+
+\hd{Coroll.~2.}
+
+331. Tam maior ergo multiplicatio quam maior claritatis gradus postulat maiorem aperturam. \page[280]{272}Verum aucto $x$ confusio augetur
+in ratione triplicata, siquidem quantitas $P$ maneat eadem: quare si $x$ ex confusione etiamnum tolerabili determinetur, simul quantitas
+$my$ determinatur.
+
+\hd{Coroll.~3.}
+
+332. Vt igitur tam multiplicationem $m$ quam claritatem $y$ salua confusione maxime augere liceat, quantitatem arbitrariam $k$ ita definiri
+conueniet, vt litterae $P$ minimus valor concilietur.
+
+\noindent Cum autem posuerimus $\dfrac{k-v}{k+v}=i$, valor ipsius $P$ fiet minimus, huic aequationi satisfaciendo:
+\begin{align*}
+&2i^4\Bigl(\frac n\alpha+\frac1v\Bigr)\Bigl(\frac1\alpha+\frac1v\Bigr)^2-\frac{2ni^3}{\alpha v}\Bigl(\frac1\alpha+\frac1v\Bigr)
+-\frac{i^3}v\Bigl(\frac1\alpha+\frac2v\Bigr)^2\\
+&+\frac{2ni}{av}\Bigl(\frac1a+\frac1v\Bigr)+\frac iv\Bigl(\frac1a+\frac2v\Bigr)^2-2\Bigl(\frac na+\frac1v\Bigr)\Bigl(\frac1a+\frac1v\Bigr)^2=0
+\end{align*}
+vti §.~45 inuenimus.
+
+\hd{Coroll.~4.}
+
+333. Si loco $i$ valor \sic{sustituatur} suus $\dfrac{k-v}{k+v}$, aequatio transibit in hanc formam:
+\begin{align*}
+&+\frac{2n}{a^3}(k+v)^4+\frac{(2n+1)}{aav}(k+v)^3(k+3v)+\frac{4(n+2)}{av}(k+v)^3\\
+&-\frac{2n}{\alpha^3}(k-v)^4-\frac{(2n+1)}{\alpha\alpha v}(k-v)^3(k-3v)+\frac{4(n+2)}{\alpha v}(k-v)^3+32k=0
+\end{align*}
+quae per $v$ multiplicata etiam ad casum accommodari potest quo est $v=0$: tum autem reperitur
+\begin{gather*}
+k=\frac{4(n+2)a\alpha}{(2n+1)(a-\alpha)}\text{ et}\\
+P=\frac n{8(n-1)^2(n+2)}\Bigl(\frac1a+\frac1\alpha\Bigr)\biggl((4n-1)\Bigl(\frac1a+\frac1\alpha\Bigr)^2+\frac{4(n-1)^2}{a\alpha}\biggr)
+\end{gather*}
+
+\page[281]{273}\hd{Scholion}
+
+334. Hic non generatim omnem visionem, quae fit per vnicam lentem, considero, sed tantum eam, qua maximus campus apparens conspicitur;
+quamobrem locum oculi ita definiui, vt ipsi maximus campus adferatur. Sin autem minore campo velimus esse contenti oculus quoque alibi
+post lentem constitutus obiecta distincte cernere poterit, quemadmodum per lentes satis amplas, quae tabularum vitrearum nomine sunt notae,
+fieri solet. Hunc autem casum quoniam per se facile expeditur, atque in instrumentis dioptricis magnitudo campi potissimum spectatur, hic
+non attingo.
+
+\hd{Problema 2.}
+
+335. Si instrumentum dioptricum duabus constet lentibus cuiuscunque crassitiei definire omnia momenta ad visionem
+pertinentia.\tab{III}{13}
+
+\figureplace{Tab.~III, Fig.~13: two thick lenses $PP$ and $QQ$ on one axis, with vertices $A$, $a$ and $B$, $b$. The ray from the end
+$\varepsilon$ of the object $E\varepsilon$ enters at $A$, leaves the first lens at $N$ below the axis, passes through $\zeta$, the end of
+the inverted image $F\zeta$ between the lenses, goes through the second lens from $M'$ to $N'$, cuts the axis in $O$ and ends in $\eta$ on
+the upright image $G\eta$.}
+
+\hd{Solutio.}
+
+Obiecto constituto in $E\varepsilon$, eius imagines proiiciantur per istas lentes in $F\zeta$ et $G\eta$, ac ponantur quantitates vtramque
+lentem determinantes
+\begin{gather*}
+AE=a,\ aF=\alpha,\text{ crassities }Aa=v\text{ et distantia arbitraria}=k\\
+BF=b,\ bG=\beta,\text{ crassities }Bb=v'\text{ et distantia arbitraria}=k'
+\end{gather*}
+\page[282]{274}ponaturque breuitatis gratia $\dfrac{k-v}{k+v}=i$ et $\dfrac{k'-v'}{k'+v'}=i'$. Hinc existente $n=\frac{31}{20}$, constructio
+vtriusque lentis ita se habebit;
+\begin{align*}
+&\text{Radius faciei}&&\text{anterioris}&&\text{posterioris}\\
+&\text{Pro Lente $PP$}&&\frac{(n-1)a(k+v)}{k+v+2na}&&\frac{(n-1)\alpha(k-v)}{k-v-2n\alpha}\\
+&\text{Pro Lente $QQ$}&&\frac{(n-1)b(k'+v')}{k'+v'+2nb}&&\frac{(n-1)\beta(k'-v')}{k'-v'-2n\beta}
+\end{align*}
+
+Sit porro semidiameter aperturae lentis primae $PP$ in facie anteriori $=x$, in facie autem posteriori maior sit quam $ix$. Tum vero
+lentis secundae $QQ$ semidiameter aperturae in facie anteriori maior esse debet quam $i\cdot\dfrac{bx}\alpha$, in posteriori vero maior
+quam $ii'\cdot\dfrac{bx}\alpha$. Deinde sit semidiameter obiecti conspicui $E\varepsilon=z$, distantia oculi $bO=O$, eiusque distantia
+iusta $=l$. His positis ad sequentia momenta erit attendendum.
+
+1. Vt oculus imaginem $G\eta$ in distantia iusta conspiciat, oportet esse $O=\beta+l$.
+
+2. Posita distantia $=h$ ad quam multiplicatio referatur, sit exponens multiplicationis $=m$, ac supra inuenimus esse oportere
+$m=\dfrac1{ii'}\cdot\dfrac{\alpha\beta h}{abl}$ pro situ erecto.
+
+3. Denotante $y$ gradum claritatis fiet
+\[y=ii'l\cdot\frac{bx}{\alpha\beta}\text{ ideoque }my=\frac{hx}a\]
+
+4. Pro confusione posito brevitatis ergo
+\begin{gather*}
+P=\frac n{2(n-1)^2}\biggl(\Bigl(\frac na+\frac2{k+v}\Bigr)\Bigl(\frac1{ia}+\frac2{k-v}\Bigr)^2
++\Bigl(\frac n\alpha\sic{+}\frac2{k-v}\Bigr)\Bigl(\frac i\alpha-\frac2{k+v}\Bigr)^2\biggr)\\
+Q=\frac n{2(n-1)^2}\biggl(\Bigl(\frac nb+\frac2{k'+v'}\Bigr)\Bigl(\frac1{i'b}+\frac2{k'-v'}\Bigr)^2
++\Bigl(\frac n\beta-\frac2{k'-v'}\Bigr)\Bigl(\frac{i'}\beta-\frac2{k'+v'}\Bigr)^2\biggr)
+\end{gather*}
+\page[283]{275}eritque\note{In $P$ read $\frac n\alpha-\frac2{k-v}$, as in §.~329 and in $Q$.}
+\[\text{semid.\ confusionis}=\tfrac14ii'\cdot\frac\beta l\cdot\frac b\alpha x^3\Bigl(\frac1{i'i'}\cdot\frac{\alpha\alpha}{bb}P
++ii\cdot\frac{bb}{\alpha\alpha}Q\Bigr).\]
+
+5. Pro campo apparente definiendo, qui pendet ab apertura singularum facierum lentium, si ponamus
+\begin{gather*}
+\text{Semidiametrum aperturae}\\
+\text{Pro lente $PP$}\left\{\begin{aligned}\text{faciei anterioris}&=\fA=x\\ \text{faciei posterioris}&=\fa\end{aligned}\right.\\
+\text{Pro lente $QQ$}\left\{\begin{aligned}\text{faciei anterioris}&=\fB\\ \text{faciei posterioris}&=\fb\end{aligned}\right.
+\end{gather*}
+habebimus sequentes aequationes
+\begin{align*}
+\fa&=\frac v{na}z\\
+\fB&=\Bigl(\frac1i\cdot\frac{\alpha+b}a-\frac{bv}{na\alpha}\Bigr)z\\
+\fb&=\Bigl(\frac{i'}i\cdot\frac{\alpha+b}a-\frac{i'bv}{na\alpha}-\frac1i\cdot\frac{\alpha v'}{nab}\Bigr)z
+\end{align*}
+ex quibus tribus aequationibus valor ipsius $z$ minimus praebet semidiametrum campi apparentis.
+
+6. Quem campum vt oculus reuera perspiciat, eius locus ita debet sumi, vt sit
+\[O=\frac{\dfrac{i'}i\,\dfrac{\alpha+b}a-\dfrac{i'bv}{na\alpha}-\dfrac1i\,\dfrac{\alpha v'}{nab}}
+{\dfrac{i'}i\cdot\dfrac{\alpha+b}a-\dfrac{i'bv}{na\alpha}-\dfrac1i\cdot\dfrac{\alpha v'}{nab}+\dfrac1{ii'}\cdot\dfrac{\alpha\beta}{ab}}\cdot\beta\]
+si quidem haec distantia fuerit positiua.
+
+7. Sin autem haec distantia prodierit negatiua, oculum lenti $QQ$ immediate applicari conuenit, vt sit $O=0$; tum vero pro campo apparente
+inue\-\page[284]{276}niendo in aequationibus n$^{\circ}$.~5 allatis loco \sic{$\beta$} scribatur semidiameter pupillae
+$\omega$,\note{Read $\mathfrak b$, the semidiameter of the aperture of the last face; so too in §§.~336 and 337.} atque ex iisdem valor
+ipsius $z$ minimus erutus dabit semidiametrum campi apparentis.
+
+8. Obiectum porro sine margine colorato cernetur, existente distantia $O$ n$^{\circ}$~6 inuenta positiua, si huic aequationi satisfiat:
+\begin{gather*}
+0=1+\frac b\alpha+\frac{i'i'b}\beta\Bigl(1+\frac b\alpha\Bigr)+\frac{(1-i')^2b(\alpha+b)}{\alpha v'}+\frac{2-i-i'}n\\
+-\frac{iv}{n\alpha}-\frac{i'v'}{n\beta}-\frac{ibv}{n\alpha\alpha}-\frac{ii'i'bbv}{n\alpha\alpha\beta}-\frac{i(1-i')^2bbv}{n\alpha\alpha v'}
+\end{gather*}
+
+9. Sin autem capiatur distantia $O=0$, obiectum margine colorato carebit, si fuerit
+\[0=\frac{1-i}{in}+\frac{1-i'}{i'n}+\frac v{ina}+\frac{v'}{\sic{i}nb}+\alpha\Bigl(1+\frac\alpha{iia}+\frac{(1-i)^2\alpha}{iiv}\Bigr)
+\Bigl(\frac{v'}{ni'bb}-\frac1\alpha-\frac1b\Bigr)\]
+
+10. Omnis\note{In the equation of n$^{\circ}$~9 the fourth fraction should be $\frac{v'}{i'nb}$: with it the equation agrees with a direct
+calculation of the change of the image with $n$, tested on three examples; as printed it does not.} autem confusio penitus tolletur, quae
+quidem a diuersa radiorum refrangibilitate proficiscitur, si huic aequationi satisfacere licuerit $d\beta=0$, seu huic
+\[0=\frac{\alpha\alpha}{ii'bb}\Bigl(\frac i\alpha+\frac1{ia}+\frac{(1-i)^2}{iv}\Bigr)+\frac{i'}\beta+\frac1{i'b}+\frac{(1-i')^2}{i'v'}.\]
+
+\hd{Coroll.~1.}
+
+336. Quia ambarum lentium distantia $aB$ necessario est positiua, oportet sit $\alpha+b>0$. Tum vero aperturae ita debent esse comparatae vt
+sit $\fa>ix$; $\fB>i\cdot\dfrac{bx}\alpha$ et $\sic{\beta}>ii'\cdot\dfrac{bx}\alpha$.
+
+\hd{Coroll.~2.}
+
+337. Casu igitur, quo ob valorem ipsius $O$ prodeuntem negatiuum distantia $O=0$ assumitur, \page[285]{277}quia tum $\sic{b}=\omega$
+statuitur, etiam esse debet $\omega>ii'\dfrac{bx}\alpha$ seu $x<\dfrac{\alpha\omega}{ii'b}$. Scilicet hoc casu inutile esset primam
+aperturam maiorem sumere, quia radii non in oculum ingrederentur.
+
+\hd{Scholion.}
+
+338. Si simili modo instrumenta dioptrica pluribus lentibus instructa prosequi vellemus, in calculos tantopere intricatos delaberemur, vt
+ex iis nihil fere concludere liceret. Oritur autem haec calculi complicatio a crassitie lentium, qua neglecta omnia fiunt multo
+concinniora. Quare si pluribus lentibus vti velimus, crassitiem tam paruam assumamus, vt sine errore pro nihilo haberi possit, id quod in
+praxi etiam sedulo obseruari solet. Praeterea etiam campi apparentis locique oculi determinatio non capit rigorem geometricum, parumque
+refert si in ea aliquantum aberretur. Similis quoque ratio est conditionum, quibus effectus a diuersa radiorum refrangibilitate oriundus
+tollitur; sufficiet enim iis proxime satisfecisse, cum perfecta huius confusionis destructio ne sperari quidem possit. Quocirca in
+sequentibus, vbi instrumenta pluribus lentibus instructa euoluemus, crassitiem lentium in calculo penitus praetermittamus: in quo negotio
+ne eadem toties repetere opus habeamus, problema generale praemittamus in quo omnia momenta generatim tantum exponamus eaque deinceps pro
+quouis lentium numero accurate describamus.
+
+\page[286]{278}\hd{Problema \sic{5}.}
+
+339. Si\note{Read \upshape 3; \itshape the next one (§.~347) is numbered 4.} instrumentum dioptricum compositum sit ex lentibus
+quotcunque quarum crassitiem negligere liceat, elementa eius constructionem continentia exponere, ex quibus deinceps regulae dirigentes
+constructionem ipsam stabiliri possint.
+
+\hd{Solutio.}
+
+Obiecto in $E$ constituto ponantur distantiae determinatrices singularum lentium vna cum numeris arbitrariis ad singulas pertinentibus vt
+sequitur.
+\begin{align*}
+&\text{Pro Lente prima}&EA&=a;&aF&=\alpha;&\text{num:\ arb:}&=\lambda\\
+&\text{Pro Lente secunda}&FB&=b;&bG&=\beta;&\text{num:\ arb:}&=\lambda'\\
+&\text{Pro Lente tertia}&GC&=c;&cH&=\gamma;&\text{num:\ arb:}&=\lambda''\\
+&\text{Pro Lente quarta}&HD&=d;&dI&=\delta;&\text{num:\ arb:}&=\lambda'''\\
+&\text{Pro Lente quinta}&IE&=e;&eK&=\varepsilon;&\text{num:\ arb:}&=\lambda''''\\
+&\text{Pro Lente sexta}&KF&=f;&fL&=\zeta;&\text{num:\ arb:}&=\lambda'''''\\
+&&&&\text{etc.}
+\end{align*}
+ex quibus elementis quomodo singulae lentes debeant formari supra est expositum.
+
+\noindent Nunc autem porro ponatur breuitatis gratia:
+\begin{gather*}
+\alpha=Aa;\ \beta=Bb;\ \gamma=Cc:\ \delta=Dd;\ \varepsilon=Ee;\ \zeta=Ff\\
+\text{etc.}
+\end{gather*}
+\noindent\page[287]{279}tum vero statuatur etiam
+\begin{gather*}
+\frac A{A+1}=\fA;\ \frac B{B+1}=\fB;\ \frac C{C+1}=\fC;\ \frac D{D+1}=\fD;\ \frac E{E+1}=\fE;\ \frac F{F+1}=\fF\\
+\text{etc.}
+\end{gather*}
+ita vt sint distantiae focales lentium:
+\[\fA a;\ \fB b;\ \fC c;\ \fD d;\ \fE e;\ \fF f\quad\text{etc.}\]
+Nunc sit semidiameter aperturae primae lentis obiectiuae $=x$, pro reliquis vero lentibus ratio aperturarum litteris $\pi$, $\pi'$,
+$\pi''$, $\pi'''$, $\pi''''$ etc.\ exponatur; ita vt semidiameter aperturae, cuiusque maior accipi debeat quam secundum has rationes:
+scilicet capi oportebit:
+\begin{align*}
+&\text{Semid: apert:}\\
+&\text{Lentis Secundae}&&>\pi\fB b\\
+&\text{Lentis tertiae}&&>\pi'\fC c\\
+&\text{Lentis quartae}&&>\pi''\fD d\\
+&\text{Lentis quintae}&&>\pi'''\fE e\\
+&\text{Lentis sextae}&&>\pi''''\fF f\quad\text{etc.}
+\end{align*}
+Quod si iam semidiameter spatii in obiecto conspicui vocetur $=z$, fiatque $\dfrac za=\Phi$, vt sit $z=a\Phi$, atque hinc distantiae
+determinatrices ita exprimentur, vt sit primo $\alpha=Aa$ tum vero:
+\begin{align*}
+b&=\frac{Aa\Phi}{\fB\pi-\Phi};&\beta&=\frac{ABa\Phi}{\fB\pi-\Phi}\\
+c&=\frac{ABa\Phi}{\fC\pi'-\pi+\Phi};&\gamma&=\frac{ABCa\Phi}{\fC\pi'-\pi+\Phi}\\
+d&=\frac{ABCa\Phi}{\fD\pi''-\pi'+\pi-\Phi};&\delta&=\frac{ABCDa\Phi}{\fD\pi''-\pi'+\pi-\Phi}\\
+e&=\frac{ABCDa\Phi}{\fE\pi'''-\pi''+\pi'-\pi+\Phi};&\varepsilon&=\frac{ABCDEa\Phi}{\fE\pi'''-\pi''+\pi'-\pi+\Phi}\\
+f&=\frac{ABCDEa\Phi}{\fF\pi''''-\pi'''+\pi''-\pi'+\pi-\Phi};&\zeta&=\frac{ABCDEFa\Phi}{\fF\pi''''-\pi'''+\pi''-\pi'+\pi-\Phi}\quad\text{etc.}
+\end{align*}
+\page[288]{280}Circa has expressiones primum notandum est, aggregata $\alpha+b$; $\beta+c$; $\gamma+d$; $\delta+e$; $\varepsilon+f$ etc.\
+esse oportere positiua quippe quibus lentium interualla exprimuntur. Erit nempe
+\begin{align*}
+&\text{Interuallum Lentium}\\
+&\text{I et II}&&=\frac{A\fB a\pi}{\fB\pi-\Phi}>0\\
+&\text{II et III}&&=\frac{ABa\Phi(\fC\pi'-(1-\fB)\pi)}{(\fB\pi-\Phi)(\fC\pi'-\pi+\Phi)}>0\\
+&\text{III et IV}&&=\frac{ABCa\Phi(\fD\pi''-(1-\fC)\pi')}{(\fC\pi'-\pi+\Phi)(\fD\pi''-\pi'+\pi-\Phi)}>0\\
+&\text{IV et V}&&=\frac{ABCDa\Phi(\fE\pi'''-(1-\fD)\pi'')}{(\fD\pi''-\pi'+\pi-\Phi)(\fE\pi'''-\pi''+\pi'-\pi+\Phi)}>0\\
+&\text{V et VI}&&=\frac{ABCDEa\Phi(\fF\pi''''-(1-\fE)\pi''')}{(\fE\pi'''-\pi''+\pi'-\pi+\Phi)(\fF\pi''''-\pi'''+\pi''-\pi'+\pi-\Phi)}>0\\
+&&&\text{etc.}
+\end{align*}
+Praeterea vt lentes sequentes omnes radios a prima exceptos transmittant, debet esse
+\begin{align*}
+&\text{Semid: aperturae}\\
+&\text{Lentis secundae}&&>\frac\Phi{\fB\pi-\Phi}x\\
+&\text{Lentis tertiae}&&>\frac\Phi{\fC\pi'-\pi+\Phi}x\\
+&\text{Lentis quartae}&&>\frac\Phi{\fD\pi''-\pi'+\pi-\Phi}x\\
+&\text{Lentis quintae}&&>\frac\Phi{\fE\pi'''-\pi''+\pi'-\pi+\Phi}x\\
+&\text{Lentis sextae}&&>\frac\Phi{\fF\pi''''-\pi'''+\pi''-\pi'+\pi-\Phi}x\\
+&&&\text{etc.}
+\end{align*}
+\page[289]{281}Denique ex §.~214 posito $\mu=0,938191$ et $\nu=0,232692$ erunt litterarum maiuscularum $P$, $Q$, $R$, etc.\ valores
+\begin{align*}
+P&=\frac\mu{A^3a^3}(A+1)(\lambda(A+1)^2+\nu A)\\
+Q&=\frac\mu{B^3b^3}(B+1)(\lambda'(B+1)^2+\nu B)\\
+R&=\frac\mu{C^3c^3}(C+1)(\lambda''(C+1)^2+\nu C)\\
+S&=\frac\mu{D^3d^3}(D+1)(\lambda'''(D+1)^2+\nu D)\\
+T&=\frac\mu{E^3e^3}(E+1)(\lambda''''(E+1)^2+\nu E)\\
+V&=\frac\mu{F^3f^3}(F+1)(\lambda'''''(F+1)^2+\nu F)\\
+&\text{etc.}
+\end{align*}
+
+His ita constitutis denominationibus, sit $O$ distantia oculi post lentem vltimam, cuius distantia iusta ponatur $=l$. Deinde statuatur
+exponens multiplicationis $=m$, relatus ad distantiam $h$, ita vt diameter obiecti per instrumentum visi $m$ vicibus maior cernatur, quam
+si idem obiectum a nudo oculo in distantia $=h$ aspiceretur: multiplicationi autem adiungi conuenit situm indicando, vtrum obiectum situ
+erecto an inuerso sit appariturum. Porro gradus claritatis $y$ denotet semidiametrum coni luminosi, qui a quouis obiecti puncto in oculum
+transmittitur posito semidiametro pupillae $=\omega$. Semidiametrum denique confusionis voco semidiametrum apparentem circulorum qui in nudo
+oculo aeque magni depinguntur, atque singula obiecti puncta per instrumentum in oculo.
+
+\page[290]{282}\hd{Coroll.~1.}
+
+340. Quia pro apertura singularum lentium geminos limites inuenimus, semidiameter aperturae cuiusque conuenientissime aggregato amborum
+limitum aequalis assumitur, vel saltem non minor. Vterque autem limes etsi forte alter prodeat negatiuus, affirmatiue accipi debet.
+
+\hd{Coroll.~2.}
+
+341. Hinc ergo sequentes consequimur formulas pro singularum lentium aperturis.
+\begin{align*}
+&\text{Semidiam: apert:}\\
+&\text{Lentis secundae}&&=\frac{A\fB a\pi\pm x}{\fB\pi-\Phi}\cdot\Phi\\
+&\text{Lentis tertiae}&&=\frac{AB\fC a\pi'\pm x}{\fC\pi'-\pi+\Phi}\cdot\Phi\\
+&\text{Lentis quartae}&&=\frac{ABC\fD a\pi''\pm x}{\fD\pi''-\pi'+\pi-\Phi}\cdot\Phi\\
+&\text{Lentis quintae}&&=\frac{ABCD\fE a\pi'''\pm x}{\fE\pi'''-\pi''+\pi'-\pi+\Phi}\cdot\Phi\\
+&\text{Lentis sextae}&&=\frac{ABCDE\fF a\pi''''\pm x}{\fF\pi''''-\pi'''+\pi''-\pi'+\pi-\Phi}\cdot\Phi\\
+&&&\text{etc.}
+\end{align*}
+
+\hd{Coroll.~3.}
+
+342. Ex distantiis binis determinatricibus cum numero arbitrario quaelibet lens facile construitur; id quod pro lente prima ex superioribus
+repetamus. Nempe si sit $\lambda>1$ lens simplex satisfaciet cuius constructio posito breuitatis gratia:
+\[\varrho=0,190781;\ \sigma=1,627401\text{ et }\tau=\sic{0,905130}\]
+\page[291]{283}ita\note{Read $\tau=0,905133$, as in the numerical formulas that follow; for $n=\frac{31}{20}$ the value is $0,9051333$.} se
+habet:
+\begin{align*}
+&&&\text{anterioris}&&\text{posterioris}\\
+&\text{radius faciei}&&\frac{a\alpha}{\varrho\alpha+\sigma a\pm\tau(a+\alpha)\surd(\lambda-1)};
+&&\frac{a\alpha}{\varrho a+\sigma\alpha\mp\tau(a+\alpha)\surd(\lambda-1)}
+\end{align*}
+seu numeris substitutis si sit $\lambda=1+v$
+\[\faces{radius faciei }{\frac{a\alpha}{+0,190781\alpha+1,627401a\pm0,905133(a+\alpha)\surd v}}
+{\frac{a\alpha}{+1,627401\alpha+0,190781a\mp0,905133(a+\alpha)\surd v}}\]
+
+\hd{Coroll.~4.}
+
+343. Sin autem sit $\lambda<1$, sed tamen $>0,191827$ lens est duplicanda seu ex duabus simplicibus componenda, quarum constructio, si
+ponatur $\lambda=0,191827+v$ ita se habet
+
+Pro Lente radius faciei
+\begin{gather*}
+\faces{priori }{\frac{a\alpha}{-0,622919\alpha+0,813700a\pm0,905133(a+\alpha)\surd v}}
+{\frac{a\alpha}{+1,532010\alpha+0,095390a\mp0,905133(a+\alpha)\surd v}}\\
+\faces{posteriori }{\frac{a\alpha}{+0,095390\alpha+1,532010a\pm0,905133(a+\alpha)\surd v}}
+{\frac{a\alpha}{+0,813700\alpha-0,622919a\mp0,905133(a+\alpha)\surd v}}
+\end{gather*}
+
+\hd{Coroll.~5.}
+
+344. At si sit $\lambda=0,042165+v$, lente vtendum est triplicata ita construenda:
+
+\noindent\page[292]{284}Pro lente radius
+\begin{gather*}
+\faces{Priori }{\frac{a\alpha}{-0,894153\alpha+0,542467a\pm0,\supplied{9}05133(a+\alpha)\surd v}}
+{\frac{a\alpha}{+1,500214\alpha+0,063594a\mp0,905133(a+\alpha)\surd v}}\\
+\faces{Media }{\frac{a\alpha}{-0,415280\alpha+1,021340a\pm0,905133(a+\alpha)\surd v}}
+{\frac{a\alpha}{+1,021340\alpha-0,415280a\mp0,905133(a+\alpha)\surd v}}\\
+\faces{Posteriori }{\frac{a\alpha}{+0,063594\alpha+1,500214a\pm0,905133(a+\alpha)\surd v}}
+{\frac{a\alpha}{+0,542467\alpha-0,894153a\mp0,905133(a+\alpha)\surd v}}
+\end{gather*}
+
+\hd{Coroll.~6.}
+
+345. Si denique sit $\lambda=-0,010216+v$ lens facienda est quadruplicata ita construenda:
+
+\noindent Pro lente radius faciei
+\begin{gather*}
+\faces{Prima }{\frac{a\alpha}{-1,029770\alpha+0,406850a\pm0,905133(a+\alpha)\surd v}}
+{\frac{a\alpha}{+1,484315\alpha+0,047695a\mp0,905133(a+\alpha)\surd v}}\\
+\faces{Secunda }{\frac{a\alpha}{-0,670615\alpha+0,766005a\pm0,905133(a+\alpha)\surd v}}
+{\frac{a\alpha}{+1,125160\alpha-0,311460a\mp0,905133(a+\alpha)\surd v}}\\
+\faces{Tertia }{\frac{a\alpha}{-0,311460\alpha+1,125160a\pm0,905133(a+\alpha)\surd v}}
+{\frac{a\alpha}{+0,766005\alpha-0,670615a\mp0,905133(a+\alpha)\surd v}}\\
+\faces{Quarta }{\frac{a\alpha}{+0,047695\alpha+\supplied{1},484315a\pm0,\supplied{9}05133(a+\alpha)\surd v}}
+{\frac{a\alpha}{+0,406850\alpha-1,029770a\mp0,905133(a+\alpha)\surd v}}
+\end{gather*}
+
+\page[293]{285}\hd{Scholion.}
+
+346. Quae in his corollariis de constructione lentis primae sunt allata, mutatis litteris $a$ et $\alpha$ ad reliquas lentes facile
+accommodari manifestum est quarum loco, si vsus requirat, vt numeri $\lambda'$, $\lambda''$ etc.\ sint vnitate minores, etiam lentes siue
+duplicatae siue triplicatae siue adeo quadruplicatae adhiberi debebunt. Ceterum hae formulae ad lentes quotcunque patent ita vt proposito
+lentium numero quocunque tantum literae, quae ad lentes sequentes pertinerent, sint omittendae. In his autem denominationibus statim
+introduximus campum apparentem numero $\Phi$ contentum, cum sit semidiameter spatii in obiecto conspicui $z=a\Phi$. Interim tamen campum
+apparentem non ad lubitum augere licet, siquidem is multiplicationis ratione et numeris $\pi$, $\pi'$, $\pi''$ etc.\ determinatur. Hi autem
+numeri semper infra $\frac12$ imo $\frac13$ subsistunt, ac plerumque $\frac14$ vel adeo $\frac16$ superare nequeunt; quandoque etiam minores
+accipi debent, id quod formulae coroll.~2.\ quouis casu declarabunt, quibus semidiameter aperturae cuiusque lentis exprimitur. Quare retentis
+his denominationibus momenta constructionis pro quouis lentium numero determinato expendamus.
+
+\hd{Problema 4.}
+
+347. Si instrumentum dioptricum duabus constet lentibus, quarum crassitiem negligere liceat, definire momenta quibus constructio continetur.
+
+\page[294]{286}\hd{Solutio.}
+
+Cum hic lens secunda sit vltima, momenta constructionis ita se habebunt.
+
+1. Vt oculus imaginem in distantia iusta conspiciat, debet esse $O=\beta+l$ ideoque
+\[O=l+\frac{ABa\Phi}{\fB\pi-\Phi}.\text{ et ex conditione campi apparentis }O=\frac{\fB b\pi}{\pi-\Phi}.\]
+
+2. Exponens multiplicationis $m$ ad distantiam $h$ relatus praebet hanc aequationem
+\[m=AB\frac hl\text{ pro situ erecto}\]
+sin autem situs inuersus desideretur, numerus $m$ negatiue est capiendus.
+
+3. Pro gradu claritatis semper est $y=\dfrac{hx}{ma}$.
+
+4. Pro campo apparente habebitur haec aequatio:
+\[\pi-\Phi=\frac{-ma\Phi}h\text{ vnde fit }\Phi=\frac{-\pi h}{ma-h}.\]
+
+5. Si distantia $O$ hinc prodeat negatiua, capi debet $O=0$ seu $\dfrac{ABa\Phi}{\fB\pi-\Phi}=-l$ tum vero $\pi$ eiusmodi valorem induit, vt
+apertura lentis ocularis non superet aperturam pupillae; fiet nempe $\pi\fB b=\omega$, hincque
+\[\Phi=\frac{\fB\pi\omega}{A\fB a\pi+\omega}.\text{ vel }(B+1)\omega=-\pi l.\]
+
+6. Semidiameter confusionis sequenti formula exprimetur.
+\[\frac{Bbb}{4Aal}x^3\Bigl(\frac{AAaa}{bb}P+\frac{bb}{AAaa}Q\Bigr)\]
+\page[295]{287}quae factis substitutionibus abit in hanc:
+\[\frac{\mu mx^3}{4aah}\Bigl(\frac{(A+1)(\lambda(A+1)^2+\nu A)}{A^3}+\frac{\Phi(B+1)(\lambda'(B+1)^2+\nu B)}
+{A^3B^{\supplied{3}}(\fB\pi-\Phi)}\Bigr)\]
+
+7. Vt obiectum sine margine colorato appareat, si distantia $O$ fuerit positiua, necesse est sit:
+\[\frac\pi{\fB\pi-\Phi}=0\]
+
+8. Sin autem capiatur $O=0$, fieri debet $\dfrac{(A+1)\fB\pi}\Phi=0$ seu $\dfrac\pi{\fA\Phi}=0$.
+
+9. Omnis autem confusio a diuersa radiorum refrangibilitate oriunda penitus tolletur si insuper fuerit.
+\[\frac1\fA+\frac\Phi{A\fB(\fB\pi-\Phi)}=0\]
+
+10. Praeterea autem erit distantia lentium $\dfrac{A\fB a\pi}{\fB\pi-\Phi}$ quae debet esse positiua.
+
+11. Denique Semidiameter aperturae lentis ocularis est;
+\[\frac{A\fB a\pi\pm x}{\fB\pi-\Phi}\cdot\Phi\]
+vbi signorum $\pm$ id capi debet, quod valorem praebet maximum siue positiuum siue negatiuum.
+
+\hd{Coroll.~1.}
+
+348. Cum sit (n$^{\circ}$.~4) $\Phi=\dfrac{-\pi h}{ma-h}$, et ob multiplicationem $B=\dfrac{ml}{Ah}$, hincque $\fB=\dfrac{ml}{ml+Ah}$;
+habebitur pro loco oculi $O=\dfrac{-Ahl(ma-h)}{mmal+Ahh}$. \page[296]{288}Tum vero est
+$\fB\pi-\Phi=\dfrac{ml\pi}{ml+Ah}+\dfrac{\pi h}{ma-h}=\dfrac{\pi(mmal+Ahh)}{(ma-h)(ml+Ah)}$, vnde fit lentium distantia
+$\dfrac{A\fB a\pi}{\fB\pi-\Phi}=\dfrac{mAa(ma-h)}{mmal+Ahh}l$.
+
+\hd{Coroll.~2.}
+
+349. Cum sit $\dfrac A{A+1}=\fA$ et $A=\dfrac\fA{1-\fA}$ semidiameter confusionis etiam ita exprimi potest vt sit
+\[\frac{\mu mx^3}{4aah}\Bigl(\frac{\lambda+\nu\fA(1-\fA)}{\fA^3}+\frac{\Phi(\lambda'+\nu\fB(1-\fB))}{A^3\fB^3(\fB\pi-\Phi)}\Bigr).\]
+
+\hd{Coroll.~3.}
+
+350. Cum sit lentium distantia $=\dfrac{A\fB a\pi}{\fB\pi-\Phi}$, obiectum sine coloribus cerni nequit, nisi lentium distantia euanescat;
+siquidem oculus in eo loco, quem campus apparens postulat, teneatur. Et quoniam huic conditioni satisfieri nequit, multo minus tota confusio
+ex n$^{\circ}$.~9 tolli poterit.
+
+\hd{Scholion.}
+
+351. Hic statim ab instrumentis duabus lentibus instructis incepi, quoniam lens vnica facillime expeditur. Primum enim necesse est vt sit
+$O=l+\alpha=l+Aa$. Tum vero multiplicatio praebet $m=\dfrac ha$ pro situ erecto, et campus apparens non terminatur sumendo $Aa+l=0$, seu
+$O=0$, ita vt oculus lenti immediate debeat applicari. Semidiameter vero confusionis erit
+\[=\frac\alpha{4l}x^3\cdot P=\frac{Aax^3}{4l}\cdot P=-\tfrac14x^3P=\frac{-max^3}{4h}\cdot P\text{ ob }l=-Aa\text{ et }ma=h\]
+Quare semidiameter confusionis erit
+\[\frac{\mu mx^3}{4aah}\Bigl(\frac{(A+1)(\lambda(A+1)^2+\nu A)}{A^3}\Bigr)=\frac{\mu mx^3}{4aah}\cdot\frac{\lambda+\nu\fA(1-\fA)}{\fA^3}.\]
+
+\page[297]{289}Pro gradu claritatis autem habetur vt semper $y=\dfrac{hx}{ma}$.
+
+Obiectum porro hoc casu sine margine colorato cernetur, tota autem confusio tolli nequit, nisi sit $\dfrac1\fA=0$ seu $A=-1$, id quod scopo
+lentium repugnat. Quare ad considerationem plurium lentium progrediamur.
+
+\hd{Problema 5.}
+
+352. Si instrumentum dioptricum tribus instructum sit lentibus, quarum crassities tam sit parua, vt negligi queat, definire cuncta momenta
+ad constructionem dirigendam necessaria.
+
+\hd{Solutio.}
+
+Hic igitur lens tertia erit vltima seu ocularis, ideoque momenta sequenti modo se habebunt:
+
+1. Vt oculo imago in distantia iusta spectanda offeratur debet esse $O=\gamma+l$, ac loco $\gamma$ valore substituto
+\[O=l+\frac{ABCa\Phi}{\DC}\text{ et ex conditione campi apparentis }O=\frac{\fC c\pi'}{\pi'-\pi+\Phi}.\]
+
+2. Exponens multiplicationis $m$ ad distantiam $h$ relatus praebet hanc aequationem:
+\[m=-\frac{ABCh}l\text{ pro situ erecto.}\]
+vnde si situs inuersus desideretur, numerum $m$ negatiue accipi conuenit.
+
+\page[298]{290}3. Pro gradu claritatis habemus, vt semper, $y=\dfrac{hx}{ma}$.
+
+4. Pro campo autem apparente definiendo habemus hanc aequationem
+\[\Phi=\frac{-\pi+\pi'}{ma-h}\cdot h.\]
+
+5. At si distantia $O$ hinc prodeat negatiua, vt capi oporteat $O=0$, ideoque $\dfrac{ABCa\Phi}{\DC}=-l$ campus apparens definiri debet ex
+hac aequatione $\pi'\fC c=\omega$ seu $\dfrac{AB\fC a\Phi\pi'}{\DC}=\omega$ vel $(C+1)\omega=-\pi'l$.
+
+6. Semidiameter confusionis vero ita exprimetur:
+\[\frac{Cccc}{4ABal}x^3\Bigl(\frac{AABBaa}{cc}P+\frac{BBb^4}{AAaacc}Q+\frac{cc}{AABBaa}R\Bigr)\]
+quae ob $\dfrac1l=\dfrac{-m}{ABCh}$ abit signo mutato in hanc:
+\[\frac{\mu mx^3}{4aah}\left\{\begin{aligned}
+&+\frac{(A+1)(\lambda(A+1)^2+\nu A)}{A^3}\\
+&+\frac{\Phi(B+1)(\lambda'(B+1)^2+\nu B)}{A^3B^3(\DB)}\\
+&+\frac{\Phi(C+1)(\lambda''(C+1)^2+\nu C)}{A^3B^3C^3(\DC)}.
+\end{aligned}\right.\]
+
+7. Vt obiectum sine margine colorato appareat, si quidem distantia $O$ prodierit positiua, esse oportet.
+\[\frac\pi{\DB}+\frac{\pi'}{\DC}=0\]
+
+8. Sin autem ob istam distantiam prodeuntem negatiuam capiatur $O=0$, margo coloratus euanescet faciendo:
+\[\frac{\pi'}{\fA\Phi}+\frac{\pi'}{A\fB(\DB)}=\frac\pi{AB\fC(\DB)}\]
+
+\page[299]{291}9. Quod si marginem coloratum tollere liceat, praeterea visio ab omni confusione liberabitur, si huic aequationi satisfiat.
+\[\frac1\fA+\frac\Phi{A\fB(\DB)}+\frac\Phi{AB\fC(\DC)}=0.\]
+
+10. Denique effici debet, vt distantia lentium fiat positiua vnde habebitur:
+\begin{align*}
+&\text{Interuallum Lentium}\\
+&\text{I et II}&&=\frac{A\fB a\sic{\Phi}}{\DB}>0\\
+&\text{II et III}&&=\frac{ABa\Phi(\fC\pi'-(1-\fB)\pi)}{(\DB)(\DC)}>0
+\end{align*}
+
+11. Tandem\note{In the first interval read $A\mathfrak Ba\pi$ for $A\mathfrak Ba\Phi$ (§.~339).} numeros $\pi$ et $\pi'$ ita accipi
+oportet, vt aperturae lentium non fiant nimis magnae: est vero
+\begin{align*}
+&\text{Semidiameter aperturae}\\
+&\text{Lentis secundae}&&=\frac{A\fB a\pi\pm x}{\DB}\cdot\Phi\\
+&\text{Lentis tertiae}&&=\frac{AB\fC a\pi'\pm x}{\DC}\cdot\Phi.
+\end{align*}
+
+\hd{Coroll.~1.}
+
+353. Cum sit $C=\dfrac{-ml}{ABh}$, ideoque $\fC=\dfrac{-ml}{ABh-ml}$; et $\Phi=\dfrac{-\pi+\pi'}{ma-h}\cdot h$, si hi valores
+substituantur erit pro loco oculi.
+\[O=\frac{ABhl(ma-h)\pi'}{(mmal-ABhh)\pi'+ma(ABh-ml)\pi}.\]
+
+\page[300]{292}\hd{Coroll.~2.}
+
+354. Semidiameter confusionis etiam ita exprimi potest vt sit
+\[\frac{\mu mx^3}{4aah}\Bigl(\frac{\lambda+\nu\fA(1-\fA)}{\fA^3}+\frac{\Phi(\lambda'+\nu\fB(1-\fB))}{A^3\fB^3(\DB)}
++\frac{\Phi(\lambda''+\nu\fC(1-\fC))}{A^3B^3\fC^3(\DC)}\Bigr)\]
+cuius formae cohaerentia cum praecedentibus iam ita est manifesta, vt ad plures lentes facile extendi queat.
+
+\hd{Problema 6.}
+
+355. Si instrumentum dioptricum quatuor lentibus sit instructum, quarum crassities in computum duci non mereatur, definire omnia momenta ad
+constructionem dirigendam necessaria.
+
+\hd{Solutio.}
+
+Quia hic lens quarta est vltima.
+
+1. Vt oculo imago postrema in distantia iusta offeratur debet esse $O=\delta+l$, ideoque
+\[O=l+\frac{ABCDa\Phi}{\DD}\text{ et ex conditione campi apparentis }O=\frac{\fD d\pi''}{\pi''-\pi'+\pi-\Phi}.\]
+
+2. Exponens multiplicationis $m$ ad distantiam $h$ relatus, si obiectum vt hactenus situ erecto exhiberi assumatur, erit
+\[m=+ABCD\cdot\frac hl\text{ pro situ erecto.}\]
+sin autem situs desideretur inuersus numerus $m$ negatiue est accipiendus.
+
+\page[301]{293}3. Pro gradu claritatis perpetuo habetur $y=\dfrac{hx}{ma}$.
+
+4. Campus autem apparens definiri debet ex hac aequatione
+\[\Phi=\frac{-\pi+\pi'-\pi''}{ma-h}h\]
+hinc enim $a\Phi$ praebebit semidiametrum spatii in obiecto conspicui, siquidem distantia $O$ fuerit positiua.
+
+5. Sin autem distantia $O$ prodeat negatiua quo casu capi oportet $O=0$, seu $\dfrac{ABCDa\Phi}{\DD}=-l$ quantitas $\Phi$ determinari debet
+ex hac aequatione $\pi''\fD d=\omega$ seu hac
+\[\frac{ABC\fD a\pi''\Phi}{\DD}=\omega\text{ siue }(D+1)\omega=-\pi''l.\]
+
+6. Semidiameter confusionis ita reperietur expressus:
+\[\frac{\mu mx^3}{4aah}\left\{\begin{aligned}
+&+\frac{(A+1)(\lambda(A+1)^2+\nu A)}{A^3}\\
+&+\frac{\Phi(B+1)(\lambda'(B+1)^2+\nu B)}{A^3B^3(\DB)}\\
+&+\frac{\Phi(C+1)(\lambda''(C+1)^2+\nu C)}{A^{\supplied{3}}B^3C^3(\DC)}\\
+&+\frac{\Phi(D+1)(\lambda'''(D+1)^2+\nu D)}{A^3B^3C^3D^3(\DD)}.
+\end{aligned}\right.\]
+
+7. Vt obiectum sine margine colorato appareat, siquidem distantia $O$ sit positiua esse oportet:
+\[\frac\pi{\DB}+\frac{\pi'}{\DC}+\frac{\pi''}{\DD}=0.\]
+
+8. Verum si acceperimus $O=0$, margo coloratus euanescet, huic aequationi satisfaciendo.
+\[\frac{\pi''}{\fA\Phi}+\frac{\pi''}{A\fB(\DB)}+\frac{\pi''}{AB\fC(\DC)}=\frac\pi{ABC\fD(\DB)}+\frac{\pi'}{ABC\fD(\DC)}.\]
+
+\page[302]{294}9. Omnis autem confusio a diuersa radiorum natura oriunda penitus tolletur, si satisfieri liceat huic aequationi:
+\[\frac1\fA+\frac\Phi{A\fB(\DB)}+\frac\Phi{AB\fC(\DC)}+\frac\Phi{ABC\fD(\DD)}=0.\]
+
+10. Denique efficiendum est vt distantiae lentium sint positiuae vnde oriuntur formulae sequentes:
+\begin{align*}
+&\text{Interuallum Lentium}\\
+&\text{I et II}&&=\frac{A\fB a\pi}{\DB}>0\\
+&\text{II et III}&&=\frac{ABa\Phi(\fC\pi'-(1-\fB)\pi)}{(\DB)(\DC)}>0\\
+&\text{III et IV}&&=\frac{ABCa\Phi(\fD\pi''-(\supplied{1}-\fC)\pi')}{(\DC)(\DD)}>0.
+\end{align*}
+
+11. Aperturae autem singularum lentium ita sunt capiendae vt sit
+\begin{align*}
+&\text{Semid: apert:}\\
+&\text{Lentis secundae}&&=\frac{A\fB a\pi\pm x}{\DB}\cdot\Phi\\
+&\text{Lentis tertiae}&&=\frac{AB\fC a\pi'\pm x}{\DC}\cdot\Phi\\
+&\text{Lentis quartae}&&=\frac{ABC\fD a\pi''\pm x}{\DD}\cdot\Phi.
+\end{align*}
+
+\hd{Coroll.~1.}
+
+356. Cum sit ob multiplicationem $D=\dfrac{ml}{ABCh}$ ideoque $\fD=\dfrac{ml}{ABCh+ml}$ et $\Phi=\dfrac{-\pi+\pi'-\pi''}{ma-h}\cdot h$; pro
+loco oculi habebitur haec expressio:
+\[O=\frac{-ABChl(ma-h)\pi''}{(mmal+ABChh)\pi''-ma(ABCh+ml)(\pi'-\pi)}.\]
+
+\page[303]{295}\hd{Coroll.~2.}
+
+357. Quia hic tot occurrunt litterae determinandae, dubium nullum esse videtur, quin formulis sub n$^{\circ}$.~7 vel 8 et 9 contentis
+satisfieri queat, et certum saltem est, id fieri posse, si plura adhibeantur mediorum refringentium genera.
+
+\hd{Problema 7.}
+
+358. Si instrumentum dioptricum quinque lentibus sit instructum, quarum crassities ob paruitatem negligi queat, definire omnia momenta
+constructionem dirigentia.
+
+\hd{Solutio.}
+
+Cum hic lens quinta vltimum locum teneat; habebimus.
+
+1. Pro loco oculi, vt imago visa ipsi in iusta distantia offeratur debet esse $O=\varepsilon+l$ ideoque
+\[O=l+\frac{ABCDEa\Phi}{\DE}\text{ et ex conditione campi apparentis }O=\frac{\fE e\pi'''}{\pi'''-\pi''+\pi'-\pi+\Phi}.\]
+
+2. Exponens multiplicationis $m$ ad distantiam $=h$ relatus, si quidem obiectum situ erecto sit spectandum
+\[m=-ABCDE\cdot\frac hl.\]
+pro situ autem inuerso numerus $m$ negatiue capi debet.
+
+\page[304]{296}3. Pro gradu claritatis est vt hactenus $y=\dfrac{hx}{ma}$.
+
+4. Campus apparens definiri debet ex hac aequatione
+\[\Phi=\frac{-\pi+\pi'-\pi''+\pi'''}{ma-h}\cdot h\]
+siquidem distantia illa $O$ prodierit positiua.
+
+5. Sin autem haec distantia prodeat negatiua vt capiatur $O=0$, seu $\frac{ABCDEa\Phi}{\DE}=-l$, campus apparens non ex formula
+n$^{\circ}$.~4 sed ex hac $\pi'''\fE e=\omega$ definiri debet, vnde fit
+\[\frac{ABCD\fE a\pi'''\Phi}{\DE}=\omega\text{ seu }(E+1)\omega=-\pi'''l\]
+
+6. Semidiameter confusionis ab apertura lentium oriundae sequenti modo exprimitur,
+\[\frac{\mu mx^3}{4aah}\left\{\begin{aligned}
+&+\frac{(A+1)(\lambda(A+1)^2+\nu A)}{A^3}\\
+&+\frac{\Phi(B+1)(\lambda'(B+1)^2+\nu B)}{A^3B^3(\DB)}\\
+&+\frac{\Phi(C+1)(\lambda''(C+1)^2+\nu C)}{A^3B^3C^3(\DC)}\\
+&+\frac{\Phi(D+1)(\lambda'''(D+1)^2+\nu D)}{A^3B^3C^3D^3(\DD)}\\
+&+\frac{\Phi(E+1)(\lambda''''(E+1)^2+\nu E)}{A^3B^3C^3D^3E^3(\DE)}.
+\end{aligned}\right.\]
+
+7. Vt obiectum sine margine colorato appareat, siquidem distantia $O$ fuerit positiua, huic aequationi erit satisfaciendum:
+\[\frac\pi{\DB}+\frac{\pi'}{\DC}+\frac{\pi''}{\DD}+\frac{\pi'''}{\DE}=0.\]
+
+\page[305]{297}8. At si distantia $O$ sit negatiua, capiaturque $O=0$ pro hoc scopo obtinendo oportet sit
+\begin{gather*}
+\frac{\pi'''}{\fA\Phi}+\frac{\pi'''}{A\fB(\DB)}+\frac{\pi'''}{AB\fC(\DC)}+\frac{\pi'''}{ABC\fD(\DD)}\\
+=\frac1{ABCD\fE}\Bigl(\frac\pi{\DB}+\frac{\pi'}{\DC}+\frac{\pi''}{\DD}\Bigr).
+\end{gather*}
+
+9. Omnis autem confusio a diuersa radiorum natura oriunda penitus tolletur, si fieri possit
+\begin{multline*}
+\frac1\fA+\frac\Phi{A\fB(\DB)}+\frac\Phi{AB\fC(\DC)}+\frac\Phi{ABC\fD(\DD)}\\
++\frac\Phi{ABCD\fE(\DE)}=0
+\end{multline*}
+
+10. Tum vero efficiendum est, vt interualla lentium omnia sint positiua, vnde oriuntur formulae sequentes.
+\begin{align*}
+&\text{Interuallum Lentium}\\
+&\text{I. et II.}&&=\frac{A\fB a\pi}{\DB}>0\\
+&\text{II. et III.}&&=\frac{ABa\Phi(\fC\pi'-(1-\fB)\pi)}{(\DB)(\DC)}>0\\
+&\text{III. et IV.}&&=\frac{ABCa\Phi(\fD\pi''-(1-\fC)\pi')}{(\DC)(\DD)}>0\\
+&\text{IV. et V.}&&=\frac{ABCDa\Phi(\fE\pi'''-(1-\fD)\pi'')}{(\DD)(\DE)}>0
+\end{align*}
+
+11. Aperturae denique singularum lentium ita sunt capiendae, vt sit:
+\begin{align*}
+&\text{Semid. apert:}\\
+&\text{Lentis secundae}&&=\frac{A\fB a\pi\pm x}{\DB}\Phi\\
+&\text{Lentis tertiae}&&=\frac{AB\fC a\pi'\pm x}{\DC}\cdot\Phi\\
+&\text{Lentis quartae}&&=\frac{ABC\fD a\pi''\pm x}{\DD}\cdot\Phi\\
+&\text{Lentis quintae}&&=\frac{ABCD\fE a\pi'''\pm x}{\DE}\cdot\Phi.
+\end{align*}
+
+\page[306]{298}\hd{Corollarium.}
+
+359. Ob multiplicationem ergo erit:
+\[E=\frac{-ml}{ABCDh}\text{ et }\fE=\frac{-ml}{ABCDh-ml}\]
+vnde oritur:
+\[O=\frac{ABCDhl(ma-h)\pi'''}{(mmal-ABCDhh)\pi'''+ma(ABCDh-ml)(\pi''-\pi'+\pi)}.\]
+
+\hd{Scholion.}
+
+360. Hactenus supposui oculum vel in eo loco teneri, quem visio campi apparentis postulat, vel lenti postremae immediate applicari; quorum
+vtroque casu efficiendum est, vt imago vltima oculo ad distantiam iustam offeratur. Hic quidem locum oculi, quem campus praebet statim
+coniunxi cum iusta imaginis spectandae distantia; sed etiam sine respectu siue ad hanc distantiam siue ad multiplicationem habito definiri
+potest. Ex superioribus enim §.~271 habemus
+\begin{align*}
+&\text{Pro casu}\\
+&\text{vnius lentis}&O&=0\\
+&\text{duarum lentium}&O&=\frac{A\fB a\pi\Phi}{(\pi-\Phi)(\DB)}\\
+&\text{trium lentium}&O&=\frac{AB\fC a\pi'\Phi}{(\pi'-\pi+\Phi)(\DC)}\\
+&\text{quatuor lentium}&O&=\frac{ABC\fD a\pi''\Phi}{(\pi''-\pi'+\pi-\Phi)(\DD)}\\
+&\text{quinque lentium}&O&=\frac{ABCD\fE\cdot a\pi'''\Phi}{(\pi'''-\pi''+\pi'-\pi+\Phi)(\DE)}\\
+&&&\text{etc.}
+\end{align*}
+
+\page[307]{299}Verum si nolimus ad campum apparentem respicere semper eiusmodi locum oculo assignare licet, vnde obiectum sine margine
+colorato cernatur. Haud abs re autem fore arbitror hunc locum determinasse, quia ex eius distantia a loco oculi ob rationem campi assumto
+facilius iudicare licebit, quanto margine cinctum apparere debeat obiectum si oculus in loco isto posteriori teneatur. Si enim aequationi
+n$^{\circ}$.~7 appositae satisfieri nequeat, nil aliud intelligimus, nisi obiectum non sine margine colorato esse appariturum at si insuper
+constet ille locus, vnde obiectum sine huiusmodi margine spectari posset, facilius quantitatem istius marginis colligere poterimus.
+
+\hd{Problema 8.}
+
+361. Si instrumentum dioptricum ex lentibus quotcunque constet, quarum crassitiem negligere liceat, eum pro oculo locum assignare, vnde
+obiectum sine margine colorato conspiciatur.
+
+\hd{Solutio.}
+
+Ponatur haec oculi post lentem vltimam distantia $=\Omega$, atque ex aequationibus §.~325 datis, si pro $O$ scribatur $\Omega$ haec ipsa
+distantia $\Omega$, quam quaerimus, elici potest. Scilicet pro quouis lentium numero erit vt sequitur.
+
+\page[308]{300}\sub{I. Pro vnica Lente.}
+
+Habetur haec aequatio $\dfrac{\Omega d\alpha}{\alpha(\alpha-\Omega)}=0$ vnde fit $\dfrac\Omega{\alpha(\alpha-\Omega)}=0$, seu
+$\dfrac\Omega{\alpha-\Omega}=0$. Verum etiam campus apparens exigit $O=0$, vnde hoc casu ambo loca oculi $O$ et $\Omega$ conveniunt, neque
+margo coloratus est pertimescendus.
+
+\sub{II. Pro duabus Lentibus}
+
+Hoc casu reperta est ista aequatio
+\[\frac{\Omega d\beta}{\beta(\beta-\Omega)}=d\alpha\Bigl(\frac1\alpha+\frac1b\Bigr)\]
+vnde substitutis valoribus supra assignatis oritur
+\[\frac\Omega{\beta(\beta-\Omega)}=\frac\pi{\fA\Phi}:(B+1)ABa\Bigl(\frac1\fA+\frac\Phi{A\fB(\DB)}\Bigr)\]
+seu si ponamus
+\[Y=\frac\pi{\fA\Phi}\text{ et }Z=\frac1\fA+\frac\Phi{A\fB(\DB)}\]
+erit
+\[\frac\Omega{\beta-\Omega}=\frac Y{AB(B+1)aZ}\cdot\beta=\frac Y{(B+1)Z}\cdot\frac\Phi{\DB}.\]
+
+\sub{III. Pro tribus Lentibus.}
+
+Eodem modo si ponamus
+\begin{align*}
+Y&=\frac{\pi'}{\fA\Phi}+\frac{\pi'}{A\fB(\DB)}-\frac\pi{AB\fC(\DB)}\text{ et}\\
+Z&=\frac1\fA+\frac\Phi{A\fB(\DB)}+\frac\Phi{AB\fC(\DC)}
+\end{align*}
+erit pro casu trium lentium
+\[\frac\Omega{\gamma-\Omega}=\frac Y{ABC(C+1)aZ}\cdot\gamma=\frac Y{(C+1)Z}\cdot\frac\Phi{\DC}\]
+\page[309]{301}vbi notandum est $Y=0$ et $Z=0$ esse eas ipsas aequationes, quae in superioribus problematibus sub numeris 8 et 9 retulimus.
+
+\sub{IV. Pro quatuor lentibus}
+
+Si iam ponatur:
+\begin{align*}
+Y&=\frac{\pi''}{\fA\Phi}+\frac{\pi''}{A\fB(\DB)}+\frac{\pi''}{AB\fC(\DC)}-\frac1{ABC\fD}\Bigl(\frac\pi{(\DB)}+\frac{\pi'}{\DC}\Bigr)\\
+Z&=\frac1\fA+\frac\Phi{A\fB(\DB)}+\frac\Phi{AB\fC(\DC)}+\frac\Phi{ABC\fD(\DD)}
+\end{align*}
+erit:
+\begin{gather*}
+\frac\Omega{\delta-\Omega}=\frac Y{ABCD(D+1)aZ}\delta\\
+\text{hincque }\frac\Omega{\delta-\Omega}=\frac Y{(D+1)Z}\cdot\frac\Phi{\DD}.
+\end{gather*}
+
+\sub{V. Pro quinque Lentibus.}
+
+Posito secundum aequationes n$^{\circ}$.~8 et 9 exhibitas
+\begin{align*}
+Y={}&\frac{\pi'''}{\fA\Phi}+\frac{\pi'''}{A\fB(\DB)}+\frac{\pi'''}{AB\fC(\DC)}+\frac{\pi'''}{ABC\fD(\DD)}\\
+&-\frac1{ABCD\fE}\Bigl(\frac\pi{\DB}+\frac{\pi'}{\DC}+\frac{\pi''}{\DD}\Bigr)\\
+Z={}&\frac1\fA+\frac\Phi{A\fB(\DB)}+\frac\Phi{AB\fC(\DC)}+\frac\Phi{ABC\fD(\DD)}\\
+&+\frac\Phi{ABCD\fE(\DE)}
+\end{align*}
+habebimus
+\begin{gather*}
+\frac\Omega{\varepsilon-\Omega}=\frac Y{ABCDE(E+1)aZ}\cdot\varepsilon\text{ vel}\\
+\frac\Omega{\varepsilon-\Omega}=\frac Y{(E+1)Z}\cdot\frac\Phi{\DE}.
+\end{gather*}
+
+Lex harum formularum pro quouis maiori lentium numero hinc satis est perspicua.
+
+\page[310]{302}\hd{Coroll.~1.}
+
+362. Cum igitur supra pro quouis lentium numero exhibuerimus aequationes n$^{\circ}$.~8.\ et n$^{\circ}$.~9.\ formula n$^{\circ}$.~8.\ dabit
+valorem $Y$ et formula n$^{\circ}$.~9.\ valorem ipsius $Z$, quibus cognitis locus oculi, vbi margo coloratus euanescit, facile innotescit.
+
+\hd{Coroll.~2.}
+
+363. Si praeterea ex aequatione n$^{\circ}$.~7.\ exposita ponatur
+\[X=\frac\pi{\DB}+\frac{\pi'}{\DC}+\frac{\pi''}{\DD}+\frac{\pi'''}{\DE}\]
+erit quidem pro casu quinque lentium
+\begin{gather*}
+Y=\frac{\pi'''}\Phi Z-\frac1{ABCD\fE}X\\
+\text{Pro quatuor lentibus }Y=\frac{\pi''}\Phi Z-\frac1{ABC\fD}X\\
+\text{Pro tribus lentibus }Y=\frac{\pi'}\Phi Z-\frac1{AB\fC}X\\
+\text{et pro duabus lentibus }Y=\frac\pi\Phi Z-\frac1{A\fB}X.
+\end{gather*}
+
+\hd{Scholion.}
+
+364. Quo facilius haec oculi loca littera $\Omega$ designata cum praecedentibus littera $O$ designatis comparare liceat, notandum est esse.
+\begin{align*}
+&\text{Pro casu}\\
+&\text{Vnius Lentis}&\frac O{\alpha-O}&=0\\
+&\text{Duarum Lentium}&\frac O{\beta-O}&=\frac\pi{(B+1)(\DB)}\\
+&\text{Trium Lentium}&\frac O{\gamma-O}&=\frac{\pi'}{(C+1)(\DC)}\\
+&\text{Quatuor Lentium}&\frac O{\delta-O}&=\frac{\pi''}{(D+1)(\DD)}\\
+&\text{Quinque Lentium}&\frac O{\varepsilon-O}&=\frac{\pi'''}{(E+1)(\DE)}\text{ etc.}
+\end{align*}
+
+\page[311]{303}Quare vt ambo loca congruant retentis pro quouis lentium numero litteris $Y$ et $Z$ modo adhibitis, oportet sit
+\begin{align*}
+&\text{Pro vna Lente}&0&=0\\
+&\text{Pro duabus Lentibus}&\frac YZ&=\frac\pi\Phi\\
+&\text{Pro tribus Lentibus}&\frac YZ&=\frac{\pi'}\Phi\\
+&\text{Pro quatuor Lentibus}&\frac YZ&=\frac{\pi''}\Phi\\
+&\text{Pro quinque Lentibus}&\frac YZ&=\frac{\pi'''}\Phi\text{ etc.}
+\end{align*}
+vnde generatim fit $X=0$, quae est ipsa aequatio n$^{\circ}$.~7.\ allata. Haec igitur sunt principia generalia, ex quibus constructio
+instrumentorum dioptricorum erit perficienda, quae quidem instrumenta hic potissimum ad visionem accommodaui. Nihilo vero minus ad
+repraesentationem obiectorum in camera obscura super Tabula alba adhiberi possunt, vbi praeter iam data praecepta tenendum est, has effigies
+etiam sine margine colorato esse apparituras, si aequationibus n$^{\circ}$.~7.\ satisfiat, omnem vero confusionem a diuersa radiorum natura
+oriundam penitus tolli, si insuper aequationibus n$^{\circ}$.~9 satisfiat.
+
+\hd{Supplementum VII.}
+
+Si ratio refractionis in singulis lentibus fuerit diversa et secundum lentium ordinem litteris $n$, $n'$, $n''$, $n'''$ etc.\ exhibeatur,
+inde pro lentium constructione
+
+I$^{\circ}$. Litterae respondentes $\varrho$, $\sigma$, $\tau$ et pro con\-\page[312]{304}fusione litterae $\mu$ et $\nu$ conuenienter
+definiri debent secundum formulas supra datas §.~55
+\begin{gather*}
+\varrho=\frac1{2(n-1)}+\frac1{n+2}-1;\ \sigma=\frac1{2(n-1)}-\frac1{n+2}+1\\
+\tau=\tfrac13\Bigl(\frac1{2(n-1)}+\frac1{n+2}\Bigr)\surd(4n-1)
+\end{gather*}
+ita, vt sit
+\[\varrho+\sigma=\frac1{n-1}\text{ et }\sigma-\varrho=\frac{-2}{n+2}+2=\frac{2(n+1)}{n+2}.\]
+Porro autem
+\begin{align*}
+\mu&=\frac1{4(n+2)}+\frac1{4(n-1)}+\frac1{8(n-1)^2}\\
+\nu&=\frac{4(n-1)^2}{4n-1};
+\end{align*}
+vnde intelligitur, quemadmodum ex ratione refractionis $n'$ litterae respondentes $\varrho'$, $\sigma'$, $\tau'$, $\mu'$, $\nu'$ definiri
+debeant.
+
+II$^{\circ}$. Quod iam ad elementa occasione campi apparentis introducta $\pi$, $\pi'$, $\pi''$ etc.\ attinet, distantiae determinatrices
+lentium inde eodem modo manent determinatae, vt supra, ita, vt non opus sit, eas formulas hic transcribere; interim tamen meminisse
+iuuabit; formulas primitiuas, vnde illae sunt natae, quae sunt
+\begin{align*}
+&1^{\circ}.\ \frac{\DB}\Phi=\frac{Aa}b\\
+&2^{\circ}.\ \frac{\DC}\Phi=\frac{ABa}c\\
+&3^{\circ}.\ \frac{\DD}\Phi=\frac{ABCa}d\\
+&4^{\circ}.\ \frac{\DE}\Phi=\frac{ABCDa}e\\
+&\text{etc.}
+\end{align*}
+
+\page[313]{305}III. Verum valores litterarum $P$, $Q$, $R$ etc.\ ob diuersas refractiones mutantur, vt sequitur.
+\begin{align*}
+P&=\frac\mu{A^3a^3}(A+1)(\lambda(A+1)^2+\nu A)\\
+Q&=\frac{\mu'}{B^3b^3}(B+1)(\lambda'(B+1)^2+\nu'B);\\
+R&=\frac{\mu''}{C^3c^3}(C+1)(\lambda''(C+1)^2+\nu''C);\\
+S&=\frac{\mu'''}{D^3d^3}(D+1)(\lambda'''(D+1)^2+\nu'''D);\\
+&\text{etc.}
+\end{align*}
+
+IV. Distantiae lentium etiam manent, vt ante, vna cum semidiametris aperturarum singularum lentium; at radii binarum facierum vtriusque
+lentis ita sunt ad praesentem casum accommodandae, vt pro, lente cuius refractio est $n'$, ei respondentes litterae $\varrho'$, $\sigma'$,
+et $\tau'$ vsurpari debeant, similique modo etiam pro sequentibus lentibus, quarum refractio litteris $n''$, $n'''$ etc.\ indicatur.
+
+\noindent His praemissis singula momenta, quae in constructione instrumentorum dioptricorum sunt obseruanda, sequenti modo repraesentabimus.
+
+\sub{I. Pro loco oculi seu eius distantia post vltimam lentem $=O$}
+
+\noindent habebimus pro singulis lentium numeris sequentes determinationes:
+
+\page[314]{306}
+\[\renewcommand{\arraystretch}{2.3}\begin{array}{c|l}
+\begin{array}{c}\text{Num.}\\[-10pt]\text{lentium.}\end{array}&\\
+\text{I.}&O=0=\alpha+l;\text{ ideoque }\alpha=-l=Aa\\
+\text{II.}&O=\dfrac{\fB b\pi}{\pi-\Phi}=\beta+l;\text{ ideoque }\beta=\dfrac{\fB b\pi}{\pi-\Phi}-l=Bb;\ l=\dfrac{-Bb(\DB)}{\pi-\Phi}\\
+\text{III.}&O=\dfrac{\fC c\pi'}{\pi'-\pi+\Phi}=\gamma+l;\text{ hinc }\gamma=\dfrac{\fC c\pi'}{\pi'-\pi+\Phi}-l=Cc;\\
+&\qquad\text{hinc }l=-\dfrac{Cc(\DC)}{\pi'-\pi+\Phi}\\
+\text{IV.}&O=\dfrac{\fD d\pi''}{\pi''-\pi'+\pi-\Phi}=\delta+l;\text{ hinc }\delta=\dfrac{\fD d\pi''}{\pi''-\pi'+\pi-\Phi}-l;\\
+&\qquad\text{adeoque }l=\dfrac{-Dd(\DD)}{\pi''-\pi'+\pi-\Phi}\\
+\text{V.}&O=\dfrac{\fE e\pi'''}{\pi'''-\pi''+\pi'-\pi+\Phi}=\varepsilon+l;\text{ hinc }\varepsilon=\dfrac{\fE e\pi'''}{\pi'''-\pi''+\pi'-\pi+\Phi}-l;\\
+&\qquad\text{adeoque }l=-\dfrac{Ee(\DE)}{\pi'''-\pi''+\pi'-\pi+\Phi}\\
+&\text{etc.}
+\end{array}\]
+
+\sub{II. Pro ratione multiplicationis ad distantiam $h$ relata}
+
+habebimus pro quolibet lentium numero sequentes valores litterae $m$.
+\[\renewcommand{\arraystretch}{1.9}\left.\begin{array}{c|l}
+\text{I.}&m=-A\dfrac hl\\
+\text{II.}&m=+AB\dfrac hl\\
+\text{III.}&m=-ABC\dfrac hl\\
+\text{IV.}&m=+ABCD\dfrac hl\\
+\text{V.}&m=-ABCDE\dfrac hl\\
+&\text{etc.}
+\end{array}\right\}\ \parbox{5cm}{Pro situ erecto, si $m$ hinc prodierit positiuum; pro situ autem inuerso, si $m$ obtinuerit valorem negatiuum.}\]
+
+\page[315]{307}\sub{III. Pro gradu claritatis $y$}
+
+ex superioribus liquet, eum semper pari modo exprimi; quantuscunque fuerit lentium numerus; perpetuo enim erit $y=\dfrac{hx}{ma}$
+
+\sub{IV. Pro Campo apparente si quidem $O$ habeat valorem positiuum,}
+
+eius semidiameter $\Phi$ pro quouis lentium numero sequenti modo definietur:
+\[\renewcommand{\arraystretch}{1.9}\begin{array}{c|l}
+\begin{array}{c}\text{Num.}\\[-10pt]\text{lentium.}\end{array}&\\
+\text{I.}&\Phi=\infty\text{ seu indefinitum}\\
+\text{II.}&\Phi=\dfrac{-\pi h}{ma-h}\\
+\text{III.}&\Phi=\dfrac{-\pi+\pi'}{ma-h}\cdot h\\
+\text{IV.}&\Phi=\dfrac{-\pi+\pi'-\pi''}{ma-h}\cdot h\\
+\text{V.}&\Phi=\dfrac{-\pi+\pi'-\pi''+\pi'''}{ma-h}\cdot h\quad\text{etc.}
+\end{array}\]
+
+\sub{(IV.) Pro Campo apparente,}
+
+si distantia $O$ fuerit negatiua, quo casu oculus lenti vltimae immediate adplicari debet, $\Phi$ definietur ex aequationibus
+sequentibus.\note{In lines II.--V.\ of the table that follows the numerators lack the factors $\pi$, $\pi'$, $\pi''$, $\pi'''$: by §§.~348,
+353, 356 and 358 (n$^{\circ}$.~5) the conditions are $\pi\fB b=\omega$, $\pi'\fC c=\omega$, $\pi''\fD d=\omega$, $\pi'''\fE e=\omega$, that is
+$\frac{A\fB a\pi\Phi}{\DB}=\omega$ etc. The table is given as printed.}
+\[\renewcommand{\arraystretch}{2.2}\begin{array}{c|l}
+\begin{array}{c}\text{Num.}\\[-10pt]\text{lentium.}\end{array}&\\
+\text{I.}&\Phi=\infty\text{ indefinitum}\\
+\text{II.}&\dfrac{A\fB a\Phi}{\DB}=\omega\\
+\text{III.}&\dfrac{AB\fC a\Phi}{\DC}=\omega\\
+\text{IV.}&\dfrac{ABC\fD a\Phi}{\fD\pi''-\pi'+\pi\supplied{-}\Phi}=\omega\\
+\text{V.}&\dfrac{ABCD\fE.a\Phi}{\sic{\pi'''}-\pi''+\pi'-\pi+\Phi}=\omega.\text{ etc.}
+\end{array}\]
+\note{Line V: read $\fE\pi'''$ in the denominator, as in §.~358.}
+
+\page[316]{308}\sub{V. Pro semidiametro confusionis}
+
+habebuntur sequentes expressiones
+\[\renewcommand{\arraystretch}{2.2}\begin{array}{c|l}
+\text{I.}&\dfrac{mx^3}{4aah}\cdot\dfrac{\mu(A+1)(\lambda(A+1)^2+\nu A)}{A^3}\\
+\text{II.}&\dfrac{mx^3}{4aah}\Bigl(\dfrac{\mu(A+1)(\lambda(A+1)^2\supplied{+}\nu A}{A^3}\Bigr)
++\dfrac{\mu'(B+1)(\lambda'(B+1)^2+\nu'B)}{A^3\sic{B}(\DB)}\Phi\Bigr)\\
+\text{III.}&\dfrac{mx^3}{4aah}\left\{\begin{aligned}
+&\tfrac{\mu(A+1)(\lambda(A+1)^2+\nu A)}{A^3}+\tfrac{\mu'(B+1)(\lambda'(B+1)^2+\nu'B)}{A^3B^3(\DB)}\Phi\\
+&\qquad+\tfrac{\mu''.(C+1)(\lambda''(C+1)^2+\nu''C)}{A^3B^3C^3(\DC)}\Phi]\end{aligned}\right.\\[14pt]
+\text{IV.}&\dfrac{mx^3}{4aah}\left\{\begin{aligned}
+&\tfrac{\mu(A+1)(\lambda(A+1)^2+\nu A)}{A^3}+\tfrac{\mu'(B+1)(\lambda'(B+1)^2+\nu'B)}{A^3B^3(\DB)}\Phi\\
+&\supplied{+}\tfrac{\mu''.(C+1)(\lambda''(C+1)^2\supplied{+}\nu''C)}{A^3B^3C^3(\DC)}\Phi+\tfrac{\mu'''(D+1)(\lambda'''(D+1)^2+\nu'''D)}{A^3B^3C^3D^3(\DD)}\Phi
+\end{aligned}\right.\\[18pt]
+\text{V.}&\dfrac{mx^3}{4aah}\left\{\begin{aligned}
+&\tfrac{\mu(A+1)(\lambda(A+1)^2+\nu A)}{A^3}+\tfrac{\mu'(B+1)(\lambda'(B+1)^2+\nu'B)}{A^3B^3(\DB)}\Phi\\
+&+\tfrac{\mu''(C+1)(\lambda''(C+1)^2+\nu''C)}{A^3B^3C^3(\DC)}\Phi
++\tfrac{\mu'''(D+1)(\lambda'''(D+1)^2+\nu'''D)}{A^3B^3C^3D^3(\fD\pi''-\pi'+\pi\sic{+}\Phi)}\Phi\\
+&\qquad+\tfrac{\mu''''.(E+1)(\lambda''''(E+1)^2+\nu''''E)}{A^3B^3C^3D^3E^3(\DE)}\Phi\end{aligned}\right.\\
+&\qquad\qquad\text{etc.}
+\end{array}\]
+\note{Line II: read $B^3$, as in lines III.--V.; its parentheses are given as printed, and so is the square bracket that closes line III.
+Line V: read $\fD\pi''-\pi'+\pi-\Phi$.}
+
+\sub{VI. Pro tollendo margine colorato,}
+
+si distantia $O$ prodierit positiua, obiectum sine margine colorato apparebit, satisfaciendo sequentibus aequationibus:
+\[\renewcommand{\arraystretch}{2}\begin{array}{c|l}
+\begin{array}{c}\text{Num.}\\[-10pt]\text{lentium.}\end{array}&\\
+\text{I.}&0=0\\
+\text{II.}&0=\cdn b{'}\cdot\dfrac\pi{Aa\Phi}\\
+\text{III.}&0=\cdn b{'}\cdot\dfrac\pi{Aa\Phi}+\cdn c{''}\cdot\dfrac{\pi'}{ABa\Phi}\\
+\sic{\text{VI.}}&0=\cdn b{'}\cdot\dfrac\pi{Aa\Phi}+\cdn c{''}\cdot\dfrac{\pi'}{ABa\Phi}+\cdn d{'''}\cdot\dfrac{\pi''}{ABCa\Phi}\text{ etc.}
+\end{array}\]
+\note{The last line is that of four lenses: read IV.}
+
+\page[317]{309}\sub{(VI). Pro tollendo margine colorato.}
+
+Sin autem distantia $O$ prodierit negatiua; margo coloratus euanescet, si sequentibus aequationibus satisfiat
+\[\renewcommand{\arraystretch}{2.1}\begin{array}{c|l}
+\text{I.}&0=0\\
+\text{II.}&0=\dfrac{adn}{n-1}(A+1)B\pi\\
+\text{III.}&0=\dfrac{adn}{n-1}(A+1)BC\pi'+\cdn b{'}\,\dfrac{(B+1)C\pi'-(C+1)\pi}A\\
+\text{IV.}&0=\dfrac{adn}{n-1}(A+1)BCD\pi''+\cdn b{'}\Bigl(\dfrac{(B+1)CD\pi''-(D+1)\pi}A\Bigr)\\
+&\qquad\qquad+\cdn c{''}\Bigl(\dfrac{(C+1)D\pi''-(D+1)\pi'}{AB}\supplied{\Bigr)}\\
+\text{V.}&0=\dfrac{adn}{n-1}(A+1)BCDE\pi'''+\cdn b{'}\Bigl(\dfrac{(B+1)CDE\pi'''-(E+1)\pi)}A\\
+&\qquad+\cdn c{''}\Bigl(\dfrac{(C+1)DE\pi'''-(E+1)\pi'}{AB}\Bigr)\\
+&\qquad+\cdn d{'''}\Bigl(\dfrac{(D+1)E\pi'''-(E+1)\pi''}{ABC}\Bigr)\\
+&\qquad\qquad\text{etc.}
+\end{array}\]
+
+\sub{VII. Pro tollenda confusione omni}
+
+insuper sequentibus aequationibus est satisfaciendum
+\[\renewcommand{\arraystretch}{2}\begin{array}{c|l}
+\text{I.}&0=\dfrac{adn}{n-1}\cdot\dfrac{A+1}A\\
+\text{II.}&0=\dfrac{adn}{n-1}\cdot\dfrac{A+1}A+\cdn b{'}\cdot\dfrac{B+1}{A^2B}\\
+\text{III.}&0=\dfrac{adn}{n-1}\cdot\dfrac{A+1}A+\cdn b{'}\cdot\dfrac{B+1}{A^2B}+\cdn c{''}\cdot\dfrac{C+1}{A^2B^2C}\\
+\text{IV.}&0=\dfrac{adn}{n-1}\cdot\dfrac{A+1}A+\cdn b{'}\cdot\dfrac{B+1}{A^2B}+\cdn c{''}\cdot\dfrac{C+1}{A^2B^2C}\\
+&\qquad\qquad+\cdn d{'''}\cdot\dfrac{D+1}{A^2B^2C^2D}\\
+&\qquad\qquad\text{etc.}
+\end{array}\]
+
+\page[318]{310}Distantiae autem lentium et semidiametri aperturarum perinde definiuntur, ac supra; tantum notetur insuper, formulas pro
+semidiametro confusionis exhibitas, nisi penitus ad nihilum redigi queant, aequales poni debere formulae $\frac1{4k^3}$, existente
+circiter $k=40$ (§.~193) vel adhuc minore, prout circumstantiae postulauerint.
+
+\hd{Supplementum VIII.}
+\sub{De Lentibus obiectiuis perfectis.}
+
+In Cap.~III.\ nullas alias lentes obiectiuas commemorauimus, nisi quae ex eadem vitri specie et ex principio minimi sunt paratae, neque
+tales lentes ex diuersis vitri speciebus conficere conuenit, quoniam eae ad confusionem ex diuersa radiorum refrangibilitate oriundam,
+tollendam sunt ineptae. Cum igitur ista confusio aliter tolli nequeat, nisi diuersae materiae refringentes adhibeantur; hic adcuratius
+perpendamus, quemadmodum ex diuersis mediis diaphanis eiusmodi lentes construi queant, in quibus non solum prior confusio ex apertura
+lentium, sed etiam posterior ex diuersa radiorum refrangibilitate oriunda ad nihilum redigi queat, cuiusmodi lentes compositas merito
+\emph{perfectas} appellare licebit.
+
+I. Primo igitur examinemus, quomodo posteriori confusioni sit occurrendum, quando quotcunque lentes inuicem iungantur, ita, vt earum
+distantiae quasi euanescant. Quem in finem considerentur formulae \page[319]{311}supra datae tam pro margine colorato vitando, quam pro
+confusione penitus tollenda N$^{\circ}$. VI, VII. At ex aequatione N$^{\circ}$. VI.\ patet, marginem coloratum euanescere, si litterae
+$\pi$, $\pi'$, $\pi''$ etc.\ sint $=0$, quod quidem sponte euenit, si lentes immediate coniungantur; quare in genere nullus margo coloratus
+est metuendus, statim atque interualla omnia lentium euanescunt.
+
+II. Vt autem aequationibus N$^{\circ}$. VII.\ satisfiat, pro casu duarum lentium immediate iunctarum habemus
+\begin{align*}
+0&=\frac{adn}{n-1}\cdot\frac{A+1}A+\cdn b{'}\cdot\frac{B+1}{A^2B}\\
+0&=\frac{adn}{n-1}\cdot\frac{a+\alpha}\alpha+\cdn b{'}\cdot\frac{(b+\beta)a^2}{\alpha^{\supplied{2}}.\beta}\\
+0&=\frac{dn}{n-1}\cdot\frac{a+\alpha}{a\alpha}+\cdn b{'}\cdot\frac{b+\beta}{\alpha^2\beta};\text{ seu ob }\alpha=-b\\
+0&=\frac{dn}{n-1}\cdot\frac{a+\alpha}{a\alpha}+\frac{dn'}{n'-1}\cdot\frac{b+\beta}{b\beta},\\
+0&=\frac{dn}{n-1}\cdot\Bigl(\frac1a+\frac1\alpha\Bigr)+\frac{dn'}{n'-1}\cdot\Bigl(\frac1b+\frac1\beta\Bigr)
+\end{align*}
+vbi duo hi coëfficientes denotant reciproca distantiarum focalium primae et secundae lentis.
+
+III. Nunc insuper effici debet, vt prior confusio ab apertura lentium oriunda ad nihilum redigatur; vbi obseruare debemus, hoc casu esse
+debere $\alpha+b=0$; $\beta+c=0$; $\gamma+d=0$ etc.\ pro numero lentium, quas coniungere velimus. Vnde semidiameter con\-\page[320]{312}fusionis
+ex lentibus iunctis ortae euanescet, si reddatur
+\begin{align*}
+0=\frac{\mu(A+1)(\lambda(A+1)^2+\nu A\supplied{)}}{A^3}&-\frac{\mu'(B+1)(\lambda'(B+1)^2+\nu'B)}{A^3B^3}\\
+&+\frac{\mu''(C+1)(\lambda''(C+1)^2+\nu''C)}{A^3B^3C^3}\text{ etc.}
+\end{align*}
+quoniam supra iam vidimus, fore $\pi=0$, $\pi'=0$ etc.\ atque hinc pro quouis numero lentium inuicem iungendarum constructionem lentium
+perfectarum petere debemus; quas inuestigationes hic suscipiamus.
+
+\sub{De lentibus perfectis ex duabus lentibus compositis.}
+
+Quoniam hoc casu distantiae determinatrices ipsius lentis compositae sunt $a$ et $\beta$; statuamus
+\begin{gather*}
+\frac1a+\frac1\alpha=f\Bigl(\frac1a+\frac1\beta\Bigr)\text{ et }\frac1b+\frac1\beta=g\Bigl(\frac1a+\frac1\beta\Bigr)\text{ siue}\\
+\frac{a\alpha}{a+\alpha}=\frac1f\Bigl(\frac{a\beta}{a+\beta}\Bigr);\ \frac{b\beta}{b+\beta}=\frac1g\cdot\frac{a\beta}{a+\beta};
+\end{gather*}
+vnde pro prima conditione implenda sequitur: $0=\dfrac{dn}{n-1}\cdot f+\dfrac{dn'}{n'-1}\cdot g$. Porro ob
+$\dfrac1\alpha=\dfrac{f-1}a+\dfrac f\beta$ et $\dfrac1b=\dfrac ga+\dfrac{g-1}\beta$ et $\alpha+b=0$, erit
+$\dfrac{f+g-1}a+\dfrac{f+g-1}\beta=0$, seu $f+g=1$. Sit breuitatis gratia $\dfrac{dn}{n-1}=\zeta$ et $\dfrac{dn'}{n'-1}=\eta$, vt sit
+$\zeta f+\eta g=0$; ex qua aequatione cum altera $f+g=1$ coniuncta vtraque littera $f$ et $g$ determinabitur, ita, vt sit
+\[f=\frac\eta{\eta-\zeta}\text{ et }g=-\frac\zeta{\eta-\zeta}\]
+\page[321]{313}deinde cum sit
+\begin{gather*}
+A=\frac\alpha a=\frac\beta{\beta(f-1)+af}=\frac\beta{af-\beta g}=\frac{(\eta-\zeta)\beta}{a\eta+\beta\zeta}\text{ et}\\
+B=\frac\beta b=\frac{g\beta+(g-1)a}a=\frac{g\beta-fa}a=\frac{-\zeta\beta-\eta a}{(\eta-\zeta)a};\\
+\text{ergo }A+1=\frac{\eta(a+\beta)}{a\eta+\beta\zeta}\text{ et }B+1=\frac{-\zeta(a+\beta)}{a(\eta-\zeta)};
+\end{gather*}
+vnde pro confusione priori tollenda habebimus hanc aequationem
+\begin{align*}
+0={}&\frac{\mu\lambda.\eta^3(a+\beta)^3}{(\eta a+\zeta\beta)^3}+\frac{\mu\nu\eta(\eta-\zeta)(a+\beta)\beta}{(\eta a+\zeta\beta)^2}\\
+&\frac{-\mu'\lambda'.\zeta^3(a+\beta)^3}{(\eta a+\zeta\beta)^3}+\frac{\mu'\nu'\zeta(\eta-\zeta)(a+\beta)a}{(\eta a+\zeta\sic{b})^2}
+\end{align*}
+\note{In the last denominator read $\beta$, as in the other three.}%
+quae reducitur ad hanc
+\[0=\frac{(a+\beta)^2}{\eta a+\zeta\beta}(\mu\lambda\eta^3-\mu'\lambda'\zeta^3)+(\eta-\zeta)(\mu\nu\eta\beta+\mu'\nu'\zeta a)\]
+Breuius etiam ex §.~214 deducitur haec aequatio, cui satisfieri debet $P+Q=0$ ob $\alpha=-b$, existente pro hoc casu
+\begin{gather*}
+P=\mu f\Bigl(\frac1a+\frac1\beta\Bigr)\Bigl(\sic{\lambda}\Bigl(\frac1a+\frac1\beta\Bigr)^2+\frac\nu a\Bigl(\frac{f-1}a+\frac f\beta\Bigr)\Bigr)\text{ et}\\
+Q=\mu'.g\Bigl(\frac1a+\frac1\beta\Bigr)\Bigl(\lambda'g^2\Bigl(\frac1a+\frac1\beta\Bigr)^2+\frac{\nu'}\beta\Bigl(\frac ga+\frac{g-1}\beta\Bigr)\Bigr).
+\end{gather*}
+\note{In $P$ read $\lambda f^2$, as $\lambda'g^2$ in $Q$.}%
+ex qua aequatione siue $\lambda$, siue $\lambda'$ inueniri potest, dummodo hae litterae non minores prodeant vnitate; quamobrem quosdam
+eiusmodi casus euoluamus et ad praxin accommodemus.
+
+IV. Tria autem mediorum diaphanorum genera hic potissimum contemplabimur, quorum primum sit aqua pluuia, pro qua est $n=\frac43=1,3333$;
+secundum vitrum ordinarium, pro quo est $n=\frac{31}{20}=1,5500$ et \page[322]{314}tertium vitrum Crystallinum, anglice Flint-Glass, pro
+quo est $n=\frac85=1,6000$; factoque calculo inuenimus, pro litteris graecis inde pendentibus sequentes valores:
+\[\renewcommand{\arraystretch}{1.2}\begin{array}{c|l|l|l}
+&\multicolumn1{c|}{\text{Aqua}}&\multicolumn1{c|}{\begin{array}{c}\text{Vitrum}\\\text{commune}\end{array}}&\multicolumn1{c}{\begin{array}{c}\text{Vitrum}\\\text{Crystall.}\end{array}}\\
+n&=1,3333&=1,5500&=1,6000\\
+\varrho&=0,8000&=0,1907&=0,1111\\
+\sigma&=2,2000&=1,6274&=1,5555\\
+\tau&=1,2490&=0,9051&=0,8606\\
+\mu&=1,9500&=0,9381&=0,8333\\
+\nu&=0,1025&=0,2326&=0,2666\\
+\mu\nu&=0,1999&=0,2184&=0,2221.
+\end{array}\]
+\note{Recomputed: every value agrees, the last figure being cut off and not rounded, except $\mu\nu$ for common glass, which is $0,2183$.}
+
+V. Quod autem ad valores differentialium $dn$ attinet, optandum esset, vt ii per experimenta accuratissime definirentur; interim tamen duae
+sequentes hypotheses ex theoria deductae perpendi merentur, quandoquidem \emph{Newtoniana}, ex qua $dn$ ipsi $n-1$ foret proportionale, ad
+confusionem tollendam esset inepta. Prima autem hypothesis, quam dudum proposueram, facit $dn$ ipsi $n$. log.~$n$ proportionale; altera
+autem ex theoria attractionis deducta dat $dn$ ipsi $\dfrac{nn-1}n$ proportionale; atque hinc valores formulae $\dfrac{dn}{n-1}$ pro vtraque
+hypothesi euoluamus:
+
+\sub{I$^{ma}$ Hypothesis $dn=n$ log.~$n$}
+\[\renewcommand{\arraystretch}{1.3}\begin{array}{c|l|l|l}
+&\multicolumn1{c|}{\text{Aqua.}}&\multicolumn1{c|}{\begin{array}{c}\text{Vitrum}\\\text{commune}\end{array}}&\multicolumn1{c}{\begin{array}{c}\text{Vitrum}\\\text{Crystall.}\end{array}}\\
+dn&0,1665&0,2950&0,3265\\
+\dfrac{dn}{n-1}&0,4995&0,5364&0,5442
+\end{array}\]
+
+\page[323]{315}\sub{II$^{da}$ Hypothesis $dn=\dfrac{nn-1}n$}
+\[\renewcommand{\arraystretch}{1.3}\begin{array}{c|l|l|l}
+&\multicolumn1{c|}{\text{Aqua}}&\multicolumn1{c|}{\begin{array}{c}\text{Vitrum}\\\text{commune}\end{array}}&\multicolumn1{c}{\begin{array}{c}\text{Vitrum}\\\text{Crystall.}\end{array}}\\
+\dfrac{dn}{n-1}&1,7500&1,6452&1,6250
+\end{array}\]
+
+VI. Verum neutra harum hypothesium cum iis experimentis, quae Celeb.\ \emph{Dollondus} circa prismata instituit, subsistere potest. Vsus
+nempe est duobus prismatibus, quorum alterum ex vitro communi, erat paratum, angulo refringente existente triginta graduum; alterum autem ex
+vitro chrystallino confectum continebat angulum $19^{\circ}$; hisque duobus prismatibus inuerse iunctis obseruauit, in spectro inde ad
+parietem proiecto iridis colores nullos adparere; vnde conclusit, (si $n$ pro ratione refractionis vitri communis, $n'$ vero pro refractione
+vitri chrystallini assumatur) fore $dn:dn'=2:3$, quam rationem vocat rationem dispersionis; quo experimento admisso sequitur,
+$\dfrac{dn}{n-1}:\dfrac{dn'}{n'-1}=8:11$; ita, vt pro nostro calculo foret $\zeta=8$ et $\eta=11$, quae ratio ab allatis hypothesibus
+enormiter aberrat. Prima enim dat $\zeta:\eta=0,5364:0,5442$ hoc est proxime, vt $68:69$. Altera autem praebet
+$\zeta:\eta=1,6452:1,6250$ vel proxime, vti $81:80$, vnde patet, hypothesin posteriorem non posse subsistere, quia ex ea sequeretur
+$\zeta>\eta$; prior vero tantum adhuc discrepat, vt cum experimento neutiquam conciliari possit; ex quo merito ancipites haeremus, quomodo
+nos in calculo hoc gerere debe\-\page[324]{316}amus. Interim experimentum \emph{Dollondi} nonnullis adhuc difficultatibus premi videtur,
+quas hic ob oculos ponere visum est.
+
+\hd{Digressio de refractione vitri chrystallini secundum experimenta \emph{Dollondi}.}
+
+I. Quo clarius theoriam, cui haec experimenta \tab{III}{17}innituntur, ob oculos ponamus, rem aliquanto generalius, quam \emph{Dollondus}
+fecit, consideremus. Repraesentet ergo triangulum $ABC$ prisma triangulare ex vitro communi paratum, cuius angulus ad $C$, quem
+\emph{Dollondus} $30^{\circ}$ assumit, vocetur $=f$; alterum vero prisma ex vitro chrystallino factum $DBE$ ita inuerse priori sit
+adplicatum, vt sit angulus $CBD=g$, ipseque angulus huius prismatis $DBE=h$ vbi in experimento examinando erat $g=0$ et $h=19^{\circ}$ tum
+vero refractio radiorum mediorum in prismate priori sit vt $m:1$, in posteriori vero vt $n:1$, ita vt facultates radios dispergendi nobis
+per differentialia $dm$ et $dn$ repraesententur. Quibus positis \emph{Dollondus} se obseruasse affirmat, si radius solis per haec duo
+prismata transmittatur, spectrum inde in parietem proiectum nullis coloribus inquinari. Vnde conclusit, fore $dm:dn=2:3$, quam conclusionem
+adcuratius examinemus.
+
+\figureplace{Tab.~III, Fig.~17: two prisms placed the opposite way, $ABC$ with its angle $f$ at $C$, below, and $DBE$ with its angle $h$ at
+$B$, above; between them the angle $CBD=g$. The ray $OP$ meets $AC$ in $P$, goes to $Q$ on $BC$, to $U$ on $BD$, to $V$ on $BE$, and leaves
+along $VZ$. The angles of the ray with the faces are marked $a$, $p$ at $P$; $q$, $r$ at $Q$; $t$, $u$ at $U$; $v$, $e$ at $V$.}
+
+II. Hic primum notari conuenit, angulum, sub quo radius solis $O\sic{p}$\note{Read $OP$, as in the figure and on the next page.} per faciem prioris lentis $AC$ immittitur, non definiri, quasi perinde
+sit, sub quo\-%
+\page[325]{317}cunque angulo haec immersio fiat, id quod pleniorem expositionem postulat. Ponamus igitur angulum $OPA=a$, qui est
+complementum anguli incidentiae et anguli sequentes quauis refractione orti sint $p$, $q$, $r$, $t$, $u$, $v$, $e$ et radius iterum
+emergens $VZ$; ex quo statim perspicitur, fore $q=p+f$, $r=g+t$ et $u=v+h$; tum vero ex ratione refractionis intelligimus I)
+Cos.~$a=m$. Cos.~$p$. II) Cos.~$r=m$. Cos.~$q$. III) Cos.~$t=n$. Cos.~$u$. IV) Cos.~$e=n$. Cos.~$v$.
+
+III. Quia iam hoc transitu nulla colorum dispersio obseruata esse perhibetur, necesse est, vt in emersione $V$ omnes radii colorati
+redditi sint inter se paralleli, ideoque angulus $e$ constans perinde ac primus angulus $a$, etiamsi rationes refractionis $m$ et $n$ suis
+differentialibus $dm$ et $dn$ augeantur; quippe qua mutatione tantum anguli $p$, $q$, $r$, $t$, $u$, $v$, fiunt variabiles.
+
+IV. Nunc igitur primo hanc angulorum mutationem in primo prismate euoluamus, differentiando scilicet aequationes supra notatas; vnde erit
+\begin{gather*}
+dq=dp\text{ deinde }0=dm.\text{ cos.}~p-mdp.\text{ sin.}~p\text{ seu}\\
+dp=\frac{dm.\text{ cos.}\,p}{m.\text{ sin.}\,p}=dq;\\
+\text{tum vero }-dr.\text{ sin.}~r=dm.\text{ cos.}~q-mdq.\text{ sin.}~q\text{ seu}\\
+-dr.\text{ sin.}~r=dm.\text{ cos.}~q-\frac{dm.\text{ cos.}\,p.\text{ sin.}\,q}{\text{sin.}\,p}\\
+=\frac{dm}{\text{sin.}\,p}(\text{cos.}~q\text{ sin.}~p-\text{cos.}~p.\text{ sin.}~q)=\frac{dm.\text{ sin.}\,(p-q)}{\text{sin.}\,p}\\
+\text{hincque tandem }dr=\frac{dm.\text{ sin.}\,f}{\text{sin.}\,p.\text{ sin }r}\text{ ob }p-q=-f
+\end{gather*}
+\page[326]{318}Simili modo euoluantur refractiones per alterum prisma, incipiendo ab angulo constante $e$ vbi aequatio
+\begin{gather*}
+\text{cos.}~e=n.\text{ cos.}~v\text{ dat }0=dn.\text{ cos.}~v-ndv.\text{ sin.}~v\text{ siue}\\
+dv=\frac{dn.\text{ cos.}\,v}{n.\text{ sin.}\,v}=du\text{ ob }u=v+h;
+\end{gather*}
+deinde vero aequatio cos.~$t=n$. cos.~$u$ dabit
+\begin{multline*}
+-dt.\text{ sin.}~t=dn.\text{ cos.}~u-ndu.\text{ sin.}~u=dn.\text{ cos.}~u-\frac{dn.\text{ cos.}\,v.\text{ sin.}\,u}{\text{sin.}\,v.}\\
+=\frac{dn}{\text{sin.}\,v}(\text{cos.}~u.\text{ sin.}~v-\text{cos.}~v.\text{ sin.}~u)=\frac{dn}{\text{sin.}\,v}.\text{ sin.}~(v-u)
+\end{multline*}
+ergo ob $u-v=h$ habebitur $dt=+\dfrac{dn.\text{ sin.}\,h}{\text{sin.}\,v.\text{ sin.}\,t}$; Cum autem sit
+\[r=g+t,\text{ erit }dr=dt;\text{ ergo }\frac{dm.\text{ sin.}\,f}{\text{sin.}\,p.\text{ sin.}\,r}=\frac{dn.\text{ sin.}\,h}{\text{sin.}\,v.\text{ sin.}\,t}\]
+ex qua aequatione haec relatio inter $dm$ et $dn$ concluditur
+\begin{align*}
+dm:dn&=\frac{\text{sin.}\,h}{\text{sin.}\,v.\text{ sin.}\,t}:\frac{\text{sin.}\,f}{\text{sin.}\,p.\text{ sin.}\,r}\\
+dm:dn&=\frac{\text{sin.}\,p.\text{ sin.}\,r}{\text{sin.}\,f}:\frac{\text{sin.}\,v.\text{ sin.}\,t}{\text{sin.}\,h}
+\end{align*}
+quae proportio generaliter locum habet, quoties angulus ad $e$ prodit constans
+
+V. Iam hanc conclusionem ad \emph{Dollondi} experimentum adplicemus et quia ibi est $g=0$, hincque
+\begin{gather*}
+r=t\text{ erit ratio inter vtramque dispersionem seu}\\
+dm:dn=\frac{\text{sin.}\,p}{\text{sin.}\,f}:\frac{\text{sin.}\,v}{\text{sin.}\,h}=\frac{CQ}{PQ}:\frac{BU}{VU};
+\end{gather*}
+ex qua aequatione iam satis clare elucet, rationem $\dfrac{dm}{dn}$ ab angulo incidentiae $a$ neutiquam esse independentem, vti
+\emph{Dollondus} supposuisse videtur; ita, vt etsi \page[327]{319}diffusio colorum pro certo quodam angulo $a$ euanescens sit deprehensa,
+hanc conclusionem neutiquam ad omnes angulos incidentiae extendere liceat. Quoniam igitur hic angulus a \emph{Dollondo} non est assignatus,
+ex hoc experimento nihil certi determinari poterit.
+
+VI. Vt autem hic nullum dubium relinquatur, aliquot casus praecipuos pro angulo $a$ calculo euolvamus, vt adpareat, quanta diuersitas inde
+in rationem $\dfrac{dm}{dn}$ ingrediatur, dum tamen plus vna vera esse nequit. Quare cum \emph{Dollondus} inuenisset pro vtraque vitri
+specie a se adhibita I. $m=1,53$ et II) $n=1,58$, tum vero angulos $f=30^{\circ}$ et $h=19^{\circ}$ sequentia exempla hinc expediamus:
+
+\hd{Exemplum I.}
+
+Angulum $a$ ita constitutum concipiamus, vt fiat $q$ angulus rectus, ideoque etiam $r$, $t$ et $u$ recti; erit sin.~$p=$ cos.~$f$ et
+sin.~$v=$ cos.~$h$, ex quo \sic{coligitur} $dm:dn=$ cotang.~$f:$ cotang.~$h$; siue $\dfrac{dm}{dn}=0,59639$, quae iam minor est, quam $\frac23$
+
+\hd{Exemplum II.}
+
+Sit $a=90^{\circ}$, qui forte est ipse casus \emph{Dollondi}; atque hinc inuenientur sequentes anguli $p=90^{\circ}$; $q=120^{\circ}$
+$r=139^{\circ}$, $53'=t$. $u=118^{\circ}\,57'$ $v=99^{\circ}\,57'$. $e=105^{\circ}\,50'$. Vnde sequitur
+$\dfrac{dm}{dn}=\dfrac{\text{sin.}\,p.\text{ sin.}\,h.}{\text{sin}\,f.\text{ sin.}\,v.}=0,6615$. ideoque proxime $dm:dn=2:3$ vt habet
+\emph{Dollondus}.\note{Recomputed: $r=139^{\circ}54'$, $u=118^{\circ}57'$, $v=99^{\circ}57'$, $e=105^{\circ}51'$, and
+$\frac{dm}{dn}=0,6611$; the printed $0,6615$ does not follow from the printed angles either.}
+
+\page[328]{320}Ceterum hinc iam euidens est, hanc rationem pendere etiam ab angulo incidentiae, quae tamen in hoc experimento non est
+commemorata.
+
+Si ergo hanc rationem cum \emph{Dollondo} assumamus, fiet porro $\dfrac{dm}{m-1}:\dfrac{dn}{n-1}=116:159=7:10$, ita, vt futurum sit pro
+lentibus obiectiuis duplicatis, quibus \emph{Dollondus} vtitur, $\zeta=7$, $\eta=10$, quarum constructionem hic ex nostris principiis
+inuestigemus.
+
+\hd{Lens Obiectiua Clariss.\ \emph{Dollondi} duplicata prior, anteriore lente ex vitro communi, posteriore vero ex vitro chrystallino
+parata.}
+
+Cum igitur sit $n=1,53$ et $n'=1,58$, $\zeta=7$, $\eta=10$, erit statim $f=\dfrac\eta{\eta-\zeta}=\frac{10}3$ et
+$g=\dfrac{-\zeta}{\eta-\zeta}=-\frac73$; vnde distantiae determinatrices vtriusque lentis erunt
+\begin{align*}
+&\text{Pro prima }a\text{, et }\alpha=\frac{(\eta-\zeta)a\beta}{\eta a+\zeta\beta}\\
+&\text{Pro posteriori }b\text{ et }\sic{\beta}=\frac{-(\eta-\zeta)a\beta}{\eta a+\zeta\beta}=-\alpha.
+\end{align*}
+\note{The value is that of $b$: read \emph{Pro posteriori $\beta$ et $b=$} etc. The letter before the sign of equality is moreover of
+another sort than the $\beta$ of the formulae.}%
+Dum ipsius lentis duplicatae distantiae determinatrices sunt $a$ et $\beta$.
+
+Tantum igitur restat, vt pro his binis lentibus numeri arbitrarii $\lambda$ et $\lambda'$ definiantur; et quoniam quaestio circa lentes
+obiectiuas versatur, statuamus statim $a=\infty$, vt adhuc resolui debeat haec aequatio
+\begin{gather*}
+0=\mu\lambda\eta^3-\mu'\lambda'\zeta^3+\eta(\eta-\zeta)\zeta\mu'\nu'.\\
+\text{seu }\mu'\lambda'\zeta^3=\mu\lambda\eta^3+\eta\zeta(\eta-\zeta)\mu'\nu'.\text{ quae ob}\\
+\zeta=7\text{ et }\eta=10\text{ abit in hanc}\\
+343.\ \mu'\lambda'=1000.\ \mu\lambda+210.\ \mu'\nu'.
+\end{gather*}
+
+\page[329]{321}II. Vt igitur \emph{Dollondum} sequamur, pro his valoribus $n=1,53$ et $n'=1,58$ litteras inde deriuatas quaerere debemus.
+
+Eruitur autem ex formulis superioribus
+\[\begin{array}{r@{}l@{\qquad\qquad}r@{}l}
+\mu&{}=0,9875&\mu'&{}=0,8724\\
+l\mu&{}=9.\,9945449.&l\,\mu'&{}=9.\,9407397\\\cline{1-2}\cline{3-4}
+\nu&{}=0,2194&\nu'&{}=0,2529\\
+l.\,\nu&{}=9.\,3413418&l.\,\nu'&{}=9.\,4030044\\\cline{1-2}\cline{3-4}
+l.\,\mu\nu&{}=9.\,3358867.&l.\,\mu'\nu'&{}=9.\,3437441.
+\end{array}\]
+
+Hinc coëfficientes trium terminorum nostrae aequationis computentur.
+\[\begin{array}{r|r|r}
+l.\ 343=2,5352941&l.\,1000=3,0000000&l.\ 210=2,3222193\\
+l.\ \mu'=9.\,9407397&l.\ \mu=9.\,9945449&l.\ \mu'\nu'=9.\,3437441\\\hline
+2.\,4760338&2.\,9945449&1.\,6659634\\
+\text{Subtrah. - - - -}\ \ &2.\,4760338&2.\,4760338\\\cline{2-3}
+&0.\,5185111&9.\,1899296\\
+&3,3000\phantom{000}&0,1548\phantom{000}
+\end{array}\]
+ita, vt sit
+\begin{gather*}
+\lambda'=3,3000\,\lambda+0,1548\\
+\text{quare sumto}\\
+\lambda=1,\text{ fit }\lambda'=3,4548;\text{ ergo}\\
+\lambda'-1=2,4548,\text{ et log. }\surd\lambda'-1=0,1950080.
+\end{gather*}
+
+III. Iam ad radios facierum harum lentium definiendos, cum sit
+\[a=\infty\text{ et }\alpha=\frac{(\eta-\zeta)\beta}\eta\text{ et }b=-\frac{(\eta-\zeta)\beta}\eta\]
+\page[330]{322}erit pro lente priore radius faciei
+\[\text{anterioris }=\frac\alpha\sigma=\frac{3\beta}{10.\,\sigma};\text{ posterioris }=\frac\alpha\varrho=\frac{3\beta}{10.\,\varrho}.\]
+Pro lente posteriore radius faciei
+\begin{align*}
+\text{anter. }&=\frac{-3\beta}{10\varrho'-3\sigma'\pm7\tau'\surd\overline{\lambda'-1}}\\
+\text{poster. }&=\frac{-3\beta}{10\sigma'-3\varrho'\mp7\tau'\surd(\lambda'-1)}
+\end{align*}
+quare pro duplici refractione $n=1,53$ et $n'=1,58$ valores litterarum $\varrho$, $\sigma$, $\tau$ quaeri oportet, qui ita se habebunt
+\[\begin{array}{r@{}l|r@{}l}
+n&{}=1,53\quad&\quad n'&{}=1,58\\
+\varrho&{}=0,2266&\varrho'&{}=0,1413\\
+\sigma&{}=1,6602&\sigma'&{}=1,5827\\
+\tau&{}=0,9251&\tau'&{}=0,8775.
+\end{array}\]
+\note{Recomputed: $\sigma=1,6601$ and $\tau=0,9252$; the others agree, the last figure being cut off.}
+
+IV. Cum igitur $\beta$ denotet distantiam focalem ipsius lentis duplicatae, quam deinceps littera $P$ indicabimus, pro lente priori ex
+vitro communi subviridi, cuius refractio est $n=1,53$, reperiemus vtramque faciem; erit radius faciei.
+
+\sub{Pro prima lente}
+\[\text{anterioris }=0,1807.\,P;\text{ posterioris }=1,3239.\,P.\]
+
+Pro altera ex vitro chrystallino, cuius refractio $n=1,58$ facies ita erunt comparatae.
+
+\sub{Pro secunda lente}
+\begin{align*}
+\text{anterioris }&=\frac{-3P}{-3,3351\pm9.\,6240}\\
+\text{posterioris }&=\frac{-3P}{15,4031\mp9.\,6240}
+\end{align*}
+\page[331]{323}quia nunc radios curuaturae minores euitari conuenit, signorum ambiguorum ea sunt sumenda, quae denominatores minores
+producunt; id quod fit, si signa superiora valeant; hinc ergo obtinebimus sequentes determinationes:
+\begin{align*}
+\text{radius faciei anterioris }&=\frac{-3P}{6.\,2889}=\supplied{-}0.\,4770.\,P\\
+\text{posterioris }&=\frac{-3P}{5.\,7791}=-0,5191\,P
+\end{align*}
+quae lens obiectiua capax est aperturae, cuius semidiameter est $=0.\,0452\,P$.
+
+\hd{Lens obiectiua duplicata altera, anteriore lente ex vitro chrystallino, posteriori ex vitro communi parata.}
+
+I. Cum igitur hic sit
+\begin{gather*}
+n=1,58\text{ et }n'=1,53\text{ erit }\zeta=10\text{ et }\eta=7;\text{ hinc}\\
+f=\frac\eta{\eta-\zeta}=-\tfrac73.\text{ et}\\
+g=-\frac\zeta{\eta-\zeta}=\tfrac{10}3;\text{ Hincque}\\
+\alpha=\frac{-3.\,a\beta}{7a+10\beta}=-\frac{3\beta}7\text{ ob}\\
+a=\infty,\text{ et }b=\frac{3\beta}7.
+\end{gather*}
+
+Confusio autem primi generis vt euanescat, fieri debet
+\begin{align*}
+0&=343\,\mu\lambda-1000\,\mu'\lambda'-210\,\mu'\nu'\text{ seu}\\
+343\,\mu\lambda&=1000\,\mu'\lambda'+210\,\mu'\nu'.
+\end{align*}
+
+\page[332]{324}II. Huius aequationis terni coëfficientes iam quaerantur:
+\[\begin{array}{r|r|r}
+l.\ 343=2,5352941.&l.\ 1000=3,0000000&l.\ 210=2,3222193\\
+l.\ \mu=9,9407397\phantom.&l.\ \mu'=9,9945449&l.\ \mu'\nu'=9.\,3358867\\\hline
+2.\,4760338\phantom.&2.\,9945449&1.\,6581060\\
+&2.\,4760338&2.\,4760338\\\cline{2-3}
+&0.\,5185111&9.\,1820722\\
+&3,3000\phantom{000}&0,1520\phantom{000}
+\end{array}\]
+ita, vt sit
+\begin{gather*}
+\lambda=3,3000\,\lambda'+0,1520;\text{ quare sumto}\\
+\lambda'=1\text{ fiet }\lambda=3.\,4520\text{ ac propterea}\\
+\lambda-1=2,4520\text{ et log. }\surd(\lambda-1)=0,3895205.
+\end{gather*}
+\note{$0,3895205$ is the logarithm of $\lambda-1$; that of its square root is $0,1947602$. The computation that follows uses the right
+value: $7\tau\surd(\lambda-1)=9,6187$.}
+
+III. Cum nunc sit
+\[a=\infty\text{ et }\alpha=\frac{-3\beta}7\text{ et }b=\tfrac37\,\beta\]
+erunt radii facierum vtriusque lentis
+
+\sub{Pro lente priore radius faciei}
+\[\text{anterioris }=\frac{-3\beta}{7(\sigma\pm\tau\surd(\lambda-1)};\text{ poster. }=\frac{-3\beta}{7\varrho\sic{\pm}7\tau\surd(\lambda-1)}\]
+\note{Read $\mp$, as in the numerical value on p.~325. In the first denominator the parenthesis is not closed.}
+
+\sub{Pro lente posteriore radius faciei}
+\begin{gather*}
+\text{anterioris }=\frac{3\beta}{7\varrho'+3\sigma'};\text{ posterioris }=\frac{3\beta}{7\sigma'+3\varrho'}\\
+\text{est autem}\\
+\varrho=0,1413;\ \sigma=1,5827;\ \tau=0,8775.\\
+\varrho'=0,2266;\ \sigma'=1,6602:
+\end{gather*}
+\page[333]{325}quibus substitutis erit pro priore lente radius faciei
+\[\text{anter. }\frac{-3\beta}{11.\,0789\pm9.\,6187};\text{ poster. }=\frac{-3\beta}{0.\,9891\mp9.\,6187}\]
+valeant autem ob rationes supra allegatas signa inferiora, eritque radius faciei
+\begin{align*}
+\text{anterioris }&=\frac{-3\beta}{1.\,4602}=-2,0545\,P\\
+\text{posterioris }&=\frac{-3\beta}{10.\,6078.}=-0,2828\,P.
+\end{align*}
+Pro lente autem posteriore erit radius faciei
+\begin{align*}
+\text{anterioris }&=\frac{3\beta}{6,5668}=0,4568\,P\\
+\text{posterioris }&=\frac{3\beta}{12.\,3012}=0,2438\,P.
+\end{align*}
+
+Inter quos quatuor radios minimus est $0,2438\,P$ vnde haec lens duplicata aperturam admittere potest, cuius semidiameter $=0,0609.\,P$
+ita, vt haec lens maiorem admittat aperturam, quam praecedens.
+
+\hd{De Lentibus obiectiuis ex tribus lentibus compositis.}
+
+I. Sit pro prima lente ratio refractionis $=n$, pro secunda $=n'$, pro tertia $=n''$, deinde distantiae determinatrices primae $a$ et
+$\alpha$, secundae $b$ et $\beta$ tertiae $c$ et $\gamma$ cum numeris arbitrariis $\lambda$, $\lambda'$, $\lambda''$ eritque $\alpha+b=0$,
+et $\beta+c=0$, eruntque $a$ et $\gamma$ di\-\page[334]{326}stantiae determinatrices ipsius lentis triplicatae. Iam vero statuatur
+\begin{align*}
+\frac1a+\frac1\alpha&=f\Bigl(\frac1a+\frac1\gamma\Bigr);\\
+\frac1b+\frac1\beta&=g\Bigl(\frac1a+\frac1\gamma\Bigr);\\
+\frac1c+\frac1\gamma&=h\Bigl(\frac1a+\frac1\gamma\Bigr);
+\end{align*}
+fietque
+\begin{gather*}
+\frac1\alpha=\frac{f-1}a+\frac f\gamma;\ \alpha=\frac{a\gamma}{\gamma(f-1)+af}=-b\\
+\frac1\beta=\frac ga+\frac g\gamma+\frac{f-1}a+\frac f\gamma\\
+\frac1\beta=\frac{g+f-1}a+\frac{g+f}\gamma=-\frac1c
+\end{gather*}
+ac proinde
+\[\frac{-f-g+1}a\sic{-}\frac{f-g+1}\gamma=\frac ha+\frac h\gamma\]
+vnde sequitur fore
+\[\frac{-f-g-h+1}{\sic{\alpha}}-\frac{(f+g+h-1)}\gamma=0\]
+\note{In the first of these two formulae the second fraction must be $+\frac{-f-g+1}\gamma$; in the second read $a$.}%
+hinc $f+g+h=1$.
+
+II. Conditio vero confusionem colorum penitus tollens postulat, vt supra vidimus, hanc aequationem
+\[0=\frac{dn}{n-1}\Bigl(\frac1a+\frac1\alpha\Bigr)+\frac{dn'}{n'-1}\Bigl(\frac1b+\frac1\beta\Bigr)
++\frac{dn''}{n''-1}\Bigl(\frac1c+\frac1\gamma\Bigr);\]
+quae ponendo
+\[\frac{dn}{n-1}=\zeta;\ \frac{dn'}{n'-1}=\eta;\ \frac{dn''}{n''-1}=\vartheta\]
+abit in hanc formam $0=\zeta f+\eta g+\vartheta h$.
+
+III. Vt autem confusio ab apertura pendens destruatur, huic aequationi satisfieri debet:
+\begin{align*}
+0=\frac{\mu(A+1)(\lambda(A+1)^2+\nu A)}{A^3}&-\frac{\mu'(B+1)(\lambda'(B+1)^2+\nu'B)}{A^3B^3}\\
+&+\frac{\mu''.(C+1)(\lambda''(C+1)^2+\nu''C)}{A^3B^3C^3}.
+\end{align*}
+
+\page[335]{327}vbi notetur esse
+\begin{gather*}
+\frac{A+1}A=af\Bigl(\frac1a+\frac1\gamma\Bigr)\text{ et}\\
+\frac{B+1}B=bg\Bigl(\frac1a+\frac1\gamma\Bigr)\text{ et}\\
+\frac{C+1}C=ch\Bigl(\frac1a+\frac1\gamma\Bigr);
+\end{gather*}
+vnde termini priores continentes $\lambda$ erunt
+\[a^3\Bigl(\frac1a+\frac1\gamma\Bigr)^3(\mu\lambda f^3+\mu'\lambda'g^3+\mu''\lambda''h^3)\]
+termini vero tres posteriores fiunt
+\[a^3\Bigl(\frac1a+\frac1\gamma\Bigr)\Bigl(\frac{\mu\nu f}{a\alpha}+\frac{\mu'\nu'g}{b\beta}+\frac{\mu''\nu''h}{c\gamma}\Bigr)\]
+adeoque prodit haec aequatio
+\begin{align*}
+0={}&\mu\lambda f^3+\mu'\lambda'g^3+\mu''\lambda''h^3\\
+&+\frac1{\bigl(\frac1a+\frac1\gamma\bigr)^2}\Bigl(\frac{\mu\nu f}{a\alpha}+\frac{\mu'\nu'g}{b\beta}+\frac{\mu''\nu''h}{c\gamma}\Bigr)
+\end{align*}
+vbi notandum est, ex praecedentibus esse
+\begin{align*}
+\frac1{a\alpha}&=\frac1a\Bigl(\frac{f-1}a+\frac f\gamma\Bigr);\\
+\frac1{b\beta}&=-\Bigl(\frac{f-1}a+\frac f\gamma\Bigr)\Bigl(\frac{g+f-1}a+\frac{f+g}\gamma\Bigr)\\
+\frac1{c\gamma}&=-\frac1\gamma\Bigl(\frac{f+g-1}a+\frac{f+g}\gamma\Bigr)
+\end{align*}
+
+IV. Quodsi nunc ponamus $a=\infty$, sequentes aequationes habebuntur resoluendae:
+\begin{gather*}
+\alpha=\frac\gamma f\text{ et }b=\frac{-\gamma}f;\ \frac1\beta=\frac{g+f}\gamma\text{ seu}\\
+\beta=\frac\gamma{f+g}\text{ et }c=\frac{-\gamma}{f+g}.
+\end{gather*}
+
+\page[336]{328}Quibus adiungi debent hae aequationes:
+\[f+g+h=1,\text{ et }\zeta f+\eta g+\vartheta h=0\text{ et}\]
+pro omni confusione tollenda
+\[\text{ob }\frac1{a\alpha}=0;\ \frac1{b\beta}=\frac{-f(f+g)}{\gamma^2};\ \frac1{c\gamma}=-\frac{f+g}{\gamma^2}\]
+habebitur haec aequatio
+\begin{align*}
+0={}&\mu\lambda f^3+\mu'\lambda'g^3+\mu''\lambda''h^3\\
+&-(f+g)(\mu'\nu'fg+\mu''\nu''.\,h).
+\end{align*}
+
+V. Hic quidem assumsimus, omnes tres materias, ex quibus hae lentes sunt confectae, esse diuersas; in praxi autem nulla ratio suadet, vt
+tres diversas vitri species adhibeamus; sed potius primam et tertiam lentem ex eadem materia parari conueniet; ex quo consequimur statim
+\[n''=n;\ \mu''=\mu;\ \nu''=\nu\text{ et }\vartheta=\zeta,\]
+ita, vt sit
+\[f+h+\frac\eta\zeta.\,g=0;\]
+quae ab altera subtracta dat
+\[g-\frac\eta\zeta.\,g=1;\text{ hincque }g=\frac\zeta{\zeta-\eta}\]
+vnde porro fit
+\[f+h=-\frac\eta{\zeta-\eta}.\]
+Ponamus hunc in finem
+\begin{gather*}
+f-h=\frac x{\zeta-\eta}\text{ eritque}\\
+f=\frac{x-\eta}{2(\zeta-\eta)}\text{ et }h=\frac{-x-\eta}{2(\zeta-\eta)}
+\end{gather*}
+\page[337]{329}ex quibus valoribus prodit
+\begin{gather*}
+\alpha=\frac{2\gamma(\zeta-\eta)}{x-\eta},\ b=\frac{-2\gamma(\zeta-\eta)}{x-\eta};\\
+\beta=\frac{2\gamma(\zeta-\eta)}{x+2\zeta-\eta};\ c=\frac{-2\gamma(\zeta-\eta)}{x+2\zeta-\eta}.
+\end{gather*}
+
+VI. Aequatio ergo, cui adhuc satisfieri oportet, erit
+\begin{align*}
+0={}&\tfrac14\mu\lambda(x-\eta)^3+2\mu'\lambda'\zeta^3-\tfrac14\mu\lambda''(x+\eta)^3\\
+&-\tfrac12(x+2\zeta-\eta)(\mu'\nu'(x-\eta)\zeta-\mu\nu(x+\eta)(\zeta-\eta))
+\end{align*}
+ex qua aequatione vel vna litterarum $\lambda$ vel etiam numerus $x$ definiri potest; quo posteriori casu hoc commodi consequeremur, vt
+singulae litterae $\lambda=1$ statui possent sicque singulae lentes vtpote ex principio minimi deductae facillime construi possent; hanc
+autem inuestigationem non aliter, nisi in exemplis particularibus suscipere licebit.
+
+\noindent Ponamus igitur
+\begin{align*}
+&\lambda=1,\ \lambda'=1:\lambda''=1\text{ fietque}\\
+0={}&{-}\tfrac12\mu(3\eta x^2+\eta^3)+2\mu'\zeta^3-\tfrac12\mu'\nu'\zeta(x^2+2(\zeta-\eta)x-\eta(2\zeta-\eta))\\
+&\qquad+\tfrac12\mu\nu(\zeta-\eta)(x^2+2\zeta x+\eta(2\zeta-\eta))
+\end{align*}
+quae aequatio reducitur ad hanc
+\begin{gather*}
+x^2(-3\mu\eta-\mu'\nu'\zeta+\mu\nu(\zeta-\eta))\\
++2x.(\zeta-\eta)\zeta(\mu\nu-\mu'\nu')-\mu\eta^3+4\mu'\zeta^3+\mu'\nu'\eta\zeta(2\zeta-\eta)+\mu\nu.\eta(\zeta-\eta)(2\zeta-\eta)=0.
+\end{gather*}
+
+VII. Adplicemus haec ad illas duas species vitri, quibus \emph{Dollondus} vsus est, ac duo casus euolvendi occurrunt. Primus igitur casus
+esto, quo tam prima, quam tertia lens ex vitro chrystallino con\-\page[338]{330}ficitur; media autem ex vitro communi subuiridi; ita, vt
+sit $n=n''=1,58$ et $n'=1,53$, ideoque $\zeta=10$ et $\eta=7$ tum vero $\mu=0,8724$, $\nu=0,2529$ et $l.\,\mu\nu=9.\,3437441$ deinde
+$\mu'=0,9875$; $\nu'=0,2194$ et $l.\,\mu'\nu'=9.\,3358867$ vnde superior aequatio reducetur ad hanc formam
+\begin{gather*}
++19,8255\,x^2=0,2340\,x+4177,6081,\text{ siue}\\
+x^2=0.\,0118\,x+210,7190
+\end{gather*}
+\note{The constant is wrong. With the values given, $-\mu\eta^3+4\mu'\zeta^3+\mu'\nu'\eta\zeta(2\zeta-\eta)+\mu\nu\,\eta(\zeta-\eta)(2\zeta-\eta)
+=-299,23+3950,07+197,21+60,24=3908,29$. Euler's $4177,61$ results if $\mu\eta^3$ is taken ten times too small ($29,92$ for $299,23$). The
+correct equation is $x^2=0,0120\,x+197,13$, whence $x=14,046$ and $x=-14,034$, not $14,5220$ and $-14,5102$; all the numbers of the two
+lenses that follow, down to p.~333, depend on the wrong value. (With the right $x$ the least radii would be $0,1386\,P$ and $0,1730\,P$,
+against $0,1364\,P$ and $0,1696\,P$.)}%
+cuius resolutio praebet
+\begin{align*}
+x&=0,0059\pm\surd\overline{210,7190}\\
+&=0,0059\pm14,5161
+\end{align*}
+vnde ambo valores ipsius $x$ sunt
+\begin{align*}
+x&=14,5220\\
+x&=-14,5102
+\end{align*}
+
+\hd{Lens obiectiua triplicata perfecta prior cuius lens prima et tertia ex vitro chrystallino, pro quo $n=1,58$, media vero ex vitro
+communi subuiridi, $n=1,53$, est confecta.}
+
+I. Ob duplicem valorem ipsius $x$ duas etiam eiusmodi lentes exhibere poterimus; sit igitur primo $x=14,5220$ et quia est $\zeta=10$ et
+$\eta=7$, erit
+\begin{gather*}
+f=1,2537;\ g=3,3333,\ h=-3.\,5870\\
+\frac1\alpha=\frac{1,2537}\gamma;\ \frac1b=\frac{-1,2537}\gamma;\ \frac1\beta=\frac{4.\,5870}\gamma\text{ et }\frac1c=\frac{-4.\,5870}\gamma;
+\end{gather*}
+\page[339]{331}quodsi iam harum trium lentium radios facierum anteriorum ponamus $F$, $F'$, $F''$, posteriorum vero $G$, $G'$, $G''$ ob
+$\lambda=\lambda'=\lambda''=1$, habebimus
+\begin{gather*}
+\frac1F=\frac\varrho a+\frac\sigma\alpha=\frac\sigma\alpha=\frac{1.\,2537.\,\sigma}\gamma;\
+\frac1G=\frac\varrho\alpha+\frac\sigma a=\frac\varrho\alpha=\frac{1.\,2537\,\varrho}\gamma\text{ et}\\
+\frac1{F'}=\frac{\varrho'}b+\frac{\sigma'}\beta;\ \frac1{G'}=\frac{\varrho'}\beta+\frac{\sigma'}b
+\end{gather*}
+et substitutis valoribus
+\begin{align*}
+\frac1{F'}&=\frac{-1.\,2537.\,\varrho'}\gamma+\frac{4,5870.\,\sigma'}\gamma\\
+\frac1{G'}&=\frac{4.\,5870.\,\varrho'}\gamma-\frac{1.\,2537.\,\sigma'}\gamma
+\end{align*}
+simili modo pro lente tertia
+\begin{align*}
+\frac1{F''}&=\frac\varrho c+\frac\sigma\gamma;&\frac1{G''}&=\frac\varrho\gamma+\frac\sigma c\\
+\frac1{F''}&=\frac{-4,5870.\,\varrho+\sigma}\gamma;&\frac1{G''}&=\frac{\varrho-4,5870.\,\sigma}\gamma
+\end{align*}
+existente
+\begin{gather*}
+\varrho=0,1413;\ \sigma=1,5827\text{ et}\\
+\varrho'=0,2266;\ \sigma'=1,6602
+\end{gather*}
+ac si ipsius lentis triplicatae distantia focalis ponatur $=P$, vt hic sit $\gamma=P$, reperiuntur valores sequentes
+\begin{align*}
+\frac1F&=\frac{1,9843}P,&\text{siue }F&=+0,5039.\,P.\\
+\frac1G&=\frac{0,1771}P,&\text{hincque }G&=+5,6450.\,P.\\
+\frac1{F'}&=\frac{7.\,3312}P,&\text{siue }F'&=+0,1364\,P.\\
+\frac1{G'}&=\frac{-1.\,0420}P,&\text{hincque }G'&=-0,9597.\,P.\\
+\frac1{F''}&=\frac{0,9346}P,&\text{hincque }F''&=+1,0699.\,P.\\
+\frac1{G''}&=\frac{-7.\,1186}P,&\text{hincque }G''&=-0,1404.\,P.
+\end{align*}
+
+\page[340]{332}II. Inter hos sex radios cum minimus sit $0,1364.\,P$, eius pars quarta $=0,0341.\,P$ dat semidiametrum maximae aperturae,
+cuius haec lens triplicata est capax. Contra vero haec lens hac praerogatiua gaudet, quod eius constructio ob $\lambda=1$; $\lambda'=1$;
+$\lambda''=1$ in praxi minimae difficultati sit obnoxia.
+
+\hd{Altera lens triplicata, pro qua pariter, vt ante, lens prima et tertia ex vitro chrystallino, media vero ex vitro communi subviridi
+paratur.}
+
+I. Sumatur iam
+\begin{gather*}
+x=-14,5102,\text{ ob }\zeta=10,\text{ et }\eta=7\text{ erit}\\
+f=-3,5850,\ g=3,3333;\ h=+1,2517.\\
+\frac1\alpha=\frac{-3.\,5850}\gamma;\ \frac1b=\frac{3.\,5850}\gamma\\
+\frac1\beta=\frac{-0.\,2517}\gamma;\ \frac1c=+\frac{0.\,2517}\gamma
+\end{gather*}
+vnde pro radiis singularum facierum prodibunt sequentes formulae:
+\begin{gather*}
+\frac1F=\frac\sigma\alpha=\frac{-3.\,5850.\,\sigma}\gamma;\ \frac1G=\frac\varrho\alpha=\frac{-3.\,5850.\,\varrho}\gamma\\
+\frac1{F'}=\frac{\varrho'}{b.}+\frac{\sigma'}\beta=\frac{3.\,5850.\,\varrho'-0.\,2517.\,\sigma'}\gamma\\
+\frac1{G'}=\frac{\varrho'}\beta+\frac{\sigma'}b=\frac{-0.2517\,\varrho'+3.\,5850\,\sigma'}\gamma\\
+\frac1{F''}=\frac\varrho c+\frac\sigma\gamma=\frac{0.\,2517\,\varrho+\sigma}\gamma\\
+\frac1{G''}=\frac\varrho\gamma+\frac\sigma c=\frac{\varrho+0.\,2517.\,\sigma}\gamma
+\end{gather*}
+\page[341]{333}vnde sequentes valores determinati pro his radiis inveniuntur:
+\begin{align*}
+\frac1F&=\frac{-5,6739}P&\text{hincque }F&=-0,1762.\,P.\\
+\frac1G&=\frac{-0,5065}P&\text{hincque }G&=-1,9741.\,P.\\
+\frac1{F'}&=\frac{0.\,3\uncertain{9}45}P&\text{hincque }F'&=+2,5349.\,P.\\
+\frac1{G'}&=\frac{5.\,8\uncertain{9}48}P,&\text{hincque }G'&=+0,1696.\,P.\\
+\frac1{F''}&=\frac{1.\,6182}P,&\text{hincque }F''&=+0,6194.\,P.\\
+\frac1{G''}&=\frac{0.\,5396}P&\text{hincque }G''&=+1,8532.\,P.
+\end{align*}
+\note{The two uncertain figures look like $0$; they are worn 9s, as the radii beside them show ($1:0,3945=2,5349$; $1:5,8948=0,1696$).
+The radius $F''$ should be $0,6180\,P$ ($1:1,6182$).}%
+quorum sex radiorum minimus est $0,1696\,P$, cuius pars quarta $0,0424.\,P$ dat semidiametrum aperturae maximae, cuius haec lens triplicata
+est capax. Ideoque haec lens obiectiua praecedenti est anteferenda.
+
+VIII. Secundum §.~VII.\ adhuc alius casus euolui debet, quo lens prima et tertia ex vitro communi subuiridi $n=n''=1,53$; media autem ex
+Chrystallino $n=1,58$ parari potest; sicque erit $\zeta=7$, $\eta=10$. Vnde cum fiat
+\begin{align*}
+\mu&=0.\,9875,\ l.\,\mu\nu=9.\,3358867\\
+\mu'&=0.\,8724.\ l.\,\mu'\nu'=9.\,3437441.
+\end{align*}
+aequatio nostra pro confusione tollenda sequentem induet formam:
+\begin{align*}
+31,8198\,x^2&=+0,1638\,x+245,2121\text{ siue}\\
+x^2&=0,0051.\,x+7,7063
+\end{align*}
+\page[342]{334}cuius resolutio dat
+\[x=0,0025\pm2,7760\]
+vnde bini valores ipsius $x$ erunt
+\begin{align*}
+\text{I. }x&=2,7785\\
+\text{II. }x&=-2.\,7735.
+\end{align*}
+
+\hd{Lens triplicata perfecta prior, cuius lens prima et tertia ex vitro communi, $n=1,53$. media ex chrystallino, $n=1,58$ est confecta.}
+
+Cum igitur sit
+\begin{gather*}
+x=2,7785\text{ et }\zeta=7,\ \eta=10\text{ erit}\\
+f=+1,2036;\ g=-2,3333.\ h=2,1297;
+\end{gather*}
+hincque
+\[\frac1\alpha=\frac{1.\,2036}\gamma,\ \frac1b=\frac{-1.\,2036}\gamma,\ \frac1\beta=\frac{-1.\,1297}\gamma,\ \frac1c=\frac{1.\,1297}\gamma\]
+ex quibus colligitur
+\begin{gather*}
+\frac1F=\frac\sigma\alpha=\frac{1.\,2036.\,\sigma}\gamma;\ \frac1G=\frac\varrho\alpha=\frac{1.\,2036\,\varrho}\gamma\\
+\frac1{F'}=\frac{\varrho'}b+\frac{\sigma'}\beta=\frac{-1.\,2036\,\varrho'-1.\,1297\,\sigma'}\gamma\\
+\frac1{G'}=\frac{\varrho'}\beta+\frac{\sigma'}b=\frac{-1.\,1297.\,\varrho'-1.\,2036.\,\sigma'}\gamma\\
+\frac1{F''}=\frac\varrho c+\frac\sigma\gamma=\frac{1.\,1297.\,\varrho+\sigma}\gamma\\
+\frac1{G''}=\frac\sigma c+\frac\varrho\gamma=\frac{1.\,12\supplied{9}7.\,\sigma+\varrho}\gamma
+\end{gather*}
+\page[343]{335}vbi
+\begin{align*}
+\varrho&=0,2266;\ \sigma=1,6602\\
+\varrho'&=0,1413;\ \sigma'=1,5827
+\end{align*}
+Facto igitur calculo obtinebimus:
+\begin{align*}
+\frac1F&=\frac{1,9982}P&\text{hincque }F&=0,5004.\,P.\\
+\frac1G&=\frac{0.\,2727}P&\text{hincque }G&=3,6665.\,P.\\
+\frac1{F'}&=\frac{-1.\,9580}P&\text{hincque }F'&=-0,5107.\,P.\\
+\frac1{G'}&=\frac{-2.\,0645}P&\text{hincque }G'&=-0,4843.\,P.\\
+\frac1{F''}&=\frac{1.\,9161}P&\text{hincque }F''&=0,5219.\,P.\\
+\frac1{G''}&=\frac{2.\,1021}P&\text{hincque }G''&=0,4757.\,P.
+\end{align*}
+inter quos radios cum minimus sit $0,4757\,P$ eius pars quarta $0,1189.\,P$ dat semidiametrum aperturae, quam haec lens admittit; ideoque
+haec lens duabus praecedentibus est anteferenda.
+
+\hd{Lens triplicata perfecta altera, cuius lens prima et tertia ex vitro communi $n=1,53$ media ex chrystallino, $n=1,58$ est parata.}
+
+Sumatur iam ex binis ipsius $x$ valoribus alter negatiuus $x=-2.\,7735$; et cum sit $\zeta=7$, $\eta=10$, inuenitur
+\[f=+2,1289;\ g=-2,3333\ h=+1,2044;\]
+hincque
+\begin{gather*}
+\frac1\alpha=\frac{2,1289}\gamma;\ \frac1b=\frac{-2,1289}\gamma\\
+\frac1\beta=\frac{-0.\,1044}\gamma;\ \frac1c=\frac{0.\,1044}\gamma
+\end{gather*}
+\note{A slip in the subtraction: $f+g=2,1289-2,3333=-0,2044$ ($=1-h$), so that $\frac1\beta=\frac{-0,2044}\gamma$ and
+$\frac1c=\frac{0,2044}\gamma$. The wrong $0,1044$ is used in all that follows. The correct values on p.~336 would be
+$\frac1{F'}=\frac{-0,6243}P$, $F'=-1,602\,P$; $\frac1{G'}=\frac{-3,3983}P$, $G'=-0,2943\,P$; $\frac1{F''}=\frac{1,7065}P$, $F''=0,5860\,P$;
+$\frac1{G''}=\frac{0,5660}P$, $G''=1,767\,P$. The least radius, $F=0,2829\,P$, and the aperture are not affected.}%
+\page[344]{336}ex quibus consequimur
+\begin{gather*}
+\frac1F=\frac\sigma\alpha=\frac{2.\,1289.\,\sigma}\gamma;\ \frac1G=\frac\varrho\alpha=\frac{2.\,\supplied{1}289.\,\varrho}\gamma\\
+\frac1{F'}=\frac{\varrho'}b+\frac{\sigma'}\beta=\frac{-2.\,1289.\,\varrho'-0.\,1044\,\sigma'}\gamma\\
+\frac1{G'}=\frac{\varrho'}\beta+\frac{\sigma'}b=\frac{-0.\,1044.\,\varrho'-2.\,1289.\,\sigma'}\gamma\\
+\frac1{F''}=\frac\varrho c+\frac\sigma\gamma=\frac{0.\,1044\,\varrho+\sigma}\gamma\\
+\frac1{G''}=\frac\sigma c+\frac\varrho\gamma=\frac{0.\,1044\,\sigma+\varrho}\gamma.
+\end{gather*}
+Vnde facto calculo pro radiis facierum singularum lentium sequentes inuenientur radii.
+\begin{align*}
+\frac1F&=\frac{3,5344}P;&\text{seu }F&=0,2829.\,P.\\
+\frac1G&=\frac{0.\,4824}P;&\text{seu }G&=2,0729.\,P.\\
+\frac1{F'}&=\frac{-0.\,4660}P;&\text{seu }F'&=-2,1459.\,P.\\
+\frac1{G'}&=\frac{-3.\,3841}P;&\text{seu }G'&=-0,2955.\,P.\\
+\frac1{F''}&=\frac{1.\,6838}P;&\text{seu }F''&=0,5938.\,P.\\
+\frac1{G''}&=\frac{0.\,3999}P;&\text{seu }G''&=2,5006.\,P.
+\end{align*}
+Inter quos radios minimus est $0,2829.\,P$, cuius pars quarta $0,0707.\,P$, dat semidiametrum aperturae maximae, cuius haec lens triplicata
+est capax.
+
+IX. Hae quatuor lentes triplicatae ideo prae ceteris, quas proponere liceret, sunt commendandae, quod in iis assumsimus $\lambda=1$;
+$\lambda'=1$; $\lambda''=1$. Quam ob caussam in praxi facillime construi possunt, ex iisdem vero principiis etiam constructio eiusmodi
+lentium com\-\page[345]{337}positarum deduci posset qua inter binas lentes vitreas aqua aliudue fluidum includeretur, ita, vt lens media ex
+fluido constaret: tum autem praeter conditiones ante tractatas duae nouae essent implendae; scilicet vt radii facierum mediae lentis
+aequales essent statuendi et contrarii radiis facierum internarum primae ac tertiae lentis. Ob has igitur nouas conditiones non amplius
+liceret numeros $\lambda$, $\lambda'$ et $\lambda''$ vnitati aequales assumere; qua positione constructioni practicae quam maxime
+consulitur; deinde vero etiam radii facierum tam parui prodirent, vt tales lentes nimis exiguam aperturam essent admissurae; quam ob
+caussam operae pretium haud videtur, in earum constructionem adcuratius inquirere.
+\end{document}
