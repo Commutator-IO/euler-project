@@ -760,9 +760,11 @@
 | [811](transcripts/E811/E811.tex) | Vera aestimatio sortis in ludis | Opera postuma 1 (1862) | 315–318 | Claude, 2026-12-22 | 0 | 6 |
 | [812](transcripts/E812/E812.tex) | Réflexions sur un espèce singulière de loterie, nommée Loterie génoise | Opera postuma 1 (1862) | 319–335 | Claude (API), 2026-12-22 | 4 | 2 |
 | [813](transcripts/E813/E813.tex) | Analyse d'un problème du calcul des probabilités | Opera postuma 1 (1862) | 336–341 | Claude, 2026-12-22 | 3 | 5 |
+| [814](transcripts/E814/E814.tex) | Institutionum calculi differentialis Sectio III | Opera postuma 1 (1862) | 342–402 | Claude, 2026-12-24 | 31 | 0 |
 | [815](transcripts/E815/E815.tex) | Problematis ex theoria maximorum et minimorum solutio | Opera postuma 1 (1862) | 403–407 | Claude, 2026-12-22 | 3 | 0 |
 | [816](transcripts/E816/E816.tex) | Considérations sur quelques formules intégrales, dont les valeurs peuvent être exprimées, en certains cas, par la quadrature du cercle | Opera postuma 1 (1862) | 408–438 | Claude, 2026-12-24 | 29 | 1 |
 | [817](transcripts/E817/E817.tex) | De lineis curvis, quarum rectificatio per datam quadraturam mensuratur | Opera postuma 1 (1862) | 439–451 | Claude (API), 2026-12-22 | 3 | 5 |
+| [818](transcripts/E818/E818.tex) | De comparatione arcuum curvarum irrectificabilium | Opera postuma 1 (1862) | 452–486 | Claude, 2026-12-24 | 16 | 0 |
 | [819](transcripts/E819/E819.tex) | Continuatio Fragmentorum ex Adversariis mathematicis depromtorum | Opera postuma 1 (1862) | 487–518 | Claude, 2026-12-24 | 30 | 2 |
 | [820](transcripts/E820/E820.tex) | Sex litterae ad Nicolaum Bernoullium II, Basileensem J. U. D. datae 1742 ad 1745 | Opera postuma 1 (1862) | 519–549 | Claude, 2026-12-24 | 27 | 0 |
 | [821](transcripts/E821/E821.tex) | Duae litterae ad Fredericum II, Regem Borussorum, datae annis 1749 et 1763 | Opera postuma 1 (1862) | 550–554 | Claude, 2026-12-22 | 6 | 0 |
