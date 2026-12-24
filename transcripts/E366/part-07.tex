@@ -1,0 +1,1814 @@
+% Transcription — Leonhard Euler, E366, part 07: Institutionum calculi integralis volumen secundum, pp. 453–526
+%   (Sectio posterior, end of Caput IV from the last lines of §. 1191, all of Caput V, the last page) and the Errata typographica.
+% Pass: Claude, 2026-12-24 — first pass, unchecked against the scan by a human.
+%
+% Source: first printing (Petropoli 1769), Internet Archive item bub_gb_XR-zzDxJJ-0C, archives/E366-ia.pdf.
+%   \page[pdf]{printed}: pp. 453–498 = pdf 476–521, p. 499 = pdf 522, pp. 501–525 = pdf 523–547, p. 526 = pdf 580;
+%   pdf 548–579 repeat pp. 506–525; the Errata (unnumbered, marked [errata]) are pdf 581–588.
+%   P. 500 is missing in that scan: typed from page 2 of archives/E366-sup-ia.pdf (Munich copy, bsb10053433), marked "sup. 2".
+%   The wording of \source is that of the other parts, not checked on the title page here.
+% Limits: p. 453 begins in the middle of a sentence, after the last word of p. 452; no word is broken there.
+%
+% Reading. Every page was typed with its image open. Second reading: every page, the Errata included, was read again with its
+%   image reopened beside the text, formulas included. In the Errata many small formulas are blurred; they were read with the
+%   help of the pages of the volume that they correct (pp. 96, 130, 134, 141, 168, 170, 173, 178, 179, 190, 198, 204, 209, 211, 212,
+%   218, 235, 237, 243, 291, 292, 315, 322, 340, 423), opened for the purpose.
+%
+% Set otherwise than in the print:
+%   long s; cof. and fin. typed cos. and sin., with the point supplied where it has fallen out; the shortened "cf." and "fi." typed
+%   cos. and sin.; points between factors raised; the two forms of beta (pp. 512–513) typed alike; v at the beginning of a line
+%   in a divided word (in-|ventum) set u as elsewhere; worn or half-missing parentheses and integral signs typed whole; long
+%   formulas broken otherwise; the tables of pp. 487 and 523 set anew. Running heads, signatures, catchwords omitted.
+%   The small digits 2 and 3 in exponents and denominators can often not be told apart in the scan; where the type does not show
+%   them they are given as the calculation requires. Italic h and b look alike (Errata, pp. 315 and 325: typed h).
+%   "fit" and "sit" (long s) are at times hardly distinguishable: pp. 455 ("haec pars integralis fit") and 460 ("consideranda fit").
+%
+% Errata of the volume that concern these pages: pp. 470, 476, 483. The text is left as printed with \sic, the notes correct it.
+% Other misprints: pp. 454, 462, 463, 464 (three times), 477, 479, 483, 484, 487, 489, 503, 511 (four signs), 519 (two), 523, 525;
+%   Errata, entry for p. 54. Supplied: pp. 484, 499, 501, 504, 509, 511, 513, 523; Errata, entry for p. 50.
+% Doubtful: pp. 478, 479 (two); Errata, entries for pp. 212 and 423.
+%
+% Slips that seem Euler's own:
+%   - §§. 1197–1199 (pp. 458–460): X = y + dy/dx + ddy/dx^2 + ... in infinitum is said to have the terms
+%     A e^(x cos.theta) cos.(x sin.theta + zeta) in its complete integral, theta being arbitrary. By Euler's own step (p. 459:
+%     subtract dX/dx) y = X - dX/dx exactly, so for X = 0 only y = 0. The terms satisfy the equations of finite order n, for theta = 2 i pi/(n+1);
+%     for the infinite one the series of their differentials does not converge (the factors are powers of a number of modulus 1).
+%   - §. 1261 (p. 511), first form of the integral: + for - in three numerators. For alpha, beta, gamma = 1, 3, 8 the term
+%     x^(-beta) int x^beta X dx has the coefficient -1/500 in the second form and in the first with -, but -201/24500 with +. The fault stands three times.
+%   - §. 1262 (p. 511), last term: - for +; p. 513 has it right. This may be the printer's.
+%
+% Checked by calculation: the derivations of the whole part followed by hand; with sympy or numerically the coefficients of §. 1210,
+%   the identity in p, q, r of p. 512, the integrals of §. 1261 and p. 513, the limits of §§. 1267–1272, the transformation of
+%   pp. 524–525 with its coefficients.
+% Not checked: the references to paragraphs outside this part, the truth of the corrections in the Errata apart from the readings
+%   above, and the text against the Opera Omnia or any other edition.
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\enestrom{366}
+\worktitle{Institutionum calculi integralis volumen secundum}
+\source{Petropoli, Impensis Academiae Imperialis Scientiarum (1769), part 07}
+\pages{453}{526}
+% Capital letters stand upright in the formulas of the print: typed $Xdx$, they come out upright.
+\makeatletter
+\count@=`\A
+\loop\mathcode\count@=\numexpr"7000+\count@\relax\ifnum\count@<`\Z\advance\count@ by 1 \repeat
+\makeatother
+\newcommand{\hd}[1]{\par\pagebreak[1]\vskip 9pt plus 3pt minus 2pt{\centering\large #1\par}\nobreak\vskip 6pt plus 2pt minus 1pt}% Coroll. 1., Scholion, Problema 2., ...
+\newcommand{\chap}[2]{\begin{center}{\LARGE #1}\\[4pt]{\large #2}\end{center}}
+\newcommand{\ind}[1]{\par\smallskip\noindent\hangindent=4em #1\par}% an entry of the Errata
+\newcommand{\rt}[1]{\surd(#1)}
+\newcommand{\etc}{\text{etc.}}
+\newcommand{\fA}{\mathfrak A}\newcommand{\fB}{\mathfrak B}\newcommand{\fC}{\mathfrak C}
+\newcommand{\fD}{\mathfrak D}\newcommand{\fE}{\mathfrak E}\newcommand{\fF}{\mathfrak F}
+\newcommand{\fP}{\mathfrak P}\newcommand{\fQ}{\mathfrak Q}
+\newcommand{\fa}{\mathfrak a}\newcommand{\fb}{\mathfrak b}
+\newcommand{\fO}{\mathfrak O}
+\newcommand{\I}{\mathit I}\newcommand{\II}{\mathit{II}}\newcommand{\III}{\mathit{III}}% the strokes on T, p. 521
+\newcommand{\im}{\surd{-1}}% the root of -1
+\newcommand{\tang}{\operatorname{tang}}
+\raggedbottom\vfuzz=1pt
+\allowdisplaybreaks
+\emergencystretch=3em
+\begin{document}
+\noindent\page[476]{453}quae reducitur ad hanc formam
+\[Ae^{ax\cos.\theta}\cos.(\zeta+ax\sin.\theta),\]
+denotante $\zeta$ angulum constantem quemcunque, vti iam supra inuenimus.
+
+\hd{Problema 157.}
+
+1192. Proposita hac aequatione differentiali:
+\[X=a^ny-\frac{d^ny}{dx^n}\]
+eius integrale completum inuenire.
+
+\hd{Solutio.}
+
+Forma algebraica hinc nata $P=a^n-z^n$ factorem semper habet $a-z$, vnde nascitur pars integralis $\frac1\fA e^{ax}\int e^{-ax}Xdx$
+existente $\fA=\frac P{z-a}$ posito $z=a$. Cum ergo sit quoque
+\[\fA=\frac{dP}{dz}=-nz^{n-1},\text{ erit }\fA=-na^{n-1},\]
+ideoque haec pars integralis
+\[=\frac{-1}{na^{n-1}}e^{ax}\int e^{-ax}Xdx.\]
+Deinde si $n$ sit numerus par, hincque $n-1$ impar, factor quoque erit $a+z$, qui praebet integralis partem
+\[=\frac1{na^{n-1}}e^{-ax}\int e^{ax}Xdx.\]
+Reliqui factores omnes ipsius $P$ sunt duplicis formae \page[477]{454}$aa-2az\cos.\theta+zz$ existente angulo $\theta=\frac{2i\pi}n$, qua cum
+generali supra vsurpata $ff+2fz\cos.\theta+zz$ comparata fit $f=-a$, et ex forma $\frac{dP}{dz}=-nz^{n-1}$ quaeri oportet formulam
+$\fP+\fQ\im$, posito $z=a(\cos.\theta+\im.\sin.\theta)$, vnde colligitur:
+\[\fP=-na^{n-1}\cos.(n-1)\theta\text{ et }\fQ=-na^{n-1}\sin.(n-1)\theta\]
+seu ob $\cos.n\theta=1$ et $\sin.n\theta=0$, fit
+\[\fP=-na^{n-1}\cos.\theta\text{ et }\fQ=+na^{n-1}\sin.\theta.\]
+Posito iam angulo $-ax\sin.\theta=\Phi$, ex §. 1177. oritur pars integralis:
+\[\frac{2e^{ax\cos.\theta}}{na^{n-1}}\left\{\begin{aligned}&(-\cos.\theta\cos.\Phi-\sin.\theta\sin.\Phi)\int e^{-ax\cos.\theta}Xdx\cos.\Phi\\
++&(-\cos.\theta\sin.\Phi+\sin.\theta\cos.\Phi)\int e^{-ax\cos.\theta}Xdx\sin.\Phi\end{aligned}\right.\]
+quae vt ante reducitur ad hanc formam:
+\begin{align*}
+\frac{-2e^{ax\cos.\theta}}{na^{n-1}}\Bigl(&\cos.(\theta+ax\sin.\theta)\int e^{-ax\cos.\theta}Xdx\cos.(ax\sin.\theta)\\
++&\sin.(\theta+ax\sin.\theta)\int e^{-ax\cos.\theta}Xdx\sin.(ax\sin.\theta)\Bigr).
+\end{align*}
+Hic iam pro $\theta$ successiue scribantur anguli $\frac{2\pi}n$, $\frac{4\pi}n$, $\frac{6\pi}n$ etc. quamdiu sunt minores quam $\pi$,
+haeque partes omnes cum primum inuenta atque etiam altera, si $n$ fuerit numerus par, in vnam summam collectae dabunt integrale quaesitum
+seu valorem ipsius $y$.
+
+\hd{Corollarium.}
+
+1193. Cum factor duplex generalis $aa-\sic{2a\cos.\theta}+zz$\note{Read $2az\cos.\theta$, as at the head of the page.} casibus $\theta=0$ et
+$\theta=\pi$ non praebeat ipsos factores simplices \page[478]{455}reales $a-z$ et $a+z$ sed eorum quadrata, haec ratio est, cur pars integralis
+inde eruta prodeat dupla eius, quam capi oportet.
+
+\hd{Problema 158.}
+
+1194. Proposita hac aequatione differentiali
+\[X=y+\frac{dy}{dx}+\frac{ddy}{dx^2}+\frac{d^3y}{dx^3}\ldots\ldots+\frac{d^ny}{dx^n}\]
+eius integrale completum inuestigare.
+
+\hd{Solutio.}
+
+Forma algebraica hinc nata est
+\[P=1+z+z^2+z^3+z^4\ldots\ldots+z^n\]
+cuius omnes factores scrutari oportet. Cum igitur sit $P=\frac{1-z^{n+1}}{1-z}$, formae $1-z^{n+1}$ factores capi conuenit excluso $1-z$;
+vnde primo patet, si fuerit $n+1$ numerus par, factorem simplicem fore $1+z$, ex quo nascitur pars integralis $\frac1\fA e^{-x}\int e^xXdx$
+existente $\fA=\frac P{1+z}=\frac{1-z^{n+1}}{1-zz}$ posito $z=-1$. Erit ergo quoque $\fA=\frac{(n+1)z^n}{2z}$, ideoque
+$\fA=\frac12(n+1)$, vt haec pars integralis fit $\frac2{n+1}e^{-x}\int e^xXdx$.
+
+Factorum \page[479]{456}autem duplicium forma est $1-2z\cos.\theta+zz$ sumto angulo $\theta=\frac{2i\pi}{n+1}$, ita vt pro §. 1176. sit
+$f=-1$. Consideretur forma
+\[\frac{dP}{dz}=\frac{1-(n+1)z^n+nz^{n+1}}{(1-z)^2},\]
+quae posito $z=\cos.\theta+\im.\sin.\theta$ abire sumitur in $\fP+\fQ\im$, sicque erit
+\[\fP+\fQ\im=\frac{1-(n+1)\cos.n\theta+n\cos.(n+1)\theta-(n+1)\im.\sin.n\theta+n\im.\sin.(n+1)\theta}
+{1-2\cos.\theta+\cos.2\theta-2\im.\sin.\theta+\im.\sin.2\theta}.\]
+Cum vero sit
+\begin{gather*}
+\sin.(n+1)\theta=0\text{ et }\cos.(n+1)\theta=1,\text{ erit}\\
+\sin.n\theta=-\sin.\theta\text{ et }\cos.n\theta=\cos.\theta,\text{ ideoque}\\
+\fP+\fQ\im=\frac{n+1-(n+1)\cos.\theta+(n+1)\im.\sin.\theta}{-2\cos.\theta+2\cos.\theta^2-2\im.\sin.\theta(1-\cos.\theta)}\text{ seu}\\
+\fP+\fQ\im=\frac{n+1}{2(1-\cos.\theta)}\cdot\frac{1-\cos.\theta+\im.\sin.\theta}{-\cos.\theta-\im.\sin.\theta}
+\end{gather*}
+multiplicetur huius fractionis numerator et denominator per $-\cos.\theta+\im.\sin.\theta$ et prodibit
+\[\fP+\fQ\im=\frac{-(n+1)(1+\cos.\theta-2\cos.\theta^2-\im.\sin.\theta(1-2\cos.\theta))}{2(1-\cos.\theta)}\]
+ita vt sit:
+\[\fP=-\tfrac12(n+1)(1+2\cos.\theta)\text{ et }\fQ=\tfrac12(n+1)\frac{\sin.\theta(1-2\cos.\theta)}{1-\cos.\theta}\]
+vnde fit
+\[\fP\fP+\fQ\fQ=\frac{(n+1)^2}{2(1-\cos.\theta)}.\]
+Tum vero posito angulo $-x\sin.\theta=\Phi$, colligitur
+\begin{align*}
+\fP\cos.\Phi-\fQ\sin.\Phi&=\frac{-(n+1)(\cos.(\theta-\Phi)-\cos.(2\theta-\Phi))}{2(1-\cos.\theta)}\\
+\fP\sin.\Phi+\fQ\cos.\Phi&=\frac{+(n+1)(\sin.(\theta-\Phi)-\sin.(2\theta-\Phi))}{2(1-\cos.\theta)}
+\end{align*}
+\page[480]{457}cum autem sit
+\begin{gather*}
+\cos.a-\cos.b=2\sin.\frac{a+b}2\sin.\frac{b-a}2\text{ et }\sin.a-\sin.b=-2\cos.\frac{a+b}2\sin.\frac{b-a}2
+\end{gather*}
+fit hinc
+\begin{gather*}
+\fP\cos.\Phi-\fQ\sin.\Phi=\frac{-(n+1)\sin.\frac12(3\theta-2\Phi)}{2\sin.\frac12\theta}\text{ et}\\
+\fP\sin.\Phi+\fQ\cos.\Phi=\frac{-(n+1)\cos.\frac12(3\theta-2\Phi)}{2\sin.\frac12\theta}
+\end{gather*}
+ex quo integralis pars quaesita erit
+\begin{align*}
+\frac{-4}{n+1}e^{x\cos.\theta}\sin.\tfrac12\theta\Bigl(&\sin.\tfrac12(3\theta+2x\sin.\theta)\int e^{-x\cos.\theta}Xdx\cos.(x\sin.\theta)\\
+-&\cos.\tfrac12(3\theta+2x\sin.\theta)\int e^{-x\cos.\theta}Xdx\sin.(x\sin.\theta)\Bigr).
+\end{align*}
+Pro $\theta$ ergo successiue substituantur anguli
+\[\frac{2\pi}{n+1};\ \frac{4\pi}{n+1};\ \frac{6\pi}{n+1}\ \etc\]
+quamdiu sunt minores quam $\pi$ haeque partes omnes in vnam summam colligantur, cui si $n+1$ sit numerus par addatur insuper
+$\frac2{n+1}e^{-x}\int e^xXdx$, sicque obtinebitur valor ipsius $y$.
+
+\hd{Coroll.\ 1.}
+
+1195. Si aequatio proposita in infinitum progrediatur, vt sit $n$ numerus infinitus, anguli $\theta$ priores omnes sunt infinite parui
+ideoque numero infiniti, quoad numerus par $2i$ ad $n+1$ rationem finitam habere incipiat, tum autem pro $\theta$ sequentur omnes anguli
+finiti in progressione arithmetica increscentes, \page[481]{458}cuius differentia est $\frac{2\pi}{n+1}$, vsque ad $\pi$, quorum numerus itidem
+est infinitus.
+
+\hd{Coroll.\ 2.}
+
+1196. Quamdiu angulus $\theta$ est infinite paruus, integralis pars ex eo oriunda hanc induit formam:
+\[\frac{-\theta\theta e^x}{n+1}\Bigl((3+2x)\int e^{-x}Xdx-2\int e^{-x}Xxdx\Bigr)\]
+quae cum per cubum infiniti sit diuisa, etiam multitudo infinita huiusmodi formularum pro euanescente est habenda.
+
+\hd{Coroll.\ 3.}
+
+1197. Quodsi fuerit $X=0$, vt huius aequationis
+\[0=y+\frac{dy}{dx}+\frac{ddy}{dx^2}+\frac{d^3y}{dx^3}+\ldots\ldots+\frac{d^ny}{dx^n}\]
+integrale sit inuestigandum, erit eius pars quaecunque
+\[e^{x\cos.\theta}\bigl(A\sin.\tfrac12(3\theta+2x\sin.\theta)+\fA\cos.\tfrac12(3\theta+2x\sin.\theta)\bigr)\]
+seu simplicius
+\[Ae^{x\cos.\theta}\cos.(\zeta+x\sin.\theta).\]
+Cum igitur si $n$ sit numerus infinitus, pro $\theta$ angulus quicunque accipi queat, erit istius aequationis integrale particulare quodcunque:
+\[y=Ae^{x\cos.\theta}\cos.(x\sin.\theta+\zeta).\]
+sumendo pro $\zeta$ etiam angulum quemcunque.
+
+\hd{\page[482]{459}Scholion.}
+
+1198. Num autem huius aequationis differentialis in infinitum excurrentis
+\[X=y+\frac{dy}{dx}+\frac{ddy}{dx^2}+\frac{d^3y}{dx^3}+\frac{d^4y}{dx^4}+\etc\]
+denotante $X$, functionem quamcunque ipsius $x$, integrale commodius exprimi possit, quam per partium illarum innumerabilium euanescentium
+summam, quaestio est altioris indaginis, neque adhuc ad hunc scopum Analyseos fines satis videntur promoti. Casibus quidem, quibus $X$ est
+functio rationalis integra puta
+\[X=a+bx+cx^2+dx^3+ex^4+\etc\]
+res nullam habet difficultatem, cum sumto
+\[y=\alpha+\beta x+\gamma x^2+\delta x^3+\varepsilon x^4+\etc+v\]
+hi coefficientes $\alpha$, $\beta$, $\gamma$ etc. semper ita definiri queant, vt facta substitutione prodeat talis aequatio
+\[0=v+\frac{dv}{dx}+\frac{ddv}{dx^2}+\frac{d^3v}{dx^3}+\etc\]
+cui particulariter satisfacit valor
+\[v=Ae^{x\cos.\theta}\cos.(x\sin.\theta+\zeta)\]
+sumtis pro $\zeta$ et $\theta$ angulis quibuscunque. Verum ex dato eiusmodi valore ipsius $X$ inuenitur:
+\[\alpha=a-b,\ \beta=b-2c,\ \gamma=c-3d,\ \delta=d-4e,\ \varepsilon=e-5f\ \etc\]
+Verum in genere cum fiat
+\[\frac{dX}{dx}=\frac{dy}{dx}+\frac{ddy}{dx^2}+\frac{d^3y}{dx^3}+\etc\]
+euidens \page[483]{460}est semper posito $y=X-\frac{dX}{dx}+v$, aequationem illam transformari in hanc:
+\[0=v+\frac{dv}{dx}+\frac{ddv}{dx^2}+\frac{d^3v}{dx^3}+\etc\]
+
+\hd{Corollarium.}
+
+1199. En ergo praeter expectationem integrationem completam huius aequationis differentialis in infinitum excurrentis:
+\[X=y+\frac{dy}{dx}+\frac{ddy}{dx^2}+\frac{d^3y}{dx^3}+\frac{d^4y}{dx^4}\ \etc\text{ in infinitum}\]
+pro qua iam nouimus esse
+\[y=X-\frac{dX}{dx}+Ae^{x\cos.\theta}\cos.(x\sin.\theta+\zeta)\]
+quod\note{These exponential terms satisfy the equations of finite order $n$, for $\theta=\frac{2i\pi}{n+1}$, but not the infinite one, where the
+series of their differentials does not converge. Subtracting the differential, as on p.~459, gives $y=X-\frac{dX}{dx}$ exactly, and $y=0$
+if $X=0$.} postremum membrum ob angulos $\zeta$ et $\theta$ arbitrarios in infinitum multiplicari potest. Haecque forma maxime complicatae illi
+ex solutione oriundae aequiualere est censenda.
+
+\hd{Problema 159.}
+
+1200. Proposita hac aequatione differentiali
+\[X=y+\frac{ndy}{adx}+\frac{n(n-1)ddy}{1\cdot2\cdot a^2dx^2}+\frac{n(n-1)(n-2)d^3y}{1\cdot2\cdot3\,a^3dx^3}+\etc\]
+vbi quidem $n$ sit numerus integer affirmatiuus, vt terminorum numerus sit finitus, eius integrale completum inuestigare.
+
+\hd{Solutio.}
+
+Formula algebraica hinc consideranda fit
+\[P=1+\frac n1\,\frac za+\frac{n(n-1)}{1\cdot2}\cdot\frac{z^2}{a^2}+\etc=\Bigl(1+\frac za\Bigr)^n\]
+\page[484]{461}quae ergo meros habet factores simplices inter se aequales $z+a$. Cum igitur sit $\frac P{(a+z)^n}=\frac1{a^n}$ ex §. 1163.
+statim colligitur integrale quaesitum
+\[y=a^ne^{-ax}\int dx\int dx\int dx\ldots\ldots\int e^{ax}Xdx\]
+quoad signorum integralium numerus aequetur exponenti $n$. Hanc autem formam sequenti modo in integralia simplicia resoluere licet, ope
+reductionis generalis qua esse nouimus
+\[\int dx\int Vdx=x\int Vdx-\int Vxdx,\]
+vnde fit
+\begin{align*}
+&\int dx\int e^{ax}Xdx=x\int e^{ax}Xdx-\int e^{ax}Xxdx\\
+&\int dx\int dx\int e^{ax}Xdx=\tfrac12x^2\int e^{ax}Xdx-x\int e^{ax}Xxdx+\tfrac12\int e^{ax}Xx^2dx\\
+&\int dx\int dx\int dx\int e^{ax}Xdx=\frac{x^3\int e^{ax}Xdx-3x^2\int e^{ax}Xxdx+3x\int e^{ax}Xx^2dx-\int e^{ax}Xx^3dx}{1\cdot2\cdot3}\\
+&\qquad\qquad\etc
+\end{align*}
+Cum igitur signorum integralium numerus sit $=n$, concludimus fore
+\begin{align*}
+y=\frac{a^ne^{-ax}}{1\cdot2\ldots\ldots(n-1)}\Bigl(&x^{n-1}\int e^{ax}Xdx-\frac{(n-1)}1x^{n-2}\int e^{ax}Xxdx\\
+&+\frac{(n-1)(n-2)}{1\quad2}x^{n-3}\int e^{ax}Xx^2dx-\etc\Bigr)
+\end{align*}
+vbi cum singula integralia constantem arbitrariam implicent manifestum est, hoc integrale esse completum.
+
+\hd{\page[485]{462}Coroll.\ 1.}
+
+1201. Si ergo esset $X=0$ aequationis differentialis propositae integrale completum foret:
+\[y=e^{-ax}(Ax^{n-1}+Bx^{n-2}+Cx^{n-3}+Dx^{n-4}+\etc\ldots+Mx+N)\]
+vbi constantium arbitrariarum $A$, $B$, $C$ etc. numerus vtique est $=n$.
+
+\hd{Coroll.\ 2.}
+
+1202. Si numerus $n$ fuerit infinitus, simulque quantitas $a$ capiatur infinita vt sit $a=nc$, aequatio integranda in infinitum excurret, eritque
+\[X=y+\frac{dy}{cdx}+\frac{ddy}{1\cdot2\,c^2dx^2}+\frac{d^3y}{1\cdot2\cdot3\,c^3dx^3}+\etc\]
+aequatio autem integralis ad hunc casum applicata nullam lucem foeneratur.
+
+\hd{Coroll.\ 3.}
+
+1203. Quaecunque autem $y$ functio fuerit ipsius $x$, constat si loco $x$ \sic{scibatur} $x+\frac1c$, eam abire in:
+\[y+\frac{dy}{cdx}+\frac{ddy}{1\cdot2\,c^2dx^2}+\frac{d^3y}{1\cdot2\cdot3\,c^3dx^3}+\etc\]
+quae cum esse debeat $=X$, vicissim patet $y$ aequari ei functioni ipsius $x$ quae nascitur ex $X$, si ibi loco $x$ scribatur $x-\frac1c$.
+
+\hd{\page[486]{463}Scholion 1.}
+
+1204. Quod quo facilius appareat obseruo si proposita fuerit quaecunque eiusmodi aequatio
+\[X=Ay+B\frac{dy}{dx}+C\frac{ddy}{dx^2}+D\frac{d^3y}{dx^3}+\etc\]
+semper sine vlla integratione integrale particulare per approximationem hoc modo inueniri posse, statuatur
+\[y=\alpha X+\beta\frac{dX}{dx}+\gamma\frac{ddX}{dx^2}+\delta\frac{d^3X}{dx^3}+\etc\]
+factaque substitutione habebitur:
+\begin{align*}
+X=A\alpha X+{}&A\beta\cdot\frac{dX}{dx}&&+A\gamma\cdot\frac{ddX}{dx^2}&&+A\delta\cdot\frac{d^3X}{dx^3}+\etc\\
++{}&B\alpha&&+B\beta&&+B\gamma\\
+&&&+C\alpha&&+C\beta\\
+&&&&&+D\alpha
+\end{align*}
+sicque coefficientes $\alpha$, $\beta$, $\gamma$, $\delta$ etc. definiuntur, vt sit $\alpha=\frac1A$, reliqui vero
+\begin{align*}
+\beta&=\frac{-B\alpha}A=\frac{-B}{A^2}\\
+\gamma&=\frac{-C\alpha-B\beta}A=\frac{-C}{A^2}+\frac{BB}{A^3}\\
+\delta&=\frac{-D\alpha-C\beta-B\gamma}A=\frac{-D}{A^2}+\frac{2BC}{A^3}-\frac{B^3}{A^4}\\
+\varepsilon&=\frac{-E\alpha-D\beta-C\gamma-\sic{D}\delta}A=\frac{-E}{A^2}+\frac{2BD+C^2}{A^3}-\frac{3BBC}{A^4}+\frac{B^4}{A^5}\\
+&\qquad\etc
+\end{align*}
+quae\note{In the last line read $-B\delta$ for $-D\delta$; the value that follows is right.} si accommodentur ad casum problematis, fiet
+\[y=X-\frac{ndX}{1adx}+\frac{n(n+1)ddX}{1\cdot2\,a^2dx^2}-\frac{n(n+1)(n+2)d^3X}{1\cdot2\cdot3\,a^3dx^3}+\etc\]
+\page[487]{464}Hinc casu quo $n=\infty$ et $a=nc$ colligitur:
+\[y=X-\frac{dX}{1cdx}+\frac{ddX}{1\cdot2\,c^2dx^2}-\frac{d^3X}{1\cdot2\cdot3\,c^3dx^3}+\etc\]
+quae expressio etsi in infinitum excurrens manifesto definit eam ipsius $x$ functionem quae nascitur ex $X$ si loco $x$ scribatur $x-\frac1c$.
+Quodsi iam hanc nouam functionem signo $X'$ indicemus ponamusque $y=X'+v$ aequatio Coroll.\ 2. abit in hanc:
+\[0=v+\frac{dv}{\sic{dx}}+\frac{ddv}{1\cdot2\,\sic{dx^2}}+\frac{d^3v}{1\cdot2\cdot3\,\sic{dx^3}}+\etc\]
+cuius\note{In the denominators the powers of $c$ are left out: read $c\,dx$, $c^2dx^2$, $c^3dx^3$, as in §.~1202.} integrale particulare quodcunque
+est $v=Ae^{-ncx}x^m$ existente $n$ numero infinito, et $m$ numero integro positiuo.
+
+\hd{Scholion 2.}
+
+1205. Haec me deducunt ad sequentem speculationem circa serierum summationem. Sit nempe series quaecunque
+\[\begin{array}{ccccccc}1&2&3&4&&&x\\A,&B,&C,&D&\multicolumn2{c}{\ldots\ldots\ldots}&T\end{array}\]
+cuius terminus indici $x$ respondens sit $T$ functio quaecunque ipsius $x$. Statuatur summa omnium horum terminorum
+\[A+B+C+D+\ldots\ldots+T=y,\]
+ac perspicuum est $y$ fore eiusmodi functionem ipsius $x$, vt si in ea loco $x$ scribatur $x-1$, proditura sit eadem illa summa $y$ termino
+vltimo $T$ mulctata, \page[488]{465}scilicet $y-T$. At loco $x$ scribendo $x-1$, functio $y$ abit in:
+\[y-\frac{dy}{dx}+\frac{ddy}{1\cdot2\,dx^2}-\frac{d^3y}{1\cdot2\cdot3\,dx^3}+\etc\]
+vnde oritur haec aequatio:
+\[T=\frac{dy}{dx}-\frac{ddy}{1\cdot2\,dx^2}+\frac{d^3y}{1\cdot2\cdot3\,dx^3}-\frac{d^4y}{1\cdot2\cdot3\cdot4\,dx^4}+\etc\]
+quae semel integrata posito $\int Tdx=X$ fit
+\[X=y-\frac{dy}{1\cdot2\,dx}+\frac{ddy}{1\cdot2\cdot3\,dx^2}-\frac{d^3y}{1\cdot2\cdot3\cdot4\,dx^3}+\etc\]
+quam quomodo integrari conueniat videamus, dum eam aliquanto generaliorem reddemus.
+
+\hd{Problema 160.}
+
+1206. Proposita hac aequatione differentiali:
+\[X=\frac{ny}a-\frac{n(n-1)dy}{1\cdot2\,a^2dx}+\frac{n(n-1)(n-2)ddy}{1\cdot2\cdot3\,a^3dx^2}-\etc\]
+eius integrale completum inuestigare.
+
+\hd{Solutio.}
+
+Formetur inde haec quantitas algebraica:
+\[P=\frac na-\frac{n(n-1)z}{1\cdot2\,a^2}+\frac{n(n-1)(n-2)zz}{1\cdot2\cdot3\cdot a^3}-\etc=\frac{1-(1-\frac za)^n}z\]
+seu $P=\frac{a^n-(a-z)^n}{a^nz}$, cuius factor duplex quicunque hanc habebit formam
+\[aa-2a(a-z)\cos.2\zeta+(a-z)^2\]
+\page[489]{466}existente angulo $2\zeta=\frac{2i\pi}n$. Abit autem haec forma in
+\[2aa(1-\cos.2\zeta)-2az(1-\cos.2\zeta)+zz=4aa\sin.\zeta^2-4az\sin.\zeta^2+zz\]
+quae cum generali $ff+2fz\cos.\theta+zz$ comparata dat:
+\[f=2a\sin.\zeta\text{ et }\cos.\theta=-\sin.\zeta\]
+vnde
+\[\theta=90°+\zeta\text{ et }\sin.\theta=\cos.\zeta\]
+existente $\zeta=\frac{i\pi}n$. Iam ad partem integralis hinc ortam inueniendam consideretur forma:
+\[\frac{dP}{dz}=\frac{-a^n+(a+(n-1)z)(a-z)^{n-1}}{a^nzz},\]
+in qua posito
+\begin{gather*}
+z=-f(\cos.\theta+\im.\sin.\theta)\text{ seu}\\
+z=2a\sin.\zeta(\sin.\zeta-\im.\cos.\zeta)=a(1-\cos.2\zeta-\im.\sin.2\zeta)
+\end{gather*}
+vt sit
+\[a-z=a(\cos.2\zeta+\im.\sin.2\zeta)\]
+prodit
+\[\fP+\fQ\im=\frac{-1+(n-(n-1)(\cos.2\zeta+\im.\sin.2\zeta))(\cos.2(n-1)\zeta+\im.\sin.2(n-1)\zeta)}
+{-4aa\sin.\zeta^2(\cos.2\zeta+\im.\sin.2\zeta)}.\]
+Cum autem sit
+\begin{gather*}
+\cos.2n\zeta=1\text{ et }\sin.2n\zeta=0,\text{ erit}\\
+\cos.2(n-1)\zeta=\cos.2\zeta\text{ et }\sin.2(n-1)\zeta=-\sin.2\zeta
+\end{gather*}
+ideoque
+\[\fP+\fQ\im=\frac{-n+n(\cos.2\zeta-\im.\sin.2\zeta)}{-4aa\sin.\zeta^2(\cos.2\zeta+\im.\sin.2\zeta)}\]
+\page[490]{467}quae reducitur ad hanc formam
+\[\fP+\fQ\im=\frac n{4aa\sin.\zeta^2}(\cos.2\zeta-\im.\sin.2\zeta-\cos.4\zeta+\im.\sin.4\zeta)\]
+vnde concluditur
+\begin{align*}
+\fP&=\frac n{4aa\sin.\zeta^2}(\cos.2\zeta-\cos.4\zeta)=\frac n{2aa\sin.\zeta}\sin.3\zeta\\
+\fQ&=\frac{-n}{4aa\sin.\zeta^2}(\sin.2\zeta-\sin.4\zeta)=\frac n{2aa\sin.\zeta}\cos.3\zeta
+\end{align*}
+sicque est
+\[\fP\fP+\fQ\fQ=\frac{nn}{4a^4\sin.\zeta^2}\]
+et posito
+\begin{gather*}
+\Phi=2ax\sin.\zeta\cos.\zeta=ax\sin.2\zeta\text{ fiet}\\
+\fP\cos.\Phi-\fQ\sin.\Phi=\frac n{2aa\sin.\zeta}\sin.(3\zeta-\Phi)\text{ et}\\
+\fP\sin.\Phi+\fQ\cos.\Phi=\frac n{2aa\sin.\zeta}\cos.(3\zeta-\Phi).
+\end{gather*}
+Quocirca integralis pars hinc oriunda erit
+\begin{align*}
+\frac{4aa\sin.\zeta}ne^{2ax\sin.\zeta^2}\Bigl(&\sin.(3\zeta-\Phi)\int e^{-2ax\sin.\zeta^2}Xdx\cos.\Phi\\
++&\cos.(3\zeta-\Phi)\int e^{-2ax\sin.\zeta^2}Xdx\sin.\Phi\Bigr)
+\end{align*}
+vbi pro $\zeta$ successiue scribi debent hi anguli
+\[\frac\pi n,\ \frac{2\pi}n,\ \frac{3\pi}n,\ \frac{4\pi}n\ \etc\]
+quamdiu sunt angulo recto minores, at si $n$ sit numerus par ad has partes insuper addi oportet
+\[-\frac{2aa}ne^{2ax}\int e^{-2ax}Xdx,\]
+sicque colligetur verus valor ipsius $y$.
+
+\hd{\page[491]{468}Coroll.\ 1.}
+
+1207. Si est $X=0$, pars integralis ex quolibet angulo $\zeta=\frac{i\pi}n$ nata induit hanc formam
+\[e^{2ax\sin.\zeta^2}\bigl(A\sin.(3\zeta-ax\sin.2\zeta)+B\cos.(3\zeta-ax\sin.2\zeta)\bigr)\]
+seu hanc
+\[Ae^{2ax\sin.\zeta^2}\sin.(\alpha+ax\sin.2\zeta)\]
+denotante $\alpha$ angulum quemcunque constantem.
+
+\hd{Coroll.\ 2.}
+
+1208. Inuento integrali particulari quocunque $y=V$ quod aequationi propositae satisfaciat, si ponamus deinceps $y=V+v$, orietur haec aequatio
+\[0=\frac{nv}a-\frac{n(n-1)dv}{1\cdot2\,a^2dx}+\frac{n(n-1)(n-2)ddv}{1\cdot2\cdot3\,a^3dx^2}-\etc\]
+ex quo integrale completum erit
+\[y=V+Ae^{2ax\sin.\zeta^2}\sin.(\alpha+ax\sin.2\zeta)\]
+vltima hac parte secundum omnes valores ipsius $\zeta$ multiplicata.
+
+\hd{Coroll.\ 3.}
+
+1209. Si sumamus $n=\infty$ et $a=n$, vt haec prodeat aequatio differentialis in infinitum excurrens
+\[X=y-\frac{dy}{1\cdot2\,dx}+\frac{ddy}{1\cdot2\cdot3\,dx^2}-\frac{d^3y}{1\cdot2\cdot3\cdot4\,dx^3}+\frac{d^4y}{1\cdot2\cdot3\cdot4\cdot5\,dx^4}-\etc\]
+erit $y$ terminus summatorius progressionis, cuius terminus generalis indici $x$ respondens est $T=\frac{dX}{dx}$.
+\page[492]{469}Quamdiu ergo angulus $\zeta=\frac{i\pi}n$ est infinite paruus ob $\Phi=2i\pi x$ integralis pars quaelibet est:
+\begin{align*}
+4i\pi\cdot e^{\frac{2ii\pi\pi}nx}\Bigl(&\sin.\bigl(\tfrac{3i\pi}n-2i\pi x\bigr)\int e^{\frac{-2ii\pi\pi}nx}Xdx\cos.(2i\pi x)\\
++&\cos.\bigl(\tfrac{3i\pi}n-2i\pi x\bigr)\int e^{\frac{-2ii\pi\pi}nx}Xdx\sin.(2i\pi x)\Bigr)
+\end{align*}
+et omissis euanescentibus:
+\[4i\pi\Bigl(\cos.(2i\pi x)\int Xdx\sin.(2i\pi x)-\sin.(2i\pi x)\int Xdx\cos.(2i\pi x)\Bigr)\]
+si iam hic pro $i$ successiue omnes numeri integri 1, 2, 3 etc. substituantur omnium formularum hoc modo resultantium summa dabit verum et
+completum valorem ipsius $y$.
+
+\hd{Scholion.}
+
+1210. Pro aequatione autem proposita methodo ante indicata integrale particulare per seriem differentialium inuenire licet ponendo:
+\[y=AX+\frac{BdX}{dx}+\frac{CddX}{dx^2}+\frac{Dd^3X}{dx^3}+\frac{Ed^4X}{dx^4}+\etc\]
+facta enim substitutione reperitur:
+\begin{gather*}
+A=\frac an;\ B=\frac{n-1}{2n};\ C=\frac{nn-1}{12an};\ D=\frac{nn-1}{24aan};\\
+E=\frac{-(nn-1)(nn-19)}{720a^3n}\ \etc
+\end{gather*}
+cuius quidem seriei difficile est legem progressionis in genere assignare. Verum pro casu $n=\infty$ et $a=n$, qui imprimis in Doctrina
+progressionum est notatu dignus, hi coefficientes ita se habent.
+\[A=1;\ B=\tfrac12;\ C=\tfrac1{12};\ D=0;\ E=\tfrac{-1}{720}\ \etc\]
+\page[493]{470}vnde ea ipsa forma oritur, quam olim in genere pro termino summatorio dedi. Concesso autem hoc termino summatorio qui sit $=V$
+probe notari conuenit aequationem $y=V$ tantum esse integrale particulare aequationis propositae, completum vero facile exhiberi, si modo ad $V$
+addantur omnes huiusmodi formulae $A\sin.(\alpha+2i\pi x)$, pro $i$ scribendo successiue omnes numeros 1, 2, 3, 4 etc. vbi pro quolibet
+angulus $\alpha$ pro arbitrio assumi potest. Quod autem singuli hi valores aequationi
+\[0=v-\frac{dv}{2dx}+\frac{\sic{ddx}}{6dx^2}-\frac{d^3v}{24dx^3}+\frac{d^4v}{120dx^4}-\frac{d^5v}{720dx^5}+\etc\]
+satisfaciant,\note{In the third term read $ddv$.} ita facillime ostenditur. Posito breuitatis gratia $2i\pi=m$ vt sit $v=\sin.(\alpha+mx)$ et
+facta substitutione fieri debet
+\[\left.\begin{aligned}
+0=\sin.(\alpha+mx)&\Bigl(1-\frac{mm}6+\frac{m^4}{120}-\etc\\
+\cos.(\alpha+mx)&\Bigl(-\frac m2+\frac{m^3}{24}-\frac{m^5}{720}+\etc
+\end{aligned}\right\}=\begin{aligned}&\sin.(\alpha+mx)\frac1m\sin.m\\&\cos.(\alpha+mx)\frac1m(\cos.m-1).\end{aligned}\]
+Cum autem sit $m=2i\pi$ manifesto est tam $\sin.m=0$ quam $\cos.m-1=0$.
+
+\hd{Problema 161.}
+
+1211. Proposita hac aequatione differentiali:
+\[X=y+\frac{n(n-1)}{1\cdot2}\cdot\frac{ddy}{a^2dx^2}+\frac{n(n-1)(n-2)(n-3)}{1\cdot2\cdot3\cdot4}\cdot\frac{d^4y}{a^4dx^4}+\etc\]
+eius integrale completum inuestigare.
+
+\hd{Solutio.}
+
+Quantitas algebraica hinc formanda est
+\[P=1+\frac{n(n-1)}{1\cdot2}\cdot\frac{zz}{aa}+\frac{n(n-1)(n-2)(n-3)}{1\cdot2\cdot3\cdot4}\cdot\frac{z^4}{a^4}+\etc\]
+\page[494]{471}quae ad hanc formam manifesto reducitur:
+\[P=\tfrac12\Bigl(1+\frac za\Bigr)^n+\tfrac12\Bigl(1-\frac za\Bigr)^n=\frac{(a+z)^n+(a-z)^n}{2a^n}\]
+cuius factor quicunque trinomialis est
+\[(a+z)^2-2(aa-zz)\cos.2\zeta+(a-z)^2\]
+sumendo
+\[2\zeta=\frac{(2i+1)\pi}n,\text{ seu }\zeta=\frac{(2i+1)\pi}{2n}.\]
+Haec autem forma abit in:
+\[2aa(1-\cos.2\zeta)+2zz(1+\cos.2\zeta)=4aa\sin.\zeta^2+4zz\cos.\zeta^2\]
+qui factor generalis repraesentetur hoc modo
+\[aa\tang.\zeta^2+zz\]
+sicque comparatio cum forma generali
+\[ff+2fz\cos.\theta+zz\]
+praebet
+\[f=-a\tang.\zeta\text{ et }\theta=90°,\]
+vnde fit
+\[\Phi=-ax\tang.\zeta\ (1177.)\]
+et valor pro $z$ substituendus
+\[-f(\cos.\theta+\im.\sin.\theta)=a\tang.\zeta.\im\]
+quo pacto
+\[\frac{dP}{dz}=\frac{n(a+z)^{n-1}-n(a-z)^{n-1}}{2a^n},\]
+abire ponitur in $\fP+\fQ\im$, \page[495]{472}vnde fit:
+\begin{align*}
+&\fP+\fQ\im=\frac n{2a}\bigl((1+\tang.\zeta.\im)^{n-1}-(1-\tang.\zeta.\im)^{n-1}\bigr)\\
+&=\frac n{2a\cos.\zeta^{n-1}}\bigl(\cos.(n-1)\zeta+\im.\sin.(n-1)\zeta-\cos.(n-1)\zeta+\sin.(n-1)\zeta.\im\bigr)
+\end{align*}
+ideoque $\fP=0$ et $\fQ=\frac{n\sin.(n-1)\zeta}{a\cos.\zeta^{n-1}}$. At ob $n\zeta=\frac{2i+1}2\pi$ hincque $\cos.n\zeta=0$ et
+$\sin.n\zeta=\pm1$, prout $i$ fuerit numerus par vel impar, erit $\sin.(n-1)\zeta=\pm\cos.\zeta$, ideoque
+$\fQ=\frac{\pm n}{a\cos.\zeta^{n-2}}$. Quocirca ob $\cos.\theta=0$, integralis pars ex hoc factore oriunda est:
+\[\pm\frac{2a\cos.\zeta^{n-2}}n\Bigl(\cos.\Phi\int Xdx\sin.\Phi-\sin.\Phi\int Xdx\cos.\Phi\Bigr)\]
+seu ob $\Phi=-ax\tang.\zeta$
+\begin{align*}
+\pm\frac{2a\cos.\zeta^{n-2}}n\Bigl(&\sin.(ax\tang.\zeta)\int Xdx\cos.(ax\tang.\zeta)\\
+-&\cos.(ax\tang.\zeta)\int Xdx\sin.(ax\tang.\zeta)\Bigr)
+\end{align*}
+vbi pro $\zeta$ successiue substituantur anguli
+\[\frac\pi{2n};\ \frac{3\pi}{2n};\ \frac{5\pi}{2n};\ \frac{7\pi}{2n},\]
+quamdiu sunt recto minores, pro quibus ibi alternatim $+$ et $-$ scribi oportet; haeque partes omnes in vnam summam collectae dabunt valorem
+completum ipsius $y$, dummodo pro vltima parte ex angulo $\zeta=\frac\pi2$ oriunda, quod euenit si $n$ numerus impar, eius tantum semissis
+capiatur.
+
+\hd{\page[496]{473}Coroll.\ 1.}
+
+1212. Accommodemus haec statim ad casum $n=\infty$ et $a=nc$, vt proposita sit haec aequatio differentialis
+\[X=y+\frac{ddy}{1\cdot2\cdot c^2dx^2}+\frac{d^4y}{1\cdot2\cdot3\cdot4\,c^4dx^4}+\frac{d^6y}{1\ldots6\,c^6dx^6}+\etc\text{ in infinitum.}\]
+Cum igitur hic valores ipsius $\zeta$ sint infinite parui, erit
+\[\cos.\zeta=1\text{ et }\tang.\zeta=\zeta=\frac{(4i\pm1)\pi}{2n}\]
+hinc $ax\tang.\zeta=(4i\pm1)cx\frac\pi2$ pro quo angulo scribamus $\omega$. Ergo pars integralis quaecunque:
+\[\pm2c\Bigl(\sin.\omega\int Xdx\cos.\omega-\cos.\omega\int Xdx\sin.\omega\Bigr)\]
+vbi signa ambigua sibi mutuo respondent.
+
+\hd{Coroll.\ 2.}
+
+1213. Si tantum angulus $\frac\pi2cx$ ponatur $=\Phi$ integrale vniuersum ita erit expressum:
+\begin{align*}
+\frac y{2c}=&+\sin.\Phi\int Xdx\cos.\Phi-\cos.\Phi\int Xdx\sin.\Phi\\
+&-\sin.3\Phi\int Xdx\cos.3\Phi+\cos.3\Phi\int Xdx\sin.3\Phi\\
+&+\sin.5\Phi\int Xdx\cos.5\Phi-\cos.5\Phi\int Xdx\sin.5\Phi\\
+&-\sin.7\Phi\int Xdx\cos.7\Phi+\cos.7\Phi\int Xdx\sin.7\Phi\\
+&\qquad\qquad\etc
+\end{align*}
+quae formulae in infinitum sunt continuandae.
+
+\hd{\page[497]{474}Coroll.\ 3.}
+
+1214. Si ponamus $c=b\im$, vt habeatur haec aequatio infinita:
+\[X=y-\frac{ddy}{1\cdot2\,b^2dx^2}+\frac{d^4y}{1\ldots4\,b^4dx^4}-\frac{d^6y}{1\ldots6\,b^6dx^6}+\etc\]
+ac iam angulum $\frac\pi2bx$ vocemus $\psi$ erit integrale completum
+\begin{align*}
+\frac yb=&+e^{-\psi}\int e^\psi Xdx-e^\psi\int e^{-\psi}Xdx\\
+&-e^{-3\psi}\int e^{3\psi}Xdx+e^{3\psi}\int e^{-3\psi}Xdx\\
+&+e^{-5\psi}\int e^{5\psi}Xdx-e^{5\psi}\int e^{-5\psi}Xdx\\
+&\qquad\qquad\etc
+\end{align*}
+
+\hd{Scholion.}
+
+1215. Si pro aequatione Coroll.\ 1. methodo supra exposita quaeramus integrale particulare per differentialia ipsius $X$ expressum huncque in
+finem ponamus:
+\[y=AX-\frac{BddX}{c^2dx^2}+\frac{Cd^4X}{c^4dx^4}-\frac{Dd^6X}{c^6dx^6}+\frac{Ed^8X}{c^8dx^8}-\etc\]
+reperiemus hos coefficientium valores:
+\begin{gather*}
+A=1;\ B=\frac1{1\cdot2};\ C=\frac5{1\ldots\ldots4};\ D=\frac{61}{1\ldots\ldots6};\ E=\frac{1385}{1\ldots\ldots8};\\
+F=\frac{50521}{1\ldots\ldots10}
+\end{gather*}
+Hicque valor si ponatur $=V$, vocato angulo $\frac\pi2cx=\Phi$ erit integrale completum:
+\[y=V+A\sin.(\alpha+\Phi)+B\sin.(\beta+3\Phi)+C\sin.(\gamma+5\Phi)+D\sin.(\delta+7\Phi)\ \etc\]
+
+\hd{\page[498]{475}Problema 162.}
+
+1216. Proposita aequatione differentiali:
+\[X=y+\frac{n(n-1)}{1\cdot2a^2}\cdot\frac{dy}{dx}+\frac{n(n-1)(n-2)(n-3)}{1\cdot2\cdot3\cdot4\,a^4}\cdot\frac{ddy}{dx^2}
++\frac{n\ldots\ldots(n-5)}{1\ldots\ldots6\,a^6}\cdot\frac{d^3y}{dx^3}+\etc\]
+eius integrale completum inuestigare.
+
+\hd{Solutio.}
+
+Quantitas algebraica hinc formanda:
+\begin{align*}
+P&=1+\frac{n(n-1)}{1\cdot2\,a^2}z+\frac{n(n-1)(n-2)(n-3)}{1\cdot2\cdot3\cdot4\,a^4}\cdot zz+\etc\\
+&=\tfrac12\Bigl(1+\frac{\surd z}a\Bigr)^n+\tfrac12\Bigl(1-\frac{\surd z}a\Bigr)^n
+\end{align*}
+cum ex praecedente nascatur si ibi loco $zz$ scribatur $z$, sumto angulo $\zeta=\frac{2i+1}{2n}\pi$, factor quicunque erit
+$aa\tang.\zeta^2+z$, ita vt huius formae omnes factores simplices sint reales. Hoc ergo factore cum formula $\alpha+z$ comparato, erit
+$\alpha=aa\tang.\zeta^2$, et sumto $\fA=\frac P{\alpha+z}$ posito $z=-\alpha$, erit integralis pars ex hoc factore oriunda
+$\frac1\fA e^{-\alpha x}\int e^{\alpha x}Xdx$. Quia vero $P$ euanescit posito $z=-\alpha$ erit quoque $\fA=\frac{dP}{dz}$; at est
+differentiando:
+\[\frac{dP}{dz}=\frac n{4a\surd z}\Bigl(\bigl(1+\frac{\surd z}a\bigr)^{n-1}-\bigl(1-\frac{\surd z}a\bigr)^{n-1}\Bigr)\]
+Quia igitur poni oportet $\frac{\surd z}a=\tang.\zeta.\im$ erit
+\[1+\frac{\surd z}a=\frac{\cos.\zeta+\im.\sin.\zeta}{\cos.\zeta}\text{ et }1-\frac{\surd z}a=\frac{\cos.\zeta-\im.\sin.\zeta}{\cos.\zeta}\]
+hincque
+\[\fA=\frac n{4aa\tang.\zeta.\im}\cdot\frac{2\im.\sin.(n-1)\zeta}{\cos.\zeta^{n-1}}=\frac{n\sin.(n-1)\zeta}{2aa\sin.\zeta\cos.\zeta^{n-2}}.\]
+\page[499]{476}Iam obseruetur esse $\sin.n\zeta=\sin.(2i+1)\frac\pi2=\pm1$, (vbi signum superius valet si $i$ numerus par, inferius si impar)
+tum vero $\cos.n\zeta=0$, vnde fit $\sin.(n-1)\zeta=\pm\cos.\zeta$, ex quo conficitur
+\[\fA=\frac{\pm n}{2aa\sin.\zeta\cos.\zeta^{n-3}}\]
+et pars integralis quaesita habebitur
+\[\pm\frac{2aa\sin.\zeta\cos.\zeta^{n-3}}ne^{-aa\tang.\zeta^2.x}\int e^{aa\tang.\zeta^2.x}Xdx.\]
+Nunc igitur ipsi $\zeta$ successiue tribuantur hi valores
+\[\frac\pi{2n};\ \frac{3\pi}{2n};\ \frac{5\pi}{2n};\ \frac{7\pi}{2n}\ \etc\]
+quoad angulum rectum non superent, atque omnes istae partes in vnam summam collectae, dabunt integrale completum seu valorem ipsius $y$.
+
+\hd{Coroll.\ 1.}
+
+1217. Si ponamus $n=\infty$ et $a=nc$, aequatio proposita in infinitum excurrit, eritque
+\[X=y+\frac{dy}{1\cdot2\,c^2dx}+\frac{ddy}{1\cdot2\cdot3\cdot4\,c^4dx^2}+\frac{d^3y}{1\ldots6\,c^6dx^3}+\etc\]
+et forma algebraica inde nata
+\[P=1+\frac z{1\cdot2\,c^2}+\frac{zz}{1\cdot2\cdot3\cdot4\,c^4}+\frac{\sic{d^3}}{1\ldots6\,c^6}+\etc=\tfrac12e^{\frac{\surd z}c}+\tfrac12e^{\frac{-\surd z}c}\]
+quae\note{In the fourth term read $z^3$.} omnes factores simplices habet reales, et ob $\zeta$ infinite paruum erit
+$\tang.\zeta=\zeta=\frac{2i+1}{2n}\pi$, indeque factorum forma generalis
+\[z+\frac{(2i+1)^2}4\pi\pi cc\text{ seu }1+\frac{4z}{(2i+1)^2\pi\pi cc}.\]
+
+\hd{\page[500]{477}Coroll.\ 2.}
+
+1218. Ponatur breuitatis gratia angulus
+\begin{gather*}
+\frac{2i+1}2\pi=\theta,\text{ erit}\\
+aa\tang.\zeta^2=\theta\theta cc,\text{ tum vero}\\
+\cos.\zeta=1\text{ et }\frac{aa\sin.\zeta}n=\theta cc,
+\end{gather*}
+ex quo integralis pars quaecunque erit:
+\[\pm2\theta cce^{-\theta\theta ccx}\int e^{\theta\theta c\sic{a}x}Xdx\]
+vbi\note{In the second exponent read $ccx$, as in the first.} pro $\theta$ successiue omnes hos angulos scribi oportet
+\[\frac\pi2;\ \frac{3\pi}2;\ \frac{5\pi}2;\ \frac{7\pi}2;\ \frac{9\pi}2\ \etc\]
+
+\hd{Coroll.\ 3.}
+
+1219. Perinde hic est siue $cc$ negatiue siue positiue capiatur, hinc istius aequationis differentialis infinitae
+\[X=y+\frac{dy}{1\cdot2\,bdx}+\frac{ddy}{1\cdot2\cdot3\cdot4\,bbdx^2}+\frac{d^3y}{1\ldots6\,b^3dx^3}+\etc\]
+integrale erit
+\[y=2\theta be^{-\theta\theta bx}\int e^{\theta\theta bx}Xdx\]
+loco $\theta$ scribendo successiue omnes hos angulos, ambiguitate signi iam sublata
+\[+\frac\pi2;\ -\frac{3\pi}2;\ +\frac{5\pi}2;\ -\frac{7\pi}2\ \etc\]
+vnde si $X=0$ integrale particulare quoduis est
+\[y=Ae^{-\theta\theta bx}.\]
+
+\hd{\page[501]{478}Problema 163.}
+
+1220. Proposita aequatione differentiali:
+\[X=\frac{ndy}{adx}+\frac{n(n-1)(n-2)ddy}{1\cdot2\cdot3\,a^3dx^2}+\frac{n(n-1)(n-2)(n-3)(n-4)d^3y}{1\cdot2\cdot3\cdot4\cdot5\,\uncertain{a^5}dx^3}+\etc\]
+eius integrale completum inuestigare.
+
+\hd{Solutio.}
+
+Etsi haec aequatio in $dx$ ducta sponte semel integratur, praestat tamen hanc formam retinere, vnde fit
+\[P=\frac{nz}a+\frac{n(n-1)(n-2)zz}{1\cdot2\cdot3\,a^3}+\frac{n(n-1)(n-2)(n-3)(n-4)z^3}{1\cdot2\cdot3\cdot4\cdot5\,a^5}+\etc\]
+quae manifesto ita exhiberi potest
+\[P=\frac{\surd z}2\Bigl(\bigl(1+\frac{\surd z}a\bigr)^n-\bigl(1-\frac{\surd z}a\bigr)^n\Bigr)\]
+cuius quidem statim vnus factor se offert $z$; reliqui vero in hac forma continentur:
+\[\Bigl(1+\frac{\surd z}a\Bigr)^2-2\Bigl(1-\frac z{aa}\Bigr)\cos.2\zeta+\Bigl(1-\frac{\surd z}a\Bigr)^2\]
+sumto angulo
+\[2\zeta=\frac{2i\pi}n\text{ seu }\zeta=\frac{i\pi}n,\]
+haec vero forma abit in
+\[2(1-\cos.2\zeta)+\frac{2z}{aa}(1+\cos.2\zeta),\]
+vnde patet in genere factorem fore $aa\tang.\zeta^2+z$, quae etiam primum illum $z$ complectitur sumto $i=0$. Hinc posito
+$aa\tang.\zeta^2=\alpha$, integralis pars huic factori respondens erit:
+\[\frac1\fA e^{-\alpha x}\int e^{\alpha x}Xdx,\]
+\page[502]{479}si posito
+\[z=-aa\tang.\zeta^2\text{ seu }\surd z=a\tang.\zeta\im,\]
+capiatur
+\begin{multline*}
+\fA=\frac{dP}{d\uncertain{z}}=\frac1{4\surd z}\Bigl(\bigl(1+\frac{\surd z}a\bigr)^n-\bigl(1-\frac{\surd z}a\bigr)^n\Bigr)\\
++\frac n{4a}\Bigl(\bigl(1+\frac{\surd z}a\bigr)^{n-1}+\bigl(1-\frac{\surd z}a\bigr)^{n-1}\Bigr)
+\end{multline*}
+at\note{In the denominator of $\frac{dP}{dz}$ the blurred letter looks rather like $x$; the sense requires $z$.}
+\[\Bigl(1+\frac{\surd z}a\Bigr)^n=\frac{\cos.n\zeta+\im.\sin.n\zeta}{\cos.\zeta^n}\text{ et }
+\Bigl(1-\frac{\surd z}a\Bigr)^n=\frac{\cos.n\zeta-\im.\sin.n\zeta}{\cos.\zeta^n},\]
+quamobrem fiet
+\[\fA=\frac{\sin.n\zeta}{2a\tang.\zeta\cos.\zeta^n}+\frac{n\cos.(n-1)\zeta}{2a\cos.\zeta^{n-1}}=\frac{\sic{+}n}{2a\cos.\zeta^{n-2}}\]
+ob\note{Read $\pm n$, as in the integral that follows; the lower stroke of the sign is missing.} $\sin.n\zeta=0$ et $\cos.n\zeta=\pm1$ prout
+numerus $i$ fuerit vel par vel impar. Quocirca integralis pars quaecunque ita erit expressa:
+\[\pm\frac{2a\cos.\zeta^{n-2}}ne^{-\alpha x}\int e^{\alpha x}Xdx\]
+existente $\alpha=aa\tang.\zeta^2$. Iam angulo $\zeta$ successiue tribuantur hi valores
+\[\frac{0\pi}n;\ \frac{1\pi}n;\ \frac{2\pi}n;\ \frac{3\pi}n\ \etc\]
+quoad angulum rectum $\frac\pi2$ non excedant, haeque formulae omnes cum suis signis in vnam summam coniectae dabunt valorem completum pro $y$.
+
+\hd{Coroll.\ 1.}
+
+1221. Prima igitur integralis pars nascitur ex angulo $\zeta=0$, vnde ea erit $+\frac{\uncertain{2}a}n\int Xdx$, cuius \page[503]{480}autem
+loco ob rationes supra allegatas circa factores simplices, eius tantum dimidium sumi debet, vt haec prima pars sit $=\frac an\int Xdx$, quod
+etiam inde patet, quod posito $z=0$ fiat manifesto $\frac Pz=\frac na$.
+
+\hd{Coroll.\ 2.}
+
+1222. Idem tenendum esset de parte vltima siquidem ex valore $\zeta=\frac\pi2$ nascatur, quod euenit si $n$ sit numerus par. Quia vero hoc casu
+fit $\cos.\zeta=0$, haec tota integralis pars per se euanescit.
+
+\hd{Coroll.\ 3.}
+
+1223. Si esset $X=0$, quaelibet pars integralis foret $Ae^{-aa\tang.\zeta^2x}$ denotante $A$ quantitatem constantem arbitrariam foretque adeo
+haec aequatio
+\[y=Ae^{-aa\tang.\zeta^2x}\]
+integrale particulare aequationis, dummodo capiatur angulus $\zeta=\frac{i\pi}n$.
+
+\hd{Scholion.}
+
+1224. Hinc posito $n=\infty$ et $a=n\surd b$ integrari potest haec aequatio differentialis in infinitum excurrens:
+\[\frac X{\surd b}=\frac{dy}{1\cdot bdx}+\frac{ddy}{1\cdot2\cdot3\,bbdx^2}+\frac{d^3y}{1\ldots5\,b^3dx^3}+\frac{d^4y}{1\ldots\ldots7\,b^4dx^4}+\etc\]
+\page[504]{481}vel etiam haec per vnam integrationem ex ista nata
+\[\surd b.\int Xdx=\frac y1+\frac{dy}{1\cdot2\cdot3\cdot bdx}+\frac{ddy}{1\ldots5\,b^2dx^2}+\frac{d^3y}{1\ldots\ldots7\,b^3dx^3}+\etc\]
+Cum enim sit angulus $\zeta=\frac{i\pi}n$ infinite paruus erit
+\[\cos.\zeta=1\text{ et }a\tang.\zeta=a\zeta=i\pi\surd b,\]
+ideoque
+\[\alpha=aa\tang.\zeta^2=ii\pi\pi b,\]
+habebitur pars integralis quaecunque:
+\[\pm2\surd b.e^{-ii\pi\pi bx}\int e^{ii\pi\pi bx}Xdx\]
+vnde parte prima ex $i=0$ nata ad dimidium reducta ob rationes supra allegatas erit integrale completum
+\begin{align*}
+\frac y{\surd b}=\int Xdx&-2e^{-\pi\pi bx}\int e^{\pi\pi bx}Xdx+2e^{-4\pi\pi bx}\int e^{4\pi\pi bx}Xdx\\
+&-2e^{-9\pi\pi bx}\int e^{9\pi\pi bx}Xdx+2e^{-16\pi\pi bx}\int e^{16\pi\pi bx}Xdx\ \etc
+\end{align*}
+
+\hd{Exemplum.}
+
+1225. Sit $n=6$ et $a=1$, vt integranda proponatur haec aequatio:
+\[X=\frac{6dy}{dx}+\frac{20ddy}{dx^2}+\frac{6d^3y}{dx^3}\]
+seu
+\[\int Xdx=6y+\frac{20dy}{dx}+\frac{6ddy}{dx^2}.\]
+\page[505]{482}Valores ergo pro angulo $\zeta$ et inde pendentes sunt
+\begin{align*}
+\zeta&=0,\ 30°,\ 60°\\
+\cos.\zeta&=1,\ \tfrac{\surd3}2,\ \tfrac12\\
+\alpha&=0,\ \tfrac13,\ 3
+\end{align*}
+ex quibus colligitur integrale quaesitum:
+\[y=\tfrac16\int Xdx-\tfrac3{16}e^{-\frac13x}\int e^{\frac13x}Xdx+\tfrac1{48}e^{-3x}\int e^{3x}Xdx\]
+quod etiam aequationi satisfacere tentanti patebit.
+
+\begin{center}\rule{8cm}{0.4pt}\\[8pt]\rule{4cm}{0.4pt}\end{center}
+
+\chap{\page[506]{483}CAPVT V.}{DE\\[3pt]INTEGRATIONE AEQVATIONVM DIFFERENTIALIVM HVIVS FORMAE\\[3pt]
+$\displaystyle X=Ay+\frac{Bxdy}{dx}+\frac{Cx^2ddy}{dx^2}+\frac{Dx^3d^3y}{dx^3}+\frac{Ex^4d^4y}{dx^4}+\etc$}
+\begin{center}\rule{5cm}{0.4pt}\end{center}
+
+\hd{Problema 164.}
+
+\begin{center}1226.\end{center}
+
+\noindent PRoposita aequatione differentiali huius formae
+\[X=Ay+\frac{Bxdy}{dx}+\frac{Cxxddy}{dx^2}+\frac{Dx^3d^3y}{dx^3}+\ldots\ldots+\frac{Nx^nd^ny}{dx^n}\]
+definire functionem ipsius $x$ per quam ea multiplicata fiat integrabilis.
+
+\hd{Solutio.}
+
+Attendenti mox patebit simplicem potestatem ipsius $x$ hoc praestare. Sit igitur integrabilis haec aequatio:
+\[X\sic{x_\lambda}dx=Ax^\lambda ydx+Bx^{\lambda+1}dy+\frac{Cx^{\lambda+2}ddy}{\sic{dx^2}}+\ldots+\frac{Nx^{\lambda+n}d^ny}{dx^{n-1}}\]
+cuius\note{Read $x^\lambda$ in the first member: the exponent has slipped below the line. In the fourth, read $dx$ for $dx^2$, as the last term shows.} \page[507]{484}integrale sit:
+\[\int Xx^\lambda dx=A'x^{\lambda+1}y+\frac{B'x^{\lambda+2}dy}{dx}+\frac{C'x^{\lambda+3}ddy}{dx^2}+\ldots+\frac{M'x^{\lambda+n}d^{n-1}y}{dx^{n-1}}.\]
+Cum igitur huius differentiale illi debeat esse aequale sequentes nanciscemur determinationes:
+\begin{align*}
+&A=(\lambda+1)A'\text{ hinc};\ (\lambda+1)A'=A\\
+&B=(\lambda+2)B'+A';\ (\lambda+1)(\lambda+2)B'=(\lambda+1)B-A\\
+&C=(\lambda+3)C'+B';\ (\lambda+1)(\lambda+2)(\lambda+3)C'=(\lambda+1)(\lambda+2)C-(\lambda+1)B+A\\
+&D=(\lambda+4)D'+C';\ (\lambda+1)(\lambda+2)(\lambda+3)(\lambda+4)D'=(\lambda+1)(\lambda+2)(\lambda+3)D\\[-2pt]
+&\hspace{16em}-(\lambda+1)(\lambda+2)C+(\lambda+1)B-A\\
+&\ \vdots\\
+&N=M'
+\end{align*}
+integralis enim termini sequentes, qui inuoluerent \sic{differenrentialis} gradum $d^ny$ altioresque euanescere debent quia alioquin
+integratio non successisset. Cum igitur in integrali littera $N'$ euanescat, peruenimus ad hanc aequationem:
+\begin{multline*}
+0=A-(\lambda+1)B+(\lambda+1)(\lambda+2)C-(\lambda+1)(\lambda+2)(\lambda+3)D\ldots.\\
+\pm(\lambda+1)(\lambda+2)\ldots\ldots(\lambda+n)N
+\end{multline*}
+ex qua aequatione exponens $\lambda$ potestatis quaesitae $x^\lambda$ definiri debet. Formetur ergo talis expressio algebraica:
+\begin{multline*}
+P=A+B(z-1)+C(z-1)(z-2)+D(z-1)(z-2)(z\supplied{-}3)+\ldots\\
+\ldots+N(z-1)(z-2)(z-3)\ldots\ldots(z-n)
+\end{multline*}
+\page[508]{485}huiusque quaerantur omnes factores simplices vt sit
+\[P=N(\alpha+z)(\beta+z)(\gamma+z)(\delta+z)\ \etc\]
+factorum horum numero existente $=n$. Iam ex quolibet factore $z+\alpha$ ad nihilum reducto valor $z=-\alpha$, dabit potestatem $x^\alpha$
+per quam proposita aequatio multiplicata integrabilis euadit, ita vt eius integrale sit futurum
+\[x^{-\alpha-1}\int x^\alpha Xdx=A'y+\frac{B'xdy}{dx}+\frac{C'x^2ddy}{dx^2}+\frac{D'x^3d^3y}{dx^3}+\ldots+\frac{Nx^{n-1}d^{n-1}y}{dx^{n-1}}\]
+vbi differentialium gradus vnitate est inferior. Ita autem haec aequatio integrata, per propositam determinatur, vt sit
+\begin{align*}
+A&=(\alpha+1)A'\\
+B&=(\alpha+2)B'+A'\\
+C&=(\alpha+3)C'+B'\\
+D&=(\alpha+4)D'+C'\\
+&\quad\etc
+\end{align*}
+donec perueniatur ad vltimum coefficientem $N$ qui vtrobique est idem.
+
+\hd{Coroll.\ 1.}
+
+1227. Quia aequatio integrata similis est ipsi propositae, ea per certam potestatem ipsius $x$ multiplicata denuo fiet integrabilis. Ad hanc
+enim potestatem \page[509]{486}inueniendam considerare oportet hanc formam algebraicam:
+\begin{multline*}
+Q=A'+B'(z-1)+C'(z-1)(z-2)+D'(z-1)(z-2)(z-3)\ldots\\
+\ldots+N(z-1)(z-2)\ldots.(z-n+1)
+\end{multline*}
+cuius si fuerit factor simplex quicunque $z+\mu$ erit $x^{+\mu}$ illa potestas ipsius $x$, aequationem integrabilem reddens.
+
+\hd{Coroll.\ 2.}
+
+1228. Quodsi ipsa aequatio proposita per potestatem $x^{+\alpha}$ multiplicata reddita fuerit integrabilis, hic probe notari conuenit
+quantitatem $Q$ ex integrata formatam ita pendere a priori $P$ ex ipsa proposita formata vt sit $Q=\frac P{\alpha+z}$, quandoquidem per
+hypothesin $\alpha+z$ est factor ipsius $P$.
+
+\hd{Scholion 1.}
+
+1229. Ad hanc insignem proprietatem demonstrandam quod scilicet sit $P=(\alpha+z)Q$, tantum opus est vt quantitas $Q$ per $\alpha+z$
+multiplicetur; verum quo conclusio clarius in oculos occurrat pro singulis terminis ipsius $Q$ multiplicator bipartito est repraesentandus,
+ac pro primo quidem termino loco $\alpha+z$ scribatur $(\alpha+1)+(z-1)$ pro secundo $(\alpha+2)+(z-2)$ pro tertio $(\alpha+3)+(z-3)$ pro
+quarto $(\alpha+4)+(z-4)$ etc. ita vt cuiusque termini productum binis partibus \page[510]{487}exhibeatur, quam operationem hic totam apponam:
+{\small\setlength{\arraycolsep}{2pt}\[\begin{array}{@{}r@{\ }l|l|l|l@{}}
+&Q=A'&+B'(z-1)&+C'(z-1)(z-2)&+D'(z-1)(z-2)(z-3)\ \etc\\
+\text{Multipl.}&\alpha+1&\alpha+2&\alpha+3&\alpha+4\\
+&z-1&z-2&z-3&z-4\\\hline
+\text{Prod.}&\multicolumn{1}{l}{(\alpha+1)A'}&\multicolumn{1}{l}{+A'(z-1)}&\multicolumn{1}{l}{+B'(z-1)(z-2)}&+C'(z-1)(z-2)(z-3)\\
+&\multicolumn{1}{l}{}&\multicolumn{1}{l}{+(\alpha+2)B'(z-1)}&\multicolumn{1}{l}{+(\alpha+3)C'(z-1)(z-2)}&+(\alpha+4)D'(z-1)(z-2)(z-3)\ \etc
+\end{array}\]}%
+In solutione autem vidimus esse:
+\[(\alpha+1)A'=A;\ (\alpha+2)B'+A'=B;\ (\alpha+3)C'+B'=C\ \etc\]
+quocirca hoc productum hac forma exprimetur
+\[A+B(z-1)+C(z-1)(z-2)+D(z-1)(z-2)(z-3)\ \etc\]
+cui valor ipsius $P$ est aequalis, sicque demonstrata est insignis illa proprietas memorata quod sit $Q=\frac P{\alpha+z}$.
+
+\hd{Coroll.\ 3.}
+
+1230. Quodsi ergo valor ipsius $P$ in factores simplices resolutus ita repraesentetur:
+\[P=N(\alpha+z)(\beta+z)(\gamma+z)(\delta+z)\ \etc\]
+et ex factore $\alpha+z$ aequatio proposita per $x^\alpha$ \sic{mulplicata} integretur, tum vero ex integrata simili modo valor $Q$ formetur, erit
+\[Q=N(\beta+z)(\gamma+z)(\delta+z)\ \etc\]
+
+\hd{\page[511]{488}Coroll.\ 4.}
+
+1231. Aequatio ergo integrata, postquam ad formam propositae fuerit perducta, vt posito
+\[x^{-\alpha-1}\int x^\alpha Xdx=X'\]
+habeatur
+\[X'=A'y+\frac{B'xdy}{dx}+\frac{C'x^2ddy}{dx^2}+\frac{D'x^3d^3y}{dx^3}+\etc\]
+haec denuo integrabilis reddetur, si multiplicetur per quampiam harum potestatum $x^\beta$, $x^\gamma$, $x^\delta$ etc. quae etiam ipsam
+propositam integrabilem reddidissent.
+
+\hd{Scholion 2.}
+
+1232. Antequam continuationem harum integrationum vlterius prosequar, conueniet eum casum formae propositae generalis seorsim euolui, quo prius
+aequationis membrum $X$ in nihilum abit. Hoc enim casu hoc commodi vsu venit, vt statim sine integrationibus repetitis integrale completum
+exhiberi queat, idque simili modo quo supra in Cap.\ II. sum vsus. Huic quidem casui quia iam multo facilius tractari potest, proprium caput
+assignare nolui, ne praecepta nimis multiplicari videantur.
+
+\hd{Problema 165.}
+
+1233. Proposita hac aequatione differentiali cuiuscunque ordinis:
+\[0=Ay+\frac{Bxdy}{dx}+\frac{Cx^2ddy}{dx^2}+\frac{Dx^3d^3y}{dx^3}+\etc\]
+\page[512]{489}vbi variabilis $y$ cum suis differentialibus nusquam plus vna dimensione, altera vero $x$ adeo nullam obtineat, eius integrale
+completum inuenire.
+
+\hd{Solutio.}
+
+Particulariter huic aequationi satisfieri \sic{perspicicuum} est, si $y$ certae ipsius $x$ potestati aequetur, ponamus ergo esse $y=x^\mu$, et
+facta substitutione, cum vbique per $x^\mu$ diuiserimus, perueniemus ad hanc aequationem
+\[0=A+\mu B+\mu(\mu-1)C+\mu(\mu-1)(\mu-2)D+\etc\]
+vnde exponentem $\mu$ determinari oportet. Vel si secundum praeceptum praec.\ Probl.\ ex aequatione proposita hanc formemus formulam
+algebraicam:
+\[P=A+B(z-1)+C(z-1)(z-2)+D(z-1)(z-2)(z-3)\ \etc\]
+eamque in factores simplices resoluamus, vt sit
+\[P=N(\alpha+z)(\beta+z)(\gamma+z)(\delta+z)\ \etc\]
+euidens est posito $\mu=z-1$, primae aequationi satisfieri sumendo
+\[\mu=-\alpha-1,\text{ vel }\mu=-\beta-1,\text{ vel }\mu=-\gamma-1\ \etc\]
+ita vt quisque factor suppeditet integrale particulare. Cum igitur factorum numerus aequetur gradui differentialium summo, hinc colligetur
+integrale completum aequationis propositae
+\[y=\fA x^{-\alpha-1}+\fB x^{-\beta-1}+\fC x^{-\gamma-1}+\fD x^{-\delta-1}\ \etc\]
+\page[513]{490}vbi tantum obseruari conuenit, si factorum illorum simplicium duo pluresue fuerint inter se aequales, integralis formam simili
+modo immutari debere quo supra Cap.\ II. sum vsus. Scilicet cum aequationes ibi tractatae ad praesentem formam reuocentur, si ibi loco $x$
+scribatur $lx$, inde has regulas haurimus.
+
+1) Si forma $P$ factorem habeat $(\alpha+z)^2$, inde nascitur pars integralis
+\[=x^{-\alpha-1}(\fA+\fB lx).\]
+
+2) Si forma $P$ factorem habeat $(\alpha+z)^3$ pars integralis inde orta est
+\[x^{-\alpha-1}(\fA+\fB lx+\fC(lx)^2).\]
+
+3) Si forma $P$ factorem habeat $(\alpha+z)^4$ pars integralis inde orta erit
+\[=x^{-\alpha-1}(\fA+\fB lx+\fC(lx)^2+\fD(lx)^3).\]
+Si factores occurrant imaginarii partes inde oriundae per solitam imaginariorum reductionem facile ad formam realem reuocabuntur, vti in
+corollariis docebo.
+
+\hd{Coroll.\ 1.}
+
+1234. Si forma $P$ duos habeat factores simplices imaginarios in formula $ff+2fz\cos.\theta+zz$ contentos, hac cum producto
+$(\alpha+z)(\beta+z)$ comparata erit
+\[\alpha=f(\cos.\theta+\im.\sin.\theta)\text{ et }\beta=f(\cos.\theta-\im.\sin.\theta)\]
+\page[514]{491}vnde fit
+\[x^{-\alpha}=x^{-f\cos.\theta}x^{-f\im.\sin.\theta}=x^{-f\cos.\theta}e^{-\im.f\sin.\theta lx}.\]
+Est vero
+\[e^{-u\im}=\cos.u-\im.\sin.u,\]
+ideoque habetur
+\[x^{-\alpha-1}=x^{-f\cos.\theta}\Bigl(\frac{\cos.(f\sin.\theta lx)-\im.\sin.(f\sin.\theta lx)}x\Bigr).\]
+Quare cum $x^{-\beta-1}$ simili modo exprimatur mutato signo ipsius $\im$, ex factore duplici $ff+2fz\cos.\theta+zz$ haec nascitur pars
+integralis:
+\[x^{-f\cos.\theta-1}(\fA\cos.(f\sin.\theta lx)+\fB\sin.(f\sin.\theta lx))\]
+quae etiam ita potest repraesentari
+\[\fA x^{-f\cos.\theta-1}\cos.(\fa+f\sin.\theta lx),\]
+denotante $\fa$ angulum constantem arbitrarium.
+
+\hd{Coroll.\ 2.}
+
+1235. Simili modo si forma $P$ duos huiusmodi factores aequales inuoluat, vt sit
+\[(\alpha+z)^2(\beta+z)^2=(ff+2fz\cos.\theta+zz)^2,\]
+litterae $\alpha$ et $\beta$, eosdem quos ante sortientur valores imaginarios ex quorum reductione colligitur haec pars integralis inde oriunda:
+\[x^{-f\cos.\theta-1}(\fA\cos.(\fa+f\sin.\theta lx)+\fB lx.\cos.(\fb+f\sin.\theta lx))\]
+quatuor constantes arbitrarias $\fA$, $\fB$, $\fa$ et $\fb$ continens.
+
+\hd{\page[515]{492}Coroll.\ 3.}
+
+1236. Hinc ergo euidens est, quomodo ex factoribus formae $P$, siue sint simplices siue duplices; siue inaequales siue aequales singulas
+integralis partes assignari indeque totum integrale completum formari conueniat.
+
+\hd{Scholion.}
+
+1237. Totum ergo negotium huc redit, vt quantitas algebraica ex aequatione differentiali formata:
+\[P=A+B(z-1)+C(z-1)(z-2)+D(z-1)(z-2)(z-3)+\etc\]
+in suos factores reales vel simplices vel duplices resoluetur in quo plerumque maxima difficultas versatur, quoniam huiusmodi formae minus
+tractari sunt solitae. Cum vero haec resolutio isti aequationi cum generali, quam hoc capite euoluere suscepi est communis, quicquid hic
+praestare licuerit potius in aequatione generali ostendi conueniet ad quam resoluendam propterea reuertor. Id tantum hic obseruasse necesse
+duco, quod si pro aequatione generali
+\[X=Ay+\frac{Bxdy}{dx}+\frac{Cxxddy}{dx^2}+\frac{Dx^3d^3y}{dx^3}+\etc\]
+vndecunque innotuerit integrale particulare puta $y=V$ existente $V$ certa functione ipsius $x$, tum posito $y=V+v$ perueniri ad hanc
+aequationem:
+\[0=Av+\frac{Bxdv}{dx}+\frac{Cxxddv}{dx^2}+\frac{Dx^3d^3v}{dx^3}+\etc\]
+\page[516]{493}cuius integrale completum per praecepta huius problematis inuentum si loco $v$ scribatur, habebitur integrale completum illius
+aequationis, quo pacto certe insigne calculi compendium obtinetur.
+
+\hd{Problema 166.}
+
+1238. Proposita aequatione differentiali gradus cuiuscunque $n$ huius formae:
+\[X=Ay+\frac{Bxdy}{dx}+\frac{Cx^2ddy}{dx^2}+\ldots\ldots+\frac{Nx^nd^ny}{dx^n}\]
+eius integrale per integrationem $n$ vicibus repetitam inuenire.
+
+\hd{Solutio.}
+
+Ex hac aequatione formetur haec quantitas algebraica
+\[P=A+B(z-1)+C(z-1)(z-2)+\ldots.+N(z-1)(z-2)\ldots.(z-n)\]
+cuius quaerantur omnes factores simplices nullo habito respectu siue sint reales siue imaginarii, vt ea hoc modo exprimatur:
+\[P=N(\alpha+z)(\beta+z)(\gamma+z)\ldots\ldots(\mu+z)(\nu+z)\]
+factorum numero existente $=n$. Quo facto, initio huius capitis vidimus quemlibet factorem puta $\alpha+z$ praebere potestatem $x^\alpha$, per
+quam nostra aequatio fiat integrabilis, atque adeo ostendimus, integrale inde ortum, si compendii gratia ponamus
+\[x^{-\alpha-1}\int x^\alpha Xdx=X'\]
+\page[517]{494}fore
+\[X'=A'y+\frac{B'xdy}{dx}+\frac{C'x^2ddy}{dx^2}+\ldots\ldots+\frac{Nx^{n-1}d^{n-1}y}{dx^{n-1}}\]
+ita vt sit $A'=\frac A{\alpha+1}$, ceterique coefficientes ita se habeant vti ibidem docuimus, hic autem sufficiet ad primum potissimum
+respexisse. Absoluta iam prima integratione si eadem lege ex aequatione semel integrata formemus quantitatem:
+\[P'=A'+B'(z-1)+C'(z-1)(z-2)\ldots.+N(z-1)(z-2)\ldots.(z-n+1)\]
+cuius resolutio in factores iam ex prima forma $P$ constat postquam §. 1229. demonstraui esse
+\[P'=N(\beta+z)(\gamma+z)(\delta+z)\ldots.(\mu+z)(\nu+z)\]
+ita vt sit $P'=\frac P{\alpha+z}$. Hinc ergo simili modo factor $\beta+z$ suppeditabit multiplicatorem $x^\beta$ quo haec aequatio
+integrabilis redditur, ac posito
+\[x^{-\beta-1}\int x^\beta X'dx=X''\]
+vt sit
+\[X''=x^{-\beta-1}\int x^{\beta-\alpha-1}dx\int x^\alpha Xdx\]
+integrale erit
+\[X''=A''y+\frac{B''xdy}{dx}+\frac{C''x^2ddy}{dx^2}+\ldots.+\frac{Nx^{n-2}d^{n-2}y}{dx^{n-2}}\]
+existente hic $A''=\frac{A'}{\beta+1}=\frac A{(\alpha+1)(\beta+1)}$. Quodsi hoc modo tot integrationes successiue absoluantur, quot
+vnitates continentur in indice $n$, sicque omnes factores simplices formae $P$ in vsum vocentur, tandem \page[518]{495}ad hanc peruenietur
+aequationem: $X^{(n)}=A^{(n)}y$, quae est ipsa integralis desiderata. Cum autem hic futurum sit
+\[A^{(n)}=\frac A{(\alpha+1)(\beta+1)(\gamma+1)\ldots\ldots(\nu+1)}\]
+euidens est denominatorem nasci ex forma $\frac PN$ si loco $z$ scribatur vnitas; tum autem sumto $z=1$, prima forma manifesto dat $P=A$, ita
+vt denominator iste fiat $=\frac AN$ ideoque $A^{(n)}=N$, quod etiam inde patet, quod omnium aequationum vltimi termini habeant eundem
+coefficientem $N$, quo ergo in postrema integrali ipse primus terminus $y$ debet esse affectus. Deinde vero est
+\[X^{(n)}=x^{-\nu-1}\int x^{\nu-\mu-1}dx\int x^{\mu-\lambda-1}dx\ldots\ldots\int x^{\beta-\alpha-1}dx\int x^\alpha Xdx\]
+vbi cum numeri $\alpha$, $\beta$, $\gamma$ etc. vtcunque inter se permutari possunt, integrale quaesitum etiam hoc modo repraesentari potest:
+\[Ny=x^{-\alpha-1}\int x^{\alpha-\beta-1}dx\int x^{\beta-\gamma-1}dx\ldots\ldots\int x^{\mu-\nu-1}dx\int x^\nu Xdx.\]
+
+\hd{Coroll.\ 1.}
+
+1239. Totum ergo negotium huc redit, vt forma algebraica
+\[P=A+B(z-1)+C(z-1)(z-2)+D(z-1)(z-2)(z-3)\ \etc\]
+in suos factores simplices resoluatur, quibus inuentis vt sit
+\[P=N(\alpha+z)(\beta+z)(\gamma+z)\ldots\ldots(\nu+z)\]
+\page[519]{496}hinc integrale quaesitum facile exhibetur, et quidem pro factorum varia permutatione pluribus modis, qui autem omnes eundem
+valorem exprimunt, vti ex sequentibus clarius patebit.
+
+\hd{Coroll.\ 2.}
+
+1240. Cum haec forma integralis inuenta tot inuoluat integrationes, quoti gradus fuerit aequatio differentialis proposita, totidem quoque
+constantes arbitrariae ingerentur, quemadmodum indoles integrationis completae postulat.
+
+\hd{Scholion.}
+
+1241. Quoniam integrale inuentum pluribus integrationibus est inuolutum, ad vsum faciliorem conueniet hanc formam in partes resolui, quae
+singulae vnicum tantum signum integrale contineant. Hanc autem resolutionem simili modo instituere licet, quo supra sumus vsi, atque hic
+quidem totum negotium ad huiusmodi formulam reuocatur
+\[\int x^{m-n-1}dx\int x^nXdx,\]
+quae manifesto ita reducitur, vt sit
+\[\frac1{m-n}x^{m-n}\int x^nXdx-\frac1{m-n}\int x^mXdx\]
+vbi tamen obseruandum est si fuerit $m=n$ peculiari reductione opus esse, hocque casu fore:
+\[\int\frac{dx}x\int x^nXdx=lx.\int x^nXdx-\int x^nXdxlx.\]
+\page[520]{497}Hac ergo regula vtemur in resolutione sequentium problematum, quibus successiue omnes gradus differentialium percurramus,
+praetermisso quidem gradu primo, cum aequationis
+\[X=Ay+\frac{Nxdy}{dx},\text{ ob}\]
+\[P=A+N(z-1)=N(\alpha+z)\]
+integrale sit
+\[Ny=x^{-\alpha-1}\int x^\alpha Xdx\]
+quod nulla reductione indiget.
+
+\hd{Problema 167.}
+
+1242. Proposita hac aequatione differentiali secundi gradus:
+\[X=Ay+\frac{Bxdy}{dx}+\frac{Nx^2ddy}{dx^2}\]
+eius integrale per formulas integrales simplices euoluere.
+
+\hd{Solutio.}
+
+Cum sit
+\[P=A+B(z-1)+N(z-1)(z-2)\]
+statuatur
+\[P=N(\alpha+z)(\beta+z)\]
+eritque integrale per methodum praecedentem inuentum $Ny=X''$ existente
+\[x^{\beta+1}X''=\int x^{\beta-\alpha-1}dx\int x^\alpha Xdx,\]
+\page[521]{498}quae forma euoluitur in hanc
+\[\frac1{\beta-\alpha}x^{\beta-\alpha}\int x^\alpha Xdx-\frac1{\beta-\alpha}\int x^\beta Xdx\]
+sicque erit
+\[Ny=\frac{x^{-\alpha-1}}{\beta-\alpha}\int x^\alpha Xdx+\frac{x^{-\beta-1}}{\alpha-\beta}\int x^\beta Xdx.\]
+Hinc autem casum excipi oportet, quo $\beta=\alpha$, tum enim fit
+\[x^{\alpha+1}X''=\int\frac{dx}x\int x^\alpha Xdx=lx\int x^\alpha Xdx-\int x^\alpha Xdxlx\]
+pro hoc igitur casu habebimus:
+\begin{align*}
+&Ny=x^{-\alpha-1}\int\frac{dx}x\int x^\alpha Xdx\text{ seu}\\
+&Ny=x^{-\alpha-1}\Bigl(lx\int x^\alpha Xdx-\int x^\alpha Xdxlx\Bigr)
+\end{align*}
+vbi quidem prior forma praeferenda videtur.
+
+\hd{Coroll.\ 1.}
+
+1243. Si ambo factores simplices sint imaginarii, ponatur
+\[(\alpha+z)(\beta+z)=ff+2fz\cos.\theta+zz,\]
+eritque
+\begin{align*}
+&\alpha=f(\cos.\theta+\im.\sin.\theta)\text{ et}\\
+&\beta=f(\cos.\theta-\im.\sin.\theta)
+\end{align*}
+indeque
+\[\beta-\alpha=-2f\im.\sin.\theta.\]
+\page[522]{499}Tum vero
+\begin{align*}
+&x^\alpha=x^{f\cos.\theta}(\cos.(f\sin.\theta.lx)+\im.\sin.(f\sin.\theta.lx))\text{ et}\\
+&x^{-\alpha}=x^{-f\cos.\theta}(\cos.(f\sin.\theta.lx)-\im.\sin.(f\sin.\theta.lx)\supplied{)}
+\end{align*}
+quae formulae mutato signo ipsius $\im$ ad $x^\beta$ et $x^{-\beta}$ transferuntur.
+
+\hd{Coroll.\ 2.}
+
+1244. Ponatur breuitatis gratia angulus
+\[f\sin.\theta.lx=\Phi\]
+et facta substitutione habebimus:
+\begin{align*}
+Nxy=&\frac{x^{-f\cos.\theta}(\cos.\Phi-\im.\sin.\Phi)\int x^{f\cos.\theta}Xdx(\cos.\Phi+\im.\sin.\Phi)}{-2f\im.\sin.\theta}\\
++&\frac{x^{-f\cos.\theta}(\cos.\Phi+\im.\sin.\Phi)\int x^{f\cos.\theta}Xdx(\cos.\Phi-\im.\sin.\Phi)}{2f\im.\sin.\theta}
+\end{align*}
+vbi partes imaginariae se sponte destruunt fietque
+\[Nxy=\frac{x^{-f\cos.\theta}}{f\sin.\theta}\Bigl(\sin.\Phi\int x^{f\cos.\theta}Xdx\cos.\Phi-\cos.\Phi\int x^{f\cos.\theta}Xdx\sin.\Phi\Bigr).\]
+
+\hd{Coroll.\ 3.}
+
+1245. Forma ergo haec realis modo inuenta aequiualet illi imaginaria implicanti
+\[Nxy=\frac{x^{-\alpha}}{\beta-\alpha}\int x^\alpha Xdx+\frac{x^{-\beta}}{\alpha-\beta}\int x^\beta Xdx\]
+si fuerit
+\[(\alpha+z)(\beta+z)=ff+2fz\cos.\theta+zz,\]
+\page[sup.\ 2]{500}ponaturque $\Phi=f\sin.\theta.lx$, quae reductio semel facta etiam in sequentibus vsum praestabit.
+
+\hd{Problema 168.}
+
+1246. Proposita hac aequatione differentiali tertii gradus:
+\[X=Ay+\frac{Bxdy}{dx}+\frac{Cxxddy}{dx^2}+\frac{Nx^3d^3y}{dx^3}\]
+eius integrale per formulas integrales simplices euoluere.
+
+\hd{Solutio.}
+
+Cum hic sit
+\[P=A+B(z-1)+C(z-1)(z-2)+N(z-1)(z-2)(z-3)\]
+ponatur
+\[P=N(\alpha+z)(\beta+z)(\gamma+z),\]
+et cum per integrationem generalem prodeat $Ny=X'''$, notetur esse $X'''=x^{-\gamma-1}\int x^\gamma X''dx$, siquidem valorem ipsius $X''$ ex
+binis factoribus $\alpha+z$ et $\beta+z$ iam inuenimus; hinc enim per probl.\ praeced.\ habetur
+\[X''=\frac{x^{-\alpha-1}}{\beta-\alpha}\int x^\alpha Xdx+\frac{x^{-\beta-1}}{\alpha-\beta}\int x^\beta Xdx\]
+vnde colligitur;
+\begin{align*}
+\int x^\gamma X''dx=&\frac{x^{\gamma-\alpha}\int x^\alpha Xdx}{(\beta-\alpha)(\gamma-\alpha)}-\frac{\int x^\gamma Xdx}{(\beta-\alpha)(\gamma-\alpha)}\\
++&\frac{x^{\gamma-\beta}\int x^\beta Xdx}{(\alpha-\beta)(\gamma-\beta)}-\frac{\int x^\gamma Xdx}{(\alpha-\beta)(\gamma-\beta)}.
+\end{align*}
+\page[523]{501}Est vero
+\[\frac1{(\beta-\alpha)(\gamma-\alpha)}+\frac1{(\alpha-\beta)(\gamma-\beta)}=\frac{-1}{(\alpha-\gamma)(\beta-\gamma)}\]
+quod quemadmodum cum per se liquet, tum vero ex Theoremat.\ §. 1169. demonstrato perspicitur. Quocirca integrale quaesitum ita obtinetur
+expressum:
+\[Nxy=\frac{x^{-\alpha}\int x^\alpha Xdx}{(\beta-\alpha)(\gamma-\alpha)}+\frac{x^{-\beta}\int x^\beta Xdx}{(\alpha-\beta)(\gamma-\beta)}
++\frac{x^{-\gamma}\int x^\gamma Xdx}{(\alpha-\gamma)(\beta-\gamma)}.\]
+
+\hd{Coroll.\ 1.}
+
+1247. Si forma $P$ duos habeat factores aequales, vt sit $\beta=\alpha$, quia tum est
+\begin{gather*}
+X''=x^{-\alpha-1}\int\frac{dx}x\int x^\alpha Xdx\text{ erit}\\
+\supplied{\int}x^\gamma X''dx=\frac{x^{\gamma-\alpha}}{\gamma-\alpha}\int\frac{dx}x\int x^\alpha Xdx
+-\frac1{\gamma-\alpha}\int x^{\gamma-\alpha-1}dx\int x^\alpha Xdx\\
+\text{at }\int x^{\gamma-\alpha-1}dx\int x^\alpha Xdx=\frac{x^{\gamma-\alpha}}{\gamma-\alpha}\int x^\alpha Xdx
+-\frac1{\gamma-\alpha}\int x^\gamma Xdx
+\end{gather*}
+vnde colligitur:
+\[Nxy=\frac{x^{-\alpha}}{\gamma-\alpha}\int\frac{dx}x\int x^\alpha Xdx-\frac{x^{-\alpha}}{(\gamma-\alpha)^2}\int x^\alpha Xdx
++\frac{x^{-\gamma}}{(\gamma-\alpha)^2}\int x^\gamma Xdx.\]
+
+\hd{Coroll.\ 2.}
+
+1248. Similis forma oritur, si sumatur $\gamma=\beta$, tum enim fit:
+\[\int x^\gamma X''dx=\frac{x^{\beta-\alpha}}{(\beta-\alpha)^2}\int x^\alpha Xdx-\frac{\int x^\beta Xdx}{(\beta-\alpha)^2}
++\frac1{\alpha-\beta}\int\frac{dx}x\int x^\beta Xdx\]
+ideoque\page[524]{502}
+\[Nxy=\frac{x^{-\beta}}{\alpha-\beta}\int\frac{dx}x\int x^\beta Xdx-\frac{x^{-\beta}\int x^\beta Xdx}{(\beta-\alpha)^2}
++\frac{x^{-\alpha}\int x^\alpha Xdx}{(\beta-\alpha)^2}.\]
+
+\hd{Coroll.\ 3.}
+
+1249. Quodsi autem omnes tres factores inter se fuerint aequales $\alpha=\beta=\gamma$ erit
+\[\int x^\gamma X''dx=\int\frac{dx}x\int\frac{dx}x\int x^\alpha Xdx\]
+ideoque hoc casu integrale ita succincte exprimitur:
+\[Nxy=x^{-\alpha}\int\frac{dx}x\int\frac{dx}x\int x^\alpha Xdx.\]
+
+\hd{Coroll.\ 4.}
+
+1250. Si duo factores sint imaginarii scilicet
+\begin{gather*}
+(\alpha+z)(\beta+z)=ff+2fz\cos.\theta+zz\text{ ob}\\
+\alpha=f(\cos.\theta+\im.\sin.\theta)\text{ et }\beta=f(\cos.\theta-\im.\sin.\theta)
+\end{gather*}
+postremum quidem nostri integralis membrum manet reale ob
+\[(\alpha-\gamma)(\beta-\gamma)=\gamma\gamma-2\gamma f\cos.\theta+ff,\]
+at bina priora fient posito $\Phi=f\sin.\theta lx$
+\begin{gather*}
+\frac{x^{-f\cos.\theta}(\cos.\Phi-\im.\sin.\Phi)\int x^{f\cos.\theta}Xdx(\cos.\Phi+\im.\sin.\Phi)}
+{-2f\im.\sin.\theta(\gamma-f(\cos.\theta+\im.\sin.\theta))}\\
++\frac{x^{-f\cos.\theta}(\cos.\Phi+\im.\sin.\Phi)\int x^{f\cos.\theta}Xdx(\cos.\Phi-\im.\sin.\Phi)}
+{2f\im.\sin.\theta(\gamma-f(\cos.\theta-\im.\sin.\theta))}
+\end{gather*}
+\page[525]{503}quae reducuntur ad hanc formam realem
+\[\frac{\left\{\begin{aligned}&x^{-f\cos.\theta}(\gamma\sin.\Phi-f\sin.(\theta+\Phi))\int x^{f\cos.\theta}Xdx\cos.\Phi\\
+-&x^{-f\cos.\theta}(\gamma\cos.\Phi-f\cos.(\theta+\Phi))\int x^{f\cos.\theta}Xdx\sin.\Phi\end{aligned}\right.}
+{f\sin.\theta(\gamma\gamma-2\gamma f\cos.\theta+ff)}.\]
+
+\hd{Scholion.}
+
+1251 Quod ad factores imaginarios attinet, integralium inde natorum reductio facilius in genere instituetur, vnde in his differentialium
+gradibus determinatis, ei non amplius immorabor. Factores autem aequales hic data opera pro singulis gradibus accuratius persequi est visum,
+quia supra nimis cito ad euolutionem generalem properanti in insignem errorem illabi contigit, quem statim feliciter euitassem; si eadem
+methodo ibi essem vsus. Huiusmodi autem vitium circa factores imaginarios hic non est pertimescendum, cum in hoc negotio nihil sub specie
+infinite parui negligendum occurrat. Ex hoc autem fonte errores illi, quos supra commisi sunt nati, quod vitium subtile quo clarius ob oculos
+ponatur, vna cum \sic{necesaria} emendatione hic euoluam. Quaestio scilicet pro casu praesenti huc redit, vt valor harum duarum formularum
+\[\frac{x^{-\alpha}\int x^\alpha Xdx}{(\beta-\alpha)(\gamma-\alpha)}+\frac{x^{-\beta}\int x^\beta Xdx}{(\alpha-\beta)(\gamma-\beta)}\]
+definiatur casu quo $\beta=\alpha$, et ambo membra in infinitum excrescent; hunc in finem pono $\beta=\alpha+\omega$ existente $\omega$
+particula euanescente et cum sit
+\[x^\beta=x^\alpha x^\omega=x^\alpha e^{\omega lx}=x^\alpha(1+\omega lx),\]
+hincque\page[526]{504}
+\[x^{-\beta}=x^{-\alpha}(1-\omega lx),\]
+habebimus:
+\[\frac{x^{-\alpha}\int x^\alpha Xdx}{\omega(\gamma-\alpha)}-\frac{x^{-\alpha}(1-\omega lx)\int x^\alpha Xdx(1+\omega lx\supplied{)}}{\omega(\gamma-\beta)}.\]
+Quia nunc est
+\[\frac1{\gamma-\alpha}=\frac1{\gamma-\beta+\omega}=\frac1{\gamma-\beta}-\frac\omega{(\gamma-\beta)^2},\]
+prius membrum induit hanc formam
+\[\frac{x^{-\alpha}\int x^\alpha Xdx}{\omega(\gamma-\beta)}-\frac{x^{-\alpha}\int x^\alpha Xdx}{(\gamma-\beta)^2}\]
+posterius vero euolutum istam
+\[\frac{-x^{-\alpha}\int x^\alpha Xdx}{\omega(\gamma-\beta)}+\frac{x^{-\alpha}lx\int x^\alpha Xdx-x^{-\alpha}\int x^\alpha Xdxlx}{\gamma-\beta}\]
+sicque valor quaesitus casu $\beta=\alpha$ concluditur
+\begin{gather*}
+\frac{x^{-\alpha}(lx\int x^\alpha Xdx-\int x^\alpha Xdxlx)}{\gamma-\alpha}-\frac{x^{-\alpha}\int x^\alpha Xdx}{(\gamma-\alpha)^2}\text{ seu}\\
+\frac{x^{-\alpha}}{\gamma-\alpha}\int\frac{dx}x\int x^\alpha Xdx-\frac{x^{-\alpha}}{(\gamma-\alpha)^2}\int x^\alpha Xdx
+\end{gather*}
+cuius formulae posterius membrum, quod in vitiosa illa methodo erat omissum, inde resultat, quod ad discrimen hic inter expressiones
+$\gamma-\alpha$ et $\gamma-\beta$ respeximus, quam necessariam cautionem supra negleximus.
+
+\hd{\page[527]{505}Problema 169.}
+
+1252. Proposita hac aequatione differentiali quarti gradus:
+\[X=Ay+\frac{Bxdy}{dx}+\frac{Cxxddy}{dx^2}+\frac{Dx^3d^3y}{dx^3}+\frac{Nx^4d^4y}{dx^4}\]
+eius integrale per formulas integrales simplices euoluere.
+
+\hd{Solutio.}
+
+Formata hinc expressione algebraica:
+\begin{multline*}
+P=A+B(z-1)+C(z-1)(z-2)+D(z-1)(z-2)(z-3)\\
++N(z-1)(z-2)(z-3)(z-4)
+\end{multline*}
+statuatur
+\[P=N(\alpha+z)(\beta+z)(\gamma+z)(\delta+z)\]
+et per praecepta generalia est
+\[Ny=X^{\mathrm{IV}}\text{ existente }X^{\mathrm{IV}}=x^{-\delta-1}\int X'''x^\delta dx;\]
+siquidem $X'''$ ex tribus prioribus factoribus determinetur, quemadmodum in problemate praecedente est factum. Valorem scilicet ibi pro $Nxy$
+inuentum hic per $x^{\delta-1}dx$ multiplicari oportet, vnde oritur
+\begin{align*}
+\int x^\delta X'''dx=+&\frac{x^{\delta-\alpha}\int x^\alpha Xdx}{(\beta-\alpha)(\gamma-\alpha)(\delta-\alpha)}
+-\frac{\int x^\delta Xdx}{(\beta-\alpha)(\gamma-\alpha)(\delta-\alpha)}\\
++&\frac{x^{\delta-\beta}\int x^\beta Xdx}{(\alpha-\beta)(\gamma-\beta)(\delta-\beta)}
+-\frac{\int x^\delta Xdx}{(\alpha-\beta)(\gamma-\beta)(\delta-\beta)}\\
++&\frac{x^{\delta-\gamma}\int x^\gamma Xdx}{(\alpha-\gamma)(\beta-\gamma)(\delta-\gamma)}
+-\frac{\int x^\delta Xdx}{(\alpha-\gamma)(\beta-\gamma)(\delta-\gamma)}
+\end{align*}
+\page[528]{506}vbi ob rationes supra demonstratas tres postremi termini coalescunt in
+$+\frac{\int x^\delta Xdx}{(\alpha-\delta)(\beta-\delta)(\gamma-\delta)}$, ita vt sit integrale quaesitum
+\begin{align*}
+Nxy=&\frac{x^{-\alpha}\int x^\alpha Xdx}{(\beta-\alpha)(\gamma-\alpha)(\delta-\alpha)}
++\frac{x^{-\beta}\int x^\beta Xdx}{(\alpha-\beta)(\gamma-\beta)(\delta-\beta)}\\
++&\frac{x^{-\gamma}\int x^\gamma Xdx}{(\alpha-\gamma)(\beta-\gamma)(\delta-\gamma)}
++\frac{x^{-\delta}\int x^\delta Xdx}{(\alpha-\delta)(\beta-\delta)(\gamma-\delta)}
+\end{align*}
+siquidem omnes factores sint inter se inaequales. Casus autem quibus duo pluresue sunt aequales in corollariis explorabimus.
+
+\hd{Coroll.\ 1.}
+
+1253. Si fuerint duo factores aequales nempe $\delta=\gamma$ seu si sit
+\[P=N(\alpha+z)(\beta+z)(\gamma+z)^2\]
+ex eadem forma pro $X'''$ ante inuenta oritur integrale:
+\begin{align*}
+Nxy=&\frac{x^{-\alpha}\int x^\alpha Xdx}{(\beta-\alpha)(\gamma-\alpha)^2}-\frac{x^{-\gamma}\int x^\gamma Xdx}{(\beta-\alpha)(\gamma-\alpha)^2}\\
++&\frac{x^{-\beta}\int x^\beta Xdx}{(\alpha-\beta)(\gamma-\beta)^2}-\frac{x^{-\gamma}\int x^\gamma Xdx}{(\alpha-\beta)(\gamma-\beta)^2}\\
++&\frac{x^{-\gamma}\int\frac{dx}x\int x^\gamma Xdx}{(\alpha-\gamma)(\beta-\gamma)}
+\end{align*}
+\page[529]{507}vbi membra negatiua ita repraesentari possunt
+\[\frac{x^{-\gamma}\int x^\gamma Xdx}{(\alpha-\beta)}\Bigl(\frac1{(\gamma-\alpha)^2}-\frac1{(\gamma-\beta)^2}\Bigr).\]
+
+\hd{Coroll.\ 2.}
+
+1254. Si fuerint tres factores aequales vt sit
+\[P=N(\alpha+z)(\beta+z)^3\]
+ideoque $\delta=\gamma=\beta$ ex formula §. 1248. inuenta colligitur integrale
+\begin{align*}
+Nxy=\frac{x^{-\alpha}\int x^\alpha Xdx}{(\beta-\alpha)^3}&-\frac{x^{-\beta}\int x^\beta Xdx}{(\beta-\alpha)^3}
+-\frac{x^{-\beta}\int\frac{dx}x\int x^\beta Xdx}{(\beta-\alpha)^2}\\
+&+\frac{x^{-\beta}\int\frac{dx}x\int\frac{dx}x\int x^\beta Xdx}{\alpha-\beta}
+\end{align*}
+
+\hd{Coroll.\ 3.}
+
+1255. Si omnes quatuor factores fuerint aequales, vt sit
+\[P=N(\alpha+z)^4\text{ existente }\delta=\gamma=\beta=\alpha\]
+ex forma pro tribus aequalibus §. 1249. inuenta fit integrale
+\[Nxy=x^{-\alpha}\int\frac{dx}x\int\frac{dx}x\int\frac{dx}x\int x^\alpha Xdx.\]
+
+\hd{Coroll.\ 4.}
+
+1256. Si habeatur $\beta=\alpha$ et $\delta=\gamma$, vt bini factores sint aequales scilicet $P=N(\alpha+z)^2(\gamma+z)^2$ ex §. 1247. vbi
+factores erant $(\alpha+z)^2(\gamma+z)$
+\page[530]{508}colligitur integrale:
+\begin{align*}
+Nxy=&\frac{x^{-\alpha}}{(\gamma-\alpha)^2}\int\frac{dx}x\int x^\alpha Xdx-\frac{x^{-\gamma}}{(\gamma-\alpha)^2}\int x^{\gamma-\alpha-1}dx\int x^\alpha Xdx\\
+-&\frac{x^{-\alpha}}{(\gamma-\alpha)^3}\int x^\alpha Xdx+\frac{x^{-\gamma}}{(\gamma-\alpha)^3}\int x^\gamma Xdx
++\frac{x^{-\gamma}}{(\gamma-\alpha)^2}\int\frac{dx}x\int x^\gamma Xdx
+\end{align*}
+quae ob
+\[\int x^{\gamma-\alpha-1}dx\int x^\alpha Xdx=\frac{x^{\gamma-\alpha}}{\gamma-\alpha}\int x^\alpha Xdx-\frac1{\gamma-\alpha}\int x^\gamma Xdx\]
+contrahitur in hanc formam:
+\begin{align*}
+Nxy=&\frac{x^{-\alpha}}{(\gamma-\alpha)^2}\int\frac{dx}x\int x^\alpha Xdx+\frac{x^{-\gamma}}{(\gamma-\alpha)^2}\int\frac{dx}x\int x^\gamma Xdx\\
+-&\frac{2x^{-\alpha}}{(\gamma-\alpha)^3}\int x^\alpha Xdx-\frac{2x^{-\gamma}}{(\alpha-\gamma)^3}\int x^\gamma Xdx.
+\end{align*}
+
+\hd{Problema 170.}
+
+1257. Proposita hac aequatione differentiali quinti gradus
+\[X=Ay+\frac{Bxdy}{dx}+\frac{Cx^2ddy}{dx^2}+\frac{Dx^3d^3y}{dx^3}+\frac{Ex^4d^4y}{dx^4}+\frac{Nx^5d^5y}{dx^5}\]
+eius integrale per formulas integrales simplices euoluere.
+
+\hd{Solutio.}
+
+Cum hic sit quantitas algebraica formanda:
+\[P=A+B(z-1)+C(z-1)(z-2)+\ldots.+N(z-1)(z-2)(z-3)(z-4)(z-5)\]
+statuatur\page[531]{509}
+\[P=N(\alpha+z)(\beta+z)(\gamma+z)(\delta+z)(\varepsilon+z)\]
+ac si hi factores omnes sint inter se inaequales ex integrali praecedente nouam instituendo integrationem prodibit integrale quaesitum:
+\begin{align*}
+Nxy=&\frac{x^{-\alpha}\int x^\alpha Xdx}{(\beta-\alpha)(\gamma-\alpha)(\delta-\alpha)(\varepsilon\supplied{-}\alpha)}
++\frac{x^{-\beta}\int x^\beta Xdx}{(\alpha-\beta)(\gamma-\beta)(\delta-\beta)(\varepsilon-\beta)}\\
++&\frac{x^{-\gamma}\int x^\gamma Xdx}{(\alpha-\gamma)(\beta-\gamma)(\delta-\gamma)(\varepsilon-\gamma)}
++\frac{x^{-\delta}\int x^\delta Xdx}{(\alpha-\delta)(\beta-\delta)(\gamma-\delta)(\varepsilon-\delta)}\\
+&\hspace{10em}+\frac{x^{-\varepsilon}\int x^\varepsilon Xdx}{(\alpha-\varepsilon)(\beta-\varepsilon)(\gamma-\varepsilon)(\delta-\varepsilon)}
+\end{align*}
+casus quo duo pluresue factores sunt aequales in Coroll.\ euoluemus.
+
+\hd{Coroll.\ 1.}
+
+1258. Si fuerint duo factores aequales vt sit
+\[P=N(\alpha+z)(\beta+z)(\gamma+z)(\delta+z)^2\text{ ideoque }\varepsilon=\delta\]
+ex praecedente problemate colligitur integrale
+\begin{align*}
+Nxy=+&\frac{x^{-\alpha}\int x^\alpha Xdx-x^{-\delta}\int x^\delta Xdx}{(\beta-\alpha)(\gamma-\alpha)(\delta-\alpha)^2}\\
++&\frac{x^{-\beta}\int x^\beta Xdx-x^{-\delta}\int x^\delta Xdx}{(\alpha-\beta)(\gamma-\beta)(\delta-\beta)^2}\\
++&\frac{x^{-\gamma}\int x^\gamma Xdx-x^{-\delta}\int x^\delta Xdx}{(\alpha-\gamma)(\beta-\gamma)(\delta-\gamma)^2}\\
++&\frac{x^{-\delta}\int\frac{dx}x\int x^\delta Xdx}{(\alpha-\delta)(\beta-\delta)(\gamma-\delta)}.
+\end{align*}
+
+\hd{\page[532]{510}Coroll.\ 2.}
+
+1259. Si fuerint tres factores aequales, vt sit
+\[P=N(\alpha+z)(\beta+z)(\gamma+z)^3\text{ ideoque }\varepsilon=\delta=\gamma\]
+ex Coroll.\ 1. probl.\ praeced.\ colligitur:
+\begin{align*}
+Nxy=&\frac{x^{-\alpha}\int x^\alpha Xdx-x^{-\gamma}\int x^\gamma Xdx}{(\beta-\alpha)(\gamma-\alpha)^3}
+-\frac{x^{-\gamma}\int\frac{dx}x\int x^\gamma Xdx}{(\beta-\alpha)(\gamma-\alpha)^2}\\
++&\frac{x^{-\beta}\int x^\beta Xdx-x^{-\gamma}\int x^\gamma Xdx}{(\alpha-\beta)(\gamma-\beta)^3}
+-\frac{x^{-\gamma}\int\frac{dx}x\int x^\gamma Xdx}{(\alpha-\beta)(\gamma-\beta)^2}\\
++&\frac{x^{-\gamma}\int\frac{dx}x\int\frac{dx}x\int x^\gamma Xdx}{(\alpha-\gamma)(\beta-\gamma)}.
+\end{align*}
+
+\hd{Coroll.\ 3.}
+
+1260. Si quatuor factores sint aequales, vt sit
+\[P=N(\alpha+z)(\beta+z)^4\text{ ideoque }\varepsilon=\delta=\gamma=\beta\text{ erit per }(1254)\]
+\begin{align*}
+Nxy=&\frac{x^{-\alpha}\int x^\alpha Xdx}{(\beta-\alpha)^4}-\frac{x^{-\beta}\int x^\beta Xdx}{(\beta-\alpha)^4}
+-\frac{x^{-\beta}\int\frac{dx}x\int x^\beta Xdx}{(\beta-\alpha)^3}\\
+-&\frac{x^{-\beta}\int\frac{dx}x\int\frac{dx}x\int x^\beta Xdx}{(\beta-\alpha)^2}
++\frac{x^{-\beta}\int\frac{dx}x\int\frac{dx}x\int\frac{dx}x\int x^\beta Xdx}{\alpha-\beta}
+\end{align*}
+ac si omnes quinque sint inter se aequales seu
+\[P=N(\alpha+z)^5\]
+erit integrale
+\[Nxy=x^{-\alpha}\int\frac{dx}x\int\frac{dx}x\int\frac{dx}x\int\frac{dx}x\int x^\alpha Xdx.\]
+
+\hd{\page[533]{511}Coroll.\ 4.}
+
+1261. Si $P$ habeat duos factores quadratos, vt sit
+\[P=N(\alpha+z)(\beta+z)^2(\gamma+z)^2\text{ ideoque }\delta=\gamma\text{ et }\varepsilon=\beta\]
+erit ex §. 1253. integrale reductione necessaria facta
+\begin{align*}
+Nxy=&\frac{x^{-\alpha}\int x^\alpha Xdx-x^{-\beta}\int x^\beta Xdx}{(\beta-\alpha)^2(\gamma-\alpha)^2}
+-\frac{x^{-\gamma}\int x^\gamma Xdx\sic{+}x^{-\beta}\int x^\beta Xdx}{(\beta-\alpha)(\alpha-\gamma)^2(\beta-\gamma)}\\
++&\frac{x^{-\beta}\int\frac{dx}x\int x^\beta Xdx}{(\alpha-\beta)(\gamma-\beta)^2}
+-\frac{x^{-\gamma}\int x^\gamma Xdx\sic{+}x^{-\beta}\int x^\beta Xdx}{(\alpha-\beta)(\beta-\gamma)^3}\\
++&\frac{x^{-\gamma}\int\frac{dx}x\int x^\gamma Xdx}{(\alpha-\gamma)(\beta-\gamma)^2}
+-\frac{x^{-\gamma}\int x^\gamma Xdx\sic{+}x^{-\beta}\int x^\beta Xdx}{(\alpha-\gamma)(\beta-\gamma)^3}
+\end{align*}
+quae\note{In the three numerators on the right read $x^{-\gamma}\int x^\gamma Xdx-x^{-\beta}\int x^\beta Xdx$: this is what the integration gives,
+and what the second form, which is right, requires.} porro redigitur ad hanc formam
+\begin{align*}
+Nxy=\frac{x^{-\alpha}\int x^\alpha Xdx}{(\beta-\alpha)^2(\gamma-\alpha)^2}
+&+\frac{x^{-\beta}\int\frac{dx}x\int x^\beta Xdx}{(\alpha-\beta)(\gamma-\beta)^2}
+-\frac{x^{-\beta}\int x^\beta Xdx}{(\alpha-\beta)^2(\gamma-\beta)^2}-\frac{2x^{-\beta}\int x^\beta Xdx}{(\alpha-\beta)(\gamma-\beta)^3}\\
+&+\frac{x^{-\gamma}\int\frac{dx}x\int x^\gamma Xdx}{(\alpha-\gamma)(\beta-\gamma)^2}
+-\frac{x^{-\gamma}\int x^\gamma Xdx}{(\alpha-\gamma)^2(\beta-\gamma)^2}-\frac{2x^{-\gamma}\int x^\gamma Xdx}{(\alpha-\gamma)(\beta\supplied{-}\gamma)^3}.
+\end{align*}
+
+\hd{Coroll.\ 5.}
+
+1262. Si $P$ habeat et factorem quadratum et cubicum vt sit
+\[P=N(\alpha+z)^2(\gamma+z)^3,\text{ ideoque }\beta=\alpha\text{ et }\varepsilon=\delta=\gamma\]
+ex §. 1254. colligitur integrale:
+\begin{align*}
+Nxy=&\frac{x^{-\alpha}\int\frac{dx}x\int x^\alpha Xdx}{(\gamma-\alpha)^3}-\frac{3x^{-\alpha}\int x^\alpha Xdx}{(\gamma-\alpha)^4}\\
++&\frac{x^{-\gamma}\int\frac{dx}x\int\frac{dx}x\int x^\gamma Xdx}{(\alpha-\gamma)^2}-\frac{2x^{-\gamma}\int\frac{dx}x\int x^\gamma Xdx}{(\alpha-\gamma)^3}
+\sic{-}\frac{3x^{-\gamma}\int x^\gamma Xdx}{(\alpha-\gamma)^4}.
+\end{align*}
+
+\hd{\page[534]{512}Scholion.\note{In the last term of §.~1262 the sign must be $+$, as it stands at the foot of p.~513: the partial fractions of
+$\frac1{(\alpha+z)^2(\gamma+z)^3}$ have $+\frac3{(\alpha-\gamma)^4}\cdot\frac1{\gamma+z}$.}}
+
+1263. Ex his formulis parum constat, quemadmodum eas vlterius pro maiori factorum numero continuari oporteat, si quidem factorum aliquot inter
+se fuerint aequales; integralium enim partes, quae factoribus inaequalibus respondent, legem seruant manifestam. Quae autem partibus aequalibus
+respondent, adhibita certa reductione commodius exprimi possunt. Veluti pro casu Coroll.\ 1. si breuitatis gratia ponatur $\alpha-\delta=p$,
+$\beta-\delta=q$ et $\gamma-\delta=r$ forma $x^{-\delta}\int x^\delta Xdx$ ducta est in:
+\begin{gather*}
+\frac1{(p-q)(r-p)pp}+\frac1{(p-q)(q-r)qq}+\frac1{(r-p)(q-r)rr}\\
+\text{seu }\frac{(q-r)qqrr+(r-p)pprr+(p-q)ppqq}{(p-q)(q-r)(r-p)ppqqrr}
+\end{gather*}
+cuius fractionis numerator est
+\[-(p-q)(q-r)(r-p)(pq+pr+qr)\]
+ita vt haec fractio reducatur ad istam
+\[\frac{-pq-pr-qr}{ppqqrr}=-\frac1{pqr}\Bigl(\frac1p+\frac1q+\frac1r\Bigr)\]
+Quando ergo est
+\[P=N(\alpha+z)(\beta+z)(\gamma+z)(\delta+z)^2\]
+integrale ita se habet:
+\begin{align*}
+Nxy=&\frac{x^{-\alpha}\int x^\alpha Xdx}{(\beta-\alpha)(\gamma-\alpha)(\delta-\alpha)^2}
++\frac{x^{-\beta}\int x^\beta Xdx}{(\alpha-\beta)(\gamma-\beta)(\delta-\beta)^2}
++\frac{x^{-\gamma}\int x^\gamma Xdx}{(\alpha-\gamma)(\beta-\gamma)(\delta-\gamma)^2}\\
++&\frac{x^{-\delta}\int\frac{dx}x\int x^\delta Xdx}{(\alpha-\delta)(\beta-\delta)(\gamma-\delta)}
+-\frac{x^{-\delta}\int x^\delta Xdx}{(\alpha-\delta)(\beta-\delta)(\gamma-\delta)}
+\Bigl(\frac1{\alpha-\delta}+\frac1{\beta-\delta}+\frac1{\gamma-\delta}\Bigr).
+\end{align*}
+\page[535]{513}Pro casu autem $P=N(\alpha+z)(\beta+z)(\gamma+z)^3$ habebitur
+\begin{align*}
+Nxy=&\frac{x^{-\alpha}\int x^\alpha Xdx}{(\beta-\alpha)(\gamma-\alpha)^3}+\frac{x^{-\beta}\int x^\beta Xdx}{(\alpha-\beta)(\gamma-\beta)^3}\\
++&\frac{x^{-\gamma}\int\frac{dx}x\int\frac{dx}x\int x^\gamma Xdx}{(\alpha-\gamma)(\beta-\gamma)}
+-\frac{x^{-\gamma}\int\frac{dx}x\int x^\gamma Xdx}{(\alpha-\gamma)(\beta-\gamma)}\Bigl(\frac1{\alpha-\gamma}+\frac1{\beta-\gamma}\Bigr)\\
++&\frac{x^{-\gamma}\int x^\gamma Xdx}{(\alpha-\gamma)(\beta-\gamma)}
+\Bigl(\frac1{(\alpha-\gamma)^2}+\frac1{(\alpha-\gamma)(\beta-\gamma)}+\frac1{(\beta-\gamma)^2}\Bigr).
+\end{align*}
+Tum vero pro casu $P=N(\alpha+z)(\beta+z)^4$ fit
+\begin{align*}
+Nxy=&\frac{x^{-\alpha}\int x^\alpha Xdx}{(\beta-\alpha)^4}+\frac{x^{-\beta}\int\frac{dx}x\int\frac{dx}x\int\frac{dx}x\int x^\beta Xdx}{\alpha-\beta}\\
+-&\frac{x^{-\beta}\int\frac{dx}x\int\frac{dx}x\int x^\beta Xdx}{\alpha-\beta}\cdot\frac1{\alpha-\beta}
++\frac{x^{-\beta}\int\frac{dx}x\int x^\beta Xdx}{\alpha-\beta}\cdot\frac1{(\alpha-\beta)^2}\\
+-&\frac{x^{-\beta}\int x^\beta Xdx}{\alpha-\beta}\cdot\frac1{(\alpha-\beta)^3}
+\end{align*}
+At pro casu $P=\supplied{N}(\alpha+z)(\beta+z)^2(\gamma+z)^2$ integrale ita se habet
+\begin{align*}
+Nxy=\frac{x^{-\alpha}\int x^\alpha Xdx}{(\beta-\alpha)^2(\gamma-\alpha)^2}
+&+\frac{x^{-\beta}\int\frac{dx}x\int x^\beta Xdx}{(\alpha-\beta)(\gamma-\beta)^2}
+-\frac{x^{-\beta}\int x^\beta Xdx}{(\alpha-\beta)(\gamma-\beta)^2}\Bigl(\frac1{\alpha-\beta}+\frac2{\gamma-\beta}\Bigr)\\
+&+\frac{x^{-\gamma}\int\frac{dx}x\int x^\gamma Xdx}{(\alpha-\gamma)(\beta-\gamma)^2}
+-\frac{x^{-\gamma}\int x^\gamma Xdx}{(\alpha-\gamma)(\beta-\gamma)^2}\Bigl(\frac1{\alpha-\gamma}+\frac2{\beta-\gamma}\Bigr).
+\end{align*}
+Denique pro casu $P=N(\alpha+z)^2(\gamma+z)^3$ est
+\begin{align*}
+Nxy=&\frac{x^{-\alpha}\int\frac{dx}x\int x^\alpha Xdx}{(\gamma-\alpha)^3}-\frac{x^{-\alpha}\int x^\alpha Xdx}{(\gamma-\alpha)^3}\cdot\frac3{\gamma-\alpha}\\
++&\frac{x^{-\gamma}\int\frac{dx}x\int\frac{dx}x\int x^\gamma Xdx}{(\alpha-\gamma)^2}
+-\frac{x^{-\gamma}\int\frac{dx}x\int x^\gamma Xdx}{(\alpha-\gamma)^2}\cdot\frac2{\alpha-\gamma}
++\frac{x^{-\gamma}\int x^\gamma Xdx}{(\alpha-\gamma)^2}\cdot\frac3{(\alpha-\gamma)^2}
+\end{align*}
+\page[536]{514}vnde indoles harum formularum iam magis fit perspicua, simulque patet partem integralis ex aliquot factoribus oriundam non
+pendere ab aequalitate reliquorum. Quocirca iam problema generale aggredi licebit.
+
+\hd{Problema 171.}
+
+1264. Proposita aequatione differentiali cuiuscunque gradus huius formae:
+\[X=Ay+\frac{Bxdy}{dx}+\frac{Cx^2ddy}{dx^2}+\frac{Dx^3d^3y}{dx^3}+\ldots.+\frac{Nx^nd^ny}{dx^n}\]
+ex qua forma algebraica hac lege formata
+\begin{multline*}
+P=A+B(z-1)+C(z-1)(z-2)+D(z-1)(z-2)(z-3)+\ldots\\
+\ldots+N(z-1)(z-2)\ldots\ldots(z-n)
+\end{multline*}
+omnes factores habeat inter se inaequales; valorem ipsius $y$ completum per formulas integrales simplices exhibere.
+
+\hd{Solutio.}
+
+Sint primo formae $P$ omnes factores simplices reales:
+\[P=N(\alpha+z)(\beta+z)(\gamma+z)\ldots.(\nu+z)\]
+factorum numero existente $=n$, et ex antecedentibus patet ex quolibet factore nasci integralis partem. Ad has partes inueniendas, eliciantur
+sequentes valores:
+\begin{align*}
+&1)\text{ posito }z=-\alpha\text{ fit }\fA=\frac P{\alpha+z}\text{ seu }\fA=\frac{dP}{dz}\\
+&2)\text{ posito }z=-\beta\text{ fit }\fB=\frac P{\beta+z}\text{ seu }\fB=\frac{dP}{dz}\\
+&3)\text{ posito }z=-\gamma\text{ fit }\fC=\frac P{\gamma+z}\text{ seu }\fC=\frac{dP}{dz}\\
+&\qquad\qquad\etc
+\end{align*}
+\page[537]{515}Cum igitur sit
+\[(\beta-\alpha)(\gamma-\alpha)(\delta-\alpha)\ldots.(\nu-\alpha)=\frac\fA N,\]
+littera $N$ ex superioribus formis per diuisionem tolletur, fietque integrale quaesitum:
+\[xy=\frac1\fA x^{-\alpha}\int x^\alpha Xdx+\frac1\fB x^{-\beta}\int x^\beta Xdx+\frac1\fC x^{-\gamma}\int x^\gamma Xdx+\etc\]
+quoad singuli factores fuerint exhausti.
+
+Quodsi iam forma $P$ factores habeat imaginarios, partium inde ortarum imaginariarum ad realitatem reductio sequenti modo instituetur. Quoniam
+bini factores simplices imaginarii praebent factorem duplicem realem, ponamus
+\[(\alpha+z)(\beta+z)=ff+2fz\cos.\theta+zz\]
+ita vt sit
+\[\alpha=f(\cos.\theta+\im.\sin.\theta)\text{ et }\beta=f(\cos.\theta-\im.\sin.\theta)\]
+vnde primum valores literarum $\fA$ et $\fB$ definiantur, quarum cum vtraque deriuetur ex forma $\frac{dP}{dz}$, illa posito $z=-\alpha$ haec
+vero posito $z=-\beta$; in ipsa forma $\frac{dP}{dz}$ loco $z$ vbique scribatur
+\[-f(\cos.\theta\pm\im.\sin.\theta),\]
+prodeatque $\fP\pm\fQ\im$; ac perspicuum est fore
+\[\fA=\fP+\fQ\im\text{ et }\fB=\fP-\fQ\im,\]
+vbi notandum est, quantitates $\fP$ et $\fQ$ esse reales. Deinde cum sit
+\[x^{m+n\im}=x^me^{n\im.lx}=x^m(\cos.(nlx)+\im.\sin.(nlx))\]
+\page[538]{516}si breuitatis ergo ponamus angulum $f\sin.\theta.lx=\Phi$ erit:
+\begin{align*}
+x^\alpha&=x^{f\cos.\theta}(\cos.\Phi+\im.\sin.\Phi);& x^{-\alpha}&=x^{-f\cos.\theta}(\cos.\Phi-\im.\sin.\Phi)\\
+x^\beta&=x^{f\cos.\theta}(\cos.\Phi-\im.\sin.\Phi);& x^{-\beta}&=x^{-f\cos.\theta}(\cos.\Phi+\im.\sin.\Phi).
+\end{align*}
+Quare pro binis partibus
+\[\frac1\fA x^{-\alpha}\int x^\alpha Xdx+\frac1\fB x^{-\beta}\int x^\beta Xdx\]
+ob $\fA\fB=\fP\fP+\fQ\fQ$ habebimus:
+\[+\frac{x^{-f\cos.\theta}}{\fP\fP+\fQ\fQ}\left\{\begin{aligned}
+&(\fP-\fQ\im)(\cos.\Phi-\im.\sin.\Phi)\int x^{f\cos.\theta}(\cos.\Phi+\im.\sin.\Phi)Xdx\\
+&(\fP+\fQ\im)(\cos.\Phi+\im.\sin.\Phi)\int x^{f\cos.\theta}(\cos.\Phi-\im.\sin.\Phi)Xdx\end{aligned}\right\}\]
+quae forma ob partes imaginarias se tollentes reducitur ad hanc:
+\[\frac{\left\{\begin{aligned}&2x^{-f\cos.\theta}(\fP\cos.\Phi-\fQ\sin.\Phi)\int x^{f\cos.\theta}Xdx\cos.\Phi\\
++&2x^{-f\cos.\theta}(\fQ\cos.\Phi+\fP\sin.\Phi)\int x^{f\cos.\theta}Xdx\sin.\Phi\end{aligned}\right.}{\fP\fP+\fQ\fQ}.\]
+Talisque forma ad integrale accedit, quoties forma $P$ huiusmodi habet factorem duplicem $ff+2fz\cos.\theta+zz$.
+
+\hd{Coroll.\ 1.}
+
+1265. Etsi autem factorum simplicium ipsius $P$ quidam sunt imaginarii, eorum qui sunt reales euolutio inde non perturbatur, sed ex singulis
+partes in integrale inferendae a natura reliquorum factorum minime pendent.
+
+\hd{Coroll.\ 2.}
+
+1266. Pars integralis ex binis factoribus imaginariis seu vno factore duplici oriunda aliquanto succinctius \page[539]{517}repraesentari potest
+si ponatur
+\[\fP=\fO\cos.\zeta\text{ et }\fQ=\fO\sin.\zeta,\]
+sic enim ea fiet:
+\[\frac2\fO x^{-f\cos.\theta}\Bigl(\cos.(\zeta+\Phi)\int x^{f\cos.\theta}Xdx\cos.\Phi+\sin.(\zeta+\Phi)\int x^{f\cos.\theta}Xdx\sin.\Phi\Bigr)\]
+vbi $\zeta$ et $\theta$ sunt anguli constantes $\Phi$ vero variabilis ob $\Phi=f\sin.\theta.lx$.
+
+\hd{Problema 172.}
+
+1267. Si pro aequatione differentiali in praec.\ probl.\ proposita quantitas algebraica $P$ inde formata duos habeat factores simplices
+aequales, integralis partem inde oriundam inuestigare.
+
+\hd{Solutio.}
+
+In forma ergo ante exhibita:
+\[P=N(\alpha+z)(\beta+z)(\gamma+z)(\delta+z)\ \etc\]
+ponamus esse $\beta=\alpha$, quoniam vero tum vtraque integralis pars oritur infinita, altera signo $+$, altera signo $-$ affecta, ita vt
+iunctim sumtae partem constituant finitam, ad hanc eliciendam statuamus $\beta=\alpha-\omega$ denotante $\omega$ quantitatem euanescentem,
+eritque
+\begin{align*}
+&\fA=-N\omega(\gamma-\alpha)(\delta-\alpha)(\varepsilon-\alpha)\ \etc\text{ et}\\
+&\fB=+N\omega(\gamma-\beta)(\delta-\beta)(\varepsilon-\beta)\ \etc
+\end{align*}
+Ponatur iam
+\[\frac P{(\alpha+z)(\beta+z)}=\frac P{(\alpha+z)^2}=Q\]
+\page[540]{518}vt sit
+\[Q=N(\gamma+z)(\delta+z)(\varepsilon+z)\ \etc\]
+ac manifestum est fieri
+\begin{align*}
+&\fA=-\omega Q\text{ posito }z=-\alpha\text{ et}\\
+&\fB=\omega Q\text{ posito }z=-\beta=-\alpha+\omega
+\end{align*}
+vnde intelligitur valorem ipsius $Q$ posteriorem excedere priorem suo differentiali $dQ$ si fiat
+\[z=-\alpha\text{ et }dz=\omega,\]
+ita vt sit
+\[\fB=\omega\Bigl(Q+\omega\cdot\frac{dQ}{dz}\Bigr)\text{ posito }z=-\alpha,\]
+hincque
+\[\frac1\fB=\frac1{\omega Q}-\frac{dQ}{QQdz}=\frac1{\omega Q}+\frac1{dz}d.\frac1Q,\text{ existente }\frac1\fA=-\frac1{\omega Q}\]
+tum vero cum sit
+\[x^\beta=x^\alpha x^{-\omega}=x^\alpha(1-\omega lx)\text{ et }x^{-\beta}=x^{-\alpha}(1+\omega lx),\]
+binae partes integralis quaesitae erunt
+\[-\frac1{\omega Q}x^{-\alpha}\int x^\alpha Xdx+\Bigl(\frac1{\omega Q}+\frac1{dz}d.\frac1Q\Bigr)x^{-\alpha}(1+\omega lx)\int x^\alpha Xdx(1-\omega lx)\]
+vbi cum membra per $\omega$ diuisa se destruant, resultat
+\[\frac1Qx^{-\alpha}\Bigl(lx\int x^\alpha Xdx-\int x^\alpha Xdxlx\Bigr)+\frac1{dz}d.\frac1Q\cdot x^{-\alpha}\int x^\alpha Xdx\]
+\[\text{seu }\frac1Qx^{-\alpha}\int\frac{dx}x\int x^\alpha Xdx+\frac1{dz}d.\frac1Q\cdot x^{-\alpha}\int x^\alpha Xdx\]
+siquidem tam in valore $\frac1Q$ quam in $\frac1{dz}d.\frac1Q$ vbique loco $z$ scribatur $-\alpha$. Cum vero sit $Q=\frac P{(\alpha+z)^2}$,
+hi valores inde facile inueniuntur.
+
+\hd{\page[541]{519}Coroll.\ 1.}
+
+1268. Quodsi ergo quantitas algebraica $P$ ex aequatione differentiali formata factorem habeat quadratum $(\alpha+z)^2$, inde in integrale
+transferenda est haec portio
+\[\frac{(\alpha+z)^2}Px^{-\alpha}\int\frac{dx}x\int x^\alpha Xdx+\frac1{dz}d.\frac{(\alpha+z)^2}Px^{\sic{-x}}\int x^\alpha Xdx\]
+posito\note{Read $x^{-\alpha}$ in the second term.} $z=-\alpha$; dum si hic factor $\alpha+z$ esset solitarius integralis pars inde oriunda foret:
+\[\frac{\alpha+z}Px^{-\alpha}\int x^\alpha Xdx\text{ posito }z=-\alpha.\]
+
+\hd{Coroll.\ 2.}
+
+1269. Cum sit $Q=\frac P{(\alpha+z)^2}$, casu $z=-\alpha$ fiet $Q=\frac{ddP}{2dz^2}$ verum quia hic ipsi $z$ iam valor determinatus est
+tributus hinc $\frac{dQ}{dz}$ colligere non licet, sed prima est vtendum qua fit $\frac{dQ}{dz}=\frac{(\alpha+z)dP-2Pdz}{(\alpha+z)^3dz}$,
+cuius fractionis cum numerator et denominator casu $z=-\alpha$ euanescat, erit pro eodem casu
+\[\frac{dQ}{dz}=\frac{(\alpha+z)ddP-dzdP}{3(\alpha+z)^2dz^2}=\frac{(\alpha+z)d^3P}{6(\alpha+z)dz^3}=\frac{d^3P}{6dz^3}.\]
+
+\hd{Coroll.\ 3.}
+
+1270. Hoc valore inuento, quia est eodem casu $z=-\alpha$ quantitas $Q=\frac{ddP}{2dz^2}$ erit
+\begin{align*}
+&\frac1{dz}d.\frac1Q=-\frac{dQ}{QQdz}=-\frac{2dzd^3P}{3ddP^2}\text{ seu}\\
+&\frac{\sic{2}}{dz}d.\frac1Q=\frac{2dz}3d.\frac1{ddP},
+\end{align*}
+\page[542]{520}ex\note{Read $\frac1{dz}d.\frac1Q$, as in the line before.} quibus formulis, si factores ipsius $P$ non sint euoluti partes
+integralis facilius reperiuntur.
+
+\hd{Problema 173.}
+
+1271. Si pro aequatione differentiali praecedente quantitas algebraica $P$ inde formata factorem habeat cubicum $(\alpha+z)^3$ integralis
+partem inde oriundam inuestigare.
+
+\hd{Solutio.}
+
+Ponamus ergo esse
+\[P=(\alpha+z)^2(\gamma+z)R\text{ existente }\gamma=\alpha-\omega,\]
+vbi $\omega$ pro quantitate euanescente assumitur. Quod ergo ante erat $Q$ id hinc fit $Q=(\gamma+z)R$, et facto $z=-\alpha$ erit
+$Q=-\omega R$ si etiam in $R$ ponatur $z=-\alpha$. Deinde cum sit
+\[\frac{dQ}{dz}=R+\frac{(\gamma+z)dR}{dz}=R-\frac{\omega dR}{dz}\]
+eodem casu erit
+\[\frac1{dz}d.\frac1Q=-\frac1{\omega\omega R}+\frac{dR}{\omega RRdz}=-\frac1{\omega\omega}\cdot\frac1R-\frac1{\omega dz}d.\frac1R.\]
+Quocirca ex factore quadrato $(\alpha+z)^2$ per praecedens problema haec obtinetur integralis pars:
+\[-\frac1{\omega R}x^{-\alpha}\int\frac{dx}x\int x^\alpha Xdx-\Bigl(\frac1{\omega\omega R}+\frac1{\omega dz}d.\frac1R\Bigr)x^{-\alpha}\int x^\alpha Xdx\]
+cuius ambo membra in infinitum excrescunt ob $\omega=0$.
+
+Adiiciamus autem partem ex tertio factore
+\[\gamma+z=\alpha-\omega+z\]
+\page[543]{521}oriundam, quae ob $\frac P{\gamma+z}=(\alpha+z)^2R$ est
+\[\frac1{(\alpha+z)^2R}x^{-\gamma}\int x^\gamma Xdx\text{ posito }z=-\gamma=-\alpha+\omega.\]
+Quod si iam $R$ vt ante is fuerit valor, qui oritur posito $z=-\alpha$; augendo hunc valorem particula $\omega$, loco $\frac1R$ scribi debet
+\[\frac1R+\frac\omega{dz}d.\frac1R+\frac{\omega^2}{1.\,2dz^2}dd.\frac1R\ \etc\]
+si quidem valorem $z=-\alpha$ et hic retineamus; vnde haec integralis pars ob $\alpha+z=\omega$ erit
+\[\Bigl(\frac1{\omega\omega R}+\frac1{\omega dz}d.\frac1R+\frac1{2dz^2}dd.\frac1R\Bigr)x^{-\alpha+\omega}\int x^{\alpha-\omega}Xdx\]
+sicque manifestum est illum ipsius $\frac1R$ valorem vsque ad secundam potestatem ipsius $\omega$ continuari debuisse, atque eadem lege hic
+alteram partem $x$ inuoluentem exprimi conueniet. Ad quod obseruo si habeatur huiusmodi formula $x^\omega\int x^{-\omega}Vdx$ secundum
+potestates ipsius $\omega$ euoluenda, id hac ratione commodissime fieri. Posito
+\[v=x^\omega\int x^{-\omega}Vdx,\]
+vt sit
+\[x^{-\omega}v=\int x^{-\omega}Vdx\]
+erit differentiando
+\[dv-\frac{\omega vdx}x=Vdx,\]
+quare posito
+\[v=T+\omega T^{\I}+\omega^2T^{\II}+\omega^3T^{\III}\ \etc\]
+\page[544]{522}habebitur terminos secundum potestates ipsius $\omega$ disponendo:
+\[\left.\begin{aligned}
+dT+\omega dT^{\I}+\omega\omega dT^{\II}+\omega^3dT^{\III}+\etc&\\
+-Vdx-\omega T\frac{dx}x-\omega\omega T^{\I}\frac{dx}x-\omega^3T^{\II}\frac{dx}x-\etc&\end{aligned}\right\}=0\]
+ideoque
+\[T=\int Vdx;\quad T^{\I}=\int\frac{dx}x\int Vdx;\quad T^{\II}=\int\frac{dx}x\int\frac{dx}x\int Vdx\ \etc\]
+Consequenter cum in applicatione sit $V=x^\alpha X$ erit pars integralis ex factore $\gamma+z=\alpha-\omega+z$ nata:
+\begin{multline*}
+\Bigl(\frac1{\omega\omega R}+\frac1{\omega dz}d.\frac1R+\frac1{2dz^2}dd.\frac1R\Bigr)x^{-\alpha}\Bigl(\int x^\alpha Xdx+\omega\int\frac{dx}x\int x^\alpha Xdx\\
++\omega^2\int\frac{dx}x\int\frac{dx}x\int x^\alpha Xdx\Bigr)
+\end{multline*}
+qua cum parte ex $(\alpha+z)^2$ nata iunctim sumta omnia membra infinita se mutuo destruunt, et pro quantitatis $P=(\alpha+z)^3R$ factore cubico
+$(\alpha+z)^3$ in integrale ingreditur haec pars:
+\begin{multline*}
+\frac1Rx^{-\alpha}\int\frac{dx}x\int\frac{dx}x\int x^\alpha Xdx+\frac1{dz}d.\frac1Rx^{-\alpha}\int\frac{dx}x\int x^\alpha Xdx\\
++\frac1{2dz^2}dd.\frac1Rx^{-\alpha}\int x^\alpha Xdx
+\end{multline*}
+si modo in quantitate $R=\frac P{(\alpha+z)^3}$ vbique scribatur $z=-\alpha$.
+
+\hd{Coroll.\ 1.}
+
+1272. Methodus in solutione huius problematis adhibita facile ad quotcunque factores aequales extendi potest. Si enim fuerit $(\alpha+z)^m$
+factor quantitatis $P$, atque in hac fractione $\frac{(\alpha+z)^m}P$ suisque \page[545]{523}differentialibus, postquam fuerint euoluta
+ponatur $z=-\alpha$, partes integralis inde natae ita se habebunt
+
+\begin{center}\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.9}
+\begin{tabular}{r|c|l|l}
+\shortstack[r]{Factor\\quant.\ $P$}&$\alpha+z$&\multicolumn1{c|}{$(\alpha+z)^2$}&\multicolumn1{c}{$(\alpha+z)^3$}\\\hline
+\shortstack[r]{Pars int\supplied{e}-\\gralis}&$\frac{\alpha+z}Px^{-\alpha}\int x^\alpha Xdx$&$\frac{(\alpha+z)^2}Px^{-\alpha}\int\frac{dx}x\int x^\alpha Xdx$
+&$\frac{(\alpha+z)^3}Px^{-\alpha}\int\frac{dx}x\int\frac{dx}x\int x^\alpha Xdx$\\
+&&$\frac1{dz}d.\frac{(\alpha+z)^2}Px^{-\alpha}\int x^\alpha Xdx$&$\frac1{dz}d.\frac{(\alpha+\sic{\alpha})^3}Px^{-\alpha}\int\frac{dx}x\int x^\alpha Xdx$\\
+&&&$\frac1{2dz^2}dd.\frac{(\alpha+z)^3}Px^{-\alpha}\int x^\alpha Xdx$.
+\end{tabular}
+\end{center}
+
+\hd{Coroll.\ 2.\note{In the table above, last column, second line, read $(\alpha+z)^3$.}}
+
+1273. Si fuerint duo pluresue factores duplices inter se aequales sumtis
+\[\alpha=f(\cos.\theta+\im.\sin.\theta)\text{ et }\beta=f(\cos.\theta-\im.\sin.\theta),\]
+partes pro $(\alpha+z)^2$ et $(\beta+z)^2$ seorsim euolutae methodo supra adhibita non difficulter coniungentur et ad realitatem reducentur.
+
+\hd{Scholion.}
+
+1274. Simili methodo, qua hoc caput est pertractatum, in euolutione Capitis III.\ huius sectionis vti oportebat, neque tum vllum periculum in
+errores prolabendi fuisset pertimescendum. Superfluum autem nunc foret, errores ibi commissos hic emendare, cum non solum methodus plane esset
+eadem, sed etiam aequatio hic tractata facile in formam ibi consideratam transmutari queat et vicissim. \page[546]{524}Quodsi enim in
+aequatione Cap.\ III.
+\[X=Ay+\frac{Bdy}{dx}+\frac{Cddy}{dx^2}+\frac{Dd^3y}{dx^3}+\frac{Ed^4y}{dx^4}+\etc\]
+statuatur $x=lv$, vt sit $dx=\frac{dv}v$, functio autem $X$ abeat in functionem ipsius $v$ quae sit $V$, proueniet aequatio eius formae quam hic
+tractauimus. Dum autem ibi elementum $dx$ pro constanti est habitum, ad hanc conditionem exuendam ponamus
+\[dy=pdx,\ dp=qdx,\ dq=rdx,\ dr=sdx\ \etc\]
+vt haec aequatio resultet:
+\[X=V=Ay+Bp+Cq+Dr+Es+\etc\]
+Nunc autem ob $dx=\frac{dv}v$, adipiscimur elemento $dv$ constante sumto:
+\begin{align*}
+p&=\frac{dy}{dx}=\frac{vdy}{dv}\\
+q&=\frac{dp}{dx}=\frac{vvddy}{dv^2}+\frac{vdy}{dv}\\
+r&=\frac{dq}{dx}=\frac{v^3d^3y}{dv^3}+\frac{3v^2ddy}{dv^2}+\frac{vdy}{dv}\\
+s&=\frac{dr}{dx}=\frac{v^4d^4y}{dv^4}+\frac{6v^3d^3y}{dv^3}+\frac{7vvddy}{dv^2}+\frac{vdy}{dv}\\
+t&=\frac{ds}{dx}=\frac{v^5d^5y}{dv^5}+\frac{10v^4d^4y}{dv^4}+\frac{25v^3d^3y}{dv^3}+\frac{15vvddy}{dv^2}+\frac{vdy}{dv}.
+\end{align*}
+\page[547]{525}Quare aequatio inter $v$ et $y$ erit haec
+\[\begin{array}{@{}r@{}l@{}l@{}l@{}l@{}l}
+V=Ay&{}+\dfrac{Bvdy}{dv}&{}+\dfrac{Cvvddy}{dv^2}&{}+\dfrac{Dv^3d^3y}{dv^3}&{}+\dfrac{Ev^4d^4y}{dv^4}&{}+\dfrac{Fv^5d^5y}{dv^{\sic{6}}}\\[2ex]
+&{}+C&{}+3D&{}+6E&{}+10F\\
+&{}+D&{}+7E&{}+25F\\
+&{}+E&{}+15F\\
+&{}+F
+\end{array}\]
+cuius\note{In the last denominator read $dv^5$.} integrationem hic docuimus. Imprimis autem notandum est quantitatem algebraicam $P$ hinc formandam
+\begin{align*}
+P=A+&(B+C+D+E+F)(z-1)\\
++&(C+3D+7E+15F)(z-1)(z-2)\\
++&(D+6E+25F)(z-1)(z-2)(z-3)+\etc
+\end{align*}
+ad hanc formam reduci:
+\begin{multline*}
+P=A+B(z-1)+C(z-1)^2+D(z-1)^3+E(z-1)^4\\
++F(z-1)^5+\etc
+\end{multline*}
+quae quantitas algebraica ab illa, qua in Cap.\ III.\ ad integrationem sumus vsi, hoc tantum differt, quod ibi littera $z$ id quod hic formula
+$z-1$ expressimus; ex quo etiam ambarum integratio facillime altera ad alteram reducitur.
+
+\page[580]{526}
+
+\begin{center}{\Large Conclusio Libri Primi.}\end{center}
+
+1275. Atque haec fere sunt, quae ad librum primum de Calculo Integrali pertinere sunt visa, vbi methodum tradere institui functiones vnius
+variabilis ex data quacunque differentialium cuiusque ordinis relatione inuestigandi quod opus mihi equidem ita pertractasse videor, vt vix
+quicquam eorum, quae adhuc de hoc argumento ab aliis sunt inuenta et in medium allata, sit praetermissum.
+
+\begin{center}
+[ornament]
+
+\bigskip
+\page[581]{[errata]}{\Large ERRATA TYPOGRAPHICA}\\[3pt]
+{\large VOL. II$^{\textit{di.}}$}
+\end{center}
+
+\ind{Pag.\ 6. lin.\ 9. loco quae omnia ad $dx$ reducta lege quibus omnibus ad $dx$ reductis.}
+\ind{pag.\ 12. lin.\ 7. loco $p=\int adp$ lege $y=\int adp$}
+\ind{pag.\ 14. lin.\ 14. loco colligemus lege colligimus.}
+\ind{pag.\ 17. lin.\ 9. loco forma legatur et forma.}
+\ind{pag.\ 21. lin.\ 12. loco praecedenti lege procedenti.}
+\ind{pag.\ 29. lin.\ 15. loco eandem lege eundem.}
+\ind{pag.\ 38. lin.\ 3. loco $\dfrac{-pdpdx}{1-pp}$ lege $-\dfrac{pdpdx}{1+pp}$.}
+\ind{--- --- --- lin.\ 8. --- diffentiata lege differentiata.}
+\ind{pag.\ 39. lin.\ 2. loco $\dfrac{bdq}{\rt{1+aaqq}^{\frac32}}$ lege $\dfrac{bdq}{(1+aaqq)^{\frac32}}$.}
+\ind{pag.\ 46. lin.\ 2. loco $\alpha-b=\frac1y(\beta e^{-\beta x}-ae^{-\alpha x})$\\ legatur --- --- --- ---
+$\alpha-\beta=\frac1y(be^{-\beta x}-ae^{-\alpha x})$.}
+\ind{pag.\ 50. lin.\ 10. loco $\dfrac{du(1+\rt{1+uu})}{u(uu+1)}$ lege $\dfrac{-du(1+\rt{1+uu}\supplied{)}}{u(uu+1)}$\\
+et lin.\ 11. loco $\dfrac{du(1+\rt{1+uu})}{uu(uu+1)}$ --- $\dfrac{-du(1+\rt{1+uu})}{uu(uu+1)}$\\
+vnde et his conuenienter reliqui calculi ad hoc exemplum pertinentes sunt corrigendi.}
+\ind{pag.\ 54. lin.\ 7. loco $-\text{Ang.}\cos.\dfrac{2ab+(aa+bb)\cos.\Phi\sic{)}}{aa+bb+ab.\cos.\Phi}$ lege
+$-\text{Ang.}\cos.\dfrac{2ab+(aa+bb)\cos.\Phi}{aa+bb+2ab\cos.\Phi}$.}
+\ind{pag.\ 63. lin.\ 16. loco $\alpha lx$ lege $\alpha l\dfrac xa$.}
+
+\ind{\page[582]{[errata]}pag.\ 65. lin.\ 1. loco tum lege tam.\\
+lin.\ 13. loco $\dfrac{nds}{\beta(s-n)}$ lege $\dfrac{nds}{s(s-n)}$.}
+\ind{pag.\ 66. lin.\ 12. loco $u(p-u)dp\rt{1+nu}$ lege $n(p-u)dp\rt{1+uu}$.}
+\ind{pag.\ 67. lin.\ 2. loco $\dfrac{d\omega\cos.\Phi}{\sin.\Phi\cos.\omega}$ lege $\dfrac{d\omega\cos.\Phi}{\sin.\psi\cos.\omega}$.}
+\ind{pag.\ 71. lin.\ 6. loco $\dfrac{d\Phi}{1-n\sin.\psi}$ lege $\dfrac{d\psi}{1-n\sin.\psi}$.\\
+lin.\ 9. --- tres has --- hanc.}
+\ind{pag.\ 81. lin.\ 12. loco $+yduvydx$ lege $+ydu=vydx$.}
+\ind{pag.\ 82. lin.\ 8. loco $e^{udx}(du+uudx)$ le.\ $\dfrac{e^{\int udx}(du+uudx)}{dx}$}
+\ind{pag.\ 84. lin.\ 13. loco opertet lege oportet.}
+\ind{pag.\ 91. lin.\ 7. --- $H$ = $K$}
+\ind{pag.\ 96. lin.\ 2. loco $Ce^{-\frac12A}\sin.(mx+\gamma)$ lege $Ce^{-\frac12Ax}\sin.(mx+\gamma)$.}
+\ind{pag.\ 97. lin.\ 13. loco $\displaystyle\int\frac{\alpha fe^{(g-f)x}-\beta g}{\alpha e^{(g-f)x}-\beta}dx$ lege
+$\displaystyle-\int\frac{\alpha fe^{(g-f)x}-\beta\gamma}{\alpha e^{(g-f)x}-\beta}dx$.}
+\ind{pag.\ 99. lin.\ 14. loco paraticulariter l.\ particulariter}
+\ind{pag.\ 103. lin.\ 3. loco $Pdxdu$ lege $Pdvdx$.}
+\ind{pag.\ 106. lin.\ 19. loco $\dfrac{\beta x}x$ lege $\dfrac{\beta x}\alpha$}
+\ind{pag.\ 108. lin.\ 2 loco $\alpha e^{-fg}$ lege $\alpha e^{-fx}$.}
+\ind{pag.\ 110. lin.\ 11. loco $\dfrac{e^{-2f\cos.\zeta}dx}{vv}$ lege $\dfrac{e^{-2fx\cos.\zeta}dx}{vv}$.}
+
+\ind{\page[583]{[errata]}pag.\ 111. lin.\ 16. loco vidimns lege vidimus.}
+\ind{pag.\ 112. lin.\ 15. loco scribendo $\omega$ lege scribendo $\alpha$.}
+\ind{pag.\ 113. lin.\ 6. loco ifitegrale lege integrale\\
+lin.\ 12. loco $\alpha e^{-fg}$ lege $\alpha e^{-fx}$.}
+\ind{pag.\ 126. lin.\ 3. loco $\displaystyle y=e^{(\mu-\beta)t}\int e^{(\beta-2\mu)t}dt\int\frac{e^{\mu t}Xdx}{x^n}$\\
+lege $\displaystyle y=e^{(\mu-\beta)t}\int e^{(\beta-2\mu)t}x^ndt\int\frac{e^{\mu t}Xdx}{x^n}$.}
+\ind{pag.\ 127. lin.\ 18. loco $QUdx$ lege $QUdx^2$.}
+\ind{pag.\ 130. lin.\ 15. loco $\Bigl(PP-\dfrac{3dP}{dx}+2Q\Bigr)dM$ lege $\Bigl(PP-\dfrac{5dP}{2dx}+2Q\Bigr)dM$.}
+\ind{pag.\ 134. lin.\ 5. loco $\frac14ydx\Bigl(\dfrac{\mu(\mu-1)}{xx}+\dfrac{2\mu\nu+-+\nu+4C}{x(a+x)}+\dfrac{\nu(\nu-1)}{(a+x)^2}\Bigr)$\\
+lege $\frac14ydx\Bigl(\dfrac{\mu(\mu-1)}{xx}+\dfrac{2\mu\nu+\mu+\nu+4C}{x(a+x)}+\dfrac{\nu(\nu-1)}{(a+x)^2}\Bigr)$}
+\ind{pag.\ 141. lin.\ 3. loco $-y\Bigl(d.\dfrac{dP}P-\dfrac{dPdR}{PR}+\dfrac{aaRRdx}{PP}\Bigr)^2$\\
+lege $-y\Bigl(d.\dfrac{dP}P-\dfrac{dPdR}{PR}+\dfrac{aaRRdx^2}{PP}\Bigr)$}
+\ind{pag.\ 142. lin.\ 18. loco $\dfrac{(n+1)^2aayy}{(aa+xx)^2}$ lege $\dfrac{(n-1)^2aayy}{(aa+xx)^2}$}
+\ind{pag.\ 147. lin.\ 13. loco $N$ lege $y$}
+\ind{pag.\ 152. lin.\ vlt.\ loco videantur lege videntur.}
+\ind{pag.\ 163. lin.\ 19. loco $4AAxxdx$ lege $3AAxxdx$.}
+\ind{pag.\ 167. lin.\ 5. loco $qdy$ lege $qdq$.}
+\ind{pag.\ 168. lin.\ 11. loc.\ terminarum leg.\ terminorum\\
+lin.\ 2. loco $3Ny^3dx^3dy$ lege $2Ny^3dx^3dy$}
+\ind{pag.\ 170. lin.\ 2. l.\ $4ydx^3dy(\beta2\gamma x)$ l.\ $4ydx^3dy(\beta+2\gamma x)$}
+
+\ind{\page[584]{[errata]}pag.\ 173. lin.\ 14. loco $\frac43z^{-\frac13}ddz$ lege $\frac43z^{\frac13}ddz$\\
+15. loco $\frac43z^{-\frac53}ddz$ lege $\frac43z^{\frac53}ddz$}
+\ind{pag.\ 178. lin.\ 5. loco $\dfrac{dLdy}{2L}$ lege $\dfrac{dLdy}{3L}$.}
+\ind{pag.\ 179. lin.\ 4. loco $-y^{3n}\dfrac{dS}{ax}$ lege $-y^{3n}\dfrac{dS}{dx}$.}
+\ind{pag.\ 184. lin.\ 6. loco habens lege habeat.}
+\ind{pag.\ 185. lin.\ antep.\ colllgitur lege colligitur.}
+\ind{pag.\ 190. lin.\ 2. loco $\dfrac{a\fC}{x^6}$ lege $\dfrac{a\fE}{x^6}$.}
+\ind{--- --- --- --- 11. loco $\dfrac{7a^3A}{2^2.\,3^3.\,4^2}$ lege $-\dfrac{7a^3A}{2^2.\,3^3.\,4^2}$.}
+\ind{pag.\ 193. lin.\ 3. loco difiniri lege definiri.}
+\ind{pag.\ 198. lin.\ 12. loco
+$\dfrac{-(5\lambda-4)(5\lambda-3)C}{(12\lambda-6)c}=\dfrac{-(5\lambda-2)(7\lambda-3)C}{6(2\lambda-1)c}$\\
+lege $\dfrac{-(5\lambda-2)(5\lambda-3)C}{(12\lambda-6)c}=\dfrac{-(5\lambda-2)(5\lambda-3)C}{6(2\lambda-1)c}$}
+\ind{pag.\ 204. lin.\ vlt loco $+\dfrac{i(ii-2)(i-3)}{2.\,4cctt}$ lege $+\dfrac{i(ii-1)(i-2)}{2.\,4cctt}$.}
+\ind{pag.\ 206. lin.\ 15. loco $-C\alpha\sin.bt$ lege $-\alpha\sin.bt$.}
+\ind{pag.\ 207. lin.\ 11. loco aequationem differentialem leg.\ integrale aequationis differentialis.}
+\ind{pag.\ 208. lin.\ 4. loco $-(\alpha e^{ct}+\beta e^{-ct})$ lege $-(\alpha e^{ct}-\beta e^{-ct})$.}
+\ind{--- --- --- --- 6. loco $y(\alpha e^{ct}+\beta e^{-ct})P$ l.\ $y=(\alpha e^{ct}+\beta e^{-ct})P$}
+\ind{--- --- --- --- vlt.\ loco $dQ$ lege $\dfrac{dQ}{dt}$.}
+\ind{pag.\ 209. lin.\ 3. loco $\dfrac{i(ii-1)(i-2)}{2.\,4}t^{i-2}$ lege $\dfrac{i(ii-1)(i-2)}{2.\,4c}t^{i-2}$.}
+\ind{--- --- --- --- vlt.\ loco abrumpantur l.\ abrumpuntur.}
+\ind{pag.\ 211. lin.\ 5. loco $P=\dfrac1{ct^3}+\etc$ lege $P=\dfrac1{t^3}+\etc$}
+
+\ind{\page[585]{[errata]}pag.\ 211. lin.\ penult.\ loco $\dfrac{3.\,3.\,5}{cct^8}$ lege $\dfrac{3.\,3.\,5}{cct^6}$.}
+\ind{--- --- --- --- vlt.\ loco $\dfrac{3.\,5.\,7}{c^7t^7}$ lege $\dfrac{3.\,5.\,7}{c^3t^7}$.}
+\ind{pag 212. lin.\ 3. loco $\dfrac{10}{ct^{\uncertain{5}}}$ lege $\dfrac{10}{ct^6}$.}
+\ind{pag.\ 217. lin.\ 11. loco $\dfrac1{tt}$ lege $\dfrac1{t^3}$.}
+\ind{pag.\ 218. lin.\ 5. loco $-\dfrac{3.\,5.\,7t^2}{b^2}$ lege $-\dfrac{3.\,5.\,7t^2}{b^3}$.}
+\ind{pag.\ 230. lin.\ 7. loco $2n((2n+2\lambda-1)a+e)\fC$ lege $2n((2n+2\lambda-1)a+c)\fC$.}
+\ind{pag.\ 231. lin.\ 5. loco $-4bf$ lege $-4af$.}
+\ind{pag.\ 233. lin.\ 19. loco logarithmus l.\ logarithmum}
+\ind{pag.\ 235. lin.\ 14. loco $\dfrac{548Ag^5}{1.\,7.\,27.\,64.\,125.\,n^{11}}$ lege $\dfrac{548Ag^5}{1.\,8.\,27.\,64.\,125.\,n^{11}}$.}
+\ind{--- --- --- --- penult.\ loco $+\dfrac{\alpha g^4}{1.\,4.\,9.\,16n^9}x^{4n}$ l.\ $+\dfrac{\alpha g^4}{1.\,4.\,9.\,16n^8}x^{4n}$}
+\ind{pag.\ 237. lin.\ 18. loco $\dfrac{5.\,7}{4.\,6}C$ lege $\dfrac{5.\,7}{6.\,8}C$.}
+\ind{--- --- --- lin.\ 21. loco $\dfrac{2.\,5}{4.\,6}\fC$ lege $\dfrac{3.\,5}{4.\,6}\fC$.}
+\ind{pag.\ 238. lin.\ 15. loco $n=\fA x+\etc$ lege $u=\fA x+\etc$}
+\ind{pag.\ 239. lin.\ 4. loco $6\fC$ lege $5\fC$.}
+\ind{--- --- --- lin.\ 20. loco $\fB(2.\,3b+2e+g)$ lege $\fB(2.\,3b+3e+g)$.}
+\ind{pag.\ 240. lin.\ 12. loco $bb\fB=0$ lege ob $\fB=0$.}
+\ind{pag.\ 241. lin.\ 14. loco $A=\frac12\fA$ etc.\ lege $A=-\frac12\fA$ etc.}
+\ind{pag.\ 243. lin.\ 2. loco $\dfrac{-C}{2x^2}$ lege $\dfrac{-bC}{2x^2}$.}
+\ind{pag.\ 249. lin.\ 12. loco est lege et.}
+\ind{pag.\ 250. lin.\ 12. loco $-(2(i-1)n-1)$ l.\ $-(2(i-1)n-1)b$}
+
+\ind{\page[586]{[errata]}pag.\ 253. lin.\ 7. loco ideoque lege idque.}
+\ind{--- --- --- --- 9. loco $ddy$ lege $Lddy$.}
+\ind{pag.\ 257. lin.\ 4. deleatur \textit{seu.}}
+\ind{pag.\ 266. lin.\ 20. loco $2Dx^2$ lege $2Dax^2$.}
+\ind{pag.\ 280. lin.\ 2. loco \textit{cnm} lege \textit{cum.}}
+\ind{pag.\ 281. lin.\ 9. loco adhunc lege adhuc.}
+\ind{pag.\ 283. lin.\ 12. loco $\dfrac y{du}$ lege $\dfrac{dy}{du}$.}
+\ind{pag.\ 284. lin.\ 14. loco elilicitur lege elicitur.}
+\ind{pag 286. lin.\ 19. loco etiam lege etiamsi.}
+\ind{pag.\ 287. lin.\ 6. loco $(uu+xx)^{\mu-1}$ lege $(uu+xx)^{\mu-2}$.}
+\ind{pag.\ 288. lin.\ 7. loco $(n+4\mu+2\nu+1)uu$ lege $(n+4\mu+2\nu-1)uu$.}
+\ind{--- --- --- --- 11. loco $\dfrac{(n-2\mu-1)(cc+uu)dy}{2\mu udu}$ lege $\dfrac{(n+2\mu-1)(cc+uu)dy}{2\mu udu}$.}
+\ind{pag.\ 289. lin.\ 7. loco $(cc+xx)^{\frac{\beta-1+2n-2\alpha}2}$ lege $(cc-xx)^{\frac{\beta-1+n-2\alpha}2}$\\
+lin.\ 8. loco $\beta+1+n>2\alpha$ l.\ $\beta-1+n>2\alpha$.\\
+lin.\ 15. loco §. 998. lege §. 997.}
+\ind{pag.\ 291. lin.\ vlt.\ loco $\dfrac{(n-\nu)r^{\frac{-2n+2\nu-3}{n+\nu+1}}dr}{2(n+\nu+1)}$ lege
+$\dfrac{(n-\nu)r^{\frac{-2n-2\nu-3}{n+\nu+1}}dr}{2(n+\nu+1)}$}
+
+\ind{\page[587]{[errata]}pag.\ 292. lin.\ 2. loco $aar^{\frac{-2n-2\nu+4}{n+\nu+1}}dr$ lege $aar^{\frac{-2n-2\nu-4}{n+\nu+1}}dr$}
+\ind{pag.\ 294. lin.\ 18. loco $\dfrac{ddy}{dx^2}$ lege $\dfrac{ddy}{du^2}$.}
+\ind{pag.\ 307. lin.\ 7. loco $\dfrac{(A+\alpha u)ddy}{dv^2}$ lege $\dfrac{(A+\alpha u)ddy}{du^2}$.}
+\ind{pag.\ 315. lin.\ 2. loco $D=\dfrac{2m+h}{2n+k}C$ lege $D=\dfrac{2m+h}{3n+k}C$}
+\ind{pag.\ 316. lin.\ 9. loco $\dfrac{(i-1)\mu+\eta}{i\nu+\theta}\int Pdx^{i-1}dx$ lege $\dfrac{(i-1)\mu+\eta}{i\nu+\theta}\int Px^{i-1}dx$.}
+\ind{pag.\ 318. lin.\ 3. loco $y\int x^{\frac\eta\mu-1}dx(\mu-\nu x)^{\frac{\theta\mu+\eta\nu}{\mu\nu}}$\\
+lege $y\int x^{\frac\eta\mu-1}dx(\mu-\nu x)^{\frac{\theta\mu-\eta\nu}{\mu\nu}}$.\\
+lin.\ 17. loco hoc lege hac}
+\ind{pag.\ 321. lin.\ 3. loco $-(i-1)^2nub$ lege $-(i-1)^2nnb$}
+\ind{pag.\ 322. lin.\ 11. loco §. 1064. lege §. 1063.\\
+lin.\ 16. loco $(\mu-\nu t)^{\frac{\theta\mu+\eta\nu}{\mu\nu}}$ lege $(\mu-\nu t)^{\frac{\theta\mu-\eta\nu}{\mu\nu}}$.}
+\ind{pag.\ 323. lin.\ 5. loco $\dfrac{(2\lambda-1)b+e+q}{2nb}$ lege $\dfrac{(2\lambda-1)b+e-q}{2nb}$.}
+\ind{pag.\ 324. lin.\ vlt.\ in coefficiente ipsius $M$, elidatur $+(i-1)na$.}
+\ind{pag.\ 325. lin.\ 11. loco $h=-\frac12(2\lambda-1)b-\frac12c-\frac12p$ lege $h=-\frac12(2\lambda-1)a-\frac12c-\frac12p$.}
+\ind{pag.\ 328. lin 16. deleatur \textit{ita.}}
+\ind{pag.\ 335. lin.\ 10. loco ostendum lege ostendendum}
+
+\ind{\page[588]{[errata]}pag.\ 340. lin.\ 5. loco $\dfrac D{x^\nu(n-x)^\mu}$ lege $\dfrac D{x^\nu(a-x)^\mu}$.}
+\ind{pag.\ 343. lin.\ 1. loco veniri lege venire.}
+\ind{pag.\ 344. lin penult.\ loco $y=b+\dfrac{c\Phi}{}$ lege $y=b+\dfrac{c\Phi}P$.}
+\ind{pag.\ 347. lin.\ 12. loco infinitia lege infinita.}
+\ind{pag.\ 348. lin.\ 3. loco $p=\lambda A(-a)^{\lambda-1}$ lege $p=\lambda A(x-a)^{\lambda-1}$}
+\ind{pag.\ 351. lin, 13. loco exiguae lege exigua.}
+\ind{pag.\ 352. lin.\ 15. loco difiniuimus lege definiuimus}
+\ind{pag.\ 356. lin.\ 12. loco $ddx$ lege $ddy$.}
+\ind{pag.\ 382. lin.\ 8. loco prodit lege dat.}
+\ind{pag.\ 420. lin.\ 9. loco $\dfrac{}{\alpha-\delta}$ lege $\dfrac1{\alpha-\delta}$.}
+\ind{pag.\ 423. lin.\ 6. loco $3D\nu^{\uncertain{2}}$ lege $3D\nu^2$.\note{The two exponents look alike in this list; in the text, p.~423,
+the exponent looks like a 3.}}
+\ind{pag.\ 440. lin.\ 11. loco $-4Ef^3\sin.2\theta$ l.\ $-4Ef^3\sin.3\theta$}
+\ind{pag.\ 446. lin.\ 10. loco $\pm\dfrac{n(-1)(n-2)}{1.\,2.\,3}Nf^{n-3}\cos.(n-3)\theta$\\
+lege $\pm\dfrac{n(n-1)(n-2)}{1.\,2.\,3}Nf^{n-3}\cos.(n-3)\theta$.\\
+lin.\ 11. loco $\pm\dfrac{n(-1)(n-2)}{1.\,2.\,3}$ etc.\ lege $\pm\dfrac{n(n-1)(n-2)}{1.\,2.\,3}$ etc.}
+\ind{pag.\ 449. lin.\ vlt.\ loco exposita lege exposito.}
+\ind{pag.\ 470. lin.\ 11. loco $+\dfrac{ddx}{6dx^2}$ lege $\dfrac{ddv}{6dx^2}$.}
+\ind{pag.\ 476. lin.\ 18. loco $\dfrac{d^3}{1\ldots.6c^6}$ lege $\dfrac{z^3}{1\ldots.6c^6}$.}
+\ind{pag.\ 483. lin.\ vlt.\ loco $Xx\lambda dx$ lege $Xx^\lambda dx$.}
+
+\begin{center}[ornament]\end{center}
+
+\end{document}

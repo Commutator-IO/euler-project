@@ -355,6 +355,7 @@
 | [362](transcripts/E362/E362.tex) | Corrections nécessaires pour la théorie de la déclinaison magnétique, proposée dans le XIII volume des Mémoires | Mém. Acad. Berlin 22 (1768) | 213–264 | Claude, 2026-12-24 | 56 | 12 |
 | [363](transcripts/E363/E363.tex) | Précis d'une théorie générale de la dioptrique | Mémoires de l'académie des sciences de Paris 1765 (1768) | 555–Pl. | Claude (API), 2026-12-22 | 18 | 20 |
 | [365](transcripts/E365/E365.tex) | Extraits de quelques lettres d'Euler à d'Alembert | D'Alembert, Opuscules mathématiques 4 (1768) | 342–343, 146, 162 | Claude, 2026-12-24 | 1 | 0 |
+| [366](transcripts/E366/) | Institutionum calculi integralis volumen secundum | Petropoli, Impensis Academiae Imperialis Scientiarum (1769) | 1–526 | Claude, 2026-12-24 | 209 | 24 |
 | [368](transcripts/E368/E368.tex) | De curva hypergeometrica hac aequatione expressa y = 1.2.3.....x | Novi Comm. Acad. Petrop. 13 (1769) | 3–66 | Claude, 2026-12-24 | 48 | 9 |
 | [369](transcripts/E369/E369.tex) | Quomodo numeri praemagni sint explorandi, utrum sint primi nec ne | Novi Comm. Acad. Petrop. 13 (1769) | 67–88 | Opus 5.5, 2026-12-06 | 2 | 1 |
 | [370](transcripts/E370/E370.tex) | Nova criteria radices aequationum imaginarias dignoscendi | Novi Comm. Acad. Petrop. 13 (1769) | 89–119 | Claude, 2026-12-24 | 11 | 2 |
