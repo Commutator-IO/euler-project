@@ -118,6 +118,7 @@
 | [158](transcripts/E158/E158.tex) | Observationes analyticae variae de combinationibus | Comm. Acad. Petrop. 13 (1751) | 64–93 | Claude, 2026-12-24 | 61 | 2 |
 | [160](transcripts/E160/E160.tex) | De descensu corporum super plano inclinato aspero | Commentarii acad. sc. Petrop. 13 (1751) | 197–Tab. IV | Claude (API), 2026-12-22 | 31 | 2 |
 | [161](transcripts/E161/E161.tex) | De motu corporum super plano horizontali aspero | Comm. Acad. Petrop. 13 (1751) | 220–254 | Claude, 2026-12-24 | 36 | 1 |
+| [163](transcripts/E163/E163.tex) | Methodus facilior atque expeditior integrandi formulas differentiales rationales | Comm. Acad. Petrop. 14 (1751) | 99–150 | Claude, 2026-12-24 | 35 | 4 |
 | [164](transcripts/E164/E164.tex) | Theoremata circa divisores numerorum in hac forma paa±qbb contentorum | Comm. Acad. Petrop. 14 (1751) | 151–181 | Claude, 2026-12-24 | 16 | 6 |
 | [165](transcripts/E165/E165.tex) | De motu corporum flexibilium | Commentarii academiae scientiarum Petropolitanae 14 (1751) | 182– | Claude (API), 2026-12-22 | 6 | 2 |
 | [166](transcripts/E166/E166.tex) | De reductione linearum curvarum ad arcus circulares | Novi Comm. Acad. Petrop. 2 (1751) | 3–38 | Claude, 2026-12-24 | 26 | 2 |
@@ -206,6 +207,7 @@
 | [282](transcripts/E282/E282.tex) | De resolutione aequationum cuiusvis gradus | Novi Comm. Acad. Petrop. 9 (1764) | 70–98 | Claude, 2026-12-24 | 31 | 3 |
 | [283](transcripts/E283/E283.tex) | De numeris primis valde magnis | Novi Comm. Acad. Petrop. 9 (1764) | 99–153 | Claude, 2026-12-24 | 33 | 2 |
 | [284](transcripts/E284/E284.tex) | De resolutione aequationis dy + ayy dx = bx<sup>m</sup> dx | Novi Comment. Acad. Sci. Petrop. 9 (1764) | 154–169 | Claude (API), 2026-12-22 | 12 | 15 |
+| [285](transcripts/E285/E285.tex) | Investigatio functionum ex data differentialium conditione | Novi Comm. Acad. Petrop. 9 (1764) | 170–212 | Claude, 2026-12-24 | 21 | 6 |
 | [286](transcripts/E286/E286.tex) | De motu vibratorio fili flexilis, corpusculis quotcunque onusti | Novi Comm. Acad. Petrop. 9 (1764) | 215–245 | Claude, 2026-12-24 | 40 | 3 |
 | [288](transcripts/E288/E288.tex) | Cogitationes de aggeribus construendis | Novi commentarii academiae scientiarum Petropolitanae 9, (1762/3) (1764) | 352–378 | Claude (API), 2026-12-22 | 25 | 7 |
 | [291](transcripts/E291/E291.tex) | Recherches sur la connoissance mécanique des corps | Mémoires de l'académie des sciences de Berlin 14 (1758) | 131–153 | Claude (API), 2026-12-22 | 17 | 3 |
@@ -414,6 +416,7 @@
 | [564](transcripts/E564/E564.tex) | Speculationes circa quasdam insignes proprietates numerorum | Acta Acad. Petrop. 1780: II (1784) | 18–30 | Claude (API), 2026-12-22 | 8 | 1 |
 | [565](transcripts/E565/E565.tex) | De plurimis quantitatibus transcendentibus, quas nullo modo per formulas integrales exprimere licet | Acta Acad. Petrop. 1780: II (1784) | 31–37 | Claude, 2026-12-22 | 2 | 1 |
 | [566](transcripts/E566/E566.tex) | De inductione ad plenam certitudinem evehenda | Acta Acad. Petrop. 1780: II (1784) | 38–48 | Claude (API), 2026-12-22 | 3 | 1 |
+| [567](transcripts/E567/E567.tex) | Dilucidationes de motu chordarum inaequaliter crassarum | Acta Acad. Petrop. 1780: II (1784) | 99–132 | Claude, 2026-12-24 | 25 | 2 |
 | [568](transcripts/E568/E568.tex) | De motu penduli circa axem cylindricum, fulcro datae figurae incumbentem, mobilis. Remota frictione | Acta Acad. Petrop. 1780: II (1784) | 133–163 | Claude, 2026-12-24 | 26 | 10 |
 | [569](transcripts/E569/E569.tex) | De motu penduli circa axem cylindricum, fulcro datae figurae incumbentem, mobilis. Habita frictionis ratione | Acta Acad. Petrop. 1780: II (1784) | 164–174 | Claude (API), 2026-12-22 | 7 | 4 |
 | [570](transcripts/E570/E570.tex) | De inventione longitudinis locorum ex observata lunae distantia a quadam stella fixa cognita | Acta Acad. Petrop. 1780: II (1783) | 301–307 | Claude, 2026-12-22 | 3 | 0 |
@@ -445,6 +448,7 @@
 | [599](transcripts/E599/E599.tex) | Solutio quaestionis ad calculum probabilitatis pertinentis: Quantum duo coniuges persolvere debeant, ut suis haeredibus post utriusque mortem certa argenti summa persolvatur | Opuscula analytica 2 (1785) | 315–330 | Claude, 2026-12-23 | 14 | 1 |
 | [600](transcripts/E600/E600.tex) | Solutio quarundam quaestionum difficiliorum in calculo probabilium | Opuscula analytica 2 (1785) | 331–346 | Claude, 2026-12-23 | 14 | 3 |
 | [601](transcripts/E601/E601.tex) | De symptomatibus quatuor punctorum, in eodem plano sitorum | Acta academiae scientiarum Petropolitanae 1782: I (1786) | 3–18 | Claude (API), 2026-12-22 | 11 | 1 |
+| [603](transcripts/E603/E603.tex) | De descensu baculi super hypomochlio cylindrico fixo delabentis | Acta Acad. Petrop. 1782: I (1786) | 117–156 | Claude, 2026-12-24 | 33 | 2 |
 | [604](transcripts/E604/E604.tex) | De traiectoriis reciprocis tam rectangulis quam obliquangulis | Acta Acad. Petrop. 1782: II (1786) | 3–33 | Claude, 2026-12-24 | 26 | 1 |
 | [605](transcripts/E605/E605.tex) | De miris proprietatibus curvae elasticae sub aequatione y = ∫ xx dx / √(1 − x⁴) contentae | Acta Acad. Petrop. 1782: II (1786) | 34–61 | Claude, 2026-12-24 | 16 | 3 |
 | [606](transcripts/E606/E606.tex) | Speculationes super formula integrali ∫(x<sup>n</sup>dx)/√(aa–2bx+cxx), ubi simul egregiae observationes circa fractiones continuas occurrunt | Acta Acad. Petrop. 1782: II (1786) | 62–84 | Claude (API), 2026-12-22 | 8 | 9 |
