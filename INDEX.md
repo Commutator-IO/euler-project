@@ -103,6 +103,7 @@
 | [135](transcripts/E135/E135.tex) | Variae demonstrationes geometriae | Novi Comm. Acad. Petrop. 1 (1750) | 49–66 | Claude, 2026-12-22 | 7 | 0 |
 | [136](transcripts/E136/E136.tex) | De propagatione pulsuum per medium elasticum | Novi Comm. Acad. Petrop. 1 (1750) | 67–105 | Claude, 2026-12-24 | 32 | 0 |
 | [137](transcripts/E137/E137.tex) | Examen artificii navis a principio motus interno propellendi | Novi Commentarii Acad. Petrop. 1 (1750) | 106– | Claude (API), 2026-12-22 | 9 | 7 |
+| [138](transcripts/E138/E138.tex) | De motu nodorum lunae eiusque inclinationis ad eclipticam variatione | Novi Comm. Acad. Petrop. 1 (1750) | 387–427 | Claude, 2026-12-24 | 45 | 2 |
 | [139](transcripts/E139/E139.tex) | Quantum motus terrae a luna perturbeter accuratius inquiritur | Novi commentarii academiae scientiarum Petropolitanae 1, 1747/8 (1750) | 428–443 | Claude (API), 2026-12-22 | 10 | 0 |
 | [140](transcripts/E140/E140.tex) | Sur la vibration des cordes | Mémoires de l'académie des sciences de Berlin [4] (1748), 1750 | 69–85 | Claude (API), 2026-12-22 | 10 | 3 |
 | [141](transcripts/E141/E141.tex) | Sur l'accord des deux dernières éclipses du soleil et de la lune avec mes tables, pour trouver les vrais momens des pléni-lunes et novi-lunes | Mém. Acad. Berlin 4 (1750) | 86–98 | Claude, 2026-12-22 | 26 | 0 |
@@ -169,6 +170,7 @@
 | [218](transcripts/E218/E218.tex) | Brief von L. Euler an E. Pontoppidan vom 11. Mai 1754 | Bullet. d. sc. mathem. 32 (1879) | 26–32 | Claude (API), 2026-12-22 | 0 | 0 |
 | [220](transcripts/E220/E220.tex) | Réflexions sur un problème de geométrie traité par quelques geométres et qui est néanmoins impossible | Mémoires de l'académie des sciences de Berlin [10] (1756) | 173–199 | Claude (API), 2026-12-22 | 6 | 4 |
 | [221](transcripts/E221/E221.tex) | Recherches physiques sur la diverse réfrangibilité des rayons de lumière | Mémoires de l'académie des sciences de Berlin [10] (1756) | 200–226 | Claude (API), 2026-12-22 | 5 | 1 |
+| [223](transcripts/E223/E223.tex) | De la variation de la latitude des étoiles fixes et de l'obliquité de l'écliptique | Mém. Acad. Berlin 10 (1756) | 296–336 | Claude, 2026-12-24 | 28 | 0 |
 | [224](transcripts/E224/E224.tex) | Avertissement | Mém. Acad. Berlin 10 (1756) | 346 | Claude, 2026-12-22 | 2 | 0 |
 | [226](transcripts/E226/E226.tex) | Principes généraux du mouvement des fluides | Mém. Acad. Sci. Berlin 11 (1757) | 274–315 | Claude, 2026-12-24 | 28 | 0 |
 | [228](transcripts/E228/E228.tex) | De numeris, qui sunt aggregata duorum quadratorum | Novi Comm. Acad. Petrop. 4 (1758) | 3–40 | Claude, 2026-12-24 | 13 | 0 |
