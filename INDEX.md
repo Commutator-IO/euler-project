@@ -68,6 +68,7 @@
 | [83](transcripts/E083/E083.tex) | Sur quelques proprietés des sections coniques, qui conviennent à une infinité d'autres lignes courbes | Mém. Acad. Sci. Berlin 1 (1746) | 71–98 | Opus 5.6, 2026-12-22 | 54 | 1 |
 | [84](transcripts/E084/E084.tex) | Leonhardi Euleri animadversio ad libri praecedentis sec. 83 et seq. de curvis elasticis | Nova Acta Eruditorum (1746) | 92–95 | Opus 5.6, 2026-12-22 | 2 | 0 |
 | [85](transcripts/E085/E085.tex) | Solutio problematis catoptrici in his actis A. 1745 Mense Septembri P. I pag. 523 propositi | Nova Acta Eruditorum (1746) | 230–233 | Opus 5.6, 2026-12-22 | 0 | 0 |
+| [89](transcripts/E089/E089.tex) | De relaxatione motus planetarum | Opuscula varii argumenti 1 (1746) | 245–276 | Claude, 2026-12-24 | 18 | 3 |
 | [90](transcripts/E090/E090.tex) | Enodatio quaestionis utrum materiae facultas cogitandi tribui possit necne | Opuscula varii argumenti 1 (1746) | 277–286 | Claude, 2026-12-22 | 0 | 1 |
 | [91](transcripts/E091/E091.tex) | Recherches physiques sur la nature des moindres parties de la matière | Opuscula varii argumenti 1 (1746) | 287–300 | Claude, 2026-12-22 | 5 | 9 |
 | [93](transcripts/E093/E093.tex) | Disquisitio de bilancibus | Comm. Acad. Petrop. 10 (1747) | 3–18 | Claude, 2026-12-22 | 7 | 0 |
@@ -263,6 +264,7 @@
 | [363](transcripts/E363/E363.tex) | Précis d'une théorie générale de la dioptrique | Mémoires de l'académie des sciences de Paris 1765 (1768) | 555–Pl. | Claude (API), 2026-12-22 | 18 | 20 |
 | [369](transcripts/E369/E369.tex) | Quomodo numeri praemagni sint explorandi, utrum sint primi nec ne | Novi Comm. Acad. Petrop. 13 (1769) | 67–88 | Opus 5.5, 2026-12-06 | 2 | 1 |
 | [370](transcripts/E370/E370.tex) | Nova criteria radices aequationum imaginarias dignoscendi | Novi Comm. Acad. Petrop. 13 (1769) | 89–119 | Claude, 2026-12-24 | 11 | 2 |
+| [373](transcripts/E373/E373.tex) | Investigatio accuratior phaenomenorum quae in motu terrae diurno a viribus coelestibus produci possunt | Novi Comm. Acad. Petrop. 13 (1769) | 202–241 | Claude, 2026-12-24 | 19 | 0 |
 | [376](transcripts/E376/E376.tex) | Considérations sur les difficultés qu'on rencontre dans l'exécution des verres objectifs délivrés de toute confusion | Mémoires de l'académie des sciences de Berlin 18 (1769) | 117–142 | Claude (API), 2026-12-22 | 10 | 1 |
 | [378](transcripts/E378/E378.tex) | Recherches sur un autre construction des télescopes à réflexion | Mémoires de l'académie des sciences de Berlin 18 (1769) | 185–Pl. VI | Claude (API), 2026-12-22 | 2 | 2 |
 | [379](transcripts/E379/E379.tex) | Sur la confusion que cause dans les instrumens dioptriques la diverse réfrangibilité des rayons | Mém. Acad. Berlin 18 (1769) | 195–225 | Claude, 2026-12-24 | 11 | 4 |
