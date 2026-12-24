@@ -203,6 +203,7 @@
 | [242](transcripts/E242/E242.tex) | Demonstratio theorematis Fermatiani omnem numerum sive integrum sive fractum esse summam quatuor pauciorumve quadratorum | Novi Comm. Acad. Petrop. 5 (1760) | 13–58 | Claude, 2026-12-24 | 20 | 3 |
 | [243](transcripts/E243/E243.tex) | Observatio de summis divisorum | Novi Commentarii Acad. Petrop. 5 (1760) | 59–74 | Claude (API), 2026-12-22 | 5 | 4 |
 | [244](transcripts/E244/E244.tex) | Demonstratio theorematis circa ordinem in summis divisorum observatum | Novi Comm. Acad. Petrop. 5 (1760) | 75–83 | Claude, 2026-12-22 | 10 | 2 |
+| [245](transcripts/E245/E245.tex) | De methodo Diophanteae analoga in analysi infinitorum | Novi Comm. Acad. Petrop. 5 (1760) | 84–144 | Claude, 2026-12-24 | 43 | 8 |
 | [246](transcripts/E246/E246.tex) | Subsidium calculi sinuum | Novi Comm. Acad. Petrop. 5 (1760) | 164–204 | Claude, 2026-12-24 | 35 | 1 |
 | [247](transcripts/E247/E247.tex) | De seriebus divergentibus | Novi Comm. Acad. Petrop. 5 (1760) | 205–237 | Claude, 2026-12-24 | 22 | 5 |
 | [248](transcripts/E248/E248.tex) | De cochlea Archimedis | Novi Comm. Acad. Petrop. 5 (1760) | 259–298 | Claude, 2026-12-24 | 49 | 3 |
@@ -308,6 +309,7 @@
 | [359](transcripts/E359/E359.tex) | Construction des objectifs composés de deux différentes sortes de verre qui ne produisent aucune confusion, ni par leur ouverture, ni par la différente réfrangibilité des rayons, avec la manière la plus avantageuse d'en faire des lunettes | Mém. Acad. Berlin 22 (1768) | 119–170 | Claude, 2026-12-24 | 31 | 1 |
 | [360](transcripts/E360/E360.tex) | Construction des objectifs composés, propres à détruire toute la confusion dans les lunettes | Mém. Acad. Berlin 22 (1768) | 171–201 | Claude, 2026-12-24 | 16 | 10 |
 | [361](transcripts/E361/E361.tex) | Réfléxions sur la manière d'examiner la réfraction du verre par le moyen des prismes | Mémoires de l'académie des sciences de Berlin [22] (1768) | 202–212 | Claude (API), 2026-12-22 | 5 | 1 |
+| [362](transcripts/E362/E362.tex) | Corrections nécessaires pour la théorie de la déclinaison magnétique, proposée dans le XIII volume des Mémoires | Mém. Acad. Berlin 22 (1768) | 213–264 | Claude, 2026-12-24 | 52 | 8 |
 | [363](transcripts/E363/E363.tex) | Précis d'une théorie générale de la dioptrique | Mémoires de l'académie des sciences de Paris 1765 (1768) | 555–Pl. | Claude (API), 2026-12-22 | 18 | 20 |
 | [369](transcripts/E369/E369.tex) | Quomodo numeri praemagni sint explorandi, utrum sint primi nec ne | Novi Comm. Acad. Petrop. 13 (1769) | 67–88 | Opus 5.5, 2026-12-06 | 2 | 1 |
 | [370](transcripts/E370/E370.tex) | Nova criteria radices aequationum imaginarias dignoscendi | Novi Comm. Acad. Petrop. 13 (1769) | 89–119 | Claude, 2026-12-24 | 11 | 2 |
