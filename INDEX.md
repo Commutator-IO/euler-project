@@ -118,6 +118,7 @@
 | [172](transcripts/E172/E172.tex) | De la parallaxe de la lune tant par rapport à sa hauteur qu'à son azimuth, dans l'hypothèse de la terre sphéroidique | Mémoires de l'académie des sciences de Berlin 5 (1751) | 326–338 | Claude (API), 2026-12-22 | 11 | 3 |
 | [173](transcripts/E173/E173.tex) | Nova methodus inveniendi trajectorias reciprocas algebraicas | Opuscula varii argumenti 3 (1751) | 54–87 | Claude, 2026-12-24 | 16 | 3 |
 | [175](transcripts/E175/E175.tex) | Découverte d'une loi tout extraordinaire des nombres, par rapport à la somme de leurs diviseurs | Opera postuma 1 (1862); first in Bibliothèque impartiale 3 (1751), 10–31 | 76–84 | Claude, 2026-12-23 | 3 | 0 |
+| [177](transcripts/E177/E177.tex) | Découverte d'un nouveau principe de mécanique | Mém. Acad. Berlin 6 (1752) | 185–217 | Claude, 2026-12-24 | 7 | 1 |
 | [178](transcripts/E178/E178.tex) | Réflexions sur les divers dégrés de lumière du soleil et des autres corps célestes | Mém. Acad. Berlin 6 (1752) | 280–310 | Claude, 2026-12-24 | 16 | 0 |
 | [179](transcripts/E179/E179.tex) | Recherches sur l’effet d’une machine hydraulique proposée par Mr. Segner professeur à Göttingue | Mém. Acad. Berlin 6 (1752) | 311–354 | Claude, 2026-12-24 | 38 | 0 |
 | [180](transcripts/E180/E180.tex) | Avertissement au sujet des Recherches sur la Précession des Équinoxes | Mémoires de l'académie des sciences de Berlin 6 (1752) | 412–412 | Claude (API), 2026-12-22 | 0 | 0 |
@@ -216,6 +217,7 @@
 | [334](transcripts/E334/E334.tex) | Recherches générales sur la mortalité et la multiplication du genre humain | Mémoires de l'académie des sciences de Berlin 16 (1767) | 144–164 | Claude (API), 2026-12-22 | 12 | 7 |
 | [335](transcripts/E335/E335.tex) | Sur les rentes viagères | Mémoires de l'académie des sciences de Berlin [16] (1767) | 165–175 | Claude (API), 2026-12-22 | 3 | 5 |
 | [337](transcripts/E337/E337.tex) | Probleme. Un corps étant attiré en raison réciproque quarrée des distances vers deux points fixes donnés trouver les cas où la courbe décrite par ce corps sera algébrique | Mémoires de l'académie des sciences de Berlin 16 (1767) | 228–249 | Claude (API), 2026-12-22 | 20 | 4 |
+| [338](transcripts/E338/E338.tex) | Sur la probabilité des séquences dans la lotterie génoise | Mém. Acad. Berlin 21 (1767) | 191–230 | Claude, 2026-12-24 | 11 | 1 |
 | [339](transcripts/E339/E339.tex) | Sur le mouvement d'une corde, qui au commencement n'a été ébranlée que dans une partie | Mém. Acad. Berlin 21 (1767) | 307–334 | Claude, 2026-12-24 | 10 | 5 |
 | [340](transcripts/E340/E340.tex) | Éclaircissemens plus détaillés sur la génération et la propagation du son, et sur la formation de l'écho | Mém. Acad. Berlin 21 (1767) | 335–363 | Claude, 2026-12-24 | 12 | 2 |
 | [345](transcripts/E345/E345.tex) | Integratio aequationis dx/√(A+Bx+Cx²+Dx³+Ex⁴) = dy/√(A+By+Cy²+Dy³+Ey⁴) | Novi Comm. Acad. Petrop. 12 (1768) | 3–16 | Claude, 2026-12-23 | 4 | 3 |

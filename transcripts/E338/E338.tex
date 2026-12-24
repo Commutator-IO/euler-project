@@ -1,0 +1,959 @@
+% Transcription — Leonhard Euler, E338, « Sur la probabilité des séquences dans la lotterie génoise », Mémoires de
+% l'académie des sciences de Berlin 21 (written 1767, publ. 1767), pp. 191–230; Opera Omnia I.7, pp. 113–152 (Euler
+% Archive page, read 2026-12-24; it also lists an English file, E338en.pdf, not consulted).
+% From the scan of the original printing: Euler Archive,
+% https://scholarlycommons.pacific.edu/euler-works/338/ (archives/E338.pdf, 40 PDF pages: PDF p. n = p. n+190; order and
+% numbers checked on the running heads; no page missing).
+% Pass: Claude, 2026-12-24 — one reading and one second reading of every page image, text, accents, punctuation and
+% formulas (2 corrections); unchecked by a human.
+% Normalised: long s; words broken across lines and pages joined; the form of beta like a closed 6 as beta; rows of
+% leader dots shortened; the full stops between factors set as dots; some long formulas displayed instead of run on.
+% Otherwise as printed: the accents are uneven (premiere, espece, probleme).
+% Checked by complete enumeration of all drawings of m = 1 to 7 numbers out of n = m to 16: the general formula of §. 24
+% for every species, hence the formulas of §§. 7, 12, 15, 21, 22, 28; the sums by number of parts k of §. 26; the
+% probability of no sequence of §. 27. Checked with exact fractions: every number of §. 18, and the number of partitions
+% in §. 25; 5940 on p. 214 is a rounding of 5942.
+% Checked with sympy, exact: the intermediate polynomials of §§. 6, 11, 14, and the formulas of §§. 16, 17.
+% Not checked: the Opera Omnia text and the translation.
+% A slip that may be Euler's own: p. 194, §. 4, « parier 1 contre 44, qu'il n'y aura point de séquence » has the odds
+% inverted (the probability just given is 44/45).
+% Misprints kept with sic, with a note: p. 191 (SÉQENCES), p. 192 (qu'elle; ou for &), p. 195 (2, 3 for 2. 3), p. 199
+% (= for +), p. 201 (n-4 for n-3), p. 207 (n-a-3, n-a-4 for n-a-4, n-a-5), p. 211 (§. 15 twice), p. 217 (nous wanting),
+% p. 220 (est wanting). On p. 211, last line of the table, the bracket wanting after n-7 is supplied, and marked so.
+% Scan: page images of 600 x 743 pixels only; the small figures of the fractions on pp. 213, 214 are clogged and were
+% settled by the calculation; one, on p. 214, is marked uncertain.
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\enestrom{338}
+\worktitle{Sur la probabilité des séquences dans la lotterie génoise}
+\source{Mémoires de l'académie des sciences de Berlin 21 (1767)}
+\pages{191}{230}
+\babelprovide[import]{french}
+\newcommand{\pb}[1]{\begin{center}{\large #1}\end{center}}
+\newcommand{\co}[1]{\begin{center}\textsc{#1}\end{center}}
+\newcommand{\rem}{\begin{center}\textsc{Remarque.}\end{center}}
+\newcommand{\es}[2]{\begin{center}\textit{#1 Espece.}\quad $#2$\end{center}}
+\setlength{\jot}{6pt}
+\setlength{\lineskip}{3pt}
+\setlength{\lineskiplimit}{2pt}
+\allowdisplaybreaks
+\raggedbottom
+\emergencystretch=3em
+\begin{document}
+\selectlanguage{french}
+\page[1]{191}\begin{center}
+{SUR}\\[3pt]
+{\LARGE LA PROBABILITÉ}\\[4pt]
+{\large DES \sic{SÉQENCES} DANS LA LOTTERIE GÉNOISE}\note{Read SÉQUENCES.}\\[4pt]
+{\small PAR} M. EULER.
+\end{center}
+
+\noindent Depuis l'établissement d'une telle Lotterie dans cette ville, tous les arrangemens en sont si généralement connus, qu'il
+seroit tout à fait superflu d'en donner une description. Aussi la plûpart des questions qu'on peut former sur la probabilité des
+événemens qui ont lieu dans cette Lotterie, ne sont plus inconnues, vû que leur solution se déduit aisement des principes établis dans
+la science des probabilités. Mais, quand on demande la probabilité des \textit{séquences}, qui peuvent se trouver dans les cinq nombres
+qu'on tire chaque fois, la question est si difficile qu'on rencontre les plus grands obstacles pour parvenir à la solution. Or on nomme
+\textit{séquence}, quand deux ou plusieurs des cinq nombres qu'on tire chaque fois, se suivent immédiatement selon l'ordre naturel des
+nombres: d'où l'on comprend ce qu'il faut entendre sous une séquence de deux ou trois, ou quatre, ou de tous les cinq nombres. Ainsi,
+quand parmi les cinq nombres tirés il y a, par exemple, ces deux 7 \& 8, c'est une séquence de 2: s'il y avoit ces trois nombres 25, 26,
+27, ce seroit une séquence de trois: \& ainsi de plusieurs. On pourroit penser que, puisqu'il n'y a dans cette Lotterie que 90 nombres,
+il conviendroit de regarder ces deux 90 \& 1 comme une séquence de deux, mais il est plus naturel de les en exclure, \& de s'en tenir
+uniquement à l'ordre naturel des nombres.
+
+\page[2]{192}Or il est bon de rendre cette question plus générale, \& partant je supposerai, qu'au lieu de 90 billets il y a en tout $n$
+billets marqués des nombres $1,2,3,4,.....n$, \& qu'on en tire au hazard un nombre quelconque qui soit $=m$. Cela posé, on demande
+\sic{qu'elle}\note{Read \emph{quelle}.} est la probabilité qu'il se trouve parmi ces $m$ nombres tirés, ou une séquence de deux, ou une
+de trois, ou une de quatre, \&c. ou même à la fois deux séquences de deux, ou une de deux \sic{ou}\note{The sense asks for
+\emph{\&}.} une de trois, \&c. ou enfin qu'il ne s'y trouve point du tout de séquences? Voilà donc plusieurs questions que chaque cas
+fournit, dont le nombre sera d'autant plus grand, que le nombre des billets tirés $m$ sera grand. Mais, pour parvenir à la solution de
+toutes ces questions, il est absolument nécessaire de commencer par le cas $m=2$, où l'on ne tire des $n$ billets que deux: de là je
+passerai à celui où l'on en tire 3, de sorte que $m=3$, ensuite à ceux où $m=4$, \& $m=5$, \& $m=6$, \&c. jusques où les difficultés du
+calcul me permettront de pousser ces recherches.
+
+\pb{PROBLEME I.}
+
+1. \textit{Le nombre des billets marqués des nombres 1, 2, 3, 4, \&c. étant $=\mathrm n$, quand on en tire deux billets, quelle est la
+probabilité, qu'il y aura une séquence, ou non?}
+
+\pb{\textit{SOLUTION.}}
+
+On sait que le nombre de tous les cas possibles, qui peuvent avoir lieu dans les deux nombres tirés, est $=\dfrac{n(n-1)}{1\cdot2}$, où
+l'on ne regarde point à l'ordre de ces deux nombres, de sorte que, par exemple, les nombres tirés 7 \& 10 font le même cas que s'ils
+étoient tirés 10 \& 7. Dans ce nombre des cas $\dfrac{n(n-1)}{1\cdot2}$ sont compris tant ceux où il y a une séquence, que ceux où il n'y
+en a point. Or il est aisé de faire le dénombrement de tous les cas qui \page[3]{193}renferment une séquence, qui sont: $1,2$; $2,3$;
+$3,4$; $4,5$; \&c. jusqu'au dernier $(n-1),n$; dont le nombre est évidemment $=n-1$. Mais la probabilité d'un événement quelconque est
+exprimée par une fraction, dont le numérateur est le nombre des cas où cet événement arrive, \& le dénominateur est le nombre de tous les
+cas possibles, d'où l'on tire la probabilité, que les deux nombres tirés renferment une séquence $=\dfrac{2(n-1)}{n(n-1)}=\dfrac2n$. Donc,
+qu'il n'y ait point de séquence, la probabilité sera $=\dfrac{n-2}{n}$.
+
+\co{Corollaire I.}
+
+2. Donc la multitude des nombres qui se suivent dans leur ordre naturel, étant $=n$, si l'on en tire deux, de sorte que le nombre de tous
+les cas possibles est $\dfrac{n(n-1)}{1\cdot2}$, le nombre des cas qui contiennent une séquence est $=n-1$, \& le nombre des cas, qui n'en
+ont point $=\dfrac{(n-1)(n-2)}{1\cdot2}$.
+
+\co{Corollaire II.}
+
+3. Et partant la probabilité que les deux nombres tirés renferment une séquence, est $=\dfrac{2(n-1)}{n(n-1)}=\dfrac2n$; \& la probabilité
+que les deux nombres tirés ne donnent point de séquence, est $=\dfrac{(n-1)(n-2)}{n(n-1)}=\dfrac{n-2}{n}$.
+
+\co{Corollaire III.}
+
+4. Donc, si le nombre des billets $n$ étoit 90, \& qu'on n'en tirât que deux, la probabilité d'une séquence seroit $=\frac1{45}$; \& celle
+\page[4]{194}qu'il n'y eût point de séquence $=\frac{44}{45}$. Ou bien on pourroit parier \sic{1 contre 44}, qu'il n'y aura point de
+séquence.\note{The odds are the other way round: 44 to 1 that there will be no sequence, 1 to 44 that there will be one.}
+
+\rem
+
+5. Il est évident que le nombre des cas qui donnent une séquence, étant ajouté au nombre des cas qui n'en donnent point, doit produire le
+nombre de tous les cas possibles, qui est $=\dfrac{n(n-1)}{1\cdot2}$: \& de là j'ai conclu que, puisque le nombre des cas d'une séquence
+étoit $=n-1$, le nombre des cas contraires devoit être $=\dfrac{(n-1)(n-2)}{1\cdot2}$. Mais on peut aussi trouver le même nombre par le
+dénombrement actuel: qu'on suppose l'un des nombres tirés $a$, \& puisque l'autre ne sauroit être, ni $a-1$, ni $a+1$, il doit être un des
+autres dont le nombre est $=n-3$, de sorte que chaque nombre donne $n-3$ cas, d'où le nombre de tous les cas seroit $=n(n-3)$; mais il faut
+considérer que, si l'on prend pour $a$, ou le premier 1, ou le dernier $n$, le nombre des cas devient d'une unité plus grand, puisque dans
+le premier cas le nombre $a-1$, \& dans l'autre le nombre $a+1$ ne donne point d'exclusion. Par conséquent le nombre trouvé $n(n-3)$ doit
+être augmenté de deux, d'où il devient $=nn-3n+2=(n-1)(n-2)$. Mais ici chaque cas est compté deux fois, puisque posant les deux nombres
+tirés $a$ \& $b$, ce même cas est rapporté tant au nombre $a$ qu'au nombre $b$: d'où je conclus que le nombre des cas exempts de séquence
+n'est que la moitié de $(n-1)(n-2)$, \& partant $=\dfrac{(n-1)(n-2)}{1\cdot2}$. J'ai ajouté exprès cette opération pour mieux faire connoitre
+les précautions qu'il faut prendre dans la suite.
+
+\page[5]{195}\pb{PROBLEME II.}
+
+6. \textit{Le nombre des billets marqués des nombres naturels 1, 2, 3, 4, \&c. étant quelconque $=\mathrm n$, si l'on en tire trois au
+hazard, trouver toutes les probabilités à l'égard des séquences.}
+
+\pb{\textit{SOLUTION.}}
+
+Il y a ici trois cas à développer par rapport aux séquences, que je représenterai de la maniere suivante:
+
+I. $a$, $a+1$, $a+2$, ce qui est une séquence de trois.
+
+II. $a$, $a+1$, $b$, ce qui marque une séquence de deux, le troisieme nombre $b$ n'étant ni $a+2$ ni $a-1$.
+
+III. $a$, $b$, $c$ où les nombres $a$, $b$, $c$, ne renferment aucune séquence.
+
+\noindent Ces trois cas ensemble doivent produire tous les cas possibles, dont le nombre est $=\dfrac{n(n-1)(n-2)}{1\cdot2\cdot3}$. Faisons
+donc le dénombrement de tous les cas de chacune de ces trois especes.
+
+Pour la premiere $a$, $a+1$, $a+2$, le dénombrement est le plus aisé, puisque tous ces cas sont
+\[
+(1,2,3),\ (2,3,4),\ (3,4,5)\ \text{\&c. jusqu'au dernier }(n-2,n-1,n)
+\]
+dont le nombre est $=n-2$; \& partant la probabilité qu'une séquence de trois ait lieu $=\dfrac{\sic{$2,3$}}{n(n-1)}$.\note{Read
+$2\cdot3$.}
+
+Pour la seconde espece $a$, $a+1$, $b$ nous n'avons qu'à considérer toutes les séquences de deux, qui sont au nombre de $n-1$; \& à remarquer
+que chacune reçoit encore un des autres nombres à l'exception des quatre $a-1$, $a$, $a+1$, $a+2$, de sorte que le nombre des valeurs de $b$
+seroit $n-4$. Mais il faut considérer que pour la premiere séquence $1,2$ \& la derniere $n-1,n$ le nombre \page[6]{196}des valeurs de $b$ est
+$n-3$, \& partant le nombre de tous les cas est $(n-1)(n-4)+2=nn-5n+6=(n-2)(n-3)$; lequel nombre est déjà juste, puisqu'aucun de ces cas ne se
+rencontre deux fois. Donc la probabilité que cette espece arrive est $=\dfrac{2\cdot3(n-3)}{n(n-1)}$.
+
+Pour la troisieme espece $a$, $b$, $c$, prenant le nombre $a$ à volonté, les deux autres $b$ \& $c$ doivent être pris de cette série interrompue
+de nombres:
+\[
+1\,.\,2\,.\,3\,....\,a-2\ \Big|\ a+2,\ a+3,\ a+4\,.....\,n
+\]
+où le nombre des termes de la premiere partie est $=a-2$, \& de l'autre $=n-a-1$; mais en sorte que $b$ \& $c$ ne fassent pas une séquence.
+Supposons que tous les deux soient pris de la premiere partie, dont le nombre de termes est $=a-2$; \& puisque la série des nombres
+$1,2,3,4....n$ fournit $\dfrac{(n-1)(n-2)}{1\cdot2}$ combinaisons de deux sans séquence, le nombre de ces cas est
+$=\dfrac{(a-3)(a-4)}{1\cdot2}$. De la même maniere, si tous les deux sont pris de l'autre partie $a+2$, $a+3$, \dots\ $n$, dont le nombre de
+termes est $=n-a-1$, le nombre des cas est $=\dfrac{(n-a-2)(n-a-3)}{1\cdot2}$. Or, si l'on prend l'un de la premiere, \& l'autre de la seconde
+partie, chaque combinaison est exemte de séquence, \& partant le nombre des cas sera $=(a-2)(n-a-1)$, d'où le nombre de tous les cas pour chaque
+nombre $a$ sera:
+\[
+\frac{(a-3)(a-4)+(n-a-2)(n-a-3)+2(a-2)(n-a-1)}{1\cdot2}
+\]
+qui se réduit à $\dfrac{nn-9n+22}{2}$. Mais ce dénombrement n'a pas \page[7]{197}lieu lorsque le nombre $a$ est ou 1, ou 2, ou $n$ ou $n-1$,
+qu'il faut considérer séparément. Ayant donc lieu pour $n-4$ valeurs de $a$, le nombre des cas sera $=\dfrac{(n-4)(nn-9n+22)}{2}$. Or les deux
+cas $a=1$ \& $a=n$ donnent chacun tant de cas $\dfrac{(n-3)(n-4)}{2}$, \& les deux cas $a=2$ \& $a=n-1$ donnent chacun $\dfrac{(n-4)(n-5)}{2}$:
+donc le nombre des cas qui répondent à ces quatre valeurs ensemble sera
+\[
+\frac{2(n-3)(n-4)}{2}+\frac{2(n-4)(n-5)}{2}=\frac{2(n-4)(2n-8)}{2}=\frac{(n-4)(4n-16)}{2}
+\]
+qui étant joint au nombre précédent produit
+\[
+\frac{(n-4)(nn-5n+6)}{2}=\frac{(n-2)(n-3)(n-4)}{1\cdot2}.
+\]
+Enfin il faut observer que chaque triade de nombres $a$, $b$, $c$, est comptée ici trois fois, puisque chacun peut tenir lieu de $a$, \& partant
+le juste nombre de tous les cas de cette troisieme espece se réduit à $\dfrac{(n-2)(n-3)(n-4)}{1\cdot2\cdot3}$. D'où la probabilité que, parmi
+les trois nombres tirés il n'y ait aucune séquence,
+\[
+\text{sera}=\frac{(n-2)(n-3)(n-4)}{n(n-1)(n-2)}=\frac{(n-3)(n-4)}{n(n-1)}.
+\]
+
+\co{Coroll. I.}
+
+7. Ayant donc trois especes à considérer, quand on tire trois de $n$ billets, qui sont I. $a$, $a+1$, $a+2$\quad II. $a$, $a+1$, $b$
+\page[8]{198}\& III. $a$, $b$, $c$, le nombre des cas pour chacune de ces especes est:
+\[
+\begin{array}{l@{\qquad}l@{\quad\ldots\quad}l}
+\text{Pour la premiere,}&a,\ a+1,\ a+2&n-2\\[4pt]
+\text{Pour la seconde,}&a,\ a+1,\ b&\dfrac{2(n-2)(n-3)}{1\cdot2}\\[10pt]
+\text{Pour la troisieme,}&a,\ b,\ c,&\dfrac{(n-2)(n-3)(n-4)}{1\cdot2\cdot3}
+\end{array}
+\]
+
+\co{Coroll. II.}
+
+8. Donc, pour qu'il se trouve dans les trois nombres tirés une séquence de trois $a$, $a+1$, $a+2$, la probabilité est
+$=\dfrac{2\cdot3}{n(n-1)}$.
+
+\noindent Pour qu'il ne s'y trouve qu'une séquence de deux, la probabilité est $=2\cdot\dfrac{3(n-3)}{n(n-1)}$, \& pour qu'il n'y ait aucune
+séquence, la probabilité est $=\dfrac{(n-3)(n-4)}{n(n-1)}$.
+
+\co{Coroll. III.}
+
+9. Si l'on demande les cas où il se trouve au moins une séquence de deux dans les trois nombres tirés, le nombre des cas favorables est
+$=n-2+(n-2)(n-3)=(n-2)^2$, \& partant la probabilité $=\dfrac{2\cdot3(n-2)}{n(n-1)}$.
+
+\rem
+
+10. Il est ici évident que les nombres des cas, qui conviennent à chacune de nos trois especes, étant ajoutés ensemble, produisent
+\page[9]{199}le nombre de tous les cas possibles, qui est $=\dfrac{n(n-1)(n-2)}{1\cdot2\cdot3}$, tout comme la nature de la question le
+demande, puisqu'il est en effet:
+\[
+n-2+\frac{2(n-2)(n-3)}{1\cdot2}\mathrel{\sic{$=$}}\frac{(n-2)(n-3)(n-4)}{1\cdot2\cdot3}=\frac{n(n-1)(n-2)}{1\cdot2\cdot3}
+\]
+\& de la même maniere,\note{In the formula read $+$ for the first sign of equality.} la somme des probabilités qui répondent à ces trois
+especes devient égale à l'unité, qui est le caractere d'une certitude complette. Par cette raison j'aurois bien pu me passer du raisonnement
+embarrassant, par lequel j'ai fait le dénombrement des cas de la troisieme espece. Mais je l'ai ajouté exprès pour en mieux faire voir la
+justesse, vû qu'il porte ouvertement l'empreinte de la vérité, afin qu'il ne paroisse point suspect, quand je serai obligé d'y recourir dans la
+suite. Cependant, puisque je suis enfin parvenu à une expression fort simple, on ne sauroit presque douter qu'il n'y eût aussi une autre route
+assez simple, qui conduise à la même conclusion, ce qui mérite principalement l'attention de ceux qui s'appliquent à cette espece de recherches.
+
+\pb{PROBLEME III.}
+
+11. \textit{Le nombre des billets marqués des nombres naturels 1, 2, 3, 4 \&c. étant $=\mathrm n$, si l'on en tire 4 au hazard, trouver toutes
+les probabilités qui y peuvent avoir lieu à l'égard des séquences.}
+
+\pb{\textit{SOLUTION.}}
+
+Parmi les quatre nombres tirés, il faut distinguer 5 especes différentes par rapport aux séquences, dont la nature peut être représentée de la
+maniere suivante,
+\begin{gather*}
+\text{I. }a,\,a+1,\,a+2,\,a+3;\quad\text{II. }a,\,a+1,\,a+2,\,b;\quad\text{III. }a,\,a+1,\,b,\,b+1;\\
+\text{IV. }a,\,a+1,\,b,\,c;\quad\text{V. }a,\,b,\,c,\,d.
+\end{gather*}
+de sorte que la premiere contient une séquence de 4, la seconde une de 3, la III. deux séquences de 2, la IV. une seule séquence de 2.
+\page[10]{200}\& la V ne contient aucune séquence. Il s'agit donc de faire le dénombrement des cas pour chacune de ces especes, dont la somme doit
+être égale au nombre de tous les cas possibles qui est $=\dfrac{n(n-1)(n-2)(n-3)}{1\cdot2\cdot3\cdot4}$.
+
+I. Le nombre des cas où la premiere espece a lieu, est $=n-3$, puisque ces cas sont
+\[
+(1,2,3.\,4),\ (2,3,4,5)\quad.\quad.\quad.\quad.\quad(n-3)(n-2)(n-1)n
+\]
+\& partant la probabilité que cette espece arrive sera $=\dfrac{2\cdot3\cdot4}{n(n-1)(n-2)}$.
+
+II. Pour l'espece $a$, $a+1$, $a+2$, $b$, le nombre de toutes les séquences possibles de trois étant $=n-2$, le nombre $b$ doit être pris, ou de
+cette progression $1,2,3....(a-2)$, ou de celle-ci $(a+4),(a+5)....n$: donc le nombre des valeurs convenables pour $b$ est $=a-2+n-a-3=n-5$,
+pourvu que $a$ ne soit ni 1, ni $a+2=n$. Mettons à côté ces deux cas, \& le nombre des autres étant $=n-4$ dont chacun peut exister en $n-5$
+diverses manieres différentes, le nombre des cas est $=(n-4)(n-5)$. Mais la premiere séquence 1, 2, 3 peut être combinée avec $n-4$ différens
+nombres $b$, \& de même aussi la derniere $n-2$, $n-1$, $n$, d'où le nombre de tous les cas pour cette espece est
+$=(n-4)(n-5)+2(n-4)=(n-3)(n-4)$ dont tous sont différens, \& partant la probabilité que cette espece existe est
+$=2\cdot\dfrac{3\cdot4(n-3)(n-4)}{n(n-1)(n-2)(n-3)}=2\cdot\dfrac{3\cdot4(n-4)}{n(n-1)(n-2)}$.
+
+III. Pour la troisieme espece $a$, $a+1$, $b$, $b+1$, la premiere séquence $a$, $a+1$ étant prise à volonté, ce qui se peut faire en $n-1$ manieres
+différentes, la seconde séquence $b$, $b+1$ doit être prise ou de cette progression $1,2,3.....(a-2)$, ce qui peut arriver en $a-3$ manieres, ou de
+celle-ci $(a+3)$, $(a+4)$, $(a+5)\,...\,n$, \page[11]{201}ce qui peut arriver en $n-a-3$ manieres, pourvu que le nombre $a$ ne soit 1 ou 2, \&
+$a+1$ ni $n$ ni $n-1$; mettons à côté ces 4 cas, \& le nombre des autres étant $=n-5$, dont chacun peut arriver en $n-6$ manieres, le nombre des cas
+sera $=(n-5)(n-6)$. Mais la premiere séquence 1, 2, peut être combinée avec $n-4$, autres semblables séquences, de même que la derniere $(n-1)$, $n$
+\& la seconde 2, 3 avec $n-5$, de même que l'avant derniere $(n-2)$, $(n-1)$; donc, au nombre des cas déjà trouvé, il faut encore ajoûter
+$2(n-4)+2(n-5)=4n-18$, de sorte que le nombre entier de ces cas est
+\[
+nn-11n+30+4n-18=nn-7n+12=(n-3)(n-4).
+\]
+Mais ici chaque cas se rencontre deux fois, selon qu'on considere en premier lieu ou l'une ou l'autre séquence. Par conséquent le juste nombre des cas
+qui produisent cette troisieme espece est $=\dfrac{\sic{$(n-4)$}(n-4)}{1\cdot2}$\note{Read $(n-3)(n-4)$, as in the line before and the next.} \& la
+probabilité que ce cas existe $=\dfrac{3\cdot4(n-3)(n-4)}{n(n-1)(n-2)(n-3)}=\dfrac{3\cdot4(n-4)}{n(n-1)(n-2)}$.
+
+IV. Pour la quatrieme espece $a$, $a+1$, $b$, $c$, la séquence $a$, $a+1$ étant prise à volonté, ce qui se peut faire en $n-1$ manieres différentes, les
+deux autres nombres $b$ \& $c$ doivent être pris de ces deux progressions:
+\[
+1,\ 2,\ 3\,....\,a-2\ \Big|\ a+3,\ a+4,\,....\,n
+\]
+en sorte qu'ils ne renferment point de séquence. Donc, prenant tous les deux de la premiere progression, dont le nombre de termes est $a-2$, cela peut se
+faire en $\dfrac{(a-3)(a-4)}{1\cdot2}$ manieres différentes: de même, si l'on prend tous les deux de l'autre progression, dont le nombre de termes est
+$n-a-2$, cela peut arriver en \page[12]{202}autant de manieres $\dfrac{(n-a-3)(n-a-4)}{1\cdot2}$. Or, prenant $b$ de la premiere, \& $c$ de la seconde
+progression, le nombre des cas est $=(a-2)(n-a-2)$, pourvu qu'on excepte les deux premieres \& les deux dernieres séquences. Le nombre donc de celles où
+ce dénombrement a lieu étant $=n-5$, dont chacun peut arriver autant de fois
+\[
+\frac{(a-3)(a-4)}{1\cdot2}+\frac{(n-a-3)(n-a-4)}{1\cdot2}+(a-2)(n-a-2),
+\]
+ce qui se réduit à $\dfrac{nn-11n+32}{1\cdot2}$ qu'il faut multiplier par $n-5$. Or la premiere séquence 1, 2 donne tant de cas,
+$\dfrac{(n-4)(n-5)}{1\cdot2}$, \& autant la derniere $(n-1)n$; \& la seconde 2.~3 donne $\dfrac{(n-5)(n-6)}{1\cdot2}$ cas, \& autant l'avant-derniere, de
+sorte que le nombre de ces 4 cas est $=(n-4)(n-5)+(n-5)(n-6)=(n-5)(2n-10)=2nn-20n+50$, qui étant ajoutés aux précédens donnent
+\[
+\frac{n-5}{2}(nn-11n+32+4n-20)=\frac{(n-5)(n-4)(n-3)}{1\cdot2},
+\]
+pour le nombre de tous les cas, qui produisent cette espece, \& partant la probabilité qu'elle existe est
+$=\dfrac{3\cdot4(n-4)(n-5)}{n(n-1)(n-2)}$.
+
+V. La cinquieme espece n'a pas besoin d'être développée séparément, puisque le nombre des cas de toutes les cinq especes doit être
+$=\dfrac{n(n-1)(n-2)(n-3)}{1\cdot2\cdot3\cdot4}$: ajoûtons donc ensemble
+\page[13]{203}les cas trouvés pour les quatre especes, dont la somme est
+\begin{multline*}
+n-3+(n-3)(n-4)+\frac{(n-3)(n-4)}{1\cdot2}+\frac{(n-3)(n-4)(n-5)}{1\cdot2}\\
+=\frac{(n-3)(nn-6n+10)}{1\cdot2},
+\end{multline*}
+qui étant retranchée de $\dfrac{n(n-1)(n-2)(n-3)}{1\cdot2\cdot3\cdot4}$, laisse
+\[
+\frac{n-3}{24}(n(n-1)(n-2)-12(nn-6n+10))=\frac{(n-3)(n-4)(n-5)(n-6)}{1\cdot2\cdot3\cdot4}
+\]
+pour le nombre de tous les cas où il n'y a point de séquence parmi les 4 nombres tirés, d'où la probabilité que cette espece existe est
+$=\dfrac{(n-4)(n-5)(n-6)}{n(n-1)(n-2)}$.
+
+\co{Corollaire I.}
+
+12. Voilà donc les nombres des cas qui produisent chacune des cinq especes rapportées.
+\[
+\begin{array}{l@{\quad.\quad.\quad}l}
+\multicolumn{1}{l}{}&\text{nombre des cas}\\[2pt]
+\text{I. Espece }a,\,a+1,\,a+2,\,a+3&\dfrac{n-3}{1},\\[8pt]
+\text{II. Espece }a,\,a+1,\,a+2,\,b&\dfrac{2(n-3)(n-4)}{1\cdot2},\\[8pt]
+\text{III. Espece }a,\,a+1,\,b,\,b+1&\dfrac{(n-3)(n-4)}{1\cdot2},\\[8pt]
+\text{IV. Espece }a,\,a+1,\,b,\,c&\dfrac{3(n-3)(n-4)(n-5)}{1\cdot2\cdot3},\\[8pt]
+\text{V. Espece }a,\,b,\,c,\,d&\dfrac{(n-3)(n-4)(n-5)(n-6)}{1\cdot2\cdot3\cdot4}.
+\end{array}
+\]
+\page[14]{204}J'ai exprimé ces nombres en sorte qu'on en puisse peut-être former bientôt une induction pour des questions compliquées.
+
+\co{Corollaire II.}
+
+13. De la même maniere j'exprimerai la probabilité que chacune de ces cinq especes existe.
+\[
+\begin{array}{l@{\quad.\quad.\quad}l}
+\multicolumn{1}{l}{}&\text{la probabilité}\\[2pt]
+\text{I. Espece }a,\,a+1,\,a+2,\,a+3&\dfrac{2\cdot3\cdot4}{n(n-1)(n-2)},\\[8pt]
+\text{II. Espece }a,\,a+1,\,a+2,\,b&2\cdot\dfrac{3\cdot4(n-4)}{n(n-1)(n-2)},\\[8pt]
+\text{III. Espece }a,\,a+1,\,b,\,b+1&\dfrac{3\cdot4(n-4)}{n(n-1)(n-2)},\\[8pt]
+\text{IV. Espece }a,\,a+1,\,b,\,c&3\cdot\dfrac{4(n-4)(n-5)}{n(n-1)(n-2)},\\[8pt]
+\text{V. Espece }a,\,b,\,c,\,d&\dfrac{(n-4)(n-5)(n-6)}{n(n-1)(n-2)}.
+\end{array}
+\]
+
+\pb{PROBLEME IV.}
+
+14. \textit{Le nombre des billets marqués des nombres naturels 1, 2, 3, \&c. étant quelconque $=\mathrm n$, si l'on en tire 5 au hazard, trouver
+toutes les probabilités qui y peuvent avoir lieu à l'égard des séquences.}
+
+\pb{\textit{SOLUTION.}}
+
+Parmi les 5 nombres tirés il faut distinguer les especes suivantes auxquelles tous les cas possibles, dont le nombre est
+$=\dfrac{n(n-1)(n-2)(n-3)(n-4)}{1\cdot2\cdot3\cdot4\cdot5}$ se réduisent.
+
+\page[15]{205}I. Espece $a$, $a+1$, $a+2$, $a+3$, $a+4$, où il y a une séquence de 5.
+
+II. Espece $a$, $a+1$, $a+2$, $a+3$, $b$, où il n'y a qu'une séquence de 4.
+
+III. Espece $a$, $a+1$, $a+2$, $b$, $b+1$, où il n'y a qu'une séquence de trois, \& une de deux.
+
+IV Espece $a$, $a+1$, $a+2$, $b$, $c$, où il n'y en a qu'une de trois.
+
+V Espece $a$, $a+1$, $b$, $b+1$, $c$, où il n'y en a que deux de deux.
+
+VI Espece $a$, $a+1$, $b$, $c$, $d$, où il n'y en a qu'une seule de 2.
+
+VII Espece $a$, $b$, $c$, $d$, $e$, où il n'y a aucune séquence.
+
+\noindent Parcourons séparément chacune de ces 7 especes.
+
+I. La premiere ne contient que ces cas:
+\[
+(1,2,3,4,5),\ (2,3,4,5,6)\text{ \&c. jusques à }(n-4,n-3,n-2,n-1,n),
+\]
+dont le nombre est $=n-4$, \& partant la probabilité $=\dfrac{2\cdot3\cdot4\cdot5}{n(n-1)(n-2)(n-3)}$.
+
+II. Dans la seconde espece la séquence $a$, $a+1$, $a+2$, $a+3$, peut varier en $n-3$ manieres différentes, \& le nombre $b$ devant être pris de l'une
+de ces deux progressions
+\[
+1,2,3\,....\,a-2,\quad\text{ou }(a+5),(a+6)\,......\,n,
+\]
+le nombre de ses valeurs est $=a-2+(n-a-4)=n-6$, à l'exception de la premiere \& derniere séquence. Mettant donc ces deux à part, le nombre des autres
+étant $n-5$, celui des cas sera $=(n-5)(n-6)$. Or, pour la premiere séquence 1, 2, 3, 4, le nombre des valeurs de $b$ est $=n-5$, \& aussi pour la
+derniere. Ajoûtons donc encore ces $2(n-5)$ cas au \page[16]{206}nombre trouvé $(n-5)(n-6)$, \& nous aurons le nombre de tous les cas qui conviennent
+à cette espece $=(n-5)(n-4)=2\dfrac{(n-4)(n-5)}{1\cdot2}$, d'où l'on tire la probabilité $=$
+\[
+2\cdot\frac{3\cdot4\cdot5(n-5)}{n(n-1)(n-2)(n-3)}.
+\]
+
+III. Dans la troisieme espece, $a$, $a+1$, $a+2$, $b$, $b+1$, la premiere séquence de trois $a$, $a+1$, $a+2$ peut avoir lieu en $n-2$ manieres
+différentes, \& l'autre séquence de deux $b$, $b+1$ doit être prise ou de cette progression $1,2,3....(a-2)$, d'où leur nombre sera $=a-3$, ou de cette
+progression $(a+4)(a+5).......n$, d'où le nombre des cas devient $=n-a-4$; \& partant le nombre des valeurs de $b$ est $=n-7$, excepté les deux premieres
+\& les deux dernieres séquences de trois. Le nombre des autres étant donc $=n-2-4=n-6$, \& chacune recevant $n-7$ cas, le nombre des cas est
+$=(n-6)(n-7)$. Mais la premiere 1, 2, 3 admet $n-5$ cas, \& la seconde $n-6$: d'où les deux premieres \& les deux dernieres fournissent encore
+$2(n-5)+2(n-6)=4n-22$ cas, qui étant ajoûtés à $(n-6)(n-7)$ produisent le nombre de tous les cas de cette espece
+$=nn-9n+20=(n-4)(n-5)=2\dfrac{(n-4)(n-5)}{1\cdot2}$ comme dans l'espece précédente, d'où la probabilité est aussi
+$=2\cdot\dfrac{3\cdot4\cdot5(n-5)}{n(n-1)(n-2)(n-3)}$.
+
+IV. Dans la quatrieme espece $a$, $a+1$, $a+2$, $b$, $c$, la séquence de trois a lieu en $n-2$ cas, \& les deux nombres $b$ \& $c$ doivent être pris de
+ces deux progressions
+\[
+1,\ 2,\ 3\,....\,(a-2)\ \Big|\ (a+4),\ (a+5)\,....\,n,
+\]
+\page[17]{207}en sorte pourtant qu'ils ne fassent point de séquence. Prenons d'abord tous les deux de la premiere progression, \& le nombre des cas est
+$\dfrac{(a-3)(a-4)}{1\cdot2}$: mais, si nous les prenons de l'autre, le nombre des cas est
+$=\dfrac{\sic{$(n-a-3)(n-a-4)$}}{1\cdot2}$:\note{Read $(n-a-4)(n-a-5)$, the number of terms being $n-a-3$; it is right in the next formula.} enfin,
+prenant l'un de l'une \& l'autre de l'autre, le nombre des cas est $=(a-2)(n-a-3)$. Ainsi, pour chaque séquence de trois, nous avons tant de cas
+$\dfrac{(a-3)(a-4)}{1\cdot2}+\dfrac{(n-a-4)(n-a-5)}{1\cdot2}+(a-2)(n-a-3)=\dfrac{nn-13n+44}{1\cdot2}$ excepté, les deux premieres \& les deux dernieres
+séquences: donc le nombre de celles où ce denombrement est juste étant $=n-2-4=n-6$, le nombre des cas qui leur convient est
+$\dfrac{(n-6)(nn-13n+44)}{2}$. Or la premiere \& la derniere séquence donnent chacune $\dfrac{(n-5)(n-6)}{2}$ cas, \& la seconde \& l'avant-derniere
+chacune $\dfrac{(n-6)(n-7)}{2}$; donc, au nombre des cas trouvés, il faut encore ajoûter $(n-6)(2n-12)$, d'où résulte la somme
+$\dfrac{(n-6)(nn-9n+20)}{2}=\dfrac{(n-4)(n-5)(n-6)}{1\cdot2}$, qui exprime le nombre des cas pour cette espece, \& partant la probabilité est
+$=3\cdot\dfrac{4\cdot5(n-5)(n-6)}{n(n-1)(n-2)(n-3)}$.
+
+V. Pour la cinquieme espece $a$, $a+1$, $b$, $b+1$, $c$, considérons le nombre $c$, \& les deux séquences de deux doivent être tirées de ces deux
+progressions
+\[
+1,\ 2,\ 3\,......\,c-2\ \Big|\ c+2,\ c+3\,......\,n.
+\]
+
+\page[18]{208}Si l'on prend toutes les deux de la premiere, le nombre des cas est $=\dfrac{(c-5)(c-6)}{2}$, \& si on les prend de l'autre il est
+$=\dfrac{(n-c-4)(n-c-5)}{2}$. Mais, l'une étant prise de la premiere \& l'autre de la derniere, le nombre des cas sera $=(c-3)(n-c-2)$: donc, pour chaque
+nombre $c$, le nombre des cas sera:
+\[
+\frac{(c-5)(c-6)}{2}+\frac{(n-c-4)(n-c-5)}{2}+(c-3)(n-c-2)=\frac{nn-15n+62}{2}.
+\]
+Mais il en faut exclure les 4 premiers \& derniers nombres $c$, de sorte que ce dénombrement n'a lieu que pour $n-8$ valeurs de $c$, auxquelles convient ce
+nombre de cas $\dfrac{(n-8)(nn-15n+62)}{2}$.
+
+\noindent Soyent maintenant les autres valeurs qui admettent les cas suivans:
+\[
+\begin{array}{l@{\quad}l@{\ ......\ }l}
+\multicolumn{1}{l}{}&\multicolumn{1}{l}{}&\text{nombre des cas}\\[2pt]
+\text{si }c=1,&\text{ou }c=n&\dfrac{(n-5)(n-6)}{2},\\[8pt]
+\text{si }c=2,&\text{ou }c=n-1&\dfrac{(n-6)(n-7)}{2},\\[8pt]
+\text{si }c=3,&\text{ou }c=n-2&\dfrac{(n-7)(n-8)}{2},\\[8pt]
+\text{si }c=4,&\text{ou }c=n-3&\dfrac{(n-8)(n-9)}{2}+n-6,
+\end{array}
+\]
+dont la somme est $=2nn-27n+94$, \& dont le double $4nn-54n+188$ doit être ajoûté au nombre précédent $\dfrac{n^3-23nn+182n-496}{2}$, pour avoir le nombre des
+\page[19]{209}cas $\dfrac{n^3-15nn+74n-120}{2}=\dfrac{(n-4)(n-5)(n-6)}{1\cdot2}$, \& partant la probabilité
+$=3\cdot\dfrac{4\cdot5(n-5)(n-6)}{n(n-1)(n-2)(n-3)}$, qui est précisément la même que celle de l'espece précédente.
+
+VI. Pour la sixieme espece $a$, $a+1$, $b$, $c$, $d$, je tracerai une autre route en considérant le plus petit des nombres $a$, $b$, $c$, $d$. Soit donc
+premierement $a$ le plus petit, \& les trois solitaires $b$, $c$, $d$, seront pris de cette progression $a+3$, $a+4,\,....\,n$, dont le nombre des termes est
+$=n-a-2$, \& partant le nombre des cas $=\dfrac{(n-a-4)(n-a-5)(n-a-6)}{1\cdot2\cdot3}$, d'où nous aurons pour chaque nombre $a$ les cas suivans
+\[
+\begin{array}{c|c||c}
+\text{si }a&\text{le nombre des cas sera}&\text{or la somme de cette progression se trouve}\\[4pt]
+1&\dfrac{(n-5)(n-6)(n-7)}{1\cdot2\cdot3}&\\[8pt]
+2&\dfrac{(n-6)(n-7)(n-8)}{1\cdot2\cdot3}&{}=\dfrac{(n-4)(n-5)(n-6)(n-7)}{1\cdot2\cdot3\cdot4}\\[8pt]
+3&\dfrac{(n-7)(n-8)(n-9)}{1\cdot2\cdot3}&\\
+\vdots&&\\
+n-7&\dfrac{3\cdot2\cdot1}{1\cdot2\cdot3}.&
+\end{array}
+\]
+Ensuite, si un des nombres solitaires $d$ est le plus petit, les quatre autres $a$, $a+1$, $b$, $c$, seront pris de la progression $d+2$, $d+3\,....\,n$, dont le
+nombre de termes est $=n-d-1$. Or alors le nombre des cas est $=\dfrac{3(n-d-4)(n-d-5)(n-d-6)}{1\cdot2\cdot3}$. \page[20]{210}Par conséquent
+\[
+\begin{array}{c|c||c}
+\text{si }d\text{ est}&\text{le nombre des cas sera}&\text{La somme de cette progression se trouve}\\[4pt]
+1&\dfrac{3(n-5)(n-6)(n-7)}{1\cdot2\cdot3}&\\[8pt]
+2&\dfrac{3(n-6)(n-7)(n-8)}{1\cdot2\cdot3}&{}=\dfrac{3(n-4)(n-5)(n-6)(n-7)}{1\cdot2\cdot3\cdot4}\\
+\vdots&&\\
+n-7&3\cdot\dfrac{3\cdot2\cdot1}{1\cdot2\cdot3}&
+\end{array}
+\]
+Par conséquent la somme de tous les cas qui produisent cette espece est
+\[
+=4\frac{(n-4)(n-5)(n-6)(n-7)}{1\cdot2\cdot3\cdot4},
+\]
+\& partant la probabilité
+\[
+=4\cdot\frac{5(n-5)(n-6)(n-7)}{n(n-1)(n-2)(n-3)}.
+\]
+
+VII. Enfin, pour la septieme espece, le nombre de tous les cas qui la produisent, est $=\dfrac{(n-4)(n-5)(n-6)(n-7)(n-8)}{1\cdot2\cdot3\cdot4\cdot5}$, \& partant
+la probabilité $=\dfrac{(n-5)(n-6)(n-7)(n-8)}{n(n-1)(n-2)(n-3)}$.
+
+\co{Corollaire I.}
+
+15. Mettons devant les yeux à la fois les nombres des cas \& les probabilités que nous venons de trouver pour les sept especes de tirages, quand on tire cinq nombres
+de $n$.
+\page[21]{211}
+{\small\[
+\begin{array}{@{}l@{\;..\;}r|l@{}}
+\multicolumn{1}{l}{}&\text{Nombre des cas}&\text{Probabilité}\\[4pt]
+\text{I. }a,\,a+1,\,a+2,\,a+3,\,a+4&\dfrac{n-4}{1}&\dfrac{2\cdot3\cdot4\cdot5}{n(n-1)(n-2)(n-3)}\\[8pt]
+\text{II. }a,\,a+1,\,a+2,\,a+3,\,b&2\cdot\dfrac{(n-4)(n-5)}{1\cdot2}&2\cdot\dfrac{3\cdot4\cdot5(n-5)}{n(n-1)(n-2)(n-3)}\\[8pt]
+\text{III. }a,\,a+1,\,a+2,\,b,\,b+1&2\cdot\dfrac{(n-4)(n-5)}{1\cdot2}&2\cdot\dfrac{3\cdot4\cdot5(n-5)}{n(n-1)(n-2)(n-3)}\\[8pt]
+\text{IV. }a,\,a+1,\,a+2,\,b,\,c&3\cdot\dfrac{(n-4)(n-5)(n-6)}{1\cdot2\cdot3}&3\cdot\dfrac{4\cdot5(n-5)(n-6)}{n(n-1)(n-2)(n-3)}\\[8pt]
+\text{V. }a,\,a+1,\,b,\,b+1,\,c&3\dfrac{(n-4)(n-5)(n-6)}{1\cdot2\cdot3}&3\cdot\dfrac{4\cdot5(n-5)(n-6)}{n(n-1)(n-2)(n-3)}\\[8pt]
+\text{VI. }a,\,a+1,\,b,\,c,\,d&4\dfrac{(n-4)(n-5)(n-6)(n-7)}{1\cdot2\cdot3\cdot4}&4\cdot\dfrac{5(n-5)(n-6)(n-7)}{n(n-1)(n-2)(n-3)}\\[8pt]
+\text{VII. }a,\,b,\,c,\,d,\,e&\dfrac{(n-4)(n-5)(n-6)(n-7)(n-8)}{1\cdot2\cdot3\cdot4\cdot5}&\dfrac{(n-5)(n-6)(n-7\supplied{)}(n-8)}{n(n-1)(n-2)(n-3)}
+\end{array}
+\]}
+
+\co{Corollaire II.}
+
+\sic{15}.\note{The number 15 is used twice.} Si l'on demande la probabilité qu'il y ait au moins une séquence de deux dans les 5 nombres tirés, toutes les especes,
+hormis la derniere, satisfont: \& puisque la somme de toutes les probabilités est $=1$, la probabilité cherchée est
+\[
+=1-\frac{(n-5)(n-6)(n-7)(n-8)}{n(n-1)(n-2)(n-3)}.
+\]
+
+\co{Corollaire III.}
+
+16. Si l'on demande la probabilité, qu'il y ait parmi les 5 nombres tirés au moins deux séquences de deux, puisqu'une séquence de 3 en contient deux de 2, toutes les
+especes sans les \page[22]{212}deux dernieres satisfont, \& partant la probabilité cherchée sera $=1-\dfrac{(n-5)(n-6)(n-7)(n+12)}{n(n-1)(n-2)(n-3)}$.
+
+\co{Corollaire IV.}
+
+17. Or la probabilité qu'il se trouvera parmi les 5 nombres tirés une séquence de trois, sera
+\[
+\frac{3\cdot4\cdot5(2+4(n-5)+(n-5)(n-6))}{n(n-1)(n-2)(n-3)}=\frac{3\cdot4\cdot5(n-4)}{n(n-1)(n-2)},
+\]
+\& qu'il y ait une séquence de 4 la probabilité sera
+\[
+=\frac{2\cdot3\cdot4\cdot5(n-4)}{n(n-1)(n-2)(n-3)}.
+\]
+Enfin, qu'il y ait une séquence de tous les cinq, la probabilité est
+\[
+=\frac{2\cdot3\cdot4\cdot5}{n(n-1)(n-2)(n-3)}.
+\]
+
+\pb{\textit{Application à la Lotterie de Genes.}}
+
+18. Pour appliquer ces formules à la Lotterie de Genes, où l'on tire chaque fois 5 \textit{numeros} de 90, nous aurons $n=90$, \& pour marquer plus distinctement les
+différens cas par rapport aux séquences, j'employerai les caracteres suivans.
+
+(1) marque un nombre solitaire hors de toute séquence,
+
+(2) marque une séquence de deux,
+
+(3) marque une séquence de trois,
+
+(4) marque une séquence de quatre,
+
+(5) marque une sequence de tous les cinq.
+
+\noindent\page[23]{213}Cela posé, nous aurons pour chacune des sept différentes especes les probabilités suivantes.
+\[
+\begin{array}{r@{\ }l@{\quad.....\quad}l}
+\multicolumn{2}{l}{\text{Espece}}&\text{Probabilité}\\[4pt]
+\text{I.}&(5)&\dfrac{2\cdot3\cdot4\cdot5}{90\cdot89\cdot88\cdot87}=\dfrac{1}{511038},\\[8pt]
+\text{II.}&(4),(1)&\dfrac{2\cdot3\cdot4\cdot5\cdot85}{90\cdot89\cdot88\cdot87}=\dfrac{85}{511038}\\[8pt]
+\text{III.}&(3),(2)&\dfrac{2\cdot3\cdot4\cdot5\cdot85}{90\cdot89\cdot88\cdot87}=\dfrac{85}{511038}\\[8pt]
+\text{IV.}&(3),(1),(1)&\dfrac{3\cdot4\cdot5\cdot85\cdot84}{90\cdot89\cdot88\cdot87}=\dfrac{3570}{511038}\\[8pt]
+\text{V.}&(2),(2),(1)&\dfrac{3\cdot4\cdot5\cdot85\cdot84}{90\cdot89\cdot88\cdot87}=\dfrac{3570}{511038}\\[8pt]
+\text{VI.}&(2),(1),(1),(1)&\dfrac{4\cdot5\cdot85\cdot84\cdot83}{90\cdot89\cdot88\cdot87}=\dfrac{98770}{511038}\\[8pt]
+\text{VII.}&(1),(1),(1),(1),(1)&\dfrac{85\cdot84\cdot83\cdot82}{90\cdot89\cdot88\cdot87}=\dfrac{404957}{511038}.
+\end{array}
+\]
+De là je tire les conclusions suivantes:
+
+1°. Que, parmi les 5 nombres tirés, il se trouve au moins une séquence de deux, la probabilité est $=\frac{106081}{511038}$: donc, si l'on permettoit de mettre sur ce
+cas, le gain devroit être fixé à $4\frac{817}{1000}$ fois la mise: \& si l'on n'accordoit que 4 fois la mise, la Lotterie y gagneroit 17 pour cent.
+
+2°. Que, parmi les 5 nombres tirés, il se trouve au moins deux séquences de 2, ou une de trois, ou plusieurs, la probabilité est $=\frac{7311}{511038}$: \& partant, en
+permettant de mettre sur ce cas, le gain doit être fixé à $69\frac{9}{10}$ fois la mise, donc, si l'on n'accordoit que 50 fois la mise, la Lotterie gagneroit 199 sur 699,
+ou $28\frac12$ pour cent.
+
+\page[24]{214}3°. Que, parmi les 5 nombres tirés, il se trouve une séquence de trois, ou plusieurs, la probabilité est $=\frac{3741}{511038}$, \& partant en permettant de mettre
+sur ce cas, le gain devroit être fixé à $136\frac{6}{10}$ fois la mise; donc, si l'on n'accordoit que 90 fois la mise, on gagneroit 466 sur 1366, ou bien $34\uncertain{\frac19}$ pour
+cent.\note{The lower figure
+is broken and could be a 5; 466 in 1366 is 34.11 per cent, which asks for $\frac19$.}
+
+4°. Que, parmi les 5 nombres tirés, il se trouve une séquence de 4, ou de tous les cinq, la probabilité est $=\frac{86}{511038}$, \& partant si l'on mettoit sur ce cas, le
+gain devroit être fixé à 5940 fois la mise:\note{More nearly 5942.} donc, si la Lotterie n'accordoit que 3000 fois la mise, elle gagneroit 2940 sur 5940, ou bien $49\frac12$
+pour cent.
+
+\rem
+
+19. Quelque difficile qu'il ait paru d'abord d'étendre ces recherches à des plus grands nombres de billets tirés, la route particuliere que j'ai employée dans la solution de
+ce probleme pour l'espece VI, rend ces recherches fort aisées, de sorte qu'on sera en état de les étendre à un aussi grand nombre de billets tirés qu'on voudra. Toute cette
+méthode revient à trouver la somme d'une telle progression descendante:
+\[
+\frac{k(k-1)(k-2)\,....\,(k-m+1)}{1\cdot2\cdot3\,.....\,m}+\frac{(k-1)(k-2)\,...\,(k-m)}{1\cdot2\,....\,m}\text{ \&c.}
+\]
+jusques à ce que les termes évanouissent. Or on sait que la somme de cette progression s'exprime fort simplement en sorte
+\[
+\frac{(k+1)k(k-1)(k-2)\,....\,(k-m+1)}{1\cdot2\cdot3\cdot4\,......\,(m+1)}.
+\]
+Je me servirai donc de cette méthode pour résoudre le probleme suivant.
+
+\pb{PROBLEME V.}
+
+20. \textit{Le nombre des billets marqués des nombres naturels 1, 2, 3, \&c. étant quelconque $=\mathrm n$, si l'on en tire six au hazard, \page[25]{215}trouver toutes les
+probabilités, qui y peuvent avoir lieu à l'égard des séquences.}
+
+\pb{\textit{SOLUTION.}}
+
+Il est aisé d'établir toutes les especes différentes qui peuvent se rencontrer parmi les six nombres tirés, que je développerai l'une après l'autre.
+
+\es{I}{a,\ a+1,\ a+2,\ a+3,\ a+4,\ a+5.}
+
+\noindent Le nombre des cas est ici ouvertement $=\dfrac{n-5}{1}$: donc, puisque le nombre de tous les cas possibles est
+\[
+=\frac{n(n-1)(n-2)(n-3)(n-4)(n-5)}{1\cdot2\cdot3\cdot4\cdot5\cdot6},
+\]
+la probabilité que cette espece ait lieu, est
+\[
+=\frac{2\cdot3\cdot4\cdot5\cdot6}{n(n-1)(n-2)(n-3)(n-4)}.
+\]
+
+\es{II}{a,\ a+1,\ a+2,\ a+3,\ a+4,\ b,}
+
+\noindent Soit $a$ le plus petit des nombres tirés, \& $b$ doit être pris de cette progression $a+6$, $a+7$, $a+8\,.....\,n$, dont le nombre de termes est $=n-a-5$, qui donne
+le nombre des valeurs de $b$ pour chaque nombre $a$. Mais, si $b$ est le plus petit des nombres tirés, la séquence de cinq $a$, $a+1$, $a+2$, $a+3$, $a+4$, doit être prise de
+cette progression $b+2$, $b+3\,.....\,n$ dont le nombre de termes est $=n-b-1$, ce qui par le probleme IV. peut arriver en $\dfrac{n-b-5}{1}$ manieres différentes. Ainsi, pour
+trouver le nombre des cas, nous n'avons qu'à sommer les deux progressions suivantes:
+\page[26]{216}
+\[
+\begin{array}{c|c||c|c}
+\text{si }a\text{ est}&\text{valeurs de }b&\text{si }b\text{ est}&\text{valeurs de }a\\[4pt]
+1&\dfrac{n-6}{1}&1&\dfrac{n-6}{1}\\[8pt]
+2&\dfrac{n-7}{1}&2&\dfrac{n-7}{1}\\[8pt]
+3&\dfrac{n-8}{1}&3&\dfrac{n-8}{1}\\
+\text{\&c.}&&\text{\&c.}&\\ \hline
+\text{somme}&\dfrac{(n-5)(n-6)}{1\cdot2}\rule{0pt}{20pt}&\text{somme}={}&\dfrac{(n-5)(n-6)}{1\cdot2}.
+\end{array}
+\]
+Donc le nombre des cas est $=2\dfrac{(n-5)(n-6)}{1\cdot2}$, \& la probabilité
+\[
+=2\cdot\frac{3\cdot4\cdot5\cdot6(n-6)}{n(n-1)(n-2)(n-3)(n-4)}.
+\]
+
+\es{III}{a,\ a+1,\ a+2,\ a+3,\ b,\ b+1.}
+
+\noindent Si $a$ est le plus petit des nombres tirés, la séquence de deux $b$, $b+1$, doit être prise de cette progression: $a+5$, $a+6$, $a+7\,.....\,n$, dont le nombre des
+termes $=n-a-4$. Donc, par le probleme I. le nombre des valeurs de $b$ est $=\dfrac{n-a-5}{1}$. Si $b$ est le plus petit des 6 nombres tirés, la séquence de quatre $a$, $a+1$,
+$a+2$, $a+3$, doit être prise de cette progression $b+3$, $b+4\,.....\,n$, dont le nombre de termes $=n-b-2$. Donc, par le probleme III, le nombre des valeurs de $a$ est
+$=\dfrac{n-b-5}{1}$.
+
+\page[27]{217}Voilà donc les deux progressions \sic{que avons}\note{Read \emph{que nous avons}.} à sommer.
+\[
+\begin{array}{c|c||c|c}
+\text{si }a\text{ est}&\text{valeurs de }b&\text{si }b\text{ est}&\text{valeur de }a\\[4pt]
+1&\dfrac{n-6}{1}&1&\dfrac{n-6}{1}\\[8pt]
+2&\dfrac{n-7}{1}&2&\dfrac{n-7}{1}\\[8pt]
+3&\dfrac{n-8}{1}&3&\dfrac{n-8}{1}\\
+\text{\&c.}&&\text{\&c.}&\\ \hline
+\text{somme}={}&\dfrac{(n-5)(n-6)}{1\cdot2}\rule{0pt}{20pt}&\text{somme}={}&\dfrac{(n-5)(n-6)}{1\cdot2}.
+\end{array}
+\]
+Donc le nombre des cas est $=2\cdot\dfrac{(n-5)(n-6)}{1\cdot2}$, \& la probabilité
+\[
+=2\cdot\frac{3\cdot4\cdot5\cdot6(n-6)}{n(n-1)(n-2)(n-3)(n-4)}.
+\]
+
+\es{IV}{a,\ a+1,\ a+2,\ a+3,\ b,\ c,}
+
+\noindent Soit $a$ le plus petit des nombres tirés, \& les deux solitaires $b$, $c$, doivent être pris de cette progression $a+5$, $a+6\,....\,n$, dont le nombre de termes
+$=n-a-4$. Donc, par le probleme I. le nombre des cas est $=\dfrac{(n-a-5)(n-a-6)}{1\cdot2}$. Soit l'un des nombres solitaires $c$ le plus petit, \& la séquence de 4 avec
+l'autre solitaire $a$, $a+1$, $a+2$, $a+3$, $b$, doit être prise de cette progression: $c+2$, $c+3\,.....\,n$, dont le nombre de termes $=n-c-1$. Donc, par le probleme IV. le
+nombre des cas est $=2\cdot\dfrac{(n-c-5)(n-c-6)}{1\cdot2}$. \page[28]{218}Nous aurons donc à sommer les deux progressions suivantes:
+\[
+\begin{array}{c|c||c|c}
+\text{si }a\text{ est}&\text{le nombre des cas}&\text{si }c\text{ est}&\text{le nombre des cas}\\[4pt]
+1&\dfrac{(n-6)(n-7)}{1\cdot2}&1&2\dfrac{(n-6)(n-7)}{1\cdot2}\\[8pt]
+2&\dfrac{(n-7)(n-8)}{1\cdot2}&2&2\dfrac{(n-7)(n-8)}{1\cdot2}\\[8pt]
+3&\dfrac{(n-8)(n-9)}{1\cdot2}&3&2\dfrac{(n-8)(n-9)}{1\cdot2}\\
+\text{\&c.}&&\text{\&c.}&\\ \hline
+\text{somme}={}&\dfrac{(n-5)(n-6)(n-7)}{1\cdot2\cdot3}\rule{0pt}{20pt}&\text{somme}={}&2\dfrac{(n-5)(n-6)(n-7)}{1\cdot2\cdot3}
+\end{array}
+\]
+Donc le nombre des cas est $=3\dfrac{(n-5)(n-6)(n-7)}{1\cdot2\cdot3}$, \& la probabilité
+\[
+=3\cdot\frac{4\cdot5\cdot6(n-6)(n-7)}{n(n-1)(n-2)(n-3)(n-4)}.
+\]
+
+\es{V}{a,\ a+1,\ a+2,\ b,\ b+1,\ b+2.}
+
+\noindent Puisqu'il y a ici deux séquences semblables de trois, il est indifférent lequel des deux nombres $a$ \& $b$ soit le plus petit, \& la séquence de trois, $a$, $a+1$,
+$a+2$, doit être prise de cette progression $b+4$, $b+5\,....\,n$ dont le nombre de termes est $=n-b-3$. Donc, par le probleme II, le nombre des cas est $=\dfrac{n-b-5}{1}$, \&
+la progression à sommer $\dfrac{n-6}{1}$, $\dfrac{n-7}{1}$, $\dfrac{n-8}{1}$ \&c. Donc le nombre des cas est $=\dfrac{(n-5)(n-6)}{1\cdot2}$, \& la probabilité
+$=\dfrac{3\cdot4\cdot5\cdot6(n-6)}{n(n-1)(n-2)(n-3)(n-4)}$.
+
+\page[29]{219}\es{VI}{a,\ a+1,\ a+2,\ b,\ b+1,\ c.}
+
+Si $a$ est le plus petit des nombres tirés, les autres $b$, $b+1$, $c$, doivent être pris de cette progression $a+4$, $a+5\,.....\,n$, dont le nombre de termes $=n-a-3$, d'où le
+probleme II. le nombre des cas est $=2\dfrac{(n-a-5)(n-a-6)}{1\cdot2}$, \& posant $a=1$, on a $2\dfrac{(n-6)(n-7)}{1\cdot2}$.
+
+Si $b$ est le plus petit des nombres tirés, les autres $a$, $a+1$, $a+2$, $c$, doivent être pris de cette progression $b+3$, $b+4\,....\,n$, dont le nombre des termes est
+$n-b-2$, d'où par le probleme III. le nombre des cas est $=$
+\[
+2\frac{(n-b-5)(n-b-6)}{1\cdot2},
+\]
+\& posant $b=1$ on a $2\dfrac{(n-6)(n-7)}{1\cdot2}$.
+
+Si $c$ est le plus petit, les autres $a$, $a+1$, $a+2$, $b$, $b+1$, doivent être tirés de cette progression $c+2$, $c+3\,....\,n$, dont le nombre de termes $=n-c-1$, d'où par le
+probleme IV. le nombre des cas est $=2\dfrac{(n-c-5)(n-c-6)}{1\cdot2}$, \& posant $c=1$, on a $2\dfrac{(n-6)(n-7)}{1\cdot2}$.
+
+Les trois progressions à sommer se réduisent donc à cette seule
+\[
+6\frac{(n-6)(n-7)}{1\cdot2}+6\frac{(n-7)(n-8)}{1\cdot2}+\text{\&c.}
+\]
+\page[30]{220}Donc le nombre des cas est $=6\dfrac{(n-5)(n-6)(n-7)}{1\cdot2\cdot3}$, \& la probabilité
+\[
+=6\cdot\frac{4\cdot5\cdot6(n-6)(n-7)}{n(n-1)(n-2)(n-3)(n-4)}.
+\]
+
+\es{VII}{a,\ a+1,\ a+2,\ b,\ c,\ d.}
+
+\noindent Si $a$ \sic{le plus petit}\note{Read \emph{est le plus petit}.} des nombres tirés, au lieu duquel on peut d'abord prendre l'unité, les autres $b$, $c$, $d$, doivent
+être pris de cette progression: $5,6,7\,....\,n$, dont le nombre des termes $=n-4$.
+
+Donc, par le probleme II, le nombre des cas est
+\[
+=\frac{(n-6)(n-7)(n-8)}{1\cdot2\cdot3}.
+\]
+Si un des solitaires est le plus petit, comme $d=1$, les autres $a$, $a+1$, $a+2$, $b$, $c$, doivent être pris de cette progression $3,4,5\,....\,n$, dont le nombre des termes
+$=n-2$.
+
+Donc, par le probleme IV, le nombre des cas
+\[
+=3\frac{(n-6)(n-7)(n-8)}{1\cdot2\cdot3}.
+\]
+Il s'agit donc de sommer la progression descendante qui commence par $4\dfrac{(n-6)(n-7)(n-8)}{1\cdot2\cdot3}$.
+
+Donc le nombre de tous les cas $=4\dfrac{(n-5)(n-6)(n-7)(n-8)}{1\cdot2\cdot3\cdot4}$, \& la probabilité
+$=4\cdot\dfrac{5\cdot6(n-6)(n-7)(n-8)}{n(n-1)(n-2)(n-3)(n-4)}$.
+
+\page[31]{221}\es{VIII}{a,\ a+1,\ b,\ b+1,\ c,\ c+1.}
+
+\noindent Ici il n'y a qu'un seul cas à considérer. Soit donc $c=1$, \& les autres $a$, $a+1$, $b$, $b+1$, doivent être tirés de cette progression: $4,5,6\,....\,n$, dont le
+nombre des termes $=n-3$, d'où par le probleme III. le nombre des cas $=\dfrac{(n-6)(n-7)}{1\cdot2}$, qui donne la progression à sommer.
+
+Donc le nombre de tous les cas est $=\dfrac{(n-5)(n-6)(n-7)}{1\cdot2\cdot3}$, \& la probabilité $=\dfrac{4\cdot5\cdot6(n-6)(n-7)}{n(n-1)(n-2)(n-3)(n-4)}$.
+
+\es{IX}{a,\ a+1,\ b,\ b+1,\ c,\ d.}
+
+\noindent Soit $a=1$ \& les autres $b$, $b+1$, $c$, $d$, doivent être tirés de cette progression: $4,5,6\,...\,n$, dont le nombre des termes $=n-3$.
+
+Donc par le probleme III. le nombre des cas
+\[
+=3\frac{(n-6)(n-7)(n-8)}{1\cdot2\cdot3},
+\]
+\& dans cette formule est déjà comprise la position $b=1$.
+
+Soit $d=1$, où est déjà comprise la lettre $c$, les autres: $a$, $a+1$, $b$, $b+1$, $c$, doivent être tirés de cette progression: $3,4\,....\,n$, dont le nombre de termes $=n-2$.
+
+Donc, par le probleme IV. le nombre des cas
+\[
+=\frac{3(n-6)(n-7)(n-8)}{1\cdot2\cdot3},
+\]
+\& partant on n'a qu'à sommer la progression descendante qui commence par le terme $6\dfrac{(n-6)(n-7)(n-8)}{1\cdot2\cdot3}$.
+
+\page[32]{222}D'où le nombre de tous les cas $=6\dfrac{(n-5)(n-6)(n-7)(n-8)}{1\cdot2\cdot3\cdot4}$, \& la probabilité
+$=6\cdot\dfrac{5\cdot6(n-6)(n-7)(n-8)}{n(n-1)(n-2)(n-3)(n-4)}$.
+
+\es{X}{a,\ a+1,\ b,\ c,\ d,\ e.}
+
+\noindent Soit premierement $a=1$, \& les quatre nombres solitaires $b$, $c$, $d$, $e$, doivent être tirés de cette progression: $4,5,6\,....\,n$, dont le nombre des termes $=n-3$,
+\& par le probleme III. le nombre des cas $=\dfrac{(n-6)(n-7)(n-8)(n-9)}{1\cdot2\cdot3\cdot4}$.
+
+Soit ensuite un des solitaires $e=1$, \& les autres $a$, $a+1$, $b$, $c$, $d$, doivent être tirés de cette progression: $3,4,5\,....\,n$, dont le nombre des termes $=n-2$, \& par le
+probleme IV. le nombre des cas $=4\dfrac{(n-6)(n-7)(n-8)(n-9)}{1\cdot2\cdot3\cdot4}$, de sorte qu'il s'agit de sommer la progression descendante qui commence par le terme
+$5\dfrac{(n-6)(n-7)(n-8)(n-9)}{1\cdot2\cdot3\cdot4}$.
+
+Donc le nombre de tous les cas
+\[
+=5\frac{(n-5)(n-6)(n-7)(n-8)(n-9)}{1\cdot2\cdot3\cdot4\cdot5}.
+\]
+\& la probabilité $=5\cdot\dfrac{6(n-6)(n-7)(n-8)(n-9)}{n(n-1)(n-2)(n-3)(n-4)}$.
+
+\es{XI}{a,\ b,\ c,\ d,\ e,\ f.}
+
+\noindent Ici n'ayant qu'un cas à considérer, posons $f=1$, \& les autres $a$, $b$, $c$, $d$, $e$, doivent être tirés de cette progression: $3,4,5\,....\,n$, dont le nombre des
+termes $=n-2$.
+
+\page[33]{223}Ainsi, par le probleme IV. le nombre des cas
+\[
+=\frac{(n-6)(n-7)(n-8)(n-9)(n-10)}{1\cdot2\cdot3\cdot4\cdot5}.
+\]
+
+Donc le nombre de tous les cas
+\[
+=\frac{(n-5)(n-6)(n-7)(n-8)(n-9)(n-10)}{1\cdot2\cdot3\cdot4\cdot5\cdot6},
+\]
+\& la probabilité
+\[
+=\frac{(n-6)(n-7)(n-8)(n-9)(n-10)}{n(n-1)(n-2)(n-3)(n-4)}.
+\]
+
+\co{Corollaire I.}
+
+21. Pour mettre tout cela clairement devant les yeux, je ferai usage des mêmes caracteres pour marquer les différentes especes de séquences que j'ai exposées §. 18, \& nous
+aurons pour chaque espece.
+{\small\[
+\begin{array}{@{}r@{\ }l@{\;...\;}r|l@{}}
+\multicolumn{2}{@{}l}{\text{Especes}}&\text{Nombre des cas}&\text{Probabilité}\\[4pt]
+\text{I.}&(6)&\dfrac{n-5}{1}&\dfrac{2\cdot3\cdot4\cdot5\cdot6}{n(n-1)(n-2)(n-3)(n-4)}\\[8pt]
+\text{II.}&(5)+(1)&\dfrac{2(n-5)(n-6)}{1\cdot2}&2\cdot\dfrac{3\cdot4\cdot5\cdot6(n-6)}{n(n-1)(n-2)(n-3)(n-4)}\\[8pt]
+\text{III.}&(4)+(2)&\dfrac{2(n-5)(n-6)}{1\cdot2}&2\cdot\dfrac{3\cdot4\cdot5\cdot6(n-6)}{n(n-1)(n-2)(n-3)(n-4)}\\[8pt]
+\text{IV.}&(4)+2(1)&3\dfrac{(n-5)(n-6)(n-7)}{1\cdot2\cdot3}&3\cdot\dfrac{4\cdot5\cdot6(n-6)(n-7)}{n(n-1)(n-2)(n-3)(n-4)}\\[8pt]
+\text{V.}&2(3)&\dfrac{(n-5)(n-6)}{1\cdot2}&\dfrac{3\cdot4\cdot5\cdot6(n-6)}{n(n-1)(n-2)(n-3)(n-4)}
+\end{array}
+\]}%
+\page[34]{224}\vspace{-\baselineskip}
+{\footnotesize\[
+\begin{array}{@{}r@{\ }l@{\;...\;}r|l@{}}
+\multicolumn{2}{@{}l}{\text{Especes}}&\text{Nombre des cas}&\text{Probabilité}\\[4pt]
+\text{VI.}&(3)+(2)+(1)&6\dfrac{(n-5)(n-6)(n-7)}{1\cdot2\cdot3}&6\cdot\dfrac{4\cdot5\cdot6(n-6)(n-7)}{n(n-1)(n-2)(n-3)(n-4)}\\[8pt]
+\text{VII.}&(3)+3(1)&4\dfrac{(n-5)(n-6)(n-7)(n-8)}{1\cdot2\cdot3\cdot4}&4\cdot\dfrac{5\cdot6(n-6)(n-7)(n-8)}{n(n-1)(n-2)(n-3)(n-4)}\\[8pt]
+\text{VIII.}&3(2)&\dfrac{(n-5)(n-6)(n-7)}{1\cdot2\cdot3}&\dfrac{4\cdot5\cdot6(n-6)(n-7)}{n(n-1)(n-2)(n-3)(n-4)}\\[8pt]
+\text{IX.}&2(2)+2(1)&6\dfrac{(n-5)(n-6)(n-7)(n-8)}{1\cdot2\cdot3\cdot4}&6\cdot\dfrac{5\cdot6(n-6)(n-7)(n-8)}{n(n-1)(n-2)(n-3)(n-4)}\\[8pt]
+\text{X.}&(2)+4(1)&5\dfrac{(n-5)(n-6)(n-7)(n-8)(n-9)}{1\cdot2\cdot3\cdot4\cdot5}&5\cdot\dfrac{6(n-6)(n-7)(n-8)(n-9)}{n(n-1)(n-2)(n-3)(n-4)}\\[8pt]
+\text{XI.}&6(1)&\dfrac{(n-5)(n-6)(n-7)(n-8)(n-9)(n-10)}{1\cdot2\cdot3\cdot4\cdot5\cdot6}&\dfrac{(n-6)(n-7)(n-8)(n-9)(n-10)}{n(n-1)(n-2)(n-3)(n-4)}
+\end{array}
+\]}
+
+\co{Corollaire II.}
+
+22. La loi de ces expressions pour le nombre des cas de chaque espece est assez évidente, puisque le nombre des facteurs dans les numérateurs est le même que celui des
+différentes lettres dont j'ai caracterisé auparavant les différentes especes, en commençant par $n-5$, \& les diminuant d'une unité: or le dénominateur contient toujours autant de
+facteurs en commençant par 1, 2, 3, \&c. Mais la loi des coëfficiens numériques n'est pas si évidente; cependant elle le deviendra assez en réprésentant les nombres des cas de la
+maniere suivante.
+
+\page[35]{225}
+\[
+\begin{array}{l@{\quad....\quad}l}
+\multicolumn{1}{l}{\text{Especes}}&\text{Nombre des cas}\\[4pt]
+1(6)&\dfrac{n-5}{1}\\[8pt]
+1(5)+1(1)&\dfrac{n-5\,.\,n-6}{1\cdot1}\\[8pt]
+1(4)+1(2)&\dfrac{n-5\,.\,n-6}{1\cdot1}\\[8pt]
+1(4)+2(1)&\dfrac{n-5\,.\,n-6\,.\,n-7}{1\cdot1\cdot2}\\[8pt]
+2(3)&\dfrac{n-5\,.\,n-6}{1\cdot2}\\[8pt]
+1(3)+1(2)+1(1)&\dfrac{n-5\,.\,n-6\,.\,n-7}{1\cdot1\cdot1}\\[8pt]
+1(3)+3(1)&\dfrac{n-5\,.\,n-6\,.\,n-7\,.\,n-8}{1\cdot1\cdot2\cdot3}\\[8pt]
+3(2)&\dfrac{n-5\,.\,n-6\,.\,n-7}{1\cdot2\cdot3}\\[8pt]
+2(2)+2(1)&\dfrac{n-5\,.\,n-6\,.\,n-7\,.\,n-8}{1\cdot2\cdot1\cdot2}\\[8pt]
+1(2)+4(1)&\dfrac{n-5\,.\,n-6\,.\,n-7\,.\,n-8\,.\,n-9}{1\cdot1\cdot2\cdot3\cdot4}\\[8pt]
+6(1)&\dfrac{n-5\,.\,n-6\,.\,n-7\,.\,n-8\,.\,n-9\,.\,n-10}{1\cdot2\cdot3\cdot4\cdot5\cdot6},
+\end{array}
+\]
+où les dénominateurs suivent manifestement les coëfficiens des séquences de chaque ordre, qui caractérisent chaque espece.
+
+\page[36]{226}\rem
+
+23. Nous voilà donc maintenant en état de rendre ces recherches tout à fait générales: cependant on ne sauroit commencer par le probleme général, puisque chaque nombre des
+billets tirés dépend de tous les précédens. Mais, quoique cette derniere méthode que je viens d'employer, ait de si grands avantages, il est pourtant à présumer, qu'on en découvrira
+encore une plus simple.
+
+\pb{PROBLEME GÉNÉRAL.}
+
+24. \textit{Le nombre des billets marqués des nombres naturels 1, 2, 3, 4, \&c. étant quelconque $=\mathrm n$; si l'on en tire $\mathrm m$ billets au hazard, déterminer toutes
+les probabilités, qui y peuvent avoir lieu à l'égard des séquences.}
+
+\pb{\textit{SOLUTION.}}
+
+Pour distinguer les différentes sortes de séquences qui peuvent se trouver dans chaque tirage de $m$ nombres, je me servirai de ces signes:
+
+(1) marque un nombre solitaire,
+
+(2) marque une séquence de deux nombres,
+
+(3) marque une séquence de trois nombres,
+
+(4) marque une séquence de quatre nombres.
+
+\qquad\qquad\&c.
+
+\noindent Cela posé, chaque tirage sera caractérisé par une telle formule $\alpha(a)+\beta(b)+\gamma(c)+\delta(d)$ \&c. ce qui signifie, qu'il y a $\alpha$ séquences de $a$
+nombres, $\beta$ séquences de $b$ nombres, $\gamma$ séquences de $c$ nombres, $\delta$ séquences de $d$ nombres \&c. \& puisque la multitude des nombres tirés est $=m$, il faut
+qu'il soit
+\[
+\alpha a+\beta b+\gamma c+\delta d\text{ \&c.}=m.
+\]
+\page[37]{227}Posons maintenant de plus $\alpha+\beta+\gamma+\delta$ \&c. $=k$, \& le nombre de tous les cas qui produisent ledit tirage
+$\alpha(a)+\beta(b)+\gamma(c)+\delta(d)$ \&c. sera exprimé en sorte
+\[
+\frac{(n-m+1)(n-m)(n-m-1)\,........\,(n-m-k+2)}{1\cdot2\,...\,\alpha,\ 1\cdot2\,...\,\beta,\ 1\cdot2\,...\,\gamma,\ 1\cdot2\,...\,\delta\text{ \&c.}},
+\]
+lequel nombre étant divisé par le nombre de tous les cas possibles qui est
+\[
+=\frac{n(n-1)(n-2)\,......\,(n-m+1)}{1\cdot2\cdot3\,.........\,m},
+\]
+donnera la probabilité que ce même cas
+existe. C'est en quoi consiste la solution complette de notre probleme.
+
+\co{Corollaire I.}
+
+25. On aura donc autant d'especes de tirage, qu'il est possible de trouver de différentes formules $\alpha(a)+\beta(b)+\gamma(c)$ \&c. dont la somme $\alpha a+\beta b+\gamma c+$ \&c.
+soit $=m$, c'est à dire, autant qu'il est possible de partager le nombre $m$ de différentes manieres en parties: ainsi, prenant pour $m$ successivement les nombres 1, 2, 3, 4, \&c. les
+nombres des especes formeront la progression suivante:
+\[
+\setlength{\arraycolsep}{3pt}
+\begin{array}{*{16}{l}}
+1,&2,&3,&4,&5,&6,&7,&8,&9,&10,&11,&12,&13,&14,&15,\\
+1,&2,&3,&5,&7,&11,&15,&22,&30,&42,&56,&77,&101,&135,&176,&\text{\&c.}
+\end{array}
+\]
+dont j'ai expliqué la nature dans mes recherches sur la partition des nombres.
+
+\co{Corollaire II.}
+
+26. Le nombre des facteurs qui composent le nombre des cas pour chaque espece $\alpha(a)+\beta(b)+\gamma(c)+$ \&c. est toujours égal au nombre $k=\alpha+\beta+\gamma+\delta+$ \&c. qui
+marque en combien de parties le nombre $m$ est partagé. Et prenant toutes les especes ensemble, où $k$ a la même valeur, leurs nombres de cas font conjointement cette somme:
+\[
+\frac{(m-1)(m-2)\,...\,(m-k+1)}{1\cdot2\,....\,k-1}\cdot\frac{(n-m+1)(n-m)(n-m-1)\,...\,(n-m-k+2)}{1\cdot2\cdot3\,......\,k}.
+\]
+\page[38]{228}
+\[
+\begin{array}{c|l}
+\begin{array}{c}\text{Ainsi}\\\text{si }k\text{ est}\end{array}&\begin{array}{c}\text{les nombres des cas de toutes les especes, qui appartiennent à}\\\text{cette valeur de }k\text{ sont}\end{array}\\[10pt]
+1&\dfrac{n-m+1}{1}\\[8pt]
+2&\dfrac{m-1}{1}\cdot\dfrac{(n-m+1)(n-m)}{1\cdot2}\\[8pt]
+3&\dfrac{m-1}{1}\cdot\dfrac{m-2}{2}\cdot\dfrac{(n-m+1)(n-m)(n-m-1)}{1\cdot2\cdot3}\\[8pt]
+4&\dfrac{m-1}{1}\cdot\dfrac{m-2}{2}\cdot\dfrac{m-3}{3}\cdot\dfrac{(n-m+1)(n-m)(n-m-1)(n-m-2)}{1\cdot2\cdot3\cdot4}\\
+\multicolumn{2}{c}{\text{\&c.}}
+\end{array}
+\]
+\& tous ces nombres de cas ajoûtés ensemble doivent produire le nombre de tous les cas possibles, qui est
+\[
+\frac{n(n-1)(n-2)(n-3)\,.......\,(n-m+1)}{1\cdot2\cdot3\cdot4\,........\,m}.
+\]
+
+\co{Corollaire III.}
+
+27. La premiere espece étant $1(m)$, où tous les $m$ nombres tirés forment une suite, on aura $k=1$, \& le nombre des cas est $=\dfrac{n-m+1}{1}$; mais la derniere espece étant $m(1)$ où
+il n'y a aucune séquence, il devient $k=m$, \& le nombre des cas
+\[
+=\frac{(n-m+1)(n-m)(n-m-1)\,.....\,(n-2m+2)}{1\cdot2\cdot3\,........\,m}.
+\]
+Donc la probabilité qu'il n'y ait aucune
+séquence parmi les $m$ nombres tirés est
+\[
+\frac{(n-m+1)(n-m)(n-m-1)\,......\,(n-2m+2)}{n(n-1)(n-2)\,.......\,(n-m+1)},
+\]
+\page[39]{229}ou bien $\dfrac{(n-m)(n-m-1)(n-m-2)\,.....\,(n-2m+2)}{n(n-1)(n-2)\,.....\,(n-m+2)}$. Or cette même formule exprime aussi la probabilité, que de $m-1$ nombres donnés il ne se
+trouve aucun parmi les $m$ nombres tirés.
+
+\pb{\small EXEMPLE.}
+
+28. Faisons l'application, où de $n$ billets marqués des nombres $1,2,3\,.....\,n$, on tire 7 billets: \& l'on trouvera le nombre des cas, qui produisent chacune des 15 especes qui peuvent
+avoir lieu dans un tirage de 7 nombres.
+\[
+\begin{array}{r@{\ }l@{\quad....\quad}l}
+\multicolumn{2}{l}{\text{Especes}}&\text{nombre des cas}\\[4pt]
+\text{I.}&(7)&\dfrac{n-6}{1},\\[8pt]
+\text{II.}&(6)+(1)&\dfrac{(n-6)(n-7)}{1\cdot1},\\[8pt]
+\text{III.}&(5)+(2)&\dfrac{(n-6)(n-7)}{1\cdot1},\\[8pt]
+\text{IV.}&(4)+(3)&\dfrac{(n-6)(n-7)}{1\cdot1},\\[8pt]
+\text{V.}&(5)+2(1)&\dfrac{(n-6)(n-7)(n-8)}{1\cdot1\cdot2},\\[8pt]
+\text{VI.}&(4)+(2)+(1)&\dfrac{(n-6)(n-7)(n-8)}{1\cdot1\cdot1},\\[8pt]
+\text{VII.}&2(3)+(1)&\dfrac{(n-6)(n-7)(n-8)}{1\cdot2\cdot1},\\[8pt]
+\text{VIII.}&(3)+2(2)&\dfrac{(n-6)(n-7)(n-8)}{1\cdot1\cdot2}.
+\end{array}
+\]
+\page[40]{230}\vspace{-\baselineskip}
+\[
+\begin{array}{r@{\ }l@{\quad...\quad}l}
+\text{IX.}&(4)+3(1)&\dfrac{(n-6)(n-7)(n-8)(n-9)}{1\cdot1\cdot2\cdot3},\\[8pt]
+\text{X.}&(3)+(2)+2(1)&\dfrac{(n-6)(n-7)(n-8)(n-9)}{1\cdot1\cdot1\cdot2},\\[8pt]
+\text{XI.}&3(2)+(1)&\dfrac{(n-6)(n-7)(n-8)(n-9)}{1\cdot2\cdot3\cdot1},\\[8pt]
+\text{XII.}&(3)+4(1)&\dfrac{(n-6)(n-7)(n-8)(n-9)(n-10)}{1\cdot1\cdot2\cdot3\cdot4},\\[8pt]
+\text{XIII.}&2(2)+3(1)&\dfrac{(n-6)(n-7)(n-8)(n-9)(n-10)}{1\cdot2\cdot1\cdot2\cdot3},\\[8pt]
+\text{XIV.}&(2)+5(1)&\dfrac{(n-6)(n-7)(n-8)(n-9)(n-10)(n-11)}{1\cdot1\cdot2\cdot3\cdot4\cdot5},\\[8pt]
+\text{XV.}&7(1)&\dfrac{(n-6)(n-7)(n-8)(n-9)(n-10)(n-11)(n-12)}{1\cdot2\cdot3\cdot4\cdot5\cdot6\cdot7}.
+\end{array}
+\]
+Chacun de ces nombres divisés par le nombre de tous les cas possibles qui est
+\[
+\frac{n(n-1)(n-2)(n-3)(n-4)(n-5)(n-6)}{1\cdot2\cdot3\cdot4\cdot5\cdot6\cdot7},
+\]
+donne la probabilité que
+l'espece correspondante existe.
+
+\end{document}
