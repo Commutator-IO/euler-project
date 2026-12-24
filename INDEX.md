@@ -89,6 +89,7 @@
 | [118](transcripts/E118/E118.tex) | Sur la perfection des verres objectfs des lunettes | Mémoires de l'académie des sciences de Berlin 3 (1749) | 274–296 | Claude (API), 2026-12-22 | 19 | 2 |
 | [119](transcripts/E119/E119.tex) | De vibratione chordarum exercitatio | Nova Acta Erud. (1749) | 512–527 | Claude, 2026-12-22 | 8 | 1 |
 | [122](transcripts/E122/E122.tex) | De productis ex infinitis factoribus ortis | Comm. Acad. Petrop. 11 (1750) | 3–31 | Claude, 2026-12-24 | 18 | 5 |
+| [123](transcripts/E123/E123.tex) | De fractionibus continuis observationes | Comm. Acad. Petrop. 11 (1750) | 32–81 | Claude, 2026-12-24 | 35 | 37 |
 | [124](transcripts/E124/E124.tex) | Determinatio caloris et frigoris graduum pro singulis terrae locis ac temporibus. | Commentarii Acad. Petrop. 11 (1750) | 82–Tab. I | Claude (API), 2026-12-22 | 13 | 7 |
 | [125](transcripts/E125/E125.tex) | Consideratio progressionis cuiusdam ad circuli quadraturam inveniendam idoneae | Comm. Acad. Petrop. 11 (1750) | 116–127 | Opus 5.5, 2026-12-06 | 1 | 2 |
 | [126](transcripts/E126/E126.tex) | De novo genere oscillationum | Commentarii academiae scientiarum Petropolitanae 11 (1750) | 128–149 | Claude (API), 2026-12-22 | 15 | 13 |
