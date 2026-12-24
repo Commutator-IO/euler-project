@@ -399,6 +399,7 @@
 | [457](transcripts/E457/E457.tex) | De harmoniae veris principiis per speculum musicum repraesentatis | Novi Comm. Acad. Petrop. 18 (1774) | 330–353 | Claude (API), 2026-12-22 | 3 | 6 |
 | [458](transcripts/E458/E458.tex) | Nova methodus motus planetarum principalium ad tabulas astronomicas reducendi | Novi Comment. Acad. Petrop. 18 (1774) | 354–376 | Claude (API), 2026-12-22 | 18 | 14 |
 | [459](transcripts/E459/E459.tex) | Disquisitio de lentibus obiectivis triplicatis, quae vel nullam confusionem pariant vel etiam datam confusionem a reliquis lentibus ortam destruere valeant | Novi Comm. Acad. Petrop. 18 (1774) | 377–414 | Claude, 2026-12-24 | 43 | 4 |
+| [460](transcripts/E460/E460.tex) | De applicatione lentium obiectivarum compositarum ad omnis generis telescopia | Novi Comm. Acad. Petrop. 18 (1774) | 415–500 | Claude, 2026-12-24 | 94 | 0 |
 | [461](transcripts/E461/E461.tex) | Extrait d'une lettre de M. Euler le Pere à M. Bernoulli, concernant le Mémoire imprimé parmi ceux de 1771. p. 318 | Nouv. Mém. Acad. Berlin 1772 (1774) | 35–36 | Claude, 2026-12-22 | 2 | 0 |
 | [462](transcripts/E462/E462.tex) | De valore formulae integralis ∫ (z^(m−1) ± z^(n−m−1))/(1 ± z^n) dz casu quo post integrationem ponitur z = 1 | Novi Comm. Acad. Petrop. 19 (1775) | 3–29 | Claude, 2026-12-24 | 23 | 18 |
 | [463](transcripts/E463/E463.tex) | De valore formulae integralis ∫ (z^(λ−ω) ± z^(λ+ω))/(1 ± z^(2λ)) dz/z (lz)^μ casu quo post integrationem ponitur z = 1 | Novi Comm. Acad. Petrop. 19 (1775) | 30–65 | Claude, 2026-12-24 | 53 | 6 |
