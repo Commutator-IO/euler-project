@@ -187,6 +187,7 @@
 | [232](transcripts/E232/E232.tex) | De motu corporum coelestium a viribus quibuscunque perturbato | Novi Comm. Acad. Petrop. 4 (1758) | 161–196 | Claude, 2026-12-24 | 11 | 1 |
 | [234](transcripts/E234/E234.tex) | Expériences pour déterminer la réfraction de toutes sortes de liqueurs transparentes | Mém. Acad. Berlin 12 (1758) | 235–266 | Claude, 2026-12-24 | 14 | 0 |
 | [235](transcripts/E235/E235.tex) | Sur l'action des scies | Mémoires de l'académie des sciences de Berlin 12 (1758) | 267–Tab. III | Claude (API), 2026-12-22 | 15 | 6 |
+| [236](transcripts/E236/E236.tex) | Exposition de quelques paradoxes dans le calcul intégral | Mém. Acad. Berlin 12 (1758) | 300–321 | Claude, 2026-12-24 | 32 | 0 |
 | [238](transcripts/E238/E238.tex) | Sur la force des colonnes | Mém. Acad. Berlin 13 (1759) | 252–282 | Claude, 2026-12-24 | 29 | 23 |
 | [239](transcripts/E239/E239.tex) | Règles générales pour la construction des télescopes et des microscopes, de quelque nombre de verres qu'ils soient composés | Mém. Acad. Berlin 13 (1759) | 283–322 | Claude, 2026-12-24 | 25 | 2 |
 | [241](transcripts/E241/E241.tex) | Demonstratio theorematis Fermatiani omnem numerum primum formae 4n+1 esse summam duorum quadratorum | Novi Comment. Acad. Petrop. 5 (1760) | 3–13 | Claude (API), 2026-12-22 | 2 | 2 |
@@ -244,6 +245,7 @@
 | [302](transcripts/E302/E302.tex) | De motu vibratorio tympanorum | Novi Comm. Acad. Petrop. 10 (1766) | 243–260 | Claude (API), 2026-12-22 | 9 | 9 |
 | [303](transcripts/E303/E303.tex) | Tentamen de sono campanarum | Novi Comm. Acad. Petrop. 10 (1766) | 261–281 | Claude (API), 2026-12-22 | 11 | 19 |
 | [304](transcripts/E304/E304.tex) | Considerationes de motu corporum coelestium | Novi Comm. Acad. Petrop. 10 (1766) | 544–558 | Claude (API), 2026-12-22 | 11 | 10 |
+| [305](transcripts/E305/E305.tex) | De la propagation du son | Mém. Acad. Berlin 15 (1766) | 185–209 | Claude, 2026-12-24 | 28 | 0 |
 | [306](transcripts/E306/E306.tex) | Supplément aux recherches sur la propagation du son | Mém. Acad. Berlin 15 (1766) | 210–240 | Claude, 2026-12-24 | 24 | 0 |
 | [307](transcripts/E307/E307.tex) | Continuation des recherches sur la propatation du son | Mém. Acad. Sci. Berlin 15 (1766) | 241–Pl. 8 | Claude (API), 2026-12-22 | 13 | 8 |
 | [309](transcripts/E309/E309.tex) | Solution d'une question curieuse qui ne paroit soumise à aucune analyse | Mém. Acad. Berlin 15 (1766) | 310–337 | Claude, 2026-12-24 | 17 | 20 |
@@ -327,6 +329,7 @@
 | [421](transcripts/E421/E421.tex) | Evolutio formulae integralis ∫ x^(f−1) dx (lx)^(m/n) integratione a valore x=0 ad x=1 extensa | Novi Comm. Acad. Petrop. 16 (1772) | 91–139 | Claude, 2026-12-24 | 13 | 4 |
 | [422](transcripts/E422/E422.tex) | Problematis cuiusdam geometrici prorsus singularis evolutio | Novi Comm. Acad. Petrop. 16 (1772) | 140–159 | Claude (API), 2026-12-22 | 3 | 2 |
 | [423](transcripts/E423/E423.tex) | Considerationes cyclometricae |  | 160–170 | Claude (API), 2026-12-22 | 2 | 5 |
+| [425](transcripts/E425/E425.tex) | De perturbatione motus terrae ab actione Veneris oriunda | Novi Comm. Acad. Petrop. 16 (1772) | 426–467 | Claude, 2026-12-24 | 23 | 3 |
 | [427](transcripts/E427/E427.tex) | Problematis cuiusdam Diophantei evolutio | Novi Comm. Acad. Petrop. 17 (1773) | 24–63 | Claude, 2026-12-24 | 44 | 3 |
 | [428](transcripts/E428/E428.tex) | Observationes circa bina biquadrata, quorum summam in duo alia biquadrata resolvere liceat | Novi Comm. Acad. Petrop. 17 (1773) | 64–69 | Claude, 2026-12-22 | 5 | 0 |
 | [429](transcripts/E429/E429.tex) | De variis integrabilitatis generibus | Novi Comm. Acad. Petrop. 17 (1773) | 70–104 | Claude, 2026-12-24 | 26 | 1 |
