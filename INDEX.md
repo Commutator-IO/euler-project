@@ -216,7 +216,7 @@
 | [291](transcripts/E291/E291.tex) | Recherches sur la connoissance mécanique des corps | Mémoires de l'académie des sciences de Berlin 14 (1758) | 131–153 | Claude (API), 2026-12-22 | 17 | 3 |
 | [293](transcripts/E293/E293.tex) | Remarques générales sur le mouvement diurne des planètes | Mémoires de l'académie des sciences de Berlin [14] (1758) | 194–218 | Claude (API), 2026-12-22 | 13 | 6 |
 | [294](transcripts/E294/E294.tex) | Remarques de M. Euler sur quelques passages qui se trouvent dans le troisieme volume des Opuscules Mathématiques de M. d'Alembert | Journal encyclopédique 2, 3 (1765) | 114–127 | Claude (API), 2026-12-22 | 7 | 5 |
-| [296](transcripts/E296/E296.tex) | Elementa calculi variationum (summary only, common with E297; memoir pp. 51–93 not in the scan) | Novi Comm. Acad. Petrop. 10 (1766) | 9–13 | Claude, 2026-12-24 | 0 | 0 |
+| [296](transcripts/E296/E296.tex) | Elementa calculi variationum | Novi Comm. Acad. Petrop. 10 (1766) | 51–93 | Claude, 2026-12-24 | 15 | 0 |
 | [297](transcripts/E297/E297.tex) | Analytica explicatio methodi maximorum et minimorum | Novi Comm. Acad. Petrop. 10 (1766) | 94–134 | Claude, 2026-12-24 | 37 | 0 |
 | [298](transcripts/E298/E298.tex) | De insigni promotione methodi tangentium inversae | Novi Comm. Acad. Petrop. 10 (1766) | 135–155 | Claude (API), 2026-12-22 | 11 | 5 |
 | [299](transcripts/E299/E299.tex) | Dilucidationes de tautochronis in medio resistente | Novi Comm. Acad. Petrop. 10 (1766) | 156–178 | Claude (API), 2026-12-22 | 21 | 7 |
