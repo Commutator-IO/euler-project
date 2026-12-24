@@ -100,6 +100,7 @@
 | [133](transcripts/E133/E133.tex) | De superficie conorum scalenorum aliorumque corporum conicorum | Novi Comm. Acad. Petrop. 1 (1750) | 3–19 | Claude, 2026-12-22 | 10 | 2 |
 | [134](transcripts/E134/E134.tex) | Theoremata circa divisores numerorum | Novi Comm. Acad. Petrop. 1 (1750) | 20–48 | Claude, 2026-12-24 | 14 | 1 |
 | [135](transcripts/E135/E135.tex) | Variae demonstrationes geometriae | Novi Comm. Acad. Petrop. 1 (1750) | 49–66 | Claude, 2026-12-22 | 7 | 0 |
+| [136](transcripts/E136/E136.tex) | De propagatione pulsuum per medium elasticum | Novi Comm. Acad. Petrop. 1 (1750) | 67–105 | Claude, 2026-12-24 | 32 | 0 |
 | [137](transcripts/E137/E137.tex) | Examen artificii navis a principio motus interno propellendi | Novi Commentarii Acad. Petrop. 1 (1750) | 106– | Claude (API), 2026-12-22 | 9 | 7 |
 | [139](transcripts/E139/E139.tex) | Quantum motus terrae a luna perturbeter accuratius inquiritur | Novi commentarii academiae scientiarum Petropolitanae 1, 1747/8 (1750) | 428–443 | Claude (API), 2026-12-22 | 10 | 0 |
 | [140](transcripts/E140/E140.tex) | Sur la vibration des cordes | Mémoires de l'académie des sciences de Berlin [4] (1748), 1750 | 69–85 | Claude (API), 2026-12-22 | 10 | 3 |
@@ -189,6 +190,7 @@
 | [254](transcripts/E254/E254.tex) | De expressione integralium per factores | Novi Comm. Acad. Petrop. 6 (1761) | 115–154 | Claude, 2026-12-24 | 46 | 10 |
 | [255](transcripts/E255/E255.tex) | Solutio generalis quorundam problematum Diophantaeorum quae vulgo nonnisi solutiones speciales admittere videntur | Novi Comm. Acad. Petrop. 6 (1761) | 155–184 | Claude, 2026-12-24 | 36 | 7 |
 | [256](transcripts/E256/E256.tex) | Specimen de usu observationum in mathesi pura | Novi Comm. Acad. Petrop. 6 (1761) | 185–230 | Claude, 2026-12-24 | 28 | 1 |
+| [257](transcripts/E257/E257.tex) | De frictione corporum rotantium | Novi Comm. Acad. Petrop. 6 (1761) | 233–270 | Claude, 2026-12-24 | 21 | 0 |
 | [258](transcripts/E258/E258.tex) | Principia motus fluidorum | Novi Comm. Acad. Petrop. 6 (1761) | 271–311 | Claude, 2026-12-24 | 35 | 0 |
 | [259](transcripts/E259/E259.tex) | De motu et reactione aquae per tubos mobiles transfluentis | Novi Comment. Acad. Petrop. 6 (1756/7), 1761 | 312–Tab. V | Claude (API), 2026-12-22 | 11 | 6 |
 | [261](transcripts/E261/E261.tex) | Specimen alterum methodi novae quantitates transcendentes inter se comparandi; de comparatione arcuum ellipsis | Novi Comm. Acad. Petrop. 7 (1761) | 3–48 | Claude, 2026-12-24 | 48 | 0 |
