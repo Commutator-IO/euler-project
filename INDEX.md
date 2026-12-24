@@ -177,6 +177,7 @@
 | [246](transcripts/E246/E246.tex) | Subsidium calculi sinuum | Novi Comm. Acad. Petrop. 5 (1760) | 164–204 | Claude, 2026-12-24 | 35 | 1 |
 | [247](transcripts/E247/E247.tex) | De seriebus divergentibus | Novi Comm. Acad. Petrop. 5 (1760) | 205–237 | Claude, 2026-12-24 | 22 | 5 |
 | [249](transcripts/E249/E249.tex) | De aptissima figura rotarum dentibus tribuenda | Novi Comm. Acad. Petrop. 5 (1760) | 299–Tab. III | Claude (API), 2026-12-22 | 12 | 6 |
+| [250](transcripts/E250/E250.tex) | Methodus inveniendi infinitas curvas isoperimetras aliave communi proprietate praeditas | Novi Comm. Acad. Petrop. 6 (1761) | 3–36 | Claude, 2026-12-24 | 18 | 5 |
 | [251](transcripts/E251/E251.tex) | De integratione aequationis differentialis (m dx)/√(1–x<sup>4</sup>) = (n dy)/√(1–y<sup>4</sup>) | Novi Comment. Acad. Petrop. 6 (1761) | 37–57 | Claude (API), 2026-12-22 | 5 | 10 |
 | [252](transcripts/E252/E252.tex) | Observationes de comparatione arcuum curvarum irrectificabilium | Novi Comm. Acad. Petrop. 6 (1761) | 58–84 | Claude, 2026-12-24 | 20 | 1 |
 | [253](transcripts/E253/E253.tex) | De problematibus indeterminatis quae videntur plus quam determinata | Novi Comm. Acad. Petrop. 6 (1761) | 85–114 | Claude, 2026-12-24 | 12 | 2 |
@@ -357,6 +358,7 @@
 | [502](transcripts/E502/E502.tex) | Sur l'effet de la réfraction dans les observations terrestres | Acta Acad. Petrop. 1777: II (1780) | 129–158 | Claude, 2026-12-24 | 32 | 7 |
 | [503](transcripts/E503/E503.tex) | De motu oscillatorio penduli cuiuscunque, dum arcus datae amplitudinis absolvit | Acta Acad. Petrop. 1777: II (1780) | 159–182 | Claude (API), 2026-12-22 | 29 | 11 |
 | [505](transcripts/E505/E505.tex) | De corporibus regularibus per doctrinam sphaericam determinatis; ubi simul nova methodus globos sive coelestes sive terrestres charta obducendi traditur | Acta Acad. Petrop. 1778: I (1780) | 3–19 | Claude (API), 2026-12-22 | 15 | 2 |
+| [506](transcripts/E506/E506.tex) | Dilucidationes super methodo elegantissima, qua illustris de la Grange usus est in integranda aequatione differentiali dx/√X = dy/√Y | Acta Acad. Petrop. 1778: I (1780) | 20–57 | Claude, 2026-12-24 | 42 | 7 |
 | [507](transcripts/E507/E507.tex) | De infinities infinitis gradibus tam infinite magnorum quam infinite parvorum | Acta Acad. Petrop. 1778: I (1780) | 102–118 | Claude (API), 2026-12-22 | 4 | 3 |
 | [508](transcripts/E508/E508.tex) | Determinatio onerum, quae columnae gestare valent | Acta Acad. Petrop. 1778: I (1780) | 121–145 | Claude (API), 2026-12-22 | 9 | 7 |
 | [509](transcripts/E509/E509.tex) | Examen insignis paradoxi in theoria columnarum occurentis | Acta Acad. Petrop. 1778: I (1780) | 146–162 | Claude (API), 2026-12-22 | 4 | 2 |
@@ -448,6 +450,7 @@
 | [606](transcripts/E606/E606.tex) | Speculationes super formula integrali ∫(x<sup>n</sup>dx)/√(aa–2bx+cxx), ubi simul egregiae observationes circa fractiones continuas occurrunt | Acta Acad. Petrop. 1782: II (1786) | 62–84 | Claude (API), 2026-12-22 | 8 | 9 |
 | [608](transcripts/E608/E608.tex) | Accuratior evolutio formularum pro filorum flexibilium aequilibrio et motu inventarum | Acta Acad. Petrop. 1782: II (1786) | 148–169 | Claude (API), 2026-12-22 | 25 | 3 |
 | [610](transcripts/E610/E610.tex) | Novae demonstrationes circa divisores numerorum formae xx + nyy | Nova Acta Acad. Petrop. 1 (1787) | 47–74 (48–51 missing from the scan) | Opus 5.5, 2026-12-06 | 13 | 3 |
+| [611](transcripts/E611/E611.tex) | Investigatio curvarum quae similes sint suis evolutis vel primis, vel secundis, vel tertiis, vel adeo ordinis cuiuscunque | Nova Acta Acad. Petrop. 1 (1787) | 75–116 | Claude, 2026-12-24 | 31 | 5 |
 | [612](transcripts/E612/E612.tex) | De motu globi heterogenei super plano horizontali, una cum dilucidationibus necessariis super motu vacillatorio | Nova Acta Acad. Petrop. 1 (1787) | 119–Tab. VII | Claude (API), 2026-12-22 | 10 | 9 |
 | [613](transcripts/E613/E613.tex) | Dilucidationes in capita postrema calculi mei differentialis de functionibus inexplicabilibus | Mém. Acad. Sci. St.-Pétersbourg 4 (1813) | 88–119 | Claude, 2026-12-24 | 25 | 0 |
 | [614](transcripts/E614/E614.tex) | Commentatio de curvis tractoriis | Nova Acta Acad. Petrop. 2 (1788) | 3–27 | Claude (API), 2026-12-22 | 18 | 3 |
