@@ -823,6 +823,7 @@
 | [859](transcripts/E859/E859.tex) | Several lines of a letter from Euler to Johann I Bernoulli, dated 27 August 1737 | Bibliotheca Mathematica, new series 4 (1890) | 23 | Claude, 2026-12-24 | 0 | 0 |
 | [861](transcripts/E861/E861.tex) | Extracts of letters to Johann I Bernoulli, 1739–1740 | Bibliotheca Mathematica 1897 | 43–48 | Claude, 2026-12-22 | 0 | 0 |
 | [862](transcripts/E862/E862.tex) | Extracts of letters to Johann I Bernoulli, 1728–1729 | Bibliotheca Mathematica 1899 | 20, 23–24, 46 | Claude, 2026-12-22 | 0 | 0 |
+| [863](transcripts/E863/) | Der Briefwechsel zwischen Leonhard Euler und Johann I Bernoulli | Bibliotheca Mathematica, 3. Folge, 4–6 (1903–1905), ed. G. Eneström | 4: 344–388; 5: 248–291; 6: 16–87 | Claude, 2026-12-24 | 70 | 9 |
 | [864](transcripts/E864/E864.tex) | Three letters from Euler to Daniel Bernoulli, 1734-1740 | Bibliotheca Mathematica (3) 7 (1907) | 134–141, 145–153 | Claude, 2026-12-24 | 9 | 0 |
 | [865](transcripts/E865/E865.tex) | Several lines of a letter to the Royal Society, 21 October / 1 November 1768 | Church, Royal Society (1908) | 16 | Claude, 2026-12-22 | 0 | 0 |
 | [866](transcripts/E866/E866.tex) | Lettre à d'Alembert, Berlin, 15 février 1748 | Stäckel, « Ein Brief Eulers an d'Alembert », Bibl. Math. (3) 11 (1911) | 223–226 | Opus 5.5, 2026-12-06 | 0 | 1 |
