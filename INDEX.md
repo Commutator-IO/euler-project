@@ -135,6 +135,7 @@
 | [149](transcripts/E149/E149.tex) | Réflexions sur l'espace et le tems | Mém. Acad. Berlin 4 (1750) | 324–333 | Claude, 2026-12-22 | 2 | 0 |
 | [150](transcripts/E150/E150.tex) | Meditationes in quaestionem observationibus temporis momentum determinandi | Pièces prix Acad. roy. des sciences 1747 (1750) | 113–167 | Claude, 2026-12-24 | 21 | 7 |
 | [151](transcripts/E151/E151.tex) | Coniectura physica circa propagationem soni ac luminis | Opuscula varii argumenti 2 (1750) | 1–22 | Claude (API), 2026-12-22 | 8 | 31 |
+| [152](transcripts/E152/E152.tex) | De numeris amicabilibus | Opuscula varii argumenti 2 (1750) | 23–107 | Claude, 2026-12-24 | 91 | 6 |
 | [153](transcripts/E153/E153.tex) | Demonstratio gemina theorematis Neutoniani, quo traditur relatio inter coefficientes cuiusvis aequationis algebraicae et summas potestatum radicum eiusdem | Opuscula varii argumenti 2 (1750) | 108–120 | Claude, 2026-12-22 | 10 | 2 |
 | [154](transcripts/E154/E154.tex) | Animadversiones in rectificationem ellipsis | Opuscula varii argumenti 2 (1750) | 121–166 | Claude, 2026-12-24 | 48 | 1 |
 | [155](transcripts/E155/E155.tex) | Auszug eines Briefs von Hrn. Euler über die Vorstellung der Sternenbilder auf der Himmelskugel | Göttingische Zeitungen von gelehrten Sachen (1750) | 475–477 | Claude, 2026-12-22 | 0 | 0 |
