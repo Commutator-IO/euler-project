@@ -185,6 +185,7 @@
 | [219](transcripts/E219/E219.tex) | De la réfraction de la lumière en passant par l'atmosphère selon les divers degrés tant de la chaleur que de l'élasticité de l'air | Mém. Acad. Berlin 10 (1756) | 131–172 | Claude, 2026-12-24 | 31 | 1 |
 | [220](transcripts/E220/E220.tex) | Réflexions sur un problème de geométrie traité par quelques geométres et qui est néanmoins impossible | Mémoires de l'académie des sciences de Berlin [10] (1756) | 173–199 | Claude (API), 2026-12-22 | 6 | 4 |
 | [221](transcripts/E221/E221.tex) | Recherches physiques sur la diverse réfrangibilité des rayons de lumière | Mémoires de l'académie des sciences de Berlin [10] (1756) | 200–226 | Claude (API), 2026-12-22 | 5 | 1 |
+| [222](transcripts/E222/E222.tex) | Théorie plus complette des machines qui sont mises en mouvement par la réaction de l'eau | Mém. Acad. Berlin 10 (1756) | 227–295 | Claude, 2026-12-24 | 29 | 0 |
 | [223](transcripts/E223/E223.tex) | De la variation de la latitude des étoiles fixes et de l'obliquité de l'écliptique | Mém. Acad. Berlin 10 (1756) | 296–336 | Claude, 2026-12-24 | 28 | 0 |
 | [224](transcripts/E224/E224.tex) | Avertissement | Mém. Acad. Berlin 10 (1756) | 346 | Claude, 2026-12-22 | 2 | 0 |
 | [225](transcripts/E225/E225.tex) | Principes généraux de l'état d'équilibre des fluides | Mém. Acad. Berlin 11 (1757) | 217–273 | Claude, 2026-12-24 | 33 | 3 |
@@ -313,6 +314,7 @@
 | [361](transcripts/E361/E361.tex) | Réfléxions sur la manière d'examiner la réfraction du verre par le moyen des prismes | Mémoires de l'académie des sciences de Berlin [22] (1768) | 202–212 | Claude (API), 2026-12-22 | 5 | 1 |
 | [362](transcripts/E362/E362.tex) | Corrections nécessaires pour la théorie de la déclinaison magnétique, proposée dans le XIII volume des Mémoires | Mém. Acad. Berlin 22 (1768) | 213–264 | Claude, 2026-12-24 | 52 | 8 |
 | [363](transcripts/E363/E363.tex) | Précis d'une théorie générale de la dioptrique | Mémoires de l'académie des sciences de Paris 1765 (1768) | 555–Pl. | Claude (API), 2026-12-22 | 18 | 20 |
+| [368](transcripts/E368/E368.tex) | De curva hypergeometrica hac aequatione expressa y = 1.2.3.....x | Novi Comm. Acad. Petrop. 13 (1769) | 3–66 | Claude, 2026-12-24 | 48 | 9 |
 | [369](transcripts/E369/E369.tex) | Quomodo numeri praemagni sint explorandi, utrum sint primi nec ne | Novi Comm. Acad. Petrop. 13 (1769) | 67–88 | Opus 5.5, 2026-12-06 | 2 | 1 |
 | [370](transcripts/E370/E370.tex) | Nova criteria radices aequationum imaginarias dignoscendi | Novi Comm. Acad. Petrop. 13 (1769) | 89–119 | Claude, 2026-12-24 | 11 | 2 |
 | [371](transcripts/E371/E371.tex) | Considerationes de theoria motus Lunae perficienda et imprimis de eius variatione | Novi Comm. Acad. Petrop. 13 (1769) | 120–158 | Claude, 2026-12-24 | 12 | 0 |
