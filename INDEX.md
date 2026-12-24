@@ -16,6 +16,7 @@
 | [12](transcripts/E012/E012.tex) | De innumerabilibus curvis tautochronis in vacuo | Comm. Acad. Petrop. 4 (1735) | 49–67 | Opus 5.5, 2026-12-13 | 10 | 1 |
 | [13](transcripts/E013/E013.tex) | Curva tautochrona in fluido resistentiam faciente secundum quadrata celeritatum | Comm. Acad. Petrop. 4 (1735) | 67–89 | Opus 5.5, 2026-12-13 | 8 | 1 |
 | [14](transcripts/E014/E014.tex) | Solutio problematis astronomici ex datis tribus stellae fixae altitudinibus et temporum differentiis invenire elevationem poli et declinationem stellae | Comm. Acad. Petrop. 4 (1735) | 98–101 | Opus 5.5, 2026-12-13 | 6 | 0 |
+| [16](transcripts/E016/) | Mechanica sive motus scientia analytice exposita | Tomus II, Petropoli, ex typographia Academiae scientiarum (1736) | 1–500 | Claude, 2026-12-24 | 335 | 9 |
 | [18](transcripts/E018/E018.tex) | De Indorum anno solari astronomico | T. S. Bayer, Historia Regni Graecorum Bactriani (1738) | 201–213 | Opus 5.6, 2026-12-22 | 7 | 4 |
 | [19](transcripts/E019/E019.tex) | De progressionibus transcendentibus seu quarum termini generales algebraice dari nequeunt | Comm. Acad. Petrop. 5 (1738) | 36–57 | Opus 5.5, 2026-12-20 | 8 | 2 |
 | [20](transcripts/E020/E020.tex) | De summatione innumerabilium progressionum | Comm. Acad. Petrop. 5 (1738) | 91–105 | Opus 5.5, 2026-12-20 | 17 | 3 |
@@ -61,6 +62,7 @@
 | [62](transcripts/E062/E062.tex) | De integratione aequationum differentialium altiorum graduum | Miscellanea Berolinensia 7 (1743) | 193–242 | Claude, 2026-12-24 | 27 | 0 |
 | [63](transcripts/E063/E063.tex) | Démonstration de la somme de cette suite 1 + 1/4 + 1/9 + 1/16 + … | Journal littéraire d'Allemagne 2 (1743), read in Stäckel's reprint (Bibl. Math. 8, 1907) | 115–127 | Opus 5.5, 2026-12-06 | 5 | 2 |
 | [64](transcripts/E064/E064.tex) | Leonhardus Eulerus mathematicus acutissimus ad auctorem | Johannis Bernoulli Opera omnia 4 (1742) | 389 | Opus 5.6, 2026-12-22 | 0 | 0 |
+| [65](transcripts/E065/) | Methodus inveniendi lineas curvas maximi minimive proprietate gaudentes | Lausannæ & Genevæ, Bousquet (1744) | 1–322 | Claude, 2026-12-24 | 157 | 1 |
 | [66](transcripts/E066/) | Theoria motuum planetarum et cometarum | Berlin, Ambrosius Haude (1744) | 1–188 | Claude, 2026-12-24 | 133 | 16 |
 | [67](transcripts/E067/E067.tex) | Beantwortung verschiedener Fragen über die Beschaffenheit, Bewegung und Würckung der Cometen | Berlin (1744) | 1–56 | Claude, 2026-12-24 | 9 | 0 |
 | [68](transcripts/E068/E068.tex) | Fortgesetzte Beantwortung der Fragen über die Beschaffenheit, Bewegung und Würckung der Cometen | Berlin, Haude, 1744 | 1–92 | Claude, 2026-12-24 | 17 | 4 |

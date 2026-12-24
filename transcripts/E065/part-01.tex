@@ -1,0 +1,1837 @@
+% Transcription — Leonhard Euler, E65, « Methodus inveniendi lineas curvas maximi minimive proprietate gaudentes, sive
+% solutio problematis isoperimetrici latissimo sensu accepti », Lausannæ & Genevæ, apud Marcum-Michaelem Bousquet &
+% Socios, 1744. Part 01: title page and pp. 1–80 (Caput I, pp. 1–31; Caput II from p. 31 to §. 69).
+% From the scan of the original printing: Internet Archive, methodusinvenie00eule (archives/E065-ia.pdf; here PDF p. =
+% printed p. + 6, the title page is PDF p. 5, its back is blank; no preface or dedication; no page missing).
+% The part stops at the foot of p. 80, after §. 69 and before « Scholion II » (§. 70, p. 81), inside Caput II; no sentence
+% is cut by the limit.
+% Pass: Claude, 2026-12-24 — first pass, unchecked against the scan by a human.
+% Second reading: every page of the part, formulas included, compared again with the reopened page images.
+% Normalised: long s; words broken across lines and pages joined; points and quantities, printed in roman or italic capitals,
+% set in the italics of the formulas, except inside the statements printed in italics, where the formulas are in roman as
+% in the print; the hooked upsilon used as a capital is typed Y; full stops between factors set as raised points;
+% exponents printed above and before the next letter set as exponents (3:2 and the like are kept). « &c. » and « & » kept.
+% The running heads, signatures and catchwords are not transcribed; the figure numbers of the margin are given in notes.
+% Figures: Tab. I (folded, « pag. 140 », PDF p. 149); only Figs. 1–5, cited in these pages, are described, not drawn.
+% Scan: sometimes worn. P. 52: a parenthesis is broken off; p. 68: the denominator of a fraction is damaged; p. 72: signs
+% cut off by the rules of the table are given with \supplied, as is a sign = wanting on p. 54. P. 42 « SCHOLION » has no stop.
+% Checked: the formulas the argument rests on, by hand; numerically or with sympy those of pp. 9, 25–26, 32, 41,
+% 50–55, 62, 69, 70.
+% Not checked: the metadata against the Euler Archive (scholarlycommons was not consulted); the Opera Omnia text; other
+% copies or a list of errata.
+% Slips that seem Euler's own (a note at each place gives the reason):
+% – p. 41, §. 19: « utramque lineam … pro maximo » is false for the line y = x, which gives a minimum as long as x < a/2
+%   (a = 1, x = 0,1: Z = 0,02296, 0,02253, 0,02289 for y = 0,05, 0,1, 0,15).
+% – p. 55, §. 38: the arc should be (2n + 1) A tang. x/y, not 2n A tang. x/y, in all seven places; as printed the result
+%   does not satisfy the equation of p. 53 nor give the cases I–III of p. 54.
+% – p. 69, §. 53: for a = 0 the integral is x^4 = 256 b^3 y (y = kx^4), not xxy = b^2c; y = k/x^2 does not satisfy the
+%   equation of the problem (it leaves -x/3).
+% – p. 62, §. 49: « maximum, non vero minimum », and the reason given, do not hold in general (counterexamples in the note).
+% – p. 37, §. 14: from a single solution, or from none, it does not follow that the formula grows or decreases without
+%   limit (Z = 1/(1 + yy); Z = y/√(1 + yy)).
+% – p. 40, §. 17: « semper est minor » fails for negative ordinates (n = -2, a = x = 1: 4/3 against 0,154).
+% – p. 71, §. 56: « sextum » should be quintum.
+% – p. 54: the four signs of the second member are reversed (harmless: k for -k); p. 65, §. 51: two signs wrong in each of
+%   two numerators (the next equation is right). These may be slips of the pen or of the printer.
+% – p. 51, §. 35: the curve cannot always be drawn through two given points (catenary); p. 59, §. 45: sign of Q (arbitrary
+%   constants).
+% Misprints kept with sic, with a note: pp. 12, 14, 18, 26, 27, 30, 37, 38, 39, 58, 59, 64, 67, 72, 73, 77.
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\enestrom{65}
+\worktitle{Methodus inveniendi lineas curvas maximi minimive proprietate gaudentes}
+\source{Lausannæ \& Genevæ, apud Marcum-Michaelem Bousquet \& Socios (1744), part 01}
+\pages{[title], 1}{80}
+\newcommand{\head}[1]{\begin{center}{\large\textsc{#1}}\end{center}}
+\newcommand{\cor}[1]{\begin{center}\textsc{#1}\end{center}}
+\newcommand{\ith}[1]{\begin{center}\textit{#1}\end{center}}
+% a formula set in roman letters, inside a statement printed in italics
+\newcommand{\rf}[1]{$\mathrm{#1}$}
+\newcommand{\rt}[1]{\surd(#1)}
+\newcommand{\etc}{\text{\&c.}}
+% the strokes and numbers set below a letter (values that go before): y\lp, y\lpp, y\lppp, y\liv, y\lv
+\newcommand{\lp}{_{\prime}}
+\newcommand{\lpp}{_{\prime\prime}}
+\newcommand{\lppp}{_{\prime\prime\prime}}
+\newcommand{\liv}{_{\mathrm{iv}}}
+\newcommand{\lv}{_{\mathrm{v}}}
+\newcommand{\iv}{^{\mathrm{iv}}}
+\newcommand{\sv}{^{\mathrm{v}}}
+\newcommand{\inmargin}[1]{\note{In the margin: \textup{#1}.}}
+\newcommand{\Atang}{\text{A tang.}\,}
+\newcommand{\Sin}{\text{sin.}\,}
+\newcommand{\Cos}{\text{cos.}\,}
+\newcommand{\yix}{(y+x\surd{-1})}
+\newcommand{\ymx}{(y-x\surd{-1})}
+\raggedbottom\vfuzz=1pt\hfuzz=0.3pt
+\allowdisplaybreaks
+\emergencystretch=3em
+\begin{document}
+\begin{center}
+\page[5]{[title]}{\LARGE METHODUS}\\[2pt]
+\textit{INVENIENDI}\\[2pt]
+{\Large LINEAS CURVAS}\\[2pt]
+Maximi Minimive proprietate gaudentes,\\[2pt]
+\textit{SIVE}\\[2pt]
+{\LARGE SOLUTIO}\\[2pt]
+PROBLEMATIS ISOPERIMETRICI\\[2pt]
+LATISSIMO SENSU ACCEPTI.\\[5pt]
+\textit{AUCTORE}\\[3pt]
+{\large LEONHARDO EULERO,}\\[2pt]
+\textit{Professore Regio, \& Academiæ Imperialis Scientiarum} \textsc{Petropolitanæ} \textit{Socio.}
+\end{center}
+\figureplace{engraved vignette with the motto SUPRA INVIDIAM: in an oval between scrolls with instruments, a palm tree on which hangs a
+sheet with a geometrical figure, and an animal rearing against its trunk; signed « Delamonce del.\ » and « Daudet Sculp.\ »}
+\begin{center}
+LAUSANNÆ \& GENEVÆ,\\[2pt]
+Apud \textsc{Marcum-Michaelem Bousquet} \& Socios.\\[2pt]
+MDCCXLIV.
+\end{center}
+
+\figureplace{headpiece: scrolls and garlands with two putti, two sphinxes on pedestals and an open book between trumpets}
+\begin{center}
+\page[7]{1}{\LARGE METHODUS}\\[3pt]
+{\Large INVENIENDI CURVAS}\\[3pt]
+{\large MAXIMI MINIMIVE PROPRIETATE}\\[2pt]
+GAUDENTES.\\[8pt]
+{\large CAPUT PRIMUM.}\\[3pt]
+\textit{De Methodo maximorum \& minimorum ad lineas curvas inveniendas applicata in genere.}
+\end{center}
+
+\head{Definitio I.}
+
+1. \textit{\textsc{Methodus} maximorum \& minimorum ad lineas curvas applicata}, est methodus inveniendi lineas curvas, quæ maximi
+minimive proprietate quapiam proposita gaudeant.
+
+\cor{Corollarium I.}
+
+2. Reperiuntur igitur per hanc methodum lineæ curvæ, in quibus proposita quæpiam quantitas maximum vel minimum obtineat valorem.
+
+\cor{\page[8]{2}Coroll.\ II.}
+
+3. Cum autem eadem curva infinitis modis sui similis effici queat, Problema, nisi quædam restrictio adhibeatur, maxime esset
+indeterminatum, atque adeo nullum. Quæcunque enim curva præbeatur maximi minimive proprietate prædita, semper alia, illi quidem vel
+similis vel dissimilis, exhiberi posset, quæ illam proprietatem, vel majorem, vel minorem, in se contineret.
+
+\cor{Coroll.\ III.}
+
+4. Quoniam igitur adæquata curvarum cognitio postulat, ut eæ ad axem aliquem positione datum, ejusque portiones quascunque quæ
+abscissæ vocantur, referantur: prima eaque præcipua restrictio ex quantitate abscissæ petenda erit.
+
+\cor{Coroll.\ IV.}
+
+5. Problemata ergo ad methodum hanc pertinentia ita proponi debent, ut quærantur lineæ curvæ ad axem positione datum relatæ, quæ
+inter omnes alias curvas eidem abscissæ respondentes maximi minimive proprietate sint præditæ.
+
+\ith{SCHOLION.}
+
+6. Hæc itaque Methodus maximorum \& minimorum maxime discrepat ab illa, quam alibi exposuimus. Ibi enim, pro data ac determinata
+linea curva, locum determinavimus, ubi proposita quædam quantitas variabilis ad curvam pertinens fiat maxima vel minima. Hic autem
+ipsa linea curva quæritur, in qua quantitas quædam proposita fiat maxima vel minima. Methodus hæc jam superiori Seculo, mox post
+inventam Analysin infinitorum, excoli cœpit a Celeb. Fratribus \textsc{Bernoulliis}, atque ex eo tempore maxima cepit incrementa.
+Primum quidem Problema, quod ex hoc genere est tractatum, ad Mechanicam respiciebat, eoque quærebatur linea curva super qua grave
+descendens citissime delabatur; cui \textit{Curvæ brachystochronæ} seu \textit{Lineæ celerrimi descensus} nomen erat impositum. In
+hoc Problemate \page[9]{3}jam manifestum est, id, sine adjuncta conditione, nequidem nomen quæstionis retinere posse: perspicuum
+enim est, quo brevior magisque ad situm verticalem accedens linea capiatur, eo fore tempus descensus super ea brevius. Quamobrem non
+absolute quæri potest linea, super qua grave descendens celerrime seu brevissimo tempore delabatur; sed abscissæ quantitas, cui curva
+invenienda respondeat, simul debuit definiri; ita ut, inter omnes curvas eidem abscissæ in axe positione dato sumtæ respondentes,
+quæreretur ea super qua corpus grave citissime delaberetur. Neque vero in hoc Problemate ista conditio sufficiebat ad id determinatum
+efficiendum: sed insuper istam conditionem adjicere oportuit, ut curva invenienda per data duo puncta transeat; atque istud Problema
+his conditionibus adstringi debuit, ut fieret determinatum, inter omnes, scilicet, lineas curvas per data duo puncta transeuntes eam
+determinare super qua corpus descendens arcum datæ abscissæ respondentem brevissimo tempore absolvat. Interim tamen hic notandum est,
+conditionem transitus per duo puncta non esse absolute necessariam, sed in hoc Problemate per ipsam solutionem esse illatam. In
+solutione enim hujus Problematis immediate pervenitur ad æquationem differentialem secundi gradus, quæ bis integrata duas recipit
+constantes arbitrarias, ad quas determinandas duobus opus est punctis per quæ curva traducatur, vel aliis similibus proprietatibus:
+atque hæc eadem conditio, quasi sua sponte, ad omnia istiusmodi Problemata accedit, quarum solutio immediate ad æquationem
+differentialem secundi gradus deducit. In Problematibus autem quæ resolvuntur per æquationem differentialem quarti vel altioris
+ordinis, nequidem duo puncta ad curvam determinandam sufficiunt, sed tot opus est punctis, quot gradus differentialia obtinent. Contra
+vero, si solutio statim ad æquationem algebraïcam perducat, tum sine hujusmodi conditione Problema perfecte erit determinatum; dummodo
+abscissæ longitudo definiatur. Verum hæc omnia clarius perspicientur, quando infra ad solutiones Problematum perveniemus: ibique has
+notationes fusius explicabimus. Hic enim in principio ista tantum commemorare visum est, ut \page[10]{4}perversas ideas circa
+determinationem hujusmodi Problematum tollamus.
+
+\head{Definitio II.}
+
+7. \textit{Methodus maximorum ac minimorum absoluta}, docet inter omnes omnino curvas, ad eandem abscissam relatas, determinare eam,
+in qua proposita quædam quantitas variabilis maximum minimumve obtineat valorem.
+
+\cor{Corollarium.}
+
+8. In Problematibus igitur ad hanc methodum pertinentibus, datur axis positione; atque, inter omnes curvas quæ ad hunc axem ejusque
+determinatam portionem referri possunt, determinatur ea in qua quantitas quædam variabilis fit maxima vel minima.
+
+\ith{SCHOLION.}
+
+9. Aliam conditionem ad maximi minimive determinationem, præter abscissæ quantitatem, hic in genere non adjicimus. Dantur enim
+Problemata, quæ hoc modo perfecte determinantur; quemadmodum infra distinctius patebit. Etsi enim etiam ejusmodi Problemata occurrunt,
+ad quæ determinanda insuper duo plurave puncta præscribi possunt, per quæ quæsita curva transeat; tamen hoc demum ex ipsa cujuscunque
+Problematis solutione perspicietur. Namque si ad ejusmodi æquationem pro curva quæsita perveniatur, in qua per integrationem novæ
+quantitates constantes sint ingressæ, quæ in ipsa quæstione non inerant; tum solutio censenda erit ambigua, atque vaga; eo quod
+innumerabiles lineas curvas, quæ ex determinatione illarum quantitatum constantium \& arbitrariarum oriri possunt, in se complectitur.
+His igitur in casibus erit concludendum, Problema ex sua natura non penitus esse determinatum: sed ad ejus plenam determinationem,
+præter abscissæ quantitatem, tot novas conditiones adjungi oportere, quibus illæ arbitrariæ constantes ad determinatos valores
+revocentur. Pro hujusmodi autem conditionibus commodissime assumuntur puncta, per quæ curvæ \page[11]{5}quæsitæ sit transeundum;
+totidem vero puncta, quot insunt in æquatione inventa quantitates arbitrariæ, ipsam æquationem determinatam reddent. Loco punctorum
+autem, ad curvam quæsitam perfecte determinandam, adhiberi etiam possunt totidem tangentes quæ curvam quæsitam tangant, \&, si
+contactus debeat fieri in dato tangentis puncto, hæc conditio duobus punctis æquivalebit. Quin etiam in locum punctorum, aliæ
+quæcunque conditiones substitui possunt; dummodo eæ ita sint comparatæ, ut per eas quantitates arbitrariæ in æquatione inventa
+contentæ determinentur. Neque vero ante opus est solutionem ad finem perducere, quam ista dijudicatio suscipiatur; sed infra tradentur
+certa criteria, quorum ope, statim, ex illa quantitate variabili quæ maximum minimumve esse debet, dignosci poterit quæ novæ
+constantes in æquationem pro curva ingrediantur, quæ in quæstione non continebantur. Oriuntur autem istæ constantes arbitrariæ ex gradu
+differentialium, ad quem æquatio pro curva quæsita exsurgit; quoti enim gradus prodit æquatio differentialis pro curva quæsita, tot
+quantitates arbitrariæ in illa censendæ sunt potestate inesse; hincque totidem conditionibus opus erit ad curvam determinandam. Idem
+vero etiam usu venit in solutione omnium Problematum, quando æquatio differentialis vel primi vel altioris gradus invenitur; ita ut
+hinc in præsenti instituto nulla peculiaris difficultas inesse censenda sit.
+
+\head{Definitio III.}
+
+10. \textit{Methodus maximorum ac minimorum relativa} docet, non inter omnes omnino curvas eidem abscissæ respondentes, sed inter eas
+tantum quæ præscriptam quandam proprietatem communem habeant, eam determinare quæ maximi minimive proprietate gaudeat.
+
+\cor{Coroll.\ I.}
+
+11. Ad hujusmodi igitur Problemata solvenda, primum, ex omnibus omnino curvis eidem abscissæ respondentibus eæ sunt
+\page[12]{6}segregandæ, in quas eadem præscripta proprietas competat; atque tum demum ex his segregatis ea quæ quæritur debebit
+definiri.
+
+\cor{Coroll.\ II.}
+
+12. Quanquam autem tali conditione numerus curvarum omnium ad eandem abscissam relatarum vehementer restringitur; tamen is etiamnum
+manebit infinitus. Quin etiam, si non una, sed plures proprietates præscribantur, quibus omnes curvæ ex quibus quæsita est determinanda
+debeant esse præditæ; tamen usque numerus curvarum manebit infinitus.
+
+\cor{Coroll.\ III.}
+
+13. Quo plures itaque proponuntur proprietates, quæ iis curvis ex quibus quæsitam definiri oportet communes esse debeant; eo magis
+numerus curvarum inter quas electio quæsitæ est instituenda restringetur, etiamsi maneat infinitus.
+
+\ith{SCHOLION I.}
+
+14. Ex hoc genere, in quo Methodum maximorum \& minimorum relativam constituimus, initio hujus Seculi, primum a \textit{Jacobo}
+\textsc{Bernoullio} in medium prolatum est famosum illud \textit{Problema Isoperimetricum}; in quo quærebatur curva maximi minimive
+proprietate prædita, non inter omnes curvas ad eandem abscissam relatas, sed inter eas tantum quæ ejusdem essent longitudinis; ex quo
+istæ curvæ, ex quibus quæsitam erui oportebat, \textit{isoperimetræ} sunt appellatæ. Ita si, inter omnes curvas eidem abscissæ
+respondentes \& longitudine æquales, quæratur ea quæ cum abscissa \& applicata maximum spatium includat; reperitur quæsito linea
+circularis satisfacere: quod quidem jam diu ante inventam hanc methodum Geometris innotuerat, ac demonstratum erat. At, hoc casu
+iterum, ex ipsa Problematum natura, novæ conditiones accedunt; uti in iis, quæ ad Methodum maximorum ac minimorum absolutam pertinent;
+\page[13]{7}quæ ex constantibus arbitrariis, quas solutio inducit, sunt æstimandæ. Ita in solutione Problematis, quo curva quæritur quæ
+inter omnes ejusdem longitudinis maximam comprehendat aream cum abscissa, duæ constantes novæ ingrediuntur; ex quo, ad Problema
+determinatum efficiendum, id ita est proponendum, ut inter omnes curvas ejusdem longitudinis, quæ non solum eidem abscissæ respondeant,
+sed etiam per data duo puncta transeant, quæratur ea quæ ad datam abscissam maximam aream referat. Atque simili modo evenire potest, ut
+quatuor puncta, \& plura etiam interdum, pro arbitrio assumi debeant, quo Problema fiat determinatum: cujus rei dijudicatio ex ipsa
+Problematum natura est petenda. Quemadmodum autem, in Problemate isoperimetrico, omnes curvæ ex quibus quæsitam determinari oportet
+ejusdem longitudinis ponuntur; ita loco hujus proprietatis alia quæcunque proponi potest, quæ omnibus communis esse debeat. Sic jam
+quæsitæ sunt curvæ maximi minimive proprietate præditæ, inter omnes eas curvas ad eandem abscissam relatas tantum, quæ circa eam
+abscissam conversæ omnes æquales superficies generent; atque simili modo aliæ quæcunque proprietates proponi possunt. Deinde etiam, non
+una, sed plures hujusmodi proprietates præscribi possunt, quæ omnibus curvis inter quas ea quæ maximum minimumve aliquod contineat
+definienda sit communes esse debeant. Ita si quæreretur curva maximi vel minimi proprietate quapiam prædita, inter omnes curvas eidem
+abscissæ respondentes, quæ tam essent omnes inter se longitudine æquales, quam etiam areas æquales concluderent.
+
+\ith{SCHOLION II.}
+
+15. Propter hoc discrimen inter Methodum maximorum \& minimorum absolutam ac relativam, tractatio nostra erit bipartita. Primum scilicet
+methodum trademus, inter omnes omnino curvas eidem abscissæ respondentes, eam determinandi quæ maximi minimive proprietate sit prædita.
+Deinde vero progrediemur ad ejusmodi Problemata, in quibus curva maximi minimive
+pro\page[14]{8}prietate gaudens postulatur, inter omnes curvas quæ unam pluresve propositas proprietates communes habeant; atque ex
+numero harum proprietatum istius tractationis denuo subdivisio orietur. Interim tamen non opus erit in hac subdivisione longius
+progredi; cum mox reperiatur methodus, quotcunque etiam propositæ fuerint proprietates, Problemata facile resolvendi. Solutiones enim
+Problematum prima fronte maxime intricatorum præter opinionem fient perquam expeditæ, ac levi calculo absolvendæ.
+
+\begin{center}{\large HYPOTHESIS I.}\end{center}
+
+16. \textit{In hac tractatione abscissam, ad quam omnes curvas referemus, perpetuo littera \rf{x}, applicatam vero littera \rf{y}
+designabimus. Tum vero, sumptis elementis abscissæ æqualibus, semper erit \rf{dy=pdx}; \rf{dp=qdx}; \rf{dq=rdx}; \rf{dr=sdx}; \&c.}
+
+\cor{Coroll.\ I.}
+
+17. His igitur substitutionibus omnia differentialia ipsius $y$ cujuscunque gradus ex expressionibus tollentur, atque præter
+differentiale $dx$ nulla alia differentialia relinquentur. Quanquam autem hoc modo omnia differentialia, præter $dx$, specie tantum, non
+revera tolluntur; tamen hæ substitutiones ingens nobis in præsenti instituto afferent subsidium.
+
+\cor{Coroll.\ II.}
+
+18. Quin etiam hujusmodi substitutionibus differentialis constantis assumtio penitus de calculo tollitur: quodcunque enim differentiale
+aliud constans assumatur, post istas substitutiones perpetuo eadem formula emergere debet. Interim tamen, ob methodum infra adhibendam,
+necesse erit differentiale $dx$ tanquam constans assumere.
+
+\cor{\page[15]{9}Coroll.\ III.}
+
+19. Ut autem facilius appareat, quomodo per has substitutiones differentialia cujusque gradus ipsius $y$ evanescant; juvabit sequentem
+Tabellam adjecisse.
+\[ \begin{array}{r@{\;}l@{\;}l}
+dy&=pdx\\
+ddy&=dpdx&=qdx^2\\
+d^3y&=dqdx^2&=rdx^3\\
+d^4y&=drdx^3&=sdx^4\\
+d^5y&=dsdx^4&=tdx^5\\
+\etc&\quad\etc&\quad\etc
+\end{array} \]
+
+\cor{Coroll.\ IV.}
+
+20. Quod si etiam arcus curvæ abscissæ $x$ respondens, cum suis differentialibus cujuscunque gradus occurrat; ea omnia per istas litteras
+ita exprimi poterunt, ut nulla alia differentialia præter $dx$ adsint. Posito enim arcu $=w$ erit.
+\begin{align*}
+w&=\int\rt{dx^2+dy^2}=\int dx\rt{1+pp}\\
+dw&=dx\rt{1+pp}\\
+ddw&=\frac{pqdx^2}{\rt{1+pp}}\\
+d^3w&=\frac{prdx^3}{\rt{1+pp}}+\frac{qqdx^3}{(1+pp)^{3:2}}\\
+&\qquad\etc
+\end{align*}
+
+\cor{Coroll.\ V.}
+
+21. Simili modo, ex his radius osculi seu curvedinis curvæ, in quovis loco, per quantitates specie saltem finitas poterit exprimi. Cum
+enim, posito elemento $dx$ constante, sit longitudo radii osculi $=\dfrac{-dw^3}{dxddy}$; fiet ea $=\dfrac{-(1+pp)^{3:2}}{q}$
+
+\cor{\page[16]{10}Coroll.\ VI.}
+
+22. Porro ex iisdem substitutionibus erit, ut sequitur.
+\begin{align*}
+\text{Subtangens}&=\frac{ydx}{dy}=\frac{y}{p}\\
+\text{Subnormalis}&=\frac{ydy}{dx}=py\\
+\text{Tangens}&=\frac{ydw}{dy}=\frac{y\rt{1+pp}}{p}\\
+\text{Normalis}&=\frac{ydw}{dx}=y\rt{1+pp}
+\end{align*}
+Atque, pari modo, omnes quantitates finitæ ad curvam pertinentes, nisi integralia involvant, per hujusmodi quantitates finitas ita
+exprimi poterunt, ut nulla differentialia amplius inesse videantur.
+
+\head{Definitio IV.}
+
+23. \textit{Maximi minimive Formula}, pro quovis Problemate, nobis erit ea quantitas, quæ in curva quæsita maximum minimumve valorem
+obtinere debet.
+
+\cor{Coroll.\ I.}
+
+24. Quoniam in omnibus Problematibus ad quæ hæc Methodus est accommodata, curva quæritur quæ, vel inter omnes, vel tantum inter innumeras
+curvas certo modo determinatas, maximi minimive proprietate gaudeat; hæc ipsa proprietas, quæ in curva quæsita maxima vel minima esse
+debet, erit quantitas; eaque exprimetur Formula, quam maximi minimive Formulam hîc appellamus.
+
+\cor{\page[17]{11}Coroll.\ II.}
+
+25. Cum autem maximi minimive proprietas ita proponi debeat, ut ad datam ac determinatam abscissam referatur; Formula maximi minimive
+quoque ad illam definitam abscissam debet referri.
+
+\cor{Coroll.\ III.}
+
+26. Erit igitur maximi minimive Formula, quantitas variabilis a longitudine abscissæ cujuscunque cui respondet pendens. Atque in quovis
+Problemate quæretur curva, pro qua, ad definitam abscissam, illa maximi minimive Formula maximum minimumve obtineat valorem.
+
+\cor{Coroll.\ IV.}
+
+27. Neque vero maximi minimive Formula a sola abscissa pendere potest: hoc enim si esset, pro omnibus curvis eidem abscissæ
+respondentibus eundem obtineret valorem, atque idcirco omnes æqualiter satisfacerent.
+
+\cor{Coroll.\ V.}
+
+28. Hanc ob rem quoque maximi minimive Formula, præter abscissam omnibus curvis quæ in considerationem veniunt communem, a qualibet
+curva peculiariter debet pendere; ita ut una sit, pro qua maximum minimumve valorem induere queat.
+
+\ith{SCHOLION I.}
+
+29. Quo hæc omnia clarius intelligantur, atque status Quæstionum in sequenti pertractandarum melius comprehendatur; ponamus, vel inter
+omnes omnino curvas, vel tantum inter innumerabiles certam quamdam proprietatem communem habentes, quæ eidem abscissæ $AZ$ respondeant,
+eam determinari debere, \page[18]{12}pro\note{In the margin of p.~11 and again of p.~12: \textup{Fig.~1.}} qua valor formulæ $W$ sit maximus vel minimus. Ponamus
+huic Quæstioni satisfacere curvam $amz$, ita ut, quæcunque alia curva ad abscissam definitam $AZ$ referatur, valor formulæ $W$ vel fiat
+minor quam pro hac curva, vel major: prout in curva satisfaciente, $W$ vel maximum esse debet vel minimum. In hac igitur quæstione
+latissime patente, habemus primo abscissam determinatæ longitudinis $AZ$: deinde curva est quærenda, vel inter omnes \sic{ommino} curvas
+ad eandem hanc abscissam relatas, vel tantum inter innumerabiles quibus una pluresve proprietates sint communes, prout quæstio ad
+methodum maximorum \& minimorum vel absolutam vel relativam est accommodata: tertiò habemus eam quantitatem $W$ cujus valor in curva
+quæsita $amz$ maximus esse debet vel minimus; eritque igitur quantitas $W$ maximi minimive formula, sicut ea est definita. Nunc igitur
+statim apparet hanc formulam $W$ ita esse debere comparatam, ut ad omnes curvas quæ quidem concipi possunt accommodari queat. Primo
+scilicet a quantitate abscissæ definitæ $AZ$ debebit pendere; ita ut ea mutetur, valore ipsius $AZ$ mutato. Deinde etiam a natura
+cujusvis curvæ quæ quidem concipi potest peculiari modo debet pendere: nisi enim ita esset comparata, pro omnibus curvis eundem valorem
+sortiretur, quæstioque foret nulla. Quamobrem quantitas $W$, præter abscissam, in se quoque complecti debebit quantitates ad curvam ipsam
+pertinentes. Cum igitur omnis curva determinetur per relationem inter abscissam \& applicatam, quantitas $W$ debet esse conflata ex
+abscissa \& applicata, \& quantitatibus inde pendentibus. Hoc est, si abscissa indefinita ponatur $=x$, \& applicata respondens indefinita
+$=y$; quantitas $W$ esse debet functio binarum variabilium $x$ \& $y$. Quod cum ita sit, si curva quæcunque determinata concipiatur, atque
+ex ejus natura relatio inter $y$ \& $x$ in formula $W$ substituatur, ea definitum impetrabit valorem ad datam illam curvam atque ejus
+definitam abscissam pertinentem. Quoniam jam, pro aliis atque aliis curvis, formula $W$ diversos valores induit, etiamsi in omnibus
+abscissa eadem capiatur; manifestum est inter innumerabiles illas curvas \page[19]{13}unam esse debere in qua valor formulæ $W$ maximus
+fiat vel minimus; atque ad hanc curvam pro data quacunque determinata quæstione inveniendam, Methodus tradenda est comparata.
+
+\figureplace{Tab.~I (plate facing p.~140), Fig.~1: the curve $amnz$ above the axis $AMNZ$, with the ordinates $Aa$, $Mm$, $Nn$, $Zz$}
+
+\cor{Coroll.\ VI.}
+
+30. Erit igitur maximi minimive formula $W$, functio quædam binarum variabilium $x$ \& $y$: quarum altera $x$ abscissam, altera $y$
+applicatam denotat. In $W$ inesse igitur poterunt, non solum ipsæ variabiles $x$ \& $y$, sed etiam omnes quantitates ab iis pendentes,
+cujusmodi sunt $p$, $q$, $r$, $s$, \&c.\ quarum significationes supra tradidimus. Quinetiam formulæ integrales ex his ortæ quæcunque in
+$W$ inesse possunt: imo etiam debent; siquidem quæstio debeat esse determinata, uti mox ostendemus.
+
+\cor{Coroll.\ VII.}
+
+31. Proposita igitur ejusmodi formula $W$, seu functione ipsarum $x$ \& $y$, si quæstio ad methodum maximorum \& minimorum absolutam
+pertineat, ejusmodi æquatio inter $x$ \& $y$ desideratur, ut, si in $W$ valor ipsius $y$ per $x$ determinatus substituatur, atque ipsi $x$
+valor definitus tribuatur; major prodeat quantitas pro $W$, vel minor, quam si ulla alia æquatio inter $x$ \& $y$ assumta fuisset.
+
+\cor{Coroll.\ VIII.}
+
+32. Hoc ergo pacto quæstiones ad doctrinam linearum curvarum pertinentes ad Analysin puram revocari possunt. Atque vicissim, si hujus
+generis quæstio in Analysi pura sit proposita, ea ad doctrinam de lineis curvis poterit referri ac resolvi.
+
+\ith{SCHOLION II.}
+
+33. Quanquam hujus generis quæstiones ad puram Analysin \page[20]{14}reduci possunt, tamen expedit eas cum doctrina linearum curvarum
+conjungere. Quod si enim animum a lineis curvis abducere, atque ad solas quantitates absolutas firmare velimus; quæstiones primum ipsæ
+admodum fierent abstrusæ \& inelegantes, ususque earum ac dignitas minus conspiceretur: Deinde etiam methodus resolvendi hujusmodi
+quæstiones, si in solis quantitatibus abstractis proponeretur, nimium foret abstrusa \& molesta; cum tamen eadem, per inspectionem
+figurarum \& quantitatum repræsentationem linearem, mirifice adjuvetur atque intellectu facilis reddatur. Hanc ob causam, etsi hujus
+generis quæstiones, cum ad quantitates abstractas, tum concretas applicari possunt, tamen eas ad lineas curvas commodissime traducemus \&
+resolvemus. Scilicet quoties æquatio ejusmodi inter $x$ \& $y$ quæritur, ut formula quædam proposita \& composita ex $x$ \& $y$, si ex
+illa æquatione quæsita valor ipsius $y$ subrogetur, \& ipsi $x$ determinatus valor tribuatur, maxima fiat vel minima: tum semper
+quæstionem transferemus ad inventionem lineæ curvæ, cujus abscissa sit $x$, \& applicata $y$, pro qua illa formula $W$ fiat maxima vel
+minima, si abscissa $x$ datæ magnitudinis capiatur. His igitur notatis, natura hujusmodi quæstionum satis luculenter perspicitur: nisi
+forte cuiquam adhuc dubium creat ambigua locutio de maximo \& minimo simul. Verum ne hîc quidem ulla adest ambiguitas; nam etsi methodus
+ipsa æque monstrat maxima \& minima, tamen in quovis casu facile erit discernere, utrum solutio præbeat maximum an minimum. Sæpe numero
+autem evenire potest, ut in data quæstione tam maximum quam minimum locum obtineat, atque his casibus solutio erit duplex, altera
+monstrante maximum, altera minimum. Plerumque autem alterutrum, scilicet vel maximum vel minimum solet esse impossibile; quod evenit, si
+maximi minimive formula in infinitum vel crescere vel decrescere potest; his enim casibus, vel non dabitur maximum, vel non
+minimum\sic{,} Usu venire etiam potest, ut formula proposita $W$ in infinitum tam crescere quam decrescere queat, atque his casibus nulla
+prorsus solutio locum \page[21]{15}habebit. Hæc autem discrimina cuncta ipse calculus post solutionem perpetuo monstrabit.
+
+\head{Propositio I. Theorema.}
+
+34. \textit{Ut per maximi minimive formulam \rf{W}, curva determinetur \rf{amz}, quæ præ omnibus reliquis satisfaciat, formula \rf{W}
+debet esse quantitas integralis indefinita, quæ, nisi data assumatur relatio inter \rf{x} \& \rf{y}, integrari nequeat.}
+
+\ith{DEMONSTRATIO.}
+
+Ponamus enim formulam $W$ integralia indefinita non involvere; erit ea functio quantitatum $x$ \& $y$, indeque pendentium $p$, $q$, $r$,
+$s$, \&c.\ vel algebraïca, vel talis transcendens quæ sine assumta relatione inter $x$ \& $y$ exhiberi possit; quod evenit, si vel
+logarithmi harum quantitatum, vel arcus circulares, vel aliæ hujusmodi quantitates transcendentes definitæ ingrediantur, quæ algebraïcis
+æquivalentes sunt censendæ. Quod si jam $W$ ponatur functio talis ipsarum $x$ \& $y$ tantum, manifestum est valorem formulæ $W$, quem pro
+data curva $amz$ ad datam abscissam $AZ$ relata obtinet, tantum ab ultima applicata $Zz$ pendere; atque pro omnibus curvis in $Z$ eandem
+applicatam $Zz$ habentibus fore eundem; atque adeo tali formula $W$ indoles totius curvæ non determinabitur, sed tantum positio extremi
+ejus puncti $z$; si in $W$ præter $x$ \& $y$ etiam quantitas $p$ insit, tum præter longitudinem applicatæ $Zz$ positio tangentis curvæ in
+$z$, seu positio ultimi elementi in $z$ determinabitur. Sin autem insuper $q$ ingrediatur, tum positio binorum elementorum curvæ
+contiguorum in $z$ determinabitur, \& ita porro. Ex quibus sequitur, si fuerit $W$ functio determinata ipsarum $x$, $y$, $p$, $q$, $r$,
+\&c.\ tum per illam tantum curvæ portionem infinite parvam circa extremitatem $z$ determinari: atque pro omnibus curvis in eandem
+extremitatem desinentibus eundem valorem ipsius $W$ esse proditurum. Ut itaque per formulam $W$ tota curva $amz$, quatenus toti abscissæ
+$AZ$ respondet, definiatur,
+for\page[22]{16}mulam $W$ ita oportet esse comparatam, ut ejus valor ad determinatam curvam $amz$ applicatus, a positione singulorum
+elementorum hujus curvæ intra terminos $a$ \& $z$ sitorum pendeat. Hoc autem evenire non potest, nisi quantitas $W$ sit formula integralis
+indefinita, quæ generatim sine assumta æquatione inter $x$ \& $y$ integrationem non admittat. \textit{Q. E. D.}
+
+\cor{Coroll.\ I.}
+
+35. Nisi igitur maximi minimive formula $W$ sit quantitas integralis indefinita, nequidem linea curva in qua valor ipsius $W$ sit maximus
+vel minimus determinabitur; atque adeo quæstio de invenienda curva, in qua esset $W$ maximum vel minimum erit nulla.
+
+\cor{Coroll.\ II.}
+
+36. Ut igitur curva assignari possit, in qua valor ipsius $W$ præ aliis sit maximus vel minimus, formula $W$ talem formam $\int Zdx$ habere
+debet; atque quantitatem $Z$ ita comparatam esse oportet ut differentiale $Zdx$, nisi æquatio statuatur inter $x$ \& $y$, integrari
+nequeat.
+
+\ith{SCHOLION.}
+
+37. Quoniam maximi minimive formula $W$ debet esse integrale formulæ differentialis indefinitæ primi gradus; hoc est cujus integrale fiat
+quantitas finita; ea formula differentialis semper ad hujusmodi formam $Zdx$ poterit reduci, ope litterarum $p$, $q$, $r$, \&c. Et hanc ob
+rem in sequentibus maximi minimive formula perpetuo per $\int Zdx$ nobis indicabitur. Erit autem $Z$ functio non solum quantitatum $x$ \&
+$y$, sed etiam continebit litteras $p$, $q$, $r$, \&c. Ita si area $AazZ$ debeat esse maxima vel minima, formula $W$ abibit in
+$\int ydx$; \&, si superficies solidi rotundi quod generatur rotatione curvæ $amz$ circa axem $AZ$ debeat esse maxima vel minima, erit
+$W=\int ydx\rt{1+pp}$; \page[23]{17}atque ita porro quæcunque formula debeat in curva quæsita esse maxima vel minima, ea semper erit hujus
+formæ $\int Zdx$, scilicet integrale quantitatis finitæ cujusdam $Z$ in differentiale $dx$ ductæ. Debet autem $Z$ ejusmodi esse quantitas,
+ut si æquatio statuatur inter $x$ \& $y$, integrale $\int Zdx$ determinatum obtineat valorem: ex quo $Z$ erit functio quantitatum $x$, $y$,
+\& inde pendentium $p$, $q$, $r$, \&c.\ vel algebraïca sive determinata, vel præterea ipsa in se complectetur formulas integrales
+indeterminatas; quod discrimen probe est tenendum. Ita si maximi minimive formula $W$ fuerit $\int ydx$, vel $\int ydx\rt{1+pp}$; quantitas
+$Z$ erit algebraïca, at si sit $W=\int yxdx\int ydx$, tum erit $Z=yx\int ydx$, hoc est ipsa quantitas $Z$ erit indeterminata, cujus valor
+nisi relatio inter $x$ \& $y$ detur, exhiberi nequit. Quin etiam evenire potest, ut valor ipsius $Z$ hujusmodi formula evoluta exprimi
+nequeat, sed tantum per æquationem differentialem demum erui debeat, ut si fuerit $dZ=ydx+ZZdx$; ex qua æquatione valor ipsius $Z$ per $x$
+\& $y$ nequidem exhiberi potest. Hinc igitur tria nascuntur genera formularum $\int Zdx$, quæ in curvis quæsitis maxima vel minima fieri
+debent. Quorum primum eas complectitur formulas, in quibus $Z$ est functio algebraïca seu determinata ipsarum $x$, $y$, \& $p$, $q$, $r$,
+\&c. Ad secundum genus referimus eas formulas, in quibus quantitas $Z$ ipsa insuper formulas integrales involvit. In tertio autem genere
+continentur eæ formulæ, in quibus valor ipsius $Z$ per æquationem differentialem cujus integratio non constat determinatur.
+
+\head{Propositio II. Theorema.}
+
+38. \textit{Si fuerit \rf{amz} curva, in qua valor formulæ \rf{\int Zdx} sit maximus vel minimus, atque \rf{Z} sit functio algebraïca seu
+determinata ipsarum \rf{x}, \rf{y}, \rf{p}, \rf{q}, \rf{r}, \textup{\&c.} tum ejusdem curvæ quæcunque portio \rf{mn} eadem gaudebit
+prærogativa, ut pro ea ad suam abscissam \rf{MN} relata, valor ipsius \rf{\int Zdx} sit pariter maximus vel minimus.}
+
+\ith{\page[24]{18}DEMONSTRATIO.}
+
+Valor formulæ $\int Zdx$ pro abscissa $AZ$ est aggregatum omnium valorum ejusdem formulæ, qui singulis abscissæ $AZ$ portionibus
+respondent. Quod si ergo abscissa $AZ$ in \sic{parter}\note{Read \textup{partes}.} quotcunque, quarum una sit $MN$, divisa concipiatur,
+atque ad singulas partes hasce valor formulæ $\int Zdx$ exhibeatur; summa omnium horum valorum præbebit valorem formulæ $\int Zdx$, qui
+toti abscissæ $AZ$ convenit; \& qui erit maximus vel minimus. Quoniam autem $Z$ ponitur functio algebraïca ipsarum $x$, $y$, $p$, $q$,
+\&c.\ valor formulæ $\int Zdx$ respondens abscissæ portioni $MN$, a sola portionis curvæ respondentis $mn$ indole pendebit, idemque
+manebit, utcunque reliquæ partes $am$ \& $nz$ varientur; singularum enim litterarum $x$, $y$, $p$, $q$, \&c.\ valores per solam curvæ
+portionem $mn$ determinantur. Si ergo formulæ $\int Zdx$ valores, qui conveniunt abscissæ portionibus $AM$, $MN$, $NZ$, ponantur $P$, $Q$
+\& $R$, quantitates hæ $P$, $Q$, \& $R$, a se mutuo non pendebunt. Quare cum earum aggregatum $P+Q+R$ sit maximum vel minimum, etiam
+\sic{unaquaque}\note{Read \textup{unaquæque}.} maximi minimive proprietate prædita sit necesse est. Hanc ob rem, si in curva $amz$ formula $\int Zdx$ maximum minimumve habeat
+valorem, \& quantitas $Z$ sit functio algebraïca ipsarum $x$, $y$, $p$, $q$, \&c.\ tum etiam, pro qualibet illius curvæ portione, eadem
+formula $\int Zdx$ maximi minimive proprietate gaudebit. \textit{Q. E. D.}
+
+\cor{Coroll.\ I.}
+
+39. Quod si ergo curva fuerit inventa $amz$, quæ pro abscissa data $AZ$, habeat valorem formulæ $\int Zdx$ maximum vel minimum, atque $Z$
+sit functio algebraïca seu determinata, tum etiam ejusdem curvæ quælibet portio, respectu abscissæ suæ respondentis, eadem maximi
+minimive proprietate gaudebit.
+
+\cor{\page[25]{19}Coroll.\ II.}
+
+40. In hujusmodi igitur Problematibus, ubi tale maximum minimumve quæritur, non opus est quantitatem abscissæ, cui maximum minimumve
+respondeat, definire; sed si, pro una quacunque abscissa, formula $\int Zdx$ sit maximum vel minimum, tum eadem pro quacunque alia abscissa
+eadem proprietate gaudebit.
+
+\cor{Coroll.\ III.}
+
+41. Hujusmodi igitur Problemata resolventur, si singulæ curvæ quæsitæ particulæ ita determinentur, ut pro iis valor formulæ $\int Zdx$ fiat
+maximus vel minimus. Tum enim simul tota curva, \& quæcunque ejus portio, pariter eadem maximi minimive proprietate erit instructa.
+
+\ith{SCHOLION.}
+
+42. Proprietas hæc, qua gaudent curvæ in quibus istius modi formulæ $\int Zdx$, ubi $Z$ est functio algebraïca seu determinata ipsarum $x$,
+$y$, $p$, $q$, \&c.\ sunt maximum vel minimum, est maximi momenti; ea enim innititur universa methodus hujus generis Problemata resolvendi.
+Ideo autem potissimum hanc Propositionem afferre visum est, ne ea proprietas, quæ his tantum formulis $\int Zdx$, ubi $Z$ est functio vel
+algebraïca vel determinata, est propria, omnium omnino formularum quæ proponi possunt communis esse putetur: in sequente enim Propositione
+demonstrabimus, si in $Z$ insint formulæ integrales; tum eandem proprietatem non amplius locum habere: ex quo simul natura hujusmodi
+quæstionum clarius intelligetur. Hujus autem præsentis Propositionis demonstratio ex eo petita est fundamento, quod valor formulæ
+$\int Zdx$, siquidem $Z$ est functio vel algebraïca vel determinata ipsarum $x$, $y$, $p$, $q$, $r$, \&c.\ qui convenit cuicunque abscissæ
+portioni $MN$, a sola curvæ portione respondente $mn$ pendeat, neque a reliqua curva, vel anteriore $am$, vel posteriore $nz$ afficiatur:
+quæ ratio cessat, si in $Z$ insint
+for\page[26]{20}mulæ integrales indeterminatæ. Valores enim quantitatum $x$, $y$, $p$, $q$, $r$, \&c.\ qui pro arcu curvæ $mn$ obtinent,
+tantum a positione elementorum hujus arcus $mn$, atque elementis aliquot contiguis quæ arcum finitæ quantitatis non constituunt pendent; ex
+quo etiam quantitas ex iis litteris utcunque composita per solam arcus $mn$ indolem determinabitur, nisi adfuerint quantitates integrales,
+cujusmodi sunt $\int ydx$, quæ totam aream anteriorem $AamM$ introduceret, vel $\int dx\rt{1+pp}$, quæ totum arcum præcedentem $am$
+involveret. Hinc igitur distinctius intelligitur, quid per functionem determinatam ipsarum $x$, $y$, $p$, $q$, $r$, \&c.\ denotare velimus:
+Functio scilicet determinata ita est comparata, ut, pro quovis loco, a præsentibus valoribus litterarum $x$, $y$, $p$, $q$, \&c.\ tantum
+pendeat, neque valores earum anteriores in se complectatur. Functio autem indeterminata est talis, cujus valor in quovis loco, non ex solis
+valoribus quos hæ litteræ $x$, $y$, $p$, $q$, \&c.\ in isto loco obtinent determinari potest, sed insuper omnes valores ad sui
+determinationem requirit, quos istæ litteræ in omnibus locis anterioribus obtinuerunt. Ita patet, omnes functiones algebraïcas esse simul
+determinatas; præterea vero etiam omnes functiones transcendentes, quæ a relatione inter $x$ \& $y$ non pendent sunt determinatæ, cujusmodi
+sunt, $l\rt{xx+yy}$, $e^{py}$, $\mathrm{A}\sin.\dfrac{py}{q}$; quarum valores in quovis loco ex valoribus litterarum, quos in hoc solo loco
+obtinent, assignari possunt. Quando autem in functione quapiam insunt formulæ integrales indeterminatæ, quæ a mutua relatione inter $x$ \&
+$y$, quam ubique tenent, pendent, tum earum valor, in dato loco, non ex valoribus, quos hæ litteræ in isto loco habent, cognosci potest, sed
+insuper omnes valores in locis quibusque anterioribus nosse oportet, hoc est generalem relationem inter coordinatas $x$ \& $y$: talesque
+functiones vocamus indeterminatas; quippe quæ toto cœlo diversæ sunt ab iis, quas determinatas appellavimus.
+
+\head{\page[27]{21}Propositio III. Theorema.}
+
+43. \textit{Si fuerit \rf{amz} curva abscissæ \rf{AZ} respondens, in qua \rf{\int Zdx} sit maximum vel minimum, in \rf{Z} autem
+contineantur formulæ integrales indeterminatæ; tum eadem maximi minimive proprietas non cadit in quamlibet curvæ portionem, sed toti
+tantum curvæ abscissæ \rf{AZ} respondenti propria erit.}
+
+\ith{DEMONSTRATIO.}
+
+Concipiatur tota curva $amz$, pro qua $\int Zdx$ est maximum vel minimum, in duas partes quasque divisa per applicatam $Mm$; sitque
+formulæ $\int Zdx$ valor conveniens portioni $am=P$, ejusdem autem formulæ valor pro altera portione $mz$ sit $=Q$: pro tota igitur curva
+$amz$ valor formulæ $\int Zdx$ erit $=P+Q$, quem ponimus esse maximum vel minimum. Quo autem omnem ambiguitatem tollamus, totamque rem
+distinctius proponere queamus; ponamus $P+Q$ esse maximum: quod enim de maximo demonstrabitur, idem de minimo facile intelligetur. Quod si
+jam valor ipsius $Q$ a valore ipsius $P$ non penderet, tum aggregatum $P+Q$ maximum esse non posset, nisi simul uterque valor $P$ \& $Q$
+seorsim sit maximus. At nostro casu, quo quantitas $Z$ in se continet formulas integrales indeterminatas, valor ipsius $Q$ non tantum a
+curvæ portione $mz$ ad quam refertur pendebit, sed simul a tota curva anteriore $am$; atque adeo a valore ipsius $P$. Nunc dicimus, ad id
+ut $P+Q$ sit maximum, non requiri, ut valor ipsius $P$ sit maximus. Ponamus enim portionem curvæ $am$ ita esse comparatam, ut pro ea $P$
+sit maximum, \& aliquantillum mutari concipiatur portio curvæ $am$, ita ut valor formulæ $\int Zdx$ minor evadat, puta $=P-p$: fieri
+utique poterit ut ex hac mutatione valor ipsius $Q$ crescat, quod incrementum ponatur $q$: eritque, mutata aliquantillum portione $am$, ita
+ut pro ea $\int Zdx$ non amplius sit maximum, valor formulæ $\int Zdx$ pro tota curva $amz=P-p+Q+q$. Cum igitur evenire queat ut sit
+$q>p$, intelligitur
+formu\page[28]{22}lam $\int Zdx$ pro tota curva $amz$ maximam esse posse, etiamsi maxima non sit pro qualibet portione $am$.
+\textit{Q. E. D.}
+
+\cor{Coroll.\ I.}
+
+44. Quando ergo curva fuerit inventa, quæ, pro data abscissa $AZ$, habeat valorem formulæ $\int Zdx$ maximum vel minimum, \& $Z$ sit
+functio indeterminata; tum non sequitur quamlibet curvæ inventæ portionem eadem maximi minimive proprietate fore præditam.
+
+\cor{Coroll.\ II.}
+
+45. In resolutione igitur hujusmodi Problematum, in quibus curva quæritur, quæ pro data abscissa $AZ$ habeat $\int Zdx$ maximum vel
+minimum, perpetuo ad totius abscissæ propositæ quantitatem erit respiciendum, atque maximum vel minimum ad eam tantum, non vero ad ejus
+quamlibet portionem, accommodari debebit.
+
+\cor{Coroll.\ III.}
+
+46. Maximum igitur hinc patet discrimen, quod inter formulas $\int Zdx$, in quibus $Z$ functio est determinata vel indeterminata,
+intercedit; simulque autem Methodorum diversitas intelligitur, quibus ad resolutiones quæstionum, in quibus hujusmodi formularum maximi
+minimive valores requiruntur, uti oportebit.
+
+\ith{SCHOLION.}
+
+47. Ex demonstratione hujus Propositionis non quidem necessario sequitur, si pro data abscissa $AZ$ curva habeat formulam $\int Zdx$
+maximam vel minimam, tum singulas ejus portiones eadem hac prærogativa gaudere; verumtamen satis intelligitur, quoties eadem proprietas in
+singulas portiones competat, id
+ca\page[29]{23}su evenire. Hincque nihilominus summe necessarium est, solutionem perpetuo ad totam propositam abscissam accommodare. Interim
+tamen, in Problematibus ad methodum relativam pertinentibus evenire potest, ut formulas $\int Zdx$, in quibus $Z$ sit functio
+indeterminata, quasi determinata esset tractare liceat. Hoc scilicet accidit, si inter omnes tantum curvas in quibus formulæ illæ
+integrales indeterminatæ quæ in $Z$ insunt æquales obtinent valores, ea desideretur, in qua $\int Zdx$ sit maximum vel minimum: hoc enim
+casu formulæ illæ integrales indeterminatæ fieri censendæ sunt determinatæ. Ita si, inter omnes curvas ejusdem longitudinis, determinanda
+sit ea in qua sit $\int Zdx$ maximum vel minimum, atque in $Z$ præter quantitates determinatas, insit arcus curvæ $\int dx\rt{1+pp}$; hic,
+quia in omnibus curvis ex quibus quæsitam definire oportet, eundem obtinet valorem, instar functionis determinatæ tractari poterit: Hæc
+autem cuncta in sequentibus clarius explicabuntur.
+
+\head{Hypothesis II.}
+
+48.\inmargin{Fig.~2} \textit{Si curvæ abscissa \rf{AZ} in elementa innumerabilia infinite parva \& inter se æqualia dissecetur, cujusmodi
+sunt \rf{IK}, \rf{KL}, \rf{LM}, \&c.\ atque portio quæcunque \rf{AM} vocetur \rf{x}, cui respondeat functio quæcunque variabilis \rf{F},
+eandem functionem \rf{F}, quatenus referetur ad puncta abscissæ vel sequentia \rf{N}, \rf{O}, \rf{P}, \rf{Q}, \&c.\ vel antecedentia
+\rf{L}, \rf{K}, \rf{I}, \&c.\ ita denotabimus, ut sit valor istius functionis qui pro puncto \rf{M} est \rf{=F}, ut sequitur.}
+
+\figureplace{Tab.~I, Fig.~2: the curve $az$ with the axis $AZ$, divided into equal elements by the points $H$, $I$, $K$, $L$, $M$, $N$,
+$O$, $P$, $Q$, $R$, and the ordinates $Aa$, $Hh$, \ldots, $Rr$, $Zz$}
+
+\[ \left.\begin{array}{r@{\;}l}
+\textit{pro }\mathrm{N}&=\mathrm{F}'\\
+\textit{pro }\mathrm{O}&=\mathrm{F}''\\
+\textit{pro }\mathrm{P}&=\mathrm{F}'''\\
+\textit{pro }\mathrm{Q}&=\mathrm{F}\iv\\
+\textit{pro }\mathrm{R}&=\mathrm{F}\sv
+\end{array}\right\}\ \textit{pro punctis abscissæ sequentibus} \]
+\begin{center}\&c.\qquad\qquad\qquad\end{center}
+
+\page[30]{24}
+\[ \left.\begin{array}{r@{\;}l}
+\textit{pro }\mathrm{L}&=\mathrm{F}\lp\\
+\textit{pro }\mathrm{K}&=\mathrm{F}\lpp\\
+\textit{pro }\mathrm{I}&=\mathrm{F}\lppp\\
+\textit{pro }\mathrm{H}&=\mathrm{F}\liv\\
+&\textit{\&c.}
+\end{array}\right\}\ \textit{pro punctis abscissæ antecedentibus.} \]
+
+\textit{Atque hoc pacto, sine prolixa differentialium scriptione, valor functionis cujuscunque variabilis, qui in quovis abscissæ puncto
+locum obtinet, commode indicabitur.}
+
+\cor{Coroll.\ I.}
+
+49. Cum igitur functionis cujusque valor, in loco quocunque, sit æqualis suo valori in loco antecedente differentiali suo aucto, erit
+\[ \begin{array}{l@{\;}l}
+F'&=F+dF\\
+F''&=F'+dF'\\
+F'''&=F''+dF''\\
+F\iv&=F'''+dF'''\\
+&\quad\etc
+\end{array}\quad\Biggl|\quad
+\begin{array}{l@{\;}l}
+F&=F\lp+dF\lp\\
+F\lp&=F\lpp+dF\lpp\\
+F\lpp&=F\lppp+dF\lppp\\
+F\lppp&=F\liv+dF\liv\\
+&\quad\etc
+\end{array} \]
+
+\cor{Coroll.\ II.}
+
+50. Si ex singulis abscissæ divisionibus applicatæ ducantur, atque ea quæ abscissæ $AM=x$ respondet, nempe $Mm$, ponatur $=y$, reliquæ tam
+sequentes quam antecedentes, ita denotabuntur
+\[ \begin{array}{l@{\;}l}
+Mm&=y\\ Nn&=y'\\ Oo&=y''\\ Pp&=y'''\\ Qq&=y\iv\\ &\quad\etc
+\end{array}\quad\Biggl|\quad
+\begin{array}{l@{\;}l}
+Mm&=y\\ Ll&=y\lp\\ Kk&=y\lpp\\ Ii&=y\lppp\\ Hh&=y\liv\\ &\quad\etc
+\end{array} \]
+
+\cor{\page[31]{25}Coroll.\ III.}
+
+51. Cum deinde valor ipsius $p$ sit $=\dfrac{dy}{dx}=\dfrac{Nn-Mm}{dx}$; erit $p=\dfrac{y'-y}{dx}$; sequentes autem pariter ac
+antecedentes ipsius $p$ valores ita se habebunt:
+\[ \renewcommand{\arraystretch}{2.1}\begin{array}{l@{\;}l}
+p&=\dfrac{y'-y}{dx}\\ p'&=\dfrac{y''-y'}{dx}\\ p''&=\dfrac{y'''-y''}{dx}\\ p'''&=\dfrac{y\iv-y'''}{dx}\\ &\quad\etc
+\end{array}\quad\Biggl|\quad
+\begin{array}{l@{\;}l}
+p&=\dfrac{y'-y}{dx}\\ p\lp&=\dfrac{y-y\lp}{dx}\\ p\lpp&=\dfrac{y\lp-y\lpp}{dx}\\ p\lppp&=\dfrac{y\lpp-y\lppp}{dx}\\ &\quad\etc
+\end{array} \]
+
+\cor{Coroll.\ IV.}
+
+52. Deinde, quia est $q=\dfrac{dp}{dx}=\dfrac{p'-p}{dx}$ erit $q=\dfrac{y''-2y'+y}{dx^2}$; ex quo quantitatis $q$ valores, cum sequentes
+tum antecedentes, ita se habebunt:
+\[ \renewcommand{\arraystretch}{2.1}\begin{array}{l@{\;}l}
+q&=\dfrac{y''-2y'+y}{dx^2}\\ q'&=\dfrac{y'''-2y''+y'}{dx^2}\\ q''&=\dfrac{y\iv-2y'''+y''}{dx^2}\\ &\quad\etc
+\end{array}\quad\Biggl|\quad
+\begin{array}{l@{\;}l}
+q&=\dfrac{y''-2y'+y}{dx^2}\\ q\lp&=\dfrac{y'-2y+y\lp}{dx^2}\\ q\lpp&=\dfrac{y-2y\lp+y\lpp}{dx^2}\\ &\quad\etc
+\end{array} \]
+
+\cor{Coroll.\ V.}
+
+53. Simili igitur modo per ista applicatarum signa poterunt \page[32]{26}valores quantitatum $r$, $s$, $t$, \&c.\ ut has supra assumsimus,
+determinari, atque ex figura definiri. Erit scilicet
+\begin{align*}
+r&=\frac{y'''-3y''+3y'-y}{dx^3}\\
+s&=\frac{y\iv-4y'''+6y''-4y'+y}{dx^4}\\
+t&=\frac{y\sv-5y\iv+10y'''-10y''+5y'-y}{dx^5}\\
+&\qquad\etc
+\end{align*}
+unde harum litterarum valores tam \sic{præcedentes}\note{Read \textup{sequentes}, as in §.~50.} quam antecedentes formari possunt.
+
+\cor{Coroll.\ VI.}
+
+54. Quod si autem formula $\int Zdx$ ad abscissam $AM=x$ fuerit relata; erit ejus valor sequenti abscissæ elemento $MN=dx$ respondens
+$=Zdx$. Hincque simili modo formulæ $\int Zdx$ valores singulis abscissæ elementis respondentes denotabuntur ut sequitur:
+\[ \begin{array}{l@{\;}l}
+\text{pro }MN&=Zdx\\ \text{pro }NO&=Z'dx\\ \text{pro }OP&=Z''dx\\ \text{pro }PQ&=Z'''dx\\ &\quad\etc
+\end{array}\quad\Biggl|\quad
+\begin{array}{l@{\;}l}
+\text{pro }MN&=Zdx\\ \text{pro }LM&=Z\lp dx\\ \text{pro }KL&=Z\lpp dx\\ \text{pro }IK&=Z\lppp dx\\ &\quad\etc
+\end{array} \]
+
+\cor{Coroll.\ VII.}
+
+55. Si ergo expressio $\int Zdx$ ad abscissam curvæ $AM=x$ pertineat; ejusdem expressionis valor, qui conveniet abscissæ propositæ $AZ$,
+erit $=\int Zdx+Zdx+Z'dx+Z''dx+Z'''dx+\etc$ in infinitum, donec perveniatur ad ultimum punctum $Z$.
+
+\cor{Coroll.\ VIII.}
+
+56. Si igitur curva inveniri debeat, quæ pro data abscissa $AZ$
+\page[33]{27}valorem formulæ $\int Zdx$ habeat maximum minimumve; tum, posita abscissa quacunque indefinita $AM=x$, efficiendum est ut hæc
+expressio $\int Zdx+Zdx+Z'dx+Z''dx+Z'''dx+\etc$ usque in $Z$ fiat maxima vel minima.
+
+\ith{SCHOLION.}
+
+57. Quanquam hæc hypothesis tantum pro arbitrio est facta; tamen ista signa maximam afferent utilitatem ad Problemata, quæ ad hanc methodum
+maximorum \& minimorum pertinent, succincte resolvenda. Plurimum enim valet in hujusmodi negotiis commoda signorum electio, ejusque ope
+calculus non solum contrahi, sed etiam multo facilior \& expeditior reddi potest. Præstabit autem iste signandi modus longe alteri recepto,
+quo per differentialia valores functionum variabilium proxime sequentes exprimi solent; eo quod in ipsa resolvendi methodo alius generis
+differentialia occurrent, quæ cum naturalibus quantitatum variabilium differentialibus facile confundi possent, nisi, ista assumta signandi
+methodo \sic{o}\note{A stray letter; read \textup{methodo, naturalia}.} naturalia differentialia notatione saltem tollerentur.
+
+\head{Propositio IV. Theorema.}
+
+58.\inmargin{Fig.~3} \textit{Si \rf{amnoz} fuerit curva ad abscissam datam \rf{AZ} relata, in qua formula \rf{\int Zdx} maximum minimumve
+obtineat valorem; atque alia concipiatur curva \rf{am\nu oz} ab ista infinite parum discrepans, tum valor formulæ \rf{\int Zdx} pro utraque
+curva erit idem.}
+
+\figureplace{Tab.~I, Fig.~3: the curve $amnoz$ with the ordinates $Aa$, $Mm$, $Nn$, $Oo$, $Zz$; the ordinate $Nn$ is prolonged to $\nu$, and
+$m\nu o$ is the varied arc}
+
+\ith{DEMONSTRATIO.}
+
+Quando in Analysi formula quæpiam variabilis fit maxima, tum primo crescendo continuo magis ad maximum valorem accedit, deinde vero cum hunc
+attigit, iterum decrescendo ab eo recedit. Iste autem accessus ad maximum valorem atque recessus ab eodem ita fit, ut dum quantitas proxime
+ad maximum valorem versatur, tum ejus incrementa ac decrementa
+momenta\page[34]{28}nea evanescant; hocque idem de minimo est intelligendum. Dantur quidem etiam ejusmodi maxima \& minima, circa quæ
+incrementa \& decrementa sint infinite magna; verum hujus generis maxima \& minima in præsenti instituto raro locum inveniunt, \& si
+inveniunt, facile erit ea determinare. Sufficiat igitur notasse circa maximum \& minimum mutationes momentaneas non dari posse finitas. Quod
+si ergo in curva $amnoz$ expressio $\int Zdx$ maximum minimumve habeat valorem; pro alia curva ejusdem expressionis valor eo magis a maximo
+minimove recedet, quo magis hæc alia curva ab illa discrepet. Sin autem alia curva infinite parum differat ab illa satisfaciente, tum, pro
+utraque, formula $\int Zdx$ eundem obtinebit valorem. Hujusmodi autem curvam minime discrepantem concipiemus, si arcum tantum infinite parvum
+$mno$ infinite parum variari, ejusque loco arcum $m\nu o$ substitui ponamus. Quamobrem ex curva $az$, pro qua $\int Zdx$ maximum est vel
+minimum, portionem infinite parvam $mno$ exscindi, ejusque loco aliam $m\nu o$ infinite parum ab illa discrepantem inseri intelligamus; tum
+valor formulæ $\int Zdx$ qui convenit curvæ $amnoz$ æqualis erit valori, qui convenit curvæ $am\nu oz$. \textit{Q. E. D.}
+
+\cor{Coroll.\ I.}
+
+59. Quoniam mutatio debet poni quamminima; non sufficiet arcum $mno$, qui immutari ponitur, accipere infinite parvum, sed etiam deviatio
+$n\nu$, præ arcus longitudine $mno$, debet esse infinite parva.
+
+\cor{Coroll.\ II.}
+
+60. Posita igitur tali mutatione in curva, mutatio inde etiam in valore formulæ $\int Zdx$ orietur; quæ autem per demonstrationem erit
+evanescens. Atque hoc modo ex tali assumta mutatione orietur æquatio, quæ simul curvæ quæsitæ naturam præbebit.
+
+\ith{\page[35]{29}SCHOLION.}
+
+61. In hac Propositione continetur universa methodus resolvendi Problemata, quibus curva desideratur in qua valor formulæ cujusdam
+indeterminatæ ut $\int Zdx$ sit maximus vel minimus. Semper enim concipitur portio curvæ infinite parva, uti $mno$, aliquantillum variari in
+$m\nu o$, atque tum quæritur differentia valorum quos formula $\int Zdx$, cum pro curva vera $amnoz$, tum pro ficta $am\nu oz$, sortitur,
+eaque differentia nihilo æqualis posita dat naturam curvæ quæsitæ. Mutatio autem ista in loco indefinito fieri debet, ut ad totam curvam
+pertineat, atque ad singula loca pateat. Potest autem ista mutatio utcunque institui, dummodo sit infinite parva, atque vel ad duo vel plura
+curvæ elementa extendi; semper enim eadem resultare debet æquatio finalis. Interim tamen calculi commoditas postulat, ut mutatio in tam
+paucis elementis instituatur, quæ sufficiat ad solutionem absolvendam. Ita si, inter omnes omnino curvas eidem abscissæ respondentes, ea
+determinari debeat, in qua sit $\int Zdx$ maximum vel minimum; tum sufficiet bina tantum curvæ elementa mutata concipere. At si non inter
+omnes curvas, sed eas tantum quæ unam pluresve expressiones communes habeant, ea definiri debeat in qua quæpiam quantitas fit maxima vel
+minima; tum mutationem non quamcunque $m\nu o$ accipere licet, sed talem statui oportet, ut illæ proprietates omnibus curvis communes
+conserventur. His igitur casibus, duo elementa non sufficient, sed plura accipi debebunt, ut omnibus conditionibus satisfieri queat.
+
+\head{Definitio V.}
+
+62. \textit{Valor Differentialis} datæ maximi minimive formulæ respondens est differentia inter valores, quos hæc formula, cum in ipsa curva
+quæsita, tum in eadem infinite parum immutata, obtinet.
+
+\cor{\page[36]{30}Coroll.\ I.}
+
+63. In curva igitur, pro qua data formula, puta $\int Zdx$, maximum minimumve esse debet, hujus formulæ valor differentialis respondens
+evanescet. Atque hanc ob rem si valor differentialis nihilo æqualis ponatur; habebitur æquatio, qua curvæ quæsitæ natura exprimetur.
+
+\cor{Coroll.\ II.}
+
+64. Ex invento igitur \sic{valere}\note{Read \textup{valore}.} differentiali, qui propositæ maximi minimive formulæ respondeat, statim
+habebitur æquatio exprimens naturam ejus curvæ, in qua formula illa proposita maximum minimumve habeat valorem.
+
+\cor{Coroll.\ III.}
+
+65. Totum igitur negotium ad curvas inveniendas, quæ maximi minimive proprietate gaudeant, eo est reductum, ut pro quaque maximi minimive
+formula ejus conveniens valor differentialis investigetur.
+
+\ith{SCHOLION.}
+
+66. Cum igitur in genere tradita sit idea non solum naturæ quæstionum, quibus curvæ maximi minimive proprietate præditæ quæruntur, sed etiam
+methodi, qua ad eas resolvendas uti oporteat, ad ipsam tractationem progrediemur. Ac primo quidem Methodum absolutam, qua curvæ quæruntur
+quæ inter omnes omnino curvas ad eandem abscissam relatas maximi minimive proprietate quapiam sint præditæ, trademus. Deinde pergemus ad
+Methodum maximorum ac minimorum relativam, ad quam tales pertinent quæstiones, quæ non inter omnes curvas datæ abscissæ respondentes, sed
+eas tantum quæ data quadam communi proprietate una pluribusve gaudent, eam determinari jubent, cui maximi minimive prærogativa quæpiam
+conve\page[37]{31}niat. In has autem tractationes natura formulæ $\int Zdx$, quæ maximum minimumve esse debet, ingens discrimen infert, prout $Z$
+fuerit functio vel determinata vel indeterminata; quemadmodum jam observavimus.
+
+\begin{center}
+\rule{0.6\textwidth}{0.4pt}\\[8pt]
+{\large CAPUT II.}\\[3pt]
+{\large\textit{De Methodo maximorum ac minimorum ad lineas curvas inveniendas absoluta.}}
+\end{center}
+
+\head{Propositio I. Problema.}
+
+1.\inmargin{Fig.~4} \textit{SI in curva quacunque \rf{amz} una applicata quævis \rf{Nn} augeatur particula infinite parva \rf{n\nu};
+invenire incrementa vel decrementa, quæ singulæ quantitates determinatæ ad curvam pertinentes hinc accipient.}
+
+\figureplace{Tab.~I, Fig.~4: the curve $az$ with the axis $AZ$ divided at $H$, $I$, $K$, $L$, $M$, $N$, $O$, $P$, $Q$, $R$, $S$ and the
+ordinates at these points; the ordinate $Nn$ is prolonged to $\nu$, and the arc $mno$ varied into $m\nu o$}
+
+\ith{SOLUTIO.}
+
+Quantitates determinatæ ad curvam propositam pertinentes sunt, præter abscissam $x$, quæ non afficitur, hæ $y$, $p$, $q$, $r$, $s$, \&c.\
+cum suis derivatis valoribus, quos in locis vel sequentibus vel antecedentibus sortiuntur. Quod si nunc ponamus $AM=x$, \& $Mm=y$, erit
+$Nn=y'$, hujusque valor per translationem puncti $n$ in $\nu$ augebitur particula $n\nu$, reliquæ autem applicatæ $y''$, $y'''$, $y\iv$,
+\&c.\ pariter ac præcedentes $y\lp$, $y\lpp$, $y\lppp$, $y\liv$ \&c.\ non afficientur. Cum igitur sola applicata $y'$ crescat particula
+$n\nu$; ex Cap.\ præc.\ §.~§.~51 \& seqq.\ colligetur quantum incrementum reliquæ quantitates omnes capiant ex incremento solius applicatæ
+$y'$. Omnes scilicet quantitates, quarum valor pendet ab $y'$, mutationem subibunt, reliquæ vero, quæ ab $y'$ non pendent, manebunt
+invariatæ. Ita cum sit $p=\dfrac{y'-y}{dx}$ hæc quantitas $p$ crescet particula $\dfrac{n\nu}{dx}$; at cum sit $p'=\dfrac{y''-y'}{dx}$,
+hæc quantitas \page[38]{32}$p'$ decrescet particula $\dfrac{n\nu}{dx}$. Similique modo reliquarum quantitatum incrementa vel decrementa
+reperientur, delendo in earum valoribus supra exhibitis omnes valores ipsius $y$, præter hunc $y'$, hujusque loco scribendo $n\nu$. Hoc modo
+omnium quantitatum determinatarum, quæ quidem mutationem patiuntur, incrementa in sequenti Tabella congessimus
+\[ \renewcommand{\arraystretch}{2.05}\begin{array}{r|l||r|l}
+\textit{Quant.}&\textit{Increm.}&\textit{Quant.}&\textit{Increm.}\\
+y'&+\ n\nu&s\lppp&+\ \dfrac{n\nu}{dx^4}\\ \cline{1-2}
+p&+\ \dfrac{n\nu}{dx}&s\lpp&-\ \dfrac{4n\nu}{dx^4}\\
+p'&-\ \dfrac{n\nu}{dx}&s\lp&+\ \dfrac{6n\nu}{dx^4}\\ \cline{1-2}
+q\lp&+\ \dfrac{n\nu}{dx^2}&s&-\ \dfrac{4n\nu}{dx^4}\\
+q&-\ \dfrac{2n\nu}{dx^2}&s'&+\ \dfrac{n\nu}{dx^4}\\ \cline{3-4}
+q'&+\ \dfrac{n\nu}{dx^2}&t\liv&+\ \dfrac{n\nu}{dx^5}\\ \cline{1-2}
+r\lpp&+\ \dfrac{n\nu}{dx^3}&t\lppp&-\ \dfrac{5n\nu}{dx^5}\\
+r\lp&-\ \dfrac{3n\nu}{dx^3}&t\lpp&+\ \dfrac{10n\nu}{dx^5}\\
+r&+\ \dfrac{3n\nu}{dx^3}&t\lp&-\ \dfrac{10n\nu}{dx^5}\\
+r'&-\ \dfrac{n\nu}{dx^3}&t&+\ \dfrac{5n\nu}{dx^5}\\
+&&t'&-\ \dfrac{n\nu}{dx^5}
+\end{array} \]
+Atque ex hac Tabella etiam ulteriorum quantitatum, si quæ occurrunt, incrementa vel decrementa facile cognosci poterunt.
+\textit{Q. E. I.}
+
+\cor{\page[39]{33}Coroll.\ I.}
+
+2. Cognitis igitur incrementis harum quantitatum primariarum ad curvam pertinentium, inde omnium quantitatum ex iis compositarum incrementa,
+quæ oriuntur ex aucta applicata $y'$, determinari poterunt, si ratio compositionis spectetur.
+
+\cor{Coroll.\ II.}
+
+3. Harum scilicet quantitatum incrementa exhibita, considerari poterunt tanquam earum differentialia. Atque si proposita fuerit quantitas
+quæcunque ex illis composita, ejus conveniens incrementum ex translatione puncti $n$ in $\nu$ ortum invenietur, differentiando illam
+quantitatem, \& loco differentialium singularum quantitatum, scribendo ea incrementa, quæ his quantitatibus sunt adscripta.
+
+\cor{Coroll.\ III.}
+
+4. Si igitur habeatur hæc functio $y'\rt{1+pp}$, cujus incrementum, quod ex translatione puncti $n$ in $\nu$ oritur sit determinandum; ea
+functio primum differentietur; unde prodibit $dy'\rt{1+pp}+\dfrac{y'pdp}{\rt{1+pp}}$; hicque loco $dy'$ \& $dp$ scribantur incrementa
+quantitatibus $y'$ \& $p$ convenientia, nempe $+n\nu$ \& $+\dfrac{n\nu}{dx}$; eritque functionis propositæ incrementum
+$=+n\nu\cdot\rt{1+pp}+\dfrac{y'p\cdot n\nu}{dx\rt{1+pp}}$.
+
+\cor{Coroll.\ IV.}
+
+5. Expedite igitur per differentiationem functionis cujuscunque, incrementum, quod ex incremento $n\nu$ applicatæ $y'$ oritur, assignari
+potest; id quod ex inspectione figuræ difficulter \& minime generaliter fieri potest.
+
+\ith{\page[40]{34}SCHOLION.}
+
+6. Probe notandum est hunc modum incrementa functionum seu quantitatum ex $x$, $y$, $p$, $q$, \&c.\ harumque derivatis $y'$, $y''$, $p'$,
+$p''$, \&c.\ datarum incrementa inveniendi, tantum ad functiones determinatas patere, minime vero ad indeterminatas extendi posse. Quod si
+enim functio proposita fuerit indeterminata, seu formula integralis indefinita, integrationem neque algebraïce neque transcendenter
+admittens, tum differentiatione nihil consequimur ad ejus incrementum inveniendum. In sequentibus autem, ubi ejusmodi maximi minimive
+formulas $\int Zdx$ sumus contemplaturi, in quibus $Z$ sit functio talis indeterminata, in hujusmodi functionum incrementa sumus
+inquisituri. Sin autem $Z$ fuerit functio determinata, propositi Problematis solutio sufficere potest ad solutiones Problematum huc
+pertinentium absolvendas.
+
+\head{Propositio II. Problema.}
+
+7.\inmargin{Fig.~4} \textit{Si fuerit \rf{Z} functio determinata ipsarum \rf{x} \& \rf{y} tantum, invenire curvam \rf{az}, in qua valor
+formulæ \rf{\int Zdx} sit maximus vel minimus.}
+
+\ith{SOLUTIO.}
+
+Concipiatur abscissa $AZ$, cui maximum minimumve formulæ $\int Zdx$ respondere debet, divisa in innumerabilia elementa æqualia, singula per
+$dx$ denotanda; positaque abscissa indefinita $AM=x$, \& applicata $Mm=y$, ex formula $\int Zdx$ elemento $MN$ respondebit $Zdx$; atque
+secundum receptum notandi modum, elemento sequenti $NO$ respondebit $Z'dx$, \& sequentibus elementis $OP$, $PQ$ \&c.\ respondebunt valores
+$Z''dx$, $Z'''dx$, \&c.\ antecedentibus vero elementis $LM$, $KL$, $IK$, respondebunt $Z\lp dx$; $Z\lpp dx$; $Z\lppp dx$, \&c. Quare si curva
+$az$ sit ea ipsa quæ quæritur, debebit esse $Zdx+Z'dx+Z''dx+\etc$ una cum \page[41]{35}$Z\lp dx+Z\lpp dx+Z\lppp dx+\etc$ maximum vel minimum.
+Quod si igitur una applicata $Nn=y'$ augeatur particula $n\nu$, illa expressio eundem valorem retinere, atque adeo valor differentialis
+formulæ $\int Zdx$, seu summæ terminorum $Zdx+Z'dx+Z''dx+Z'''dx+\etc$ una cum $Z\lp dx+Z\lpp dx+Z\lppp dx+\etc$ evanescere debet. Singulorum
+igitur horum terminorum valores differentiales, qui oriuntur ex translatione puncti $n$ in $\nu$, investigari debebunt; eorumque aggregatum
+erit valor differentialis formulæ $\int Zdx$ respondens, qui positus $=0$ æquationem pro curva quæsita præbebit. Quoniam autem $Z$ ponitur
+functio determinata ipsarum $x$ \& $y$; habebit ipsius differentiale $dZ$ hujusmodi formam $Mdx+Ndy$; ita ut sit $dZ=Mdx+Ndy$. Valorum
+igitur derivatorum ipsius $Z$ differentialia ita se habebunt.
+\[ \begin{array}{l@{\;}l}
+dZ'&=M'dx+N'dy'\\ dZ''&=M''dx+N''dy''\\ &\quad\etc
+\end{array}\quad\Biggl|\quad
+\begin{array}{l@{\;}l}
+dZ\lp&=M\lp dx+N\lp dy\lp\\ dZ\lpp&=M\lpp dx+N\lpp dy\lpp\\ &\quad\etc
+\end{array} \]
+Cum nunc valores differentiales terminorum $Zdx$, $Z'dx$, $Z''dx$, \&c.\ itemque ipsorum $Z\lp dx$, $Z\lpp dx$, \&c.\ inveniantur, si hi
+termini differentientur, atque loco $dy'$ in differentialibus scribatur $n\nu$, loco omnium reliquorum differentialium vero $0$; manifestum
+est solum terminum $Z'dx$ habiturum esse valorem differentialem, quoniam in ejus solius differentiali occurrit $dy'$. Scripto itaque $n\nu$
+loco $dy'$, erit termini $Z'dx$ valor differentialis $=N'dx\cdot n\nu$, qui simul erit valor differentialis totius formulæ $\int Zdx$; quia
+reliqui termini præter $Z'dx$ nullam variationem patiuntur. Loco $N'$ autem ponere poterimus $N$, quia est $N'=N+dN$, \& $dN$ præ $N$
+evanescit. Pro curva igitur quæsita, in qua sit $\int Zdx$ maximum vel minimum, ista habetur æquatio $Ndx\cdot n\nu=0$ seu $N=0$; existente
+$dZ=Mdx+Ndy$. \textit{Q. E. I.}
+
+\cor{\page[42]{36}Coroll.\ I.}
+
+8. Si igitur curva debeat definiri, in qua sit $\int Zdx$ maximum vel minimum, atque $Z$ sit functio determinata ipsarum $x$ \& $y$ tantum;
+tum quantitatem $Z$ differentiari oportet; quod cum habiturum sit hujusmodi formam $dZ=Mdx+Ndy$, hinc formabitur æquatio pro curva quæsita,
+quæ erit $N=0$.
+
+\cor{Coroll.\ II.}
+
+9. Cum ergo $N$ sit functio ipsarum $x$ \& $y$ determinata, in æquatione pro curva $N=0$ nulla inerit quantitas constans, quæ non fuit in
+formula maximi minimive $\int Zdx$; \& hanc ob rem curva inventa erit unica \& perfecte determinata.
+
+\cor{Coroll.\ III.}
+
+10. In quæstionibus igitur sub hoc Problemate comprehensis, curva satisfaciens ex sola maximi minimive formula determinatur; neque licebit
+insuper puncta aliqua præscribere, per quæ curva quæsita transeat.
+
+\cor{Coroll.\ IV.}
+
+11. Quod si $Z$ fuerit functio tantum ipsius $x$, ita ut $y$ non involvat; erit tum $\int Zdx$ functio determinata pariter ipsius $x$ tantum;
+eique adeo omnes curvæ eidem abscissæ respondentes æque satisfacient. Idem vero hoc monstrat calculus; hoc enim casu, quo in $Z$ non inest
+$y$, fiet $N=0$; ideoque nulla prodit æquatio pro curva quæsita.
+
+\cor{Coroll.\ V.}
+
+12. Statim etiam intelligi potest, utrum detur linea curva, in qua hujusmodi formula $\int Zdx$ sit maximum vel minimum. Si enim ex
+differentiatione ipsius $Z$ ejusmodi valor pro $N$
+reperia\page[43]{37}tur, ut per æquationem $N=0$ nulla curva exprimatur; tum etiam nulla curva extat in qua proposita formula $\int Zdx$ sit
+maximum vel minimum.
+
+\cor{Coroll.\ VI.}
+
+13. Denique etiam perspicitur, hanc maximi minimive proprietatem non uni alicui determinatæ abscissæ esse adstrictam; sed si curva pro una
+abscissa reddat formulam $\int Zdx$ maximum vel minimum, eandem pro quacunque alia abscissa, pariter maximum minimumve valorem esse
+habiturum.
+
+\ith{SCHOLION I.}
+
+14. Nacti ergo sumus methodum facilem, inter omnes curvas eidem abscissæ respondentes, eam determinandi, in qua constituat formula
+$\int Zdx$ valorem maximum vel minimum, siquidem $Z$ est functio determinata ipsarum $x$ \& $y$ tantum. Simul vero etiam patet curvam
+satisfacientem semper fore algebraïcam, siquidem $Z$ fuerit functio algebraïca ipsarum $x$ \& $y$. Curvæ igitur hoc modo inventæ ista erit
+proprietas, ut si ad eandem abscissam alia quæcunque constituatur linea curva, tum pro ea valor formulæ $\int Zdx$ certo vel minor vel major
+sit proditurus quam pro inventa; prout in inventa formula $\int Zdx$ vel fuerit maxima vel minima. Cum autem adhuc dubium sit utrum in curva
+inventa valor formulæ $\int Zdx$ futurus sit maximus an minimus; de eo in quovis casu particulari facile fiet dijudicatio; in genere autem
+nihil omnino decidi potest. Interim hoc certum est, si unica prodit æquatio, tum tantum vel maximum vel \sic{mimum}\note{Read
+\textup{minimum}; the word is broken \textup{mi-mum} at the end of a line.} locum habere posse; hoc est, si curva inventa sit pro maximo; tum
+minimum non dari, sed valorem formulæ $\int Zdx$ in infinitum diminui posse.\note{This does not follow: for $Z=\frac{1}{1+yy}$ the equation
+$N=0$ gives only $y=0$, a maximum, and $\int Zdx$ cannot be diminished below $0$. Nor is it true of the last case of the section: for
+$Z=\frac{y}{\surd(1+yy)}$ no curve satisfies, and yet $\int Zdx$ stays between $-x$ and $+x$.} Pari modo, si unica inventa fuerit curva, in
+eaque formula $\int Zdx$ sit minima, tum valorem $\int Zdx$ in infinitum augeri posse. Quod si autem solutio nullam prorsus præbeat curvam
+satisfacientem, id indicio erit valorem formulæ \page[44]{38}$\int Zdx$ pro quacunque abscissa tam in infinitum crescere quam decrescere
+posse.
+
+\ith{SCHOLION II.}
+
+15. Ex eadem etiam solutione reperiri poterunt illæ curvæ maximi minimive proprietate præditæ alterius generis supra memoratæ, ad quas non
+pervenitur per valores differentiales evanescentes, sed infinite magnos; quod maximorum \& minimorum genus ab illo maxime discrepat.
+Reperientur autem istæ curvæ, si valor differentialis $Ndx\cdot n\nu$ non nihilo, sed infinito æqualis ponatur. Quoties igitur hæc æquatio
+$N=\infty$ lineam aliquam curvam suggerit; tum in ea pariter formula $\int Zdx$ maximum vel minimum obtinebit valorem: Hoc scilicet eveniet,
+quando pro $N$ prodit fractio, cujus denominator nihilo æqualis positus, præbet æquationem pro aliqua linea curva. Hoc itaque pacto plures
+curvæ reperiri possunt, quæ eidem quæstioni satisfaciant; quarum aliæ maxima continebunt, aliæ minima. Fieri etiam potest, ut plures quam
+duæ curvæ Problemati satisfacientes reperiantur, etiamsi binæ tantum oriri queant æquationes, scilicet $N=0$ \& $N=\infty$. Si enim $N$
+fuerit quantitas ex factoribus composita; tum quilibet factor, vel nihilo vel infinito æqualis positus, dabit æquationem pro curva
+satisfaciente; constat enim sæpenumero plura maxima pluraque minima locum habere posse. Hæc autem omnia clarius enodabuntur in sequentibus
+Exemplis in hoc Problemate contentis.
+
+\head{Exemplum I.}
+
+16. \textit{Invenire curvam, quæ, inter omnes \sic{omniuo}\note{A turned letter; read \textup{omnino}.} curvas eidem abscissæ respondentes,
+habeat \rf{\int XYdx} maximum vel minimum; denotante \rf{X} functionem ipsius \sic{\rf{y}}\note{Read \textup{x}, as on the next page.}, \&
+\rf{Y} ipsius \rf{y} tantum.}
+
+In hoc igitur casu fiet $Z=XY$; ideoque $dZ=YdX+XdY=Mdx+Ndy$. Erit ergo $M=\dfrac{YdX}{dx}$ \& $N=\dfrac{XdY}{dy}$; \page[45]{39}ob $X$ ipsius
+$x$ \& $Y$ ipsius $y$ functionem. Pro curva igitur quæsita erit $N=\dfrac{XdY}{dy}=0$: quoniam autem $Y$ est functio ipsius $y$, ponatur
+$dY=\Theta dy$; erit $\Theta$ pariter functio ipsius $y$; ideoque pro curva quæsita, si quæ satisfacit, habetur hæc
+\sic{aquatio}\note{Read \textup{æquatio}.} $X\Theta=0$, ideoque vel $X=0$, vel $\Theta=0$; quarum cum neutra lineam curvam præbeat, apparet
+huic quæstioni nullam omnino curvam satisfacere, sed valorem propositum $\int XYdx$ in infinitum cum augeri tum diminui posse. Ex æquatione
+autem $\Theta=0$, quia $\Theta$ est functio ipsius $y$, sequitur $y=\textit{Const.}$ quæ æquatio præbet lineam rectam parallelam abscissæ
+$AZ$, cujus distantia tanta est, ut fiat functio $Y$ maxima vel minima. Patet enim, si quantitas $Y$ maximum minimumve valorem admittat, tum
+etiam formulam $\int XYdx$ fieri maximum vel minimum. Altera autem æquatio $X=0$, quia præbet $x=\textit{Const.}$ nequidem lineam rectam
+quæstioni satisfacientem exhibet; quia præbet lineam rectam normalem ad abscissam, quæ propterea non datæ abscissæ cuipiam, sed tantum ejus
+uni puncto respondebit.
+
+\head{Exemplum II.}
+
+17. \textit{Invenire curvam, quæ, inter omnes eidem abscissæ respondentes curvas, habeat valorem formulæ \rf{\int(ax-yy)ydx} maximum vel
+minimum.}
+
+Si hæc formula cum generali $\int Zdx$ comparetur, fiet $Z=axy-y^3$, ideoque $dZ=aydx+(ax-3yy)dy$; ita ut fiat $M=ay$ \& $N=ax-3yy$; unde pro
+curva quæsita habebitur ista æquatio $ax-3yy=0$, seu $yy=\frac13ax$, quæ est pro Parabola verticem in $A$, axem $AZ$ \& parametrum
+$=\frac13a$ habente. In hac igitur Parabola, erit valor formulæ $\int(ax-yy)ydx$ maximus vel minimus. Utrum autem sit maximus an minimus,
+reperietur, si aliam quamcunque lineam loco Parabolæ substituamus; atque inquiramus utrum pro ea valor formulæ propositæ major sit an minor
+quam pro Parabola. Sumamus \page[46]{40}igitur lineam rectam cum ipso axe congruentem, pro qua erit $y=0$. Pro hac itaque valor formulæ
+$\int(ax-yy)ydx$ fiet pariter $=0$, pro Parabola autem idem valor erit affirmativus, ideoque $>0$; ex quo sequitur in Parabola formulæ
+propositæ valorem non esse minimum, sed maximum. Poterimus autem algebraïce indicare quantus futurus sit valor formulæ propositæ pro Parabola:
+cum enim sit $yy=\frac13ax$, abibit formula proposita in hanc $\int\frac23axdx\surd\frac13ax=\frac{4}{15}ax^2\surd\frac13ax$. Quod si autem
+ponamus aliam æquationem, puta $y=nx$; abibit formula proposita in hanc $\int dx(naxx-n^3x^3)=\frac13nax^3-\frac14n^3x^4$, quæ semper est minor
+quam valor formulæ qui pro Parabola inventa prodiit:\note{True for ordinates $y$ that are not negative (then $axy-y^3$ is greatest at each
+$x$ for $yy=\frac13ax$), not without that restriction: for $a=1$, $x=1$, $n=-2$ the formula gives $\frac43$, the parabola
+$\frac{4}{15\surd3}=0{,}154$. The branch $y=-\surd\frac13ax$ of the same parabola gives a minimum among negative ordinates.} id quod quilibet
+facile, substituendis loco $x$ definitis valoribus, experietur.
+
+\head{Exemplum III.}
+
+18. \textit{Invenire curvam, in qua sit, inter omnes omnino curvas ad eandem abscissam relatas, valor hujus formulæ
+\rf{\int(15a^2x^2y-15a^3xy+5a^2y^3-3y^5)dx} maximus vel minimus.}
+
+Erit igitur $Z=15a^2x^2y-15a^3xy+5a^2y^3-3y^5$, qui si differentietur, posito $x$ constante, prodibit
+$Ndy=15a^2x^2dy-15a^3xdy+15a^2y^2dy-15y^4dy$; hincque $N=15(a^2x^2-a^3x+a^2y^2-y^4)$; qui valor, positus $=0$, dabit æquationem pro curva quæsita:
+erit itaque $aaxx-a^3x+a^2y^2-y^4=0=(ax-yy)(ax+yy-aa)$. Ob binos hos factores, prodeunt binæ curvæ satisfacientes, quarum altera exprimetur hac
+æquatione $yy=ax$, altera hac $yy=aa-ax$; utraque pro Parabola. Ut nunc appareat utra sit pro maximo vel minimo, ponamus abscissam esse
+minimam, ac prior æquatio $yy=ax$ in formula substituta dabit $\int-10a^3xdx\surd ax$. Altera vero formula $yy=aa-ax$, seu $y=a$, substituta
+dabit $\int2a^5dx$. Quod si autem ipsi $y$ alius quicunque valor tribuatur, puta $y=0$; tum formula proposita abit in $\int0dx=0$. Ex quo patet
+curvarum inventarum alteram $yy=aa-ax$ esse pro maximo, alteram autem $yy=ax$ pro minimo, scilicet pro maximo
+nega\page[47]{41}tivo. Facillime autem perpetuo hæc dijudicatio, utrum maximum an minimum in curva inventa locum habeat, instituetur, si
+abscissa $x$ ponatur infinite parva; tum enim integratione non erit opus, sed ipsa formula $Zdx$ monstrabit valorem formulæ $\int Zdx$ hoc
+casu.
+
+\head{Exemplum IV.}
+
+19. \textit{Inter omnes curvas eidem abscissæ respondentes, definire eam in qua sit formulæ
+\rf{\int(3ax-3xx-yy)(ax-xx-\frac43xy+yy)dx} valor maximus vel minimus.}
+
+Ex hac igitur formula prodibit sequens ipsius $Z$ valor evolutus;
+\[ Z=\begin{array}[t]{l}
++\,3a^2x^2-4ax^2y+2axyy+\frac43xy^3-y^4\\
+-\,6ax^3+4x^3y-2xxyy\\
++\,3x^4
+\end{array} \]
+quæ differentiata, posito $x$ constante, ac divisa per $dy$, sequentem præbebit valorem pro $N$:
+\[ N=\begin{array}[t]{l}
+-\,4ax^2+4axy+4xyy-4y^3\\
++\,4x^3-4xxy
+\end{array} \]
+quæ expressio, nihilo æqualis posita, dabit æquationem pro curva quæsita. Erit itaque
+\[ \begin{array}{l}
+y^3-xyy+xxy+axx=0\\
+\phantom{y^3-xyy}-axy-x^3
+\end{array} \]
+quæ duos habet factores, qui totidem præbent æquationes, hasce
+\begin{center}\begin{tabular}{r@{\ }l}
+I.&$y-x=0$, pro linea recta\\
+II.&$yy-ax+xx=0$, pro circulo.
+\end{tabular}\end{center}
+
+Ponatur $x$ infinite parva, eritque ex æquatione $y=x$, valor ipsius $Z=3a^2x^2$; at ex æquatione $yy=ax-xx$, seu $y=\surd ax$, erit
+$Z=4aaxx$. Quod si autem ponatur $y=a$, prodit $Z=-a^4$, unde apparet utramque lineam inventam esse pro maximo.\note{Not so for the straight
+line. The differential of $N$ is, for $y=x$, $4x(a-2x)dy$, which is positive as long as $x<\frac12a$: the line $y=x$ gives a minimum there
+among the neighbouring curves, and a maximum only beyond $x=\frac12a$. For $a=1$, $x=0{,}1$ the values of $Z$ for $y=0{,}05$, $0{,}1$,
+$0{,}15$ are $0{,}02296$, $0{,}02253$, $0{,}02289$. The comparison with the single remote value $y=a$ does not decide the question.}
+
+\ith{\page[48]{42}SCHOLION}
+
+20. Problemata etiam resolvi possunt per Methodum maximorum \& minimorum vulgarem. Quando enim curva quæritur pro qua valor ipsius
+$\int Zdx$ sit maximus vel minimus, idque pro qualibet abscissa; manifestum est siquidem $Z$ sit functio determinata ipsarum $x$ \& $y$,
+formulam $\int Zdx$ maximum minimumve esse non posse, nisi elementum ejus $Zdx$ ac proinde ipsum $Z$ tale sit. Quamobrem quæstioni satisfiet,
+si quantitas $Z$ differentietur posito $x$ constante, ejusque differentiale ponatur $=0$. Tum enim perpetuo $Z$ habebit valorem maximum vel
+minimum, ac proinde etiam $Zdx$ \& ipsa formula $\int Zdx$. Quod si autem functio $Z$ differentietur, posito $x$ constante, prodibit $Ndy$;
+quoniam generaliter differentiando posuimus $dZ=Mdx+Ndy$; satisfietque ponendo $N=0$: quæ est eadem solutio, quam per Methodum traditam
+invenimus. Quamvis autem hinc videantur istæ quæstiones simili modo resolvi posse, quo in Methodo maximorum \& minimorum vulgari; tamen hoc
+tantum evenit, si $Z$ fuerit functio ipsarum $x$ \& $y$ tantum; namque si in $Z$ præterea insint quantitates ex differentialibus ortæ $p$,
+$q$, $r$, \&c: tum vulgaris Methodus nullius amplius usus esse potest. Etsi enim tum differentietur functio $Z$ posito $x$ constante, tamen in
+differentiale etiam ingrederentur differentialia $dp$, $dq$, $dr$, \&c.\ quorum relatio ad $dy$ cum non constet, æquatio inde ad maximum
+minimumve determinandum apta deduci non poterit. His igitur casibus utilitas \& necessitas nostræ Methodi maxime cernetur.
+
+\head{Propositio III. Problema.}
+
+21.\inmargin{Fig.~4} \textit{Si \rf{Z} fuerit functio ipsarum \rf{x}, \rf{y}, \& \rf{p} determinata, ita ut sit \rf{dZ=Mdx+Ndy+Pdp};
+invenire, inter omnes curvas eidem abscissæ respondentes, eam in qua sit \rf{\int Zdx} maximum vel minimum.}
+
+\ith{\page[49]{43}SOLUTIO.}
+
+Sit $amz$ curva quæsito satisfaciens, atque concipiatur applicata quæcunque $Nn=y'$ augeri particula $n\nu$, debebit valor differentialis
+formulæ $\int Zdx$, seu quantitatis huic æquivalentis, puta $Zdx+Z'dx+Z''dx+Z'''dx+\etc$ una cum $Z\lp dx+Z\lpp dx+Z\lppp dx+\etc$ esse $=0$.
+Totius igitur quantitatis $\int Zdx$ valor differentialis ex translatione puncti $n$ in $\nu$ habebitur, si singulorum illorum terminorum, qui
+quidem hac translatione afficiuntur, valores differentiales quærantur \& in unam summam addantur. Ex translatione autem puncti $n$ in $\nu$,
+illi tantum termini mutationem subeunt, in quibus insunt quantitates $y'$, $p$ \& $p'$; ideoque tantum termini $Zdx$ \& $Z'dx$; nam uti $Z$ est
+functio ipsarum $y$ \& $p$ præter $x$; ita $Z'$ similis est functio ipsarum $y'$ \& $p'$. Quamobrem hi termini debebunt differentiari, atque in
+eorum differentialibus loco $dy'$, $dp$, \& $dp'$ scribi oportet valores supra indicatos $+n\nu$; $+\dfrac{n\nu}{dx}$ \& $-\dfrac{n\nu}{dx}$.
+Sicut autem est $dZ=Mdx+Ndy+Pdp$, ita erit $dZ'=M'dx+N'dy'+P'dp'$. Hinc itaque valor differentialis ipsius $Z$ erit
+$P\cdot\dfrac{n\nu}{dx}$, \& ipsius $Z'$ erit $N'\cdot n\nu-P'\cdot\dfrac{n\nu}{dx}$; ex quo utriusque termini $Zdx+Z'dx$, ideoque integræ
+formulæ $\int Zdx$ valor differentialis erit $=n\nu\cdot(P+N'dx-P')$. At est $P'-P=dP$, \& loco $N'$ scribi potest $N$; unde valor
+differentialis erit $=n\nu\cdot(Ndx-dP)$. Quare cum formulæ $\int Zdx$ valor differentialis nihilo æqualis factus præbeat æquationem pro curva
+quæsita, hæc erit $0=Ndx-dP$, vel $N-\dfrac{dP}{dx}=0$, qua æquatione natura curvæ quæsitæ exprimetur. \textit{Q. E. I.}
+
+\cor{Coroll.\ I.}
+
+22. Quod si ergo fuerit $Z$ functio quæcunque ipsarum $x$ $y$, itemque earum differentialium $dx$ \& $dy$, seu loco horum differentialium,
+\page[50]{44}ipsius $p$; existente $dy=pdx$; differentiale ipsius $Z$ hujusmodi habebit formam, ut sit $dZ=Mdx+Ndy+Pdp$. Atque hinc reperietur
+curva, in qua sit $\int Zdx$ maximum vel minimum, formando hanc æquationem $N-\dfrac{dP}{dx}=0$ seu $Ndx=dP$.
+
+\cor{Coroll.\ II.}
+
+23. Æquatio hæc igitur semper erit differentialis secundi gradus, nisi in $P$ plane non insit $p$. Nam si $p$ continetur in $P$, tum in $dP$
+inerit $dp$; quod ob $p=\dfrac{dy}{dx}$ differentialia secundi gradus involvet.
+
+\cor{Coroll.\ III.}
+
+24. Quando ergo in differentiali ipsius $dZ=Mdx+Ndy+Pdp$ quantitas $P$ adhuc in se complectitur $p$; tum, ob æquationem pro curva quæsita
+differentialem secundi gradus, duæ novæ constantes arbitrariæ per integrationem ingredientur. Ex quo ad harum constantium determinationem, duo
+curvæ puncta præscribi poterunt; alias enim non una sed innumerabiles curvæ reperirentur.
+
+\cor{Coroll.\ IV.}
+
+25. Ut itaque hujusmodi Problemata determinate proponantur, ita sunt enuncianda, ut per data duo puncta curva duci debeat, quæ, inter omnes
+alias curvas per eadem puncta ductas, pro eadem abscissa $x$ valorem $\int Zdx$ maximum minimumve complectatur.
+
+\cor{Coroll.\ V.}
+
+26. In $P$ autem quantitas $p$ non inerit, si $Z$ fuerit functio ipsarum $x$ \& $y$ tantum, per $p$ vel per $n+p$, denotante $n$
+nume\page[51]{45}rum constantem, multiplicata. Sit enim $V$ functio ipsarum $x$ \& $y$ tantum; ita ut sit $dV=Mdx+Ndy$; atque $Z=V(n+p)$, erit
+$dZ=(n+p)Mdx+(n+p)Ndy+Vdp$. Hincque æquatio pro curva quæsita erit $0=(n+p)N-\dfrac{dV}{dx}$, seu $(n+p)Ndx=dV=Mdx+Ndy$.
+
+\cor{Coroll.\ VI.}
+
+27. His igitur casibus, quibus est $Z=V(n+p)$, existente $V$ functione ipsarum $x$ \& $y$ tantum, non pervenitur ad æquationem differentialem
+secundi gradus: quia $dp$ in ea prorsus non inest. Verum nequidem ad differentialem æquationem primi gradus pervenitur; sed adeo ad algebraïcam.
+Nam cum sit $pdx=dy$, erit $(n+p)Ndx=nNdx+Ndy$; quod ipsi $Mdx+Ndy$ æquale positum, dabit æquationem per $dx$ divisibilem, adeoque algebraïcam,
+hanc $nN=M$, siquidem $V$ fuerit functio algebraïca.
+
+\cor{Coroll.\ VII.}
+
+28. Quoties autem hoc evenit, maximi minimive formula, quæ est $\int Zdx$, erit talis formæ, $\int(Vndx+Vdy)$, vel posito $n=0$, talis
+$\int Vdy$. Hujusmodi igitur maximi minimive formulæ pariter ad æquationem determinatam pro curva quæsita deducunt, ita ut non liceat unum
+plurave puncta præscribere, per quæ curva transire debeat.
+
+\cor{Coroll.\ VIII.}
+
+29. Posita igitur $V$ functione ipsarum $x$ \& $y$, ista maximi minimive formula $\int Vdy$ pari modo tractatur, quo $\int Vdx$. Nam, posito
+$dV=Mdx+Ndy$, formulæ $\int Vdx$ respondet æquatio pro curva hæc $N=0$, ita alteri formulæ $\int Vdy$ respondet æquatio $M=0$. Ex quo perspicuum
+est coordinatas $x$ \& $y$ inter se commutari posse.
+
+\ith{\page[52]{46}SCHOLION I.}
+
+30. Apparet itaque in solutione hujusmodi Problematum, quibus quæritur curva valorem formulæ $\int Zdx$ maximum minimumve habens, existente $Z$
+functione ipsarum $x$, $y$, \& $p$, perveniri ad æquationem differentialem secundi gradus, nisi in $Z$ quantitas $p$ unicam tantum habeat
+dimensionem. Sæpe numero autem ista æquatio differentialis secundi gradus integrationem admittit, de quo in singulis casibus erit videndum.
+Interim hîc annotasse juvabit, generaliter integrationem succedere, si in functione $Z$ omnino non insit $x$, hoc est, si in ejus differentiali
+$dZ=Mdx+Ndy+Pdp$ valor $M$ evanescat, ita ut sit tantum $dZ=Ndy+Pdp$. Cum enim pro curva inventa sit hæc æquatio $N-\dfrac{dP}{dx}=0$;
+multiplicetur ea per $dy$, \& quia est $dy=pdx$, ea abibit in hanc $Ndy-pdP=0$, cui æquivalet ista $Ndy+Pdp=Pdp+pdP=dZ$, cujus integrale est
+$Z+C=Pp$, quæ æquatio jam tantum est differentialis primi gradus. Quoties ergo inter omnes curvas eidem abscissæ respondentes ea quæritur, in qua
+sit valor formulæ $\int Zdx$ maximus vel minimus, atque $Z$ tantum sit functio ipsarum $y$ \& $p$, ita ut sit $dZ=Ndy+Pdp$; tum, pro curva
+satisfaciente, statim exhiberi poterit æquatio differentialis primi gradus ista $Z+C=Pp$. Deinde vero etiam, si $Z$ fuerit functio ipsarum $x$ \&
+$p$ tantum, atque $dZ=Mdx+Pdp$, evanescente termino $Ndy$, tum pro curva prodibit æquatio differentialis primi gradus. Nam, ob $dP=0$, erit
+$P=C$, quæ pro curva quæsita dabit æquationem differentialem primi gradus tantum. Quod si autem insuper $M$ evanescat, seu $Z$ functio sit ipsius
+$p$ tantum, \& $dZ=Pdp$; æquatio inventa $P=C$ transmutabitur in istam $Pdp=Cdp=dZ$, quæ denuo integrata dat $Z+D=Cp$. Hoc autem casu, quia $Z$
+\& $P$ sunt functiones ipsius $p$ tantum, utraque æquatio $P=C$ \& $Z+D=Cp$, præbebit pro $p$ valorem constantem; ideoque æquationem hujus formæ
+$dy=ndx$, quæ indicat hujusmodi Problematis
+satisfa\page[53]{47}cere lineas rectas, \& quidem quascunque utlibet ductas. Nam in æquatione $P=C$, cum $C$ sit constans arbitraria, valor ipsius
+$p$ non solum constans, sed etiam arbitrarius evadet; ex quo linea recta quæcunque resultabit. Quamobrem si per data duo puncta curva duci debeat,
+in qua sit $\int Zdx$ maximum vel minimum, ac $Z$ sit functio ipsius $p$ tantum, tum satisfaciet linea recta per illa data duo puncta ducta.
+
+\ith{SCHOLION II.}
+
+31. Quoniam supra jam vidimus in hujusmodi Problematis coordinatas $x$ \& $y$ inter se commutari, atque, si commodum videatur, applicatam $y$
+tanquam abscissam tractari posse, idem hoc quoque casu confirmari juvabit. Sit igitur curva investiganda in qua sit $\int Zdy$ maximum vel minimum,
+existente $Z$ functione ipsarum $x$, $y$ \& $p$, \& $dZ=Mdx+Ndy+Pdp$. Hæc autem formula $\int Zdy$ ad nostram formam reducta abit in $\int Zpdx$:
+in qua erit $d\cdot Zp=Mpdx+Npdy+(Z+Pp)dp$: ex qua formulæ propositæ valor differentialis respondens erit
+$(Npdx-dZ-Pdp-pdP)n\nu=(-Mdx-2Pdp-pdP)n\nu$: \& æquatio pro curva quæsita erit $0=-Mdx-2Pdp-pdP$; seu $0=-Mdy-d\cdot Pp^2$. Quod si nunc ad
+similitudinem ostendendam, quia hîc $y$ tanquam abscissam consideramus, ponamus $dx=\pi dy$, erit $p=\dfrac1\pi$ \& $dp=-\dfrac{d\pi}{\pi\pi}=-ppd\pi$;
+erit $dZ=Mdx+Ndy-Pppd\pi=Mdx+Ndy+\Pi d\pi$, ponendo $\Pi=-Ppp$; ut similitudo terminorum conservetur. Quapropter æquatio pro curva erit
+$0=-Mdy+d\Pi$; quæ eadem æquatio prodiisset, si in formula $\int Zdy$, applicata $y$ in abscissam \& vicissim abscissa in applicatam transmutetur.
+Proposita igitur quacunque formula indeterminata ex $x$ \& $y$ horumque differentialibus composita, quæ debeat esse maxima vel minima; coordinatarum
+$x$ \& $y$ utramlibet licebit tanquam abscissam tractare, ad eamque maximum minimumve accommodare.
+
+\head{\page[54]{48}Exemplum I.}
+
+32. \textit{Inter omnes curvas ad eandem abscissam relatas, eam determinare, in qua sit \rf{\int(Zdx+[Z]dy)} maximum vel minimum; existentibus
+\rf{Z} \& \rf{[Z]} functionibus quibuscunque ipsarum \rf{x} \& \rf{y}, ita ut sit \rf{dZ=Mdx+Ndy} \& \rf{d[Z]=[M]dx+[N]dy}.}
+
+Ut formula hæc $\int(Zdx+[Z]dy)$ ad formam receptam reducatur, ponatur $pdx$ loco $dy$; habebiturque hæc formula $\int(Z+[Z]p)dx$ maxima minimave
+efficienda. Differentietur ergo valor $Z+[Z]p$; eritque ejus differentiale $=+Mdx+Ndy+[M]pdx+[N]pdy+[Z]dp$.
+
+Jam per regulam inventam, hinc pro curva quæsita ista prodibit æquatio, $0=(N+[N]p)dx-d[Z]=(N+[N]p)dx-[M]dx-[N]dy$: quæ, ob $[N]pdx=[N]dy$, per
+$dx$ divisa dabit hanc æquationem pro curva quæsita algebraïcam seu finitam $N-[M]=0$.\ seu $N=[M]$. Hinc intelligitur si formula proposita
+$\int(Zdx+[Z]dy)$ fuerit determinata, seu differentiale $Zdx+[Z]dy$ ita comparatum, ut integrationem admittat; tum nullam lineam quæsito esse
+satisfacturam, seu potius omnes lineas æque satisfacere. Nam si $Zdx+[Z]dy$ integrationem admittit, per se erit $N=[M]$; uti alibi de formulis
+differentialibus duarum variabilium determinatis demonstravimus; ideoque his casibus prodit æquatio identica $0=0$. Hincque luculenter
+intelligitur, quod jam ante notavimus, maximi minimive formulam oportere esse formulam indeterminatam; alioquin enim omnes lineæ curvæ æque
+satisfacerent.
+
+\head{Exemplum II.}
+
+33. \textit{Inter omnes lineas ad eandem abscissam relatas, determinare eam, cujus longitudo sit minima; seu in qua sit \rf{\int dx\rt{1+pp}}
+minimum.}
+
+Primum quidem apparet in hac quæstione maximum non
+da\page[55]{49}ri, cum linearum longitudo in infinitum augeri queat, manente abscissa eadem. Ita minimum tantum habebit locum, id quod ex ipsa
+Geometria elementari constat, in qua demonstratur lineam rectam inter omnes alias lineas intra eosdem terminos sitas esse brevissimam. Hoc igitur
+Exemplum ideo attulisse visum est, cum ut consensus nostræ Methodi cum veritate aliunde jam cognita intelligatur, tum etiam ut circumstantia de
+duobus punctis arbitrariis, quæ ad hujus generis quæstiones addi debet, melius percipiatur. Erit igitur, formula $\int dx\rt{1+pp}$ cum generali
+$\int Zdx$ comparata, $Z=\rt{1+pp}$, \& $dZ=\dfrac{pdp}{\rt{1+pp}}$; unde fit $M=0$, $N=0$, \& $P=\dfrac{p}{\rt{1+pp}}$. Quare, cum in genere
+æquatio pro linea quæsita sit $N-\dfrac{dP}{dx}=0$, habebimus hoc casu $dP=0$; ideoque $P=\dfrac{p}{\rt{1+pp}}=\textit{Const.}$ ex qua æquatione
+oritur $p=\textit{Const.}=n$, seu $dy=ndx$, quæ denuo integrata dat $y=a+nx$. Non solum ergo patet lineam quæsitam esse rectam, sed etiam, ob duas
+arbitrarias constantes $a$ \& $n$, rectam utcunque ductam. Quare si per data duo puncta linea duci jubeatur brevissima, erit illa recta. Similiter
+autem intelligitur, si linea debeat inveniri, in qua sit $\int Zdx$, ubi $Z$ est functio ipsius $p$ tantum, maximum vel minimum, tum lineam rectam
+tantum satisfacere; uti ante jam notavimus.
+
+\head{Exemplum III.}
+
+34. \textit{Inter omnes curvas ad eandem abscissam relatas, determinare eam, in qua sit \rf{\int\dfrac{dx\rt{1+pp}}{\surd x}} maximum vel minimum.}
+
+Hæc formula oritur, si quæratur linea celerrimi descensus, in hypothesi gravitatis uniformis, ponendo axem in quo abscissæ capiuntur verticalem.
+Erit igitur $Z=\dfrac{\rt{1+pp}}{\surd x}$ \& $dZ$ \page[56]{50}$=\dfrac{-dx\rt{1+pp}}{2x\surd x}+\dfrac{pdp}{\surd x(1+pp)}$; unde fit
+$M=\dfrac{-\rt{1+pp}}{2x\surd x}$, $N=0$, \& $P=\dfrac{p}{\surd x(1+pp)}$. Cum jam curva quæsita exprimatur æquatione $N-\dfrac{dP}{dx}=0$; erit
+$dP=0$, \& $P\biggl(=\dfrac{p}{\surd x(1+pp)}\biggr)=\textit{Const.}=\dfrac{1}{\surd a}$; quæ reducta præbet $ap^2=x+p^2x$, \&
+$p=\dfrac{dy}{dx}=\surd\dfrac{x}{a-x}$, seu $y=\int dx\,\surd\dfrac{x}{a-x}$, quæ æquatio indicat, curvam quæsitam esse Cycloidem super basi
+horizontali natam, \& cuspidem in suprema axis regione habentem: quæ adeo per data duo quæcunque puncta duci poterit.
+
+\head{Exemplum IV.}
+
+35. \textit{Inter omnes curvas eidem abscissæ respondentes, eam determinare in qua sit \rf{\int y^ndx\rt{1+pp}} maximum vel minimum.}
+
+Pro hac ergo formula proposita erit $Z=y^n\rt{1+pp}$ \& $dZ=ny^{n-1}dy\rt{1+pp}+\dfrac{y^npdp}{\rt{1+pp}}$; ita ut fiat $M=0$, \&
+$N=ny^{n-1}\rt{1+pp}$ atque $P=\dfrac{y^np}{\rt{1+pp}}$.
+
+Quoniam igitur est $M=0$; statim pro curva quæsita habebitur ista æquatio semel jam integrata $Z+C=Pp$ (30), quæ nostro casu fit
+$y^n\rt{1+pp}+ma^n=\dfrac{y^npp}{\rt{1+pp}}$. Quod si ponatur constans $a=0$, prodibit $1+pp=pp$, seu $p=\infty$, satisfacietque linea recta
+normalis ad axem. Generatim vero lineæ satisfacientes reperientur ex æquatione, quæ abit in $y^n+ma^n\rt{1+pp}=0$, seu
+$y^{2n}=m^2a^{2n}+m^2a^{2n}p^2$; quæ dat $p\Bigl(=\dfrac{dy}{dx}\Bigr)=\dfrac{\rt{y^{2n}-m^2a^{2n}}}{ma^n}$, \&
+$x=\int\dfrac{ma^ndy}{\rt{y^{2n}-m^2a^{2n}}}$;
+
+\noindent\page[57]{51}quæ linea per data duo puncta duci potest.\note{Not always. For $n=1$ the curve is the catenary
+$y=c\,\mathrm{Cosh}\frac{x-b}{c}$ ($c=ma$), and through the points $x=0$, $y=1$ and $x=2$, $y=1$ there passes none: one would need
+$c\,\mathrm{Cosh}\frac1c=1$, and the least value of the left side is $1{,}5089$.} Si fuerit $n=-\frac12$, ita ut
+$\int\dfrac{dx\rt{1+pp}}{\surd y}$ debeat esse maximum vel minimum; pariter prodire debet linea brachystochrona ad axem horizontalem relata;
+eritque pro ea $x=\int dy\,\surd\dfrac{y}{a-y}$; quæ cum præcedente omnino congruit, dummodo coordinatæ $x$ \& $y$ inter se commutentur. Erit
+scilicet, ut ante, curva satisfaciens Cyclois super basi horizontali rotando generata, qualem per data duo quæcunque puncta ducere licet.
+
+\head{Exemplum V.}
+
+36. \textit{Inter omnes curvas eidem abscissæ respondentes eam determinare, in qua sit \rf{\int\dfrac{ydy^3}{dx^2+dy^2}} maximum vel minimum}
+
+Formula hæc ad formam consuetam, ope substitutionis $dy=pdx$, reducta, abit in hanc $\int\dfrac{yp^3dx}{1+pp}$; eaque reperiri solet, si
+quæratur solidum rotundum rotatione curvæ circa axem ortum, quod secundum axis directionem in fluido motum minimam patiatur resistentiam:
+resistentia namque hoc casu proportionalis censetur formulæ $\int\dfrac{ydy^3}{dx^2+dy^2}$ seu $\int\dfrac{yp^3dx}{1+pp}$. Erit ergo
+$Z=\dfrac{yp^3}{1+pp}$, \& $dZ=\dfrac{p^3dy}{1+pp}+\dfrac{ydp(3pp+p^4)}{(1+pp)^2}$; ita ut fiat $M=0$, $N=\dfrac{p^3}{1+pp}$ \&
+$P=\dfrac{p^2y(3+pp)}{(1+pp)^2}$. Cum igitur sit $M=0$, una integratio generaliter succedit, eritque æquatio pro curva quæsita $Z+C=Pp$, seu
+$\dfrac{yp^3}{1+pp}+a=\dfrac{p^3y(3+pp)}{(1+pp)^2}$; quæ abit in hanc $a(1+pp)^2=2p^3y$. Hujus æquationis autem evolutio non ita potest institui
+ut eliminetur $p$; quare conveniet utramque coordinatam $y$ \& $x$ per eandem variabilem $p$ definiri. Ac primo quidem est
+$y=\dfrac{a(1+pp)^2}{2p^3}$. Deinde, ob $dy=pdx$; \page[58]{52}erit $dx=\dfrac{dy}{p}$ \& $x=\int\dfrac{dy}{p}=\dfrac yp+\int\dfrac{ydp}{pp}$.
+Quod si ergo loco $y$ valor inventus substituatur, prodibit
+$x=\dfrac{a(1+pp)^2}{2p^4}+a\int\dfrac{dp(1+pp)^2}{2p^5}=\dfrac a2\Bigl(\dfrac{3}{4p^4}+\dfrac{1}{pp}+1+lp\Bigr)$: ex quibus curvæ constructio
+poterit confici, logarithmis in subsidium vocandis.
+
+\head{Exemplum VI.}
+
+37. \textit{Invenire curvam, in qua ista formula \rf{\int yxdx\rt{1+pp}} sit maximum minimumve.}
+
+Erit ergo $Z=yx\rt{1+pp}$, atque $dZ=ydx\rt{1+pp}+xdy\rt{1+pp}+\dfrac{yxpdp}{\rt{1+pp}}$. Hanc ob rem habebitur $M=y\rt{1+pp}$, $N=x\rt{1+pp}$
+\& $P=\dfrac{yxp}{\rt{1+pp}}$; unde æquatio pro curva formabitur hæc $Ndx=dP$, quæ suggerit
+$xdx\rt{1+pp}=\dfrac{p^2xdx+ypdx}{\rt{1+pp}}+\dfrac{yxdp}{(1+pp)^{3:2}}$, seu $xdx-ydy=\dfrac{yxdp}{1+pp}$, ob $dy=pdx$. Hæc est æquatio
+differentialis secundi gradus, \& quanquam, ope idonearum substitutionum, ea ad formam simpliciter differentialem reduci potest, eo quod
+variabiles $x$ \& $y$ ubique eundem dimensionum numerum constituunt; tamen æquatio ista differentialis ita est comparata ut neque integrari neque
+separari possit; deduci scilicet potest ad æquationem hujus formæ
+$\dfrac{du}{u^3}+\dfrac{dv}{v^3}=\dfrac{vdv(1+u)^3}{u^3}$.\note{The second parenthesis is broken off in the print; the calculation confirms the
+reading: with $y=vx$ and $u=\frac{vdx}{xdv}$ the equation comes out exactly in this form.} Quod cum ita sit, neque æquatio inventa
+$xdx-ydy=\dfrac{yxdp}{1+pp}$ ad formam vel simpliorem vel commodiorem revocari potest; hincque nihil admodum de natura curvæ inventæ judicare
+licet. Interim tamen illa æquatio potentiâ duas arbitrarias constantes involvit, ex quo curva satisfaciens per bina puncta data duci potest.
+
+\head{\page[59]{53}Exemplum VII.}
+
+38. \textit{Invenire curvam, in qua sit \rf{\int(xx+yy)^ndx\rt{1+pp}} maximum vel minimum.}
+
+Cum hîc sit $Z=(xx+yy)^n\rt{1+pp}$, erit $dZ=2n(xx+yy)^{n-1}(xdx+ydy)\rt{1+pp}+\dfrac{(xx+yy)^npdp}{\rt{1+pp}}$, ergo
+$N=2n(xx+yy)^{n-1}y\rt{1+pp}$ \& $P=\dfrac{(xx+yy)^np}{\rt{1+pp}}$; ex quo pro curva quæsita ista habebitur æquatio
+\begin{align*}
+2n(xx+yy)^{n-1}ydx\rt{1+pp}&=d\,\frac{(xx+yy)^np}{\rt{1+pp}}\\
+&=\frac{2n(xx+yy)^{n-1}p(xdx+ydy)}{\rt{1+pp}}+\frac{dp(xx+yy)^n}{(1+pp)^{3:2}},
+\end{align*}
+quæ per $(xx+yy)^{n-1}$ divisa, ac per $\rt{1+pp}$ multiplicata, abit in $2nydx=2nxdy+\dfrac{(xx+yy)dp}{1+pp}$ seu
+$\dfrac{2n(ydx-xdy)}{xx+yy}=\dfrac{dp}{1+pp}$. Hujus æquationis utrumque membrum integrabile est per quadraturam circuli, fitque integrale
+$2n\,\Atang\dfrac xy=\Atang p+\Atang k=\Atang\dfrac{p+k}{1-pk}$: unde fiet
+$\dfrac xy=\text{tang.}\dfrac{1}{2n}\,\Atang\dfrac{k+p}{1-kp}=T$; eritque $T$ functio algebraïca ipsius $p$, dummodo sit $2n$ numerus
+rationalis. Cum ergo sit $x=Ty$, seu $y=\dfrac xT$, erit $dy=pdx=\dfrac{dx}{T}-\dfrac{xdT}{TT}$, sive $xdT=Tdx-pTTdx$; ideoque
+$\dfrac{dx}{x}=\dfrac{dT}{T-pTT}+\dfrac{Tdp}{1-pT}-\dfrac{Tdp}{1-pT}$; unde prodit $lx=l\dfrac{T}{1-pT}-\int\dfrac{Tdp}{1-pT}$, quæ quidem ad
+construendam curvam abunde satisfaciunt. Verum ut harum curvarum, quæ pro definitis exponentis $n$ valoribus prodeunt, natura melius
+cognoscatur, Casus nonnullos contemplabimur.
+
+I. Sit $n=\frac12$, \& $2n=1$; erit $\Atang\dfrac xy=\Atang\dfrac{k+p}{1-kp}$;
+\page[60]{54}ideoque $\dfrac xy=\dfrac{k+p}{1-kp}=\dfrac{kdx+dy}{dx-kdy}$, seu $xdx-kxdy=kydx+ydy$; quæ integrata præbet $x^2-y^2=2kxy+C$; quæ
+est æquatio pro Hyperbola æquilatera.
+
+II. Sit $n=1$, \& $2n=2$; erit $2\,\Atang\dfrac xy=\Atang\dfrac{k+p}{1-kp}$, seu $\Atang\dfrac{2xy}{yy-xx}=\Atang\dfrac{k+p}{1-kp}$; unde fit
+$\dfrac{2xy}{yy-xx}=\dfrac{kdx+dy}{dx-kdy}$, seu $2xydx-2kxydy=kyydx-kxxdx+yydy-xxdy$; quæ integrata dat $yx^2=ky^2x-\frac13kx^3+\frac13y^3+C$,
+sive $y^3+3ky^2x-3yx^2-kx^3=C$.
+
+III. Sit $n=\frac32$, seu $2n=3$; erit $3\,\Atang\dfrac xy=\Atang\dfrac{3y^2x-x^3}{y^3-3yx^2}=\Atang\dfrac{kdx+dy}{dx-kdy}$; hincque
+$3y^2xdx-3ky^2xdy-x^3dx+kx^3dy=ky^3dx+y^3dy-3kyx^2dx-3yx^2dy$; quæ integrata dat $\frac32y^2x^2-ky^3x-\frac14x^4+kyx^3-\frac14y^4=C$, seu
+$y^4+4ky^3x-6y^2x^2-4kyx^3+x^4=C$.
+
+Ex his jam casibus colligi poterit æquatio integralis pro valore quocunque ipsius $n$. Cum enim sit
+\begin{align*}
+2n\,\Atang\frac xy&=\Atang\frac{2ny^{2n-1}x-\dfrac{2n(2n-1)(2n-2)}{1\cdot2\cdot3}y^{2n-3}x^3+\etc}{y^{2n}-\dfrac{2n(2n-1)}{1\cdot2}y^{2n-2}x^2
++\dfrac{2n(2n-1)(2n-2)(2n-3)}{1\cdot2\cdot3\cdot4}y^{2n-4}x^4-\etc}\\[4pt]
+&=\frac{\yix^{2n}-\ymx^{2n}}{\yix^{2n}\surd{-1}+\ymx^{2n}\surd{-1}};
+\end{align*}
+fiet\note{In the last member the print does not repeat the sign A~tang. In the next formula the sign of equality is wanting at the break of the
+line.}
+\[ \frac{kdx+dy}{dx-kdy}\supplied{=}\frac{\yix^{2n}-\ymx^{2n}}{\yix^{2n}\surd{-1}+\ymx^{2n}\surd{-1}}; \]
+quæ reducta præbet
+\begin{align*}
+&kdx\yix^{2n}\surd{-1}+kdx\ymx^{2n}\surd{-1}\\
+&\quad+kdy\yix^{2n}-kdy\ymx^{2n}\\
+&=dy\yix^{2n}\surd{-1}+dy\ymx^{2n}\surd{-1}\\
+&\quad-dx\yix^{2n}+dx\ymx^{2n}
+\end{align*}
+cujus\note{All four signs of the second member are the wrong way round: it should be $-dy\ldots-dy\ldots+dx\ldots-dx\ldots$ The slip runs through
+the integral on the next page and amounts to writing $-k$ for $k$: for $n=\frac12$ the integral as printed gives $y^2-x^2=2kxy+C$, against
+$x^2-y^2=2kxy+C$ in case~I. As $k$ is arbitrary, the family of curves is not touched by it.} integrale \page[61]{55}est
+\[ k\yix^{2n+1}-k\ymx^{2n+1}=-\frac{1}{\surd{-1}}\yix^{2n+1}-\frac{1}{\surd{-1}}\ymx^{2n+1}+C, \]
+seu $C=\yix^{2n+1}(k\surd{-1}+1)+\ymx^{2n+1}(1-k\surd{-1})$. At est generaliter
+\[ \yix^{2n+1}+\ymx^{2n+1}=2(yy+xx)^{(2n+1):2}\Cos\sic{2n}\,\Atang\frac xy, \]
+atque\note{Read $2n+1$ for the multiple of the arc, here and in the six places that follow, up to the last formula of the section:
+$\yix^{2n+1}$ belongs to the arc $(2n+1)\,\textup{A tang.}\,\frac xy$. The final equation should be
+$C=(yy+xx)^{(2n+1):2}\,\textup{sin}\,\bigl(g+(2n+1)\,\textup{A tang.}\,\frac xy\bigr)$. So corrected it satisfies the differential equation of
+p.~53 (tested with numbers for $n=\frac13$, $\frac12$, $1$, $\frac32$) and gives the cases I, II, III; as printed it does neither.}
+\[ \frac{\yix^{2n+1}-\ymx^{2n+1}}{\surd{-1}}=2(yy+xx)^{(2n+1):2}\Sin2n\,\Atang\frac xy. \]
+Quibus valoribus substitutis, prodibit æquatio integralis ab imaginariis libera hæc
+\[ 2k(yy+xx)^{(2n+1):2}\Sin2n\,\Atang\frac xy=2(yy+xx)^{(2n+1):2}\Cos2n\,\Atang\frac xy+C: \]
+vel, ob constantes arbitrarias $k$ \& $C$, ista
+\[ C=(yy+xx)^{(2n+1):2}\Bigl(k\,\Sin2n\,\Atang\frac xy+h\,\Cos2n\,\Atang\frac xy\Bigr), \]
+quæ æquatio semper est algebraïca, dummodo fuerit $n$ numerus rationalis. Vel si arcus quidam circularis arbitrarius ponatur $=g$, curva quæsita
+hujusmodi æquatione $C=(yy+xx)^{(2n+1):2}\,\text{sin}\,\Bigl(g+2n\,\Atang\dfrac xy\Bigr)$ exprimi potest; posito radio circuli, quem hic
+contemplamur, $=1$.
+
+\ith{SCHOLION III.}
+
+39. Si ergo, inter omnes curvas eidem abscissæ respondentes, ea debeat inveniri, in qua sit $\int Zdx$ maximum vel minimum, existente $Z$ functione
+ipsarum $x$, $y$ \& $p$, ita ut sit $dZ=Mdx+Ndy+Pdp$; pro curva quæsita ista habebitur æquatio \page[62]{56}$N-\dfrac{dP}{dx}=0$. Quoniam autem in
+Problemate præcedente annotavimus, si $Z$ tantum fuerit functio ipsarum $x$ \& $y$, tum Methodo vulgari solutionem absolvi posse: nam ut
+$\int Zdx$ sit maximum minimumve, etiam $Zdx$, ac proinde $Z$ tale esse oportet, respectu ad $x$ habito; \& hanc ob rem differentiale ipsius $dZ$,
+sumto $x$ constante, nihilo æquale positum dabit æquationem pro curva quæsita. Similis Methodus succederet in præsente Problemate, si modo in
+differentiali ipsius $Z$, quod oritur posito $x$ constante, atque est $Ndy+Pdp$, relatio inter differentialia $dy$ \& $dp$ pateret, ut per $dy$
+divisio institui, atque valor finitus nihilo æquandus erui posset. Cum autem istam relationem inter $dy$ \& $dp$, sine qua Methodus maximorum \&
+minimorum vulgaris adhiberi nequit, a priori definire etiamnum non liceat, poterimus eam a posteriori assignare: Quia enim inventa est æquatio pro
+curva quæsita hæc $N-\dfrac{dP}{dx}=0$; intelligitur, hanc ex illa $Ndy+Pdp$, seu $N+\dfrac{Pdp}{dy}$ oriri potuisse, si constitisset esse
+$-\dfrac{dP}{dx}=\dfrac{Pdp}{dy}$, seu $0=dP+\dfrac{Pdp}{p}$; ob $dy=pdx$. Quocirca relatio illa inter differentialia $dy$ \& $dp$ ita erit
+comparata, ut contineatur æquatione $pdP+Pdp=0$; quæ proprietas ad hanc redit ut considerari debeat $Pp$ tanquam constans. Hinc ad Problemata
+resolvenda, in quibus curva quæritur habens valorem formulæ $\int Zdx$ maximum vel minimum, existente $dZ=Mdx+Ndy+Pdp$; valor ipsius $Z$ debet
+differentiari, atque in differentiali $Mdx+Ndy+Pdp$, loco $Mdx$ poni debeat $0$, $Ndy$ immutatum relinqui, tum vero loco $Pdp$ scribi $-pdP$; \&
+id quod emergit nihilo æquale poni. Hoc enim pacto obtinebitur $Ndy-pdP=0$; quæ æquatio, ob $dy=pdx$, transit in hanc $N-\dfrac{dP}{dx}=0$, quæ
+est ea ipsa quam invenimus. Desideratur itaque Methodus a resolutione geometrica \& lineari libera qua pateat in tali investigatione maximi minimive
+loco $Pdp$ scribi debere $-pdP$.
+
+\head{\page[63]{57}Propositio IV. Problema.}
+
+40. \textit{Si \rf{Z} fuerit functio ipsarum \rf{x}, \rf{y}, \rf{p} \& \rf{q}, ita ut sit \rf{dZ=Mdx+Ndy+Pdp+Qdq}; invenire, inter omnes curvas
+eidem abscissæ respondentes, eam in qua sit \rf{\int Zdx} maximum vel minimum.}
+
+\ith{SOLUTIO.}
+
+Valor formulæ integralis $\int Zdx$ evolvitur in binas has series $Zdx+Z'dx+Z''dx+Z'''dx+\etc$ \& $Z\lp dx+Z\lpp dx+Z\lppp dx+\etc$ quarum
+aggregatum maximum erit vel minimum, si singulorum terminorum valores differentiales, qui oriuntur augendo applicatam $y'$ particula $n\nu$,
+colligantur, \& nihilo æquentur. Tali autem applicatæ $y'$ incremento mutationem patiuntur litteræ $y'$; $p$, $p'$; $q\lp$, $q$, $q'$; adeoque ii
+tantum termini in quibus istæ litteræ insunt, hoc est termini $Z\lp dx$, $Zdx$ \& $Z'dx$. Ad horum terminorum augmenta, ex translatione puncti $n$
+in $\nu$ orta, invenienda, differentientur ii, eritque
+\begin{align*}
+d\cdot Z'dx&=dx(M'dx+N'dy'+P'dp'+Q'dq')\\
+d\cdot Zdx&=dx(Mdx+Ndy+Pdp+Qdq)\\
+d\cdot Z\lp dx&=dx(M\lp dx+N\lp dy\lp+P\lp dp\lp+Q\lp dq\lp)
+\end{align*}
+Jam vero, quia abscissa $x$ ab illa translatione non afficitur, ponendum est ubique $dx=0$: deinde vero reliquorum differentialium valores ex
+translatione puncti $n$ in $\nu$ orti, per primam hujus Capitis Propositionem ita se habebunt:
+\[ \renewcommand{\arraystretch}{2.1}\begin{array}{l@{\;}l|l@{\;}l|l@{\;}l}
+dy'&=+\,n\nu&dp'&=-\dfrac{n\nu}{dx}&dq'&=+\dfrac{n\nu}{dx^2}\\
+dy&=\quad0&dp&=+\dfrac{n\nu}{dx}&dq&=-\dfrac{2n\nu}{dx^2}\\
+dy\lp&=\quad0&dp\lp&=\quad0&dq\lp&=+\dfrac{n\nu}{dx^2}
+\end{array} \]
+
+\page[64]{58}His differentialium per $n\nu$ expressorum valoribus substitutis, prodibit sequens valor differentialis,
+\begin{align*}
+&n\nu\cdot dx\Bigl(N-\frac{P'}{dx}+\frac{P}{dx}+\frac{Q'}{dx^2}-\frac{2Q}{dx^2}+\frac{Q\lp}{dx^2}\Bigr)\\
+&=n\nu\cdot dx\Bigl(N-\frac{dP}{dx}+\frac{ddQ\lp}{dx^2}\Bigr)=n\nu\cdot dx\Bigl(N-\frac{dP}{dx}+\frac{\sic{ddQ\lp}}{dx^2}\Bigr)
+\end{align*}
+ob\note{In the last fraction read $ddQ$ for $ddQ_{\prime}$; otherwise the two members are the same, and the reason given has no object.}
+$ddQ\lp=ddQ$. Quamobrem pro curva quæsita ista habebitur æquatio $N-\dfrac{dP}{dx}+\dfrac{ddQ}{dx^2}=0$. \textit{Q. E. I.}
+
+\cor{Coroll.\ I.}
+
+41. Quod si ergo in maximi minimive formula $\int Zdx$ insint etiam differentialia secundi gradus, seu, quod idem est, si $Z$ fuerit functio ipsarum
+$x$, $y$, $p$ \& $q$; ita ut sit $dZ=Mdx+Ndy+Pdp+Qdq$; æquatio pro curva quæsita erit $N-\dfrac{dP}{dx}+\dfrac{ddQ}{dx^2}=0$; quæ facile ex
+differentiali ipsius $Z$ formabitur.
+
+\cor{Coroll.\ II.}
+
+42. Si quantitas $Q$ ipsa involvit $q$ vel differentio-differentiale ipsius $y$; tum $ddQ$ continebit differentialia quarti ordinis, in hocque genere
+erit æquatio pro curva inventa. Ex quo curva satisfaciens per quatuor data puncta traduci poterit.
+
+\cor{Coroll.\ III.}
+
+43. Si igitur in $Q$ contineatur $q$, tum Problema ita determinate proponendum erit, ut inter omnes curvas per quatuor data puncta ductas ea
+definiatur, in qua $\int Zdx$ sit maximum vel minimum.
+
+\ith{SCHOLION I.}
+
+44. Ponamus in $Q$ non contineri $q$, ut investigemus
+cujus\page[65]{59}nam gradus futura sit æquatio differentialis resultans. Accidit autem hoc, si maximi minimive formula proposita fuerit hujusmodi
+$\int Zqdx$, existente $Z$ functione tantum ipsarum $x$, $y$ \& $p$: ita ut sit $dZ=Mdx+Ndy+Pdp$. Hinc igitur erit $d\cdot Zq=Mqdx+Nqdy+Pqdp+Zdq$:
+unde pro curva quæsita orietur æquatio hæc $0=Nq-\dfrac{Pdq+qdP}{dx}+\dfrac{dMdx+dNdy+Nddy+Pddp+dPdp}{dx^2}$, seu $0=2Nq+\dfrac{dM+pdN}{dx}$, vel
+$0=2Ndp+dM+pdN$: quæ æquipollet tantum æquationi \sic{differentialis}\note{Read \textup{differentiali}.} secundi gradus, propter $dp=\dfrac{ddy}{dx}$ quod inest. Si igitur curva desideretur,
+in qua sit $\int Zqdx$ maximum vel minimum, existente $Z$ functione ipsarum $x$, $y$ \& $p$, atque $dZ=Mdx+Ndy+Pdp$; pro curva quæsita habebitur
+æquatio $0=dM+2Ndp+pdN$.
+
+\cor{Coroll.\ IV.}
+
+45. Ut revertamur ad æquationem inventam $N-\dfrac{dP}{dx}+\dfrac{ddQ}{dx^2}=0$; patet eam fore generaliter integrabilem si sit $N=0$, hoc est si in
+$Z$ non contineatur $y$; prodibit enim integrando $C-P+\dfrac{dQ}{dx}=0$. Si insuper sit $P=0$, altera integratio succedit, qua prodit $Cx+D-Q=0$.%
+\note{From $P=0$ follows $C+\frac{dQ}{dx}=0$, hence $Cx+D+Q=0$; the sign of $Q$ is a matter of the arbitrary constants.}
+
+\cor{Coroll.\ V.}
+
+46. Si sit $M=0$, pariter una integratio in genere succedit: cum enim sit $dZ=Ndy+Pdp+Qdq$; multiplicetur æquatio
+$N-\dfrac{dP}{dx}+\dfrac{ddQ}{dx^2}=0$ per $dy$, seu $pdx$, habebitur $Ndy-pdP+\dfrac{pddQ}{dx}=0$. Addatur $dZ-Ndy-Pdp-$\page[66]{60}$Qdq=0$, orietur
+$dZ-pdP-Pdp+\dfrac{pddQ}{dx}-Qdq=0$; cujus integrale est $Z-Pp+\dfrac{pdQ}{dx}-Qq=C$.
+
+\cor{Coroll.\ VI.}
+
+47. Si fuerit \& $M=0$ \& $N=0$; erit primo, ob $N=0$, ut supra, $C-P+\dfrac{dQ}{dx}=0$. Deinde cum sit $dZ=Pdp+Qdq$, multiplicetur illa æquatio per
+$dp$, seu $qdx$, erit $Cdp-Pdp+qdQ=0$: addatur $Pdp+Qdq-dZ=0$; prodibit $Cdp+Qdq+qdQ-dZ=0$, cujus integralis est $Cp+D+Qq-Z=0$.
+
+\ith{SCHOLION II.}
+
+48. Si nexum æquationis inventæ pro curva quæsita, quæ habeat $\int Zdx$ maximum minimumve, cum differentiali ipsius $Z$ inspiciamus; determinare
+licebit relationem inter differentialia $dy$, $dp$ \& $dq$, ut differentiale ipsius $Z$ nihilo æquale positum, præbeat æquationem pro curva quæsita.
+Cum enim sit $dZ=Mdx+Ndy+Pdp+Qdq$; comparetur cum hac forma æquatio pro curva, $N-\dfrac{dP}{dx}+\dfrac{ddQ}{dx^2}=0$, seu hæc per $dy=pdx$
+multiplicata, quæ erit $Ndy-pdP+\dfrac{pddQ}{dx}=0$; unde patet, in differentiali ipsius $Z$, loco $Mdx$ scribi debere $0$, at terminum $Ndy$
+invariatum relinqui, porro loco $Pdp$ scribendum esse $-pdP$, ac loco $Qdq$ poni debere $\dfrac{pddQ}{dx}$. Verum quoad hæc a priori pateant,
+præstabit formam æquationis inventæ retinere, quippe quæ facile memoria teneri potest. Cæterum notandum est Problemata huc pertinentia omnino esse
+nova, neque adhuc ab iis qui alias de hoc argumento scripserunt pertractata. Alias enim Scriptores maximi minimive formulas contemplari non
+consueverunt, nisi in quibus ad summum
+dif\page[67]{61}ferentialia coordinatarum primi gradus inessent. Quamobrem eo magis erit operæ pretium naturam hujusmodi Problematum accuratius
+indagare, atque inprimis ostendere, quomodo curvæ satisfacientes quatuor puncta, per quæ transeant, ad sui determinationem admittant. Hunc in
+finem sequentia Exempla adjicere visum est; atque in singulis indicare, quæ ad majorem illustrationem facere poterunt.
+
+\head{Exemplum I.}
+
+49. \textit{Invenire curvam, in qua sit \rf{\int\dfrac{y^nddy}{x^mdy}} maximum vel minimum.}
+
+Ista maximi minimive formula, ope substitutionum $dy=pdx$; \& $ddy=qdx^2$, abit in hanc $\int\dfrac{y^nqdx}{x^mp}$; quæ cum sit similis formulæ
+§.~44 tractatæ $\int Zqdx$, ubi in $Z$ tantum $x$, $y$ \& $p$ contineri posuimus, fiet, comparatione instituta, $Z=\dfrac{y^n}{x^mp}$, \&
+$dZ=-\dfrac{my^ndx}{x^{m+1}p}+\dfrac{ny^{n-1}dy}{x^mp}-\dfrac{y^ndp}{x^mp^2}$; unde erit $M=-\dfrac{my^n}{x^{m+1}p}$, \&
+$N=\dfrac{ny^{n-1}}{x^mp}$; hincque $Np=\dfrac{ny^{n-1}}{x^m}$. Cum igitur pro curva quæsita, inventa sit hæc æquatio
+$0=dM+2Ndp+pdN=dM+Ndp+d\cdot Np$, habebimus pro nostro casu hanc æquationem
+\[ 0=\frac{m(m+1)y^ndx}{x^{m+2}p}-\frac{mny^{n-1}dy}{x^{m+1}p}+\frac{my^ndp}{x^{m+1}pp}+\frac{ny^{n-1}dp}{x^mp}+\frac{n(n-1)y^{n-2}dy}{x^m} \]
+\page[68]{62}$-\dfrac{mny^{n-1}dx}{x^{m+1}}$: quæ multiplicata per $\dfrac{x^{m+2}p^2}{y^{n-1}}$ mutatur in hanc
+$0=m(m+1)ydy-mnxpdy+mxydp+nx^2pdp+\dfrac{n(n-1)x^2p^2dy}{y}-mnxpdy$, seu $0=m(m+1)y^2dy-2mnxypdy+n(n-1)x^2p^2dy+mxy^2dp+nx^2ypdp$: quæ est
+æquatio differentialis secundi gradus, quæ, posito $y=e^{\int vdx}$ reducetur ad istam primi gradus
+$m(m+1)vdx+mxdv-m(2n-1)xv^2dx+nx^2vdv+n^2x^2v^3dx=0$. Quod si autem ponamus $m=0$, ita ut maximum minimumve esse debeat
+$\int\dfrac{y^nddy}{dy}$; habebitur hæc æquatio $(n-1)pdy+ydp=0$, quæ integrata dabit $y^{n-1}p=C$, seu $y^{n-1}dy=Cdx$; hæcque denuo integrata
+præbet $y^n=Cx+D$. Sin autem ponamus $n=0$, ita ut maximum minimumve esse debeat hæc formula $\int\dfrac{ddy}{x^mdy}$; erit $(m+1)dy+xdp=0$, seu
+$(m+1)pdx+xdp=0$, cujus integrale est $x^{m+1}p=C$, seu $dy=Cx^{-m-1}dx$; quæ denuo integrata dat $y=\dfrac{C}{x^m}+D$. Patet autem in his curvis
+inventis formulam propositam fieri maximum, non vero minimum; nam si sumatur linea recta, ob $ddy=0$, manifestum est valorem formulæ propositæ
+minorem fore pro recta linea quam pro curvis inventis.\note{Neither the reason nor the general statement holds. For $m=0$ and $n=1$ the curve found
+is itself the straight line $y=Cx+D$, with the value $0$; compared with curves having the same ends and the same tangents there, it gives a maximum
+if $y$ increases, but a minimum if $y$ decreases (for $y=3-x$ from $x=1$ to $x=2$, the variation $y+\varepsilon(x-1)^2(2-x)^2$ gives $+0{,}0096$ for
+$\varepsilon=\pm1$). For $n=0$, $m=1$ the curve $y=3-\frac1x$ does give a maximum, but the value from $1$ to $2$ is $-1$, thus less than the $0$ of
+the straight line; for $n=0$, $m=-\frac12$ the curve $y=\surd x$ gives a minimum.}
+
+\ith{SCHOLION III.}
+
+50. Ratio hîc assignari potest, cur hujusmodi quæstiones, in quibus $\int Zqdx$ maximum minimumve esse debet, deducant tantum ad æquationem
+differentialem secundi gradus, ideoque quæstionibus præcedentis Problematis potius sint adnumerandæ, siquidem $Z$ fuerit functio ipsarum $x$ \& $y$
+\& $p$. Nam per
+re\page[69]{63}ductionem integralium formula $\int Zqdx$, seu $\int\dfrac{Zddy}{dx}$, reduci potest ad talem formam $Y+\int Vdx$, in qua $Y$ \& $V$
+sint functiones ipsarum $x$, $y$ \& $p$ tantum, non amplius involventes $q$. Cum igitur $Y$ sit quantitas absoluta, atque idcirco in maximi
+minimive inquisitionem non cadat, formula $\int Zqdx$ fiet maxima vel minima, si $\int Vdx$ talis reddatur; adeo ut hujusmodi formulæ $\int Zqdx$
+reduci queant ad præcedentis Problematis statum; unde mirum non est, quod pro curvis satisfacientibus æquatio differentialis secundi gradus duntaxat
+reperiatur. Quo autem memorata reductio formulæ $\int Zqdx$ seu $\int Zdp$ ad $Y+\int Vdx$ melius percipiatur; ponamus, cum $Y$ sit functio ipsarum
+$x$, $y$ \& $p$, esse $dY=\varrho dx+\sigma dy+\tau dp=(\varrho+\sigma p)dx+\tau dp$; \& ex æqualitate $\int Zdp=Y+\int Vdx$, erit
+$Zdp=(\varrho+\sigma p)dx+\tau dp+Vdx$; unde concluditur $\tau=Z$ \& $V=-\varrho-\sigma p$. Quamobrem ipsa hæc reductio sequenti modo instituetur;
+integretur formula $Zdp$ positis $x$ \& $y$ constantibus, \& integrale erit functio ipsarum $x$, $y$ \& $p$, quæ vocetur $Y$. Deinde differentietur
+hæc functio $Y$, ponendo $p$ constans, \& differentiale negative sumtum dabit $Vdx$, eritque $V$ functio ipsarum $x$, $y$ \& $p$ non continens $q$.
+Quoties igitur reddi debet hujusmodi formula $\int Zqdx$ maximum minimumve, ac $Z$ est functio ipsarum $x$ \& $y$ \& $p$; tum quæstio, etiamsi
+videatur ad præsens Problema pertinere, tamen statim ad Problema præcedens reducetur. Ita si sumamus formulam $\int\dfrac{y^nddy}{dy}$, seu
+$\int\dfrac{y^ndp}{p}$; hæc facile transformatur in $y^nlp-n\int y^{n-1}dylp$: unde maximum vel minimum esse debebit hæc formula
+$\int y^{n-1}dylp$, seu $\int y^{n-1}pdxlp$, quæ per præcedens Problema tractata, dabit $Z=y^{n-1}plp$, \&
+$dZ=(n-1)y^{n-2}dyplp+y^{n-1}dp(1+lp)$; eritque $M=0$, $N=(n-1)y^{n-2}plp$ \& $P=y^{n-1}(1+lp)$. At ob $M=0$, supra §.~30 pro curva quæsita inventa
+est hæc æquatio $Z+C=Pp$, quæ ad nostrum casum accommodata
+præ\page[70]{64}bet $y^{n-1}plp+C=y^{n-1}p+y^{n-1}plp$, sive $y^{n-1}p=C$; quæ est ea ipsa æquatio, quam ante pro eodem casu in solutione Exempli
+invenimus. Hanc ob rem ad Exempla huic Problemati propria progrediamur.
+
+\head{Exemplum II.}
+
+51.\inmargin{Fig.~5} \textit{Invenire curvam \rf{Am}, quæ cum sua evoluta \rf{AR} \& radio osculi \rf{mR} in quovis loco applicato, minimum
+spatium \rf{ARm} includat.}
+
+\figureplace{Tab.~I, Fig.~5: the curve $Am$ on the axis $AM$ with the ordinate $Mm$; below the axis its evolute $AR$, touched at $R$ by the radius of
+curvature $mR$}
+
+Positis abscissa $AM=x$, applicata $Mm=y$; erit radius osculi $mR=-\dfrac{(1+pp)^{3:2}}{q}$; area autem $ARm$ est $=\int\frac12mR\cdot dx\rt{1+pp}$;
+ex qua minimum esse oportet hanc formulam $\int\dfrac{(1+pp)^2dx}{q}$. Erit itaque $Z=\dfrac{(1+pp)^2}{q}$, \&
+$dZ=\dfrac{4(1+pp)pdp}{q}-\dfrac{(1+pp)^2dq}{qq}$; unde fit $M=0$, $N=0$, $P=\dfrac{4(1+pp)p}{q}$, \& $Q=-\dfrac{(1+pp)^2}{qq}$. Cum nunc sit $M=0$
+\& $\sic{Z}=0$;\note{Read $N=0$.} erit, per Coroll.~6, æquatio pro curva quæsita $Z=D+Cp+Qq$, seu
+$\dfrac{(1+pp)^2}{q}=D+Cp-\dfrac{(1+pp)^2}{q}$, hoc est $2(1+pp)^2=Dq+Cpq$. Quoniam porro est $dp=qdx$, seu $q=\dfrac{dp}{dx}$, erit
+$2dx=\dfrac{(D+Cp)dp}{(1+pp)^2}$, cujus integrale est
+$x=\dfrac{a}{1+pp}+2b\int\dfrac{dp}{(1+pp)^2}=\dfrac{a+bp}{1+pp}+b\int\dfrac{dp}{1+pp}+c$: mutatis pro lubitu constantibus, habebitur
+$x=\dfrac{a+bp+cpp}{1+pp}+b\,\Atang p$. Deinde quia est $dy=pdx$, erit $y=\int pdx=px-\int xdp$; ideoque
+$y=\dfrac{ap+bp^2+cp^3}{1+pp}+bp\,\Atang p-\int\dfrac{(a+bp+cpp)dp}{1+pp}-b\int dp$
+\page[71]{65}$\Atang p=\dfrac{ap+bp^2+cp^3}{1+pp}-\int\dfrac{(a+cpp)dp}{1+pp}$, ob $b\int dp\,\Atang p=bp\,\Atang p-b\int\dfrac{pdp}{1+pp}$. Hinc erit
+\begin{align*}
+y&=f+\frac{ap+bp^2+cp^3}{1+pp}+(c-a)\,\Atang p-cp\\
+&=\frac{f+(a-c)p+(b+f)pp}{1+pp}+(c-a)\,\Atang p.
+\end{align*}
+Atque ex his quidem ipsarum $x$ \& $y$ valoribus per $p$ inventis, curva quæsita per data quatuor puncta duci atque construi potest. Verum ut ipsa
+curva qualis sit cognoscatur, eliminetur $\Atang p$; eritque
+\[ \Atang p=\frac xb-\frac{\dfrac ab-p-\dfrac cbpp}{1+pp}=\frac{y}{c-a}-\frac{\dfrac{f}{c-a}+p-\dfrac{(b+f)}{c-a}pp}{1+pp}; \]
+atque\note{In both numerators the signs of the second and third terms are the wrong way round; read $\frac ab+p+\frac cb\,pp$ and
+$\frac{f}{c-a}-p+\frac{b+f}{c-a}\,pp$. The next equation follows from the corrected values and is right.} hinc
+$(c-a)x-by=\dfrac{(ac-aa-bf)+2b(c-a)p+(cc-ac-bb-bf)pp}{1+pp}$.
+
+Quoniam autem ipsa curva non mutatur, etiamsi coordinatæ constante quantitate vel augeantur vel diminuantur, erit
+$(c-a)x-by=\dfrac{bb-(c-a)^2+2b(c-a)p}{1+pp}$; positoque $a$ loco $c-a$, habebitur $ax-by=\dfrac{bb-aa+2abp}{1+pp}$; \& subtracta constante $bb$,
+erit $ax-by=\dfrac{-aa+2abp-bbpp}{1+pp}$ hincque $\rt{by-ax}=\dfrac{bp-a}{\rt{1+pp}}$. Ponatur arcus curvæ $=w$; erit $dw=dx\rt{1+pp}$; unde emerget
+ista æquatio $dw=\dfrac{bdy-adx}{\rt{by-ax}}$; atque porro $w=2\rt{by-ax}$. Exprimit autem $by-ax$ multiplum abscissæ super alio quodam axe fixo
+assumtæ, cui adeo quadratum arcus respondentis est proportionale. Ex quo intelligitur curvam quæsito respondentem esse Cycloïdem, quæ per quatuor
+data puncta determinatur, atque sic descripta inter omnes alias curvas per eadem quatuor puncta ductas, minimum cum sua evoluta concludit spatium.
+\page[72]{66}Conclusio hæc ideo aliquantum difficilior facta est, quod Cycloïs pro recta quacunque instar axis assumpta quæsito satisfaciat, atque
+æquatio pro axe quocunque admodum fiat intricata. Si autem vel $a$ vel $b$ posuissemus $=0$, quo quidem extensio solutionis non fuisset restricta;
+æquatio pro Cycloïde statim prodiisset.
+
+\head{Exemplum III.}
+
+52. \textit{Invenire curvam, in qua sit \rf{\int\varrho^ndW}, denotante \rf{\varrho} radium osculi, \& \rf{dW} elementum curvæ, maximum vel
+minimum.}
+
+Per positiones ante factas est $dw=dx\rt{1+pp}$ \& $\varrho=\dfrac{(1+pp)^{3:2}}{q}$; unde maximi minimive formula erit
+$\int\dfrac{(1+pp)^{(3n+1):2}dx}{q^n}$; hincque fit $Z=\dfrac{(1+pp)^{(3n+1):2}}{q^n}$ \&
+$dZ=\dfrac{(3n+1)(1+pp)^{(3n-1):2}pdp}{q^n}-\dfrac{n(1+pp)^{(3n+1):2}dq}{q^{n+1}}$. Quamobrem erit $M=0$, $N=0$,
+$P=\dfrac{(3n+1)(1+pp)^{(3n-1):2}p}{q^n}$, \& $Q=\dfrac{-n(1+pp)^{(3n+1):2}}{q^{n+1}}$. Cum autem sit $M=0$ \& $N=0$, erit, per §.~47, $Z=Cp+D+Qq$;
+ideoque $\dfrac{(1+pp)^{(3n+1):2}}{q^n}=Cp+D-\dfrac{n(1+pp)^{(3n+1):2}}{q^n}$, seu $(n+1)(1+pp)^{(3n+1):2}=(Cp+D)q^n$; atque hinc
+$q=\dfrac{(1+pp)^{(3n+1):2n}}{\overset{n}{\surd}(C+Dp)}=\dfrac{dp}{dx}$; ergo
+$dx=$ \page[73]{67}$dp\overset{n}{\surd}\dfrac{C+Dp}{(1+pp)^{(3n+1):2}}$, atque $dy=pdp\overset{n}{\surd}\dfrac{C+Dp}{(1+pp)^{(3n+1):2}}$. Hic autem
+merito suspicari licet, æquationem futuram esse simpliciorem, si alius axis accipiatur. Hanc ob rem concipiamus alium axem in quo abscissa sit $=t$,
+applicata $=v$; sitque $dv=sdt$; ac ponatur $x=\dfrac{\alpha t+\beta v}{\gamma}$ \& $y=\dfrac{\beta t-\alpha v}{\gamma}$, posito
+$\gamma=\rt{\alpha^2+\beta^2}$. Erit ergo $dx=\dfrac{\alpha dt+\beta sdt}{\gamma}$ \& $dy=\dfrac{\beta dt-\alpha sdt}{\gamma}$ atque
+$\dfrac{dy}{dx}=p=\dfrac{\beta-\alpha s}{\alpha+\beta s}$, \& $(1+pp)=\dfrac{\gamma^2(1+ss)}{(\alpha+\beta s)^2}$, \&
+$dp=-\dfrac{\gamma\gamma ds}{(\alpha+\beta s)^2}$. Porro autem erit
+$C+Dp=\dfrac{\alpha C+\beta D+s(\beta C-\alpha D)}{\alpha+\sic{[b]}s}$,\note{Read $\beta$: the compositor seems to have set the copy's mark for the
+Greek letter.} \& $(1+pp)^{(3n+1):\sic{3n}}=\dfrac{\gamma^{(3n+1):n}(1+ss)^{(3n+1):2n}}{(\alpha+\beta s)^{(3n+1):n}}$.\note{Read $2n$ for $3n$ in the
+exponent of the first member.} His substitutis, erit
+$dx=\dfrac{\alpha dt+\beta dv}{\gamma}=\dfrac{\sic{\alpha}(\alpha+\beta s)ds}{(1+ss)^{(3n+1):2n}}$,\note{The factor is the new constant $a$, as in the
+next formula; the print has $\alpha$.} posito $\beta C=\alpha D$, \& mutata constante. Porro autem fit
+$dy=\dfrac{\beta dt-\alpha dv}{\gamma}=\dfrac{a(\beta-\alpha s)ds}{(1+ss)^{(3n+1):2n}}$, \& conjunctim prodit
+$dt=\dfrac{ads}{(1+ss)^{(3n+1):2n}}$, \& $dv=\dfrac{asds}{(1+ss)^{(3n+1):2n}}$. Cum nunc has coordinatas æque $x$ \& $y$ appellare possimus ac
+præcedentes, fiet $s=p$, atque $dx=\dfrac{adp}{(1+pp)^{(3n+1):2n}}$, \& $dy=\dfrac{apdp}{(1+pp)^{(3n+1):2n}}$, quæ ex præcedentibus oriuntur, si ibi
+ponatur $D=0$: ex quo perspicuum est, latitudini solutionis superioris, in qua inerat $C+Dp$, nihil omnino decedere, etsi ponatur $D=0$. Eadem
+scilicet prodit linea curva, quicunque \page[74]{68}valor litteræ $D$ tribuatur, etiamsi alia æquatio inter $x$ \& $y$ proveniat; verumtamen ad alium
+axem relata. Notare interim convenit pluribus casibus curvam algebraïcam satisfacere; quorum quasi primus est si $n=\frac12$, quo erit
+$x=\int\dfrac{adp}{(1+pp)^{5:2}}=\dfrac{ap(1+\frac23pp)}{(1+pp)^{3:2}}$,\note{The denominator of the fraction $\frac23$ is damaged in the print; the
+integration requires 3.} \& $y=\int\dfrac{apdp}{(1+pp)^{5:2}}=-\dfrac{\frac13a}{(1+pp)^{3:2}}$; unde fiet $(1+pp)^{3:2}=-\dfrac{a}{3y}$ \&
+$pp=\overset{3}{\surd}\dfrac{aa}{9yy}-1$, quibus substitutis resultat
+$x=\Bigl(2\overset{3}{\surd}\dfrac{aay}{9}+y\Bigr)\surd\Bigl(\overset{3}{\surd}\dfrac{aa}{9yy}-1\Bigr)$, æquatio algebraïca pro curva, casu quo est
+$n=\frac12$.
+
+\head{Exemplum IV.}
+
+53. \textit{Invenire curvam, in qua sit valor hujus formulæ \rf{\int\dfrac{ydydx^2}{ddy}} omnium minimus.}
+
+Patet primo maximum locum habere non posse, quia in linea recta fit $ddy=0$; ideoque valor formulæ propositæ infinite magnus. Quamobrem videndum est
+in quanam linea curva fiat valor formulæ $\int\dfrac{ydydx^2}{ddy}$ minimus. Hæc autem formula per substitutiones nostras abit in hanc
+$\int\dfrac{ypdx}{q}$; eritque $Z=\dfrac{yp}{q}$, \& $dZ=\dfrac{pdy}{q}+\dfrac{ydp}{q}-\dfrac{ypdq}{qq}$; erit ergo $M=0$, $N=\dfrac pq$, \&
+$P=\dfrac yq$, \& $Q=-\dfrac{yp}{qq}$. Quoniam autem est $M=0$; curva quæsita sequenti exprimetur æquatione $Z-Pp-Qq+\dfrac{pdQ}{dx}=C$, ut
+Coroll.~5 est ostensum. Quamobrem ista proveniet æquatio $\dfrac{yp}{q}-\dfrac{p}{dx}d\cdot\dfrac{yp}{qq}=C$, seu
+$\dfrac{ydy}{pq}+\dfrac{adx}{p}=\dfrac{pdy}{qq}+\dfrac{ydp}{qq}-\dfrac{2ypdq}{q^3}$, ob $dy=pdx$. Quia vero est $dp=qdx$, \page[75]{69}erit
+$\dfrac{ydp}{qq}=\dfrac{ydx}{q}=\dfrac{ydy}{pq}$; ideoque $\dfrac{adx}{p}=\dfrac{pdy}{qq}-\dfrac{2ypdq}{q^3}$, vel
+$\dfrac{adp}{pp}=\dfrac{dy}{q}-\dfrac{2ydq}{qq}$. Si ponatur constans $a=0$, hæc æquatio fiet integrabilis, eritque $y=bqq$ \&
+$q=\surd\dfrac yb=\dfrac{dp}{dx}=\dfrac{pdp}{dy}$, unde fit $pdp=dy\surd\dfrac yb$; atque integrando $\dfrac{pp}{2}=\frac23y\surd\dfrac yb+c$, seu,
+mutatis constantibus, $pp=\dfrac{y\surd y+a\surd a}{b\surd b}$, \& $p=\surd\dfrac{y^{3:2}+a^{3:2}}{b^{3:2}}=\dfrac{dy}{dx}$; hincque
+$dx=dy\surd\dfrac{b^{3:2}}{y^{3:2}+a^{3:2}}$. Ponatur denuo $a=0$, erit $x=\dfrac{b\surd c}{\surd y}$ \& $xxy=b^2c$; quæ est æquatio maxime
+specialis pro curva quæstioni satisfaciente.\note{The last integration is wrong. For $a=0$ the equation is $dx=b^{3:4}y^{-3:4}dy$, whence
+$x=4b^{3:4}y^{1:4}$ and $x^4=256\,b^3y$ (taking $x=0$ with $y=0$); in general $y=kx^4$. This satisfies
+$N-\frac{dP}{dx}+\frac{ddQ}{dx^2}=0$ for every $k$, whereas for $y=\frac{k}{x^2}$, the curve $xxy=b^2c$ of the text, that expression becomes
+$-\frac x3$ and not $0$. The outer root sign in $dx$ seems to have been overlooked: $\int y^{-3:2}dy=-\frac{2}{\surd y}$.}
+
+\head{Exemplum V.}
+
+54. \textit{Invenire curvam, in qua sit valor hujus formulæ \rf{\int q^ndx}, seu \rf{\int\dfrac{ddy^n}{dx^{2n-1}}}, maximus vel minimus.}
+
+Habetur ergo $Z=q^n$, \& $dZ=nq^{n-1}dq$; unde erit $M=0$, $N=0$, $P=0$, \& $Q=nq^{n-1}$. Cum igitur æquatio pro curva satisfaciente sit hæc
+$\dfrac{ddQ}{dx^2}=0$, erit $dQ=\alpha dx$ \& $Q=q^{n-1}=\alpha x+\beta$; hincque $q=(\alpha x+\beta)^{1:(n-1)}=\dfrac{dp}{dx}$; ex quo fiet
+$p=(\alpha x+\beta)^{n:(n-1)}+\gamma=\dfrac{dy}{dx}$; \& tandem $y=(\alpha x+\beta)^{(2n-1):(n-1)}+\gamma x+\delta$; ubi coefficientes per
+integrationes ingressos in constantibus sumus complexi. Curvæ igitur satisfacientes perpetuo sunt algebraïcæ; excepto casu, quo est $n=\frac12$, tum
+enim postrema
+integra\page[76]{70}tio præbebit $y=\dfrac1\alpha l(\alpha x+\beta)+\gamma x+\delta$. Quod ad casum $n=1$ attinet, ille in investigationem maximorum
+\& minimorum nequidem incurrit; cum formula $\int qdx$ non sit indeterminata, sed determinatum valorem, puta $p$, ob $qdx=dp$, referat. Cæterum patet,
+evanescente termino $(\alpha x+\beta)^{(2n-1):(n-1)}$, lineam rectam quæsito satisfacere, ob $y=\gamma x+\delta$. Scilicet si quatuor puncta data, per
+quæ curva quæsita transire debeat, sint in directum posita; tum ipsa linea recta, præ omnibus reliquis lineis per eadem quatuor puncta transeuntibus,
+quæsito satisfaciet.
+
+\head{Exemplum VI.}
+
+55. \textit{Invenire curvam, in qua sit \rf{\int\dfrac{xpdx}{yq}} maximum vel minimum.}
+
+Quia est $Z=\dfrac{xp}{yq}$, erit $dZ=\dfrac{pdx}{yq}-\dfrac{xpdy}{y^2q}+\dfrac{xdp}{yq}-\dfrac{xpdq}{yqq}$; ideoque $M=\dfrac{p}{yq}$;
+$N=-\dfrac{xp}{y^2q}$; $P=\dfrac{x}{yq}$, \& $Q=\dfrac{-xp}{yq^2}$. Quorum terminorum cum nullus evanescat, æquatio pro curva quæsita erit
+$\dfrac{-xp}{y^2q}-\dfrac{1}{dx}d\cdot\dfrac{x}{yq}-\dfrac{1}{dx^2}d^2\cdot\dfrac{xp}{yq^2}=0$, seu
+\[ 0=\frac{xpdx^2}{y^2q}+\frac{dx^2}{yq}-\frac{xdxdy}{y^2q}-\frac{xdxdq}{yq^2}+d\cdot\Bigl(\frac{pdx}{yq^2}-\frac{xpdy}{y^2q^2}+\frac{xdp}{yq^2}
+-\frac{2xpdq}{yq^3}\Bigr); \]
+vel
+\[ 0=q^2dx^2(3yq-2p^2)(y-xp)-4yqdxdq(xyq-xp^2+yp)+6xy^2pdq^2-2xy^2pqddq. \]
+Quæ est æquatio differentialis quarti ordinis, quæ utrum integrari possit, an non, haud facile patet; neque etiam operæ pretium est in modum eam
+integrandi diligentius inquirere; quoniam hic casus non ex solutione Problematis alicujus utilis est \page[77]{71}natus, sed fortuito excogitatus. Hoc autem Exemplum ideo adjicere visum est, ut casus habeatur, quo solutio non solum ad æquationem
+differentialem quarti ordinis ascendit, sed etiam neque per subsidia generalia supra allata ad gradum inferiorem perduci queat. Præcedentia enim
+Exempla cuncta ita sunt comparata, ut per regulas generales in Corollariis expositas statim æquatio pro curva quæsita inferioris gradus
+differentialis erui potuerit.
+
+\head{Propositio V. Problema.}
+
+56. \textit{Invenire curvam, in qua sit valor formulæ \rf{\int Zdx} maximus vel minimus, existente \rf{Z} ejusmodi functione, quæ differentialia
+cujusvis gradus involvat, ita ut sit \rf{dZ=Mdx+Ndy+Pdp+Qdq+Rdr+Sds+Tdt+\etc}}
+
+\ith{SOLUTIO.}
+
+Quoniam\inmargin{Fig.~4} translatio puncti $n$ in $\nu$ præcedentia elementa magis afficit, quam sequentia; unicum enim sequens elementum afficit, at
+in præcedentia eo ulterius extenditur, quo altiorum ordinum differentialia adsint; hanc ob rem expediet aliquam anteriorem applicatam, uti $Hh$, pro
+prima accipere, ita ut mutatio ex particula $n\nu$ applicatæ $Nn$ adjecta non citra $Hh$ porrigatur; id quod eveniet si in $Z$ differentialia non
+ultra sextum\note{It should be \textit{quintum}: from $H$ to $N$ there are five elements, and the differential of the fifth order at $H$ is the last
+that reaches $Nn$. With the sixth order the value belonging to the point before $H$ would change too. The calculation goes as far as $T\,dt$, that is
+to the fifth order, as §.~57 says.} ordinem ascendant. Sufficiet autem valorem ipsius $dZ$ ad terminum $Tdt$ usque extendere, quia ex ipsa solutione
+modus facile colligetur eam ad quotcunque ulteriores terminos accommodandi. Præterea, quia in hoc Problemate præcedentia omnia continentur, constabit
+simul solutionem perpetuo eandem prodire, quæcunque applicata particula quadam infinite parva, uti $n\nu$, augeatur. Sit igitur $AH=x$, \& $Hh=y$,
+respondebunt singulis punctis abscissæ $H$, $I$, $K$, $L$, $M$, $N$, $O$ \&c.\ valores litterarum $p$, $q$, $r$, $s$, $t$ \&c.\ ut sequitur:
+
+\noindent\page[78]{72}\hspace*{0pt}
+\[ \begin{array}{r|llllll}
+H&y,&p,&q,&r,&s,&t\\
+I&y',&p',&q',&r',&s',&t'\\
+K&y'',&p'',&q'',&r'',&s'',&t''\\
+L&y''',&p'''.&q''',&r''',&s'''&t'''\\
+M&y\iv,&p\iv,&q\iv&r\iv,&s\iv,&t\iv\\
+N&y\sv,&p\sv,&q\sv,&r\sv,&s\sv,&t\sv.
+\end{array} \]
+
+Hi autem singuli valores a translatione $n$ in $\nu$ sequentia augmenta accipient, quæ ex Propositione prima, debita mutatione signorum
+adhibita, ita se habebunt.
+
+{\scriptsize\setlength{\arraycolsep}{2pt}\renewcommand{\arraystretch}{2.4}
+\[ \begin{array}{l|l|l|l|l|l}
+dy=\ 0&dy'=\ 0&dy''=\ 0&dy'''=\ 0&dy\iv=\ 0&dy\sv=+n\nu\\
+dp=\ 0&dp'=\ 0&dp''=\ 0&dp'''=\ 0&dp\iv=+\dfrac{n\nu}{dx}&dp\sv=-\dfrac{n\nu}{dx}\\
+dq=\ 0&dq'=\ 0&dq''=\ 0&dq'''=+\dfrac{n\nu}{dx^2}&dq\iv=-\dfrac{2n\nu}{dx^2}&dq\sv=+\dfrac{n\nu}{dx^2}\\
+dr=\ 0&dr'=\ 0&dr''=+\dfrac{n\nu}{dx^3}&\sic{dr\iv}=-\dfrac{3n\nu}{dx^3}&dr\iv=+\dfrac{3n\nu}{dx^3}&dr\sv=-\dfrac{n\nu}{dx^3}\\
+ds=\ 0&ds'=+\dfrac{n\supplied{\nu}}{dx\supplied{{}^4}}&ds''=-\dfrac{4n\nu}{dx^4}&ds'''=+\dfrac{6n\nu}{dx^4}&ds\iv=\supplied{-}\dfrac{4n\nu}{dx^4}
+&ds\sv=+\dfrac{n\nu}{dx^4}\\
+dt=+\dfrac{n\nu}{dx^5}&dt'=-\dfrac{5n\supplied{\nu}}{dx^5}&dt''=+\dfrac{10n\nu}{dx^5}&dt'''=-\dfrac{10n\nu}{dx^5}&dt\iv=+\dfrac{5n\nu}{dx^5}
+&dt\sv=-\dfrac{n\nu}{dx^5}
+\end{array} \]}
+
+Quoniam\note{In the table read $dr'''$ in the fourth column. The signs in square brackets are not in the print, or are cut off there by the rule
+between the columns; they follow from the law of the coefficients and from the use made of the table on the next page.} porro valor formulæ
+$\int Zdx$ abscissæ $AH$ respondet, isque a translatione puncti $n$ in $\nu$ non mutatur, sequentibus abscissæ elementis valores formulæ $\int Zdx$
+respondent, qui in hac Tabula exhibentur.
+
+\begin{center}\begin{tabular}{r|l}
+Elemento&respondet\\
+$HI$&$Zdx$\\
+$IK$&$Z'dx$\\
+$KL$&$Z''dx$\\
+$LM$&$Z'''dx$\\
+$MN$&$Z\iv dx$\\
+$NO$&$Z\sv dx$
+\end{tabular}\end{center}
+
+\noindent\page[79]{73}Ad horum valorum incrementa, ex translatione puncti $n$ in $\nu$ oriunda, invenienda, singulos hos valores differentiari, locoque
+differentialium $dy$, $dp$, $dq$, $dr$, $ds$, $dt$ cum ipsorum derivativis valores supra assignatos \& per $n\nu$ expressos substitui oportet; eritque
+ut sequitur:
+\begin{align*}
+d\cdot Zdx&=n\nu\cdot dx\Bigl(\frac{T}{dx^5}\Bigr)\\
+d\cdot Z'dx&=n\nu\cdot dx\Bigl(\frac{S'}{dx^4}-\frac{5T'}{dx^5}\Bigr)\\
+d\cdot Z''dx&=n\nu\cdot dx\Bigl(\frac{R''}{dx^3}-\frac{4S''}{dx^4}+\frac{10T''}{dx^5}\Bigr)\\
+d\cdot Z'''dx&=n\nu\cdot dx\Bigl(\frac{Q'''}{dx^2}-\frac{3R'''}{dx^3}+\frac{6S'''}{dx^4}-\frac{10T'''}{dx^5}\Bigr)\\
+d\cdot Z\iv dx&=n\nu\cdot dx\Bigl(\frac{P\iv}{dx}-\frac{2Q\iv}{dx^2}+\frac{3R\iv}{dx^3}-\frac{4S\iv}{dx^4}+\frac{5T\iv}{dx^5}\Bigr)\\
+d\cdot Z\sv dx&=n\nu\cdot dx\Bigl(N\sv-\frac{P\sv}{dx}+\frac{Q\sv}{dx^2}-\frac{R\sv}{dx^3}+\frac{S\sv}{dx^4}-\frac{T\sv}{dx^5}\Bigr)
+\end{align*}
+Quia jam hæc sola elementa a transpositione puncti $n$ in $\nu$ alterantur \& incrementa capiunt, summa horum incrementorum dabit integrum valorem
+differentialem, quem formula $\int Zdx$ ad totam abscissam $AZ$ extensa accipit; qui igitur erit
+\[ n\nu\cdot dx\left\{\renewcommand{\arraystretch}{2.2}\begin{array}{l}
++\,N\sv\\
+-\,\dfrac{P\sv+P\iv}{dx}\\
++\,\dfrac{Q\sv-2Q\iv+Q'''}{dx^2}\\
+-\,\dfrac{R\sv+3R\iv-3R'''+R''}{\sic{dx^2}}\\
++\,\dfrac{S\sv-4S\iv+6S'''-4S''+S'}{dx^4}\\
+-\,\dfrac{T\sv+5T\iv-10T'''+10T''-5T'+T}{dx^5}
+\end{array}\right. \]
+Singula\note{In the fourth line read $dx^3$. The minus sign before the second, fourth and sixth fractions belongs to the first term of the numerator
+only, not to the whole fraction, as the equations on the next page show.} autem hæc membra per differentialia commode \& succincte exprimi poterunt:
+erit enim,
+
+\noindent\page[80]{74}$-P\sv+P\iv=-dP\iv$\\
+$+Q\sv-2Q\iv+Q'''=+ddQ'''$\\
+$-R\sv+3R\iv-3R'''+R''=-d^3R''$\\
+$+S\sv-4S\iv+6S'''-4S''+S'=+d^4S'$\\
+$-T\sv+5T\iv-10T'''+10T''-5T'+T=-d^5T$
+
+\noindent Quamobrem formulæ $\int Zdx$ integer valor differentialis ex particula $n\nu$ ortus, erit
+$=n\nu\cdot dx\Bigl(N\sv-\dfrac{dP\iv}{dx}+\dfrac{ddQ'''}{dx^2}-\dfrac{d^3R''}{dx^3}+\dfrac{d^4S'}{dx^4}-\dfrac{d^5T}{dx^5}\Bigr)$. Hîc autem, quia
+omnes termini sunt homogenei, signaturæ tuto omitti possunt, evanescit enim discrimen inter $N\sv$ \& $N$, itemque inter $dP\iv$ \& $dP$, reliquaque.
+Quocirca habebitur formulæ $\int Zdx$ iste valor differentialis
+\[ n\nu\cdot dx\Bigl(N-\frac{dP}{dx}+\frac{ddQ}{dx^2}-\frac{d^3R}{dx^3}+\frac{d^4S}{dx^4}-\frac{d^5T}{dx^5}\Bigr): \]
+ex quo simul valor differentialis formulæ $\int Zdx$ colligi potest; si in $Z$ altiora etiam differentialia inessent. Quare si curva quæratur, quæ
+habeat $\int Zdx$ maximum vel minimum pro data abscissa, fueritque $dZ=Mdx+Ndy+Pdp+Qdq+Rdr+Sds+Tdt+\etc$ erit primum formulæ $\int Zdx$ valor
+differentialis hic:
+\[ n\nu\cdot dx\Bigl(N-\frac{dP}{dx}+\frac{ddQ}{dx^2}-\frac{d^3R}{dx^3}+\frac{d^4S}{dx^4}-\frac{d^5T}{dx^5}+\etc\Bigr) \]
+Hincque pro curva quæsita orietur ista æquatio
+\[ 0=N-\frac{dP}{dx}+\frac{ddQ}{dx^2}-\frac{d^3R}{dx^3}+\frac{d^4S}{dx^4}-\frac{d^5T}{dx^5}+\etc\ \textit{Q. E. I.} \]
+
+\cor{Coroll.\ I.}
+
+57. In formula $\int Zdx$, uti eam tractavimus, quantitas $Z$ continet differentialia quinti gradus: si quidem in differentiali \page[81]{75}ipsius
+$dZ=Mdx+Ndy+Pdp+Qdq+Rdr+Sds+Tdt$ terminus $Tdt$ est ultimus. Cum igitur in $T$ adhuc insint differentialia quinti gradus seu $t$, perspicuum est
+æquationem pro curva quæsita fore differentialem decimi gradus.
+
+\cor{Coroll.\ II.}
+
+58. Hinc intelligitur perpetuo æquationem differentialem pro curva ad gradum duplo altiorem ascendere debere, quam fuerit ipsa formula maximi
+minimive. Ponimus enim, in ultimo termino $Tdt$, quantitatem $T$ adhuc $t$ in se complecti: nisi enim hoc esset, duobus gradibus æquatio deprimeretur,
+uti ex §.~50 colligere licet.
+
+\cor{Coroll.\ III.}
+
+59. Si igitur in $Z$ differentialia gradus $n$ contineantur, tum æquatio pro curva differentialis erit gradus $2n$: \& hanc ob rem totidem novas
+constantes arbitrarias potestate in se continet.
+
+\cor{Coroll.\ IV.}
+
+60. Ob tot igitur constantes arbitrarias, totidem puncta ad Problema determinandum proposita esse oportet; ita scilicet Problema, ut sit determinatum,
+enuntiari debebit; Inter omnes curvas per data $2n$ puncta transeuntes, determinare eam in qua sit $\int Zdx$ maximum vel minimum, siquidem quantitas
+$Z$ complectatur differentialia $n$ gradus.
+
+\cor{Coroll.\ V.}
+
+61. Ob $n$ igitur numerum integrum, numerus punctorum, quo Problema determinabitur, semper erit par. Sic, vel nullum punctum, vel duo, vel quatuor, vel
+sex, vel octo puncta, \& ita porro, ad Problematis determinationem requiruntur.
+
+\ith{\page[82]{76}SCHOLION I.}
+
+62. Ex gradu \textit{differentialitatis} igitur, ad quem æquatio pro curva inventa assurgit, vel ex numero punctorum per quæ curvam satisfacientem
+transire oportet, hujusmodi Problemata commode in Classes distribui poterunt. Ad primam igitur Classem ea referentur Problemata, in quibus absolute
+quæritur linea curva, quæ pro data abscissa habeat valorem $\int Zdx$ maximum vel minimum; talia Problemata cum in Propositione secunda continentur,
+tum etiam in tertia, iis casibus quos §.~§.\ 26 \& 27 exposuimus; his scilicet casibus solutio præbet curvam determinatam quæsito satisfacientem.
+Classis secunda ea complectitur Problemata, quorum solutio ad æquationem differentialem secundi gradus perducit: hæcque duo puncta ad sui
+determinationem poscunt; \& ita proponi debent, ut inter omnes curvas per data duo puncta transeuntes ea definiatur, in qua sit $\int Zdx$ maximum vel
+minimum: cujusmodi Problemata in Propositione tertia soluta dedimus. Porro ad tertiam Classem pertinent Problemata in Propositione quarta tractata, quæ
+ita se habent, ut inter omnes curvas per quatuor data puncta transeuntes determinetur ea quæ habeat $\int Zdx$ maximum vel minimum. Simili modo quarta
+Classis postulat ad determinationem sex puncta, quinta octo, \& ita porro, quas Classes omnes in præsente Problemate sumus complexi. Cæterum etsi
+æquatio inventa ad tantum differentialium gradum ascendit, tamen sæpius generaliter integrationem unam vel plures admittit, cujusmodi casus in
+præcedentibus Problematibus nonnullos exhibuimus. Hanc ob rem videamus etiam quibus casibus æquatio nostra generalis integrationem, vel unam vel
+plures, admittat; ut in allatis Exemplis statim videre liceat, utrum ea in his casibus contineantur an secus. Hujusmodi autem casus potissimum sunt
+duo, in quorum altero est $N=0$, in altero $M=0$, a quibus deinceps alii casus pendent, quos hic evolvemus.
+
+\cor{\page[83]{77}Casus I.}
+
+63. Sit in maximi minimive formula $\int Zdx$ terminus $N=0$; ita ut sit $dZ=Mdx+Pdp+Qdq+Rdr+Sds+\etc$
+
+Hoc ergo casu æquatio pro curva erit hæc, $0=-\dfrac{dP}{dx}+\dfrac{ddQ}{dx^2}-\dfrac{d^3R}{dx^3}+\dfrac{d^4S}{dx^4}-\dfrac{d^5T}{dx^5}+\etc$ quæ,
+per $dx$ multiplicata, fit integrabilis, prodibitque
+\[ 0=A-P+\frac{dQ}{dx}-\frac{ddR}{dx^2}+\frac{d^3S}{dx^3}-\frac{d^4T}{dx^4}+\etc \]
+
+\cor{Casus II.}
+
+64. Sit \& $N=0$ \& $P=0$, ita ut sit $dZ=Mdx+Qdq+Rdr+Sds+Tdt+\etc$
+
+Quoniam est $N=0$, una integratio jam successit, habeturque pro curva quæsita ista æquatio modo inventa, posito etiam $P=0$:
+\[ 0=A+\frac{dQ}{dx}-\frac{ddR}{dx^2}+\frac{d^3S}{dx^3}-\frac{d^4T}{dx^4}+\etc \]
+quæ per $dx$ multiplicata denuo integrari poterit, eritque
+\[ 0=Ax-B+Q-\frac{dR}{dx}+\frac{ddS}{dx^2}-\frac{d^3T}{dx^3}+\etc \]
+
+\cor{Casus III.}
+
+65. Si fuerit \& $N=0$ \& $P=0$ \& $Q=0$, ita ut sit $dZ=Mdx+Rdr+Sds+Tdt+\etc$
+
+Bini valores $N$ \& $P$ evanescentes jam præbuerunt hanc æquationem bis integratam
+$0=Ax-B+Q-\dfrac{dR}{dx}+\dfrac{ddS}{dx^2}-\dfrac{\sic{d^2T}}{dx^3}+\etc$\note{Read $d^3T$, as in the preceding case.} in qua si ponatur $Q=0$, \&
+multiplicetur per $dx$, obtinebitur sequens æquatio ter integrata:
+\[ 0=Ax^2-Bx+C-R+\frac{dS}{dx}-\frac{ddT}{dx^2}+\etc \]
+\page[84]{78}Ex\note{In the last formula $A$ is written for $\frac12A$, the constant being arbitrary.} quo jam apparet, si insuper fuerit $R=0$, tum
+etiam quartam integrationem locum habere, \& ita porro.
+
+\cor{Casus IV.}
+
+66. Si fuerit $M=0$, ita ut sit $dZ=Ndy+Pdp+Qdq+Rdr+Sds+\etc$
+
+Æquatio pro curva quæsita ante prodiit $0=N-\dfrac{dP}{dx}+\dfrac{ddQ}{dx^2}-\dfrac{d^3R}{dx^3}+\dfrac{d^4S}{dx^4}-\etc$ quæ multiplicetur per
+$dy=pdx$, \& tum addatur $dZ-Ndy-Pdp-Qdq-Rdr-Sds-\etc$ prodibit.
+\begin{align*}
+0=dZ&-pdP+\frac{pddQ}{dx}-\frac{pd^3R}{dx^2}+\frac{pd^4S}{dx^3}-\etc\\
+&-Pdp-Qdq-Rdr-Sds-\etc
+\end{align*}
+cujus integrale assignari potest; erit enim
+\begin{align*}
+0=A+Z-Pp&+\frac{pdQ}{dx}-\frac{pddR}{dx^2}+\frac{pd^3S}{dx^3}\ \etc\\
+&-Qq+\frac{qdR}{dx}-\frac{qddS}{dx^2}\\
+&-Rr+\frac{rdS}{dx}\\
+&-Ss
+\end{align*}
+vel $0=A+Z-Pp+\dfrac{pdQ-Qdp}{dx}-\dfrac{pddR-dpdR+Rddp}{dx^2}+\dfrac{pd^3S-dpddS+dSddp-Sd^3p}{dx^3}-\etc$ cujus termini, quomodo ulterius
+progrediantur, si in $dZ$ insint sequentia differentialia $Tdt$, $Udu$ \&c.\ sponte patet.
+
+\cor{Casus V.}
+
+67. Si sit \& $M=0$, \& $N=0$; ita ut sit $dZ=Pdp+Qdq+Rdr+Sds+\etc$
+
+Quia est $N=0$, una integratio per casum primum
+institua\page[85]{79}tur, habebiturque $0=A-P+\dfrac{dQ}{dx}-\dfrac{ddR}{dx^2}+\dfrac{d^3S}{dx^3}-\etc$ quæ multiplicetur per $dp=qdx$, ad eamque
+addatur $0=-dZ+Pdp+Qdq+Rdr+Sds+\etc$ quo facto prodibit ista æquatio integrabilis
+\begin{align*}
+0=Adp-dZ&+qdQ-\frac{qddR}{dx}+\frac{qd^3S}{dx^2}-\etc\\
+&+Qdq+Rdr+Sds+\etc
+\end{align*}
+cujus integrale erit
+\begin{align*}
+0=Ap-B-Z&+Qq-\frac{qdR}{dx}+\frac{qddS}{dx^2}\ \etc\\
+&+Rr-\frac{rdS}{dx}\\
+&+Ss
+\end{align*}
+seu
+\begin{align*}
+0={}&Ap-B-Z+Qq-\frac{qdR-Rdq}{dx}+\frac{qddS-dqdS+Sddq}{dx^2}\\
+&-\frac{qd^3T-dqddT+dTddq-Td^3q}{dx^3}\ \etc
+\end{align*}
+
+\cor{Casus VI.}
+
+68. Sit \& $M=0$ \& $N=0$ \& $P=0$, ita ut sit $dZ=Qdq+Rdr+Sds+Tdt+\etc$
+
+Ob $N=0$ \& $P=0$, per Casum secundum, duæ integrationes locum habent, eritque æquatio, pro curva quæsita, hæc,
+\[ 0=Ax-B+Q-\frac{dR}{dx}+\frac{ddS}{dx^2}-\frac{d^3T}{dx^3}+\etc \]
+ad quam per $dq=rdx$ multiplicatam si addatur $0=dZ-Qdq-Rdr-Sds-Tdt-\etc$ habebitur ista æquatio denuo integrabilis:
+\begin{align*}
+0=Axdq-Bdq+dZ&-rdR+\frac{rddS}{dx}-\frac{rd^3T}{dx^2}+\etc\\
+&-Rdr-Sds-Tdt-\etc
+\end{align*}
+cujus integrale est
+
+\noindent\page[86]{80}\hspace*{0pt}
+\begin{alignat*}{2}
+0={}&Axq-Bq+C+Z&&-Rr+\frac{rdS}{dx}-\frac{rddT}{dx^2}\\
+&-Ap&&-Ss+\frac{sdT}{dx}\qquad\etc\\
+&&&-Tt
+\end{alignat*}
+seu $0=A(xq-p)-Bq+C+Z-Rr+\dfrac{rdS-Sdr}{dx}-\dfrac{rddT-drdT+Tddr}{dx^2}+\etc$
+
+\cor{Casus VII.}
+
+69. Si fuerit $M=0$, $N=0$, $P=0$, \& $Q=0$, ita ut sit $dZ=Rdr+Sds+Tdt+\etc$
+
+Ob $N=0$, \& $Q=0$,\note{Of course also $P=0$, as Case~III supposes.} Casus tertius istam suppeditat æquationem pro curva jam ter integratam,
+\[ 0=Ax^2-Bx+C-R+\frac{dS}{dx}-\frac{ddT}{dx^2}+\etc \]
+ad quam per $dr=sdx$ multiplicatam addatur $0=-dZ+Rdr+Sds+Tdt+\etc$ quo facto prodibit ista æquatio,
+\begin{align*}
+0=Ax^2dr-Bxdr+Cdr-dZ&+sdS-\frac{sddT}{dx}+\etc\\
+&+Sds+Tdt+\etc
+\end{align*}
+quæ integrata dabit hanc,
+\begin{alignat*}{2}
+0={}&Ax^2r-Bxr+Cr-D-Z&&+Ss-\frac{sdT}{dx}+\etc\\
+&-2Axq+Bq&&+Tt\\
+&+2Ap
+\end{alignat*}
+seu $0=A(x^2r-2xq+2p)-B(xr-q)+Cr-D-Z+Ss-\dfrac{sdT-Tds}{dx}+\etc$
+
+\end{document}
