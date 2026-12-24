@@ -193,9 +193,11 @@
 | [226](transcripts/E226/E226.tex) | Principes généraux du mouvement des fluides | Mém. Acad. Sci. Berlin 11 (1757) | 274–315 | Claude, 2026-12-24 | 28 | 0 |
 | [227](transcripts/E227/E227.tex) | Continuation des recherches sur la théorie du mouvement des fluides | Mém. Acad. Sci. Berlin 11 (1757) | 316–361 | Claude, 2026-12-24 | 51 | 0 |
 | [228](transcripts/E228/E228.tex) | De numeris, qui sunt aggregata duorum quadratorum | Novi Comm. Acad. Petrop. 4 (1758) | 3–40 | Claude, 2026-12-24 | 13 | 0 |
+| [229](transcripts/E229/E229.tex) | De constructione aptissima molarum alatarum | Novi Comm. Acad. Petrop. 4 (1758) | 41–108 | Claude, 2026-12-24 | 20 | 2 |
 | [230](transcripts/E230/E230.tex) | Elementa doctrinae solidorum | Novi Comm. Acad. Petrop. 4 (1758) | 109–140 | Claude, 2026-12-24 | 5 | 0 |
 | [231](transcripts/E231/E231.tex) | Demonstratio nonnullarum insignium proprieatatum, quibus solida hedris planis inclusa sunt praedita | Novi Comm. Acad. Petrop. 4 (1758) | 140–Tab. III | Claude (API), 2026-12-22 | 2 | 3 |
 | [232](transcripts/E232/E232.tex) | De motu corporum coelestium a viribus quibuscunque perturbato | Novi Comm. Acad. Petrop. 4 (1758) | 161–196 | Claude, 2026-12-24 | 11 | 1 |
+| [233](transcripts/E233/E233.tex) | Recherches plus exactes sur l'effet des moulins à vent | Mém. Acad. Berlin 12 (1758) | 165–234 | Claude, 2026-12-24 | 45 | 0 |
 | [234](transcripts/E234/E234.tex) | Expériences pour déterminer la réfraction de toutes sortes de liqueurs transparentes | Mém. Acad. Berlin 12 (1758) | 235–266 | Claude, 2026-12-24 | 14 | 0 |
 | [235](transcripts/E235/E235.tex) | Sur l'action des scies | Mémoires de l'académie des sciences de Berlin 12 (1758) | 267–Tab. III | Claude (API), 2026-12-22 | 15 | 6 |
 | [236](transcripts/E236/E236.tex) | Exposition de quelques paradoxes dans le calcul intégral | Mém. Acad. Berlin 12 (1758) | 300–321 | Claude, 2026-12-24 | 31 | 0 |
