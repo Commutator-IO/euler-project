@@ -1,0 +1,823 @@
+% Transcription — Leonhard Euler, E217, « Recherches sur la véritable courbe que décrivent les corps jettés dans l'air ou
+% dans un autre fluide quelconque », Mémoires de l'académie des sciences de Berlin 9 (written 1752 according to the Euler
+% Archive, publ. 1755), pp. 321–352; Opera Omnia II.14, pp. 413–447 (Euler Archive page, checked 2026-12-24).
+% From the scan of the original printing: Euler Archive, https://scholarlycommons.pacific.edu/euler-works/217/
+% (archives/E217.pdf, 38 PDF pages: PDF p. n = p. n+320 for n = 1–32; pp. 33–38 are the six plates Tab. I–VI of the volume).
+% FIGURES: Figs. 1–3 of this memoir are NOT in the scan. The six plates bound after p. 352 are marked « ad pag. 153, 174, 190,
+% 203, 226, 259 » and belong to other memoirs of the volume; the plate of this one is missing.
+% Pass: Claude, 2026-12-24 — first pass, unchecked against the scan by a human.
+% Normalised: long s; the printer's -+ as +; the radical sign, printed as an italic V without a bar, set as \surd, its brackets
+% kept; a doubled = that fills a line set as one; the zero printed as an o; words broken across lines and pages joined; words
+% run together by the printer spaced. Otherwise as printed, the uneven accents included (diamètre / diamétre).
+% Scan: page images of 600 x 750 pixels only; on pp. 342, 343 an e with a filled eye looks like an o (que, angle); faint figures in the table of p. 351 (at 43°, 44°, 46°, 47°, 48°, 51°, 56°, 58°)
+% and in the last lines of p. 352 were read with the help of the computed value; two that did not print are supplied (54°, 55°).
+% Checked by computation: the whole theory (§§ 9–43) by hand, and by a direct numerical integration of the motion; the limits of
+% § 41 numerically; every entry of the three tables (pp. 343, 348–349, 350–352), the sums of the differences included; the example
+% of §§ 54–56.
+% Not checked: the Opera Omnia text; the hypothesis on the resistance (§§ 8–15), taken as it stands.
+% Slips that seem Euler's own, each with a note:
+% – § 41 (p. 341): for great n the second terms of the limits of AE, 2c/gg and what follows from it, should fall away: A tang g
+%   was put = pi/2, neglecting -1/g, which gives -2c/gg.
+% – §§ 54, 55: the initial velocity is 485.6 feet a second, not 434 9/10; the rest of the example answers to 485.6.
+% – Tables: l tang 75° (1,3165572 for 1,3169579) and tang 85° sec 85° (131,11452 for 131,14514), whence P at 60° and 85° and the
+%   neighbouring steps of the table for the descending branch; the arc from 10° to 15° and the abscisse from 25° to 30° in that of the
+%   ascending branch.
+% – Trifles: p. 326 (2133 for 2122), p. 346 (2544 for 2545).
+% Misprints kept with sic and put right in notes: p. 326 (1/4 for 1/8), 328 (calcnl, gsobe), 330 (dp for 2dp), 331 (p for P), 334
+% (t = 2bp, nombe), 337 (5/8 for 3/8), 340 (minus sign and g for f), 341 (section number), 344 (des ces, que que), 348 (le, a
+% difference), 350–352 (figures in the tables).
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\enestrom{217}
+\worktitle{Recherches sur la véritable courbe que décrivent les corps jettés dans l'air ou dans un autre fluide quelconque}
+\source{Mémoires de l'académie des sciences de Berlin 9 (1755)}
+\pages{321}{352}
+% Capitals upright in formulas, as printed.
+\makeatletter
+\@tfor\eu@l:=ABCDEFGHIJKLMNOPQRSTUVWXYZ\do{%
+  \expandafter\DeclareMathSymbol\expandafter{\eu@l}{\mathalpha}{operators}{\expandafter`\eu@l}}
+\makeatother
+\mathcode`\,="013B % a decimal comma, without space after it
+\newcommand{\me}{\textsuperscript{me}}
+\newcommand{\num}[1]{\begin{center}#1\end{center}}
+% A marginal reference to a figure, set here in the text.
+\newcommand{\marg}[1]{\textnormal{[\textit{in the margin:} #1]} }
+\setlength{\jot}{7pt}
+\setlength{\lineskip}{3pt}
+\setlength{\lineskiplimit}{2pt}
+\raggedbottom\vfuzz=2pt
+\allowdisplaybreaks
+\emergencystretch=3em
+\begin{document}
+\selectlanguage{french}\frenchspacing
+
+\page[1]{321}
+
+\begin{center}
+{\LARGE\textsc{Recherches}}\\[3pt]
+{\large\textsc{sur la veritable courbe que de'crivent}}\\[2pt]
+\textsc{les corps jettés dans l'air ou dans un autre}\\
+\textsc{fluide quelconque,}\\[5pt]
+\textsc{par M. Euler.}
+\end{center}
+
+\num{1.}
+
+\noindent APrès la découverte de Galilée, que les corps jettés obliquement dans un espace vuide décrivent toujours une
+parabole, on s'est bien apperçu, qu'on n'en sauroit faire l'application pour déterminer le mouvement d'une bombe, ou d'un
+boulet de Canon. Car, puisque la vitesse, dont ces corps traversent l'air, est si rapide, la résistance de l'air devient si
+grande par rapport à la pesanteur, que son effet détourne très considérablement ces corps d'une route parabolique; de sorte
+que les calculs fondés sur la nature de la parabole ne sont plus d'aucun usage dans ces occasions. C'est dequoi il ne faut
+pas être surpris; puisque Galilée dans sa recherche n'a tenu compte d'autres forces, qui agissent sur les corps, que de la
+seule force de gravité, n'ayant fait aucune attention à la résistance que les corps éprouvent de la part de l'air.
+
+2. Il y a donc en effet deux forces, à l'action desquelles un corps, qui se meut dans un fluide, est assujetti. L'une est la
+force de gravité, ou la pésanteur du corps, sur laquelle il faut pourtant remarquer, qu'elle est moindre que la pesanteur
+naturelle du corps, étant diminuée du poids d'un égal volume du fluide, dans lequel le mouvement se fait. L'autre force est
+celle de la résistance, qu'on sait être proportionelle aux quarrés de la vitesse du corps; \& quand le corps est un globe,
+comme on le suppose ordinairement, la direction de cette \page[2]{322}force est diamètralement opposée à celle du mouvement
+du corps. Cette force change donc continuellement tant de quantité que de direction, au lieu que la premiere demeure toujours
+la même. Il s'agit donc de déterminer la courbe, qu'un corps jetté obliquement doit décrire, étant sollicité par ces deux
+forces, dont je viens de parler.
+
+3. Quoique cette question se réduise aisément à un problème purement analytique, le grand \textit{Newton} y a inutilement
+travaillé malgré des recherches très ingénieuses pour arriver à sa solution. Il étoit même le premier qui l'eut entreprise;
+\& ayant si bien réüssi dans la supposition, que la résistance soit proportionnelle à la vitesse même, il est presque
+inconcevable, qu'il ne soit pas venu à bout, lorsque la résistance est supposée proportionelle aux quarrés de la vitesse,
+après avoir résolu quantité de questions incomparablement plus difficiles. C'est donc feu M. \textit{Jean Bernoulli}, qui a
+donné le premier la solution de ce problème, d'où il a même tiré une construction de la courbe par le moyen des quadratures de
+quelques courbes transcendantes, dont la description n'est cependant pas fort difficile.
+
+4. Voilà donc ce grand probléme résolu, \& même très bien résolu, il y a longtems. Cependant la solution, quelque bonne
+qu'elle soit dans la Théorie, est pourtant telle, qu'on n'en a pû tirer jusqu'ici le moindre secours pour la Pratique, \& pour
+en corriger la fausse Théorie fondée sur la parabole, à laquelle les Artilleristes sont encore obligés de s'en tenir,
+quoiqu'ils n'en connoissent que trop l'insuffisance. Ainsi il est certain que cette solution n'a apporté aucun avantage réel à
+l'avancement de l'Artillerie, \& il semble qu'elle n'a servi qu'à mieux asseurer les gens du mêtier de la fausseté de leurs
+principes tirés de la nature de la parabole, auxquels ils ne laissent pas d'être réduits encore. C'est bien quelque chose que
+de savoir, que les régles ordinaires trompent; mais à moins qu'on ne sache assés précisément, de combien elles trompent en
+chaque cas, l'avantage se réduit à fort peu de chose.
+
+\page[3]{323}5. Il semble aussi d'abord, que ce seroit un ouvrage sans fin que d'entreprendre d'etablir de nouvelles régles
+pour le jet des bombes \& des boulets de canon, qui soient conformes à la véritable courbe, que ces corps décrivent dans l'air.
+Car comme l'hypothese de Galilée ne demande que l'élévation du mortier avec la vitesse, dont la bombe en sort, il n'a pas été
+difficile de calculer des Tables, qui marquent pour tous les cas possibles, tant la hauteur à laquelle la bombe arrive, que le
+point, où elle doit retomber en terre. Mais, si l'on vouloit faire de semblables Tables, qui soient d'accord avec la vérité, il
+faudroit outre les deux élémens mentionnés encore avoir égard, tant au diamètre de la bombe ou boulet, qu'à son poids: \&
+partant on seroit dans la nécessité de calculer de telles tables pour chaque diamètre, \& tous les poids qui lui pourroient
+convenir: ce qui rendroit sans doute impraticable l'exécution d'un tel ouvrage.
+
+6. Cependant ayant bien pesé toutes ces difficultés, je ne les trouve pas tout à fait insurmontables; car j'ai remarqué qu'une
+infinité de cas, qui semblent différens, peuvent être compris dans une même Table; \& quoique, ce nonobstant, le nombre des cas
+ne laisse pas d'être encore infini, comme ils tiennent un certain ordre entr'eux, il suffira d'en calculer un certain nombre,
+pour en pouvoir tirer ensuite tous les autres par la voye d'interpolation. Tout l'ouvrage sera donc réduit à un certain nombre
+de Tables calculées, \& à une instruction, qui en enseigne l'usage; \& cela sera suffisant pour calculer tous les cas, qui se
+peuvent présenter dans l'Artillerie, \& on sera en état de les expédier presque aussi promtement, que dans l'hypothese vulgaire
+de Galilée.
+
+7. Pour mieux expliquer mes idées, je commencerai par tirer la solution de cette question des premiers principes de la Mécanique.
+D'abord donc je considére le vrai poids du globe, dont il s'agit de déterminer le mouvement; \& posant ce poids $=P$, soit
+$\Pi$ le poids d'un volume égal de l'air, ou du fluide, dans lequel le mouvement se fait: cela posé, on sait que le poids de ce
+globe dans le fluide sera $=P-\Pi$; \page[4]{324}ce qui étant la force qui sollicite le globe actuellement en bas, la force
+accélératrice de la gravité, qui agit sur ce globe, sera $=\dfrac{P-\Pi}{P}=1-\dfrac{\Pi}{P}$. Cette force accélératrice se
+trouvera donc en retranchant de l'unité la fraction $\dfrac{\Pi}{P}$, qui marque le rapport de la gravité spécifique du fluide à
+celle du globe. Donc, lorsque le mouvement se fait dans l'air, à moins que le globe ne soit d'une matiere extrèmement legere, on
+voit bien, qu'on pourra supposer sans erreur cette force accélératrice $=1$: cependant pour rendre mes recherches générales,
+j'exprimerai par $\alpha$ dans la suite cette force accélératrice de la gravité, de sorte que $\alpha=1-\dfrac{\Pi}{P}$.
+
+8. Pour découvrir la résistance de ce globe, soit $d$ son diamétre, \& $v$ la hauteur, d'où un corps grave dans le vuide
+acquiert en tombant la même vitesse, dont nous supposons, que le globe se meut dans le fluide. Posant donc le rapport du diamètre
+à la circonference $=1:\pi$, l'aire du plus grand cercle de ce globe sera $=\frac14\pi dd$; donc sa surface $=\pi dd$, \& la
+solidité du globe même $=\frac16\pi d^3$, qui exprimera donc le volume d'une masse du fluide, dont le poids est $=\Pi$; ainsi que
+nous venons de supposer. Ensuite, si un plan égal au grand cercle $\frac14\pi dd$ se mouvoit directement dans le fluide avec la
+vitesse du globe, on sait que la résistance seroit égale au poids d'un cylindre du fluide, dont la base seroit $=\frac14\pi dd$,
+\& la hauteur $=v$: \& la solidité par conséquent $=\frac14\pi ddv$. Or on sait aussi que la résistance du Globe ne vaut que la
+moitié de celle du grand cercle; donc la résistance du globe sera égale au poids d'une masse du fluide, dont le volume
+$=\frac18\pi ddv$.
+
+9. Or le poids d'un volume de ce fluide $\frac16\pi d^3$ étant $=\Pi$, le poids du volume que nous venons de trouver
+$\frac18\pi ddv$ sera
+\page[5]{325}$=\dfrac{3v}{4d}\Pi$; qui exprime la force de la résistance, \& si nous la divisons par la masse, ou le poids du
+globe $P$, nous aurons la force retardatrice, qui resulte de la résistance, $=\dfrac{3v}{4d}\cdot\dfrac{\Pi}{P}$; \& dont la
+direction est contraire au mouvement du globe. Or, puisque tant le diamètre du globe $d$, que le rapport de sa gravité
+spécifique à celle du fluide, ou $P$ à $\Pi$, est supposé être connu, je poserai pour abréger
+$\dfrac{4d}{3}\cdot\dfrac{P}{\Pi}=c$, pour avoir la force retardatrice de la résistance $=\dfrac vc$. Or l'on voit que pour
+l'air, la valeur de la fraction $\dfrac{P}{\Pi}$ sera toujours un nombre très grand; car si le globe n'étoit pas plus pesant
+qu'un égal volume d'eau, il y auroit $\dfrac{P}{\Pi}=850$ ou environ.
+
+10. Le rapport de la gravité specifique du globe \& du fluide se trouve le plus aisément par le moyen de l'eau; car sachant le
+poids $P$ du globe, on aura d'abord le volume d'une masse d'eau, dont le poids est aussi $=P$, puisqu'on connoit le poids d'un
+pied cubique d'eau. Soit donc $e^3$ le volume de cette masse d'eau dont le poids $=P$, \& que la gravité spécifique de l'eau
+soit à celle du fluide, dans lequel se fait le mouvement comme $1$ à $\mu$, \& $\dfrac1\mu\,e^3$ sera le volume de ce fluide, dont
+le poids est $=P$. Or $\Pi$ marque le poids d'une masse du même fluide, dont le volume est $=\frac16\pi d^3$, d'où nous tirons
+$P:\Pi=\dfrac1\mu\,e^3:\frac16\pi d^3$, ou $\dfrac{P}{\Pi}=\dfrac{6e^3}{\mu\pi d^3}$: donc nous aurons
+$c=\dfrac{8e^3}{\mu\pi dd}$. Et \page[6]{326}partant si le mouvement se faisoit dans l'eau, à cause de $\mu=1$, on auroit
+$c=\dfrac{8e^3}{\pi dd}$; or, lorsque le mouvement se fait dans l'air, on aura à peu près $c=\dfrac{6666\,e^3}{\pi dd}$, ou
+$c=\dfrac{\text{\sic{$2133$}}\,e^3}{dd}$.\note{$6666:\pi=2122$; the figure $2133$ would answer to $6700:\pi$. The number is not
+used again: a third of $6666:\pi$, $2222:\pi=707$, is right in § 15.}
+
+11. Cette formule aura lieu, lorsque le mouvement du globe n'est pas trop vite, pour que l'air puisse aussitôt librement
+remplir l'espace, que le globe vient de quitter. Mais si le mouvement est si rapide, que l'air ne sauroit occuper dans le même
+instant l'espace, que le globe laisse après soi, de sorte que cet espace demeure vuide, du moins pour un instant, alors le globe
+soutenant sur sa partie d'avant toute la pression de l'atmosphère, qui n'étant pas contrebalancée par une pression égale de
+derriére, il est clair que la résistance sera augmentée de toute la pression de l'atmosphère sur la partie anterieure du globe.
+Donc, posant $k$ pour la hauteur d'une colonne d'eau, qui est en équilibro avec l'atmosphère, cette pression sera égale au
+poids d'une masse d'eau, dont le volume $=\frac14\pi ddk$; \& partant au poids d'une masse d'air dont le volume
+$=213\,\pi ddk=669\,ddk$ à peu près.
+
+12. La résistance entiere du globe dans l'air sera donc dans ce cas égale au poids d'une masse d'air, dont le volume
+$=\text{\sic{$\frac14$}}\,\pi ddv+213\,\pi ddk$.\note{For $\frac18\pi ddv+213\,\pi ddk$, by § 8; the sequel has $\frac18$, for
+$8\cdot850$ is about $6666$.} Donc le poids du globe étant égal au poids d'un volume d'air $=850\,e^3$, la force retardatrice de
+la résistance sera $=\dfrac{\pi ddv}{6666\,e^3}+\dfrac{\pi ddk}{4e^3}$. Or nous venons de poser $c=\dfrac{6666\,e^3}{\pi dd}$,
+où bien $\pi dd=\dfrac{6666\,e^3}{c}$; donc la force retardatrice de la résistance sera
+$=\dfrac vc+\dfrac{6666\,k}{4c}=\dfrac{v+1666k}{c}$.
+
+13. Cette force aura donc lieu, lorsque la vitesse du globe est plus grande, que celle dont l'air en vertu de son ressort
+entreroit dans \page[7]{327}un espace vuide. Or le ressort étant égal au poids d'une colomne de même air, dont la hauteur
+$=850k$, la vitesse dont l'air entrera dans un espace vuide sera duë à la hauteur $850k$; donc, toutes les fois que $v>850k$, la
+force retardatrice de la résistance de l'air sera $=\dfrac{v+1666k}{c}$. Or pour l'état ordinaire de l'air, on sait qu'il est
+environ $k=33$ pieds; de sorte que ce cas aura lieu, lorsque $v>28050$ pieds, ou que le globe parcourt dans une seconde un espace
+plus grand que de $1325$ pieds.
+
+14. De là on comprend aisément, que quand même $v$ sera plus petit que $850k$, la force retardatrice de la résistance ne sera
+pas subitement réduite à $\dfrac vc$; \& que la pression de l'atmosphère sera toujours plus petite sur la partie de derrière du
+globe que sur celle d'avant: d'où résultera une augmentation de la résistance. Ainsi s'il étoit $v=\frac12\cdot850k$, la force
+retardatrice de la résistance sera $=\dfrac{v+\frac12\cdot1666k}{c}$; \& en général lorsque $v=\dfrac1n\cdot850k$, cette force
+deviendra à peu près $=\dfrac{v+\frac1n\cdot1666k}{c}$; où bien $=\dfrac{3v}{c}$. Cependant il s'en faut bien, que cette
+détermination soit assés exacte, vu qu'elle dépend de la pression de l'atmosphère sur le derrière du globe. Or il faut aussi
+remarquer que cette recherche n'est pas susceptible d'une entiere rigueur de Geometrie, \& qu'il faut se contenter d'une
+approximation convenable.
+
+15. Par cette raison nous ne nous tromperons gueres, quand nous supposerons la force retardatrice de la résistance
+$=\dfrac{3v}{c}$, quoi\page[8]{328}qu'elle devienne fausse, lorsque $v>850k$. Car, puisque cela ne sauroit arriver que dans les
+mouvemens les plus rapides, \& que ceux-ci sont bientôt réduits à une valeur de $v$ au dessous de $850k$, l'erreur qui en
+résulte ne sera pas considérable. Donc, au lieu de $c=\dfrac{6666\,e^3}{\pi dd}$ si nous supposons $c=\dfrac{2222\,e^3}{\pi dd}$,
+ou bien $c=707\cdot\dfrac{e^3}{dd}$, la force retardatrice de la résistance sera $=\dfrac vc$: \& nous nous sérvirons de cette
+formule à l'avenir pour la commodité du calcul: où il faut se souvenir, que $d$ marque le diamètre du globe, \& $e^3$ le volume
+d'eau dont le poids est égal à celui du \sic{gsobe}.\note{Globe, with a long s for the l.}
+
+16. Donc, pour déterminer le mouvement d'un globe lancé dans l'air, il faut commencer par mesurer exactement tant son diamètre
+$d$ que son poids, auquel on cherchera un volume d'eau également pesant, qui soit $=e^3$; \& alors on en tirera la valeur de
+$c=707\cdot\dfrac{e^3}{dd}$: sur laquelle le \sic{calcnl}\note{Calcul, a turned letter.} doit être fondé. D'où l'on voit déjà
+que le calcul sera le même pour tous les globes, dont le poids aura au quarré de leur diamètre le même rapport. Cependant on ne
+sauroit nier, que le nombre $707$ n'est pas trop bien constaté, \& qu'il est même variable à cause de la diverse température de
+l'air. Mais ce sera une affaire à laquelle il faut avoir égard dans l'application du calcul aux expériences; \& dans le calcul
+même on regardera la quantité $c$ comme connue, sans se soucier, comment elle dépend de la grandeur \& du poids du globe. Quand
+on passe ensuite à la pratique, on cherchera par quelque expérience, quelle valeur doit être donnée à la quantité $c$ pour chaque
+globe proposé \& pour chaque état de l'air.
+
+\marg{Fig. 1.}17. Soit donc $CNAMH$ la courbe décrite par un globe dans un fluide quelconque, que $\alpha$ marque la force
+accélératrice de la gravité,
+\page[9]{329}\& que $c$ soit la quantité mentionnée, d'où dépend la résistance. Soit $A$ le point le plus haut de cette courbe,
+\& la horizontale $BAE$ la tangente à ce point; $CNA$ sera donc la partie de cette courbe, par laquelle le globe est monté, \&
+$AMH$ celle par laquelle il descend. Considerons séparément le mouvement de la montée \& de la descente, \& soit pour celle-cy
+une abscisse quelconque prise sur la horizontale $AP=x$, l'appliquée verticale qui y répond $PM=y$; \& que $v$ soit la hauteur
+duë à la vitesse du globe en $M$; de sorte que la force retardatrice de la résistance y sera $=\dfrac vc$.
+
+18. Décomposant le mouvement du corps selon les directions horizontale $AP$ \& la verticale $PM$, celui cy sera premièrement
+accéléré par la force accélératrice de la gravité $=\alpha$. Ensuite la force retardatrice de la résistance $\dfrac vc$ agissant
+selon la direction de la tangente $MT$, si nous posons l'élément de la courbe $Mm=ds$, il en résultera une force, qui s'oppose au
+mouvement horizontal, $=\dfrac{v\,dx}{c\,ds}$; \& une qui s'oppose au mouvement vertical, $=\dfrac{v\,dy}{c\,ds}$. Donc si nous
+posons l'élément du tems $=dt$, de sorte que $dt=\dfrac{ds}{\surd v}$, \& que nous prenions cet élément $dt$ pour constant, les
+principes mécaniques de l'accélération nous fourniront ces deux égalités:
+\[\frac{2ddx}{dt^2}=-\frac{v\,dx}{c\,ds}\quad\text{\&}\quad\frac{2ddy}{dt^2}=\alpha-\frac{v\,dy}{c\,ds}.\]
+
+19. Puisque $dt=\dfrac{ds}{\surd v}$, nous aurons $v=\dfrac{ds^2}{dt^2}$, d'où nos deux équations deviendront:
+\[\frac{2ddx}{dt^2}=-\frac{dx\,ds}{c\,dt^2}\quad\text{\&}\quad\frac{2ddy}{dt^2}=\alpha-\frac{dy\,ds}{c\,dt^2}\]
+\page[10]{330}Supposons de plus $dy=p\,dx$, de sorte que $p$ exprime la tangente de l'angle $PTM$, ou de l'inclinaison du
+mouvement du corps à l'horizon, \& à cause de $ds=dx\surd(1+pp)$, \& de $ddy=p\,ddx+dx\,dp$, nous aurons ces deux équations:
+\[\frac{2ddx}{dt^2}=-\frac{dx^2\surd(1+pp)}{c\,dt^2}\quad\text{\&}\quad\frac{2p\,ddx}{dt^2}+\frac{2dx\,dp}{dt^2}
+=\alpha-\frac{p\,dx^2\surd(1+pp)}{c\,dt^2}\]
+\& si nous retranchons de celle-cy la premiere multipliée par $p$, il restera $\dfrac{2dx\,dp}{dt^2}=\alpha$, ou bien
+$\alpha\,dt^2=2dx\,dp$; or la premiere donne $-\dfrac{2ddx}{dx^2}=\dfrac{\surd(1+pp)}{c}$. Enfin on aura
+\[v=\frac{dx^2(1+pp)}{dt^2}=\frac{\alpha\,dx(1+pp)}{2dp}.\]
+
+20. Parce que $2dp=\dfrac{\alpha\,dt^2}{dx}$; l'autre équation $-\dfrac{2ddx}{dx^2}=\dfrac{\surd(1+pp)}{c}$, multipliée par
+\sic{$dp$}\note{For $2dp$, as the result shows.} se réduira à celle-cy
+$-\dfrac{2\alpha\,dt^2\,ddx}{dx^3}=\dfrac{2dp\surd(1+pp)}{c}$ dont l'intégrale à cause de l'élément $dt$ constant est
+\[\frac{\alpha\,dt^2}{dx^2}=\frac{2dp}{dx}=2C+\tfrac2c\int dp\surd(1+pp)\]
+d'où nous tirons:
+\[dx=\frac{dp}{C+\frac1c\int dp\surd(1+pp)}\quad\text{\&}\quad dy=\frac{p\,dp}{C+\frac1c\int dp\surd(1+pp)}\]
+donc\quad $ds=dx\surd(1+pp)=\dfrac{dp\surd(1+pp)}{C+\frac1c\int dp\surd(1+pp)}$
+
+\noindent\page[11]{331}Ensuite à cause de $\alpha\,dt^2=2dx\,dp$, nous obtiendrons
+\[\tfrac12\alpha\,dt^2=\frac{dp^2}{C+\frac1c\int dp\surd(1+pp)}\quad\text{\&}\quad
+dt\surd\tfrac12\alpha=\frac{dp}{\surd\left(C+\frac1c\int dp\surd(1+pp)\right)}\]
+\& enfin pour la vitesse du corps nous aurons:
+\[v=\frac{\frac12\alpha(1+pp)}{C+\frac1c\int dp\surd(1+pp)}.\]
+
+21. Pour la formule intégrale $\int dp\surd(1+pp)$, qui entre dans ces expressions, il est évident qu'elle exprime un arc
+parabolique: ou bien on le pourra assigner par les logarithmes, puisque
+$\int dp\surd(1+pp)=\frac12p\surd(1+pp)+\frac12l(p+\surd(1+pp))$; prenant l'intégrale en sorte qu'il évanouisse au cas de $p=0$,
+ce qui arrive au sommet $A$ de la courbe, où la tangente est horizontale. Ainsi regardant l'inclinaison du mouvement du corps à
+l'horizon, dont la tangente est $=p$, comme connuë, pour l'endroit $M$, où cela arrive, nous pourrons déterminer l'abscisse
+$AP=x$, l'appliquée $PM=y$; l'arc $AM=s$; la hauteur duë à la vitesse en $M$, \& enfin le tems, que le corps a mis à parcourir
+l'arc $AM$.
+
+22. Posons pour la constante $C$, qui a été introduite par l'intégration, cette fraction $\dfrac nc$, \& il est clair que $n$
+désignera un nombre absolu. Ensuite mettons pour abréger $\int dp\surd(1+pp)=P$. vu que pour chaque valeur de $p$ on peut aisément
+trouver celle de $P$; \& pour la branche $AMH$, par laquelle le corps descend, nous aurons les formules suivantes:
+\begin{gather*}
+x=c\int\frac{dp}{n+P};\quad y=c\int\frac{p\,dp}{n+P};\quad s=c\int\frac{dp\surd(1+pp)}{n+\text{\sic{$p$}}}\\
+dt\surd\tfrac12\alpha=\frac{dp\surd c}{\surd(n+P)}\quad\text{ou}\quad t=\frac{\surd2c}{\surd\alpha}\int\frac{dp}{\surd(n+P)}\\
+\text{\&}\quad v=\frac{\frac12\alpha c(1+pp)}{n+P}.
+\end{gather*}
+\page[12]{332}Ces\note{In the value of $s$ above, a small $p$ is printed for $P$ under the line.} intégrales doivent être prises
+en sorte, qu'elles évanouïssent dans le cas $p=0$; d'où l'on voit que la hauteur duë à la vitesse en $A$ sera
+$=\dfrac{\alpha c}{2n}$.
+
+23. Ces mêmes formules servent aussi à exprimer la nature de l'autre branche $ANC$, que le corps aura décrite en montant; car on
+n'a qu'à prendre négative la valeur de $p$. Ainsi, si la direction du mouvement en $N$ fait avec l'horizon un angle dont la
+tangente $=p$, on aura:
+\[AQ=c\int\frac{dp}{n-P};\quad QN=c\int\frac{p\,dp}{n-P};\quad\text{\&}\ AN=c\int\frac{dp\surd(1+pp)}{n-P},\]
+le tems par l'arc $AN=\dfrac{\surd2c}{\surd\alpha}\displaystyle\int\frac{dp}{\surd(n-P)}$
+
+\noindent la hauteur duë à la vitesse en $N=\dfrac{\frac12\alpha c(1+pp)}{n-P}$.
+
+\noindent D'où l'on voit que dans la branche ascendante $ANC$ l'inclinaison de ses tangentes à l'horizon ne sauroit nulle part
+devenir si grande, qu'il fût $P>n$: \& là où $P=n$, la vitesse du corps est infinie.
+
+24. Le mouvement du corps, \& la courbe qu'il décrit $CNAMH$, dépend donc de trois constantes $\alpha$, $c$, \& $n$: dont il faut
+savoir les valeurs pour chaque cas proposé. La premiere $\alpha$ est déterminée par la gravité specifique du fluide à l'égard de
+celle du globe; \& comme elle n'entre pas dans les formules qui déterminent la nature de la courbe, on la connoitra
+indépendamment de $\alpha$: ce n'est que le tems \& la vitesse qui en dépendent. La quantité $c$ est déterminée par le diamètre
+\& le poids du globe, \& comme elle ne fait que multiplier les formules trouvées, elle ne cause aucun embarras dans le calcul. Or
+la troisième quantité $n$, qui dépend de la vitesse imprimée au corps, affecte tellement nos formules, qu'on est
+obli%
+\page[13]{333}gé d'en calculer les valeurs à part pour toutes les différentes valeurs de $n$.
+
+25. Pour déveloper mieux la nature de cette courbe, il sera bon d'avoir aussi égard au rayon de sa dévelopée qui mesure sa
+courbure dans chacun de ses points. Or on sait que posant $dy=p\,dx$, le rayon de courbure est
+$=\dfrac{dx(1+pp)\surd(1+pp)}{dp}$. Donc, puisque $\dfrac{dx}{dp}=\dfrac{c}{n+P}$ pour la branche descendante, le rayon de
+courbure en $M$ sera $=\dfrac{c(1+pp)\surd(1+pp)}{n+P}$. Or pour la branche ascendante en $N$, où est aussi $dy=p\,dx$, le rayon de
+courbure sera $=\dfrac{c(1+pp)\surd(1+pp)}{n-P}$. Ainsi là où $P=n$, \& la vitesse du corps est infinie, le rayon de courbure
+devient aussi infiniment grand: \& l'on voit que dans les deux branches, où leurs tangentes sont également inclinées à l'horizon,
+le rayon de courbure, de même que les autres quantités, $x$, $y$, $s$, $t$, \& $v$, sont plus grandes dans la branche ascendante
+que dans la descendante.
+
+26. Donc dans un milieu résistant, les deux branches de la courbe décrite par un corps, sont dissemblables, en sorte que la branche
+descendante est plus courbée que l'ascendante, \& le mouvement par celle-cy plus rapide que par celle-là. Or dans le vuide les
+deux branches sont, comme on sait, égales \& semblables, \& le mouvement aussi le même: ce que nos formules déclarent aussi
+évidemment; car pour le vuide la quantité $c$ devient infinie, de même que le nombre $n$, puisque $\dfrac{\alpha c}{2n}$ marque la
+hauteur duë à la vitesse en $A$. Donc \page[14]{334}$P$ évanouit par rapport à $n$, \& puisque $\alpha=1$, si nous posons
+$\dfrac{c}{2n}=b$; nous aurons pour le vuide:
+\[x=2bp;\quad y=bpp;\quad s=2b\int dp\surd(1+pp);\quad t=\text{\sic{$2bp$}};\]
+\& $v=b(1+pp)$, \& le rayon de courbure $=2b(1+pp)^{\frac32}$,\note{For $t=2bp$ read $t=2p\surd b$, by the formula of § 22, with
+$c=2bn$ and $\alpha=1$.} d'où il est évident, que la courbe est une parabole, \& le mouvement tel, qu'il est connu.
+
+27. C'est donc de la quantité $P=\int dp\surd(1+pp)$, que résulte la différence entre les trajectoires dans le vuide \& dans un
+fluide; \& l'on voit que cette différence sera d'autant plus grande, plus sera grande la quantité $P$ par rapport au
+\sic{nombe}\note{Nombre.} $n$. Or la quantité $P$ évanoüit au sommet $A$; \& de là de part \& d'autre elle croit avec l'angle
+$MTP$, que la tangente de la courbe fait avec l'horizon; en sorte que lorsque cet angle devient droit, la quantité $P$ sera même
+infinie. Par conséquent quelque petite que soit la résistance, la courbe $CNAMH$ s'ecarte enfin à l'infini de la parabole;
+puisqu'en continuant ses branches il doit arriver nécessairement, que la quantité $P$ devienne enfin égale au nombre $n$, quelque
+grand qu'il soit, \& qu'elle le surpasse même infiniment.
+
+28. Mais, lorsqu'on veut seulement connoitre une telle partie de la courbe comme $NAM$, que l'inclinaison des tangentes à ses
+extrémités $M$ \& $N$ soit si petite, que la quantité $P$ qui en résulte, soit fort petite par rapport au nombre $n$, alors on
+pourra trouver des approximations assés commodes pour décrire cette portion de la courbe. Car, puisque $P$ est fort petite par
+rapport à $n$, on aura $\dfrac1{n+P}=\dfrac1n-\dfrac P{nn}$ \& $\dfrac1{n-P}=\dfrac1n+\dfrac P{nn}$; \&
+$\dfrac1{\surd(n+P)}=\dfrac1{\surd n}-\dfrac{P}{2n\surd n}$; \& $\dfrac1{\surd(n-P)}=\dfrac1{\surd n}+\dfrac{P}{2n\surd n}$. Donc
+pour la branche descendante \page[15]{335}$AM$ nous aurons:
+\begin{align*}
+AP&=x=\frac cn\left(p-\frac1n\int P\,dp\right)=\frac cn\left(p-\frac1nPp+\frac1{3n}\left((1+pp)^{\frac32}-1\right)\right)\\
+PM&=y=\frac cn\left(\tfrac12pp-\frac1n\int Pp\,dp\right)
+=\frac cn\left(\tfrac12pp-\frac1{2n}Ppp-\frac1{8n}P+\frac1{8n}p(1+pp)^{\frac32}\right)\\
+AM&=s=\frac cn\left(P-\frac1n\int P\,dp\surd(1+pp)\right)=\frac cn\left(P-\frac1{2n}PP\right)
+\end{align*}
+le tems par $AM=t=\dfrac{\surd2c}{\surd\alpha n}\left(p-\dfrac1{2n}Pp+\dfrac1{6n}\left((1+pp)^{\frac32}-1\right)\right)$
+
+\noindent la hauteur duë à la vitesse en $M$, $v=\dfrac{\alpha c(1+pp)}{2n}\left(1-\dfrac Pn\right)$.
+
+\noindent Et prenant $p$ \& $P$ négatifs ces mêmes expressions serviront pour la branche ascendante $AN$.
+
+29. Or ces approximations n'auront lieu, que tandis que la quantité $P$ demeure extrémement petite par rapport au nombre $n$. Donc,
+plus le nombre $n$ sera grand, plus sera aussi grande la portion de la courbe $MAN$, qu'on connoitra au juste par le moyen de ces
+formules. Mais, dès qu'on en veut connoitre une plus grande portion, ces approximations ne sont plus d'aucune usage; \& alors,
+puisqu'il n'y a pas moyen d'intégrer les formules trouvées pour $x$, $y$, \& le tems $t$, on sera réduit à en chercher la valeur
+par la voye des quadratures. Or, avant que d'entreprendre cet ouvrage, il sera bon de remarquer quelques phènomenes, que nous
+decouvre la considération de cette courbe.
+
+30. Et d'abord je remarque, que l'arc de la courbe $AM=s$ se peut exprimer par un logarithme; car, puisque
+$dp\surd(1+pp)=dP$, on aura $s=c\displaystyle\int\frac{dP}{n+P}$, \& partant $s=c\,l\,\dfrac{n+P}{n}$, puisque en $A$ où $s=0$, il
+est $P=0$; \& cette formule est dèjà fort commode \page[16]{336}pour décrire la courbe; car calculant pour un grand nombre de
+valeurs de $p$, celle de $s$, on trouvera autant de portions de la courbe, \& sachant de chacune l'inclinaison à l'horizon, on en
+tirera aisément les portions de l'abscisse \& de l'appliquée, qui leur conviennent; lesquelles étant ajoutées ensemble donneront
+tant l'abscisse que l'appliquée entiere, qui répondent à chaque point de la courbe. Ensuite, ayant la vitesse à chaque point de la
+courbe par la formule $v=\dfrac{\frac12\alpha c(1+pp)}{n+P}$, chaque particule de la courbe divisée par $\surd v$ donnera le tems,
+que le corps met à la parcourir: \& pourvu qu'on prenne les particules de la courbe assés petites, on obtiendra assés exactement
+tant la figure de la courbe, que le mouvement du corps.
+
+31. Puisque pour la branche descendante nous venons de trouver $s=c\,l\,\dfrac{n+P}{n}$, nous voyons que cette courbe approche de
+plus en plus de la direction verticale, qu'elle n'atteint pourtant qu'à l'infini. Car l'arc $s$ ne devient infini, que lorsque
+$P$ est infini, ce qui arrive, quand $p$ est pris infini, ou que la tangente de la courbe devient verticale. Or pour la branche
+ascendante $ANC$, nous aurons l'arc $AN=-c\,l\,\dfrac{n-P}{n}=c\,l\,\dfrac{n}{n-P}$; donc cet arc sera infini, lorsque $P=n$: de là
+on obtiendra une certaine valeur pour $p$, d'où l'on connoitra l'inclinaison de la tangente de cette courbe à l'infini, qui sera
+son asymtote.
+
+32. Ayant pour la branche ascendante $v=\dfrac{\frac12\alpha c(1+pp)}{n-P}$ nous voyons qu'à l'infini où $P=n$, la vitesse du corps
+est infinie; \& qu'en montant jusqu'en $A$ elle devient continuellement plus petite; car en diminuant $p$, le numérateur
+$\frac12\alpha c(1+pp)$ en devient plus petit, \& le dénominateur $n-P$ plus grand; l'un \& l'autre contribuant à
+\page[17]{337}diminuer la vitesse. Or pour la branche descendante ayant $v=\dfrac{\frac12\alpha c(1+pp)}{n+P}$; on aura pour le
+sommet $A$, $v=\dfrac{\alpha c}{2n}$; or de là il ne s'ensuit pas, que plus le corps descend, plus aussi son mouvement sera
+accéléré; mais plutôt après que le corps aura passé par le sommet $A$, son mouvement ne laissera pas de souffrir encore quelque
+diminution, jusqu'à ce qu'il parvienne à un certain point $I$, où sa vitesse sera la plus petite.
+
+33. Ce point $I$ où le corps aura la moindre vitesse, se trouvera donc en supposant le differentiel de $\dfrac{1+pp}{n+P}$ égal à
+zéro; d'où l'on aura $2p(n+P)=(1+pp)\surd(1+pp)$. Or ayant $P=\frac12p\surd(1+pp)+\frac12l(p+\surd(1+pp))$, nous aurons
+\[2np+pl(p+\surd(1+pp))=\surd(1+pp)\]
+Comme cela arrive ordinairement fort près du point $A$, la valeur de $p$ sera fort petite, \& partant à peu près:
+
+\noindent $P=p+\frac16p^3$, \& $(1+pp)\surd(1+pp)=1+\frac32pp+\text{\sic{$\frac58$}}\,p^4$\note{For $\frac38p^4$, as rightly in the
+next line.}
+
+\noindent donc: $2np+2pp+\frac13p^4=1+\frac32pp+\frac38p^4$, où $2np=1-\frac12pp+\frac1{24}p^4$
+
+\noindent d'où, à moins que le nombre $n$ ne soit très petit, on tirera $p=\dfrac1{2n}-\dfrac1{16n^3}$ pour le point $I$; \&
+partant la hauteur duë à la plus petite vitesse en $I$ sera à peu près
+$v=\dfrac{\alpha c}{2n}\left(\dfrac{4nn+1}{4nn+2}\right)$ ou $v=\dfrac{\alpha c}{2n}\left(1-\dfrac1{4nn}\right)$.
+
+34. Depuis ce point $I$ le mouvement du corps sera de nouveau accéléré; mais quoique l'accélération continuë à l'infini, la
+vitesse ne surpassera jamais une certaine limite; car à l'infini de cette courbe où $p=\infty$, on aura
+$v=\dfrac{\frac12\alpha cpp}{P}$, puisque $n$ evanouït par rapport à $P$, dont la valeur \page[18]{338}sera aussi infinie. Mais à
+cause de $p=\infty$, le nombre $l(p+\surd(1+pp))$ quoiqu'infini, évanouït par rapport à $p\surd(1+pp)$, de sorte que dans ce cas
+$P=\frac12pp$, \& partant $v=\alpha c$; qui sera donc la hauteur duë à la vitesse, de laquelle le corps en descendant par l'arc
+$IMH$ approche de plus en plus, \& qu'il n'atteint qu'à l'infini.
+
+35. Il est aussi à remarquer, que le rayon de courbure en $M$ étant $=\dfrac{c(1+pp)^{\frac32}}{n+P}$, la plus grande courbure ne se
+trouvera pas au sommet même $A$, mais à un autre point $K$ dans l'arc descendant, qu'on trouvera par la résolution de cette
+équation
+\begin{gather*}
+3p(n+P)=(1+pp)\surd(1+pp),\ \text{ou bien}\\
+3np+\tfrac12pp\surd(1+pp)+\tfrac32pl(p+\surd(1+pp))=\surd(1+pp)
+\end{gather*}
+Donc, à moins que le nombre $n$ ne soit trés petit, il y aura à peu près $p=\dfrac1{3n}$; d'où l'on voit que ce point $K$ sera plus
+près du sommet $A$, que le point $I$, où la vitesse du corps est la plus petite.
+
+36. Mais pour la nature de la branche descendante $AMH$, c'est encore une question bien importante, si elle a une asymtote verticale
+comme $EF$, ou non? c'est à dire, si en faisant $p=\infty$ l'abscisse $x$ devient infinie, ou si elle obtient une valeur finie
+comme $AE$, qui donneroit par conséquent l'asymtote $EF$. Il s'agit donc de chercher la valeur de la formule intégrale
+$\displaystyle\int\frac{dp}{n+P}$ au cas de $p=\infty$; car pour la valeur de l'appliquée $c\displaystyle\int\frac{p\,dp}{n+P}$, il
+n'y a aucun doute, qu'elle ne devienne infinie en posant $p=\infty$. Mais aucune des méthodes, qui seroient assés propres pour nous
+marquer ces valeurs, tandis que $P$ est plus petit que $n$, ne sauroit être employée ici avec succès.
+
+\page[19]{339}37. Je crois donc, que le plus seur moyen sera de recourir à des limites, en donnant à $P$ successivement deux telles
+valeurs, dont l'une seroit trop grande \& l'autre trop petite; en sorte qu'on puisse pour l'un \& l'autre cas exprimer l'intégrale
+$\displaystyle\int\frac{dp}{n+P}$. Or il est évident que $\int dp\surd(1+pp)$, ou $P$, est toujours plus petit que
+$p\surd(1+pp)$; \& certainement plus grand que $p$ ou $p\surd(1+0pp)$. Posons donc pour avoir des limites plus proches;
+\[P=\int dp\surd(1+pp)=p\surd(1+\delta pp)\]
+\& prenant les différentiels nous aurons:
+\begin{gather*}
+\surd(1+pp)(1+\delta pp)=1+2\delta pp\quad\text{ou bien}\\
+(1-3\delta)pp+\delta(1-4\delta)p^4=0
+\end{gather*}
+d'où l'on voit, que si $\delta=\frac13$, cette formule est $<0$, \& si $\delta=\frac14$, elle est $>0$. Donc nous aurons ces deux
+limites assés approchantes:
+\[P<p\surd(1+\tfrac13pp)\quad\text{\&}\quad P>p\surd(1+\tfrac14pp)\]
+
+38. Par là nous sommes asseurés, que dans la branche descendante il y aura toujours:
+\[x>c\int\frac{dp}{n+p\surd(1+\frac13pp)}\quad\text{\&}\quad x<c\int\frac{dp}{n+p\surd(1+\frac14pp)}\]
+Dévelopons donc ces deux limites, \& pour qu'une seule opération y suffise, posons
+$x=c\displaystyle\int\frac{dp}{n+p\surd(1+\delta pp)}$, \& soit pour dégager l'irrationalité $\surd(1+\delta pp)=p\surd\delta+q$, \&
+nous aurons $p=\dfrac{1-qq}{2q\surd\delta}$; $\surd(1+\delta pp)=\dfrac{1+qq}{2q}$, \&
+$p\surd(1+\delta pp)=\dfrac{1-q^4}{4qq\surd\delta}$ de plus $dp=-\dfrac{dq(1+qq)}{2qq\surd\delta}$, \& partant:
+\[x=-2c\int\frac{dq(1+qq)}{1+4nqq\surd\delta-q^4}.\]
+
+39. Ce dénominateur ayant deux facteurs réels, posons les $ff+qq$ \& $gg-qq$; \& on aura $ffgg=1$ \& $gg-ff=4n\surd\delta$
+\page[20]{340}ou bien $ff=\dfrac1{gg}$ \& $4n\surd\delta=\dfrac{g^4-1}{gg}$. De là notre expression deviendra:
+\[x=-2c\left(\frac{1-ff}{ff+gg}\int\frac{dq}{ff+qq}+\frac{1+gg}{ff+gg}\int\frac{dq}{gg-qq}\right)\]
+\begin{center}\& prenant les intégrales:\end{center}
+\[x=\frac{-2c(1-ff)}{f(ff+gg)}\,\mathrm{A\,tang}\,\frac qf-\frac{c(1+gg)}{g(ff+gg)}\,l\frac{g+q}{g-q}+\text{Const.}\]
+Or puisque $x=0$; lorsque $p=0$ \& partant $q=1$, nous aurons:\note{In the next formula read
+$\mathrm{A\,tang}\frac1f-\mathrm{A\,tang}\frac qf$: the minus sign is misplaced and $g$ printed for $f$.}
+\[x=\frac{2c(1-ff)}{f(ff+gg)}\left(\mathrm{A\,tang}\,\frac1f\;\text{\sic{$\mathrm{A}-\mathrm{tang}\,\dfrac qg$}}\right)
++\frac{c(1+gg)}{g(ff+gg)}\,l\frac{(g+1)(g-q)}{(g-1)(g+q)}\]
+ou bien à cause de $f=\dfrac1g$;
+\[x=\frac{2cg(gg-1)}{1+g^4}(\mathrm{A\,tang}\,g-\mathrm{A\,tang}\,gq)+\frac{cg(1+gg)}{1+g^4}\,l\frac{(g+1)(g-q)}{(g-1)(g+q)}\]
+
+40. Maintenant on n'a qu'à poser $q=0$, pour avoir le cas de $p=\infty$; \& l'abscisse qui répond à l'arc infini $AMH$ sera
+\[AE=\frac{2cg(gg-1)}{1+g^4}\,\mathrm{A\,tang}\,g+\frac{cg(1+gg)}{1+g^4}\,l\frac{g+1}{g-1}\]
+où il faut remarquer que $gg=2n\surd\delta+\surd(1+4\delta nn)$. Donc prenant $\delta=\frac13$, nous aurons
+$gg=2n\surd\frac13+\surd(1+\frac43nn)$ \& partant l'intervalle $AE$ sera ou plus grand ou plus petit que cette expression
+\[\frac{2cg(gg-1)}{1+g^4}\,\mathrm{A\,tang}\,g+\frac{cg(1+gg)}{1+g^4}\,l\frac{g+1}{g-1}\]
+selon qu'on prenne
+\begin{align*}
+&\text{ou}\quad gg=2n\surd\tfrac13+\surd(1+\tfrac43nn)\\
+&\text{ou}\quad gg=n+\surd(1+nn)
+\end{align*}
+\page[21]{341}41. Lorsque $n$ est un nombre très grand, $g$ en sera un aussi, \& $\mathrm{A\,tang}\,g$ deviendra
+$=\dfrac\pi2$, prenant $\pi$ pour la mesure de deux angles droits: donc à cause de $l\dfrac{g+1}{g-1}=\dfrac2g$, notre formule sera
+$\dfrac{\pi c}{g}+\dfrac{2c}{gg}$.\note{The second term should fall away. Euler puts $\frac\pi2$ for $\mathrm{A\,tang}\,g$, which is
+$\frac\pi2-\frac1g$ to the order kept here; the first member of the formula then gives $-\frac{2c}{gg}$ besides
+$\frac{\pi c}g$, and this cancels the $\frac{2c}{gg}$ of the logarithm. The limits below are therefore
+$\frac{\pi c\surd\surd3}{2\surd n}$ and $\frac{\pi c\surd2}{2\surd n}$ without second terms. For $n=100$ the formula of § 40 gives
+$0{,}20593\,c$ and $0{,}22116\,c$; the limits printed here give $0{,}21539\,c$ and $0{,}23214\,c$, those without the second terms
+$0{,}20673\,c$ and $0{,}22214\,c$ ($AE$ itself is $0{,}22055\,c$).} Donc ayant ou $gg=4n\surd\frac13$ ou $gg=2n$; les limites entre
+lesquels l'intervalle $AE$ est compris, seront
+\[\frac{\pi c\surd\surd3}{2\surd n}+\frac{c\surd3}{2n}\quad\text{\&}\quad\frac{\pi c\surd2}{2\surd n}+\frac cn\]
+Mais, lorsque $n$ est une fraction très petite, nous aurons, ou $gg=1+2n\surd\frac13$, ou $gg=1+n$; donc à cause de
+$\mathrm{A\,tang}\,1=\dfrac\pi4$ les limites de l'intervalle $AE$ seront:
+\[\frac{\pi nc}{2\surd3}+c\,l\,\frac{2\surd3}{n}\quad\text{\&}\quad\frac{\pi nc}{4}+c\,l\,\frac4n\]
+
+\sic{43.}\note{For 42; the next section is also numbered 43.} La courbe trajectoire donc dans un fluide aura deux asymtotes, l'une
+verticale qui est convergente avec la branche descendante, \& l'autre inclinée à l'horizon, pour la branche ascendante, \& qui
+sera tellement inclinée à l'horizon, que posant la tangente de l'inclinaison $=p$, on aura $P=n$, ou
+\[n=\tfrac12p\surd(1+pp)+\tfrac12l(p+\surd(1+pp))\]
+Pour le cas du vuide cette derniere asymtote devient aussi verticale, de même que la premiere, \& l'une \& l'autre sera infiniment
+éloignée du sommet $A$. Or pour trouver le point $L$, où l'asymtote de la branche ascendante coupe la ligne horizontale $BAE$,
+posant $P=n$, on aura
+\[AL=x-\frac{y\,dx}{dy}=c\left(\int\frac{dp}{n-P}-\frac1p\int\frac{p\,dp}{n-P}\right)\]
+
+43. Après ces remarques générales, venons au fait pour voir, comment on pourroit tirer quelque fruit des formules trouvées pour
+\page[22]{342}la pratique. Et d'abord il est évident qu'on ne sauroit se passer d'une Table, qui réprésente pour chaque valeur de
+$p$ celle de $P$. Donc, puisque $p$ exprime la tangente de l'angle d'inclinaison de la courbe à l'horizon, posons cet angle
+$=\varphi$, de sorte que $p=\operatorname{tang}\varphi$; \& à cause de $\surd(1+pp)=\operatorname{sec.}\varphi$, nous aurons:
+\begin{align*}
+P&=\tfrac12\operatorname{tang}\varphi\cdot\operatorname{sec.}\varphi
++\tfrac12l(\operatorname{tang}\varphi+\operatorname{sec.}\varphi)\ \text{ou bien}\\
+P&=\tfrac12\operatorname{tang}\varphi\cdot\operatorname{sec.}\varphi+\tfrac12l\operatorname{tang}(45°+\tfrac12\varphi)
+\end{align*}
+où il faut prendre les logarithmes hyperboliques de la tangente des angles $45°+\frac12\varphi$, qu'on trouve dans l'Ouvrage de
+Neper sur les logarithmes.
+
+44. C'est donc le contenu de la Table premiere, où la premiere colomne renferme tous les angles d'inclinaison à l'horizon de degré
+en degré depuis $0°$ jusqu'à $90°$: la seconde colomne en contient les tangentes, qui sont les valeurs de la lettre $p$. La
+troisième colomne fournit les valeurs de la formule $\operatorname{tang}\varphi\cdot\operatorname{sec.}\varphi$ ou de
+$p\surd(1+pp)$, \& la quatrième celles de la formule $l\operatorname{tang}(45°+\frac12\varphi)$, ou de $l(p+\surd(1+pp))$; qui est
+la même que la Table des degrés des latitudes croissantes dans l'Hydrographie. Enfin la cinquième colomne contient les valeurs
+correspondantes de la formule intégrale $P=\int dp\surd(1+pp)$, dont nous avons besoin dans nos expressions.
+
+45. Or, pour connoitre les courbes, qu'un corps peut décrire dans un fluide, il faut remarquer, qu'il y en a une infinité
+d'especes differentes, qui sont déterminées par les diverses valeurs du nombre $n$. Car, tandis que le nombre $n$ demeure le même,
+les courbes seront toujours semblables entr'elles, ou bien de la même espece, quelle que soit la difference entre les quantités
+$\alpha$ \& $c$; puisque celles-cy n'entrent dans le calcul, que pour déterminer la grandeur de la courbe, sans en changer
+l'espece, \& outre cela le mouvement même du corps.
+
+46. Le caractère de ces diverses especes sera l'angle $OLB$, dont l'asymtote de la branche ascendante est inclinée à l'horizon. Pour
+connoitre cet angle, on n'a qu'à chercher la valeur du nombre $n$ dans \page[23]{343}la cinquième colomne de notre table, \& la
+premiere colomne indiquera cet angle. Ainsi, si $n=0$, l'angle $OLB$ évanouïra, ou bien l'asymtote $OL$ sera horizontale; \& le
+sommet $A$ se trouvera à l'infini. \marg{Fig.\ \supplied{2}.}Dans ce cas donc la branche ascendante de la courbe évanouït, \& le
+corps descendra toujours, en approchant de plus en plus de l'autre asymtote verticale $EF$: ce sera donc la premiere espece des
+trajectoires décrites dans un fluide.
+
+47. Pour les autres especes, on les aura en donnant à $n$ des valeurs affirmatives. Or, quoique le nombre soit infini, il sera bon
+pour la pratique d'en fixer un certain nombre en donnant à l'angle $OLB$ des valeurs, qui croissent de $5$ à $5$ degrés.
+\marg{Fig. 1.}Ainsi la seconde espece sera, si $n=0,0876001$, où l'angle $OLB$ devient de $5$ degrés. Voilà donc les diverses
+especes, qu'on pourroit établir.
+\begin{center}\small\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{c|r|l||c|r|l}
+Espece.&\shortstack{L'angle\\$OLB$}&\shortstack{valeur du\\nombre $n$}&Espece.&\shortstack{L'angle\\$OLB$}&\shortstack{valeur du\\nombre $n$}\\[4pt]
+1&0°&0,0000000&10&45°&\phantom01,1477934\\
+2&5\phantom°&0,0876001&11&50\phantom°&\phantom01,432362\\
+3&10\phantom°&0,1772365&12&55\phantom°&\phantom01,822067\\
+4&15\phantom°&0,2711218&13&60\phantom°&\phantom0\sic{2,390330}\\
+5&20\phantom°&0,3718537&14&65\phantom°&\phantom03,290396\\
+6&25\phantom°&0,4826944&15&70\phantom°&\phantom04,884250\\
+7&30\phantom°&0,6079863&16&75\phantom°&\phantom08,223570\\
+8&35\phantom°&0,7538161&17&80\phantom°&17,54793\\
+9&40\phantom°&0,9291380&18&85\phantom°&\sic{67,12291}
+\end{tabular}\end{center}
+\noindent\note{The values of $n$ are those of $P$ in the table of pp. 350--352. Computed again they are right but for two:
+for 60° read $2{,}390530$, for 85° $67{,}13822$ (for 75° $8{,}223563$).}L'espece suivante ou la dix-neuvième renfermeroit les cas, où le globe est lancé verticalement en haut: or, puisque ces cas sont
+suffisamment expliqués ailleurs, je n'en tiendrai pas compte ici.
+
+48. On pourroit encore établir autant d'especes, en donnant à $n$ les mêmes valeurs, mais prises négativement; mais, puisque dans
+\page[24]{344}ces cas les courbes sont destituées de la branche ascendante, elles ne sauroient avoir lieu, que lorsque le globe
+seroit d'abord lancé en bas. Or, comme dans l'Artillerie il n'arrive guères souvent, qu'on baisse les canons ou les mortiers au
+dessous de l'horizon, il seroit superflu de calculer ces especes; \& puisque la direction des canons \& mortiers est toujours, ou
+horizontale, ou élevée au dessus de l'horizon, on peut même se passer de la premiere espece, vu qu'elle n'a jamais lieu dans la
+pratique.
+
+49. Le plus sur moyen de calculer chacune \sic{des ces}\note{For « de ces ».} especes sera de partager toute la courbe en
+plusieurs morceaux, \& d'en calculer chacun à part: car alors on n'aura qu'à rassembler les calculs de tous ces morceaux. Soit
+donc $Mm$ un tel morceau de la courbe, \& soit la tangente de l'inclinaison en $M=p$ \& en $m=q$: \& posant $\int dq\surd(1+qq)=Q$,
+de même que $\int dp\surd(1+pp)=P$; on aura $AM=c\,l\,\dfrac{n+P}{n}$ \& $Am=c\,l\,\dfrac{n+Q}{n}$; donc la portion de l'arc $Mm$
+sera $=c\,l\,\dfrac{n+Q}{n+P}$. Ensuite prenant un milieu entre les inclinaisons en $M$ \& $m$, qui soit $=\eta$, on aura pour la
+portion de l'abcisse qui répond à cet arc $Pp=c\,\operatorname{cos}\eta\cdot l\,\dfrac{n+Q}{n+P}$; \& pour la portion de l'appliquée
+$pm-PM=c\,\operatorname{sin}\eta\cdot l\,\dfrac{n+Q}{n+P}$; pourvu \sic{que que}\note{Que, printed twice.} la difference entre $p$
+\& $q$ soit assés petite.
+
+50. Ensuite pour le mouvement même du corps, la hauteur duë à la vitesse en $M$ sera $=\dfrac{\frac12\alpha c(1+pp)}{n+P}$, \& en
+$m=\dfrac{\frac12\alpha c(1+qq)}{n+Q}$. Prenant donc un milieu entre les vitesses, qu'on tire de ces formules, qui soit $=\surd u$,
+le tems, que le corps employe à
+\page[25]{345}parcourir l'espace $Mm$ sera $=\dfrac{Mm}{\surd u}$. Ou bien on prendra un milieu entre les valeurs
+$\dfrac{\surd(1+pp)}{\surd(n+P)}$ \& $\dfrac{\surd(1+qq)}{\surd(n+Q)}$ qui soit $=\mu$, \& à cause de
+$\surd u=\mu\surd\frac12\alpha c$, le tems par l'arc $Mm$ sera
+$=\dfrac{\surd2c}{\surd\alpha}\cdot\dfrac1\mu\,l\,\dfrac{n+Q}{n+P}$. Et pour avoir ce tems exprimé en minutes secondes; soit $g$ la
+hauteur par laquelle un corps tombe dans une seconde, \& le nombre des secondes sera
+$=\dfrac{\surd c}{\surd2\alpha g}\cdot\dfrac1\mu\,l\,\dfrac{n+Q}{n+P}$. On pourra de la même maniere exprimer les vitesses par
+l'espace, qu'elles sont capables de parcourir dans une seconde, \& sur ce pied la vitesse en $M$ est
+$=\surd2\alpha cg\cdot\dfrac{\surd(1+pp)}{\surd(n+P)}$.
+
+51. Quoiqu'on dût ici prendre les logarithmes hyperboliques, on peut pourtant se servir des logarithmes communs, pourvu qu'on
+multiplie ensuite les coëfficiens de ces termes par le nombre $2,302585092994$, dont le logarithme commun est $=0,3622156$. Ainsi,
+en se servant des logarithmes communs, un arc quelconque de la courbe sera $2,302585\,c\cdot l\,\dfrac{n+Q}{n+P}$, \& ce
+coëfficient conviendra aussi aux abscisses \& appliquées. Ensuite la vitesse en $M$ sera exprimée par l'espace
+$\surd2\alpha cg\cdot\dfrac{\surd(1+pp)}{\surd(n+P)}$, qui se parcourt dans une seconde avec cette vitesse; \& le tems par l'arc
+$Mm$ sera de
+\[\frac{2,302585\surd c}{\surd2\alpha g}\cdot\frac1\mu\,l\,\frac{n+Q}{n+P}\ \text{secondes,}\]
+où $\mu$ est la valeur moyenne entre $\dfrac{\surd(1+pp)}{\surd(n+P)}$ \& $\dfrac{\surd(1+qq)}{\surd(n+Q)}$ \page[26]{346}\& $g$
+marque la hauteur, d'où un corps tombe dans une seconde dans le vuide, \& on sait que $g=15,625$ pieds de Rhin.
+
+52. Sur ce pied je calculerai une Table pour l'espece douzième où $n=1,822067$, qui contiendra deux parties l'une pour la branche
+ascendante $ANC$, l'autre pour la branche descendante $AMH$; elle pourra servir de modele pour calculer pareillement des Tables
+semblables pour les autres especes; \& à l'aide de $18$ Tables de cette forme on sera en état de résoudre toutes les questions, qui
+peuvent se rencontrer dans l'Artillerie.
+
+53. Par le moyen de cette Table, qui est calculée de $5$ à $5$ degrés, on construira aisément la forme de la trajectoire de la
+douzième \marg{Fig. 3.}espece; comme elle est exprimée dans la troisième figure. Et lorsqu'on sait la valeur de la quantité $c$ \&
+de $\alpha$, on connoitra par cette Tabelle la vitesse du corps dans chaque point de la courbe, \& encore le tems, par chaque partie
+de la courbe. Ainsi, si la direction, ou l'élévation du canon ou du mortier est donnée, d'où l'on tire le globe, on cherchera
+l'élévation dans la premiere colomne de la table pour la branche ascendante, \& la colomne V\me{} montrera la vitesse, qui doit être
+imprimée au globe, pour qu'il décrive une trajectoire de la douzième éspece.
+
+54. Prenons pour exemple une bombe, dont le diamètre soit $\frac12$ pied, \& le poids de $64$ livres, ou bien égal au poids de $\frac9{10}$ pied cubique d'eau. Ayant donc $d=\frac12$ \&
+$e^3=\frac9{10}$, nous aurons (15) $c=707\cdot\frac{18}5=\text{\sic{$2544$}}$ pieds;\note{$707\cdot\frac{18}5=2545\frac15$; $2544$
+is used in the sequel.} \& pour $\alpha$ nous prendrons l'unité. Que cette bombe soit jettée sous une élévation de $45°$ en $C$, \&
+pour qu'elle décrive une trajectoire de la XII\me{} espece, il faut que sa vitesse en $C$ soit de $1,7222525\cdot\surd2\alpha gc$
+pieds par seconde, ou qu'elle soit capable de parcourir avec cette vitesse un espace de \sic{$434\frac9{10}$}\note{The table gives $1{,}7222525\cdot\surd(2\cdot15{,}625\cdot2544)=485{,}6$, not $434{,}9$. The slip
+is only in this product: the velocity at the summit, $208\frac89$, the lengths and the times of §§ 55, 56 are those of the table, and belong to
+an initial velocity of $485{,}6$ feet. With $434{,}9$ feet and 45° one has $n=1{,}9885$, between the twelfth species and the
+thirteenth.} pieds par seconde. Quand sa vitesse seroit plus grande, la trajectoire appartiendroit à une espece anterieure; mais, si elle étoit
+plus petite, à une \page[27]{347}espece suivante; \& dans ces cas il faudroit avoir calculées les Tables de ces autres especes.
+
+55. Supposons donc que la vitesse initiale de la bombe en $C$ soit de \sic{$434\frac9{10}$} pieds par seconde, \& qu'elle soit jettée
+sur une plaine horizontale, où elle retombe en $E$. Soit le sommet en $A$, d'où l'on baisse la perpendiculaire $AD$, \& la Table pour
+la branche ascendante nous donnera
+\begin{center}
+\begin{tabular}{@{}l@{\quad}l@{\ }r@{\ }l}
+l'intervalle&$CD=AB$&$=2139,2$&pieds\\
+la hauteur&$AD$&$=1234,8$&pieds\\
+la courbe même&$CA$&$=2529,0$&pieds\\
+la vitesse au sommet&$A$&$=208\frac89$&pieds par seconde\\
+le tems de la montée par&$CA$&$=8,18$&secondes.
+\end{tabular}\end{center}
+
+56. Pour la branche descendante il faut chercher par interpolation le point où l'appliquée est $=0,2108126$ dans la Table pour cette
+branche, \& on voit que cela arrive entre $60°$ \& $65°$, \& précisément à $60°,13'$. Ainsi la bombe tombera en $E$ sur l'horizon sous
+un angle de $60°,13'$: Or de là on trouvera
+\begin{center}
+\begin{tabular}{@{}l@{\quad}l@{\ }r@{\ }l}
+l'intervalle&$DE$&$=1640,1$&pieds\\
+la courbe&$AE$&$=2153,6$&pieds\\
+la vitesse en&$E$&$=275\frac23$&pied par seconde\\
+le tems de la descente par&$AE$&$=9,50$&secondes
+\end{tabular}\end{center}
+\noindent\note{The interpolation is right. Exact integration of the motion ($c=2544$, initial velocity $485{,}6$ at 45°) gives
+$CD=2135{,}6$, $AD=1239{,}1$, $CA=2529{,}0$, $8{,}185$ seconds; $DE=1641{,}0$, $AE=2157{,}8$, the angle at $E$ $60°\,18'$, the velocity there $275{,}9$,
+$9{,}525$ seconds; $CE=3776{,}6$ feet in $17{,}71$ seconds. The table is thus good to three feet in the range.} Ainsi la bombe restera dans l'air pendant $17,68$ ou $17\frac23$ secondes, \& l'amplitude du jet sera $CE=3779\frac13$ pieds. Cet
+Exemple sera suffisant à montrer l'usage de ces Tables dans la resolution de toute sorte de problèmes, qu'on propose ordinairement
+dans l'Artillerie.
+
+\clearpage
+\page[28]{348}\begin{center}{\large\textsc{Espece XII.}}\\[2pt] Pour \sic{le} branche ascendante\note{La branche.}\end{center}
+\begin{center}\footnotesize\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{4pt}
+\begin{tabular}{c|r|r|r|r|r}
+\shortstack{Inclin.\\en $N$}&\shortstack{L'arc\\$AN$}&\shortstack{L'abscisse\\$AQ$}&\shortstack{L'appliquée\\$QN$}&\shortstack{La vitesse en\\$N$}&\shortstack{Le tems par $AN$}\\[3pt]
+&$=2,302585c$&$=2,302585c$&$=2,302585c$&$=\surd2\alpha gc$&$=\frac{2,302585\surd c}{\surd2\alpha g}$\\[3pt]
+&mult.\ par&mult.\ par&mult.\ par&mult.\ par&mult.\ par\\\hline
+0°&0,0000000&0,0000000&0,0000000&0,7408247&0,0000000''\\
+&213983&213779&9334&213820&284763\\\hline
+5&0,0213983&0,0213779&0,0009334&0,7622067&0,0284763\\
+&230448&228477&30080&295427&296594\\\hline
+10&0,0444431&0,0442256&0,0039414&0,7917494&0,0581357\\
+&\sic{255349}&249296&55268&395510&314747\\\hline
+15&0,0699780&0,0691552&0,0094682&0,8313004&0,0896104\\
+&291646&278148&87699&523866&340273\\\hline
+20&0,0991426&0,0969700&0,0182381&0,8836870&0,1236377\\
+&345303&319018&132142&697094&376196\\\hline
+25&0,1336729&0,1288718&0,0314523&0,9533964&0,1612573\\
+&426536&\sic{377472}&196952&945651&426723\\\hline
+30&0,1763265&0,1666190&0,0511475&1,0479615&0,2039296\\
+&555745&468711&298602&\sic{1331725}&499521\\\hline
+35&0,2319010&0,2134901&0,0810077&1,1811330&0,2538817\\
+&778564&617676&473960&2003240&609504\\\hline
+40&0,3097574&0,2752577&0,1284037&1,3814570&0,3148321\\
+&1219806&899335&824089&3407955&790812\\\hline
+45&0,4317380&0,3651912&0,2108126&1,7222525&0,3939133\\
+&2381005&1608581&1755460&7698425&1149287\\\hline
+50&0,6698385&0,5260493&0,3863586&2,4920950&0,5088420\\
+\end{tabular}\end{center}
+\noindent\note{The table was computed again by the method of §§ 49--51 (steps of 5°, with the middle inclination, common logarithms, the
+velocity in the time taken so that $\frac1\mu$ is the mean of the two reciprocals) and, for the size of the error of method, by exact
+integration. The sums of the differences are right, except that the difference 1331725 of the velocities from 30° to 35° must be 1331715. Two
+differences are wrong: the arc from 10° to 15° is $0{,}0255247$, not $0{,}0255349$ (so that all the arcs from 15° on, and with them the
+abscisses and appliquées by a like fraction of that step, are about a hundred units of the last place too great); the abscisse from 25° to 30° is
+$0{,}0378344$, not $0{,}0377472$ (so that the abscisses from 30° on are $0{,}000087$ too small). At 45° the exact integration gives
+$0{,}4317283$, $0{,}3645775$, $0{,}2115375$, $1{,}7222531$, $0{,}3939854$; at 50° $0{,}6698276$, $0{,}5243256$, $0{,}3879929$, $2{,}4920924$,
+$0{,}5089672$.}
+
+\clearpage
+\page[29]{349}\begin{center}{\large\textsc{Espece XII.}}\quad Pour la branche descendante.\end{center}
+\begin{center}\footnotesize\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{4pt}
+\begin{tabular}{c|r|r|r|r|r}
+\shortstack{Inclin.\\en $M$}&\shortstack{L'arc\\$AM$}&\shortstack{L'abscisse\\$AP$}&\shortstack{L'appliquée\\$PM$}&\shortstack{La vitesse \\en $M$}&\shortstack{Le tems par $M$}\\[3pt]
+&$=2,302585c$&$=2,302585c$&$=2,302585c$&$=\surd2\alpha gc$&$=\frac{2,302585\surd c}{\surd2\alpha g}$\\[3pt]
+&mult.\ par&mult.\ par&mult.\ par&mult.\ par&mult.\ par\\\hline
+0°&0,000000&0,0000000&0,0000000&0,7408247&0,0000000\\
+&203933&203739&8895&$-$\,144229&277997\\\hline
+5&0,0203933&0,0203739&0,0008895&0,7264018&0,0277997\\
+&199209&197505&26002&$-$\,82616&275814\\\hline
+10&0,0403142&0,0401244&0,0034897&0,7181402&0,0553811\\
+&199299&194575&43136&$-$\,25702&278019\\\hline
+15&0,0602441&0,0595819&0,0078033&0,7155700&0,0831830\\
+&204125&194677&61381&$+$\,28920&284687\\\hline
+20&0,0806566&0,0790496&0,0139414&0,7184620&0,1116517\\
+&214049&197755&81913&83320&296214\\\hline
+25&0,1020615&0,0988251&0,0221327&0,7267940&0,1412731\\
+&229898&203922&106155&139390&313328\\\hline
+30&0,1250513&0,1192173&0,0327482&0,7407330&0,1726059\\
+&253104&213465&135993&198950&337196\\\hline
+35&0,1503617&0,1405638&0,0463475&0,7606280&0,2063255\\
+&285969&226875&174086&263895&369608\\\hline
+40&0,1789586&0,1632513&0,0637561&0,7870175&0,2432863\\
+&332130&244872&224384&336125&413278\\\hline
+45&0,2121716&0,1877385&0,0861945&0,8206300&0,2846141\\
+&397389&268470&292985&417430&472492\\\hline
+50&0,2519105&0,2145855&0,1154930&0,8623730&0,3318633\\
+&491194&299018&389688&509230&553474\\\hline
+55&0,3010299&0,2444873&0,1544618&0,9132960&0,3872107\\
+&629347&338148&530786&611670&667116\\\hline
+60&0,3639646&0,2783021&0,2075404&0,9744630&0,4539223\\
+&841010&388335&745985&720310&832818\\\hline
+65&0,4480656&0,3171356&0,2821389&1,0464940&0,5372041\\
+&1178537&451007&1088830&825390&1084230\\\hline
+70&0,5659193&0,3622363&0,3910219&1,1290330&0,6456271\\
+&1754921&527715&1673697&900010&1495880\\\hline
+75&0,7414114&0,4150078&0,5583916&1,2190340&0,7952151\\
+&2851538&617186&2783950&894400&2257818\\\hline
+80&1,0265652&0,4767264&0,8367866&1,3084740&1,0209969\\
+&5513732&719686&5466560&733500&4100500\\\hline
+85&1,5779384&0,5486950&1,3834426&1,3818240&1,4310469\\
+\end{tabular}\end{center}
+\noindent\note{Computed again in the same way. All the sums are right. The steps next to 60° and the last one, to 85°, carry the errors of
+$P$ at 60° and at 85° in the subsidiary table (see there): with the right $P$ the arcs of the steps 55°--60°, 60°--65° and 80°--85° are
+$0{,}0629555$, $0{,}0840802$, $0{,}5514696$, the velocity at 60° $0{,}9744399$ and at 85° $1{,}3816704$. The error of the method itself is greater
+in the last steps: exact integration gives at 60° $AP=0{,}2779500$, $PM=0{,}2077349$, time $0{,}4540062$, and at 85° $0{,}5430435$,
+$1{,}3843600$, $1{,}4274583$.}
+
+\clearpage
+\page[30]{350}\begin{center}\textsc{Table} Subsidiaire.\end{center}
+\begin{center}\small\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{r|r|r|r|r}
+ang.\ $\varphi$&$p=\operatorname{tang}\varphi$&$\operatorname{tag}\varphi\operatorname{sec.}\varphi$&$l\operatorname{tg}(45°+\frac12\varphi)$&$P$\\[3pt]
+0°&0,0000000&0,0000000&0,0000000&0,0000000\\\hline
+1&0,0174551&0,0174577&0,0174541&0,0174559\\
+2&0,0349208&0,0349420&0,0349136&0,0349278\\
+3&0,0524078&0,0524797&0,0523838&0,0524318\\
+4&0,0699268&0,0700976&0,0698698&0,0699837\\
+5&0,0874887&0,0878229&0,0873773&0,0876001\\\hline
+6&0,1051042&0,1056832&0,1049116&0,1052974\\
+7&0,1227846&0,1237068&0,1224783&0,1230926\\
+8&0,1405408&0,1419220&0,1400823&0,1410022\\
+9&0,1583844&0,1603587&0,1577296&0,1590442\\
+10&0,1763270&0,1790471&0,1754259&0,1772365\\\hline
+11&0,1943803&0,1980185&0,1931766&0,1955976\\
+12&0,2125566&0,2173052&0,2109876&0,2141464\\
+13&0,2308682&0,2369410&0,2288650&0,2329030\\
+14&0,2493280&0,2569609&0,2468144&0,2518877\\
+15&0,2679492&0,2774014&0,2648421&0,2711218\\\hline
+16&0,2867454&0,2983010&0,2829544&0,2906277\\
+17&0,3057307&0,3197000&0,3011576&0,3104288\\
+18&0,3249197&0,3416408&0,3194582&0,3305495\\
+19&0,3443276&0,3641680&0,3378626&0,3510153\\
+20&0,3639702&0,3873290&0,3563784&0,3718537\\\hline
+21&0,3838640&0,4111741&0,3750122&0,3930932\\
+22&0,4040262&0,4357564&0,3937709&0,4147637\\
+23&0,4244748&0,4611325&0,4126623&0,4368974\\
+24&0,4452287&0,4873633&0,4316947&0,4595290\\
+25&0,4663077&0,5145136&0,4508752&0,4826944\\\hline
+26&0,4877326&0,5426522&0,4702126&0,5064324\\
+27&0,5095254&0,5718538&0,4897151&0,5307845\\
+28&\sic{0,5417094}&0,6021983&0,5093921&0,5557952\\
+29&0,5543091&0,6337714&0,5292525&0,5815120\\
+30&0,5773503&0,6666666&0,5493059&0,6079863\\\hline
+\end{tabular}\end{center}
+\noindent\note{Every entry of this table (pp. 350--352) was computed again. At 28° read 0,5317094. Elsewhere on this page the last figure is right to three units.}
+
+\clearpage
+\page[31]{351}\begin{center}\textsc{Table} Subsidiaire.\end{center}
+\begin{center}\small\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{r|r|r|r|r}
+ang.\ $\varphi$&$p=\operatorname{tang}\varphi$&$\operatorname{tag}\varphi\operatorname{sec.}\varphi$&$l\operatorname{tg}(45°+\frac12\varphi)$&$P$\\[3pt]
+30°&0,5773503&0,6666666&0,5493059&0,6079863\\\hline
+31&0,6008606&0,7009840&0,5695625&0,6352732\\
+32&0,6248694&0,7368323&0,5900326&0,6634325\\
+33&0,6494076&0,7743300&0,6107273&0,6925287\\
+34&0,6745085&0,8136044&0,6316578&0,7226311\\
+35&0,7002075&0,8547958&0,6528363&0,7538161\\\hline
+36&0,7265425&0,8980560&0,6742752&0,7861656\\
+37&0,7535541&0,9435520&0,6959879&0,8197699\\
+38&0,7812856&0,9914657&0,7179875&0,8547266\\
+39&0,8097840&1,0419980&0,7402898&0,8911439\\
+40&\sic{,08390996}&1,0953666&0,7629093&0,9291380\\\hline
+41&0,8692867&1,1518160&0,7858627&0,9688398\\
+42&0,9004040&1,2116130&0,8091670&1,0103900\\
+43&0,9325151&1,2750535&0,8328403&1,0539469\\
+44&0,9656888&1,3424655&0,8569026&1,0996840\\
+45&1,0000000&1,4142136&0,8813732&1,1477934\\\hline
+46&1,0355303&1,4907040&0,9062752&1,1984896\\
+47&1,0723687&1,5723920&0,9316313&1,2520116\\
+48&1,1106125&1,6597842&0,9574664&1,3086253\\
+49&1,1503684&1,7534530&0,9838076&1,3686303\\
+50&1,1917536&1,8540400&1,0106827&1,4323614\\\hline
+51&1,2348972&1,9622710&1,0381231&1,5001970\\
+52&1,2799416&2,0789700&1,0661613&1,5725657\\
+53&1,3270448&2,2050705&1,0948332&1,6499519\\
+54&1,376\supplied{3}819&2,3416410&1,1241768&\sic{1,7329189}\\
+55&1,428\supplied{1}480&2,4899000&1,1542341&1,8220670\\\hline
+56&1,4825610&2,6512520&1,1850503&1,9181512\\
+57&1,5398650&2,8273130&1,2166746&2,0219938\\
+58&1,6003345&3,0199590&1,2491603&2,1345596\\
+59&1,6642795&3,2313720&1,2825662&2,2569691\\
+60&1,7320508&3,4641020&\sic{1,3165572}&\sic{2,3903296}\\\hline
+\end{tabular}\end{center}
+\noindent\note{At 40° the comma stands before the nought. The figures supplied at 54° and 55° did not print. At 54° read $P=1{,}7329089$, half
+the sum of the two columns before it. At 60° $l\operatorname{tang}75°$ is $1{,}3169579$, not 1,3165572, and so $P=2{,}3905298$; the wrong value was used in
+the table of p. 343 and in that of the descending branch. The fourth column is too small by up to six units of the last place.}
+
+\clearpage
+\page[32]{352}\begin{center}\textsc{Table} Subsidiaire.\end{center}
+\begin{center}\small\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{r|r|r|r|r}
+Ang.\ $\varphi$&$p=\operatorname{tang}\varphi$&$\operatorname{tang}\varphi\operatorname{sec.}\varphi$&$l\operatorname{tg}(45°+\frac12\varphi)$&$P$\\[3pt]
+60°&1,7320508&3,464102&\sic{1,3165572}&\sic{2,390330}\\\hline
+61&1,8040478&3,721147&1,3524042&2,536776\\
+62&1,8807265&4,006050&1,3889854&2,697518\\
+63&1,9626105&\sic{4,323721}&1,4267876&2,874904\\
+64&2,0503038&4,677095&1,4659075&3,071501\\
+65&2,1445069&5,074337&1,5064535&3,290396\\\hline
+66&2,2460368&5,522093&1,5485467&3,535320\\
+67&2,3558524&6,029344&1,5923233&3,810834\\
+68&2,4750869&6,607161&1,6379381&4,122549\\
+69&2,6050891&7,269313&1,6855678&4,477441\\
+70&2,7474774&8,033085&1,7354146&4,884250\\\hline
+71&2,9042109&8,920438&1,7877114&5,354075\\
+72&3,0776835&9,959592&1,8427293&5,901161\\
+73&3,2708526&11,187310&1,9007861&6,544048\\
+74&3,4874144&12,652184&1,9622566&7,307220\\
+75&3,7320508&14,419540&2,0275887&8,223570\\\hline
+76&4,0107809&16,578823&2,0973231&9,338073\\
+77&4,3314759&19,255193&2,1721209&10,713657\\
+78&4,7046301&22,628020&2,2528019&12,440411\\
+79&5,1445540&26,961800&2,3403999&14,651100\\
+80&5,6712818&32,65962&2,4362452&17,54793\\\hline
+81&6,3137515&40,36036&2,5420894&21,45123\\
+82&7,1153697&51,12605&2,6603052&26,89318\\
+83&8,1443464&66,82850&2,7942178&34,81136\\
+84&9,5143645&91,02174&2,9486992&\sic{46,93522}\\
+85&11,4300520&\sic{131,11452}&3,1313001&\sic{67,12291}\\\hline
+86&14,300666&205,0084&3,3546723&104,1815\\
+87&19,081137&364,5898&3,6425320&184,1162\\
+88&28,636253&820,5348&4,0481241&412,2915\\
+89&57,289962&3282,639&4,7413471&1643,690\\
+89°\,30'&114,58865&13131,06&5,4345129&6568,250\\
+89°\,44'&214,85762&46164,31&6,0631256&23085,19\\
+89°\,52'&429,71757&184657,7&6,7562739&92332,30\\
+89°\,56'&859,43630&738631,4&7,4494211&369319,4\\
+89°\,58'&1718,8732&2954526,&8,1425680&1477267,\\
+\end{tabular}\end{center}
+\noindent\note{At 63° read 4,323021; $P$ is right. At 84° read $P=46{,}98522$, half the sum. At 85° $\operatorname{tang}\varphi\operatorname{sec.}\varphi$ is
+$131{,}14514$, not 131,11452, and so $P=67{,}13822$. The fourth column is too small by up to 35 units of the last place. The last
+two numbers of the last line are printed with a comma and no decimals.}
+
+\end{document}

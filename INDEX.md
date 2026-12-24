@@ -162,6 +162,7 @@
 | [214](transcripts/E214/E214.tex) | Principes de la trigonométrie sphérique tirés de la méthode des plus grands et plus petits | Mém. Acad. Berlin 9 (1755) | 223–257 | Claude, 2026-12-24 | 18 | 1 |
 | [215](transcripts/E215/E215.tex) | Élémens de la trigonométrie sphéroïdique tirés de la méthode des plus grands et plus petits | Mém. Acad. Berlin 9 (1755) | 258–293 | Claude, 2026-12-24 | 21 | 0 |
 | [216](transcripts/E216/E216.tex) | Examen d'une controverse sur la loi de réfraction des rayons de différentes couleurs par rapport à la diversité des milieux transparens par lesquels ils sont transmis | Mémoires de l’académie des sciences de Berlin 9 (1755) | 294–309 | Claude (API), 2026-12-22 | 7 | 3 |
+| [217](transcripts/E217/E217.tex) | Recherches sur la véritable courbe que décrivent les corps jettés dans l'air ou dans un autre fluide quelconque | Mém. Acad. Berlin 9 (1755) | 321–352 | Claude, 2026-12-24 | 33 | 0 |
 | [218](transcripts/E218/E218.tex) | Brief von L. Euler an E. Pontoppidan vom 11. Mai 1754 | Bullet. d. sc. mathem. 32 (1879) | 26–32 | Claude (API), 2026-12-22 | 0 | 0 |
 | [220](transcripts/E220/E220.tex) | Réflexions sur un problème de geométrie traité par quelques geométres et qui est néanmoins impossible | Mémoires de l'académie des sciences de Berlin [10] (1756) | 173–199 | Claude (API), 2026-12-22 | 6 | 4 |
 | [221](transcripts/E221/E221.tex) | Recherches physiques sur la diverse réfrangibilité des rayons de lumière | Mémoires de l'académie des sciences de Berlin [10] (1756) | 200–226 | Claude (API), 2026-12-22 | 5 | 1 |
@@ -171,6 +172,7 @@
 | [230](transcripts/E230/E230.tex) | Elementa doctrinae solidorum | Novi Comm. Acad. Petrop. 4 (1758) | 109–140 | Claude, 2026-12-24 | 5 | 0 |
 | [231](transcripts/E231/E231.tex) | Demonstratio nonnullarum insignium proprieatatum, quibus solida hedris planis inclusa sunt praedita | Novi Comm. Acad. Petrop. 4 (1758) | 140–Tab. III | Claude (API), 2026-12-22 | 2 | 3 |
 | [232](transcripts/E232/E232.tex) | De motu corporum coelestium a viribus quibuscunque perturbato | Novi Comm. Acad. Petrop. 4 (1758) | 161–196 | Claude, 2026-12-24 | 11 | 1 |
+| [234](transcripts/E234/E234.tex) | Expériences pour déterminer la réfraction de toutes sortes de liqueurs transparentes | Mém. Acad. Berlin 12 (1758) | 235–266 | Claude, 2026-12-24 | 14 | 0 |
 | [235](transcripts/E235/E235.tex) | Sur l'action des scies | Mémoires de l'académie des sciences de Berlin 12 (1758) | 267–Tab. III | Claude (API), 2026-12-22 | 15 | 6 |
 | [238](transcripts/E238/E238.tex) | Sur la force des colonnes | Mém. Acad. Berlin 13 (1759) | 252–282 | Claude, 2026-12-24 | 29 | 23 |
 | [241](transcripts/E241/E241.tex) | Demonstratio theorematis Fermatiani omnem numerum primum formae 4n+1 esse summam duorum quadratorum | Novi Comment. Acad. Petrop. 5 (1760) | 3–13 | Claude (API), 2026-12-22 | 2 | 2 |
