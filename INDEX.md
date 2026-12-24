@@ -128,6 +128,7 @@
 | [190](transcripts/E190/E190.tex) | Consideratio quarumdam serierum, quae singularibus proprietatibus sunt praeditae | Novi Comment. Acad. Petrop. 3 (1750/1), 1753 | 86–108 | Claude (API), 2026-12-22 | 18 | 12 |
 | [192](transcripts/E192/E192.tex) | Solutio problematis geometrici | Novi Comment. Acad. Petrop. 3 (1753) | 224–Tab. IV | Claude (API), 2026-12-22 | 6 | 1 |
 | [193](transcripts/E193/E193.tex) | De perturbatione motus planetarum ab eorum figura non sphaerica oriunda | Novi Comm. Acad. Petrop. 3 (1753) | 235–253 (238–239, 244–245 not in the scan) | Claude, 2026-12-24 | 22 | 4 |
+| [194](transcripts/E194/E194.tex) | De machinis in genere | Novi Comm. Acad. Petrop. 3 (1753) | 254–285 | Claude, 2026-12-24 | 27 | 0 |
 | [195](transcripts/E195/E195.tex) | De motu tautochrono pendulorum compositorum | Novi Commentarii Acad. Petrop. 3 (1753) | 286–Tab. V | Claude (API), 2026-12-22 | 13 | 2 |
 | [196](transcripts/E196/E196.tex) | Emendatio laternae magicae ac microscopii solaris | Novi Commentarii Acad. Petrop. 3 (1750/1), 1753 | 363–Tab. VIII | Claude (API), 2026-12-22 | 15 | 2 |
 | [197](transcripts/E197/E197.tex) | Harmonie entre les principes généraux de repos et de mouvement de M. de Maupertuis | Mém. Acad. Berlin 7 (1753) | 169–198 | Claude, 2026-12-24 | 28 | 6 |
@@ -146,6 +147,7 @@
 | [220](transcripts/E220/E220.tex) | Réflexions sur un problème de geométrie traité par quelques geométres et qui est néanmoins impossible | Mémoires de l'académie des sciences de Berlin [10] (1756) | 173–199 | Claude (API), 2026-12-22 | 6 | 4 |
 | [221](transcripts/E221/E221.tex) | Recherches physiques sur la diverse réfrangibilité des rayons de lumière | Mémoires de l'académie des sciences de Berlin [10] (1756) | 200–226 | Claude (API), 2026-12-22 | 5 | 1 |
 | [224](transcripts/E224/E224.tex) | Avertissement | Mém. Acad. Berlin 10 (1756) | 346 | Claude, 2026-12-22 | 2 | 0 |
+| [228](transcripts/E228/E228.tex) | De numeris, qui sunt aggregata duorum quadratorum | Novi Comm. Acad. Petrop. 4 (1758) | 3–40 | Claude, 2026-12-24 | 13 | 0 |
 | [230](transcripts/E230/E230.tex) | Elementa doctrinae solidorum | Novi Comm. Acad. Petrop. 4 (1758) | 109–140 | Claude, 2026-12-24 | 5 | 0 |
 | [231](transcripts/E231/E231.tex) | Demonstratio nonnullarum insignium proprieatatum, quibus solida hedris planis inclusa sunt praedita | Novi Comm. Acad. Petrop. 4 (1758) | 140–Tab. III | Claude (API), 2026-12-22 | 2 | 3 |
 | [235](transcripts/E235/E235.tex) | Sur l'action des scies | Mémoires de l'académie des sciences de Berlin 12 (1758) | 267–Tab. III | Claude (API), 2026-12-22 | 15 | 6 |
@@ -171,6 +173,7 @@
 | [275](transcripts/E275/E275.tex) | Annotationes in locum quendam Cartesii ad circuli quadraturam spectantem | Novi Commentarii Acad. Petrop. 8 (1763) | 157–168 | Claude (API), 2026-12-22 | 4 | 6 |
 | [277](transcripts/E277/E277.tex) | Principia theoriae machinarum | Novi Comm. Acad. Petrop. 8 (1763) | 230–253 | Claude (API), 2026-12-22 | 2 | 2 |
 | [278](transcripts/E278/E278.tex) | De motu et attrutu lentium dum super catinis poliuntur | Novi Comm. Acad. Petrop. 8 (1763) | 254–Tab. V | Claude (API), 2026-12-22 | 6 | 10 |
+| [279](transcripts/E279/E279.tex) | De resolutione formularum quadraticarum indeterminatarum per numeros integros | Novi Comm. Acad. Petrop. 9 (1764) | 3–39 | Claude, 2026-12-24 | 27 | 0 |
 | [280](transcripts/E280/E280.tex) | De progressionibus arcuum circularium, quorum tangentes secundum certam legem procedunt | Novi Comm. Acad. Petrop. 9 (1764) | 40–52 | Claude (API), 2026-12-22 | 7 | 18 |
 | [281](transcripts/E281/E281.tex) | Specimen algorithmi singularis | Novi commentarii academiae scientiarum Petropolitanae 9 (1764) | 53–69 | Claude (API), 2026-12-22 | 8 | 3 |
 | [282](transcripts/E282/E282.tex) | De resolutione aequationum cuiusvis gradus | Novi Comm. Acad. Petrop. 9 (1764) | 70–98 | Claude, 2026-12-24 | 31 | 3 |
