@@ -104,6 +104,7 @@
 | [107](transcripts/E107/E107.tex) | Extract of a letter to the Rev. Mr. Cha. Wetstein, concerning the discoveries of the Russians on the north-east coast of Asia | Phil. Trans. 44 (1748) | 421–423 | Claude, 2026-12-22 | 1 | 1 |
 | [108](transcripts/E108/E108.tex) | De observatione inclinationis magneticae dissertatio | Pièces qui ont remporté le prix de l'Acad. roy. des sciences (1748), Prix 1743 | 63–96 | Claude, 2026-12-24 | 6 | 0 |
 | [109](transcripts/E109/E109.tex) | Dissertatio de magnete | Pièces qui ont remporté le prix de l'Acad. roy. des sciences (1748), Prix 1744 | 1–47 | Claude, 2026-12-24 | 7 | 1 |
+| [110](transcripts/E110/) | Scientia navalis seu tractatus de construendis ac dirigendis navibus | Pars prior, Petropoli, typis Academiae scientiarum (1749) | 1–444 | Claude, 2026-12-24 | 448 | 6 |
 | [111](transcripts/E111/) | Scientia navalis, pars posterior | Petropoli, typis Academiae scientiarum (1749) | 1–534 | Claude, 2026-12-24 | 328 | 9 |
 | [112](transcripts/E112/E112.tex) | Recherches sur le mouvement des corps célestes en général | Mém. Acad. Berlin 3 (1749) | 93–143 | Claude, 2026-12-24 | 52 | 2 |
 | [113](transcripts/E113/E113.tex) | Méthode pour trouver les vrais momens tant des nouvelles que des pleines lunes | Mémoires de l'académie des sciences de Berlin 3 (1749) | 154–173 | Claude (API), 2026-12-22 | 26 | 13 |
