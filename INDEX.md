@@ -199,6 +199,7 @@
 | [209](transcripts/E209/E209.tex) | Essai d'une explication physique des couleurs engendrées sur des surfaces extrémement minces | Mémoires de l'académie des sciences de Berlin [8], (1752), 1754 | 262–282 | Claude (API), 2026-12-22 | 2 | 3 |
 | [210](transcripts/E210/E210.tex) | Letters relating to a Theorem of Mr. Euler, of the Royal Academy of Sciences at Berlin, and F.R.S., for correcting the Aberrations in the Object-Glasses of refracting Telescopes | Philosophical Transactions (London) 48:1 (1754) | 287–296 | Claude (API), 2026-12-22 | 16 | 0 |
 | [211](transcripts/E211/E211.tex) | Problema, ad cujus solutionem Geometræ invitantur; Theorema, ad cujus demonstrationem Geometræ invitantur | Nova acta eruditorum 1754 | 40 | Claude, 2026-12-22 | 0 | 0 |
+| [212](transcripts/E212/) | Institutiones calculi differentialis | Petropoli, Academia Imperialis Scientiarum (1755) | 1–880 | Claude, 2026-12-24 | 455 | 15 |
 | [213](transcripts/E213/E213.tex) | Remarques sur les memoires precedens de M. Bernoulli | Mémoires de l'académie des sciences de Berlin [9] (1755) | 196–222 | Claude (API), 2026-12-22 | 10 | 1 |
 | [214](transcripts/E214/E214.tex) | Principes de la trigonométrie sphérique tirés de la méthode des plus grands et plus petits | Mém. Acad. Berlin 9 (1755) | 223–257 | Claude, 2026-12-24 | 18 | 1 |
 | [215](transcripts/E215/E215.tex) | Élémens de la trigonométrie sphéroïdique tirés de la méthode des plus grands et plus petits | Mém. Acad. Berlin 9 (1755) | 258–293 | Claude, 2026-12-24 | 21 | 0 |
