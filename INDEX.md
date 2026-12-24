@@ -330,6 +330,7 @@
 | [372](transcripts/E372/E372.tex) | Annotatio quarundam cautelarum in investigatione inaequalitatum quibus corpora coelestia in motu perturbantur observandarum | Novi Comm. Acad. Petrop. 13 (1769) | 159–201 | Claude, 2026-12-24 | 10 | 2 |
 | [373](transcripts/E373/E373.tex) | Investigatio accuratior phaenomenorum quae in motu terrae diurno a viribus coelestibus produci possunt | Novi Comm. Acad. Petrop. 13 (1769) | 202–241 | Claude, 2026-12-24 | 19 | 0 |
 | [374](transcripts/E374/E374.tex) | De aequilibrio et motu corporum flexuris elasticis iunctorum | Novi Comm. Acad. Petrop. 13 (1769) | 259–304 | Claude, 2026-12-24 | 10 | 0 |
+| [375](transcripts/E375/E375.tex) | Sectio prima de statu aequilibrii fluidorum | Novi Comm. Acad. Petrop. 13 (1769) | 305–416 | Claude, 2026-12-24 | 22 | 0 |
 | [376](transcripts/E376/E376.tex) | Considérations sur les difficultés qu'on rencontre dans l'exécution des verres objectifs délivrés de toute confusion | Mémoires de l'académie des sciences de Berlin 18 (1769) | 117–142 | Claude (API), 2026-12-22 | 10 | 1 |
 | [377](transcripts/E377/E377.tex) | Recherches sur les télescopes à réflexion et les moyens de les perfectionner | Mém. Acad. Berlin 18 (1769) | 143–184 | Claude, 2026-12-24 | 42 | 1 |
 | [378](transcripts/E378/E378.tex) | Recherches sur un autre construction des télescopes à réflexion | Mémoires de l'académie des sciences de Berlin 18 (1769) | 185–Pl. VI | Claude (API), 2026-12-22 | 2 | 2 |
