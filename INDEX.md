@@ -490,6 +490,7 @@
 | [527](transcripts/E527/E527.tex) | Coniectura circa naturam aeris, pro explicandis phaenomenis in atmosphaera observatis | Acta Acad. Petrop. 1779: I (1782) | 162–187 | Claude, 2026-12-24 | 13 | 1 |
 | [528](transcripts/E528/E528.tex) | Annotatio in praecendentem dissertationem. | Acta Acad. Petrop. 1779: I (1782) | 201–202 | Claude (API), 2026-12-22 | 0 | 0 |
 | [529](transcripts/E529/E529.tex) | Theoria parallaxeos, ad figuram terrae sphaeroidicam accommodata | Acta Acad. Petrop. 1779: I (1782) | 241–278 | Claude, 2026-12-24 | 33 | 2 |
+| [530](transcripts/E530/) | Recherches sur une nouvelle espèce de quarrés magiques | Verh. Zeeuwsch Genootschap Vlissingen 9 (1782) | 85–239 | Claude, 2026-12-24 | 68 | 3 |
 | [532](transcripts/E532/E532.tex) | De serie Lambertina plurimisque eius insignibus proprietatibus | Acta Acad. Petrop. 1779: II (1783) | 29–51 | Claude (API), 2026-12-22 | 13 | 4 |
 | [533](transcripts/E533/E533.tex) | De motu oscillatorio pendulorum ex filo tenso dependentium | Acta Acad. Petrop. 1779: II (1783) | 95–105 | Claude (API), 2026-12-22 | 6 | 0 |
 | [534](transcripts/E534/E534.tex) | Dilucidationes super aliquot casus aequilibrii difficiliores | Acta Acad. Petrop. 1779: II (1783) | 106–115 | Claude (API), 2026-12-22 | 3 | 0 |
