@@ -150,6 +150,7 @@
 | [220](transcripts/E220/E220.tex) | Réflexions sur un problème de geométrie traité par quelques geométres et qui est néanmoins impossible | Mémoires de l'académie des sciences de Berlin [10] (1756) | 173–199 | Claude (API), 2026-12-22 | 6 | 4 |
 | [221](transcripts/E221/E221.tex) | Recherches physiques sur la diverse réfrangibilité des rayons de lumière | Mémoires de l'académie des sciences de Berlin [10] (1756) | 200–226 | Claude (API), 2026-12-22 | 5 | 1 |
 | [224](transcripts/E224/E224.tex) | Avertissement | Mém. Acad. Berlin 10 (1756) | 346 | Claude, 2026-12-22 | 2 | 0 |
+| [226](transcripts/E226/E226.tex) | Principes généraux du mouvement des fluides | Mém. Acad. Sci. Berlin 11 (1757) | 274–315 | Claude, 2026-12-24 | 28 | 0 |
 | [228](transcripts/E228/E228.tex) | De numeris, qui sunt aggregata duorum quadratorum | Novi Comm. Acad. Petrop. 4 (1758) | 3–40 | Claude, 2026-12-24 | 13 | 0 |
 | [230](transcripts/E230/E230.tex) | Elementa doctrinae solidorum | Novi Comm. Acad. Petrop. 4 (1758) | 109–140 | Claude, 2026-12-24 | 5 | 0 |
 | [231](transcripts/E231/E231.tex) | Demonstratio nonnullarum insignium proprieatatum, quibus solida hedris planis inclusa sunt praedita | Novi Comm. Acad. Petrop. 4 (1758) | 140–Tab. III | Claude (API), 2026-12-22 | 2 | 3 |
@@ -166,6 +167,7 @@
 | [253](transcripts/E253/E253.tex) | De problematibus indeterminatis quae videntur plus quam determinata | Novi Comm. Acad. Petrop. 6 (1761) | 85–114 | Claude, 2026-12-24 | 12 | 2 |
 | [254](transcripts/E254/E254.tex) | De expressione integralium per factores | Novi Comm. Acad. Petrop. 6 (1761) | 115–154 | Claude, 2026-12-24 | 46 | 10 |
 | [255](transcripts/E255/E255.tex) | Solutio generalis quorundam problematum Diophantaeorum quae vulgo nonnisi solutiones speciales admittere videntur | Novi Comm. Acad. Petrop. 6 (1761) | 155–184 | Claude, 2026-12-24 | 36 | 7 |
+| [258](transcripts/E258/E258.tex) | Principia motus fluidorum | Novi Comm. Acad. Petrop. 6 (1761) | 271–311 | Claude, 2026-12-24 | 35 | 0 |
 | [259](transcripts/E259/E259.tex) | De motu et reactione aquae per tubos mobiles transfluentis | Novi Comment. Acad. Petrop. 6 (1756/7), 1761 | 312–Tab. V | Claude (API), 2026-12-22 | 11 | 6 |
 | [262](transcripts/E262/E262.tex) | Theoremata circa residua ex divisione potestatum relicta | Novi Comm. Acad. Petrop. 7 (1761) | 49–82 | Claude, 2026-12-24 | 10 | 4 |
 | [264](transcripts/E264/E264.tex) | Demonstratio theorematis et solutio problematis in actis erud. Lipsiensibus propositorum | Novi Comm. Acad. Petrop. 7 (1761) | 128–162 | Claude, 2026-12-24 | 23 | 1 |

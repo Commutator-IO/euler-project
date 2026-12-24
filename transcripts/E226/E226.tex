@@ -1,0 +1,902 @@
+% Transcription — Leonhard Euler, E226, « Principes généraux du mouvement des fluides », Mémoires de l'académie des
+% sciences de Berlin 11 (1755, publ. 1757), pp. 274–315; Opera Omnia II.12, pp. 54–91 (Euler Archive page, read 2026-12-24).
+% From the scan of the original printing: Euler Archive,
+% https://scholarlycommons.pacific.edu/euler-works/226/ (archives/E226.pdf, 42 PDF pages: PDF p. n = p. n+273; order and
+% numbers checked on the running heads; no page missing). The plate (figures 1 to 4) is not in the scan.
+% Pass: Claude, 2026-12-24 — first pass, unchecked against the scan by a human.
+% Normalised: long s; words broken across lines and pages joined; the open beta (ϐ) as \beta; the figures 0 and 1 as
+% figures. Capitals upright in the formulas, as printed. The velocity of §§. XXXIII, LX–LXV is printed with the ligature ȣ
+% and set so. Accents are uneven in the print (considérer / considére, coordonnèes, densite) and kept.
+% Checked with sympy, exact: the rotation of §§. XXX–XXXII; the example of §. XLVII; the tube of §§. LIV–LVII; the example
+% of §. LVIII; §§. LX–LXVI. By hand: the other formulas. All right except for what follows.
+% Not checked: the figures; the Opera Omnia text and the translations.
+% Slips that seem Euler's own:
+% – p. 313, §. LXV: q = s f:S, with S the integral of s(dx/alpha − ȣ dt) for constant y and z, does not satisfy the equation
+%   of continuity of §. LXIII (counterexample in the note); alpha y − beta x and alpha z − gamma x should be kept constant.
+% – p. 310, §. LX: the factor ȣ is wanting in the terms in L, M, N of X, Y, Z and of O; no effect for a constant density.
+% – p. 309, §. LVIII: the elements with y = 0 or with z = 0 are said to stay at rest; only those with y + z = 0 do.
+% – p. 278, §. VIII: "n'est pas incompressible" for "n'est pas compressible".
+% Misprints kept with sic, with a note: pp. 277, 278, 281 (three), 283, 287, 288 (two), 289, 295, 297, 298 (two), 300, 304,
+% 305, 306, 308, 309 (four), 312, 313 (two).
+% Scan: page images of 600 x 743 pixels only; the text is legible throughout.
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\enestrom{226}
+\worktitle{Principes généraux du mouvement des fluides}
+\source{Mémoires de l'académie des sciences de Berlin 11 (1757)}
+\pages{274}{315}
+% Capitals upright in formulas, as printed.
+\makeatletter
+\@tfor\eu@l:=ABCDEFGHIJKLMNOPQRSTUVWXYZ\do{%
+  \expandafter\DeclareMathSymbol\expandafter{\eu@l}{\mathalpha}{operators}{\expandafter`\eu@l}}
+\makeatother
+\newcommand{\D}[2]{\left(\dfrac{d#1}{d#2}\right)}          % the partial derivative, as printed
+\newcommand{\DD}[2]{\left(\dfrac{d.\,#1}{d#2}\right)}      % the same, of a product
+\newcommand{\ou}{\text{\normalfont\eulersymbols ȣ}}        % the letter of the velocity
+\babelprovide[import]{french}
+\setlength{\jot}{6pt}
+\setlength{\lineskip}{3pt}
+\setlength{\lineskiplimit}{2pt}
+\allowdisplaybreaks
+\raggedbottom\vfuzz=1.5pt
+\emergencystretch=3em
+\begin{document}
+\selectlanguage{french}
+\page[1]{274}\begin{center}
+{\LARGE PRINCIPES GÉNÉRAUX}\\[4pt]
+{\large DU MOUVEMENT DES FLUIDES.}\\[4pt]
+{\small PAR} M. EULER.\\[8pt]
+I.
+\end{center}
+
+\noindent AYant établi dans mon Mémoire précedent les principes de l'équilibre des fluides le plus généralement, tant à
+l'égard de la diverse qualité des fluides, que des forces qui y puissent agir; je me propose de traiter sur le même pied
+le mouvement des fluides, \& de rechercher les principes géneraux, sur lesquels toute la science du mouvement des fluides
+est fondée. On comprend aisément que cette matiere est beaucoup plus difficile, \& qu'elle renferme des recherches
+incomparablement plus profondes: cependant j'espère d'en venir aussi heureusement à bout, de sorte que s'il y reste des
+difficultés, ce ne sera pas du côté du méchanique, mais uniquement du côté de l'analytique: cette science n'étant pas
+encore portée à ce degré de perfection, qui seroit nécessaire pour déveloper les formules analytiques, qui renferment les
+principes du mouvement des fluides.
+
+II. Il s'agit donc de découvrir les principes, par lesquels on puisse déterminer le mouvement d'un fluide, en quelque
+état qu'il se trouve, \& par quelques forces qu'il soit sollicité. Pour cet effet examinons en détail tous les articles,
+qui constituent le sujet de nos recherches, \& qui renferment les quantités tant connues qu'inconnues. Et d'abord la
+nature du fluide est supposée connue, dont il faut considérer les diverses especes: le fluide est donc, ou incompressible,
+ou compressible. S'il n'est pas susceptible de compression, il faut distinguer deux cas, l'un où toute la masse est
+composée de parties homogenes, dont la densité est partout \& demeure toujours la même, \page[2]{275}l'autre où elle est
+composée de parties héterogenes; \& ici on doit savoir la densité de chaque espece, \& la proportion du mêlange. Si le
+fluide est compressible, \& que sa densité soit variable, il faut connoitre la loi, selon laquelle son élasticité dépend
+de la densité; si c'est uniquement de la densité, que l'élasticité depend, ou encore d'une autre qualité, comme de la
+chaleur, qui est propre à chaque particule du fluide, au moins pour chaque instant du tems.
+
+III. On doit aussi supposer, que l'état du fluide dans un certain tems soit connu, \& que je nommerai l'état primitif du
+fluide: cet état étant quasi arbitraire, il faut premièrement connoitre la disposition des particules, dont le fluide est
+composé, \& le mouvement qui leur aura été imprimé, à moins que dans l'état primitif le fluide n'ait été en repos.
+Cependant le mouvement primitif n'est pas entièrement arbitraire, tant la continuité que l'impénétrabilité du fluide y
+mettent une certaine limitation, que je rechercherai dans la suite. Mais souvent on ne connoit rien d'un état primitif;
+comme lorsqu'il s'agit de déterminer le mouvement d'une riviere; \& alors les recherches se bornent pour l'ordinaire à
+trouver l'état permanent, auquel le fluide parviendra enfin sans subir de nouveaux changemens. Or, ni cette circonstance,
+ni l'état primitif, ne changent rien dans les recherches qu'on aura à entreprendre, \& le calcul demeurera toujours le
+même: ce n'est que dans les intégrations, où il y faut avoir égard pour déterminer les constantes, que chaque integration
+amene.
+
+IV. En troisième lieu, il faut compter parmi les données les forces externes, à la sollicitation desquelles le fluide est
+assujetti: je nomme ici ces forces externes, pour les distinguer des forces intestines, dont les particules du fluide
+agissent les unes sur les autres, vû que celles-cy font le principal objet des recherches à faire ensuite. On peut donc
+supposer, que le fluide ne soit sollicité par aucune force externe, ou seulement par la gravité naturelle, qu'on regarde
+partout comme de la même quantité, \& même direction. Or, pour rendre les recherches plus \page[3]{276}générales, je
+considérerai le fluide sollicité par des forces quelconques, soit qu'elles soient dirigées vers un ou plusieurs centres,
+soit qu'elles suivent, tant par rapport à leur quantité qu'à leur direction, une autre loi quelconque. De ces forces on ne
+connoit immédiatement que leurs actions accélératrices, sans avoir égard aux masses sur lesquelles elles agissent. Je
+n'introduirai donc dans le calcul que les forces accélératrices, d'où il sera aisé de tirer les véritables forces
+motrices, en multipliant celles-là en chaque cas par les masses, qui en reçoivent la sollicitation.
+
+V. Passons maintenant aux articles, qui contiennent ce qui est inconnu. Or, pour connoitre bien le mouvement, dont le
+fluide sera porté, il faut déterminer pour chaque instant \& pour chaque lieu, tant le mouvement que la pression du fluide
+qui s'y trouve: \& si le fluide est compressible, il en faut outre cela definir la densité, en connoissant la-dite autre
+qualité, qui avec la densité concourt à déterminer l'élasticité; laquelle étant contrebalancée par la pression du fluide,
+lui doit être estimée égale, tout comme dans le cas d'équilibre, où j'ai dévelopé plus soigneusement ces idées. On voit
+donc que le nombre des quantités, qui entrent dans la recherche du mouvement, est beaucoup plus grand, que dans le cas
+d'équilibre, puisqu'il faut introduire des lettres, qui marquent le mouvement de chaque particule, \& que toutes ces
+quantités peuvent varier avec le tems. Donc, outre les lettres qui déterminent la situation de chaque point, qu'on peut
+concevoir dans la masse fluide, on doit aussi en faire entrer une, qui marque le tems déjà écoulé, \& qui par sa
+variabilité puisse être appliquée à chaque tems proposé.
+
+\figureplace{Fig.~1 (named in the margin; the plate is not in the scan): the axes $OA$, $OB$, $OC$, the point $Z$ with its
+coordinates $OX=x$, $XY=y$, $YZ=z$, and the directions $ZP$, $ZQ$, $ZR$}
+
+VI. Soit donc écoulé après un état primitif le tems $=t$, \& que maintenant le fluide se trouve dans un état \&
+mouvement, qu'il faut chercher. Quel que soit l'espace que le fluide occupe à présent, je commence par considérer un point
+quelconque $Z$, qui se trouve dans la masse fluide; \& pour faire entrer dans le calcul la situation de ce point $Z$, je
+le rapporte à trois axes fixes, $OA$, $OB$, \& $OC$, \page[4]{277}perpendiculaires entr'eux au point $O$, \& donnés de
+position. Que les deux axes $OA$ \& $OB$ se trouvent dans le plan, que la Planche représente, \& le troisième $OC$ y soit
+perpendiculaire. Qu'on tire donc du point $Z$ au plan $AOB$ la perpendiculaire $ZY$, \& du point $Y$ à l'axe $OA$ la
+normale $YX$ pour avoir les trois coordonnées: $OX=x$, $XY=y$, \& $YZ=z$, paralleles à nos trois axes. Pour chaque point
+conçu dans la masse fluide, ces trois coordonnèes $x$, $y$, \& $z$, auront des valeurs déterminées, \& en donnant à ces
+trois coordonnées successivement toutes les valeurs possibles, tant positives que négatives, on parcourra tous les points
+de l'espace infini, \& partant aussi ceux, qui se trouvent dans l'\sic{epace},\note{For \emph{espace}.} que le fluide
+occupe à chaque instant.
+
+VII. En second lieu, je considére les forces accélératrices, qui agissent dans l'instant présent sur la particule du
+fluide, qui se trouve en $Z$; or, quelles que soient ces forces, on les peut toujours réduire à trois, qui agissent
+suivant les trois directions $ZP$, $ZQ$, \& $ZR$, paralleles à nos trois axes $OA$, $OB$, \& $OC$. En prenant donc l'unité
+pour marquer la force accélératrice de la gravité naturelle, soient $P$, $Q$, \& $R$, les forces accélératrices, qui
+agissent sur le point $Z$ suivant les directions $ZP$, $ZQ$, \& $ZR$; \& ces lettres $P$, $Q$, \& $R$, marqueront des
+nombres absolus. S'il y a toujours les mêmes forces, qui agissent dans le même point de l'espace $Z$, les quantités $P$,
+$Q$, \& $R$, seront exprimées par des certaines fonctions des trois coordonnées $x$, $y$ \& $z$; mais en cas que les
+forces variassent aussi avec le tems $t$, elles renfermeront encore le tems $t$. Or je suppose ces fonctions connuës,
+puisqu'on doit compter les forces sollicitantes parmi les quantités connuës, soit qu'elles dépendent uniquement des
+variables $x$, $y$, $z$, ou encore du tems $t$.
+
+VIII. Que $r$ exprime maintenant la chaleur au point $Z$, ou cette autre qualité, qui outre la densité influë sur
+l'élasticité, au cas que le fluide soit compressible, \& $r$ doit aussi être considérée comme une fonction des trois
+variables $x$, $y$, $z$, \& du tems $t$, puisqu'il
+\page[5]{278}pourroit arriver, qu'elle changeât avec le tems dans le même point $Z$ de l'espace; on pourra donc regarder
+cette fonction comme connuë. Soit ensuite pour le tems présent la densité de la particule du fluide, qui se trouve en $Z$,
+$=q$, marquant par l'\sic{uuité}\note{For \emph{unité}.} la densité d'une certaine matiere homogene, dont je me servirai
+pour mesurer les pressions par des hauteurs, comme je l'ai expliqué plus amplement dans mon Mémoire sur l'équilibre des
+fluides. Soit donc aussi pour le tems présent la pression du fluide au point $Z$ exprimée par la hauteur $=p$, qui
+marquera donc aussi l'élasticité; \& puisque la nature du fluide est supposée connuë, on saura le rapport, que la hauteur
+$p$ tient aux quantités $q$ \& $r$. Or $p$ \& $q$ seront de même des fonctions des quatre variables $x$, $y$, $z$, \& $t$,
+mais inconnuës; mais quand le fluide n'est pas \sic{incompressible},\note{The sense requires \emph{compressible}: it is
+in the incompressible fluid that the pressure does not depend on the density, and that the quality $r$ does not enter
+(§. V).} la pression $p$ est indépendante de la densité $q$, \& l'autre qualité $r$ n'entre point du tout en
+considération.
+
+IX. Enfin, quel que soit le mouvement, qui convient à l'instant présent à l'élément du fluide, qui se trouve en $Z$, il
+pourra aussi être décomposé suivant les directions $ZP$, $ZQ$, \& $ZR$, paralleles à nos trois axes. Soient donc $u$, $v$,
+\& $w$ les vitesses de ce mouvement décomposé selon les trois directions $ZP$, $ZQ$, \& $ZR$, \& il est clair que ces
+trois quantités doivent aussi être considérées comme des fonctions des quatre variables $x$, $y$, $z$, \& $t$. Car ayant
+trouvé la nature de ces fonctions, si l'on met le tems $t$ constant, on connoitra par la variabilité des coordonnées $x$,
+$y$, \& $z$, les trois vitesses $u$, $v$, \& $w$, \& partant le vrai mouvement dont chaque élément du fluide est porté
+dans l'instant présent; \& si l'on met constantes les coordonnées $x$, $y$, \& $z$, \& qu'on considére le seul tems $t$
+comme variable, on trouvera le mouvement, non d'un certain élément du fluide, mais de tous les élémens, qui passeront
+successivement par le même point $Z$, ou on en connoitra à chaque tems le mouvement de cet élément du fluide, qui se
+trouvera alors dans le point $Z$.
+
+X. Mais voyons aussi quel chemin décrira l'élément du fluide, qui est à présent en $Z$, pendant le tems infiniment petit
+$dt$; ou à quel \page[6]{279}point il se trouvera un instant après. Or, si nous exprimons l'espace par le produit de la
+vitesse \& du tems, l'élément du fluide, qui est à présent en $Z$, sera porté dans la direction $ZP$ par l'espace $=udt$,
+dans la direction $ZQ$ par l'espace $=vdt$, \& dans la direction $ZR$ par l'espace $=wdt$. Donc, si nous posons:
+\[ZP=udt,\quad ZQ=vdt,\quad\text{\&}\quad ZR=wdt,\]
+\& qu'on acheve de ces trois côtés le parallelepipede, l'angle opposé à $Z$ marquera le point, où l'élément du fluide en
+question se trouvera après le tems $dt$, \& la diagonale de ce parallelepipede, qui est $=dt\surd(uu+vv+ww)$, donnera le
+vrai chemin décrit, \& partant la vitesse de ce vrai mouvement sera $=\surd(uu+vv+ww)$; \& la direction se déterminera
+aisément par les cotés de ce parallelipipede; car elle sera inclinée au plan $AOB$ d'un angle dont le sinus
+$=\dfrac{w}{\surd(uu+vv+ww)}$, au plan $AOC$ d'un angle dont le sinus $=\dfrac{v}{\surd(uu+vv+ww)}$, \& enfin au plan
+$BOC$ d'un angle dont le sinus est $=\dfrac{u}{\surd(uu+vv+ww)}$.
+
+XI. Ayant déterminé le mouvement du fluide, qui se trouve à l'instant présent au point $Z$, examinons aussi celui d'un
+autre élément quelconque infiniment proche, qui soit en $z$, auquel point répondent les coordonnées $x+dx$, $y+dy$, \&
+$z+dz$. Les trois vitesses de cet élément selon les directions des trois axes seront donc exprimées par les quantités $u$,
+$v$, $w$, aprés qu'on y aura substitué $x+dx$, $y+dy$, \& $z+dz$; ou après qu'on y aura ajouté leurs différentiels en
+posant le tems $t$ constant. Or entant qu'on met $x+dx$ au lieu de $x$, les incrémens de $u$, $v$, \& $w$, sont:
+\[dx\D{u}{x};\quad dx\D{v}{x};\quad\text{\&}\quad dx\D{w}{x};\]
+\page[7]{280}\& entant qu'on met $y+dy$ au lieu de $y$ les incrémens sont:
+\[dy\D{u}{y};\quad dy\D{v}{y};\quad\text{\&}\quad dy\D{w}{y};\]
+\& il en est de même à l'égard de la variabilité de $z$. Donc les trois vitesses de l'élément du fluide, qui se trouve à
+présent en $z$, seront
+\begin{align*}
+&\text{suivant la direction }OA=u+dx\D{u}{x}+dy\D{u}{y}+dz\D{u}{z}\\
+&\text{suivant la direction }OB=v+dx\D{v}{x}+dy\D{v}{y}+dz\D{v}{z}\\
+&\text{suivant la direction }OC=w+dx\D{w}{x}+dy\D{w}{y}+dz\D{w}{z}
+\end{align*}
+
+\figureplace{Fig.~2 (named in the margin; the plate is not in the scan): the element $Zz=dx$ and its later place $Z'z'$, with the points $p$, $q$, $r$}
+
+XII. Ce sont les vitesses, qui conviennent à un élément du fluide en $z$, qui est infiniment proche du point $Z$, \& dont
+le lieu est déterminé par les trois coordonnées $x+dx$, $y+dy$, \& $z+dz$. Donc si nous prenons le point $z$ en sorte, que
+la seule $x$ y soit changée de $dx$, les deux autres coordonnées $y$ \& $z$ demeurant les mêmes que pour le point $Z$, les
+trois vitesses de l'élément du fluide qui se trouve en ce point $z$, seront:
+\[u+dx\D{u}{x};\quad v+dx\D{v}{x};\quad w+dx\D{w}{x}\]
+par lesquelles cet élément sera transporté pendant le tems $dt$ dans un autre point $z'$, dont il s'agit de définir le
+lieu par rapport au point $Z'$, qui soit celui, auquel l'élément du fluide, qui étoit en $Z$ est transporté pendant le
+même tems $dt$; \& dont le lieu a été déterminé ci-dessus (§.\,10.). Pour connoitre ce point $z'$, je remarque, que si
+les vitesses de $z$ étoient parfaitement les mêmes que celles de $Z$, le point $z'$ tomberoit en $p$, de sorte que la
+distance $Z'p$ seroit égale \& parallele à la distance $Zz$. Et puisque par l'hypothese $Zz$ est parallele à l'axe $OA$,
+\& égale à $dx$, la ligne $Z'p$ sera aussi $=dx$, \& parallele à l'axe $OA$.
+
+\page[8]{281}XIII. Maintenant, puisque la vitesse selon $OA$ n'est pas $u$, mais $u+dx\D{u}{x}$, par cette différence
+l'élément en question sera transporté de $p$ \sic{\&}\note{For \emph{à}, here and four lines further on (\emph{de $q$ \&
+$r$}).} $q$, sur la direction $Z'p$, de sorte que $pq=dtdx\D{u}{x}$: il seroit donc en $q$, si les deux autres vitesses
+étoient $v$ \& $w$. Mais puisque la vitesse selon l'axe $OB$ est $v+dx\D{v}{x}$, cette différence transportera notre
+élément de $q$ \sic{\&} $r$, par l'espace $qr=dtdx\D{v}{x}$, \& parallele à l'axe $OB$. Enfin l'incrément $dx\D{w}{x}$ de
+la vitesse $w$ transportera l'élément de $r$ en $z'$, par la particule $rz'=dtdx\D{w}{x}$, \& parallele au troisième axe
+$OC$. D'où je conclus que l'élément du fluide, qui occupoit la petite ligne droite $Zz$, sera dans le tems $dt$ transporté
+sur la ligne $Z'z'$, qui sera infiniment peu inclinée à l'axe $OA$, \& dont la longueur à cause de
+$Z'q=dx\left(1+dt\D{u}{x}\right)$ sera
+\[dx\surd\left(\left(1+dt\D{u}{x}\right)^2+dt^2\D{v}{x}^2+dt^2\D{w}{x}^2\right).\]
+Donc, en négligeant les termes, qui renferment le quarré de $dt$, la longueur de \sic{$Zz'$}\note{For $Z'z'$.} ne différera
+pas de $Z'q$, \& on aura: $Z'z'=dx\left(1+dt\D{u}{x}\right)$, pour l'inclinaison de cette ligne à l'axe $OA$ il suffit de
+remarquer, qu'elle est infiniment petite du premier degré, ou exprimée en sorte $\alpha dt$.
+
+XIV. Si la petite ligne $Zz$ avoit été prise $=dy$, \& parallele à l'axe $OB$, par le même raisonnement on trouveroit, que
+le fluide qui occupoit cette ligne fût transporté sur une autre
+\page[9]{282}$Z'z'=dy\left(1+dt\D{v}{y}\right)$, \& dont l'inclinaison à l'axe $OB$ fut aussi infiniment petite. Et si
+l'on prenoit la ligne $Zz=dz$, \& parallele au troisième axe $OC$, le fluide qui l'occupoit seroit transporté sur une autre
+ligne $Z'z'=dz\left(1+dt\D{w}{z}\right)$, \& qui seroit infiniment peu incliné à l'axe $OC$. Donc, si nous
+considérons\note{In the margin: \emph{Fig.\ 3}; the plate is not in the scan.} un parallelepipede rectangle $ZPQRzpqr$
+formé des trois côtés $ZP=dx$, $ZQ=dy$, \& $ZR=dz$, le fluide qui occupoit cet espace sera transporté pendant le tems $dt$
+à remplir l'espace $Z'P'Q'R'z'p'q'r'$, infiniment peu différent d'un parallelepipede rectangle, dont les trois côtés seront:
+\[Z'P'=dx\left(1+dt\D{u}{x}\right);\quad Z'Q'=dy\left(1+dt\D{v}{y}\right);\quad Z'R'=dz\left(1+dt\D{w}{z}\right)\]
+Car les côtés $ZP$, $ZQ$, $ZR$, étant transportés en $Z'P'$, $Z'Q'$, $Z'R'$, on ne sauroit douter que le fluide contenu dans
+le premier espace ne soit transporté dans l'autre espace pendant le tems $dt$.
+
+XV. À présent on pourra juger si le volume du fluide, qui a occupé le parallelepipede $Zz$, est devenu plus grand ou plus
+petit après le tems $dt$: on n'a qu'à chercher le volume ou la capacité de l'un \& de l'autre de ces deux solides. Or le
+premier étant un parallelepipede rectangle formé des côtés $dx$, $dy$, $dz$, son volume est $=dxdydz$; mais pour l'autre,
+dont les angles plans différent infiniment peu du droit, je remarque que son volume se trouve également en multipliant ces
+trois côtés; car l'erreur qui résulte de l'obliquité infiniment petite sera contenuë en des termes, où l'élément du tems
+$dt$ monteroit à deux dimensions, qu'il est permis par conséquent de négliger. Ce volume $Z'z'$ sera donc exprimé en sorte:
+\[dxdydz\left(1+dt\D{u}{x}+dt\D{v}{y}+dt\D{w}{z}\right).\]
+\page[10]{283}Si l'on avoit encore quelque doute sur la justesse de cette conclusion, on n'auroit qu'à lire ma Piece latine:
+\textit{Principia motus fluidorum}:\note{E258, Novi Commentarii 6 (1761), where this volume is computed in full.} où j'ai
+calculé ce volume sans rien négliger.
+
+XVI. Donc, si le fluide n'est pas susceptible de compression, ces deux volumes doivent être égaux entr'eux, puisque la
+masse, qui occupoit l'espace $Zz$, ne sauroit être réduite, ni dans un plus grand, ni dans un plus petit espace. Mais,
+puisque je me propose de traiter cette matiere dans toute la généralité possible, \& que j'ai nommé la densité en $Z=q$,
+considérant $q$ comme une fonction des trois coordonnées \& du tems, je remarque, que pour trouver la densité en $Z'$, il
+faut premièrement augmenter le tems $t$ de son différentiel $dt$, ensuite le lieu $Z'$ étant différent de $Z$, les
+quantités $x$, $y$, $z$, doivent être augmentées des petits espaces $udt$, $vdt$, $wdt$; d'où la densité en $Z'$ sera:
+\[q+dt\D{q}{t}+udt\D{q}{x}+vdt\D{q}{y}+wdt\D{q}{z},\]
+\& de là, puisque la densité est réciproquement proportionnelle au volume, cette quantité sera à $q$, comme $dxdydz$ à
+\[dxdydz\left(1+dt\D{u}{x}+dt\D{v}{y}+dt\D{w}{z}\right.\text{\supplied{$)$}}.\]
+Par conséquent, en divisant par $dt$, nous aurons cette équation, que la considération de la densité fournit:
+\[\D{q}{t}+u\D{q}{x}+v\D{q}{y}+w\D{q}{z}+q\D{u}{x}+q\D{v}{y}+q\D{w}{z}=0.\]
+
+XVII. Voilà donc une condition bien remarquable, qui établit déjà un certain rapport entre les trois vitesses \sic{$x$, $y$,
+\& $z$},\note{For $u$, $v$, \& $w$.} à l'égard de la densité du fluide $q$. Or cette équation peut être réduite à une plus
+grande simplicité: car $u\D{q}{x}$ ne differe pas de $\left(\dfrac{udq}{dx}\right)$, puisque \page[11]{284}par cette
+maniere d'exprimer il faut entendre, que dans la différentiation de $q$ la seule quantité $x$ est prise pour variable; il
+est donc de même $q\D{u}{x}=\left(\dfrac{qdu}{dx}\right)$: d'où il est évident que
+\[q\D{u}{x}+u\D{q}{x}=\left(\frac{udq+qdu}{dx}\right)=\left(\frac{dqu}{dx}\right),\]
+prenant le différentiel du produit $qu$ en sorte, qu'on regarde la seule quantité $x$ comme variable. C'est pourquoi notre
+équation trouvée se réduit à celle-cy:
+\[\D{q}{t}+\DD{qu}{x}+\DD{qv}{y}+\DD{qw}{z}=0.\]
+Si le fluide n'étoit pas compressible, la densité $q$ seroit la même en $Z$, \& en $Z'$, \& pour ce cas on auroit cette
+équation:
+\[\D{u}{x}+\D{v}{y}+\D{w}{z}=0.\]
+qui est aussi celle sur laquelle j'ai établi mon Mémoire latin allégué ci-dessus.
+
+XVIII. Cette formule ayant été fournie par la considération de la continuité du fluide, renferme déjà un certain rapport qui
+doit régner entre les quantités $u$, $v$, $w$, \& $q$. Les autres déterminations doivent être tirées de la considération des
+forces, auxquelles chaque particule du fluide est assujettie: or, outre les forces accélératrices $P$, $Q$, $R$, qui
+agissent sur le fluide en $Z$, il est aussi sollicité par la pression qui agit de toutes parts sur l'élément du fluide
+contenu en $Z$. De la combinaison de ces doubles forces on tirera trois forces accélératrices selon la direction des trois
+axes; \& puisqu'on peut assigner les accélérations mêmes par la considération des vitesses $u$, $v$, \& $w$, nous tirerons de
+là trois équations, qui jointes à celle que nous venons de trouver, renfermeront tout ce qui regarde le mouvement des
+fluides, de sorte que nous aurons alors des principes généraux \& complets de toute la science du mouvement des fluides.
+
+\page[12]{285}XIX. Pour trouver les accélérations que l'élément du fluide en $Z$ subit, nous n'avons qu'à comparer les
+vitesses $u$, $v$, $w$, qui répondent à présent au point $Z$, avec celles qui répondent après le tems $dt$ au point $Z'$. Il
+arrive donc un double changement, \& à l'égard des coordonnées $x$, $y$, $z$, qui reçoivent les incrémens $udt$, $vdt$,
+$wdt$, \& à celui du tems qui augmente de $dt$. D'où les trois vitesses qui conviennent au point $Z'$ sont:
+\begin{align*}
+&\text{selon la direction }OA=u+dt\D{u}{t}+udt\D{u}{x}+vdt\D{u}{y}+wdt\D{u}{z}\\
+&\text{selon la direction }OB=v+dt\D{v}{t}+udt\D{v}{x}+vdt\D{v}{y}+wdt\D{v}{z}\\
+&\text{selon la direction }OC=w+dt\D{w}{t}+udt\D{w}{x}+vdt\D{w}{y}+wdt\D{w}{z}
+\end{align*}
+Et partant les accélérations, étant exprimées par les incrémens des vitesses divisés par l'élément du tems $dt$, seront:
+\begin{align*}
+&\text{selon la direction }OA=\D{u}{t}+u\D{u}{x}+v\D{u}{y}+w\D{u}{z}\\
+&\text{selon la direction }OB=\D{v}{t}+u\D{v}{x}+v\D{v}{y}+w\D{v}{z}\\
+&\text{selon la direction }OC=\D{w}{t}+u\D{w}{x}+v\D{w}{y}+w\D{w}{z}
+\end{align*}
+
+XX. Cherchons maintenant les forces accélératrices selon ces mêmes directions, qui résultent des pressions du fluide sur le
+parallelepipede $Zz$, dont le volume est $=dxdydz$, \& partant la masse du fluide qui l'occupe $=qdxdydz$. Or la pression au
+point $Z$ étant exprimée par la hauteur $p$, la force motrice, qu'en reçoit la face $ZQRp$ est $=pdydz$; \& pour la face
+opposée $zqrP=dydz$, la hauteur $p$ est augmentée de son différentiel $dx\D{p}{x}$, qui résulte
+\page[13]{286}en supposant la seule $x$ variable. Donc cette masse fluide $Zz$ est repoussée dans la direction $AO$ par la
+force motrice $dxdydz\D{p}{x}$, ou bien par la force accélératrice $=\dfrac1q\D{p}{x}$. De même maniere on verra que la
+masse fluide $Zz$ est sollicitée dans la direction $BO$ par la force accélératrice $=\dfrac1q\D{p}{y}$, \& dans la direction
+$CO$ par la force accélératrice $=\dfrac1q\D{p}{z}$. Ajoutons à ces forces les données $P$, $Q$, $R$, \& les forces
+accélératrices entieres seront:
+\begin{align*}
+&\text{selon la direction }OA=P-\frac1q\D{p}{x}\\
+&\text{selon la direction }OB=Q-\frac1q\D{p}{y}\\
+&\text{selon la direction }OC=R-\frac1q\D{p}{z}.
+\end{align*}
+
+XXI. Nous n'avons donc qu'à égaler ces forces accélératrices avec les accélerations actuelles que nous venons de trouver, \&
+nous obtiendrons les trois équations suivantes:
+\begin{align*}
+P-\frac1q\D{p}{x}&=\D{u}{t}+u\D{u}{x}+v\D{u}{y}+w\D{u}{z}\\
+Q-\frac1q\D{p}{y}&=\D{v}{t}+u\D{v}{x}+v\D{v}{y}+w\D{v}{z}\\
+R-\frac1q\D{p}{z}&=\D{w}{t}+u\D{w}{x}+v\D{w}{y}+w\D{w}{z}
+\end{align*}
+Si nous ajoutons à ces trois équations premièrement celle, que nous a fournie la considération de la continuité du fluide:
+\page[14]{287}
+\[\D{q}{t}+\DD{qu}{x}+\DD{qv}{y}+\left(\frac{d.\,\sic{g}w}{dz}\right)=0,\]
+\& ensuite celle que donne le rapport entre l'élasticité $p$, la densité $q$,\note{In the last member of the formula above
+the print has $gw$ for $qw$.} \& l'autre qualité $r$, qui influë sur l'élasticité $p$, outre la densité $q$, nous aurons cinq
+équations qui renferment toute la Théorie du mouvement des fluides.
+
+XXII. De quelque nature que soient les forces $P$, $Q$, $R$, pourvû qu'elles soient réelles, il faut remarquer que
+$Pdx+Qdy+Rdz$ est toujours un différentiel réel d'une certaine quantité finie \& déterminée, en supposant les trois
+coordonnées $x$, $y$, \& $z$, variables; de sorte qu'il y aura toujours:
+\[\D{P}{y}=\D{Q}{x};\quad\D{P}{z}=\D{R}{x};\quad\D{Q}{z}=\D{R}{y},\]
+\& si nous posons cette quantité finie $=S$, en sorte qu'il y ait:
+\[dS=Pdx+Qdy+Rdz\]
+en supposant le tems $t$ constant, en cas que les forces $P$, $Q$, $R$, changent aussi avec le tems aux mêmes endroits; cette
+quantité $S$ exprime ce que je nomme l'effort des forces sollicitantes, \& qui est la somme des intégrales de chaque force
+multipliée par l'élément de sa direction, ou par le petit espace, par lequel elle traineroit un corps qui obeïroit à son
+action. Cette idée de l'effort est de la derniere importance dans toute la Théorie, tant de l'équilibre que du mouvement,
+ayant fait voir, que la somme de tous les efforts est toujours un \textit{maximum} ou \textit{minimum}. Cette belle propriété
+convient admirablement avec le beau principe de la moindre action; dont nous devons la découverte à notre Illustre Président,
+M. de \textit{Maupertuis}.
+
+XXIII. Comme les équations que nous venons de trouver, renferment quatre variables $x$, $y$, $z$, \& $t$, qui sont
+absolument indépendantes entr'elles, vû que la variabilité des trois premières s'étend sur \page[15]{288}tous les élémens du
+fluide, \& de la derniere à tous les tems, il faut que les autres variables $u$, $v$, $w$, $p$, \& $q$, en soient de
+certaines fonctions, pour que les équations puissent subsister. Car, bien \sic{qu'nne}\note{For \emph{qu'une}.} équation
+differentielle entre deux variables soit toujours possible, on sait qu'une équation differentielle, qui renferme trois ou
+plusieurs variables, n'est possible que sous certaines conditions, en vertu desquelles les termes de l'équation doivent
+tenir un certain rapport entr'eux. Il s'agit donc de savoir de quelle nature doivent être les fonctions de $x$, $y$, $z$, \&
+$t$, qui expriment les valeurs de $u$, $v$, $w$, $p$, \& $q$, afinque les équations soient possibles, avant qu'on puisse
+entreprendre la résolution de ces mêmes équations.
+
+XXIV. Multiplions donc, des trois équations trouvées en dernier lieu, la premiere par $dx$, la seconde par $dy$, \& la
+troisième par $dz$, \& puisque $dx\D{p}{x}+dy\D{p}{y}+dz\D{p}{z}$, marque le differentiel de $p$ en ne supposant que le tems
+$t$ constant, nous obtiendrons:
+\[\begin{aligned}
+&\phantom{{}={}}{}+\sic{dz}\D{u}{t}+udx\D{u}{x}+vdx\D{u}{y}+wdx\D{u}{z}\\
+dS-\frac{dp}{q}&={}+dy\D{v}{t}+udy\D{v}{x}+vdy\D{v}{y}+wdy\D{v}{z}\\
+&\phantom{{}={}}{}+dz\D{w}{t}+udz\D{w}{x}+vdz\D{w}{y}+wdz\D{w}{z}
+\end{aligned}\]
+Voilà donc une équation differentielle, où le tems\note{In the first member of the first line above, $dz$ is printed for
+$dx$.} est pris constant, \& dont il s'agit de trouver l'intégrale. Or il faut remarquer que cette seule équation renferme
+tellement les trois dont elle \supplied{est} composée, que, dès qu'on aura satisfait à celle-cy, les conditions de toutes les
+trois seront remplies. Car, si $dS-\dfrac{dp}{q}$ est égal aux trois lignes, en prenant $x$, $y$ \& $z$ variables, la partie
+de $dS-\dfrac{dp}{q}$ qui résulte de la variabilité \page[16]{289}de la seule $x$, qui est $Pdx-\dfrac{dx}{q}\D{p}{x}$, doit
+nécessairement être égale à la premiere ligne, \& ainsi des deux autres. Les membres $\D{u}{t}$, $\D{v}{t}$, \& $\D{w}{t}$,
+qui ont été trouvés de la variabilité du tems $t$, puisqu'ils marquent des fonctions finies, n'empêchent pas, que le tems $t$
+ne puisse à présent être pris pour constant.
+
+XXV. Concevons que cette équation \sic{sont}\note{For \emph{soit}.} déjà résoluë, \& on aura trouvé de certaines fonctions
+finies de $x$, $y$, $z$, \& $t$ pour les valeurs des quantités $u$, $v$, $w$, $q$, \& $p$; qui étant substituées dans
+l'équation différentielle, en supposant le tems $t$ constant, produisent une équation identique. Or, puisque après cette
+substitution nous aurons trois sortes de termes, les uns affectés par $dx$, les autres par $dy$, \& les troisièmes par $dz$,
+l'identification nous conduit à trois équations; d'où il est clair, que quoique nous ne considérions qu'une équation
+différentielle, elle a en effet la force de trois, \& qu'elle nous détermine trois de nos inconnuës. Ce qui est aussi clair de
+là, qu'une équation différentielle à trois variables, comme $Ldx+Mdy+Ndz=0$ n'est possible, à moins qu'un certain rapport
+entre les quantités $L$, $M$, \& $N$, n'ait lieu. Mais, comme on n'a encore que fort peu travaillé sur la résolution de telles
+équations differentielles à trois variables, nous ne saurions esperer une solution complette de notre équation, avant que les
+bornes de l'Analyse ne soient étenduës considérablement plus loin.
+
+XXVI. Le meilleur parti à prendre sera donc de bien peser les solutions particuliéres, que nous sommes en état de donner de
+notre équation différentielle; car de là nous pourrons juger de la route, qu'il faut prendre pour arriver à une solution
+complette. Or j'ai déjà remarqué que dans le cas, où la densité $q$ est supposée constante, on peut donner une fort belle
+solution, lorsque les vitesses $u$, $v$, \& $w$, sont telles, que la formule différentielle $udx+vdy+wdz$ admet
+\page[17]{290}l'intégration. Supposons donc que $W$ soit cette intégrale, étant une fonction quelconque de $x$, $y$, $z$, \&
+du tems $t$, \& qu'en la différentiant, si l'on prend aussi $t$ pour variable, on ait:
+\[dW=udx+vdy+wdz+\Pi dt.\]
+Cela posé, les quantités $u$, $v$, $w$, \& $\Pi$, auront tels rapports entr'elles qu'il sera:
+\begin{gather*}
+\D{u}{y}=\D{v}{x};\quad\D{u}{z}=\D{w}{x};\quad\D{u}{t}=\D{\Pi}{x}\\
+\D{v}{z}=\D{w}{y};\quad\D{v}{t}=\D{\Pi}{y};\quad\D{w}{t}=\D{\Pi}{z}.
+\end{gather*}
+
+XXVII. Par ces égalités notre équation différentielle pourra être réduite à la forme suivante:
+\[\begin{aligned}
+&\phantom{{}={}}{}+dx\D{\Pi}{x}+udx\D{u}{x}+vdx\D{v}{x}+wdx\D{w}{x}\\
+dS-\frac{dp}{q}&={}+dy\D{\Pi}{y}+udy\D{u}{y}+vdy\D{v}{y}+wdy\D{w}{y}\\
+&\phantom{{}={}}{}+dz\D{\Pi}{z}+udz\D{u}{z}+vdz\D{v}{z}+wdz\D{w}{z}
+\end{aligned}\]
+Or puisque ici le tems $t$ est supposé constant, nous aurons pour cette même hypothese:
+\begin{align*}
+dx\D{\Pi}{x}+dy\D{\Pi}{y}+dz\D{\Pi}{z}&=d\Pi\\
+dx\D{u}{x}+dy\D{u}{y}+dz\D{u}{z}&=du\\
+\text{\&c.}\qquad&
+\end{align*}
+\page[18]{291}donc notre équation se changera en celle-cy:
+\begin{align*}
+&dS-\frac{dp}{q}=d\Pi+udu+vdv+wdw,\\
+\text{ou}\quad&dp=q(dS-d\Pi-udu-vdv-wdw).
+\end{align*}
+Et partant, si la densité du fluide étoit partout la même, ou $q=g$ on auroit en intégrant:
+\[p=g(C+S-\Pi-\tfrac12uu-\tfrac12vv-\tfrac12ww).\]
+
+XXVIII. Posons pour abréger:
+\[C+S-\Pi-\tfrac12uu-\tfrac12vv-\tfrac12ww=V,\]
+où il faut remarquer que la constante $C$ peut bien renfermer le tems $t$, vû qu'il est regardé comme constant dans cette
+intégration, \& ayant $dp=qdV$, il est clair que l'hypothese:
+\[dW=udx+vdy+wdz+\Pi dt,\]
+rend aussi notre équation différentielle possible, lorsque l'élasticité $p$ dépend d'une maniere quelconque de la seule
+densité $q$, ou que $q$ est une fonction quelconque de $p$. Elle devient encore possible, quand le fluide n'est pas
+compressible, mais la densité $q$ tellement variable qu'elle est une fonction quelconque de la quantité $V$. Et en général,
+si l'élasticité $p$ dépend en partie de la densité $q$, \& d'une autre qualité comprise dans la lettre $r$, cette hypothese
+peut aussi satisfaire, pourvû que $r$ soit une fonction de $V$. Or dans tous ces cas, pour que le mouvement puisse subsister
+avec cette hypothese, il faut outre cela que cette condition ait lieu:
+\[\D{q}{t}+\DD{qu}{x}+\DD{qv}{y}+\DD{qw}{z}=0.\]
+
+XXIX. Cette hypothese est si générale, qu'il paroit, qu'il n'y ait aucun cas, qui n'y soit compris, \& partant que la
+\page[19]{292}formule $dp=qdV$, jointe aux autres équations, qui n'ont presque aucune difficulté, renferme généralement tous
+les fondemens de la Théorie du mouvement des fluides. Aussi me suis-je uniquement attaché à ce cas dans mon Mémoire latin sur
+les principes du mouvement des fluides,\note{E258, §§.~46--48 and 58--65; there the integrability of $udx+vdy+wdz$ is not
+put as a supposition but drawn from the equations of motion, and required of every motion. The examples of §§.~XXX--XXXII
+below contradict that.} où j'ai uniquement considéré les fluides incompressibles; \& j'ai fait voir que tous les cas, qu'on a traités
+jusqu'ici, où le fluide se meut par des tuyaux quelconques, sont renfermés dans cette supposition, \& que les vitesses $u$,
+$v$, \& $w$, y sont toujours telles, que la formule différentielle $udx+vdy+wdz$ dévient intégrable. Cependant j'ai remarqué
+depuis, qu'il y a aussi des cas, même lorsque le fluide est incompressible \& homogéne partout, où cette condition n'a point
+lieu; ce qui suffit pour nous convaincre que la solution, que je viens de donner, n'est que particuliere.
+
+XXX. Pour donner un exemple d'un mouvement réel, qui soit parfaitement d'accord avec toutes les formules, que les principes de
+Mécanique ont fournies, sans cependant, que la formule $udx+vdy+wdz$ soit \sic{intégable};\note{For \emph{intégrable}.} soit
+le fluide incompressible, \& homogene partout, ou $q$ une quantité constante $=g$, \& qu'il n'y ait point de forces qui y
+agissent, de sorte que $P=0$, $Q=0$, \& $R=0$. Ensuite soit $w=0$, $v=Zx$, \& $u=-Zy$, où $Z$ marque une fonction quelconque
+de $\surd(xx+yy)$, \& il est évident que la formule $udx+vdy+wdz$, qui se change en $-Zydx+Zxdy$, n'est intégrable qu'au cas
+$Z=\dfrac{1}{xx+yy}$.\note{Or a constant multiple of it: the condition is $2Z+(xx+yy)L=0$, with the $L$ of the next lines.}
+Cependant ces valeurs satisfont à toutes nos formules, de sorte qu'on ne sauroit révoquer en doute la possibilité d'un tel
+mouvement. Puisque $Z$ est fonction de $\surd(xx+yy)$, son différentiel aura telle forme $dZ=Lxdx+Lydy$, où $L$ sera encore
+une certaine fonction de $\surd(xx+yy)$.
+
+\page[20]{293}XXXI. De ces valeurs de $u$, $v$, \& $w$ nous tirons:
+\begin{align*}
+&\D{u}{t}=0;&&\D{u}{x}=-Lxy;&&\D{u}{y}=-Z-Lyy;&&\D{u}{z}=0\\
+&\D{v}{t}=0;&&\D{v}{x}=Z+Lxx;&&\D{v}{y}=+Lxy;&&\D{v}{z}=0\\
+&\D{w}{t}=0;&&\D{w}{x}=0;&&\D{w}{y}=0;&&\D{w}{z}=0
+\end{align*}
+\& à cause de $dS=0$, nous aurons cette équation différentielle en posant le tems $t$ constant:
+\[-\frac{dp}{g}=\left\{\begin{aligned}&+LZxyydx-ZZxdx-LZxyydx\\&-ZZydy-LZxxydy+LZxxydy\end{aligned}\right\}=-ZZ(xdx+ydy).\]
+Ayant donc $dp=gZZ(xdx+ydy)$, puisque $Z$ est supposée fonction de $\surd(xx+yy)$, cette équation sera sans doute possible, \&
+donnera pour intégrale $p=g\int ZZ(xdx+ydy)$. On voit que l'équation différentielle seroit devenuë possible, quand même le
+fluide auroit été sollicité par des forces quelconques $P$, $Q$, $R$, pourvû que $Pdx+Qdy+Rdz$, soit un différentiel possible
+$=dS$, car alors on auroit $p=gS+g\int ZZ(xdx+ydy)$.
+
+XXXII. Comme ces valeurs $u=-Zy$, $v=Zx$, \& $w=0$, satisfont à notre équation différentielle, on verra qu'elles remplissent
+aussi la condition contenuë dans la formule:
+\[\D{q}{t}+\DD{qu}{x}+\DD{qv}{y}+\DD{qw}{z}=0.\]
+Car, à cause de $q=g$, elle sera changée en celle-cy:
+\[-gLxy+gLxy=0\]
+qui étant identique satisfait aux conditions requises. Donc il est bien possible, qu'un fluide ait un tel mouvement, que les
+vitesses de chacun de ses élémens soient: $u=-Zy$, $v=Zx$, \& $w=0$,
+\page[21]{294}quoiqu'il ne soit pas $udx+vdy+wdz$ une formule différentielle possible; d'où l'on est assuré, qu'il y a des
+cas, où le mouvement d'un fluide est possible, sans que cette condition, qui paroissoit générale, ait lieu. Ainsi la
+supposition de la possibilité de la formule différentielle $udx+vdy+wdz$, ne fournit qu'une solution particuliere des formules
+que nous avons trouvées.
+
+XXXIII. Il est évident, que le mouvement renfermé dans ce cas se réduit à un mouvement de rotation autour de l'axe $OC$; \&,
+puisque ce, qui est dit de l'axe $OC$, se peut appliquer à tout autre axe fixe, nous concluons qu'il est possible, qu'un
+fluide sollicité par des forces quelconques, dont l'effort est $=S$, ait un tel mouvement autour d'un axe fixe, que les
+vitesses de rotation soient proportionnelles à une fonction quelconque de la distance à cet axe. Ainsi posant $s$ la distance
+de cet axe, \& la vitesse de rotation à cette distance $=\ou$, à cause de $xx+yy=ss$, \& $ZZss=\ou\ou$, la pression y sera
+exprimée par la hauteur $p=gS+g\displaystyle\int\frac{\ou\ou ds}{s}$. Un tel mouvement, qui représente celui d'un tourbillon,
+est donc également possible, que ceux qui sont contenus dans la formule $udx+vdy+wdz$ entant qu'elle est intégrable. Sans
+doute y a-t-il encore une infinité d'autres mouvemens, qui satisfaisant à nos formules, sont aussi également possibles.
+
+XXXIV. Retournons à nos formules générales, \& puisqu'elles sont un peu trop compliquées, posons pour abreger:
+\begin{align*}
+\D{u}{t}+u\D{u}{x}+v\D{u}{y}+w\D{u}{z}&=X\\
+\D{v}{t}+u\D{v}{x}+v\D{v}{y}+w\D{v}{z}&=Y\\
+\D{w}{t}+u\D{w}{x}+v\D{w}{y}+w\D{w}{z}&=Z
+\end{align*}
+\page[22]{295}\& de quelque nature que soient les trois forces accélératrices $P$, $Q$, \& $R$, à cause de $dS=Pdx+Qdy+Rdz$,
+il faut que cette équation différentielle, où le tems $t$ est supposé constant, soit possible:
+\[\frac{dp}{q}=(P-X)dx+(Q-Y)dy+(R-Z)dz,\]
+\& outre cela la continuité du fluide exige, qu'il soit:
+\[\D{q}{t}+\DD{qu}{x}+\DD{qv}{y}+\left(\frac{d.\,\sic{d}w}{dz}\right)=0\]
+De quelque maniere\note{In the last member of the formula above the print has $d.\,dw$ for $d.\,qw$.} qu'on satisfasse à ces
+deux équations, on aura toujours un mouvement, qui pourra actuellement avoir lieu dans le fluide.
+
+XXXV. Lorsque le fluide n'est pas compressible \& homogene partout, ou la densité $q$ constante $=g$, il est évident, que
+l'équation différentielle ne sauroit avoir lieu, à moins que le différentiel:
+\[(P-X)dx+(Q-Y)dy+(R-Z)dz,\]
+ne soit possible ou complet, c'est à dire, à moins qu'il ne résulte par la différentiation actuelle de quelque fonction finie
+des variables $x$, $y$, \& $z$, laquelle peut bien renfermer le tems $t$, quoiqu'il soit supposé constant dans la
+différentiation. Il est de même évident, que cette formule différentielle doit être possible ou complette, lorsque le fluide
+est compressible, \& que la densité $q$ est exprimée par une fonction quelconque de l'élasticité $p$. Dans l'un \& l'autre
+cas, si nous posons $V$ pour la quantité finie, dont le différentiel soit:
+\[dV=(P-X)dx+(Q-Y)dy+(R-Z)dz,\]
+notre équation différentielle fournira, ou $\dfrac pg=V$, ou $\displaystyle\int\frac{dp}{q}=V$. Or, pour que le mouvement soit
+possible, il faut outre cela que l'autre condition tirée de la continuité, soit remplie.
+
+XXXVI. Si le fluide n'est pas compressible, mais que sa densité $q$ soit variable, \& exprimée par une fonction quelconque du
+lieu, \page[23]{296}ou des trois coordonnées $x$, $y$, $z$, \& du tems $t$, il ne suffit pas que la formule:
+\[(P-X)dx+(Q-Y)dy+(R-Z)dz=dV\]
+soit intégrable, mais il faut outre cela que l'intégrale $V$ soit une fonction de $q$; car ayant $\dfrac{dp}{q}=dV$, ou
+$dp=qdV$, il est clair que la pression $p$ ne sauroit avoir une valeur déterminée, à moins que la formule $qdV$ ne soit
+intégrable. Mais je remarque de plus, qu'il n'est pas nécessaire dans ce cas, que la formule:
+\[(P-X)dx+(Q-Y)dy+(R-Z)dz\]
+soit intégrable, pourvû qu'elle soit telle, qu'étant multipliée par une certaine fonction $U$, elle devienne intégrable. Soit
+donc
+\[U(P-X)dx+U(Q-Y)dy+U(R-Z)dz=dW,\]
+\& puisque nous avons $\dfrac{dp}{q}=\dfrac{dW}{U}$, ou $dp=\dfrac{qdW}{U}$, il suffit pour la possibilité de cette équation,
+que $W$ soit une fonction de $\dfrac{q}{U}$, ou que $W$ soit une fonction de nulle dimension des quantités $q$ \& $U$.
+
+XXXVII. Mais, en général de quelque maniere que l'élasticité $p$ dépende tant de la densité $q$, que d'une autre qualité
+exprimée par $r$, fonction quelconque des coordonnées $x$, $y$, $z$, qui pourroit encore renfermer le tems $t$, il est clair
+de notre équation $q=\dfrac{dp}{dV}$, que le différentiel $dp$ doit toujours être divisible par $dV$, où $dV$ marque non tant
+un différentiel réel, que cette formule:
+\[(P-X)dx+(Q-Y)dy+(R-Z)dz,\]
+\& cela tellement, que par la division les différentiels $dx$, $dy$, \& $dz$ sortent entièrement du calcul: car tant $p$ que
+$q$ doivent toujours être exprimés par des fonctions finies de $x$, $y$, \& $z$, sans que leurs \page[24]{297}différentiels y
+entrent. Or cela ne sauroit arriver, à moins qu'il n'y eut une fonction $U$, par laquelle la formule $dV$ étant multipliée
+devienne intégrable: car posant cette intégrale $\int UdV=W$, il est clair que $p$ doit être une fonction de $W$, pour que la
+formule $\dfrac{dp}{dV}$ obtienne une valeur déterminée, telle qu'il convient à la densité $q$.
+
+XXXVIII. Puisque $UdV=dW$, nous aurons $q=\dfrac{Udp}{dW}$; donc, si nous prenons pour $W$ une fonction quelconque des
+coordonnées $x$, $y$, \& $z$, renfermant le tems $t$ parmi les quantités constantes, \& que nous posions $p$ égale à une
+fonction quelconque de $W$, savoir $p=\varphi,W$, \& $dp=dW\cdot\varphi',W$, nous aurons $q=U\cdot\varphi',W$; donc
+$U=\dfrac{q}{\varphi',W}$. Et partant, de quelque maniere que la densité $q$ soit donnée par l'élasticité $p$, \& quelqu'autre
+fonction $r$ des coordonnées $x$, $y$, \& $z$, nous en tirerons la valeur de $U=\dfrac{q}{\varphi',W}$, \& par conséquent
+celle de $dV=\dfrac{dW\cdot\varphi',W}{q}$, qui nous fournit ensuite cette équation:
+\[(P-X)dx+(Q-Y)dy+(R-Z)dz=\frac{dW\cdot\varphi',W}{q}=\frac{dp}{q},\]
+d'où l'on obtiendra les valeurs $X$, $Y$, $Z$, desquelles enfin il faut chercher les \sic{valeur}\note{For \emph{valeurs}.} des
+vitesses $u$, $v$, \& $w$: \& quand celles-cy satisfont outre cela à la condition de la continuité, on aura un cas d'un
+mouvement possible du fluide.
+
+XXXIX. Voilà donc à quoi se réduit la quéstion sur la nature de la formule:
+\[(P-X)dx+(Q-Y)dy+(R-Z)dz.\]
+\page[25]{298}Lorsque la densité $q$ est constante, \sic{où}\note{For \emph{ou}.} qu'elle dépend uniquement de l'élasticité
+$p$, il faut que cette formule \sic{sont}\note{For \emph{soit}.} absolument intégrable, \& pour cet effet il s'agit de
+déterminer des valeurs convenables pour les trois vitesses $u$, $v$, \& $w$. Or, lorsque la densité $q$ dépend d'une fonction
+donnée du lieu \& du tems, la formule doit être telle, qu'étant multipliée par une certaine fonction donnée $U$, elle devienne
+intégrable. Dans l'un \& l'autre cas donc les vitesses $u$, $v$, \& $w$, doivent être telles que cette équation:
+\[(P-X)dx+(Q-Y)dy+(R-Z)dz=0\]
+devienne possible: or on sait les conditions, sous lesquelles une équation différentielle entre trois variables devient
+possible; \& ayant satisfait à cette condition, il faut encore satisfaire à celle que la continuité exige.
+
+XL. Ce sont les conditions, par lesquelles doivent être limitées les fonctions qui expriment les trois vitesses $u$, $v$, \&
+$w$, \& toute la recherche sur le mouvement des fluides revient à ce qu'on détermine en général la nature de ces fonctions, par
+lesquelles les conditions de notre équation différentielle, \& de la continuité soient remplies. Or puisque les quantités $X$,
+$Y$, \& $Z$, dépendent non seulement des vitesses $u$, $v$, \& $w$ mêmes, mais aussi de leur variabilité par rapport à chacune
+des coordonnées, $x$, $y$, \& $z$, \& encore du tems $t$, cette recherche paroit la plus profonde, qui se puisse trouver dans
+l'Analyse: \& s'il ne nous est pas permis de pénétrer à une connoissance complette sur le mouvement des fluides, ce n'est pas à
+la Mécanique, \& à l'insuffisance des principes connus du mouvement, qu'il en faut attribuer la cause; mais l'Analyse même
+nous abandonne ici, attendu que toute la theorie du mouvement des fluides vient d'être réduite à la résolution des formules
+analytiques.
+
+XLI. Comme une solution générale doit être jugée impossible par le défaut de l'Analyse, nous devons nous contenter de la
+connoissance de quelques cas particuliers, \& cela d'autant plus, puisque le \page[26]{299}dévelopement de plusieurs cas
+semble l'unique moyen de nous conduire enfin à une plus parfaite connoissance. Or le cas le plus simple qu'on puisse
+imaginer, est sans doute lorsqu'on met les trois vitesses $u$, $v$, \& $w$ égales à zero, ce qui est le cas, où le fluide
+demeure dans un parfait repos \& que j'ai traité dans mon Mémoire précédent. Or nos formules trouvées pour le mouvement en
+général renferment aussi le cas d'équilibre: car puisque $X=0$, $Y=0$, \& $Z=0$, nous aurons:
+$\dfrac{dp}{q}=Pdx+Qdy+Rdz$, \& $\D{q}{t}=0$, d'où nous voyons d'abord que la densité $q$ ne sauroit dépendre du tems $t$, ou
+qu'elle doit demeurer toujours la même au même endroit. Ensuite les forces $P$, $Q$, $R$, doivent être telles que la formule
+différentielle $Pdx+Qdy+Rdz$ devienne, ou intégrable, lorsque $q$ est constante, ou dépendante uniquement de l'élasticité $p$;
+ou telle qu'étant multipliée par une certaine fonction elle devienne intégrable.
+
+XLII. Dans mon Mémoire sur l'équilibre des fluides, je n'avois considéré que les cas des forces sollicitantes $P$, $Q$, $R$,
+où la formule différentielle $Pdx+Qdy+Rdz$ devient intégrable, puisque ce cas paroissoit le seul qui pût avoir lieu dans la
+Nature. En effet si la densité $q$ est, ou constante, ou qu'elle dépende uniquement de la pression $p$, le fluide ne sauroit
+jamais être en équilibre, à moins que cette condition des forces sollicitantes n'ait lieu. Mais, en cas qu'il fut possible que
+les forces sollicitantes tinssent une autre loi, il pourroit y avoir un équilibre, pourvû qu'elles fussent telles, qu'il y eut
+une fonction $U$, qui étant multipliée par la formule $Pdx+Qdy+Rdz$ la rende intégrable, ou bien que l'équation différentielle
+$Pdx+Qdy+Rdz=0$ devienne possible; car alors, si la densité $q$ est exprimée par cette fonction $U$, ou par un produit de cette
+fonction $U$ par une fonction quelconque de l'élasticité $p$, l'équilibre pourra également avoir lieu. Or, comme tels cas ne
+sont peut-être pas possibles, je ne m'arrête pas à les déveloper plus amplement.
+
+\page[27]{300}XLIII. Après le cas d'équilibre l'état le plus simple, qui sauroit subsister dans le fluide, est celui où le
+fluide tout entier est porté d'un mouvement uniforme suivant la même direction. Voyons donc comment cet état est contenu dans
+nos deux formules. Or dans ce cas les trois vitesses étant constantes, posons: $u=a$; $v=b$; \& $w=c$; \& nous aurons: $X=0$;
+$Y=0$; \& $Z=0$; d'où nos deux équations se changeront dans les suivantes:
+\begin{align*}
+&\frac{dp}{q}=Pdx+Qdy+Rdz,\\
+\text{\&}\qquad&\D{q}{t}+a\D{q}{x}+b\D{q}{y}+c\D{q}{z}=0,
+\end{align*}
+où il est clair que, si la densité $q$ étoit constante, la condition de la derniere équation seroit remplie; mais que la
+premiere ne sauroit subsister, à moins que la formule $Pdx+Qdy+Rdz$ n'admit l'intégration, tout comme si le fluide étoit en
+repos: \& il est naturel qu'un tel mouvement ne sauroit rien changer dans la pression.
+
+XLIV. Mais si la densité $q$ n'est pas constante, voyons d'abord quelle fonction de $x$, $y$, $z$, \& $t$ elle doit être, pour
+que la seconde équation soit satisfaite. Voilà donc une question analytique bien curieuse, par laquelle on demande quelle
+fonction de $x$, $y$, $z$, \& $t$, doive être prise pour $q$, afin qu'il devienne:
+\[\D{q}{t}+a\D{q}{x}+b\D{q}{y}+c\D{q}{z}=0,\]
+\& la solution de cette question paroit bien difficile étant prise dans toute son étenduë possible. Mais, puisque dans le cas
+de $a=0$, $b=0$, $c=0$, la quantité $q$ seroit une fonction quelconque de $x$, $y$, \& $z$, sans renfermer le tems $t$, si nous
+ramenons ce cas à celui de repos en imprimant à l'espace un mouvement égal \& contraire, il est évident qu'après le tems $t$
+les \sic{coordonnés}\note{For \emph{coordonnées}.} $x$, $y$, \& $z$, seront transformées par le changement en $x-at$, $y-bt$,
+$z-ct$, d'où nous concluons qu'on satisfera à notre équation en prenant pour $q$ une fonction \page[28]{301}quelconque des
+trois quantités $x-at$; $y-bt$; $z-ct$. Et en effet on s'assure aisément, qu'une telle fonction satisfait, puisqu'il y aura:
+\begin{gather*}
+dq=L(dx-adt)+M(dy-bdt)+N(dz-cdt),\\
+\text{\& partant:}\\
+\D{q}{t}=-aL-bM-cN;\ \D{q}{x}=L;\ \D{q}{y}=M;\ \text{\&}\ \D{q}{z}=N.
+\end{gather*}
+
+XLV. Or, pour satisfaire à la premiere équation, il faut, comme j'ai déjà remarqué, que la formule différentielle
+$Pdx+Qdy+Rdz$ soit telle, qu'étant multipliée par une certaine fonction $U$ elle devienne intégrable. Soit donc
+$\int U(Pdx+Qdy+Rdz\supplied{$)$}=W$, où la constante qui entre par l'intégration renferme aussi d'une maniere quelconque le
+tems $t$, \& il est clair que la formule $Pdx+Qdy+Rdz$ admettra aussi l'intégration, étant multipliée par $Uf,W$, où $U$ \&
+$W$ sont des fonctions connuës, puisque les forces sollicitantes sont supposées connuës. Donc, si $q$ ne dépend point de $p$,
+il faut qu'il y ait $q=Uf,W$, d'où l'on doit déterminer la fonction des trois quantités $x-at$; $y-bt$; \& $z-ct$; afin
+qu'elle soit reductible à la forme $Uf,W$. Or si $q$ dépend uniquement de $p$, il faut que la formule $Pdx+Qdy+Rdz$, soit
+absolument intégrable, ou bien $U=1$, \& alors, puisque $p$ sera trouvée égale à une fonction de $W$, la densite $q$ en sera
+aussi fonction; qui devant aussi être fonction des quantités $x-at$; $y-bt$; $z-ct$; on en déduira la nature de cette fonction.
+
+XLVI. Mais on voit qu'en général la pression $p$ doit toujours être une fonction de $W$, puisque d'ailleurs la densité $q$, ne
+sauroit être une fonction finie. Soit donc $p=f,W$, \& $dp=dW\cdot f',W$, d'où à cause de $Pdx+Qdy+Rdz=\dfrac{dW}{U}$, on aura
+$q=Uf',W$. Ce cas ne sauroit donc subsister, à moins que la densité $q$ ne soit proportionnelle au produit de la quantité $U$
+par une fonction de la pression $p$, ou bien au produit d'une telle quantité $U\varphi,W$, par une
+\page[29]{302}fonction quelconque de $p$, prenant $\varphi,W$, pour marquer une fonction donnée de $W$. Soit par exemple
+$q=ppU\varphi,W$, \& on aura $f',W=\dfrac{d(f,W)}{dW}=(f,W)^{2}\varphi,W$, d'où l'on trouvera que la fonction inconnuë
+$f,W$ est composée de $W$: car dans cet exemple on aura $\dfrac{1}{f,W}=-\int dW,\varphi W=\dfrac1p$: \& de là on
+exprimera $p$ par $W$, \& partant aussi la valeur de $q$ sera connuë. Laquelle, quand elle sera réductible à la forme d'une
+fonction des quantités $x-at$, $y-bt$, $z-ct$, l'état supposé du fluide sera possible, \& on en connoitra la pression \& la
+densité pour tout tems \& à chaque endroit.
+
+XLVII. Un exemple éclaircira mieux ces opérations, lesquelles, puisque nous n'y sommes pas encore assés accoutumés, pourroient
+paroitre trop obscures. Soit donc $P=y$, $Q=-x$, \& $R=0$, \& ayant $\dfrac{dp}{q}=ydx-xdy$, nous aurons $U=\dfrac{1}{yy}$, \&
+$W=\dfrac xy+T$, où $T$ marque une fonction quelconque du tems $t$. Soit de plus $q=\dfrac{pp}{yy}$, \& puisque
+$\dfrac{dp}{pp}=\dfrac{ydx-xdy}{yy}$, nous obtiendrons $\dfrac1p=\Theta-\dfrac xy$, \& $p=\dfrac{y}{\Theta y-x}$, où la
+constante $\Theta$ renferme aussi le tems $t$. Nous aurons donc $q=\dfrac{1}{(\Theta y-x)^2}$, qui devant être fonction de
+$x-at$, \& $y-bt$, puisque $z$ n'y entre pas, cela ne sauroit arriver autrement, que prenant $\Theta=\dfrac ab$; \& alors nous
+aurons $q=\dfrac{bb}{(ay-bx)^2}$, \& $p=\dfrac{by}{ay-bx}$. Donc, ni la pression, ni la densité, ne dépendent point du tems, \&
+seront au même endroit constamment les mêmes. Cet exemple fait voir, comment en d'autres cas qu'on voudra imaginer, le calcul
+doit être manié.
+
+\page[30]{303}XLVIII. Ayant expédié ce cas, où les trois vitesses sont constantes, supposons maintenant, que deux vitesses
+$v$ \& $w$ évanouissent, ce qui donnera le cas, où toutes les particules du fluide se meuvent suivant la direction de l'axe
+$OA$, de sorte que le chemin décrit par chacune soit une ligne droite parallele à l'axe $OA$; ce cas différe du précédent,
+puisque nous considérons la vitesse $u$, comme variable, tant par rapport au lieu qu'au tems. Ayant donc
+\[X=\D{u}{t}+u\D{u}{x};\quad Y=0;\quad Z=0;\]
+nos deux équations seront:
+\begin{align*}
+&\frac{dp}{q}=Pdx+Qdy+Rdz-dx\D{u}{t}-udx\D{u}{x},\\
+\text{\&}\qquad&\D{q}{t}+\DD{qu}{x}=0.
+\end{align*}
+Cette derniere équation nous donne d'abord à connoitre, que cette formule $qdx-qudt$ doit être intégrable: or, par rapport à
+cette intégration les quantités $y$ \& $z$, sont regardées comme constantes: il faut donc que $q$ multiplié par $dx-udt$
+devienne une formule différentielle complette, ou intégrable.
+
+XLIX. Si la densité du fluide est partout \& toujours la même ou $q$ une quantité constante $=g$, puisqu'alors $\D{u}{x}=0$, il
+est clair que la vitesse $u$, doit être indépendante de la variable $x$. Soit donc $u$ une fonction quelconque des deux autres
+coordonnées $y$, $z$, \& du tems $t$, \& notre équation différentielle sera:
+\[\frac{dp}{q}=Pdx+Qdy+Rdz-dx\D{u}{t},\]
+où le tems $t$ est supposé constant: il faut donc que cette formule soit intégrable. Donc, si la formule tirée des forces
+sollicitantes $Pdx+Qdy+Rdz$ est intégrable d'elle même, il faut que \page[31]{304}$dx\D{u}{t}$ le soit aussi. Or puisque
+$\D{u}{t}$ ne renferme pas $x$, s'il y avoit des $y$, \& $z$, la formule $dx\D{u}{t}$ ne sauroit être intégrable: il faut donc
+que $\D{u}{t}$ ne renferme point $y$ \& $z$. Que $Z$ soit une fonction quelconque de $y$ \& $z$, \& $T$ une du seul tems $t$, \&
+la valeur $u=Z+T$ satisfera à cette condition, d'où l'on tirera à cause de $Pdx+Qdy+Rdz=dV$ \& $\D{u}{t}=\D{T}{t}$, cette
+équation intégrale $\dfrac pq=V-x\D{T}{t}+\text{Const.}$
+
+L. Pour déveloper mieux ce cas, il faut remarquer que chaque particule du fluide $Z$, n'a d'autre mouvement que selon la
+direction $ZP$ parallele à l'axe \sic{$ZA$},\note{For $OA$.} \& partant chaque élément du fluide décrira par son mouvement une
+ligne droite parallele à cet axe, de sorte que pour le même élément les deux coordonnées $y$ \& $z$ ne changent point de
+valeur. Donc, ou le mouvement de chaque particule sera uniforme, ou changera avec le tems d'une telle maniere, que toutes les
+particules subissent à chaque instant des changemens égaux dans leurs mouvemens, ce qui est évident par la formule $u=Z+T$. Or
+pour l'état de pression ayant cette formule $p=gV-gx\D{T}{t}+\text{Const.}$ où la constante peut renfermer le tems $t$ d'une
+maniere quelconque, elle dépend, outre de l'effort des forces $V$, encore de ce changement de vitesse, que chaque élément du
+fluide subit; \& outre cela elle peut varier avec le tems d'une maniere quelconque.
+
+LI. Ce cas me fournit l'occasion d'éclaircir quelques doutes, qui doivent se présenter naturellement, \& dont l'explication
+sera très importante dans la théorie, tant de l'équilibre que du mouvement des \page[32]{305}fluides. D'abord on sera surpris,
+qu'un changement dans la vitesse du fluide puisse avoir lieu, sans que les forces sollicitantes $P$, $Q$, $R$, concourent à le
+produire; puisqu'on voit que ce changement supposé pourroit subsister, quand même les forces sollicitantes évanouïroient, \& on
+demandera avec raison par quelle cause ce changement est produit. Ensuite il semble aussi paradoxe, que la pression puisse
+varier à chaque instant d'une maniére quelconque, \& cela indépendamment du dit changement, auquel le mouvement est assujetti.
+Cette derniere difficulté subsiste même dans l'état d'équilibre: car en faisant évanouïr les trois vitesses $u$, $v$, $w$, on a
+pour les fluides incompressibles cette équation intégrale $\dfrac pg=V+\text{Const.}$ où la constante peut renfermer le tems
+$t$ d'une maniere quelconque.
+
+LII. Pour mieux comprendre cela, on n'a qu'à concevoir une masse déterminée, \& renfermée dans un vaisseau; \& il est clair que
+l'état de pression ne dépend pas seulement des forces sollicitantes, mais aussi des forces étrangeres, qui peuvent agir sur le
+vaisseau. Car, quand même il n'y auroit point de forces sollicitantes, par le moyen d'un piston dont on agiroit sur le fluide,
+on pourroit produire successivement tous les états possibles de pression sans que l'équilibre en fût troublé: or c'est ce que
+notre formule, qui devient dans ce cas, $\dfrac pg=$ fonction du tems $t$, nous donne à connoitre; d'où nous voyons, que l'état
+de pression peut varier à chaque instant, \& cela indépendamment de l'équilibre. Mais, connoissant pour chaque instant la
+pression à un endroit quelconque, les pressions en tous les autres endroits en \sic{seroit}\note{For \emph{seroient}.}
+déterminées; \& puisqu'il pourroit arriver, que le piston fut poussé tantôt avec plus, tantôt avec moins de forces, il faut que
+le calcul montre tous ces changemens possibles: \& la même variabilité doit aussi avoir lieu, quand le fluide est sollicité par
+des forces accélératrices quelconques, de sorte qu'à chaque instant l'état de pression est indéterminé, \& dépend de la force
+qui agit alors sur le piston.
+
+\page[33]{306}LIII. Voilà donc une différence très essentielle entre les forces accélératrices, qui agissent sur tous les
+élémens du fluide, \& entre la force d'un piston, dont le fluide est poussé: ce ne sont que les forces accélératrices, qui
+entrent dans notre équation différentielle, \& la force du piston n'entre dans le \sic{culcul},\note{For \emph{calcul}.}
+qu'après qu'on aura intégré, \& n'affecte que la constante, que l'intégration entraine; qu'il faut par conséquent en chaque cas
+déterminer en sorte, qu'à l'endroit du piston la pression devienne précisément égale à la force, dont le piston est poussé à
+chaque moment: \& c'est à cause de cela, que ladite constante renferme le tems, pour qu'on la puisse varier avec le tems à
+volonté, selon que les circonstances l'exigent. Cette variabilité peut toujours être représentée par l'action d'un piston; car
+de quelque nature que puisse être un cas proposé, pour qu'il soit déterminé, il faut toujours supposer, que du moins à un
+endroit du fluide la pression soit connuë à chaque instant: \& c'est de cette circonstance, qu'il faut tirer la détermination
+de la constante introduite dans le calcul par l'intégration de notre équation différentielle.
+
+LIV. Mais pour notre cas du mouvement expliqué §.\,49. supposons aussi les forces accélératrices évanouïssantes, ou $V=0$, \&
+pour rendre le cas tout à fait déterminé, supposons $u=a+\alpha y+\beta t$, \& nous aurons pour ce cas cette équation qui
+détermine la pression $\dfrac pg=\text{Const.}-\beta x$. Supposons de plus cette constante $=\gamma+\delta t$, de sorte que
+$\dfrac pg=\gamma+\delta t-\beta x$, \& voyons sous quelles conditions ce mouvement puisse avoir lieu. Puisque chaque élément
+du fluide se meut selon la direction de l'axe $OA$, ce mouvement ne sauroit avoir lieu, que dans un tuyau cylindrique couché
+selon la même direction.\note{In the margin: \emph{Fig.\ 4}, the tube $ABIO$ with the mass of fluid at the beginning, $ABCD$,
+and after the time $t$, $abcd$, and a thread of it, $QR$, $qr$; the plate is not in the scan.} Soit $ABIO$ ce tuyau, \& qu'au
+commencement, où $t=0$, le fluide en ait rempli la portion $ABCD$, terminée par les sections $AB$, \& $CD$, perpendiculaires au
+tuyau. Comptons les abscisses $x$ depuis le point $A$ sur la droite $AI$, \& sur la base $AB$ la pression étoit partout
+\page[34]{307}$p=\gamma g$: \& sur l'autre base $CD=g\gamma-\beta g\cdot AC$; mais au dedans du fluide, à un endroit quelconque
+$Z$, posant $AP=x$; $PZ=y$; la pression étoit $=\gamma g-\beta gx$. On ne sauroit donc concevoir le fluide dans le tuyau plus
+étendu que jusqu'en $CD$, prenant $AC=\dfrac\gamma\beta$, afin que la pression en $CD$ ne devienne négative.
+
+LV. Posons pour cette masse déterminée de fluide la longueur $AC=b$, la largeur $AB=CD=c$, la hauteur n'entrant pas en
+considération, puisque, ni les vitesses, ni les pressions, ne dépendent point de la troisième coordonnée $z$, \& prenant
+$\gamma=\beta b$, dans l'état initial $ABCD$, la pression sur la base $AB$ étoit $=\beta bg$, sur la base $CD=0$, \& à un point
+quelconque $Z=\beta g(b-x)=\beta g\cdot CP$. Or dans cet état nous supposons, que le fluide ait un tel mouvement selon la
+direction du tuyau, que la vitesse sur la ligne $AC$ soit $=a$, sur la ligne $BD=a+\alpha c$, \& sur une ligne quelconque $QR$
+parallele à la direction du tuyau $=a+\alpha y$, posant $AQ=CR=y$. Nous concevons donc, que par une cause quelconque ait été
+imprimé au fluide ce mouvement, \& qu'il soit poussé au premier instant sur la surface $AB$ par le moyen d'un piston, par la
+force indiquée $\beta bg$, l'autre base $CD$ n'étant assujettie à aucune pression. Mais dans les instans suivans les forces qui
+agissent sur les faces extrèmes pourroient varier à volonté: or cette variabilité est déterminée par les hypothéses, que nous
+venons d'établir; voyons donc comment en vertu de ces hypotheses le mouvement du fluide sera continué.
+
+LVI. Après un tems écoulé $=t$, tous les élémens du fluide, qui se trouvent sur la ligne $QR$, auront une vitesse selon cette
+même direction $=a+\alpha y+\beta t$, par laquelle ils parcourront dans l'instant $dt$ l'espace $(a+\alpha y+\beta t)dt$; ils
+auront donc parcouru depuis le commencement l'espace $=at+\alpha yt+\tfrac12\beta tt$; \& partant la filée du fluide qui étoit
+au commencement en $QR$, se trouvera à présent avancée en $qr$, ayant parcouru l'espace $Qq=at+\alpha yt+\tfrac12\beta tt$.
+\page[35]{308}Donc le fil $AC$ sera parvenu en $ac$, ayant parcouru l'espace $Aa=at+\tfrac12\beta tt$, \& le fil $BD$ en $bd$,
+ayant parcouru l'espace $Bb=at+\alpha ct+\tfrac12\beta tt$; de sorte que la masse fluide sera maintenant terminée par les faces
+$ab$ \& $cd$, droites, mais obliques à la direction du tuyau. Or il faut qu'à présent la pression sur la face $ab$ en $q$ soit
+$=g(\sic{\beta}+\delta t-\beta\cdot Qq)=g(\beta b+\delta t-\beta at-\alpha\beta yt-\tfrac12\beta\beta tt)$,\note{In the first
+bracket the first term should be $\beta b$, as in the second.} \& sur la face $cd$ en
+\[r=g(\beta b+\delta t-\beta\cdot Qr)=g(\delta t-\beta at-\alpha\beta yt-\tfrac12\beta\beta tt).\]
+Il faut donc concevoir des pistons, qui agissent avec ces forces sur les deux extrémités $ab$ \& $cd$, \& puisque ces pressions
+ne sont pas les mêmes par toute l'étenduë de ces faces, il faut concevoir des pistons flexibles \& pliables, par le moyen
+desquels ces pressions puissent être exécutées.
+
+LVII. Ce mouvement demeureroit le même, si dans l'intégration de la pression $p$, nous eussions pris au lieu de $\delta t$ une
+fonction quelconque de $t$; mais alors l'état de pression dans la masse fluide deviendroit différent à chaque instant, sans que
+le mouvement supposé même du fluide en souffrit quelque altération. Posons donc
+$\delta t=\beta at+\alpha\beta ct+\tfrac12\beta\beta tt$, \& après le tems $t$ la pression à un point quelconque $q$ de la face
+$ab$, sera $=g[\beta b+\alpha\beta(c-y)t]$, \& dans un point quelconque $z$, sur la ligne $qr$, la pression sera
+$g[\beta b+\alpha\beta(c-y)t-\beta\cdot qz]$, d'où la pression à l'autre extrémité $r$ sera $=\alpha\beta g(c-y)t$. Donc, sur la
+face $ab$, la pression sera en $a=\beta g(b+\alpha ct)$; \& en $b=\beta gb$: mais sur l'autre face $cd$, la pression sera en
+$c=\alpha\beta gct$, \& en $d=0$. Au reste chaque fil $QR$ se mouvra selon sa propre direction d'un mouvement uniformement
+accéléré, ou recevra en tems égaux des accroissemens égaux de vitesse. Le dévelopement de ce cas particulier peut servir pour
+éclaircir le calcul qu'on aura à faire pour tous les autres cas.
+
+LVIII. Arrêtons-nous encore au cas proposé (§.\,48.), \& supposons la densité $q$ constante $=g$: mais prenons les forces $P$,
+$Q$, $R$, \page[36]{309}telles, que le fluide ne sauroit jamais être à l'équilibre. Soit pour cet effet $P=0$,
+$Q=-\dfrac xa$, \& $R=-\dfrac xa$, \& posons $\sic{a}=b+\dfrac{(y+z)t}{a}$,\note{For $u$.} pour avoir $\D{u}{x}=0$, \&
+$\dfrac{dp}{g}=-\dfrac{xdy\,\sic{$-$}\,xdz}{a}-\dfrac{ydx\,\sic{$-$}\,zdx}{a}$,\note{In this fraction and in the two that
+follow the second sign should be $+$: $\frac{dp}{g}=-\frac{xdy+xdz}{a}-\frac{ydx+zdx}{a}$ and
+$\frac pg=\text{Const.}-\frac{xy+xz}{a}$. The print carries the sign before the fraction over to both terms.} d'où nous tirons en
+intégrant $\dfrac pg=\text{Const.}-\dfrac{xy\,\sic{$-$}\,xz}{a}$, où la constante peut renfermer le tems d'une maniere
+quelconque. Il n'est donc pas possible, que toute la masse du fluide demeure jamais en repos; car, quoique nous posions $b=0$,
+pour avoir le fluide en repos au commencement $t=0$, aussi-tôt après le premier instant il sera agité, \& il n'y aura que les
+élémens, où $y=0$, ou $z=0$, ou $y+z=0$, qui demeureront en repos:\note{Only $y+z=0$ is right. With $b=0$ the velocity is
+$u=\frac{(y+z)t}{a}$; for $y=0$, $z=a$ it is $t$, and the element moves.} tous les autres recevront un mouvement, ou en avant, ou
+en arrière, selon que $y+z$, aura une valeur positive, ou négative. On déterminera aussi aisément les pressions réquises pour
+maintenir ce mouvement supposé.
+
+LIX. Mais que la densité ne soit plus constante, mais variable, ou le fluide compressible, \& pour que $qdx-qudt$ devienne une
+différentiel complet, on peut prendre pour $u$ une fonction quelconque des variables $x$, $y$, $z$, \& $t$; car puisque ici on ne
+regarde que les deux $x$ \& $t$ comme variables, \& les deux autres $y$ \& $z$ comme constantes, on pourra toujours assigner une
+quantité $s$, telle que $s(dx-udt)$ devienne intégrable. Soit $S$ cette intégrale, \& cette condition sera remplie, lorsqu'on
+prend $q=sf:S$, supposant $S=\int s(dx-udt)$. Maintenant il faut de plus, que cette équation différentielle soit intégrable:
+\[\frac{dp}{q}=Pdx+Qdy+Rdz-dx\D{u}{t}-udx\D{u}{x},\]
+où je remarque que si les forces $P$, $Q$, $R$, étoient évanouïssantes, la pression $p$ deviendroit fonction de $x$ \& de $t$, \&
+partant cette
+\page[37]{310}quantité $q\left(\D{u}{t}+u\D{u}{x}\right)$, ne devroit renfermer que les deux variables $x$ \& $t$, d'où la
+nature de la fonction $u$, entant qu'elle peut renfermer $y$ \& $z$, doit être déterminée.
+
+LX. Quoique j'aye supposé ici $v=0$ \& $w=0$, ces formules renferment tous les cas, où le mouvement de toutes les particules du
+fluide suit toujours la même direction; car on n'aura qu'à prendre l'axe $OA$ sur cette même direction. Or de là nous pourrons
+réciproquement résoudre nos formules, lorsque la direction du mouvement est oblique à la position des trois axes, ce qui ne
+manquera pas de nous fournir quelques éclaircissemens dans cette Analyse. Pour cet effet considérons la vitesse vraye d'une
+particule quelconque $Z$ du fluide qui soit $=\ou$, \& puisque sa direction est donnée à l'égard des trois axes, les vitesses
+dérivées y tiennent des rapports donnés. Soit donc: $u=\alpha\ou$; $v=\beta\ou$; \& $w=\gamma\ou$; \& posant
+$d\ou=Kdt+Ldx+Mdy+Ndz$, nous aurons:
+\begin{align*}
+X&=\alpha K+\alpha\alpha L+\alpha\beta M+\alpha\gamma N\\
+Y&=\beta K+\alpha\beta L+\beta\beta M+\beta\gamma N\\
+Z&=\gamma K+\alpha\gamma L+\beta\gamma M+\gamma\gamma N.
+\end{align*}
+Donc, si nous posons\note{In the three values the terms in $L$, $M$, $N$ want the factor \ou, since $u\left(\frac{du}{dx}\right)=\alpha\alpha L$ multiplied by \ou, and so on; hence $O$ should be $K+\ou(\alpha L+\beta M+\gamma N)$. Nothing changes in §§.~LXI and LXII, where $\alpha L+\beta M+\gamma N=0$; for a variable density the equation of the pressure is wrong as printed.} pour abréger $K+\alpha L+\beta M+\gamma N=O$, ayant $X=\alpha O$, $Y=\beta O$, $Z=\gamma O$, nos
+équations seront:
+\begin{gather*}
+\frac{dp}{q}=Pdx+Qdy+Rdz-O(\alpha dx+\beta dy+\gamma dz)\\
+\D{q}{t}+\alpha\DD{q\ou}{x}+\beta\DD{q\ou}{y}+\gamma\DD{q\ou}{z}=0.
+\end{gather*}
+
+LXI. Soit d'abord la densité $q=g$, \& pour satisfaire à cette égalité $\alpha\D{\ou}{x}+\beta\D{\ou}{y}+\gamma\D{\ou}{z}=0$,
+nous avons vû dans le §.\,44. que la quantité $\ou$ doit être une fonction quelconque des
+\page[38]{311}quantités $\alpha y-\beta x$ \& $\alpha z-\gamma x$, ou $\beta z-\gamma y$, \& qui puisse outre cela renfermer le
+tems $t$ d'une maniere quelconque. Soit donc $\ou$ une fonction quelconque des quantités $\alpha y-\beta x$,
+$\alpha z-\gamma x$, \& $t$, puisque la formule $\beta z-\gamma y$ est déjà formée des deux autres, \& on comprend aisément de
+là, que dans chaque instant la vitesse des particules qui se trouvent dans une même ligne droite, parallele à la direction du
+mouvement, est par tout la même, tout comme la nature de l'hypothese exige. Donc le différentiel de $\ou$ aura une telle forme:
+\begin{gather*}
+d\ou=Fdt+G(\alpha dy-\beta dx)+H(\alpha dz-\gamma dx),\\
+\text{de sorte que:}\\
+K=F;\ L=-\beta G-\gamma H;\ M=\alpha G;\ \text{\&}\ N=\alpha H;
+\end{gather*}
+\& partant $O=F$ fonction de $\alpha y-\beta x$, $\alpha z-\gamma x$, \& de $t$: d'où l'équation différentielle qui reste à
+résoudre, sera:
+\[\frac{dp}{q}=Pdx+Qdy+Rdz-F(\alpha dx+\beta dy+\gamma dz).\]
+
+LXII. Le tems $t$ étant ici supposé constant, si la formule $Pdx+Qdy+Rdz=dV$, \& intégrable d'elle-même, il faut que l'autre
+partie $F(\alpha dx+\beta dy+\gamma dz)$ le soit aussi; ce qui ne sauroit arriver, à moins que $F$ ne soit une fonction de
+$\alpha x+\beta y+\gamma z$, \& du tems $t$. Mais il faut de plus que $F$ soit aussi une fonction des quantités
+$\alpha y-\beta x$, $\alpha z-\gamma x$, \& du tems $t$: donc puisque la formule $\alpha x+\beta y+\gamma z$, n'est pas composée
+des formules $\alpha y-\beta x$, \& $\alpha z-\gamma x$, il est évident que la quantité $F$ doit être fonction du seul tems $t$.
+Par conséquent la vitesse $\ou$ sera en sorte $\ou=Z+T$, où $Z$ marque une fonction quelconque des deux quantités
+$\alpha y-\beta x$, \& $\alpha z-\gamma x$, sans renfermer le tems $t$, \& $T$ est une fonction quelconque du seul tems $t$, de
+sorte que $dT=Fdt$. D'où l'intégrale de notre équation différentielle sera
+$\dfrac pg=V-F(\alpha x+\beta y+\gamma z)+\text{Const.}$ où la constante peut renfermer le tems $t$ d'une maniere quelconque.
+Cette équation intégrale jointe à $\ou=Z+T$ contient tout ce qui regarde le mouvement du cas proposé.
+
+\page[39]{312}LXIII. Mais si la densité $q$ n'est pas constante, il sera important de decouvrir la résolution de cette formule:
+\[\D{q}{t}+\alpha\DD{q\ou}{x}+\beta\DD{q\ou}{y}+\gamma\DD{q\ou}{z}=0.\]
+Or, quelque difficile que cela puisse paroitre, la reduction au cas précédent nous montre, que la vitesse $\ou$ peut être une
+fonction quelconque des quatre variables $x$, $y$, $z$, \& $t$, mais que la valeur de $q$ doit être déterminée de la maniere
+suivante. Qu'on considére en général une telle formule:
+\[s(ldx+mdy+ndz-\ou dt)=dS,\]
+qui étant par $s$ multipliée est devenuë intégrable, \& soit $q=sf:S$; donc posant $d.f:S=dS\cdot f':S$, notre formule deviendra:
+\begin{align*}
+f:S\cdot\D{s}{t}-sf':S\cdot s\ou&+\alpha sf:S\cdot\D{\ou}{x}+\alpha\ou f:S\D{s}{x}+\alpha\ou sf':S\cdot ls\\
+&+\beta sf:S\cdot\D{\ou}{y}+\beta\ou f:S\D{s}{y}+\beta\ou sf':S\cdot ms\\
+&+\gamma sf:S\D{\ou}{z}+\gamma\ou f:S\D{s}{z}+\sic{$\gamma\ou f'$}:S\cdot ns
+\end{align*}
+qui doit être égale à zero:\note{In the last term of the last line a factor $s$ is wanting: $\gamma\ou sf':S\cdot ns$, as in the
+lines above.}
+
+LXIV. Faisons d'abord évanouïr les termes affectés par $f':S$, \& nous en obtiendrons $1=\alpha l+\beta m+\gamma n$, \& le reste
+étant divisé par $f:S$ donne:
+\[\D{s}{t}+\alpha\DD{s\ou}{x}+\beta\DD{s\ou}{y}+\gamma\DD{s\ou}{z}=0,\]
+qui est bien semblable à la proposée, mais il faut remarquer que l'intégrabilité de la valeur $dS$ renferme ces conditions:
+\[\DD{s\ou}{x}=-\DD{ls}{t};\quad\DD{s\ou}{y}=-\DD{ms}{t};\quad\DD{s\ou}{z}=-\DD{ns}{t};\]
+\page[40]{313}d'où nous tirons: $\D{s}{t}(1-\alpha l-\beta m-\gamma n)$,\note{The print leaves out $=0$.} ce qui est d'accord
+avec la condition précédente. Donc, pourvû qu'il soit $\alpha l+\beta m+\gamma n=1$, \& $s$ une telle fonction qui rende
+$s(ldx+mdy+ndz-\ou dt)=dS$, ou intégrable, on satisfera à notre formule, lorsqu'on prend $q=sf:S$, ou $\dfrac qs$ égal à une
+fonction quelconque de $S$. Il n'est pas nécessaire que les quantités $l$, $m$, \& $n$, soient constantes, mais alors il faut
+qu'il soit
+\[\alpha\D{l}{t}+\beta\D{m}{t}+\gamma\D{n}{t}=0,\]
+or cette condition est déjà renfermée dans l'équation $1=\alpha l+\beta m+\gamma n$.
+
+LXV. Or il faut de plus que $l$, $m$, \& $n$, soient de telles fonctions, que l'équation différentielle
+$ldx+mdy+\sic{ndy}-\ou dt=0$\note{For $ndz$.} devienne possible; car sans cette condition il seroit impossible de trouver un
+multiplicateur $s$, qui rendit cette formule intégrable. Or, ayant pris à volonté une valeur pour $l$, celles de $m$ \& $n$ en
+seront déjà déterminées, \& nous nous pourrons dispenser de les chercher, en posant $\alpha l=1$
+\sic{où}\note{For \emph{ou}.} $l=\dfrac1\alpha$, car alors il faut qu'il soit $\beta m+\gamma n=0$; \& on n'aura qu'à chercher
+un tel facteur $s$, que cette formule $s\left(\dfrac{dx}{\alpha}-\ou dt\right)$ devienne intégrable, où l'on regardera les deux
+quantités $y$ \& $z$ comme constantes. Soit donc $S=\int s\left(\dfrac{dx}{\alpha}-\ou dt\right)$, de sorte que $S$ renferme $y$
+\& $z$ comme des constantes, \& on pourra prendre $q=sf:S$:\note{This does not hold: with $y$ and $z$ constant, $q=sf:S$ makes
+only $\left(\frac{dq}{dt}\right)+\alpha\left(\frac{d.\,q\ou}{dx}\right)=0$, and the terms in $\beta$ and $\gamma$ remain. For
+example, with $\alpha=\beta$, $\gamma=0$ and $\ou=y$, one may take $s=1$, $S=\frac x\alpha-yt$, $q=S$; the left side of the
+formula of §.~LXIII is then $\alpha\left(\frac x\alpha-2yt\right)$, not $0$. The quantities to be held constant are $\alpha y-\beta x$ and
+$\alpha z-\gamma x$, which are the ones that turning the axes gives.} ce qui nous fournit la même solution, que si nous
+eussions tellement changé la position des trois axes, que l'un convint avec la direction du mouvement de tous les élémens du
+fluide. D'où nous voyons que cette restriction apparente n'affoiblit point la généralité de la solution.
+
+\page[41]{314}LXVI. De la même maniere on pourroit déveloper plusieurs autres cas particuliers, qui auront, tantôt une plus
+grande, tantôt une plus petite étendue; mais on n'en trouvera point, qui soit plus général que celui, où les trois vitesses
+$u$, $v$, \& $w$, sont telles, que la formule $udx+vdy+wdz$ devienne intégrable. Soit $S$ l'intégrale, qui contenant encore le
+tems $t$ soit son différentiel complet: $dS=udx+vdy+wdz+\Pi dt$, \& puisque
+\begin{gather*}
+\D{u}{t}=\D{\Pi}{x};\quad\D{v}{t}=\D{\Pi}{y};\quad\D{w}{t}=\D{\Pi}{z}\\
+\D{u}{y}=\D{v}{x};\quad\D{u}{z}=\D{w}{x};\quad\D{v}{z}=\D{w}{y},\\
+\text{nous aurons:}\\
+\begin{aligned}
+X&=\D{\Pi}{x}+u\D{u}{x}+v\D{v}{x}+w\D{w}{x}\\
+Y&=\D{\Pi}{y}+u\D{u}{y}+v\D{v}{y}+w\D{w}{y}\\
+Z&=\D{\Pi}{z}+u\D{u}{z}+v\D{v}{z}+w\D{w}{z}
+\end{aligned}
+\end{gather*}
+\& notre équation différentielle deviendra:
+\begin{gather*}
+\frac{dp}{q}=Pdx+Qdy+Rdz-d\Pi-udu-vdv-wdw\\
+\text{(dont le dernier membre est absolument intégrable),}\\
+\text{\& l'autre équation demeure:}\\
+\D{q}{t}+\DD{qu}{x}+\DD{qv}{y}+\DD{qw}{z}=0.
+\end{gather*}
+
+LXVII. Tout se réduit donc à trouver des valeurs convenables pour les trois vitesses $u$, $v$, \& $w$, qui satisfassent à nos
+deux équations, qui renferment tout ce qui regarde notre connoissance sur le mouvement des fluides. Car ayant ces trois vitesses,
+on pourra \page[42]{315}déterminer le chemin, que chaque élément du fluide parcourt par son mouvement. Considérons la particule
+qui se trouve à présent en $Z$, \& pour trouver le chemin, qu'elle a déjà parcouru, \& qu'elle parcourra encore, puisque ses
+trois vitesses $u$, $v$, \& $w$, sont supposées connues, nous aurons pour son lieu à l'instant suivant, $dx=udt$; $dy=vdt$ \&
+$dz=wdt$. Qu'on élimine de ces trois égalités le tems $t$, \& on aura encore deux équations entre les trois coordonnées $x$, $y$
+\& $z$, qui détermineront le chemin cherché de l'élément du fluide, qui se trouve actuellement en $Z$, \& en général on en
+connoitra la route, que chaque particule a décrite, \& décrira encore.
+
+LXVIII. La détermination de ces routes est de la derniere importance, \& doit servir pour appliquer la Théorie à chaque cas
+proposé. Car si la figure du vaisseau, dans lequel le fluide se meut, est donnée, les particules du fluide, qui touchent à la
+surface du vaisseau, en doivent suivre nécessairement la direction: \& partant les vitesses $u$, $v$, \& $w$, doivent être
+telles, que les routes qui en seront déduites, tombent dans la surface même. Or nous voyons par là suffisamment, combien nous
+sommes encore éloignés de la connoissance complette du mouvement des fluides, \& que ce que je viens d'expliquer, n'en contient
+qu'un foible commencement. Cependant tout ce que la Théorie des fluides renferme, est contenu dans les deux équations rapportées
+cy-dessus (§.\,XXXIV.), de sorte que ce ne sont pas les principes de Méchanique qui nous manquent dans la poursuite de ces
+recherches, mais uniquement l'Analyse, qui n'est pas encore assés cultivée, pour ce dessein: \& partant on voit clairement,
+quelles découvertes nous restent encore à faire dans cette Science, avant que nous puissions arriver à une Théorie plus parfaite
+du mouvement des fluides.
+\end{document}
