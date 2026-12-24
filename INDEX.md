@@ -310,6 +310,7 @@
 | [348](transcripts/E348/E348.tex) | Methodus facilis motus corporum coelestium utcunque perturbatos ad rationem calculi astronomici revocandi | Novi Comm. Acad. Petrop. 12 (1768) | 129–165 | Claude, 2026-12-24 | 17 | 2 |
 | [349](transcripts/E349/E349.tex) | Disquisitio de vera lege refractionis radiorum diversicolorum | Novi Comm. Acad. Petrop. 12 (1768) | 166–194 | Claude, 2026-12-24 | 16 | 20 |
 | [350](transcripts/E350/E350.tex) | De novo microscopiorum genere ex sex lentibus composito | Novi Comm. Acad. Petrop. 12 (1768) | 195–223 | Claude, 2026-12-24 | 15 | 207 |
+| [351](transcripts/E351/E351.tex) | De telescopiis quatuor lentibus instructis eorumque perfectione | Novi Comm. Acad. Petrop. 12 (1768) | 224–271 | Claude, 2026-12-24 | 49 | 20 |
 | [352](transcripts/E352/E352.tex) | Remarques sur un beau rapport entre les séries des puissances tant directes que réciproques | Mémoires de l'académie des sciences de Berlin 17 (1768) | 83–106 | Claude (API), 2026-12-22 | 14 | 5 |
 | [353](transcripts/E353/E353.tex) | Recherches sur la confusion des verres dioptriques causée par leur ouverture | Mém. Acad. Berlin 17 (1768) | 107–146 | Claude, 2026-12-24 | 47 | 1 |
 | [354](transcripts/E354/E354.tex) | Recherches sur les moyens de diminuer ou de réduire même à rien la confusion causée par l'ouverture des verres | Mém. Acad. Berlin 17 (1768) | 147–180 | Claude, 2026-12-24 | 33 | 2 |
@@ -358,6 +359,7 @@
 | [411](transcripts/E411/E411.tex) | De ictu glandium contra tabulam explosarum | Novi commentarii academiae scientiarum Petropolitanae 15 (1771) | 414–436 | Claude (API), 2026-12-22 | 10 | 1 |
 | [412](transcripts/E412/E412.tex) | Solution d'une question tres difficile dans le calcul des probabilités | Mémoires de l'académie des sciences de Berlin [25] (1771) | 285–302 | Claude (API), 2026-12-22 | 4 | 2 |
 | [413](transcripts/E413/E413.tex) | De promotione navium sine vi venti | Pièces qui ont remporté les prix de l'Acad. roy. des sciences 8 (1771) | 1–47 | Claude, 2026-12-24 | 77 | 2 |
+| [415](transcripts/E415/E415.tex) | Examen des efforts qu'ont à soutenir toutes les parties d'un vaisseau dans le roulis et dans le tangage | Pièces qui ont remporté les prix de l'Acad. roy. des sciences 8 (1771) | 1–47 | Claude, 2026-12-24 | 37 | 1 |
 | [416](transcripts/E416/E416.tex) | Meditationes in quæstionem utrum motus medius planetarum semper maneat æque velox, an successu temporis quampiam mutationem patiatur? & quæ sit ejus causa? | Pièces qui ont remporté les prix de l'Acad. roy. des sciences 8 (1771) | 1–44 | Claude, 2026-12-24 | 71 | 0 |
 | [419](transcripts/E419/E419.tex) | De solidis quorum superficiem in planum explicare licet | Novi Comm. Acad. Petrop. 16 (1772) | 3–34 | Claude, 2026-12-24 | 9 | 1 |
 | [420](transcripts/E420/E420.tex) | Methodus nova et facilis calculum variationum tractandi | Novi Comm. Acad. Petrop. 16 (1772) | 35–70 | Claude, 2026-12-24 | 27 | 2 |
