@@ -80,6 +80,7 @@
 | [99](transcripts/E099/E099.tex) | Solutio problematis cuiusdam a celeberrimo Daniele Bernoullio propositi | Comm. Acad. Petrop. 10 (1747) | 164–180 | Claude, 2026-12-22 | 17 | 0 |
 | [100](transcripts/E100/E100.tex) | De numeris amicabilibus | Nova Acta Erud. (1747) | 267–269 | Claude, 2026-12-22 | 6 | 0 |
 | [103](transcripts/E103/E103.tex) | Recherches physiques sur la cause de la queüe des cometes, de la lumière boréale, et de la lumière zodiacale | Mémoires de l'académie des sciences de Berlin [2] (1748) | 117–140 | Claude (API), 2026-12-22 | 12 | 5 |
+| [104](transcripts/E104/E104.tex) | Mémoire sur l'effet de la propagation successive de la lumiere dans l'apparition tant des planetes que des cometes | Mém. Acad. Berlin 2 (1748) | 141–181 | Claude, 2026-12-24 | 38 | 0 |
 | [105](transcripts/E105/E105.tex) | Mémoire sur la plus grande équation des planètes | Mémoires de l'académie des sciences de Berlin [2] (1746), 1748 | 225–248 | Claude (API), 2026-12-22 | 19 | 2 |
 | [107](transcripts/E107/E107.tex) | Extract of a letter to the Rev. Mr. Cha. Wetstein, concerning the discoveries of the Russians on the north-east coast of Asia | Phil. Trans. 44 (1748) | 421–423 | Claude, 2026-12-22 | 1 | 1 |
 | [109](transcripts/E109/E109.tex) | Dissertatio de magnete | Pièces qui ont remporté le prix de l'Acad. roy. des sciences (1748), Prix 1744 | 1–47 | Claude, 2026-12-24 | 7 | 1 |
@@ -95,6 +96,7 @@
 | [124](transcripts/E124/E124.tex) | Determinatio caloris et frigoris graduum pro singulis terrae locis ac temporibus. | Commentarii Acad. Petrop. 11 (1750) | 82–Tab. I | Claude (API), 2026-12-22 | 13 | 7 |
 | [125](transcripts/E125/E125.tex) | Consideratio progressionis cuiusdam ad circuli quadraturam inveniendam idoneae | Comm. Acad. Petrop. 11 (1750) | 116–127 | Opus 5.5, 2026-12-06 | 1 | 2 |
 | [126](transcripts/E126/E126.tex) | De novo genere oscillationum | Commentarii academiae scientiarum Petropolitanae 11 (1750) | 128–149 | Claude (API), 2026-12-22 | 15 | 13 |
+| [127](transcripts/E127/E127.tex) | Explicatio phaenomenorum quae a motu lucis successivo oriuntur | Comm. Acad. Petrop. 11 (1750) | 150–193 | Claude, 2026-12-24 | 28 | 1 |
 | [128](transcripts/E128/E128.tex) | Methodus facilis computandi angulorum sinus ac tangentes tam naturales quam artificiales | Comm. Acad. Petrop. 11 (1750) | 194–230 | Claude, 2026-12-24 | 43 | 0 |
 | [130](transcripts/E130/E130.tex) | De seriebus quibusdam considerationes | Comm. Acad. Petrop. 12 (1750) | 53–96 | Claude, 2026-12-24 | 79 | 8 |
 | [132](transcripts/E132/E132.tex) | Methodus viri celeberrimi Leonhardi Euleri determinandi gradus meridiani pariter ac paralleli telluris (by de Winsham) | Comm. Acad. Petrop. 12 (1750) | 224–231 | Claude, 2026-12-22 | 2 | 0 |
@@ -131,6 +133,7 @@
 | [168](transcripts/E168/E168.tex) | De la controverse entre Mrs. Leibnitz et Bernoulli sur les logarithmes des nombres négatifs et imaginaires | Mém. Acad. Berlin 5 (1751) | 139–179 | Claude, 2026-12-24 | 12 | 1 |
 | [169](transcripts/E169/E169.tex) | Sur le point de rebroussement de la seconde espèce de Mr. le Marquis de l'Hôpital | Mémoires de l'académie des sciences de Berlin 5 (1751) | 203–221 | Claude (API), 2026-12-22 | 8 | 6 |
 | [170](transcripts/E170/E170.tex) | Recherches sur les racines imaginaires des équations | Mém. Acad. Berlin 5 (1751) | 222–288 | Claude, 2026-12-24 | 41 | 0 |
+| [171](transcripts/E171/E171.tex) | Recherches sur la précession des équinoxes, et sur la nutation de l'axe de la terre | Mém. Acad. Berlin 5 (1751) | 289–325 | Claude, 2026-12-24 | 52 | 1 |
 | [172](transcripts/E172/E172.tex) | De la parallaxe de la lune tant par rapport à sa hauteur qu'à son azimuth, dans l'hypothèse de la terre sphéroidique | Mémoires de l'académie des sciences de Berlin 5 (1751) | 326–338 | Claude (API), 2026-12-22 | 11 | 3 |
 | [173](transcripts/E173/E173.tex) | Nova methodus inveniendi trajectorias reciprocas algebraicas | Opuscula varii argumenti 3 (1751) | 54–87 | Claude, 2026-12-24 | 16 | 3 |
 | [175](transcripts/E175/E175.tex) | Découverte d'une loi tout extraordinaire des nombres, par rapport à la somme de leurs diviseurs | Opera postuma 1 (1862); first in Bibliothèque impartiale 3 (1751), 10–31 | 76–84 | Claude, 2026-12-23 | 3 | 0 |
@@ -168,6 +171,7 @@
 | [216](transcripts/E216/E216.tex) | Examen d'une controverse sur la loi de réfraction des rayons de différentes couleurs par rapport à la diversité des milieux transparens par lesquels ils sont transmis | Mémoires de l’académie des sciences de Berlin 9 (1755) | 294–309 | Claude (API), 2026-12-22 | 7 | 3 |
 | [217](transcripts/E217/E217.tex) | Recherches sur la véritable courbe que décrivent les corps jettés dans l'air ou dans un autre fluide quelconque | Mém. Acad. Berlin 9 (1755) | 321–352 | Claude, 2026-12-24 | 33 | 0 |
 | [218](transcripts/E218/E218.tex) | Brief von L. Euler an E. Pontoppidan vom 11. Mai 1754 | Bullet. d. sc. mathem. 32 (1879) | 26–32 | Claude (API), 2026-12-22 | 0 | 0 |
+| [219](transcripts/E219/E219.tex) | De la réfraction de la lumière en passant par l'atmosphère selon les divers degrés tant de la chaleur que de l'élasticité de l'air | Mém. Acad. Berlin 10 (1756) | 131–172 | Claude, 2026-12-24 | 31 | 1 |
 | [220](transcripts/E220/E220.tex) | Réflexions sur un problème de geométrie traité par quelques geométres et qui est néanmoins impossible | Mémoires de l'académie des sciences de Berlin [10] (1756) | 173–199 | Claude (API), 2026-12-22 | 6 | 4 |
 | [221](transcripts/E221/E221.tex) | Recherches physiques sur la diverse réfrangibilité des rayons de lumière | Mémoires de l'académie des sciences de Berlin [10] (1756) | 200–226 | Claude (API), 2026-12-22 | 5 | 1 |
 | [223](transcripts/E223/E223.tex) | De la variation de la latitude des étoiles fixes et de l'obliquité de l'écliptique | Mém. Acad. Berlin 10 (1756) | 296–336 | Claude, 2026-12-24 | 28 | 0 |
@@ -180,6 +184,7 @@
 | [234](transcripts/E234/E234.tex) | Expériences pour déterminer la réfraction de toutes sortes de liqueurs transparentes | Mém. Acad. Berlin 12 (1758) | 235–266 | Claude, 2026-12-24 | 14 | 0 |
 | [235](transcripts/E235/E235.tex) | Sur l'action des scies | Mémoires de l'académie des sciences de Berlin 12 (1758) | 267–Tab. III | Claude (API), 2026-12-22 | 15 | 6 |
 | [238](transcripts/E238/E238.tex) | Sur la force des colonnes | Mém. Acad. Berlin 13 (1759) | 252–282 | Claude, 2026-12-24 | 29 | 23 |
+| [239](transcripts/E239/E239.tex) | Règles générales pour la construction des télescopes et des microscopes, de quelque nombre de verres qu'ils soient composés | Mém. Acad. Berlin 13 (1759) | 283–322 | Claude, 2026-12-24 | 25 | 2 |
 | [241](transcripts/E241/E241.tex) | Demonstratio theorematis Fermatiani omnem numerum primum formae 4n+1 esse summam duorum quadratorum | Novi Comment. Acad. Petrop. 5 (1760) | 3–13 | Claude (API), 2026-12-22 | 2 | 2 |
 | [243](transcripts/E243/E243.tex) | Observatio de summis divisorum | Novi Commentarii Acad. Petrop. 5 (1760) | 59–74 | Claude (API), 2026-12-22 | 5 | 4 |
 | [244](transcripts/E244/E244.tex) | Demonstratio theorematis circa ordinem in summis divisorum observatum | Novi Comm. Acad. Petrop. 5 (1760) | 75–83 | Claude, 2026-12-22 | 10 | 2 |
@@ -270,6 +275,7 @@
 | [349](transcripts/E349/E349.tex) | Disquisitio de vera lege refractionis radiorum diversicolorum | Novi Comm. Acad. Petrop. 12 (1768) | 166–194 | Claude, 2026-12-24 | 16 | 20 |
 | [350](transcripts/E350/E350.tex) | De novo microscopiorum genere ex sex lentibus composito | Novi Comm. Acad. Petrop. 12 (1768) | 195–223 | Claude, 2026-12-24 | 15 | 207 |
 | [352](transcripts/E352/E352.tex) | Remarques sur un beau rapport entre les séries des puissances tant directes que réciproques | Mémoires de l'académie des sciences de Berlin 17 (1768) | 83–106 | Claude (API), 2026-12-22 | 14 | 5 |
+| [353](transcripts/E353/E353.tex) | Recherches sur la confusion des verres dioptriques causée par leur ouverture | Mém. Acad. Berlin 17 (1768) | 107–146 | Claude, 2026-12-24 | 47 | 1 |
 | [355](transcripts/E355/E355.tex) | Nouvelle manière de perfectionner les verres objectifs des lunettes | Mémoires de l'académie des sciences de Berlin 17 (1768) | 181–Pl. VI | Claude (API), 2026-12-22 | 3 | 2 |
 | [356](transcripts/E356/E356.tex) | Détermination du champ apparent que découvrent tant les télescopes que les microscopes | Mémoires de l'académie des sciences de Berlin 17 (1768) | 191–Pl. VII | Claude (API), 2026-12-22 | 6 | 3 |
 | [357](transcripts/E357/E357.tex) | Règles générales pour la construction des télescopes et des microscopes | Mémoires de l'académie des sciences de Berlin 17 (1768) | 201–211 | Claude (API), 2026-12-22 | 8 | 1 |
