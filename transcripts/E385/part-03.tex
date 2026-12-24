@@ -1,0 +1,1569 @@
+% Transcription — Leonhard Euler, E385, « Institutionum calculi integralis volumen tertium », Petropoli, Impensis Academiae
+% Imperialis Scientiarum, 1770, part 03: pp. 161–240 (Sectio prima, end of cap. VI, §§. 197–219; Sectio secunda, cap. I,
+% §§. 220–244, cap. II, §§. 245–295, and cap. III to the beginning of the solution of Problem 49, §. 302).
+% From a scan of the first printing: archives/E385-ia.pdf (Internet Archive, bub_gb_vYKfN9Den84C). PDF p. n = p. n-13 for
+% pp. 161–213, p. n-23 for pp. 214–240 (running heads); PDF pp. 227–236 are a second scan of pp. 204–213. No page missing.
+% P. 165 is numbered 561 and p. 173 is numbered 171 in the print; p. 179 is a title leaf without number, p. 180 is blank.
+% Pass: Claude, 2026-12-24 — first pass, unchecked against the scan by a human.
+% Read twice: after typing, every page was read again, text and formulas, beside the reopened scan.
+% The part begins and ends within a sentence; the last word, broken as praece-|dentes over pp. 240–241, is given whole here.
+%
+% Slip that seems Euler's own (with a note at its place):
+%   §. 215, p. 174: the integral of -u x^(-λ/n) dx is taken with the sign + instead of -, in the integrated equation, in
+%   f':u and in the final solution alike. Tested with sympy for (n, λ, ν) = (3,1,1), (3,2,1), (5,2,3), μ = 0, A = 1 and a
+%   chosen f: the printed solution does not satisfy q = A p^n x^λ y^μ z^ν, the one with - does. The example of §. 218 has the
+%   right sign.
+% Misprints kept with sic: pp. 163, 171, 174 (§. 216), 176, 182, 193, 208, 209, 217, 226, 232, 233, 234, 235, 240.
+% Three of these are references to §. 231 for §. 232 (pp. 193, 234, 240).
+%
+% Normalised: long s; the printer's -+ set as +; words broken across lines and pages joined, the v of the print kept where
+% it began a line (convenient, investigare); formulas in the italic statements, upright in the print, set like the others;
+% exponents, which the print sets high and with long fraction bars, set as exponents; some long formulas divided otherwise
+% than in the print. Running heads, catchwords, signatures and ornaments are left out.
+% Checked (by hand, and with sympy for the examples of §§. 205–207, 237, 238, 251–253, 260, 273, 274, 279 and for §§. 202,
+% 293, 294): every formula. Not checked: the metadata beyond the scan; the Opera Omnia text; later editions.
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\enestrom{385}
+\worktitle{Institutionum calculi integralis volumen tertium}
+\source{Petropoli, Impensis Academiae Imperialis Scientiarum (1770), part 03}
+\pages{161}{240}
+% Capital letters stand upright in the formulas of the print: typed $Xdx$, they come out upright (as in E342 and E366).
+% The colon of f:x (Euler's sign of a function) is set as an ordinary letter, without space around it.
+\makeatletter
+\count@=`\A
+\loop\mathcode\count@=\numexpr"7000+\count@\relax\ifnum\count@<`\Z\advance\count@ by 1 \repeat
+\mathcode`\:="003A
+\makeatother
+\newcommand{\hd}[1]{\par\pagebreak[1]\vskip 9pt plus 3pt minus 2pt{\centering\large #1\par}\nobreak\vskip 6pt plus 2pt minus 1pt}% Coroll. 1., Scholion, Problema 2., ...
+\newcommand{\pd}[2]{\left(\frac{d#1}{d#2}\right)}% the partial differential in brackets, (dz/dx)
+\newcommand{\etc}{\text{etc.}}
+\renewcommand{\sin}{\operatorname{sin.}}
+\renewcommand{\cos}{\operatorname{cos.}}
+\raggedbottom\vfuzz=1pt
+\allowdisplaybreaks
+\emergencystretch=3em
+\begin{document}
+\noindent\page[174]{161}et cum functio ipsius $T$ sit etiam functio ipsius $\frac xU$ erit in genere $z=Vf:\frac xU$. Patet
+autem, cum $U$ sit functio ipsius $u=\frac yx$ fore $U$ functionem homogeneam nullius dimensionis ipsarum $x$ et $y$, ideoque
+$\frac xU$ functionem vnius dimensionis.
+
+\hd{Scholion.}
+198. Hoc ergo exemplo difficultas restat, quomodo solutio particularis $z=V$ obtineri queat; nisi enim vna saltem huiusmodi solutio
+particularis constet, solutio generalis ne absolui quidem potest. Pro hoc autem casu solutionem particularem sequenti modo elicere
+licet, qui cum aliquid singulare habeat, nullum est dubium, quin eius ope hoc calculi genus haud parum adiumenti sit consecuturum.
+
+\hd{Problema 35.}
+199. Si posito $dz=pdx+qdy$ debeat esse
+\[z=p(\alpha x+\beta y)+q(\gamma x+\delta y)\]
+valorem particularem inuestigare, qui loco $z$ substitutus huic conditioni satisfaciat.
+
+\hd{Solutio.}
+Negotium hoc succedet, si pro $z$ eiusmodi valorem quaeramus, qui sit functio nullius dimensionis ipsarum $x$ et $y$, seu posito
+$y=ux$, qui sit \page[175]{162}functio ipsius $u$ tantum. Ponamus ergo
+\begin{align*}
+z&=f:u=f:\frac yx\text{, eritque}\\
+f':u&=\frac{dz}{du}\text{; at ob}\\
+du&=\frac{dy}x-\frac{ydx}{xx}\text{ erit}\\
+dz&=\left(\frac{dy}x-\frac{udx}x\right)f':u\text{, hinc}\\
+p&=-\frac uxf':u=-\frac{udz}{xdu}\text{ et }q=\frac1xf':u=\frac{dz}{xdu}.
+\end{align*}
+Quibus valoribus pro $p$ et $q$ substitutis, conditio praescripta praebet:
+\[z=x(\alpha+\beta u)p+x(\gamma+\delta u)q=\frac{-udz(\alpha+\beta u)+dz(\gamma+\delta u)}{du}\]
+vnde fit
+\[\frac{dz}z=\frac{du}{\gamma+(\delta-\alpha)u-\beta uu}.\]
+Ponamus
+\[\int\frac{du}{\gamma+(\delta-\alpha)u-\beta uu}=lV\]
+vt fiat $z=V$ eritque $V$ valor particularis pro $z$ satisfaciens.
+
+\hd{Coroll. 1.}
+200. Inuento hoc valore $V$ praecedentis exempli ope solutio generalis facile inuenitur. Erit scilicet $z=Vf:\frac xU$ existente
+\[\frac{dU}U=\frac{(\alpha+\beta u)du}{\gamma+(\delta-\alpha)u-\beta uu};\]
+vnde patet quantitatem $U$ ex ipso valore particulari $V$ inueniri posse.
+
+\hd{\page[176]{163}Coroll. 2.}
+201. Erit enim
+\[lU=-l\surd(\gamma+(\delta-\alpha)u-\beta uu)+\int\frac{\frac12(\delta+\alpha)du}{\gamma+(\delta-\alpha)u-\beta uu}\]
+ideoque
+\[lU=-l\surd(\gamma+(\delta-\alpha)u-\beta uu)+\tfrac12(\alpha+\delta)lV\]
+siue
+\begin{align*}
+U&=\frac{V^{\frac12(\alpha+\delta)}}{\surd(\gamma+(\delta-\alpha)u-\beta uu)}\text{; hinc}\\
+\frac xU&=\frac{\surd(\gamma xx+(\delta-\alpha)xy-\beta yy)}{V^{\frac12(\alpha+\delta)}}.
+\end{align*}
+
+\hd{Coroll. 3.}
+202. Quocirca inuento valore particulari $z=V$ vt sit
+\[\frac{dV}V=\frac{du}{\gamma+(\delta-\alpha)u-\beta uu}\text{ existente }u=\frac yx;\]
+erit valor generaliter satisfaciens:
+\[z=Vf:\frac{\gamma xx+(\delta-\alpha)xy-\beta yy}{V^{\alpha+\delta}}=Vf:\frac{x(\gamma x+\delta y)-y(\alpha x+\beta y)}{V^{\alpha+\delta}}.\]
+
+\hd{Coroll. 4.}
+\sic{202}.\note{The number 202 stands twice; this should be 203, as the next section is 204.} Hinc colligitur alius valor
+particularis, qui semper est algebraicus, erit is scilicet
+\[z=(x(\gamma x+\delta y)-y(\alpha x+\beta y))^{\frac1{\alpha+\delta}}\]
+\page[177]{164}vel eius multiplum quodcunque. Nisi autem $V$ sit quantitas algebraica omnes reliqui valores erunt, transcendentes, et
+in hac forma contenti:
+\[z=(x(\gamma x+\delta y)-y(\alpha x+\beta y))^{\frac1{\alpha+\delta}}f:\frac{x(\gamma x+\delta y)-y(\alpha x+\beta y)}{V^{\alpha+\delta}}.\]
+
+\hd{Scholion.}
+204. Vnicus casus quo $\delta=-\alpha$, et conditio proposita
+\[z=p(\alpha x+\beta y)+q(\gamma x-\alpha y),\]
+peculiarem euolutionem postulat. Primo autem posito $u=\frac yx$ pro valore particulari $z=V$, erit
+\[lV=\int\frac{du}{\gamma-2\alpha u-\beta uu}.\]
+Tum vero ob
+\[\frac{dU}U=\frac{(\alpha+\beta u)du}{\gamma-2\alpha u-\beta uu}\text{ erit}\]
+\[U=\frac1{\surd(\gamma-2\alpha u-\beta uu)}\text{ et }\frac xU=\surd(\gamma xx-2\alpha xy-\beta yy),\]
+ita vt iam valor generalis sit
+\[z=Vf:(\gamma xx-2\alpha xy-\beta yy).\]
+Per se enim manifestum est formam $f:\surd T$ exprimi posse per $f:T$. Nisi ergo $V$ sit functio algebraica, hoc casu nulla solutio
+particularis algebraica locum habet.
+
+\hd{\page[178]{165}\note{The page is numbered 561 in the print.}Exemplum 1.}
+205. \textit{Si posito $dz=pdx+qdy$ debeat esse $nz=py-qx$; indolem functionis $z$ inuestigare.}
+
+Comparatione cum forma nostra generali instituta fit
+\[\alpha=0;\ \beta=\tfrac1n;\ \gamma=-\tfrac1n;\ \delta=0.\]
+Hic ergo casus ob $\delta=-\alpha$ pertinet ad §.\ praecedentem vnde fit
+\[lV=\int\frac{ndu}{-1-uu}=-n\text{ Ang. tang. }u.\]
+Cum igitur sit $u=\frac yx$, forma generalis est
+\[z=e^{-n\text{ Ang. tang. }\frac yx}f:(xx+yy).\]
+
+\hd{Exemplum 2.}
+206. \textit{Si posito $dz=pdx+qdy$ debeat esse $z=p(x+y)-q(x+y)$ indolem functionis $z$ inuestigare.}
+
+Comparatione facta fit
+\[\alpha=1;\ \beta=1;\ \gamma=-1;\ \delta=-1\]
+hincque
+\[lV=\int\frac{du}{-1-2u-uu}=\frac1{1+u}\text{ et }V=e^{\frac1{1+u}}\]
+et solutio generalis est
+\[z=e^{\frac x{x+y}}f:(x+y).\]
+
+\hd{\page[179]{166}Exemplum 3.}
+207. \textit{Si posito $dz=pdx+qdy$ debeat esse $z=p(x-2y)+q(2x-3y)$ indolem functionis $z$ investigare.}
+
+Cum ergo hic sit
+\[\alpha=1;\ \beta=-2;\ \gamma=2\text{ et }\delta=-3\]
+erit primo
+\[lV=\int\frac{du}{2-4u+2uu}=\frac{+1}{2(1-u)}=\frac x{2(x-y)}\]
+et quia non est $\delta=-\alpha$ solutio generalis statim prodit:
+\[z=(2xx-4xy+2yy)^{\frac{-1}2}f:\frac{(2xx-4xy+2yy)}{V^{-2}}\]
+et ob
+\[V=e^{\frac x{2(x-y)}}\text{ erit}\]
+\[z=\frac1{x-y}f:(x-y)^2e^{\frac x{x-y}}.\]
+Vnde solutio simplicissima est $z=\frac1{x-y}$.
+
+\hd{Scholion.}
+208. Hic merito quaerimus, quo pacto haec solutio generalis statim sine adiumento solutionis specialis inueniri potuisset, sequenti
+autem modo ista inuestigatio instituenda videtur. Cum sit
+\begin{align*}
+p(\alpha x+\beta y)&=z-q(\gamma x+\delta y)\text{ et}\\
+q(\gamma x+\delta y)&=z-p(\alpha x+\beta y)
+\end{align*}
+\page[180]{167}si vterque valor seorsim in forma
+\[dz=pdx+qdy\]
+substituatur, prodibunt binae sequentes aequationes
+\begin{gather*}
+(\alpha x+\beta y)dz=zdx-q(\gamma x+\delta y)dx+q(\alpha x+\beta y)dy\\
+(\gamma x+\delta y)dz=zdy+p(\gamma x+\delta y)dx-p(\alpha x+\beta y)dy.
+\end{gather*}
+Multiplicetur prior indefinite per $M$ posterior per $N$, et productorum summa dabit
+\begin{align*}
+dz(M(\alpha x+\beta y)&+N(\gamma x+\delta y))-z(Mdx+Ndy)\\
+&=(Np-Mq)((\gamma x+\delta y)dx-(\alpha x+\beta y)dy)
+\end{align*}
+vbi iam $M$ et $N$ ita capi debent, vt prius membrum integrationem admittat, tum enim eius integrale aequabitur functioni cuicunque
+quantitatis
+\[\int\frac{(\gamma x+\delta y)dx-(\alpha x+\beta y)dy}{\gamma xx+(\delta-\alpha)xy-\beta yy},\]
+quam supra (§.\ 197.) definire docuimus: vnde patet illud integrale fieri $=f:\frac xU$. Manifestum autem est $M$ et $N$ eiusmodi
+functiones esse oportere vt haec aequatio fiat possibilis
+\[\frac{dz}z=\frac{Mdx+Ndy}{M(\alpha x+\beta y)+N(\gamma x+\delta y)}\]
+seu vt membrum posterius integrationem admittat; quod si enim eius integrale sit $=lV$ erit $\frac zV=f:\sic{\frac zU}$.\note{Read
+$f:\frac xU$, as a few lines above.} Pro hac integrabilitate ponamus $y=ux$, et $M$ et $N$ functiones ipsius $u$, erit
+\[\frac{dz}z=\frac{(M+Nu)dx+Nxdu}{Mx(\alpha+\beta u)+Nx(\gamma+\delta u)}.\]
+\page[181]{168}Vbi integratio succedit sumendo $M=-Nu$, vt sit
+\begin{align*}
+\frac{dz}z&=\frac{+du}{\gamma+(\delta-\alpha)u-\beta uu}\text{ seu}\\
+lV&=\int\frac{du}{\gamma+(\delta-\alpha)u-\beta uu},
+\end{align*}
+prorsus vt ante.
+
+\hd{Problema 36.}
+209. Si posito $dz=pdx+qdy$ debeat esse $Z=pP+qQ$ existente $Z$ functione ipsius $z$ tantum, $P$ et $Q$ autem functionibus ipsarum $x$
+et $y$ quibusuis datis, indolem functionis $z$ inuestigare.
+
+\hd{Solutio.}
+Formentur sequentes aequationes ex propositis:
+\begin{gather*}
+Ldz=Lpdx+Lqdy;\ MZdx=MpPdx+MqQdx;\\
+NZdy=NpPdy+NqQdy
+\end{gather*}
+quae in vnam summam collectae dabunt:
+\begin{align*}
+Ldz+Z(Mdx+Ndy)=p&((L+MP)dx+NPdy)\\
++q&((L+NQ)dy+MQdx).
+\end{align*}
+Vt iam pars posterior habeat factorem a litteris $p$ et $q$ liberum, fiat
+\[L+MP\;:\;NP=MQ\;:\;L+NQ\]
+vnde fit
+\[LL+LNQ+LMP=0\text{ seu }L=-MP-NQ\]
+quo valore inducto erit
+\[-dz(MP+NQ)+Z(Mdx+Ndy)=(Mq-Np)(Qdx-Pdy).\]
+\page[182]{169}Cum nunc $P$ et $Q$ sint functiones datae ipsarum $x$ et $y$ dabitur multiplicator $R$ vt fiat
+\[R(Qdx-Pdy)=dU,\]
+ideoque
+\[-dz(MP+NQ)+Z(Mdx+Ndy)=\frac{Mq-Np}R\cdot dU\]
+Pro parte priori capiantur functiones indefinitae $M$ et $N$ ita vt formula $\frac{Mdx+Ndy}{MP+NQ}$ integrabilis euadat id quod
+semper fieri licet. Sitque
+\[\frac{Mdx+Ndy}{MP+NQ}=dV,\]
+et ob
+\[Mdx+Ndy=(MP+NQ)dV\]
+aequatio nostra hanc induet formam:
+\begin{gather*}
+(MP+NQ)(-dz+ZdV)=\frac{Mq-Np}R\cdot dU\text{ seu}\\
+\frac{dz}Z-dV=\frac{Np-Mq}{RZ(MP+NQ)}\cdot dU.
+\end{gather*}
+Statuatur iam
+\[\frac{Np-Mq}{RZ(MP+NQ)}=f':U,\]
+atque habebitur:
+\[\int\frac{dz}Z-V=f:U\text{ seu }\int\frac{dz}Z=V+f:U\]
+vnde $z$ determinatur per $x$ et $y$.
+
+\hd{Coroll. 1.}
+210. Pro solutione ergo problematis quaeratur primo ad formulam $Qdx-Pdy$ multiplicator $R$ \page[183]{170}eam reddens integrabilem
+statuaturque
+\[R(Qdx-Pdy)=dU,\]
+vnde colligitur quantitas $U$ per binas variabiles $x$ et $y$ expressa.
+
+\hd{Coroll. 2.}
+211. Deinde quantitates $M$ et $N$ ita capiantur, vt formula $\frac{Mdx+Ndy}{MP+NQ}$ fiat integrabilis, cuius integrale si statuatur
+$=V$ statim habetur solutio generalis problematis, quae dat:
+\[\int\frac{dz}Z=V+f:U.\]
+
+\hd{Exemplum.}
+212. \textit{Si $P$ et $Q$ sint functiones homogeneae ipsarum $x$ et $y$ vtraque dimensionum numeri $=n$, solutionem problematis
+perficere.}
+
+Ponatur $y=ux$, et tam $P$ quam $Q$ fiet productum ex potestate $x^n$ in functionem quandam ipsius $u$. Sit ergo
+\[P=x^nS\text{ et }Q=x^nT,\]
+eruntque $S$ et $T$ functiones datae ipsius $u$. Tum vero ob $dy=udx+xdu$, formula $Qdx-Pdy$ abit in
+\[x^nTdx-x^nSudx-x^{n+1}Sdu=x^n((T-Su)dx-Sxdu).\]
+Sumatur ergo
+\[R=\frac1{x^{n+1}(T-Su)}\text{, fietque}\]
+\[dU=\frac{dx}x-\frac{Sdu}{T-Su}\text{, vnde colligitur }U.\]
+\page[184]{171}Deinde pro altera quantitate $V$ habebimus hanc aequationem
+\[dV=\frac{(M+Nu)dx+Nxdu}{x^n(MS+NT)},\]
+vbi iam facile est pro $M$ et $N$ eiusmodi functiones ipsius $u$ assumere vt haec formula integrationem admittat. Integrale scilicet
+erit
+\[V=\frac{-M-Nu}{(n-1)x^{n-1}(MS+NT)}\]
+at $M$ et $N$ seu $\frac MN=K$ ita accipi debet vt fiat
+\[\sic{\dfrac1{(n-1)x^{n-1}}}d\cdot\frac{K+u}{KS+T}=\frac1{x^{n-1}}\cdot\frac{du}{KS+T}\text{ seu}\]
+\begin{gather*}
+-KKdS+KSdu-uKdS-uSdK+TdK-KdT\\
++Tdu-udT+(n-1)du(KS+T)=0
+\end{gather*}
+\note{In the first of these two equations the left side wants the sign $-$ (as in the value of $V$ just before); the equation after it has it.}%
+quae ad hanc formam reducitur:
+\begin{gather*}
+(T-Su)dK+K(nSdu-udS-dT)-KKdS\\
++nTdu-udT=0.
+\end{gather*}
+Ex qua, concessa aequationum resolutione cognoscitur quantitas $K$, qua inuenta erit
+\[V=\frac{-K-u}{(n-1)x^{n-1}(KS+T)}.\]
+Cum autem illa aequatio solutu difficilis videatur, \page[185]{172}ponatur statim $\frac{K+u}{KS+T}=v$, eritque
+\[K=\frac{Tv-u}{1-Sv}\text{ et }KS+T=\frac{T-Su}{1-Sv},\]
+vnde fit
+\[dv+\frac{(n-1)du(1-Sv)}{T-Su}=0,\]
+qua resoluta erit $\displaystyle V=\frac{-v}{(n-1)x^{n-1}}$.
+
+\hd{Corollarium.}
+213. Casus autem quo $n=1$ singulari euolutione eget. Facile autem patet tum sumi debere $M=-Nu$, vt fiat $dV=\frac{du}{T-Su}$ vnde
+postquam quantitas $V$ fuerit inuenta, erit semper
+\[\int\frac{dz}Z=V+f:U.\]
+
+\hd{Scholion.}
+214. Cum ternae variabiles $x$, $y$, $z$ sint inter se permutabiles patet hoc problema multo latius extendi posse. Scilicet si
+conditio proposita hac contineatur aequatione $pP+qQ+R=0$ non solum soluendi methodus adhibita succedit, si $R$ sit functio ipsius
+$z$, et $P$ cum $Q$ functiones ipsarum $x$ et $y$, sed etiam si fuerit $P$ functio ipsius $x$ et $Q$ et $R$ functiones ipsarum $y$ et
+$z$. Tum vero etiam si $Q$ functio ipsius $y$, at $P$ et $R$ functiones binarum reliquarum $x$ et $z$. Haec vero conditio cum ante
+tractatis eo redit, vt binae formulae differentiales $p$ et $q$ sint a se inuicem separatae, neque plus vna dimensione occupent,
+\page[186]{173}\note{The page is numbered 171 in the print.}etiamsi et his casibus ingens restrictio accedat. Quodsi autem conditio
+magis sit complicata solutio vix vnquam sperari posse videtur, interim tamen casum eiusmodi proferam, quo solutionem expedire licet.
+
+\hd{Problema 37.}
+215. Si posito $dz=pdx+qdy$ debeat esse
+\[q=Ap^nx^\lambda y^\mu z^\nu,\]
+indolem functionis $z$ in genere inuestigare.
+
+\hd{Solutio.}
+Posito hoc valore loco $q$ habebimus:
+\[dz=pdx+Ap^nx^\lambda y^\mu z^\nu dy,\]
+vnde fit
+\[Ay^\mu dy=p^{-n}x^{-\lambda}z^{-\nu}(dz-pdx).\]
+Ponatur $p^{-n}x^{-\lambda}z^{-\nu}=t$ vt sit
+\begin{gather*}
+p=t^{-\frac1n}x^{-\frac\lambda n}z^{-\frac\nu n}\text{ eritque}\\
+Ay^\mu dy=tdz-t^{\frac{n-1}n}x^{-\frac\lambda n}z^{-\frac\nu n}dx.
+\end{gather*}
+Statuatur porro
+\begin{gather*}
+t^{n-1}z^{-\nu}=u^n\text{ seu }t=z^{\frac\nu{n-1}}u^{\frac n{n-1}}\text{ erit}\\
+Ay^\mu dy=u^{\frac n{n-1}}z^{\frac\nu{n-1}}dz-ux^{-\frac\lambda n}dx.
+\end{gather*}
+\page[187]{174}Iam partibus quoad fieri licet integratis adipiscimur:
+\begin{gather*}
+\frac A{\mu+1}y^{\mu+1}=\frac{n-1}{n+\nu-1}u^{\frac n{n-1}}z^{\frac{n+\nu-1}{n-1}}\sic{+}\frac{nu}{n-\lambda}x^{\frac{n-\lambda}n}\\
+{}-\int du\left(\frac n{n+\nu-1}u^{\frac1{n-1}}z^{\frac{n+\nu-1}{n-1}}\sic{+}\frac n{n-\lambda}x^{\frac{n-\lambda}n}\right)
+\end{gather*}
+\note{In one line in the print. The sign before the terms with $x$ should be $-$ here and in the two equations of the solution that
+follow, since the differential is $-ux^{-\frac\lambda n}dx$; the slip is Euler's, for it runs through all three formulas. The example of
+§.~218 ($n=\lambda=\mu=-1$, $\nu=1$) is worked apart, and has the right sign.}%
+ac nunc solutionem per praecepta supra data expedire licet; scilicet statuatur
+\[\frac1{n+\nu-1}u^{\frac1{n-1}}z^{\frac{n+\nu-1}{n-1}}\sic{+}\frac1{n-\lambda}x^{\frac{n-\lambda}n}=f':u\]
+eritque
+\[\frac A{\mu+1}y^{\mu+1}=\frac{n-1}{n+\nu-1}u^{\frac n{n-1}}z^{\frac{n+\nu-1}{n-1}}\sic{+}\frac n{n-\lambda}ux^{\frac{n-\lambda}n}-nf:u\]
+atque ex his binis aequationibus si elidatur $u$, dabitur vtique $z$ per $x$ et $y$.
+
+\hd{Coroll. 1.}
+216. Casus $n=1$ peculiarem postulat tractationem, cum enim posito $p=\frac1tx^{-\lambda}z^{-\nu}$ fit
+\begin{gather*}
+Ay^\mu dy=tdz-x^{-\lambda}z^{-\nu}dx\text{, erit}\\
+\frac A{\mu+1}y^{\mu+1}=\frac1{\lambda-1}x^{1-\lambda}z^{-\nu}+\int dz\left(t\sic{-}\frac\nu{\lambda-1}x^{1-\lambda}z^{-\nu-1}\right)
+\end{gather*}
+\note{Read $t+\frac\nu{\lambda-1}x^{1-\lambda}z^{-\nu-1}$, as differentiation shows; the conclusion is not touched.}%
+atque hinc statim concluditur
+\[\frac A{\mu+1}y^{\mu+1}=\frac1{\lambda-1}x^{1-\lambda}z^{-\nu}+f:z.\]
+
+\hd{Coroll. 2.}
+217. Casus autem $n+\nu-1=0$ et $n-\lambda=0$ nullam facessunt molestiam cum sit priori casu.
+\[\frac{n-1}{n+\nu-1}z^{\frac{n+\nu-1}{n-1}}=lz,\]
+\page[188]{175}posteriori autem
+\[\frac n{n-\lambda}x^{\frac{n-\lambda}n}=lx,\]
+quos valores in solutionem introduci oportet.
+
+\hd{Exemplum.}
+218. \textit{Si posito $dz=pdx+qdy$ debeat esse $pqxy=az$, seu $q=\frac{az}{pxy}$, functionem $z$ inuestigare.}
+
+Erit ergo
+\[dz=pdx+\frac{azdy}{pxy}\text{ seu }\frac{ady}y=\frac{px}z(dz-pdx).\]
+Ponatur
+\begin{gather*}
+\frac{px}z=t\text{ seu }p=\frac{tz}x\text{ erit}\\
+\frac{ady}y=tdz-\frac{ttzdx}x.
+\end{gather*}
+Statuatur porro
+\[ttz=uu\text{ seu }t=\frac u{\surd z}\]
+vt sit
+\[\frac{ady}y=\frac{udz}{\surd z}-\frac{uudx}x,\]
+et quoad fieri potest integrando:
+\[aly=2u\surd z-uulx-\int du(2\surd z-2ulx)\]
+ita vt iam post signum integrale vnicum differentiale $du$ reperiatur. Posito ergo
+\begin{gather*}
+\surd z-ulx=f':u\text{ erit}\\
+aly=2u\surd z-uulx-2f:u=uulx+2uf':u-2f:u.
+\end{gather*}
+\page[189]{176}Pro casu simplicissimo sumatur $f':u=0$ et $f:u=0$ erit $u=\frac{\surd z}{lx}$ ideoque
+\[aly=\frac{2z}{lx}-\frac z{lx}=\frac z{lx},\]
+ita vt pro casu simplicissimo sit $z=alx\cdot ly$. Si ponatur
+\begin{gather*}
+f':u=ulc\text{ et }f:u=\tfrac12uulc\text{ erit}\\
+u=\frac{\surd z}{lx+lc}=\frac{\surd z}{lcx}\text{ et}\\
+aly=\frac{2z}{lcx}-\frac{zlx}{(lcx)^2}-\frac{zlc}{(lcx)^2}=\sic{\dfrac{lz}{lcx}},
+\end{gather*}
+\note{Read $\frac z{lcx}$, as the next line requires.}%
+ita vt sit
+\[z=aly(lc+lx),\]
+magis generaliter autem erit
+\[z=a(lb+ly)(lc+lx).\]
+
+\hd{Scholion.}
+219. Methodi hactenus traditae haud mediocriter amplificabuntur, si loco binarum variabilium $x$ et $y$, quarum functio esse debet
+$z$ binae aliae variabiles $t$ et $u$ introducantur, quarum relatio ad illas detur. Ita si $z$ sit functio binarum variabilium $x$ et
+$y$, vt inde prodeat
+\[dz=pdx+qdy;\]
+ac loco $x$ et $y$ aliae nouae variabiles $t$ et $u$ introducantur, vt iam differentiatione instituta prodeat
+\[dz=rdt+sdu;\]
+\page[190]{177}quaeritur quomodo $r$ et $s$ per $p$ et $q$ determinentur, pro relatione inter pristinas variabiles $x$, $y$ et nouas
+$t$ et $u$ stabilita. Hinc ergo tam $x$ quam $y$ certae cuidam functioni ipsarum $t$ et $u$ aequabitur, quae cum detur fit
+\[dx=Pdt+Qdu\text{ et }dy=Rdt+Sdu,\]
+ita vt facta hac substitutione $z$ iam sit functio ipsarum $t$ et $u$. Cum igitur esset
+\[dz=pdx+qdy\]
+erit nunc
+\[dz=(Pp+Rq)dt+(Qp+Sq)du.\]
+Est vero per hypothesin
+\[dz=rdt+sdu,\]
+vnde habebitur
+\[r=Pp+Rq\text{ et }s=Qp+Sq.\]
+Quare facta hac substitutione valores differentiales noui ex praecedentibus ita determinabuntur vt sit
+\[\pd{z}{t}=P\pd{z}{x}+R\pd{z}{y}\text{ et }\pd{z}{u}=Q\pd{z}{x}+S\pd{z}{y}.\]
+Vnde etiam cum sit vicissim
+\[Qr-Ps=(QR-PS)q\text{ et }Sr-Rs=(PS-QR)p,\]
+concludimus fore
+\begin{align*}
+\pd{z}{x}&=\frac S{PS-QR}\pd{z}{t}-\frac R{PS-QR}\pd{z}{u}\text{ et}\\
+\pd{z}{y}&=\frac{-Q}{PS-QR}\pd{z}{t}+\frac P{PS-QR}\pd{z}{u}.
+\end{align*}
+\page[191]{178}Vel cum $x$ et $y$ perinde ac $z$ sint functiones ipsarum $t$ et $u$ haec relatio ita exprimi potest, vt sit
+\begin{align*}
+\pd{z}{t}&=\pd{x}{t}\pd{z}{x}+\pd{y}{t}\pd{z}{y}\text{ et}\\
+\pd{z}{u}&=\pd{x}{u}\pd{z}{x}+\pd{y}{u}\pd{z}{y}.
+\end{align*}
+Hinc efficitur, vt quae problemata pro data quadam relatione inter $p$, $q$, $x$, $y$, $z$ resolui possunt, ea quoque pro relatione
+inde resultante inter $r$, $s$, $t$, $u$ et $z$ resolui queant; vnde saepe problemata nascuntur, quae solutu vehementer difficilia
+videantur; ex quo non contemnenda subsidia in hanc Analyseos partem inferri possent; sed quia vsus praecipue in formulis
+differentialibus secundi gradus spectatur, his non fusius immorans ad eas euoluendas progredior.
+
+\begin{center}
+\page[192]{179}{\LARGE CALCVLI INTEGRALIS}\\[2pt]
+{\Large LIBER POSTERIOR.}\\[4pt]
+\rule{5cm}{0.4pt}\\[6pt]
+{\Large PARS PRIMA}\\[3pt]
+SEV\\[3pt]
+{\large INVESTIGATIO FVNCTIONVM DVARVM}\\
+VARIABILIVM EX DATA DIFFERENTIALIVM\\
+CVIVSVIS GRADVS RELATIONE.\\[8pt]
+{\Large SECTIO SECVNDA}\\[5pt]
+INVESTIGATIO DVARVM VARIABILIVM\\
+FVNCTIONVM EX DATA DIFFERENTIALIVM\\
+SECVNDI GRADVS RELATIONE.\note{A title leaf without number; its back, p.~180, is blank.}
+\end{center}
+
+\noindent\page[193]{180}
+
+
+\begin{center}
+\page[194]{181}{\LARGE CAPVT I.}\\[5pt]
+DE\\[3pt]
+{\Large FORMVLIS DIFFERENTIALIBVS}\\[2pt]
+SECVNDI GRADVS IN GENERE.\\[4pt]
+\rule{5cm}{0.4pt}
+\end{center}
+
+\hd{Problema 38.}
+\begin{center}220.\end{center}
+\noindent Si $z$ sit functio quaecunque binarum variabilium $x$ et $y$, eius formulas differentiales secundi gradus exhibere.
+
+\hd{Solutio.}
+Cum $z$ sit functio binarum variabilium $x$ et $y$, eius differentiale huiusmodi habebit formam
+\[dz=pdx+qdy,\]
+ex qua $p$ et $q$ sunt formulae differentiales primi \page[195]{182}gradus, quas ita denotare solemus:
+\[p=\pd{z}{x}\text{ et }q=\pd{z}{y}.\]
+Cum nunc sint quoque $p$ et $q$ functiones ipsarum $x$ et $y$, formulae differentiales inde natae erunt formulae differentiales
+secundi gradus ipsius $z$, vnde intelligitur quatuor huiusmodi formulas nasci:
+\[\pd{p}{x};\ \pd{p}{y};\ \pd{q}{x};\ \pd{q}{y}\]
+quarum autem secundam ac tertiam inter se congruere in Calculo differentiali est demonstratum. Sed cum sit $p=\pd{z}{x}$, simili
+scribendi ratione erit $\pd{p}{x}=\pd{dz}{x^2}$ cuius scripturae significatus hinc sponte \sic{Patet}. Deinde eodem modo erit
+$\pd{p}{y}=\pd{dz}{xdy}$; atque ob $q=\pd{z}{y}$ habebimus
+\[\pd{q}{x}=\pd{dz}{ydx}\text{ et }\pd{q}{y}=\pd{dz}{y^2}.\]
+Quia ergo est $\pd{dz}{ydx}=\pd{dz}{xdy}$, functioni $z$ convenient tres formulae differentiales secundi gradus, quae sunt:
+\[\pd{dz}{x^2};\ \pd{dz}{xdy}\text{ et }\pd{dz}{y^2}.\]
+
+\hd{Coroll. 1.}
+221. Vt ergo functio $z$ duarum variabilium $x$ et $y$ duas habet formulas differentiales primi gradus
+\[\pd{z}{x}\text{ et }\pd{z}{y},\]
+ita habet tres formulas differentiales secundi gradus
+\[\pd{dz}{x^2};\ \pd{dz}{xdy}\text{ et }\pd{dz}{y^2}.\]
+
+\hd{\page[196]{183}Coroll. 2.}
+222. Hae ergo formulae per duplicem differentiationem nascuntur, vnicam tantum quantitatem pro variabili accipienda. In prima
+scilicet bis eadem $x$ variabilis sumitur, in secunda vero in altera differentiatione $x$, in altera autem $y$ variabilis accipitur;
+in tertia autem bis $y$.
+
+\hd{Coroll. 3.}
+223. Simili modo patet eiusdem functionis $z$ quatuor dari formulas differentiales tertii gradus, scilicet:
+\[\pd{^3z}{x^3};\ \pd{^3z}{x^2dy};\ \pd{^3z}{xdy^2};\ \pd{^3z}{y^3}\]
+quarti autem gradus quinque; quinti, sex etc.
+
+\hd{Scholion.}
+224. Formulae hae differentiales secundi gradus ope substitutionis saltem ad formam primi gradus reuocari possunt. Veluti formula
+$\pd{dz}{x^2}$, si ponatur $\pd{z}{x}=p$, transformabitur in $\pd{p}{x}$; formula autem $\pd{dz}{xdy}$ eadem substitutione in
+hanc $\pd{p}{y}$. At posito $\pd{z}{y}=q$, formula $\pd{dz}{xdy}$ transmutatur in hanc $\pd{q}{x}$, formula autem
+$\pd{dz}{y^2}$ in hanc $\pd{q}{y}$. Vicissim autem vti ex aequalitate $p=\pd{z}{x}$ deduximus
+\[\pd{p}{x}=\pd{dz}{x^2}\text{ et }\pd{p}{y}=\pd{dz}{xdy},\]
+\page[197]{184}ita ex his vlterius progrediendo colligemus:
+\[\pd{dp}{x^2}=\pd{^3z}{x^3};\ \pd{dp}{xdy}=\pd{^3z}{x^2dy};\ \pd{dp}{y^2}=\pd{^3z}{xdy^2}.\]
+Tum vero etiam si ponamus $\pd{p}{x}=\pd{z}{y}$, hinc sequentur istae aequalitates
+\[\pd{dp}{x^2}=\pd{dz}{xdy}\text{ et }\pd{dp}{xdy}=\pd{dz}{y^2}.\]
+Hicque est quasi nouus algorithmus, cuius principia per se ita sunt manifesta, vt maiore illustratione non indigeant.
+
+\hd{Exemplum 1.}
+225. \textit{Si sit $z=xy$ eius formulas differentiales secundi gradus exhibere.}
+
+Cum sit
+\begin{gather*}
+\pd{z}{x}=y\text{ et }\pd{z}{y}=x\text{ erit}\\
+\pd{dz}{x^2}=0;\ \pd{dz}{xdy}=1\text{ et }\pd{dz}{y^2}=0.
+\end{gather*}
+
+\hd{Exemplum 2.}
+226. \textit{Si sit $z=x^my^n$ eius formulas differentiales secundi gradus exhibere.}
+
+Cum sit
+\begin{gather*}
+\pd{z}{x}=mx^{m-1}y^n\text{ et }\pd{z}{y}=nx^my^{n-1}\text{ erit}\\
+\pd{dz}{x^2}=m(m-1)x^{m-2}y^n;\ \pd{dz}{xdy}=mnx^{m-1}y^{n-1};\\
+\pd{dz}{y^2}=n(n-1)x^my^{n-2}.
+\end{gather*}
+
+\hd{\page[198]{185}Exemplum 3.}
+227. \textit{Si sit $z=\surd(xx+yy)$, eius formulas differentiales secundi gradus exhibere.}
+
+Cum sit
+\begin{gather*}
+\pd{z}{x}=\frac x{\surd(xx+yy)}\text{ et }\pd{z}{y}=\frac y{\surd(xx+yy)}\text{ erit}\\
+\pd{dz}{x^2}=\frac{yy}{(xx+yy)^{\frac32}};\ \pd{dz}{xdy}=\frac{-xy}{(xx+yy)^{\frac32}};\\
+\pd{dz}{y^2}=\frac{xx}{(xx+yy)^{\frac32}}.
+\end{gather*}
+
+\hd{Scholion.}
+228. Quemadmodum binae formulae differentiales primi gradus cuiusque functionis $z$ ita sunt comparatae, vt sit
+\[dz=dx\pd{z}{x}+dy\pd{z}{y},\]
+et integrando
+\[z=\int\left(dx\pd{z}{x}+dy\pd{z}{y}\right)\]
+ita quoque in formulis secundi gradus erit:
+\begin{gather*}
+\pd{z}{x}=\int\left(dx\pd{dz}{x^2}+dy\pd{dz}{xdy}\right)\text{ et}\\
+\pd{z}{y}=\int\left(dx\pd{dz}{xdy}+dy\pd{dz}{y^2}\right).
+\end{gather*}
+Tres igitur formulae secundi gradus semper ita sunt comparatae, vt geminam integrationem praebeant, \page[199]{186}si scilicet cum
+differentialibus $dx$ et $dy$ rite combinentur, haecque proprietas quae probe notetur, in sequentibus insigne adiumentum afferet.
+
+\hd{Problema 39.}
+229. Si $z$ sit functio binarum variabilium $x$ et $y$, loco $x$ et $y$ introducantur binae nouae variabiles $t$ et $u$, ita vt tam
+$x$ quam $y$ aequetur certae functioni ipsarum $t$ et $u$, formulas differentiales secundi gradus ipsius $z$ respectu harum nouarum
+variabilium definire.
+
+\hd{Solutio.}
+Quatenus $z$ per $x$ et $y$ datur, datae sunt eius formulae differentiales tam primi gradus $\pd{z}{x}$, $\pd{z}{y}$, quam
+secundi gradus $\pd{dz}{x^2}$, $\pd{dz}{xdy}$, $\pd{dz}{y^2}$, ex quibus quomodo formulae differentiales respectu nouarum
+variabilium $t$ et $u$ determinentur definiri oportet. Pro primo gradu autem cum sit
+\[dz=dx\pd{z}{x}+dy\pd{z}{y},\]
+quia tam $x$ quam $y$ datur per $t$ et $u$ erit
+\[dx=dt\pd{x}{t}+du\pd{x}{u}\text{ et }dy=dt\pd{y}{t}+du\pd{y}{u}\]
+quibus valoribus substitutis habebitur ipsius $z$ differentiale plenum ex variatione vtriusque $t$ et $u$ ortum:
+\[dz=dt\pd{x}{t}\pd{z}{x}+du\pd{x}{u}\pd{z}{x}+dt\pd{y}{t}\pd{z}{y}+du\pd{y}{u}\pd{z}{y}.\]
+\page[200]{187}Quodsi iam vel sola $t$ variabilis sumatur, vel sola $u$, prodibunt formulae differentiales primi gradus:
+\[\pd{z}{t}=\pd{x}{t}\pd{z}{x}+\pd{y}{t}\pd{z}{y};\ \pd{z}{u}=\pd{x}{u}\pd{z}{x}+\pd{y}{u}\pd{z}{y}.\]
+Simili modo vlterius progrediendo, differentiemus formulas
+\[\pd{z}{x}=p\text{ et }\pd{z}{y}=q\]
+primo generaliter, tum vero loco $x$ et $y$ etiam $t$ et $u$ introducamus; hincque nanciscemur:
+\begin{gather*}
+\pd{p}{t}=\pd{x}{t}\pd{p}{x}+\pd{y}{t}\pd{p}{y};\ \pd{p}{u}=\pd{x}{u}\pd{p}{x}+\pd{y}{u}\pd{p}{y}\\
+\pd{q}{t}=\pd{x}{t}\pd{q}{x}+\pd{y}{t}\pd{q}{y};\ \pd{q}{u}=\pd{x}{u}\pd{q}{x}+\pd{y}{u}\pd{q}{y}
+\end{gather*}
+vnde poterimus formulas $\pd{z}{x}$ et $\pd{z}{y}$ pro variabilitate tam solius $t$ quam solius $u$ assignare; scilicet cum sit:
+\[\pd{z}{t}=p\pd{x}{t}+q\pd{y}{t}\text{ et }\pd{z}{u}=p\pd{x}{u}+q\pd{y}{u}\]
+inueniemus:
+\begin{align*}
+\pd{dz}{t^2}&=\pd{dx}{t^2}\pd{z}{x}+\pd{dy}{t^2}\pd{z}{y}+\pd{x}{t}^2\pd{dz}{x^2}\\
+&\quad+2\pd{x}{t}\pd{y}{t}\pd{dz}{xdy}+\pd{y}{t}^2\pd{dz}{y^2}\\
+\pd{dz}{tdu}&=\pd{dx}{tdu}\pd{z}{x}+\pd{dy}{tdu}\pd{z}{y}+\pd{x}{t}\pd{x}{u}\pd{dz}{x^2}\\
+&\quad+\pd{x}{t}\pd{y}{u}\pd{dz}{xdy}+\pd{y}{t}\pd{x}{u}\pd{dz}{xdy}+\pd{y}{t}\pd{y}{u}\pd{dz}{y^2}\\
+\pd{dz}{u^2}&=\pd{dx}{u^2}\pd{z}{x}+\pd{dy}{u^2}\pd{z}{y}+\pd{x}{u}^2\pd{dz}{x^2}\\
+&\quad+2\pd{x}{u}\pd{y}{u}\pd{dz}{xdy}+\pd{y}{u}^2\pd{dz}{y^2}.
+\end{align*}
+
+\hd{\page[201]{188}Coroll. 1.}
+230 Proposita ergo conditione quadam inter formulas differentiales functionis $z$ quatenus per variabiles $t$ et $u$ definitur,
+eadem conditio pro eadem functione $z$ transfertur ad alias binas variabiles $x$ et $y$, ab illis vtcunque pendentes.
+
+\hd{Coroll. 2.}
+231. Formulae quidem
+\[\pd{x}{t},\ \pd{y}{t},\ \pd{x}{u},\ \pd{y}{u}\ \etc\]
+per $t$ et $u$ exprimuntur, ex relatione, quae inter $x$, $y$ et $t$, $u$ assumitur verum indidem eaedem formulae ad variabiles $x$
+et $y$ reuocari possunt.
+
+\hd{Scholion.}
+232. Quemadmodum hic variabilitas quantitatum $t$ et $u$ per formulas differentiales ex variabilibus $x$ et $y$ natas est expressa,
+ita vicissim si variabiles $t$ et $u$ proponantur, ex quibus certo modo alterae $x$ et $y$ determinentur, sequentes reductiones
+habebuntur, facta tantum variabilium permutatione. Primo scilicet pro formulis primi gradus
+\[\pd{z}{x}=\pd{t}{x}\pd{z}{t}+\pd{u}{x}\pd{z}{u};\ \pd{z}{y}=\pd{t}{y}\pd{z}{t}+\pd{u}{y}\pd{z}{u}\]
+\page[202]{189}Pro formulis autem differentialibus secundi gradus:
+\begin{align*}
+\pd{dz}{x^2}&=\pd{dt}{x^2}\pd{z}{t}+\pd{du}{x^2}\pd{z}{u}+\pd{t}{x}^2\pd{dz}{t^2}\\
+&\quad+2\pd{t}{x}\pd{u}{x}\pd{dz}{tdu}+\pd{u}{x}^2\pd{dz}{u^2}\\
+\pd{dz}{xdy}&=\pd{dt}{xdy}\pd{z}{t}+\pd{du}{xdy}\pd{z}{u}+\pd{t}{x}\pd{t}{y}\pd{dz}{t^2}\\
+&\quad+\pd{t}{x}\pd{u}{y}\pd{dz}{tdu}+\pd{u}{x}\pd{t}{y}\pd{dz}{tdu}+\pd{u}{x}\pd{u}{y}\pd{dz}{u^2}\\
+\pd{dz}{y^2}&=\pd{dt}{y^2}\pd{z}{t}+\pd{du}{y^2}\pd{z}{u}+\pd{t}{y}^2\pd{dz}{t^2}\\
+&\quad+2\pd{t}{y}\pd{u}{y}\pd{dz}{tdu}+\pd{u}{y}^2\pd{dz}{u^2}
+\end{align*}
+vbi determinatio litterarum $t$ et $u$ per alteras $x$ et $y$ considerari debet. Quoniam scilicet in conditionibus praescriptis binis
+variabilibus $x$ et $y$ vti solemus, earum loco alias quascunque $t$ et $u$ introducendo, loco illarum formularum differentialium has
+nouas formas ad variabiles $t$ et $u$ relatas adhibere poterimus, vbi deinceps relatio inter variabiles $x$, $y$ et $t$, $u$ ita est
+constituenda, vt quaestio solutu facilior euadat. Pro variis igitur huiusmodi relationibus exempla euoluamus.
+
+\hd{Exemplum 1.}
+233. \textit{Si inter variabiles $x$, $y$ et $t$, $u$ haec relatio constituatur, vt sit}
+\[t=\alpha x+\beta y\textit{ et }u=\gamma x+\delta y,\]
+\textit{reductionem formularum differentialium exhibere.}
+
+\page[203]{190}Cum sit
+\[\pd{t}{x}=\alpha;\ \pd{t}{y}=\beta;\ \pd{u}{x}=\gamma;\ \pd{u}{y}=\delta;\]
+hincque formulae pro secundo gradu euanescant; habebimus pro formulis primi gradus:
+\[\pd{z}{x}=\alpha\pd{z}{t}+\gamma\pd{z}{u};\ \pd{z}{y}=\beta\pd{z}{t}+\delta\pd{z}{u}\]
+pro formulis autem secundi gradus:
+\begin{align*}
+\pd{dz}{x^2}&=\alpha\alpha\pd{dz}{t^2}+2\alpha\gamma\pd{dz}{tdu}+\gamma\gamma\pd{dz}{u^2}\\
+\pd{dz}{xdy}&=\alpha\beta\pd{dz}{t^2}+(\alpha\delta+\beta\gamma)\pd{dz}{tdu}+\gamma\delta\pd{dz}{u^2}\\
+\pd{dz}{y^2}&=\beta\beta\pd{dz}{t^2}+2\beta\delta\pd{dz}{tdu}+\delta\delta\pd{dz}{u^2}.
+\end{align*}
+
+\hd{Coroll. 1.}
+234. Si sumatur $t=x$ et $u=x+y$, erit $\alpha=1$, $\beta=0$, $\gamma=1$, et $\delta=1$, erit
+\begin{gather*}
+\pd{z}{x}=\pd{z}{t}+\pd{z}{u},\ \pd{z}{y}=\pd{z}{u}\text{ atque}\\
+\pd{dz}{x^2}=\pd{dz}{t^2}+2\pd{dz}{tdu}+\pd{dz}{u^2}\\
+\pd{dz}{xdy}=\pd{dz}{tdu}+\pd{dz}{u^2}\\
+\pd{dz}{y^2}=\pd{dz}{u^2}.
+\end{gather*}
+
+\hd{Coroll. 2.}
+235. Etsi ergo hic est $t=x$ tamen non est $\pd{z}{t}=\pd{z}{x}$ cuius rei ratio est, quod in forma $\pd{z}{x}$
+\page[204]{191}quantitas $y$ sumitur constans, in $\pd{z}{t}$ vero quantitas $u=x+y$, id quod in genere notasse iuuat, ne ex
+aequalitate $t=x$ ad aequalitatem formularum $\pd{z}{x}$ et $\pd{z}{t}$ concludamus.
+
+\hd{Exemplum 2.}
+236. \textit{Si inter variabiles $t$, $u$ et $x$, $y$ haec relatio constituatur vt sit $t=\alpha x^m$ et $u=\beta y^n$, reductionem
+exhibere.}
+
+Hic ergo erit
+\begin{gather*}
+\pd{t}{x}=m\alpha x^{m-1};\ \pd{t}{y}=0;\ \pd{dt}{x^2}=m(m-1)\alpha x^{m-2};\ \pd{u}{x}=0;\\
+\pd{u}{y}=n\beta y^{n-1};\ \pd{du}{y^2}=n(n-1)\beta y^{n-2};
+\end{gather*}
+vnde obtinemus pro formulis primi gradus:
+\[\pd{z}{x}=m\alpha x^{m-1}\pd{z}{t};\ \pd{z}{y}=n\beta y^{n-1}\pd{z}{u}\]
+pro formulis autem secundi gradus:
+\begin{align*}
+\pd{dz}{x^2}&=m(m-1)\alpha x^{m-2}\pd{z}{t}+mm\alpha\alpha x^{2m-2}\pd{dz}{t^2}\\
+\pd{dz}{xdy}&=mn\alpha\beta x^{m-1}y^{n-1}\pd{dz}{tdu}\\
+\pd{dz}{y^2}&=n(n-1)\beta y^{n-2}\pd{z}{u}+nn\beta\beta y^{2n-2}\pd{dz}{u^2}
+\end{align*}
+in quibus formulis iam loco $x$ et $y$ earum valores per $t$ et $u$ induci debent.
+
+\hd{\page[205]{192}Exemplum 3.}
+237. \textit{Si inter variabiles $t$, $u$ et $x$, $y$ haec relatio constituatur vt sit $x=t$ et $\frac xy=u$, formularum
+differentialium reductionem exhibere.}
+
+Cum sit $t=x$ et $u=\frac xy$ erit
+\[\pd{t}{x}=1;\ \pd{t}{y}=0;\]
+hincque formulae inuoluentes $ddt$ euanescunt. Porro
+\begin{gather*}
+\pd{u}{x}=\frac1y=\frac ut;\ \pd{u}{y}=\frac{-x}{yy}=\frac{-uu}t;\ \pd{du}{x^2}=0;\\
+\pd{du}{xdy}=\frac{-1}{yy}=\frac{-uu}{tt};\ \pd{du}{y^2}=\frac{2x}{y^3}=\frac{2u^3}{tt};
+\end{gather*}
+vnde pro formulis primi gradus habebimus:
+\[\pd{z}{x}=\pd{z}{t}+\frac ut\pd{z}{u};\ \pd{z}{y}=\frac{-uu}t\pd{z}{u}\]
+pro formulis autem secundi gradus:
+\begin{align*}
+\pd{dz}{x^2}&=\pd{dz}{t^2}+\frac{2u}t\pd{dz}{tdu}+\frac{uu}{tt}\pd{dz}{u^2}\\
+\pd{dz}{xdy}&=\frac{-uu}{tt}\pd{z}{u}-\frac{uu}t\pd{dz}{tdu}-\frac{u^3}{tt}\pd{dz}{u^2}\\
+\pd{dz}{y^2}&=\frac{2u^3}{tt}\pd{z}{u}+\frac{u^4}{tt}\pd{dz}{u^2}.
+\end{align*}
+
+\hd{Exemplum 4.}
+238. \textit{Si inter variabiles $t$, $u$ et $x$, $y$ haec relatio constituatur, vt sit $t=e^x$ et $u=e^xy$, seu $x=lt$ et
+$y=\frac ut$, reductionem formularum differentialium exhibere.}
+
+\page[206]{193}Hic ergo est
+\[\pd{t}{x}=e^x=t;\ \pd{t}{y}=0;\ \pd{dt}{x^2}=e^x=t;\ \pd{dt}{xdy}=0.\]
+Deinde
+\[\pd{u}{x}=e^xy=u;\ \pd{u}{y}=e^x=t;\]
+tum vero
+\[\pd{du}{x^2}=e^xy=u;\ \pd{du}{xdy}=e^x=t;\ \pd{du}{y^2}=0.\]
+Quare pro formulis primi gradus habebimus:
+\[\pd{z}{x}=t\pd{z}{t}+u\pd{z}{u};\ \pd{z}{y}=t\pd{z}{u}.\]
+Pro formulis autem secundi gradus:
+\begin{align*}
+\pd{dz}{x^2}&=t\pd{z}{t}+u\pd{z}{u}+tt\pd{dz}{t^2}+2tu\pd{dz}{tdu}+uu\pd{dz}{u^2}\\
+\pd{dz}{xdy}&=t\pd{z}{u}+tt\pd{dz}{tdu}+tu\pd{dz}{u^2}\\
+\pd{dz}{y^2}&=tt\pd{dz}{u^2}.
+\end{align*}
+
+\hd{Scholion.}
+239. In formulis generalibus §.\ \sic{231}.\note{The formulas are those of §.~232, p.~188.} datis assumsimus valores variabilium $t$ et
+$u$ per $x$ et $y$ expressos dari, et vniuersa euolutione facta tum demum pro $x$ et $y$ variabiles $t$ et $u$ restitui. Commodius ergo
+videatur, si statim variabilium $x$ et $y$ valores per $t$ et $u$ expressi habeantur, verum inde valores formularum $\pd{t}{x}$,
+$\pd{t}{y}$ etc. nimis complicate exprimerentur, quam vt eas in calculum introducere liceret. Scilicet si $x$ et $y$ per $t$ et $u$
+dentur, \page[207]{194}inde fit
+\[\pd{t}{x}=\frac{\pd{y}{u}}{\pd{x}{t}\pd{y}{u}-\pd{x}{u}\pd{y}{t}}\]
+ac formulae secundi gradus multo magis proditurae sunt perplexae. Quouis ergo casu, quo huiusmodi, reductione vtendum videtur,
+coniectura potius quam certa ratione idoneam variabilium immutationem colligi conueniet. Alia vero etiam datur reductio saepe insignem
+vtilitatem afferens, dum ipsius functionis $z$ quaesitae forma mutatur, veluti si ponatur $z=Vv$, denotante $V$ functionem datam
+ipsarum $x$ et $y$, ita vt iam $v$ sit functio quaesita; quin etiam haec noua quaesita $v$ alio modo cum datis implicari potest.
+
+\hd{Problema 40.}
+240. Proposita functione $z$ binarum variabilium $x$ et $y$, ac posita $z=Pv$, ita vt $P$ sit data quaedam functio ipsarum $x$ et $y$,
+formulas differentiales ipsius $z$ per formulas differentiales novae functionis $v$ exprimere.
+
+\hd{Solutio.}
+Cum sit $z=Pv$ ex regulis differentiandi traditis habebimus primo formulas differentiales primi gradus:
+\[\pd{z}{x}=\pd{P}{x}v+P\pd{v}{x}\text{ et }\pd{z}{y}=\pd{P}{y}v+P\pd{v}{y}.\]
+\page[208]{195}Atque hinc deinceps formulae differentiales secundi ordinis ita prodibunt expressae:
+\begin{align*}
+\pd{dz}{x^2}&=\pd{dP}{x^2}v+2\pd{P}{x}\pd{v}{x}+P\pd{dv}{x^2}\\
+\pd{dz}{xdy}&=\pd{dP}{xdy}v+\pd{P}{x}\pd{v}{y}+\pd{P}{y}\pd{v}{x}+P\pd{dv}{xdy}\\
+\pd{dz}{y^2}&=\pd{dP}{y^2}v+2\pd{P}{y}\pd{v}{y}+P\pd{dv}{y^2}
+\end{align*}
+vbi cum $P$ sit functio data ipsarum $x$ et $y$, eius formulae differentiales simul habentur.
+
+\hd{Coroll. 1.}
+241. Si $P$ esset functio ipsius $x$ tantum, puta $X$ tum posito $z=Xv$ erit
+\begin{gather*}
+\pd{z}{x}=\frac{dX}{dx}v+X\pd{v}{x}\text{ et }\pd{z}{y}=X\pd{v}{y}\text{ tum}\\
+\pd{dz}{x^2}=\frac{ddX}{dx^2}\cdot v+\frac{2dX}{dx}\pd{v}{x}+X\pd{dv}{x^2}\\
+\pd{dz}{xdy}=\frac{dX}{dx}\pd{v}{y}+X\pd{dv}{xdy}\\
+\pd{dz}{y^2}=X\pd{dv}{y^2}.
+\end{gather*}
+
+\hd{Coroll. 2.}
+242. Transformatio haec easdem variabiles $x$ et $y$ seruat et tantum loco functionis $z$ alia $v$ introducitur; cum ante manente
+eadem functione $z$, binae variabiles $x$ et $y$ ad alias $t$ et $u$ sint reductae. Ex quo hae duae transformationes genere sunt
+diversae.
+
+\hd{\page[209]{196}Scholion 1.}
+243. Casus simplicior fuisset, si per additionem posuissemus $z=P+v$, vt esset $P$ functio quaedam data ipsarum $x$ et $y$; verum tum
+transformatio ita fit obuia, vt inuestigatione non indigeat: est enim manifesto
+\begin{gather*}
+\pd{z}{x}=\pd{P}{x}+\pd{v}{x};\ \pd{z}{y}=\pd{P}{y}+\pd{v}{y}\\
+\pd{dz}{x^2}=\pd{dP}{x^2}+\pd{dv}{x^2}\\
+\pd{dz}{xdy}=\pd{dP}{xdy}+\pd{dv}{xdy}\\
+\pd{dz}{y^2}=\pd{dP}{y^2}+\pd{dv}{y^2}.
+\end{gather*}
+Neque vero etiam formas magis compositas euolui necesse est, veluti, si ponamus $z=\surd(PP+vv)$, quandoquidem talis forma vix vnquam
+vsum foret habitura.
+
+\hd{Scholion 2.}
+244. Praemissis his principiis et transformationibus, negotium aggrediamur, et methodos aperiamus, ex data relatione inter formulas
+differentiales secundi gradus, et primi gradus, itemque ipsas quantitates principales, harum ipsarum relationem inuestigandi. Hic
+scilicet praeter ipsas quantitates $x$, $y$, et $z$, earumque formulas differentiales primi gradus $\pd{z}{x}$ et $\pd{z}{y}$
+considerandae veniunt tres formulae differentiales secundi gradus $\pd{dz}{x^2}$; $\pd{dz}{xdy}$ et $\pd{dz}{y^2}$; quarum vel
+vna vel binae, vel omnes tres in relationem propositam ingredi possunt, vbi \page[210]{197}insuper ingens discrimen formulae primi
+gradus, siue in relationem ingrediantur, siue secus, constituunt. Non solum autem nimis longum foret omnes combinationes vti in
+praecedente sectione fecimus, prosequi, sed etiam defectus idonearum methodorum impedit, quo minus singula quaestionum huc
+pertinentium genera percurramus. Capita igitur pertractanda ita instituamus, prout methodus soluendi patietur, ea, vbi nihil praestare
+licet penitus praetermissuri.
+
+\begin{center}
+\page[211]{198}{\LARGE CAPVT II.}\\[5pt]
+DE\\[3pt]
+{\Large VNA FORMVLA DIFFERENTIALI}\\[2pt]
+{\large SECVNDI GRADVS PER RELIQVAS QVANTITATES\\ VTCVNQVE DATA.}\\[4pt]
+\rule{5cm}{0.4pt}
+\end{center}
+
+\hd{Problema 41.}
+\begin{center}245.\end{center}
+\noindent Si $z$ debeat esse eiusmodi functio ipsarum $x$ et $y$ vt formula secundi gradus $\pd{dz}{x^2}$, aequetur functioni datae
+ipsarum $x$ et $y$; indolem functionis $z$ inuestigare.
+
+\hd{Solutio.}
+Sit $P$ functio ista data ipsarum $x$ et $y$, ita vt esse debeat $\pd{dz}{x^2}=P$. Sumatur iam $y$ constans, et cum sit
+\[d\cdot\pd{z}{x}=dx\pd{dz}{x^2}\text{ erit }d\cdot\pd{z}{x}=Pdx,\]
+vnde integrando prodit
+\[\pd{z}{x}=\int Pdx+\text{Const.}\]
+vbi in integratione $\int Pdx$ quantitas $y$ pro constante habetur, et constans adiicienda functionem quamcunque
+\page[212]{199}ipsius $y$ denotabit, ita vt haec prima integratio praebeat
+\[\pd{z}{x}=\int Pdx+f:y.\]
+Nunc iterum quantitate $y$ vt constante spectata erit
+\[dz=dx\pd{z}{x}\text{ seu }dz=dx\int Pdx+dxf:y\]
+vbi cum $\int Pdx$ sit functio ipsarum $x$ et $y$, quarum haec $y$ constans assumitur, integratio denuo instituta dabit:
+\[z=\int dx\int Pdx+xf:y+F:y\]
+quod est integrale completum aequationis differentio-differentialis propositae $\pd{dz}{x^2}=P$; propterea quod duas functiones
+arbitrarias $f:y$ et $F:y$ complectitur, quarum vtramque ita pro lubitu accipere licet, vt etiam functiones discontinuae non
+excludantur.
+
+\hd{Coroll. 1.}
+246. Quodsi ergo proponatur haec conditio $\pd{dz}{x^2}=0$ eius integratio completa dabit
+\[z=xf:y+F:y\]
+ob $P=0$, cuius veritas ex differentiatione perspicitur, vnde fit primo $\pd{z}{x}=f:y$, tum vero $\pd{dz}{x^2}=0$.
+
+\hd{\page[213]{200}Coroll. 2.}
+247. Eodem modo in genere integrale inuentum per differentiationem comprobatur. Cum enim inuenerimus
+\[z=\int dx\int Pdx+xf:y+F:y,\]
+prima differentiatio praebet
+\[\pd{z}{x}=\int Pdx+f:y,\]
+repetita vero $\pd{dz}{x^2}=P$.
+
+\hd{Coroll. 3.}
+248. Simili modo si haec proponatur conditio $\pd{dz}{y^2}=Q$ existente $Q$ functione quacunque ipsarum $x$ et $y$, integrale
+completum reperitur:
+\[z=\int dy\int Qdy+yf:x+F:x\]
+vbi in geminato integrali $\int dy\int Qdy$ quantitas $x$ pro constante habetur.
+
+\hd{Scholion.}
+249. Hinc ratio integralium completorum, quae ex formulis differentialibus secundi gradus nascuntur, in genere perspicitur quae in hoc
+est sita, vt duae functiones arbitrariae inuehantur, vbi iterum notandum est, has functiones tam discontinuas quam continuas esse
+posse. Nisi ergo per totam hanc sectionem integralia duas huiusmodi functiones arbitrarias inuoluant, ea pro completis haberi
+nequeant.\page[214]{201} Quotiescunque enim problema ad huiusmodi aequationem $\pd{dz}{x^2}=P$ perducit, eius indoles semper ita est
+comparata, vt tributo ipsi $x$ certo quodam valore $x=a$, tam formula $\pd{z}{x}$ quam ipsa quantitas $z$ datae cuipiam functioni
+ipsius $y$ aequari possit. Quare si tam integrale $\int Pdx$ quam hoc $\int dx\int Pdx$ ita accipiatur, vt posito $x=a$ euanescat,
+erit pro eodem casu $x=a$, valor
+\[\pd{z}{x}=f:y\text{ et }z=af:y+F:y,\]
+vnde ex problematis natura vtraque functio $f:y$ et $F:y$ definitur. Haec autem applicatio ad omnes casus fieri non posset, nisi
+integrale completum haberetur; quamobrem in hoc praecipue est incumbendum, vt omnium huiusmodi problematum integralia completa
+habeantur. Ceterum hic in perpetuum monendum duco, quoties huiusmodi formula integralis $\int Pdx$ occurrit, semper solam quantitatem
+$x$ variabilem accipi esse intelligendam; siquidem si etiam $y$ variabilis acciperetur, formula $\int Pdx$ ne significatum quidem
+admitteret. Simili modo in formula $\int dx\int Pdx$ intelligi debet, in vtraque integratione solam $x$ variabilem assumi. Sin autem
+talis forma $\int dy\int Pdx$ occurrat, intelligendum est integrale $\int Pdx$ ex variabilitate solius $x$ colligi debere, quod si
+ponatur $=R$, vt habeatur $\int Rdy$, hic iam sola $y$ pro variabili erit habenda.
+
+\hd{\page[215]{202}Exemplum 1.}
+250. \textit{Quaeratur binarum variabilium $x$ et $y$ eiusmodi functio $z$ vt sit $\pd{dz}{x^2}=\frac{xy}a$.}
+
+Cum hic sit $P=\frac{xy}a$, erit
+\[\int Pdx=\frac{xxy}{2a}\text{ et }\int dx\int Pdx=\frac{x^3y}{6a};\]
+sicque habebitur ex prima integratione:
+\[\pd{z}{x}=\frac{xxy}{2a}+f:y,\]
+ita vt posito $x=a$, formula $\pd{z}{x}$ functioni cuicunque ipsius $y$ aequari possit, seu applicatae curuae cuiuscunque,
+respondenti abscissae $y$. Tum vero altera integratione instituta, erit
+\[z=\frac{x^3y}{6a}+xf:y+F:y,\]
+qui valor casu $x=a$ denuo functioni cuicunque ipsius $y$ aequari potest.
+
+\hd{Exemplum 2.}
+251. \textit{Quaeratur binarum variabilium $x$ et $y$ eiusmodi functio $z$ vt sit $\pd{dz}{x^2}=\frac{ax}{\surd(xx+yy)}$.}
+
+Ob $P=\frac{ax}{\surd(xx+yy)}$ erit
+\begin{gather*}
+\int Pdx=a\surd(xx+yy)\text{, et}\\
+\int dx\int Pdx=a\int dx\surd(xx+yy)=\tfrac12ax\surd(xx+yy)\\
++\tfrac12ayyl(x+\surd(xx+yy))
+\end{gather*}
+\page[216]{203}vnde prima integratio praebet:
+\begin{gather*}
+\pd{z}{x}=a\surd(xx+yy)+f:y\text{ altera vero}\\
+z=\tfrac12ax\surd(xx+yy)+\tfrac12ayyl(x+\surd(xx+yy))+xf:y+F:y.
+\end{gather*}
+
+\hd{Exemplum 3.}
+252. \textit{Quaeratur binarum variabilium $x$ et $y$ eiusmodi functio $z$, vt sit $\pd{dz}{x^2}=\frac1{\surd(aa-xx-yy)}$.}
+
+Cum sit $P=\frac1{\surd(aa-xx-yy)}$ erit
+\[\int Pdx=\text{Ang. sin. }\frac x{\surd(aa-yy)}\]
+tum vero
+\[\int dx\int Pdx=x\text{ Ang. sin. }\frac x{\surd(aa-yy)}-\int\frac{xdx}{\surd(aa-xx-yy)}.\]
+Quare integratio prima praebet:
+\[\pd{z}{x}=\text{Ang. sin. }\frac x{\surd(aa-yy)}+f:y\]
+hincque ipsa functio quaesita erit
+\[z=x\text{ Ang. sin. }\frac x{\surd(aa-yy)}+\surd(aa-xx-yy)+xf:y+F:y.\]
+
+\hd{Exemplum 4.}
+253. \textit{Quaeratur binarum variabilium $x$ et $y$ eiusmodi functio $z$, vt sit $\pd{dz}{x^2}=x\sin (x+y)$.}
+
+Ob $P=x\sin (x+y)$, erit
+\begin{align*}
+\int Pdx=\int xdx\sin (x+y)&=-x\cos (x+y)+\int dx\cos (x+y)\\
+&=-x\cos (x+y)+\sin (x+y).
+\end{align*}
+\page[217]{204}Tum vero est:
+\[\int xdx\cos (x+y)=x\sin (x+y)+\cos (x+y)\]
+ideoque
+\[\int dx\int Pdx=-2\cos (x+y)-x\sin (x+y).\]
+Quocirca ambo nostra integralia erunt
+\begin{gather*}
+\pd{z}{x}=\sin (x+y)-x\cos (x+y)+f:y\text{ et}\\
+z=-2\cos (x+y)-x\sin (x+y)+xf:y+F:y.
+\end{gather*}
+
+\hd{Problema 42.}
+254. Si $z$ debeat esse eiusmodi functio variabilium $x$ et $y$, vt sit
+\[\pd{dz}{x^2}=P\pd{z}{x}+Q,\]
+existentibus $P$ et $Q$ functionibus quibusuis ipsarum $x$ et $y$, indolem functionis $z$ in genere inuestigare.
+
+\hd{Solutio.}
+Ponamus hic $\pd{z}{x}=v$, vt sit $\pd{dz}{x^2}=\pd{v}{x}$, erit nostra aequatio integranda:
+\[\pd{v}{x}=Pv+Q\]
+spectetur ergo sola $x$ vt variabilis, et ob $dv=dx\pd{v}{x}$ erit
+\[dv=Pvdx+Qdx;\]
+\page[218]{205}quae per $e^{-\int Pdx}$ multiplicata et integrata dat:
+\[e^{-\int Pdx}v=\int e^{-\int Pdx}Qdx+f:y\]
+ideoque
+\[\pd{z}{x}=e^{\int Pdx}\int e^{-\int Pdx}Qdx+e^{\int Pdx}f:y.\]
+Retineatur sola $x$ variabilis, spectata $y$ vt constante et ob $dz=dx\pd{z}{x}$ erit
+\[z=\int e^{\int Pdx}dx\int e^{-\int Pdx}Qdx+f:y\int e^{\int Pdx}dx+F:y\]
+quod ob binas functiones arbitrarias $f:y$ et $F:y$ est integrale completum.
+
+\hd{Coroll. 1.}
+255. Problema hoc multo latius patet praecedente, cum conditio proposita etiam formulam primi gradus $\pd{z}{x}$ inuoluat, nihilo
+vero minus solutio feliciter successit.
+
+\hd{Coroll. 2.}
+256. Hic ergo quadruplici integratione est opus, primo scilicet quaeri debet integrale $\int Pdx$, quod si ponatur $=lR$ quaeri porro
+debet integrale
+\[\int e^{\int Pdx}dx=\int Rdx,\]
+quodsi ponamus $=S$, restat integrale
+\[\int Rdx\int\frac{Qdx}R=\int dS\int\frac{Qdx}R,\]
+\page[219]{206}quod abit in
+\[S\int\frac{Qdx}R-\int\frac{QSdx}R,\]
+ita vt insuper hae duae formae integrari debeant.
+
+\hd{Coroll. 3.}
+257. Eodem omnino modo resoluitur problema, quo esse debet
+\[\pd{dz}{y^2}=P\pd{z}{y}+Q,\]
+si $P$ et $Q$ fuerint functiones quaecunque datae ipsarum $x$ et $y$. Reperitur enim:
+\begin{gather*}
+\pd{z}{y}=e^{\int Pdy}\int e^{-\int Pdy}Qdy+e^{\int Pdy}\cdot f:x\text{ et}\\
+z=\int e^{\int Pdy}dy\int e^{-\int Pdy}Qdy+f:x\cdot\int e^{\int Pdy}dy+F:x.
+\end{gather*}
+
+\hd{Exemplum 1.}
+258. \textit{Quaeratur binarum variabilium $x$ et $y$ eiusmodi functio $z$, vt sit $\pd{dz}{x^2}=\frac nx\pd{z}{x}$.}
+
+Posito $\pd{z}{x}=v$, sumtoque solo $x$ variabili, erit $\frac{dv}{dx}=\frac{nv}x$, ideoque $\frac{dv}v=\frac{ndx}x$, cuius
+integrale dat
+\[v=\pd{z}{x}=x^nf:y.\]
+Iam iterum sola $x$ pro variabili habita, erit
+\[dz=x^ndxf:y\]
+cuius integrale completum est:
+\[z=\frac1{n+1}x^{n+1}f:y+F:y.\]
+\page[220]{207}Casu autem $n=-1$ seu $\pd{dz}{x^2}=\frac{-1}x\pd{z}{x}$ erit
+\[\pd{z}{x}=\frac1xf:y\text{ et }z=lx\cdot f:y+F:y.\]
+
+\hd{Exemplum 2.}
+259. \textit{Quaeratur binarum variabilium $x$ et $y$ eiusmodi functio $z$, vt sit $\pd{dz}{x^2}=\frac nx\pd{z}{x}+\frac
+a{xy}$.}
+
+Posito $\pd{z}{x}=v$, sumtoque solo $x$ variabili erit
+\[dv=\frac{nvdx}x+\frac{adx}{xy}\]
+quae aequatio per $x^n$ diuisa et integrata praebet
+\begin{gather*}
+\frac v{x^n}=\frac ay\int\frac{dx}{x^{n+1}}=\frac{-a}{nx^ny}+f:y\text{ seu}\\
+v=\pd{z}{x}=\frac{-a}{ny}+x^nf:y.
+\end{gather*}
+Sit iterum sola $x$ variabilis vt habeatur
+\[dz=\frac{-adx}{ny}+x^ndxf:y,\]
+prodibitque integrale completum
+\[z=\frac{-ax}{ny}+\frac1{n+1}x^{n+1}f:y+F:y.\]
+
+\hd{Exemplum 3.}
+260. \textit{Quaeratur binarum variabilium $x$ et $y$ eiusmodi functio $z$, vt sit
+$\pd{dz}{x^2}=\frac{2nx}{xx+yy}\pd{z}{x}+\frac x{ay}$.}
+
+\page[221]{208}Posito $\pd{z}{x}=v$, erit sumendo $y$ constans:
+\[dv=\frac{2nxvdx}{xx+yy}+\frac{xdx}{ay}\]
+quae aequatio per $(xx+yy)^n$ diuisa et integrata dat:
+\[\frac v{(xx+yy)^n}=\frac1{ay}\int\frac{xdx}{(xx+yy)^n}=-\frac1{2(n-1)ay(xx+yy)^{n-1}}+f:y\]
+seu $\displaystyle v=\pd{z}{x}=\frac{-(xx+yy)}{2(n-1)ay}+(xx+yy)^nf:y$.
+
+\noindent Hinc sumto iterum $y$ constante fit
+\[z=\frac{-x(xx+3yy)}{6(n-1)ay}+f:y\cdot\int(xx+yy)^ndx+F:y.\]
+Casu quo $n=1$ seu\note{In the second line of this display there is one opening parenthesis too many.}
+\begin{gather*}
+\pd{dz}{x^2}=\frac{2x}{xx+yy}\pd{z}{x}+\frac x{ay}\text{ erit}\\
+\frac v{xx+yy}=\frac1{ay}\int\frac{xdx}{xx+yy}=\frac1{2ay}l\sic{(}(xx+yy)+f:y\text{ hinc}\\
+\pd{z}{x}=\frac{xx+yy}{2ay}l(xx+yy)+(xx+yy)f:y\text{ et}\\
+z=\frac{x(xx+3yy)}{6ay}l(xx+yy)-\frac1{9ay}\left(x^3+6xy^2-6y^3\text{ Ang. tang. }\frac xy\right)\\
++\tfrac13x(xx+3yy)f:y+F:y.
+\end{gather*}
+
+\hd{Problema 43.}
+261. Si $z$ debeat esse eiusmodi functio binarum variabilium $x$ et $y$, vt sit
+\[\pd{dz}{x^2}=P\pd{z}{x}+Q,\]
+existentibus $P$ et $Q$ functionibus quibuscunque datis omnium trium variabilium $x$, $y$ et $z$, indolem functionis $z$
+inuestigare.
+
+\hd{\page[222]{209}Solutio.}
+Posita quantitate $y$ constante, erit
+\[\pd{dz}{x^2}=\frac{ddz}{dx^2}\text{ et }\pd{z}{x}=\frac{dz}{dx};\]
+ideoque habebitur aequatio differentialis secundi gradus ad librum praecedentem pertinens:
+\[ddz=Pdxdz+Qdx^2\]
+quae duas tantum variabiles $x$ et $z$ inuoluere est censenda, quia $y$ in ea tanquam constans spectatur. Tentetur ergo integratio
+huius aequationis per methodos ibi expositas; quae si successerit loco binarum constantium, quas duplex integratio inuehit scribantur
+ipsius $y$ functiones indefinitae $f:y$ et $F:y$, quae adeo discontinuae accipi possunt, sicque habebitur aequationis propositae
+integrale completum.
+
+\hd{Coroll. 1}
+\sic{162}.\note{Read 262.} Reducitur ergo solutio huius problematis ad methodum integrandi in superiori libro traditam, vbi functionem
+vnius variabilis ex data differentialium secundi gradus relatione inuestigari oportebat.
+
+\hd{Coroll. 2.}
+263. Quodsi ergo resolutionem omnium aequationum differentialium secundi gradus, quae binas tantum variabiles inuoluunt, hic nobis
+concedi postulemus, solutio nostri problematis pro confecta est censenda.
+
+\hd{\page[223]{210}Coroll. 3.}
+264. Me non monente intelligitur, eodem modo aequationem
+\[\pd{dz}{y^2}=P\pd{z}{y}+Q\]
+tractari oportere, eiusque solutionem tanquam confectam spectari posse, quaecunque fuerint $P$ et $Q$ functiones ipsarum $x$, $y$ et
+$z$.
+
+\hd{Scholion 1.}
+265. Ex solutionis ratione intelligitur problema multo latius patens simili modo resolui posse: si enim formula $\pd{dz}{x^2}$
+quomodocunque per quantitates principales $x$, $y$ $z$ ac praeterea formulam $\pd{z}{x}$ determinetur, ita vt etiam huius formulae
+$\pd{z}{x}$ potestates aliaeue functiones quaecunque ingrediantur, solutio semper ad librum superiorem reuocabitur; quia ponendo
+$y$ constans fit
+\[\pd{z}{x}=\frac{dz}{dx}\text{ et }\pd{dz}{x^2}=\frac{ddz}{dx^2},\]
+ideoque resultat aequatio differentialis secundi gradus formae consuetae duas tantum variabiles $x$ et $z$ involuens. Hoc tantum
+teneatur loco constantium per vtramque integrationem ingredientium scribi oportere formas $f:y$ et $F:y$. Satis igitur notabilem
+partem propositi nostri expediuimus, scilicet cum vel $\pd{dz}{x^2}$ vtcunque per $x$, $y$, $z$ et $\pd{z}{x}$, vel
+$\pd{dz}{y^2}$ vtcunque per $x$, $y$, $z$ et $\pd{z}{y}$ determinatur, ibi nempe excluditur formula primi gradus $\pd{z}{y}$ hic
+\page[224]{211}vero formula $\pd{z}{x}$. Quae si accederet, quaestio hac methodo neutiquam tractari posset; quemadmodum vel ex hoc
+casu simplicissimo $\pd{dz}{x^2}=\pd{z}{y}$ intelligere licet, cuius resolutio maxime ardua est putanda.
+
+\hd{Scholion 2.}
+266. Cum igitur trium formularum differentialium secundi gradus $\pd{dz}{x^2}$, $\pd{dz}{xdy}$, $\pd{dz}{y^2}$ primam ac tertiam
+hactenus sim contemplatus, quatenus earum per reliquas quantitates determinatio resolutionem admittit methodo quidem hic adhibita:
+superest vt formulam quoque secundam $\pd{dz}{xdy}$ consideremus, et quibusnam determinationibus per reliquas quantitates $x$, $y$,
+$z$, $\pd{z}{x}$, $\pd{z}{y}$ solutio absolui queat, inuestigemus, in quo negotio a casibus simplicissimis exordiri conueniet.
+
+\hd{Problema 44.}
+267. Si $z$ eiusmodi debeat esse functio binarum variabilium $x$ et $y$ vt fiat $\pd{dz}{xdy}=P$, existente $P$ functione quacunque
+data ipsarum $x$ et $y$, indolem functionis $z$ generaliter determinare.
+
+\hd{Solutio.}
+Ponatur $\pd{z}{x}=v$, eritque $\pd{dz}{xdy}=\pd{v}{y}$, ideoque habebitur $\pd{v}{y}=P$. Iam spectetur quantitas $x$
+\page[225]{212}vt constans, ita vt $P$ solam variabilem $y$ contineat, eritque $dv=Pdy$, vnde in hypothesi quantitatis $x$ constantis
+integrando prodit
+\[v=\pd{z}{x}=\int Pdy+f':x\]
+vbi $\int Pdy$ erit functio data ipsarum $x$ et $y$. Nunc porro spectetur $x$ vt variabilis, $y$ vero vt constans, vt adipiscamur
+hanc aequationem differentialem:
+\[dz=dx\int Pdy+dxf':x\]
+quae integrata dat:
+\[z=\int dx\int Pdy+f:x+F:y\]
+vbi cum habeantur duae functiones arbitrariae, id indicio est, hoc integrale esse completum.
+
+\hd{Coroll. 1.}
+268. Si ordine inuerso primum $y$ tum vero $x$ constans posuissemus, inuenissemus
+\[\pd{z}{y}=\int Pdx+f':y\text{ et }z=\int dy\int Pdx+f:y+F:x,\]
+qui valor aeque satisfacit ac praecedens.
+
+\hd{Coroll. 2.}
+269. Patet ergo vel fore
+\[\int dx\int Pdy=\int dy\int Pdx,\]
+vel differentiam saltem exprimi per aggregatum ex functione ipsius $x$ et functione ipsius $y$. Quod etiam
+\supplied{inde}\note{The word stands only as catchword at the foot of p.~212.} \page[226]{213}patet quod posito
+\[\int dx\int Pdy=\int dy\int Pdx=V\]
+fiat vtrinque $P=\pd{dV}{xdy}$.
+
+\hd{Coroll. 3.}
+270. Si sit $P=0$, seu debeat esse $\pd{dz}{xdy}=0$ reperitur pro indole functionis $z$ haec forma
+\[z=f:x+F:y.\]
+
+\hd{Scholion.}
+271. Hic casus in doctrina solidorum frequenter occurrit, si enim natura superficiei exprimatur aequatione inter ternas coordinatas
+$x$, $y$ et $u$, erit soliditas $=\int dx\int udy$, quare si soliditas exprimatur per $z$, erit $\pd{dz}{xdy}=u$, ordinatae
+scilicet ad binas $x$ et $y$ normali. Tum vero si ponatur
+\[du=pdx+qdy;\]
+superficies huius solidi erit
+\[=\int dx\int dy\surd(1+pp+qq),\]
+quae superficies si exprimatur littera $z$, erit
+\[\pd{dz}{xdy}=\surd(1+pp+qq).\]
+Quando ergo in nostro problemate eiusmodi functio $z$ ipsarum $x$ et $y$ quaeritur, vt sit $\pd{dz}{xdy}=P$, idem est ac si
+quaeratur soliditas respondens superficiei, cuius natura aequatione inter ternas coordinatas \page[237]{214}$x$, $y$ et $P$ exprimitur.
+Exemplis igitur aliquot hunc calculum illustremus.
+
+\hd{Exemplum 1.}
+272. \textit{Quaeratur binarum variabilium $x$ et $y$ eiusmodi functio $z$, vt sit $\pd{dz}{xdy}=\alpha x+\beta y$.}
+
+Cum hic sit $P=\alpha x+\beta y$ erit
+\begin{gather*}
+\int Pdy=\alpha xy+\tfrac12\beta yy\text{ et}\\
+\int dx\int Pdy=\tfrac12\alpha xxy+\tfrac12\beta xyy=\tfrac12xy(\alpha x+\beta y),
+\end{gather*}
+vnde functio quaesita $z$ ita exprimitur vt sit
+\[z=\tfrac12xy(\alpha x+\beta y)+f:x+F:y.\]
+
+\hd{Exemplum 2.}
+273. \textit{Quaeratur binarum variabilium $x$ et $y$ eiusmodi functio $z$, vt sit $\pd{dz}{xdy}=\surd(aa-yy)$.}
+
+Hic est $P=\surd(aa-yy)$, ergo
+\[\int Pdx=x\surd(aa-yy),\]
+vbi quia perinde est, a variabilitate ipsius $x$ incipio. Hinc igitur fit
+\[\int dy\int Pdx=x\int dy\surd(aa-yy)=\tfrac12xy\surd(aa-yy)+\tfrac12aax\int\frac{dy}{\surd(aa-yy)}\]
+ex quo integrale completum erit
+\[z=\tfrac12xy\surd(aa-yy)+\tfrac12aax\text{ Ang. sin. }\frac ya+f:x+F:y.\]
+
+\hd{\page[238]{215}Exemplum 3.}
+274. \textit{Quaeratur binarum variabilium $x$ et $y$ eiusmodi functio $z$, vt sit $\pd{dz}{xdy}=\frac a{\surd(aa-xx-yy)}$.}
+
+Ob $P=\frac a{\surd(aa-xx-yy)}$ erit
+\begin{gather*}
+\int Pdy=a\text{ Ang. sin. }\frac y{\surd(aa-xx)}\text{ hinc}\\
+\int dx\int Pdy=a\int dx\text{ Ang. sin. }\frac y{\surd(aa-xx)}.
+\end{gather*}
+Ponatur breuitatis gratia
+\begin{gather*}
+\text{Ang. sin. }\frac y{\surd(aa-xx)}=\Phi\text{, erit}\\
+\int dx\int Pdy=a\int\Phi dx=ax\Phi-a\int xdx\pd{\Phi}{x}
+\end{gather*}
+in hac enim integratione $y$ pro constante habetur. Quare ob $\frac y{\surd(aa-xx)}=\sin \Phi$, erit
+\[\frac{yx}{(aa-xx)^{\frac32}}=\pd{\Phi}{x}\cos \Phi.\]
+At vero est
+\begin{gather*}
+\cos \Phi=\frac{\surd(aa-xx-yy)}{\surd(aa-xx)}\text{, hincque}\\
+\pd{\Phi}{x}=\frac{yx}{(aa-xx)\surd(aa-xx-yy)}\text{ et}\\
+\int xdx\pd{\Phi}{x}=y\int\frac{xxdx}{(aa-xx)\surd(aa-xx-yy)},
+\end{gather*}
+quo integrali inuento erit
+\[z=ax\text{ Ang. sin. }\frac y{\surd(aa-xx)}-ay\int\frac{xxdx}{(aa-xx)\surd(aa-xx-yy)}+f:x+F:y\]
+\page[239]{216}quae forma per integrationem euoluta reducitur ad hanc
+\begin{align*}
+z=ax&\text{ Ang. sin. }\frac y{\surd(aa-xx)}+ay\text{ Ang. sin. }\frac x{\surd(aa-yy)}\\
+&-aa\text{ Ang. sin. }\frac{xy}{\surd(aa-xx)(aa-yy)}+f:x+F:y.
+\end{align*}
+Formulae enim $\int\frac{aadx}{(aa-xx)\surd(aa-xx-yy)}$ integrale ita facillime elicitur. Ponatur $\frac x{\surd(aa-xx-yy)}=p$, erit
+$xx=\frac{pp(aa-yy)}{1+pp}$, et ob $y$ constans per logarithmos differentiando
+\[\frac{dx}x=\frac{dp}p-\frac{pdp}{1+pp}=\frac{dp}{p(1+pp)},\]
+tum per illam formulam multiplicando
+\[\frac{dx}{\surd(aa-xx-yy)}=\frac{dp}{1+pp}.\]
+Porro est
+\[aa-xx=\frac{aa+ppyy}{1+pp},\]
+vnde formula integralis fit
+\begin{align*}
+\int\frac{aadx}{(aa-xx)\surd(aa-xx-yy)}&=\int\frac{aadp}{aa+ppyy}=\frac{aa}{yy}\int\frac{dp}{\frac{aa}{yy}+pp}\\
+&=\frac ay\text{ Ang. tang. }\frac{py}a=\frac ay\text{ Ang. tang. }\frac{xy}{a\surd(aa-xx-yy)}\\
+&=\frac ay\text{ Ang. sin. }\frac{xy}{\surd(aa-xx)(aa-yy)}.
+\end{align*}
+
+\hd{\page[240]{217}Problema 45.}
+275. Si $z$ eiusmodi esse debeat functio binarum variabilium $x$ et $y$, vt sit
+\[\pd{dz}{xdy}=P\pd{z}{x}+Q,\]
+existentibus $P$ et $Q$ functionibus quibuscunque ipsarum $x$ et $y$, inuestigare indolem functionis $z$.
+
+\hd{Solutio.}
+Ponatur $\pd{z}{x}=v$, vt oriatur ista aequatio
+\[\pd{v}{y}=Pv+Q\]
+quae continet quantitates $x$, $y$ et $v$, statuatur ergo $x$ constans, eritque
+\[dv=Pvdy+Qdy,\]
+quae per $e^{-\int Pdy}$ multiplicata praebet:
+\[e^{-\int Pdy}v=\int e^{-\int Pdy}Qdy+f':x,\]
+ideoque
+\[v=\pd{z}{x}=e^{\int Pdy}\int e^{-\int Pdy}Qdy+e^{\int Pdy}f':x.\]
+Nunc cum haec integralia determinate contineant $x$ et $y$, spectetur $y$ vt constans, et sequens integratio praebet
+\[z=\int\sic{e^{-\int Pdy}}dx\int e^{-\int Pdy}Qdy+\int e^{\int Pdy}dxf':x+F:y\]
+\note{The first factor should be $e^{\int Pdy}$, as in the value of $v$ just above and in §§.~276 and 278.}%
+quae integralia quouis casu euoluta fiunt manifesta.
+
+\hd{\page[241]{218}Coroll. 1.}
+276. Ad hoc ergo problema resoluendum per integrationem primo quaeratur $R$ vt sit $\int Pdy=lR$; deinde quaeratur $S$ vt sit
+$\int\frac{Qdy}R=S$. Denique sit $\int RSdx=T$; ita vt in illis sola quantitas $y$ hic vero sola $x$ pro variabili habeatur. Quo
+facto erit nostrum integrale completum
+\[z=T+\int Rdxf':x+F:y.\]
+
+\hd{Coroll. 2.}
+277. Hic ergo functio arbitraria $f:x$ in formula integrali est inuoluta, quae tamen si per applicatam curuae cuiuscunque
+respondentem abscissae $x$ exhibeatur, hoc integrale $\int Rdxf':x$ pro quouis valore ipsius $y$ seorsim construi poterit, siquidem
+in hac integratione quantitas $y$ vt constans spectatur.
+
+\hd{Scholion.}
+278. Eodem plane modo resoluitur permutandis variabilibus $x$ et $y$, hoc problema, quo functio $z$ quaeritur, vt sit
+\[\pd{dz}{xdy}=P\pd{z}{y}+Q,\]
+dummodo $P$ et $Q$ sint functiones ipsarum $x$ et $y$ tantum, ipsam functionem $z$ non implicantes; solutio enim ita se habebit
+\[z=\int e^{\int Pdx}dy\int e^{-\int Pdx}Qdx+\int e^{\int Pdx}dyf:y+F:x.\]
+\page[242]{219}Quin etiam vtrumque problema latius extendi potest, ac prius resolutionem admittet, si formula $\pd{dz}{xdy}$
+aequetur functioni cuicunque trium quantitatum $x$, $y$ et $\pd{z}{x}$, posterius vero si $\pd{dz}{xdy}$ aequetur functioni
+cuicunque harum trium quantitatum $x$, $y$ et $\pd{z}{y}$; vtroque enim casu res reducitur ad aequationem differentialem primi
+gradus. Neque vero haec soluendi methodus succedit, si vtraque formula primi gradus $\pd{z}{x}$ et $\pd{z}{y}$ simul
+ingrediatur, vel si functiones $P$ et $Q$ etiam ipsam quantitatem $z$ complectantur.
+
+\hd{Exemplum 1.}
+279. \textit{Quaeratur binarum variabilium $x$ et $y$ functio $z$, vt sit $\pd{dz}{xdy}=\frac ny\pd{z}{x}+\frac mx$.}
+
+Sit $\pd{z}{x}=v$ erit
+\[\pd{v}{y}=\frac{nv}y+\frac mx,\]
+et spectata $x$ vt constante erit
+\[dv=\frac{nvdy}y+\frac{mdy}x,\]
+vnde per $y^n$ diuidendo prodit
+\[\frac v{y^n}=\frac mx\int\frac{dy}{y^n}=\frac{-m}{(n-1)xy^{n-1}}+f':x\]
+ita vt sit
+\[v=\pd{z}{x}=\frac{-my}{(n-1)x}+y^nf':x\]
+\page[243]{220}sumatur iam $y$ constans, et denuo integrando obtinetur
+\[z=\frac{-m}{n-1}ylx+y^nf:x+F:y.\]
+
+\hd{Exemplum 2.}
+280. \textit{Quaeratur binarum variabilium $x$ et $y$ functio $z$, vt sit $\pd{dz}{xdy}=\frac y{xx+yy}\pd{z}{x}+\frac
+a{xx+yy}$.}
+
+Posito $\pd{z}{x}=v$ et sumto $x$ constante erit
+\[dv=\frac{vydy}{xx+yy}+\frac{ady}{xx+yy}\]
+quae aequatio per $\surd(xx+yy)$ diuisa dat:
+\[\frac v{\surd(xx+yy)}=a\int\frac{dy}{(xx+yy)^{\frac32}}=\frac{ay}{xx\surd(xx+yy)}+f:x.\]
+Ergo $v=\pd{z}{x}=\frac{ay}{xx}+\surd(xx+yy)\cdot f:x$ sit iam $y$ constans reperieturque
+\[z=\frac{-ay}x+\int f:x\cdot dx\surd(xx+yy)+F:y\]
+vbi quidem integrale
+\[\int f:x\cdot dx\surd(xx+yy)\]
+ob functionem indeterminatam $f:x$, etsi $y$ constans ponitur, in genere exprimi nequit, ita vt explicate per $y$ et functiones ipsius
+$x$ exhiberi possit.
+
+\hd{Scholion.}
+281. Formula ergo secundi gradus $\pd{dz}{xdy}$ non tam largam casuum resolubilium copiam admittit, \page[244]{221}quam binae
+reliquae $\pd{dz}{x^2}$ et $\pd{dz}{y^2}$, cum in his solutio succedat, etiamsi ipsa quantitas $z$ quoque in earum
+determinationem ingrediatur, quod hic secus euenit, cum methodus non pateat huiusmodi aequationem $\pd{dz}{xdy}=P\pd{z}{x}+Q$,
+quando litterae $P$ et $Q$ quantitatem $z$ continent resoluendi; neque etiam solutio locum habet; quando praeter formulam primi gradus
+$\pd{z}{x}$ simul quoque altera adest. Interim tamen dantur casus, quibus solutiones particulares exhiberi possunt, eaeque adeo
+infinitae, quae iunctim sumtae solutioni generali aequiualere videntur, etiamsi in applicatione ad vsum practicum parum subsidii
+plerumque afferant; formas tamen huiusmodi solutionum notasse iuuabit.
+
+\hd{Problema 46.}
+282. Si $z$ eiusmodi debeat esse functio binarum variabilium $x$ et $y$, vt fiat $\pd{dz}{xdy}=az$, indolem huius functionis $z$
+particulariter saltem investigare.
+
+\hd{Solutio.}
+Cum quantitas $z$ vnam vbique teneat dimensionem euidens est, si statuatur $z=e^pq$, quantitatem exponentialem $e^p$ ex calculo
+euanescere. Ponamus igitur $z=e^{\alpha x}Y$ ita vt $Y$ functionem ipsius $y$ tantum contineat, eritque
+\[\pd{z}{x}=\alpha e^{\alpha x}Y\text{ et }\pd{dz}{xdy}=\alpha e^{\alpha x}\frac{dY}{dy}=ae^{\alpha x}Y,\]
+\page[245]{222}vnde fit
+\[\frac{\alpha dY}Y=ady\text{ et }Y=e^{\frac{ay}\alpha},\]
+sicque iam solutionem particularem habemus
+\[z=Ae^{\alpha x+\frac{ay}\alpha};\]
+quae autem satis late patet, cum tam $A$ quam $\alpha$ pro lubitu assumi possit. Plures autem valores ipsius $z$ seorsim satisfacientes,
+etiam iunctim sumti satisfaciunt, vnde huiusmodi expressionem multo generaliorem deducimus:
+\[z=Ae^{\alpha x+\frac a\alpha y}+Be^{\beta x+\frac a\beta y}+Ce^{\gamma x+\frac a\gamma y}+De^{\delta x+\frac a\delta y}\ \etc\]
+vbi cum $A$, $B$, $C$, etc. item $\alpha$, $\beta$, $\gamma$, etc. omnes valores possibiles recipere queant, haec forma pro maxime
+vniuersali est habenda, neque si ad amplitudinem spectamus, quicquam cedere videtur superioribus solutionibus, quae binas functiones
+arbitrarias inuoluunt, propterea quod hic duplicis generis coefficientes arbitrarii occurrunt, interim tamen haud liquet, quomodo
+functiones discontinuae hac relatione repraesentari queant.
+
+\hd{Coroll. 1.}
+283. Pro solutione ergo particulari inuenienda, sumantur bini numeri $m$ et $n$, vt eorum productum \page[246]{223}sit $mn=a$, eritque
+$z=Ae^{mx+ny}$. Atque etiam ex iisdem numeris permutatis erit $z=Ae^{nx+my}$.
+
+\hd{Coroll. 2.}
+284. Ex tali numerorum $m$ et $n$ pari vt sit $mn=a$, solutiones quoque per sinus et cosinus exhiberi possunt; erit enim
+\[z=B\sin (mx-ny)\text{, vel }z=B\cos (mx-ny),\]
+vel etiam permutando
+\[z=B\sin (nx-my)\text{ vel }z=B\cos (nx-my).\]
+
+\hd{Coroll. 3.}
+285. Cum igitur huiusmodi formulae innumerabiles exhiberi queant, singulae per constantes quascunque multiplicatae et in vnam summam
+collectae dabunt solutionem generalem problematis.
+
+\hd{Scholion.}
+286. Neque tamen haec solutio, etsi infinities infinitas determinationes recipit, ita est comparata, vt eiusmodi solutionibus, quae
+binas functiones arbitrarias inuoluunt, aequiualens aestimari possit; propterea quod non patet, quomodo singulas litteras assumi
+oporteat, vt pro dato casu verbi gratia $y=0$, quantitas $z$ vel $\pd{z}{x}$ seu $\pd{z}{y}$ datae functioni ipsius $x$ aequalis
+euadat, cuiuscunque etiam indolis \page[247]{224}fuerit haec functio. Semper autem solutio generalis duplicis huiusmodi
+determinationis capax esse debet. Quando autem talem solutionem impetrare non licet, vtique eiusmodi solutionibus, vti hic inuenimus,
+contenti esse debemus. Ac tales quidem solutiones simili modo obtinere possumus si proponatur eiusmodi aequatio:
+\[\pd{dz}{xdy}+P\pd{z}{x}+Q\pd{z}{y}+Rz=0\]
+si modo litterae $P$, $Q$, $R$ denotent functiones ipsius $x$ tantum. Posito enim $z=e^{\alpha y}X$, vt $X$ sit functio solius $x$, ob
+\begin{gather*}
+\pd{z}{x}=e^{\alpha y}\frac{dX}{dx}\text{ et }\pd{z}{y}=\alpha e^{\alpha y}X\text{ erit}\\
+\frac{\alpha dX}{dx}+\frac{PdX}{dx}+\alpha QX+RX=0,
+\end{gather*}
+vnde reperitur
+\[\frac{dX}X=\frac{-dx(\alpha Q+R)}{\alpha+P}\]
+sicque elicitur pro quouis numero $\alpha$ idoneus valor ipsius $X$. Quare sumendis infinitis numeris $\alpha$, hoc modo expressio
+infinities infinitas determinationes recipiens colligitur:
+\[z=Ae^{\alpha y}X+Be^{\beta y}X'+Ce^{\gamma y}X''\ \etc\]
+Verum tamen dantur etiam casus eiusmodi aequationum, quae solutiones vere completas admittunt, quarum rationem in sequente problemate
+indagemus.
+
+\hd{\page[248]{225}Problema 47.}
+287. Proposita aequatione resoluenda:
+\[\pd{dz}{xdy}+P\pd{z}{x}+Q\pd{z}{y}+Rz+S=0\]
+inuestigare cuiusmodi functiones ipsarum $x$ et $y$ esse debeant quantitates $P$, $Q$, $R$ et $S$; vt haec aequatio solutionem vere
+completam admittat.
+
+\hd{Solutio.}
+Sit $V$ functio quaecunque ipsarum $x$ et $y$, ac ponatur $z=e^Vv$, ita vt iam $v$ sit quantitas incognita, cuius valorem inuestigari
+oporteat. Cum igitur sit
+\[\pd{z}{x}=e^V\left(\pd{v}{x}+v\pd{V}{x}\right);\ \pd{z}{y}=e^V\left(\pd{v}{y}+v\pd{V}{y}\right)\]
+facta substitutione totaque aequatione per $e^V$ diuisa prodibit sequens aequatio:
+\[\left.\begin{aligned}
+e^{-V}S+\pd{dv}{xdy}+\pd{V}{y}\pd{v}{x}+\pd{V}{x}\pd{v}{y}&+\pd{V}{x}\pd{V}{y}v\\
+{}+P\pd{v}{x}+Q\pd{v}{y}&+\pd{dV}{xdy}v\\
+&+P\pd{V}{x}v\\
+&+Q\pd{V}{y}v\\
+&+\quad R\quad v
+\end{aligned}\right\}=0\]
+Efficiendum iam est, vt haec aequatio resolutionem completam admittat; cum igitur ante viderimus talem aequationem
+\[\pd{dv}{xdy}+T\pd{v}{x}+e^{-V}S=0\]
+\page[249]{226}generaliter resolui posse, qualescunque etiam functiones ipsarum $x$ et $y$ pro $S$ et $V$ accipiantur, ad hanc
+aequationem illam redigamus. Necesse igitur est statui:
+\begin{gather*}
+P+\pd{V}{y}=T;\ Q+\pd{V}{x}=0\text{ et}\\
+R+Q\pd{V}{y}+P\pd{V}{x}+\pd{V}{x}\pd{V}{y}+\pd{dV}{xdy}=0
+\end{gather*}
+vnde obtinemus:
+\begin{gather*}
+P=T-\pd{V}{y},\ Q=-\pd{V}{x}\text{ et}\\
+R=\pd{V}{x}\pd{V}{y}-T\pd{V}{x}-\pd{dV}{xdy}.
+\end{gather*}
+Cum igitur per §.\ 275.\ reperiatur:
+\[v=-\int e^{-\int Tdy}\sic{dy}\int e^{\int Tdy-V}Sdy+\int e^{-\int Tdy}dxf:x+F:y\]
+\note{Read $dx$ for the first $dy$, as in the value of $z$ below.}%
+erit aequationis propositae
+\[\pd{dz}{xdy}+P\pd{z}{x}+Q\pd{z}{y}+Rz+S=0\]
+si modo litterae $P$, $Q$, $R$ assignatos teneant valores, integrale completum:
+\[z=-e^V\int e^{-\int Tdy}dx\int e^{\int Tdy-V}Sdy+e^V\int e^{-\int Tdy}dxf:x+e^VF:y\]
+quandoquidem hic formae $f:x$ et $F:y$ functiones quascunque ipsius $x$ et ipsius $y$ denotant.
+
+\hd{Coroll. 1.}
+288. Quaecunque ergo functiones ipsarum $x$ et $y$ pro litteris $T$ et $V$ accipiantur, inde oriuntur valores idonei pro litteris
+$P$, $Q$, $R$ assumendi, vt \page[250]{227}aequatio resolutionem completam admittat, functio autem $S$ arbitrio nostro relinquitur.
+
+\hd{Coroll. 2.}
+289. Possunt etiam in aequatione proposita functiones $P$ et $Q$ indefinitae relinqui, eritque tum
+\begin{gather*}
+V=-\int Qdx\text{ et }\pd{V}{y}=-\int dx\pd{Q}{y}\text{, atque}\\
+\pd{dV}{xdy}=-\pd{Q}{y};
+\end{gather*}
+vnde tantum quantitas $R$ ita determinari debet, vt sit
+\begin{gather*}
+R-PQ-\pd{Q}{y}=0\text{ seu}\\
+R=PQ+\pd{Q}{y}.
+\end{gather*}
+
+\hd{Coroll. 3.}
+290. Quia hic pro $\int Qdx$ scribi potest $\int Qdx+Y$, denotante $Y$ functionem quamcunque ipsius $y$, ob $V=-\int Qdx-Y$ complete
+integrabilis erit haec aequatio:
+\[\pd{dz}{xdy}+P\pd{z}{x}+Q\pd{z}{y}+\left(PQ+\pd{Q}{y}\right)z+S=0\]
+cuius integrale est
+\[z=e^{-\int Qdx-Y}v,\]
+existente
+\[\pd{dv}{xdy}+\left(P-\int dx\pd{Q}{y}-\frac{dY}{dy}\right)\pd{v}{x}+e^{-V}S=0\]
+existente
+\[T=P-\int dx\pd{Q}{y}-\frac{dY}{dy},\]
+\page[251]{228}ac propterea
+\[\int Tdy=\int Pdy-\int Qdx-Y,\]
+vnde valor ipsius $v$ facile definitur.
+
+\hd{Scholion.}
+291. In hoc calculo quo differentialia formularum integralium capi oportet, dum alia quantitas variabilis assumitur, atque in
+integratione supponitur, haec regula est tenenda, quod si fuerit $V=\int Qdx$, fore $\pd{V}{y}=\int dx\pd{Q}{y}$. Cum enim sit
+$\pd{V}{x}=Q$ erit $\pd{dV}{xdy}=\pd{Q}{y}$. Quodsi ergo statuatur $\pd{V}{y}=S$ erit $\pd{S}{x}=\pd{Q}{y}$, et
+$S=\pd{V}{y}=\int dx\pd{Q}{y}$; vnde vicissim colligitur si fuerit $S=\int dx\pd{Q}{y}$ fore ob $\int Sdy=V$, integrando
+$\int Sdy=\int Qdx$; quod cum ex principiis ante stabilitis per se sit manifestum, non opus esse iudico, pro hoc quasi nouo
+algorithmi genere praecepta seorsim tradere. Videamus autem in aliquot exemplis, cuiusmodi aequationes ope huius methodi complete
+resoluere liceat.
+
+\hd{Exemplum 1.}
+292. \textit{Proposita aequatione differentio-differentiali}
+\[\pd{dz}{xdy}+a\pd{z}{x}+b\pd{z}{y}+Rz+S=0\]
+\textit{definire indolem functionis $R$, vt haec aequatio resolutionem admittat, existente $S$ functione quacunque ipsarum $x$ et
+$y$.}
+
+\page[252]{229}Cum sit $P=a$, et $Q=b$ erit $R=ab$, et $V=-bx$ tuto enim functio $Y$ omitti potest, quia in sequente integratione iam
+binae functiones arbitrariae introducuntur, erit $T=a$. Vnde posito $z=e^{-bx}v$, habebitur haec aequatio
+\[\pd{dv}{xdy}+a\pd{v}{x}+e^{bx}S=0\]
+ac posito $\pd{v}{x}=u$ fit
+\[\pd{u}{y}+au+e^{bx}S=0,\]
+et sumto $x$ constante
+\begin{gather*}
+e^{ay}u=-\int e^{ay+bx}Sdy+f':x\text{ ergo}\\
+u=\pd{v}{x}=-e^{-ay}\int e^{ay+bx}Sdy+e^{-ay}f':x
+\end{gather*}
+et sumto iam $y$ constante:
+\[v=-e^{-ay}\int dx\int e^{ay+bx}Sdy+e^{-ay}f:x+F:y\]
+sumendo
+\[\int dxf':x=f:x.\]
+Quod si iam pro $e^{-bx}f:x$ scribatur $f:x$ erit
+\[z=-e^{-ay-bx}\int dx\int e^{ay+bx}Sdy+e^{-ay}f:x+e^{-bx}F:y.\]
+
+\hd{Aliter.}
+Si sumsissemus $V=-bx-ay$, prodiisset $T=a-a=0$; ideoque posito $z=e^{-bx-ay}v$, quantitas $v$ ex hac aequatione
+\[\pd{dv}{xdy}+e^{bx+ay}S=0,\]
+\page[253]{230}definiri deberet quae dat
+\begin{gather*}
+\pd{v}{x}=-\int e^{bx+ay}Sdy+f':x\text{ et}\\
+v=-\int dx\int e^{bx+ay}Sdy+f:x+F:y\text{ et}\\
+z=e^{-bx-ay}\left(-\int dx\int e^{bx+ay}Sdy+f:x+F:y\right),
+\end{gather*}
+quae forma simplicior est praecedente, etiamsi eodem redeat, estque hoc integrale completum aequationis:
+\[\pd{dz}{xdy}+a\pd{z}{x}+b\pd{z}{y}+abz+S=0.\]
+
+\hd{Exemplum 2.}
+293. \textit{Proposita aequatione differentio-differentiali:}
+\[\pd{dz}{xdy}+\frac ay\pd{z}{x}+\frac bx\pd{z}{y}+Rz+S=0\]
+\textit{definire indolem functionis $R$, vt haec aequatio resolutionem admittat, existente $S$ functione quacunque ipsarum $x$ et
+$y$.}
+
+Cum sit $P=\frac ay$ et $Q=\frac bx$, erit $V=-blx-Y$, hincque $R=\frac{ab}{xy}$, et aequatio integrabilis erit
+\[\pd{dz}{xdy}+\frac ay\pd{z}{x}+\frac bx\pd{z}{y}+\frac{ab}{xy}z+S=0.\]
+Quoniam igitur fit
+\[T=P+\pd{V}{y}=\frac ay-\frac{dY}{dy},\]
+sumamus $Y=+aly$, vt fiat $T=0$, ac posito
+\[z=e^{-blx-aly}v=x^{-b}y^{-a}v,\]
+\page[254]{231}quantitas $v$ ex hac aequatione definiri debet:
+\[\pd{dv}{xdy}+x^by^aS=0,\]
+vnde fit
+\begin{gather*}
+\pd{v}{x}=-x^b\int y^aSdy+f':x\text{ et}\\
+v=-\int x^bdx\int y^aSdy+f:x+F:y
+\end{gather*}
+ideoque
+\[z=\frac{-\int x^bdx\int y^aSdy+f:x+F:y}{x^by^a}.\]
+
+\hd{Scholion 1.}
+294. Hinc igitur patet hanc aequationem ope istius methodi in genere integrari posse:
+\[\pd{dz}{xdy}+P\pd{z}{x}+Q\pd{z}{y}+\left(PQ+\pd{Q}{y}\right)z+S=0\]
+quaecunque functiones ipsarum $x$ et $y$ pro $P$, $Q$ et $S$ accipiantur. Ac resolutio quidem ita se habet, vt posito $z=e^{-\int
+Qdx-Y}v$, haec quantitas $v$ determinetur hac aequatione:
+\[\pd{dv}{xdy}+\left(P-\int dx\pd{Q}{y}-\frac{dY}{dy}\right)\pd{v}{x}+e^{\int Qdx+Y}S=0\]
+vbi iam pro $Y$ talis functio ipsius $y$ accipi potest, vt huius aequationis forma simplicissima euadat; id quod potissimum euenit si
+expressio
+\[P-\int dx\pd{Q}{y}-\frac{dY}{dy}\]
+\page[255]{232}ad nihilum redigi queat. In genere autem reperitur
+\[v=-\int e^{-\int Pdy+\int Qdx+Y}dx\int e^{\int Pdy}Sdy+\int e^{-\int Pdy+\int Qdx+Y}dxf:x+F:\sic{Y}\]
+\note{Read $F:y$, as below.}%
+qui valor ergo per $e^{-\int Qdx-Y}$ multiplicatus praebet formam functionis $z$. Hoc modo autem functio $Y$ ab arbitrio nostro
+pendens penitus e calculo egreditur, fitque
+\begin{align*}
+z=&-e^{-\int Qdx}\int e^{-\int Pdy+\int Qdx}dx\int e^{\int Pdy}Sdy\\
+&+e^{-\int Qdx}\int e^{-\int Pdy+\int Qdx}dxf:x+e^{-\int Qdx}F:y
+\end{align*}
+quod est integrale completum huius aequationis\note{A closing parenthesis is missing in it before $z$.}
+\[\pd{dz}{xdy}+P\pd{z}{x}+Q\pd{z}{y}+(PQ+\sic{\pd{Q}{y}}z+S=0.\]
+
+\hd{Scholion 2.}
+295. Permutandis autem variabilibus $x$ et $y$ etiam haec aequatio complete integrari potest:
+\[\pd{dz}{xdy}+P\pd{z}{x}+Q\pd{z}{y}+\left(PQ+\pd{P}{x}\right)z+S=0\]
+cuius integrale erit:
+\begin{align*}
+z=&-e^{-\int Pdy}\int e^{-\int Qdx+\int Pdy}dy\int e^{\int Qdx}Sdx\\
+&+e^{-\int Pdy}\int e^{-\int Qdx+\int Pdy}dyf:y+e^{-\int Pdy}F:x
+\end{align*}
+vbi praecipue hic casus in vtraque forma contentus notari meretur, si fuerit $P=Y$ et $Q=X$, existente $X$ functione ipsius $x$ et $Y$
+ipsius $y$ tantum; tum enim huius aequationis
+\[\pd{dz}{xdy}+Y\pd{z}{x}+X\pd{z}{y}+XYz+S=0\]
+
+\noindent\page[256]{233}integrale completum erit
+\[z=-e^{-\int Xdx-\int Ydy}\int e^{\int Xdx}dx\int e^{\int Ydy}Sdy+e^{-\int Xdx-\int Ydy}(f:x+F:\sic{Y})\]
+\note{Read $F:y$, as in the next formulas.}%
+quod etiam ita exhiberi potest:
+\[e^{\int Xdx+\int Ydy}z=f:x+F:y-\int e^{\int Xdx}dx\int e^{\int Ydy}Sdy\]
+vel etiam hoc modo
+\[e^{\int Xdx+\int Ydy}z=f:x+F:y-\int e^{\int Ydy}dy\int e^{\int Xdx}Sdx\]
+
+\begin{center}
+\page[257]{234}{\LARGE CAPVT III.}\\[5pt]
+{\Large SI DVAE VEL OMNES FORMVLAE}\\[2pt]
+{\large SECVNDI GRADVS PER RELIQVAS QVANTITATES\\ DETERMINANTVR.}\\[4pt]
+\rule{5cm}{0.4pt}
+\end{center}
+
+\hd{Problema 48.}
+\begin{center}\sic{246}.\note{Read 296.}\end{center}
+\noindent Si $z$ eiusmodi debeat esse functio ipsarum $x$ et $y$, vt fiat $\pd{dz}{y^2}=aa\pd{dz}{x^2}$, indolem functionis $z$
+determinare.
+
+\hd{Solutio.}
+Introducantur binae nouae variabiles $t$ et $u$, vt sit $t=\alpha x+\beta y$ et $u=\gamma x+\delta y$, atque ex §.\
+\sic{231}.\note{Read 232 (the general formulas), or 233, p.~189, where this very substitution is made.} omnes formulae differentiales
+sequentes mutationes subibunt:
+\begin{gather*}
+\pd{z}{x}=\alpha\pd{z}{t}+\gamma\pd{z}{u};\ \pd{z}{y}=\beta\pd{z}{t}+\delta\pd{z}{u}\\
+\pd{dz}{x^2}=\alpha\alpha\pd{dz}{t^2}+2\alpha\gamma\pd{dz}{tdu}+\gamma\gamma\pd{dz}{u^2}\\
+\pd{dz}{xdy}=\alpha\beta\pd{dz}{t^2}+(\alpha\delta+\beta\gamma)\pd{dz}{tdu}+\gamma\delta\pd{dz}{u^2}\\
+\pd{dz}{y^2}=\beta\beta\pd{dz}{t^2}+2\beta\delta\pd{dz}{tdu}+\delta\delta\pd{dz}{u^2}
+\end{gather*}
+\page[258]{235}vnde nostra aequatio transibit in hanc:
+\begin{gather*}
+(\beta\beta-\alpha\alpha aa)\pd{dz}{t^2}+2(\beta\delta-\alpha\gamma aa)\pd{dz}{tdu}\\
++(\delta\delta-\gamma\gamma aa)\pd{dz}{u^2}=0
+\end{gather*}
+ponatur ergo
+\begin{gather*}
+\beta\beta=\alpha\alpha aa\text{ et }\delta\delta=\gamma\gamma aa\text{, seu}\\
+\alpha=1;\ \gamma=1;\ \beta=a\text{ et }\delta=-a,
+\end{gather*}
+vt binae formulae extremae euanescant quod fit ponendo
+\[t=x+ay\text{ et }u=x-ay,\]
+eritque
+\[-2(aa+aa)\pd{dz}{tdu}=0\text{ seu }\pd{dz}{tdu}=0\]
+vnde per §.\ \sic{269}.\note{The case is that of §.~270, p.~213.} colligitur integrale completum
+\[z=f:t+F:u\]
+ac pro $t$ et $u$ restitutis valoribus:
+\[z=f:(x+ay)+F:(x-ay)\]
+quae forma manifesto satisfacit cum sit
+\begin{gather*}
+\pd{z}{x}=f':(x+ay)+F':(x-ay);\ \pd{z}{y}=af':(x+ay)-aF':(x-ay)\\
+\pd{dz}{x^2}=f'':(x+ay)+F'':(x-ay);\ \pd{dz}{y^2}=aaf'':(x+ay)+aaF'':(x-ay).
+\end{gather*}
+
+\hd{\page[259]{236}Coroll. 1.}
+297. Valor igitur ipsius $z$ aequatur aggregato duarum functionum arbitrariarum alterius ipsius $x+ay$, alterius ipsius $x-ay$,
+atque ambae hae functiones ita ad arbitrium assumi possunt, vt etiam functiones discontinuas earum loco capere liceat.
+
+\hd{Coroll. 2.}
+298. Pro lubitu ergo binae curuae quaecunque etiam libero manus tractu descriptae ad hunc vsum adhiberi possunt. Scilicet si in vna
+abscissa capiatur $=x+ay$, in altera vero abscissa $=x-ay$, summa applicatarum semper valorem idoneum pro functione $z$ suppeditabit.
+
+\hd{Scholion 1.}
+299. Hoc fere primum est problema, quod in hoc nouo calculi genere soluendum occurrit; perduxerat autem solutio generalis problematis
+de cordis vibrantibus ad hanc ipsam aequationem, quam hic tractauimus. Celeb.\ \textit{Alembertus}, qui hoc problema primus felici
+successu est aggressus, methodo singulari aequationem integrauit; scilicet cum esse oporteat $\pd{dz}{y^2}=a^2\pd{dz}{x^2}$,
+posito $dz=pdx+qdy$, indeque $dp=rdx+sdy$ et $dq=sdx+tdy$, illa aequatio \page[260]{237}postulat vt sit $t=aar$. Consideratis porro
+istis aequationibus
+\[\begin{array}{c|c}
+dp=rdx+sdy&\text{elicitur combinando}\\
+dq=sdx+aardy&\ adp+dq=ar(dx+ady)+s(ady+dx)
+\end{array}\]
+seu $\quad adp+dq=(ar+s)(dx+ady)$
+
+\noindent vnde patet $ar+s$ functioni ipsius $x+ay$ aequari debere ex quo etiam $ap+q$ tali functioni aequatur. Atque quia $a$ aeque
+negatiue ac positiue accipi potest, habentur duae huiusmodi aequationes:
+\[ap+q=2af':(x+ay)\text{ et }q-ap=2aF':(x-ay)\]
+vnde colligitur:
+\begin{gather*}
+q=af':(x+ay)+aF':(x-ay)\text{ et}\\
+p=f':(x+ay)-F':(x-ay)
+\end{gather*}
+hincque aequatio $dz=pdx+qdy$ sponte integratur, fitque
+\[z=f:(x+ay)-F:(x-ay).\]
+Hoc modo sagacissimus Vir integrale completum est adeptus, sed non animaduertit, loco functionum harum introductarum, non solum omnis
+generis functiones continuas sed etiam omni continuitatis lege destitutas accipi licere.
+
+\hd{Scholion 2.}
+300. Cum plurimum intersit, in hoc nouo calculi genere quam plurimas methodos persequi, ab aliis solutio nostrae aequationis ita est
+tentata, \page[261]{238}vt ponerent $\pd{z}{y}=k\pd{z}{x}$, vnde fit primo $\pd{dz}{xdy}=k\pd{dz}{x^2}$, tum vero
+$\pd{dz}{y^2}=k\pd{dz}{xdy}$ ex quo colligitur $\pd{dz}{y^2}=kk\pd{dz}{x^2}$. Euidens ergo est pro nostro casu capi debere
+$kk=aa$ seu $k=\pm a$. Sit ergo $k=a$, et ob $\pd{z}{y}=a\pd{z}{x}$, fiet
+\[dz=dx\pd{z}{x}+dy\pd{z}{y}=\pd{z}{x}(dx+ady)\]
+hincque manifestum est fore $z=f:(x+ay)$, et ob $a$ ambiguum, quoniam bini valores seorsim satisfacientes etiam iuncti satisfacient,
+concluditur ipsa solutio inuenta. Hoc etiam modo negotium confici potest. Statuatur
+\[\pd{dz}{y^2}=aa\pd{dz}{x^2}=\pd{dv}{xdy}\]
+eritque
+\[\pd{z}{y}=\pd{v}{x}\text{ et }aa\pd{z}{x}=\pd{v}{y}.\]
+Inuentis nunc formulis primi gradus $\pd{v}{x}$ et $\pd{v}{y}$ ob
+\[dv=dx\pd{v}{x}+dy\pd{v}{y},\]
+habebimus has aequationes:
+\begin{align*}
+dz&=dx\pd{z}{x}+dy\pd{z}{y}\text{ et}\\
+dv&=dx\pd{z}{y}+aady\pd{z}{x}
+\end{align*}
+ex quarum combinatione colligimus:
+\[dv+adz=(dx+ady)\left(\pd{z}{y}+a\pd{z}{x}\right),\]
+hincque
+\[v+az=f:(x+ay)\text{ et }v-az=F:(x-ay)\]
+\page[262]{239}sicque pro $z$ eadem forma exsurgit. Methodus vero, quam in solutione sum secutus, ad naturam rei magis videtur
+accommodata, cum etiam in aliis problematibus magis complicatis insignem vtilitatem afferat.
+
+\hd{Scholion 3.}
+301. Nostra autem solutio hoc habet incommodi, quod pro hac aequatione $\pd{dz}{y^2}+aa\pd{dz}{x^2}=0$ ad expressionem imaginariam
+deducit scilicet:
+\[z=f:(x+ay\surd{-1})+F:(x-ay\surd{-1})\]
+quoties autem functiones $f$ et $F$ sunt continuae, cuiuscunque demum fuerint indolis, semper earum valores ad hanc formam
+$P\pm Q\surd{-1}$ reduci possunt, vnde sequens forma ex illa facile deducenda semper valorem realem exhibebit:
+\begin{gather*}
+z=\tfrac12f:(x+ay\surd{-1})+\tfrac12f:(x-ay\surd{-1})+\frac1{2\surd{-1}}F:(x+ay\surd{-1})\\
+{}-\frac1{2\surd{-1}}F:(x-ay\surd{-1})
+\end{gather*}
+pro cuius ad realitatem reductione notasse iuuabit, posito
+\begin{gather*}
+x=s\cos \Phi\text{ et }ay=s\sin \Phi\text{ fore:}\\
+(x\pm ay\surd{-1})^n=s^n(\cos n\Phi\pm\surd{-1}\cdot\sin n\Phi).
+\end{gather*}
+Quare quoties functiones propositae per operationes analyticas sunt conflatae, hoc est, continuae, earum valores realiter per cosinus
+et sinus angulorum multiplorum ipsius $\Phi$ exhiberi possunt. Quando \page[263]{240}autem functiones illae sunt discontinuae, talis
+reductio neutiquam locum habet, etiamsi certum videatur, etiam tunc formam allatam valorem realem esse adepturam. Quis autem in curua
+quacunque libero manus ductu descripta applicatas abscissis $x+ay\surd{-1}$ et $x-ay\surd{-1}$ respondentes animo saltem imaginari, ac
+summam earum realem assignare valuerit; aut differentiam, quae per $\surd{-1}$ diuisa etiam erit realis? Hic ergo haud exiguus defectus
+calculi cernitur, quem nullo adhuc modo supplere licet; atque ob hunc ipsum defectum huiusmodi solutiones vniuersales plurimum de sua
+vi perdunt.
+
+\hd{Problema 49.}
+302. Proposita aequatione $\pd{dz}{y^2}=PP\pd{dz}{x^2}$, inquirere, quales functiones ipsarum $x$ et $y$ pro $P$ assumere liceat,
+vt integratio ope reductionis succedat.
+
+\hd{Solutio.}
+Reductionem hanc ita fieri assumo, vt loco $x$ et $y$, binae aliae variabiles $t$ et $u$ introducantur, qua substitutione secundum §.\
+\sic{231}.\note{Read 232.} in genere facta prodit haec aequatio:
+\[\left.\begin{array}{@{}l@{}l@{}l@{}l@{}l@{}}
++\pd{dt}{y^2}\pd{z}{t}&+\pd{du}{y^2}\pd{z}{u}&+\pd{t}{y}^2\pd{dz}{t^2}&+2\pd{t}{y}\pd{u}{y}\pd{dz}{tdu}&+\pd{u}{y}^2\pd{dz}{u^2}\\[8pt]
+-PP\pd{dt}{x^2}&-PP\pd{du}{x^2}&-PP\pd{t}{x}^2&-2PP\pd{t}{x}\pd{u}{x}&-PP\pd{u}{x}^2
+\end{array}\right\}=0\]
+Iam relatio inter binas variabiles $t$, $u$ et praecedentes
+% The last word is broken across the limit of the parts ("praece- | dentes"); part 04 begins with the word after it.
+
+\end{document}
