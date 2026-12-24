@@ -360,6 +360,7 @@
 | [406](transcripts/E406/E406.tex) | Observationes circa radices aequationum | Novi commentarii academiae scientiarum Petropolitanae 15 (1771) | 51–74 | Claude (API), 2026-12-22 | 14 | 2 |
 | [407](transcripts/E407/E407.tex) | Problema algebraicum ob affectiones prorsus singulares memorabile | Novi Comm. Acad. Petrop. 15 (1771) | 75–106 | Claude, 2026-12-24 | 26 | 0 |
 | [408](transcripts/E408/E408.tex) | De curva rectificabili in superficie sphaerica | Novi Comm. Acad. Petrop. 15 (1771) | 195–216 | Claude (API), 2026-12-22 | 13 | 1 |
+| [409](transcripts/E409/E409.tex) | Sectio tertia de motu fluidorum lineari potissimum aquae | Novi Comm. Acad. Petrop. 15 (1771) | 219–360 | Claude, 2026-12-24 | 82 | 2 |
 | [410](transcripts/E410/E410.tex) | Genuina principia doctrinae de statu aequilibrii et motu corporum tam perfecte flexibilium quam elasticorum | Novi Comm. Acad. Petrop. 15 (1771) | 381–413 | Claude, 2026-12-24 | 26 | 0 |
 | [411](transcripts/E411/E411.tex) | De ictu glandium contra tabulam explosarum | Novi commentarii academiae scientiarum Petropolitanae 15 (1771) | 414–436 | Claude (API), 2026-12-22 | 10 | 1 |
 | [412](transcripts/E412/E412.tex) | Solution d'une question tres difficile dans le calcul des probabilités | Mémoires de l'académie des sciences de Berlin [25] (1771) | 285–302 | Claude (API), 2026-12-22 | 4 | 2 |
