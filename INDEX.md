@@ -75,6 +75,7 @@
 | [83](transcripts/E083/E083.tex) | Sur quelques proprietés des sections coniques, qui conviennent à une infinité d'autres lignes courbes | Mém. Acad. Sci. Berlin 1 (1746) | 71–98 | Opus 5.6, 2026-12-22 | 54 | 1 |
 | [84](transcripts/E084/E084.tex) | Leonhardi Euleri animadversio ad libri praecedentis sec. 83 et seq. de curvis elasticis | Nova Acta Eruditorum (1746) | 92–95 | Opus 5.6, 2026-12-22 | 2 | 0 |
 | [85](transcripts/E085/E085.tex) | Solutio problematis catoptrici in his actis A. 1745 Mense Septembri P. I pag. 523 propositi | Nova Acta Eruditorum (1746) | 230–233 | Opus 5.6, 2026-12-22 | 0 | 0 |
+| [86](transcripts/E086/E086.tex) | De motu corporum in superficiebus mobilibus | Opuscula varii argumenti 1 (1746) | 1–136 | Claude, 2026-12-24 | 70 | 2 |
 | [87](transcripts/E087/E087.tex) | Tabulae astronomicae solis et lunae | Opuscula varii argumenti 1 (1746) | 137–168 | Claude, 2026-12-24 | 41 | 6 |
 | [88](transcripts/E088/E088.tex) | Nova theoria lucis et colorum | Opuscula varii argumenti 1 (1746) | 169–244 | Claude, 2026-12-24 | 26 | 1 |
 | [89](transcripts/E089/E089.tex) | De relaxatione motus planetarum | Opuscula varii argumenti 1 (1746) | 245–276 | Claude, 2026-12-24 | 18 | 3 |
