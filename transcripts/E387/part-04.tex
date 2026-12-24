@@ -1,0 +1,1750 @@
+% Transcription — Leonhard Euler, E387, « Vollständige Anleitung zur Algebra », erster Theil. Part 04: pp. 268–356 (end).
+% Source: St. Petersburg, gedruckt bey der Kays. Acad. der Wissenschaften, 1770.
+% Scan: archive.org copy of the exemplar digitised by the Bayerische Staatsbibliothek (MDZ), here archives/E387-ia.pdf.
+%   PDF page = printed page + 20 (PDF pp. 288–376). After p. 356 only blank leaves and the cover follow.
+% Pass: Claude, 2026-12-24 — first pass, unchecked against the scan by a human.
+% Second reading: the same day, by the same reader, pp. 268–356, every page, text and formulas, with the image of the page
+%   reopened beside the text.
+% How it was typed: pp. 268–347 directly after opening the images of the pages. For pp. 348–356 the working context was cut
+%   between the opening of the images and the typing, and it is not certain that the images were still in view; the second reading
+%   reopened them and found one difference (« Rechnuug », p. 353).
+% Limits of the part: it opens on p. 268 in the middle of a sentence of §. 419, with the word « Summa »; it ends with the book.
+% Conventions: Fraktur set in roman, the letters of the algebra in italics; long s as s; small e over a vowel as umlaut; ß, ck, tz,
+%   spelling and punctuation as printed; words broken at the end of a line or page joined; running heads, signatures and
+%   catchwords left out; ornamental initials set as ordinary letters; one plain rule before each chapter for the printer's rules.
+%   The point of multiplication is set raised. The sum of a series, a long s in the print, is $s$. The sign of the logarithm,
+%   a gothic l, is \lo. Numbers cancelled in the calculations are struck through as in the print. The points of the triangles and
+%   squares, pp. 272–275, are set by macro after the print. The notes are the transcriber's.
+% State of the scan: low resolution, with small figures often worn. The f and the long s cannot everywhere be told apart (e.g.
+%   « folglich », p. 270) and are read by the sense. Some places are marked or altered by hand in the copy: pp. 308, 336, 346,
+%   perhaps 322. Damaged type, in a note and without \sic: pp. 297, 331, 348, 353. \uncertain: p. 307 (100 Duc.), p. 322 (exponent 9).
+% Mathematics: the results of the examples, the tables, the progressions, the decimal fractions and the interest calculations
+%   were recomputed by machine; the general formulas were followed in reading.
+% Slips that seem to be Euler's own, not the printer's:
+%   p. 331, §. 523: 1/10 and 1/100 are said to be lacking to 1/3 after one and two terms; it is 1/30 and 1/300.
+%   p. 346, §. 548: 64 times 0,0253059 is 1,6195776, not 1,5195876; sum and result follow the wrong product (5,0576584 and 114198
+%     Rthl. for 5,1576484 and about 143763 Rthl.).
+%   Small ones, in a note without \sic: p. 353, §. 557, 22 days for 20 or 21; p. 355, §. 561, the five present values are each up
+%     to 0,002 too large (sum 432,955 for 432,948).
+%   p. 356, §. 562, no note in the text: a rent that begins now and lasts n years is given n+1 terms, from a to (20/21)^n a. The
+%     sum is right for the series printed.
+% Other misprints, marked \sic: pp. 274 (three), 275, 279, 284, 285 (two), 293, 294, 303, 304 (two), 308, 315, 317, 321, 322 (two),
+%   326, 330, 331 (dividirt), 334, 336, 337, 344, 348, 349, 352, 353, 355.
+% Not checked: no other copy and no other edition was compared.
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\usepackage{cancel}
+\usepackage{array}\setlength\extrarowheight{2pt}
+\babelprovide[import]{german}
+\renewcommand{\note}[1]{\footnote{\foreignlanguage{english}{\textit{#1}}}}
+\enestrom{387}
+\worktitle{Vollständige Anleitung zur Algebra, Erster Theil}
+\source{St. Petersburg, gedruckt bey der Kays. Acad. der Wissenschaften, 1770, part 04}
+\pages{268}{356}
+\newcommand{\num}[1]{\par\ifdim\pagetotal>0pt \ifdim\dimexpr\pagegoal-\pagetotal\relax<80pt \newpage\fi\fi\pagebreak[1]\vskip 8pt plus 3pt minus 2pt{\centering #1\par}\nobreak\vskip 4pt plus 2pt minus 1pt}% paragraph number
+\newcommand{\chap}[2]{\begin{center}\rule{4cm}{0.4pt}\\[8pt]{\LARGE #1}\\[4pt]{\large #2}\end{center}}
+\newcommand{\etc}{\text{ etc.}}
+\newcommand{\ds}{\text{ -- -- -- -- -- }}% the printer's row of dashes, standing for repeated words
+\newcommand{\K}{{,}\,}% the comma of a decimal fraction
+\newcommand{\lo}{\mathfrak{l}\,}% the logarithm, a gothic l in the print
+\newcommand{\lb}{{\eulersymbols\char"2114}}% the sign of the pound
+\newcommand{\x}{\cancel}% a number struck through in the print
+\newcommand{\tf}{\tfrac}
+\newcommand{\cb}{\sqrt[3]}
+% triangles and squares of points: \tri{n}, \sq{n}, \pts{n} a row
+\newcount\tricnt
+\newcommand{\pts}[1]{\tricnt=#1\relax\loop\ifnum\tricnt>0 \hbox to 9pt{\hss$\cdot$\hss}\advance\tricnt by -1 \repeat}
+\newcount\rowcnt
+\newcommand{\trirows}[1]{\ifnum#1>0 \hbox to\hsize{\hss\pts{#1}\hss}\expandafter\trirows\expandafter{\the\numexpr#1-1\relax}\fi}
+\newcommand{\tri}[1]{\vtop{\hsize=\dimexpr 9pt*#1\relax\offinterlineskip\baselineskip=9pt\lineskiplimit=-20pt\trirows{#1}}}
+\newcommand{\sqrows}[2]{\ifnum#2>0 \hbox{\pts{#1}}\expandafter\sqrowsb\expandafter{\the\numexpr#2-1\relax}{#1}\fi}
+\newcommand{\sqrowsb}[2]{\sqrows{#2}{#1}}
+\newcommand{\sq}[1]{\vtop{\offinterlineskip\baselineskip=9pt\lineskiplimit=-20pt\sqrows{#1}{#1}}}
+\raggedbottom\vfuzz=1pt
+\allowdisplaybreaks
+\emergencystretch=3em
+\begin{document}
+\selectlanguage{german}
+\noindent\page[288]{268}Summa $\frac{103\cdot 32}{2}=103\cdot 16$; also kommt das Pferd 1648 Copeken, oder 16 Rbl. 48 Cop. zu stehen.
+
+\num{420.}
+
+Es sey auf eine allgemeine Art das erste Glied $=a$, die Differenz $=d$, und die Anzahl der Glieder $=n$, woraus die Summa der gantzen
+Progression gefunden werden soll: da nun das letzte Glied seyn muß $=a+(n-1)d$, so ist die Summa des ersten und letzten Gliedes
+$=2a+(n-1)d$, welche mit der Anzahl der Glieder $n$ multiplicirt, giebt $2na+n(n-1)d$, daher die gesuchte Summa seyn wird
+$=na+\frac{n(n-1)}{2}d$.
+
+Nach dieser Formel, weil in dem obigen Exempel $a=5$, $d=3$, und $n=32$ war, so erhält man die Summa
+$5\cdot 32+\frac{31\cdot 32\cdot 3}{2}=160+1488=1648$ wie vorher.
+
+\num{421.}
+
+Wann die Reihe der natürlichen Zahlen 1, 2, 3 und so fort bis $n$ zusammen addirt werden soll, so hat man um diese Summa zu finden, das
+erste Glied $=1$, das letzte $=n$ und die Anzahl der Glieder $=n$, woraus die Summa gefunden wird $\frac{nn+n}{2}=\frac{n(n+1)}{2}$.
+Setzt man $n=1766$, \page[289]{269}so wird die Summa aller Zahlen von 1 bis 1766 seyn $=883\cdot 1767=1560261$.
+
+\num{422.}
+
+Es sey gegeben die Progression der ungeraden Zahlen 1, 3, 5, 7 etc. welche bis auf $n$ Glieder fortgesetzt sind, wovon die Summa verlangt
+wird:
+
+Hier ist nun das erste Glied $=1$, die Differenz $=2$, die Anzahl der Glieder $=n$; daraus wird das letzte Glied seyn
+$1+(n-1)2=2n-1$, daraus erhält man die gesuchte Summa $=nn$.
+
+Folglich darf man nur die Anzahl der Glieder mit sich selbst multipliciren. Man mag also von dieser Progression so viel Glieder zusammen
+addiren als man will, so ist die Summa immer ein Quadrat, nemlich das Quadrat der Anzahl der Glieder, wie aus folgendem zu ersehen.
+\[\begin{array}{l@{\ }*{10}{r@{,\ }}l}
+\text{Glied.}&1&2&3&4&5&6&7&8&9&\multicolumn{1}{r}{10}&\etc\\
+\text{Prog.}&1&3&5&7&9&11&13&15&17&\multicolumn{1}{r}{19}&\etc\\
+\text{Sum.}&1&4&9&16&25&36&49&64&81&\multicolumn{1}{r}{100}&\etc
+\end{array}\]
+
+\num{423.}
+
+Es sey ferner das erste Glied $=1$, die Differenz $=3$ und die Anzahl der Glieder $=n$, so hat man \page[290]{270}diese Progression 1, 4,
+7, 10 etc. wovon das letzte Glied seyn wird: $1+(n-1)3=3n-2$; daher die Summa des ersten und letzten Glieds $=3n-1$; folglich die Summa der
+Progression $\frac{n(3n-1)}{2}=\frac{3nn-n}{2}$. Nimmt man $n=20$, so ist die Summa $=10\cdot 59=590$.
+
+\num{424.}
+
+Es sey das erste Glied $=1$, die Differenz $=d$, und die Anzahl der Glieder $=n$, so wird das letzte Glied seyn $1+(n-1)d$. Hierzu das erste
+addirt, giebt $2+(n-1)d$, mit der Anzahl der Glieder multiplicirt $2n+n(n-1)d$, woher die Summa der Progression seyn wird
+$n+\frac{n(n-1)d}{2}$.
+
+Hier wollen wir folgendes Täfelgen anhängen,
+\begin{align*}
+\text{wann }d&=1,\text{ so ist die Summa -- }&n+\tf{n(n-1)}{2}&=\tf{nn+n}{2}\\
+d&=2\ds&n+\tf{2n(n-1)}{2}&=nn\\
+d&=3\ds&n+\tf{3n(n-1)}{2}&=\tf{3nn-n}{2}\\
+d&=4\ds&n+\tf{4n(n-1)}{2}&=2nn-n\\
+d&=5\ds&n+\tf{5n(n-1)}{2}&=\tf{5nn-3n}{2}\\
+d&=6\ds&n+\tf{6n(n-1)}{2}&=3nn-2n\\
+d&=7\ds&n+\tf{7n(n-1)}{2}&=\tf{7nn-5n}{2}
+\end{align*}
+\page[291]{271}
+\begin{align*}
+\text{wann }d&=8\text{ so ist die Summa }&n+\tf{8n(n-1)}{2}&=4nn-3n\\
+d&=9\ds&n+\tf{9n(n-1)}{2}&=\tf{9nn-7n}{2}\\
+d&=10\ds&n+\tf{10n(n-1)}{2}&=5nn-4n\\
+&\etc
+\end{align*}
+
+\chap{Capitel 5.}{Von den figurirten oder vieleckigten Zahlen.}
+
+\num{425.}
+
+Die Summation der Arithmetischen Progressionen, welche von 1 anfangen und deren Differenz entweder 1 oder 2 oder 3 oder eine andere beliebige
+gantze Zahl ist, leitet uns auf die Lehre von den vieleckigten Zahlen, welche entstehen, wann man einige Glieder von solchen Progressionen
+zusammen addirt.
+
+\num{426.}
+
+Setzt man die Differenz $=1$, indem das erste Glied beständig 1 ist, so entsteht daher diese
+Arithme\page[292]{272}tische Progression = 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 etc. Nimmt man nun in derselben die Summa von einem, zweyen,
+dreyen, vieren etc. Gliedern, so entsteht daraus diese Reihe von Zahlen
+
+\noindent 1, 3, 6, 10, 15, 21, 28, 36, 45, 55, 66, 78 etc.
+
+\noindent Also daß $1=1$, $3=1+2$, $6=1+2+3$, $10=1+2+3+4$ etc. Und es werden diese Zahlen dreyeckigte Zahlen genennet, weil sich, so viel
+Punkte als eine solche Zahl anzeigt durch ein dreyeck vorstellen laßen, wie aus folgendem zu ersehen,
+\[\begin{array}{*{5}{c@{\qquad}}}
+1.&3.&6.&10.&15.\\
+\tri1&\tri2&\tri3&\tri4&\tri5
+\end{array}\]
+\[\begin{array}{c@{\qquad}c@{\quad}l}
+21.&28.\\
+\tri6&\tri7&\etc
+\end{array}\]
+
+\num{\page[293]{273}427.}
+
+Bey einem jeden dieser Dreyecke sieht man wie viel Punckte in einer jeden Seite sind: bey dem ersten ist nur eines, bey dem zweyten 2, bey dem
+dritten 3, bey dem vierten 4, u. s. f. Also nach der Anzahl der Punckte in einer Seite, welche schlechtweg die Seite genennt wird, verhalten
+sich die dreyeckigten Zahlen, oder die Anzahl aller Punckte, welche schlechtweg ein Dreyeck genennt wird, folgender Gestalt
+\[\begin{array}{r*{4}{@{\qquad}c}}
+\text{Seite}&\hbox{\pts1}&\hbox{\pts2}&\hbox{\pts3}&\hbox{\pts4}\\
+\text{Dreyeck}&\tri1&\tri2&\tri3&\tri4
+\end{array}\]
+\[\begin{array}{r*{2}{@{\qquad}c}}
+\text{Seite}&\hbox{\pts5}&\hbox{\pts6}\\
+\text{Dreyeck}&\tri5&\tri6
+\end{array}\]
+
+\num{428.}
+
+Hier kommt also die Frage vor, wie aus der gegebenen Seite das Dreyeck gefunden werden soll? welches aus dem obigen leicht geschehen kann:
+
+\page[294]{274}Dann es \sic{die sey} Seite\note{For ``sey die Seite''.} $=n$, so wird das \sic{Dreyck}\note{For ``Dreyeck'', here and once more on this page.} seyn $1+2+3+4+\ldots n$, deren Summe
+$=\frac{nn+n}{2}$, folglich wird das Dreyeck $\frac{nn+n}{2}$. Ist also $n=1$ so wird das Dreyeck $=1$
+\begin{align*}
+\text{Ist }n&=2\text{ so ist das Dreyeck}&&=3.\\
+n&=3\text{ -- -- -- --}&&=6.\\
+n&=4\text{ -- -- -- --}&&=10.\text{ und so fort.}
+\end{align*}
+
+Nimmt man $n=100$, so wird das \sic{Dreyck} $=5050$ etc.
+
+\num{429.}
+
+Diese Formel $\frac{nn+n}{2}$ wird nun die General-Formel für alle dreyeckigte Zahlen genennet: weil sich aus derselben für eine jede Seite,
+die durch $n$ angedeutet wird, die dreyeckigte Zahl finden läßt.
+
+Dieselbe Formel kann auch also vorgestellet werden $\frac{n(n+1)}{2}$, welche zu Erleichterung der Rechnung dienet, weil allezeit entweder $n$
+oder $n+1$, eine gerade Zahl ist und sich durch 2 theilen läßt.
+
+Also wann $n=12$, so ist das Dreyeck $=\frac{12\cdot 13}{2}=6\cdot 13=78$. Ist $n=15$, so ist das Dreyeck $=\frac{15\cdot 16}{2}=15\cdot 8=120$.
+etc.
+
+\num{\page[295]{275}430.}
+
+Setzt man die Differenz $=2$ so hat man diese Arithmetische Progression
+\begin{center}1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21 etc.\end{center}
+
+\noindent wovon die Summen diese Reihe ausmachen
+
+\noindent 1, 4, \sic{16},\note{The square 9 is left out between 4 and 16.} 25, 36, 49, 64, 81, 100, 121, etc.
+
+\noindent welche Zahlen viereckigte Zahlen genennt werden, und eben diejenige sind, welche oben Quadrate genennet worden; Es lassen sich
+nehmlich so viel Punckte, als eine solche Zahl anzeigt, in ein Viereck setzen:
+\[\begin{array}{*{5}{c@{\qquad}}}
+1,&4,&9,&16,&25,\\
+\sq1&\sq2&\sq3&\sq4&\sq5
+\end{array}\]
+\[\begin{array}{c@{\qquad}c}
+36,&49,\\
+\sq6&\sq7
+\end{array}\]
+
+\num{\page[296]{276}431.}
+
+Hier sieht man, daß die Seite eines solchen Vierecks eben so viel Punckte enthält, als die Quadrat-Wurzel davon anzeigt, also ist von der
+Seite 5 das Viereck 25, und von der Seite 6 das Viereck 36; überhaupt aber wann die Seite $n$ ist, wodurch die Anzahl der Glieder dieser
+Progression 1, 3, 5, 7 etc. bis $n$ angedeutet wird, so ist das Viereck die Summe derselben Glieder, welche oben gefunden worden $=nn$. Von
+diesem Viereck oder Quadrat aber ist schon oben ausführlich gehandelt worden.
+
+\num{432.}
+
+Setzt man die Differenz $=3$ und nimmt gleicher Gestalt die Summen, so werden dieselben fünfeckigte Zahlen genennt, ob sich dieselben gleich
+nicht mehr so net durch Punckte vorstellen laßen. Dieselben schreiten demnach folgender Maßen fort.
+\[\begin{array}{r@{\ \ }*{11}{r@{,\ }}l}
+\text{Zeiger}&1&2&3&4&5&6&7&8&9&10&\multicolumn{1}{r}{11}\\
+\text{Arith Prog.}&1&4&7&10&13&16&19&22&25&28&\multicolumn{1}{r}{31}\\
+\text{Fünfeck}&1&5&12&22&35&51&70&92&117&145&\multicolumn{1}{r}{176}&\etc
+\end{array}\]
+und der Zeiger weißt die Seite einer jeglichen.
+
+\num{\page[297]{277}433.}
+
+Wann also die Seite $n$ gesetzt wird, so ist die fünfeckigte Zahl $=\frac{3nn-n}{2}=\frac{n(3n-1)}{2}$. Wann z.\,E. $n=7$ so ist das Fünfeck 70.
+Will man die fünfeckigte Zahl von der Seite 100 wißen, so setzt man $n=100$ und bekommt 14950.
+
+\num{434.}
+
+Setzt man die Differenz $=4$, so erhält man auf diese Art die sechseckigte Zahlen, welche also fortschreiten.
+\[\begin{array}{r@{\ \ }*{10}{r@{,\ }}}
+\text{Zeiger}&1&2&3&4&5&6&7&8&9&\multicolumn{1}{r}{10.}\\
+\text{Arith.\ Prog.}&1&5&9&13&17&21&25&29&33&\multicolumn{1}{r}{37.}\\
+\text{Sechseck}&1&6&15&28&45&66&91&120&153&\multicolumn{1}{r}{190.}
+\end{array}\]
+Wo der Zeiger wiederum die Seite eines jeden giebt.
+
+\num{435.}
+
+Wann also die Seite $n$ ist, so wird die sechseckigte Zahl $=2nn-n=n(2n-1)$, wobey zu mercken, daß alle diese sechseckigte Zahlen zugleich
+dreyeckigte Zahlen sind. Dann wann man in diese immer eine überspringt so erhält man die sechseckigte.
+
+\num{\page[298]{278}436.}
+
+Auf gleiche weise findet man die siebeneckigte, achteckigte, neuneckigte Zahlen, und so fort. Von welchen wir die General-Formeln hier
+insgesammt hersetzen wollen. Wann also die Seite $n$ ist so wird seyn
+\begin{align*}
+\text{das Dreyeck }&=\tfrac{nn+n}{2}=\tfrac{n(n+1)}{2}\\
+\text{Viereck }&=\tfrac{2nn+0n}{2}=nn\\
+\text{V\,eck }&=\tfrac{3nn-n}{2}=\tfrac{n(3n-1)}{2}\\
+\text{VI\,eck }&=\tfrac{4nn-2n}{2}=2nn-n=n(2n-1)\\
+\text{VII\,eck }&=\tfrac{5nn-3n}{2}=\tfrac{n(5n-3)}{2}\\
+\text{VIII\,eck }&=\tfrac{6nn-4n}{2}=3nn-2n=n(3n-2)\\
+\text{IX\,eck }&=\tfrac{7nn-5n}{2}=\tfrac{n(7n-5)}{2}\\
+\text{X\,eck }&=\tfrac{8nn-6n}{2}=4nn-3n=n(4n-3)\\
+\text{XI\,eck }&=\tfrac{9nn-7n}{2}=\tfrac{n(9n-7)}{2}
+\end{align*}
+\page[299]{279}
+\begin{align*}
+\text{XII\,eck }&=\tfrac{10nn-8n}{2}=5nn-4n=n(5n-4)\\
+\text{XX\,eck }&=\tfrac{18nn-16n}{2}=9nn-8n=n(9n-8)\\
+\text{XXV\,eck }&=\tfrac{23nn-21n}{2}=\tfrac{n(23n-21)}{2}\\
+m\text{\,eck }&=\tfrac{(m-2)nn-(m-4)n}{2}
+\end{align*}
+
+\num{\sic{407.}\note{For 437.}}
+
+Wann also die Seite $n$ ist, so hat man auf eine allgemeine Art die $m$\,eckigte Zahl $=\frac{(m-2)nn-(m-4)n}{2}$ woraus man alle nur mögliche
+vieleckigte Zahlen finden kann, deren Seite $=n$. Wollte man daraus die zweyeckigte Zahlen finden, so würde $m=2$ und dieselbe $=n$ seyn.
+
+Setzt man $m=3$ so wird die III\,eckigte Zahl $=\frac{nn+n}{2}$
+
+Setzt man $m=4$ so wird die IV\,eckigte Zahl $=nn$ etc.
+
+\num{438.}
+
+Um diese Regul mit einigen Exempeln zu erläutern, so suche man die XXV\,eckigte Zahl, deren Seite 36 ist? \page[300]{280}Man suche erstlich
+vor die Seite $n$ die XXV\,eckigte Zahl, so wird dieselbe $=\frac{23nn-21n}{2}$. Nun setze man $n=36$, so bekommt man die gesuchte Zahl
+$=14526$.
+
+\num{439.}
+
+\textbf{Frage.} Einer hat ein Haus gekauft und wird gefragt wie theuer? darauf antwortet er, die Zahl der Rubel, die er dafür bezahlet, sey
+die 365\,eckigte Zahl von 12.
+
+Um nun diese Zahl zu finden so wird $m=365$ und also das 365\,eck von $n=\frac{363nn-361n}{2}$. Nun ist $n=12$, woraus der gesuchte Preis des
+Haußes seyn wird 23970 Rubel.
+
+\chap{\page[301]{281}Capitel 6.}{Von dem Geometrischen Verhältniß.}
+
+\num{440.}
+
+Das Geometrische Verhältniß zwischen zweyen Zahlen enthält die Antwort auf die Frage, wie viel mal die eine Zahl größer sey als die andere?
+und wird gefunden, wann man die eine durch die andere dividirt, da dann der Quotient die Benennung des Verhältnißes anzeigt.
+
+\num{441.}
+
+Es kommen demnach bey einem Geometrischen Verhältniß drey Sachen zu betrachten vor. Erstlich, die erste der beyden vorgegebenen Zahlen,
+welche der Vorsatz genennet wird. Zweytens, die andere derselben, welche der Nachsatz genennt wird. Drittens, die Benennung des Verhältnißes,
+welche gefunden wird, wann man den Vorsatz durch den Nachsatz dividirt: als wann zwischen den Zahlen 18 und 12 das Verhältniß angezeigt werden
+soll, so ist 18 der Vorsatz, 12 der Nach\page[302]{282}satz und die Benennung wird seyn $\frac{18}{12}=1\frac12$; woraus man erkennt, daß der
+Vorsatz 18 den Nachsatz 12, einmal und noch $\frac12$ mal in sich begreiffe.
+
+\num{442.}
+
+Um das Geometrische Verhältniß zwischen zweyen Zahlen anzuzeigen, bedient man sich zweyer über einander gesetzten Punckte, welche zwischen
+dem Vorsatz und Nachsatz gesetzt werden.
+
+Also $a:b$ zeigt das Verhältniß zwischen $a$ und $b$ an, welches Zeichen, wie schon oben bemerckt worden, auch die Division anzuzeigen pflegt,
+und eben deswegen hier gebraucht wird, weil um dieses Verhältniß zu erkennen, die Zahl $a$ durch $b$ getheilt werden muß: dieses Zeichen wird
+also mit Worten ausgesprochen; $a$ verhält sich zu $b$, oder schlecht weg $a$ zu $b$.
+
+\num{443.}
+
+Die Benennung eines solchen Verhältnißes wird demnach durch einen Bruch vorgestellt, dessen Zehler der Vorsatz, der Nenner aber der Nachsatz
+ist. Um der Deutlichkeit willen aber muß man diesen Bruch immer in seine kleinste Form bringen, welches geschieht, wann man den Zehler und
+Nenner durch ihren größ\page[303]{283}ten gemeinen Theiler theilet, wie oben geschehen, da der Bruch $\frac{18}{12}$ auf $\frac32$ ist
+gebracht worden indem man den Zehler und Nenner durch 6 getheilt hat.
+
+\num{444.}
+
+Die Verhältniße sind also nur in so fern unterschieden, als ihre Benennung verschieden ist, und es giebt daher so viel verschiedene Arten von
+Verhältnißen, als verschiedene Benennungen gefunden werden können.
+
+Die erste Art ist nun ohnstreitig, wann die Benennung 1 wird; und dieses geschieht, wann die beyden Zahlen gleich sind, als $3:3$, $4:4$,
+$a:a$ wovon die Benennung 1 wird, und deswegen das Verhältniß der Gleichheit genennt wird.
+
+Hierauf folgen diejenigen deren Benennung eine ganze Zahl wird, als $4:2$ wo die Benennung 2 ist. Ferner $12:4$ wo die Benennung 3 ist, und
+$24:6$ wo die Benennung 4 ist etc.
+
+Hernach kommen solche vor, deren Benennung durch Brüche ausgedrückt werden. Als $12:9$ dessen Benennung $\frac43$ oder $1\frac13$ ist:
+$18:27$ dessen Benennung $\frac23$ ist etc.
+
+\num{\page[304]{284}445.}
+
+Es sey nun $a$ der Vorsatz, $b$ der Nachsatz und die Benennung $d$, so haben wir schon gesehen, daß wann $a$ und $b$ gegeben, daraus gefunden
+werde $d=\frac ab$.
+
+Ist aber der Nachsatz $b$ nebst der Benennung $d$ gegeben, so findet man daraus den Vorsatz $a=bd$ weil $bd$ durch $b$ dividirt $d$ giebt,
+endlich wann der Vorsatz $a$ nebst der Benennung $d$ gegeben ist, so findet man daraus den Nachsatz $b=\frac ad$. Dann wann man den Vorsatz $a$
+durch diesen Nachsatz \sic{$\frac ab$}\note{For $\frac ad$.} dividiret, so ist der Quotus $d$, das ist die Benennung.
+
+\num{446.}
+
+Ein jedes Verhältniß $a:b$ bleibt ohnverändert, wann man den Vorsatz und Nachsatz mit einerley Zahl entweder multiplicirt oder dividirt, weil
+die Benennung einerley bleibt. Dann wann $d$ die Benennung von $a:b$ ist, also daß $d=\frac ab$, so ist auch von diesem Verhältniß $na:nb$ die
+Benennung $\frac ab=d$; und von diesem Verhältniß $\frac an:\frac bn$ ist die Benennung gleichfals $\frac ab=d$.
+
+\num{447.}
+
+Wann die Benennung in die kleinste Form gebracht worden, so läßt sich daraus das Verhältniß \page[305]{285}deutlich erkennen und mit Worten
+ausdrücken. Nemlich wann die Benennung auf diesen Bruch $\frac pq$ gebracht worden so sagt man; $a:b=p:q$ das ist mit Worten $a$ zu $b$ wie $p$
+zu $q$. Also da von diesem Verhältniß $6:3$ die Benennung $\frac21$ ist oder 2 so hat man $6:3=2:1$. Eben so sagt man $18:12=3:2$ und $24:18=4:3$
+und ferner $30:45=2:3$. Läßt sich aber die Benennung nicht abkürzen, so wird auch das Verhältniß nicht deutlicher: dann wann man sagt $9:7=9:7$
+so wird es nicht begreiflicher.
+
+\num{448.}
+
+Wann sich aber die Benennung auf sehr kleine Zahlen bringen läßt, so erhält man eine deutliche Erkenntniß von einem
+\sic{Verhättniß}\note{For ``Verhältniß''.} zwischen zwey sehr großen Zahlen. Also wann man sagt $288:144=2:1$, so ist die Sache gantz deutlich
+\sic{und;}\note{The semicolon belongs before ``und''.} wann man fragt wie sich $105:70$ verhalte, so antwortet man wie $3:2$. Fragt man weiter wie sich $576:252$ verhalte, so
+antwortet man wie $16:7$.
+
+\num{449.}
+
+Um also ein jedes Verhältniß auf das deutlichste vorzustellen, so muß man die Benennung deßelben \page[306]{286}auf die geringste Zahlen zu
+bringen suchen, welches auf einmal geschehen kann, wann die beyden Glieder des Verhältnißes durch ihren größten gemeinen Theiler dividiret
+werden. Also das Verhältniß $576:252$ wird auf einmal zu diesem $16:7$ gebracht, wann man die beyden Zahlen 576 und 252 durch 36, welches ihr
+größter gemeiner Theiler ist, dividiret.
+
+\num{450.}
+
+Weil nun die Sache darauf ankommt, daß man von zwey gegebenen Zahlen ihren größten gemeinen Theiler zu finden wiße, so soll dazu in dem
+folgendem Capitel die nöthige Anleitung gegeben werden.
+
+\chap{\page[307]{287}Capitel 7.}{Von dem größten gemeinen Theiler zweyer gegebenen Zahlen.}
+
+\num{451.}
+
+Es giebt Zahlen, welche außer 1 keinen andern gemeinschaftlichen Theiler haben, und wann Zehler und Nenner eines Bruchs so beschaffen sind, so
+läßt sich derselbe auch in keine leichtere Form bringen.
+
+Also sieht man, daß diese beyden Zahlen 48 und 35 keinen gemeinschaftlichen Theiler haben, ohngeachtet ein jede vor sich ihre besondere Theiler
+hat. Deswegen kann auch das Verhältniß $48:35$ nicht leichter ausgedrückt werden, dann ob gleich sich beyde durch 1 theilen laßen, so werden
+doch dadurch die Zahlen nicht kleiner.
+
+\num{452.}
+
+Wann aber die Zahlen einen gemeinen Theiler haben, so wird derselbe, und so gar der größte gemeine Theiler durch folgende Regul gefunden.
+
+\page[308]{288}Man dividire die größere Zahl durch die kleinere; durch den überbleibenden Rest dividire man ferner den vorhergehenden
+Divisor, durch den hier überbleibenden Rest dividire man wieder den letzt vorhergehenden Divisor, und auf solche Art verfahre man so lang bis
+die Division aufgeht; da dann der letzte Divisor der größte gemeine Theiler der beyden gegebenen Zahlen seyn wird.
+
+Diese Untersuchung wird für die vorgesetzte Zahlen 576 und 252 also zu stehen kommen.
+\[\begin{array}{*{5}{r}}
+252&\multicolumn{1}{|r|}{576}&\multicolumn{1}{l}{2}\\
+&\multicolumn{1}{|r|}{504}\\\cline{2-2}
+&72&\multicolumn{1}{|r|}{252}&\multicolumn{1}{l}{3}\\
+&&\multicolumn{1}{|r|}{216}\\\cline{3-3}
+&&36&\multicolumn{1}{|r|}{72}&\multicolumn{1}{l}{2}\\
+&&&\multicolumn{1}{|r|}{72}\\\cline{4-4}
+&&&0
+\end{array}\]
+Hier ist also der größte gemeine Theiler 36.
+
+\num{453.}
+
+Es wird dienlich seyn diese Regul durch einige Exempel zu erläutern. Man suche demnach den größten gemeinen Theiler zwischen den Zahlen 504
+und 312.
+
+\page[309]{289}
+\[\begin{array}{*{8}{r}}
+312&\multicolumn{1}{|r|}{504}&\multicolumn{1}{l}{1}\\
+&\multicolumn{1}{|r|}{312}\\\cline{2-2}
+&192&\multicolumn{1}{|r|}{312}&\multicolumn{1}{l}{1}\\
+&&\multicolumn{1}{|r|}{192}\\\cline{3-3}
+&&120&\multicolumn{1}{|r|}{192}&\multicolumn{1}{l}{1}\\
+&&&\multicolumn{1}{|r|}{120}\\\cline{4-4}
+&&&72&\multicolumn{1}{|r|}{120}&\multicolumn{1}{l}{1}\\
+&&&&\multicolumn{1}{|r|}{72}\\\cline{5-5}
+&&&&48&\multicolumn{1}{|r|}{72}&\multicolumn{1}{l}{1}\\
+&&&&&\multicolumn{1}{|r|}{48}\\\cline{6-6}
+&&&&&24&\multicolumn{1}{|r|}{48}&\multicolumn{1}{l}{2}\\
+&&&&&&\multicolumn{1}{|r|}{48}\\\cline{7-7}
+&&&&&&0
+\end{array}\]
+
+Also ist 24 der größte gemeine Theiler, und deswegen läßt sich das Verhältniß $504:312$ auf diese Form $21:13$ bringen.
+
+\num{454.}
+
+Es seyen ferner diese zwey Zahlen gegeben $625:529$, für welche der größte gemeine Theiler gesucht werden soll:
+
+\page[310]{290}
+\[\begin{array}{*{8}{r}}
+529&\multicolumn{1}{|r|}{625}&\multicolumn{1}{l}{1}\\
+&\multicolumn{1}{|r|}{529}\\\cline{2-2}
+&96&\multicolumn{1}{|r|}{529}&\multicolumn{1}{l}{5}\\
+&&\multicolumn{1}{|r|}{480}\\\cline{3-3}
+&&49&\multicolumn{1}{|r|}{96}&\multicolumn{1}{l}{1}\\
+&&&\multicolumn{1}{|r|}{49}\\\cline{4-4}
+&&&47&\multicolumn{1}{|r|}{49}&\multicolumn{1}{l}{1}\\
+&&&&\multicolumn{1}{|r|}{47}\\\cline{5-5}
+&&&&2&\multicolumn{1}{|r|}{47}&\multicolumn{1}{l}{23}\\
+&&&&&\multicolumn{1}{|r|}{46}\\\cline{6-6}
+&&&&&1&\multicolumn{1}{|r|}{2}&\multicolumn{1}{l}{2}\\
+&&&&&&\multicolumn{1}{|r|}{2}\\\cline{7-7}
+&&&&&&0
+\end{array}\]
+
+Hier ist also der größte gemeine Theiler 1, und deswegen läßt sich das Verhältniß $625:529$ auf keine leichtere Form bringen: oder daßelbe
+läßt sich durch keine kleinere Zahlen ausdrücken.
+
+\num{455.}
+
+Es ist nun noch nöthig den Beweis von dieser Regul zu geben. Es sey $a$ die größere und $b$ die kleinere von den gegebenen Zahlen, $d$ aber
+ein gemeiner Theiler derselben. Da sich nun so wohl $a$ als $b$ durch $d$ theilen laßen, so wird sich auch $a-b$ dadurch
+thei\page[311]{291}len laßen, auch $a-2b$ und $a-3b$, und überhaupt $a-nb$.
+
+\num{456.}
+
+Dieses ist auch rückwärts wahr, und wann die Zahlen $b$ und $a-nb$ sich durch $d$ theilen laßen, so muß sich auch die Zahl $a$ dadurch
+theilen laßen. Dann da sich $nb$ theilen läßt, so würde sich $a-nb$ nicht theilen laßen, wann sich nicht auch $a$ theilen ließe.
+
+\num{457.}
+
+Ferner ist zu mercken, daß wann $d$ der größte gemeine Theiler von den beyden Zahlen $b$ und $a-nb$ ist, derselbe auch der größte gemeine
+Theiler von den Zahlen $a$ und $b$ seyn werde. Dann wann für diese Zahlen $a$ und $b$ noch ein größerer gemeiner Theiler als $d$ statt fände,
+so würde derselbe auch ein gemeiner Theiler von $b$ und $a-nb$, folglich $d$ nicht der größte seyn. Nun aber ist $d$ der größte gemeine
+Theiler von $b$ und $a-nb$ also muß auch $d$ der größte gemeine Theiler von $a$ und $b$ seyn.
+
+\num{458.}
+
+Diese drey Sätze voraus gesetzt, so laßt uns die größere Zahl $a$ durch die kleinere $b$, wie die Regul befiehlt, theilen, und für den Quotus
+$n$ annehmen, so er\page[312]{292}hält man den Rest $a-nb$, welcher immer kleiner ist als $b$. Da nun dieser Rest $a-nb$ mit dem Divisor $b$
+eben denselben größten gemeinen Theiler hat als die gegebene Zahlen $a$ und $b$, so theile man den vorigen Divisor $b$ durch diesen Rest
+$a-nb$, und da wird wiederum der herauskommende Rest mit dem nächst vorhergehenden Divisor eben denselben größten gemeinen Theiler haben, und
+so immer weiter.
+
+\num{459.}
+
+Man fährt aber solcher Gestalt fort, bis man auf eine solche Division kommt, welche aufgeht oder wo kein Rest übrig bleibt. Es sey demnach
+$p$ der letzte Divisor, welcher just etliche mahl in seinem Dividend enthalten ist, dahero das Dividend durch $p$ theilbar, und folglich diese
+Form $mp$ haben wird; diese Zahlen nun $p$ und $mp$ laßen sich beyde durch $p$ theilen, und haben gantz gewis keinen größern gemeinen Theiler,
+weil sich keine Zahl durch eine größere, als sie selbst ist, theilen läßt. Dahero ist auch der letzte Divisor der größte gemeine Theiler der
+beyden im Anfang gegebenen Zahlen $a$ und $b$, welches der Beweis der vorgeschriebenen Regul ist.
+
+\num{\page[313]{293}460.}
+
+Laßt uns noch ein Exempel hersetzen und von diesen Zahlen 1728 und 2304 den größten gemeinen Theiler suchen, da dann die Rechnung wie folget
+zu stehen kommen wird.\note{In the calculation the first divisor is printed 1628, for 1728.}
+\[\begin{array}{*{4}{r}}
+\sic{1628}&\multicolumn{1}{|r|}{2304}&\multicolumn{1}{l}{1}\\
+&\multicolumn{1}{|r|}{1728}\\\cline{2-2}
+&576&\multicolumn{1}{|r|}{1728}&\multicolumn{1}{l}{3}\\
+&&\multicolumn{1}{|r|}{1728}\\\cline{3-3}
+&&0
+\end{array}\]
+
+Also ist 576 der größte gemeine Theiler, und das Verhältniß $1728:2304$ wird auf dieses gebracht $3:4$; folglich verhält sich $1728:2304$ eben
+so wie $3:4$.
+
+\chap{\page[314]{294}Capitel 8.}{Von den Geometrischen Proportionen.}
+
+\num{461.}
+
+Zwey Geometrische Verhältniße sind einander gleich, wann ihre Benennungen einander gleich sind: und die Gleichheit zweyer solchen Verhältniße
+wird eine Geometrische Proportion genennt, welche also geschrieben wird, $a:b=c:d$, mit Worten aber wird dieselbe also ausgesprochen: $a$
+verhält sich zu $b$ wie sich $c$ verhält zu $d$, oder $a$ zu $b$ wie $c$ zu $d$. Ein Exempel einer solchen Proportion ist nun $8:4=12:6$. Dann
+von dem Verhältniß $8:4$ ist die \sic{Benenunng}\note{For ``Benennung''.} $\frac21$, und ebenfals ist sie es auch von dem Verhältniß $12:6$.
+
+\num{462.}
+
+Wann also $a:b=c:d$ eine Geometrische Proportion ist, so muß beyderseits eine gleiche Benennung statt finden und folglich $\frac ab=\frac cd$
+seyn; und hinwiederum wann die Brüche $\frac ab$ und $\frac cd$ einander gleich sind, so ist $a:b=c:d$.
+
+\num{\page[315]{295}463.}
+
+Eine Geometrische Proportion besteht demnach aus vier Gliedern welche also beschaffen sind, daß das erste durch das zweyte dividirt eben so
+viel ist, als das dritte durch das vierte dividirt. Hieraus folget eine sehr wichtige Haupt-Eigenschaft aller Geometrischen Proportionen,
+welche darin besteht, daß das Product aus dem ersten und vierten Glied immer eben so groß ist, als das Product aus dem zweyten und dritten.
+Oder kürtzer, daß das Product der äußern gleich ist dem Product der mittlern Gliedern.
+
+\num{464.}
+
+Um diese Eigenschaft zu beweisen, so sey $a:b=c:d$ eine Geometrische Proportion, und also $\frac ab=\frac cd$. Man multiplicire einen jeden
+dieser Brüche mit $b$, so bekommt man $a=\frac{bc}{d}$, diese multiplicirt man ferner beyderseits mit $d$, so bekommt man $ad=bc$. Nun aber ist
+$ad$ das Product der äußern Glieder und $bc$ das Product der mittlern, welche beyde Producte folglich einander gleich sind.
+
+\num{465.}
+
+Wann hinwiederum vier Zahlen $a$, $b$, $c$, $d$, so beschaffen sind, daß das Product der äußern $ad$ gleich ist \page[316]{296}dem Product der
+mittlern $bc$, so stehen dieselben in einer Geometrischen Proportion. Dann da $ad=bc$ so dividire man beyderseits durch $bd$, da bekommt man
+$\frac{ad}{bd}=\frac{bc}{bd}$ oder $\frac ab=\frac cd$; dahero wird $a:b=c:d$.
+
+\num{466.}
+
+Die vier Glieder einer Geometrischen Proportion als $a:b=c:d$ können auf verschiedene Arten versetzt werden, so daß die Proportion bleibt. Es
+kommt nehmlich nur darauf an, daß das Product der äußern Gliedern dem Product der mittlern gleich bleibe, oder daß $ad=bc$. Also wird man haben,
+erstlich $b:a=d:c$, zweytens $a:c=b:d$, drittens $d:b=c:a$, viertens $d:c=b:a$.
+
+\num{467.}
+
+Außer diesen laßen sich auch noch viele andere Geometrische Proportionen herleiten. Dann wann $a:b=c:d$, so ist erstlich $a+b:a$ oder das erste
+$+$ dem andern zum ersten, wie $c+d:c$ oder das dritte $+$ dem vierten zum dritten; nemlich $a+b:a=c+d:c$.
+
+Hernach ist auch das erste $-$ dem andern zum ersten, wie das dritte $-$ dem vierten zum dritten; oder $a-b:a=c-d:c$.
+
+Dann nimmt man die Producte der äußern und mitlern Gliedern, so ist offenbahr $ac-bc=ac-ad$, weil $ad=bc$. \page[317]{297}Ferner wird auch
+$a-b:b=c-d:d$, weil $ad-bd=bc-bd$ und $ad=bc$ ist.
+
+\num{468.}
+
+Alle hergeleitete Proportionen die aus $a:b=c:d$ entstehen, können auf eine allgemeine Art also vorgestellt werden
+$ma+nb:pa+qb=mc+nd:pc+qd$.\note{The $m$ of $mc$ is damaged in the print and looks like $n$.} Dann das Product der äußern Gliedern ist
+$mpac+npbc+mqad+nqbd$, oder weil $ad=bc$, so wird dasselbe $mpac+npbc+mqbc+nqbd$; das Product der mittlern Gliedern aber ist
+$mpac+mqbc+npad+nqbd$, oder weil $ad=bc$ so wird dasselbe $mpac+mqbc+npbc+nqbd$, welches mit jenem einerley ist.
+
+\num{469.}
+
+Also kann man aus einer gegebenen Proportion als z. E. $6:3=10:5$, unendlich viel andere herleiten, wovon wir einige hersetzen wollen.
+\[\begin{array}{r@{}l@{\quad}r@{}l@{\quad}r@{}l}
+3:6&{}=5:10,&6:10&{}=3:5,&9:6&{}=15:10,\\
+3:3&{}=5:5,&9:15&{}=3:5,&9:3&{}=15:5,
+\end{array}\]
+
+\num{470.}
+
+Da in einer Geometrischen Proportion das Product der äußern dem Product der mittlern Gliedern gleich ist, 
+\page[318]{298}so kann man, wann die drey ersten Glieder bekannt sind, aus derselben das vierte finden. Es seyen die drey ersten Glieder
+$24:15=40$ zu \dots. Dann da hier das Product der mittlern 600 ist, so muß das vierte Glied mit dem ersten das ist mit 24 multiplicirt auch
+600 machen, folglich muß man 600 durch 24 dividiren, und da wird der Quotus das gesuchte vierte Glied 25 geben. Dahero ist die Proportion
+$24:15=40:25$. Und wann allgemein die drey ersten Glieder $a:b=c:\ldots$ sind, so setze man für das unbekante vierte Glied den Buchstaben $d$,
+und da $ad=bc$ seyn muß, so dividire man beyderseits durch $a$ und man wird bekommen $d=\frac{bc}{a}$; folglich ist das vierte Glied
+$=\frac{bc}{a}$, und wird gefunden wann man das zweyte Glied mit dem dritten multiplicirt und das Product durch das erste Glied dividirt.
+
+\num{471.}
+
+Hierauf beruhet nun der Grund der in allen Rechen-Büchern so berühmten Regeldetri, weil darin aus drey gegebenen Zahlen allezeit eine solche
+vierte gesucht wird, welche mit jenen in einer Geometrischen Proportion stehet, also daß sich die erste verhalte zur zweyten, wie die dritte
+zur vierten
+
+\num{\page[319]{299}472.}
+
+Hierbey kommen noch einige besondere Umstände zu bemercken vor: als wann zwey Proportionen einerley erstes und drittes Glied haben, wie in
+diesen $a:b=c:d$ und $a:f=c:g$ so werden auch die zweyten den vierten proportional seyn, es wird sich nemlich verhalten $b:d=f:g$; dann da aus
+der ersten folgt $a:c=b:d$, und aus der andern $a:c=f:g$, so sind die Verhältniße $b:d$ und $f:g$ einander gleich, weil ein jedes dem Verhältniße
+$a:c$ gleich ist. Also da $5:100=2:40$ und $5:15=2:6$, so folgt daraus daß $100:40=15:6$.
+
+\num{473.}
+
+Wann aber zwey Proportionen so beschaffen sind daß sich einerley mittlere Glieder darin befinden, so werden sich die ersten Glieder umgekehrt
+verhalten wie die vierten. Wann nemlich $a:b=c:d$ und $f:b=c:g$, so wird daraus folgen $a:f=g:d$. Es sey z. E. diese Proportion gegeben
+$24:8=9:3$ und $6:8=9:12$, so wird daraus folgen $24:6=12:3$. Der Grund davon ist offenbahr: weil die erste giebt $ad=bc$ und die zweyte $fg=bc$,
+folglich wird $ad=fg$, und $a:f=g:d$, oder $a:g=f:d$.
+
+\num{\page[320]{300}474.}
+
+Aus zwey gegebenen Proportionen aber kann immer eine neue gemacht werden, wann man besonders die ersten und die zweyten, die dritten und die
+vierten Glieder mit einander multiplicirt. Also aus diesen Proportionen $a:b=c:d$ und $e:f=g:h$ entstehet durch die Zusammensetzung diese
+$ae:bf=cg:dh$. Dann da erstlich $ad=bc$ und aus der zweyten $eh=fg$, so wird auch seyn $adeh=bcfg$. Nun aber ist $adeh$ das Product der äußern
+und $bcfg$ das Product der mittlern Gliedern in der neuen Proportion, welche folglich einander gleich sind.
+
+\num{475.}
+
+Es seyn z. E. diese zwey Proportionen gegeben $6:4=15:10$ und $9:12=15:20$ so giebt uns derselben Zusammensetzung folgende Proportion
+
+\noindent $6\cdot 9:4\cdot 12=15\cdot 15:10\cdot 20$
+
+\noindent das ist $54:48=225:200$
+
+\noindent oder $9:8=9:8$
+
+\num{476.}
+
+Zuletzt ist hier noch zu mercken, daß wann zwey Producte einander gleich sind, als $ad=bc$, daraus hinwiederum eine Geometrische Proportion
+formiret wer\page[321]{301}den kann. Es ist nemlich immer der eine Factor des ersten Products zu einem des zweyten, wie der andere Factor des
+zweyten zum andern des ersten. Es wird nemlich seyn $a:c=b:d$. Da z. E. $3\cdot 8=4\cdot 6$ so folgt daraus diese Proportion $8:4=6:3$ oder
+$3:4=6:8$; und da $3\cdot 5=1\cdot 15$, so bekommt man $3:15=1:5$ oder $5:1=15:3$ oder $3:1=15:5$.
+
+\chap{Capitel 9.}{Anmerkungen über die Proportionen und ihren Nutzen.}
+
+\num{477.}
+
+Diese Lehre ist in dem allgemeinen Handel und Wandel von solcher Nothwendigkeit, daß fast niemand dieselbe entbehren kann. Die Preiße und
+Waaren sind einander immer proportional und bey den verschiedenen Geld-Sorten kommt alles darauf an, die Verhältniße darzwischen zu bestimmen.
+Dieses wird sehr dienlich seyn um die vorgetragene Lehre beßer zu erläutern und zum Nutzen anzuwenden.
+
+\num{\page[322]{302}478.}
+
+Will man das Verhältniß zwischen zweyen Münz-Sorten z. E. einem Louisdor und einem Ducaten erforschen, so muß man sehen wie viel diese Stücke
+nach einerley Müntz-Sorte gelten. Also da in Berlin ein Louisdor 5 Rthl. 8 Gl. ein Ducaten aber 3 Rthl. gilt so darf man diese beyden Werthe
+nur auf einerley Müntze bringen, entweder auf Thaler und da bekommt man diese Proportion 1 L. : 1 D. $=5\frac13$ Rthl. : 3 Rthl. d. i. wie
+$16:9$. Oder in Groschen hat man diese Proportion 1 L. : 1 D. $=128:72=16:9$, und aus einer solchen Proportion erhält man die Vergleichung
+zwischen Louisdors und Ducaten, indem die Gleichheit der Producte der äußern und mittlern Glieder giebt 9 Louisdor = 16 Ducaten; und durch
+Hülffe dieser Vergleichung kann man eine jede Summe Louisdor in Ducaten verwandeln. Also wann man gefragt wird, wie viel 1000 Louisdor in
+Ducaten betragen, so macht man diese Regeldetri. 9 L'd'or thun 16 Ducat. was 1000 L'd'or: Antwort; $1777\frac79$ Duc.
+
+Fragt man aber wie viel 1000 Duc. in L'd'or betragen so setzt man diese Regeldetri; 16 Duc. thun 9 L'd'or was 1000. Antwort; $562\frac12$ L'd'or.
+
+\num{\page[323]{303}479.}
+
+Hier in St. Petersburg ist der Werth eines Ducaten veränderlich und beruhet auf den Wechsel-Cours, wodurch der Werth eines Rubels in
+Holländische Stüber bestimmt wird, deren 105 einen \sic{Ductaen}\note{For ``Ducaten''.} ausmachen.
+
+Wann also der Cours 45 Stüber ist, so hat man diese Proportion 1 Rbl. : 1 D. $=45:105=3:7$, und daher diese Vergleichung; 7 Rbl. = 3 Duc.
+Hieraus kann man finden wie viel ein Ducaten in Rubel betrage: dann, 3 D. : 7 Rbl. = 1 D. : \dots\ Antwort $2\frac13$ Rubel. Ist aber der Cours
+50 Stüber so hat man diese Proportion 1 Rbl. : 1 D. $=50:105=10:21$, und daher diese Vergleichung 21 Rbl. = 10 Duc. Hieraus wird 1 Duc.
+$=2\frac1{10}$ Rubl. Ist aber der Cours nur 44 Stüber, so hat man 1 Rbl. : 1 Duc. $=44:105$, und also 1 Duc. $=2\frac{17}{44}$ Rbl. = 2 Rbl.
+$38\frac7{11}$ Cop.
+
+\num{480.}
+
+Hieraus kann man auch mehr als zwey verschiedene Müntz-Sorten unter sich vergleichen, welches insonderheit bey Wechseln häufig geschieht. Um
+davon ein Exempel zu geben, so soll jemand von hier 1000 Rubel nach Berlin übermachen, und will wißen, wie viel solches in Berlin in Ducaten
+betragen werde. Es \page[324]{304}ist aber der hiesige Cours $47\frac12$ Stüber (nemlich ein Rbl. macht $47\frac12$ Stüber Holländisch). Hernach
+in Holland machen 20 Stüber einen Fl. Holl. Ferner $2\frac12$ Fl. Holl. machen einen Species Rthl. Holl. Ferner ist der Cours von Holland nach
+Berlin 142, das ist für 100 Spec. Rthl. zahlt man in Berlin 142 Rthlr. Endlich gilt 1 Duc. in Berlin 3 Rthlr.
+
+\num{481.}
+
+Um diese Frage aufzulößen, so wollen wir erstlich schritt vor schritt gehen. Wir fangen also bey den Stübern an, und da 1 Rbl. $=47\frac12$
+Stüber, oder 2 Rbl. = 95 Stb. so setzt man, 2 Rbl. : 95 Stb. = 1000 \dots\ Antwort 47500 Stüb. Ferner gehen wir weiter und setzen 20 Stüb. : 1 Fl.
+= 47500 Stüber : \dots. Antwort 2375 Fl.
+
+Ferner da $2\frac12$ Fl. = 1 Sp. Rthl, das ist, da 5 Fl. = 2 Sp. Rthl. so setzt man 5 Fl. : 2 Sp. Rthl. = 2375 Fl. zu \dots. Antwort 950 Sp.
+Rthl.
+
+Ferner gehen wir auf Berliner Rthl. nach dem Cours zu 142: Also 100 Sp. \sic{Rhtl.} : 142 \sic{Rhtl.}\note{Both for ``Rthl.''} = 950: Antwort 1349
+Rthl.
+
+Nun gehen wir endlich zu den Ducaten und setzen also; 3 Rthl : 1 Ducaten = 1349 Rthl. zu \dots\ Antwort $449\frac23$ Ducaten.
+
+\num{\page[325]{305}482.}
+
+Um solche Rechnungen noch mehr zu erläutern, so wollen wir setzen der Banquier zu Berlin mache Schwierigkeit diese Summe zu bezahlen, unter
+einem oder andern Vorwand was es auch für einer seyn mag, und wolle diesen Wechsel nicht anders als mit 5 Procent Abzug bezahlen. Dieses ist
+aber also zu verstehen, daß er anstatt 105 nur 100 bezahlt, daher muß noch diese Regeldetri hinzugefügt werden, $105:100=449\frac23$ zu \dots.
+Giebt allso $428\frac{16}{63}$ Ducaten.
+
+\num{483.}
+
+Hierzu wurden nun sechs Rechnungen nach der Regeldetri erfordert: man hat aber Mittel gefunden diese Rechnungen ungemein abzukürtzen durch
+Hülfe der sogenanten Ketten-Regel. Um dieselbe zu erklären, so laßt uns von den sechs obigen Rechnungen die zwey Vorder-Sätze in Betrachtung
+ziehen und hier vor Augen legen:
+\begin{center}\small\begin{tabular}{r@{ }l@{\qquad}r@{ }l}
+I.)&2. Rbl. : 95 Stüb:&II.)&20 Stüb. : 1 Fl. Holl.\\
+III.)&5. Fl. Holl. : 2 Sp. Rthl.&IV.)&100 Sp. Rthl. : 142 Rthl.\\
+V.)&3. Rthl. : 1 Sp. Ducaten&VI.)&105 Duc. : 100 Duc.
+\end{tabular}\end{center}
+
+Wann wir nun die obige Rechnungen betrachten so finden wir, daß wir die vorgegebene Summe immer durch die zweyten Sätze multiplicirt und durch
+\page[326]{306}die ersten dividirt haben; daraus ist klar, daß man eben dieses finden werde, wann man die vorgegebene Summe auf einmahl mit dem
+Product aller zweyten multiplicirt und durch das Product aller ersten Sätze dividirt; oder wann man diese einzige Regeldetri macht: wie sich
+das Product aller ersten Sätze verhält zu dem Product aller zweyten Sätze, also verhält sich die gegebene Anzahl Rubel zu der Anzahl Ducaten
+die in Berlin bezahlt wird.
+
+\num{484.}
+
+Diese Rechnung wird noch mehr abgekürtzt, wann sich irgend ein erster Satz gegen irgend einen zweyten Satz aufheben läßt, da man dann dieselben
+Sätze ausstreicht und an ihrer Stelle die Quotus setzt, welche man durch die Aufhebung erhält: Auf diese Art wird obiges Exempel also zu
+stehen kommen\note{The numbers cancelled are struck through in the print.}
+\begin{center}\small\begin{tabular}{lr@{\quad}r@{\quad}l@{\quad}l}
+Rbl.&$\x2$.&19. $\x{95}$&St. Holl. Cur.&1000 Rbl.\\
+&$\x{20}$.&1&Hol. Fl.\\
+&$\x5$.&$\x2$&Sp. Rthl.\\
+&100.&142&Rthl.\\
+&3.&1&Duc.\\
+&$\x{105}$. 21.&$\x5$, $\x{100}$&Duc.\\\cline{2-3}
+&\multicolumn{4}{l}{$63\x{00}:2698=10\x{00}$ zu \dots}\\\cline{2-3}
+&\multicolumn{4}{l}{\quad 7) 26980}\\\cline{2-3}
+&\multicolumn{4}{l}{\quad 9) 3854 (2}\\\cline{2-3}
+&\multicolumn{4}{l}{\qquad 428 (2\quad Antwort $428\frac{16}{63}$ Ducaten}
+\end{tabular}\end{center}
+
+\num{\page[327]{307}485.}
+
+Um die Ketten-Regel zu gebrauchen, so muß man diese Ordnung beobachten; man fängt mit eben der Münz Sorte an von welcher die Frage ist und
+vergleicht dieselbe mit einer andern, mit welcher das folgende Verhältniß wieder angefangen, und dieselbe mit einer dritten verglichen wird, so
+daß ein jedes Verhältniß mit eben der Müntz-Sorte anfängt, mit welcher das vorige aufgehört, und so fährt man fort bis man auf diejenige Sorte
+kommt, in welcher die Antwort stehen soll, und zuletzt werden noch die Spesen oder Unkosten berechnet.
+
+\num{486.}
+
+Zu mehrerer Erläuterung wollen wir noch etliche Fragen beysetzen.
+
+Wann die Ducaten in Hamburg 1 p. C. beßer sind als 2 Rthl. B° (das ist, wenn 50 Duc. nicht 100, sondern 101 Rthl. B°. machen) und der Cours
+zwischen Hamburg und Königsberg 119 Gr. Poln. ist (das ist, 1 Rthl. B°. macht 119 Gr. Poln.) wie viel betragen \uncertain{100} Duc.\note{The place after 100 is damaged and a last 0 may be lost: the calculation has 1000.} in Fl. Pol. (30 gr. Pol.
+machen 1 Fl. Pol.)\note{In the last line of the calculation ``Duc.'' stands for ``Fl. Pol.''; a reader of the copy scanned has struck it out and written ``fl. Pol.'' beside it.}
+
+\page[328]{308}\begin{center}\small\begin{tabular}{r@{ : }r@{ }l@{\qquad}l}
+Duc. 1&$\x2$&Rthl. B°&1000 Duc.\\
+$\x{100}$, 50&101&Rthl. B°\\
+1&119&Gl. Pol.\\
+30&1&Fl. Pol.\\\hline
+\multicolumn{1}{r}{$15\x{00}$\quad}&\multicolumn{3}{l}{$12019=10\x{00}$ Duc. zu \dots}\\\cline{2-3}
+\multicolumn{1}{r}{}&\multicolumn{3}{l}{3) 120190}\\\cline{2-3}
+\multicolumn{1}{r}{}&\multicolumn{3}{l}{5) 40063 (1}\\\cline{2-3}
+\multicolumn{1}{r}{}&\multicolumn{3}{l}{\ \ 8012 (3\quad Antwort $8012\frac23$ \sic{Duc.}}
+\end{tabular}\end{center}
+
+\num{487.}
+
+Noch zu mehrerer Abkürzung kann die Frag-Zahl über die zweyte Reihe gesetzt werden, da dann das Product der zweyten Reihe, durch das Product
+der ersten dividirt die verlangte Antwort giebt.
+
+Frage: Leipzig läßt aus Amsterdam Ducaten kommen, welche daselbst 5 Fl. 4 St. Courant gelten (das ist, ein Duc. gilt 104 St. oder 5 Duc.
+machen 26 Fl. Hol.) Wann nun Agio di B° in Amsterdam 5 p. C. (das ist 105 Cour. macht 100 B°.) und der Wechsel-Cours von Leipzig nach Amsterdam
+in B°. $133\frac14$ p. C. (das ist für 100 Rthl. zahlt man in Leipzig $133\frac14$ Thl.) Endlich 2 Rthl. Hol. 5 Fl. Hol. thun, wie viel sind
+nach diesen Coursen vor solche 1000 Ducaten in Leipzig an Thl. zu bezahlen.
+
+\page[329]{309}\begin{center}\small\begin{tabular}{r@{\quad:\quad}r@{ }l}
+\multicolumn{1}{r}{}&$\x5$, $\x{1000}$&Duc.\\\cline{2-3}
+Duc. $\x5$&26&Fl. Hol. Cour.\\
+$\x{105}$, 21&4, $\x{20}$, $\x{100}$&Fl. Hol. B°\\
+$\x5$&$\x2$&Rthl. Hol. B°\\
+$\x{400}$, $\x2$&533&Thl. in Leipzig\\\hline
+21&3) 55432&(1\\\cline{2-2}
+\multicolumn{1}{r}{}&7) 18477&(4\\\cline{2-2}
+\multicolumn{1}{r}{}&2639\\
+\multicolumn{3}{r}{Antwort $2639\frac{13}{21}$ Thl.}\\
+\multicolumn{3}{r}{oder 2639 Thl. 15 gut. Grsch.}
+\end{tabular}\end{center}
+
+\chap{Capitel 10.}{Von den zusammengesetzten Verhältnißen.}
+
+\num{488.}
+
+Zwey oder mehr Verhältniße werden zusammengesetzt, wann man so wohl die Vorder-Sätze als die Hinter-Sätze besonders mit einander multiplicirt;
+und alsdann sagt man, daß das Verhältniß zwischen diesen beyden Producten zusammengesetzt sey aus den zwey oder mehr gegebenen Verhältnißen.
+
+Also aus diesen Verhältnißen $a:b$, $c:d$, $e:f$ entsteht durch die Zusammensetzung dieses Verhältniß $ace:bdf$.
+
+\num{\page[330]{310}489.}
+
+Da ein Verhältniß einerley bleibt, wann man seine beyde Glieder durch einerley Zahl dividirt oder abkürtzt, so kann man die obige
+Zusammensetzung ungemein erleichtern, wann man die Vorder-Sätze gegen die Hinter-Sätze aufhebt oder abkürtzt, wie schon im vorigen Capitel
+geschehen.
+
+Also aus folgenden gegebenen Verhältnißen wird das daraus zusammengesetzte solcher Gestalt gefunden,
+\begin{center}Die gegebenen Verhältniße sind.
+
+$12:25$, $28:33$ und $55:56$
+
+\small\smallskip\begin{tabular}{l@{\quad:\quad}l}
+$\x{12}$, $\x4$, 2&5 $\x{25}$\\
+$\x{28}$&$\x3$, $\x{33}$\\
+$\x{55}$, $\x5$&$\x7$, $\x{56}$\\\hline
+\multicolumn{1}{r@{\quad:\quad}}{2}&5
+\end{tabular}\end{center}
+
+Also erhält man durch die Zusammensetzung dieses Verhältniß $2:5$.
+
+\num{490.}
+
+Eben dieses geht auch auf eine allgemeine Art bey den Buchstaben an; und ist insonderheit dieser Fall merckwürdig, wo immer ein Vorder-Satz dem
+vorigen Hinter-Satz gleich ist. Also wann die gegebenen Verhältnißen sind.
+\page[331]{311}
+\[\begin{array}{r@{\ }c@{\ }l}
+a&:&b\\b&:&c\\c&:&d\\d&:&e\\e&:&a\\\hline
+\multicolumn{3}{c}{\text{so ist das zusammengesetzte Verhältniß wie}\quad 1:1}
+\end{array}\]
+
+\num{491.}
+
+Um den Nutzen dieser Lehre zu zeigen, so bemercke man, daß zwey viereckigte Felder unter sich ein solches Verhältniß haben, welches
+zusammengesetzt ist aus den Verhältnißen ihrer Längen und ihrer Breiten.
+
+Es seyen z. E. zwey solche Felder A und B. Von jenem sey die Länge 500 Fuß, die Breite aber 60 Fuß. Von diesem sey die Länge 360 Fuß und die
+Breite 100 Fuß; so ist das Verhältniß der Länge wie $500:360$ und der Breite wie $60:100$. Also stehet es
+\begin{center}\small\begin{tabular}{l@{\quad:\quad}r}
+$\x{500}$, 5&6, $\x{360}$\\
+$\x{60}$&$\x{100}$\\\hline
+\multicolumn{1}{r@{\quad:\quad}}{5}&\multicolumn{1}{l}{6}
+\end{tabular}\end{center}
+
+Allso verhält sich das Feld A zu dem Feld B wie 5 zu 6.
+
+\num{492.}
+
+Ein anderes Exempel. Das Feld A sey 720 Fuß lang und 88 Fuß breit: das Feld B aber sey 660 Fuß lang \page[332]{312}und 90 Fuß breit, so muß man
+folgende zwey Verhältniße zusammensetzen
+\begin{center}\small\begin{tabular}{l@{\quad}l@{\quad:\quad}r}
+Verhältniß der Längen&$\x{720}$, $\x8$&15, $\x{60}$, $\x{660}$\\
+Verhältniß der Breiten&$\x{88}$, $\x8$, 2&$\x{90}$\\\cline{2-3}
+&\multicolumn{1}{r@{\quad:\quad}}{16}&\multicolumn{1}{l}{15}
+\end{tabular}\end{center}
+
+\noindent Und dieses ist das Verhältniß der Felder A und B.
+
+\num{493.}
+
+Um ferner den Raum oder Inhalt zweyer Zimmer gegen einander zu vergleichen, so ist zu wißen daß ihr Verhältniß aus dreyen zusammengesetzt ist.
+Nemlich aus dem Verhältniß der Länge, der Breite und der Höhe. Es sey z. E. ein Zimmer A, deßen Länge = 36 Fuß, die Breite = 16 Fuß und die
+Höhe = 14 Fuß. Von einem andern Zimmer B aber sey die Länge = 42 Fuß, die Breite = 24 Fuß und die Höhe = 10 Fuß, so sind die drey Verhältniße.
+\begin{center}\small\begin{tabular}{l@{\quad}l@{\quad:\quad}l}
+der Länge&$\x{36}$, $\x6$, $\x3$&$\x{42}$, $\x6$\\
+der Breite&$\x{16}$, 2,&$\x{24}$, $\x3$\\
+der Höhe&$\x{14}$, 2,&$\x{10}$, 5\\\cline{2-3}
+&\multicolumn{1}{r@{\quad:\quad}}{4}&5
+\end{tabular}\end{center}
+
+Allso ist der Inhalt des Zimmers A zu dem Inhalt des Zimmers B wie 4 zu 5.
+
+\num{\page[333]{313}494.}
+
+Wann die Verhältniße, welche man solcher Gestalt zusammensetzt, einander gleich sind, so entstehen daher vervielfältigte Verhältniße. Nemlich
+aus zwey gleichen entsteht ein verdoppeltes oder quadratisches Verhältniß; aus drey gleichen ein dreyfältiges oder cubisches, und so fort. Also
+aus den Verhältnißen $a:b$ und $a:b$ ist das zusammengesetzte Verhältniß $aa:bb$; dahero sagt man die Quadraten stehen in einer gedoppelten
+Verhältniß ihrer Wurzel. Und aus dem Verhältniß $a:b$ dreymal gesetzt, entsteht das Verhältniß $a^3:b^3$, dahero sagt man daß die Cubi, ein
+dreyfältiges Verhältniß ihrer Wurzel haben.
+
+\num{495.}
+
+In der Geometrie wird gezeigt, daß sich zwey Circkelrunde Plätze in den gedoppelten Verhältnißen ihrer Durchmeßer verhalten, das will so viel
+sagen, daß sie sich verhalten wie die Quadrate ihrer Durchmeßer.
+
+Es sey ein solcher Platz A deßen Durchmeßer = 45 Fuß, eines andern Circkelrunden Platzes B aber Durchmeßer sey = 30 Fuß, so wird sich jener
+Platz zu diesem ver\page[334]{314}halten wie $45\cdot 45$ zu $30\cdot 30$, oder ihr Verhältniß ist aus diesen zwey gleichen Verhältnißen
+zusammengesetzt
+\begin{center}\small\begin{tabular}{l@{\quad:\quad}l}
+$\x{45}$, $\x9$, 3&$\x{30}$, $\x6$, 2\\
+$\x{45}$, $\x9$, 3&$\x{30}$, $\x6$, 2\\\hline
+\multicolumn{1}{r@{\quad:\quad}}{9}&\multicolumn{1}{r}{4}
+\end{tabular}\end{center}
+
+Folglich verhalten sich diese Plätze wie 9 zu 4.
+
+\num{496.}
+
+Ferner wird auch bewiesen, daß sich die Inhalte runder Kugeln, wie die Cubi ihrer Durchmeßer verhalten. Wann also der Durchmeßer einer Kugel A
+ein Fuß ist, und einer andern Kugel B zwey Fuß ist, so wird der Inhalt der Kugel A sich zum Inhalt der Kugel B verhalten wie $1^3:2^3$ oder wie
+$1:8$.
+
+Wann also diese Kugeln aus einerley Materie bestehen, so wird die Kugel B achtmahl schwerer seyn als die Kugel A.
+
+\num{497.}
+
+Hieraus kann man das Gewicht der Kanonen-Kugeln aus ihren Durchmeßern finden, wann man nur von einer das Gewicht hat. Es sey zum Exempel eine
+Kugel A, deren Durchmeßer = 2 Zoll, und die fünf \lb{} schwer ist, man fragt nach dem Gewicht einer andern Kugel B, deren Durchmeßer = 8 Zoll
+ist. Hier hat man nun diese Proportion $2^3:8^3=5:$ \page[335]{315}Giebt 320 \lb, und dieses ist das Gewicht der Kugel B. Von einer andern Kugel C
+aber, deren Durchmeßer = 15 Zoll wird das Gewicht gefunden
+\begin{center}$2^3:15^3=5:\ldots$ Antwort $2109\frac38$ \lb.\end{center}
+
+\num{498.}
+
+Sucht man das Verhältniß zweyer Brüche, als $\frac ab:\frac cd$ so kann dasselbe immer durch gantze Zahlen ausgedrückt werden: dann man darf
+nur beyde Brüche mit $bd$ multipliciren, so kommt dieses Verhältniß $ad:bc$ heraus welches jenem gleich ist, dahero diese Proportion
+\sic{ensteht}\note{For ``entsteht''.} $\frac ab:\frac cd=ad:bc$. Läßt sich nun $ad$ gegen $bc$ noch abkürtzen, so wird das Verhältniß noch
+leichter. Also $\frac{15}{24}:\frac{25}{36}=15\cdot 36:24\cdot 25=9:10$.
+
+\num{499.}
+
+Es wird ferner gefragt wie sich diese Brüche $\frac1a$ und $\frac1b$ gegen einander verhalten, da ist dann so gleich klar daß seyn werde
+$\frac1a:\frac1b=b:a$, welches also mit Worten ausgesprochen wird; Daß sich zwey Brüche deren Zehler 1 sind unter sich verhalten umgekehrt wie
+ihre Nenner. Dieses gilt auch von zweyen Brüchen, welche gleiche Zehler haben. Dann da $\frac ca:\frac cb=b:a$, so sind sie
+\page[336]{316}gleichfalls umgekehrt wie ihre Nenner. Haben aber zwey Brüche gleiche Nenner, als $\frac ac:\frac bc$, so verhalten sie sich wie
+die Zehler nemlich wie $a:b$. Also ist $\frac38:\frac3{16}=\frac6{16}:\frac3{16}=6:3=2:1$ und $\frac{10}{7}:\frac{15}{7}=10:15$ oder $2:3$.
+
+\num{500.}
+
+Bey dem freyen Fall der Cörper hat man bemercket, daß in einer Secunde ein Cörper 15 Fuß tief herab falle, in zwey Secunden aber falle er durch
+eine Höhe von 60 Fuß, und in drey Secunden 135 Fuß, daraus hat man nun geschlossen, daß sich die Höhen verhalten wie die Quadraten der Zeiten;
+und also auch rückwerts die Zeiten wie die Quadrat-Wurzeln aus den Höhen.
+
+Fragt man nun wie viel Zeit ein Stein brauche um aus einer Höhe von 2160 Fuß herunter zu fallen: so ist $15:2160=1:$ Quadrat der gesuchten Zeit.
+
+Also ist das Quadrat der gesuchten Zeit 144, die Zeit aber selbst 12 Secunden.
+
+\num{501.}
+
+Man fragt, wie tief ein Stein in einer Stunde herunter fallen könne, das ist in 3600 Secunden?
+
+Man sagt also: wie die Quadraten der Zeiten, das \page[337]{317}ist wie $1^2:3600^2$ also verhält sich die gegebene Höhe = 15 Fuß, zu der
+gesuchten Höhe.
+\begin{center}\begin{tabular}{r@{\ }l}
+$1:$ 12960000&= 15 zu \dots\\
+15\phantom{0000}\\\cline{1-1}
+64800000\\
+1296\phantom{0000}\phantom{0}\\\cline{1-1}
+194400000&Antwort 194400000 Fuß.
+\end{tabular}\end{center}
+
+Rechnen wir nun 24000 Fuß auf eine teutsche Meile, so wird diese Höhe seyn 8100 Meilen, welche Höhe größer ist als die gantze Erde dicke ist.
+
+\num{502.}
+
+Eine gleiche Bewandtniß hat es mit dem Preis der Edelgesteine, welche sich nicht nach ihrem Gewicht selbst, sondern nach einem größern
+Verhältniß richten. Bey den Diamanten gilt diese Regul, daß sich der Preiß wie das Quadrat des Gewichts verhalte, oder das Verhältniß der Preiße
+ist gleich dem gedoppelten Verhältniße des Gewichts. Dieselben werden nun nach einem Gewicht, welches ein Karath genennt wird, und vier Gran
+hält, gewogen. Wann nun ein Diamant von einem Karath zwey Rubel gilt, so wird ein Diamant von 100 Karath so viel mal mehr gelten, als das
+\sic{Qna}\note{For ``Quadrat'', broken across the pages.}\page[338]{318}drat 
+von 100 größer ist wie das Quadrat von 1. Also muß die Regeldetri so gesetzt werden
+\begin{center}\begin{tabular}{l}
+\qquad$1^2:100^2=2$ Rubel:\\
+oder $1:10000,=2$ Rbl. zu \dots\ Antwort 20000 Rbl.
+\end{tabular}\end{center}
+
+In Portugal befindet sich ein Diamant von 1680 Karath deßen Preiß demnach also gefunden wird.
+\begin{center}\begin{tabular}{l}
+\quad$1^2:1680^2=2$ Rubel, : -- oder\\
+$1:2822400=2:$ \dots. Antwort 5644800 Rubel.
+\end{tabular}\end{center}
+
+\num{503.}
+
+Von zusammengesetzten Verhältnißen geben die Posten ein merckwürdiges Exempel, weil das Post-Geld nach einem zusammengesetzten Verhältniße der
+Zahl der Pferde, und der Zahl der Meilen bezahlt werden muß. Wann also für ein Pferd auf eine Meile 8 Gl. oder $\frac13$ Rthl. bezahlt wird,
+und man wißen will wie viel vor 28 Pferde auf $4\frac12$ Meile bezahlt werden soll? so setzt man erstlich das Verhältniß der Pferde, das ist
+
+\noindent $1:28$ darunter schreibt man das Verhältniß der Meilen
+
+\noindent $\underline{2:9}$ und setzt die zwey Verhältniße zusammen
+
+\noindent $2:252$ oder kürtzer $1:126=\frac13$ zu \dots\ Antwort 42 Rthl.
+
+Wann man für 8 Pferde auf 3 Meilen einen Ducaten bezahlt, wie hoch kommen 30 Pferde auf 4 Meilen zu stehen? hier kommt die Rechnung also zu
+stehen.
+\page[339]{319}\begin{center}\small\begin{tabular}{l@{\quad:\quad}l}
+$\x8$, $\x2$&$\x{30}$, $\x{15}$, 5\\
+$\x3$&$\x4$\\\hline
+\multicolumn{1}{r@{\quad:\quad}}{1}&5 = 1 Ducaten : --
+\end{tabular}\end{center}
+Dahero ist die Bezahlung 5 Ducaten.
+
+\num{504.}
+
+Bey den Arbeitern kommt diese Zusammensetzung der Verhältniße auch vor, da die Bezahlung nach der zusammengesetzten Verhältniß der Zahl der
+Arbeiter, und der Zahl der Tage geschehen muß.
+
+Wann also zum Exempel einem Mäurer täglich 10 Gr. gegeben wird und man will wißen, wie viel an 24 Mäurer, welche 50 Tage lang gearbeitet
+haben, bezahlt werden soll? so steht die Rechnung also
+\begin{center}\begin{tabular}{r@{ : }r@{ }l}
+1&24\\
+1&50\\\hline
+1&1200&= 10 Gl. : 500 Rthl.\\
+\multicolumn{1}{r}{}&10\\\cline{2-2}
+\multicolumn{1}{r}{}&12000&Gl.\\\cline{2-2}
+\multicolumn{1}{r}{3)}&4000\\\cline{2-2}
+\multicolumn{1}{r}{8)}&500&Rthl.
+\end{tabular}\end{center}
+
+\page[340]{320}Weil in dergleichen Exempeln fünf Sätze gegeben sind so wird in den Rechen-Büchern die Art dieselben zu berechnen die Regula
+Quinque genennt.
+
+\chap{Capitel 11.}{Von den Geometrischen Progressionen.}
+
+\num{505.}
+
+Eine Reihe Zahlen, welche immer gleich vielmal größer oder kleiner werden, wird eine Geometrische Progression genennt, weil immer ein jedes
+Glied zu dem folgenden in eben demselben Geometrischen-Verhältniße stehet, und die Zahl welche anzeigt wie viel mal ein jedes Glied größer
+ist, als das vorhergehende, wird der Nenner genennt, wann also das erste Glied 1 ist und der Nenner $=2$, so ist die Geometrische-Progression
+folgende.
+\[\begin{array}{l@{\ \ }*{10}{r@{,\ }}l}
+\text{Glieder}&1&2&3&4&5&6&7&8&9&\multicolumn{1}{r}{10.}\\
+\text{Prog.}&1&2&4&8&16&32&64&128&256&\multicolumn{1}{r}{512}&\etc
+\end{array}\]
+\page[341]{321}wo wir die Zeichen darüber gesetzt haben um anzuzeigen das wie vielte Glied ein jedes sey.
+
+\num{506.}
+
+Wann man überhaupt das erste Glied $=a$ und den Nenner $=b$ setzt, so kommt die Geometrische Progression also zu stehen:
+\[\begin{array}{l@{\ }*{8}{l@{\ }}c@{\ }l}
+&1,&2,&3,&4,&5,&6,&7,&8.&.\ .&n\\
+\text{Prog:}&a,&ab,&ab^2,&ab^3,&ab^4,&ab^5,&ab^6,&ab^7&.\ .\ .&ab^{n-1}
+\end{array}\]
+
+Wann also diese Progression aus $n$ Gliedern besteht, so ist das letzte $=ab^{n-1}$. Hier ist zu mercken, wann der Nenner $b$ größer ist als
+1, daß die Glieder immer größer werden, ist aber der Nenner $b=1$ so bleiben die Glieder immer einander gleich, und ist der Nenner $b$ kleiner
+als 1, oder ein Bruch, so werden die Glieder auch immer kleiner. Also wann $a=1$ und $b=\frac12$, so bekommt man diese Geometrische Progression:
+
+\noindent $1$, $\frac12$, $\frac14$, $\frac18$, $\frac1{16}$, $\frac1{32}$, $\frac1{64}$, $\frac1{128}$ etc.
+
+\num{507.}
+
+Hierbey kommen \sic{nach}\note{For ``noch''.} folgende Stücke zu betrachten vor
+
+\page[342]{322}\noindent I.) das erste Glied, welches hier $a$ genennt wird
+
+\noindent II.) der Nenner, welcher hier $b$ genennt wird
+
+\noindent III.) die Anzahl der Glieder welche $=n$ gesetzt worden
+
+\noindent IV.) das letzte Glied, welches gefunden worden $=ab^{n-1}$.
+
+Dahero wann die drey ersten Stücke gegeben sind, so wird das letzte Glied gefunden wann man die $n-1^{te}$ Potestät \sic{das}\note{For ``des''.}
+Nenners $b$, das ist $b^{n-1}$, mit dem ersten Glied $a$ multiplicirt.
+
+Wollte man nun von dieser Geometrischen \sic{Progrssion}\note{For ``Progression''.}: 1, 2, 4, 8, etc. das $50^{te}$ Glied wißen, so ist hier
+$a=1$, $b=2$ und $n=50$. Dahero das $50^{te}$ Glied seyn wird $=2^{49}$. Da nun
+$2^{\uncertain{9}}=512$,\note{The exponent is damaged and perhaps retouched by hand in the copy scanned; its shape is nearer to 5.} so ist $2^{10}=1024$. Hiervon das Quadrat
+genommen giebt $2^{20}=1048576$. Hiervon wieder das Quadrat genommen giebt $2^{40}=1099511627776$. Wann man nun $2^{40}$ mit $2^9=512$
+multiplicirt, so bekommt man $2^{49}=512\cdot 1099511627776=562949953421312$.
+
+\num{508.}
+
+Hiebey pflegt nun insonderheit gefragt zu werden, wie man die Summe von allen Gliedern einer solchen Progression finden soll, welches wir hier
+folgender Gestalt zeigen wollen. Es sey erstlich diese Progression von zehn Gliedern gegeben 1, 2, 4, 8, \page[343]{323}16, 32, 64, 128, 256,
+512 wovon wir die Summe durch den Buchstaben $s$ andeuten wollen, also daß
+
+\noindent $s=1+2+4+8+16+32+64+128+256+512$
+
+\noindent so wird dieses doppelt genommen geben:
+
+\noindent $2s=2+4+8+16+32+64+128+256+512+1024$.
+
+\noindent Hiervon nehme man nun die obige Progression weg, so bleibt übrig:
+
+\noindent $s=1024-1=1023$; also ist die gesuchte Summe $=1023$.
+
+\num{509.}
+
+Laßt uns nun bey eben dieser Progression die Anzahl der Glieder unbestimmt annehmen und $=n$ setzen, also daß die Summe seyn wird
+$s=1+2+2^2+2^3\ldots 2^{n-1}$. Dieses mit 2 multiplicirt giebt $2s=2+2^2+2^3+2^4\ldots 2^n$ von diesen subtrahirt man jenes so bekommt man
+$s=2^n-1$. Dahero wird die gesuchte Summe gefunden, wann man das letzte Glied $2^{n-1}$ mit dem Nenner 2 multiplicirt um zu bekommen $2^n$, und
+von diesem Product 1 subtrahirt.
+
+\num{510.}
+
+Dieses wollen wir durch folgende Exempel, indem wir vor $n$ nach und nach 1, 2, 3, 4, schreiben \page[344]{324}werden, erläutern als $1=1$,
+$1+2=3$, $1+2+4=7$, $1+2+4+8=15$, $1+2+4+8+16=31$, $1+2+4+8+16+32=63$. etc.
+
+\num{511.}
+
+Hier pflegt diese Frage vorzukommen: Einer verkauft sein Pferd nach den Huffnägeln, deren 32 sind: für den ersten Nagel fordert er 1 Pfennig,
+für den zweyten 2 Pfennig, für den dritten 4 Pfennig, für den vierten 8 Pfennig und immer für den folgenden zwey mal so viel als für den
+vorigen. Nun ist die Frage, wie hoch dieses Pferd verkauft worden?
+
+Hier muß also diese Geometrische Progression 1, 2, 4, 8, 16, 32, etc. bis auf das $32^{te}$ Glied fortgesetzt und die Summe von allen gesucht
+werden. Da nun das letzte Glied seyn wird $=2^{31}$, so ist oben schon gefunden worden $2^{20}=1048576$, dieses multiplicirt man mit
+$2^{10}=1024$, um zu haben $2^{30}=1073741824$. Dieses mit 2 multiplicirt giebt das letzte Glied $2^{31}=2147483648$; folglich wird die Summe
+gleich seyn dieser Zahl doppelt genommen weniger 1: das ist 4294967295 Pfenige
+
+\page[345]{325}\begin{center}\begin{tabular}{l@{\quad}r@{ }r@{ }l}
+&2)&4294967295&Pf.\\\cline{2-3}
+&6)&2147483647&1.\\\cline{2-3}
+oder&&357913941&Gl. 3 Pf.\\\cline{2-3}
+&3)&357913941\\\cline{2-3}
+&8)&119304647\\\cline{2-3}
+oder&&14913080&Rthl. 21 Gl. 3 Pf.
+\end{tabular}\end{center}
+
+Allso wird der Preiß des Pferdes seyn 14913080 Rthl. 21 Gl. 3 Pf.
+
+\num{512.}
+
+Es sey nun der Nenner $=3$ und die Geometrische Progression sey 1, 3, 9, 27, 81, 243, 729, und von diesen 7 Gliedern soll die Summe gefunden
+werden. Man setze dieselbe so lange $=s$, also daß:
+\[ s=1+3+9+27+81+243+729. \]
+
+Man multiplicire mit 3 um zu haben
+\[ 3s=3+9+27+81+243+729+2187. \]
+
+Hiervon subtrahire man die obige Reihe, so bekommt man $2s=2187-1=2186$. Dahero ist die gedoppelte Summe $=2186$ und folglich die Summe 1093.
+
+\num{513.}
+
+In eben dieser Progression sey die Anzahl der Glieder $=n$ und die Summe $=s$, also daß $s=1+3+3^2+3^3+3^4+\ldots 3^{n-1}$ dieses mit 3
+multiplicirt giebt $3s=3+3^2+3^3+3^4+\ldots 3^n$ Hievon \page[346]{326}subtrahire man das obige, und weil sich alle Glieder der untern Reihe,
+außer den letzten, gegen alle Glieder der obern, außer den ersten, aufheben, so bekommt man $2s=3^n-1$ und also $s=\frac{3^n-1}{2}$.
+
+Also wird die Summe gefunden, wann man das letzte Glied mit 3 multiplicirt, vom Product 1 subtrahirt und \sic{denn}\note{For ``den''.} Rest
+durch 2 theilt wie aus folgenden Exempeln zu ersehen; $1=1$, $1+3=\frac{3\cdot 3-1}{2}=4$, $1+3+9=\frac{3\cdot 9-1}{2}=13$,
+$1+3+9+27=\frac{3\cdot 27-1}{2}=40$, $1+3+9+27+81=\frac{3\cdot 81-1}{2}=121$.
+
+\num{514.}
+
+Nun sey auf eine allgemeine Art das erste Glied $=a$, der Nenner $=b$, die Anzahl der Glieder $=n$ und die Summe derselben $=s$, also daß
+\[ s=a+ab+ab^2+ab^3+ab^4+\ldots ab^{n-1}. \]
+
+Dieses werde multiplicirt mit $b$ so bekommt man $bs=ab+ab^2+ab^3+ab^4+\ldots ab^n$. Hiervon subtrahire man das obige so erhält man
+$(b-1)\cdot s=ab^n-a$. Daher bekommt man die gesuchte Summe $s=\dfrac{ab^n-a}{b-1}$. Dahe\page[347]{327}ro wird die Summe einer jeglichen
+Geometrischen Progression gefunden wann man das letzte Glied mit dem Nenner der Progression multiplicirt, von dem Product das erste Glied
+subtrahirt und den Rest durch den Nenner weniger 1 dividirt.
+
+\num{515.}
+
+Man habe eine Geometrische Progression von 7 Gliedern; das erste $=3$ und der Nenner $=2$, so ist $a=3$, $b=2$ und $n=7$ folglich das letzte
+Glied $3\cdot 2^6$ das ist $3\cdot 64=192$. und die Progression selbst
+\begin{center}3, 6, 12, 24, 48, 96, 192.\end{center}
+und also das letzte Glied 192 mit dem Nenner 2 multiplicirt, giebt 384, davon das erste Glied 3 subtrahirt bleibt 381, dieser Rest durch
+$b-1$, das ist, durch 1 dividirt, giebt 381, welches die Summe der Progression ist.
+
+\num{516.}
+
+Es sey ferner gegeben eine Geometrische Progression von sechs Gliedern, davon das erste 4 und der Nenner $\frac32$. Also daß die Progression ist
+\begin{center}4, 6, 9, $\frac{27}{2}$, $\frac{81}{4}$, $\frac{243}{8}$\end{center}
+
+dieses letzte Glied $\frac{243}{8}$ mit dem Nenner $\frac32$ multi\page[348]{328}plicirt 
+giebt $\frac{729}{16}$, davon das erste Glied 4 subtrahirt giebt $\frac{665}{16}$, endlich dieser Rest dividirt durch $b-1=\frac12$ giebt
+$\frac{665}{8}=83\frac18$.
+
+\num{517.}
+
+Wann der Nenner kleiner ist als 1 und also die Glieder der Progression immer abnehmen, so kann die Summe einer solchen Progression die ohne
+Ende fortläuft angegeben werden.
+
+Es sey z. E. das erste Glied $=1$ der Nenner $=\frac12$ und die Summ $=s$, also daß
+
+\noindent $s=1+\frac12+\frac14+\frac18+\frac1{16}+\frac1{32}+\frac1{64}$ etc. ohne Ende.
+
+\noindent Man multiplicire mit 2 so bekommt man:
+
+\noindent $2s=2+1+\frac12+\frac14+\frac18+\frac1{16}+\frac1{32}$ etc. ohne Ende,
+
+\noindent hiervon ziehe man das obige ab, so bleibt $s=2$ welches die Summe der unendlichen Progression ist.
+
+\num{518.}
+
+Es sey ferner das erste Glied $=1$, der Nenner $\frac13$ und die Summ $=s$ also daß
+\begin{center}$s=1+\frac13+\frac19+\frac1{27}+\frac1{81}$ etc. ohne Ende.\end{center}
+
+Man multiplicire alles mit 3 so hat man
+\begin{center}$3s=3+1+\frac13+\frac19+\frac1{27}+\frac1{81}$ etc. ohne Ende.\end{center}
+
+Hievon nehme man die obige Reihe weg so bleibt $2s=3$ folglich ist die Summe $=1\frac12$.
+
+\num{\page[349]{329}519.}
+
+Es sey ferner das erste Glied $=2$ der Nenner $=\frac34$ die Summe $=s$ also daß $s=2+\frac32+\frac98+\frac{27}{32}+\frac{81}{128}$ etc. ohne
+Ende. Dieses multiplicire man mit $\frac43$ so hat man $\frac43s=\frac83+2+\frac32+\frac98+\frac{27}{32}+\frac{81}{128}$ etc. ohne Ende.
+Hiervon das obige subtrahirt bleibt $\frac13s=\frac83$, also die Summe selbsten wird seyn just 8.
+
+\num{520.}
+
+Wann überhaupt das erste Glied gesetzt wird $=a$ und der Nenner der Progression $=\frac bc$, so daß dieser Bruch kleiner ist als 1 und
+folglich $b$ kleiner ist als $c$, so kann die Summe dieser unendlichen Progression folgender Gestalt gefunden werden. Man setzt
+\begin{center}$s=a+\frac{ab}{c}+\frac{ab^2}{c^2}+\frac{ab^3}{c^3}+\frac{ab^4}{c^4}$ etc. ohne Ende.\end{center}
+
+Hier multiplicirt man mit $\frac bc$, so kommt man
+\begin{center}$\frac bcs=\frac{ab}{c}+\frac{ab^2}{c^2}+\frac{ab^3}{c^3}+\frac{ab^4}{c^4}$ etc. ohne End.\end{center}
+
+Dieses subtrahirt man von dem obigen so bleibt $\bigl(1-\frac bc\bigr)s=a$
+\begin{center}folglich ist $s=\dfrac{a}{1-\frac bc}$\end{center}
+
+Multiplicirt man nun oben und unten mit $c$, so be\page[350]{330}kommt man $s=\frac{ac}{c-b}$ dahero ist die Summe dieser unendlichen
+Geometrischen Progression $=\dfrac{a}{1-\frac bc}$ oder $=\frac{ac}{c-b}$.
+
+Diese Summe wird \sic{falglich}\note{For ``folglich''.} gefunden wann man das erste Glied $a$ dividirt durch 1 weniger dem Nenner; oder man
+subtrahirt den Nenner von 1, und durch den Rest dividirt man das erste Glied so bekommt man die Summe.
+
+\num{521.}
+
+Wann in solchen Progressionen die Zeichen $+$ und $-$ mit einander abwechseln so kann die Summe auf eben dieselbe Art gefunden werden. Dann es
+sey
+\begin{center}$s=a-\frac{ab}{c}+\frac{ab^2}{c^2}-\frac{ab^3}{c^3}+\frac{ab^4}{c^4}$ etc.\end{center}
+
+dieses multiplicire man mit $\frac bc$ so bekommt man:
+\begin{center}$\frac bcs=\frac{ab}{c}-\frac{ab^2}{c^2}+\frac{ab^3}{c^3}-\frac{ab^4}{c^4}$ etc.\end{center}
+
+dieses addire man zu dem obigen, da erhält man $\bigl(1+\frac bc\bigr)s=a$. Hieraus findet man die gesuchte Summe
+\begin{center}$s=\dfrac{a}{1+\frac bc}$ oder $s=\frac{ac}{c+b}$.\end{center}
+
+\num{522.}
+
+Es sey z. E. das erste Glied $a=\frac35$ und der Nenner der Progression $=\frac25$ das ist $b=2$ und $c=5$ so wird von dieser Reihe
+$\frac35+\frac6{25}+\frac{12}{125}+\frac{24}{625}$ etc. die \page[351]{331}Summe also gefunden: der Nenner von 1 subtrahirt bleibt $\frac35$,
+dadurch muß man das erste Glied $\frac35$ \sic{dividirt}\note{For ``dividiren''.}, so bekommt man die Summe $=1$.
+
+Wann aber die Zeichen $+$ und $-$ abwechseln und diese Reihe vorgelegt ist:
+\begin{center}$\frac35-\frac6{25}+\frac{12}{125}-\frac{24}{625}$ etc.\end{center}
+
+so wird die Summe seyn
+\[ \frac{a}{1+\frac bc}=\frac{\frac35}{\frac75}=\tfrac37 \]
+
+\num{523.}
+
+Zur Uebung soll diese unendliche Progression vorgelegt seyn
+\begin{center}$\frac3{10}+\frac3{100}+\frac3{1000}+\frac3{10000}+\frac3{100000}$ etc.\end{center}
+
+Hier ist das erste Glied $\frac3{10}$ und der Nenner $\frac1{10}$. Dieser von 1 subtrahirt bleibt $\frac9{10}$.\note{The 0 of the denominator
+has not come out in the print.} Hierdurch das erste Glied dividirt giebt die Summe $=\frac13$.
+
+\noindent Nimmt man nur ein Glied $\frac3{10}$, so fehlt noch \sic{$\frac1{10}$}.\note{The difference
+$\mathrm{\frac13-\frac3{10}}$ is $\mathrm{\frac1{30}}$, and below $\mathrm{\frac13-\frac{33}{100}}$ is $\mathrm{\frac1{300}}$, not
+$\mathrm{\frac1{100}}$.}
+
+\noindent Nimmt man zwey Glieder $\frac3{10}+\frac3{100}=\frac{33}{100}$ so fehlt noch \sic{$\frac1{100}$} zu $\frac13$ etc.
+
+\num{524.}
+
+Wann diese unendliche Reihe gegeben ist:
+\begin{center}$9+\frac9{10}+\frac9{100}+\frac9{1000}+\frac9{10000}$ etc.\end{center}
+
+so ist das erste Glied 9, der Nenner $\frac1{10}$. Also 1 weniger \page[352]{332}den Nenner ist $\frac9{10}$. Hierdurch das erste Glied 9
+dividirt, so wird die Summe $=10$. Hier ist zu mercken, daß diese Reihe durch einen Decimal-Bruch also vorgestellet wird $9\K9999999$ etc.
+
+\chap{Capitel 12.}{Von den unendlichen Decimal-Brüchen.}
+
+\num{525.}
+
+Wir haben oben gesehen, daß bey den Logarithmischen Rechnungen anstatt der gemeinen Brüche Decimal-Brüche gebraucht werden; welches auch bey
+den andern Rechnungen mit großem Vortheil geschehen kann. Es kommt also darauf an zu zeigen, wie ein gemeiner Bruch in einen Decimal Bruch
+verwandelt werde, und wie man den Werth eines Decimal-Bruchs hinwiederum durch einen gemeinen Bruch ausdrücken soll.
+
+\num{526.}
+
+Es sey auf eine allgemeine Art der gegebene Bruch $\frac ab$, welcher in einem Decimal-Bruch verwandelt werden soll. Da nun dieser Bruch den
+Quotus ausdrückt, \page[353]{333}welcher entspringt wann man den Zehler $a$ durch den Nenner $b$ dividirt, so schreibe man anstatt $a$ diese
+Form $a\K0000000$, welche offenbahr nichts anders anzeigt als die Zahl $a$, weil keine 10tel, keine 100tel und so fort dabey sind. Diese Form
+theile man nun durch die Zahl $b$, nach den gewöhnlichen Regeln der Division, wobey man nur in Acht zu nehmen hat, daß das Comma welches die
+Decimal-Brüche von den gantzen Zahlen absondert, an seinen gehörigen Ort gesetzt werde. Dieses wollen wir nun durch nachfolgende Exempel
+erläutern.
+
+Es sey erstlich der gegebene Bruch $\frac12$ so kommt die Decimal-Division wie folget zu stehen
+\[ \tfrac{2)\ 1\K0000000}{0\K5000000}=\tfrac12. \]
+
+Hieraus sehen wir daß $\frac12$ so viel sey als $0\K5000000$, oder als $0\K5$ welches auch offenbahr ist, indem dieser Decimal-Bruch
+$\frac5{10}$ anzeigt, welches eben so viel ist als $\frac12$.
+
+\num{527.}
+
+Es sey ferner der gegebene Bruch $\frac13$ so hat man diesen Decimal Bruch
+\[ \tfrac{3)\ 1\K0000000}{0\K3333333}\etc=\tfrac13. \]
+
+Hieraus sieht man daß dieser-Decimal Bruch, deßen Werth $=\frac13$ ist, nirgend abgebrochen werden kann, sondern \page[354]{334}ins unendliche
+durch lauter 3 fortläuft. Also machen alle diese Brüche $\frac3{10}+\frac3{100}+\frac3{1000}+\frac3{10000}$ etc. ohne Ende zusammen genommen
+just so viel als $\frac13$, wie wir schon oben gezeigt haben.
+
+Für $\frac23$ findet man folgenden Decimal-Bruch der auch ins unendliche fortläuft
+\[ \tfrac{3)\ 2\K0000000}{0\K6666666}\etc=\tfrac23 \]
+
+welches auch aus dem vorigen klar ist, weil dieser Bruch zwey mal so groß ist, als der vorige.
+
+\num{528.}
+
+Es sey der gegebene Bruch $\frac14$ so hat man diese Decimal-Division
+\[ \tfrac{4)\ 1\K0000000}{0\K2500000}=\tfrac14 \]
+
+also ist $\frac14$ so viel als $0\K2500000$, oder als $0\K25$, welches daher klar ist, daß $\frac2{10}+\frac5{100}=\frac{25}{100}=\frac14$.
+
+Eben so bekommt man für $\frac34$ diesen Decimal-Bruch
+\[ \tfrac{4)\ 3\K0000000}{0\K7500000}=\tfrac34 \]
+
+also ist $\frac34=0\K75$ das ist $\frac7{10}+\frac5{100}=\frac{75}{100}$ welcher Bruch durch 25 abgekürtzt, giebt $\frac34$.
+
+Wollte man $\frac54$ in einen Decimal-Bruch verwandeln, so hätte man
+\[ \tfrac{4)\ 5\K0000000}{1\K2500000}=\tfrac54 \]
+
+dieses ist aber $1+\frac{25}{100}$ \sic{daß}\note{For ``das''.} ist $1+\frac14=\frac54$.
+
+\num{\page[355]{335}529.}
+
+Auf solche Art wird $\frac15=0\K2$: und $\frac25=0\K4$; ferner $\frac35=0\K6$; $\frac45=0\K8$ und $\frac55=1$, weiter $\frac65=1\K2$ etc.
+
+Wann der Nenner 6 ist, so finden wir $\frac16=0\K1666666$ etc. welches so viel ist als $0\K666666-0\K5$. Nun aber ist $0\K666666=\frac23$ und
+$0\K5=\frac12$, folglich ist $0\K1666666=\frac23-\frac12=\frac16$
+
+Ferner findet man $\frac26=0\K3333333$ etc. $=\frac13$; hingegen $\frac36$ wird $0\K5000000=\frac12$. Weiter wird
+$\frac56=0\K833333=0\K3333333+0\K5$ das ist $\frac13+\frac12=\frac56$.
+
+\num{530.}
+
+Wann der Nenner 7 ist, so werden die Decimal-Brüche mehr verwirrt: Also für $\frac17$ findet man $0\K142857$ etc. wobey zu mercken, daß immer
+diese sechs Zahlen 142857 wieder kommen. Um nun zu zeigen daß dieser Decimal-Bruch just $\frac17$ ausmache, so verwandele man denselben in eine
+Geometrische Progression, wovon das erste Glied $=\frac{142857}{1000000}$ der Nenner aber $=\frac1{1000000}$; also wird die Summe
+$=\dfrac{\frac{142857}{1000000}}{1-\frac1{1000000}}$. Man multiplicire oben und unten mit 1000000 so wird diese Summ
+$=\frac{142857}{999999}=\frac17$.
+
+\num{\page[356]{336}531.}
+
+Daß der gefundene Decimal-Bruch just $\frac17$ betrage kann noch leichter folgender Gestalt gezeigt werden. Man setze für den Werth desselben
+den Buchstaben $s$ also daß\note{In the last line of the subtraction 142837 stands for 142857; in the copy scanned the 3 is retouched by hand.}
+\[\begin{array}{r@{\ }r@{}l@{}l}
+&s&{}=0\K142857142857142857&\etc\\
+\text{so wird}&10s&{}=1\K42857142857142857&\etc\\
+&100s&{}=14\K2857142857142857&\etc\\
+&1000s&{}=142\K857142857142857&\etc\\
+&10000s&{}=1428\K57142857142857&\etc\\
+&100000s&{}=14285\K7142857142857&\etc\\
+&1000000s&{}=142857\K142857142857&\etc\\
+\text{Subtrahire}&s&{}=\phantom{14285}0\K142857142857&\etc\\\hline
+&999999s&{}=\text{\sic{142837}},
+\end{array}\]
+
+Nun theile man durch 999999, so bekommt man $s=\frac{142857}{999999}$ und dieses ist der Werth des obigen Decimal-Bruchs $\frac17$.
+
+\num{532.}
+
+Eben so verwandelt man $\frac27$ in einen Decimal-Bruch $0\K28571428$ etc. Dieses leitet uns darauf wie man den Werth des vorigen
+Decimal-Bruchs den \page[357]{337}wir $s$ gesetzt haben leichter finden kann, weil dieser Bruch just zwey mal so groß ist als der vorige und also
+$=2s$; da wir nun gehabt haben
+\[\begin{array}{r@{\ }r@{}l@{}l}
+&100s&{}=14\K28571428571&\etc\\
+\text{hiervon $2s$ weggenommen}&2s&{}=\phantom{1}0\K28571428571&\etc\\\cline{2-4}
+\text{bleiben}&98s&{}=14,\\
+\text{dahero wird}&s&{}=\frac{14}{98}=\frac17
+\end{array}\]
+
+\noindent Ferner wird $\frac37=0\K42857142857$ etc. dieses ist also nach dem obigen Satz $=3s$; wir haben aber
+gefunden\note{In the subtraction that follows 42857143857 stands for 42857142857.}
+\[\begin{array}{r@{\ }r@{}l@{}l}
+&10s&{}=1\K42857142857&\etc\\
+\text{Subtrahire}&3s&{}=0\K\text{\sic{42857143857}}&\etc\\\cline{2-4}
+\text{so wird}&7s&\multicolumn{2}{@{}l}{{}=1,\text{ folglich }s=\frac17.}
+\end{array}\]
+
+\num{533.}
+
+Wann also der Nenner des gegebenen Bruchs 7 ist, so lauft der Decimal-Bruch ins unendliche, und werden darinnen 6 Zahlen immer wiederholt,
+wovon der Grund leicht einzusehen ist, weil bey fortgesetzter Division endlich ein mal so viel übrig bleiben muß, als man anfänglich gehabt.
+Es können aber nicht mehr verschiedene Zahlen übrig bleiben, als 1, 2, 3, 4, 5, 6, also müßen von der sechsten Division an wieder eben die
+Zahlen herauskommen als vom Anfang. Wann aber der Nenner so beschaffen ist, daß die Division endlich aufgeht, so fält dieses weg.
+
+\num{\page[358]{338}534.}
+
+Es sey der Nenner des Bruchs 8, so werden folgende Decimal Brüche-gefunden:
+
+\noindent $\frac18=0\K125$: $\frac28=0\K250$: $\frac38=0\K375$: $\frac48=0\K500$: $\frac58=0\K625$: $\frac68=0\K750$; $\frac78=0\K875$ etc.
+
+\num{535.}
+
+Ist der Nenner 9 so findet man folgende Decimal-Brüche, $\frac19=0\K111$ etc. $\frac29=0\K222$ etc. $\frac39=0\K333$ etc. Ist aber der Nenner 10
+so bekommt man folgende Brüche $\frac1{10}=0\K100$; $\frac2{10}=0\K2$; $\frac3{10}=0\K3$ wie aus der Natur der Sache erhellet. Eben so wird
+$\frac1{100}=0\K01$; $\frac{37}{100}=0\K37$; ferner $\frac{256}{1000}=0\K256$; weiter $\frac{24}{10000}=0\K0024$; welches für sich offenbahr.
+
+\num{536.}
+
+Es sey der Nenner des Bruchs 11, so findet man diesen Decimal-Bruch $\frac1{11}=0\K0909090$ etc. Wäre nun dieser Bruch gegeben und man wollte
+seinen Werth finden so setze man denselben $=s$. Es wird also $s=0\K0909090$: und $10s=00\K909090$. Weiter $100s=9\K09090$. Hievon $s$
+subtrahirt, so wird $99s=9$ und dahero $s=\frac9{99}=\frac1{11}$. Ferner wird $\frac2{11}=0\K181818$; $\frac3{11}=0\K272727$;
+$\frac6{11}=0\K545454$
+
+\num{\page[359]{339}537.}
+
+Hier sind nun diejenigen Decimal-Brüche sehr merckwürdig, da einige Zahlen immer wiederholt werden und solcher Gestalt ins unendliche
+fortgehen. Wie nun von solchen Brüchen der Werth leicht zu finden sey, soll so gleich gezeigt werden.
+
+Es werde erstlich nur eine Zahl wiederholt, welche sey $=a$ so haben wir $s=0\K aaaaaaa$. Diesemnach wird
+\[\begin{array}{r@{\ }r@{}l}
+&10s&{}=a\K aaaaaaa.\\
+\text{Subtrahire}&s&{}=0\K aaaaaaa\\\cline{2-3}
+\text{so wird}&9s&{}=a,\text{ folglich }s=\frac a9.
+\end{array}\]
+
+Werden immer zwey Zahlen wiederholt, als $ab$, so hat man $s=0\K ab\,ab\,ab\,a$. Daher wird $100s=ab\K ab\,ab\,ab$ hievon $s$ subtrahirt,
+bleibt $99s=ab$; also $s=\frac{ab}{99}$.
+
+Werden drey Zahlen als $abc$ immer wiederholt, so hat man $s=0\K abc\,abc\,abc$; folglich $1000s=abc\K abc\,abc$. Hievon das obige subtrahirt,
+bleibt $999s=abc$; also $s=\frac{abc}{999}$ und so weiter.
+
+\num{538.}
+
+So oft also ein solcher Decimal-Bruch vorkommt, so ist es leicht seinen Werth anzuzeigen: also wann dieser gegeben wäre $0\K296296$; so wird
+sein \page[360]{340}Werth seyn $=\frac{296}{999}$. Dieser Bruch durch 37 abgekürtzt wird $=\frac8{27}$.
+
+Hieraus muß nun hinwiederum der obige Decimal Bruch entspringen: um dieses leichter zu zeigen weil $27=3\cdot 9$ so theile man 8 erstlich
+durch 9, und den Quotus ferner durch 3, wie folget.
+\[\begin{array}{r@{\ }l@{\ }l}
+9)&8\K0000000\\\hline
+3)&0\K8888888\\\hline
+&0\K2962962&\etc
+\end{array}\]
+
+Welches der gegebene Decimal-Bruch ist.
+
+\num{539.}
+
+Um noch ein Exempel zu geben, so verwandele man diesen Bruch
+$\frac{1}{1\cdot 2\cdot 3\cdot 4\cdot 5\cdot 6\cdot 7\cdot 8\cdot 9\cdot 10}$ in einem Decimal-Bruch welches folgender Gestalt geschieht.
+\[\begin{array}{r@{\ }l}
+2)&1\K00000000000000\\\hline
+3)&0\K50000000000000\\\hline
+4)&0\K16666666666666\\\hline
+5)&0\K04166666666666\\\hline
+6)&0\K00833333333333\\\hline
+7)&0\K00138888888888\\\hline
+8)&0\K00019841269841\\\hline
+9)&0\K00002480158730\\\hline
+10)&0\K00000275573192\\\hline
+&0\K00000027557319
+\end{array}\]
+
+\chap{\page[361]{341}Capitel 13.}{Von den Interessen-Rechnungen.}
+
+\num{540.}
+
+Die Interessen oder Zinsen von einem Capital pflegen in Procento ausgedrückt zu werden, indem man sagt wie viel von 100 jährlich bezahlt
+werden. Gemeiniglich wird das Geld zu 5 p. C. ausgelegt, also daß von 100 Rthlr jährlich 5 Rthlr Interessen gezahlt werden. Hieraus ist nun
+klar und leicht den Zins von einem jeglichen Capital zu berechnen, indem man nach der Regeldetri sagt:
+
+100 geben 5 was giebt das gegebene Capital. Es sey z. E. das Capital 860 Rthl. so findet man den jährlichen Zins
+\begin{center}\begin{tabular}{r@{ }r@{ }l}
+$100:5=$&860&zu Antwort 43 Rthl.\\
+&5\\\cline{2-2}
+100)&4300\\\cline{2-2}
+&43
+\end{tabular}\end{center}
+
+\num{541.}
+
+Bey Berechnung dieses einfachen Interesse wollen wir uns nicht aufhalten, sondern die Interessen auf \page[362]{342}Interessen betrachten, da
+jährlich die Zinsen wieder zum Capital geschlagen und dadurch das Capital vermehret wird, wobey dann gefragt wird: Wie hoch ein gegebenes
+Capital nach Verfließung einiger Jahre anwachse? Da nun das Capital jährlich größer wird, indem zu 5 Proc. 100 Rthl. nach einem Jahr zu 105
+anwachsen so kann man daraus finden, wie groß ein jegliches Capital nach Verfließung eines Jahres werden müße?
+
+Es sey das Capital $=a$ so wird solches nach einem Jahre gefunden, wann man sagt 100 geben 105 was giebt $a$; Antwort
+$\frac{105a}{100}=\frac{21a}{20}$, welches auch also geschrieben werden kann $\frac{21}{20}\cdot a$ oder $a+\frac1{20}\cdot a$
+
+\num{542.}
+
+Wann allso zu dem gegenwärtigen Capital sein 20 ster Theil addirt wird, so bekommt man das Capital für das folgende Jahr. Wann man nun zu
+diesem wieder seinen 20 sten Theil addirt, so findet man das Capital für das zweyte Jahr; und zu diesem wieder sein 20 ster Theil addirt,
+giebt das Capital für das dritte Jahr, und so fort. Hieraus ist leicht zu sehen, wie das Capital jährlich anwächst, und kann
+\page[363]{343}diese Rechnung so weit fortgesetzt werden, als man will.
+
+\num{543.}
+
+Es sey das Capital anjetzo 1000 Rthl. welches zu 5 P. C. angelegt ist und die Zinsen davon jährlich wieder zum Capital geschlagen werden, weil
+nun die besagte Rechnung bald auf Brüche führen wird, so wollen wir solche in Decimal-Brüchen ausdrücken, nicht weiter aber als bis auf
+1000ste Theile eines Rtl. gehen, weil kleinere Theilchen hier in keine Betrachtung kommen.
+
+\noindent Gegenwärtiges Capital 1000 Rthl. wird
+\begin{center}\begin{tabular}{l@{\quad}c@{\quad}r@{, }l@{ }l}
+nach 1 Jahr&-- --&\multicolumn{1}{r}{1050}&\multicolumn{2}{@{ }l}{Rthl.}\\
+&-- --&52&5\\\cline{3-4}
+nach 2 Jahren&-- --&1102&5\\
+&&55&125\\\cline{3-4}
+nach 3 Jahren&-- --&1157&625\\
+&&57&881\\\cline{3-4}
+nach 4 Jahren&-- --&1215&506\\
+&&60&775\\\cline{3-4}
+nach 5 Jahren&-- --&1276&281&etc.
+\end{tabular}\end{center}
+
+\num{\page[364]{344}544.}
+
+Solcher Gestalt kann man auf so viele Jahre fortgehen als man will; wann aber die Anzahl der Jahre sehr groß ist, so wird diese Rechnung sehr
+weitläuftig und mühsam: dieselbe läßt sich aber folgendergestalt abkürtzen.
+
+Es sey das gegenwärtige Capital $=a$ und da ein Capital von 20 Rthl. nach einem Jahr 21 Rthl. beträgt, so wird das Capital $a$ nach einem Jahr
+auf $\frac{21}{20}\cdot a$ anwachsen. Ferner im folgenden Jahr auf
+\sic{$\frac{212}{20^2}$}$\cdot a$\note{The numerator is meant for $\mathrm{21^2}$: its 2 is not raised in the print.} $=(\frac{21}{20})^2\cdot a$.
+Dieses ist nun das Capital nach zweyen Jahren, welches in einem Jahr wieder anwächst auf $(\frac{21}{20})^3\cdot a$, welches das Capital nach
+drey Jahren seyn wird; nach vier Jahren wird nun dasselbe seyn $(\frac{21}{20})^4\cdot a$; nach fünf Jahren $(\frac{21}{20})^5\cdot a$; nach
+100 Jahren $(\frac{21}{20})^{100}\cdot a$, und allgemein nach $n$ Jahren wird dasselbe seyn $(\frac{21}{20})^n\cdot a$; woraus man nach einer
+jeglichen beliebigen Zahl von Jahren die Größe des Capitals finden kann.
+
+\num{545.}
+
+Der hier vorkommende Bruch $\frac{21}{20}$ gründet sich darauf, daß das Interesse zu 5 Pr. gerechnet wird, und $\frac{21}{20}$ so viel ist als
+$\frac{105}{100}$. Sollte nun das Interesse zu 6 Pr. gerechnet werden, so würde das Capital $a$ nach einem \page[365]{345}Jahr anwachsen auf
+$\frac{106}{100}\cdot a$; nach zwey Jahren auf $(\frac{106}{100})^2\cdot a$; und nach $n$ Jahren auf $(\frac{106}{100})^n\cdot a$.
+
+Sollte aber das Interesse nur 4 Pr. betragen, so würde das Capital $a$ nach $n$ Jahren anwachsen auf $(\frac{104}{100})^n\cdot a$.
+
+\num{546.}
+
+Wann nun, so wohl das Capital $a$ als die Anzahl der Jahre gegeben ist, so kann man diese Formel leicht auflößen nemlich durch die
+Logarithmen. Dann man darf nur den Logarithmus von dieser Formel suchen, welche zu 5 Proc. ist $(\frac{21}{20})^n\cdot a$. Da nun dieselbe
+ein Product ist von $(\frac{21}{20})^n$ und $a$, so ist ihr Logarithmus $=\lo(\frac{21}{20})^n+\lo a$. Da weiter $(\frac{21}{20})^n$ eine
+Potestät ist, so ist $\lo(\frac{21}{20})^n=n\lo\frac{21}{20}$. Dahero ist der Logarithmus von dem gesuchten Capital
+$=n\cdot\lo\frac{21}{20}+\lo a$. Es ist aber der Logarithmus des Bruchs $\frac{21}{20}=\lo 21-\lo 20$.
+
+\num{547.}
+
+Es sey nun das Capital = 1000 Rthl. und man fragt wie groß daßelbe nach 100 Jahren zu 5 p. C. seyn werde?
+
+Hier ist also $n=100$. Der Logarithmus von diesem gesuchten Capital wird nun seyn $=100\lo\frac{21}{20}+\lo 1000$, welcher folgender Gestalt
+berechnet wird
+\page[366]{346}
+\[\begin{array}{r@{\ }r@{}l}
+&\lo 21&{}=1\K3222193\\
+\text{subtr.}&\lo 20&{}=1\K3010300\\\cline{2-3}
+&\lo\frac{21}{20}&{}=0\K0211893\\
+\multicolumn{2}{r}{\text{multipl. mit 100}}\\\cline{2-3}
+&100\lo\frac{21}{20}&{}=2\K1189300\\
+\text{addirt}&\lo 1000&{}=3\K0000000\\\cline{2-3}
+&&\phantom{{}={}}5\K1189300
+\end{array}\]
+
+dieses ist der Logarithmus des gesuchten Capitals und die Zahl desselben wird also aus 6 Figuren bestehen und also heißen 131501 Rthlr.
+
+\num{548.}
+
+Ein Capital von 3452 Rthl. zu 6 Procento, wie groß wird dasselbe nach 64 Jahren?
+
+Hier ist also $a=3452$ und $n=64$. Also der Logarithmus des gesuchten Capitals $=64\lo\frac{53}{50}+\lo 3452$, welches also berechnet
+wird:\note{The product 64 $\cdot$ 0,0253059 is 1,6195776 and not 1,5195876. The slip is in the calculation, not only in the print, since the
+sum and the result follow from it: the sum should be 5,1576484 and the capital about 143763 Rthl., not 114198. In the copy scanned
+some of the figures concerned are marked by hand.}
+\[\begin{array}{r@{\ }r@{}l}
+&\lo 53&{}=1\K7242759\\
+\text{subtr.}&\lo 50&{}=1\K6989700\\\cline{2-3}
+&\lo\frac{53}{50}&{}=0\K0253059\\\cline{2-3}
+\text{mult. mit 64;}&64\lo\frac{53}{50}&{}=\text{\sic{$1\K5195876$}}\\
+&\lo 3452&{}=3\K5380708\\\cline{2-3}
+&&\phantom{{}={}}\text{\sic{$5\K0576584$}}
+\end{array}\]
+
+\noindent Also das gesuchte Capital = \sic{114198} Rthl.
+
+\num{\page[367]{347}549.}
+
+Wann die Anzahl der Jahre sehr groß ist, und weil damit der Logarithmus eines Bruchs multiplicirt werden muß, die Logarithmus in den Tabellen
+aber nur auf 7 Figuren berechnet worden, so könnte daraus ein mercklicher Fehler entstehen. Dahero muß der Logarithmus des Bruchs auf mehrere
+Figuren genommen werden wie aus folgendem Exempel zu ersehen: Ein Capital von einem Rthl. zu 5 pr. C. bleibt 500 Jahr lang stehen, da
+inzwischen die jährliche Zinse immer dazu geschlagen worden: Nun fragt sich wie groß dieses Capital nach 500 Jahren seyn werde?
+
+Hier ist also $a=1$ und $n=500$: also der Logarithmus des gesuchten Capitals $=500\lo\frac{21}{20}+\lo 1$, woraus diese Rechnung entspringt
+\[\begin{array}{r@{\ }r@{}l}
+&\lo 21&{}=1\K322219294733919\\
+\text{subtrahirt}&\lo 20&{}=1\K301029995663981\\\cline{2-3}
+&\lo\frac{21}{20}&{}=0\K021189299069938\\\cline{2-3}
+\multicolumn{2}{r}{\text{mult. mit 500 giebt}}&\phantom{{}={}}10\K594649534969000
+\end{array}\]
+
+\noindent dieses ist nun der Logarithmus des gesuchten Capitals, welches dahero selbsten seyn wird = 39323200000 Rthlr.
+
+\num{\page[368]{348}550.}
+
+Wann man aber jährlich zu dem Capital nicht nur die Interesse schlagen, sondern noch jährlich eine neue Summa $=b$ darzu legen wollte, so
+wird das gegenwärtige Capital alle Jahr anwachsen wie folget. Gegenwärtig hat man $a$;
+
+\smallskip
+\noindent\begin{tabular}{@{\quad}l@{ }l}
+nach 1 Jahr&$\frac{21}{20}a+b$\\[3pt]
+nach 2 Jahr&$(\frac{21}{20})^2a+\frac{21}{20}b+b$\\[3pt]
+nach 3 Jahr&$(\frac{21}{20})^3a+(\frac{21}{20})^2b+\frac{21}{20}b+b$\\[3pt]
+nach 4 Jahr&$(\frac{21}{20})^4a+(\frac{21}{20})^3b+(\frac{21}{20})^2b+\frac{21}{20}b+b$\\[3pt]
+nach $n$ Jahr&$(\frac{21}{20})^na+(\frac{21}{20})^{n-1}b+(\frac{21}{20})^{n-2}b+\ldots$\\[3pt]
+&\multicolumn{1}{r}{$\ldots+\frac{21}{20}b+b$}
+\end{tabular}
+\smallskip
+
+\noindent Dieses Capital besteht aus zwey Theilen, davon der erste $=(\frac{21}{20})^na$, der andere aber aus dieser Reihe rückwerts
+geschrieben $b+(\frac{21}{20})b+(\frac{21}{20})^2$\sic{$a$}${}+(\frac{21}{20})^3b+\ldots(\frac{21}{20})^{n-1}b$ besteht,\note{The third term
+should have $b$, not $a$, as in the lines above. In the fourth term the 1 of 21 has not printed.} welches eine Geometrische Progression ist,
+deren Nenner $=\frac{21}{20}$; Die Summe davon wird nun also gefunden:
+
+Man multiplicirt das letzte Glied $(\frac{21}{20})^{n-1}b$ mit dem Nenner $\frac{21}{20}$, so bekommt man $(\frac{21}{20})^nb$, davon
+subtrahirt man das erste Glied $b$, so bleibt $(\frac{21}{20})^nb-b$. Dieses muß durch 1 weniger als der Nenner ist dividirt werden, das ist
+durch $\frac1{20}$; dahero wird die Summe der obigen Progression \page[369]{349}$=20(\frac{21}{20})^nb-20b$; folglich wird das gesuchte
+Capital seyn:
+\[(\tfrac{21}{20})^na+20\cdot(\tfrac{21}{20})^nb-20b=(\tfrac{21}{20})^n\cdot(a+20b)-20b.\]
+
+\num{551.}
+
+Um nun dieses auszurechnen, so muß man das erste Glied $(\frac{21}{20})^n\,$\sic{$a$}$\,(a+20b)$\note{The $a$ before the bracket is too much:
+the term is $(\frac{21}{20})^n(a+20b)$, as in the formula above and in the logarithm that follows.} besonders betrachten und berechnen, welches
+geschieht, wann man den Logarithmus desselben sucht welcher ist $n\lo\frac{21}{20}+\lo(a+20b)$. Zu diesem sucht man in den Tabellen die
+gehörige Zahl, so hat man das erste Glied; davon subtrahirt man $20b$, so bekommt man das gesuchte Capital.
+
+\num{552.}
+
+Frage: Einer hat ein Capital von 1000 Rthl. zu 5 pr. C. ausstehen, wozu er jährlich außer den Zinsen noch 100 Rthl. hinzulegt, wie groß wird
+dieses Capital nach 25 Jahren seyn?
+
+Hier ist also $a=1000$; $b=100$; $n=25$; dahero wird die Rechnung stehen wie folget:
+\[\begin{array}{r@{}l}
+\lo\frac{21}{20}&{}=0\K021189299\\\hline
+\multicolumn{2}{c}{\text{multiplic. mit 25 giebt}}\\\hline
+25\lo\frac{21}{20}&{}=0\K5297324750
+\end{array}\]
+\page[370]{350}
+\[\begin{array}{r@{}l}
+&\phantom{{}={}}0\K5297324750\\
+\lo(a+20b)&{}=3\K4771213135\\\hline
+&\phantom{{}={}}4\K0068537885
+\end{array}\]
+
+Also ist der erste Theil 10159,1 Rthl. davon subtrahirt $20b=2000$, so ist das Capital nach 25 Jahren werth 8159,1 Rthl.
+
+\num{553.}
+
+Da nun das Capital immer größer wird und nach 25 Jahren auf $8159\frac1{10}$ Rthl. angewachsen, so kann man weiter fragen nach wie viel
+Jahren dasselbe bis auf 1000000 Rthl. anwachsen werde?
+
+Es sey $n$ diese Anzahl von Jahren, und weil $a=1000$, $b=100$ so wird nach $n$ Jahren das Capital seyn:
+
+$(\frac{21}{20})^n(3000)-2000$ dieses muß nun 1000000 Rthl. seyn, woraus diese Gleichung entspringt:
+\[3000(\tfrac{21}{20})^n-2000=1000000.\]
+
+Man addire beyderseyts 2000, so bekommt man
+\[3000(\tfrac{21}{20})^n=1002000.\]
+
+Man dividire beyderseits durch 3000 so hat man $(\frac{21}{20})^n=334$. Hiervon nehme man die Logarithmus, so hat man
+$n\cdot\lo\frac{21}{20}=\lo 334$. Hier dividirt man durch $\lo\frac{21}{20}$, so kommt
+$n=\dfrac{\lo 334}{\lo\frac{21}{20}}$. Nun aber ist $\lo 334=$ \page[371]{351}$2\K5237465$ und $\lo\frac{21}{20}=0\K0211893$; dahero wird
+$n=\frac{2\K5237465}{0\K0211893}$. Man multiplicire oben und unten mit 10000000, so kommt $n=\frac{25237465}{211893}$, das ist 119 Jahr 1 Monath
+7 Tage, und nach so langer Zeit wird das Capital anwachsen auf 1000000 Rthl.
+
+\num{554.}
+
+Wann aber anstatt, daß alle Jahr etwas zum Capital gelegt wird, etwas davon weggenommen wird, so man auf seinen Unterhalt verwendet, und diese
+Summe $=b$ gesetzt wird, so wird das zu 5 p. C. angelegte Capital $a$ folgender Gestalt fortgehen: Gegenwärtig ist es $a$:
+
+\smallskip
+\noindent\begin{tabular}{@{}l@{ }l}
+nach 1 Jahr&$\frac{21}{20}a-b$\\[3pt]
+nach 2 Jahren&$(\frac{21}{20})^2a-\frac{21}{20}b-b$\\[3pt]
+nach 3 Jahren&$(\frac{21}{20})^3a-(\frac{21}{20})^2b-\frac{21}{20}b-b$\\[3pt]
+nach $n$ Jahren&$(\frac{21}{20})^na-(\frac{21}{20})^{n-1}b-(\frac{21}{20})^{n-2}b\ \ldots$\\[3pt]
+&\multicolumn{1}{r}{$\ldots-(\frac{21}{20})b-b.$}
+\end{tabular}
+\smallskip
+
+\num{555.}
+
+Dasselbe wird uns also in zwey Stücken vorgelegt, das erste ist $(\frac{21}{20})^na$; davon wird subtrahirt diese Geometrische Progression
+rückwärts geschrieben \page[372]{352}$b+\frac{21}{20}b+(\frac{21}{20})^2b+\ldots$\sic{$(\frac{21}{20})^{n-1}$}.\note{The factor $b$ is left out
+in the last term.} Hiervon ist oben die Summe gefunden worden $=20(\frac{21}{20})^nb-20b$, welche von dem ersten $(\frac{21}{20})^na$
+subtrahirt, das nach $n$ Jahren gesuchte Capital giebt $(\frac{21}{20})^n(a-20b)+20b$
+
+\num{556.}
+
+Diese Formel hätte so gleich aus der vorigen geschloßen werden können. Dann da vorher jährlich $b$ addirt wurde, so wird nun jährlich $b$
+subtrahirt. Also darf man in der vorhergehenden Formel anstatt $+b$ nur $-b$ schreiben. Hier ist nun insonderheit zu mercken, daß wann $20b$
+größer ist, als $a$ so wird das erste Glied negativ und also das Capital immer kleiner; welches vor sich offenbahr ist, dann wann vom Capital
+jährlich mehr weggenommen wird, als der Zins beträgt, so muß dasselbe alle Jahr kleiner werden und endlich gar verschwinden; welches wir mit
+einem Exempel erläutern wollen.
+
+\num{557.}
+
+Einer hat ein Capital von 100000 Rthl. zu 5 pr. C. ausstehen; braucht alle Jahr zu seinem Unterhalt 6000 Rthl. welches mehr ist als das
+Interesse von 100000 Rthl. so nur 5000 Rthl. beträgt, dahero das Capital immer kleiner wird. Nun ist die Frage \page[373]{353}nach wie viel
+Jahren dasselbe gäntzlich verschwinden werde?
+
+Vor diese Anzahl Jahre setze man $n$, und da $a=100000$ Rthl. und $b=6000$, so wird nach $n$ Jahren das Capital seyn
+$=-20000(\frac{21}{20})^n+120000$ oder $120000-20000(\frac{21}{20})^n$. Also verschwindet das Capital wann $20000(\frac{21}{20})^n$ auf 120000
+anwächst, oder wann $20000(\frac{21}{20})^n=120000$. Man dividire durch 20000, so kommt $(\frac{21}{20})^n=6$. Man nehme die Logarithmus, so
+kommt $n\lo\frac{21}{20}=\lo 6$. Man dividire durch $\lo\frac{21}{20}$, so findet man
+$n=\dfrac{\lo 6}{\lo\frac{21}{20}}=\frac{0\K7781513}{0\K0211893}$, oder $n=\frac{7781513}{211893}$\note{The numerator of the last fraction is
+badly worn in the print; only 7, 815 and 3 can be made out. It is read after the fraction before it.} folglich wird $n=36$ Jahr 8 Monath 22
+Tage:\note{The quotient is 36,72379, that is 36 years 8 months and 20 or 21 days.} und nach so vieler Zeit wird es verschwinden.
+
+\num{558.}
+
+Hier ist noch nöthig zu zeigen, wie nach diesem Grund die Interessen auch vor eine kleinere Zeit als gantze Jahre berechnet werden können.
+Hierzu dient nun auch die oben gefundene Formel, daß ein Capital zu 5 pr. C. nach $n$ Jahren auf $(\frac{21}{20})^na$ anwächst, ist nun die
+Zeit kleiner als ein Jahr, so wird der Exponent $n$ ein Bruch und die \sic{Rechnuug} kann wie vorher durch Logarithmus gemacht werden. Sollte das
+Capital nach einem Tage gesucht werden, so muß man setzen \page[374]{354}$n=\frac1{365}$: will man es nach zwey Tagen wißen, so wird
+$n=\frac2{365}$ etc.
+
+\num{559.}
+
+Es sey das Capital $a=100000$ Rthl. zu 5 p. C. wie groß wird solches nach 8 Tagen seyn?
+
+Hier ist $a=100000$ und $n=\frac8{365}$; folglich wird das Capital seyn $(\frac{21}{20})^{\frac8{365}}\,100000$. Hiervon ist der Logarithmus
+$=\lo(\frac{21}{20})^{\frac8{365}}+\lo 100000=\frac8{365}\lo\frac{21}{20}+\lo 100000$. Nun aber ist $\lo\frac{21}{20}=0\K0211892$.
+
+\noindent\begin{tabular}{@{}l@{ }r}
+dieser mit $\frac8{365}$ multiplicirt giebt&0,0004644\\
+hierzu ad. $\lo 100000$ welcher ist&5,0000000\\\cline{2-2}
+&5,0004644
+\end{tabular}
+
+so erhält man den Logarithmus von dem Capital $=5\K0004644$. Folglich ist das Capital selbst 100107 Rthl. so daß in den ersten 8 Tagen das
+Interesse schon 107 Rthl. austrägt.
+
+\num{560.}
+
+Hierher gehören noch andere Fragen, welche darauf gehen, wann eine Summa Geld erst nach einigen Jahren verfällt wie viel dieselbe anjetzo werth
+sey. Hier ist zu betrachten, daß da 20 Rthl. über ein Jahr 21 Rthl. austragen, so sind hinwiederum 21 Rthl. die \page[375]{355}nach einem Jahr
+zahlbar sind, anjetzo nur 20 Rthl. werth. Wann also das nach einem Jahr verfallene Capital $a$ gesetzt wird, so ist desselben Werth
+$\frac{20}{21}a$. Um also zu finden wie viel das Capital $a$, so zu einer gewißen Zeit verfällt ein Jahr früher werth ist, so muß man daßelbe
+\sic{multiplicirten} mit $\frac{20}{21}$; zwey Jahr früher wird desselben Werth seyn $(\frac{20}{21})^2a$; drey Jahr früher ist dasselbe
+$(\frac{20}{21})^3a$ und überhaupt $n$ Jahr früher ist der Werth desselben $(\frac{20}{21})^na$.
+
+\num{561.}
+
+Einer genießt auf 5 Jahr lang eine jährliche Rente von 100 Rthl. dieselbe wollte er nun jetzt für baares Geld zu 5 pr. C. verkaufen, wie viel
+wird er dafür bekommen?
+
+\noindent für die 100 Rthl. welche verfallen\note{Exactly the five values are 95,238; 90,703; 86,384; 82,270; 78,353, and their sum is 432,948.
+The figures printed are each a little too large, by up to 0,002; their sum is right for them.}
+\begin{center}\begin{tabular}{l@{\quad}c@{\quad}c@{\quad}r}
+nach 1 Jahr&\multicolumn{2}{c}{bekommt er}&95,239\\
+nach 2 Jahren&"&"&90,704\\
+nach 3 Jahren&"&"&86,385\\
+nach 4 Jahren&"&"&82,272\\
+nach 5 Jahren&"&"&78,355\\\hline
+Summa aller 5 Jahren&"&"&432,955
+\end{tabular}\end{center}
+
+Also kan er vor diese Rente nicht mehr fordern als 432,955 Rthl. oder 432 Rthl. 22 gr. 11 Pf.
+
+\num{\page[376]{356}562.}
+
+Sollte aber eine Rente viel mehr Jahre lang dauren, so würde die Rechnung auf diese Art sehr mühsam werden, welche aber folgender Gestalt
+erleichtert werden kann:
+
+Es sey die jährliche Rente $=a$, welche jetzo schon anfängt und $n$ Jahre lang dauret, so wird dieselbe anjetzo werth seyn:
+\[a+\tfrac{20}{21}a+(\tfrac{20}{21})^2a+(\tfrac{20}{21})^3a+(\tfrac{20}{21})^4a+\ldots(\tfrac{20}{21})^na.\]
+
+Dieses ist nun eine Geometrische Progression deren Summe gefunden werden muß. Man multiplicirt also das letzte Glied mit dem Nenner, so hat man
+$(\frac{20}{21})^{n+1}a$; Davon das erste Glied subtrahirt, bleibt $(\frac{20}{21})^{n+1}a-a$; dieses muß mit dem Nenner weniger eins, das
+ist, mit $-\frac1{21}$ dividirt, oder welches gleich viel, mit $-21$ multiplicirt werden: dahero wird die gesuchte Summe seyn
+$=-21(\frac{20}{21})^{n+1}a+21a$, das ist $21a-21(\frac{20}{21})^{n+1}a$, wovon das letztere Glied, so subtrahirt werden soll, leicht durch
+Logarithmus berechnet werden kann.
+
+\begin{center}
+{\Large Ende des ersten Theils}\\[4pt]
+{\large und des dritten Abschnitts von den Verhältnißen und Proportionen.}
+\end{center}
+\end{document}
