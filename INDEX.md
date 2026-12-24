@@ -158,6 +158,8 @@
 | [182](transcripts/E182/E182.tex) | Lettre de M. Euler à M. Merain | Mémoires de l'académie des sciences de Berlin [6] (1750), 1752 | 520–532 | Claude (API), 2026-12-22 | 14 | 3 |
 | [183](transcripts/E183/E183.tex) | Part of a letter to the Rev. Mr. Caspar Wetstein, concerning the gradual approach of the Earth to the Sun | Phil. Trans. (1752) | 203–205 | Claude, 2026-12-22 | 0 | 0 |
 | [184](transcripts/E184/E184.tex) | Part of a Letter from Mr. Professor Euler to the Reverend Mr. Wetstein, concerning the Contraction of the Orbits of the Planets | Phil. Trans. 46 (1749–1750) | 356–359 | Claude, 2026-12-22 | 0 | 0 |
+| [188](transcripts/E188/E188.tex) | Methodus aequationes differentiales altiorum graduum integrandi ulterius promota | Novi Comm. Acad. Petrop. 3 (1753) | 3–35 | Claude, 2026-12-24 | 27 | 0 |
+| [189](transcripts/E189/E189.tex) | De serierum determinatione seu nova methodus inveniendi terminos generales serierum | Novi Comm. Acad. Petrop. 3 (1753) | 36–85 | Claude, 2026-12-24 | 35 | 2 |
 | [190](transcripts/E190/E190.tex) | Consideratio quarumdam serierum, quae singularibus proprietatibus sunt praeditae | Novi Comment. Acad. Petrop. 3 (1750/1), 1753 | 86–108 | Claude (API), 2026-12-22 | 18 | 12 |
 | [191](transcripts/E191/E191.tex) | De partitione numerorum | Novi Comm. Acad. Petrop. 3 (1753) | 125–169 | Claude, 2026-12-24 | 41 | 4 |
 | [192](transcripts/E192/E192.tex) | Solutio problematis geometrici | Novi Comment. Acad. Petrop. 3 (1753) | 224–Tab. IV | Claude (API), 2026-12-22 | 6 | 1 |
