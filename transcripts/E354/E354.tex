@@ -1,0 +1,886 @@
+% Transcription — Leonhard Euler, E354, « Recherches sur les moyens de diminuer ou de réduire même à rien la confusion causée par
+% l'ouverture des verres », Mémoires de l'académie des sciences de Berlin 17 (1761, publ. 1768), pp. 147–180;
+% Opera Omnia III.7, pp. 35–63.
+% From the scan of the original printing: Euler Archive, https://scholarlycommons.pacific.edu/euler-works/354/
+% (archives/E354.pdf, 34 PDF pages: PDF p. n = p. n+146, no page missing). The plate (figures 1, 5, 6, 7) is not in the scan.
+% Pass: Claude, 2026-12-24 — first pass, unchecked against the scan by a human.
+% Normalised: long s; words broken across lines and pages joined; the two forms of the letter beta (β and ϐ) as β; the points of
+% the figures and the capitals of the formulas are upright, as printed; brackets of a formula that are opened large and closed small
+% are made equal, brackets left out are supplied. Signatures and catchwords are not transcribed. Margin references to the plate in notes.
+% Scan: worn, the thin italic a and b often broken; they are read by the calculation where the print does not show them. In §. 24
+% two digits of the third lens (0,32038 and 2,73293) are broken; the same numbers stand clear in §. 25.
+% Checked (sympy, exactly, and numerically): every formula and every number of §§. 1–41 except the formulas of confusion on p. 180,
+% which depend on E353; an exact ray tracing for a single lens (0,93819) and for the double lens of the note on p. 158.
+% Not checked: the references to the preceding memoir (E353); the figures; the Opera Omnia text.
+% Slips that seem Euler's own:
+% – p. 173 (and 175–179): the coefficient for four lenses, 1 – (ν+3)(1–A)(1–B)(1–C)(1–D), lacks a term: from his own sum it is
+%   1 – (ν+3)[(1–A)(1–B)(1–C)(1–D) – ABCD]. So §. 37 is false in general, -0,02284 in §. 39 should be -0,01022, and the quadruple lenses
+%   of §. 40 do not make the coefficient vanish (0,0103 is left).
+% – p. 158, §. 15: that two lenses can never destroy the diffusion (β positive) holds only for lenses which each have their own best
+%   figure; a counterexample is in the note.
+% – pp. 164–169: the root 1,33966 should be 1,33977; p. 165: 1,47828 should be 1,47688; both are used in the tables of §§. 23–31.
+% – p. 177: 0,00715 for 0,00707; p. 178: 3,96235 twice for 3,98235.
+% – p. 169, §. 32: the first lens is said to be concave where it is the second; p. 170, §. 33: "plus petit" for "plus grand".
+% Misprints kept with sic, with a note: pp. 148, 150, 152, 154, 156, 160, 161, 162, 165, 167, 168, 172, 173, 174, 179.
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\babelprovide[import]{french}
+\renewcommand{\note}[1]{\footnote{\foreignlanguage{english}{\textit{#1}}}}
+\enestrom{354}
+\worktitle{Recherches sur les moyens de diminuer ou de réduire même à rien la confusion causée par l'ouverture des verres}
+\source{Mémoires de l'académie des sciences de Berlin 17 (1768)}
+\pages{147}{180}
+% the capitals of the formulas are upright, as in the print
+\count255=`\A
+\loop
+  \mathcode\count255=\numexpr"7000+\count255\relax
+  \ifnum\count255<`\Z \advance\count255 1
+\repeat
+\newcommand{\prob}[1]{\begin{center}{\large PROBLEME #1.}\end{center}}
+\newcommand{\sol}{\begin{center}\textit{SOLUTION.}\end{center}}
+\newcommand{\cor}[1]{\begin{center}\textsc{Corollaire} #1.\end{center}}
+\newcommand{\dnote}[1]{\footnotetext{\foreignlanguage{english}{\textit{#1}}}}% a note to a display, called there by \footnotemark
+\newcommand{\facename}{face}
+% a verre triple: number, section, its three lenses
+\newcommand{\triple}[3]{\begin{center}#1. \textsc{Verre Triple.}\end{center}
+\noindent #2.\nopagebreak
+\[ \begin{array}{lc@{\ ;\ \ }c}
+& \multicolumn{2}{c}{\text{Rayon de la \facename}}\\
+\text{du verre} & \multicolumn{1}{c}{\text{antérieure}} & #3
+\end{array} \]}
+\newcommand{\lens}[3]{\text{#1} & \dfrac{a\alpha}{#2} & \dfrac{a\alpha}{#3}}
+\allowdisplaybreaks
+\raggedbottom
+\emergencystretch=3em
+\begin{document}
+\selectlanguage{french}
+
+\page[1]{147}
+\begin{center}{\Large RECHERCHES}\\[2pt]
+{\large SUR LES MOYENS}\\[2pt] DE\\[2pt]
+{\large DIMINUER OU DE RÉDUIRE MEME A' RIEN}\\[2pt]
+LA CONFUSION CAUSÉE PAR L'OUVERTURE\\[2pt] DES VERRES.\\[6pt]
+{\large PAR M. EULER.}\end{center}
+
+\begin{center}1.\end{center}
+
+Dans mon Mémoire précédent\note{E353, which stands before this memoir in the same volume. In the margin: Planche Fig. 1.} sur la confusion des verres
+dioptriques causée par leur ouverture, les premieres recherches rouloient sur l'espace de diffusion $FG$, qui est produit par un verre
+quelconque $PP$, qui représente en $F$ l'image du point lumineux $E$ par les rayons, qui passent par le milieu du verre. J'y ai
+considéré d'abord comme données tant la distance du point lumineux $E$ devant le verre $AE = a$, que la distance de l'image principale
+$F$ derriere le verre $BF = \alpha$: ensuite j'ai remarqué que cette représentation peut être produite par une infinité de verres, dont
+j'ai déterminé la figure des deux faces $PAP$ \& $PBP$, en sorte que posant le rayon de courbure de la face antérieure $PAP = f$, \&
+celui de la face postérieure $PBP = g$, ces deux rayons doivent avoir les grandeurs suivantes en négligeant l'epaisseur du verre
+\[ f = \frac{(n-1)a\alpha}{\nu(a+\alpha)} \quad\&\quad g = \frac{(n-1)a\alpha}{\mu(a+\alpha)}, \]
+où $n$ est $= \frac{31}{20}$, \& $\mu$ \& $\nu$ sont deux nombres pris à volonté, en sorte que $\mu + \nu = 1$.
+
+\page[2]{148}2. Ensuite, pour trouver l'espace de diffusion $FG$, que ce verre produit à cause de son ouverture, je pose le demi-diametre de
+son ouverture $= x$, \& pour abréger soit $\sic{\nu\alpha} - \mu\alpha = A$.\note{Read $\nu a - \mu\alpha = A$, as on p.~150.} Cela posé,
+j'ai trouvé que l'espace de diffusion sera
+\[ FG = \frac{(a+\alpha)xx}{2n(n-1)^2a^3\alpha}\bigl(n^3(aa - a\alpha + \alpha\alpha) - n(2n+1)(a-\alpha)A + (n+2)A^2\bigr), \]
+lequel devient le plus petit, si l'on prend $A = \dfrac{n(2n+1)(a-\alpha)}{2(n+2)}$, d'où il s'ensuit:
+\[ \mu = \frac{n(2n+1)\alpha + (4+n-2nn)a}{2(n+2)(a+\alpha)} \quad\&\quad \nu = \frac{n(2n+1)a + (4+n-2nn)\alpha}{2(n+2)(a+\alpha)}. \]
+Or ces valeurs étant substituées donnent
+\[ f = \frac{2(n-1)(n+2)a\alpha}{n(2n+1)a + (4+n-2nn)\alpha} \quad\&\quad
+g = \frac{2(n-1)(n+2)a\alpha\sic{)}}{n(2n+1)\alpha + (4+n-2nn)a},\footnotemark \]\dnote{A bracket too many in the numerator of $g$.}
+\& alors l'espace de diffusion le plus petit sera:
+\[ FG = \frac{n(a+\alpha)xx}{8(n+2)(n-1)^2a^3\alpha}\bigl((4n-1)(a+\alpha)^2 + 4(n-1)^2a\alpha\bigr). \]
+
+3. Il n'est donc pas possible de rendre cet espace de diffusion plus petit, que lorsqu'on donne aux faces du verre les courbures que je
+viens d'indiquer; \& puisqu'il est très important, dans tous les instrumens dioptriques, de donner aux verres la figure qui produise le
+moindre espace de diffusion par rapport à leur ouverture, cette figure que j'ai assignée, sera celle qu'on doit tâcher de donner à tous
+les verres. Mais on peut combiner deux ou plusieurs verres en sorte que, tant dans la Théorie que dans la pratique, on les puisse
+regarder comme un verre simple, pourvu que les épaisseurs de ces verres prises ensemble soient encore assès petites, pour qu'on les
+puisse négliger à l'égard des autres quantités qui entrent dans le calcul. Je me propose donc de chercher l'espace de diffusion qui
+convient à de tels verres \page[3]{149}composés, pour voir s'il n'est pas possible de joindre en sorte deux ou plusieurs verres, que
+l'espace de diffusion devienne encore plus petit, que dans le cas d'un verre simple; ce qui fourniroit sans doute les moyens les plus
+surs pour porter les verres à un plus haut dégré de perfection.
+
+4. Or je ferai voir, qu'en combinant deux ou plusieurs verres ensemble, on peut non seulement très considérablement diminuer l'espace de
+diffusion, mais aussi le réduire souvent absolument à rien. Pour entreprendre cette recherche, je commencerai par la combinaison de deux
+verres, \& leur supposant d'abord une figure quelconque, pour satisfaire aux deux distances proposées tant du point lumineux $E$ que de
+son image principale, je chercherai l'espace de diffusion; en suite j'enseignerai, quelles figures on doit donner à ces deux verres, pour
+que l'espace de diffusion devienne le plus petit, d'où je tirerai la construction des verres composés de deux, qui sera la plus parfaite.
+Ensuite je traiterai de la même maniere les verres qui seront composés de trois ou quatre, pour en tirer tous les avantages pour la
+construction tant des Télescopes que des Microscopes.
+
+\prob{I}
+
+5. \textit{Lorsque deux verres étant joints ensemble en $A$ représentent le point lumineux $E$, par l'image principale en $G$, trouver
+l'espace de diffusion qui répond à leur ouverture.}\note{In the margin: Fig. 5.}
+
+\sol
+
+Considérons d'abord les deux verres comme éloignés l'un de l'autre de l'intervalle $AB$, pour avoir le cas traité dans le septieme
+probleme du Mémoire précédent, \& posant les distances
+\[ EA = a,\ AF = \alpha,\ FB = b,\ \&\ AG = \beta, \]
+nous aurons la distance de foyer du premier verre $p = \dfrac{a\alpha}{a+\alpha}$, \& celle de l'autre $q = \dfrac{b\beta}{b+\beta}$, \&
+l'espace de diffusion
+\page[4]{150}
+\[ Gg = \frac{\beta\beta}{bb}\cdot\frac{xx}{aap}(Naa - \mathfrak{L}a\alpha + M\alpha\alpha) + \frac{xx}{\alpha\alpha q}(N'bb - \mathfrak{L}'b\beta + M'\beta\beta). \]
+Mais introduisons plutôt la forme employée cy-dessus, \& soyent $f$, $g$, les rayons des faces du premier verre $PP$, \& $f'$, $g'$, ceux
+de l'autre $QQ$; de sorte que nous ayons:
+\begin{gather*}
+f = \frac{(n-1)a\alpha}{\nu(a+\alpha)};\quad g = \frac{(n-1)a\alpha}{\mu(a+\alpha)}.\\
+f' = \frac{(n-1)b\beta}{\nu'(b+\beta)};\quad g' = \frac{(n-1)b\beta}{\mu'(b+\beta)},
+\end{gather*}
+prenant $\mu + \nu = 1$ \& $\mu' + \nu' = 1$. Soit ensuite $\nu a - \mu\alpha = A$, \& $\nu'b - \sic{\mu'b} = B$,\note{Read
+$\nu'b - \mu'\beta = B$; so it is used in §.~9.} \& marquant par $x$ le demi-diametre de l'ouverture du verre $PP$, l'espace de diffusion sera
+\begin{align*}
+Gg = {}&\frac{\beta\beta}{bb}\cdot\frac{(a+\alpha)xx}{2n(n-1)^2a^3\alpha}\bigl(n^3(aa - a\alpha + \alpha\alpha) - n(2n+1)\sic{(a+\alpha)}A + (n+2)AA\bigr)\\
+&+ \frac{\supplied{(}b+\beta)xx}{2n(n-1)^2\alpha\alpha b\beta}\bigl(n^3(bb - b\beta + \beta\beta) - n(2n+1)(b-\beta)B + (n+2)BB\bigr).\footnotemark
+\end{align*}\dnote{In the first line read $(a-\alpha)A$, as in §.~2 and in the next formula.}
+
+Faisons maintenant évanouir la distance des verres $AB = \alpha + b$, \& posons $b = -\alpha$, \& dans ce cas l'espace de diffusion sera:
+\begin{align*}
+Gg = {}&\frac{(a+\alpha)\beta\beta xx}{2n(n-1)^2a^3\alpha^3}\bigl(n^3(aa - a\alpha + \alpha\alpha) - n(2n+1)(a-\alpha)A + (n+2)AA\bigr)\\
+&+ \frac{(\alpha-\beta)xx}{2n(n-1)^2\alpha^3\beta}\bigl(n^3(\alpha\alpha + \alpha\beta + \beta\beta) + n(2n+1)(\alpha+\beta)B + (n+2)BB\bigr).
+\end{align*}
+
+Les quantités qui nous sont ici préscrites, sont 1°. la distance de l'objet devant le verre $AE = a$, \& la distance de l'image principale
+derriere le verre, qui est $= \beta$; de sorte que nous ayons encore dans le calcul trois quantités arbitraires $\alpha$, $A$, \& $B$, qui
+recevant une infinité de déterminations, il y aura une infinité de combinaisons de deux verres, qui étant posés en $A$ représentent l'image
+principale de l'objet $E$, \page[5]{151}au même point $G$: Mais l'espace de diffusion $Gg$ dépend principalement des valeurs arbitraires
+$\alpha$, $A$, $B$.
+
+\cor{1}
+
+6. Si l'on prenoit $\alpha = \beta$, ou $b + \beta = 0$, le second verre deviendroit plan des deux côtés, \& ne changeroit rien dans la
+réfraction du premier verre. Nous aurions donc le cas d'un seul verre expliqué cy-dessus, \& l'espace de diffusion seroit le même que j'y
+ai rapporté.
+
+\cor{2}
+
+7. Nous parviendrons encore au cas d'un seul verre en prenant $\alpha = -a$; car alors le premier verre $PP$ deviendra plan des deux
+côtés: \& l'espace de diffusion sera déterminé par le seul verre second par la formule rapportée cy-dessus.
+
+\cor{3}
+
+8. Si l'on prenoit $\alpha$ fort petit, il est évident que l'espace de diffusion deviendroit fort grand, puisque le cube de $\alpha$ se
+trouve dans le dénominateur. Il n'est donc pas avantageux de prendre $\alpha < \beta$, car, quoique le second membre de notre expression
+devienne négatif, le premier en devient d'autant plus grand.
+
+\cor{4}
+
+9. Or posons $\alpha = \infty$, \& à cause de $A = -\mu\alpha$ \& $B = -\nu'\alpha$, l'expression pour l'espace de diffusion deviendra
+\begin{align*}
+Gg = {}&\frac{\beta\beta xx}{2n(n-1)^2a^3}\bigl(n^3 - n(2n+1)\mu + (n+2)\mu\mu\bigr),\\
+&+ \frac{xx}{2n(n-1)^2\beta}\bigl(n^3 - n(2n+1)\nu' + (n+2)\nu'\nu'\bigr),
+\end{align*}
+laquelle sera la plus petite, quand on prendra les nombres $\mu$ \& $\nu'$ tels, que l'un \& l'autre membre séparément obtienne la plus
+petite valeur; puisque aucun ne sauroit devenir négatif.
+
+\page[6]{152}\prob{II}
+
+10. \textit{Trouver la figure des deux verres, qui étant joints ensemble en $A$ représentent l'image principale du point $E$ en $G$, \& qui
+produisent en même tems le plus petit espace de diffusion $G\mathrm{g}$.}
+
+\sol
+
+Ayant déterminé dans le probleme précédent en général l'espace de diffusion $Gg$, de quelque figure que soient les deux verres, nous
+n'avons qu'à considérer l'expression qui y a été trouvée. Elle est composée de deux membres, \& renferme trois quantités arbitraires
+$\alpha$, $A$ \& $B$, qui ne dépendent point l'une de l'autre: d'où il est d'abord clair, qu'on peut séparément chercher les valeurs de
+$A$ \& de $B$, qui rendent cette expression la plus petite. Or cette détermination nous montre que chaque verre doit séparément avoir la
+figure la plus avantageuse, que j'ai décrite cy-dessus. Savoir le verre $PP$ doit avoir une telle figure, qu'il soit
+\begin{gather*}
+f = \frac{2(n-1)(n+2)a\alpha}{n(2n+1)a + (4+n-2nn)\alpha};\quad g = \frac{2(n-1)(n+2)a\alpha}{n(2n+1)\alpha + (4+n-2nn)\sic{\alpha}},\footnotemark\\
+f' = \frac{2(n-1)(n+2)b\beta}{n(2n+1)b + (4+n-2nn)\beta};\quad g' = \frac{2(n-1)(n+2)b\beta}{n(2n+1)\beta + (4+n-2nn)b},
+\end{gather*}\dnote{In $g$ read $(4+n-2nn)a$, as in §.~2.}
+où il faut remarquer qu'il est $b = -\alpha$: Alors l'espace de diffusion sera exprimé en sorte
+\begin{align*}
+Gg = {}&\frac{n(a+\alpha)\beta\beta xx}{8(n+2)(n-1)^2a^3\alpha^3}\bigl((4n-1)(a+\alpha)^2 + 4(n-1)^2a\alpha\bigr)\\
+&+ \frac{n(\alpha-\beta)xx}{8(n+2)(n-1)^2\alpha^3\beta}\bigl((4n-1)(\alpha-\beta)^2 - 4(n-1)^2\alpha\beta\bigr),
+\end{align*}
+\& maintenant il s'agit encore de déterminer la quantité $\alpha$ en sorte que cette expression devienne la plus petite.
+
+Pour abréger cette formule, posons suivant le §. 47 du Mém. précédent
+\page[7]{153}
+\[ \mu = 0{,}93819 \quad\&\quad \nu = 0{,}23269, \]
+sans confondre ces lettres avec celles qui sont employées au commencement; \& l'espace de diffusion sera
+\begin{align*}
+Gg = {}&\frac{\mu\beta\beta xx(a+\alpha)}{a^3\alpha^3}\bigl((a+\alpha)^2 + \nu a\alpha\bigr)\\
+&+ \frac{\mu xx(\alpha-\beta)}{\alpha^3\beta}\bigl((b+\beta)^2 + \nu b\beta\bigr),\ \text{ou}\\
+Gg = {}&\mu xx\biggl(\frac{\beta\beta(a+\alpha)^3}{a^3\alpha^3} + \frac{\nu\beta\beta(a+\alpha)}{aa\alpha\alpha} + \frac{(\alpha-\beta)^3}{\alpha^3\beta}
+- \frac{\nu(\alpha-\beta\supplied{)}}{\alpha\alpha}\biggr)
+\end{align*}
+
+Il faut donc déterminer $\alpha$ en sorte que cette quantité développée devienne un \textit{minimum}
+\[ \frac{\beta\beta}{a^3} + \frac{3\beta\beta}{aa\alpha} + \frac{3\beta\beta}{a\alpha\alpha} + \frac{1}{\beta} - \frac{3}{\alpha} + \frac{3\beta}{\alpha\alpha}
++ \nu\biggl(\frac{\beta\beta}{aa\alpha} + \frac{\beta\beta}{a\alpha\alpha} - \frac{1}{\alpha} + \frac{\beta}{\alpha\alpha}\biggr), \]
+d'où par la différentiation résulte cette équation:
+\[ \frac{-3\beta\beta}{aa\alpha\alpha} - \frac{6\beta\beta}{a\alpha^3} + \frac{3}{\alpha\alpha} - \frac{6\beta}{\alpha^3}
++ \nu\biggl(\frac{-\beta\beta}{aa\alpha\alpha} - \frac{2\beta\beta}{a\alpha^3} + \frac{1}{\alpha\alpha} - \frac{2\beta}{\alpha^3}\biggr) = 0, \]
+qui étant divisée par $\nu + 3$, donne
+\begin{gather*}
+\frac{1}{\alpha\alpha}\Bigl(1 - \frac{\beta\beta}{aa}\Bigr) = \frac{2\beta}{\alpha^3}\Bigl(1 + \frac{\beta}{a}\Bigr),\ \text{ou}\\
+\alpha\Bigl(1 - \frac{\beta}{a}\Bigr) = 2\beta,\ \text{de sorte que}\ \alpha = \frac{2a\beta}{a-\beta}.
+\end{gather*}
+De là nous aurons: $a + \alpha = \dfrac{a(a+\beta)}{a-\beta}$, $\alpha - \beta = \dfrac{\beta(a+\beta)}{a-\beta}$, \& partant
+$\dfrac{a\alpha}{a+\alpha} = p = \dfrac{2a\beta}{a+\beta}$; $\dfrac{\alpha\beta}{\alpha-\beta} = \dfrac{2a\beta}{a+\beta} = q$.
+
+\noindent Or puisque $\dfrac{1}{\alpha} = \dfrac{1}{2\beta} - \dfrac{1}{2a}$; la quantité, par laquelle $\mu xx$ est multipliée sera
+\page[8]{154}
+\begin{align*}
+&\frac{\beta\beta}{a^3} + \frac{3\beta}{2aa} - \frac{3\beta\beta}{2a^3} + \frac{3}{4a} - \frac{3\beta}{2aa} + \frac{3\beta\beta}{4a^3} + \frac{1}{\beta} - \frac{3}{2\beta} + \frac{3}{2a}\\
+&+ \frac{3}{4\beta} - \frac{3}{2a} + \frac{3\beta}{4aa}\\
+&+ \nu\biggl(\frac{\beta}{2aa} - \frac{\beta\beta}{2a^3} + \frac{1}{4a} - \frac{\beta}{2aa} + \frac{\beta\beta}{\sic{4a^2}} - \frac{1}{2\beta} + \frac{1}{2a} + \frac{1}{4\beta} - \frac{1}{2a} + \frac{\beta}{4aa}\biggr)\footnotemark
+\end{align*}\dnote{Read $4a^3$ for $4a^2$.}
+qui se réduit à:
+\[ \frac{\beta\beta}{4a^3} + \frac{3\beta}{4aa} + \frac{1}{4\beta} + \frac{3}{4a} + \nu\biggl(\frac{1}{4a} - \frac{1}{4\beta} + \frac{\beta}{4aa} - \frac{\beta\beta}{4a^3}\biggr), \]
+ou bien à
+\[ \frac{(a+\beta)^3}{4a^3\beta} - \frac{\nu(a+\beta)(aa - 2a\beta + \beta\beta)}{4a^3\beta}, \]
+\& partant l'espace de diffusion sera:
+\[ Gg = \frac{\mu(a+\beta)xx}{4a^3\beta}\bigl((a+\beta)^2 - \nu(a-\beta)^2\bigr). \]
+Mais, puisque $(a-\beta)^2 = (a+\beta)^2 - 4a\beta$, il sera
+\[ Gg = \frac{\mu(a+\beta)xx}{a^3\beta}\Bigl(\frac{1-\nu}{4}(a+\beta)^2 + \nu a\beta\Bigr). \]
+Or, posant $1{,}62740 = \sigma$, \& $0{,}19078 = \tau$, nous avons
+\[ \frac1f = \frac{\sigma}{\alpha} + \frac{\tau}{a};\ \frac1g = \frac{\sigma}{a} + \frac{\tau}{\alpha};\
+\frac{1}{f'} = \frac{\sigma}{\beta} - \frac{\tau}{\alpha};\ \frac{1}{g'} = \frac{\uncertain{-\sigma}}{\alpha} + \frac{\tau}{\beta}.\footnotemark \]\dnote{Of
+the sign before $\sigma$ only a dot is left; the calculation asks for the minus.}
+Donc, à cause de $\dfrac{1}{\alpha} = \dfrac{1}{2\beta} - \dfrac{1}{2a}$, nous aurons pour les rayons des faces de nos deux verres à joindre
+\[ \frac1f = \frac{\sigma}{2\beta} + \frac{2\tau-\sigma}{2a};\ \frac1g = \frac{2\sigma-\tau}{2a} + \frac{\tau}{2\beta};\
+\frac{1}{f'} = \frac{2\sigma-\tau}{2\beta} + \frac{\tau}{2a};\ \frac{1}{g'} = \frac{\sigma}{2a} + \frac{2\tau-\sigma}{2\beta}, \]
+\page[9]{155}ou
+\begin{gather*}
+f = \frac{2a\beta}{\sigma a + (2\tau-\sigma)\beta};\quad g = \frac{2a\beta}{\tau a + (2\sigma-\tau)\beta};\\
+f' = \frac{2a\beta}{\tau\beta + (2\sigma-\tau)a};\quad g' = \frac{2a\beta}{\sigma\beta + (2\tau-\sigma)a}.
+\end{gather*}
+
+\cor{1}
+
+11. Donc, si la distance de l'objet au verre est $= a$, \& la distance de l'image derriere le verre $= \alpha$, qui est nommée $\beta$
+dans la solution, le verre composé de deux, qui produit le moindre espace de diffusion, doit être formé en sorte qu'il soit
+\[ \begin{array}{lc@{\ ;\ }c}
+& \multicolumn{2}{c}{\text{le rayon de sa face}}\\
+& \multicolumn{1}{c}{\text{antérieure}} & \text{postérieure}\\[4pt]
+\text{pour le premier verre} & \dfrac{2a\alpha}{1{,}62740\,a - 1{,}24584\,\alpha} & \dfrac{2a\alpha}{0{,}19078\,a + 3{,}06402\,\alpha}\\[12pt]
+\text{pour le second verre} & \dfrac{2a\alpha}{0{,}19078\,\alpha + 3{,}06402\,a} & \dfrac{2a\alpha}{1{,}62740\,\alpha - 1{,}24584\,a}
+\end{array} \]
+\& alors, le demi-diametre de l'ouverture étant $= x$, l'espace de diffusion sera:
+\begin{gather*}
+\frac{\mu(a+\alpha)xx}{a^3\alpha}\Bigl(\frac{1-\nu}{4}(a+\alpha)^2 + \nu a\alpha\Bigr)\ \text{ou puisque}\ \nu = 0{,}23269\\
+\frac{\mu(a+\alpha)xx}{a^3\alpha}\bigl(0{,}19183(a+\alpha)^2 + \nu a\alpha\bigr).
+\end{gather*}
+
+\cor{2}
+
+12. Mais, pour les mêmes distances $a$ \& $\alpha$, si l'on n'employoit qu'un verre simple, qui produisit le moindre espace de diffusion,
+en prenant
+\[ \begin{array}{lc@{\ ;\ }c}
+& \multicolumn{2}{c}{\text{le rayon de la face}}\\
+& \multicolumn{1}{c}{\text{antérieure}} & \text{postérieure}\\[4pt]
+\text{de ce verre} & \dfrac{a\alpha}{1{,}62740\,a + 0{,}19078\,\alpha} & \dfrac{a\alpha}{1{,}62740\,\alpha + 0{,}19078\,a},
+\end{array} \]
+\page[10]{156}l'espace de diffusion sera
+\[ \frac{\mu(a+\alpha)xx}{a^3\alpha}\bigl((a+\alpha)^2 + \nu a\alpha\bigr), \]
+d'où l'on voit qu'en employant le verre double, la confusion est très considérablement diminuée.
+
+\cor{3}
+
+13. Il est remarquable que les deux verres, qui joints ensemble produisent la moindre confusion, doivent avoir la même distance de foyer,
+qui est double de celle qui convient à un verre simple, qui représenteroit l'objet au même endroit.
+
+\begin{center}\textit{SCHOLIE I.}\end{center}
+
+14. Pour rendre la recherche du \textit{minimum} plus aisée, il sera à propos de comparer d'abord ensemble les distances de nos deux
+verres. Posons donc $\dfrac{a\alpha}{a+\alpha} = \dfrac{u\alpha\beta}{\alpha-\beta}$, \& nous aurons
+$\alpha = \dfrac{(1+u)a\beta}{a-u\beta}$; de là $a + \alpha = \dfrac{a(a+\beta)}{a-u\beta}$; d'où il suit
+$\dfrac{a\alpha}{a+\alpha} = \dfrac{(1+u)a\beta}{a+\beta}$ \& $\dfrac{\alpha\beta}{\alpha-\beta} = \dfrac{(1+u)a\beta}{u(a+\beta)}$.
+
+Or l'expression pour l'espace de diffusion étant réduite à cette forme
+\begin{align*}
+&+ \frac{\mu\beta\beta xx(a+\alpha)}{a\alpha}\biggl(\frac{(a+\alpha)^2}{aa\alpha\alpha} + \frac{\nu}{a\alpha}\biggr),\\
+&+ \frac{\mu\beta\beta xx(\sic{a}-\beta)}{\sic{a}\beta}\biggl(\frac{(\alpha-\beta)^2}{\alpha\alpha\beta\beta} - \frac{\nu}{\alpha\beta}\biggr),\footnotemark
+\end{align*}\dnote{Read $\dfrac{\mu\beta\beta xx(\alpha-\beta)}{\alpha\beta}$.}
+notre substitution donne
+\[ \frac{\mu\beta xx(a+\beta)}{(1+u)a}\biggl(\frac{(a+\beta)^2}{(1+u)^2aa\beta\beta} + \frac{\nu(a-u\beta)}{(1+u)aa\beta}\biggr) \]
+\page[11]{157}
+\[ + \frac{\mu\beta xx\cdot u(a+\beta)}{(1+u)a}\biggl(\frac{uu(a+\beta)^2}{(1+u)^2aa\beta\beta} - \frac{\nu(a-u\beta)}{(1+u)a\beta\beta}\biggr), \]
+qui se réduit à
+\[ \frac{\mu xx(a+\beta)}{a^3\beta}\biggl(\frac{(1+u^3)(a+\beta)^2}{(1+u)^3} + \frac{\nu(a-u\beta)(\beta-ua)}{(1+u)^2}\biggr): \]
+Il faut donc chercher $u$, pour que cette quantité
+\[ \frac{(1-u+uu)(a+\beta)^2 + \nu(a-u\beta)(\beta-ua)}{(1+u)^2}, \]
+devienne un \textit{minimum}; or cette recherche demeure la même, quoique nous ajoutions à cette quantité une constante quelconque:
+soutrayons donc $\nu a\beta$, pour avoir cette formule à rendre un \textit{minimum}:
+\[ \frac{(1-u+uu)(a+\beta)^2 - \nu u(a+\beta)^2}{(1+u)^2}, \]
+ou, en divisant par $(a+\beta)^2$ celle-cy:
+\[ \frac{1-u+uu-\nu u}{(1+u)^2} = 1 - \frac{(\nu+3)u}{(1+u)^2}. \]
+Tout revient donc à rendre un \textit{maximum} cette formule $\dfrac{u}{(1+u)^2}$, ce qui arrive évidemment en prenant $u = 1$, tout comme
+nous l'avons trouvé.
+
+\begin{center}\textit{SCHOLIE II.}\end{center}
+
+15. On peut encore plus promtement arriver à ce \textit{minimum} en remarquant que
+$(a-u\beta)(\beta-ua) = -u(a+\beta)^2 + (1+u)^2a\beta$, d'où l'espace de diffusion devient exprimé en sorte:
+\[ \frac{\mu xx(a+\beta)}{a^3\beta}\Bigl(\frac{1-(\nu+1)u+uu}{(1+u)^2}(a+\beta)^2 + \nu a\beta\Bigr). \]
+Or, si l'on n'employoit qu'un seul verre, l'espace de diffusion seroit:
+\page[12]{158}
+\[ \frac{\mu xx(a+\beta)}{a^3\beta}\bigl((a+\beta)^2 + \nu a\beta\bigr), \]
+d'où l'on voit qu'en joignant deux verres, l'espace de diffusion ne devient plus petit, qu'entant que l'expression
+$\dfrac{1-(\nu+1)u+uu}{(1+u)^2}$ ou $1 - \dfrac{(\nu+3)u}{(1+u)^2}$, pourra être rendue moindre que l'unité, ce qui arrive, quand cette
+expression $\dfrac{u}{(1+u)^2}$ sera un \textit{maximum}, ou celle-cy $\dfrac{(1+u)^2}{u}$, ou bien $\dfrac1u + u$ un \textit{minimum}. Or,
+pour cet effet, il faut qu'il soit $u = 1$. Cette forme nous donne encore à connoitre, qu'il est impossible de rendre le cöefficient
+$\dfrac{1-(\nu+1)u+uu}{(1+u)^2}$ égal à zéro, puisque $\nu = 0{,}23269$: donc, à moins que $\beta$ ne soit une quantité négative, il est
+impossible que l'espace de diffusion évanouisse entierement; en ne joignant que deux verres.\note{Not so in general. Here each lens has the figure which makes its own part of the
+diffusion a minimum, and for a concave lens the factor $(\alpha-\beta)$ of §.~5 is negative, so that this figure gives the least compensation and not the
+greatest: by changing $B$ alone the second part can be made as large and negative as one likes (which also answers the remark at the end of §.~8). For
+$a=\infty$, $\beta=1$, $\alpha=0{,}8$, a first lens of the best figure (radii $0{,}4916$ and $4{,}1933$) with a concave second one of radii $-0{,}8491$ and
+$1{,}3828$ gives $Gg=0$ for $n=\frac{31}{20}$; an exact tracing of the rays confirms it.}
+ Cette forme que nous venons de donner à
+l'expression pour l'espace de diffusion, nous rendra plus aisées les recherches suivantes sur les verres triples \& quadruples.
+
+\prob{III}
+
+16. \textit{Lorsque trois verres joints ensemble en $A$ représentent l'objet $E$, par l'image principale en $H$, trouver l'espace de
+diffusion $H\mathrm{h}$, que produit une ouverture donnée de ces verres.}\note{In the margin: Fig. 6.}
+
+\sol
+
+Considérons d'abord les trois verres comme éloignés entr'eux, pour avoir le cas traité dans le VIII Probleme du Mémoire précédent; \&
+posons comme là les distances
+\begin{gather*}
+EA = a;\quad FB = b;\quad GC = c;\\
+AF = \alpha;\quad BG = \beta;\quad CH = \gamma;
+\end{gather*}
+\page[13]{159}\& nous n'aurons qu'à supposer $\alpha + b = 0$, \& $\beta + c = 0$. Or, puisque nos recherches aboutissent principalement à
+chercher de tels verres, qui produisent le moindre espace de diffusion, il faut donner à chaque verre une telle figure, qu'il soit
+\[ \begin{array}{cc@{\ ;\qquad}c}
+\text{Pour} & \multicolumn{2}{c}{\text{le rayon de la face}}\\
+\text{le verre} & \multicolumn{1}{c}{\text{antérieure}} & \text{postérieure}\\[4pt]
+PP\ \text{- - -} & \dfrac{a\alpha}{\sigma a+\tau\alpha} & \dfrac{a\alpha}{\sigma\alpha+\tau a},\\[12pt]
+QQ\ \text{- - -} & \dfrac{b\beta}{\sigma b+\tau\beta} & \dfrac{b\beta}{\sigma\beta+\tau b},\\[12pt]
+RR\ \text{- - -} & \dfrac{c\gamma}{\sigma c+\tau\gamma} & \dfrac{c\gamma}{\sigma\gamma+\tau c};
+\end{array} \]
+soient de plus les distances de foyer du verre
+\[ PP = p = \frac{a\alpha}{a+\alpha};\quad QQ = q = \frac{b\beta}{b+\beta};\quad RR = r = \frac{c\gamma}{c+\gamma}, \]
+\& posant le demi-diametre de l'ouverture $= x$, l'espace de diffusion a été trouvé exprimé en sorte:
+\[ Hh = \mu xx\biggl(\frac{\beta\beta\gamma\gamma((a+\alpha)^2+\nu a\alpha)}{aabbccp} + \frac{\gamma\gamma((b+\beta)^2+\nu b\beta)}{\alpha\alpha ccq}
++ \frac{bb((c+\gamma)^2+\nu c\gamma)}{\alpha\alpha\beta\beta r}\biggr). \]
+
+Posons maintenant la distance de foyer qui conviendroit à un seul verre rapporté aux distances $a$ \& $\gamma$ $= \pi$, de sorte que
+$\pi = \dfrac{a\gamma}{a+\gamma}$, \& supposons:
+\[ p = A\pi;\quad q = B\pi;\quad \&\ r = C\pi. \]
+Ayant donc
+\[ \frac{a\alpha}{a+\alpha} = A\pi;\quad \frac{b\beta}{b+\beta} = B\pi;\quad \frac{c\gamma}{c+\gamma} = C\pi, \]
+l'espace de diffusion sera exprimé en sorte
+\page[14]{160}
+\[ Hh = \frac{\mu xx}{aa\pi}\biggl(\frac{\beta\beta\gamma\gamma((a+\alpha)^2+\nu a\alpha)}{Abbcc} + \frac{aa\gamma\gamma((b+\beta)^2+\nu b\beta)}{B\alpha\alpha cc}
++ \frac{aabb((c+\gamma)^2+\nu c\gamma)}{C\alpha\alpha\beta\beta}\biggr). \]
+Mais, puisque $\alpha = -b$ \& $\beta = -c$, nous aurons
+\begin{gather*}
+\frac{-ab}{a-b} = \frac{Aa\gamma}{a+\gamma},\ \text{donc}\ b = \frac{Aa\gamma}{(A-1)\gamma-a},\\
+\frac{-bc}{b-c} = \frac{Ba\gamma}{a+\gamma},\ \text{donc}\ c = \frac{Ba\gamma b}{Ba\gamma-ab-b\gamma} = \frac{ABa\gamma}{(AB-A-B)\gamma-(A+B)a}\\
+\frac{c\gamma}{c+\gamma} = \frac{Ca\gamma}{a+\gamma},\ \text{donc}\ c = \frac{Ca\gamma}{\gamma-(C-1)a},
+\end{gather*}
+\& partant les nombres $A$, $B$, $C$, doivent être tels, qu'il soit:
+\[ ABC - AB - AC - BC = 0,\ \text{ou}\ 1 = \frac1A + \frac1B + \frac1C. \]
+Posons donc $\dfrac1A = \mathfrak{A}$, $\dfrac1B = \mathfrak{B}$, \& $\dfrac1C = \mathfrak{C}$, de sorte que:
+\[ \mathfrak{A}+\mathfrak{B}+\mathfrak{C} = 1;\ \&\ b = \frac{a\gamma}{(1-\mathfrak{A})\gamma-\mathfrak{A}a},\ c = \frac{a\gamma}{\mathfrak{C}\gamma-(1-\mathfrak{C})a}, \]
+\& à cause de $\alpha = -b$; \& $\sic{b} = -c$,\note{Read $\beta = -c$.} l'espace de diffusion sera
+\[ Hh = \frac{\mu xx}{aa\pi}\biggl(\frac{\mathfrak{A}\gamma\gamma((a-b)^2-\nu ab)}{bb} + \frac{\mathfrak{B}aa\gamma\gamma((b-c)^2-\nu bc)}{bbcc}
++ \frac{\mathfrak{C}aa((c+\gamma)^2+\nu c\gamma)}{cc}\biggr). \]
+Or ayant
+\[ \frac ab = 1 - \mathfrak{A} - \frac{\mathfrak{A}a}{\gamma},\ \frac\gamma c = \frac{\mathfrak{C}\gamma}{a} - 1 + \mathfrak{C},\ \&\
+b - c = \frac{-\mathfrak{B}bc(a+\gamma)}{a\gamma}, \]
+notre expression prendra cette forme:
+\begin{align*}
+Hh = \frac{\mu xx}{aa\pi}\biggl(&\mathfrak{A}\gamma\gamma\Bigl(\Bigl(\frac ab-1\Bigr)^2 - \frac{\nu a}{b}\Bigr) + \mathfrak{B}^3(a+\gamma)^2\\
+&- \frac{\nu\mathfrak{B}aa\gamma\gamma}{bc} + \mathfrak{C}aa\Bigl(\Bigl(1+\frac\gamma c\Bigr)^2 + \frac{\nu\gamma}{c}\Bigr)\biggr),
+\end{align*}
+\page[15]{161}qui se réduit à celle-cy:
+\begin{align*}
+Hh = \frac{\mu xx}{aa\pi}\bigl(&(\mathfrak{A}^3+\mathfrak{B}^3+\mathfrak{C}^3)(a+\gamma)^2 + \nu(\mathfrak{A}\mathfrak{B}\mathfrak{C}\\
+&+ \mathfrak{A}\mathfrak{A} + \mathfrak{A}\mathfrak{C} + \mathfrak{C}\mathfrak{C} - \mathfrak{A} - \mathfrak{C})(a+\gamma)^2 + \nu a\gamma\bigr),
+\end{align*}
+ou à cette autre
+\begin{align*}
+Hh = \frac{\mu xx}{aa\pi}\supplied{(}&(a+\gamma)^2 - (\nu+3)(\mathfrak{A}\mathfrak{A}\mathfrak{C} + \mathfrak{A}\mathfrak{C}\mathfrak{C} - \mathfrak{A}\mathfrak{A} - 2\mathfrak{A}\mathfrak{C}\\
+&- \mathfrak{C}\mathfrak{C} + \mathfrak{A} + \mathfrak{C})(a+\gamma)^2 + \nu a\gamma).
+\end{align*}
+Mais, pour la construction des verres qui produisent cet espace de confusion, puisque nous avons
+\[ \frac1\alpha = \frac{\mathfrak{A}}{\gamma} + \frac{\mathfrak{A}-1}{a};\ \frac1b = \frac{-\mathfrak{A}}{\gamma} \sic{-} \frac{\mathfrak{A}+1}{a};\
+\frac1\beta = \frac{1-\mathfrak{C}}{\gamma} - \frac{\mathfrak{C}}{a};\ \frac1c = \frac{\mathfrak{C}-1}{\gamma} + \frac{\mathfrak{C}}{a},\footnotemark \]\dnote{In
+$\frac1b$, and below in $\frac1{f'}$ and $\frac1{g'}$, the minus sign set before the second fraction belongs to the first term of its numerator only. Read
+$\frac1b = \frac{-\mathfrak{A}}{\gamma} + \frac{-\mathfrak{A}+1}{a}$; for $\frac1{f'}$ the second fraction $+\frac{-\sigma\mathfrak{C}-\tau\mathfrak{A}+\tau}{a}$;
+for $\frac1{g'}$ the second fraction $+\frac{-\sigma\mathfrak{A}+\sigma-\tau\mathfrak{C}}{a}$. The special formulas of §.~19 agree with this.}
+si nous nommons les rayons des faces antérieures de nos trois verres $f$, $f'$, $f''$, \& des postérieures $g$, $g'$, $g''$, nous aurons
+\begin{gather*}
+\frac1f = \frac{\sigma\mathfrak{A}}{\gamma} + \frac{\sigma\mathfrak{A}-\sigma+\tau}{a};\quad \frac1g = \frac{\sigma+\tau\mathfrak{A}-\tau}{a} + \frac{\tau\mathfrak{A}}{\gamma},\\
+\frac{1}{f'} = \frac{\sigma-\sigma\mathfrak{C}-\tau\mathfrak{A}}{\gamma} \sic{-} \frac{\sigma\mathfrak{C}-\tau\mathfrak{A}+\tau}{a};\quad
+\frac{1}{g'} = \frac{\tau-\sigma\mathfrak{A}-\tau\mathfrak{C}}{\gamma} \sic{-} \frac{\sigma\mathfrak{A}+\sigma-\tau\mathfrak{C}}{a},\\
+\frac{1}{f''} = \frac{\sigma-\tau+\tau\mathfrak{C}}{\gamma} + \frac{\tau\mathfrak{C}}{a};\quad \frac{1}{g''} = \frac{\sigma\mathfrak{C}-\sigma+\tau}{\gamma} + \frac{\sigma\mathfrak{C}}{a}.
+\end{gather*}
+
+\cor{1}
+
+17. Puisque $\pi = \dfrac{a\gamma}{a+\gamma}$, l'espace de diffusion pourra être exprimé de cette façon:
+\[ Hh = \frac{\mu xx(a+\gamma)}{a^3\sic{g}}\bigl((1-(\nu+3)(\mathfrak{A}+\mathfrak{C})(\mathfrak{A}\mathfrak{C}-\mathfrak{A}-\mathfrak{C}+1))(a+\gamma\supplied{)}^2 + \nu a\gamma\bigr),\footnotemark \]\dnote{In
+the denominator read $a^3\gamma$, as in the next formula.}
+ou bien
+\page[16]{162}
+\[ Hh = \frac{\mu xx(a+\gamma)}{a^3\gamma}\bigl((1-(\nu+3)(1-\mathfrak{A})(1-\mathfrak{C})(\mathfrak{A}+\mathfrak{C}))(a+\gamma)^2 + \nu a\gamma\bigr), \]
+d'où l'on voit, que si l'on prenoit ou $\mathfrak{A} = 1$, ou $\mathfrak{C} = 1$, ou $\mathfrak{A} = -\mathfrak{C}$, on auroit le même
+espace de diffusion que dans le cas d'un verre simple.
+
+\cor{2}
+
+18. Or l'espace de diffusion deviendra plus petit que dans le cas d'un verre simple, si l'on prend pour $\mathfrak{A}$ \& $\mathfrak{C}$ des
+nombres positifs moindres que l'unité: \& dans ce cas ledit espace deviendra le plus petit, en prenant
+$\mathfrak{A} = \mathfrak{C} = \frac13$, de sorte que $\mathfrak{B} = \frac13$; \& partant $p = q = r = 3\pi$. Or alors l'espace de
+diffusion sera
+\begin{gather*}
+Hh = \frac{\mu xx(a+\gamma)}{a^3\gamma}\Bigl(\Bigl(\frac19-\frac{8\nu}{27}\Bigr)(a+\gamma)^2 + \nu a\gamma\Bigr),\ \text{ou}\\
+Hh = \frac{\mu xx(a+\gamma)}{a^3\gamma}\bigl(0{,}04217(a+\gamma)^2 + \nu a\gamma\bigr),
+\end{gather*}
+\& partant plus petit que dans le cas de deux verres.
+
+\cor{3}
+
+19. Mais, posant $\mathfrak{A} = \frac13$ \& $\mathfrak{C} = \frac13$, nous aurons pour les rayons des faces de nos trois verres:
+\begin{gather*}
+\frac1f = \frac{\sigma}{3\gamma} + \frac{3\tau-2\sigma}{3a},\ \text{ou}\ f = \frac{3a\gamma}{\sigma a+(3\tau-2\sigma)\gamma},\\
+\frac1g = \frac{3\sigma-2\tau}{3a} + \frac{\tau}{3\gamma},\ \text{ou}\ g = \frac{3a\gamma}{(3\sigma-2\tau)\gamma+\tau a},\\
+\frac{1}{f'} = \frac{2\sigma-\tau}{3\gamma} + \frac{2\tau-\sigma}{3a},\ \text{ou}\ f' = \frac{3a\gamma}{(2\sigma-\tau)a+(2\tau-\sigma)\gamma},\\
+\frac{1}{g'} = \frac{2\sigma-\tau}{3a} + \frac{\sic{2\sigma-\tau}}{3\gamma},\ \text{ou}\ g' = \frac{3a\gamma}{(2\sigma-\tau)\gamma+(2\tau-\sigma)a},\footnotemark
+\end{gather*}\dnote{Read $\frac{2\tau-\sigma}{3\gamma}$, as the value of $g'$ beside it requires.}
+\page[17]{163}
+\begin{gather*}
+\frac{1}{f''} = \frac{3\sigma-2\tau}{3\gamma} + \frac{\tau}{3a},\ \text{ou}\ f'' = \frac{3a\gamma}{(3\sigma-2\tau)a+\tau\gamma};\\
+\frac{1}{g''} = \frac{\sigma}{3a} + \frac{3\tau-2\sigma}{3\gamma},\ \text{ou}\ g'' = \frac{3a\gamma}{\sigma\gamma+(3\tau-2\sigma)a},
+\end{gather*}
+
+\cor{4}
+
+20. Donc, si la distance de l'objet avant le verre est $= a$, \& celle de l'image derriere le verre $= \alpha$, le verre triple qui produit
+la moindre confusion, doit être composé de trois verres simples, dont les faces soient formées en sorte:
+\[ \begin{array}{lc@{\ ;\ }c}
+& \multicolumn{2}{c}{\text{le rayon de la face}}\\
+& \multicolumn{1}{c}{\text{antérieure}} & \text{postérieure}\\[4pt]
+\text{pour le premier verre} & \dfrac{3a\alpha}{1{,}62740\,a-2{,}68246\,\alpha} & \dfrac{3a\alpha}{4{,}50064\,\alpha+0{,}19078\,a}\\[12pt]
+\text{pour le second verre} & \dfrac{3a\alpha}{3{,}06402\,a-1{,}24584\,\alpha} & \dfrac{3a\alpha}{3{,}06402\,\alpha-1{,}24584\,a}\\[12pt]
+\text{pour le troisieme verre} & \dfrac{3a\alpha}{4{,}50064\,a+0{,}19078\,\alpha} & \dfrac{3a\alpha}{1{,}62740\,\alpha-2{,}68246\,a};
+\end{array} \]
+\& alors l'espace de diffusion sera
+\begin{gather*}
+\frac{\mu(a+\alpha)xx}{a^3\alpha}\Bigl(\frac{3-8\nu}{27}(a+\alpha)^2 + \nu a\alpha\Bigr),\ \text{ou à cause de}\ \nu = 0{,}23269,\\
+\frac{\mu(a+\alpha)xx}{a^3\alpha}\bigl(0{,}04217(a+\alpha)^2 + \nu a\alpha\bigr).
+\end{gather*}
+
+\prob{IV}
+
+21. \textit{L'espace de diffusion, en employant un verre triple, ayant été trouvé exprimé en sorte dans le probleme précédent:}
+\[ \frac{\mu xx(a+\gamma)}{a^3\gamma}\bigl((1-(\nu+3)(1-\mathfrak{A})(1-\mathfrak{C})(\mathfrak{A}+\mathfrak{C}))(a+\gamma)^2+\nu a\gamma\bigr), \]
+\page[18]{164}\textit{trouver les cas où le coefficient de $(a+\gamma)^2$ dans cette expression évanouit entierement.}
+
+\sol
+
+Il s'agit donc de trouver les nombres $\mathfrak{A}$ \& $\mathfrak{C}$, qui satisfassent à cette équation:
+\[ 1 = (\nu+3)(1-\mathfrak{A})(1-\mathfrak{C})(\mathfrak{A}+\mathfrak{C}). \]
+Posons pour cet effet $\mathfrak{A}+\mathfrak{C} = 2\eta$, \& $\mathfrak{A}\mathfrak{C} = z$, pour avoir
+\[ \mathfrak{A} = \eta + \surd(\eta\eta-z),\ \&\ \mathfrak{C} = \eta - \surd(\eta\eta-z). \]
+Or alors notre équation prendra cette forme:
+\begin{gather*}
+1 = 2(\nu+3)\eta(1-2\eta+z),\ \text{d'où l'on tire}\\
+z = 2\eta - 1 + \frac{1}{2(\nu+3)\eta},\ \&\ \text{partant}\\
+\eta\eta - z = (\eta-1)^2 - \frac{1}{2(\nu+3)\eta}.
+\end{gather*}
+Il faut donc prendre pour $\eta$ un tel nombre que cette formule $(\eta-1)^2 - \dfrac{1}{2(\nu+3)\eta}$, obtienne une valeur positive.
+
+Cherchons d'abord la valeur pour $\eta$, qui rendra cette quantité égale à zéro, ou soit
+\[ \eta(\eta-1)^2 = \frac{1}{2(\nu+3)} = 0{,}15467, \]
+\& il est évident que $\eta$ doit être un nombre positif.
+
+Soit I. $\eta$ un nombre $> 1$, \& sa valeur, qui satisfait à cette équation, se trouve $\eta = \sic{1{,}33966}$,\note{The root is
+$1{,}33977$: $1{,}33966$ gives $\eta(\eta-1)^2 = 0{,}15456$ and not $0{,}15467$. The value is used again in the sequel (then $\mathfrak{B}$ would be
+$-1{,}67954$).} \& ce sera aussi la valeur de $\mathfrak{A}$ \& de $\mathfrak{C}$; d'où l'on aura $\mathfrak{B} = -1{,}67932$.
+
+Soit II. $\eta$ moindre que $1$, \& posons $\eta = 1 - v$, pour avoir à résoudre cette équation $vv - v^3 = 0{,}15467$: or cela est
+impossible, car la plus grande valeur que $vv - v^3$ puisse recevoir \page[19]{165}est $= 0{,}14815$, \& partant notre équation n'a qu'une
+racine, qui est $\eta = 1{,}33966$, auquel cas $(\eta-1)^2 - \dfrac{1}{2(\nu+3)\eta}$ évanouit.
+
+Mais, puisque $\mathfrak{A}+\mathfrak{C} = 1-\mathfrak{B}$, \& que l'équation à résoudre a cette forme:
+$1 = (\nu+3)(1-\mathfrak{A})(1-\mathfrak{B})(1-\mathfrak{C})$, il est évident que les trois nombres $\mathfrak{A}$, $\mathfrak{B}$,
+$\mathfrak{C}$ peuvent être changés entr'eux à volonté, de sorte qu'ayant trouvé trois nombres pour $\mathfrak{A}$, $\mathfrak{B}$,
+$\mathfrak{C}$, ces mêmes nombres pourront être pris, en quelqu'autre ordre qu'on mette les lettres $\mathfrak{A}$, $\mathfrak{B}$,
+$\mathfrak{C}$; ainsi le cas trouvé fournit d'abord trois solutions:
+\[ \begin{array}{r@{\ }l@{\quad}l@{\quad}l}
+\text{I.} & \mathfrak{A} = 1{,}33966; & \mathfrak{B} = -1{,}67932; & \mathfrak{C} = 1{,}33966,\\
+\text{II.} & \mathfrak{A} = 1{,}33966; & \mathfrak{B} = 1{,}33966; & \mathfrak{C} = -1{,}67932,\\
+\text{III.} & \mathfrak{A} = -1{,}67932; & \mathfrak{B} = 1{,}33966; & \mathfrak{C} = 1{,}33966,
+\end{array} \]
+\& si les valeurs de $\mathfrak{A}$ \& $\mathfrak{C}$ n'avoient pas été égales entr'elles, on en auroit pu tirer six solutions différentes.
+Or il est clair que la formule $\surd(\eta\eta-z) = \surd\Bigl((\eta-1)^2 - \dfrac{0{,}15467}{\eta}\Bigr)$, sera toujours réelle, quand on
+prend ou $\eta$ négatif ou positif, mais plus grand que $1{,}33966$.
+
+Prenons donc, pour donner un exemple du dernier cas, $\eta = \frac32$, \& ayant alors
+$\surd(\eta\eta-z) = \surd(\frac14-0{,}10311) = 0{,}38323$,\note{More exactly $0{,}38326$.} on trouvera $\mathfrak{A} = 1{,}88323$;
+$\mathfrak{C} = 1{,}11677$; \& $\mathfrak{B} = -2$, \& partant on aura de là six solutions, selon les diverses combinaisons des lettres
+$\mathfrak{A}$, $\mathfrak{C}$, $\mathfrak{B}$, avec les trois nombres trouvés.
+
+Prenons aussi pour $\eta$ un nombre négatif, \& soit $\eta = -\frac14$: donc $\mathfrak{A}+\mathfrak{C} = -\frac12 = 1-\mathfrak{B}$, \&
+partant $\mathfrak{B} = \frac32$. De là on aura
+\[ \surd(\eta\eta-z) = \surd(\tfrac{25}{16}+0{,}61868) = \sic{1{,}47828},\footnotemark \]\dnote{The root of $2{,}18118$ is $1{,}47688$; hence
+$\mathfrak{A} = 1{,}22688$ and $\mathfrak{C} = -1{,}72688$.}
+donc $\mathfrak{A} = 1{,}22828$, \& $\mathfrak{C} = -1{,}72828$, \& $\mathfrak{B} = 1{,}50000$: soit $\eta = -\frac16$, \& partant
+$\mathfrak{A}+\mathfrak{C} = -\frac13 = 1-\mathfrak{B}$, donc $\mathfrak{B} = \sic{1\frac12}$.\note{Read $1\frac13$.} Or
+$\surd(\eta\eta-z) = \surd(\frac{49}{36}+0{,}92802) = 1{,}51298$,
+\page[20]{166}donc $\mathfrak{A} = 1{,}34632$, \& $\mathfrak{C} = -1{,}67964$, \& $\mathfrak{B} = 1{,}33333$, \& cette solution approche fort de la
+premiere. Or la premiere a cet avantage qu'aucun des trois nombres trouvés n'est aussi grand, que dans les autres solutions: ce qui est un
+avantage réel, puisque les faces des verres deviennent alors le moins courbes, \& sont par conséquent susceptibles d'une plus grande
+ouverture.
+
+\cor{1}
+
+22. Donc, si nous posons la distance de l'objet avant le verre $= a$, \& celle de l'image après le verre $= \alpha$, nous pourrons fournir
+une infinité de verres triples, qui produisent l'espace de diffusion
+$= \dfrac{\mu xx(a+\alpha)}{a^3\alpha}\cdot\nu a\alpha = \dfrac{\mu\nu xx(a+\alpha)}{aa}$; dont voici la construction
+
+\triple{I}{23}{\text{postérieure}\\[4pt]
+\lens{premier -}{+2{,}18016\,a+0{,}74354\,\alpha}{1{,}69220\,\alpha+0{,}25558\,a}\\[12pt]
+\lens{second -}{-0{,}80834\,a-2{,}24496\,\alpha}{-0{,}80834\,\alpha-2{,}24496\,a}\\[12pt]
+\lens{troisieme}{+1{,}69220\,a+0{,}25558\,\alpha}{+2{,}18016\,\alpha+0{,}74354\,a}}
+
+\triple{II}{24}{\text{posterieure}\\[4pt]
+\lens{premier -}{+2{,}18016\,a+0{,}74354\,\alpha}{+1{,}69220\,\alpha+0{,}25558\,a}\\[12pt]
+\lens{second -}{+4{,}10475\,a+2{,}66813\,\alpha}{-0{,}23238\,\alpha-1{,}66900\,a}\\[12pt]
+\lens{troisieme}{+1{,}11624\,a-0{,}32038\,\alpha}{-2{,}73293\,\alpha-4{,}16955\,a}}
+
+\noindent\page[21]{167}
+\triple{III}{25}{\text{postérieure}\\[4pt]
+\lens{premier -}{-2{,}73293\,a-4{,}16955\,\alpha}{+1{,}11624\,\alpha-0{,}32038\,a}\\[12pt]
+\lens{second -}{-0{,}23238\,a-1{,}66900\,\alpha}{+4{,}10475\,\alpha+2{,}66813\,a}\\[12pt]
+\lens{troisieme}{+1{,}69220\,a+0{,}25558\,\alpha}{+2{,}18016\,\alpha+0{,}74354\,a}}
+
+\triple{IV}{26}{\text{postérieure}\\[4pt]
+\lens{premier -}{+1{,}99890\,a+0{,}56228\,\alpha}{1{,}67095\,\alpha+0{,}23433\,a}\\[12pt]
+\lens{second -}{-1{,}04803\,a-2{,}48465\,\alpha}{-0{,}65767\,\alpha-2{,}09429\,a}\\[12pt]
+\lens{troisieme}{+1{,}72279\,a+0{,}28617\,\alpha}{+2{,}44110\,\alpha+1{,}00448\,a}}
+
+\triple{V}{27}{\text{postérieure}\\[4pt]
+\lens{premier -}{1{,}99890\,a+0{,}56228\,\alpha}{+1{,}67095\,\alpha+0{,}23433\,a}\\[12pt]
+\lens{second -}{+4{,}20567\,a+2{,}76905\,\alpha}{-0{,}04177\,\alpha-1{,}47839\,a}\\[12pt]
+\lens{troisieme}{+1{,}10689\,a\sic{+}0{,}32973\,\alpha}{-2{,}81260\,\alpha-4{,}24922\,a}\footnotemark}\dnote{In the last anterior face read
+$1{,}10689\,a - 0{,}32973\,\alpha$, as in the same lens of the VIth verre triple.}
+
+\noindent\page[22]{168}
+\triple{VI}{28}{\text{postérieure}\\[4pt]
+\lens{premier -}{+2{,}44110\,a+1{,}00448\,\alpha}{+1{,}72279\,\alpha+0{,}28617\,a}\\[12pt]
+\lens{second -}{+4{,}15383\,a+2{,}71721\,\alpha}{-0{,}48397\,\alpha-1{,}92059\,a}\\[12pt]
+\lens{troisieme}{+1{,}10689\,a-0{,}32973\,\alpha}{-2{,}81260\,\alpha-4{,}24922\,a}}
+
+\triple{VII}{29}{\text{postérieure}\\[4pt]
+\lens{premier -}{-2{,}81260\,a-4{,}24922\,\alpha}{+1{,}10689\,\alpha-0{,}32973\,a}\\[12pt]
+\lens{second -}{-0{,}48397\,a-1{,}92059\,\alpha}{+4{,}15383\,\alpha+2{,}71721\,a}\\[12pt]
+\lens{troisieme}{+1{,}72279\,a+0{,}28617\,\alpha}{+2{,}44110\,\alpha+1{,}00448\,a}}
+
+{\renewcommand{\facename}{Face}\triple{VIII}{30}{\text{\sic{postérieura}}\\[4pt]
+\lens{premier -}{-2{,}81260\,a-4{,}24922\,\alpha}{+1{,}10689\,\alpha-0{,}32973\,a}\\[12pt]
+\lens{second -}{-0{,}04177\,a-1{,}47839\,\alpha}{+4{,}20567\,\alpha+2{,}76905\,a}\\[12pt]
+\lens{troisieme}{+1{,}67095\,a+0{,}23433\,\alpha}{+1{,}99890\,\alpha+0{,}56228\,a}}}
+
+\noindent\page[23]{169}
+\triple{IX}{31}{\text{postérieure}\\[4pt]
+\lens{premier -}{+2{,}44110\,a+1{,}00448\,\alpha}{+1{,}72279\,\alpha+0{,}28617\,a}\\[12pt]
+\lens{second -}{-0{,}65767\,a-2{,}09429\,\alpha}{-1{,}04803\,\alpha-2{,}48465\,a}\\[12pt]
+\lens{troisieme}{+1{,}67095\,a+0{,}23433\,\alpha}{+1{,}99890\,\alpha+0{,}56228\,a}}
+
+\begin{center}\textit{SCHOLIE I.}\end{center}
+
+32. Voilà donc \textsc{ix} verres triples, qui produisent l'effet souhaité; dont les trois premiers sont tirés des valeurs $1{,}33966$,
+$1{,}33966$ \& $-1{,}67932$ trouvées pour les lettres $\mathfrak{A}$, $\mathfrak{B}$, $\mathfrak{C}$, \& les six autres des valeurs
+\[ 1{,}22828,\quad 1{,}50000,\quad \&\ -1{,}72828. \]
+Parmi les trois verres de tous ces cas, il y en a toujours un qui est concave, ou dont la distance de foyer est négative, celle des deux
+autres étant positive. Ainsi le \sic{premier} verre, qui regarde l'objet, est concave dans les cas: I, IV, \& IX:\note{It is the second
+lens which is concave in the cases I, IV and IX; the first one, turned to the object, is so in the cases III, VII and VIII. A line seems to have dropped
+out.} \& le troisieme verre est concave dans les cas: II, V, \& VI. Ensuite il est aussi bon de remarquer, que les cas I \& II ont le premier
+verre commun, \& le troisieme est commun aux cas I \& III: or les cas II \& III n'ont aucun verre commun. De même, dans les six autres cas,
+le premier verre est commun aux cas IV \& V; \& aussi aux cas VII \& VIII; \& encore aux cas VI \& IX; or le troisieme verre est commun aux
+cas IV \& VII, \& aussi aux cas V \& VI: \& encore aux cas VIII \& IX.
+
+\begin{center}\textit{SCHOLIE II.}\end{center}
+
+33. Ayant dans ce probleme déterminé le cas, où dans l'espace de diffusion
+\page[24]{170}
+\[ \frac{\mu xx(a+\gamma)}{a^3\gamma}\bigl((1-(\nu+3)(1-\mathfrak{A})(1-\mathfrak{B})(1-\mathfrak{C})\supplied{)}(a+\gamma)^2+\nu a\gamma\bigr), \]
+le cöefficient du terme $(a+\gamma)^2$ évanouit, nous avons trouvé que des trois nombres $\mathfrak{A}$, $\mathfrak{B}$, $\mathfrak{C}$, deux
+sont toujours positifs \& le troisieme négatif. De là nous pourrons aisément résoudre les cas où le cöefficient de $(a+\gamma)^2$ deviendra
+même négatif. Car cela arrivera, ou si un des nombres $\mathfrak{A}$, $\mathfrak{B}$, $\mathfrak{C}$, qui est positif, est plus \sic{petit}
+qu'il n'a été trouvé dans notre probleme,\note{Read \emph{plus grand}, as at the end of this section. Both positive numbers exceed $1$; if one of
+them is increased, the other kept, and the negative one changed so that the sum stays $1$, the product
+$(1-\mathfrak{A})(1-\mathfrak{B})(1-\mathfrak{C})$ increases.} ou si celui qui est négatif, est pris plus grand. Or il est souvent bon
+d'avoir de tels verres, qui produisent un espace de diffusion dans l'expression duquel le cöefficient de $(a+\gamma)^2$, ou de
+$(a+\alpha)^2$, à laquelle forme je réduis toujours les expressions, soit un nombre négatif, mais très petit: il sera donc toujours fort
+aisé de remplir cette condition, en prenant ou un des nombres positifs $\mathfrak{A}$, $\mathfrak{B}$, $\mathfrak{C}$, un peu plus grand qu'il
+ne doit être pour le cas, où le cöefficient de $(a+\alpha)^2$ doit entierement évanouir.
+
+\prob{\sic{IV}}
+
+34. \textit{Lorsque quatre verres joints ensemble en $A$ représentent l'objet $E$ par l'image principale en $I$, trouver l'espace de
+diffusion $I\mathrm{i}$, que produit une ouverture donnée des verres.}\note{The second Probleme IV; the numbering goes on from here. In the
+margin: Fig 7.}
+
+\sol
+
+Considérons d'abord les quatre verres comme éloignés entr'eux, pour avoir le cas traité dans le \textsc{ix} Probleme du Mémoire précédent,
+\& posons comme là
+\begin{gather*}
+EA = a;\ FB = b;\ GC = c;\ HD = d,\\
+AF = \alpha;\ BG = \beta;\ CH = \gamma;\ DI = \delta,
+\end{gather*}
+\& nous n'aurons qu'à supposer $\alpha + b = 0$; $\beta + c = 0$ \& $\gamma + d = 0$, ou $\alpha = -b$; $\beta = -c$, \& $\gamma = -d$.
+Ensuite, supposons comme auparavant les quatre verres tels, que chacun produise déjà le plus petit espace de diffusion, \& partant leurs
+faces seront telles.
+\page[25]{171}
+\[ \begin{array}{lc@{\ ;\qquad}c}
+& \multicolumn{2}{c}{\text{Le rayon de la face}}\\
+\text{du verre} & \multicolumn{1}{c}{\text{antérieure}} & \text{postérieure}\\[4pt]
+\text{premier - -} & \dfrac{a\alpha}{\sigma a+\tau\alpha} & \dfrac{a\alpha}{\sigma\alpha+\tau a},\\[12pt]
+\text{second - -} & \dfrac{b\beta}{\sigma b+\tau\beta} & \dfrac{b\beta}{\sigma\beta+\tau b},\\[12pt]
+\text{troisieme - -} & \dfrac{c\gamma}{\sigma c+\tau\gamma} & \dfrac{c\gamma}{\sigma\gamma+\tau c},\\[12pt]
+\text{quatrieme -} & \multicolumn{1}{c@{\ :\qquad}}{\dfrac{d\delta}{\sigma d+\tau\delta}} & \dfrac{d\delta}{\sigma\delta+\tau d}.
+\end{array} \]
+Soient de plus les distances de foyer de ces verres
+\begin{gather*}
+\text{du premier}\ p = \frac{a\alpha}{a+\alpha};\ \text{du second}\ q = \frac{b\beta}{b+\beta};\\
+\text{du troisieme}\ r = \frac{c\gamma}{c+\gamma};\ \&\ \text{du quatrieme}\ \supplied{s} = \frac{d\delta}{d+\delta},
+\end{gather*}
+\& posant le demi-diametre de l'ouverture du verre $= x$, l'espace de diffusion sera:
+\[ Ii = \frac{\mu xx}{aa}\left\{\begin{aligned}
+&+ \frac{\beta\beta\gamma\gamma\delta\delta((a+\alpha)^2+\nu a\alpha)}{bbccddp} + \frac{aa\gamma\gamma\delta\delta((b+\beta)^2+\nu b\beta)}{\alpha\alpha ccddq}\\
+&+ \frac{aabb\delta\delta((c+\gamma)^2+\nu c\gamma)}{\alpha\alpha\beta\beta ddr} + \frac{aabbcc((d+\delta)^2+\nu d\delta)}{\alpha\alpha\beta\beta\gamma\gamma s}
+\end{aligned}\right\}. \]
+Soit maintenant la distance de foyer qui conviendroit à un seul verre rapporté aux distances $a$ \& $\delta$, $= \pi$, de sorte que
+$\pi = \dfrac{a\delta}{a+\delta}$, \& supposons
+\[ p = \frac{\pi}{\mathfrak{A}};\ q = \frac{\pi}{\mathfrak{B}};\ r = \frac{\pi}{\mathfrak{C}};\ \&\ s = \frac{\pi}{\mathfrak{D}}, \]
+\page[26]{172}\& à cause de $\dfrac{bb}{\alpha\alpha} = 1$; $\dfrac{cc}{\beta\beta} = 1$; $\dfrac{dd}{\gamma\gamma} = 1$, l'espace de diffusion
+sera exprimé ainsi:
+\[ Ii = \frac{\mu xx}{aa\pi}\left\{\begin{aligned}
+&+ \frac{\mathfrak{A}\delta\delta}{bb}((a+\alpha)^2+\nu a\alpha) + \frac{\mathfrak{B}aa\delta\delta}{bbcc}((b+\beta)^2+\nu b\beta)\\
+&+ \frac{\mathfrak{C}aa\delta\delta}{ccdd}((c+\gamma)^2+\nu c\gamma) + \frac{\mathfrak{D}aa}{dd}((d+\delta)^2+\nu d\delta)
+\end{aligned}\right\}. \]
+Or les équations
+\[ \frac{\mathfrak{A}ab}{b-a} = \frac{a\delta}{a+\delta};\ \frac{\mathfrak{B}bc}{c-b} = \frac{a\delta}{a+\delta};\
+\frac{\mathfrak{C}cd}{d-c} = \frac{a\delta}{a+\delta};\ \frac{\mathfrak{D}d\delta}{d+\delta} = \frac{a\delta}{a+\delta}, \]
+donnent
+\begin{align*}
+\frac ab &= 1 - \mathfrak{A} - \frac{\mathfrak{A}a}{\delta},\quad \text{ou}\ \frac1b = \frac1a - \frac{\mathfrak{A}(a+\delta)}{a\delta},\\
+\frac1c &= \frac1b - \frac{\mathfrak{B}(a+\delta)}{a\delta} = \frac1a - \frac{(\mathfrak{A}+\mathfrak{B})(a+\delta)}{a\delta},\\
+\frac1d &= \frac1c - \frac{\mathfrak{C}(a+\delta)}{a\delta} = \frac1a - \frac{(\mathfrak{A}+\mathfrak{B}+\mathfrak{C})(a+\delta)}{a\delta}:
+\end{align*}
+or on trouve aussi $\dfrac1d = \dfrac{\mathfrak{D}(a+\delta)}{a\delta} - \dfrac1\delta$, d'où il suit
+$\mathfrak{A}+\mathfrak{B}+\mathfrak{C}+\mathfrak{D} = 1$.
+
+Mais, posant $\alpha = -b$; $\beta = -c$, \& $\gamma = -d$, l'expression de $Ii$ prendra cette forme:
+\[ Ii = \frac{\mu xx}{aa\pi}\left\{\begin{aligned}
+&+ \mathfrak{A}\delta\delta\Bigl(\Bigl(\frac ab-1\Bigr)^2-\frac{\nu a}{b}\Bigr) + \mathfrak{B}aa\delta\delta\Bigl(\frac{1}{cc}-\frac{2}{bc}+\frac{1}{bb}-\frac{\nu}{bc}\Bigr)\\
+&+ \mathfrak{C}aa\delta\delta\Bigl(\frac{1}{dd}-\frac{2}{cd}+\frac{1}{cc}-\frac{\nu}{cd}\Bigr) + \mathfrak{D}aa\Bigl(\Bigl(1+\frac\delta d\Bigr)^2+\frac{\sic{\nu d}}{d}\Bigr),
+\end{aligned}\right.\footnotemark \]\dnote{In the last fraction read $\frac{\nu\delta}{d}$.}
+ou bien celle-cy:
+\page[27]{173}
+\[ Ii = \frac{\sic{\mu\delta\delta x}}{\pi}\left\{\begin{aligned}
+&+ \mathfrak{A}\Bigl(\frac{1}{aa}-\frac{\sic{\nu-2}}{ab}+\frac{1}{bb}\Bigr) + \mathfrak{B}\Bigl(\frac{1}{bb}-\frac{\sic{\nu-2}}{bc}+\frac{1}{cc}\Bigr)\\
+&+ \mathfrak{C}\Bigl(\frac{1}{cc}-\frac{\sic{\nu-2}}{cd}+\frac{1}{dd}\Bigr) + \mathfrak{D}\Bigl(\frac{1}{dd}+\frac{\nu+2}{\uncertain{d}\delta}+\frac{1}{\delta\delta}\Bigr).
+\end{aligned}\right.\footnotemark \]\dnote{Read $\mu\delta\delta xx$ in front of the brace, and $\nu+2$ for $\nu-2$ three times, as the preceding formula
+gives. The letter before $\delta$ in the last denominators is damaged and looks like $a$; the calculation requires $d$.}
+Or, faisant ici les substitutions, on parviendra à cette expression
+\[ Ii = \frac{\mu xx(a+\delta)}{a^3\delta}\bigl((1-(\nu+3)\sic{(1-\mathfrak{A})(1-\mathfrak{B})(1-\mathfrak{C})(1-\mathfrak{D})})(a+\delta)^2+\nu a\delta\bigr).\footnotemark \]\dnote{The
+substitution does not give this, but
+$1-(\nu+3)\bigl((1-\mathfrak{A})(1-\mathfrak{B})(1-\mathfrak{C})(1-\mathfrak{D})-\mathfrak{A}\mathfrak{B}\mathfrak{C}\mathfrak{D}\bigr)$ as the coefficient of
+$(a+\delta)^2$ (checked symbolically from the formula on p.~171). With $\mathfrak{A}+\mathfrak{B}+\mathfrak{C}+\mathfrak{D}=1$ the sum of the cubes is
+$1-3(e_2-e_3)$, where $e_2$, $e_3$, $e_4$ are the sums of the products two by two, three by three, and the product of all four, while
+$(1-\mathfrak{A})(1-\mathfrak{B})(1-\mathfrak{C})(1-\mathfrak{D})=e_2-e_3+e_4$. The product found for three lenses was carried over to four without
+the term $e_4$, which vanishes only if one of the lenses does. The error affects §§.~35, 37 and what follows on quadruple lenses.}
+Et en introduisant ces lettres $\mathfrak{A}$, $\mathfrak{B}$, $\mathfrak{C}$, $\mathfrak{D}$, dont la somme doit être égale à l'unité, les
+faces des verres doivent être faites conformément aux formules suivantes:
+\[ \begin{array}{lcc}
+& \multicolumn{2}{c}{\text{Rayon de la face}}\\
+\text{du verre} & \text{antérieure} & \text{postérieure}\\[4pt]
+\text{premier -} & \multicolumn{2}{l}{\dfrac{a\delta}{\sigma\mathfrak{A}a+\tau(\mathfrak{A}+\mathfrak{B}+\mathfrak{C}+\mathfrak{D})\delta-\sigma(\mathfrak{B}+\mathfrak{C}+\mathfrak{D})\delta}.\footnotemark}
+\end{array} \]\dnote{This line, with its headings, is a first setting of the table which follows; only the anterior face is given.}
+{\footnotesize
+\[ \begin{array}{@{}l@{\ }c@{;\ }c@{}}
+& \multicolumn{2}{c}{\text{Rayon de la face}}\\
+\text{du verre} & \multicolumn{1}{c}{\text{antérieure}} & \text{postérieure}\\[4pt]
+\text{premier -} & \dfrac{a\delta}{\sigma\mathfrak{A}a+\tau\mathfrak{A}\delta-(\sigma-\tau)(\mathfrak{B}+\mathfrak{C}+\mathfrak{D})\delta}
+ & \dfrac{a\delta}{\sigma\mathfrak{A}\delta+(\sigma-\tau)(\mathfrak{B}+\mathfrak{C}+\mathfrak{D})\delta+\tau\mathfrak{A}a}\\[12pt]
+\text{second -} & \dfrac{a\delta}{\sigma\mathfrak{B}a+(\sigma-\tau)\mathfrak{A}a+\tau\mathfrak{B}\delta-(\sigma-\tau)\supplied{(}\mathfrak{C}+\mathfrak{D})\delta}
+ & \dfrac{a\delta}{\sigma\mathfrak{B}\delta+(\sigma-\tau)(\mathfrak{C}+\mathfrak{D})\delta+\tau\mathfrak{B}a-(\sigma-\tau)\mathfrak{A}a}\\[12pt]
+\text{troisieme} & \dfrac{a\delta}{\sigma\mathfrak{C}a+(\sigma-\tau)(\mathfrak{A}+\mathfrak{B})a+\tau\mathfrak{C}\delta-(\sigma-\tau)\mathfrak{D}\delta}
+ & \dfrac{a\delta}{\sigma\mathfrak{C}\delta+(\sigma-\tau)\mathfrak{D}\delta+\tau\mathfrak{C}a-(\sigma-\tau)(\mathfrak{A}+\mathfrak{B})a}\\[12pt]
+\text{quatrieme} & \dfrac{a\delta}{\sigma\mathfrak{D}a+(\sigma-\tau)(\mathfrak{A}+\mathfrak{B}+\mathfrak{C})a+\tau\mathfrak{D}\delta}
+ & \dfrac{a\delta}{\sigma\mathfrak{D}\delta+\tau\mathfrak{D}a-(\sigma-\tau)(\mathfrak{A}+\mathfrak{B}+\mathfrak{C})a}
+\end{array} \]}
+Or les nombres $\mathfrak{A}$, $\mathfrak{B}$, $\mathfrak{C}$, $\mathfrak{D}$ sont tels, que posant $\dfrac{a\delta}{a+\delta} = \pi$, il soit
+\[ p = \frac{\pi}{\mathfrak{A}};\ q = \frac{\pi}{\mathfrak{B}};\ r = \frac{\pi}{\mathfrak{C}};\ \&\ s = \frac{\pi}{\mathfrak{D}}; \]
+\page[28]{174}\& on pourra prendre pour $\mathfrak{A}$, $\mathfrak{B}$, $\mathfrak{C}$, $\mathfrak{D}$, tels nombres qu'on voudra, pourvu qu'il
+soit $\mathfrak{A}+\mathfrak{B}+\mathfrak{C}+\mathfrak{D} = 1$.
+
+\cor{1}
+
+35. Donc, si la distance de l'objet avant le verre est $= a$, \& celle de l'image derriere le verre $= \alpha$, \& qu'on veuille employer un
+verre quadruple, en sorte que posant $\dfrac{a\alpha}{a+\alpha} = \pi$, les distances de foyer des quatre verres soient
+\[ p = \frac{\pi}{\mathfrak{A}};\ q = \frac{\pi}{\mathfrak{B}};\ r = \frac{\pi}{\mathfrak{C}};\ s = \frac{\pi}{\mathfrak{D}}; \]
+de sorte qu'il soit $\mathfrak{A}+\mathfrak{B}+\mathfrak{C}+\mathfrak{D} = 1$. Les faces des quatre verres doivent être travaillées en sorte,
+qu'il soit:
+\[ \begin{array}{l@{\ }l}
+\text{La face} & \multicolumn{1}{c}{\text{Pour le premier verre}}\\[3pt]
+\text{antérieure} & = \dfrac{a\alpha}{\sigma\mathfrak{A}a-\sigma(\mathfrak{B}+\mathfrak{C}+\mathfrak{D})\alpha+\tau(\mathfrak{A}+\mathfrak{B}+\mathfrak{C}+\mathfrak{D})\alpha}\\[12pt]
+\text{postérieure} & = \dfrac{a\alpha}{\tau\mathfrak{A}a-\tau(\mathfrak{B}+\mathfrak{C}+\mathfrak{D})\alpha+\sigma(\mathfrak{A}+\mathfrak{B}+\mathfrak{C}+\mathfrak{D})\alpha},\\[14pt]
+\text{La face} & \multicolumn{1}{c}{\text{Pour le second verre}}\\[3pt]
+\text{antérieure} & = \dfrac{a\alpha}{\sigma(\mathfrak{A}+\mathfrak{B})a-\tau\mathfrak{A}a-\sigma(\mathfrak{C}+\mathfrak{D})\alpha+\tau(\mathfrak{B}+\mathfrak{C}+\mathfrak{D})\alpha},\\[12pt]
+\text{postérieure} & = \dfrac{a\alpha}{\tau(\mathfrak{A}+\mathfrak{B})a-\sigma\mathfrak{A}a-\tau(\mathfrak{C}+\mathfrak{D})\alpha+\sigma(\mathfrak{B}+\mathfrak{C}+\mathfrak{D})\alpha},\\[14pt]
+\text{\sic{Lr} face} & \multicolumn{1}{c}{\text{Pour le troisieme verre}}\\[3pt]
+\text{antérieure} & = \dfrac{a\alpha}{\sigma(\mathfrak{A}+\mathfrak{B}+\mathfrak{C})a-\tau(\mathfrak{A}+\mathfrak{B})a-\sigma\mathfrak{D}\alpha+\tau(\mathfrak{C}+\mathfrak{D})\alpha},\\[12pt]
+\text{postérieure} & = \dfrac{a\alpha}{\tau(\mathfrak{A}+\mathfrak{B}+\mathfrak{C})a-\sigma(\mathfrak{A}+\mathfrak{B})a-\tau\mathfrak{D}\alpha+\sigma(\mathfrak{C}+\mathfrak{D})\alpha}.
+\end{array} \]
+\page[29]{175}
+\[ \begin{array}{l@{\ }l}
+\text{La face} & \multicolumn{1}{c}{\text{Pour le quatrieme verre}}\\[3pt]
+\text{antérieure} & = \dfrac{a\alpha}{\sigma(\mathfrak{A}+\mathfrak{B}+\mathfrak{C}+\mathfrak{D})a-\tau(\mathfrak{A}+\mathfrak{B}+\mathfrak{C})a+\tau\mathfrak{D}\alpha},\\[12pt]
+\text{postérieure} & = \dfrac{a\alpha}{\tau(\mathfrak{A}+\mathfrak{B}+\mathfrak{C}+\mathfrak{D})a-\sigma(\mathfrak{A}+\mathfrak{B}+\mathfrak{C})a+\sigma\mathfrak{D}\alpha},
+\end{array} \]
+\& alors, si l'on donne à ce verre une ouverture dont le demi-diametre est $= x$, l'espace de diffusion sera:
+\[ \frac{\mu xx(a+\alpha)}{a^3\alpha}\bigl((1-(\nu+3)(1-\mathfrak{A})(1-\mathfrak{B})(1-\mathfrak{C})(1-\mathfrak{D})\supplied{)}(a+\alpha)^2+\nu a\alpha\bigr). \]
+
+\cor{2}
+
+36. Si l'on met $\mathfrak{D} = 0$, les faces du dernier verre deviennent paralleles entr'elles, \& ce verre ne produisant aucune réfraction,
+on aura le cas des verres triples expliqué auparavant: \& si l'on met $\mathfrak{C} = 0$ \& $\mathfrak{D} = 0$, on aura le cas de deux
+verres, ou des verres doubles expliqué cy-dessus; \& posant $\mathfrak{B} = 0$, $\mathfrak{C} = 0$ \& $\mathfrak{D}\,\supplied{= 0}$, il en
+résulte le cas d'un verre simple, auquel à cause de $\mathfrak{A} = 1$ l'espace de diffusion devient
+$= \dfrac{\mu xx(a+\alpha)}{a^3\alpha}\bigl((a+\alpha)^2+\nu a\alpha\bigr)$.
+
+\cor{3}
+
+37. Si un seul des quatre nombres $\mathfrak{A}$, $\mathfrak{B}$, $\mathfrak{C}$, $\mathfrak{D}$, est pris égal à l'unité, de sorte que la
+somme des trois autres soit $= 0$, l'espace de diffusion sera le même que dans le cas d'un seul verre, \& partant on ne gagnera rien pour la
+diminution de la confusion.\note{Not so in general, on account of the error noted on p.~173: with $\mathfrak{A}=1$ the coefficient of $(a+\alpha)^2$ is
+$1+(\nu+3)\mathfrak{B}\mathfrak{C}\mathfrak{D}$, for instance $1-2(\nu+3)$ for $\mathfrak{B}=\mathfrak{C}=1$, $\mathfrak{D}=-2$. The statement holds if one of the
+three others is $0$.}
+
+\cor{4}
+
+38. L'évolution du cas des verres quadruples nous met en état d'assigner aisément les formules pour la construction des verres quintuples \&
+sextuples, \& de tous les suivans: \& de déterminer en même tems l'espace de diffusion qu'une ouverture quelconque produira.
+
+\page[30]{176}\cor{5}
+
+39. Si l'on prend les nombres $\mathfrak{A}$, $\mathfrak{B}$, $\mathfrak{C}$, $\mathfrak{D}$, positifs \& moindres que l'unité, le
+cöefficient de $(a+\alpha)^2$ deviendra plus petit que l'unité. Or il sera le plus petit en prenant ces nombres égaux entr'eux. Posons donc
+pour ce cas
+\[ \mathfrak{A} = \mathfrak{B} = \mathfrak{C} = \mathfrak{D} = \tfrac14, \]
+\& l'espace de diffusion que ce verre quadruple, produira sera
+\begin{gather*}
+\frac{\mu xx(a+\alpha)}{a^3\alpha}\Bigl(\Bigl(1-\frac{3^4}{4^4}(\nu+3)\supplied{\Bigr)}(a+\alpha)^2+\nu a\alpha\Bigr),\ \text{ou bien}\\
+\frac{\mu xx(a+\alpha)}{a^3\alpha}\bigl(-0{,}02284(a+\alpha)^2+\nu a\alpha\bigr).\footnotemark
+\end{gather*}\dnote{With the right formula (note on p.~173) the coefficient is $1-\frac{5}{16}(\nu+3) = -0{,}01022$: still negative, and less than for any
+other positive numbers.}
+Or pour ce cas les quatre verres doivent être formés en sorte.
+\[ \begin{array}{lc@{\ ;\ \ }c}
+& \multicolumn{2}{c}{\text{Rayon de la face}}\\
+\text{du verre} & \multicolumn{1}{c}{\text{antérieure}} & \text{postérieure}\\[4pt]
+\text{premier} = & \dfrac{4a\alpha}{\sigma a-(3\sigma-4\tau)\alpha} & \dfrac{4a\alpha}{\tau a+(4\sigma-3\tau)\alpha};\\[12pt]
+\text{second} = & \dfrac{4a\alpha}{(2\sigma-\tau)a-(2\sigma-3\tau)\alpha} & \dfrac{4a\alpha}{(2\tau-\sigma)a+(3\sigma-2\tau)\alpha};\\[12pt]
+\text{troisieme} = & \dfrac{4a\alpha}{(3\sigma-2\tau)a-(\sigma-2\tau)\alpha} & \dfrac{4a\alpha}{(3\tau-2\sigma)a+(2\sigma-\tau)\alpha};\\[12pt]
+\text{quatrieme} = & \dfrac{4a\alpha}{(4\sigma-3\tau)a+\tau\alpha} & \dfrac{4a\alpha}{(4\tau-3\sigma)a+\sigma\alpha},
+\end{array} \]
+ou, en substituant pour $\sigma$ \& $\tau$ leurs valeurs,
+\[ \begin{array}{lc@{\ ;\ \ }c}
+& \multicolumn{2}{c}{\text{Rayon de la face}}\\
+\text{du verre} & \multicolumn{1}{c}{\text{antérieure}} & \text{postérieure}\\[4pt]
+\text{premier} = & \dfrac{4a\alpha}{1{,}62740\,a-4{,}11908\,\alpha} & \dfrac{4a\alpha}{5{,}93726\,\alpha+0{,}19078\,a};
+\end{array} \]
+\page[31]{177}
+\[ \begin{array}{lc@{\ ;\ \ }c}
+\text{second} = & \dfrac{4a\alpha}{3{,}06402\,a-2{,}68246\,\alpha} & \dfrac{4a\alpha}{4{,}50064\,\alpha-1{,}24584\,a};\\[12pt]
+\text{troisieme} = & \dfrac{4a\alpha}{4{,}50064\,a-1{,}24584\,\alpha} & \dfrac{4a\alpha}{3{,}06402\,\alpha-2{,}68246\,a};\\[12pt]
+\text{quatrieme} = & \dfrac{4a\alpha}{5{,}93726\,a+0{,}19078\,\alpha} & \dfrac{4a\alpha}{1{,}62740\,\alpha-4{,}11908\,a}.
+\end{array} \]
+
+\prob{V}
+
+40. \textit{Ayant trouvé l'espace de diffusion pour les verres quadruples en général, déterminer les cas où, dans l'expression de l'espace
+de diffusion, le cöefficient du membre $(a+\alpha)^2$ évanouisse.}
+
+\sol
+
+Pour que l'espace de diffusion devienne $= \dfrac{\mu\nu xx(a+\alpha)}{aa}$, il faut déterminer les nombres $\mathfrak{A}$, $\mathfrak{B}$,
+$\mathfrak{C}$, $\mathfrak{D}$, en sorte qu'il soit
+\[ (1-\mathfrak{A})(1-\mathfrak{B})(1-\mathfrak{C})(1-\mathfrak{D}) = \frac{1}{\nu+3} = 0{,}30934,\footnotemark \]\dnote{Read
+$(1-\mathfrak{A})(1-\mathfrak{B})(1-\mathfrak{C})(1-\mathfrak{D})-\mathfrak{A}\mathfrak{B}\mathfrak{C}\mathfrak{D} = \frac{1}{\nu+3}$ (note on p.~173). For the
+two sets of numbers found below the coefficient is therefore not $0$ but $0{,}0092$ and $0{,}0103$. It vanishes for $z = 0{,}03404$ or $-0{,}03119$ in the first
+supposition, and for $z = 0{,}05622$ in the second.}
+ce qui se peut faire d'une infinité de manieres, de sorte pourtant qu'il soit $\mathfrak{A}+\mathfrak{B}+\mathfrak{C}+\mathfrak{D} = 1$. Or,
+afin que les rayons des faces ne deviennent pas trop petits, il faut que ces nombres soient aussi petits qu'il est possible; \& il est
+évident qu'il y aura des cas où ces nombres seront à peu près égaux: posons donc
+\[ \mathfrak{A} = \tfrac14+z;\ \mathfrak{B} = \tfrac14+z;\ \mathfrak{C} = \tfrac14+z,\ \&\ \mathfrak{D} = \tfrac14-3z, \]
+pour avoir
+\begin{gather*}
+(\tfrac34-z)^3(\tfrac34+3z) = 0{,}30934,\ \text{ou}\\
+\sic{0{,}00715} = \tfrac{27}{8}zz - 6z^3 + 3z^4,\footnotemark
+\end{gather*}\dnote{$\frac{81}{256}-0{,}30934 = 0{,}00707$. With this value the roots are $0{,}04778$ and $-0{,}04403$.}
+d'où nous tirons à peu près
+\[ \text{ou}\ z = 0{,}04787,\ \text{ou}\ z = -0{,}04419, \]
+\& la premiere valeur donne
+\page[32]{178}
+\[ \mathfrak{A} = 0{,}29787;\ \mathfrak{B} = 0{,}29787;\ \mathfrak{C} = 0{,}29787;\ \mathfrak{D} = 0{,}10639. \]
+Or ces nombres approcheront encore plus de l'égalité, si nous posons
+\[ \mathfrak{A} = \tfrac14+z;\ \mathfrak{B} = \tfrac14-z;\ \mathfrak{C} = \tfrac14+z;\ \mathfrak{D} = \tfrac14-z, \]
+d'où l'on trouve $z = 0{,}07962$, \& partant
+\[ \mathfrak{A} = 0{,}32962;\ \mathfrak{B} = 0{,}17038;\ \mathfrak{C} = 0{,}32962;\ \mathfrak{D} = 0{,}17038; \]
+\& puisqu'il est permis de changer l'ordre de ces nombres à plaisir, ces valeurs nous fourniront la construction des verres quadruples
+suivans.
+
+\begin{center}I. \textsc{Verre Quadruple.}\end{center}
+\[ \begin{array}{lc@{\ ;\ \ }c}
+& \multicolumn{2}{c}{\text{Rayon de la face}}\\
+\text{du verre} & \multicolumn{1}{c}{\text{antérieure}} & \text{postérieure}\\[4pt]
+\text{premier -} & \dfrac{4a\alpha}{2{,}14569\,a-3{,}60079\,\alpha} & \dfrac{4a\alpha}{5{,}99802\,\alpha+0{,}25154\,a};\\[12pt]
+\text{second - -} & \dfrac{4a\alpha}{3{,}00326\,a-2{,}74322\,\alpha} & \dfrac{4a\alpha}{\sic{3{,}96235}\,\alpha-1{,}76413\,a};\\[12pt]
+\text{troisieme -} & \dfrac{4a\alpha}{5{,}01893\,a-0{,}72755\,\alpha} & \dfrac{4a\alpha}{3{,}12478\,\alpha-2{,}62170\,a};\\[12pt]
+\text{quatrieme} & \dfrac{4a\alpha}{5{,}87650\,a+0{,}13002\,\alpha} & \dfrac{4a\alpha}{1{,}10911\,\alpha-4{,}63737\,a}.
+\end{array}\footnotemark \]\dnote{The posterior face of the second lens should have $3{,}98235$, as should the anterior face of the third lens in the next table:
+$4\bigl(\sigma(\mathfrak{B}+\mathfrak{C}+\mathfrak{D})-\tau(\mathfrak{C}+\mathfrak{D})\bigr) = 3{,}98235$.}
+\begin{center}II. \textsc{Verre Quadruple.}\end{center}
+\[ \begin{array}{lc@{\ ;\ \ }c}
+& \multicolumn{2}{c}{\text{Rayon de la face}}\\
+\text{du verre} & \multicolumn{1}{c}{\text{antérieure}} & \text{postérieure}\\[4pt]
+\text{premier -} & \dfrac{4a\alpha}{1{,}10911\,a-4{,}63737\,\alpha} & \dfrac{4a\alpha}{5{,}87650\,\alpha+0{,}13002\,a};\\[12pt]
+\text{second - -} & \dfrac{4a\alpha}{3{,}12478\,a-2{,}62170\,\alpha} & \dfrac{4a\alpha}{5{,}01893\,\alpha-0{,}72755\,a};\\[12pt]
+\text{troisieme -} & \dfrac{4a\alpha}{\sic{3{,}96235}\,a-1{,}76413\,\alpha} & \dfrac{4a\alpha}{3{,}00326\,\alpha-2{,}74322\,a};
+\end{array} \]
+\page[33]{179}
+\[ \begin{array}{lc@{\ ;\ \ }c}
+\text{quatrieme} & \dfrac{4a\alpha}{5{,}99802\,a+0{,}25154\,\alpha} & \dfrac{4a\alpha}{2{,}14569\,\alpha-3{,}60079\,a}.
+\end{array} \]
+
+\begin{center}\textit{CONCLUSION.}\end{center}
+
+41. Puisque je suppose que ces verres multiples sont joints immédiatement ensemble, de sorte que tant leur épaisseur que leurs distances
+entr'elles puissent être négligées dans le calcul, on pourra dans la composition de plusieurs verres, dont j'ai déterminé la confusion dans
+le Mémoire précédent, regarder ces verres multiples comme des verres simples, \& les substituer à leur place, entant qu'ils sont rapportés
+aux mêmes deux distances $a$, $\alpha$, ou $b$, $\beta$, ou $c$, $\gamma$ \&c. auxquelles les simples ont été rapportés. Par ce moyen, il y
+aura beaucoup à gagner, puisque ces verres multiples produiront une beaucoup plus petite confusion; laquelle peut même quelquefois être
+réduite à rien. Or le calcul, pour déterminer la quantité de la confusion, ne devient pas pour cela plus difficile, \& pourra même rester le
+même comme il est détaillé vers la fin du Mémoire précédent, pourvu qu'on y fasse quelques petits changemens, lorsqu'on fait usage de
+quelque verre multiple au lieu d'un verre simple. Car, de quelque verre qu'on se serve, soit qu'il soit simple ou multiple, lorsqu'il est
+déterminé par les deux distances $a$ \& $\alpha$, \& que le demi-diametre de son ouverture est $= x$, l'espace de diffusion est toujours
+contenu dans cette forme
+\[ \frac{\mu xx(a+\alpha)}{a^3\alpha}\bigl(\lambda(a+\alpha)^2+\nu a\alpha\bigr), \]
+\& toute la différence se trouve dans le seul caractere $\lambda$, lequel devient $= 1$, lorsque le verre est simple: or, pour les verres
+doubles les plus parfaits, on doit mettre $\lambda = 0{,}19183$, suivant le §. 11. Quand le verre est triple de la construction du §. 20, on
+aura $\lambda = 0{,}04217$; mais, quand il est de la construction décrite au §. 22. alors il y aura $\lambda = 0$. Quand on fera usage d'un
+verre quadruple de la construction du §. 39, on mettra $\lambda = \sic{-0{,}02289}$,\note{§.~39 has $-0{,}02284$; the right formula gives
+$-0{,}01022$.} mais les verres quadruples de la derniere construction §. 40 auront $\lambda = 0$.\note{See the note on p.~177: it is
+$\lambda = 0{,}0103$.} Cela \page[34]{180}remarqué, les formules données dans les §§. 54. 55. 56 \&c. seront rendues plus générales pour
+s'étendre aussi à des verres multiples quelconques, quand on multipliera les formules $(a+\alpha)^2$, $(b+\beta)^2$, $(c+\gamma)^2$ \&c. par
+les nombres $\lambda$, $\lambda'$, $\lambda''$ \&c. dont chacun obtiendra sa valeur déterminée par la nature du verre auquel il se rapporte.
+Ensuite, les derniers membres de chaque cas doivent aussi être multipliés par un semblable nombre $\lambda$; ainsi, pour le cas d'un seul
+verre, la confusion sera $\dfrac{\mu x^3}{4}\cdot\dfrac{\lambda}{aap}$, pour le cas de deux verres, elle sera:
+\[ \frac{\mu bx^3}{4\alpha}\biggl(\frac{\lambda(a+\alpha)^2+\nu a\alpha}{aabbp}+\frac{\lambda'}{\alpha\alpha q}\biggr), \]
+pour le cas de trois verres:
+\[ \frac{\mu bcx^3}{4\alpha\beta}\biggl(\frac{\beta\beta(\lambda(a+\alpha)^2+\nu a\alpha)}{aabbccp}+\frac{\lambda'(b+\beta)^2+\nu b\beta}{\alpha\alpha ccq}
++\frac{\lambda''bb}{\alpha\alpha\beta\beta r}\biggr), \]
+où $\lambda$ se rapporte au premier verre, $\lambda'$ au second, $\lambda''$ au troisieme \&c. Il seroit superflu de répéter ici avec cette
+correction les formules pour les cas de 4, 5 \& 6 verres.
+\end{document}

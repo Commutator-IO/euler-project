@@ -141,6 +141,7 @@
 | [172](transcripts/E172/E172.tex) | De la parallaxe de la lune tant par rapport à sa hauteur qu'à son azimuth, dans l'hypothèse de la terre sphéroidique | Mémoires de l'académie des sciences de Berlin 5 (1751) | 326–338 | Claude (API), 2026-12-22 | 11 | 3 |
 | [173](transcripts/E173/E173.tex) | Nova methodus inveniendi trajectorias reciprocas algebraicas | Opuscula varii argumenti 3 (1751) | 54–87 | Claude, 2026-12-24 | 16 | 3 |
 | [175](transcripts/E175/E175.tex) | Découverte d'une loi tout extraordinaire des nombres, par rapport à la somme de leurs diviseurs | Opera postuma 1 (1862); first in Bibliothèque impartiale 3 (1751), 10–31 | 76–84 | Claude, 2026-12-23 | 3 | 0 |
+| [176](transcripts/E176/E176.tex) | Exposé concernant l'examen de la lettre de M. de Leibnitz, alleguée par M. le prof. Koenig, dans le mois de mars 1751 des Actes de Leipzig, a l'occasion du principe de la moindre action | Mém. Acad. Berlin 6 (1752) | 52–64 | Claude, 2026-12-24 | 5 | 0 |
 | [177](transcripts/E177/E177.tex) | Découverte d'un nouveau principe de mécanique | Mém. Acad. Berlin 6 (1752) | 185–217 | Claude, 2026-12-24 | 7 | 1 |
 | [178](transcripts/E178/E178.tex) | Réflexions sur les divers dégrés de lumière du soleil et des autres corps célestes | Mém. Acad. Berlin 6 (1752) | 280–310 | Claude, 2026-12-24 | 16 | 0 |
 | [179](transcripts/E179/E179.tex) | Recherches sur l’effet d’une machine hydraulique proposée par Mr. Segner professeur à Göttingue | Mém. Acad. Berlin 6 (1752) | 311–354 | Claude, 2026-12-24 | 38 | 0 |
@@ -287,6 +288,7 @@
 | [350](transcripts/E350/E350.tex) | De novo microscopiorum genere ex sex lentibus composito | Novi Comm. Acad. Petrop. 12 (1768) | 195–223 | Claude, 2026-12-24 | 15 | 207 |
 | [352](transcripts/E352/E352.tex) | Remarques sur un beau rapport entre les séries des puissances tant directes que réciproques | Mémoires de l'académie des sciences de Berlin 17 (1768) | 83–106 | Claude (API), 2026-12-22 | 14 | 5 |
 | [353](transcripts/E353/E353.tex) | Recherches sur la confusion des verres dioptriques causée par leur ouverture | Mém. Acad. Berlin 17 (1768) | 107–146 | Claude, 2026-12-24 | 47 | 1 |
+| [354](transcripts/E354/E354.tex) | Recherches sur les moyens de diminuer ou de réduire même à rien la confusion causée par l'ouverture des verres | Mém. Acad. Berlin 17 (1768) | 147–180 | Claude, 2026-12-24 | 33 | 2 |
 | [355](transcripts/E355/E355.tex) | Nouvelle manière de perfectionner les verres objectifs des lunettes | Mémoires de l'académie des sciences de Berlin 17 (1768) | 181–Pl. VI | Claude (API), 2026-12-22 | 3 | 2 |
 | [356](transcripts/E356/E356.tex) | Détermination du champ apparent que découvrent tant les télescopes que les microscopes | Mémoires de l'académie des sciences de Berlin 17 (1768) | 191–Pl. VII | Claude (API), 2026-12-22 | 6 | 3 |
 | [357](transcripts/E357/E357.tex) | Règles générales pour la construction des télescopes et des microscopes | Mémoires de l'académie des sciences de Berlin 17 (1768) | 201–211 | Claude (API), 2026-12-22 | 8 | 1 |
@@ -304,6 +306,7 @@
 | [380](transcripts/E380/E380.tex) | Considérations sur les nouvelles lunettes d'Angleterre de Mr. Dollond et sur le principe qui en est le fondement | Mémoires de l'académie des sciences de Berlin [18] (1769) | 226–248 | Claude (API), 2026-12-22 | 10 | 3 |
 | [381](transcripts/E381/E381.tex) | Sur les avantages des verres objectifs composés de deux verres simples | Mémoires de l'académie des sciences de Berlin [18] (1769) | 249–Pl. VIII | Claude (API), 2026-12-22 | 1 | 2 |
 | [382](transcripts/E382/E382.tex) | Remarques sur l'effet du frottement dans l'équilibre | Mémoires de l'académie des sciences de Berlin 18 (1769) | 265–278 | Claude (API), 2026-12-22 | 9 | 0 |
+| [383](transcripts/E383/E383.tex) | Méthode pour porter les verres objectifs des lunettes à un plus haut degré de perfection | Mém. Acad. Berlin 23 (1769) | 131–164 | Claude, 2026-12-24 | 27 | 0 |
 | [390](transcripts/E390/E390.tex) | Considerationes de traiectoriis orthogonalibus | Novi Comm. Acad. Petrop. 14 (1770) | 46–71 | Claude, 2026-12-24 | 12 | 0 |
 | [391](transcripts/E391/E391.tex) | De formulis integralibus duplicatis | Novi Comm. Acad. Petrop. 14 (1770) | 72–103 (92–93 not in the scan) | Claude, 2026-12-24 | 7 | 2 |
 | [392](transcripts/E392/E392.tex) | Evolutio insignis paradoxi circa aequalitatem superficierum | Novi Comm. Acad. Petrop. 14 (1770) | 104–128 | Claude, 2026-12-24 | 15 | 3 |
@@ -361,6 +364,7 @@
 | [456](transcripts/E456/E456.tex) | De pressione ponderis in planum cui incumbit | Novi Comm. Acad. Petrop. 18 (1774) | 289–329 | Claude, 2026-12-24 | 23 | 11 |
 | [457](transcripts/E457/E457.tex) | De harmoniae veris principiis per speculum musicum repraesentatis | Novi Comm. Acad. Petrop. 18 (1774) | 330–353 | Claude (API), 2026-12-22 | 3 | 6 |
 | [458](transcripts/E458/E458.tex) | Nova methodus motus planetarum principalium ad tabulas astronomicas reducendi | Novi Comment. Acad. Petrop. 18 (1774) | 354–376 | Claude (API), 2026-12-22 | 18 | 14 |
+| [459](transcripts/E459/E459.tex) | Disquisitio de lentibus obiectivis triplicatis, quae vel nullam confusionem pariant vel etiam datam confusionem a reliquis lentibus ortam destruere valeant | Novi Comm. Acad. Petrop. 18 (1774) | 377–414 | Claude, 2026-12-24 | 43 | 4 |
 | [461](transcripts/E461/E461.tex) | Extrait d'une lettre de M. Euler le Pere à M. Bernoulli, concernant le Mémoire imprimé parmi ceux de 1771. p. 318 | Nouv. Mém. Acad. Berlin 1772 (1774) | 35–36 | Claude, 2026-12-22 | 2 | 0 |
 | [462](transcripts/E462/E462.tex) | De valore formulae integralis ∫ (z^(m−1) ± z^(n−m−1))/(1 ± z^n) dz casu quo post integrationem ponitur z = 1 | Novi Comm. Acad. Petrop. 19 (1775) | 3–29 | Claude, 2026-12-24 | 23 | 18 |
 | [463](transcripts/E463/E463.tex) | De valore formulae integralis ∫ (z^(λ−ω) ± z^(λ+ω))/(1 ± z^(2λ)) dz/z (lz)^μ casu quo post integrationem ponitur z = 1 | Novi Comm. Acad. Petrop. 19 (1775) | 30–65 | Claude, 2026-12-24 | 53 | 6 |
