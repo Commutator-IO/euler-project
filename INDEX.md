@@ -311,6 +311,7 @@
 | [445](transcripts/E445/E445.tex) | Novae demonstrationes circa resolutionem numerorum in quadrata | Acta Acad. Petrop. 1777: II (1780) | 48–69 | Claude (API), 2026-12-22 | 9 | 29 |
 | [447](transcripts/E447/E447.tex) | Summatio progressionum sin(φ<sup>λ</sup>) + sin(2φ<sup>λ</sup>) + sin(3φ<sup>λ</sup>) + ... + sin(nφ<sup>λ</sup>); cos(φ<sup>λ</sup>) + cos(2φ<sup>λ</sup>) + cos(3φ<sup>λ</sup>) + ... + cos(nφ<sup>λ</sup>) | Novi Comm. Acad. Petrop. 18 (1774) | 24–36 | Claude (API), 2026-12-22 | 11 | 1 |
 | [448](transcripts/E448/E448.tex) | Nova series infinita maxime convergens perimetrum ellipsis exprimens | Novi Comm. Acad. Petrop. 18 (1774) | 71–84 | Claude (API), 2026-12-22 | 8 | 9 |
+| [449](transcripts/E449/E449.tex) | Demonstrationes circa residua ex divisione potestatum per numeros primos resultantia | Novi Comm. Acad. Petrop. 18 (1774) | 85–135 | Claude, 2026-12-24 | 10 | 4 |
 | [450](transcripts/E450/E450.tex) | Nova ratio quantitates irrationales proxime exprimendi | Novi Comm. Acad. Petrop. 18 (1774) | 136–170 | Claude, 2026-12-24 | 16 | 15 |
 | [451](transcripts/E451/E451.tex) | Solutio problematis de inveniendo triangulo, in quo rectae ex singulis angulis latera opposita bisecantes sint rationales | Novi Comm. Acad. Petrop. 18 (1774) | 171–184 | Claude, 2026-12-23 | 47 | 0 |
 | [452](transcripts/E452/E452.tex) | Resolutio aequationis Ax<sup>2</sup> + 2Bxy + Cy<sup>2</sup> + 2Dx + 2Ey + F = 0 per numeros tam rationales quam integros | Novi Comm. Acad. Petrop. 18 (1774) | 185–197 | Claude (API), 2026-12-22 | 24 | 2 |
@@ -414,6 +415,7 @@
 | [569](transcripts/E569/E569.tex) | De motu penduli circa axem cylindricum, fulcro datae figurae incumbentem, mobilis. Habita frictionis ratione | Acta Acad. Petrop. 1780: II (1784) | 164–174 | Claude (API), 2026-12-22 | 7 | 4 |
 | [570](transcripts/E570/E570.tex) | De inventione longitudinis locorum ex observata lunae distantia a quadam stella fixa cognita | Acta Acad. Petrop. 1780: II (1783) | 301–307 | Claude, 2026-12-22 | 3 | 0 |
 | [571](transcripts/E571/E571.tex) | De eclipsibus solaribus in superficie terrae per proiectionem repraesentandis | Acta Acad. Petrop. 1780: II (1784) | 308–323 | Claude, 2026-12-24 | 12 | 2 |
+| [572](transcripts/E572/E572.tex) | Nova methodus integrandi formulas differentiales rationales sine subsidio quantitatum imaginariarum | Acta Acad. Petrop. 1780: II (1784) | 3–47 | Claude, 2026-12-24 | 48 | 4 |
 | [573](transcripts/E573/E573.tex) | De duplici genesi tam epicycloidum quam hypocycloidum | Acta Acad. Petrop. 1781: I (1784) | 48–59 | Claude (API), 2026-12-22 | 3 | 0 |
 | [574](transcripts/E574/E574.tex) | De curvis rectificabilibus in superficie coni recti ducendis | Acta Acad. Petrop. 1781: I (1784) | 60–73 | Claude (API), 2026-12-22 | 5 | 2 |
 | [575](transcripts/E575/E575.tex) | De mirabilibus proprietatibus unciarum, quae in evolutione binomii ad potestatem quamcunque evecti occurrunt | Acta Acad. Petrop. 1781: I (1784) | 74–111 | Claude, 2026-12-24 | 18 | 1 |
