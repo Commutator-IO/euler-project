@@ -299,6 +299,8 @@
 | [410](transcripts/E410/E410.tex) | Genuina principia doctrinae de statu aequilibrii et motu corporum tam perfecte flexibilium quam elasticorum | Novi Comm. Acad. Petrop. 15 (1771) | 381–413 | Claude, 2026-12-24 | 26 | 0 |
 | [411](transcripts/E411/E411.tex) | De ictu glandium contra tabulam explosarum | Novi commentarii academiae scientiarum Petropolitanae 15 (1771) | 414–436 | Claude (API), 2026-12-22 | 10 | 1 |
 | [412](transcripts/E412/E412.tex) | Solution d'une question tres difficile dans le calcul des probabilités | Mémoires de l'académie des sciences de Berlin [25] (1771) | 285–302 | Claude (API), 2026-12-22 | 4 | 2 |
+| [413](transcripts/E413/E413.tex) | De promotione navium sine vi venti | Pièces qui ont remporté les prix de l'Acad. roy. des sciences 8 (1771) | 1–47 | Claude, 2026-12-24 | 77 | 2 |
+| [416](transcripts/E416/E416.tex) | Meditationes in quæstionem utrum motus medius planetarum semper maneat æque velox, an successu temporis quampiam mutationem patiatur? & quæ sit ejus causa? | Pièces qui ont remporté les prix de l'Acad. roy. des sciences 8 (1771) | 1–44 | Claude, 2026-12-24 | 71 | 0 |
 | [419](transcripts/E419/E419.tex) | De solidis quorum superficiem in planum explicare licet | Novi Comm. Acad. Petrop. 16 (1772) | 3–34 | Claude, 2026-12-24 | 9 | 1 |
 | [420](transcripts/E420/E420.tex) | Methodus nova et facilis calculum variationum tractandi | Novi Comm. Acad. Petrop. 16 (1772) | 35–70 | Claude, 2026-12-24 | 27 | 2 |
 | [422](transcripts/E422/E422.tex) | Problematis cuiusdam geometrici prorsus singularis evolutio | Novi Comm. Acad. Petrop. 16 (1772) | 140–159 | Claude (API), 2026-12-22 | 3 | 2 |
