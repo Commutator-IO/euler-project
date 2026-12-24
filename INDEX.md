@@ -150,6 +150,7 @@
 | [220](transcripts/E220/E220.tex) | Réflexions sur un problème de geométrie traité par quelques geométres et qui est néanmoins impossible | Mémoires de l'académie des sciences de Berlin [10] (1756) | 173–199 | Claude (API), 2026-12-22 | 6 | 4 |
 | [221](transcripts/E221/E221.tex) | Recherches physiques sur la diverse réfrangibilité des rayons de lumière | Mémoires de l'académie des sciences de Berlin [10] (1756) | 200–226 | Claude (API), 2026-12-22 | 5 | 1 |
 | [224](transcripts/E224/E224.tex) | Avertissement | Mém. Acad. Berlin 10 (1756) | 346 | Claude, 2026-12-22 | 2 | 0 |
+| [227](transcripts/E227/E227.tex) | Continuation des recherches sur la théorie du mouvement des fluides | Mém. Acad. Berlin 11 (1757) | 316–361 | Claude, 2026-12-24 | 33 | 0 |
 | [228](transcripts/E228/E228.tex) | De numeris, qui sunt aggregata duorum quadratorum | Novi Comm. Acad. Petrop. 4 (1758) | 3–40 | Claude, 2026-12-24 | 13 | 0 |
 | [230](transcripts/E230/E230.tex) | Elementa doctrinae solidorum | Novi Comm. Acad. Petrop. 4 (1758) | 109–140 | Claude, 2026-12-24 | 5 | 0 |
 | [231](transcripts/E231/E231.tex) | Demonstratio nonnullarum insignium proprieatatum, quibus solida hedris planis inclusa sunt praedita | Novi Comm. Acad. Petrop. 4 (1758) | 140–Tab. III | Claude (API), 2026-12-22 | 2 | 3 |
