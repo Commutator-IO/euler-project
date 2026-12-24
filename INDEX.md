@@ -317,6 +317,7 @@
 | [430](transcripts/E430/E430.tex) | Observationes circa aequationem differentialem y dy + My dx + N dx = 0 | Novi Comm. Acad. Petrop. 17 (1773) | 105–124 | Claude (API), 2026-12-22 | 8 | 1 |
 | [431](transcripts/E431/E431.tex) | Consideratio aequationis differentio-differentialis (a+bx)ddz + (c+ex)dxdz/x + (f+gx)zdx²/xx = 0 | Novi Comm. Acad. Petrop. 17 (1773) | 125–154 | Claude, 2026-12-24 | 46 | 5 |
 | [432](transcripts/E432/E432.tex) | Exercitationes analyticae | Novi Comm. Acad. Petrop. 17 (1773) | 173–204 | Claude, 2026-12-24 | 45 | 4 |
+| [433](transcripts/E433/E433.tex) | Digressio de traiectoriis tam orthogonalibus quam obliquangulis | Novi Comm. Acad. Petrop. 17 (1773) | 205–248 | Claude, 2026-12-24 | 34 | 1 |
 | [435](transcripts/E435/E435.tex) | De collisione corporum pendulorum, tam obliqua, quam motu gyratorio perturbata | Novi Comm. Acad. Petrop. 17 (1773) | 315–332 | Claude (API), 2026-12-22 | 15 | 3 |
 | [436](transcripts/E436/E436.tex) | De vera tautochrona in fluido | Novi Comm. Acad. Petrop. 17 (1773) | 333–348 | Claude (API), 2026-12-22 | 6 | 7 |
 | [437](transcripts/E437/E437.tex) | De tautochrona in medio rarissimo, quod resistit in ratione multiplicata quacunque celeritatis | Novi Comment. Acad. Petrop. 17 (1773) | 349–361 | Claude (API), 2026-12-22 | 11 | 6 |
@@ -359,6 +360,7 @@
 | [480](transcripts/E480/E480.tex) | Regula facilis pro diiudicanda firmitate pontis aliusve corporis similis excognita firmitate moduli | Novi commentarii academiae scientiarum Petropolitanae 20 (1776) | 271–285 | Claude (API), 2026-12-22 | 8 | 1 |
 | [481](transcripts/E481/E481.tex) | De gemina methodo tam aequilibrium quam motum corporum flexibilium determinandi et utriusque egregio consensu | Novi Comment. Acad. Petrop. 20 (1776) | 286–303 | Claude (API), 2026-12-22 | 18 | 8 |
 | [483](transcripts/E483/E483.tex) | De traiectu citissimo stellae per duos circulos almicantarath datos pro qualibet elevatione poli | Novi Comm. Acad. Petrop. 20 (1776) | 503–508 | Claude, 2026-12-22 | 4 | 0 |
+| [484](transcripts/E484/E484.tex) | De circulo maximo fixo in coelo constituendo, ad quem orbitae planetarum et cometarum referantur | Novi Comm. Acad. Petrop. 20 (1776) | 509–540 | Claude, 2026-12-24 | 38 | 2 |
 | [487](transcripts/E487/E487.tex) | Réflexions sur quelques nouvelles expériences optiques, communiquées à l'Académie des Sciences, par Mr. Wilson | Acta Acad. Petrop. 1777: I (1778) | 71–77 | Claude, 2026-12-22 | 6 | 0 |
 | [488](transcripts/E488/E488.tex) | Observationes in praecedentem dissertationem illustris Bernoulli | Acta Acad. Petrop. 1777: I (1778) | 24–33 | Claude (API), 2026-12-22 | 10 | 8 |
 | [489](transcripts/E489/E489.tex) | De formulis exponentialibus replicatis | Acta Acad. Petrop. 1777: I (1778) | 38–60 | Claude (API), 2026-12-22 | 23 | 12 |
