@@ -53,6 +53,8 @@
 | [55](transcripts/E055/E055.tex) | Methodus universalis series summandi ulterius promota | Comm. Acad. Petrop. 8 (1741) | 147–158 | Opus 5.5, 2026-12-06 | 13 | 8 |
 | [56](transcripts/E056/E056.tex) | Curvarum maximi minimive proprietate gaudentium inventio nova et facilis | Comm. Acad. Petrop. 8 (1741) | 159–190 | Opus 5.5, 2026-12-13 | 17 | 3 |
 | [57](transcripts/E057/E057.tex) | Inquisitio physica in causam fluxus ac refluxus maris | Pièces qui ont remporté le prix de l'Académie royale des sciences 1740 (1741) | 235–350 | Opus 5.5, 2026-12-13 | 21 | 1 |
+| [59](transcripts/E059/E059.tex) | Theoremata circa reductionem formularum integralium ad quadraturam circuli | Miscellanea Berolinensia 7 (1743) | 91–129 | Claude, 2026-12-24 | 24 | 0 |
+| [60](transcripts/E060/E060.tex) | De inventione integralium, si post integrationem variabili quantitati determinatus valor tribuatur | Miscellanea Berolinensia 7 (1743) | 129–171 | Claude, 2026-12-24 | 33 | 1 |
 | [61](transcripts/E061/E061.tex) | De summis serierum reciprocarum ex potestatibus numerorum naturalium ortarum dissertatio altera, in qua eaedem summationes ex fonte maxime diverso derivantur | Miscellanea Berolinensia 7 (1743) | 172–192 | Claude, 2026-12-24 | 7 | 0 |
 | [62](transcripts/E062/E062.tex) | De integratione aequationum differentialium altiorum graduum | Miscellanea Berolinensia 7 (1743) | 193–242 | Claude, 2026-12-24 | 27 | 0 |
 | [63](transcripts/E063/E063.tex) | Démonstration de la somme de cette suite 1 + 1/4 + 1/9 + 1/16 + … | Journal littéraire d'Allemagne 2 (1743), read in Stäckel's reprint (Bibl. Math. 8, 1907) | 115–127 | Opus 5.5, 2026-12-06 | 5 | 2 |
@@ -192,6 +194,7 @@
 | [238](transcripts/E238/E238.tex) | Sur la force des colonnes | Mém. Acad. Berlin 13 (1759) | 252–282 | Claude, 2026-12-24 | 29 | 23 |
 | [239](transcripts/E239/E239.tex) | Règles générales pour la construction des télescopes et des microscopes, de quelque nombre de verres qu'ils soient composés | Mém. Acad. Berlin 13 (1759) | 283–322 | Claude, 2026-12-24 | 25 | 2 |
 | [241](transcripts/E241/E241.tex) | Demonstratio theorematis Fermatiani omnem numerum primum formae 4n+1 esse summam duorum quadratorum | Novi Comment. Acad. Petrop. 5 (1760) | 3–13 | Claude (API), 2026-12-22 | 2 | 2 |
+| [242](transcripts/E242/E242.tex) | Demonstratio theorematis Fermatiani omnem numerum sive integrum sive fractum esse summam quatuor pauciorumve quadratorum | Novi Comm. Acad. Petrop. 5 (1760) | 13–58 | Claude, 2026-12-24 | 20 | 3 |
 | [243](transcripts/E243/E243.tex) | Observatio de summis divisorum | Novi Commentarii Acad. Petrop. 5 (1760) | 59–74 | Claude (API), 2026-12-22 | 5 | 4 |
 | [244](transcripts/E244/E244.tex) | Demonstratio theorematis circa ordinem in summis divisorum observatum | Novi Comm. Acad. Petrop. 5 (1760) | 75–83 | Claude, 2026-12-22 | 10 | 2 |
 | [246](transcripts/E246/E246.tex) | Subsidium calculi sinuum | Novi Comm. Acad. Petrop. 5 (1760) | 164–204 | Claude, 2026-12-24 | 35 | 1 |
@@ -293,6 +296,7 @@
 | [356](transcripts/E356/E356.tex) | Détermination du champ apparent que découvrent tant les télescopes que les microscopes | Mémoires de l'académie des sciences de Berlin 17 (1768) | 191–Pl. VII | Claude (API), 2026-12-22 | 6 | 3 |
 | [357](transcripts/E357/E357.tex) | Règles générales pour la construction des télescopes et des microscopes | Mémoires de l'académie des sciences de Berlin 17 (1768) | 201–211 | Claude (API), 2026-12-22 | 8 | 1 |
 | [358](transcripts/E358/E358.tex) | Sur la perfection des lunettes astronomiques qui représentent les objets renversés | Mémoires de l'académie des sciences de Berlin [17] (1768) | 212–230 | Claude (API), 2026-12-22 | 13 | 5 |
+| [359](transcripts/E359/E359.tex) | Construction des objectifs composés de deux différentes sortes de verre qui ne produisent aucune confusion, ni par leur ouverture, ni par la différente réfrangibilité des rayons, avec la manière la plus avantageuse d'en faire des lunettes | Mém. Acad. Berlin 22 (1768) | 119–170 | Claude, 2026-12-24 | 31 | 1 |
 | [360](transcripts/E360/E360.tex) | Construction des objectifs composés, propres à détruire toute la confusion dans les lunettes | Mém. Acad. Berlin 22 (1768) | 171–201 | Claude, 2026-12-24 | 16 | 10 |
 | [361](transcripts/E361/E361.tex) | Réfléxions sur la manière d'examiner la réfraction du verre par le moyen des prismes | Mémoires de l'académie des sciences de Berlin [22] (1768) | 202–212 | Claude (API), 2026-12-22 | 5 | 1 |
 | [363](transcripts/E363/E363.tex) | Précis d'une théorie générale de la dioptrique | Mémoires de l'académie des sciences de Paris 1765 (1768) | 555–Pl. | Claude (API), 2026-12-22 | 18 | 20 |
@@ -406,6 +410,7 @@
 | [501](transcripts/E501/E501.tex) | Considerationes circa brachystochronas | Acta Acad. Petrop. 1777: II (1780) | 70–88 | Claude (API), 2026-12-22 | 19 | 16 |
 | [502](transcripts/E502/E502.tex) | Sur l'effet de la réfraction dans les observations terrestres | Acta Acad. Petrop. 1777: II (1780) | 129–158 | Claude, 2026-12-24 | 32 | 7 |
 | [503](transcripts/E503/E503.tex) | De motu oscillatorio penduli cuiuscunque, dum arcus datae amplitudinis absolvit | Acta Acad. Petrop. 1777: II (1780) | 159–182 | Claude (API), 2026-12-22 | 29 | 11 |
+| [504](transcripts/E504/E504.tex) | De Theoria Lunae ad maiorem perfectionis gradum evehenda | Acta Acad. Petrop. 1777: II (1780) | 281–327 | Claude, 2026-12-24 | 60 | 8 |
 | [505](transcripts/E505/E505.tex) | De corporibus regularibus per doctrinam sphaericam determinatis; ubi simul nova methodus globos sive coelestes sive terrestres charta obducendi traditur | Acta Acad. Petrop. 1778: I (1780) | 3–19 | Claude (API), 2026-12-22 | 15 | 2 |
 | [506](transcripts/E506/E506.tex) | Dilucidationes super methodo elegantissima, qua illustris de la Grange usus est in integranda aequatione differentiali dx/√X = dy/√Y | Acta Acad. Petrop. 1778: I (1780) | 20–57 | Claude, 2026-12-24 | 42 | 7 |
 | [507](transcripts/E507/E507.tex) | De infinities infinitis gradibus tam infinite magnorum quam infinite parvorum | Acta Acad. Petrop. 1778: I (1780) | 102–118 | Claude (API), 2026-12-22 | 4 | 3 |

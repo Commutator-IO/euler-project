@@ -1,0 +1,1372 @@
+% Transcription — Leonhard Euler, E359, « Construction des objectifs composés de deux différentes sortes de verre qui ne
+% produisent aucune confusion, ni par leur ouverture, ni par la différente réfrangibilité des rayons, avec la maniere la
+% plus avantageuse d'en faire des lunettes », Mémoires de l'académie des sciences de Berlin 22 (publ. 1768), pp. 119–170;
+% read in 1764 (note of the print); Opera Omnia III.7, pp. 104–144 (Euler Archive page, checked 2026-12-24).
+% From the scan of the original printing: Euler Archive, https://scholarlycommons.pacific.edu/euler-works/359/
+% (archives/E359.pdf, 52 PDF pages: PDF p. n = p. n+118; order and numbers checked on the running heads).
+% The plates XI and XII (fig. 1–8) are not in the scan.
+% Pass: Claude, 2026-12-24 — first pass, unchecked against the scan by a human.
+% Read twice, the second time with each page image open again beside the text.
+% Scan: page images of 600 x 743 pixels only, so that enlarging adds nothing; the direction of some accents and small figures
+% of fractions are at the limit of legibility (é where it cannot be seen; the fractions agree with the computation).
+% Normalised: long s; words broken across lines and pages joined; catchwords and signatures left out; hyphens used as minus
+% signs in the tighter formulas; formulas too long for a line of the page here broken otherwise (p. 131 and p. 136: a long
+% fraction set with : for its bar); a sign standing before the bar of a fraction or over it set in one place; the marginal
+% « Fig. » and « Planche » notes kept in the margin; decimals closed up. Broken letters set whole where nothing else fits.
+% Otherwise as printed, the uneven spelling and accents included.
+%
+% APPARENT SLIPS OF EULER'S OWN (or of his computer), re-read on the scan:
+% 1. P. 152, last line of the table, log of A = n(m-1)/(lambda m(n-1)(n+2)) ((u+t)/(t-u))^2: printed 0,5775049; 0,2114389;
+%    0,1367999; 0,1127391; 0,1008213. With his own m = 1.53, n = 1.61, lambda = 1/3 it is 0.39282; 0.02675; -0.04789;
+%    -0.07195; -0.08387. The excess is log 1.53 = 0.18469 in all five: the factor m was forgotten (on p. 146 it is not:
+%    l N = 9,7446983 is right). All the glasses of §§ XLI–XLVIII and the example of § LXI depend on it. Recomputed with the
+%    right A, his choice of r kept (a, b do not change):
+%      I   c = -0.297 g, d = -3.23 g  (printed -0,2081 g, +0,8883 g)
+%      II  c = -0.626 g, d = +4.26 g  (printed -0,4331 g, +1,0565 g)
+%      III c = -0.695 g, d = +3.72 g  (printed -0,4710 g, +1,0493 g)
+%      IV  c = -0.715 g, d = +3.55 g  (printed -0,4861 g, +1,0631 g), so in § LXI 35.8 and 177 inches for 24,30 and 53,15.
+%    The focal lengths, intervals and magnifications do not depend on A and are right.
+% 2. P. 153, § XLI: 140,2115 should be 137.76 even with his A. P. 156, § XLV: 41,2133 should be 41.112 with his A.
+% 3. P. 161, § LI: for 1/r = 5/g one finds 1/s = -1.333/g, not -0,9509/g; so c = -0.211 g, d = -0.429 g
+%    (printed -0,1953 g, -0,5126 g).
+% 4. P. 148: 0,0597 for 0.0602; p. 158: 0,1309 for 0.1303.
+% 5. P. 139 (la plus petite ... la plus grande) and p. 156 (tant soit peu plus): the words say the contrary of the context.
+% Checked by computation (sympy, exact; python): the refraction formulas of §§ VI–XI, from the sine law to the first
+% order in xx, and P; by hand, those of §§ XII–XXI (condition of achromatism, t, p, q, the cases of §§ XVII, XVIII, XX,
+% the equation for r and s); every number of the examples of §§ XXV–LIV, which agree within some units of the last
+% place except as listed (in § LIV c = -0.2420, d = -0.7536 for -0,24233, -0,75041); the three arrangements of oculars
+% (§§ LVIII–LX), traced exactly: magnification m, parallel emergence, and the place of the eye 2/3 z, 2/5 z, 2/7 z all come
+% out; their lengths; the fields 3/4, 5/4, 7/4 of a radian over m (2578, 4297, 6016 minutes; printed 2578, 4296, 6014); the
+% table of § LXII; that the doublet of § LXIV has the focal length r for a refraction 1.54.
+% Not checked: the measurements reported from Zeiher and Dollond; the Opera Omnia text.
+% Misprints kept with sic (or a missing sign supplied), each with a note or evident: p. 119 (suspectès), p. 123 (2 for z),
+% p. 124, p. 125 (signs; a lost e), p. 126 (signs; a lost 1), p. 127 (signs), p. 130 (e for 1; - for =), p. 131 (lost
+% bracket; u+t), p. 132 (sign), p. 133 (signs), p. 134 (a stray t), p. 136 (signs), p. 137 (lost +), p. 138 (q for g),
+% p. 141 (lost minus), p. 151 (lost bracket), p. 155 (sign), p. 157 (9 for g), p. 160 (excéution), p. 163 (2 for 0),
+% p. 164 (lost =), p. 165 (on twice), p. 167 (une), p. 169 (cete), p. 170 (diamere).
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\enestrom{359}
+\worktitle{Construction des objectifs composés de deux différentes sortes de verre}
+\source{Mémoires de l'académie des sciences de Berlin 22 (1768)}
+\pages{119}{170}
+% Capitals upright in formulas, as printed.
+\makeatletter
+\@tfor\eu@l:=ABCDEFGHIJKLMNOPQRSTUVWXYZ\do{%
+  \expandafter\DeclareMathSymbol\expandafter{\eu@l}{\mathalpha}{operators}{\expandafter`\eu@l}}
+\makeatother
+% \hd: number of a section or heading; \ti: its title in italics; \fig: the printer's marginal reference to the plates.
+\newcommand{\hd}[1]{\par\penalty-200\vskip8pt plus 2pt{\centering #1\par}\nobreak\vskip4pt plus 1pt}
+\newcommand{\ti}[1]{\par{\centering\itshape #1\par}\nobreak\vskip4pt plus 1pt}
+\newcommand{\fig}[1]{\leavevmode\marginpar{\footnotesize #1}}
+\setlength{\jot}{6pt}
+\setlength{\lineskip}{3pt}
+\setlength{\lineskiplimit}{2pt}
+\allowdisplaybreaks
+\emergencystretch=3em
+\begin{document}
+
+\page[1]{119}
+
+\begin{center}
+{\large\textsc{Construction}}\\[2pt]
+{\Large\textsc{des objectifs}}\\[2pt]
+\textsc{composés}\\[2pt]
+\textsc{de deux différentes sortes de verre}\\[2pt]
+\textsc{qui ne produisent aucune confusion, ni par leur}\\
+\textsc{ouverture, ni par la différente réfrangibilité des}\\
+\textsc{rayons, avec la maniere la plus avantageuse}\\
+\textsc{d'en faire des lunettes.}~(*)\\[4pt]
+\textsc{par M. L. Euler.}
+\end{center}
+
+{\centering\small (*) Lu en 1764.\note{A footnote of the print, at the foot of p.~119.}\par}
+
+\hd{I.}
+
+Après avoir déjà plusieurs fois traité cette matiere, je me vois obligé d'y revenir par les découvertes surprenantes
+qu'on vient de faire sur la nature du verre \& de ses différentes especes. Je n'ai pas honte d'avouer franchement, que les
+premieres nouvelles qui en ont été publiées, me parurent trop \sic{suspectès},\note{Read \emph{suspectes}.} \& même trop
+contraires aux principes les mieux établis, pour que j'aye pu y ajouter foi. Qu'il y ait deux especes de verre, où la
+réfraction des rayons moyens seroit à peu près la même, pendant que celle des extremes différeroit très énormément, cela me
+parut choquer le bon sens. Peut-être ne me serois-je jamais rendu aux preuves, que Mr.\ Dollond a produites pour soutenir
+cet étrange phénomene, si Mr.\ Clairaut, qui \page[2]{120}d'abord n'en devoit pas être moins surpris, ne m'avoit très
+positivement assuré, que les expériences de Mr.\ Dollond n'étoient que trop bien fondées. Mais enfin les expériences que
+Mr.\ Zeiher vient de faire à Pétersbourg, ont achevé de me ramener de ma prévention, cet habile Physicien ayant
+incontestablement prouvé, que c'est le plomb dont on se sert dans quelques compositions du verre, qui y produit cette
+bizarre qualité d'augmenter la dispersion des rayons extremes, sans changer sensiblement la réfraction des moyens. Et en
+augmentant la quantité du plomb dans la mixture, il est même parvenu à composer un verre, qui produit encore une plus grande
+dispersion que le Flintglass de Mr.\ Dollond.
+
+\hd{II.}
+
+Maintenant il faut donc entierement renoncer à ce principe, qui a paru jusqu'ici si bien fondé, que la dispersion des
+rayons extremes dépend uniquement de la réfraction des rayons moyens: \& on est obligé de convenir, que la dispersion dépend
+principalement de la qualité du verre, sans que la réfraction moyenne en soit sensiblement affectée. Pour mettre mieux dans
+son jour cette bizarre qualité, \& pour la rendre applicable au calcul, considérons une espece de verre, où les rayons moyens
+en y entrant de l'air souffrent la réfraction comme $m:1$; ou bien que le sinus de l'angle d'incidence soit à celui de
+réfraction comme $m$ à $1$. Or, pour les rayons rouges ou les moins réfrangibles, soit la réfraction comme $m-dm:1$, \& pour
+les rayons violets ou les plus réfrangibles, soit la réfraction comme $m+dm:1$. Car, puisque les rayons moyens tiennent le
+milieu entre les moins \& les plus réfrangibles, il sera permis d'écarter également la réfraction des extremes de celle des
+moyens: \& outre cela il sera également permis de regarder ces différences dans la réfraction comme très petites, \& de les
+représenter par la forme différentielle $dm$. Cela posé, il faut à présent convenir que ce différentiel $dm$ ne dépend en
+aucune maniere de la quantité $m$, mais uniquement de la qualité du verre, de sorte que la quantité $m$ demeurant la même, la
+valeur du différentiel $dm$ puisse varier très considérablement.
+
+\page[3]{121}
+
+\hd{III.}
+
+Considérons maintenant deux différentes especes de verre, \& distinguons l'une par la lettre M, \& l'autre par N. Or les
+réfractions de toutes sortes de rayons soyent représentées ainsi:
+\begin{center}
+\begin{tabular}{l@{\quad}r|r}
+\multicolumn{3}{l}{la raison de réfraction}\\
+\qquad de l'air dans le verre & \multicolumn{1}{c|}{M} & \multicolumn{1}{c}{N}\\
+des rayons rouges - - - - & $m-dm:1$ & $n-dn:1$\\
+des rayons moyens - - - - - & $m:1$ & $n:1$\\
+des rayons violets - - - - & $m+dm:1$ & $n+dn:1$,
+\end{tabular}
+\end{center}
+où il faut remarquer, que quoique la différence entre les nombres $m$ \& $n$, qui répondent à la réfraction des rayons
+moyens, soit presque insensible, celle des différentiels $dm$ \& $dn$ peut être très considérable, attendu que Mr.\ Zeiher a
+trouvé par ses expériences, que si l'espece M est composée d'une égale quantité de plomb \& de cailloux, pendant qu'il n'y
+entre point de plomb dans l'espece N, le différentiel $dm$, d'où dépend la dispersion des rayons, est trois fois plus grand
+que le différentiel $dn$, tandis que le nombre $m$ surpasse à peine le nombre $n$. Donc, puisqu'on peut mettre plus ou moins
+de plomb dans la mixture du verre M, pendant que le verre N n'en contient point du tout, on est en état de faire plusieurs
+especes de verre M, dont la dispersion $dm$ tienne à $dn$ des rapports fort différens, depuis la raison d'égalité jusqu'à
+celle de 3 à 1, supposé que celle-ci soit la plus grande à laquelle on puisse atteindre en égalant la quantité du plomb à
+celle des cailloux. Mais, pour le dessein que j'ai ici en vue, la raison de 2 à 1 n'est déjà que trop suffisante.
+
+\hd{IV.}
+
+Or, dès qu'on nous accorde deux especes de verre M \& N, où le rapport entre les dispersions, ou de $dm$ à $dn$, surpasse
+considérablement le rapport de $m-1$ à $n-1$, il est possible de combiner deux verres formés de ces deux especes, \& d'en faire
+un objectif composé, qui réunisse dans son foyer toutes les images représentées par les rayons différemment réfrangibles, en
+sorte que l'image y soit aussi pure, \page[4]{122}que s'il n'y avoit point de diverse réfrangibilité. Pour cet effet, il
+s'agit uniquement de proportionner d'une certaine façon les distances de foyer de ces deux verres entr'elles, sans que les
+rayons des faces en soyent autrement déterminés, qu'autant qu'il faut pour procurer à chacun une certaine distance de foyer.
+Donc, en ne donnant aux faces que des figures sphériques, on est en état de les déterminer en sorte, que la confusion causée
+par la figure sphérique, \& de là par l'ouverture des verres, soit aussi réduite à rien, ou bien que tant les rayons qui
+passent par le milieu des verres, que ceux qui passent près de leurs bords, représentent dans leur foyer la même image. De
+tels verres objectifs composés seront donc portés au plus haut degré de perfection qu'on puisse souhaiter, puisque tant la
+confusion causée par la différente réfrangibilité des rayons, que celle qui provient de la figure des verres, y est
+entierement détruite: de sorte qu'un tel objectif sera susceptible d'une aussi grande ouverture que la courbure de ses faces
+le permet, sans qu'on ait à craindre le moindre inconvenient.
+
+\hd{V.}
+\ti{Explication du sujet.}
+
+\fig{Planche XI. Fig. 1.}Pour trouver de tels objectifs délivrés de toute confusion, il faut commencer par la
+considération de deux verres quelconques MM \& NN, disposés sur le même axe EF, dont celui là soit fait de l'espece de verre
+marquée ci-dessus par la lettre M, \& celui-ci de l'espece N. J'envisage l'un \& l'autre de ces deux verres comme convexe des
+deux côtés, \& je nommerai les rayons de leurs faces, de $MAM=a$; de $MBM=b$; de $NCN=c$; de $NDN=d$. Or pour l'épaisseur de
+chacun je la suppose si petite, qu'on la puisse négliger dans le calcul; mais outre cela je tiendrai aussi compte de la
+distance entre ces deux verres, que je nommerai $BC=u$.
+
+Cela posé, je conçois sur l'axe en E un point lumineux dont la distance avant le premier verre MM soit $EA=e$, \& je
+chercherai la route des rayons qui passent par le verre MM à la distance $AX=x$ de l'axe. Comme tous ces rayons en passant
+par le premier verre \page[5]{123}MM souffrent la même réfraction, soit F le point où ils concourroient avec l'axe s'ils ne
+passoient pas par l'autre verre NN, \& je nommerai la distance $BF=f$. Or, puisque ces mêmes rayons rencontrent le second
+verre NN à la distance de l'axe $CY=y$, soit G le point de leur réunion avec l'axe, après avoir passé par ce second verre,
+\& nommons la distance $DG=g$.
+
+Maintenant la question revient à déterminer les conditions en sorte, que le point G demeure invariable, quoiqu'on change
+tant la réfraction de chaque verre, que l'éloignement $AX=x$.
+
+\hd{VI.}
+\ti{De la réfraction par la premiere face \textup{MAM}.}
+
+\fig{Fig. \uncertain{2}.}Soit $a$ le centre de la premiere face MAM, \& partant le rayon $Aa=Xa=a$: \& cherchons dabord
+le point O, où les rayons réfractés par cette seule face se réunissent avec l'axe, \& posons la distance $AO=z$. Ayant tiré
+du point X à l'axe la perpendiculaire $XP=x$, on aura la flêche $AP=\dfrac{xx}{2a}$ assés exactement pour les cas où l'angle
+$AaX$ est aussi petit qu'il faut absolument le supposer dans cette recherche. Donc, puisque $EA=e$, nous aurons
+$EP=e+\dfrac{xx}{2a}$, \& partant
+\[ EX=\surd\Bigl(ee+\frac{exx}{a}+xx\Bigr)=e+\frac{xx}{2a}+\frac{xx}{2e}\text{: ensuite,} \]
+à cause de $OP=z-\dfrac{xx}{2a}$, nous aurons semblablement
+\[ XO=\surd\Bigl(zz-\frac{\sic{2}xx}{a}+xx\Bigr)=z-\frac{xx}{2a}+\frac{xx}{2z}. \]
+Or\note{In the formula for $XO$ read $zxx$ for $2xx$: a 2 for a $z$.} la réfraction des rayons moyens se faisant selon le
+rapport $m:1$, de sorte que $\sin EXa:\sin OXa=m:1$, la Géométrie nous fournit cette proportion:
+\[ m:1=Ea.XO:Oa.EX=(e+a)XO:(z-a)EX, \]
+\page[6]{124}d'où nous tirons
+\[ m(z-a)\left(e+\frac{xx}{2a}+\frac{xx}{2e}\right)=(e+a)\left(z-\frac{xx}{2a}+\frac{xx}{2z}\right). \]
+Divisons cette équation par $eaz$, pour avoir
+\[ m\left(\frac1a-\frac1z\right)\left(1+\frac{xx}{2ae}+\frac{xx}{2ee}\right)
+   =\left(\frac1a+\frac1e\right)\left(1-\frac{xx}{2az}+\frac{xx}{2zz}\right). \]
+Donc, si $xx$ évanouissoit, nous aurions
+\[ \frac ma-\frac mz=\frac1a+\frac1e\text{, \& partant }\frac1z=\frac{m-1}{ma}-\frac1{me}, \]
+\& cette valeur de $\dfrac1z$ approche déjà tant de la vérité, quoique l'intervalle $AX=x$ ne soit pas évanouissant, qu'il
+suffira de se servir de cette valeur dans les termes $-\dfrac{xx}{2az}+\dfrac{xx}{2zz}$, qui sont déjà si petits d'eux-mêmes.
+
+\hd{VII.}
+
+Donc, puisque $-\dfrac{xx}{2az}+\dfrac{xx}{2zz}=-\frac12xx\left(\dfrac1a-\dfrac1z\right)\dfrac1z$, à cause de
+$\dfrac1a-\dfrac1z=\dfrac1{ma}+\dfrac1{me}$, cette quantité deviendra
+\[ -\frac{xx}{2mm}\left(\frac1a+\frac1e\right)\left(\frac{m-1}{a}-\frac1e\right)
+   =-\frac{xx}{2mm}\left(\frac{m-1}{aa}+\frac{m-2}{ae}-\frac1{ee}\right), \]
+\& partant notre équation sera
+\begin{multline*}
+ m\left(\frac1a-\frac1z\right)\left(1+\frac{xx}{2ae}\sic{-}\frac{xx}{2ee}\right)=\left(\frac1a+\frac1e\right)\Bigl(1-{}\\
+ \frac{(m-1)xx}{2mmaa}-\frac{(m-2)xx}{2mmae}+\frac{xx}{2mmee}\Bigr).
+\end{multline*}
+
+\page[7]{125}Divisons\note{In the last formula of p.~124 read $+\frac{xx}{2ee}$, as in the equation before and in the divisor
+here.} cette équation par $1+\dfrac{xx}{2ae}+\dfrac{xx}{2ee}$, ou ce qui revient au même, multiplions-la par
+$1-\dfrac{xx}{2ae}\sic{+}\dfrac{xx}{2ee}$, \& négligeant les quarrés quarrés de $x$, nous aurons:
+\[ m\left(\frac1a-\frac1z\right)=\left(\frac1a+\frac1e\right)\left(1\sic{+}\frac{(m-1)xx}{2mmaa}
+   -\frac{(mm+m-2)xx}{2mmae}\sic{+}\frac{(mm-1)xx}{2mmee}\right), \]
+d'où\note{Read $-\frac{xx}{2ee}$ in the multiplier, and minus before all three terms of the product, as the values of
+$\frac1z$ which follow suppose.} nous tirons enfin
+\begin{multline*}
+ \frac1z=\frac{m-1}{ma}-\frac1{me}+\frac1m\left(\frac1a+\frac1e\right)\Bigl(\frac{(m-1)xx}{2mmaa}+{}\\
+ \frac{(mm\sic{-}m\sic{+}2)xx}{2mmae}+\frac{(mm-1)xx}{2mmee}\Bigr),
+\end{multline*}
+ou\note{Read $mm+m-2$, which is $(m-1)(m+2)$ and gives the next line.} bien
+\[ \frac1z=\frac{m-1}{ma}-\frac1{\sic{m}}+\frac{(m-1)xx}{2m^3}\left(\frac1a+\frac1e\right)
+   \left(\frac1{aa}+\frac{m+2}{ae}+\frac{m+1}{ee}\right), \]
+qui\note{Read $\frac1{me}$: the $e$ has dropped out.} se réduit à cette forme plus simple,
+\[ \frac1z=\frac{m-1}{ma}-\frac1{me}+\frac{(m-1)xx}{2m^3}\left(\frac1a+\frac1e\right)^2\left(\frac1a+\frac{m+1}{e}\right), \]
+d'où l'on voit, combien la distance $AO=z$ varie à cause de l'éloignement $AX=x$ de l'axe, où les rayons du point E tombent
+sur la face MAM: \& puisque les termes qui renferment le quarré $xx$ sont toujours très petits, l'équation que nous venons
+de trouver pour la valeur de $z$ ne sauroit être plus simple.
+
+\hd{VIII.}
+\ti{De la réfraction par le premier verre \textup{MM}.}
+
+Or ces rayons, qui par la premiere réfraction se réuniroient avec l'axe au point O, sont réfractés par la seconde face MBM au
+point F, ayant posé la distance $BF=f$. Donc réciproquement, s'il \page[8]{126}y avoit en F un point lumineux, les rayons qui
+en tomberoient sur la face MBM dont le rayon est $=b$, à la distance $Bx=x$ de l'axe, en seroient réfractés au même point O,
+d'où l'évolution du cas précédent s'appliquera aisément à celui-ci, en écrivant au lieu des lettres $e$, $a$ \& $z$,
+celles-ci, $f$, $b$ \& $-z$, puisqu'ici le point O tombe du même côté que le point lumineux F. Donc, parce que la réfraction
+suit la même raison $m:1$, \& qu'à cause que nous négligeons l'épaisseur du verre AB, la distance $Bx$ est aussi $=x$, nous
+aurons cette formule,
+\[ -\frac1z=\frac{m-1}{mb}-\frac1{mf}+\frac{(m-1)xx}{2m^3}\left(\frac1b+\frac1f\right)^2\left(\frac1b+\frac{m+1}{f}\right), \]
+qui étant ajoutée à la précédente fournit celle-ci,
+\[ \left.\begin{aligned}
+ \frac{m-1}{a}+\frac{m-\supplied{1}}{b}-\frac1e-\frac1f&+\frac{(m-1)xx}{2mm}\left(\frac1a+\frac1e\right)^2\left(\frac1a+\frac{m+1}{e}\right)\\
+ &+\frac{(m-1)xx}{2mm}\left(\frac1b+\frac1f\right)^2\left(\frac1b+\frac{m+1}{f}\right)
+ \end{aligned}\right\}=0, \]
+d'où il faut à présent conclure la valeur de $f$, ou la distance $BF=f$.
+
+\hd{IX.}
+
+Pour cet effet, j'observe encore, que puisque les termes affectés par $xx$ sont fort petits, il y aura fort à peu près
+$\dfrac1f=\dfrac{m-1}{a}+\dfrac{m-1}{b}-\dfrac1e$, \& partant il suffira d'écrire cette valeur au lieu de $\dfrac1f$, dans les
+petits termes affectés par $xx$, d'où nous tirerons cette égalité,
+\begin{multline*}
+ \frac1f=\frac{m-1}{a}+\frac{m-1}{b}-\frac1e+\frac{(m-1)xx}{2mm}\left(\frac1a+\frac1e\right)^2\left(\frac1a+\frac{m+1}{e}\right)\\
+ +\frac{(m-1)xx}{2mm}\left(\frac{m-1}{a}+\frac mb\sic{+}\frac1e\right)^2\left(\frac{mm-1}{a}+\frac{mm}{b}-\frac{m\sic{-}1}{e}\right),
+\end{multline*}
+\&\note{Read $-\frac1e$ and $-\frac{m+1}{e}$, which follow from the value of $\frac1f$ just given and lead to the formula of
+p.~127.} pour la réduire à une forme plus commode, posons
+\page[9]{127}
+\begin{align*}
+ &\frac1a+\frac1b=\frac1p\text{ \& }\frac1a+\frac1e=\frac1r\text{, de sorte que}\\
+ &\frac1a=\frac1r-\frac1e\text{ \& }\frac1b=\frac1p-\frac1r+\frac1e,
+\end{align*}
+\& notre équation deviendra,
+\begin{multline*}
+ \frac1f\sic{-}\frac{m-1}{p}-\frac1e+\frac{(m-1)xx}{2mm}\cdot\frac1{rr}\left(\frac1r+\frac me\right)\\
+ +\frac{(m-1)xx}{2mm}\left(\frac mp-\frac1r\right)^2\left(\frac{mm}{p}-\frac1r-\frac me\right),
+\end{multline*}
+qui\note{Read $=$ for the first minus sign.} se réduit à celle-ci
+\[ \frac1f=\frac{m\supplied{-}1}{p}-\frac1e+\frac{(m-1)xx}{2mp}\left(\frac{m^3}{p^2}-\frac{m(2m+1)}{pr}+\frac{m+2}{rr}
+   \sic{+}\frac{mm}{pe}+\frac{2m}{re}\right). \]
+Voilà\note{Read $-\frac{mm}{pe}$, as on p.~128.} donc une formule assez simple, qui nous indique le lieu de l'image F formée
+par les rayons du point lumineux E, qui tombent sur le verre MM à la distance $AX=x$ de l'axe EF, la distance de l'objet E
+avant le verre étant $AE=e$, \& celle de l'image F derriere le verre $BF=f$.
+
+\hd{X.}
+\ti{De la réfraction par les deux verres \textup{MM} \& \textup{NN} ensemble.}
+
+\fig{Fig. 1}Considérons maintenant les deux verres MM \& NN ensemble, entre lesquels l'intervalle BC est supposé $=u$,
+\& puisque le premier verre MM représente l'image de l'objet E en F, dont je viens de déterminer le lieu F, en supposant que
+le second verre NN la réduise en G, on peut regarder la chose comme si l'objet étoit en G, à la distance $DG=g$, \& alors il
+faut que l'image en soit réduite au même point F par la réfraction du second verre NN. Donc, pour appliquer à ce cas la
+formule déjà trouvée, au lieu de $e$ il faut écrire $g$, \& au lieu des rayons $a$ \& $b$, les rayons $d$ \& $c$; or alors la
+distance DF devenant $=f-u$, au lieu de $f$ nous devons écrire $-f+u$, \& enfin $n$ \& $y$ au lieu de $m$ \& $x$. Cela
+remarqué, en supposant:
+\page[10]{128}
+\begin{align*}
+ &\frac1d+\frac1c=\frac1q\text{, \& }\frac1d+\frac1g=\frac1s\text{, ou bien}\\
+ &\frac1d=\frac1s-\frac1g\text{ \& }\frac1c=\frac1q-\frac1s+\frac1g,
+\end{align*}
+nous obtiendrons cette équation
+\[ \frac1{u-f}=\frac{n-1}{q}-\frac1g+\frac{(n-1)yy}{2nq}\left(\frac{n^3}{qq}-\frac{n(2n+1)}{qs}+\frac{n+2}{ss}
+   -\frac{nn}{qg}+\frac{2n}{sg}\right), \]
+où il faut remarquer que les intervalles $x$ \& $y$ dépendent en sorte l'un de l'autre, que $x:y=f:f-u$.
+
+\hd{XI.}
+
+Soit, tant pour abréger que pour profiter mieux de ces formules,
+\begin{align*}
+ &\frac{m-1}{2mp}\left(\frac{m^3}{pp}-\frac{m(2m+1)}{pr}+\frac{m+2}{rr}-\frac{mm}{pe}+\frac{2m}{re}\right)=P\text{, \&}\\
+ &\frac{n-1}{2nq}\left(\frac{n^3}{qq}-\frac{n(2n+1)}{qs}+\frac{n+2}{ss}-\frac{nn}{qg}+\frac{2n}{sg}\right)=Q,
+\end{align*}
+\& nos deux équations, d'où il faut tirer la solution de notre probleme, seront,
+\[ \frac1f=\frac{m-1}{p}-\frac1e+Pxx\text{, \& }\frac1{u-f}=\frac{n-1}{q}-\frac1g+Qyy, \]
+qui étant renversée donnent
+\[ f=\frac{pe}{(m-1)e-p+Ppexx}\text{ \& }u-f=\frac{qg}{(n-1)g-q+Qqgyy}, \]
+ou bien, à cause de la petitesse des termes affectés par $xx$ \& $yy$,
+\begin{align*}
+ &f=\frac{pe}{(m-1)e-p}-\frac{Pppeexx}{((m-1)e-p)^2}\text{, \&}\\
+ &u-f=\frac{qg}{(n-1)g-q}-\frac{Qqqggyy}{((n-1)g-q)^2}.
+\end{align*}
+\page[11]{129}d'où nous tirons, en éliminant la distance $f$,
+\[ u=\frac{pe}{(m-1)e-p}+\frac{qg}{(n-1)g-q}-\frac{Pppeexx}{((m-1)e-p)^2}-\frac{Qqqggyy}{((n-1)g-q)^2}. \]
+
+\hd{XII.}
+
+Rejettons d'abord les termes affectés par $xx$ \& $yy$, comme très petits, pour avoir à peu près
+\[ f=\frac{pe}{(m-1)e-p}\text{ \& }u-f=\frac{qg}{(n-1)g-q}, \]
+\& ces valeurs nous découvriront assez exactement le rapport entre les quantités $x$ \& $y$, d'où nous tirons
+\[ y=\frac{f-u}{f}x=\frac{-qg((m-1)e-p)}{pe((n-1)g-q)}x, \]
+\& de là notre équation se changera en cette forme:
+\[ u=\frac{pe}{(m-1)e-p}+\frac{qg}{(n-1)g-q}-\frac{Pppeexx}{((m-1)e-p)^2}-\frac{Qq^4g^4((m-1)e-p)^2xx}{ppee((n-1)g-q)^4}, \]
+dont la valeur doit rester la même, soit qu'on fasse varier les réfractions $m$ \& $n$ en substituant à leur place $m\pm dm$
+\& $n\pm dn$, soit qu'on varie la valeur de $xx$ depuis zéro jusqu'à la plus grande ouverture dont ces verres sont
+susceptibles. Cette derniere circonstance demande absolument qu'il soit
+\[ \frac{Pp^4e^4}{((m-1)e-p)^4}+\frac{Qq^4g^4}{((n-1)g-q)^4}=0, \]
+\& alors on aura $u=\dfrac{pe}{(m-1)e-p}+\dfrac{qg}{(n-1)g-q}$.
+
+\page[12]{130}
+
+\hd{XIII.}
+\ti{Destruction de la confusion causée par la diverse réfrangibilité\\ des rayons.}
+
+Il faut d'abord remarquer que, ni la distance entre les verres $BC=u$, ni les rayons des faces $a$, $b$, $c$, $d$, ne
+dépendent de la réfraction, \& puisque tant la distance de l'objet $AE=e$, que le lieu de l'image G ou la distance $DG=g$ doit
+demeurer la même, les quantités $p$, $q$, $r$, $s$ doivent être traitées comme constantes, de sorte que l'équation
+$u=\dfrac{pe}{(m-\sic{e})e-p}+\dfrac{qg}{(n-1)g-q}$,\note{Read $(m-1)e-p$.} ne renferme que les deux quantités variables $m$ \&
+$n$, d'où la différentiation donne
+\[ \frac{peedm}{((m-1)e-p)^2}+\frac{qggdn}{((n-1)g-q)^2}=0. \]
+Or, par la nature des deux especes de verre M \& N, le rapport de $dm$ à $dn$, qui est celui de la dispersion, est donné:
+donc, si nous posons $dm=\lambda dn$, nous aurons cette équation
+\[ \frac{\lambda pee}{((m-1)e-p)^2}+\frac{qgg}{((n-1)g-q)^2}=0, \]
+d'où l'on doit déduire le rapport entre les lettres $p$ \& $q$, en considérant les distances $e$ \& $g$ comme données.
+
+\hd{XIV.}
+
+Supposons $\dfrac{pe}{(m-1)e-p}=\frac12(u+t)$ \& $\dfrac{qg}{(n-1)g-q}=\frac12(u-t)$, \& de là nous tirons,
+\begin{align*}
+ &p\sic{-}\frac{(m-1)e(u+t)}{2e+u+t};\ (m-1)e-p=\frac{2(m-1)ee}{2e+u+t},\\
+ &q=\frac{(n-1)g(u-t)}{2g+u-t};\ (n-1)g-q=\frac{2(n-1)gg}{2g+u-t},
+\end{align*}
+\page[13]{131}\&\note{In the value of $p$ read $=$ for the minus sign.} puisque la premiere équation est remplie par cette
+position, la derniere se réduit à cette forme,
+\[ \frac{\lambda(u+t)(2e+u+t\supplied{)}}{(m-1)e}+\frac{(u-t)(2g+u-t)}{(n-1)g}=0, \]
+d'où l'on trouve la valeur de $t$,
+\begin{multline*}
+ t=\bigl((m-1)eu-\lambda(n-1)gu-(\lambda(n-1)-m+1)eg\\
+ \pm\surd((\lambda(n-1)-m+1)^2eegg-4\lambda(m-1)(n-1)egu(e+g+u))\bigr)\\
+ {}:\bigl(\lambda(n-1)g+(m-1)e\bigr).
+\end{multline*}
+\& partant, dès que les distances $e$ \& $g$, avec l'intervalle des verres $BC=u$, sont données, on tire une double valeur
+pour $t$, \& de là on définira les quantités $p$ \& $q$.
+
+\hd{XV.}
+
+Mais, comme il s'agit de verres objectifs pour des lunettes, la distance des objets $AE=e$, peut être regardée comme
+infinie, \& cette circonstance nous conduit à cette expression,
+\[ t=\frac{(m-1)(u+g)-\lambda(n-1)g\pm\surd((\lambda(n-1)-m+1)^2gg-4\lambda(m-1)(n-1)gu)}{m-1}, \]
+d'où il est clair, qu'il faut de toute nécessité qu'il soit
+\[ u<\frac{(\lambda(n-1)-m+1)^2g}{4\lambda(m-1)(n-1)}, \]
+ou bien l'intervalle entre les verres ne doit pas surpasser cette limite. Or, ayant trouvé la quantité $t$, on aura,
+\[ p=\tfrac12(m-1)(u+t)\text{, \& }q=\frac{(n-1)g(u-t)}{2g+u-t}, \]
+d'où les distances de foyer de nos deux verres MM \& NN sont déterminées, puisque la distance de foyer du premier verre MM
+est $=\dfrac{p}{m-1}=\frac12(u+t)$, \& celle de l'autre $=\dfrac{q}{n-1}=\dfrac{g(u\sic{+}t)}{2g+u-t}$.\note{Read $g(u-t)$, as the value
+of $q$ just before requires.} Il est aussi bon de remarquer, que par là un certain rapport entre les \page[14]{132}deux faces de
+chaque verre est établi, puisque nous avons posé $\dfrac1a+\dfrac1b=\dfrac1p$ \& $\dfrac1c\sic{-}\dfrac1d=\dfrac1q$,\note{Read
+$\frac1c+\frac1d$, as posed on p.~128.} de sorte que regardant l'une comme donnée, on en peut trouver l'autre. Il reste donc
+encore deux quantités laissées à notre volonté, qui nous mettent en état de satisfaire à l'autre condition, qui demande que
+la confusion causée par l'ouverture des verres soit réduite à rien.
+
+\hd{XVI.}
+\ti{Réfléxion sur le cas où $\lambda(\textup{n}-1)=\textup{m}-1$.}
+
+Le cas $\lambda(n-1)=m-1$, ou bien $\dfrac{dm}{dn}=\dfrac{m-1}{n-1}$, à cause de $\lambda=\dfrac{dm}{dn}$, nous fournit la
+plus importante réfléxion, puisqu'alors il faut de toute nécessité, que l'intervalle entre les verres $BC=u$ soit zéro; or de
+là il s'ensuit aussi $t=0$, \& ainsi tant $p=0$ que $q=0$, ou bien la distance de foyer de l'un \& de l'autre verre, doit être
+infiniment petite; ce qui est une marque, que dans ce cas il est absolument impossible de délivrer le verre objectif de la
+confusion causée par la différente réfrangibilité des rayons. Donc cette délivrance ne sauroit réussir, qu'entant que la
+raison entre les dispersions $dm:dn$ est différente de la raison $m-1:n-1$, \& de là on comprend aussi aisément, que pour cet
+effet la différence entre ces deux raisons doit être assez considérable, afin que les distances de foyer de nos deux verres ne
+deviennent pas trop petites, puisqu'alors on retomberoit dans un autre inconvénient, qui est, que les verres à cause de la
+trop grande courbure de leurs faces ne seroient pas susceptibles d'une ouverture suffisante. Donc, à moins qu'on n'ait deux
+especes de verre, où le rapport entre les dispersions $dm:dn$ differe assez considérablement du rapport $m-1:n-1$, il est
+impossible de remédier à l'inconvénient de la diverse réfrangibilité des rayons.
+
+\page[15]{133}
+
+\hd{XVII.}
+\ti{Développement du cas où l'intervalle entre les deux verres évanouit.}
+
+Or, pourvu que la quantité $\lambda(n-1)-m+1$ soit assez considérablement ou plus grande ou plus petite que zéro, la
+construction de tels objectifs, que nous avons en vue, réussit: alors il se présente deux cas, qui méritent principalement
+notre attention, l'un est où la distance entre les verres $BC=u$ est la plus petite, ou zéro, \& l'autre où elle est la plus
+grande que les circonstances admettent. Soit donc pour le premier cas $BC=u=0$, \& notre équation fournit deux valeurs pour la
+quantité $t$, qui sont,
+\[ 1^\circ.\ t=0\text{, \& }2^\circ.\ t=\frac{2(m-1)-2\lambda(n-1)}{m-1}g, \]
+dont la premiere $t=0$ est inutile, puisque les distances de foyer de nos deux verres seroient réduites à zéro. Ce n'est donc
+que l'autre valeur $t=2g-\dfrac{2\lambda(n-1)}{m-1}g$, qui puisse être employée, laquelle à cause de $u=0$, donne
+\[ p=(m-1-\lambda(n-1))g\text{, \& }q=-\frac1\lambda(m-1-\lambda(n-1))g, \]
+\& partant la distance de foyer
+\begin{align*}
+ &\text{du premier verre }MM=\frac{m-1-\lambda(n-1)}{m-1}g\text{, \&}\\
+ &\text{de l'autre verre }NN=-\frac{m\sic{+}1\sic{+}\lambda(n-1)}{\lambda(n-1)}g,
+\end{align*}
+de\note{Read $m-1-\lambda(n-1)$: this is $\frac q{n-1}$ with the $q$ just given.} sorte que la distance de foyer du premier
+verre MM, doit être à celle de l'autre, comme $\dfrac1{m-1}$ à $-\dfrac1{\lambda(n-1)}$, ou bien comme
+\page[16]{134}$\dfrac{dm}{m-1}$ à $-\dfrac{dn}{n-1}$. D'ailleurs on voit, que si le premier est convexe, l'autre doit être
+concave, \& réciproquement.
+
+\hd{XVIII.}
+\ti{Développement du cas, où l'intervalle entre les deux verres est le plus\\ grand qu'il soit possible.}
+
+La plus grande valeur qu'on puisse donner à la distance entre les verres est
+$u=\dfrac{(\lambda(n-1)-m+1)^2}{4\lambda(m-1)(n-1)}g$, qui réduit les deux valeurs de la quantité $t$ à une seule, qui est
+\[ t=-\frac{(\lambda(n-1)-m+1)(3\lambda(n-1)+m-1)}{4\lambda(m-1)(n-1)}g, \]
+d'où l'on tire
+\begin{align*}
+ &u+t=-\frac{(\lambda(n-1)-m+1)(\lambda(n-1)+m-1)}{2\lambda(m-1)(n-1)}g\text{, \&}\\
+ &u-t=\frac{\lambda(n-1)-m+1}{m-1}g\text{, \& }2g+u-t=\frac{\lambda(n-1)+m-1}{m-1}g.
+\end{align*}
+Maintenant ces valeurs donnent
+\begin{align*}
+ &p=\sic{t}-\frac{(\lambda(n-1)-m+1)(\lambda(n-1)+m-1)}{4\lambda(n-1)}g=\frac{(m-1)^2-\lambda\lambda(n-1)^2}{4\lambda(n-1)}g,\\
+ &\text{\& }q=\frac{(n-1)(\lambda(n-1)-m+1)}{\lambda(n-1)+m-1}g,
+\end{align*}
+ou\note{In the value of $p$ the letter $t$ is to be struck out.} bien les distances de foyer
+\begin{align*}
+ &\text{du verre }MM=\frac{-(\lambda(n-1)-m+1)(\lambda(n-1)+m-1)}{4\lambda(m-1)(n-1)}g,\\
+ &\text{\& du verre }NN=\frac{\lambda(n-1)-m+1}{\lambda(n-1)+m-1}g,
+\end{align*}
+\page[17]{135}dont celle-ci est plus petite que dans le cas précédent; or celle-là n'est plus petite que lorsque
+$3\lambda(n-1)>m-1$, ce qui doit arriver presque toujours.
+
+\hd{XIX.}
+\ti{Sur la grandeur de l'image représentée en \textup{G}.}
+
+Puisque notre objectif est composé de deux verres, on ne le sauroit considérer comme un seul, pour juger par-là ensuite du
+grossissement produit par un verre oculaire donné, que lorsque l'intervalle entre les deux verres $BC=u$ s'évanouit. Or, pour
+en faire le même jugement dans les autres cas, il faut avoir égard à la grandeur de l'image représentée par les deux verres
+en G. Pour cet effet, soit $\Phi$ l'angle apparent de l'objet vû sans verres, \& on sait que la grandeur de l'image
+représentée par le seul verre MM en F sera $=BF.\Phi=f.\Phi$; or celle-ci étant transportée par le second verre NN en G, sa
+grandeur y sera $=\dfrac{DG}{DF}f\Phi=\dfrac{fg}{f-u}\Phi$. Mais, puisque la distance $AE=e$ est infinie, nous avons
+$f=\dfrac{p}{m-1}=\frac12(u+t)$, donc $f-u=\frac12(t-u)$, \& partant la grandeur de l'image représentée en G sera
+$=\dfrac{u+t}{t-u}g\Phi$. Elle sera donc précisément aussi grande que celle que représenteroit un objectif simple, dont la
+distance de foyer seroit $=\dfrac{u+t}{t-u}g$. Et c'est de là qu'il faut ensuite juger du grossissement, en y appliquant des
+verres oculaires.
+
+\hd{XX.}
+
+Pour développer cette formule par la valeur de $t$ trouvée ci-dessus, nous aurons
+\[ t+u=\frac{2(m-1)u+(m-1-\lambda(n-1))g+\surd((m-1-\lambda(n-1))^2gg-4\lambda(m-1)(n-1)gu)}{m-1}; \]
+\page[18]{136}
+\begin{gather*}
+ t-u=\frac{(m-1\supplied{-}\lambda(n-1))g+\surd((m-1-\lambda(n-1))^2gg-4\lambda(m-1)(n-1)gu)}{m-1},\\
+ 2g+u-t=\frac{(m-1+\lambda(n-1))g-\surd((m-1-\lambda(n-1))^2gg-4\lambda(m-1)(n-1)gu)}{m-1},
+\end{gather*}
+d'où nous tirons la distance de foyer d'un verre objectif simple équivalent
+\[ \frac{u+t}{t-u}g=\frac{(m-1+\lambda(n-1))g-\surd((m-1-\lambda(n-1))^2gg-4\lambda(m-1)(n-1)gu)}{2\lambda(n-1)}, \]
+ou bien $\dfrac{u+t}{t-u}g=\dfrac{(m-1)(2g+u-t)}{2\lambda(n-1)}$.
+
+Or ces mêmes réductions nous fourniront aussi les distances de foyer de nos deux verres,
+\begin{gather*}
+ \frac p{m-1}=u+\frac{(m-1-\lambda(n-1))g+\surd((m-1-\lambda(n-1))^2gg-4\lambda(m-1)(n-1)gu)}{2(m-1)},\\
+ \begin{aligned}\frac q{n-1}&=\bigl(2\lambda(n-1)gu-(m-1-\lambda(n-1))gg\\
+  &\quad-g\surd((m-1-\lambda(n-1))^2gg-4\lambda(m-1)(n-1)gu)\bigr):2\lambda(n-1)(g+u),\end{aligned}
+\end{gather*}
+ou bien
+\[ \frac q{n-1}=g-\frac{(m-1+\lambda(n-1))gg\sic{-}g\surd((m-1-\lambda(n-1))^2gg-4\lambda(m-1)(n-1)gu)}{2\lambda(n-1)(g+u)}. \]
+
+\hd{XXI.}
+\ti{Destruction\note{In the last formula of § XX read $+g\surd$, as the formula before it requires.} de la confusion causée par
+l'ouverture des verres.}
+
+L'équation trouvée ci-dessus pour ce dessein, à cause de la distance de l'objet $EA=e$ infinie, prend cette forme,
+\[ P\left(\frac p{m-1}\right)^4+Qg^4\left(\frac q{(n-1)g-q}\right)^4=0, \]
+en désignant par P \& Q les quantités suivantes,
+\page[19]{137}
+\begin{align*}
+ &P=\frac{m-1}{2mp}\left(\frac{m^3}{pp}-\frac{m(2m+1)}{pr}+\frac{m+2}{rr}\right),\\
+ &Q=\frac{n-1}{2nq}\left(\frac{n^3}{qq}-\frac{n(2n+1)}{qs}+\frac{n+2}{ss}-\frac{nn}{qg}+\frac{2n}{sg}\right).
+\end{align*}
+Or, si nous substituons pour $p$ \& $q$ les valeurs déjà trouvées $\dfrac p{m-1}=\frac12(u+t)$ \&
+$\dfrac q{n-1}=\dfrac{g(u-t)}{2g\supplied{+}u-t}$, notre équation à résoudre sera,
+\[ P(u+t)^4+Q(u-t)^4=0\text{, ou }Q=-P\left(\frac{u+t}{u-t}\right)^4, \]
+d'où l'on peut chercher la valeur de $r$ ou celle de $s$, de sorte que l'une de ces deux quantités reste encore arbitraire.
+Il s'agit donc de résoudre cette équation,
+\begin{multline*}
+ \frac{n+2}{ss}-\frac{n(2n+1)}{qs}+\frac{2n}{gs}+\frac{n^3}{qq}-\frac{nn}{gq}=\frac{-n(m-1)q}{m(n-1)p}\Bigl(\frac{m^3}{pp}-{}\\
+ \frac{m(2m+1)}{pr}+\frac{m+2}{rr}\Bigr)\left(\frac{u+t}{u-t}\right)^4,
+\end{multline*}
+où il est bon de remarquer que
+\[ \frac{(m-1)q}{(n-1)p}=\frac{2g(u-t)}{(2g+u-t)(u+t)}=\frac{-(m-1)(t-u)^2}{\lambda(n-1)(u+t)^2}\text{, \& partant} \]
+\begin{multline*}
+ \frac{n+2}{ss}-\frac{n(2n+1)}{qs}+\frac{2n}{gs}+\frac{n^3}{qq}-\frac{nn}{gq}
+ =\frac{n(m-1)}{\lambda m(n-1)}\left(\frac{u+t}{t-u}\right)^2\Bigl(\frac{m^3}{pp}-{}\\
+ \frac{m(2m+1)}{pr}+\frac{m+2}{rr}\Bigr).
+\end{multline*}
+
+\hd{XXII.}
+
+Mais, dès qu'on a choisi deux especes de verre propres à ce dessein, \& établi un certain rapport entre les quantités $BC=u$ \&
+\page[20]{138}$DG=\sic{q}$,\note{Read $DG=g$.} qu'on jugera le plus convenable, l'accomplissement de la premiere condition
+fournit d'abord,
+\[ t=u+\frac{(m-1-\lambda(n-1))g\pm\surd((m-1-\lambda(n-1))^2gg-4\lambda(m-1)(n-1)gu)}{m-1}, \]
+d'où l'on tire immédiatement les quantités
+\[ p=\tfrac12(m-1)(u+t)\text{, \& }q=\frac{(n-1)g(u-t)}{2g+u-t}\text{, ou }\frac qp=\frac{-(t-u)^2}{\lambda(u+t)^2}, \]
+\& si l'on donne au premier verre une ouverture dont le diametre $=x$, celui de l'ouverture du second verre NN doit être
+$y=\dfrac{t-u}{u+t}x$, à cause de $f=\dfrac p{m-1}=\frac12(u+t)$. Ensuite ces deux verres, joints ensemble à la distance
+$BC=u$, seront équivalens à un objectif simple dont la distance de foyer est $=\dfrac{u+t}{t-u}g$, quand il s'agit de juger du
+grossissement, en y appliquant un verre oculaire. Mais, pour détruire la confusion causée par l'ouverture des verres, il faut
+encore déterminer convenablement les deux quantités $r$ \& $s$, par le moyen de l'équation donnée au §.~précédent; \& comme
+cela se peut faire d'une infinité de manieres, on choisira celle qu'on juge la plus propre pour ce dessein, \& alors les
+rayons des faces des deux verres seront déterminés de cette sorte:
+\[ \frac1a=\frac1r:\frac1b=\frac1p-\frac1r:\frac1c=\frac1g+\frac1q-\frac1s:\frac1d=\frac1s-\frac1g. \]
+
+\hd{XXIII.}
+
+Il n'y a aucun doute que, parmi toutes les solutions que l'équation donnée au §.~XXI.\ fournit, celle-ci ne soit la plus
+convenable, qui donne les faces de nos verres les moins courbées. Or, donnant au premier verre MM une ouverture dont le
+diametre est $=x$, l'arc de sa face \page[21]{139}de devant contenu dans l'ouverture sera la mesure d'un angle
+$=\dfrac xa=\dfrac xr$, \& de sa face de derriere $=\dfrac xb=x\left(\dfrac1p-\dfrac1r\right)$. Mais alors, pour l'autre verre
+NN, le diametre de l'ouverture étant $y=\dfrac{t-u}{u+t}x$, la face de devant renfermera un arc qui répond à l'angle
+$=\dfrac{t-u}{u+t}x\left(\dfrac1g+\dfrac1q-\dfrac1s\right)$, \& celle de derriere
+$=\dfrac{t-u}{u+t}x\left(\dfrac1s-\dfrac1g\right)$. Donc, parmi toutes les solutions de ladite équation, celle-là sera la plus
+propre, qui procure à ces quatre quantités
+\[ \frac1r;\ \frac1p-\frac1r;\ \frac{t-u}{u+t}\left(\frac1g+\frac1q-\frac1s\right);\
+   \frac{t-u}{u+t}\left(\frac1s-\frac1g\right), \]
+telles valeurs, que la plus petite soit encore la plus grande qu'il est possible.\note{So printed. By the opening of the
+section (the faces the least curved) one expects « que la plus grande soit encore la plus petite »; the phrase as it stands
+would fit the radii, not their reciprocals.}
+
+\hd{XXIV.}
+
+On ne sauroit entrer dans un plus grand détail sur le développement de ces formules, pour en faire des tables dont on puisse
+se servir dans la pratique. Selon les découvertes de Mr.\ Zeiher, les différentes especes de verres sont trop nombreuses, pour
+qu'on les puisse embrasser dans de telles tables. Ainsi, pour appliquer la théorie à la pratique, je ne vois d'autre moyen,
+qu'après avoir choisi deux especes de verre, \& en avoir déterminé tant les nombres $m$ \& $n$ pour la réfraction moyenne que le
+rapport entre la dispersion de chacune, ou le nombre $\lambda=\dfrac{dm}{dn}$, on fasse le calcul suivant toutes les formules
+algébriques que j'ai données ici, jusqu'à ce qu'on soit parvenu à la détermination parfaite des deux verres, qui étant composés
+forment un objectif délivré de tous les défauts. Il est bien vrai qu'on ne sauroit exi\page[22]{140}ger une telle adresse des
+ouvriers, \& peut-être même que des Géometres qui ne sont pas suffisamment exercés dans ces sortes de calculs, y rencontreroient
+encore beaucoup de difficultés. C'est donc pour frayer cette route, que je m'en vais développer le cas pour deux especes de
+verre données, dont le calcul pourra servir de modele dans la suite pour faire l'application à toutes les autres especes.
+
+\hd{APPLICATION DE CETTE THÉORIE}
+\ti{aux deux especes de verre de Mr.\ Dollond, dont suivant l'expérience la réfraction du Flintglass \textup{M} est
+$1{,}58:1$, donc $\textup{m}=1{,}58$, \& celle du Crownglass \textup{N} comme $1{,}53:1$, donc $\textup{n}=1{,}53$. Or pour la
+dispersion le rapport est tel que}
+\[ \frac{dm}{dn}=\lambda=\frac32. \]
+
+\hd{XXV.}
+
+Sur ces valeurs données on fera le calcul suivant,
+\[ \begin{array}{r@{}l@{\qquad}r@{}l}
+ m&{}=1{,}58 & \lambda&{}=\frac32;\\
+ m-1&{}=0{,}58 & \lambda(n-1)&{}=0{,}795,\\
+ n&{}=1{,}53 & \lambda(n-1)-m+1&{}=0{,}215,\\
+ n-1&{}=0{,}53 & 4\lambda(m-1)(n-1)&{}=1{,}8444,\\
+ && \text{\& }(\lambda(n-1)-m+1)^2&{}=0{,}046225,
+\end{array} \]
+d'où l'on aura pour les formules du §.~22,
+\[ t=u\,\frac{-0{,}215g+\surd(0{,}046225gg-1{,}8444gu)}{0{,}58}, \]
+où\note{The minus sign of $-0{,}215g$ stands before the bar in the print, so that the fraction is to be added to $u$, as the
+formula of § XXII requires.} j'observe que la distance $BC=u$, ne sauroit être prise que très petite: donc, puisqu'il faut
+toujours admettre quelque distance entre les deux verres eu égard à leurs milieux, je supposerai
+\[ u=\frac{0{,}046225}{1{,}8444}g=0{,}025g, \]
+\page[23]{141}car, quoique cette valeur soit la plus grande possible, on ne la sauroit supposer plus petite dans l'exécution.
+De là nous aurons
+\begin{align*}
+ &u=0{,}025g\text{, \& }t=\sic{0{,}3457g}\text{, \& ensuite}\\
+ &u+t=-0{,}3207g;\ u-t=0{,}3707g;\ 2g+u-t=2{,}3707g.
+\end{align*}
+
+\hd{XXVI.}
+
+Ces\note{Read $t=-0{,}3457g$, as the next line shows.} valeurs donnent la distance de foyer $\dfrac p{m-1}$ du premier verre MM
+négative, \& celle de l'autre NN ou $\dfrac q{n-1}$ positive, savoir
+\begin{align*}
+ &\frac p{m-1}=\tfrac12(u+t)=-0{,}1603g\text{, \& }p=-0{,}0930g,\\
+ &\frac q{n-1}=\frac{g(u-t)}{2g+u-t}=+0{,}1564g\text{, \& }q=+0{,}0829g.
+\end{align*}
+Si l'on met le diametre de l'ouverture du premier verre $MM=x$, celui du verre NN doit être
+$=\frac{3707}{3207}x=1{,}156x$, \& ces deux verres joints ensemble seront équivalens par rapport au grossissement à un verre
+objectif simple dont la distance de foyer seroit $=\dfrac{u+t}{t-u}g=0{,}8651g$. Ces déterminations sont fournies par la
+condition, que la confusion causée par la diverse réfrangibilité des rayons doit évanouir.
+
+\hd{XXVII.}
+
+Ayant maintenant exprimé par la quantité $g$ les lettres $u$, $t$, $p$ \& $q$, prenons l'équation donnée au §.~21, que nous
+représenterons sous cette forme,
+\begin{multline*}
+ \frac1{ss}-\frac{n(2n+1)}{(n+2)qs}+\frac{2n}{(n+2)gs}+\frac{n^3}{(n+2)qq}-\frac{nn}{(n+2)gq}
+ =\frac{n(m-1)}{\lambda m(n-1)(n+2)}\\
+ \left(\frac{u+t}{t-u}\right)^2\left(\frac{m^3}{pp}-\frac{m(2m+1)}{pr}+\frac{m+2}{rr}\right),
+\end{multline*}
+\page[24]{142}qui en substituant en nombres les valeurs trouvées se réduit à
+\begin{align*}
+ \frac1{ss}-\frac{21{,}2269}{gs}&+\frac{147{,}635}{gg}=\frac{68{,}309}{gg}+\frac{10{,}586}{gr}+\frac{0{,}5362}{rr}\\
+ &+\frac{0{,}8668}{gs}-\frac{7{,}999}{gg},
+\end{align*}
+\&\note{The two terms of the second line, $\frac{2n}{(n+2)gs}$ and $-\frac{nn}{(n+2)gq}$, stand in the print under the left
+side and belong to it, as the next equation shows.} partant on n'a qu'à résoudre cette égalité,
+\[ \frac1{ss}=\frac{20{,}3601}{gs}-\frac{71{,}327}{gg}+\frac{10{,}586}{gr}+\frac{0{,}5362}{rr}, \]
+d'où l'on tire par l'extraction de racine
+\[ \frac1s=\frac{10{,}180}g\pm\surd\left(\frac{32{,}305}{gg}+\frac{10{,}586}{gr}+\frac{0{,}5362}{rr}\right), \]
+où il est bon de remarquer que
+\[ \frac1p=\frac{-10{,}752}g\text{, \& }\frac1q=\frac{12{,}062}g. \]
+
+\hd{XXVIII.}
+
+Pour trouver des cas propres à la pratique, remarquons qu'il faut éviter ceux où l'une ou l'autre de ces deux fractions
+$\dfrac1s$ \& $\dfrac1r$, deviendroit trop grande. Pour cet effet, il est d'abord clair, que le signe radical doit être pris
+négativement, \& ensuite il faut donner l'exclusion à toutes les valeurs positives de $r$, puisque la valeur de $b$ en
+résulteroit trop petite. Après ces remarques développons quelques cas, pour choisir ensuite celui qui conviendra le mieux à la
+pratique.
+
+\page[25]{143}
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{r@{${}={}$}r|r|r|r}
+\multicolumn{1}{r}{} & \multicolumn{1}{c|}{I.} & \multicolumn{1}{c|}{II.} & \multicolumn{1}{c|}{III.} & \multicolumn{1}{c}{IV.}\\
+$\dfrac1r$ & $\dfrac{0{,}000}g$ & $-\dfrac{1{,}000}g$ & $-\dfrac{2{,}000}g$ & $-\dfrac{3{,}000}g$\\[8pt]
+$\dfrac1s$ & $\dfrac{4{,}497}g$ & $\dfrac{5{,}463}g$ & $+\dfrac{6{,}537}g$ & $+\dfrac{7{,}862}g$\\[8pt]
+$\dfrac1p$ & $-\dfrac{10{,}752}g$ & $-\dfrac{10{,}752}g$ & $-\dfrac{10{,}752}g$ & $-\dfrac{10{,}752}g$\\[8pt]
+$\dfrac1q$ & $\dfrac{12{,}062}g$ & $+\dfrac{12{,}062}g$ & $+\dfrac{12{,}062}g$ & $+\dfrac{12{,}062}g$\\[8pt]
+$\dfrac1a$ & $\dfrac0g$ & $-\dfrac{1{,}000}g$ & $-\dfrac{2{,}000}g$ & $-\dfrac{3{,}000}g$\\[8pt]
+$\dfrac1b$ & $-\dfrac{10{,}752}g$ & $-\dfrac{9{,}752}g$ & $-\dfrac{8{,}752}g$ & $-\dfrac{7{,}752}g$\\[8pt]
+$\dfrac1c$ & $\dfrac{8{,}565}g$ & $\dfrac{7{,}599}g$ & $\dfrac{6{,}525}g$ & $\dfrac{5{,}200}g$\\[8pt]
+$\dfrac1d$ & $\dfrac{3{,}497}g$ & $\dfrac{4{,}463}g$ & $\dfrac{5{,}537}g$ & $\dfrac{6{,}862}g$\\[8pt]
+\hline
+$a$ & $\infty\ g$ & $-1{,}000g$ & $-0{,}500g$ & $-0{,}333g$\\
+$b$ & $-0{,}093g$ & $-0{,}103g$ & $-0{,}114g$ & $-0{,}129g$\\
+$c$ & $+0{,}117g$ & $+0{,}132g$ & $+0{,}153g$ & $+0{,}192g$\\
+$d$ & $+0{,}286g$ & $+0{,}224g$ & $+0{,}181g$ & $+0{,}146g$.
+\end{tabular}
+\end{center}
+
+\hd{XXIX.}
+
+\fig{Fig. 3.}Le dernier cas est sans doute le plus propre pour la pratique, qui nous fournit la construction suivante d'un
+objectif parfait composé de deux verres:
+
+$1^\circ$. le premier verre formé de flintglass MM, est concave des deux côtés, le rayon de sa face de devant MAM étant
+$=0{,}333g$, \& celui de l'autre face $MBM=0{,}129g$.
+
+\page[26]{144}$2^\circ$. l'autre verre formé de crownglass NN est convexe des deux côtés, le rayon de sa face de devant NCN
+étant $=0{,}192g$, \& celui de l'autre face $NDN=0{,}146g$.
+
+$3^\circ$. On prend pour $g$ une longueur à volonté, selon que le foyer de cet objectif composé doit être plus ou moins éloigné.
+Or, en établissant l'intervalle entre les deux verres $BC=\frac1{40}g$, le foyer tombera en G, en sorte que la distance $DG=g$.
+
+$4^\circ$. Par rapport au grossissement, cet objectif produira le même effet qu'un objectif simple, dont la distance de foyer
+seroit $=0{,}865g$.
+
+$5^\circ$. Quand on donne au premier verre une ouverture dont le diametre $=x$, pour l'autre verre NN le diametre de l'ouverture
+doit être plus grand $=1{,}156x$. Or le premier verre MM admet tout au plus une ouverture dont le diametre $=0{,}064g$, donc
+celui de l'autre verre sera $=0{,}074g$.
+
+$6^\circ$. Puisqu'un grossissement de 100 fois en diametre demande une ouverture de 3 pouces, notre objectif sera propre à
+grossir 100 fois quand on prend $g=45$ pouces environ; \& puisqu'il est équivalent à un objectif simple de 39 pouces, l'oculaire à
+y employer sera de $\frac{39}{100}$ pouce en foyer.
+
+\hd{XXX.}
+
+Cet effet qu'une lunette, dont la longueur ne seroit pas encore de 4 pieds, grossiroit les objets 100 fois en diametre, est
+sans doute fort surprenant; mais il faut aussi considérer, que la construction d'un tel objectif demande une exécution si exacte
+des mesures prescrites, que le moindre défaut est toujours d'une grande conséquence. Cependant, quand un tel objectif n'est pas
+assez propre à grossir 100 fois, il sera peut être très excellent pour grossir 50 fois, \& cela avec d'autant plus de clarté; \&
+cet effet seroit encore très remarquable. Mais, ayant ici employé le flintglass pour le verre de devant MM, \& le crownglass pour
+l'autre NN; il vaudra bien la peine de changer ces deux especes, \& de former le premier verre MM de crownglass \& l'autre NN de
+flintglass.
+
+\page[27]{145}
+
+\hd{CONSTRUCTION DES OBJECTIFS COMPOSÉS}
+\ti{dont le premier verre \textup{MM} est fait de Crownglass \& l'autre \textup{NN} de Flintglass, de sorte que}
+\[ m=1{,}53;\ n=1{,}58\text{ \& }\lambda=\frac{dm}{dn}=\tfrac23. \]
+
+\hd{XXXI.}
+
+Par ces valeurs on trouve dabord entre $t$ \& $u$ cette équation
+\[ t=u+\frac{0{,}14\frac13g\pm\surd(0{,}0205\frac49gg-0{,}8197\frac13gu)}{0{,}53}, \]
+où la plus grande valeur de $u$ est $u=\dfrac{205\frac49}{8197\frac13}g=0{,}025062g$, qu'on ne sauroit prendre plus petite dans
+la pratique, partant nous aurons $t=u+0{,}27044g$, \& par conséquent
+\[ u=0{,}02506g;\ t=0{,}29550g;\ t+u=0{,}32056g;\ t-u=0{,}27044g, \]
+\& $2g+u-t=1{,}72956g$, d'où nous tirons d'abord les distances de foyer des deux verres,
+\begin{align*}
+ &\text{du premier }MM\ \text{- -}\ \frac p{m-1}=0{,}16028g,\\
+ &\text{de l'autre }\ NN\ \text{- -}\ \frac q{n-1}=-0{,}15636g,\\
+ &\begin{aligned}\text{\& ensuite }lp&=8{,}9291552\ \text{- -}\ p=0{,}08495g,\\
+ lq&=-8{,}9575632\ \text{- -}\ q=-0{,}09069g,\end{aligned}
+\end{align*}
+ou $\dfrac1p=\dfrac{11{,}77185}g$ \& $\dfrac1q=-\dfrac{11{,}02643}g$.
+
+Ensuite, posant le diametre de l'ouverture du premier verre $=x$, celui de l'autre sera $=0{,}8435x$. Et cet objectif composé
+doit être regardé comme un objectif simple, dont la distance de foyer est $=1{,}1853g$.
+
+\page[28]{146}
+
+\hd{XXXII.}
+
+Maintenant il s'agit de résoudre l'équation qui renferme les quantités $r$ \& $s$ dans le §.~27.\ où posant
+\[ \frac{n(m-1)}{\lambda m(n-1)(n+2)}\left(\frac{u+t}{t-u}\right)^2=N\text{, on trouve }lN=9{,}7446983, \]
+d'où notre équation se réduit à celle-ci,
+\begin{align*}
+ \frac1{ss}+\frac{20{,}2444}{gs}&+\frac{133{,}9559}{gg}=\frac{275{,}7160}{gg}-\frac{40{,}6219}{gr}+\frac{1{,}9610}{rr}\\
+ &+\frac{0{,}8827}{gs}+\frac{7{,}6890}{gg},
+\end{align*}
+ou\note{Here too the second line belongs to the left side, under which it stands.} bien à celle-ci,
+\[ \frac1{ss}=-\frac{21{,}1271}{gs}+\frac{134{,}0711}{gg}-\frac{40{,}6219}{gr}+\frac{1{,}9610}{rr}, \]
+dont l'extraction de racine donne
+\[ \frac1s=\frac{-10{,}5635}g\pm\surd\left(\frac{245{,}6586}{gg}-\frac{40{,}6219}{gr}+\frac{1{,}9610}{rr}\right), \]
+où tant $\dfrac1r$ que le signe radical doit être pris positif, afin que les rayons des faces ne proviennent pas trop petits,
+dont voici les cas principaux:
+
+\page[29]{147}
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{r@{${}={}$}r|r|r|r|r}
+\multicolumn{1}{r}{} & \multicolumn{1}{c|}{I.} & \multicolumn{1}{c|}{II.} & \multicolumn{1}{c|}{III.} & \multicolumn{1}{c|}{IV.} & \multicolumn{1}{c}{V.}\\
+$\dfrac1p$ & $+\dfrac{11{,}7718}g$ & $+\dfrac{11{,}7718}g$ & $+\dfrac{11{,}7718}g$ & $+\dfrac{11{,}7718}g$ & $+\dfrac{11{,}7718}g$\\[8pt]
+$\dfrac1q$ & $-\dfrac{11{,}0265}g$ & $-\dfrac{11{,}0265}g$ & $-\dfrac{11{,}0265}g$ & $-\dfrac{11{,}0265}g$ & $-\dfrac{11{,}0265}g$\\[8pt]
+$\dfrac1r$ & $\dfrac0g$ & $+\dfrac{3{,}0000}g$ & $+\dfrac{5{,}0000}g$ & $+\dfrac{6{,}0000}g$ & $+\dfrac{7{,}0000}g$\\[8pt]
+$\dfrac1s$ & $+\dfrac{5{,}1099}g$ & $+\dfrac{1{,}3293}g$ & $-\dfrac{0{,}9941}g$ & $-\dfrac{2{,}0475}g$ & $-\dfrac{2{,}9876}g$\\[8pt]
+\hline
+$\dfrac1a$ & $\dfrac0g$ & $+\dfrac{3{,}0000}g$ & $+\dfrac{5{,}0000}g$ & $+\dfrac{6{,}0000}g$ & $+\dfrac{7{,}0000}g$\rule{0pt}{20pt}\\[8pt]
+$\dfrac1b$ & $\dfrac{11{,}7718}g$ & $+\dfrac{8{,}7718}g$ & $+\dfrac{6{,}7718}g$ & $+\dfrac{5{,}7718}g$ & $+\dfrac{4{,}7718}g$\\[8pt]
+$\dfrac1c$ & $-\dfrac{15{,}1364}g$ & $-\dfrac{11{,}3558}g$ & $-\dfrac{9{,}0324}g$ & $-\dfrac{7{,}9790}g$ & $-\dfrac{7{,}0389}g$\\[8pt]
+$\dfrac1d$ & $+\dfrac{4{,}1099}g$ & $+\dfrac{0{,}3293}g$ & $-\dfrac{1{,}9941}g$ & $-\dfrac{3{,}0475}g$ & $-\dfrac{3{,}9876}g$
+\end{tabular}
+\end{center}
+
+\hd{XXXIII.}
+
+\fig{Fig. 4.}Le dernier cas fournit la forme la plus propre pour la pratique, d'où nous concluons les rayons des faces
+\[ a=+0{,}1428g;\ b=+0{,}20956g;\ c=-0{,}14207g;\ d=-0{,}25077g, \]
+\& partant la construction suivante de l'objectif:
+
+$1^\circ$. Le premier verre MM de crownglass est convexe des deux côtés, le rayon de sa face de devant MAM étant $=0{,}1428g$,
+\& celui de sa face de derriere $MBM=0{,}20956g$, la distance de foyer de ce verre sera $=0{,}1603g$.
+
+$2^\circ$. L'autre verre NN de flintglass est concave des deux côtés, le rayon de sa face de devant NCN étant $=0{,}14207g$, \&
+celui \page[30]{148}de sa face de derriere $NDN=0{,}25077g$, la distance du foyer négatif de ce verre sera $=0{,}15636g$.
+
+$3^\circ$. L'intervalle entre ces deux verres BC est encore $=\frac1{40}g$, \& $g$ marque la distance du foyer commun G depuis le
+dernier verre, ou $DG=g$. Or les deux verres ensemble produisent le même grossissement, qu'un objectif simple dont la distance
+de foyer $=1{,}1853g$.
+
+$4^\circ$. Le diametre de l'ouverture du premier verre ne sauroit être plus grand que $0{,}0714g$, d'où pour l'autre verre le
+diametre de l'ouverture devient $=0{,}0597g$.\note{$0.8435\times0.0714=0.0602$, with the ratio of p.~145.} Donc, s'il faut trois pouces
+d'ouverture pour grossir 100 fois, en exprimant la distance $g$ en pouces, cet objectif pourra grossir autant de fois
+$2{,}38g$, en y ajoutant un oculaire d'un demi-pouce de foyer.
+
+$5^\circ$. Ainsi, pour grossir 100 fois en diametre, il faut prendre la distance $DG=g=42$ pouces, \& en y appliquant un oculaire
+d'un demi-pouce, la longueur de toute la lunette ne montera pas encore à 44 pouces.
+
+\hd{XXXIV.}
+
+Il est bien clair que les objectifs de cette derniere construction, où le premier verre MM est de crownglass \& l'autre NN de
+flintglass, sont fort préférables à ceux de la construction précédente, où l'ordre des especes étoit renversé. Car premierement,
+pour le même grossissement la longueur des lunettes devient un peu plus petite; mais ce qui est le principal avantage, on n'est
+pas réduit à un trop petit oculaire, ce qui est toujours un grand inconvénient. Ainsi, pour grossir 100 fois, il falloit dans le
+premier cas un verre oculaire de $\frac{39}{100}$ pouce, \& dans le dernier un de $\frac12$ pouce, ce qui paroit bien paradoxe,
+puisque la lunette de ce dernier cas est plus courte que celle du précédent. On peut donc établir cette regle générale, que quand
+on veut employer deux différentes especes de verre pour composer des objectifs parfaits, il est toujours fort avantageux
+d'employer l'espece qui produit la plus grande dispersion, pour en former le dernier verre NN, qui sera alors concave, pendant
+que le premier MM fait du verre ordinaire est convexe.
+
+\page[31]{149}
+
+\hd{SUPPLÉMENT.}
+
+\hd{XXXV.}
+
+En finissant ces recherches je reçois une lettre de Mr.\ Zeiher de Pétersbourg du 30 Janvier 1764.\ v.\ st.\ dans laquelle il
+me communique une description plus détaillée du succès de ses expériences. Maintenant on ne sauroit plus douter que ce ne soit le
+plomb, qui entrant dans la composition du verre, y produise cette surprenante dispersion des rayons. Mr.\ Zeiher n'a employé que
+du \textit{Minium} \& des cailloux, \& les diverses proportions entre ces deux matieres lui ont fourni les six especes de verre,
+dont la réfraction moyenne \& le rapport de la dispersion à celle du verre commun, qui est le même que le crownglass
+d'Angleterre, se sont trouvés de la maniere suivante:
+\begin{center}
+\begin{tabular}{l@{ - - - }c|c|c}
+\multicolumn{1}{c}{} & Rapport & Réfraction & Rapport de la dispersion\\
+\multicolumn{1}{c}{} & du Minium & moyenne de & à celle du verre\\
+\multicolumn{1}{c}{} & aux cailloux. & l'air dans le verre. & commun crownglass.\\
+I. & $3:1$ & $2028:1000$ & $4800:1000$\\
+II. & $2:1$ & $1830:1000$ & $3550:1000$\\
+III. & $1:1$ & $1787:1000$ & $3259:1000$\\
+IV. & $\frac34:1$ & $1732:1000$ & $2207:1000$\\
+V. & $\frac12:1$ & $1724:1000$ & $1800:1000$\\
+VI. & $\frac14:1$ & $1664:1000$ & $1354:1000$.
+\end{tabular}
+\end{center}
+
+\hd{XXXVI.}
+
+Par cette table on voit d'abord qu'une plus grande quantité de plomb produit non seulement une plus grande dispersion, mais
+qu'elle augmente aussi très considérablement la réfraction moyenne. La premiere de ces especes, qui contient trois fois plus de
+minium que de cailloux, doit paroître extrèmement étrange, puisque jusqu'ici on n'a connu aucun corps transparent, dont la
+réfraction ait surpassé la raison de 2 à 1; \& que la dispersion de ce verre soit presque 5 fois plus grande que celle du
+crownglass, c'est ce qui surpassera toute croyance pour ceux qui ont douté de cette propriété du flintglass, dont l'effet est
+encore \page[32]{150}trois fois plus petit. Cependant on remarque dans ces especes un certain rapport entre la réfraction
+moyenne \& la dispersion, qui pourroit conduire à quelque idée pour concilier ces effets surprenans avec les principes de nos
+connoissances.
+
+\hd{XXXVII.}
+
+Mais voici encore une autre découverte de Mr.\ Zeiher qui, n'étant pas moins surprenante, dérangera toutes les mesures qu'on peut
+avoir prises pour expliquer ces phénomenes. Comme les six especes rapportées ne contenoient que du minium \& des cailloux, Mr.\
+Zeiher s'est avisé d'y mêler aussi de l'alkali pour donner au verre une consistance plus propre pour les usages dioptriques; \&
+il a trouvé avec bien de la surprise que ce mêlange diminue très considérablement la réfraction moyenne, sans presque rien
+changer dans la dispersion. Après plusieurs essais il est enfin parvenu à une espece de verre de beaucoup supérieur au flintglass
+de Mr.\ Dollond pour la perfection des lunettes, puisqu'il produit une dispersion trois fois plus grande que le verre commun,
+pendant que la réfraction moyenne n'est que comme $1{,}61$ à $1$. Cette espece excellente de verre mérite bien que j'y applique
+les calculs algébriques expliqués ci-dessus, pour en construire des objectifs parfaits à tous égards, en le combinant avec le
+verre commun de la qualité du crownglass d'Angleterre.
+
+\hd{CONSTRUCTION DES OBJECTIFS COMPOSÉS}
+\ti{dont le premier verre \textup{MM} est fait de crownglass, \& l'autre \textup{NN} de la nouvelle espece de verre découverte
+par Mr.\ Zeiher.}
+
+\hd{XXXVIII.}
+
+Nous aurons donc pour la réfraction du premier verre $m=1{,}53$, \& pour celle du second $n=1{,}61$; \& puisque la dispersion de
+celui-ci est trois fois plus grande que la dispersion de celui-là, nous aurons $\dfrac{dn}{dm}=3$, \& partant
+$\lambda=\frac13$, d'où nous faisons le calcul suivant:
+\page[33]{151}
+\begin{align*}
+ &m-1=0{,}53;\quad \lambda(n-1)=0{,}20\tfrac13;\ 4\lambda(m-1)(n-1)=0{,}4310\tfrac23,\\
+ &n-1=0{,}61;\ m-1-\lambda(n-1)=0{,}32\tfrac23;\ (m-1-\lambda(n-1\supplied{)})^2=0{,}1067\tfrac19,
+\end{align*}
+\& de là nous obtiendrons
+\[ t=u+\frac{0{,}32667g\pm\surd(0{,}10671gg-0{,}43107gu)}{0{,}53}. \]
+La plus grande valeur de $u$, ou de l'intervalle entre les deux verres BC, sera donc $u=\frac{10671}{43107}g$, ou fort à peu près
+$u=\frac14g$. Or, nonobstant l'épaisseur des verres, qui empêche de diminuer cet intervalle au delà d'une certaine limite, on
+peut donner à $u$ des valeurs beaucoup plus petites, jusqu'à $u=\frac1{40}g$; \& partant je m'en vais développer le calcul pour
+plusieurs hypotheses différentes, en supposant $u=\frac14g$; $u=\frac1{10}g$; $u=\frac1{20}g$; $u=\frac1{30}g$;
+$u=\frac1{40}g$.
+
+\hd{XXXIX.}
+
+Or, puisque chaque hypothese donne deux valeurs pour $t$, il faut remarquer que la plus grande est la plus propre pour la
+pratique, parce qu'alors les valeurs de $\dfrac1p$ \& $\dfrac1q$ deviennent plus petites, \& nous avons vu que cela est beaucoup
+plus avantageux, que si ces valeurs étoient plus grandes. Délivrons d'abord notre équation des fractions, pour avoir cette forme
+plus commode,
+\[ t=u+0{,}61636g+\surd(0{,}37990gg-1{,}53460gu) \]
+
+\page[34]{152}
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{r@{${}={}$}l|l|l|l|l}
+\multicolumn{1}{r}{Hypotheses\quad} & \multicolumn{1}{c|}{I.} & \multicolumn{1}{c|}{II.} & \multicolumn{1}{c|}{III.} & \multicolumn{1}{c|}{IV.} & \multicolumn{1}{c}{V.}\\
+$u$ & $0{,}24755g$ & $0{,}10000g$ & $0{,}05000g$ & $0{,}03333g$ & $0{,}02500g$\\
+$t$ & $0{,}86391g$ & $1{,}19219g$ & $1{,}21696g$ & $1{,}22304g$ & $1{,}22576g$\\
+$u+t$ & $1{,}11146g$ & $1{,}29219g$ & $1{,}26696g$ & $1{,}25637g$ & $1{,}25076g$\\
+$t-u$ & $0{,}61636g$ & $1{,}09219g$ & $1{,}16696g$ & $1{,}18971g$ & $1{,}20076g$\\
+$2g+u-t$ & $1{,}38364g$ & $0{,}90781g$ & $0{,}83304g$ & $0{,}81029g$ & $0{,}79924g$\\[3pt]
+$\dfrac p{m-1}$ & $0{,}55573g$ & $0{,}64610g$ & $0{,}63348g$ & $0{,}62818g$ & $0{,}62538g$\\[7pt]
+$\dfrac{-q}{n-1}$ & $0{,}44546g$ & $1{,}20311g$ & $1{,}40085g$ & $1{,}46825g$ & $1{,}50238g$\\[5pt]
+$p$ & $0{,}29453g$ & $0{,}34243g$ & $0{,}33574g$ & $0{,}33294g$ & $0{,}33145g$\\
+$-q$ & $0{,}27173g$ & $0{,}73390g$ & $0{,}85451g$ & $0{,}89563g$ & $0{,}91645g$\\
+$l\ p:g$ & $9{,}4691397$ & $9{,}5345723$ & $9{,}5260088$ & $9{,}5223635$ & $9{,}5204198$\\
+$l\,{-q}:g$ & $9{,}4341410$ & $9{,}8656348$ & $9{,}9317199$ & $9{,}9521304$ & $9{,}9621089$\\
+$y$ & $0{,}55455x$ & $0{,}84523x$ & $0{,}92107x$ & $0{,}94694x$ & $0{,}96002x$\\[3pt]
+$\dfrac{u+t}{t-u}g$ & $1{,}80326g$ & $1{,}18311g$ & $1{,}08569g$ & $1{,}05603g$ & $1{,}04164g$\\[7pt]
+$\dfrac1p$ & $\dfrac{3{,}3951}g$ & $\dfrac{2{,}9203}g$ & $\dfrac{2{,}9784}g$ & $\dfrac{3{,}0035}g$ & $\dfrac{3{,}0170}g$\\[7pt]
+$+\dfrac1q$ & $\dfrac{-3{,}6801}g$ & $\dfrac{-1{,}3626}g$ & $\dfrac{-1{,}1702}g$ & $\dfrac{-1{,}1165}g$ & $\dfrac{-1{,}0912}g$\\[7pt]
+$l\frac{n(m-1)}{\lambda m(n-1)(n+2)}\bigl(\frac{u+t}{t-u}\bigr)^2$ & $0{,}5775049$ & $0{,}2114389$ & $0{,}1367999$ & $0{,}1127391$ & $0{,}1008213$.
+\end{tabular}
+\end{center}
+
+\hd{XL.}
+
+Maintenant,\note{The last line of the table is not the logarithm of the quantity at its head: with $\lambda=\frac13$,
+$m=1.53$, $n=1.61$ and the $\frac{u+t}{t-u}$ of the table one finds $0.39282$, $0.02675$, $-0.04789$, $-0.07195$, $-0.08387$. The
+printed values exceed these by $0.18469=\log1.53$ in all five columns: the factor $m$ of the denominator was forgotten (it was
+not in § XXXII). The numbers of A that follow are therefore too large in the ratio $1.53:1$, and all that depends on them
+is affected; see the header of the file.} si nous posons ce nombre
+$\dfrac{n(m-1)}{\lambda m(n-1)(n+2)}\left(\dfrac{u+t}{t-u}\right)^2$ pour toutes les hypotheses $=A$, nous aurons à résoudre
+l'équation suivante,
+\[ \begin{array}{c@{}c@{}c@{}c@{}c}
+ \dfrac1{ss}={} & \dfrac{n(2n+1)}{(n+2)qs} & {}-\dfrac{2n}{(n+2)gs} & {}-\dfrac{n^3}{(n+2)qq} & {}+\dfrac{nn}{(n+2)gq}\\[8pt]
+ & \ 0{,}2746312\ & |\ 9{,}9503487\ & |\ 0{,}0629705\ & |\ 9{,}8561446,
+ \end{array} \]
+\page[35]{153}
+\[ \begin{array}{c@{}c@{}c}
+ {}+\dfrac{Am^3}{pp} & {}-\dfrac{Am(2m+1)}{pr} & {}+\dfrac{A(m+2)}{rr}\\[8pt]
+ 0{,}5540742\ & |\ 0{,}7932174\ & |\ 0{,}5477747,
+ \end{array} \]
+où pour la commodité du calcul j'ai mis sous chaque terme le logarithme de son coëfficient, entant qu'il dépend des nombres $n$ \&
+$m$, qui sont les mêmes pour toutes les hypotheses. Nous n'avons maintenant qu'à développer ces hypotheses l'une après l'autre.
+
+\hd{\textit{I Hypothese, où l'intervalle \textup{BC} $=\textup{u}=0{,}24755g$.}}
+
+\hd{XLI.}
+
+En faisant la substitution des valeurs trouvées pour les quantités $p$, $q$ \& $A$, nous obtiendrons cette équation,
+\[ \frac1{ss}=\frac{-7{,}8181}{gs}+\frac{140{,}2115}{gg}-\frac{79{,}7228}{gr}+\frac{13{,}3438}{rr}, \]
+dont\note{Even with the value of A printed in the table the second term should be $137.76$, not $140.21$; the other
+three agree. With A corrected (see the note to § XL) the equation is $-\frac{7.818}{gs}+\frac{83.70}{gg}-\frac{52.11}{gr}
++\frac{8.721}{rr}$, and for $\frac1r=\frac3g$ the outcome is $c=-0.297g$, $d=-3.23g$ in place of the values of § XLII: the
+last face changes from convex to concave.} l'extraction de racine donne,
+\[ \frac1s=\frac{-3{,}9090}g\pm\surd\left(\frac{155{,}4918}{gg}-\frac{79{,}7228}{gr}+\frac{13{,}3438}{rr}\right). \]
+Ici on voit que, prenant $\dfrac1r=0$, la valeur de $\dfrac1s$ deviendroit trop grande: développons donc le cas suivant,
+\[ \begin{array}{r@{}l@{\quad}|@{\quad}r@{}l}
+ \dfrac1r&{}=+\dfrac{3{,}0000}g & \dfrac1a&{}=\phantom{+}\dfrac{3{,}0000}g\\[8pt]
+ \dfrac1s&{}=+\dfrac{2{,}1257}g & \dfrac1b&{}=\phantom{+}\dfrac{0{,}3951}g\\[8pt]
+ \dfrac1p&{}=+\dfrac{3{,}3951}g & \dfrac1c&{}=-\dfrac{4{,}8058}g\\[8pt]
+ \dfrac1q&{}=-\dfrac{3{,}6801}g & \dfrac1d&{}=+\dfrac{1{,}1257}g
+ \end{array} \]
+
+\page[36]{154}
+
+\hd{XLII.}
+
+Ce cas comparé à d'autres mérite sans doute la préférence, puisqu'on évite les trop petits rayons des faces; nous aurons donc
+\[ a=+0{,}3333g;\ b=+2{,}5310g;\ c=-0{,}2081g;\ d=+0{,}8883g, \]
+\& partant on aura cette construction:
+
+\fig{Planche XII. Fig. 5.}$1^\circ$. Le premier verre de crownglass MM est convexe des deux côtés, le rayon de sa face de devant
+MAM étant $=0{,}3333g$, \& de celle de derriere $MBM=2{,}5310g$, \& le diametre de son ouverture pourra bien être
+$x=0{,}1667g$.
+
+$2^\circ$. Le second verre NN, fait de la nouvelle espece de verre de Mr.\ Zeiher, est concave par sa face de devant \& convexe par
+celle de derriere, le rayon de sa face de devant NCN étant $=0{,}2081g$, \& de celle de derriere $NDN=0{,}8883g$, dont
+l'ouverture doit être prise $=0{,}0924g$ en diametre.
+
+$3^\circ$. L'intervalle entre ces deux verres, du milieu de l'un à celui de l'autre, doit être $=0{,}24755g$, ou presque
+$=\frac14g$, \& alors le foyer commun tombera à la distance $DG=g$, \& dans le grossissement cet objectif peut être regardé comme
+un simple, dont la distance de foyer $1{,}80326g$.
+
+$4^\circ$. En exprimant la distance $g$ en pouces, cet objectif pourra être employé à grossir $5\frac59g$ fois, en y joignant un
+verre oculaire, dont la distance de foyer est $=0{,}3246$ pouce.
+
+$5^\circ$. Donc, pour grossir 100 fois en diametre, il suffit de prendre $g=18$ pouces; \& la distance entre les deux verres de
+l'objectif étant $=4\frac12$ pouces, la longueur de toute la lunette ne sera pas encore de 23 pouces. Elle sera donc presque deux
+fois plus courte que dans le cas du §.~33.
+
+\hd{\textit{II Hypothese, où l'intervalle \textup{BC} $=u=\frac1{10}g$.}}
+
+\hd{XLIII.}
+
+La substitution des valeurs trouvées pour $p$, $q$ \& $A$ fournit cette équation
+\page[37]{155}
+\[ \frac1{ss}=\frac{-3{,}4564}{gs}+\frac{46{,}5767}{gg}-\frac{29{,}5178}{gr}+\frac{5{,}7440}{rr}, \]
+d'où nous tirons,
+\[ \frac1s=\frac{-1{,}7282}g+\surd\left(\frac{49{,}5633}{gg}-\frac{29{,}5178}{gr}+\frac{5{,}7440}{rr}\right). \]
+De\note{With A corrected (note to § XL): $\frac{29.36}{gg}$, $\frac{19.29}{gr}$, $\frac{3.754}{rr}$ in the equation, and for
+$\frac1r=\frac2g$ at the end of the section $c=-0.626g$, $d=+4.26g$ in place of $-0.4331g$, $+1.0565g$.} là faisons le calcul
+suivant,
+\[ \begin{array}{r@{}l@{\quad}c@{\quad}r@{}l@{\quad}c@{\quad}r@{}l}
+ \dfrac1r&{}=+\dfrac{3{,}0000}g && \dfrac1a&{}=+\dfrac{3{,}0000}g && a&{}=\phantom{+}0{,}3333g\\[8pt]
+ \dfrac1s&{}=\sic{-}\dfrac{1{,}8363}g & \text{donc} & \dfrac1b&{}=-\dfrac{0{,}0797}g & \text{\&} & b&{}=-12{,}5470g\\[8pt]
+ \dfrac1p&{}=+\dfrac{2{,}9203}g && \dfrac1c&{}=-\dfrac{2{,}1989}g && c&{}=-0{,}4548g\\[8pt]
+ \dfrac1q&{}=-\dfrac{1{,}3626}g && \dfrac1d&{}=+\dfrac{0{,}8363}g && d&{}=+1{,}1957g.
+ \end{array} \]
+Par-là\note{Read $\frac1s=+\frac{1.8363}g$: the formula gives it, and so do $\frac1c$ and $\frac1d$.} on comprend qu'il y a
+quelque chose à gagner, en donnant à $\dfrac1r$ une plus petite valeur, comme $\dfrac2g$, d'où nous tirons
+\[ \begin{array}{r@{}l@{\quad}|@{\quad}r@{}l@{\quad}|@{\quad}r@{}l}
+ \dfrac1r&{}=+\dfrac{2{,}0000}g & \dfrac1a&{}=+\dfrac{2{,}0000}g & a&{}=+0{,}5000g\\[8pt]
+ \dfrac1s&{}=+\dfrac{1{,}9465}g & \dfrac1b&{}=+\dfrac{0{,}9203}g & b&{}=+1{,}0866g\\[8pt]
+ \dfrac1p&{}=+\dfrac{2{,}9203}g & \dfrac1c&{}=-\dfrac{2{,}3091}g & c&{}=-0{,}4331g\\[8pt]
+ \dfrac1q&{}=-\dfrac{1{,}3626}g & \dfrac1d&{}=+\dfrac{0{,}9465}g & d&{}=+1{,}0565g.
+ \end{array} \]
+
+\page[38]{156}
+
+\hd{XLIV.}
+
+Nous aurons donc la construction suivante d'un tel objectif composé:
+
+\fig{Fig. 6.}$1^\circ$. Le premier verre de crownglass MM est convexe des deux côtés, le rayon de sa face de devant MAM étant
+$a=\frac12g$, \& de celle de derriere MBM, $b=+1{,}0866g$, la distance de foyer de ce verre sera $=0{,}6461g$, \& il admettra une
+ouverture, dont le diametre $=0{,}2500g$.
+
+$2^\circ$. Le second verre NN, fait de la nouvelle espece de verre de Mr.\ Zeiher, est ménisque, le rayon de sa face de devant
+concave étant $c=-0{,}4331g$, \& de celle de derriere convexe $d=+1{,}0565g$. Sa distance de foyer négative sera
+$=-1{,}2031g$, \& le diametre de son ouverture doit être $=0{,}2113g$.
+
+$3^\circ$. L'intervalle entre ces deux verres sera $BC=\frac1{10}g$, \& leur foyer commun tombera à la distance $DG=g$, le verre
+simple équivalent aura sa distance de foyer $=1{,}1831g$.
+
+$4^\circ$. En exprimant la distance $g$ en pouces, cet objectif pourra être employé à grossir $8\frac13g$ fois, \& alors il y faut
+appliquer un oculaire de $0{,}14197$ pouce, ou de $\frac17$ pouce; \& partant pour grossir 100 fois il faut prendre $g=12$ pouces,
+\& la distance des verres étant $=1\frac15$ pouce, la longueur de la lunette ne sera pas encore de $13\frac12$ pouces, donc tant
+soit peu plus qu'au cas précédent.\note{So printed; the preceding case gave nearly 23 inches (§ XLII), so that the length is much
+smaller, not a little greater.}
+
+\hd{\textit{III Hypothese, où l'intervalle \textup{BC} $=\textup{u}=\frac1{20}g$.}}
+
+\hd{XLV.}
+
+En substituant pour les lettres $p$, $q$ \& $A$, les valeurs indiquées ci-dessus pour cette hypothese, on parvient à cette
+équation,
+\[ \frac1{ss}=\frac{-3{,}0944}{gs}+\frac{41{,}2133}{gg}-\frac{25{,}3518}{gr}+\frac{4{,}8370}{rr}, \]
+d'où l'on tire,
+\page[39]{157}
+\[ \frac1s=\frac{-1{,}5472}g+\surd\left(\frac{43{,}6071}{gg}-\frac{25{,}3518}{gr}+\frac{4{,}8370}{rr}\right). \]
+Posons\note{With the A of the table the second term of the equation is $41.112$, not $41.2133$ (whence $\frac1s=\frac{1.9386}g$,
+$c=-0.4742g$, $d=+1.0654g$); with A corrected (note to § XL) the terms are $26.03$, $16.57$, $3.161$, and $c=-0.695g$,
+$d=+3.72g$.} $\dfrac1r=\dfrac2g$, \& le calcul donnera
+\[ \begin{array}{r@{}l@{\quad}|@{\quad}r@{}l@{\quad}|@{\quad}r@{}l}
+ \dfrac1r&{}=\phantom{+}\dfrac{2{,}0000}g & \dfrac1a&{}=+\dfrac{2{,}0000}g & a&{}=+0{,}5000g\\[8pt]
+ \dfrac1s&{}=\phantom{+}\dfrac{1{,}9530}g & \dfrac1b&{}=+\dfrac{0{,}9784}g & b&{}=+1{,}0221g\\[8pt]
+ \dfrac1p&{}=\phantom{+}\dfrac{2{,}9784}g & \dfrac1c&{}=-\dfrac{2{,}1232}g & c&{}=-0{,}4710g\\[8pt]
+ \dfrac1q&{}=-\dfrac{1{,}1702}g & \dfrac1d&{}=+\dfrac{0{,}9530}g & d&{}=+1{,}0493g.
+ \end{array} \]
+A peine trouvera-t-on un autre cas aussi propre pour la pratique, où aucun des rayons des quatre faces ne devienne plus petit
+qu'ici.
+
+\hd{XLVI.}
+
+Voilà donc la construction suivante des objectifs composés de cette espece:
+
+$1^\circ$. Le premier verre de crownglass MM est convexe des deux côtés, les rayons de ses faces étant de devant $a=0{,}5000g$, \& de
+derriere $b=1{,}0221g$, sa distance de foyer est $=0{,}63348g$, \& il admettra une ouverture dont le diametre
+$x=0{,}2500g=\frac14g$.
+
+$2^\circ$. Le second verre NN, fait de la nouvelle espece de Mr.\ Zeiher, est ménisque, le rayon de sa face de devant concave étant
+$c=-0{,}4710\sic{9}$,\note{Read $-0{,}4710g$: a 9 for the $g$.} \& de celle de derriere convexe $d=+1{,}0493g$, son foyer négatif
+tombe à la distance de $=1{,}4008g$, \& le diametre de son ouverture doit être $y=0{,}2303g$.
+
+$3^\circ$. L'intervalle entre ces deux verres sera $BC=\frac1{20}g$, le foyer commun tombera à la distance $DG=g$, \& l'objectif
+simple équivalent à ce composé aura sa distance de foyer $=1{,}0857g$
+
+\page[40]{158}$4^\circ$. Exprimant la distance DG en pouces, cet objectif pourroit bien servir à grossir $8\frac13g$ fois, \& alors il
+y faudroit joindre un oculaire de $0{,}1309$ pouce.\note{$1.0857:8\frac13=0.1303$.} Donc, pour grossir 100 fois, il faudroit
+prendre $g=12$ pouces, \& la longueur de la lunette seroit un peu plus petite qu'au cas précédent.
+
+\hd{\textit{IV Hypothese, où l'intervalle \textup{BC} $=\textup{u}=\frac1{30}g$.}}
+
+\hd{XLVII.}
+
+En substituant pour les lettres $p$, $q$ \& $A$, les valeurs trouvées ci-dessus pour cette hypothese, il en résulte cette
+équation,
+\[ \frac1{ss}=\frac{-2{,}9933}{gs}+\frac{39{,}6449}{gg}-\frac{24{,}1876}{gr}+\frac{4{,}5763}{rr}, \]
+qui donne
+\[ \frac1s=\frac{-1{,}4967}g+\surd\left(\frac{41{,}8849}{gg}-\frac{24{,}1876}{gr}+\frac{4{,}5763}{rr}\right). \]
+Soit\note{With A corrected (note to § XL): $25.13$, $15.81$, $2.991$ in the equation, and $c=-0.715g$, $d=+3.55g$.} encore
+$\dfrac1r=\dfrac2g$, \& nous aurons
+\[ \begin{array}{r@{}l@{\quad}|@{\quad}r@{}l@{\quad}|@{\quad}r@{}l}
+ \dfrac1r&{}=+\dfrac{2{,}0000}g & \dfrac1a&{}=+\dfrac{2{,}0000}g & a&{}=+0{,}5000g\\[8pt]
+ \dfrac1s&{}=+\dfrac{1{,}9406}g & \dfrac1b&{}=+\dfrac{1{,}0035}g & b&{}=+0{,}9965g\\[8pt]
+ \dfrac1p&{}=+\dfrac{3{,}0035}g & \dfrac1c&{}=-\dfrac{2{,}0571}g & c&{}=-0{,}4861g\\[8pt]
+ \dfrac1q&{}=-\dfrac{1{,}1165}g & \dfrac1d&{}=+\dfrac{0{,}9406}g & d&{}=+1{,}0631g.
+ \end{array} \]
+Ce cas est encore le plus propre pour la pratique.
+
+\page[41]{159}
+
+\hd{XLVIII.}
+
+Voilà donc encore un verre objectif composé, qui ne differe pas beaucoup du précédent.
+
+$1^\circ$. Le premier verre MM de crownglass est convexe des deux côtés, le rayon de sa face de devant étant $a=\frac12g$, \& de
+celle de derriere $b=0{,}9965g$, la distance de foyer de ce verre est $=0{,}6282g$, \& il pourra bien admettre une ouverture, dont
+le diametre $=\frac14g$.
+
+$2^\circ$. Le second verre NN, fait de la nouvelle espece de Mr.\ Zeiher, est ménisque, le rayon de sa face de devant concave étant
+$c=-0{,}4861g$, \& de la convexe de derriere $d=1{,}0631g$, la distance du foyer négatif est $=1{,}4683g$, \& l'ouverture doit être
+en diametre $=0{,}2367g$.
+
+$3^\circ$. L'intervalle entre ces deux verres sera donc $BC=\frac1{30}g$, \& leur foyer conjoint tombe à la distance $DG=g$. Cet
+objectif composé sera équivalent à un objectif simple, dont la distance de foyer est $=1{,}0560g$.
+
+$4^\circ$. En exprimant en pouces la distance $DG=g$, cet objectif pourroit bien servir à grossir $8\frac13g$ fois, \& alors il y
+faut joindre un oculaire dont la distance de foyer $=0{,}1267$ pouce. Or, pour chaque grossissement, les lunettes de cette espece
+seront tant soit peu plus petites, que dans l'hypothese précédente.
+
+\hd{XLIX.}
+
+Il ne vaut pas la peine de développer de la même maniere la cinquieme hypothese, où l'intervalle $BC=u$ seroit $=\frac1{40}g$,
+puisqu'il n'en résulteroit aucun nouvel avantage, \& qu'il est toujours fort important de laisser quelque petit intervalle entre les
+deux verres, pour être ensuite le maître de l'ajuster le plus avantageusement selon les circonstances. Car, soit que les mesures
+prescrites ne soyent pas le plus rigoureusement observées dans l'exécution, soit qu'on veuille aussi remédier à la confusion des
+oculaires, quand on en veut employer plu\page[42]{160}sieurs, un petit changement dans la distance des deux verres de l'objectif y
+pourra être employé avec un bon succès: d'ailleurs dans la pratique il est fort difficile de juger de la véritable distance entre
+deux verres à cause de leur épaisseur, \& il est toujours plus sûr de la tirer par quelques expériences.
+
+\hd{L.}
+
+Ensuite, il est aussi impossible d'aspirer à un plus haut degré de perfection, attendu que les objectifs composés selon les
+mesures prescrites, si l'on en vouloit retirer tout le profit, demanderoient des oculaires trop petits pour qu'on pût s'en servir
+dans la pratique. Car il faut toujours que l'oculaire transmette dans l'oeil autant de rayons qu'il est nécessaire pour procurer
+une clarté suffisante. Mais un oculaire de $\frac18$ ou $\frac17$ pouce de foyer admet une trop petite ouverture pour produire cet
+effet: j'aimerois donc mieux n'employer que des oculaires d'$\frac14$ ou $\frac13$ pouce, \& en renonçant ainsi au plus grand
+grossissement dont ces objectifs seroient susceptibles, on pourroit aussi diminuer considérablement leur ouverture, sans rien perdre
+de la clarté; \& ce nonobstant ces lunettes seroient encore bien 10 fois plus courtes que les ordinaires, qui produisent le même
+grossissement, \& leur seroient de beaucoup supérieures à cause de la clarté. Aussi sur ce pied, en employant de plus grands
+oculaires, les petites aberrations qu'on ne sauroit éviter dans l'\sic{excéution},\note{Read \emph{exécution}.} ne seront plus d'une
+si grande conséquence.
+
+\hd{ADDITION}
+\ti{sur la construction des objectifs composés de crownglass\\ \& de flintglass.}
+
+\hd{LI.}
+
+Avant que de finir, je dois encore observer, que les objectifs composés de crownglass \& de flintglass peuvent être portés à un plus
+haut degré de perfection en mettant l'intervalle entre les deux verres un peu plus petit: car par ce moyen les rayons des quatre
+faces deviennent premierement plus grands, \& ensuite on gagne aussi l'avantage \page[43]{161}de pouvoir faire quelques petits
+changemens dans ce même intervalle, ce qui sera souvent de la plus grande importance. Pour cet effet, j'ai fait le calcul en
+supposant l'intervalle $BC=u=\frac1{50}g$, vu qu'on ne le sauroit gueres faire plus petit, \& de là j'ai trouvé les valeurs
+suivantes,\note{Recomputed from the formulas of §§ XV, XXI with $m=1.53$, $n=1.58$, $\lambda=\frac23$, $u=\frac1{50}g$: $\frac1p$ and
+$\frac1q$ agree, but for $\frac1r=\frac5g$ one finds $\frac1s=-\frac{1.333}g$, not $-\frac{0.9509}g$; hence
+$c=-0.211g$, $d=-0.429g$. The same computation confirms the constructions of §§ LIII, LIV.}
+\[ \begin{array}{r@{}l@{\quad}|@{\quad}r@{}l@{\quad}|@{\quad}r@{}l}
+ \dfrac1r&{}=\phantom{+}\dfrac{5{,}0000}g & \dfrac1a&{}=\phantom{+}\dfrac{5{,}0000}g & a&{}=+0{,}2000g\\[8pt]
+ \dfrac1s&{}=-\dfrac{0{,}9509}g & \dfrac1b&{}=\phantom{+}\dfrac{3{,}7351}g & b&{}=+0{,}2677g\\[8pt]
+ \dfrac1p&{}=\phantom{+}\dfrac{8{,}7351}g & \dfrac1c&{}=-\dfrac{5{,}1216}g & c&{}=-0{,}1953g\\[8pt]
+ \dfrac1q&{}=-\dfrac{7{,}0725}g & \dfrac1d&{}=-\dfrac{1{,}9509}g & d&{}=-0{,}5126g.
+ \end{array} \]
+
+\hd{LII.}
+
+De là nous tirons la construction suivante des objectifs composés de cette espece:
+
+$1^\circ$. Le premier verre MM fait de crownglass est convexe des deux côtés, le rayon de sa face de devant étant $a=0{,}2000g$, \&
+de celle de derriere $b=+0{,}2677g$.
+
+La distance de foyer de ce verre sera $=0{,}2160g$, \& il pourra souffrir une ouverture dont le diametre
+$x=0{,}1000g=\frac1{10}g$.
+
+$2^\circ$. L'autre verre NN est concave des deux côtés, \& fait de flintglass, le rayon de sa face de devant étant $c=-0{,}1953g$, \&
+de celle de derriere $d=-0{,}5126g$; la distance de foyer de ce verre sera donc négative $=-0{,}2438g$, \& son ouverture doit être
+$=0{,}091g$ en diametre.
+
+$3^\circ$. Ces verres doivent être joints ensemble de façon, que l'intervalle entr'eux soit $=\frac1{50}g$: \& leur foyer commun
+tombera à la distance \page[44]{162}$DG=g$. Par rapport au grossissement ils produiront le même effet qu'un objectif simple, dont la
+distance de foyer est $=1{,}1020g$.
+
+$4^\circ$. En exprimant en pouces la distance $g$, \& comptant 3 pouces d'ouverture en diametre pour grossir 100 fois, cet objectif
+pourra être employé à grossir $\frac{10}3g$ fois, en y appliquant un oculaire de $\frac{3306}{10000}$ pouce de foyer, ou presque de
+$\frac13$ pouce. Donc, pour grossir 100 fois, il faut prendre $g=30$ pouces, \& partant les rayons des faces,
+\begin{gather*}
+ a=+6\text{ pouces};\ b=+8\tfrac{31}{1000}\text{ pouces};\ c=-5\tfrac{859}{1000}\text{ pouces};\\
+ d=-15\tfrac{378}{1000}\text{ pouces},
+\end{gather*}
+la distance de foyer du premier verre $MM=6\frac{48}{100}$ pouces, \& celle de l'autre NN négative $=7\frac{314}{1000}$ pouces, le
+diametre de l'ouverture du premier $=3$ pouces, \& de l'autre $=2\frac34$ pouces. Ensuite l'intervalle $BC=\frac35$ pouce, \& la
+distance $DG=30$ pouces, avec la distance de foyer de l'oculaire $=\frac13$ pouce; donneront la longueur de cette lunette de 31
+pouces, qui grossissant 100 fois sera équivalente à une lunette ordinaire de plus de 30 pieds.
+
+Quand on n'y voudroit employer qu'un oculaire de $\frac23$ pouce de foyer, le grossissement se réduiroit à la moitié, \& en
+diminuant l'ouverture d'un tiers ou d'un quart seulement, on obtiendroit des lunettes qui auroient plus de clarté \& dont l'effet
+seroit toujours fort surprenant.
+
+\hd{LIII.}
+
+Voici encore une autre construction pour les cas où l'intervalle $BC=u$ peut être diminué jusqu'à $\frac1{100}g$:
+
+$1^\circ$. Le premier verre MM de crownglass est convexe des deux côtés, les rayons de ses faces étant $a=0{,}2500g$, \&
+$b=0{,}2820g$, \& sa distance de foyer $=0{,}2500g$: il souffrira une ouverture dont le diametre $x=\frac18g$.
+
+$2^\circ$. L'autre verre NN de flintglass est concave des deux côtés, les rayons de ses faces étant $c=-0{,}2536g$ \&
+$d=-0{,}6598g$, \& sa distance de foyer $=-0{,}3159g$.
+
+\page[45]{163}$3^\circ$. L'intervalle entre ces deux verres doit être $BC=\frac1{100}g$, \& le foyer commun tombera à la distance
+$DG=g$. Dans le grossissement il doit être regardé comme un objectif simple de $1{,}0416g$ de foyer.
+
+$4^\circ$. Exprimant en pouces la distance $g$, cet objectif pourra grossir $\frac{25}6g$ fois, moyennant un oculaire de $\frac14$
+pouce. Donc, pour grossir 100 fois, il faut prendre $g=24$ pouces, par où ces lunettes seront plus courtes que les précédentes.
+
+\hd{LIV.}
+
+On peut encore raffiner sur cette construction, en changeant tant soit peu la valeur de $r$, pour que les deux rayons $a$ \& $b$
+deviennent égaux entr'eux; par-là non seulement l'exécution sera plus aisée, mais ces objectifs seront aussi susceptibles d'une plus
+grande ouverture.
+
+$1^\circ$. Le premier verre MM fait de crownglass est également convexe des deux côtés, le rayon de chaque face étant
+$a=b=\sic{2}{,}26504g$.\note{Read $0{,}26504g$: twice the $p$ of this case.} Sa distance de foyer sera $=0{,}25004g$, \& il admettra
+une ouverture dont le diametre $=0{,}1325g$.
+
+$2^\circ$. l'autre verre NN fait de flintglass est concave des deux côtés, \& le rayon de sa face de devant $c=-0{,}24233g$, \& de
+celle de derriere $d=-0{,}75041g$; par où sa distance de foyer négative sera $=-0{,}31536g$; \& le diametre de son ouverture
+$=0{,}1272g$.
+
+$3^\circ$. L'intervalle entre ces deux verres BC doit être $=\frac1{100}g$, \& leur foyer commun tombera à la distance $DG=g$. Dans le
+grossissement il doit être regardé comme un objectif simple de $1{,}0416g$ de foyer.
+
+$4^\circ$. Exprimant en pouces la distance $g$, cet objectif pourra servir à grossir $4\frac25g$ fois, moyennant un oculaire dont la
+distance de foyer $=0{,}2367$ pouce. Donc, pour grossir 100 fois, il suffit de prendre $g=23$ pouces, par où ces lunettes seront
+encore un peu plus courtes que les précédentes.
+
+\page[46]{164}
+
+\hd{LV.}
+
+On ne sauroit douter que ces objectifs composés ne soyent les plus excellens qu'on puisse construire de ces deux especes de verre:
+\& quand l'exécution réussit, on y pourra employer un ou plusieurs oculaires \& tel arrangement qu'on jugera le plus convenable. Pour
+cet effet, il est de la derniere importance de joindre les deux verres qui composent l'objectif en sorte, qu'à l'aide d'une vis fort
+subtile on puisse produire des changemens presque infiniment petits dans la distance entre ces deux verres, puisque par ce moyen on
+sera en état de remédier aussi à la confusion que les verres oculaires pourroient produire. J'ai déjà exposé dans quelques Mémoires
+tout ce qui regarde le plus avantageux arrangement des verres oculaires pour procurer aux lunettes le plus grand champ apparent; \& il
+est aisé d'appliquer les regles que j'y ai prescrites, aux objectifs composés, dont je viens d'enseigner la construction; par ce moyen
+on portera les lunettes au plus haut degré de perfection dont elles soyent susceptibles par leur nature.
+
+\hd{ARRANGEMENT DES VERRES OCULAIRES}
+\ti{pour tirer le plus grand profit des objectifs dont la construction\\ est ici expliquée.}
+
+\hd{LVI.}
+
+Quelques especes de verre qu'on veuille employer dans la construction des objectifs composés, dont je viens de donner la description,
+la distance $g$, à laquelle tombe le foyer d'un tel objectif derriere le second verre, donne d'abord la distance de foyer d'un verre
+objectif simple, qui lui seroit équivalent dans la combinaison avec les oculaires. Soit donc $p$ cette distance de foyer, \& nous
+avons vû qu'elle est un peu plus grande que la distance $g$; posons donc $p\supplied{=}(1+\alpha)g$, \& que l'objectif simple
+équivalent soit placé devant l'objectif composé, à la distance $=\alpha g$ depuis le dernier verre. Ensuite, le plus petit des rayons
+des quatre faces de l'objectif détermine le diametre de l'ouverture que l'objectif composé supportera; soit donc $x$ le
+\page[47]{165}diametre de cette ouverture, \& j'ai supposé jusqu'ici qu'on le puisse prendre égal à la moitié du plus petit rayon des
+faces, ce qui réussiroit peut-être, si l'on étoit en état d'exécuter à la derniere rigueur les mesures prescrites. Mais pour la
+plûpart on sera obligé de ne donner à $x$, que le tiers ou même le quart du plus petit rayon. Enfin, ce diametre de l'ouverture nous
+découvre le grossissement que l'objectif sera capable de produire; exprimons donc le grossissement par le nombre $m$, qui marque
+combien de fois le diametre apparent des objets sera multiplié; \& puisque suivant la regle établie par Hughens, une ouverture de trois
+pouces en diametre suffit pour grossir 100 fois, si le diametre $x$ est donné en pouces, la proportion $3:100=x:\textup{m}$ fournit
+$m=\frac{100}3x$. Mais, pour procurer plus de clarté, ce qui est absolument nécessaire quand on veut employer plusieurs oculaires, il
+sera bon de ne prendre que $m=25x$, ou même $m=20x$.
+
+\hd{LVII.}
+
+Ayant ainsi établi pour un objectif composé $1^\circ$. la distance de foyer de l'objectif simple équivalent $p=(1+\alpha)g$.
+$2^\circ$. le diametre de l'ouverture que l'objectif composé supporte $=x$, \& $3^\circ$. le grossissement $m$, qu'il est capable de
+produire, je vais détailler les arrangemens suivans des oculaires que j'ai exposés \& démontrés ailleurs, pour quelque nombre
+d'oculaires qu'on veuille employer. Ces arrangemens semblent les plus propres, tant pour procurer le plus grand champ apparent, que
+parce qu'on \sic{on} est\note{The word is printed twice.} le maître de donner aux oculaires une aussi grande distance de foyer qu'on
+jugera à propos, tandis que si l'on vouloit suivre la construction des tubes astronomiques, on seroit obligé d'employer des oculaires
+d'autant plus petits, que les objectifs seroient plus parfaits. \fig{Fig. 7.}Soit donc MMNN le verre objectif composé, dont le diametre
+d'ouverture $MM=x$, \& ayant prolongé son axe AO à l'infini, le second verre QQ doit toujours être placé au foyer de l'objectif de
+sorte, que la distance $aB=g$. Or, tant la distance de foyer de ce second verre QQ, que sa grandeur ou ouverture, de même que les autres
+oculaires suivans, doivent être réglés sur le nom\page[48]{166}bre des oculaires qu'on veut employer, comme je le ferai voir dans les
+devis suivans, après avoir remarqué en général, que tous les oculaires sont également convexes des deux côtés, \& que la grandeur du
+dernier oculaire est arbitraire, dont je poserai ici la distance de foyer $=z$, qu'on pourra prendre ensuite, ou d'un pouce, ou plus
+grande, comme on jugera à propos; enfin le point O marque le lieu de l'oeil. Il sera aussi fort avantageux de faire tous les oculaires
+de cette espece de verre qui cause la plus grande réfraction moyenne, parce que ces verres seront susceptibles d'une plus grande
+ouverture pour la même distance de foyer.
+
+\hd{\textit{I Devis, de telles lunettes à \textup{4} verres oculaires.}}
+
+\hd{LVIII.}
+
+Ayant pris la distance $aB=g$, les distances de foyer des oculaires, leurs diametres d'ouverture \& les intervalles doivent être
+déterminés de la maniere suivante:
+\[ \begin{array}{l@{}l@{\ }|@{\ }r@{}l@{\ }|@{\ }r@{}l}
+ \multicolumn{2}{c|@{\ }}{\text{Distance de}} & \multicolumn{2}{c@{\ }|@{\ }}{\text{Diametre de}} & \multicolumn{2}{c}{\text{Intervalles}}\\
+ \multicolumn{2}{c|@{\ }}{\text{foyer.}} & \multicolumn{2}{c@{\ }|@{\ }}{\text{l'ouverture.}} & \multicolumn{2}{c}{\text{entre les verres.}}\\[4pt]
+ \text{du verre }QQ&{}=\dfrac{3p}{m+3} & QQ&{}=\dfrac{3p}{4m} & BC&{}=\dfrac{3p}m\\[8pt]
+ \text{du verre }RR&{}=\dfrac{6z}{p+2mz}p & RR&{}=\dfrac{3x}m & CD&{}=4z\\[8pt]
+ \text{du verre }SS&{}=2z & SS&{}=z & DE&{}=2z\\
+ \text{du verre }TT&{}=z & TT&{}=\frac12z & EO&{}=\frac23z
+ \end{array} \]
+La longueur de ces lunettes depuis le dernier verre NN de l'objectif sera donc $aO=g+\dfrac{3p}m+6\frac23z$, \& elles découvriront un
+champ dont le diametre sera de $\dfrac{2578}m$ minutes.
+
+\page[49]{167}
+
+\hd{\textit{II Devis, de telles lunettes à \textup{5} verres oculaires.}}
+
+\hd{LIX.}
+
+Que l'on conçoive dans la figure encore \sic{une} verre\note{Read \emph{un verre}.} UFU, avant que de parvenir à l'oeil O, \& on aura
+pour la construction les mesures suivantes,
+\[ \begin{array}{l@{}l@{\ }|@{\ }r@{}l@{\ }|@{\ }r@{}l}
+ \multicolumn{2}{c|@{\ }}{\text{Distance de foyer.}} & \multicolumn{2}{c@{\ }|@{\ }}{\text{Diametre.}} & \multicolumn{2}{c}{\text{Intervalles.}}\\[4pt]
+ \text{du verre }QQ&{}=\dfrac{5p}{m+5} & QQ&{}=\dfrac{5p}{4m} & BC&{}=\dfrac{5p}m\\[8pt]
+ \text{du verre }RR&{}=\dfrac{15zp}{2p+3mz} & RR&{}=\dfrac{5x}m & CD&{}=6z\\[8pt]
+ \text{du verre }SS&{}=3z & SS&{}=\frac32z & DE&{}=z\\
+ \text{du verre }TT&{}=\frac52z & TT&{}=\frac54z & EF&{}=z\\
+ \text{du verre }UU&{}=z & UU&{}=\frac12z & FO&{}=\frac25z
+ \end{array} \]
+La longueur de cette lunette depuis l'objectif sera donc $aO=g+\dfrac{5p}m+8\frac25z$, \& le diametre du champ apparent contiendra
+$\dfrac{4296}m$ minutes.
+
+\hd{\textit{III Devis, de telles lunettes à \textup{6} verres oculaires.}}
+
+\hd{LX.}
+
+Qu'on se représente dans la figure encore un verre VGV avant l'oeil O, \& les verres doivent être formés \& disposés de la maniere
+suivante:
+
+\page[50]{168}
+\[ \begin{array}{l@{}l@{\ }|@{\ }r@{}l@{\ }|@{\ }r@{}l}
+ \multicolumn{2}{c|@{\ }}{\text{Distance de foyer.}} & \multicolumn{2}{c@{\ }|@{\ }}{\text{Diametre.}} & \multicolumn{2}{c}{\text{Intervalles.}}\\[4pt]
+ \text{du verre }QQ&{}=\dfrac{7p}{m+7} & QQ&{}=\dfrac{7p}{4m} & BC&{}=\dfrac{7p}m\\[8pt]
+ \text{du verre }RR&{}=\dfrac{476zp}{55p+68mz} & RR&{}=\dfrac{7x}m & CD&{}=\frac{408}{55}z\\[8pt]
+ \text{du verre }SS&{}=\frac{204}{55}z & SS&{}=\frac{102}{55}z & DE&{}=\frac{51}{110}z\\[2pt]
+ \text{du verre }TT&{}=\frac{153}{44}z & TT&{}=\frac{153}{88}z & EF&{}=\frac9{11}z\\[2pt]
+ \text{du verre }UU&{}=\frac94z & UU&{}=\frac98z & FG&{}=\frac12z\\[2pt]
+ \text{du verre }VV&{}=z & VV&{}=\frac12z & GO&{}=\frac27z
+ \end{array} \]
+Donc la longueur de ces lunettes depuis l'objectif sera $aO=g+\dfrac{7p}m+9\frac{17}{35}z$, \& le diametre du champ apparent contiendra
+$\dfrac{6014}m$ minutes.
+
+\hd{\itshape Exemple d'une telle lunette.}
+
+\hd{LXI.}
+
+Tirons la construction de l'objectif du §.~48.\ en posant la distance $g=50$ pouces, \& nous aurons pour le verre MM, fait de
+crownglass \& convexe des deux côtés, les rayons de ses faces,
+\begin{align*}
+ &\text{de celle de devant }=25\text{ pouces (convexe),}\\
+ &\text{de celle de derriere }=49{,}82\text{ pouces (convexe),}
+\end{align*}
+dont la distance de foyer sera $=31{,}41$ pouces.
+
+L'autre verre NN est fait de la nouvelle espece de Mr.\ Zeiher, en prenant les rayons de ces faces,
+\begin{align*}
+ &\text{de celle de devant }=24{,}30\text{ pouces (concave),}\\
+ &\text{de celle de derriere }=53{,}15\text{ pouces (convexe),}
+\end{align*}
+par où la distance négative de son foyer sera $=73{,}41$ pouces. Ces deux verres sont joints ensemble de façon, qu'il reste un
+intervalle entr'eux $=1\frac23$ pouce; mais il est bon de ne fixer cet intervalle qu'après \page[51]{169}y avoir joint tous les verres
+oculaires, puisqu'un petit changement sera peut-être capable de détruire aussi la confusion causée par les verres oculaires.
+
+\hd{LXII.}
+
+Or le foyer de cet objectif composé tombera à la distance de $g=50$ pouces, \& la distance de foyer de l'objectif simple équivalent sera
+$p=52{,}80$ pouces. Maintenant, pour l'ouverture de ce verre, quand il est bien exécuté, il semble qu'on pourroit lui donner un diametre
+$x=10$ pouces, au moins au premier verre MM, \& à l'autre NN il suffit de faire son ouverture de $9\frac12$ pouces en diametre. Et
+partant cet objectif pourra bien être employé à grossir 200 fois en diametre, avec un très grand degré de clarté. Ayant donc $g=50$
+pouces, $p=52\frac45$ pouces, $x=10$ pouces, \& $m=200$, si nous donnons au dernier oculaire un pouce de foyer, de sorte que $z=1$, le cas
+de 6 oculaires nous fournit cette construction de la lunette, après avoir pris la distance $aB=50$ pouces,
+\[ \begin{array}{l@{}l@{\ }|@{\ }r@{}l@{\ }|@{\ }r@{}l}
+ \multicolumn{2}{c|@{\ }}{\text{Distance de foyer.}} & \multicolumn{2}{c@{\ }|@{\ }}{\text{Diametre.}} & \multicolumn{2}{c}{\text{Intervalles.}}\\[2pt]
+ \text{du verre }QQ&{}=1{,}785 & QQ&{}=0{,}462 & BC&{}=1{,}848\\
+ \text{du verre }RR&{}=1{,}523 & RR&{}=0{,}350 & CD&{}=7{,}418\\
+ \text{du verre }SS&{}=3{,}709 & SS&{}=1{,}855 & DE&{}=0{,}464\\
+ \text{du verre }TT&{}=3{,}477 & TT&{}=1{,}739 & EF&{}=0{,}818\\
+ \text{du verre }UU&{}=2{,}250 & UU&{}=1{,}125 & FG&{}=0{,}500\\
+ \text{du verre }VV&{}=1\text{ pouce} & VV&{}=\frac12\text{ pouce} & GO&{}=0{,}285
+ \end{array} \]
+
+\hd{LXIII.}
+
+La longueur de toute cette lunette, en y ajoûtant l'épaisseur de l'objectif, provient précisément de 63 pouces, ou bien de $5\frac14$
+pieds, \& puisqu'elle grossit les objets 200 fois en diametre, \& cela avec beaucoup plus de clarté \& plus distinctement qu'un tube
+astronomique de 120 pieds, qui grossiroit à peu près autant, l'effet de \sic{cete}\note{Read \emph{cette}.} nouvelle lunette surpassera
+de bien loin tout ce qu'on pourroit attendre d'un Téles\page[52]{170}cope beaucoup plus long. Mais le champ apparent y ajoûte encore un
+avantage très considérable, puisque cette lunette découvrira au ciel un espace de 30 minutes en \sic{diamere},\note{Read
+\emph{diametre}.} pendant qu'un télescope du même grossissement en découvriroit à peine un de 5 minutes. \fig{Fig. 8.}Ces oculaires,
+depuis le premier en B jusqu'au dernier en G, avec l'oeil O, sont représentés dans la fig.~8, sur une échelle qui réduit les véritables
+grandeurs environ à la moitié.
+
+\hd{LXIV.}
+
+Tous ces oculaires contribueront fort peu à augmenter la confusion, à l'exception du troisieme petit verre RR, qui nonobstant sa
+petitesse pourroit bien produire une confusion trop considérable pour être détruite par un petit changement dans l'objectif. Mais j'ai
+déjà exposé ailleurs un moyen de remédier à ce défaut, qui est de composer ce verre de deux petites lentilles, dont voici la
+construction en posant $r$ pour la distance de foyer que ce verre entier doit avoir,
+\begin{gather*}
+ \text{de la premiere lentille qui regarde l'objectif}\\
+ \text{le rayon de sa face de }\left\{\begin{array}{l@{}l}\text{devant}&{}=+0{,}7481r\\ \text{derriere}&{}=+1{,}0225r,\end{array}\right.\\
+ \text{de l'autre lentille qui regarde l'oeil}\\
+ \text{le rayon de sa face de }\left\{\begin{array}{l@{}l}\text{devant}&{}=-0{,}5088r\\ \text{derriere}&{}=+0{,}6657r.\end{array}\right.
+\end{gather*}
+Cette précaution ne manquera pas de faire mieux réussir la construction de ces lunettes.
+
+\figureplace{Planches XI et XII, fig. 1--8: not in the scan}
+
+\bigskip
+{\centering\rule{3cm}{0.4pt}\par}
+\end{document}
