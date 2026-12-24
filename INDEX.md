@@ -53,6 +53,7 @@
 | [55](transcripts/E055/E055.tex) | Methodus universalis series summandi ulterius promota | Comm. Acad. Petrop. 8 (1741) | 147–158 | Opus 5.5, 2026-12-06 | 13 | 8 |
 | [56](transcripts/E056/E056.tex) | Curvarum maximi minimive proprietate gaudentium inventio nova et facilis | Comm. Acad. Petrop. 8 (1741) | 159–190 | Opus 5.5, 2026-12-13 | 17 | 3 |
 | [57](transcripts/E057/E057.tex) | Inquisitio physica in causam fluxus ac refluxus maris | Pièces qui ont remporté le prix de l'Académie royale des sciences 1740 (1741) | 235–350 | Opus 5.5, 2026-12-13 | 21 | 1 |
+| [58](transcripts/E058/E058.tex) | Determinatio orbitae cometae qui mense Martio hujus anni 1742 potissimum fuit observatus | Miscellanea Berolinensia 7 (1743) | 1–90 | Claude, 2026-12-24 | 77 | 5 |
 | [59](transcripts/E059/E059.tex) | Theoremata circa reductionem formularum integralium ad quadraturam circuli | Miscellanea Berolinensia 7 (1743) | 91–129 | Claude, 2026-12-24 | 24 | 0 |
 | [60](transcripts/E060/E060.tex) | De inventione integralium, si post integrationem variabili quantitati determinatus valor tribuatur | Miscellanea Berolinensia 7 (1743) | 129–171 | Claude, 2026-12-24 | 33 | 1 |
 | [61](transcripts/E061/E061.tex) | De summis serierum reciprocarum ex potestatibus numerorum naturalium ortarum dissertatio altera, in qua eaedem summationes ex fonte maxime diverso derivantur | Miscellanea Berolinensia 7 (1743) | 172–192 | Claude, 2026-12-24 | 7 | 0 |
