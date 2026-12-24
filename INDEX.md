@@ -500,6 +500,7 @@
 | [719](transcripts/E719/E719.tex) | Methodus generalior numeros quosvis satis grandes perscrutandi utrum sint primi necne? | Nova Acta Acad. Petrop. 14 (1805) | 11–51 | Opus 5.5, 2026-12-06 | 16 | 14 |
 | [720](transcripts/E720/E720.tex) | Observatio singularis circa aequationes differentiales lineares | Nova Acta Acad. Petrop. 14 (1805) | 52–61 | Claude (API), 2026-12-22 | 4 | 3 |
 | [721](transcripts/E721/E721.tex) | De integrationibus difficillimis, quarum integralia tamen aliunde exhiberi possunt | Nova Acta Acad. Petrop. 14 (1805) | 62–74 | Claude (API), 2026-12-22 | 5 | 12 |
+| [722](transcripts/E722/E722.tex) | Disquisitiones analyticae super evolutione potestatis trinomialis (1+x+xx)^n | Nova Acta Acad. Petrop. 14 (1805) | 75–110 | Claude, 2026-12-24 | 44 | 7 |
 | [724](transcripts/E724/E724.tex) | Recherches sur quelques intégrations remarquables dans l'analyse des fonctions à deux variables connues sous le nom de différences partielles | Nova Acta Acad. Petrop. 15 (1806) | 3–28 | Claude (API), 2026-12-22 | 35 | 7 |
 | [725](transcripts/E725/E725.tex) | Illustratio paradoxi circa progressionem numerorum idoneorum sive congruorum | Nova Acta Acad. Petrop. 15 (1806) | 29–32 | Claude, 2026-12-22 | 4 | 0 |
 | [726](transcripts/E726/E726.tex) | Demonstratio insignis theorematis numerici circa uncias potestatum binomialium | Nova Acta Acad. Petrop. 15 (1806) | 33–43 | Claude (API), 2026-12-22 | 9 | 4 |
