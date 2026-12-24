@@ -196,7 +196,9 @@
 | [314](transcripts/E314/E314.tex) | Conjecture sur la raison de quelques dissonances généralement reçues dans la musique | Mém. Acad. Berlin 20 (1766) | 165–173 | Claude, 2026-12-22 | 8 | 0 |
 | [315](transcripts/E315/E315.tex) | Du véritable caractère de la musique moderne | Mémoires de l'académie des sciences de Berlin [20] (1766) | 174–199 | Claude (API), 2026-12-22 | 15 | 2 |
 | [317](transcripts/E317/E317.tex) | Éclaircissemens sur le mouvement des cordes vibrantes | Mélanges de philosophie et de mathématique de la société royale de Turin 3 (1762/5), 1766 | 1–26 | Claude (API), 2026-12-22 | 25 | 5 |
+| [319](transcripts/E319/E319.tex) | Recherches sur l'intégration de l'équation (ddz/dt²) = aa(ddz/dx²) + (b/x)(dz/dx) + (c/xx) z | Mélanges de philosophie et de mathématique de la société royale de Turin 3 (1766) | 60–91 | Claude, 2026-12-24 | 44 | 4 |
 | [321](transcripts/E321/E321.tex) | Observationes circa integralia formularum ∫ x<sup>p-1</sup> dx (1–x<sup>n</sup>)<sup>q/n - 1</sup> posito post integrationem x=1 | Mélanges de philosophie et de mathématique de la société royale de Turin 3 (1766) | 156–177 | Claude (API), 2026-12-22 | 13 | 30 |
+| [322](transcripts/E322/E322.tex) | De usu functionum discontinuarum in analysi | Novi Comm. Acad. Petrop. 11 (1767) | 3–27 | Claude, 2026-12-24 | 4 | 1 |
 | [325](transcripts/E325/E325.tex) | Solutio facilis problematum quorundam geometricorum difficillimorum | Novi Comm. Acad. Petrop. 11 (1767) | 103–123 | Claude (API), 2026-12-22 | 22 | 4 |
 | [326](transcripts/E326/E326.tex) | Observationes analyticae | Novi Comm. Acad. Petrop. 11 (1767) | 124–143 | Claude (API), 2026-12-22 | 10 | 4 |
 | [327](transcripts/E327/E327.tex) | De motu rectilineo trium corporum se mutuo attrahentium | Novi Comm. Acad. Petrop. 11 (1767) | 144–151 | Claude, 2026-12-22 | 12 | 2 |

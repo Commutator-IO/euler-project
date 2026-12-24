@@ -1,0 +1,795 @@
+% Transcription — Leonhard Euler, E319, « Recherches sur l'intégration de l'équation (ddz/dt²) = aa(ddz/dx²) + (b/x)(dz/dx)
+% + (c/xx) z », Mélanges de philosophie et de mathématique de la société royale de Turin 3 (written 1765, published 1766),
+% pp. 60–91; Opera Omnia I.23, pp. 42–73. In French.
+% From the scan of the original printing: Euler Archive,
+% https://scholarlycommons.pacific.edu/euler-works/319/ (archives/E319.pdf, 32 PDF pages: PDF p. n = p. n+59; page
+% numbers checked, none missing). The plate (plan. 1) is not in the scan.
+% Pass: Claude, 2026-12-24 — first pass, unchecked against the scan by a human.
+% Normalised: long s; words broken across lines and pages joined; no space after an apostrophe (the print has d' une beside
+% d'une); the z of the formulas, of two shapes in the print, set as one; long formulas broken where the page asks for it.
+% The printer mixes italic and roman capitals in one formula: set italic, except where a whole series is roman (pp. 76, 77,
+% 84, 85). Spellings that recur are kept without a mark (coéficiens, complétes, prevoir, analise; p. 89 troisiéme, méne).
+% Primes to the left of a letter mark integration (p. 76); in pp. 84–86 Euler puts them to the right in the same sense.
+% P. 67: the last alpha of 4 beta - alpha alpha + 2 alpha is clogged and looks like an a.
+% Misprints are kept with sic and put right in notes where the reading is not plain; those of sense are on pp. 62, 63, 75-82,
+% 86, 87, 90 (formulas). Supplied: p. 61 an equals sign, p. 66 the letters AC, p. 82 two primes and a colon, p. 91 a bracket.
+% Scan: small exponents are often clogged, a 2 looking like a 3: read as 2 unless the figure is clearly another. Some
+% primes have not printed: p. 73, three doubtful; p. 82, two supplied (the space for them is there).
+% Second reading: the words against an optical reading of the page images; the formulas page by page against the images.
+% The punctuation was not read a second time.
+% Checked: the coefficients of §§. XVIII–XXVIII and the table of p. 77 (computed; the integrals for n = 0, …, 5 verified in
+% the equation); both series of §. XXIX for several n; the reductions of §§. XXX–XXXIV; §§. XXXVI–XXXVIII; the values of k
+% and the integrals of §§. XLI–XLV; the formulas of §§. IV–XVII by hand.
+% Not checked: the construction of §. XII beyond its formulas (the figure is missing); the Opera Omnia text.
+% Slip that seems Euler's own: p. 78, §. XXIX, the two forms of the integral are called equivalent, and p. 84, §. XXXV, the
+% infinite one complete, with two arbitrary functions. A series in powers of x contains only one: it depends on P + Q at
+% x = 0. In his own proof for n = 1 (p. 83) P(p) = Delta(-p) - Gamma(p) and Q(q) = Gamma(-q) - Delta(q), so Q(q) = -P(-q).
+% See the notes. Computed: with Q(q) = -P(-q) the infinite series vanishes to the order tried (n = 1, 1/3 and -4/3).
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\babelprovide[import]{french}
+\enestrom{319}
+\worktitle{Recherches sur l'intégration de l'équation (ddz/dt²) = aa(ddz/dx²) + (b/x)(dz/dx) + (c/xx) z}
+\source{Mélanges de philosophie et de mathématique de la société royale de Turin 3 (1766)}
+\pages{60}{91}
+\newcommand{\p}[2]{\left(\frac{#1}{#2}\right)}
+\newcommand{\dt}{\p{ddz}{dt^2}}\newcommand{\dx}{\p{ddz}{dx^2}}
+\newcommand{\ut}{\p{ddu}{dt^2}}\newcommand{\ux}{\p{ddu}{dx^2}}
+\newcommand{\G}[1]{\Gamma#1\colon}\newcommand{\Dl}[1]{\Delta#1\colon}
+% primes to the left: functions got by integration
+\newcommand{\Gl}[1]{{}#1\mkern-2mu\Gamma\colon}\newcommand{\Dll}[1]{{}#1\mkern-2mu\Delta\colon}
+% prime lost in the print, its space is there
+\newcommand{\Gs}{\Gamma\supplied{$'$}\colon}
+\newcommand{\etc}{\text{\&c.}}\newcommand{\et}{\text{ \& }}
+\newcommand{\head}[1]{\begin{center}\textit{#1}\end{center}}
+% \cas{number}{its ending}{-n}{numerator}: the heading of a case and its equation
+\newcommand{\cas}[4]{\begin{center}#1\textsuperscript{#2} \textsc{cas} $n=-#3$\\[3pt]
+\textit{Ou intégration de cette équation}\\[3pt]
+$\frac{1}{aa}\dt=\dx-\frac{#4}{xx}z.$\end{center}}
+\raggedbottom\vfuzz=1pt
+\setlength{\jot}{6pt}\setlength{\lineskip}{3pt}\setlength{\lineskiplimit}{2pt}
+\allowdisplaybreaks
+\emergencystretch=3em
+\begin{document}
+\selectlanguage{french}
+\page[1]{60}\begin{center}
+{\LARGE RECHERCHES}\\[4pt]
+\textit{Sur l'intégration de l'équation}\\[4pt]
+$\dt=aa\dx+\frac{b}{x}\p{dz}{dx}+\frac{c}{xx}z$\\[6pt]
+\textsc{Par M. EULER.}
+\end{center}
+
+I. \textsc{Cette} équation est d'un genre tout-à-fait différent de celui, auquel le calcul intégral a été appliqué
+jusqu'ici, puisqu'elle renferme trois variables $t$, $x$, \& $z$, \& qu'il s'agit de déterminer la quantité $z$ par les
+deux autres $t$ \& $x$, c'est-à-dire qu'on demande quelle fonction de $t$ \& $x$ doit être prise pour $z$, afin que la
+condition prescrite soit remplie. Mais on cherche principalement une solution compléte qui nous découvre à la fois toutes
+les fonctions possibles, qui étant substituées à la place de $z$, satisfassent à l'équation proposée; comme cette équation
+contient des différentiels du second dégré, son intégrale compléte doit nécessairement renfermer deux fonctions
+absolument indéfinies \& arbitraires, comme je l'ai prouvé autresfois.
+
+II. Ce n'est pas une pure spéculation, qui a fourni cette équation, mais elle renferme la solution de plusieurs questions
+physico-mathématiques de la dernière importance. Le cas, où les quantités $b$ \& $c$ sont zero, n'est que trop connu par
+les recherches sur les vibrations des cordes, dont le mouvement en général est toujours déterminé par cette équation
+$\dt=aa\dx$, pourvu que la corde ait par tout la même grosseur, \& que les excursions soient quasi infiniment petites.
+Ensuite la question sur la propaga\page[2]{61}tion du son m'aiant conduit à cette équation
+$\dt=aa\dx+\frac{4a^2}{x}\p{dz}{dx}$ il est assès clair, que l'équation proposée étant plus générale est de la dernière
+importance.
+
+III. Comme cette équation apartient à un genre de calcul tout particulier, dont les premiers élémens ne sont pas encore
+assès bien développés, je me propose d'établir ici quelques méthodes, qui peuvent être d'un grand usage dans ce nouveau
+calcul. Car quoique j'aie donné les intégrales complétes des deux cas mentionnés, c'est plutôt par une heureuse induction,
+que j'y ai été conduit, que par une méthode certaine, \& lorsque M\textsuperscript{rs} Bernoulli \& D'Alembert ont traité
+le probleme des cordes vibrantes, ils se sont contentés des \sic{solution} particulières, sans se soucier trop de toute
+l'étendue, que la question renferme par sa nature. Or avant que d'entreprendre l'intégration de l'équation générale mise
+dans le titre, il sera bon de traiter plus en détail l'équation $\dt=aa\dx$, \& d'exposer quelques méthodes, qui nous
+conduisent à son intégrale compléte.
+
+\head{De l'équation $\dt=aa\dx$.}
+
+IV. Si l'on vouloit se contenter de solutions particulières, il seroit fort facile d'en trouver une multitude infinie,
+toutes les valeurs suivantes satisfont également à cette équation;
+\[ z=A(x\pm at)^n,\ z=Ae^{n(x\pm at)},\ z\supplied{{}=}A\operatorname{sin.}n(x\pm at), \]
+\& l'on peut encore joindre ensemble autant qu'on voudra de telles valeurs, de sorte que par ce moyen on pourroit donner
+une solution qui renfermât une infinité de quantité \page[3]{62}de quantités\note{Printed twice, \textup{de quantité} at the
+end of p.~61 and \textup{de quantités} at the head of p.~62.} constantes, \& absolument arbitraires. Cependant une telle
+solution ne seroit pas encore compléte, \& ne comprendroit point toutes les solutions possibles. Mais quand j'ai trouvé
+$z=\G{}(x+at)+\Dl{}(x-at)$, où $\G{}(x+at)$ marque une fonction quelconque de $x+at$, \& $\Dl{}(x-at)$ de $x-at$, on voit
+bien que cette forme est infiniment plus générale, aussi est-elle l'intégrale compléte de notre équation.
+
+V. Il est aisé de s'assurer, que cette formule convient à l'équation proposée; car en marquant le différentiel de $\G{}u$
+par $du\G{'}u$, \& \sic{celei} de $\G{'}u$ par $du\G{''}u$, on en tire
+\begin{align*}
+\p{dz}{dx}&=\G{'}(x+at)+\sic{\Delta''}\colon(x-at)\et\\
+\p{dz}{dt}&=a\G{'}(x+at)-a\Dl{'}(x-at)
+\end{align*}
+\& par\note{In the first of these equations read $\Delta'$, as in the second.} la différentiation réitérée
+\begin{align*}
+\dx&=\G{''}(x+at)+\Dl{''}(x-at)\et\\
+\p{ddz}{\sic{dt^3}}&=a^2\G{''}(x+at)+a^2\Dl{''}(x-at)
+\end{align*}
+d'où\note{Read $dt^2$ in the last equation.} l'on a évidemment $\dt=aa\dx$. Mais il s'agit ici d'une méthode, qui partant de
+l'équation différentio-différentielle nous conduise immédiatement à la formule $z=\G{}(x+at)+\Dl{}(x-at)$, \& par laquelle
+nous puissions être assurés, que cette formule est en effet l'intégrale compléte de l'équation différentio-différentielle.
+Je m'en vais proposer deux méthodes qui conduisent à ce but.
+
+VI. \textit{Première méthode.} Je transforme l'équation par cette substitution $\p{dz}{dt}+a\p{dz}{dx}=u$, d'ou je tire:
+$\p{du}{dt}=\dt+a\p{ddz}{dtdx}$ \& $\p{du}{dx}=\p{ddz}{dtdx}+{}$\page[4]{63}$a\dx$; \& partant
+$\p{du}{dt}-a\p{du}{dx}=\dt-aa\dx=0$. Nous voilà donc parvenus à une équation différentielle du premier dégré
+$\p{du}{dt}=a\p{du}{dx}$, dont il s'agit de trouver la fonction $u$. Or, puisque $du=dt\p{du}{dt}+dx\p{du}{dx}$, nous aurons
+$du=\p{du}{dx}\cdot(adt+dx)$; laquelle formule devant être intégrable, il faut que $\p{du}{dx}$ soit une fonction de la
+quantité $x+at$. Posons donc $\p{du}{dx}=\G{''}(x+at)$, \& l'équation $du=(dx+adt)$, $\G{''}(x+at)$ donne $u=\G{'}(x+at)$.
+Maintenant nous avons à résoudre cette équation $\p{dz}{dt}+a\p{dz}{dx}=\G{'}(x+at)$ dont je cherche l'intégrale de la
+manière suivante.
+
+VII. Posant $dz=pdx+qdt$, pour avoir $p=\p{dz}{dx}$ \& $q=\p{dz}{dt}$, à cause de $q=-ap+\G{'}(x+at)$, nous aurons:
+\[ dz=p(dx-adt)+dt\G{'}(x+at) \]
+Posons $p=r+\alpha\G{'}(x+at)$, pour avoir: $dz=r(dx-adt)+[\alpha dx+(1-\alpha a)dt]\G{'}(x+at)$ \& soit
+$\frac{1-\alpha a}{\alpha}=a$ ou $\alpha=\frac{1}{2a}$, donc
+\[ dz=r(dx-adt)+\frac{1}{2a}(dx+adt)\G{'}(x+at), \]
+\& puisque le dernier \sic{nombre}\note{Read \textup{membre}.} est intégrable, l'intégrale étant $\frac{1}{2a}\G{}(x+at)$ ou
+bien simplement $\G{}(x+at)$ \page[5]{64}pour rendre le premier membre également intégrable, il faut qu'il soit
+$r=\Dl{'}(x-at)$, d'où nous tirons
+\[ z=\G{}(x+at)+\Dl{}(x-at) \]
+\& il est évident en même tems, que cette forme est l'intégrale compléte de l'équation proposée.
+
+VIII. \textit{Autre méthode.} Changeons les variables $t$ \& $x$, dont $z$ doit être une fonction, \& posons $x+at=p$, \&
+$x-at=q$, de sorte qu'il faille à présent trouver, quelle fonction de $p$ \& $q$ doit être $z$. Il s'agit donc d'éliminer $t$
+\& $x$, \& de trouver une équation différentielle entre $p$, $q$, \& $z$, ce qui se fera de la manière suivante. Puisque
+$dz=dt\p{dz}{dt}+dx\p{dz}{dx}$ \& $dz=dp\p{dz}{dp}+dq\p{dz}{dq}$, à cause de $dp=dx+adt$, \& $dq=dx-adt$, nous aurons
+\begin{gather*}
+dt\p{dz}{dt}+dx\p{dz}{dx}=\\
+(dx+adt)\p{dz}{dp}+(dx-adt)\p{dz}{dq}.
+\end{gather*}
+Maintenant parceque $t$ \& $x$ ne dépendent point l'une de l'autre, les membres affectés de $dx$ \& $dt$ doivent être
+\sic{égales} séparément, ce qui donne
+\[ \p{dz}{dx}=\p{dz}{dp}+\p{dz}{dq}\et\p{dz}{dt}=a\p{dz}{dp}-a\p{dz}{dq} \]
+\& de là nous tirons
+\begin{gather*}
+\p{ddz}{dpdx}=\p{ddz}{dp^2}+\p{ddz}{dpdq}\et\p{ddz}{dpdt}=a\p{ddz}{dp^2}-a\p{ddz}{dpdq}\\
+\p{ddz}{dqdx}=\p{ddz}{dpdq}+\p{ddz}{dq^2}\et\p{ddz}{dqdt}=a\p{ddz}{dpdq}-a\p{ddz}{dq^2}
+\end{gather*}
+
+IX. Pour achever la substitution, aiant
+\[ \dx=\p{ddz}{dpdx}+\p{ddz}{dqdx}\et\dt=a\p{ddz}{dpdt}-a\p{ddz}{dqdt} \]
+on n'a qu'à substituer ici les valeurs, que nous venons de trouver, \& nous obtiendrons
+\page[6]{65}\begin{gather*}
+\dx=\p{ddz}{dp^2}+2\p{ddz}{dpdq}+\p{ddz}{dq^2}\et\\
+\dt=aa\p{ddz}{dp^2}-2aa\p{ddz}{dpdq}+aa\p{ddz}{dq^2}.
+\end{gather*}
+Donc notre équation $\dt=aa\dx$ se change en celle-ci:
+\[ 2aa\p{ddz}{dpdq}=-2aa\p{ddz}{dpdq},\ \text{ou bien}\ \p{ddz}{dpdq}=0 \]
+qui est beaucoup plus simple que la proposée, ne contenant qu'un seul membre, qu'il faut égaler à zero, d'où l'on comprend
+de quelle importance peuvent souvent être de telles transformations, dans ce nouveau genre du calcul intégral.
+
+X. Tout se \sic{rêduit} donc à trouver, quelle fonction des deux variables $p$ \& $q$ doit être la quantité $z$, afin que
+l'on ait $\p{ddz}{dpdq}=0$. Or cette \sic{équatiou} est fort aisée à résoudre; qu'on pose, pour mettre l'opération dans tout
+son jour, $\p{dz}{dq}=u$, \& puisque $\p{ddz}{dpdq}=\p{du}{dp}$, il faut qu'il soit $\p{du}{dp}=0$, d'où il est clair que la
+quantité $u$ ne sauroit renfermer la variable $p$, \& partant elle sera fonction de la seule variable $q$, \& une fonction
+quelconque de $q$ mise pour $u$ satisfera à la condition $\p{du}{dp}=0$. Posons donc $u=\Dl{}q$, ce qui est l'intégrale
+compléte de l'équation $\p{du}{dp}=0$, \& maintenant nous aurons $\p{dz}{dq}=\Dl{'}q$. Considérons ici l'autre quantité $p$
+constante, pour avoir $dz=dq\Dl{'}q$, \& partant son intégrale $z=\Dl{}q+\text{const.}$; mais cette constante renferme
+\page[7]{66}une fonction quelconque de $p$, au lieu de laquelle écrivant $\G{}p$ nous trouvons comme ci-dessus $z=\G{}p+\Dl{}q$
+ou bien $z=\G{}(x+at)+\Dl{}(x-at)$.
+
+XI. Pour mettre devant les yeux toute l'étendue de cette solution, on peut \sic{dècrire} à volonté deux courbes quelconques
+$EMS$ \& $FNT$ (\textit{fig. * plan.} 1.) raportées à leur axes \supplied{$AC$} \& $BD$,\note{The name of the first axis has
+dropped out before the \textup{\&}; $AC$ is supplied from the abscissa $AP$ and the name of the second axis (the plate is not in
+the scan).} \& alors pour avoir la valeur de $z$, qui répond à des valeurs quelconques des deux variables $x$ \& $t$, qu'on
+prenne dans la première courbe l'abscisse $AP=x+at$, \& dans l'autre l'abscisse $BQ=x-at$, \& la somme des deux appliquées
+$PM+QN$ ou bien aussi leur différence représentera en général la nature de la fonction cherchée $z$ qui convient à l'équation
+$\dt=aa\dx$. Cette construction est si générale, que des traits tirés librement sur le papier sans aucune loi peuvent être
+employés pour les deux lignes $EMS$ \& $FNT$.
+
+\figureplace{Plan. 1, fig. * (not in the scan).}
+
+XII. C'est aussi en quoi consiste le caractère essentiel de ce genre de calcul intégral, \& qui le distingue des intégrations
+ordinaires, où aucune ligne courbe destituée de la loi de continuité, ne sauroit jamais avoir lieu. Mais ici les lignes $EMS$
+\& $FNT$ peuvent être tirées d'une \sic{maniére} quelconque, sans qu'elles soient comprises dans quelque équation que ce soit;
+on les peut terminer brusquement où l'on veut, \& les composer d'arcs de courbes tout-à-fait différentes. De quelque manière
+qu'on ait commencé à tirer ces lignes, on est toujours le maître de les continuer de part \& d'autre comme on veut, sans qu'on
+soit astreint à aucune loi; toutes ces irrégularités n'empêchent pas que la construction donnée ne satisfasse aussi bien à
+l'équation proposée, que si ces deux lignes courbes étoient tout-à-fait régulières.
+
+\page[8]{67}\head{De l'équation $\frac{1}{aa}\dt=\dx+\frac{\alpha}{x}\p{dz}{dx}+\frac{\beta}{xx}z$.}
+
+XIII. D'abord je remarque qu'on peut transformer cette équation en d'autres semblables, en supposant $z=x^\lambda u$, d'où l'on a
+\begin{gather*}
+\p{dz}{dt}=x^\lambda\p{du}{dt},\ \p{dz}{dx}=\lambda x^{\lambda-1}u+x^\lambda\p{du}{dx},\text{ \& de là}\\
+\dt=x^\lambda\ut,\ \dx=\lambda(\lambda-1)x^{\lambda-2}u+2\lambda x^{\lambda-1}\p{du}{dx}+x^\lambda\ux,
+\end{gather*}
+\& partant cette substitution, en divisant par $x^\lambda$, nous fournit l'équation:
+\[ \frac{1}{aa}\ut=\ux+\frac{\alpha+2\lambda}{x}\p{du}{dx}+\frac{\beta+\alpha\lambda+\lambda(\lambda-1)}{xx}u. \]
+Donc si nous prenons $\lambda=-\frac{1}{2}\alpha$, de sorte que $z=x^{-\frac{1}{2}\alpha}u$, l'équation proposée se transforme
+dans celle-ci
+\[ \frac{1}{aa}\ut=\ux+\frac{4\beta-\alpha\alpha+2\uncertain{\alpha}}{4xx}\cdot u \]
+qui aiant un terme de moins, doit être regardée comme plus simple.
+
+XIV. Par la même substitution on peut \sic{fair} évanoüir le dernier terme, en posant $\beta+\alpha\lambda+\lambda\lambda-\lambda=0$,
+ce qui donne
+\[ \lambda=\frac{1-\alpha}{2}\pm\surd\left(\frac{(1-\alpha)^2}{4}-\beta\right)\et\alpha+2\lambda=1\pm\surd[(1-\alpha)^2-4\beta] \]
+donc la substitution $z=x^\lambda u$ nous conduit à cette équation:
+\[ \frac{1}{aa}\ut=\ux+\frac{1\pm\surd((1-\alpha)^2-4\beta)}{x}\p{du}{dx}. \]
+Donc sans restraindre la forme proposée nous pouvons d'abord supposer $\beta=0$, de sorte que nous aions à résoudre cette
+équation
+\page[9]{68}\[ \frac{1}{aa}\dt=\dx+\frac{\alpha}{x}\p{dz}{dx}, \]
+où il est remarquable que posant $z=x^{1-\alpha}u$, elle se transforme dans celle-ci, qui lui est semblable.
+\[ \frac{1}{aa}\ut=\ux+\frac{2-\alpha}{x}\p{du}{dx}, \]
+\& partant si la résolution de l'équation
+\[ \frac{1}{aa}\dt=\dx+\frac{\alpha}{x}\p{dz}{dx} \]
+réussit dans le cas de $\alpha=n$, elle réussira aussi dans le cas de $\alpha=2-n$.
+
+XV. Mais puisque la destruction du dernier terme pourroit conduire à des valeurs imaginaires, qu'il faudroit donner à
+l'exposant $\lambda$, il vaudra mieux chasser l'avant dernier terme, ce qui se peut toujours faire sans tomber dans cet
+inconvénient, \& partant nos recherches rouleront sur la résolution de cette équation
+\[ \frac{1}{aa}\dt=\dx+\frac{\beta}{xx}z, \]
+sur laquelle je remarque, qu'on la peut réduire à une forme où le dernier terme manque d'une double manière, en posant
+$z=x^{\frac{1\pm\surd(1-4\beta)}{2}}u$, d'où l'on parvient à cette forme;
+\[ \frac{1}{aa}\ut=\ux+\frac{1+\surd(1-4\beta)}{x}\p{du}{dx}. \]
+Or si $\beta$ est un nombre positif plus grand que $\frac{1}{4}$ cette forme devient imaginaire.
+
+XVI. Or par raport à cette équation
+\[ \frac{1}{aa}\dt=\dx+\frac{\beta}{xx}z \]
+je dois avertir d'avance, que je ne la saurois résoudre en général, quelque nombre qu'on prenne \sic{ponr} $\beta$, il n'y a
+\page[10]{69}que certaines valeurs de cette lettre, où l'intégration réussisse, en quoi la résolution est semblable à la
+fameuse équation de Riccati, qui n'est résoluble qu'en certains cas. Mais aussi dans ces cas je dois avoüer, que je
+\sic{ne pas suis} assès content de la méthode, qui m'a conduit à l'intégration de ces cas, puisqu'elle m'a été fournie par la
+considération d'une solution particulière, comme on peut le voir dans mes Recherches sur la propagation du son. Cependant
+j'expliquerai cette méthode, toute imparfaite qu'elle puisse paroître encore, peut \sic{étre} qu'elle donnera à d'autres \sic{occasion} de mieux approfondir les mystères, que ce nouveau genre de calcul intégral renferme.
+
+XVII. Après plusieurs essais j'ai trouvé que l'intégrale de cette équation $\frac{1}{aa}\dt=\dx+\frac{\beta}{xx}z$ peut
+\sic{étre} représentée par une telle suite indéfinie:
+\begin{align*}
+z&=Ax^n\G{}(x\pm at)+Bx^{n+1}\G{'}(x\pm at)\\
+&\quad+Cx^{n+2}\G{''}(x\pm at)+Dx^{n+3}\G{'''}(x\pm at)+\etc
+\end{align*}
+d'où nous tirons d'abord
+\begin{align*}
+\frac{1}{aa}\dt&=Ax^n\G{''}(x\pm at)+Bx^{n+1}\G{'''}(x\pm at)\\
+&\quad+Cx^{n+2}\G{^{\mathrm{IV}}}(x\pm at)+Dx^{n+3}\G{^{\mathrm{V}}}(x\pm at)+\etc
+\end{align*}
+pour la première partie de l'équation; or pour l'autre nous trouvons
+\[\small\begin{array}{@{}r@{}l@{\ }l@{\ }l@{}}
+\dx={}&n(n-1)Ax^{n-2}\G{}(x\pm at)&{}+2nAx^{n-1}\G{'}(x\pm at)&{}+Ax^n\G{''}(x\pm at)\\[4pt]
+&&{}+(n+1)nB&{}+2(n+1)B\\[2pt]
+&&&{}+(n+2)(n+1)C\\[4pt]
+\frac{\beta}{xx}z={}&\beta A&{}+\beta B&{}+\beta C
+\end{array}\]
+qui devant être égalée à celle-là, nous en tirons les déterminations suivantes
+\begin{gather*}
+n(n-1)+\beta=0,\text{ ou }\beta=-n(n-1)\\
+2nA+2nB=0,\text{ ou }B=-A
+\end{gather*}
+\page[11]{70}\begin{gather*}
+2(n+1)B+2(2n+1)C=0,\text{ ou }(n+1)B+2(n+\tfrac12)C=0\\
+2(n+2)C+2(3n+3)D=0,\text{ ou }(n+2)C+3(n+\tfrac22)D=0\\
+2(n+3)D+2(4n+6)E=0,\text{ ou }(n+3)D+4(n+\tfrac32)E=0\\
+2(n+4)E+2(5n+10)F=0,\text{ ou }(n+4)E+5(n+\tfrac42)F=0.
+\end{gather*}
+
+XVIII. Voici donc les déterminations de tous nos coéficiens, en supposant $\beta=-n(n-1)$.
+\begin{align*}
+B&=-A\\
+C&=-\frac{(n+1)B}{2(n+\frac12)}=+\frac{(n+1)}{2(n+\frac12)}A\\
+D&=-\frac{(n+2)C}{3(n+1)}=-\frac{(n+2)}{2\cdot3(n+\frac12)}A\\
+E&=-\frac{(n+3)D}{4(n+\frac32)}=+\frac{(n+2)(n+3)}{2\cdot3\cdot4(n+\frac12)(n+\frac32)}A\\
+F&=-\frac{(n+4)E}{5(n+2)}=-\frac{(n+3)(n+4)}{2\cdot3\cdot4\cdot5(n+\frac12)(n+\frac32)}A\\
+G&=-\frac{(n+5)F}{6(n+\frac52)}=+\frac{(n+3)(n+4)(n+5)}{2\cdot3\cdot4\cdot5\cdot6(n+\frac12)(n+\frac32)(n+\frac52)}A\\
+H&=-\frac{(n+6)G}{7(n+3)}=-\frac{(n+4)(n+5)(n+6)}{2\cdot3\cdot4\cdot5\cdot6\cdot7(n+\frac12)(n+\frac32)(n+\frac52)}A\\
+&\qquad\etc\qquad\qquad\qquad\etc
+\end{align*}
+
+XIX. De là nous voions que toutes les fois que $n$ est un nombre entier négatif, la série supposée devient finie, \& partant
+c'est dans ces cas, que nous pouvons assigner l'intégrale de notre équation. Posons donc $n=-i$, marquant par $i$ un nombre
+entier quelconque, \& l'équation, dont nous sommes en état de trouver l'intégrale sera
+\[ \frac{1}{aa}\dt=\dx-\frac{i(i+1)}{xx}z \]
+\page[12]{71}de laquelle il est bon de remarquer, que posant $z=x^{i+1}u$, elle se change dans cette forme:
+\[ \frac{1}{aa}\ut=\ux+\frac{2(i+1)}{x}\p{du}{dx} \]
+Or posant $z=x^{-i}u$ elle se transforme dans celle-ci
+\[ \frac{1}{aa}\ut=\ux-\frac{2i}{x}\p{du}{dx} \]
+d'où nous voions que cette forme
+\[ \frac{1}{aa}\dt=\dx+\frac{\alpha}{x}\p{dz}{dx} \]
+est intégrable toutes les fois, que $\alpha$ est un nombre pair, soit positif, soit négatif.
+
+\cas{1}{r}{1}{2}
+
+XX. Puisque $n=-1$, nous aurons $B=-A$, \& les coéficiens suivans s'évanoüiront tous, donc l'intégrale de cette équation
+sera, en prenant $A=1$, \& partant $B=-1$,
+\[ z=\frac{1}{x}\G{}(x\pm at)-\G{'}(x\pm at) \]
+\& tenant compte du signe ambigu de la quantité $a$, l'intégrale compléte sera exprimée ainsi
+\begin{align*}
+z&=\frac{1}{x}\G{}(x-at)-\G{'}(x-at)\\
+&\quad+\frac{1}{x}\Dl{}(x+at)-\Dl{'}(x+at)
+\end{align*}
+\& de la même manière on pourra aisément trouver les intégrales complétes pour tous les autres cas intégrables. Aiant trouvé les
+coéficiens de la forme supposée, on n'a \page[13]{72}qu'à résoudre chaque terme en deux, en emploiant pour l'un la forme $x+at$,
+\& pour l'autre la forme $x-at$.
+
+\cas{2}{d}{2}{6}
+
+XXI. Aiant toujours $B=-A$ à cause de $n=-2$, nous aurons $C=\frac13A$; prenant $A=3$, \& partant $B=-3$, \& $C=1$, l'intégrale
+compléte de notre équation sera
+\begin{align*}
+z&=\frac{3}{x^2}\G{}(x+at)-\frac{3}{x}\G{'}(x+at)+\G{''}(x+at)\\
+&\quad+\frac{3}{x^2}\Dl{}(x-at)-\frac{3}{x}\Dl{'}(x-at)+\Dl{''}(x-at)
+\end{align*}
+où $\Gamma$ \& $\Delta$ signifient des fonctions quelconques, exprimées par des appliquées de lignes courbes quelconques, tant
+régulières qu'irrégulières, \& puisque ces deux fonctions sont absolument indépendantes l'une de l'autre, c'est en quoi consiste
+le caractère de la solution compléte.
+
+\cas{3}{e}{3}{12}
+
+XXII. Ici le quatrième coéficient $D$ entre aussi dans l'\sic{intégral} avec les trois précédens, dont voici les valeurs
+\[ B=-A,\ C=-\frac25B=\frac25A,\ D=-\frac16C=-\frac{1\cdot2}{5\cdot6}A. \]
+\page[14]{73}Posons donc pour éviter les fractions
+\[ A=3\cdot5,\ B=-3\cdot5,\ C=2\cdot3,\ D=-1 \]
+\& l'intégrale compléte sera
+\begin{align*}
+z&=\frac{3\cdot5}{x^3}\G{}(x+at)-\frac{3\cdot5}{x^2}\G{'}(x+at)\\
+&\quad+\frac{2\cdot3}{x}\G{''}(x+at)-\G{'''}(x+at)\\
+&\quad+\frac{3\cdot5}{x^3}\Dl{}(x-at)-\frac{3\cdot5}{x^2}\Dl{'}(x-at)\\
+&\quad+\frac{2\cdot3}{x}\Dl{''}(x-at)-\uncertain{\Delta'''}\colon(x-at)
+\end{align*}
+
+\cas{4}{e}{4}{20}
+
+XXIII. Ici les\note{In the preceding formula two strokes and the trace of a third are visible on the last $\Delta$; the strokes on
+the last $\Gamma$ and $\Delta$ of the next integral are nearly gone. The degrees given are those the equations require.} coéficiens
+sont déterminés ainsi;
+\begin{gather*}
+B=-A,\ C=-\frac37B=\frac37A,\\
+D=-\frac29C=-\frac{2\cdot3}{7\cdot9}A,\ E=-\frac{1}{10}D=\frac{1\cdot2\cdot3}{7\cdot9\cdot10}A
+\end{gather*}
+de sorte qu'en entiers nous aurons
+\[ A=3\cdot5\cdot7,\ B=-3\cdot5\cdot7,\ C=3\cdot3\cdot5,\ D=-2\cdot5,\ E=1 \]
+\& l'intégrale compléte sera
+\begin{align*}
+z&=\frac{3\cdot5\cdot7}{x^4}\G{}(x+at)-\frac{3\cdot5\cdot7}{x^3}\G{'}(x+at)\\
+&\quad+\frac{3\cdot3\cdot5}{x^2}\G{''}(x+at)-\frac{2\cdot5}{x}\G{'''}(x+at)+\uncertain{\Gamma^{\mathrm{IV}}}\colon(x+at)\\
+&\quad+\frac{3\cdot5\cdot7}{x^4}\Dl{}(x-at)-\frac{3\cdot5\cdot7}{x^3}\Dl{'}(x-at)\\
+&\quad+\frac{3\cdot3\cdot5}{x^2}\Dl{''}(x-at)-\frac{2\cdot5}{x}\Dl{'''}(x-at)+\uncertain{\Delta^{\mathrm{IV}}}\colon(x-at)
+\end{align*}
+
+\page[15]{74}\cas{5}{e}{5}{30}
+
+XXIV. Les coéficiens sont déterminés de la manière suivante
+\begin{gather*}
+B=-A,\ C=-\frac49B,\ D=-\frac{3}{12}C,\\
+E=-\frac{2}{14}D,\ F=-\frac{1}{15}E
+\end{gather*}
+\& prenant $A=3\cdot5\cdot7\cdot9$, nous aurons
+\begin{gather*}
+A=3\cdot5\cdot7\cdot9,\ B=-3\cdot5\cdot7\cdot9,\ C=4\cdot3\cdot5\cdot7,\\
+D=-3\cdot5\cdot7,\ E=3\cdot5,\ F=-1
+\end{gather*}
+\& après avoir trouvé ces coéficiens, on n'a qu'à observer que l'intégrale compléte sera
+\begin{align*}
+z&=\frac{A}{x^5}\G{}(x+at)+\frac{B}{x^4}\G{'}(x+at)\\
+&\quad+\frac{C}{x^3}\G{''}(x+at)+\frac{D}{x^2}\G{'''}(x+at)+\etc\\
+&\quad+\frac{A}{x^5}\Dl{}(x-at)+\frac{B}{x^4}\Dl{'}(x-at)\\
+&\quad+\frac{C}{x^3}\Dl{''}(x-at)+\frac{D}{x^2}\Dl{'''}(x-at)+\etc
+\end{align*}
+
+\cas{6}{e}{6}{42}
+
+XXV. Pour les valeurs des coéficiens on aura
+\begin{gather*}
+B=-A,\ C=-\frac{5}{11}B;\ D=-\frac{4}{15}C,\\
+E=-\frac{3}{18}D,\ F=-\frac{2}{20}E,\ G=-\frac{1}{21}F
+\end{gather*}
+\page[16]{75}\& prenant $A=3\cdot5\cdot7\cdot9\cdot11$ les autres seront
+\begin{gather*}
+B=-3\cdot\sic{6}\cdot7\cdot9\cdot11,\ C=+5\cdot3\cdot5\cdot7\cdot9,\ D=-4\cdot5\cdot7\cdot9,\\
+E=+2\cdot3\cdot5\cdot7,\ F=-3\cdot7,\ \sic{G-1}
+\end{gather*}
+d'où\note{Read $B=-3\cdot5\cdot7\cdot9\cdot11$, since $B=-A$, and $G=1$. In the integral that follows read $\Gamma''\colon(x+at)$ and
+$\Delta\colon(x-at)$, and in that of \textup{§ XXVI} $\Gamma\colon(x+at)$.} l'intégrale compléte devient
+\begin{align*}
+z&=\frac{A}{x^6}\G{}(x+at)+\frac{B}{x^5}\G{'}(x+at)\\
+&\quad+\frac{C}{x^4}\G{''}\sic{(x-at)}+\frac{D}{x^3}\G{'''}(x+at)+\etc\\
+&\quad+\frac{A}{x^6}\Dl{}\sic{(x+at)}+\frac{B}{x^5}\Dl{'}(x-at)\\
+&\quad+\frac{C}{x^4}\Dl{''}(x-at)+\frac{D}{x^3}\Dl{'''}(x-at)+\etc
+\end{align*}
+
+XXVI. En général pour cette équation
+\[ \frac{1}{aa}\dt=\dx-\frac{i(i+1)}{xx}z \]
+l'intégrale compléte sera
+\begin{align*}
+z&=\frac{A}{x^i}\G{}\sic{(x-at)}+\frac{B}{x^{i-1}}\G{'}(x+at)\\
+&\quad+\frac{C}{x^{i-2}}\G{''}(x+at)+\frac{D}{x^{i-3}}\G{'''}(x+at)+\etc\\
+&\quad+\frac{A}{x^i}\Dl{}(x-at)+\frac{B}{x^{i-1}}\Dl{'}(x-at)\\
+&\quad+\frac{C}{x^{i-2}}\Dl{''}(x-at)+\frac{D}{x^{i-3}}\Dl{'''}(x-at)+\etc
+\end{align*}
+où les coéficiens doivent être déterminés de la manière suivante
+\begin{align*}
+B&=-A\\
+C&=-\frac{(i-1)B}{2i-1}=+\frac{(i-1)A}{2i-1}\\
+D&=-\frac{(i-2)C}{3i-3}=-\frac{(2i-4)A}{2\cdot3(2i-1)}\\
+E&=-\frac{(i-3)D}{4i-6}=+\frac{(2i-4)(2i-6)A}{2\cdot3\cdot4(2i-1)(2i-3)}
+\end{align*}
+\page[17]{76}\begin{align*}
+F&=-\frac{(i-4)E}{5i-10}=-\frac{(2i-6)(2i-8)A}{2\cdot3\cdot4\cdot5(2i-1)(2i-3)}\\
+G&=-\frac{(i-5)F}{6i-15}=+\frac{(2i-6)(2i-8)(2i-10)A}{2\cdot3\cdot4\cdot5\cdot6(2i-1)(2i-3)(2i-5)}\\
+&\qquad\etc\qquad\qquad\qquad\etc
+\end{align*}
+
+XXVII. Pour comprendre mieux la loi de ces coéficiens j'observe, qu'on trouve les mêmes coéficiens, en intégrant cette équation
+différentio-différentielle:
+\[ \frac{xxddy}{dx^2}+\frac{2xxdy}{dx}-i(i+1)y=0 \]
+si l'on suppose l'intégrale exprimée par cette série
+\[ y=\frac{A}{x^i}+\frac{B}{x^{i-1}}+\frac{C}{x^{i-2}}+\frac{D}{x^{i-3}}+\etc \]
+Or si $i$ est un nombre entier, cette même équation nous fournit les coéficiens en ordre retrograde, car si nous supposons
+\[ y=\mathrm A+\frac{\mathrm B}{x}+\frac{\mathrm C}{x^2}+\frac{\mathrm D}{x^3}+\frac{\mathrm E}{x^4}+\frac{\mathrm F}{x^5}+\etc \]
+nous trouvons
+\begin{align*}
+\mathrm B&=-\frac{i(i+1)}{2}\mathrm A\\
+\mathrm C&=-\frac{(i-1)(i+2)}{4}\mathrm B=+\frac{i(ii-1)(i+2)}{2\cdot4}\mathrm A\\
+\mathrm D&=-\frac{(i-2)(i+3)}{6}\mathrm C=-\frac{i(ii-1)(ii-4)(i+3)}{\sic{1}\cdot4\cdot6}\mathrm A\\
+\mathrm E&=-\frac{(i-3)(i+4)}{8}\mathrm D=+\frac{i(ii-1)(ii-4)(ii-9)(i+4)}{2\cdot4\cdot6\cdot8}\mathrm A\\
+\mathrm F&=-\frac{(i-4)(i+5)}{10}\mathrm E=-\frac{i(ii-1)(ii-4)(ii-9)(ii-16)(i+5)}{2\cdot4\cdot6\cdot8\cdot10}\mathrm A\\
+&\qquad\etc\qquad\qquad\qquad\etc
+\end{align*}
+
+XXVIII. Donc\note{In the value of $\mathrm D$ read $2\cdot4\cdot6$ in the denominator, as in the table below.} si nous marquons les
+fonctions en ascendant par intégration, de cette \sic{maniére}:
+\[ \Gl{'}s=\textstyle\int ds\,\Gamma\colon s,\ \Gl{''}s=\int ds\,\Gl{'}s,\ \Gl{'''}s=\int ds\,\Gl{''}s\quad\etc \]
+\page[18]{77}l'intégrale de notre équation $\frac{1}{aa}\dt=\dx-\frac{i(i+1)}{xx}z$ sera:
+\begin{align*}
+z&=\mathrm A\G{}(x+at)+\frac{\mathrm B}{x}\Gl{'}(x+at)\\
+&\quad+\frac{\mathrm C}{xx}\Gl{''}(x+at)+\frac{\mathrm D}{x^3}\Gl{'''}(x+at)+\etc\\
+&\quad+\mathrm A\Dl{}(x-at)+\frac{\mathrm B}{x}\Dll{'}(x-at)\\
+&\quad+\frac{\mathrm C}{xx}\Dll{''}(x-at)+\frac{\mathrm D}{\sic{x^5}}\Dll{'''}\sic{(x+at)}+\etc
+\end{align*}
+\& pour\note{In the last term read $x^3$ and $(x-at)$.} les diverses valeurs de $i$ ces coéficiens seront
+\begin{center}\small\renewcommand{\arraystretch}{1.9}\setlength{\tabcolsep}{4pt}
+\begin{tabular}{c||c|c|c|c|c|c|}
+$i$&A&$-$B&$+$C&$-$D&$+$E&$-$F\\\hline
+1&1&$\frac{1\cdot2}{2}$&&&&\\
+2&1&$\frac{2\cdot3}{2}$&$\frac{2\cdot3\cdot4}{2\cdot4}$&&&\\
+3&1&$\frac{3\cdot4}{2}$&$\frac{3\cdot8\cdot5}{2\cdot4}$&$\frac{3\cdot8\cdot5\cdot6}{2\cdot4\cdot6}$&&\\
+4&1&$\frac{4\cdot5}{2}$&$\frac{4\cdot15\cdot6}{2\cdot4}$&$\frac{4\cdot15\cdot12\cdot7}{2\cdot4\cdot6}$&$\frac{4\cdot15\cdot12\cdot7\cdot8}{2\cdot4\cdot6\cdot8}$&\\
+5&1&$\frac{5\cdot6}{2}$&$\frac{5\cdot24\cdot7}{2\cdot4}$&$\frac{5\cdot24\cdot21\cdot8}{2\cdot4\cdot6}$&$\frac{5\cdot24\cdot21\cdot16\cdot9}{2\cdot4\cdot6\cdot8}$&$\frac{5\cdot24\cdot21\cdot16\cdot9\cdot10}{2\cdot4\cdot6\cdot8\cdot10}$\\
+6&1&$\frac{6\cdot7}{2}$&$\frac{6\cdot35\cdot8}{2\cdot4}$&$\frac{6\cdot35\cdot32\cdot9}{2\cdot4\cdot6}$&$\frac{6\cdot35\cdot32\cdot27\cdot10}{2\cdot4\cdot6\cdot8}$&$\frac{6\cdot35\cdot32\cdot27\cdot20\cdot11}{2\cdot4\cdot6\cdot8\cdot10}$\\
+7&1&$\frac{7\cdot8}{2}$&$\frac{7\cdot48\cdot9}{2\cdot4}$&$\frac{7\cdot48\cdot45\cdot10}{2\cdot4\cdot6}$&$\frac{7\cdot48\cdot45\cdot40\cdot11}{2\cdot4\cdot6\cdot8}$&$\frac{7\cdot48\cdot45\cdot40\cdot33\cdot12}{2\cdot4\cdot6\cdot8\cdot10}$\\
+\multicolumn{3}{c}{}&\multicolumn{1}{c}{\&c.}&\multicolumn{1}{c}{}&\multicolumn{1}{c}{\&c.}&\multicolumn{1}{c}{}
+\end{tabular}
+\end{center}
+
+XXIX. J'observe encore, que l'intégrale de cette équation
+\[ \frac{1}{aa}\dt=\dx-\frac{n(n+1)}{xx}z \]
+\page[19]{78}se peut exprimer d'une double manière, l'une finie, \& l'autre infinie, puisque on peut mettre tant $i=n$ que
+$i=-n-1$. Pour rendre l'une \& l'autre plus évidente, posons $x+at=p$, \& $x-at=q$, \& que $P$ marque une fonction quelconque de
+$p$, \& $Q$ de $q$; cela posé la première forme sera
+\begin{align*}
+z&=\frac{A}{x^n}(P+Q)+\frac{B}{x^{n-1}}\left(\frac{dP}{dp}+\frac{dQ}{dq}\right)\\
+&\quad+\frac{C}{x^{n-2}}\left(\frac{ddP}{dp^2}+\frac{ddQ}{dq^2}\right)+\etc
+\end{align*}
+les coéficiens étant déterminés ainsi:
+\begin{gather*}
+B=-A,\ C=-\frac{2(n-1)}{2(2n-1)}B,\ D=-\frac{2(n-2)}{3(2n-2)}C,\\
+E=-\frac{2(n-3)}{4(2n-3)}D,\ F=-\frac{2(n-4)}{5(2n-4)}E\ \etc
+\end{gather*}
+Or l'autre forme est
+\begin{align*}
+z&=Ax^{n+1}(P+Q)+Bx^{n+2}\left(\frac{dP}{dp}+\frac{dQ}{dq}\right)\\
+&\quad+Cx^{n+3}\left(\frac{ddP}{dp^2}+\frac{ddQ}{dq^2}\right)+\etc
+\end{align*}
+où les coéficiens ont les valeurs suivantes
+\begin{gather*}
+B=-A,\ C=-\frac{2(n+2)}{2(2n+3)}B,\ D=-\frac{2(n+3)}{3(\sic{2n+5})}C,\\
+E=-\frac{2(n+4)}{4(2n+5)}D,\ F=-\frac{2(\sic{n+6})}{5(2n+6)}E\ \etc
+\end{gather*}
+Il est\note{Read $2n+4$ in $D$ and $n+5$ in $F$ (put $-n-1$ for $n$ in the first form).} bien remarquable que ces deux
+expressions sont équivalentes,\note{Not in general, if $P$ and $Q$ can be developed at $x=0$. The infinite series, ordered by powers
+of $x$, is then determined by its first term, that is by $P+Q$ at $x=0$, a function of $t$ alone, and so contains one arbitrary function,
+not two. For $n=1$ the first form gives $z=\frac1x$ (with $P+Q=1$), while the second vanishes at $x=0$. For $n=0$ (\textup{§§ XXX, XXXI})
+the first series gives only solutions even in $x$, the second only odd ones.} \& que dans les cas $n=0$, \& $n=-1$, l'une \& l'autre
+devient infinie, \& se réduit à $z=P+Q$.
+
+XXX. Puisque cette réduction ne paroit pas d'abord, il est bon de la démontrer. Soit donc $n=0$, \& pour la \sic{premieère} forme on
+aura $A=1$, $B=-1$, $C=\frac22$, $D=-\frac{2^2}{2\cdot3}$, $E={}$\page[20]{79}$+\frac{2^3}{2\cdot3\cdot4}$,
+$F=-\frac{2^4}{2\cdot3\cdot4\cdot5}$ \&c. d'où nous tirons
+\begin{align*}
+z&=1(P+Q)-\frac{x}{1}\left(\frac{dP}{dp}+\frac{dQ}{dq}\right)+\frac{2x^2}{1\cdot2}\left(\frac{ddP}{dp^2}+\frac{ddQ}{dq^2}\right)\\
+&\quad-\frac{\sic{2x^3}}{1\cdot2\cdot3}\left(\frac{d^3P}{dp^3}+\frac{d^3Q}{dq^3}\right)+\etc
+\end{align*}
+Puisque\note{In the last term read $2^2x^3$, as in the value of $M$ below.} chaque membre contient deux termes, soit $M$ la série qui
+contient les termes dépendans de $P$ \& $N$ celle qui contient $Q$, de sorte que $z=M+N$; maintenant puisque $P=\G{}p=\G{}(x+at)$, à
+cause de $p=x+at$, si nous posons $p-2x$ au lieu de \sic{$x$},\note{Read \textup{au lieu de} $p$.} on aura par la nature des
+différentiels
+\begin{align*}
+\G{}(p-2x)&=P-\frac{2x}{1}\times\frac{dP}{dp}+\frac{2^2x^2}{1\cdot2}\times\frac{ddP}{dp^2}\\
+&\quad-\frac{2^3x^3}{1\cdot2\cdot3}\times\frac{d^3P}{dp^3}+\frac{2^4x^4}{1\cdot2\cdot3\cdot4}\times\frac{d^4P}{dp^4}-\etc
+\end{align*}
+donc, puisque
+\[ M=P-\frac{x}{1}\times\frac{dP}{dp}+\frac{2x^2}{1\cdot2}\times\frac{ddP}{dp^2}-\frac{2^2x^3}{1\cdot2\cdot3}\times\frac{d^3P}{dp^3}+\etc, \]
+il est évident, que $2M-\G{}(p-2x)=P=\G{}p$, \& partant
+\[ M=\sic{\frac12\Gamma\colon(p-2x)}=\frac12\G{}(x+at)+\frac12\G{}(at-x). \]
+De\note{In the middle member read $\frac12\Gamma\colon p+\frac12\Gamma\colon(p-2x)$: the first term has dropped out.} la même manière on
+verra que
+\[ N=\frac12\Dl{}q+\frac12\Dl{}(q-2x)=\frac12\Dl{}(x-at)+\frac12\Dl{}(-at-x), \]
+\& par conséquent $z=M+N$ se trouve égale à la somme de deux fonctions, l'une de $x+at$, \& l'autre de $x-at$.
+
+\page[21]{80}XXXI. L'autre forme posant $n=0$ donne
+\[ A=1,\ B=-1,\ C=\frac23,\ D=-\frac{2^2}{3\cdot4},\ E=+\frac{2^3}{3\cdot4\cdot5},\ F=-\frac{2^4}{3\cdot4\cdot5\cdot6}\ \etc \]
+d'où l'on obtient
+\begin{align*}
+z&=x(P+Q)-\frac{2x^2}{\sic{2\cdot3}}\left(\frac{dP}{dp}+\frac{dQ}{dq}\right)\\
+&\quad+\frac{2^2x^3}{1\cdot2\cdot3}\left(\frac{ddP}{dp^2}+\frac{ddQ}{dq^2}\right)
+-\frac{2^3x^4}{1\cdot2\cdot3\cdot4}\left(\frac{d^3P}{dp^3}+\frac{d^3Q}{dq^3}\right)+\etc
+\end{align*}
+Posons\note{In the second term read $1\cdot2$, as in the value of $M$ below.} $z=M+N$, de sorte que $M$ contienne les termes
+renfermans $P$, \& $N$ les $Q$. Considérons à présent la forme $\int Pdp=\Gl{'}p=\Gl{'}(x+at)$, \& posons $p-2x$ au lieu de $p$, pour
+avoir
+\begin{align*}
+\Gl{'}(p-2x)&=\sic{\Gamma\colon p}-\frac{2x}{1}\times P+\frac{2^2x^2}{1\cdot2}\times\frac{dP}{dp}\\
+&\quad-\frac{2^3x^3}{1\cdot2\cdot3}\times\frac{ddP}{dp^2}+\etc
+\end{align*}
+Or\note{Read $\Gl{'}p$ for $\Gamma\colon p$.}
+\[ M=\frac{x}{1}P-\frac{2x^2}{1\cdot2}\times\frac{dP}{dp}+\frac{2^2x^3}{1\cdot2\cdot3}\times\frac{ddP}{dp^2}+\etc \]
+donc $2M+\Gl{'}(p-2x)=\Gl{'}p$ \& partant
+\begin{align*}
+M&=\frac12\Gl{'}p-\frac12\Gl{'}(p-2x)=\frac12\Gl{'}(x+at)\sic{=}\\
+&\quad-\frac12\Gl{'}(at-x)
+\end{align*}
+\& de\note{The $=$ at the end of the line is one too many.} la même manière on trouve
+\begin{align*}
+N&=\frac12\Dll{'}q-\frac12\Dll{'}(q-2x)=\frac12\Dll{'}(x-at)\\
+&\quad-\frac12\Dll{'}(-at-x)
+\end{align*}
+d'où il est clair que $z=M+N$ devient comme ci-devant la somme des deux fonctions, l'une de $x+at$, \& l'autre de $x-at$. Cette
+réduction pour le cas le plus simple est très remarquable.
+
+\page[22]{81}XXXII. Par les mêmes principes on peut prouver l'identité des deux expressions pour les autres cas. Soit $n=1$, \& la
+première forme donnant $A=1$ \& $B=-1$, l'intégrale est $z=\frac1x(P+Q)-1\left(\frac{dP}{dp}+\frac{dQ}{dq}\right)$. Or l'autre forme
+donne ces coéficiens $B=-A$, $C=+\frac35A$, $D=-\frac{2\cdot4}{5\cdot6}A$, $E=+\frac{2^2\cdot5}{5\cdot6\cdot7}A$,
+$F=-\frac{2^3\cdot6}{5\cdot6\cdot7\cdot8}A$ \&c.
+
+Posons $A=\frac{2^3}{1\cdot2\cdot3\cdot4}$, pour avoir la forme suivante de l'intégrale, dans laquelle je ne mets que les termes
+renfermant $P=\G{}(x+at)$, puisque la réduction pour les $Q$ est la même:
+\begin{align*}
+z&=\frac{2^3x^2}{1\,..\,4}P-\frac{2^3x^3}{1\,..\,4}\cdot\frac{dP}{dp}+\frac{2^3\cdot3x^4}{1\,...\,5}\cdot\frac{ddP}{dp^2}\\
+&\quad-\frac{2^4\cdot4x^5}{1\,...\,6}\cdot\frac{d^3P}{dp^3}+\frac{2^5\cdot5x^6}{1\,...\,7}\cdot\frac{d^4P}{dp^4}\ \etc
+\end{align*}
+que je décompose en deux parties, savoir
+\begin{align*}
+z&=\frac{2x^2}{1\cdot2}P-\frac{2^2x^3}{1\cdot2\cdot3}\cdot\frac{dP}{dp}+\frac{2^3x^4}{1\,..\,4}\cdot\frac{ddP}{dp^2}\\
+&\quad-\frac{2^4x^5}{1\,...\,5}\cdot\frac{d^3P}{dp^3}+\frac{2^5x^6}{1\,...\,6}\cdot\frac{\sic{d^3P}}{dp^4}-\etc\\
+&\quad-\frac{2^2x^2}{1\cdot2\cdot3}P+\frac{2^3x^3}{1\,..\,4}\cdot\frac{dP}{dp}-\frac{2^4x^4}{1\,...\,5}\cdot\frac{ddP}{dp^2}\\
+&\quad+\frac{2^5x^5}{1\,...\,6}\cdot\frac{d^3P}{dp^3}-\frac{2^6x^6}{1\,...\,7}\cdot\frac{d^4P}{dp^4}+\etc
+\end{align*}
+pour\note{In the second line read $d^4P$.} avoir une telle forme $z=M-N$, où $M$ \& $N$ marquent les séries trouvées, qui étant assès
+régulières, la valeur de l'une \& de l'autre se découvrira ainsi.
+
+XXXIII. Pour la première série $M$, je pose $P=\frac{ddR}{dp^2}$, où $R$ est aussi une fonction de $x+at$, \& j'aurai
+\page[23]{82}\[ M=\frac{2\sic{x}}{1\cdot2}\cdot\frac{ddR}{dp^2}-\frac{2^2\sic{x^4}}{1\cdot2\cdot3}\cdot\frac{d^3R}{dp^3}
++\frac{2^3\sic{x^5}}{1\,..\,4}\cdot\frac{d^4R}{dp^4}-\etc \]
+Mais\note{The powers should be $x^2$, $x^3$, $x^4$, as in the series on p.~81.} posant $R=\G{}p$, il me vient
+\begin{align*}
+\G{}(p-2x)&=R-\frac{2x}{1}\cdot\frac{dR}{dp}+\frac{2^2x^2}{1\cdot2}\cdot\frac{ddR}{dp^2}\\
+&\quad-\frac{2^3x^3}{1\cdot2\cdot3}\cdot\frac{d^3R}{dp^3}+\etc
+\end{align*}
+\& partant $\G{}(p-2x)=R-\frac{2x}{1}\cdot\frac{dR}{dp}+2M$, d'où l'on tire la valeur de $M$, savoir
+\[ M=\frac12\G{}(p-2x)-\frac12\G{}p+x\Gs p. \]
+Pour l'autre série je fais $P=\frac{d^3S}{dp^3}$ pour avoir
+\[ N=\frac{2^2x^2}{1\cdot2\cdot3}\cdot\frac{d^3S}{dp^3}-\frac{2^3x^3}{1\,..\,4}\cdot\frac{d^4S}{dp^4}
++\frac{2^4x^4}{1\,...\,5}\cdot\frac{d^5S}{dp^5}-\etc \]
+Mais puisque $\frac{d^3S}{dp^3}=\frac{ddR}{dp^2}$, il suit que $\frac{dS}{dp}=R=\Gamma\mathbin{\supplied{:}}p$, donc $S=\Gl{'}p$ \&
+\begin{align*}
+\Gl{'}(p-2x)&=S-\frac{2x}{1}\cdot\frac{dS}{dp}+\frac{2^2x^2}{1\cdot2}\cdot\frac{ddS}{dp^2}\\
+&\quad-\frac{2^3x^3}{1\cdot2\cdot3}\cdot\frac{d^3S}{dp^3}+\frac{2^4x^4}{1\,..\,4}\cdot\frac{d^4S}{dp^4}-\etc
+\end{align*}
+\& partant $\Gl{'}(p-2x)=\Gl{'}p-2x\G{}p+2xx\Gs p-2xN$, de sorte que
+\[ N=-\frac{1}{2x}\Gl{'}(p-2x)+\frac{1}{2x}\Gl{'}p-\G{}p+x\G{'}p, \]
+par conséquent
+\[ M-N=\frac12\G{}(p-2x)+\frac{1}{2x}\Gl{'}(p-2x)+\frac12\G{}p-\frac{1}{2x}\Gl{'}p, \]
+ce qui est la valeur de $z$.
+
+XXXIV. Puisque $p=x+at$, en doublant les termes, \& posant $\Gamma$ au lieu de $\,{}'\mkern-2mu\Gamma$, la partie de l'intégrale, qui
+renferme la lettre $P$, se réduit à cette forme
+\page[24]{83}\begin{align*}
+z&=\G{'}(x+at)-\frac1x\G{}(x+at)\\
+&\quad+\G{'}(-x+at)+\frac1x\G{}(-x+at)
+\end{align*}
+or la même méthode nous fournit pour les termes $Q$
+\begin{align*}
+z&=\Dl{'}(x-at)-\frac1x\Dl{}(x-at)\\
+&\quad+\Dl{'}(-x-at)+\frac1x\Dl{}(-x-at)
+\end{align*}
+\& ces deux expressions combinées ensemble donnent l'intégrale trouvée par la première forme.
+
+Soit pour cela $\Dl{}(-x-at)-\G{}(x+at)=P=\text{funct.}(x+at=p)$, \& la différentiation donnera
+$-\Dl{'}(-x-at)-\G{'}(x+at)=\frac{dP}{dp}$; posant de même $\G{}(-x+at)-\Dl{}(x-at)=Q=\text{funct.}(x-at=q)$, on aura par la
+différentiation: $-\G{'}(-x+at)-\Dl{'}(x-at)=\frac{dQ}{dq}$, \& de là il est clair qu'on aura, comme ci-dessus:
+\[ z=\frac1x(P+Q)-1\left(\frac{dP}{dp}+\frac{dQ}{dq}\right). \]
+
+XXXV. Ces\note{But $P$ and $Q$ are here not independent. With $P(p)=\Delta(-p)-\Gamma(p)$ and $Q(q)=\Gamma(-q)-\Delta(q)$ one has
+$Q(q)=-P(-q)$: the infinite form gives only that part of the integral, with one arbitrary function.} réductions que je viens de faire
+pour les cas $n=0$ \& $n=1$, peuvent être appliquées avec le même succès à des plus grands nombres pris pour $n$, mais il est aisé de
+prevoir, qu'elles deviendront de plus en plus embarrassantes. Cependant il suffit d'avoir fait voir la possibilité de réduire la forme
+infinie de l'intégrale à la finie, dans les cas, où $n$ est un nombre entier. Mais pour les cas, où $n$ est une fraction, les deux
+formes trouvées pour l'intégrale dans le §. XXIX. deviennent infinies, \& il ne paroit aucun moyen de réduire \page[25]{84}l'une ou
+l'autre à une forme finie. On y rencontre les mêmes difficultés que dans les cas irrésolubles de l'équation de Riccati, \& quoique j'aie
+trouvé moyen de construire ces cas par une méthode tout-à-fait particulière, il ne semble point, que cette méthode puisse être appliquée
+aux cas dont il s'agit ici. Mais non obstant le nombre infini des termes, dont les intégrales de ces cas sont composées, elles ne sont
+pas moins complétes, puisqu'elles renferment deux fonctions absolument indéterminées \& arbitraires.\note{Each infinite form, ordered by
+powers of $x$, depends only on the one function $P+Q$ taken at $x=0$, a function of $t$; see the note to \textup{§ XXIX}. It is the sum
+of the two forms, one beginning with $x^{-n}$ and the other with $x^{n+1}$, that contains two arbitrary functions.}
+
+XXXVI. Or pour trouver plus facilement les intégrales complétes de cette équation
+\[ \frac{1}{aa}\dt=\dx-\frac{n(n+1)}{xx}z \]
+qu'on pose $x+at=p$ \& $x-at=q$, ensuite soit $P$ une fonction quelconque de $p$, \& $Q$ une fonction quelconque de $q$, qu'on fasse
+outre cela pour abreger:
+\begin{gather*}
+P'=\textstyle\int Pdp,\ P''=\int P'dp,\ P'''=\int P''dp,\ P^{\text{IV}}=\int P'''dp\ \etc\\
+Q'=\textstyle\int Qdq,\ Q''=\int Q'dq,\ Q'''=\int Q''dq,\ Q^{\text{IV}}=\int Q'''dq\ \etc
+\end{gather*}
+toutes ces valeurs pouvant aisément être représentées par des quadratures de lignes courbes, enfin qu'on forme les coéficiens suivans
+\begin{align*}
+\mathrm A&=+1\\
+\mathrm B&=+\frac{n(n+1)}{2}\\
+\mathrm C&=+\frac{(n-1)n(n+1)(n+2)}{2\cdot4}\\
+\mathrm D&=+\frac{(n-2)(n-1)n(n+1)(n+2)(n+3)}{2\cdot4\cdot6}\\
+\mathrm E&=+\frac{(n-3)(n-2)\,.\,.\,.\,.\,.\,.\,.\,.\,(n+4)}{2\cdot4\cdot6\cdot8}\\
+\mathrm F&=+\frac{(n-4)(n-3)\,.\,.\,.\,.\,.\,.\,.\,.\,(n+5)}{2\cdot4\cdot6\cdot8\cdot10}\\
+&\qquad\etc
+\end{align*}
+\page[26]{85}\& l'intégrale cherchée sera
+\begin{align*}
+z&=\mathrm A(P+Q)-\frac{\mathrm B}{x}(P'+Q')+\frac{\mathrm C}{xx}(P''+Q'')\\
+&\quad-\frac{\mathrm D}{x^3}(P'''+Q''')+\etc
+\end{align*}
+
+XXXVII. Aiant trouvé cette intégrale ou valeur de $z$, on aura aussi les intégrales de toutes les équations qui en sont
+\sic{transfermées}, comme posant $z=x^{-m}u$, à cause de
+\begin{align*}
+\dt&=x^{-m}\ut\qquad\&\\
+\p{dz}{dx}&=x^{-m}\p{du}{dx}-mx^{-m-1}u\\
+\dx&=x^{-m}\ux-2mx^{-m-1}\p{du}{dx}+m(m+1)x^{-m-2}u
+\end{align*}
+l'équation transformée sera:
+\[ \frac{1}{aa}\ut=\ux-\frac{2m}{x}\p{du}{dx}+\frac{(m-n)(m+n+1)}{xx}u \]
+\& partant son intégrale sera:
+\begin{align*}
+u&=\mathrm Ax^m(P+Q)-\mathrm Bx^{m-1}(P'+Q')\\
+&\quad+\mathrm Cx^{m-2}(P''+Q'')-\mathrm Dx^{m-3}(P'''+Q''').\ \etc
+\end{align*}
+
+XXXVIII. Développons les cas les plus simples de cette équation généralisée, en conservant les mêmes significations $p=x+at$ \& $q=x-at$,
+\& des fonctions qui en sont formées $P$, $P'$, $P''$, $P'''$ \&c. $Q$, $Q'$, $Q''$, $Q'''$ \&c.
+\[ 1^\circ\ \frac{1}{aa}\ut=\ux-\frac{2m}{x}\p{du}{dx}+\frac{m(m+1)}{xx}u \]
+l'intégrale est: $u=x^m(P+Q)$
+\[ 2^\circ\ \frac{1}{aa}\ut=\ux-\frac{2m}{x}\p{du}{dx}+\frac{(m-1)(m+2)}{xx}u \]
+l'intégrale: $u=x^m(P+Q)-\frac{1\cdot2}{2}x^{m-1}(P'+Q')$
+\[ 3^\circ\ \frac{1}{aa}\ut=\ux-\frac{2m}{x}\p{du}{dx}+\frac{(m-2)(m+3)}{xx}u \]
+dont l'intégrale est
+\page[27]{86}\begin{align*}
+u&=x^m(P+Q)-\frac{2\cdot3}{2}x^{m-1}(P'+Q')\\
+&\quad+\frac{1\cdot2\cdot3\cdot4}{2\cdot4}x^{m-2}(P''+Q'').
+\end{align*}
+\[ 4^\circ\ \frac{1}{aa}\ut=\ux-\frac{2m}{x}\p{du}{dx}+\frac{(m-3)(m+4)}{xx}u \]
+dont l'intégrale est
+\begin{align*}
+u&=x^m(P+Q)-\frac{3\cdot4}{2}x^{m-1}(P'+Q')\\
+&\quad+\frac{2\cdot3\cdot4\cdot5}{2\cdot4}x^{m-2}(P''+Q'')-\frac{1\cdot2\cdot3\cdot4\cdot5\cdot6}{2\cdot4\cdot6}x^{m-3}(P'''+Q''')
+\end{align*}
+\[ 5^\circ\ \frac{1}{aa}\ut=\ux-\frac{2m}{x}\p{du}{dx}+\frac{(m-4)(m+5)}{xx}u \]
+dont l'intégrale
+\begin{align*}
+u&=x^m(P+Q)-\frac{4\cdot5}{2}x^{m-1}(P'+Q')\\
+&\quad+\frac{3\cdot4\cdot5\cdot6}{2\cdot4}x^{m-2}(P''+Q'')-\frac{2\cdot3\cdot4\cdot5\cdot6\cdot7}{2\cdot4\cdot6}\sic{x^{-3}}(P'''+Q''')\\
+&\quad+\frac{2\cdot3\cdot4\cdot5\cdot6\cdot7\cdot8}{2\cdot4\cdot6\cdot8}x^{m-4}(P^{\text{IV}}+Q^{\text{IV}}).
+\end{align*}
+\[ 6^\circ\ \frac{1}{aa}\ut=\ux-\frac{2m}{x}\p{du}{dx}+\frac{(m-5)(m+6)}{xx}u \]
+dont\note{In the preceding integral read $x^{m-3}$.} l'intégrale
+\begin{align*}
+u&=x^m(P+Q)-\frac{5\cdot6}{2}x^{m-1}(P'+Q')\\
+&\quad+\frac{4\cdot5\cdot6\cdot7}{2\cdot4}x^{m-2}(P''+Q'')-\frac{3\cdot4\cdot5\cdot6\cdot7\cdot8}{2\cdot4\cdot6}x^{m-3}(P'''+Q''')\\
+&\quad+\frac{2\cdot3\cdot4\cdot5\cdot6\cdot7\cdot8\cdot9}{2\cdot4\cdot6\cdot8}x^{m-4}(P^{\text{IV}}+Q^{\text{IV}})\\
+&\quad-\frac{1\cdot2\cdot3\cdot4\cdot5\cdot6\cdot7\cdot8\cdot9\cdot10}{2\cdot4\cdot6\cdot8\cdot10}x^{m-5}(P^{\text{V}}+Q^{\text{V}}).
+\end{align*}
+
+XXXIX. Jusqu'ici je n'ai donné que les intégrales pour les cas de l'équation proposée qui en sont susceptibles, sans y avoir été conduit
+par une méthode certaine, \& \page[28]{87}directe, car toute l'analise dont je me suis servi est uniquement fondée sur une heureuse
+conjecture, qui regarde la forme de ces intégrales, \& que le pur hazard m'a quasi fournie. Il est donc d'autant plus important de
+découvrir une méthode directe, qui nous puisse mener au même but, qu'il n'y a aucun doute, qu'une telle méthode n'apporte de
+très-grands éclaircissemens dans cette nouvelle carrière; or la considération de ces intégrales nous porte aisément à penser, qu'il
+doit y avoir une méthode, qui, moyennant une certaine transformation conduise des cas plus simples aux plus compliqués, de la même
+manière que dans le développement de la fameuse équation de Riccati on a réussi à déduire les cas plus difficiles des plus simples, en y
+employant une certaine substitution. C'est donc par une semblable méthode, que je m'en vais enseigner la résolution de l'équation, que
+j'ai traitée jusqu'ici.
+
+XL. L'équation proposée étant donc:
+\[ \frac{1}{aa}\dt=\p{ddz}{\sic{dx}}-\frac{k}{xx}z \]
+je la transforme\note{In the display read $dx^2$.} par le moyen de cette substitution:
+\[ u=\p{dz}{dx}+\frac mxz \]
+en cherchant une équation, qui détermine la fonction $u$ par $t$ \& $x$; or il est aisé de prevoir, que l'équation transformée aura une
+telle forme
+\[ \frac{1}{aa}\ut=\ux-\frac{k'}{xx}u \]
+semblable à la proposée, avec cette seule différence que le nombre $k'$ sera différent du nombre $k$; ou bien sans supposer une telle
+prévoyance, on peut regarder cette dernière équation comme la proposée, \& introduire $z$ à la place de $u$ par la substitution
+indiquée.
+
+XLI. Supposant donc $u=\p{dz}{dx}+\frac mxz$, on en tire \page[29]{88}d'abord
+\[ \ut=\p{d^3z}{dt^2dx}+\frac mx\dt \]
+Or la première équation donnant
+\[ \dt=aa\dx-\frac{aak}{xx}z \]
+si nous différentions par la seule variabilité de $x$, nous aurons:
+\[ \p{d^3z}{dt^2dx}=aa\p{d^3z}{dx^3}-\frac{aak}{xx}\p{dz}{dx}+\frac{2aak}{x^3}z \]
+d'où nous tirons:
+\[ \frac{1}{aa}\ut=\p{d^3z}{dx^3}+\frac mx\dx-\frac{k}{xx}\p{dz}{dx}-\frac{(m-2)k}{x^3}z. \]
+Maintenant la même substitution donne:
+\[ \p{du}{dx}=\dx+\frac mx\p{dz}{dx}-\frac{m}{xx}z \]
+\& de là
+\[ \ux=\p{d^3z}{dx^3}+\frac mx\dx-\frac{2m}{xx}\p{dz}{dx}+\frac{2m}{x^3}z; \]
+or $-\frac{k'}{xx}u=-\frac{k'}{xx}\p{dz}{dx}-\frac{mk'}{x^3}z$ \& partant ces deux dernières expressions ensemble doivent être égales à
+celle, qui vient d'être trouvée pour $\frac{1}{aa}\ut$.
+
+XLII. Puisque les termes $\p{d^3z}{dx^3}$ \& $\dx$ se détruisent d'eux mêmes, il ne reste qu'à égaler séparément ceux qui sont affectés
+par $\p{dz}{dx}$ \& par $z$, d'où nous tirons ces deux égalités $-k=-2m-k'$ \& $-(m-2)k=2m-mk'$, ou $m=\frac{k-k'}{2}$, \&
+$2k=m(k-k'+2)$ donc $(k-k')^2-2k-2k'=0$, \& partant
+\page[30]{89}\[ k'=k+1\pm\surd(1+4k);\ \&\ m=\frac{-1\mp\surd(1+4k)}{2} \]
+Par conséquent si nous avons réussi à trouver l'intégrale de cette équation $\frac{1}{aa}\dt=\dx-\frac{k}{xx}z$, nous aurons aussi
+l'intégrale de celle-ci: $\frac{1}{aa}\ut=\ux-\frac{k'}{xx}u$ posant $k'=k+1\pm\surd(1+4k)$, puisque
+$u=\p{dz}{dx}+\frac{k-k'}{2x}z$.
+
+XLIII. Or aiant assigné ci-dessus, indépendamment de ces recherches, l'intégrale de notre équation pour le cas $k=0$, cette nouvelle
+méthode nous fournit l'intégrale pour le cas $k'=2$, \& supposant ensuite $k=2$, nous en tirons le troisiéme cas $k'=3+\surd9=6$, \&
+celui-ci, posant $k=6$, nous conduit au quatriéme $k'=7+\surd25=12$, lequel, en faisant $k=12$, nous méne au cinquiéme
+$k'=13+\surd49=20$, \& ainsi de suite selon cette progression:
+\begin{center}
+\begin{tabular}{c|c|c|c|c|c|c|c|c}
+$k$&0&2&6&12&20&30&42&\&c.\\\hline
+$k'$&2&6&12&20&30&42&56&\&c.
+\end{tabular}
+\end{center}
+d'où l'on voit que toutes les valeurs de $k$ sont comprises dans cette formule générale $k=i(i+1)$, \& ce cas considéré en général nous
+conduit au suivant $k'=i(i+1)+1+\surd[1+4i(i+1)]=ii+3i+2=(i+1)(i+2)$, d'où nous tirons tous les cas dont j'ai assigné ci-dessus les
+\sic{integrales}.
+
+XLIV. Donc si nous connoissons, pour le cas $k=n(n+1)$ l'intégrale de cette équation $\frac{1}{aa}\dt=\dx-\frac{n(n+1)}{xx}z$, qui soit
+$z=V$, nous en tirerons, pour le cas $k'=(n+1)(n+2)$ l'intégrale de celle-ci:
+\page[31]{90}$\frac{1}{aa}\dt=\dx-\frac{(n+1)(n+2)}{xx}z$, qui sera $z=\p{dV}{dx}-\frac{(n+1)}{x}V$, ou bien, puisqu'on peut
+multiplier la valeur de $z$ par une constante quelconque, cette dernière intégrale peut être exprimée ainsi:
+$z=\frac1xV-\frac{1}{n+1}\p{dV}{dx}$. Par conséquent, puisque pour le cas, $k=0$, l'intégrale est $z=\G{}(x+at)+\Dl{}(x-at)$, en
+écrivant $S$ pour cette double fonction, nous aurons pour l'équation
+\[ \frac{1}{aa}\dt=\dx-\frac{k}{xx}z \]
+les intégrales suivantes:
+\begin{center}\renewcommand{\arraystretch}{2}
+\begin{tabular}{l|l}
+si&\\
+$k=0$&$z=S$\\
+$k=1\cdot2$&$\displaystyle z=\frac1xS-\p{dS}{dx}$\\[6pt]
+$k=2\cdot3$&$\displaystyle z=\frac{3}{2x^2}S-\frac{3}{2x}\p{dS}{dx}+\frac12\p{ddS}{dx^2}$\\[6pt]
+$k=3\cdot4$&$\displaystyle z=\frac{5}{2x^3}S-\frac{5}{2x^2}\p{dS}{dx}+\frac1x\p{ddS}{dx^2}-\frac{1}{2\cdot3}\p{d^3S}{dx^3}$\\
+\quad\&c.&\qquad\&c.
+\end{tabular}
+\end{center}
+
+XLV. Soit, pour le cas $k=n(n+1)$, l'intégrale:
+\begin{align*}
+z&=\frac{A}{x^n}S-\frac{B}{x^{n-1}}\p{dS}{dx}+\frac{C}{x^{n-2}}\p{ddS}{dx^2}\\
+&\quad-\frac{D}{x^{n-3}}\p{d^3S}{dx^3}+\frac{E}{x^{n-4}}\p{d^4S}{dx^4}-\etc
+\end{align*}
+\& pour le cas $k=\sic{n(n+1)(n+2)}$,\note{Read $(n+1)(n+2)$, as on the next page.} à cause de $z=\p{dV}{dx}-\frac{(n+1)}{x}V$, nous
+aurons:
+\begin{align*}
+\p{dV}{dx}=-\frac{nA}{x^{n+1}}S+{}&\frac{A}{x^n}\p{dS}{dx}-\frac{B}{x^{n-1}}\p{ddS}{dx^2}\\
+{}+{}&\frac{(n-1)B}{x^n}\qquad\ -\frac{(n-2)C}{x^{n-1}}
+\end{align*}
+\page[32]{91}\begin{align*}
+&+\frac{C}{x^{n-2}}\p{d^3S}{dx^3}-\etc\\
+&+\frac{(n-3)D}{x^{n-2}}\qquad-\etc
+\end{align*}
+\begin{align*}
+-\frac{(n+1)}{x}V&=-\frac{(n+1)A}{x^{n+1}}S+\frac{(n+1)B}{x^n}\p{dS}{dx}\\
+&\quad-\frac{(n+1)C}{x^{n-1}}\p{ddS}{dx^2}+\frac{(n+1)D}{x^{n-2}}\p{d^3S}{dx^3}-\etc
+\end{align*}
+\& partant l'intégrale pour le cas $k=(n+1)(n+2)$ en changeant les signes sera:
+\begin{align*}
+z&=\frac{(2n+1)A}{x^{n+1}}S-\frac{(A+2nB)}{x^n}\p{dS}{dx}\\
+&\quad+\frac{(B+[2n-1\supplied{]}C)}{x^{n-1}}\p{ddS}{dx^2}-\frac{(C+[2n-2]D)}{x^{n-2}}\p{d^3S}{dx^3}+\etc
+\end{align*}
+\& il est évident que cette méthode nous fournit les mêmes intégrales que la précédente; quoique les valeurs pour chaque nombre $n$ ne
+paroissent point si ouvertement, cependant une légère attention nous découvrira bientôt la même loi de progression entre les coéficiens
+$A$, $B$, $C$, $D$ \&c. qui a été trouvée ci-dessus.
+\end{document}
