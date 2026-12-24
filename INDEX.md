@@ -199,6 +199,7 @@
 | [280](transcripts/E280/E280.tex) | De progressionibus arcuum circularium, quorum tangentes secundum certam legem procedunt | Novi Comm. Acad. Petrop. 9 (1764) | 40–52 | Claude (API), 2026-12-22 | 7 | 18 |
 | [281](transcripts/E281/E281.tex) | Specimen algorithmi singularis | Novi commentarii academiae scientiarum Petropolitanae 9 (1764) | 53–69 | Claude (API), 2026-12-22 | 8 | 3 |
 | [282](transcripts/E282/E282.tex) | De resolutione aequationum cuiusvis gradus | Novi Comm. Acad. Petrop. 9 (1764) | 70–98 | Claude, 2026-12-24 | 31 | 3 |
+| [283](transcripts/E283/E283.tex) | De numeris primis valde magnis | Novi Comm. Acad. Petrop. 9 (1764) | 99–153 | Claude, 2026-12-24 | 33 | 2 |
 | [284](transcripts/E284/E284.tex) | De resolutione aequationis dy + ayy dx = bx<sup>m</sup> dx | Novi Comment. Acad. Sci. Petrop. 9 (1764) | 154–169 | Claude (API), 2026-12-22 | 12 | 15 |
 | [286](transcripts/E286/E286.tex) | De motu vibratorio fili flexilis, corpusculis quotcunque onusti | Novi Comm. Acad. Petrop. 9 (1764) | 215–245 | Claude, 2026-12-24 | 40 | 3 |
 | [288](transcripts/E288/E288.tex) | Cogitationes de aggeribus construendis | Novi commentarii academiae scientiarum Petropolitanae 9, (1762/3) (1764) | 352–378 | Claude (API), 2026-12-22 | 25 | 7 |
@@ -395,6 +396,7 @@
 | [554](transcripts/E554/E554.tex) | Disquisitio accuratior circa residua ex divisione quadratorum altiorumque potestatum per numeros primos relicta | Opusc. anal. 1 (1783) | 121–156 | Opus 5.5, 2026-12-06 | 15 | 9 |
 | [555](transcripts/E555/E555.tex) | De eximio usu methodi interpolationum in serierum doctrina | Opuscula analytica 1 (1783) | 157–210 | Claude, 2026-12-24 | 30 | 13 |
 | [556](transcripts/E556/E556.tex) | De criteriis aequationis fxx + gyy = hzz, utrum ea resolutionem admittat nec ne? | Opuscula analytica 1 (1783) | 211–241 | Claude, 2026-12-24 | 32 | 3 |
+| [557](transcripts/E557/E557.tex) | De quibusdam eximiis proprietatibus circa divisores potestatum occurrentibus | Opuscula analytica 1 (1783) | 242–295 | Claude, 2026-12-24 | 42 | 9 |
 | [558](transcripts/E558/E558.tex) | Proposita quacunque progressione ab vnitate incipiente, quaeritur, quot eius terminos ad minimum addi oporteat, vt omnes numeri producantur | Opusc. anal. 1 (1783) | 296–309 | Opus 5.5, 2026-12-06 | 6 | 2 |
 | [559](transcripts/E559/E559.tex) | Nova subsidia pro resolutione formulae axx + 1 = yy | Opuscula analytica 1 (1783) | 310–328 | Claude, 2026-12-23 | 18 | 0 |
 | [560](transcripts/E560/E560.tex) | Miscellanea analytica | Opuscula analytica 1 (1783) | 329–344 | Claude, 2026-12-23 | 7 | 18 |
