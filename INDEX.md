@@ -187,6 +187,7 @@
 | [302](transcripts/E302/E302.tex) | De motu vibratorio tympanorum | Novi Comm. Acad. Petrop. 10 (1766) | 243–260 | Claude (API), 2026-12-22 | 9 | 9 |
 | [303](transcripts/E303/E303.tex) | Tentamen de sono campanarum | Novi Comm. Acad. Petrop. 10 (1766) | 261–281 | Claude (API), 2026-12-22 | 11 | 19 |
 | [304](transcripts/E304/E304.tex) | Considerationes de motu corporum coelestium | Novi Comm. Acad. Petrop. 10 (1766) | 544–558 | Claude (API), 2026-12-22 | 11 | 10 |
+| [306](transcripts/E306/E306.tex) | Supplément aux recherches sur la propagation du son | Mém. Acad. Berlin 15 (1766) | 210–240 | Claude, 2026-12-24 | 24 | 0 |
 | [307](transcripts/E307/E307.tex) | Continuation des recherches sur la propatation du son | Mém. Acad. Sci. Berlin 15 (1766) | 241–Pl. 8 | Claude (API), 2026-12-22 | 13 | 8 |
 | [309](transcripts/E309/E309.tex) | Solution d'une question curieuse qui ne paroit soumise à aucune analyse | Mém. Acad. Berlin 15 (1766) | 310–337 | Claude, 2026-12-24 | 17 | 20 |
 | [310](transcripts/E310/E310.tex) | Nouvelle méthode d'éliminer les quantités inconnues des équations | Mémoires de l'académie des sciences de Berlin [20], (1764), 1766 | 91–104 | Claude (API), 2026-12-22 | 12 | 9 |
@@ -196,6 +197,7 @@
 | [314](transcripts/E314/E314.tex) | Conjecture sur la raison de quelques dissonances généralement reçues dans la musique | Mém. Acad. Berlin 20 (1766) | 165–173 | Claude, 2026-12-22 | 8 | 0 |
 | [315](transcripts/E315/E315.tex) | Du véritable caractère de la musique moderne | Mémoires de l'académie des sciences de Berlin [20] (1766) | 174–199 | Claude (API), 2026-12-22 | 15 | 2 |
 | [317](transcripts/E317/E317.tex) | Éclaircissemens sur le mouvement des cordes vibrantes | Mélanges de philosophie et de mathématique de la société royale de Turin 3 (1762/5), 1766 | 1–26 | Claude (API), 2026-12-22 | 25 | 5 |
+| [318](transcripts/E318/E318.tex) | Recherches sur le mouvement des cordes inégalement grosses | Mélanges de philosophie et de mathématique de la société royale de Turin 3 (1766) | 27–59 | Claude, 2026-12-24 | 29 | 6 |
 | [319](transcripts/E319/E319.tex) | Recherches sur l'intégration de l'équation (ddz/dt²) = aa(ddz/dx²) + (b/x)(dz/dx) + (c/xx) z | Mélanges de philosophie et de mathématique de la société royale de Turin 3 (1766) | 60–91 | Claude, 2026-12-24 | 44 | 4 |
 | [321](transcripts/E321/E321.tex) | Observationes circa integralia formularum ∫ x<sup>p-1</sup> dx (1–x<sup>n</sup>)<sup>q/n - 1</sup> posito post integrationem x=1 | Mélanges de philosophie et de mathématique de la société royale de Turin 3 (1766) | 156–177 | Claude (API), 2026-12-22 | 13 | 30 |
 | [322](transcripts/E322/E322.tex) | De usu functionum discontinuarum in analysi | Novi Comm. Acad. Petrop. 11 (1767) | 3–27 | Claude, 2026-12-24 | 4 | 1 |

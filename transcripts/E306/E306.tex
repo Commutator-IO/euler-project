@@ -1,0 +1,805 @@
+% Transcription — Leonhard Euler, E306, « Supplément aux recherches sur la propagation du son », Mémoires de l'académie
+% des sciences de Berlin 15 (for 1759, publ. 1766), pp. 210–240, with Pl. 6 and 7; Opera Omnia III.1, pp. 452–483 (Euler
+% Archive page, read 2026-12-24; it gives 452–483 as the pages of the Berlin volume as well, which is wrong).
+% From the scan of the original printing: Euler Archive, https://scholarlycommons.pacific.edu/euler-works/306/
+% (archives/E306.pdf, 33 PDF pages: PDF p. n = p. n+209, PDF pp. 32 and 33 the two plates; order and numbers checked on the
+% running heads, no page missing). The supplement to E305; continued by E307.
+% Pass: Claude, 2026-12-24 — first pass, unchecked against the scan by a human.
+% Normalised: long s; the printer's -+ as +; words broken across lines and pages joined; the curled beta as \beta; the stop
+% that stands for multiplication as a raised dot. Accents and spelling are uneven (extrémement / extrèmement) and kept.
+% Scan: page images of 600 x 743 pixels only (72 dpi), so that enlarging adds nothing; é / è and c / e are at the limit of
+% legibility in places, and many letters d in the denominators are broken.
+% Checked: every formula, by hand and with sympy: the areas and the volume of §§ 6, 33–35, E, F and EQ – FP, FL – EM of § 9,
+% the inverse of § 36, the linearised equations of §§ 15, 41, 42, the solutions of §§ 17–19, 22, 24, 25, 44, 47, and the
+% reductions to circles and spheres of §§ 27–29, 45, 46.
+% Not checked: the Opera Omnia text; the figures beyond their letters.
+% Slip that seems Euler's own, without consequence: § 11, pp. 215–216, the mean pressure on each side of the rectangle is
+% written with 2Π instead of Π, four times; it cancels in § 12.
+% § 46 (and § 30) lets one expect another velocity of sound in two and three dimensions; it is the same (see the note, p. 239).
+% Misprints kept with sic, each with a note: pp. 210, 214 (two), 215 (yp for yq; dont twice), 216 (two), 219, 220 (section 10
+% for 19), 223, 225, 229, 230 (2/3 for 1/3, two signs, X, u), 231, 232 (margin), 233, 234, 237, 238 (sign).
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\babelprovide[import]{french}
+\renewcommand{\note}[1]{\footnote{\foreignlanguage{english}{\textit{#1}}}}
+\enestrom{306}
+\worktitle{Supplément aux recherches sur la propagation du son}
+\source{Mémoires de l'académie des sciences de Berlin 15 (1766)}
+\pages{210}{240}
+% Capitals upright in formulas, as printed.
+\makeatletter
+\@tfor\eu@l:=ABCDEFGHIJKLMNOPQRSTUVWXYZ\do{%
+  \expandafter\DeclareMathSymbol\expandafter{\eu@l}{\mathalpha}{operators}{\expandafter`\eu@l}}
+\makeatother
+\newcommand{\pd}[2]{\left(\frac{#1}{#2}\right)}
+\newcommand{\notetext}[1]{\footnotetext{\foreignlanguage{english}{\textit{#1}}}\ignorespaces}
+\newcommand{\etc}{\text{\&c.}}
+\setlength{\jot}{6pt}
+\setlength{\lineskip}{3pt}
+\setlength{\lineskiplimit}{2pt}
+\allowdisplaybreaks
+\emergencystretch=3em
+\begin{document}
+\selectlanguage{french}
+
+\page[1]{210}
+
+\begin{center}
+{\Large SUPPLEMENT}\\[2pt]
+AUX\\[2pt]
+{\large RECHERCHES}\\[2pt]
+{\small SUR}\\[2pt]
+LA PROPAGATION DU SON.\\[2pt]
+\textsc{par} M. EULER.
+\end{center}
+
+\begin{center}1.\end{center}
+
+Dans le Mémoire précédent\note{E305, which stands just before this memoir in the volume.} je n'ai supposé à l'air par lequel
+le son est transmis, qu'une seule dimension selon une ligne droite; en quoi j'ai suivi les autres Géometres qui ont traité
+cette même matiere. Puisqu'on a principalement en vue la vitesse de la propagation, il semble qu'elle doit être la même, soit
+que l'air ait une étendue selon toutes les trois dimensions, ou selon une seule: quoiqu'il soit certain, que les ébranlemens
+excités dans l'air diminuent beaucoup plus considérablement, \sic{lorque}\note{Read \emph{lorsque}.} l'air est repandu de
+toutes parts. Mais la principale raison de cette restriction est sans doute, qu'on rencontre des difficultés insurmontables,
+lorsqu'on veut supposer à l'air une étendue vers toutes les trois dimensions, ou seulement vers deux, en ne considérant qu'une
+couche d'air renfermée entre deux plans parallels \& extrémement proches.
+
+2. Cependant il est encore douteux, si la vitesse du son, qu'on trouve dans l'hypothese d'une seule dimension, n'est pas
+altérée par l'étendue selon les autres dimensions: \& puisque la vitesse actuelle du son conclue par les expériences est
+considérablement plus grande que celle que donne la théorie fondée sur l'hypothese d'une seule dimension, on a lieu de
+soupçonner que l'étendue vers toutes les
+di\page[2]{211}mensions pourroit bien causer cette accélération. Du moins sera-t-il toujours fort important de faire des
+efforts pour déveloper les autres hypotheses, où l'on suppose à l'air ou deux ou toutes les trois dimensions: pour l'une \&
+l'autre hypothese je tâcherai de ramener les ébranlemens de l'air à des formules analytiques, dont la résolution sera un très
+digne sujet pour occuper l'adresse des Géometres.
+
+3. Je commence par l'hypothese de deux dimensions, où l'air soit étendu selon un plan, qui soit celui de la planche, on lui
+peut donner une petite épaisseur, qui soit partout la même $= e$: \& d'abord je considere l'état d'équilibre, où l'air a
+partout la même densité \& le même ressort. Que l'unité exprime cette densité naturelle de l'air, \& que son élasticité soit
+en équilibre avec le poids d'une colonne d'air dont la hauteur soit $= h$, en supposant aussi cet air de l'état naturel, dont
+la densité $= 1$: on voit bien que cette hauteur $h$ se détermine par celle du barometre, en multipliant celle-ci par le
+rapport, dont la densité ou gravité spécifique du vif argent surpasse celle de l'air. Ainsi la hauteur du barometre étant
+$= k$, si nous supposons la gravité specifique du vif argent 14 fois plus grande que celle de l'eau, \& celle-ci 800 fois plus
+grande que celle de l'air naturel, nous aurons $h = 14,800k = 11200k$.\note{The comma stands for a sign of multiplication:
+$14 \cdot 800 = 11200$.}
+
+4. Dans l'état d'équilibre considérons un point quelconque $Y$,\note{In the margin: Fig., without a number; it is Fig.~1.} duquel on baisse à une ligne fixe
+$AE$ la perpendiculaire $YX$, pour avoir les deux coordonnées $AX = X$, \& $XY = Y$, qui déterminent le lieu du point $Y$.
+Maintenant, après une agitation quelconque excitée dans notre air, \& à un instant donné, que le point $Y$ se trouve en $y$,
+dont le lieu soit déterminé par les coordonnées $Ax = x$, \& $xy = y$, \& il est clair que $x$ \& $y$ seront certaines
+fonctions de $X$ \& $Y$, où le tems entre bien aussi, mais tant que nous considérons l'état de l'air pour le même instant, le
+tems n'y entre pas encore en considération, ou sera regardé comme constant. Donc puisque tant $x$ que $y$ est une fonction de
+deux variables $X$ \& $Y$, supposons:
+\[ dx = LdX + MdY, \quad \text{\&}\ dy = PdX + QdY. \]
+
+\page[3]{212}5. Pour trouver tant la densité que l'élasticité en $y$ dans l'état troublé, considérons un volume d'air infiniment
+petit, qui dans l'état naturel soit $YPQ$, \& après l'agitation dans l'état troublé soit $ypq$; dont le rapport à celui-là
+fera connoitre tant la densité que l'élasticité du volume $ypq$. Comme le point $Y$ déterminé par les coordonnées $X$ \& $Y$
+est transporté en $y$ déterminé par les coordonnées $x$ \& $y$; tout autre point infiniment proche de $Y$ \& déterminé par les
+coordonnées $X + dX$, \& $Y + dY$ sera transporté dans un point déterminé par les coordonnées:
+\[ x + LdX + MdY, \quad \text{\&}\ y + PdX + QdY. \]
+Que le triangle $YPQ$ soit pris en sorte, comme il est représenté dans la figure, \& posons $YP = XL = \alpha$, \& $YQ = \beta$,
+\&
+\begin{center}\small
+\begin{tabular}{c|c||c||c|c}
+le point & dont les coordonnées & & au point & dont les coordonnées\\
+$Y$ & $X$ \quad \& \quad $Y$ & se & $y$ & $x$ \quad \& \quad $y$\\
+$P$ & $X + \alpha$ \quad \& \quad $Y$ & trouvera & $p$ & $x + L\alpha$ \& $y + P\alpha$\\
+$Q$ & $X$ \quad \& \quad $Y + \beta$ & & $q$ & $x + M\beta$ \& $y + Q\beta$
+\end{tabular}
+\end{center}
+
+6. Donc, ayant tiré de $p$ \& $q$ les ordonnées $pl$ \& $qm$, nous aurons:
+\begin{gather*}
+Ax = x;\quad Al = x + L\alpha;\quad Am = x + M\beta\\
+xy = y;\quad lp = y + P\alpha;\quad mq = y + Q\beta,
+\end{gather*}
+d'où il faut chercher l'aire du triangle $ypq$, qui se détermine par celle des trapezes $xypl$, $xyqm$, $lpqm$, en sorte
+\[ \Delta ypq = \tfrac12 xm(xy + mq) + \tfrac12 ml(mq + lp) - \tfrac12 xl(xy + lp), \]
+or $xm = M\beta$; $ml = L\alpha - M\beta$; \& $xl = L\alpha$, donc
+\[ \Delta ypq = \tfrac12\beta M(2y + \beta Q) + \tfrac12(\alpha L - \beta M)(2y + \alpha P + \beta Q) - \tfrac12\alpha L(2y + \alpha P), \]
+ou $\Delta ypq = \tfrac12\beta M(-\alpha P) + \tfrac12\alpha L(\beta Q) = \tfrac12\alpha\beta(LQ - MP)$. Donc, puisque dans
+l'état naturel l'aire du triangle $YPQ$ étoit $\tfrac12\alpha\beta$, la densité du même air remplissant maintenant le triangle
+$ypq$
+\page[4]{213}
+sera $= \dfrac{1}{LQ - MP}$, \& l'élasticité $= \dfrac{h}{LQ - MP}$; d'où nous tirons cette conclusion
+\[ \text{densité en } y = \frac{1}{LQ - MP}; \quad \text{élasticité en } y = \frac{h}{LQ - MP}. \]
+
+7. Comme le lieu du point $y$ dépend de celui de $Y$, le ressort ou élasticité en $y$, que l'on la pose $= \Pi$, de sorte que
+$\Pi = \dfrac{h}{LQ - MP}$, sera aussi une fonction de $X$ \& $Y$, considérant encore toujours le tems comme constant; \&
+partant nous aurons $d\Pi = EdX + FdY$, où $E$ \& $F$ sont déterminées en sorte des lettres $L$, $M$, $P$, $Q$:
+\begin{align*}
+E &= \frac{-h\left(Q\pd{dL}{dX} + L\pd{dQ}{dX} - P\pd{dM}{dX} - M\pd{dP}{dX}\right)}{(LQ - MP)^2}.\\
+F &= \frac{-h\left(Q\pd{dL}{dY} + L\pd{dQ}{dY} - P\pd{dM}{dY} - M\pd{dP}{dY}\right)}{(LQ - MP)^2}.
+\end{align*}
+C'est à dire un point $Y'$ dans l'état d'équilibre infiniment proche de $Y$, déterminé par les coordonnées $X + dX$, \&
+$Y + dY$, étant transporté par l'agitation en $y'$, l'élasticité y sera exprimée par la hauteur $\Pi + EdX + FdY$, pendant que
+l'élasticité en $y$ répond à la hauteur $\Pi = \dfrac{h}{LQ - MP}$.
+
+8. Or le lieu du point $y'$ étant déterminé par les coordonnées $x + LdX + MdY$, \& $y + PdX + QdY$, nous pourrons assigner la
+variation du ressort depuis le point $y$ dans l'état troublé jusqu'à un autre point $y'$ infiniment proche: soient pour le
+point $y'$ les coordonnées $x + \alpha$, \& $y + \beta$, prenant $\alpha$ \& $\beta$,
+\page[5]{214}
+pour marquer des élémens infiniment petits, \& \sic{neus}\note{Read \emph{nous}.} n'avons qu'à chercher le lieu $Y'$ du même
+point dans l'état naturel. Pour cet effet posons:
+\[ LdX + MdY = \alpha, \quad \text{\&}\ PdX + QdY = \beta, \]
+d'où nous tirons
+\[ dX = \frac{\alpha Q - \beta M}{LQ - MP}, \quad \text{\&}\ dY = \frac{\beta L - \alpha P}{LQ - MP}. \]
+Donc, pour le point $y'$ dans l'état troublé, déterminé par les coordonnées $x + \alpha$, \& $y + \beta$, nous aurons
+l'élasticité exprimée par la hauteur $\Pi + \dfrac{\alpha(EQ - FP) + \beta(FL - EM)}{LQ - MP}$.
+
+9. Pour mieux déveloper cette valeur \& celles \sic{de}\note{Read \emph{des}.} lettres $E$ \& $F$, il faut remarquer, qu'ayant
+posé
+\[ dx = LdX + MdY, \quad \text{\&}\ dy = PdX + QdY, \]
+nous aurons $\pd{dL}{dY} = \pd{dM}{dX}$, \& $\pd{dP}{dY} = \pd{dQ}{dX}$, \& partant:
+\begin{align*}
+E &= \frac{h\left(P\pd{dL}{dY} - Q\pd{dL}{dX} - L\pd{dP}{dY} + M\pd{dP}{dX}\right)}{(LQ - MP)^2},\\
+F &= \frac{h\left(P\pd{dM}{dY} - Q\pd{dL}{dY} - L\pd{dQ}{dY} + M\pd{dP}{dY}\right)}{(LQ - MP)^2},
+\end{align*}
+d'où nous tirons:
+{\small
+\begin{align*}
+EQ - FP &= \frac{h\left(2PQ\pd{dL}{dY} - QQ\pd{dL}{dX} - PP\pd{dM}{dY} - (LQ + MP)\pd{dP}{dY} + MQ\pd{dP}{dX}
+ + LP\pd{dQ}{dY}\right)}{(LQ - MP)^2}\\
+FL - EM &= \frac{h\left(2LM\pd{dP}{dY} - MM\pd{dP}{dX} - LL\pd{dQ}{dY} - (LQ + MP)\pd{dL}{dY} + MQ\pd{dL}{dX}
+ + LP\pd{dM}{dY}\right)}{(LQ - MP)^2}
+\end{align*}}%
+\page[6]{215}Ensuite il faut aussi observer, qu'il y a:
+\[ L = \pd{dx}{dX};\ M = \pd{dx}{dY};\ P = \pd{dy}{dX};\ \text{\&}\ Q = \pd{dy}{dY}. \]
+
+10. Delà si nous considérons dans l'état troublé un élément d'air $yprq$, dont la figure soit rectangle, les côtés étant
+$yp = \delta$, \& $\sic{yp} = \varepsilon$,\note{Read $yq = \varepsilon$.} \& pris paralleles à nos coordonnées, nous pourrons
+pour les quatre points $y$, $p$, $q$, $r$, déterminer l'élasticité. Car ayant pour le point $y$ l'élasticité $= \Pi$, pour le
+point $p$ dont les coordonnées sont $x + \delta$ \& $y$, donc $\alpha = \delta$ \& $\beta = 0$, l'élasticité sera
+$= \Pi + \dfrac{\delta(EQ - FP)}{LQ - MP}$. Ensuite pour le point $q$, dont les coordonnées sont $x$ \& $y + \varepsilon$,
+\sic{dont}\note{Read \emph{donc}, as in the preceding sentence; the same a few lines below.} $\alpha = 0$, \&
+$\beta = \varepsilon$, l'élasticité sera $= \Pi + \dfrac{\varepsilon(FL - EM)}{LQ - MP}$. Et pour le point $r$, dont les
+coordonnées sont $x + \delta$, \& $y + \varepsilon$, \sic{dont} $\alpha = \delta$, \& $\beta = \varepsilon$, l'élasticité sera
+$= \Pi + \dfrac{\delta(EQ - FP) + \varepsilon(FL - EM)}{LQ - MP}$, d'où nous pourrons déterminer la pression de l'air sur les
+quatre côtés du rectangle $ypqr$.
+
+11. Le côté $yp = \delta$ ayant une épaisseur $= e$,\note{In the margin: Fig.~2.} \& partant l'aire $= \delta e$, puisque les
+pressions en $y$ \& $p$ sont inégales, si nous prenons un milieu, la pression sur le côté $yp$ sera égale au poids d'un volume
+d'air
+\[ \text{pression sur } yp = \delta e\left(2\Pi + \frac{\delta(EQ - FP)}{2(LQ - MP)}\right).\footnotemark{} \]\notetext{The mean of the
+elasticities at $y$ and $p$ is $\Pi + \frac{\delta(EQ - FP)}{2(LQ - MP)}$, with $\Pi$ and not $2\Pi$. The $2\Pi$ stands in all four pressures of this
+section; it cancels in the differences taken in § 12, so that nothing which follows is affected.}
+De même sur le côté oposé $qr$ nous aurons
+\[ \text{pressions sur } qr = \delta e\left(2\Pi + \frac{\delta(EQ - FP) + 2\varepsilon(FL - EM)}{2(LQ - MP)}\right) \]
+\page[7]{216}Ensuite sur le côté $yq = \varepsilon e$, nous \sic{aurous}\note{Read \emph{aurons}: a turned n.} la
+\[ \text{pression sur } yq = \varepsilon e\left(2\Pi + \frac{\varepsilon(FL - EM)}{2(LQ - MP)}\right). \]
+\& de la même maniere
+\[ \text{pression sur } pr = \varepsilon e\left(2\Pi + \frac{2\delta(EQ - FP) + \varepsilon(FL - EM)}{\sic{2LQ - MP)}}\right).
+\footnotemark{} \]\notetext{Read $2(LQ - MP)$: the opening bracket is missing.}
+Puisque la différence entre les forces en $y$ \& $q$ est égale à celle des forces en $p$ \& $r$, on voit bien que l'inégalité
+des forces ne trouble point l'effet.
+
+12. Puisque ces forces agissent perpendiculement sur les côtés, l'élément $ypqr$ sera poussé par les deux premieres forces
+suivant la direction $yx$ par une force, qui est $= \dfrac{\delta\varepsilon e(FL - EM)}{LQ - MP}$; \& les deux dernieres
+produisent ensemble une force
+\[ = \frac{\delta\varepsilon e(EQ - FP)}{LQ - MP}, \text{ selon } xA. \]
+Ou bien l'élément $ypqr$ sera poussé par les deux forces suivantes:
+\begin{align*}
+\text{force suivant la direction } Ax &= \frac{\delta\varepsilon e(FP - EQ)}{LQ - MP},\\
+\text{force suivant la direction } xy &= \frac{\delta\varepsilon e(EM - FL)}{LQ - MP}.
+\end{align*}
+Or le volume contenu dans ce rectangle $ypqr$ étant $= \delta\varepsilon e$, si nous le multiplions par la densité
+$\dfrac{1}{LQ - MP}$, la masse sera $= \dfrac{\delta\varepsilon e}{LQ - MP}$.
+
+13. Ayant trouvé ces forces sollicitantes, introduisons le tems $t$, \& dans l'élément du tems $dt$ nous pourrons assigner les
+ac\page[8]{217}célérations suivant les mêmes directions. Si nous exprimons le tems $t$ en secondes, \& que $g$ marque la
+hauteur d'où un corps pesant tombe dans une seconde, les principes de Mécanique nous fournissent les équations suivantes:
+\begin{align*}
+\frac{\delta\varepsilon e}{LQ - MP} \cdot \pd{ddx}{dt^2} &= 2g \cdot \frac{\delta\varepsilon e(FP - EQ)}{LQ - MP},
+ \quad \text{\&}\\
+\frac{\delta\varepsilon e}{LQ - MP} \cdot \pd{ddy}{dt^2} &= 2g \cdot \frac{\delta\varepsilon e(EM - FL)}{LQ - MP},
+\end{align*}
+ou bien celles-ci:
+\[ \pd{ddx}{dt^2} = 2g(FP - EQ), \text{ \& } \pd{ddy}{dt^2} = 2g(EM - FL), \]
+\& maintenant il faut regarder $x$ \& $y$ comme des fonctions non seulement des deux variables primitives $X$ \& $Y$, mais
+aussi du tems $t$.
+
+14. Voilà la solution générale de notre probleme; mais, pour en faire l'application au cas que nous avons en vue, il faut
+regarder tous les changemens causés par l'agitation comme extrèmement petits, de même qu'on le suppose dans l'hypothese d'une
+seule dimension. Les différences entre $x$ \& $X$, de même qu'entre $y$ \& $Y$, seront donc extrèmement petites; pour tenir
+compte de cette circonstance, posons $x = X + p$, \& $y = Y + q$; \& les quantités $p$ \& $q$ doivent être considérées comme
+évanouissantes. Delà nous aurons
+\begin{gather*}
+dX + dp = LdX + MdY, \text{ \& } dY + dq = PdX + QdY,\\
+\text{ou } dp = (L - 1)dX + MdY, \text{ \& } dq = PdX + (Q - 1)dY,
+\end{gather*}
+\& partant les quantités $M$ \& $P$, seront extrèmement petites, \& $L$ \& $Q$ ne différeront de l'unité qu'extrèmement peu.
+
+\page[9]{218}15. Donc, pour les agitations infiniment petites, nous aurons à peu près $L = 1$; $M = 0$; $P = 0$, \& $Q = 1$, \&
+ensuite:
+\[ L = 1 + \pd{dp}{dX};\ M = \pd{dp}{dY};\ P = \pd{dq}{dX};\ Q = 1 + \pd{dq}{dY}, \]
+d'où nous tirons
+\begin{gather*}
+\pd{dL}{dX} = \pd{ddp}{dX^2};\ \pd{dL}{dY} = \pd{ddp}{dXdY} = \pd{dM}{dX};\ \pd{dM}{dY} = \pd{ddp}{dY^2},\\
+\pd{dP}{dX} = \pd{ddq}{dX^2};\ \pd{dP}{dY} = \pd{ddq}{dXdY} = \pd{dQ}{dX};\ \pd{dQ}{dY} = \pd{ddq}{dY^2}.
+\end{gather*}
+De là ayant $LQ - MP = 1$, nous aurons:
+\begin{align*}
+E &= h\left(-\pd{ddp}{dX^2} - \pd{ddq}{dXdY}\right) = -h\pd{ddp}{dX^2} - h\pd{ddq}{dXdY},\\
+F &= h\left(-\pd{ddp}{dXdY} - \pd{ddq}{dY^2}\right) = -h\pd{ddq}{dY^2} - h\pd{ddp}{dXdY},
+\end{align*}
+\& substituant ces valeurs, nous obtiendrons les deux équations suivantes pour la détermination du mouvement
+\begin{align*}
+\pd{ddp}{dt^2} &= 2gh\pd{ddp}{dX^2} + 2gh\pd{ddq}{dXdY}, \quad \text{\&}\\
+\pd{ddq}{dt^2} &= 2gh\pd{ddq}{dY^2} + 2gh\pd{ddp}{dXdY}.
+\end{align*}
+
+16. Au lieu des lettres $p$ \& $q$, écrivons les lettres $x$ \& $y$, pour marquer mieux leur rapport avec les coordonnées
+principales $X$ \& $Y$, \& nous aurons la solution suivante. Une particule d'air, qui dans l'état d'équilibre étoit en $Y$, les
+coordonnées étant $AX = X$, \& $XY = Y$, se trouvera après une agitation infiniment petite quelconque, le tems écoulé étant
+$= t$, au point $y$, dont les coordonnées étant posées $Ax = X + x$, \& $xy = Y + y$, les
+quanti\page[10]{219}tés $x$ \& $y$ seront quasi infiniment petites, \& certaines fonctions des trois variables $X$, $Y$ \& $t$,
+dont la nature doit être déterminée par les deux équations suivantes:
+\begin{align*}
+\frac{1}{2gh}\pd{ddx}{dt^2} &= \pd{ddx}{dX^2} + \pd{ddy}{dXdY}, \quad \text{\&}\\
+\frac{1}{2gh}\pd{ddy}{dt^2} &= \pd{ddy}{dY^2} + \pd{ddx}{dXdY}.
+\end{align*}
+Tout revient donc à la résolution de ces deux équations, qui est sans doute incomparablement plus difficile, que celle que nous
+avions trouvée pour le cas d'une seule dimension, \& qui se déduit aisément de ces formules, en posant $Y = 0$, \& $y = 0$,
+d'où l'on obtient
+\[ \frac{1}{2gh}\pd{ddx}{dt^2} = \pd{ddx}{dX^2}. \]
+
+17. D'abord j'observe qu'on peut satisfaire à ces deux équations en supposant:
+\[ x = \sic{B\Phi:(\alpha X + \beta Y + \gamma t},\footnotemark{} \quad \text{\&}\ y = C\Phi(\alpha X + \beta Y + \gamma t),
+\]\notetext{The closing bracket is missing.}
+le signe $\Phi$ marquant une fonction quelconque de la quantité adjointe; \& il ne s'agit que de déterminer les quantités
+constantes $\alpha$, $\beta$, $\gamma$, $B$ \& $C$. Or de là nous tirons:
+\begin{align*}
+\pd{ddx}{dt^2} &= B\gamma\gamma\Phi''(\alpha X + \beta Y + \gamma t),\\
+\pd{ddy}{dt^2} &= C\gamma\gamma\Phi''(\alpha X + \beta Y + \gamma t),\\
+\pd{ddx}{dX^2} &= B\alpha\alpha\Phi''(\alpha X + \beta Y + \gamma t),\\
+\pd{ddx}{dXdY} &= B\alpha\beta\Phi''(\alpha X + \beta Y + \gamma t),\\
+\pd{ddy}{dY^2} &= C\beta\beta\Phi''(\alpha X + \beta Y + \gamma t),\\
+\pd{ddy}{dXdY} &= C\alpha\beta\Phi''(\alpha X + \beta Y + \gamma t),
+\end{align*}
+\page[11]{220}%
+où il faut se souvenir que, posant $v = \Phi : u$, je me sers des signes suivans pour marquer la différentiation:
+\[ \frac{dv}{du} = \Phi' : u, \quad \text{\&}\ \frac{ddv}{du^2} = \Phi'' : u. \]
+
+18. Substituant ces valeurs, \& divisant par $\Phi''(\alpha X + \beta Y + \gamma t)$, nous obtiendrons les deux équations
+suivantes:
+\[ \frac{B\gamma\gamma}{2gh} = B\alpha\alpha + C\alpha\beta, \quad \text{\&}\ \frac{C\gamma\gamma}{2gh} = C\beta\beta
+ + B\alpha\beta, \]
+dont l'une divisée par l'autre donne
+\[ \frac{B}{C} = \frac{B\alpha\alpha + C\alpha\beta}{C\beta\beta + B\alpha\beta} = \frac{\alpha}{\beta}; \quad
+ \text{donc } B = \alpha, \text{ \& } C = \beta, \]
+\& ensuite $\dfrac{\gamma\gamma}{2gh} = \alpha\alpha + \beta\beta$, ou $\gamma = \surd 2gh(\alpha\alpha + \beta\beta)$.
+Maintenant on pourra joindre autant de telles fonctions qu'on voudra, \& on aura:
+\begin{align*}
+x &= \alpha\Phi(\alpha X + \beta Y + t\surd 2gh(\alpha\alpha + \beta\beta))
+ + \alpha'\Psi(\alpha'X + \beta'Y + t\surd 2gh(\alpha'\alpha' + \beta'\beta'))\ \etc\\
+y &= \beta\Phi(\alpha X + \beta Y + t\surd 2gh(\alpha\alpha + \beta\beta))
+ + \beta'\Psi(\alpha'X + \beta'Y + t\surd 2gh(\alpha'\alpha' + \beta'\beta'))\ \etc
+\end{align*}
+où $\Phi$, $\Psi$ \&c. marquent des fonctions quelconques; mais le même charactere signifie dans l'une \& l'autre expression la
+même fonction: or $\alpha$, $\beta$, $\alpha'$, $\beta'$, \&c. sont des quantités constantes arbitraires.
+
+\sic{10}.\note{Read 19.} Pour mettre cette solution plus clairement devant les yeux, soit
+\begin{align*}
+&P\ \text{ une fonction quelconque de } \alpha X + \beta Y + t\surd 2gh(\alpha\alpha + \beta\beta)\\
+&P'\text{ une fonction quelconque de } \alpha'X + \beta'Y + t\surd 2gh(\alpha'\alpha' + \beta'\beta')\\
+&P''\text{ une fonction quelconque de } \alpha''X + \beta''Y + t\surd 2gh(\alpha''\alpha'' + \beta''\beta'')\\
+&\qquad\qquad\qquad \etc
+\end{align*}
+\page[12]{221}%
+où l'on peut prendre pour $\alpha\,\beta$, $\alpha'\,\beta'$, $\alpha''\,\beta''$, \&c. des nombres quelconques: \& l'on aura
+pour la solution du probleme les formules suivantes:
+\begin{align*}
+x &= \alpha P + \alpha'P' + \alpha''P'' + \alpha'''P'''\ \etc\\
+y &= \beta P + \beta'P' + \beta''P'' + \beta'''P'''\ \etc
+\end{align*}
+Si l'on suppose ici $t = 0$, on aura l'état au premier instant après l'agitation, lequel étant donné, il en faut convenablement
+déterminer les nombres $\alpha$, $\alpha'$, $\beta$, $\beta'$, \&c. cependant il s'en faut beaucoup que cette solution soit
+générale, à moins qu'on n'augmente à l'infini le nombre des formules $P$, $P'$, $P''$, \&c.
+
+20. Faisons un autre effort pour résoudre nos deux équations trouvées (§. 16), qui renferment la solution de notre probleme.
+Posons $\pd{dx}{dX} + \pd{dy}{dY} = v$, \& nos deux équations deviendront:
+\[ \frac{1}{2gh}\pd{ddx}{dt^2} = \pd{dv}{dX}, \quad \text{\&}\ \frac{1}{2gh}\pd{ddy}{dt^2} = \pd{dv}{dY}, \]
+d'où nous tirons:
+\[ \frac{1}{2gh}\pd{d^3x}{dt^2\,dX} = \pd{ddv}{dX^2}, \quad \text{\&}\ \frac{1}{2gh}\pd{d^3y}{dt^2\,dY} = \pd{ddv}{dY^2}. \]
+Or la premiere supposition donne:
+\[ \pd{ddv}{dt^2} = \pd{d^3x}{dt^2\,dX} + \pd{d^3y}{dt^2\,dY}, \]
+d'où il s'ensuit
+\[ \frac{1}{2gh}\pd{ddv}{dt^2} = \pd{ddv}{dX^2} + \pd{ddv}{dY^2}, \]
+Voilà donc reduit notre probleme à l'invention d'une seule fonction $v$, des trois variables $t$, $X$, $Y$, ce qui paroit être
+la route la plus aisée pour parvenir à la solution.
+
+\page[13]{222}21. Puisque nous venons de trouver
+\[ \frac{1}{2gh}\pd{ddx}{dt^2} = \pd{dv}{dX}, \quad \text{\&}\ \frac{1}{2gh}\pd{ddy}{dt^2} = \pd{dv}{dY}, \]
+la différentiation ultérieure donne
+\[ \frac{1}{2gh}\pd{d^3x}{dt^2dY} = \pd{ddv}{dXdY} = \frac{1}{2gh}\pd{d^3y}{dt^2dX}. \]
+Donc, posant $\pd{dx}{dY} = p$, \& $\pd{dy}{dX} = q$, nous aurons
+\[ \pd{ddp}{dt^2} = \pd{ddq}{dt^2}, \]
+d'où traitant $X$ \& $Y$, de constantes, nous en tirons par intégration
+\[ \frac{dp}{dt} = \frac{dq}{dt} + M, \quad \text{\&}\ p = q + Mt + N, \]
+où $M$ \& $N$, sont des fonctions quelconques de $X$ \& $Y$, de sorte que nous ayons
+\[ \pd{dx}{dY} - \pd{dy}{dX} = Mt + N, \]
+laquelle étant jointe à l'une de nos deux équations principales contiendra aussi la solution du probleme.
+
+22. De cette derniere équation nous concluons
+\begin{align*}
+\pd{ddx}{dXdY} &= \pd{ddy}{dX^2} + t\pd{dM}{dX} + \pd{dN}{dX},\\
+\pd{ddy}{dXdY} &= \pd{ddx}{dY^2} - t\pd{dM}{dY} - \pd{dN}{dY},
+\end{align*}
+\page[14]{223}%
+\& ces formules étant substituées dans nos équations principales donneront:
+\begin{align*}
+\frac{1}{2gh}\pd{ddx}{dt^2} &= \pd{ddx}{dX^2} + \pd{ddx}{dY^2} - t\pd{dM}{dY} - \pd{dN}{dY}\\
+\frac{1}{2gh}\pd{ddy}{dt^2} &= \pd{ddy}{dY^2} + \pd{ddy}{dX^2} + t\pd{dM}{dX} + \pd{dN}{dX}
+\end{align*}
+où il faut remarquer, que $M$ \& $N$ sont des fonctions des deux variables $X$ \& $Y$ seulement, \& qu'elles ne renferment
+point le tems $t$. De là on peut encore tirer une solution particuliére, prenant pour $M$ \& $N$, des fonctions
+\sic{quelconque}\note{Read \emph{quelconques}. These $M$ and $N$ are not those of § 21: with the values which follow,
+$\pd{dx}{dY} - \pd{dy}{dX}$ is $t$ times the sum of the two second differentials of $M$, plus the like sum for $N$.} des deux variables $X$ \& $Y$:
+\begin{align*}
+x &= \alpha tX + t\pd{dM}{dY} + \gamma X + \pd{dN}{dY},\\
+y &= \beta tY - t\pd{dM}{dX} + \delta Y - \pd{dN}{dX}.
+\end{align*}
+Car de là il s'ensuit
+\begin{gather*}
+\pd{ddx}{dt^2} = 0;\ \pd{ddy}{dt^2} = 0;\ \pd{dx}{dX} + \pd{dy}{dY} = v = (\alpha + \beta)t + \gamma + \delta,\\
+\text{donc } \pd{dv}{dX} = 0, \quad \text{\&}\ \pd{dv}{dY} = 0.
+\end{gather*}
+
+23. Cette solution particuliere peut être jointe aux autres solutions particulieres données ci-dessus: car si les valeurs
+$x = P$, \& $y = Q$, fournissent une solution, \& aussi celles-ci $x = P'$, \& $y = Q'$, on en pourra toujours former une
+solution nouvelle plus générale $x = \alpha P + \beta P'$, \& $y = \alpha Q + \beta Q'$. Or ci-dessus j'ai indiqué une infinité
+de fonctions, dont chacune fournit une solution du probleme: les prenant donc toutes ensemble, \& y joignant encore les valeurs
+de $x$ \& $y$, que je viens de trouver ici en dernier lieu, \& qui ne semblent pas être comprises dans les précédentes, on aura
+une solution infiniment plus générale. Cependant il ne paroit
+\page[15]{224}
+pas encore, comment on doit déterminer toutes ces fonctions, pour que posant $t = 0$, on obtienne une agitation initiale
+donnée. Cependant chaque solution particuliere se rapporte à un certain état initial, lequel étant supposé avoir lieu, on en
+pourra assigner pour tout tems l'agitation qui aura lieu dans l'air.
+
+24. Pour en donner un exemple, considérons cette solution particuliere:
+\begin{align*}
+x &= \Phi(X + t\surd 2gh) + \Psi(X - t\surd 2gh),\\
+y &= \Sigma(Y + t\surd 2gh) + \Theta(Y - t\surd 2gh),
+\end{align*}
+où les caracteres $\Phi$, $\Psi$, $\Sigma$, $\Theta$, marquent des fonctions quelconques des quantités qui leur sont attachées;
+sans en excepter les fonctions irrégulieres \& discontinues. Cela posé, ces formules donnent non seulement pour chaque tems
+proposé $t$ les déplacemens $x$ \& $y$, de chaque particule d'air, dont le lieu dans l'état d'équilibre est déterminé par les
+coordonnées $X$ \& $Y$, mais aussi le mouvement de cette même particule, qu'on connoit par les vitesses suivant la direction des
+coordonnées; \& ces vitesses seront;
+\begin{align*}
+\pd{dx}{dt} &= (\Phi'(X + t\surd 2gh) - \Psi'(X - t\surd 2gh))\surd 2gh,\\
+\pd{dy}{dt} &= (\Sigma'(Y + t\surd 2gh) - \Theta'(Y - t\surd 2gh))\surd 2gh.
+\end{align*}
+
+25. Maintenant, pour l'état initial posant $t = 0$, on aura:
+\begin{gather*}
+x = \Phi : X + \Psi : X;\ y = \Sigma : Y + \Theta : Y, \text{ \&}\\
+\pd{dx}{dt} = (\Phi' : X - \Psi' : X)\surd 2gh;\ \pd{dy}{dt} = (\Sigma' : Y - \Theta' : Y)\surd 2gh:
+\end{gather*}
+\page[16]{225}Donc, si au commencement on a eu
+\[ x = \Gamma : X;\ y = \Delta : Y;\ \pd{dx}{dt} = \Lambda' . X . \surd 2gh;\ \pd{dy}{dt} = \Xi' . Y . \surd 2gh, \]
+nos fonctions seront déterminées par celles-ci en sorte:
+\begin{align*}
+\Phi : X + \Psi : X &= \Gamma : X; & \Sigma : Y + \Theta : Y &= \Delta : Y,\\
+\Phi : X - \Psi : X &= \Lambda : X; & \Sigma : Y - \Theta : Y &= \Xi : Y,
+\end{align*}
+\& partant:
+\begin{align*}
+\Phi : X &= \tfrac12\Gamma : X + \tfrac12\Lambda : X; & \Psi : X &= \tfrac12\Gamma : X - \tfrac12\Lambda : X\\
+\Sigma : Y &= \tfrac12\Delta : Y + \tfrac12\Xi : Y; & \Theta : Y &= \tfrac12\Delta : Y - \tfrac12\Xi : Y
+\end{align*}
+d'où nos équations seront:
+{\small
+\begin{align*}
+x &= \tfrac12\Gamma(X + t\surd 2gh) + \tfrac12\Lambda(X + t\surd 2gh) + \tfrac12\Gamma(X - t\surd 2gh) - \tfrac12\Lambda(X - t\surd 2gh),\\
+y &= \tfrac12\Delta(Y + t\surd 2gh) + \tfrac12\Xi(Y + t\surd 2gh) + \tfrac12\Delta(Y - t\surd 2gh) - \tfrac12\Xi(Y - t\surd 2gh)
+\end{align*}}
+
+26. Supposons ces fonctions telles, que $\Gamma : u$; $\Lambda : u$; $\Delta : u$, \& $\Xi : u$, soient toujours égales à
+zéro, excepté les seuls cas où $u = 0$, auquel leurs valeurs soient $\alpha$, $\beta$, $\gamma$, $\delta$, infiniment petites,
+\& l'on voit que l'agitation initiale aura été telle que pour $X = 0$, \& $Y = 0$,\note{In the margin: Fig., without a number; it is Fig.~3.} on a $x = \alpha$,
+\& $y = \gamma$: c'est à dire la ligne d'air $BC$ a été poussée en $bc$, \& la ligne $DE$ en $de$, tout le reste de l'air
+demeurant en repos au premier instant: les autres fonctions expriment les vitesses imprimées à ces lignes d'air au
+commencement. Cela posé, après un tems quelconque $t$, qu'on prenne $AP = AP' = t\surd 2gh$, \& $AL = AL' = t\surd 2gh$, \&
+toute la ligne $QPR$ sera déplacée en $qr$ par l'intervalle $= \frac12\Gamma : 0 - \frac12\Lambda : 0 =
+\dfrac{\alpha - \beta}{2}$; or de l'autre côté la ligne $Q'P'R'$ se trouvera en $q'r'$ par l'intervalle $= \frac12\Gamma 0 +
+\frac12\Lambda 0 = \dfrac{\alpha + \beta}{2}$. Ensuite, la ligne $\sic{MLM''}$\note{Read $MLM'$, like $NL'N'$ below.} sera transportée en $mm'$ par l'intervalle
+$= \dfrac{\gamma - \delta}{2}$, \& la ligne $NL'N'$
+\page[17]{226}
+en $nn'$ par l'intervalle $= \dfrac{\gamma + \delta}{2}$. Or tout le reste sera en repos. Donc les ébranlemens originaires
+selon les lignes $BC$ \& $ED$ sont continués par des lignes paralleles, sans se troubler mutuellement, avec une vitesse de
+$\surd 2gh$ par seconde.
+
+27. Pour le cas où l'agitation originaire n'aura subsisté que dans un très petit espace autour du point $A$, il est evident que
+les agitations produites se continueront par des cercles concentriques. Dans ce cas donc, les déplacemens $x$ \& $y$ seront
+proportionnels aux coordonnées $X$ \& $Y$: pour cet effet posons $x = vX$, \& $y = vY$, \& nous aurons:
+\begin{gather*}
+\pd{dx}{dt} = X\pd{dv}{dt};\quad \pd{dx}{dX} = v + X\pd{dv}{dX};\quad \pd{dx}{dY} = X\pd{dv}{dY}\\
+\pd{ddx}{dt^2} = X\pd{ddv}{dt^2};\quad \pd{ddx}{dX^2} = 2\pd{dv}{dX} + X\pd{ddv}{dX^2};\\
+\pd{ddx}{dXdY} = \pd{dv}{dY} + X\pd{ddv}{dXdY},
+\end{gather*}
+\& de la même maniere
+\begin{gather*}
+\pd{ddy}{dt^2} = Y\pd{ddv}{dt^2};\quad \pd{ddy}{dY^2} = 2\pd{dv}{dY} + Y\pd{ddv}{dY^2};\\
+\pd{ddy}{dXdY} = \pd{dv}{dX} + Y\pd{ddv}{dXdY},
+\end{gather*}
+d'où nos équations principales deviendront:
+\begin{align*}
+\frac{X}{2gh}\pd{ddv}{dt^2} &= 3\pd{dv}{dX} + X\pd{ddv}{dX^2} + Y\pd{ddv}{dXdY},\\
+\frac{Y}{2gh}\pd{ddv}{dt^2} &= 3\pd{dv}{dY} + Y\pd{ddv}{dY^2} + X\pd{ddv}{dXdY}.
+\end{align*}
+
+\page[18]{227}28. Mais il est évident que $v$ est une fonction seulement des deux variables $t$ \& $\surd(XX + YY)$, posons donc
+$\surd(XX + YY) = Z$, \& $dv = Mdt + NdZ$; d'où, puisque $dZ = \dfrac{XdX + YdY}{Z}$, nous tirons $\pd{dv}{dt} = M$;
+$\pd{dv}{dX} = \dfrac{NX}{Z}$, \& $\pd{dv}{dY} = \dfrac{NY}{Z}$; \& ensuite $\pd{ddv}{dt^2} = \pd{dM}{dt}$, \&
+\begin{align*}
+\pd{ddv}{dX^2} &= \frac{X}{Z}\pd{dN}{dX} + \frac{N}{Z} - \frac{NXX}{Z^3} = \frac{X}{Z}\pd{dN}{dX} + \frac{NYY}{Z^3},\\
+\pd{ddv}{dXdY} &= \frac{X}{Z}\pd{dN}{dY} - \frac{NXY}{Z^3},\\
+\pd{ddv}{dY^2} &= \frac{Y}{Z}\pd{dN}{dY} + \frac{N}{Z} - \frac{NYY}{Z^3} = \frac{Y}{Z}\pd{dN}{dY} + \frac{NXX}{Z^3}.
+\end{align*}
+Posons $dN = Pdt + QdZ = Pdt + \dfrac{QXdX + QYdY}{Z}$, \& puisque $\pd{dN}{dX} = \dfrac{QX}{Z}$,
+$\pd{dN}{dY} = \dfrac{QY}{Z}$, nous aurons
+\begin{gather*}
+\pd{ddv}{dX^2} = \frac{QXX}{ZZ} + \frac{NYY}{Z^3};\quad \pd{ddv}{dXdY} = \frac{QXY}{ZZ} - \frac{NXY}{Z^3},\\
+\text{\&}\ \pd{ddv}{dY^2} = \frac{QYY}{ZZ} + \frac{NXX}{Z^3}.
+\end{gather*}
+
+29. Ces valeurs étant substituées, nos équations deviendront.
+\begin{align*}
+\frac{X}{2gh}\pd{ddv}{dt^2} &= \frac{3NX}{Z} + QX, \quad \text{\&}\\
+\frac{Y}{2gh}\pd{ddv}{dt^2} &= \frac{3NY}{Z} + QY,
+\end{align*}
+\page[19]{228}%
+\& se reduisent par conséquent à une seule
+\[ \frac{1}{2gh}\pd{ddv}{dt^2} = \frac{3N}{Z} + Q. \]
+Or, puisque $N = \pd{dv}{dZ}$, \& $Q = \pd{dN}{dZ} = \pd{ddv}{dZ^2}$, il s'agit de trouver pour $v$ une telle fonction des
+deux variables $t$ \& $Z$, qui satisfasse à cette équation
+\[ \frac{1}{2gh}\pd{ddv}{dt^2} = \frac{3}{Z}\pd{dv}{dZ} + \pd{ddv}{dZ^2}. \]
+Alors un point quelconque $Z$,\note{In the margin: Fig.~4.} dont la distance au point fixe $A$ est dans l'équilibre $AZ = Z$,
+sera transporté après le tems $= t$ par un espace $Zz = \surd(xx + yy) = vZ$, dont il s'éloignera du point fixe $A$. Si nous
+nommons cet éloignement $Zz = vZ = z$, de sorte que $v = \dfrac{z}{Z}$, nous aurons
+\[ \frac{1}{2gh}\pd{ddz}{dt^2} = -\frac{z}{ZZ} + \frac{1}{Z}\pd{dz}{dZ} + \pd{ddz}{dZ^2}. \]
+
+30. Si cette équation admettoit une telle solution, qu'il fût $z = P\Phi : (Z \pm t\surd 2gh)$, on en concluroit, que la
+propagation des ébranlemens se fit avec la même vitesse, que dans la premiere hypothese, qui seroit par conséquent moindre que
+selon l'expérience. Mais une telle forme substituée pour $z$ ne satisfait point à notre équation, d'où l'on peut conclure, que
+la propagation du son pourroit bien se faire avec une autre vitesse dans cette hypothese. Cependant on n'en sauroit rien
+conclure de positif, avant qu'on soit en état de résoudre généralement cette équation: mais, quoiqu'on en puisse aisément
+assigner plusieurs valeurs particulieres, il ne paroit pas comment on en pourroit déduire la valeur générale. Par cette raison
+on ne sauroit apporter trop de soins à perfectionner la partie de l'Analyse qui s'occupe à résoudre ces sortes d'équations.
+
+\begin{center}\page[20]{229}\textsc{CETTE MEME RECHERCHE}\\
+\textit{pour l'hypothese de trois dimensions.}\end{center}
+
+31. Dans l'état d'équilibre considérons un point quelconque $Z$,\note{In the margin: Fig.~5.} dont la position soit déterminée
+par les trois coordonnées $AX = X$, $XY = Y$, \& $YZ = Z$. Or, après une agitation excitée dans l'air pour un tems donné, ce
+même point ait été transporté en $z$, dont le lieu soit déterminé par de semblables trois coordonnées $Ax = x$, $xy = y$,
+$yz = z$ perpendiculaires entr'elles. Et il est clair que chacune de ces coordonnées sera une certaine fonction des trois
+principales $X$, $Y$, $Z$, qui répondent à l'état d'équilibre; posons donc
+\begin{align*}
+dx &= LdX + MdY + NdZ;\\
+dy &= PdX + QdY + RdZ;\\
+dz &= SdX + TdY + VdZ;
+\end{align*}
+car, quoiqu'elles renferment aussi le tems $t$, je n'en tiens pas encore compte, puisque je rapporte toutes ces recherches au
+même instant.
+
+32. Considérons maintenant dans l'état d'équilibre une pyramide d'air infiniment petite $Z\zeta\eta\theta$, terminée par les
+\sic{quatres}\note{Read \emph{quatre}.} points $Z$, $\zeta$, $\eta$, $\theta$, auxquels répondent les coordonnées, comme il
+suit:
+\begin{center}
+\begin{tabular}{c|lll}
+du point & \multicolumn{3}{c}{les trois coordonnées}\\
+$Z$ & $X$, & $Y$, & $Z$\\
+$\zeta$ & $X + \alpha$, & $Y$, & $Z$\\
+$\eta$ & $X$, & $Y + \beta$, & $Z$\\
+$\theta$ & $X$, & $Y$, & $Z + \gamma$,
+\end{tabular}
+\end{center}
+cette pyramide sera la sixieme partie du parallelepipede formé par les trois côtés $\alpha$, $\beta$, $\gamma$, que je suppose
+infiniment petits. Donc la solidité de cette pyramide sera $= \frac16\alpha\beta\gamma$, dont la densité est supposée $= 1$, \&
+l'élasticité exprimée par la hauteur $h$: en sorte qu'une colonne d'air naturel de cette hauteur, tienne l'élasticité en
+équilibre.
+
+\page[21]{230}33. Qu'après l'agitation cette même pyramide ait été transportée en $z\lambda\mu\nu$, dont les quatre angles seront
+déterminés chacun par les trois coordonnées suivantes:
+\begin{center}
+\begin{tabular}{c|lll}
+du point & \multicolumn{3}{c}{les trois coordonnées}\\
+$z$ & $Ax = x$; & $xy = y$; & $yz = z$\\
+$\lambda$ & $AL = x + L\alpha$; & $Ll = y + P\alpha$; & $l\lambda = z + S\alpha$,\\
+$\mu$ & $AM = x + M\beta$; & $Mm = y + Q\beta$; & $m\mu = z + T\beta$,\\
+$\nu$ & $AN = x + N\gamma$; & $Nn = y + R\gamma$; & $n\nu = z + V\gamma$,
+\end{tabular}
+\end{center}
+Or la solidité de cette pyramide est égale à
+\[ ymnz\mu\nu + ylnz\lambda\nu + lmn\lambda\mu\nu - ylmz\lambda\mu, \]
+\& partant, en prenant la solidité de chaque part
+\[ \left.\begin{array}{l}
++ \frac13yln(yz + l\lambda + n\nu)\\[2pt]
++ \frac13ymn(yz + m\mu + n\nu)\\[2pt]
++ \frac13lmn(l\lambda + m\mu + n\nu)\\[2pt]
+\sic{+} \frac13ylm(yz + l\lambda + m\mu)
+\end{array}\right\} = \begin{array}{l}
++ \sic{\frac23}yln(3z + S\alpha + V\gamma)\\[2pt]
++ \frac13ymn(3z + T\beta + V\gamma)\\[2pt]
++ \frac13lmn(3z + S\alpha + T\beta + V\gamma)\\[2pt]
+\sic{+} \frac13ylm(3z + S\alpha + T\beta)
+\end{array} \footnotemark{} \]\notetext{Read $\frac13$ in the first line on the right, and the sign $-$ before $\frac13ylm$ on both sides, as in the
+formula just before; the reduction which follows supposes both.}
+laquelle expression se réduit à celle-ci.
+\[ -\tfrac13S\alpha \cdot \Delta ymn - \tfrac13T\beta \cdot \Delta yln + \tfrac13V\gamma \cdot \Delta ylm. \]
+
+34. Or les aires de ces triangles se trouvent en sorte:
+\begin{align*}
+\Delta ymn &= \tfrac12xM(\sic{X}y + Mm) + \tfrac12MN(Mm + Nn) - \tfrac12xN(xy + Nn)\footnotemark{}\\
+\Delta yln &= \tfrac12xN(xy + Nn) + \tfrac12LN(Ll + Nn) - \tfrac12xL(xy + Ll)\\
+\Delta ylm &= \tfrac12xM(xy + Mm) + \tfrac12LM(Ll + Mm) - \tfrac12xL(xy + Ll)
+\end{align*}\notetext{Read $xy$ in the first bracket.}
+\& partant les aires de ces triangles seront
+\begin{align*}
+\Delta ymn &= \tfrac12xM(2y + Q\beta) + \tfrac12MN(2y + Q\beta + R\gamma) - \tfrac12xN(2y + R\gamma),\\
+ &\qquad \text{ou } \Delta \sic{ymu} = \tfrac12Q\beta \cdot xN - \tfrac12R\gamma \cdot xM.\footnotemark{}\\
+\Delta yln &= \tfrac12xN(2y + R\gamma) + \tfrac12LN(2y + P\alpha + R\gamma) - \tfrac12xL(2y + P\alpha),\\
+ &\qquad \text{ou } \Delta yln = \tfrac12R\gamma \cdot xL - \tfrac12P\alpha \cdot xN.\\
+\Delta ylm &= \tfrac12xM(2y + Q\beta) + \tfrac12LM(2y + P\alpha + Q\beta) - \tfrac12xL(2y + P\alpha),\\
+ &\qquad \text{ou } \Delta ylm = \tfrac12Q\beta \cdot xL - \tfrac12P\alpha \cdot xM.
+\end{align*}\notetext{Read $\Delta ymn$: a turned n.}
+\page[22]{231}Or $xL = L\alpha$; $xM = M\beta$, \& $xN = N\gamma$. Donc
+\begin{align*}
+\Delta ymn &= \tfrac12NQ\beta\gamma - \tfrac12MR\beta\gamma = \tfrac12\beta\gamma(NQ - MR),\\
+\Delta yln &= \tfrac12LR\alpha\gamma - \tfrac12NP\alpha\gamma = \tfrac12\alpha\gamma(LR - NP),\\
+\Delta ylm &= \tfrac12LQ\alpha\beta - \tfrac12MP\alpha\beta = \tfrac12\alpha\beta(LQ - MP),
+\end{align*}
+
+35. De là nous trouvons la solidité de notre pyramide
+\[ -\tfrac16\alpha\beta\gamma S(NQ - MR) - \tfrac16\alpha\beta\gamma T(LR - NP) + \tfrac16\alpha\beta\gamma V(LQ - MP), \]
+\& partant la densité de l'air y sera:
+\[ \frac{1}{LQV - MPV + MRS - NQS + NPT - LRT}, \]
+\& par conséquent, si nous posons $\Pi$ pour la hauteur qui y mesure l'élasticité, nous aurons:
+\[ \Pi = \frac{h}{LQV - MPV + MRS - \sic{MQS} + NPT - LRT}.\footnotemark{} \]\notetext{Read $NQS$, as just before and in § 36.}
+Cette quantité sera donc aussi une fonction des trois variables $X$, $Y$, $Z$, \& si nous posons
+\[ d\Pi = EdX + FdY + GdZ, \]
+les quantités $E$, $F$, $G$, se détermineront aisément par la différentiation de la valeur de $\Pi$, puisque
+\[ E = \pd{d\Pi}{dX};\quad F = \pd{d\Pi}{dY};\quad G = \pd{d\Pi}{dZ}. \]
+
+36. Si nous concevons dans l'état d'équilibre un point $Z'$ infiniment proche de $Z$, \& déterminé par ces trois coordonnées
+$X + dX$, $Y + dY$, $Z + dZ$, il se trouvera maintenant en $z'$, en sorte que les coordonnées seront
+\begin{align*}
+&x + LdX + MdY + NdZ,\\
+&y + PdX + QdY + RdZ,\\
+&z + SdX + TdY + VdZ.
+\end{align*}
+\page[23]{232}Donc, si la position du point $z'$ infiniment proche de $z$ est donnée par les coordonnées $x + \alpha$,
+$y + \beta$, $z + \gamma$, nous en pourrons trouver le lieu dans l'état d'équilibre. Car, si nous posons pour abréger
+\[ LQV - MPV + MRS - NQS + NPT - LRT = K, \]
+de sorte que $\Pi = \dfrac{h}{K}$, nous aurons
+\begin{align*}
+dX &= \frac{\alpha(QV - RT) + \beta(NT - MV) + \gamma(MR - NQ)}{K}\\
+dY &= \frac{\alpha(RS - PV) + \beta(LV - NS) + \gamma(NP - LR)}{K}\\
+dZ &= \frac{\alpha(PT - QS) + \beta(MS - LT) + \gamma(LQ - MP)}{K}
+\end{align*}
+
+37. De là l'élasticité en $z$ étant $= \dfrac{h}{K} = \Pi$, elle sera en $z' = \Pi + EdX + FdY + GdZ$: donc, si nous posons
+pour abréger,
+\begin{align*}
+E(QV - RT) + F(RS - PV) + G(PT - QS) &= A\\
+E(NT - MV) + F(LV - NS) + G(MS - LT) &= B\\
+E(MR - NQ) + F(NP - LR) + G(LQ - MP) &= C
+\end{align*}
+l'élasticité en $z'$ sera
+\[ \Pi + \frac{A\alpha + B\beta + C\gamma}{K}. \]
+Or la densité en $z$ est $= \dfrac{1}{K}$. Donc, si nous considérons un parallelepipede rectangle infiniment
+petit\note{In the margin: \sic{Fig.~5}. The parallelepiped is in Fig.~6 of the plate.} $zbcd\alpha\beta\gamma\delta$, dont les côtés soyent paralleles à nos trois coordonnées, \&
+que nous nommions $zb = \alpha$, $zc = \beta$, $z\alpha = \gamma$, la solidité de ce parallelepipede sera
+$= \alpha\beta\gamma$, \& la masse d'air qui y est contenue $= \dfrac{\alpha\beta\gamma}{K}$.
+
+\page[24]{233}38. Voyons maintenant les forces dont ce parallelepipede sera sollicité; pour cet effet, cherchons l'élasticité à
+chacun de ses angles, ce qui se fera aisément par les trois coordonnées qui répondent à chacun.
+\begin{center}
+\renewcommand{\arraystretch}{1.9}
+\begin{tabular}{c|lll|l}
+du point & \multicolumn{3}{c|}{les coordonnées} & l'élasticité\\
+$z$ & $x$, & $y$, & $z$ & $\Pi$\\
+$b$ & $x + \alpha$, & $y$, & $z$ & $\Pi + \dfrac{A\alpha}{K}$\\
+$c$ & $x$, & $y + \beta$, & $z$ & $\Pi + \dfrac{B\beta}{K}$\\
+$d$ & $x + \alpha$, & $y + \beta$, & $z$ & $\Pi + \dfrac{A\alpha + B\beta}{K}$\\
+$\alpha$ & $x$, & $y$, & $z + \gamma$ & $\Pi + \dfrac{C\gamma}{K}$\\
+$\beta$ & $x + \alpha$, & $y$, & $z + \gamma$ & $\Pi + \dfrac{A\alpha + C\gamma}{K}$\\
+$\gamma$ & $x$, & $y + \beta$, & $z + \gamma$ & $\Pi + \dfrac{B\beta + C\gamma}{K}$\\
+$\delta$ & $x + \alpha$, & $y + \beta$, & $z + \gamma$ & $\Pi + \dfrac{A\alpha + B\beta + C\gamma}{K}$.
+\end{tabular}
+\end{center}
+
+39. Pour trouver la force, dont le parallelepipede est poussé vers la direction $AX$, considérons les faces $zc\alpha\gamma$ \&
+$bd\beta\delta$, \& nous voyons que toutes les pressions sur la face $bd\beta\delta$ surpassent celles qui agissent sur l'autre
+$zc\alpha\gamma$ de la quantité $\dfrac{A\alpha}{\sic{C}}$.\note{Read $\dfrac{A\alpha}{K}$.} Donc l'aire de chacune de ces deux
+faces étant $= \beta\gamma$, il en résulte une force selon la direction $Ax = -\dfrac{A\alpha\beta\gamma}{K}$. De la même
+maniere les forces
+\page[25]{234}
+qui agissent sur la face $cd\gamma\delta$ surpassent celles qui agissent sur la face $zb\alpha\beta$ de la quantité
+$\dfrac{B\beta}{K}$; donc, l'aire de ces \sic{face}\note{Read \emph{faces}.} étant $= \alpha\gamma$, il en résulte une force
+selon la direction $xy = -\dfrac{B\alpha\beta\gamma}{K}$. Enfin, les forces qui agissent sur la face
+$\alpha\beta\gamma\delta$ surpassent celles qui agissent sur la face $zbcd$ de la quantité $\dfrac{C\gamma}{K}$; donc, l'aire
+de ces faces étant $= \alpha\beta$, il en résulte une force dans la direction $yz = -\dfrac{C\alpha\beta\gamma}{K}$.
+
+40. Après avoir trouvé ces forces selon les directions de nos trois coordonnées, le parallelepipede dont la masse est
+$= \dfrac{\alpha\beta\gamma}{K}$, recevra les accélérations suivantes:
+\begin{align*}
+\pd{ddx}{dt^2} &= -2gA, \quad \text{suivant } Ax,\\
+\pd{ddy}{dt^2} &= -2gB, \quad \text{suivant } xy,\\
+\pd{ddz}{dt^2} &= -2gC, \quad \text{suivant } yz,
+\end{align*}
+où l'on n'a qu'à mettre pour $A$, $B$, $C$, les valeurs supposées ci-dessus. Mais, ici considérant les agitations comme
+extrèmement petites, pour en tenir compte posons
+\[ x = X + p;\quad y = Y + q, \quad \text{\&}\ z = Z + r, \]
+de sorte que $p$, $q$, $r$, soient des quantités quasi infiniment petites: \& partant on aura
+\begin{align*}
+dp &= (L - 1)dX + MdY + NdZ,\\
+dq &= PdX + (Q - 1)dY + RdZ,\\
+dr &= SdX + TdY + (V - 1)dZ.
+\end{align*}
+
+\page[26]{235}41. De là nous aurons à peu près
+\[ L = 1,\ M = 0,\ N = 0,\ P = 0,\ Q = 1,\ R = 0,\ S = 0,\ T = 0,\ V = 1, \]
+donc $K = 1$, entant que nous n'en considérions les différentiels: mais pour la différentiel de $\Pi$, nous aurons:
+\begin{align*}
+E &= \pd{d\Pi}{dX} = -\left(\pd{dL}{dX} + \pd{dQ}{dX} + \pd{dV}{dX}\right)h,\\
+F &= \pd{d\Pi}{dY} = -\left(\pd{dL}{dY} + \pd{dQ}{dY} + \pd{dV}{dY}\right)h,\\
+G &= \pd{d\Pi}{dZ} = -\left(\pd{dL}{dZ} + \pd{dQ}{dZ} + \pd{dV}{dZ}\right)h,
+\end{align*}
+Ensuite nous trouvons:
+\[ A = E;\quad B = F, \quad \text{\&}\ C = G. \]
+\& enfin, pour éliminer les autres lettres, remarquons que
+\[ L = 1 + \pd{dp}{dX};\quad Q = 1 + \pd{dq}{dY};\quad V = 1 + \pd{dr}{dZ}. \]
+\& outre les coordonnées principales $X$, $Y$, $Z$, avec le tems $t$ nous n'aurons que les trois petites quantités $p$, $q$,
+$r$, qui marquent le déplacement de chaque point
+
+42. Substituons donc ces valeurs, \& le mouvement de l'air causé par une agitation quelconque, mais extrèmement petite, sera
+déterminé par les trois équations suivantes:
+\begin{align*}
+\frac{1}{2gh}\pd{ddp}{dt^2} &= \pd{ddp}{dX^2} + \pd{ddq}{dXdY} + \pd{ddr}{dXdZ}\\
+\frac{1}{2gh}\pd{ddq}{dt^2} &= \pd{ddp}{dXdY} + \pd{ddq}{dY^2} + \pd{ddr}{dYdZ}\\
+\frac{1}{2gh}\pd{ddr}{dt^2} &= \pd{ddp}{dXdZ} + \pd{ddq}{dYdZ} + \pd{ddr}{dZ^2}
+\end{align*}
+\page[27]{236}%
+ou bien, si nous posons $\pd{dp}{dX} + \pd{dq}{dY} + \pd{dr}{dZ} = v$, nos équations prendront les formes suivantes,
+\[ \pd{ddp}{dt^2} = 2gh\pd{dv}{dX};\ \pd{ddq}{dt^2} = 2gh\pd{dv}{dY};\ \pd{ddr}{dt^2} = 2gh\pd{dv}{dZ}, \]
+d'où nous concluons
+\[ \frac{1}{2gh}\pd{ddv}{dt^2} = \pd{ddv}{dX^2} + \pd{ddv}{dY^2} + \pd{ddv}{dZ^2}, \]
+où il n'y a qu'une seule variable inconnue $v$.
+
+43. Voilà donc la solution du probleme sur la propagation du son, ayant égard à toutes les dimensions de l'air. Un élément
+d'air, dont le lieu dans l'état d'équilibre est déterminé par les trois coordonnées $X$, $Y$, $Z$, se trouvera après le tems $t$
+dans un lieu déterminé par les coordonnées $X + x$, $Y + y$, $Z + z$, où $x$, $y$, $z$, sont telles fonctions des quatre
+variables $X$, $Y$, $Z$, \& $t$, dont la nature est exprimée par les équations suivantes:
+\begin{align*}
+\frac{1}{2gh}\pd{ddx}{dt^2} &= \pd{ddx}{dX^2} + \pd{ddy}{dXdY} + \pd{ddz}{dXdZ}\\
+\frac{1}{2gh}\pd{ddy}{dt^2} &= \pd{ddx}{dXdY} + \pd{ddy}{dY^2} + \pd{ddz}{dYdZ}\\
+\frac{1}{2gh}\pd{ddz}{dt^2} &= \pd{ddx}{dXdZ} + \pd{ddy}{dYdZ} + \pd{ddz}{dZ^2}.
+\end{align*}
+ou bien, posant $\pd{dx}{dX} + \pd{dy}{dY} + \pd{dz}{dZ} = v$, on aura
+\begin{gather*}
+\pd{ddx}{dt^2} = 2gh\pd{dv}{dX};\quad \pd{ddy}{dt^2} = 2gh\pd{dv}{dY};\quad \pd{ddz}{dt^2} = 2gh\pd{dv}{dZ},\\
+\text{\&}\ \frac{1}{2gh}\pd{ddv}{dt^2} = \pd{ddv}{dX^2} + \pd{ddv}{dY^2} + \pd{ddv}{dZ^2}.
+\end{gather*}
+
+\page[28]{237}44. Il n'est pas difficile de trouver une infinité de solutions particulieres, on n'a qu'à poser
+\begin{align*}
+x &= A\Phi(\alpha t + \beta X + \gamma Y + \delta Z)\\
+y &= B\Phi(\alpha t + \beta X + \gamma Y + \delta Z)\\
+z &= C\Phi(\alpha t + \beta X + \gamma Y + \delta Z),
+\end{align*}
+\& l'on obtiendra les égalités suivantes:
+\begin{align*}
+\frac{A\alpha\alpha}{2gh} &= A\beta\beta + B\beta\gamma + C\beta\delta = \beta(A\beta + B\gamma + C\delta)\\
+\frac{B\alpha\alpha}{2gh} &= A\beta\gamma + B\gamma\gamma + C\gamma\delta = \gamma(A\beta + B\gamma + C\delta)\\
+\frac{C\alpha\alpha}{2gh} &= A\beta\delta + B\gamma\delta + C\delta\delta = \delta(A\beta + B\gamma + C\delta),
+\end{align*}
+d'où il s'ensuit $A = \beta$, $B = \gamma$, $C = \delta$, \&
+\[ \alpha = \surd 2gh(\beta\beta + \gamma\gamma + \delta\delta). \]
+Or on peut prendre à volonté les trois nombres $\beta$, $\gamma$, $\delta$, \& partant on aura une infinité de pareilles
+fonctions qui étant ajoutées ensemble donneront des valeurs convenables pour les inconnues $x$, $y$, $z$.
+
+45. Tirons de là le cas, où les agitations partant d'un point $A$ se répandent en tout sens également. Alors on aura:
+$x = Xs$; $y = Ys$; $z = Zs$, \& $\sic{t}$\note{Read $s$.} sera une fonction des deux quantités $t$ \& $\surd(XX + YY + ZZ)$.
+Posons $V = \surd(XX + YY + ZZ)$, de sorte que $V$ marque la distance du point $Z$ au centre $A$ dans l'état d'équilibre: \&
+puisque $ds = dt\pd{ds}{dt} + dV\pd{ds}{dV}$, ou bien
+\[ ds = dt\pd{ds}{dt} + \frac{XdX}{V}\pd{ds}{dV} + \frac{YdY}{V}\pd{ds}{dV} + \frac{ZdZ}{V}\pd{ds}{dV}, \]
+\page[29]{238}%
+nous aurons:
+\begin{gather*}
+\pd{dx}{dX} = s + \frac{XX}{V}\pd{ds}{dV};\quad \pd{dy}{dY} = s + \frac{YY}{V}\pd{ds}{dV};\\
+\pd{dz}{dZ} = s + \frac{ZZ}{V}\pd{ds}{dV},\\
+\text{donc } \pd{dx}{dX} + \pd{dy}{dY} + \pd{dz}{dZ} = 3s + V\pd{ds}{dV}.
+\end{gather*}
+Maintenant, ayant $\pd{ds}{dX} = \dfrac{X}{V}\pd{ds}{dV}$; $\pd{dV}{dX} = \dfrac{X}{V}$, \&
+$\pd{dds}{dVdX} = \dfrac{X}{V}\pd{dds}{dV^2}$; car, puisque en général $\pd{du}{dX} = \dfrac{X}{V}\pd{du}{dV}$, posant
+$u = \pd{ds}{dV}$, nous aurons $\pd{dds}{dXdV} = \dfrac{X}{V}\pd{dds}{dV^2}$, la premiere équation sera
+\[ \frac{X}{2gh}\pd{dds}{dt^2} = \frac{3X}{V}\pd{ds}{dV} + \frac{X}{V}\pd{ds}{dV} + X\pd{dds}{dV^2}, \]
+ou bien $\dfrac{1}{2gh}\pd{dds}{dt^2} = \dfrac{4}{V}\pd{ds}{dV} + \pd{dds}{dV^2}$, \& à cette même équation aussi les autres
+conduiront.
+
+46. Le point $Z$ s'éloignera directement du centre par le petit intervalle $s\surd(XX + YY + ZZ) = Vs$: donc, si nous posons
+cet intervalle $Vs = u$, à cause de $s = \dfrac{u}{V}$, nous aurons
+\begin{gather*}
+\pd{dds}{dt^2} = \frac{1}{V}\pd{ddu}{dt^2};\quad \pd{ds}{dV} = -\frac{u}{VV} + \frac{1}{V}\pd{du}{dV},\\
+\text{\&}\ \pd{dds}{dV^2} = \frac{2u}{V^3} \sic{+} \frac{2}{VV}\pd{du}{dV} + \frac{1}{V}\pd{ddu}{dV^2},\footnotemark{}
+\end{gather*}\notetext{Read
+$- \frac{2}{VV}\pd{du}{dV}$; the equation which follows is right, and supposes the minus sign.}
+\page[30]{239}
+d'où l'intervalle du déplacement $u$ sera exprimé par cette équation.
+\[ \frac{1}{2gh}\pd{ddu}{dt^2} = -\frac{2u}{VV} + \frac{2}{V}\pd{du}{dV} + \pd{ddu}{dV^2}. \]
+C'est donc de la résolution de cette équation, que dépend la propagation du son par l'air étendu en tout sens. Puisque cette
+équation est différente de celle que nous avons trouvée pour le cas de deux dimensions, la propagation du son sera aussi
+différente.\note{The velocity is not: the equation is satisfied by $u = \frac{1}{V}\Phi'(V \pm t\surd 2gh) -
+\frac{1}{VV}\Phi(V \pm t\surd 2gh)$, whatever the function $\Phi$, so that here too the disturbance advances by $\surd 2gh$ in a
+second. Euler returns to this equation in E307.}
+
+47. Or pour trouver une solution générale de nos formules du §. 43. qu'on prenne
+\begin{align*}
+&O\ \text{ fonction quelconque de } \alpha X + \beta Y + \gamma Z \pm t\surd 2gh(\alpha\alpha + \beta\beta + \gamma\gamma)\\
+&O'\text{ fonction quelconque de } \alpha'X + \beta'Y + \gamma'Z \pm t\surd 2gh(\alpha'\alpha' + \beta'\beta' + \gamma'\gamma')\\
+&O''\text{ fonction quelconque de } \alpha''X + \beta''Y + \gamma''Z \pm t\surd 2gh(\alpha''\alpha'' + \beta''\beta''
+ + \gamma''\gamma'')\\
+&\qquad\qquad\qquad \etc
+\end{align*}
+en augmentant le nombre de telles fonctions à l'infini, puisque $\alpha$, $\beta$, $\gamma$, $\alpha'$, $\beta'$, $\gamma'$, \&c.
+sont des nombres arbitraires. Ensuite soient $L$, $M$, $N$, $P$, $Q$, $R$, des fonctions quelconques des trois variables $X$,
+$Y$, $Z$, sans qu'elles renferment le tems $t$: \& on aura les valeurs suivantes pour les variables cherchées $x$, $y$, $z$.
+\begin{align*}
+x &= \alpha O + \alpha'O' + \alpha''O''\ \etc + t\pd{dd(L - M)}{dYdZ} + \pd{dd(P - Q)}{dYdZ}\\
+y &= \beta O + \beta'O' + \beta''O''\ \etc + t\pd{dd(M - N)}{dXdZ} + \pd{dd(Q - R)}{dXdZ}\\
+z &= \gamma O + \gamma'O' + \gamma''O''\ \etc + t\pd{dd(N - L)}{dXdY} + \pd{dd(R - P)}{dXdY}
+\end{align*}
+\page[31]{240}%
+d'où l'on connoitra aussi les vitesses $\pd{dx}{dt}$, $\pd{dy}{dt}$, $\pd{dz}{dt}$, de chaque particule d'air, pour chaque
+moment.
+
+48. Posant ensuite $t = 0$, on aura l'état où l'air se trouve immédiatement après la premiere agitation, qui lui aura été
+imprimée; les formules que nous venons de trouver, marqueront pour cet instant tant les trois déplacemens $x$, $y$, $z$,
+arrivés à chaque particule d'air, que les trois vitesses qui leur auront été imprimées: c'est en quoi consiste l'état initial.
+Or, cet état étant donné, il s'agit de déterminer convenablement toutes les fonctions $O$, $O'$, $O''$, \&c. avec leurs nombres
+respectifs $\alpha$, $\beta$, $\gamma$; $\alpha'$, $\beta'$, $\gamma'$; $\alpha''$, $\beta''$, $\gamma''$; \&c. de même que les
+fonctions $L$, $M$, $N$; $P$, $Q$, $R$, pour que l'état initial qui en résulte, convienne précisément avec celui qui est
+proposé. Mais c'est ici qu'on rencontre la plus grande difficulté, \& il est encore fort douteux, si nos formules, quoiqu'on
+augmente leurs membres à l'infini, s'étendent à tous les cas possibles: du moins seroit-il fort à souhaiter, qu'on trouvât
+moyen de les représenter sous une forme finie \& plus commode.
+
+\begin{center}\rule{4cm}{0.4pt}\end{center}
+
+\begin{otherlanguage}{english}
+\figureplace{Mem. de l'Acad. 1759, Pl.~6, pag.~240 (PDF p.~32), figures 1 to 4}
+\figureplace{Fig.~1: axis $AE$ with $X$, $L$, $x$, $m$, $l$; ordinates bearing the small triangle $YPQ$ with the point $Y'$, and the
+displaced triangle $ypq$ with the point $y'$}
+\figureplace{Fig.~2: axis from $A$ with $X$, $x$, $l$; ordinate $XY$, and the small rectangle $yprq$ upon $xl$}
+\figureplace{Fig.~3: lines $BC$ and $DE$ crossing at $A$, with their parallels $QPR$, $Q'P'R'$, $MLM'$, $NL'N'$; close to each, dotted,
+its displaced position in small letters}
+\figureplace{Fig.~4: $AE$ and the radius $AZz$; full arc $ZC$ and dotted arc $zc$ about $A$}
+\figureplace{Mem. de l'Acad. 1759, Pl.~7, pag.~240 (PDF p.~33), figures 5 and 6}
+\figureplace{Fig.~5: axis $AE$ with $X$, $F$, $x$, $M$, $N$, $L$; the pyramid $Z\zeta\eta\theta$ over $Yfg$, with the point $Z'$, and the
+displaced pyramid $z\lambda\mu\nu$ over $ylmn$, with the point $z'$}
+\figureplace{Fig.~6: axis from $A$ with $x$, $O$; the parallelepiped $zbcd\alpha\beta\gamma\delta$ over the rectangle $YBDC$}
+\end{otherlanguage}
+\end{document}
