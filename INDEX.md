@@ -85,6 +85,7 @@
 | [113](transcripts/E113/E113.tex) | Méthode pour trouver les vrais momens tant des nouvelles que des pleines lunes | Mémoires de l'académie des sciences de Berlin 3 (1749) | 154–173 | Claude (API), 2026-12-22 | 26 | 13 |
 | [114](transcripts/E114/E114.tex) | Méthode de trouver le vrai lieu géocentrique de la lune par l'observation de l'occultation d'une étoile fixe | Mém. Acad. Berlin 3 (1749) | 174–177 | Claude, 2026-12-22 | 4 | 0 |
 | [115](transcripts/E115/E115.tex) | Méthode de déterminer la longitude des lieux par l'observation d'occultations des étoiles fixes par la lune | Mém. Acad. Berlin 3 (1749) | 178–179 | Claude, 2026-12-22 | 2 | 0 |
+| [116](transcripts/E116/E116.tex) | Mémoire sur la force des rames | Mém. Acad. Berlin 3 (1749) | 180–213 | Claude, 2026-12-24 | 29 | 1 |
 | [117](transcripts/E117/E117.tex) | Réflexions sur la dernière éclipse du Soliel du 25 julliet a. 1748 | Mémoires de l'académie des sciences de Berlin 3 (1749) | 250–273 | Claude (API), 2026-12-22 | 20 | 3 |
 | [118](transcripts/E118/E118.tex) | Sur la perfection des verres objectfs des lunettes | Mémoires de l'académie des sciences de Berlin 3 (1749) | 274–296 | Claude (API), 2026-12-22 | 19 | 2 |
 | [119](transcripts/E119/E119.tex) | De vibratione chordarum exercitatio | Nova Acta Erud. (1749) | 512–527 | Claude, 2026-12-22 | 8 | 1 |
@@ -145,6 +146,7 @@
 | [199](transcripts/E199/E199.tex) | Examen de la dissertation de M. le Professeur Koenig, insérée dans les actes de Leipzig, pour le mois de mars 1751 | Dissertatio de principio minimae actionis (1753) | 219–245 | Claude (API), 2026-12-22 | 16 | 0 |
 | [200](transcripts/E200/E200.tex) | Essay d'une démonstration métaphysique du principe général de l'equilibre | Mémoires de l'académie des sciences de Berlin 7 (1753) | 246–254 | Claude (API), 2026-12-22 | 5 | 0 |
 | [201](transcripts/E201/E201.tex) | Calcul de la probabilité dans le jeu de rencontre | Mémoires de l'académie des sciences de Berlin 7 (1753) | 255–270 | Claude (API), 2026-12-22 | 10 | 3 |
+| [202](transcripts/E202/E202.tex) | Application de la machine hydraulique de M. Segner à toutes sortes d’ouvrages et de ses avantages sur les autres machines hydrauliques dont on se sert ordinairement | Mém. Acad. Berlin 7 (1753) | 271–304 | Claude, 2026-12-24 | 18 | 1 |
 | [203](transcripts/E203/E203.tex) | Recherche sur une nouvelle manière d'élever de l'eau proposée par M. de Mour | Mém. Acad. Berlin 7 (1753) | 305–330 | Claude, 2026-12-24 | 24 | 6 |
 | [204](transcripts/E204/E204.tex) | Extract of a Letter from Professor Euler, of Berlin, to the Rev. Mr. Caspar Wetstein | Phil. Trans. 47 (1753) | 263–264 | Claude, 2026-12-22 | 2 | 0 |
 | [206](transcripts/E206/E206.tex) | Sur le mouvement de l'eau par des tuyaux de conduite | Mém. Acad. Berlin 8 (1754) | 111–148 | Claude, 2026-12-24 | 15 | 0 |
