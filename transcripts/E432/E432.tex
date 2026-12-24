@@ -1,0 +1,830 @@
+% Transcription — Leonhard Euler, E432, « Exercitationes analyticae », Novi Commentarii academiae scientiarum Petropolitanae 17
+% (1772, publ. 1773), pp. 173–204; Opera Omnia I.15, pp. 131–167.
+% From the scan of the original printing: Euler Archive,
+% https://scholarlycommons.pacific.edu/euler-works/432/ (archives/E432.pdf, 32 PDF pages: PDF p. n = p. n+172; none missing;
+% p. 192 is numbered 291 in the print).
+% Pass: Claude, 2026-12-24 — first pass, unchecked against the scan by a human.
+% Normalised: long s; the printer's -+ as +; words broken across lines and pages joined; capital letters of quantities, upright
+% in the print, set in italics; the curled beta (the print has both forms) set as beta; brackets one inside the other as printed.
+% Scan: 1 bit, 200 dpi; in the small fractions 2, 3, 5 and 8 are often filled in. Where the shape allows the figure which the law
+% of the series requires (p. 173, exponents and denominators; pp. 182, 187), that figure is given without a mark.
+% Checked with sympy (exact) or mpmath (25 digits): the sums of §§. 1, 5, 7, 8; every formula for Z (§§. 8–20: all give
+% 0,21313919940875 once the misprints are put right) and its value as an integral (§. 21); S(1) … S(7); the differential
+% equations and their integrals (§§. 24–39); the tables of §§. 27–32; the integral formula of §. 41 against §. 42.
+% Not checked: the metadata beyond the scan and the page of the Euler Archive; the Opera Omnia text.
+% Slip that seems Euler's own (or a misreading of his hand kept three times over):
+% – p. 203, §. 41: dz = -2dy(2-yy)^(n-1/2), and the same exponent in the integral for s; it has to be n-5/2. For n = 4, a = 3/10
+%   the printed quotient is 1,12182, against 1,216515 for the right exponent and for the algebraic value of §. 42.
+% Numbers a little out: p. 176, 0,380317 and 1,689665 (exact 0,3801048 and 1,6887612).
+% Misprints kept with sic, with a note: pp. 174, 176, 177, 179–182, 184–187, 189–193, 195, 200–203. Noted without sic: pp. 181, 185, 186, 189, 192, 196.
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\enestrom{432}
+\worktitle{Exercitationes analyticae}
+\source{Novi Commentarii academiae scientiarum Petropolitanae 17 (1773)}
+\pages{173}{204}
+\newcommand{\cosp}{\mathop{\text{cos.}}\nolimits}
+\newcommand{\sinp}{\mathop{\text{sin.}}\nolimits}
+\newcommand{\tangp}{\mathop{\text{tang.}}\nolimits}
+\raggedbottom\vfuzz=1pt
+\allowdisplaybreaks
+\emergencystretch=2.5em
+\begin{document}
+\page[1]{173}\begin{center}
+{\LARGE EXERCITATIONES}\\[4pt]
+{\LARGE ANALYTICAE.}\\[6pt]
+{\large Auctore}\\[3pt]
+{\large \textit{L.\ EVLERO.}}
+\end{center}
+
+\begin{center}1.\end{center}
+
+\noindent NOn parum notatu digna videtur relatio, quam inter summas harum serierum diuergentium
+\[ 1-2^m+3^m-4^m+5^m-\text{etc.} \]
+et istarum conuergentium
+\[ 1+\frac{1}{3^n}+\frac{1}{5^n}+\frac{1}{7^n}+\frac{1}{9^n}+\text{etc.} \]
+intercedere olim obseruaui, et quae ita se habet:
+\begin{align*}
+1-2^0+3^0-4^0+\text{etc.}&=\tfrac{1}{2}\\
+1-2^1+3^1-4^1+\text{etc.}&=\tfrac{1}{4}=+\tfrac{2\cdot1}{\pi^2}(1+\tfrac{1}{3^2}+\tfrac{1}{5^2}+\tfrac{1}{7^2}+\text{etc.})\\
+1-2^2+3^2-4^2+\text{etc.}&=\tfrac{0}{8}\\
+1-2^3+3^3-4^3+\text{etc.}&=-\tfrac{2}{16}=-\tfrac{2\cdot1\cdot2\cdot3}{\pi^4}(1+\tfrac{1}{3^4}+\tfrac{1}{5^4}+\tfrac{1}{7^4}+\text{etc.})\\
+1-2^4+3^4-4^4+\text{etc.}&=\tfrac{0}{32}\\
+1-2^5+3^5-4^5+\text{etc.}&=\tfrac{16}{64}=+\tfrac{2\cdot1\cdot2\cdot3\cdot4\cdot5}{\pi^6}(1+\tfrac{1}{3^6}+\tfrac{1}{5^6}+\tfrac{1}{7^6}+\text{etc.})\\
+1-2^6+3^6-4^6+\text{etc.}&=\tfrac{0}{128}\\
+1-2^7+3^7-4^7+\text{etc.}&=-\tfrac{272}{256}=-\tfrac{2\cdot1\cdot2\cdots7}{\pi^8}(1+\tfrac{1}{3^8}+\tfrac{1}{5^8}+\tfrac{1}{7^8}+\text{etc.})\\
+1-2^8+3^8-4^8+\text{etc.}&=\tfrac{0}{512}\\
+1-2^9+3^9-4^9+\text{etc.}&=\tfrac{7936}{1024}=+\tfrac{2\cdot1\cdot2\cdots9}{\pi^{10}}(1+\tfrac{1}{3^{10}}+\tfrac{1}{5^{10}}+\tfrac{1}{7^{10}}+\text{etc.})
+\end{align*}
+\page[2]{174}vbi $\pi$ denotat peripheriam circuli, cuius diameter $=1$.
+
+2. Hinc concludere licet, in genere inter has series infinitas
+\[ 1-2^{n-1}+3^{n-1}-4^{n-1}+\text{etc. et }1+\frac{1}{3^n}+\frac{1}{5^n}+\text{\sic{$\dfrac{1}{6^n}$}}+\text{etc.} \]
+huiusmodi\note{In the second series read $\frac{1}{7^n}$ for $\frac{1}{6^n}$.} relationem locum habere, vt sit
+\begin{align*}
+&1-2^{n-1}+3^{n-1}-4^{n-1}+\text{etc.}\\
+&\quad=\frac{2\cdot1\cdot2\cdot3\cdots(n-1)}{\pi^n}\,N\,\Bigl(1+\frac{1}{3^n}+\frac{1}{5^n}+\frac{1}{7^n}+\text{etc.}\Bigr)
+\end{align*}
+vbi quidem nouimus, quoties $n$ fuerit numerus impar excepto casu $n=1$, fore $N=0$; quoties autem sit $n$ numerus par, esse $N$
+vel $+1$ vel $-1$. Scilicet si sit $n$ numerus impariter par formae $4m+2$, erit $N=+1$, sin autem $n$ numerus pariter par formae
+$4m$, erit $N=-1$. Vnde cuiusmodi functio $N$ sit ipsius $n$ haud difficulter coniicere licebit; cum
+\[ \begin{array}{l@{\;}r*{11}{@{\,,\;}r}@{\;}l}
+\text{si }n=&2&3&4&5&6&7&8&9&10&11&12&13&\text{etc.}\\
+\text{sit }N=&+1&0&-1&0&+1&0&-1&0&+1&0&-1&0&\text{etc.}
+\end{array} \]
+
+3. Neque etiam, si rem attentius perpendamus, casus $n=1$ huic legi aduersatur, qua fieri debet $N=0$; nihil enim impedit, quo
+minus hanc aequalitatem admittamus:
+\[ 1-2^0+3^0-4^0+\text{etc.}=\tfrac{2}{\pi}\,0\,(1+\tfrac13+\tfrac15+\tfrac17+\tfrac19+\text{etc.}) \]
+quandoquidem seriei
+\[ 1+\tfrac13+\tfrac15+\tfrac17+\text{etc.} \]
+\page[3]{175}summa est infinita, vnde vtique fieri potest $\frac{2}{\pi}\cdot0\,\infty=\frac12$ seu summae seriei
+\[ 1-1+1-1+\text{etc.} \]
+Quamobrem sine vlla exceptione
+\[ \begin{array}{r@{\;}r*{8}{@{\,,\;}r}@{\;}l}
+\text{si fuerit }n=&1&2&3&4&5&6&7&8&9&\text{etc.}\\
+\text{erit }N=&0&+1&0&-1&0&+1&0&-1&0&\text{etc.}
+\end{array} \]
+cui quidem legi innumerae formulae pro $N$ assumendae satisfacere possunt. Verum dubitare non licet, quin simplicissima maximeque
+naturalis hic locum inueniat, quae est $N=\cosp\frac{n-2}{2}\pi$, denotante hic $\pi$ angulum duobus rectis aequalem, quoniam sinus
+totus $=1$ assumitur, vt $\pi$ sit semicircumferentia circuli.
+
+4. Admissa ergo hac coniectura, habebimus in genere:
+\begin{align*}
+1-2^{n-1}+3^{n-1}-4^{n-1}+\text{etc.}={}&2\cosp\frac{n-2}{2}\pi\cdot\frac{1\cdot2\cdot3\cdots(n-1)}{\pi^n}\\
+&\Bigl(1+\frac{1}{3^n}+\frac{1}{5^n}+\text{etc.}\Bigr)
+\end{align*}
+siue conuertendo:
+\begin{align*}
+1+\frac{1}{3^n}+\frac{1}{5^n}+\frac{1}{7^n}+\text{etc.}={}&\frac{1}{2\cosp\frac{n-2}{2}\pi}\cdot\frac{\pi^n}{1\cdot2\cdot3\cdots(n-1)}\\
+&(1-2^{n-1}+3^{n-1}-4^{n-1}+\text{etc.})
+\end{align*}
+atque ex praecedentibus manifestum est, hanc aequalitatem reuera consistere quoties fuerit $n$ numerus par, neque etiam a veritate
+discedere casibus, quibus $n$ est numerus impar. Quare si ea vera sit pro \page[4]{176}casibus, quibus $n$ est numerus fractus,
+formulae $1\cdot2\cdot3\cdots(n-1)$ valores per interpolationem assignari debent, qui quidem pro semissibus ita se habent:
+\[ \begin{array}{l@{\;}l@{\;}l@{\;}l@{\;}l@{\;}l@{\;}l}
+\text{si }n-1=&\frac12,&\frac32,&\frac52,&\frac72,&\frac92,&\text{etc.}\\[4pt]
+\text{sunt}&\frac12\surd\pi;&\frac{1\cdot3}{2\cdot2}\surd\pi;&\frac{1\cdot3\cdot5}{2\cdot2\cdot2}\surd\pi;&
+\frac{1\cdot3\cdot5\cdot7}{2\cdot2\cdot2\cdot2}\surd\pi;&\frac{1\cdot3\cdot5\cdot7\cdot9}{2\cdot2\cdot2\cdot2\cdot2}\surd\pi&\text{etc.}\\[4pt]
+\text{et }\cosp\frac{(n-2)\pi}{2}=&\frac{1}{\surd2};&\frac{1}{\surd2};&-\frac{1}{\surd2};&-\frac{1}{\surd2};&+\frac{1}{\surd2}.
+\end{array} \]
+
+5. Pro his ergo casibus habebimus:
+\begin{align*}
+1+\tfrac{1}{3\surd3}+\tfrac{1}{5\surd5}+\tfrac{1}{7\surd7}+\text{etc.}&=+\tfrac{\surd2}{1}\,\pi\,(1-\surd2+\surd3-\surd4\,\text{\sic{$-$}}\,\surd5-\text{etc.})\\
+1+\tfrac{1}{3^2\surd3}+\tfrac{1}{5^2\surd5}+\tfrac{1}{7^2\surd7}+\text{etc.}&=+\tfrac{2\surd2}{1\cdot3}\,\pi^2(1-2\surd2+3\surd3-4\surd4+\text{etc.})\\
+1+\tfrac{1}{3^3\surd3}+\tfrac{1}{5^3\surd5}+\tfrac{1}{7^3\surd7}+\text{etc.}&=-\tfrac{4\surd2}{1\cdot3\cdot5}\,\pi^3(1-2^2\surd2+3^2\surd3-4^2\surd4+\text{etc.})\\
+1+\tfrac{1}{3^4\surd3}+\tfrac{1}{5^4\surd5}+\tfrac{1}{7^4\surd7}+\text{etc.}&=-\tfrac{8\surd2}{1\cdot3\cdot5\cdot7}\,\pi^4(1-2^3\surd2+3^3\surd3-4^3\surd4+\text{etc.})\\
+1+\tfrac{1}{3^5\surd3}+\tfrac{1}{5^5\surd5}+\tfrac{1}{7^5\surd7}+\text{etc.}&=+\tfrac{16\surd2}{1\cdot3\cdot5\cdot7\cdot9}\,\pi^5(1-2^4\surd2+3^4\surd3-4^4\surd4+\text{etc.})\\
+&\text{etc.}
+\end{align*}
+quae\note{In the first line read $+\surd5$, as below.} aequalitates, an absolute sint verae, pertinaciter asseuerare non ausim;
+scrutari ergo conuenit, num seriebus per approximationem summatis satisfiat; ac pro prima quidem colligimus
+\[ 1-\surd2+\surd3-\surd4+\surd5-\text{etc.}=0,380317\text{ proxime} \]
+qui numerus per $\pi\surd2$ \sic{multiplicatur}\note{Read \emph{multiplicatus}. The sum of the first series is $0,380105$ (more exactly $0,3801048$), and its product by $\pi\surd2$, as well as the sum of the second, $1,688761$: the numbers of the print are both a little too great, and $0,380317$ gives $1,689704$, not $1,689665$.} dat $1,689665$, cui summa seriei
+\[ 1+\tfrac{1}{3\surd3}+\tfrac{1}{5\surd5}+\tfrac{1}{7\surd7}\text{ etc.} \]
+proxime aequalis deprehenditur.
+
+6. Quoniam autem numeris imparibus pro $n$ accipiendis hinc nihil concludi posse videtur, propterea \page[5]{177}quod alterum membrum
+nostrae aequationis abit in $\frac00$; vt hos valores inuestigemus, pro $n$ ponamus numerum infinite parum excedentem numerum integrum,
+seu scribamus $n+\omega$ loco $n$, denotante $\omega$ fractionem infinite paruam; atque habebimus:
+\begin{align*}
+1+\frac{1}{3^{n+\omega}}+\frac{1}{5^{n+\omega}}+\frac{1}{7^{n+\omega}}+\text{etc.}={}&
+\frac{1}{2\cosp\frac{n-2+\omega}{\text{\sic{$n$}}}\pi}\cdot\frac{\pi^{n+\omega}}{1\cdot2\cdots(n-1+\omega)}\\
+&(1-2^{n-1+\omega}+3^{n-1+\omega}-4^{n-1+\omega}+\text{etc.})
+\end{align*}
+Hic\note{In the argument of the cosine read $\frac{n-2+\omega}{2}$, as below.} igitur primo obseruo esse
+\[ \frac{1}{a^{n+\omega}}=a^{-n-\omega}=a^{-n}(1-\omega\,la) \]
+vbi logarithmi naturales seu hyperbolici sunt intelligendi, ita vt sit
+\[ \frac{1}{a^{n+\omega}}=\frac{1}{a^n}-\frac{\omega\,la}{a^n}. \]
+Simili modo erit
+\[ a^{n-1+\omega}=a^{n-1}+a^{n-1}\omega\,la\text{, et }\pi^{n+\omega}=\pi^n(1+\omega\,l\pi): \]
+tum vero fit
+\[ \cosp\tfrac{n-2+\omega}{2}\pi=\cosp\tfrac{n-2}{2}\pi-\tfrac12\omega\pi\sinp\tfrac{n-2}{2}\pi. \]
+Denique cum ostenderim olim formulae $1\cdot2\cdots(n-1+\omega)$ valorem casu $n=1$ esse $=1-0,57721566\,\omega$, si scribamus
+breuitatis gratia $\lambda=\sic{0,577216649015325}$\note{Read $0,5772156649015325$: a figure 5 has dropped out.} sumendo
+\[ {\setlength{\arraycolsep}{1.5pt}\begin{array}{@{}lllllll@{}}
+&n=1;&2;&3;&4;&5&\text{etc.}\\
+\text{fit}&1.2\cdots(n\!-\!1\!+\!\omega)=1-\lambda\omega;&1+(1\!-\!\lambda)\omega;&2+(3\!-\!2\lambda)\omega;&6+(11\!-\!6\lambda)\omega;&24+(50\!-\!24\lambda)\omega&\text{etc.}
+\end{array}} \]
+
+7. Consideremus hinc potissimum casum $n=3$, quandoquidem haec series
+\[ 1+\tfrac{1}{3^3}+\tfrac{1}{5^3}+\tfrac{1}{7^3}+\text{etc.} \]
+\page[6]{178}ita est comparata, vt omnes adhuc labores ad eius summam inuestigandam frustra suscepti sint. Cum igitur sit
+$\cosp\frac{n-2}{2}\pi=0$ et $\sinp\frac{n-2}{2}\pi=1$, nostra aequatio hanc induet formam:
+\[ \left.\begin{array}{r}1+\frac{1}{3^3}+\frac{1}{5^3}+\frac{1}{7^3}+\text{etc}\\[3pt]
+-\omega(l1+\frac{l3}{3^3}+\frac{l5}{5^3}+\frac{l7}{7^3}+\text{etc.}\end{array}\right\}
+=\frac{-1}{\pi\omega}\cdot\frac{\pi^3(1+\omega\,l\pi)}{2+(3-2\lambda)\omega}
+\left\{\begin{array}{r}1-2^2+3^2-4^2+\text{etc.}\\[3pt]
+-\omega(2^2l2-3^2l3+4^2l4-\text{etc.})\end{array}\right\} \]
+Verum quia
+\[ 1-2^2+3^2-4^2+\text{etc.}=0, \]
+posito $\omega=0$, habebimus
+\[ 1+\tfrac{1}{3^3}+\tfrac{1}{5^3}+\tfrac{1}{7^3}+\text{etc.}=\tfrac12\pi^2(2^2l2-3^2l3+4^2l4-5^2l5+\text{etc.}) \]
+sicque ad scopum pertingeremus, si huius seriei logarithmicae
+\[ 2^2l2-3^2l3+4^2l4-5^2l5+\text{etc.} \]
+summam assignare liceret. Simili autem modo pro reliquis potestatibus reperitur
+\begin{align*}
+1+\tfrac{1}{3^5}+\tfrac{1}{5^5}+\tfrac{1}{7^5}+\text{etc.}&=\tfrac{-\pi^4}{1\cdot2\cdot3\cdot4}(2^4l2-3^4l3+4^4l4-5^4l5+\text{etc.})\\
+1+\tfrac{1}{3^7}+\tfrac{1}{5^7}+\tfrac{1}{7^7}+\text{etc.}&=\tfrac{+\pi^6}{1\cdot2\cdots6}(2^6l2-3^6l3+4^6l4-5^6l5+\text{etc.})\\
+1+\tfrac{1}{3^9}+\tfrac{1}{5^9}+\tfrac{1}{7^9}+\text{etc.}&=\tfrac{-\pi^8}{1\cdot2\cdots8}(2^8l2-3^8l3+4^8l4-5^8l5+\text{etc.})
+\end{align*}
+
+8. Proposita ergo nobis sit haec series infinita:
+\[ 2^2l2-3^2l3+4^2l4-5^2l5+6^2l6-7^2l7+\text{etc.}=Z \]
+vt fiat $1+\frac{1}{3^3}+\frac{1}{5^3}+\frac{1}{7^3}+\text{etc.}=\frac12\pi\pi Z$, et quo minus de eius summa desperemus, notetur esse
+\[ l2-l3+l4-l5+l6-\text{etc.}=\tfrac12l\tfrac{\pi}{2}. \]
+\page[7]{179}Illa autem series $Z$ in plures formas transmutari potest, veluti
+\begin{align*}
+Z={}&l2-3\,l\tfrac32+6\,l\tfrac43-10\,l\tfrac54+15\,l\tfrac65-21\,l\tfrac76+\text{etc. et}\\
+Z={}&l\tfrac{2\cdot2}{1\cdot3}+4\,l\tfrac{4\cdot4}{3\cdot5}+9\,l\tfrac{6\cdot6}{5\cdot7}+16\,l\tfrac{8\cdot8}{7\cdot9}+25\,l\tfrac{10\cdot10}{9\cdot11}\text{ etc.}\\
+&-2\,l\tfrac{3\cdot3}{2\cdot4}-6\,l\tfrac{5\cdot5}{4\cdot6}-12\,l\tfrac{7\cdot7}{6\cdot8}-20\,l\tfrac{9\cdot9}{8\cdot10}-\text{etc.}
+\end{align*}
+Si enim in genere ponamus
+\[ Z=\alpha\,l\tfrac{2\cdot2}{1\cdot3}-\beta\,l\tfrac{3\cdot3}{2\cdot4}+\gamma\,l\tfrac{4\cdot4}{3\cdot5}-\delta\,l\tfrac{5\cdot5}{4\cdot6}+\varepsilon\,l\tfrac{6\cdot6}{5\cdot7}-\zeta\,l\tfrac{7\cdot7}{6\cdot8}\text{ etc.} \]
+\[ \begin{array}{l@{\;}r@{\quad}l@{\;}r@{}l@{\;}|@{\;}r@{}l}
+\text{esse debet}&2\alpha+\beta=4&\text{hincque}&\beta={}&4-2\alpha&\zeta={}&18-6\alpha\\
+&\alpha+2\beta+\gamma=9&&\gamma={}&1+3\alpha&\eta={}&9+7\alpha\\
+&\beta+2\gamma+\delta=16&&\delta={}&10-4\alpha&\theta={}&28-8\alpha\\
+&\gamma+2\delta+\varepsilon=25&&\varepsilon={}&4+5\alpha&\sic{\varepsilon}={}&\sic{15}+9\alpha
+\end{array} \]
+hic\note{In the last entry read $\iota=16+9\alpha$, which follows from $\eta+2\theta+\iota=81$ and gives the coefficient $25$ of the
+series above for $\alpha=1$.} vero sumsimus $\alpha=1$, vt progressio maxime fiat regularis.
+
+9. Haec posterior forma maxime ad institutum nostrum videtur accommodata, quoniam logarithmi in series conuergentes resoluuntur. Hunc
+in finem pro terminis positiuis hac resolutione vtar; cum quilibet hac forma contineatur
+\[ xx\,l\tfrac{4xx}{4xx-1}=-xx\,l\bigl(1-\tfrac{1}{4xx}\bigr) \]
+inde nascitur haec series infinita:
+\begin{align*}
+&xx\bigl(\tfrac{1}{4xx}+\tfrac{1}{2\cdot2^4x^4}+\tfrac{1}{3\cdot2^6x^6}+\tfrac{1}{4\cdot2^8x^8}+\text{etc.}\bigr)\text{ seu haec}\\
+&\tfrac{1}{2^2}+\tfrac{1}{2\cdot2^4}\cdot\tfrac{1}{xx}+\tfrac{1}{3\cdot2^6}\cdot\tfrac{1}{x^4}+\tfrac{1}{4\cdot2^8}\cdot\tfrac{1}{x^6}+\tfrac{\text{\sic{$7$}}}{5\cdot2^{10}}\cdot\tfrac{1}{x^8}+\text{etc.}
+\end{align*}
+Pro\note{In the last term read $\frac{1}{5\cdot2^{10}}$ for $\frac{7}{5\cdot2^{10}}$.} terminis autem negatiuis forma generalis est
+\[ -x(x+1)\,l\tfrac{(2x+1)^2}{4x(x+1)}=-x(x+1)\,l\bigl(1+\tfrac{1}{4x(x+1)}\bigr), \]
+\page[8]{180}quae resoluitur in hanc seriem:
+\[ -\tfrac{1}{2^2}+\tfrac{1}{2\cdot2^4}\cdot\tfrac{1}{x(x+1)}-\tfrac{1}{3\cdot2^6}\cdot\tfrac{1}{x^2(x+1)^2}\text{\sic{$-$}}\tfrac{1}{4\cdot2^8}\cdot\tfrac{1}{x^3(x+1)^3}+\text{etc.} \]
+vnde\note{In the last series read $+\frac{1}{4\cdot2^8}$: the signs alternate, and the next formula has the right one. In that formula,
+second line, read $\frac{1}{2^2\cdot3^2}$ for $\frac{1}{2^2\cdot3^3}$.} valor ipsius $Z$ in has series transformatur:
+\begin{align*}
+Z={}&\tfrac{1}{2^2}(1-1+1-1+\text{etc.})+\tfrac{1}{2\cdot2^4}(1+\tfrac{1}{1\cdot2}+\tfrac{1}{2^2}+\tfrac{1}{2\cdot3}+\tfrac{1}{3^2}+\tfrac{1}{3\cdot4}\text{ etc.})\\
+&+\tfrac{1}{3\cdot2^6}(1-\tfrac{1}{1^2\cdot2^2}+\tfrac{1}{2^4}-\tfrac{1}{2^2\cdot\text{\sic{$3^3$}}}+\text{etc.})+\tfrac{1}{4\cdot2^8}(1+\tfrac{1}{1^3\cdot2^3}+\tfrac{1}{2^6}+\tfrac{1}{2^3\cdot3^3}+\tfrac{1}{3^6}+\text{etc.})\\
+&+\tfrac{1}{5\cdot2^{10}}(1-\tfrac{1}{1^4\cdot2^4}+\tfrac{1}{2^8}-\tfrac{1}{2^4\cdot3^4}+\text{etc.})+\tfrac{1}{6\cdot2^{12}}(1+\tfrac{1}{1^5\cdot2^5}+\tfrac{1}{2^{10}}+\tfrac{1}{2^5\cdot3^5}+\tfrac{1}{3^{10}}+\text{etc.})
+\end{align*}
+
+10. Quodsi nunc breuitatis gratia ponamus:
+\begin{align*}
+1+\tfrac{1}{2^2}+\tfrac{1}{3^2}+\tfrac{1}{4^2}+\text{etc.}&=\alpha\pi^2;\\
+1+\tfrac{1}{2^4}+\tfrac{1}{3^4}+\tfrac{1}{4^4}+\text{etc.}&=\beta\pi^4;\\
+1+\tfrac{1}{2^6}+\tfrac{1}{3^6}+\tfrac{1}{4^6}+\text{etc.}&=\gamma\pi^6\\
+1+\tfrac{1}{2^8}+\tfrac{1}{3^8}+\tfrac{1}{4^8}+\text{etc.}&=\delta\pi^8
+\end{align*}
+vbi quidem numeri $\alpha$, $\beta$, $\gamma$, $\delta$ etc.\ sunt cogniti; et quia
+\[ 1-1+1-1\text{ etc.}=\tfrac12\text{ erit} \]
+\begin{align*}
+Z={}&\tfrac{1}{2^2}\cdot\tfrac12&&+\tfrac{1}{2\cdot2^4}(\alpha\pi^2+\tfrac12+\tfrac16+\tfrac{1}{12}+\text{etc.})\\
+&+\tfrac{1}{3\cdot2^6}(\beta\pi^4-\tfrac{1}{2^2}-\tfrac{1}{6^2}-\tfrac{1}{12^2}-\text{etc.})&&+\tfrac{1}{4\cdot2^8}(\gamma\pi^6+\tfrac{1}{2^3}+\tfrac{1}{6^3}+\tfrac{1}{12^3}+\text{etc.})\\
+&+\tfrac{1}{5\cdot2^{10}}(\delta\pi^8-\tfrac{1}{2^4}-\tfrac{1}{6^4}-\tfrac{1}{12^4}-\text{etc.})&&+\tfrac{1}{6\cdot2^{12}}(\varepsilon\pi^{10}+\tfrac{1}{2^5}+\tfrac{1}{6^5}\,\uncertain{+}\,\tfrac{1}{12^5}\text{ etc.})
+\end{align*}
+vbi\note{In the last bracket only a short dash shows between $\frac{1}{6^5}$ and $\frac{1}{12^5}$, beside a stroke of the pen; the sign has
+to be $+$.} iam totum negotium ad summationem harum serierum
+\[ \frac{1}{2^n}+\frac{1}{6^n}+\frac{1}{12^n}+\frac{1}{20^n}+\text{etc.} \]
+est reductum, quarum potestatum radices $2$, $6$, $12$, $20$ etc.\ sunt numeri pronici.
+
+\page[9]{181}11. Huius autem seriei singuli termini, quorum forma est $\dfrac{1}{x^n(x+1)^n}$ in partes simplicium potestatem\note{So the
+print, for \emph{potestatum}, it seems.} resolui possunt, quae ita se habent:
+\begin{align*}
+\tfrac{1}{x(x+1)}&=\tfrac1x-\tfrac{1}{x+1}\\
+\tfrac{1}{x^2(x+1)^2}&=\tfrac{1}{x^2}+\tfrac{1}{(x+1)^2}-2\bigl(\tfrac1x-\tfrac{1}{x+1}\bigr)\\
+\tfrac{1}{x^3(x+1)^3}&=\tfrac{1}{x^3}-\tfrac{1}{(x+1)^3}-3\bigl(\tfrac{1}{x^2}+\tfrac{1}{(x+1)^2}\bigr)+\tfrac{3\cdot4}{1\cdot2}\bigl(\tfrac1x-\tfrac{1}{x+1}\bigr)\\
+\tfrac{1}{x^4(x+1)^4}&=\tfrac{1}{x^4}+\tfrac{1}{(x+1)^4}-4\bigl(\tfrac{1}{x^3}\text{\sic{$+$}}\tfrac{1}{(x+1)^3}\bigr)+\tfrac{4\cdot5}{1\cdot2}\bigl(\tfrac{1}{x^2}+\tfrac{1}{(x+1)^2}\bigr)-\tfrac{4\cdot5\cdot6}{1\cdot2\cdot3}\bigl(\tfrac1x-\tfrac{1}{x+1}\bigr).
+\end{align*}
+Cum\note{In the last formula read $-4\bigl(\frac{1}{x^3}-\frac{1}{(x+1)^3}\bigr)$; the sums below use the right sign.} iam summas praefixo
+signo $\int$ indicando sit
+\[ \int\frac{1}{(x+1)^n}=\int\frac{1}{x^n}-1,\quad\text{erit} \]
+\begin{align*}
+\int\frac{1}{x(x+1)}&=1,\\
+\int\frac{1}{x^2(x+1)^2}&=2\int\tfrac{1}{x^2}-1-2\\
+\int\frac{1}{x^3(x+1)^3}&=1-3\bigl(2\int\tfrac{1}{x^2}-1\bigr)+\tfrac{3\cdot4}{1\cdot2}\\
+\int\frac{1}{x^4(x+1)^4}&=2\int\tfrac{1}{x^4}-1-4+\tfrac{4\cdot5}{1\cdot2}\bigl(2\int\tfrac{1}{x^2}-1\bigr)-\tfrac{4\cdot5\cdot6}{1\cdot2\cdot3}.
+\end{align*}
+
+12. In singulis his expressionibus numeros absolutos commode in vnum colligere licet, et cum deinde sit
+\[ \int\tfrac{1}{x^2}=\alpha\pi^2;\ \int\tfrac{1}{x^4}=\beta\pi^4;\ \int\tfrac{1}{x^6}=\gamma\pi^6;\ \int\tfrac{1}{x^8}=\delta\,\text{\sic{$\pi^2$}}\text{ etc.} \]
+\page[10]{182}habebimus\note{In the last formula read $\int\frac{1}{x^8}=\delta\pi^8$.}
+\begin{align*}
+\int\tfrac{1}{x(x+1)}&=1\\
+\int\tfrac{1}{x^2(x+1)^2}&=2\alpha\pi^2-\tfrac{2\cdot3}{1\cdot2}\\
+\int\tfrac{1}{x^3(x+1)^3}&=-3\cdot2\alpha\pi^2+\tfrac{3\cdot4\cdot5}{1\cdot2\cdot3}\\
+\int\tfrac{1}{x^4(x+1)^4}&=2\beta\pi^4+\tfrac{4\cdot5}{1\cdot2}2\alpha\pi^2-\tfrac{4\cdot5\cdot6\cdot7}{1\cdot2\cdot3\cdot4}\\
+\int\tfrac{1}{x^5(x+1)^5}&=-5\cdot2\beta\pi^4-\tfrac{5\cdot6\cdot7}{1\cdot2\cdot3}2\alpha\pi^2+\tfrac{5\cdot6\cdot7\cdot8\cdot9}{1\cdot2\cdot3\cdot4\cdot5}\\
+\int\tfrac{1}{x^6(x+1)^6}&=2\gamma\pi^6+\tfrac{6\cdot7}{1\cdot2}2\beta\pi^4+\tfrac{6\cdot7\cdot8\cdot9}{1\cdot2\cdot3\cdot4}2\alpha\pi^2-\tfrac{6\cdot7\cdot8\cdot9\cdot10\cdot11}{1\cdot2\cdot3\cdot4\cdot5\cdot6}\\
+&\text{etc.}
+\end{align*}
+vbi haec reductio notatu digna est obseruanda:
+\[ 1+\tfrac n1+\tfrac{n(n+1)}{1\cdot2}+\cdots\cdots\tfrac{n(n+1)\cdots(2n-2)}{1\cdot2\cdots(n-1)}=\tfrac{n(n+1)(n+2)\cdots(2n-1)}{1\cdot2\cdot3\cdots n} \]
+fit enim summa ex lege nota
+\[ =\tfrac{(n+1)(n+2)(n+3)\cdots(2n-1)}{1\cdot2\cdot3\cdots(n-1)}. \]
+
+13. His igitur valoribus substitutis obtinebimus:
+\begin{align*}
+Z={}&\tfrac{1}{2^2}\cdot\tfrac12+\tfrac{1}{2\cdot2^4}(\alpha\pi^2+1)+\tfrac{1}{3\cdot2^6}\bigl(\beta\pi^4+\tfrac{2\cdot3}{1\cdot2}-2\alpha\pi^2\bigr)+\tfrac{1}{4\cdot2^8}\bigl(\gamma\pi^6+\tfrac{3\cdot4\cdot5}{1\cdot2\cdot3}-\tfrac31\!\cdot\!2\alpha\pi^2\bigr)\\
+&+\tfrac{1}{5\cdot2^{10}}\bigl(\delta\pi^8+\tfrac{4\cdot5\cdot6\cdot7}{1\cdot2\cdot3\cdot\text{\sic{$5$}}}-\tfrac{4\cdot5}{1\cdot2}2\alpha\pi^2-2\beta\pi^4\bigr)\\
+&+\tfrac{1}{6\cdot2^{12}}\bigl(\varepsilon\pi^{10}+\tfrac{5\cdot6\cdot7\cdot8\cdot9}{1\cdot2\cdot3\cdot4\cdot5}-\tfrac{5\cdot6\cdot7}{1\cdot2\cdot3}2\alpha\pi^2-\text{\sic{$\tfrac15$}}\cdot2\beta\pi^4\bigr)\\
+&+\tfrac{1}{7\cdot2^{14}}\bigl(\zeta\,\text{\sic{$\pi^{22}$}}+\tfrac{6\cdot7\cdot8\cdot9\cdot10\cdot11}{1\cdot2\cdot3\cdot4\cdot5\cdot6}-\tfrac{6\cdot7\cdot8\cdot9}{1\cdot\text{\supplied{$2$}}\cdot3\cdot4}2\alpha\pi^2-\tfrac{6\cdot7}{1\cdot2}2\beta\pi^4-2\gamma\pi^6\bigr)+\text{etc.}
+\end{align*}
+quae\note{Read $1\cdot2\cdot3\cdot4$ in the second line, $\frac51$ in the third and $\pi^{12}$ in the fourth. In the next formula read
+$+\frac{2\cdot3}{2\cdot3\cdot2^6}$ in the first line and $\frac{7\cdot8\cdot9}{1\cdot2\cdot3\cdot8\cdot2^{16}}$ in the fourth. With these
+corrections both give $Z=0,2131391994\ldots$} expressio in has series resoluitur:
+\begin{align*}
+Z={}&\tfrac{1}{2^2\cdot2}+\tfrac{1}{2\cdot2^4}\text{\sic{$-$}}\tfrac{2\cdot3}{2\cdot3\cdot2^6}+\tfrac{3\cdot4\cdot5}{2\cdot3\cdot4\cdot2^8}+\tfrac{4\cdot5\cdot6\cdot7}{2\cdot3\cdot4\cdot5\cdot2^{10}}+\tfrac{5\cdot6\cdot7\cdot8\cdot9}{2\cdot3\cdot4\cdot5\cdot6\cdot2^{12}}+\text{etc.}\\
+&+\tfrac{\alpha\pi^2}{2\cdot2^4}+\tfrac{\beta\pi^4}{3\cdot2^6}+\tfrac{\gamma\pi^6}{4\cdot2^8}+\tfrac{\delta\pi^8}{5\cdot2^{10}}+\tfrac{\varepsilon\pi^{10}}{6\cdot2^{12}}+\text{etc.}\\
+&-2\alpha\pi^2\bigl(\tfrac{1}{3\cdot2^6}+\tfrac{3}{1\cdot4\cdot2^8}+\tfrac{4\cdot5}{1\cdot2\cdot5\cdot2^{10}}+\tfrac{5\cdot6\cdot7}{1\cdot2\cdot3\cdot6\cdot2^{12}}+\tfrac{6\cdot7\cdot8\cdot9}{1\cdot2\cdot3\cdot4\cdot7\cdot2^{14}}\bigr)\\
+&-2\beta\pi^4\bigl(\tfrac{1}{5\cdot2^{10}}+\tfrac{5}{1\cdot6\cdot2^{12}}+\tfrac{6\cdot7}{1\cdot2\cdot7\cdot2^{14}}+\tfrac{7\cdot8\cdot9}{1\cdot2\cdot3\cdot\text{\sic{$6$}}\cdot\text{\sic{$2^{18}$}}}+\tfrac{8\cdot9\cdot10\cdot11}{1\cdot2\cdot3\cdot4\cdot9\cdot2^{18}}\text{ etc.}\bigr)\\
+&-2\gamma\pi^6\bigl(\tfrac{1}{7\cdot2^{14}}+\tfrac{7}{1\cdot8\cdot2^{16}}+\tfrac{8\cdot9}{1\cdot2\cdot9\cdot2^{18}}+\tfrac{9\cdot10\cdot11}{1\cdot2\cdot3\cdot10\cdot2^{20}}+\tfrac{10\cdot11\cdot12\cdot13}{1\cdot2\cdot3\cdot4\cdot11\cdot2^{22}}+\text{etc.}\bigr)\\
+&\text{etc.}
+\end{align*}
+\page[11]{183}14. Hinc deducimur ad istam seriem infinitam generalem, quae illas series numericas omnes in se complectitur:
+\begin{align*}
+&\frac{1}{n\cdot2^{2n}}+\frac{n}{(n+1)\,2^{2n+2}}+\frac{(n+1)(n+2)}{2(n+2)\,2^{2n+4}}+\frac{(n+2)(n+3)(n+4)}{2\cdot3\cdot(n+3)\,2^{2n+6}}\\
+&\qquad+\frac{(n+3)(n+4)(n+5)(n+6)}{2\cdot3\cdot4\,(n+4)\,2^{2n+8}}+\text{etc.}
+\end{align*}
+cuius igitur summam inuestigari oportet. Quodsi enim huius seriei summam in genere hoc signo $S(n)$ indicemus, habebimus
+\begin{align*}
+Z={}&-\tfrac18+S(1)+2\alpha\pi^2\bigl(\tfrac{1}{4\cdot2^4}-S(3)\bigr)+2\beta\pi^4\bigl(\tfrac{1}{6\cdot2^6}-S(5)\bigr)\\
+&+2\gamma\pi^6\bigl(\tfrac{1}{8\cdot2^8}-S(7)\bigr)+2\delta\pi^8\bigl(\tfrac{1}{10\cdot2^{10}}-S(9)\bigr)+\text{etc.}
+\end{align*}
+Series autem nostra generalis ita commodius exhiberi potest
+\begin{align*}
+n(n+1)S(n)=&\frac{n+1}{2^{2n}}+\frac{nn}{2^{2n+2}}+\frac{n(n+1)(n+1)}{2\cdot2^{2n+4}}+\frac{n(n+1)(n+2)(n+4)}{2\cdot3\cdot2^{2n+6}}\\
+&+\frac{n(n+1)(n+3)(n+5)(n+6)}{2\cdot3\cdot4\cdot2^{2n+8}}+\frac{n(n+1)(n+4)(n+6)(n+7)(n+8)}{2\cdot3\cdot4\cdot5\cdot2^{2n+10}}\!+\!\text{etc.}
+\end{align*}
+vbi denominatores numero $n$ carent. Possunt etiam singuli termini ita per factores repraesentari, vt statuatur:
+\[ S(n)=A+AB+ABC+ABCD+ABCDE+\text{etc.} \]
+eritque
+\begin{align*}
+A&=\frac{1}{n\cdot2^{2n}};\quad B=\frac{nn}{4(n+1)};\quad C=\frac{(n+1)(n+1)}{4\cdot2n};\quad D=\frac{(n+2)(n+4)}{4\cdot3(n+1)};\\
+E&=\frac{(n+3)(n+5)(n+6)}{4\cdot4(n+2)(n+4)};\quad F=\frac{(n+4)(n+7)(n+8)}{4\cdot5(n+3)(n+5)}\text{ etc.}
+\end{align*}
+\page[12]{184}vbi factor in genere hanc habet formam
+\[ \tfrac{(n+\lambda-1)(n+2\lambda-3)(n+2\lambda-2)}{4\lambda(n+\lambda-2)(n+\lambda)}. \]
+
+15. Incipiamus a casu simplicissimo $n=1$, et quia factor in genere est
+\[ =\tfrac{\lambda(2\lambda-2)(2\lambda-1)}{4\lambda(\lambda-1)(\lambda+1)}=\tfrac{2\lambda-1}{2\lambda+2}\text{; erit} \]
+\[ A=\tfrac14;\ B=\tfrac18;\ C=\tfrac36;\ D=\tfrac58;\ E=\tfrac{7}{10};\ F=\tfrac{9}{12}\text{ etc.} \]
+vnde\note{For $\lambda=1$ the general factor is $\frac00$ when $n=1$, and $\frac{2\lambda-1}{2\lambda+2}=\frac14$ does not give $B$, which is
+$\frac{nn}{4(n+1)}=\frac18$, as Euler puts it.} fit
+\[ S(1)=\tfrac14+\tfrac{1}{4\cdot8}\bigl(1+\tfrac36+\tfrac{3\cdot5}{6\cdot\text{\sic{$7$}}}+\tfrac{3\cdot5\cdot7}{6\cdot8\cdot10}+\tfrac{3\cdot5\cdot7\cdot9}{6\cdot8\cdot10\cdot12}+\text{etc.}\bigr). \]
+Cum\note{Read $\frac{3\cdot5}{6\cdot8}$, as three lines below.} autem sit
+\[ \surd(1-1)=1-\tfrac12-\tfrac{1\cdot1}{2\cdot4}-\tfrac{1\cdot1\cdot3}{2\cdot4\cdot6}-\tfrac{1\cdot1\cdot3\cdot5}{2\cdot4\cdot6\cdot8}-\tfrac{1\cdot1\cdot3\cdot5\cdot7}{2\cdot4\cdot6\cdot8\cdot10}-\text{etc.}=0 \]
+erit
+\[ 1+\tfrac36+\tfrac{3\cdot5}{6\cdot8}+\tfrac{3\cdot5\cdot7}{6\cdot8\cdot10}+\text{etc.}=\tfrac{2\cdot4}{1\cdot1}\bigl(1-\text{\sic{$\tfrac n1$}}\bigr)=4 \]
+ideoque\note{In the bracket read $1-\frac12$.} $S(1)=\frac14+\frac18=\frac38$ et $-\frac18+S(1)=\frac14$.
+
+16. Quo autem summas reliquarum serierum facilius definire queamus, loco $\frac{1}{2^2}$ scribamus $x$, vt sit $x=\frac14$, et cum habeamus:
+\[ S(n)=\tfrac1nx^n+\tfrac{n}{(n+1)}x^{n+1}+\tfrac{(n+1)(n+2)}{2(n+2)}x^{n+2}+\tfrac{(n+2)(n+3)(n+4)}{2\cdot3(n+3)}x^{n+3}+\text{etc.} \]
+quae casu $n=1$ abit in
+\begin{align*}
+S(1)&=x+\tfrac12xx+\tfrac{2\cdot3}{2\cdot3}x^3+\tfrac{3\cdot4\cdot5}{2\cdot3\cdot4}x^4+\tfrac{4\cdot5\cdot6\cdot7}{2\cdot3\cdot4\cdot5}x^5+\text{etc.}\\
+\text{seu }S(1)&=x+\tfrac12xx+x^3+\tfrac52x^4+\tfrac{6\cdot7}{2\cdot3}x^5+\tfrac{7\cdot8\cdot9}{2\cdot3\cdot4}x^6+\tfrac{8\cdot9\cdot10\cdot11}{2\cdot3\cdot4\cdot5}x^7+\text{etc.}\\
+\text{vel }S(1)&=x+\tfrac12xx\bigl(1+\tfrac21x+\tfrac{2\cdot5}{1\cdot2}xx+\tfrac{2\cdot5\cdot14}{1\cdot2\cdot5}x^3+\tfrac{2\cdot5\cdot14\cdot\text{\ill}}{2\cdot3\cdot4\cdot5}x^4+\text{etc.}\bigr)\\
+\text{vel }S(1)&=x+\text{\sic{$\tfrac{xx}{2}xx$}}\bigl(1+\tfrac364x+\tfrac{3\cdot5}{6\cdot8}4^2x^2+\tfrac{3\cdot5\cdot7}{6\cdot8\cdot10}4^3x^3+\tfrac{3\cdot5\cdot7\cdot9}{6\cdot8\cdot10\cdot12}4^4x^4+\text{etc.}\bigr)
+\end{align*}
+At\note{In the third line a stroke of the pen hides the last factor of the numerator; the coefficient of $x^4$ has to be $42$. In the fourth
+read $\frac{xx}{2}$ or $\frac12xx$ for $\frac{xx}{2}xx$.} est
+\[ \surd(1-4x)=1-\tfrac124x-\tfrac{1\cdot1}{2\cdot4}4^2x^2-\tfrac{1\cdot1\cdot3}{2\cdot4\cdot6}4^3x^3-\tfrac{1\cdot1\cdot3\cdot5}{2\cdot4\cdot6\cdot8}4^4x^4-\text{etc.} \]
+vnde
+\[ \tfrac{1\cdot1}{2\cdot4}\cdot4^2x^2\bigl(1+\tfrac36\cdot4x+\tfrac{3\cdot5}{6\cdot8}\cdot4^2x^2+\text{etc.}\bigr)=1-2x-\surd(1-4x) \]
+\page[13]{185}ergo
+\[ S(1)=x+\tfrac{1-2x-\surd(1-4x)}{4}=\tfrac{1+2x-\surd(1-4x)}{4} \]
+sicque posito $x=\frac14$ fit $S(1)=\frac14(1+\frac12)=\frac38$ vt supra.
+
+17. Ponamus nunc $n=3$, sitque $S(3)=Q$, existente $S(1)=$
+\[ P=\tfrac{1+2x-\surd(1-4x)}{4},\text{ ita vt sit} \]
+\begin{align*}
+P&=x+\tfrac12xx+\tfrac{2\cdot3}{2\cdot3}x^3+\tfrac{3\cdot4\cdot5}{2\cdot3\cdot4}x^4+\tfrac{4\cdot5\cdot6\cdot7}{2\cdot3\cdot4\cdot5}x^5+\text{etc.}\\
+Q&=\tfrac13x^3+\tfrac34x^4+\tfrac{4\cdot5}{2\cdot5}x^5+\tfrac{5\cdot6\cdot7}{2\cdot3\cdot6}x^6+\tfrac{6\cdot7\cdot8\cdot9}{2\cdot3\cdot4\cdot7}x^7+\text{etc.}
+\end{align*}
+Ex his colligitur:
+\[ Pxx-Q=\tfrac23x^3-\tfrac14x^4-\tfrac{2\cdot3\cdot5}{2\cdot3\cdot5}x^5-\tfrac{3\cdot4\cdot5\cdot8}{2\cdot3\cdot4\cdot6}x^6-\tfrac{4\cdot5\cdot6\cdot7\cdot11}{2\cdot3\cdot4\cdot5\cdot7}x^7-\tfrac{5\cdot6\cdot7\cdot8\cdot9\cdot14}{2\cdot3\cdot4\cdot5\cdot6\cdot8}x^8-\text{etc.} \]
+hincque differentiando
+\begin{align*}
+2Px+\tfrac{xxdP}{dx}-\tfrac{dQ}{dx}&=2xx-x^3-\tfrac{2\cdot3}{2\cdot3}\cdot5x^4-\tfrac{3\cdot4\cdot5}{2\cdot3\cdot4}\cdot8x^5-\tfrac{4\cdot5\cdot6\cdot7}{2\cdot3\cdot4\cdot5}\cdot11x^6-\tfrac{5\cdot6\cdot7\cdot8\cdot9}{2\cdot3\cdot4\cdot5\cdot6}\cdot14x^7\\
+\text{at }\tfrac{xxdP}{dx}&=xx+x^3+\tfrac{2\cdot3}{2\cdot3}\cdot3x^4+\tfrac{3\cdot4\cdot5}{2\cdot3\cdot4}\cdot4x^5+\tfrac{4\cdot5\cdot6\cdot7}{2\cdot3\cdot4\cdot5}\cdot5x^6+\tfrac{5\cdot6\cdot7\cdot8\cdot9}{2\cdot3\cdot4\cdot5\cdot6}\cdot6x^7
+\end{align*}
+cuius triplum ad priorem additum praebet
+\begin{align*}
+2Px+\tfrac{4xxdP}{dx}-\tfrac{dQ}{dx}&=5xx+2x^3+4\cdot\tfrac{2\cdot3}{2\cdot3}x^4+4\cdot\tfrac{3\cdot4\cdot5}{2\cdot3\cdot4}x^5+4\cdot\tfrac{4\cdot5\cdot6\cdot7}{2\cdot3\cdot4\cdot5}x^6+\text{etc.}\\
+\text{et }4Px&=4xx+\text{\sic{$2x^2$}}+4\cdot\tfrac{2\cdot3}{2\cdot3}x^4+4\cdot\tfrac{3\cdot4\cdot5}{2\cdot3\cdot4}x^5+4\cdot\tfrac{4\cdot5\cdot6\cdot7}{2\cdot3\cdot4\cdot5}x^6+\text{etc.}
+\end{align*}
+hinc\note{In the value of $4Px$ read $2x^3$ for $2x^2$.}
+\[ -2Px+\tfrac{4xxdP}{dx}-\tfrac{dQ}{dx}=xx\text{ et }dQ=4xxdP-2Pxdx-xxdx \]
+vnde ob $dP=\frac12dx+\frac{dx}{2\surd(1-4x)}$ colligitur
+\[ dQ=-\tfrac12xdx+\tfrac12xdx\surd(1-4x)+\tfrac{2xxdx}{\surd(1-4x)}=-\tfrac12xdx+\tfrac{xdx}{2\surd1-4x)} \]
+et\note{The opening bracket after the last root sign is wanting in the print.} integrando
+\[ Q=-\tfrac14xx-\tfrac{(1+2x)}{24}\surd(1-4x)+\tfrac{1}{24}. \]
+Ponatur $x=\frac14$; quo casu fit $P=\frac38$, erit $Q=\frac{5}{192}$ ita vt sit
+\[ S(1)=\tfrac38;\ S(3)=\tfrac{5}{192}\text{ et }-\tfrac18+S(1)=\tfrac14;\ \tfrac{1}{4\cdot2^4}-S(3)=-\tfrac{1}{96}. \]
+
+\page[14]{186}18. Ponamus nunc in genere $S(n)=P$, et sequentem summam $S(n+2)=Q$ erit
+\begin{align*}
+P={}&\tfrac1nx^n+\tfrac{n}{n+1}\text{\sic{$x^{n+2}$}}+\tfrac{n+1}{2}x^{n+2}+\tfrac{(n+2)(n+4)}{2\cdot3}x^{n+3}\\
+&+\tfrac{(n+3)(n+5)(n+6)}{2\cdot3\cdot4}x^{n+4}\text{ etc.}\\
+Q={}&\tfrac{1}{n+2}x^{n+2}+\tfrac{n+2}{n+3}x^{n+3}+\tfrac{n+3}{2}x^{n+4}+\tfrac{(n+4)(n+6)}{2\cdot3}x^{n+5}\\
+&+\tfrac{(n+5)(n+7)(n+8)}{2\cdot3\cdot4}x^{n+6}
+\end{align*}
+ex\note{In the second term of $P$ read $x^{n+1}$.} quibus colligitur fore
+\[ Q=Px-\tfrac12(n+1)\int Pdx-\tfrac12(n-1)xx\int\tfrac{Pdx}{xx}. \]
+Hinc ergo ex valore $S(n)$ definiri potest valor $S(n+2)$ excepto quidem casu $n=1$, quia tum in $\int\frac{Pdx}{xx}$ occurret
+$\int\frac{dx}{x}$.
+
+At quia iam constat casus
+\[ S(3)=\tfrac{1-6xx-(1+2x)\surd(1-4x)}{24} \]
+si hic pro $P$ sumatur, fiet
+\[ S(5)=Px-2\int Pdx-xx\int\tfrac{Pdx}{xx}, \]
+quae per integrationem euoluta dat
+\[ S(5)=\tfrac{1}{60}(1-15xx+10x^3-(1+2x-9xx)\surd(1-4x)). \]
+Posito ergo $x=\frac14$ fit $S(5)=\frac{7}{32\cdot60}=\frac{7}{1920}$, ideoque
+\[ \tfrac{1}{6\cdot2^6}-S(5)=-\tfrac{1}{960}. \]
+
+19. Sit porro $n=5$ et
+\[ P=\tfrac{1}{60}(1-15xx+10x^3-(1+2x-9xx)\surd(1-4x) \]
+erit $S(7)=Px-3\int Pdx-2xx\int\frac{Pdx}{xx})$,\note{The brackets are not balanced in the print: one is wanting at the end of $P$, one too
+many after the last integral.} quibus integralibus euolutis tandem reperitur:
+\page[15]{187}
+\[ S(7)=\tfrac{1}{112}(1-28xx+56x^3-14x^4-(1+2x-22xx+20x^3)\surd(1-4x)) \]
+Posito ergo $x=\frac14$ fit
+\[ S(7)=\tfrac{1}{112}\bigl(1-\tfrac74+\tfrac78-\tfrac{7}{\text{\sic{$138$}}}\bigr)=\tfrac{9}{2^{11}\cdot7} \]
+hincque\note{Read $\frac{7}{128}$ for $\frac{7}{138}$.}
+\[ \tfrac{1}{8\cdot2^8}-S(7)=-\tfrac{1}{2^{10}\cdot7}. \]
+Quare si, quae hactenus inuenimus, colligamus, etiam sequentes valores coniectura facile obtinebimus:
+\begin{align*}
+S(1)-\tfrac{1}{2\cdot2^2}&=\tfrac14=\tfrac{1}{1\cdot2\cdot2^1}\\
+S(3)-\tfrac{1}{4\cdot2^4}&=\tfrac{1}{96}=\tfrac{1}{3\cdot4\cdot2^3}\\
+S(5)-\tfrac{1}{6\cdot2^6}&=\tfrac{1}{960}=\tfrac{1}{5\cdot6\cdot2^5}\\
+S(7)-\tfrac{1}{8\cdot2^8}&=\tfrac{1}{2^{10}\cdot7}=\tfrac{1}{7\cdot8\cdot2^7}.
+\end{align*}
+
+20. Hinc igitur tandem pro $Z$ sequentem valorem adipiscimur:
+\[ Z=\tfrac14-\tfrac{\alpha\pi^2}{3\cdot4\cdot2^2}-\tfrac{\beta\pi^4}{5\cdot6\cdot2^4}-\tfrac{\gamma\pi^6}{7\cdot8\cdot2^6}-\tfrac{\delta\pi^8}{9\cdot10\cdot2^8}-\tfrac{\varepsilon\pi^{10}}{11\cdot12\cdot2^{10}}-\text{etc.} \]
+ita vt sit
+\begin{align*}
+1+\tfrac{1}{3^3}+\tfrac{1}{5^3}+\tfrac{1}{7^3}+\text{etc.}&=\tfrac12\pi\pi Z,\text{ seu}\\
+1+\tfrac{1}{3^3}+\tfrac{1}{5^3}+\tfrac{1}{7^3}+\text{etc.}&=\tfrac18\pi\pi-\tfrac{2\alpha\pi^4}{3\cdot4\cdot2^4}-\tfrac{2\beta\pi^6}{5\cdot6\cdot\text{\sic{$2^4$}}}-\tfrac{2\gamma\pi^8}{7\cdot8\cdot2^8}-\text{etc.}
+\end{align*}
+Cuius\note{In the third term read $5\cdot6\cdot2^6$.} seriei vt summam inuestigemus, consideremus $\pi$ tanquam quantitatem variabilem,
+factoque $\frac{\pi}{2}=\Phi$ ponamus
+\[ \tfrac{\alpha\Phi^4}{3\cdot4}+\tfrac{\beta\Phi^6}{5\cdot6}+\tfrac{\gamma\Phi^8}{7\cdot8}+\tfrac{\delta\Phi^{10}}{9\cdot10}+\text{etc.}=s \]
+erit
+\[ \tfrac{dds}{d\Phi^2}=\alpha\Phi^2+\beta\Phi^4+\gamma\Phi^6+\delta\Phi^8+\text{etc.}=z \]
+vnde formemus:
+\begin{align*}
+2zz=2\alpha\alpha\Phi^4+4\alpha\beta\Phi^6&+4\alpha\gamma\Phi^8+4\alpha\delta\Phi^{10}+\text{etc.}\\
+&+2\beta\beta\hphantom{\Phi^8}+4\beta\gamma.
+\end{align*}
+\page[16]{188}Iam quia $\beta=\frac{2\alpha\alpha}{5}$; $\gamma=\frac{4\alpha\beta}{7}$; $\delta=\frac{4\alpha\gamma+2\beta\beta}{9}$ etc.\ erit
+\[ 2\int zzd\Phi=\beta\Phi^5+\gamma\Phi^7+\delta\Phi^9+\text{etc.}=z\Phi-\alpha\Phi^3 \]
+hincque
+\[ 2zzd\Phi=zd\Phi+\Phi dz-3\alpha\Phi\Phi d\Phi. \]
+
+21. Cum nunc sit $\alpha=\frac16$, reperitur per integrationem
+\[ z=\tfrac12-\tfrac{\Phi}{2\tangp\Phi}\text{, vti tentanti patebit.} \]
+Hinc cum $dds=zd\Phi^2$, colligitur
+\[ \tfrac{ds}{d\Phi}=\int zd\Phi=\tfrac12\Phi-\tfrac12\int\tfrac{\Phi d\Phi}{\tangp\Phi} \]
+et $s=\frac14\Phi^2-\frac12\int d\Phi\int\frac{\Phi d\Phi}{\tangp\Phi}$, ideoque
+\[ 1+\tfrac{1}{3^3}+\tfrac{1}{5^3}+\tfrac{1}{7^3}+\text{etc.}=\tfrac18\pi\pi-\tfrac12\Phi\Phi+\int d\Phi\int\tfrac{\Phi d\Phi}{\tangp\Phi} \]
+et ob $\Phi=\frac{\pi}{2}$ seu $\pi=2\Phi$ erit
+\begin{align*}
+1+\tfrac{1}{3^3}+\tfrac{1}{5^3}+\tfrac{1}{7^3}+\text{etc.}=\int d\Phi\int\tfrac{\Phi d\Phi}{\tangp\Phi}&=\tfrac{\pi}{2}\int\tfrac{\Phi d\Phi}{\tangp\Phi}-\int\tfrac{\Phi\Phi d\Phi}{\tangp\Phi}\\
+&=2\int\Phi d\Phi\,l\sinp\Phi-\tfrac{\pi}{2}\int d\Phi\,l\sinp\Phi
+\end{align*}
+at est $\int d\Phi\,l\sinp\Phi=-\frac{\pi l2}{2}$
+
+\noindent ergo
+\[ 1+\tfrac{1}{3^3}+\tfrac{1}{5^3}+\tfrac{1}{7^3}+\text{etc.}=\tfrac{\pi\pi}{4}l2+2\int\Phi d\Phi\,l\sinp\Phi \]
+vbi integralibus ita sumtis, vt euanescant, posito $\Phi=0$, statui deinceps debet $\Phi=\frac{\pi}{2}$, vt obtineatur summa seriei
+propositae. Etsi autem integratio institui nequit, tamen per quadraturas eius \page[17]{189}valor definiri potest. At vero ipsa series
+ante inventa per $Z$ maxime est idonea ad summam proxime determinandam.
+
+22. Hinc ansam arripio accuratius istam seriem perpendendi:
+\begin{align*}
+P={}&\tfrac1nx^n+\tfrac{n}{n+1}x^{n+1}+\tfrac{(n+1)}{2}x^{n+2}+\tfrac{(n+2)(n+4)}{2\cdot3}x^{n+3}\\
+&+\tfrac{(n+3)(n+5)(n+6)}{2\cdot3\cdot4}x^{n+4}+\text{etc.}
+\end{align*}
+cuius valores pro casibus, quibus $n$ est numerus integer impar, methodo singulari determinauimus, qui ita se habent:
+\begin{align*}
+\text{si }n=1;\ P&=\tfrac14(1+2x-\surd(1-4x)\\
+n=3;\ P&=\tfrac{1}{24}(1-6xx-(1+2x)\surd(1-4x))\\
+n=5;\ P&=\tfrac{1}{60}(1-15xx+10x^3-(1+2x-9xx)\surd(1-4x))\\
+n=7;\ P&=\tfrac{1}{112}(1-28xx+56x^3-14x^4-(1+2x-22xx+20x^3)\surd(1-4x)).
+\end{align*}
+Quare\note{The last bracket is wanting in the print in the first line here, and in the last line of the derivatives below, where also
+$\surd(1+4x)$ is a misprint for $\surd(1-4x)$.} cum summatio in genere ad aequationem differentialem reduci queat, operae pretium videtur
+examinare, quomodo his casibus isti valores satisfaciant. Conueniet autem potius differentialia considerari, quae sunt
+\begin{align*}
+\text{si }n=1;\ \tfrac{dP}{dx}&=\tfrac12\bigl(1+\tfrac{1}{\surd(1-4x)}\bigr)\\
+n=3;\ \tfrac{dP}{dx}&=\tfrac12\bigl(-x+\tfrac{x}{\surd(1\text{\sic{$+$}}4x)}\bigr)\\
+n=5;\ \tfrac{dP}{dx}&=\tfrac12\bigl(-x+xx+\tfrac{x-3xx}{\surd(1-4x)}\bigr)\\
+n=7;\ \tfrac{dP}{dx}&=\tfrac12\bigl(-x+3xx-x^3+\tfrac{x-5xx+5x^3}{\surd(1-4x)}.
+\end{align*}
+
+23. In genere autem est differentiando:
+\[ \tfrac{dP}{dx}=x^{n-1}+nx^n+\tfrac{(n+1)(n+2)}{1\cdot2}x^{n+1}+\tfrac{(n+2)(n+3)(n+4)}{1\cdot2\cdot3}x^{n+2}+\text{etc.} \]
+\page[18]{190}Ponamus $x=yy$ et $\frac{dP}{dx}=\frac{dP}{2ydy}=s$, vt habeamus
+\[ s=y^{2n-2}+ny^{2n}+\tfrac{(n+1)(n+2)}{1\cdot2}y^{2n+2}+\tfrac{(n+2)(n+3)(n+4)}{1\cdot2\cdot3}y^{2n+4}+\text{etc.} \]
+vnde fit
+\[ y^{2-n}s=y^n+ny^{n+2}+\tfrac{(n+1)(n+2)}{1\cdot2}y^{n+4}+\tfrac{(n+2)(n+3)(n+4)}{1\cdot2\cdot3}y^{n+6} \]
+hincque porro:
+\begin{align*}
+\frac{dd\cdot y^{2-n}s}{dy^2}={}&n(n-1)y^{n-2}+\frac{n(n+1)(n+2)}{1}y^n\\
+&+\frac{(n+1)(n+2)(n+3)(n+4)}{1\cdot2}y^{n+2}+\text{etc.}
+\end{align*}
+Est vero etiam:
+\begin{align*}
+\frac{1}{2dy}\,d\cdot\frac{s}{yy}={}&(n-2)\,\text{\sic{$y^{2n-3}$}}+\frac{n(n+1)(n+2)}{1\cdot2}y^{2n-1}\\
+&+\frac{(n+1)(n+2)(n+3)(n+4)}{1\cdot2\cdot3}y^{2n+1}
+\end{align*}
+quae\note{Read $(n-2)y^{2n-5}+n(n-1)y^{2n-3}+\frac{n(n+1)(n+2)}{1\cdot2}y^{2n-1}+\ldots$: the exponent of the first term and the whole
+second term have run together. The next formula is right.} multiplicata per $y^{5-2n}$ et denuo differentiata producit
+\begin{align*}
+\frac{1}{4dy^2}\,d\cdot\Bigl(y^{5-2n}d\cdot\frac{s}{yy}\Bigr)={}&n(n-1)y+\frac{n(n+1)(n+2)}{1}y^3\\
+&+\frac{(n+1)(n+2)(n+3)(n+4)}{1\cdot2}y^5+\text{etc.}
+\end{align*}
+quae series per superiorem etiam est
+\[ =\frac{y^{3-n}dd(y^{2-n}s)}{dy^2}, \]
+ita vt inter $s$ et $y$ hanc habeamus aequationem
+\[ d(y^{5-2n}d\cdot\tfrac{s}{yy})=4y^{3-n}dd\cdot(y^{2-n}s). \]
+\page[19]{191}24. Sumto elemento $dy$ constante haec aequatio euoluta dat:
+\begin{align*}
+&y^{3-2n}dds+(1-2n)y^{2-2n}dyds-4(1-n)y^{1-2n}sdy^2=\\
+&4y^{5-2n}dds+8(2-n)y^{4-2n}dyds+4(2-n)(1-n)y^{3-2n}sdy^2
+\end{align*}
+quae per $y^{2n-1}$ multiplicata abit in hanc:
+\[ \left.\begin{array}{r}yy(1-4yy)dds+(1-2n)ydyds-4(1-n)sdy^2\\[2pt]
+-8(2-n)\text{\sic{$y^2$}}dyds-4(2-n)(1-n)yysdy^2\end{array}\right.=0 \]
+quae\note{Read $-8(2-n)y^3dyds$.} posito $yy=x$ sumtoque $dx$ constante transformatur in hanc
+\[ \left.\begin{array}{r}xx(1-4x)dds+(1-n)xdxds-(1-n)sdx^2\\[2pt]
+-2(5-2n)xxdxds-(2-n)(1-n)sxdx^2\end{array}\right.=0 \]
+vbi est $s=\frac{dP}{dx}$ seu $P=\int sdx$. Integrationes autem hac lege institui debent, vt existente $x$ infinite parvo fiat,
+\[ \tfrac{ds}{dx}=(n-1)x^{n-2};\ s=x^{n-1}\ \text{ et }P=\tfrac1nx^n. \]
+
+25. Si haec aequatio per seriem infinitam integretur, incipiendo a termino $x^{n-1}$, ipsa proposita series reproducitur, sed etiam
+initium fieri potest a termino constante $x^0$, vnde quoque integrale obtinetur, quod autem nostris conditionibus non satis facit; verum
+praeterea aliud integrale elici potest, quod cum illo coniunctim negotium conficit. Fingatur ergo
+\begin{align*}
+s&=O+Ax+Bx^2+Cx^3+Dx^4+Ex^5+Fx^6+\text{etc.}\\
+\text{erit }\tfrac{ds}{dx}&=A+2Bx+3Cxx+4Dx^3+5Ex^4+6Fx^5+\text{etc.}\\
+\text{et }\tfrac{dds}{dx^2}&=2B+6Cx+12Dxx+20E\text{\sic{$x^4$}}+\text{\sic{$38$}}Fx^4+42Gx^5+\text{etc.}
+\end{align*}
+\page[20]{\sic{291}}quibus\note{In the last line read $20Ex^3+30Fx^4$. This page bears the number 291, for 192.} seriebus substitutis fieri
+oportet:
+\[ \setlength{\arraycolsep}{1.5pt}\scriptstyle
+\left.\begin{array}{rlrlrlrlrlrl}
+\scriptstyle-(1-n)O&&\scriptstyle-(2-n)(1-n)O&\scriptstyle x&\scriptstyle-(2-n)(1-n)A&\scriptstyle x^2&\scriptstyle-(2-n)(1-n)B&\scriptstyle x^3&\scriptstyle-(2-n)(1-n)C&\scriptstyle x^4&\scriptstyle-(2-n)(1-n)D&\scriptstyle x^5\\
+&&\scriptstyle+(1-n)A&&\scriptstyle+2(1-n)B&&\scriptstyle+3(1-n)C&&\scriptstyle+4(1-n)D&&\scriptstyle+5(1-n)E\\
+&&\scriptstyle-(1-n)A&&\scriptstyle-2(5-2n)A&&\scriptstyle-4(5-2n)B&&\scriptstyle-6(5-2n)C&&\scriptstyle-8(5-2n)D&\scriptstyle\text{ etc.}\\
+&&&&\scriptstyle-(1-n)B&&\scriptstyle+6C&&\scriptstyle-(1-n)D&&\scriptstyle-(1-n)E\\
+&&&&\scriptstyle+2B&&\scriptstyle-8B&&\scriptstyle+12D&&\scriptstyle+20E\\
+&&&&&&&&\scriptstyle-24C&&\scriptstyle-48D
+\end{array}\right\}\textstyle=0 \]
+quae\note{In the column of $x^3$ the term $-(1-n)C$ is wanting in the print; it is counted in the next form.} aequatio reducitur ad hanc
+formam:
+\[ \setlength{\arraycolsep}{1.5pt}
+\left.\begin{array}{rlrlrlrlrlrl}
+\scriptstyle-(1-n)O&&\scriptstyle-(2-n)(1-n)O&\scriptstyle x&\scriptstyle+(3-n)B&\scriptstyle x^2&\scriptstyle+2(4-n)C&\scriptstyle x^3&\scriptstyle+3(5-n)D&\scriptstyle x^4&\scriptstyle+4(6-n)E&\scriptstyle x^5\\
+&&&&\scriptstyle-(3-n)(4-n)A&&\scriptstyle-(5-n)(6-n)B&&\scriptstyle-(7-n)(8-n)C&&\scriptstyle-(9-n)(10-n)D&\scriptstyle\text{ etc.}
+\end{array}\right\}=0. \]
+
+26. Singulis ergo terminis ad nihilum perductis, fieri debet $O=0$ nisi sit $n=1$, at pro reliquis coefficientibus habebitur
+\begin{align*}
+B&=\tfrac{(3-n)(4-n)}{1(3-n)}A=\tfrac{4-n}{1}A\\
+C&=\tfrac{(5-n)\text{\sic{$(5-n)$}}}{2(4-n)}B=\tfrac{\text{\sic{$(4-n)$}}(6-n)}{1\cdot2}A\\
+D&=\tfrac{(7-n)(8-n)}{3(5-n)}C=\tfrac{(6-n)(7-n)(8-n)}{1\cdot2\cdot3}A\\
+E&=\tfrac{(9-n)(10-n)}{4(6-n)}D=\tfrac{(7-n)(8-n)(9-n)(10-n)}{1\cdot2\cdot3\cdot4}A\\
+&\text{etc.}
+\end{align*}
+vnde\note{Read $C=\frac{(5-n)(6-n)}{2(4-n)}B=\frac{(5-n)(6-n)}{1\cdot2}A$, as the preceding formula and the table of §.\ 27 require.} lex
+progressionis est manifesta. Casu autem $n=1$ quantitas $O$ manet indefinita, tum autem aequationi satisfit, reliquis coefficientibus
+omnibus annihilatis, ita vt sit $s=O$, etiamsi ex his determinationibus valores quoque finiti pro iis assumi possent veluti
+\[ B=\tfrac31A;\ C=\tfrac{4\cdot5}{1\cdot2}A;\ D=\tfrac{5\cdot6\cdot7}{1\cdot2\cdot3}A\text{ etc.} \]
+vnde integrale completum foret:
+\[ s=O+A\text{\sic{$+$}}(x+\tfrac31x^2+\tfrac{4\cdot5}{1\cdot2}x^3+\tfrac{5\cdot6\cdot7}{1\cdot2\cdot3}x^4+\tfrac{6\cdot7\cdot8\cdot9}{1\cdot2\cdot3\cdot4}\uncertain{x^5}+\text{etc.} \]
+
+27. Simili\note{Read $s=O+A(x+\frac31x^2+\ldots)$; the bracket is not closed in the print. The last exponent is blurred and could be a $3$
+or an $8$; it has to be $5$.} modo pro reliquis casibus, quibus $n$ est numerus integer, fit quidem $O=0$, sed $A$ numerus arbitrarius, sed
+praeterea alius quidam \page[21]{193}coefficiens etiam non definitur, quem propterea pro lubitu assumere licet. Quare si is $=0$ ponatur,
+habebitur integrale terminis finitis contentum, quod ita se habebit:
+\[ \renewcommand{\arraystretch}{1.35}\begin{array}{@{}l@{\ }l@{\ }l@{\ }l@{\ }l@{\ }l@{\ }l@{}}
+\text{si }n=3;&O=0;&A\text{ indef.}&B=0;&C=0\text{ etc.}\\
+\text{si }n=4;&O=0;&A\text{ indef.}&B=\text{\sic{$a$}};&C=0\text{ etc.}\\
+\text{si }n=5;&O=0;&A\text{ indef.}&B=-A;&C=0;&D=0\text{ etc.}\\
+\text{si }n=6;&O=0;&A\text{ indef.}&B=-2A;&C=0;&D=0\text{ etc.}\\
+\text{si }n=7;&O=0;&A\text{ indef.}&B=-3A;&C=A;&D=0;\text{ etc.}\\
+\text{si }n=8;&O=0;&A\text{ indef.}&B=-4A;&C=\frac{2\cdot3}{1\cdot2}A;&D=0;&E=0\text{ etc.}\\
+\text{si }n=9;&O=0;&A\text{ indef.}&B=-5A;&C=\frac{3\cdot4}{1\cdot2}A;&D=\frac{-1\cdot2\cdot3}{1\cdot2\cdot3}A;&E=0\\
+\text{si }n=10;&O=0;&A\text{ indef.}&B=-6A;&C=\frac{4\cdot5}{1\cdot2}A;&D=\frac{-2\cdot3\cdot4}{1\cdot2\cdot3}A;&E=0\\
+\text{si }n=11;&O=0;&A\text{ indef.}&B=-7A;&C=\frac{5\cdot6}{1\cdot2}A;&D=\frac{-3\cdot4\cdot5}{1\cdot2\cdot3}A;&E=\frac{1\cdot2\cdot3\cdot4}{1\cdot2\cdot3\cdot4}A.
+\end{array} \]
+
+28. Ecce\note{In the second line of the table read $B=0$; so also the solution $s=Ax$ below.} ergo pro omnibus casibus, quibus $n$ est
+numerus integer positiuus praeter $n=2$ integralia particularia, vnde partes rationales formularum supra pro $\frac{dP}{dx}$ inuentarum
+colligi possunt:
+\[ \begin{array}{@{}l@{\;}r@{\;}l@{}}
+\text{si }n=&1;&s=O\\
+\text{si }n=&3;&s=Ax\\
+\text{si }n=&4;&s=Ax\\
+\text{si }n=&5;&s=A(x-xx)\\
+\text{si }n=&6;&s=A(x-2xx)\\
+\text{si }n=&7;&s=A(x-3xx+x^3)\\
+\text{si }n=&8;&s=A(x-4xx+3x^3)\\
+\text{si }n=&9;&s=A(x-5xx+6x^3-x^4)\\
+\text{si }n=&10;&s=A(x-6xx+10x^3-4x^4)\\
+\text{si }n=&11;&s=A(x-7xx+15x^3-10x^4+x^5)\\
+\text{si }n=&12;&s=A(x-8xx+21x^3-20x^4+5\text{\sic{$x^6$}}).
+\end{array} \]
+
+\page[22]{194}29. Pro\note{In the last line of the table read $5x^5$.} numero ergo quocunque $n$ integrale hoc particulare est
+\[ s=A\left\{\begin{array}{l}x-\frac{(n-4)}{1}xx+\frac{(n-5)(n-6)}{1\cdot2}x^3-\frac{(n-6)(n-7)(n-8)}{1\cdot2\cdot3}x^4\\[4pt]
+\qquad\qquad+\frac{(n-7)(n-8)(n-9)(n-10)}{1\cdot2\cdot3\cdot4}x^5-\text{etc.)}\end{array}\right\} \]
+quae series etsi in infinitum continuata satisfacit, tamen cum quispiam terminus euanuerit, sequentes omnes omittere licet, quippe qui
+seorsim sumti aliud integrale particulare praeberent.
+
+Ceterum hinc euidens est, quamlibet harum formularum ex binis praecedentibus ita definiri, vt si pro casibus $n=\nu$, $n=\nu+1$,
+$n=\nu+2$, valor ipsius $s$ ponantur $s$, $s'$, $s''$ futurum sit
+\[ s''=s'-sx \]
+siquidem constans $A$ in omnibus eundem valorem retineat. Atque vi huius legis pro casu $n=2$ statui oportet $s=0$. Verum vti iam monui,
+haec integralia particularia nostris conditionibus non satisfaciunt, verumtamen partes rationales suppeditant vti mox videbimus.
+
+30. Vt autem completa integralia eruamus, alia integralia particularia inuestigemus, quae partes irrationales praebeant. In hunc finem
+ponamus
+\[ s=\frac{t}{\surd(1-4x)}\text{ erit }ds=\frac{dt}{\surd(1-4x)}+\frac{2tdx}{(1-4x)^{\frac32}} \]
+\[ \text{et }dds=\frac{ddt}{\surd(1-4x)}+\frac{4dxdt}{(1-4x)^{\frac32}}+\frac{12tdx^2}{(1-4x)^{\frac52}} \]
+\page[23]{195}quibus substitutis nostra aequatio differentio-differentialis abibit in hanc formam:
+\[ \begin{array}{r}xx(1-4x)ddt-(n-1)xdtdx+(n-1)tdx^2\\[2pt]
+\text{\sic{$-$}}2(2n-3)xxdtdx-n(n-1)txdx^2\end{array}=0. \]
+Ponatur\note{Read $+2(2n-3)xxdtdx$: this follows from the equation of §.\ 24, and only with the sign $+$ do the coefficients given
+next come out.} hic
+\[ t=A+Bx+Cx^2+Dx^3+Ex^4+Fx^5+Gx^6+\text{etc.} \]
+factaque substitutione peruenitur ad hanc aequationem:
+\[ \begin{array}{@{}r@{}r@{}r@{}r@{\ }l@{}}0=(n-1)A-n(n-1)\text{\sic{$A$}}&{}-(n-3)Cxx&{}-2(n-4)Dx^3&{}-3(n-5)Ex^4&\\[2pt]
+&{}-(n-2)(n-3)B\hphantom{x}&{}-(n-4)(n-5)C\hphantom{x}&{}-(n-6)(n-7)D\hphantom{x}&\text{etc.}\end{array} \]
+nisi\note{Read $-n(n-1)Ax$ for $-n(n-1)A$.} ergo $n=1$ debet esse $A=0$, et pro reliquis fit
+\begin{align*}
+C&=-\tfrac{(n-2)(n-3)}{1(n-3)}B=-\tfrac{(n-2)}{1}B\\
+D&=-\tfrac{(n-4)(n-5)}{2(n-4)}C=+\tfrac{(n-2)(n-5)}{1\cdot2}B\\
+E&=-\tfrac{(n-6)(n-7)}{3(n-5)}D=-\tfrac{(n-2)(n-6)(n-7)}{1\cdot2\cdot3}B.
+\end{align*}
+
+31. Ex his ergo valores finiti ipsius $t$ pro singulis numeris integris $n$ ita se habebunt:
+\[ \begin{array}{@{}l@{\;}r@{\;}l@{}}
+\text{si }n=&1;&t=A\\
+\text{si }n=&2;&t=Bx\\
+\text{si }n=&3;&t=Bx\\
+\text{si }n=&4;&t=B(x-2xx)\\
+\text{si }n=&5;&t=B(x-3xx)\\
+\text{si }n=&6;&t=B(x-4xx+2x^3)\\
+\text{si }n=&7;&t=B(x-5xx+5x^3)\\
+\text{si }n=&8;&t=B(x-6xx+9x^3-2x^4)\\
+\text{si }n=&9;&t=B(x-7xx+14x^3-7x^4)\\
+\text{si }n=&10;&t=B(x-8xx+20x^3-16x^4+2x^5)
+\end{array} \]
+et in genere
+\page[24]{196}
+\[ t=B\left\{\begin{array}{l}x-\frac{(n-2)}{1}xx+\frac{(n-2)(n-5)}{1\cdot2}x^3-\frac{(n-2)(n-6)(n-7)}{1\cdot2\cdot3}x^4\\[4pt]
+\qquad\qquad+\frac{(n-2)(n-7)(n-8)(n-9)}{1\cdot2\cdot3\cdot4}x^5-\text{etc}\end{array}\right\} \]
+vbi iterum vt ante $t''=t'-tx$.
+
+32. Quemadmodum supra seriem $P$ designauimus per $S(n)$, si seriem $s=\frac{dP}{dx}$ per $\Sigma(n)$ designemus, erit generatim
+\begin{align*}
+\Sigma(1)&=-A+\tfrac{B}{\surd(1-4x)}&&\text{hic }A=-\tfrac12\text{ et }B=\tfrac12\\
+\Sigma(2)&=0+\tfrac{2Bx}{\surd(1-4x)}&&\text{vt hae formae ad seriem pro-}\\
+\Sigma(3)&=Ax+\tfrac{Bx}{\surd(1-4x)}&&\text{positam accommodentur.}\\
+\Sigma(4)&=Ax+\tfrac{B(x-2xx)}{\surd(1-4x)}\\
+\Sigma(5)&=A(x-xx)+\tfrac{B(x-3xx)}{\surd(1-4x)}\\
+\Sigma(6)&=A(x-2xx)+\tfrac{B(x-4xx+2x^3)}{\surd(1-4x)}\\
+\Sigma(7)&=A(x-3xx+x^3)+\tfrac{B(x-5xx+5x^3)}{\surd(1-4x)}\\
+\Sigma(8)&=A(x-4xx+3x^3)+\tfrac{B(x-6xx+9x^3-2x^4)}{\surd(1-4x)}\\
+\Sigma(9)&=A(x-5xx+6x^3-x^4)+\tfrac{B(x-7xx+14x^3-7x^4)}{\surd(1-4x)}\\
+\Sigma(10)&=A(x-6xx+10x^3-4x^4)+\tfrac{B(x-8xx+20x^3-16x^4+2x^5)}{\surd(1-4x)}\\
+&\text{etc.}
+\end{align*}
+
+33. Quoniam hi valores seriem recurrentem constituunt, cum quisque aequetur praecedentium vltimo, demto penultimo per $x$ multiplicato,
+terminus generalis seu valor $\Sigma(n)$ finite exprimi poterit, erit enim ex proprietate serierum recurrentium:
+\[ \Sigma(n)=M\frac{(1+\surd(1-4x))^n}{2}+N\frac{(1-\surd(1-4x))^n}{2} \]
+\page[25]{197}vbi\note{So the print; the exponent belongs to the whole fractions, $\bigl(\frac{1\pm\surd(1-4x)}{2}\bigr)^n$, as in what
+follows.} ex binis primis coefficientes $M$ et $N$ ita definiuntur vt sit
+\begin{align*}
+M&=\tfrac{(A+B)(1-2x-\surd(1-4x))}{2x\surd(1-4x)}=\tfrac{A+B}{x\surd(1-4x)}\bigl(\tfrac{1-\surd(1-4x)}{2}\bigr)^2\\
+N&=\tfrac{(B-A)(1-2x+\surd(1-4x))}{2x\surd(1-4x)}=\tfrac{B-A}{x\surd(1-4x)}\bigl(\tfrac{1+\surd(1-4x)}{2}\bigr)^2
+\end{align*}
+Cum autem pro nostro casu sit $A=-\frac12$ et $B=\frac12$ erit
+\begin{align*}
+\Sigma(n)&=\frac{1}{x\surd(1-4x)}\Bigl(\frac{1+\surd(1-4x)}{2}\Bigr)^2\Bigl(\frac{1-\surd(1-4x)}{2}\Bigr)^n\\
+\text{seu }\Sigma(n)&=\frac{x}{\surd(1-4x)}\Bigl(\frac{1-\surd(1-4x)}{2}\Bigr)^{n-2}=\frac{dP}{dx}
+\end{align*}
+existente
+\begin{align*}
+P={}&\tfrac1nx^n+\tfrac{n}{n+1}x^{n+1}+\tfrac{(n+1)}{2}x^{n+2}+\tfrac{(n+2)(n+4)}{2\cdot3}x^{n+3}\\
+&+\tfrac{(n+3)(n+5)(n+6)}{2\cdot3\cdot4}x^{n+4}+\text{etc.}
+\end{align*}
+
+34. Huius ergo seriei valor, quem ponimus $P$ est
+\[ P=\int\frac{xdx}{\surd(1-4x)}\Bigl(\frac{1-\surd(1-4x)}{2}\Bigr)^{n-2} \]
+ad quod integrale inueniendum ponatur $\frac{1-\surd(1-4x)}{2}=y$ erit
+\[ dy=\tfrac{dx}{\surd(1-4x)}\text{ et }x=y-yy\text{, vnde fit} \]
+\[ P=\int dy(y-yy)y^{n-2}=\frac{y^n}{n}-\frac{y^{n+1}}{n+1}\text{ ideoque} \]
+\[ P=\tfrac{n+1-ny}{n(n+1)}\cdot y^n\text{ seu} \]
+\[ P=\tfrac{n+2+n\surd(1-4x)}{2n(n+1)}\bigl(\tfrac{1-\surd(1-4x)}{2}\bigr)^n=S(n)\text{ posito }x=\tfrac14 \]
+\page[26]{198}vnde pro formulis supra (14) expositis colligitur
+\[ S(n)=\frac{n+2}{2^{n+1}n(n+1)} \]
+hincque vti formulae ibi se habent:
+\[ \frac{1}{(n+1)2^{n+1}}-S(n)=-\frac{1}{2^n(n+1)n} \]
+quae expressio prorsus congruit cum iis, quas supra §.\ 19.\ sola inductione nixi dedimus, ita vt nunc quidem nullum amplius dubium
+superesse possit.
+
+35. Deinde memorabile est, huius aequationis differentio-differentialis
+\[ \left.\begin{array}{r}xx(1-4x)dds-(n-1)xdxds+(n-1)sdx^2\\[2pt]
++2(2n-5)xxdxds-(n-1)(n-2)sxdx^2\end{array}\right\}=0 \]
+integrale completum et quidem algebraicum assignari posse, quod ex praecedentibus ita se habet:
+\[ s=\frac{Cx}{\surd(1-4x)}\Bigl(\frac{1+\surd(1-4x)}{2}\Bigr)^{n-2}+\frac{Dx}{\surd(1-4x)}\Bigl(\frac{1-\surd(1-4x)}{2}\Bigr)^{n-2} \]
+quod quomodo per integrationem inde erui queat, non tam facile patet. Hinc tamen statim intelligitur, substitutionem
+$s=\frac{xu}{\surd(1-4x)}$ plurimum esse profuturam, posito enim in §.\ 30; $t=ux$ haec aequatio nascitur
+\[ \begin{array}{l}xx(1-4x)ddu-(n-3)xdxdu-(n-2)(n-3)xudx^2=0\text{ seu}\\
+\hphantom{xx(1-4x)ddu}+2(2n-7)xxdxdu\\[2pt]
+x(1-4x)ddu-(n-3)dxdu-(n-2)(n-3)udx^2=0\\
+\hphantom{x(1-4x)ddu}+2(2n-7)xdxdu
+\end{array} \]
+cuius ergo integrale est
+\[ u=C\Bigl[\frac{1+\surd(1-4x)}{2}\Bigr]^{n-2}+D\Bigl[\frac{1-\surd(1-4x)}{2}\Bigr]^{n-2}. \]
+\page[27]{199}36. Si in hac aequatione ponatur $\surd(1-4x)=y$, et elementum $dy$ vt constans introducatur, prodibit ista aequatio
+simplicior
+\[ (1-yy)ddu+2(n-3)ydydu-(n-2)(n-3)udy^2=0 \]
+cuius integrale iam esse constat:
+\[ u=C\Bigl(\frac{1+y}{2}\Bigr)^{n-2}+D\Bigl(\frac{1-y}{2}\Bigr)^{n-2}. \]
+Quo igitur pateat, quomodo haec inde elici queat, ponamus $n=m+2$ vt habeamus:
+\[ (1-yy)ddu+2(m-1)ydydu-m(m-1)udy^2=0 \]
+vbi commode tentari posse patet hanc positionem
+\[ u=(\alpha+\beta y)^m \]
+vnde fit
+\[ du=m\beta dy(\alpha+\beta y)^{m-1}\text{ et }ddu=m(m-1)\beta\beta dy^2(\alpha+\beta y)^{m-2} \]
+quo facto erit
+\[ m(m-1)(\alpha+\beta y)^{m-2}(\beta\beta(1-yy)+2\beta(\alpha y+\beta yy)-\alpha\alpha-2\alpha\beta y-\beta\beta yy)=0 \]
+ideoque
+\[ \beta\beta=\alpha\alpha;\text{ ergo }u=C(1\pm y)^m. \]
+Atque ob signum ambiguum obtinebitur integrale completum:
+\[ u=C(1+y)^m+D(1-y)^m. \]
+
+37. Ceterum notasse iuuabit hanc postremam aequationem
+\[ (1-yy)ddu+2(m-1)ydydu-m(m-1)udy^2=0 \]
+reddi integrabilem, si diuidatur per $(1\pm y)^m$. Prior vero aequatio:
+\[ \begin{array}{l}x(1-4x)ddu-(n-3)dxdu-(n-2)(n-3)udx^2=0\\
+\hphantom{x(1-4x)ddu}+2(2n-7)xdxdu\end{array} \]
+\page[28]{200}integrabilis euadet si multiplicetur per
+\[ x^{-n+3}du-\tfrac{(n-2)}{2}x^{-n+2}udx. \]
+In genere autem proposita hac aequatione
+\[ \left.\begin{array}{r}xx(A+Bx)ddu+\frac12(2\alpha+\lambda)Axdxdu+\frac12\alpha(\lambda-2)Audx^2\\[2pt]
++\frac12(2\alpha+\lambda+1)Bxxdxdu+\frac12\alpha(\lambda-1)Bxudx^2\end{array}\right\}=0 \]
+si ea multiplicetur per
+\[ x^{\lambda-2}du+\alpha x^{\lambda-3}udx, \]
+fiet integrabilis, eritque integrale:
+\[ \tfrac12x^\lambda(A+Bx)du^2+\alpha x^{\lambda-1}(A+Bx)ududx+\tfrac12\alpha\alpha\,\text{\sic{$x^{\lambda-1}$}}(A+Bx)u^2dx^2=\tfrac12Cdx^2 \]
+seu\note{In the third term read $x^{\lambda-2}$, as in the next line.}
+\[ x^\lambda du^2+2\alpha x^{\lambda-1}ududx+\alpha\alpha x^{\lambda-2}u^2dx^2=\tfrac{Cdx^2}{A+Bx} \]
+ergo
+\[ x^{\frac12\lambda}du+\alpha x^{\frac12\lambda-1}udx=\tfrac{dx\surd C}{\surd(A+Bx)}\text{ hincque} \]
+\[ u=x^{-\alpha}\int\frac{x^{\alpha-\frac12\lambda}dx\surd C}{\surd(A+Bx)}. \]
+
+38. In hac autem aequatione generali nostra superior non continetur: quare conditiones aequationis huius
+\[ xx(A+Bx)ddu+x(C+Dx)dudx+(E+Fx)udx^2=0 \]
+accuratius inuestigemus, vt per
+\[ x^{\lambda-2}du+\alpha x^{\lambda-3}udx \]
+multiplicata fiat integrabilis. Ac primo quidem integrale fit
+\[ \begin{array}{r}\frac12x^\lambda(A+Bx)du^2+\alpha x^{\lambda-1}(A+Bx)ududx+\frac{\alpha E}{\lambda-2}x^{\lambda-2}uudx^2\\[4pt]
++\frac{\alpha F}{\lambda-1}\text{\sic{$u^2dx^2$}}=Gdx^2\end{array} \]
+requiritur\note{In the last term a factor is wanting; read $\frac{\alpha F}{\lambda-1}x^{\lambda-1}u^2dx^2$.} autem, vt sit primo
+\[ C=(\alpha+\tfrac12\lambda)A;\quad D=(\alpha+\tfrac12\lambda+\tfrac12)B \]
+\page[29]{201}tum vero triplici modo
+\begin{flushleft}
+I. vel $E=\frac12\alpha(\lambda-2)A$ et $F=\frac12\alpha(\lambda-1)B$ qui est casus superior\\
+II. vel $\lambda=2\alpha+2$; $F=\frac12\alpha(2\alpha+1)B$ manente $E$ indefinito\\
+III. vel $\lambda=2\alpha+1$; $E=\frac12\alpha(2\alpha-1)A$ manente $F$ indefinito.
+\end{flushleft}
+
+39. En ergo duas aequationes differentio-differentiales satis late patentes, quas hac methodo \sic{integrale}\note{Read
+\emph{integrare}.} licet:
+\[ \begin{array}{l@{\ }r}\text{I. }&xx(A+Bx)ddu+(2\alpha+1)Axdxdu+Eudx^2\\[2pt]
+&+(2\alpha+\frac32)Bxxdxdu+\frac12\alpha(2\alpha+1)Bxudx^2=0\end{array} \]
+quae per
+\[ x^{2\alpha}du+\alpha x^{2\alpha-1}udx \]
+multiplicata integrale dat
+\[ \begin{array}{r}\frac12x^{2\alpha+2}(A+Bx)du^2+\alpha x^{2\alpha+1}(A+Bx)ududx+\frac12Ex^{2\alpha}uudx^2\\[2pt]
++\frac12\alpha\alpha Bx^{2\alpha+1}uudx^2\end{array}=Gdx^2. \]
+Altera vero forma est
+\[ \begin{array}{l@{\ }r}\text{II. }&xx(A+Bx)ddu+(2\alpha+\frac12)Axdxdu+\frac12\alpha(2\alpha-1)Audx^2\\[2pt]
+&+(2\alpha+1)Bxxdxdu+Fxudx^2=0\end{array} \]
+quae per
+\[ x^{2\alpha-1}du+\alpha x^{2\alpha-2}udx \]
+multiplicata istud suppeditat integrale:
+\[ \begin{array}{r}\frac12x^{2\alpha+1}(A+Bx)du^2+\alpha x^{2\alpha}(A+Bx)ududx+\frac12\alpha\alpha Ax^{2\alpha-1}u^2dx^2\\[2pt]
++\frac12Fx^{2\alpha}u^2dx^2\end{array}=Gdx^2 \]
+In priori si ponatur $A=1$, $B=-4$ et $2\alpha+1=-n+3$, atque $E=0$ prodit aequatio in §.\ 35 proposita.
+
+\page[30]{202}40. Verum alia datur via summam progressionis §.\ 23
+\[ \tfrac{dP}{dx}=x^{n-1}+\tfrac n1x^n+\tfrac{(n+1)(n+2)}{1\cdot2}x^{n+1}+\tfrac{(n+2)(n+3)(n+4)}{1\cdot2\cdot3}x^{n+2}+\text{etc.} \]
+inuestigandi, in qua quia $x$ vt constans spectatur, consideremus hanc seriem
+\[ s=1+\tfrac n2a^2+\tfrac{(n+1)(n+2)}{2\cdot4}a^4+\tfrac{(n+2)(n+3)(n+4)}{2\cdot4\cdot6}a^6+\text{etc.} \]
+vbi $aa=2x$ et $\frac{dP}{dx}=x^{n-1}s$. Iam in subsidium vocetur haec series
+\begin{align*}
+\frac{(1+ay)^{-n+1}+(1-ay)^{-n+1}}{2}={}&1+\frac{(n-1)n}{1\cdot2}aay^2\\
+&+\frac{(n-1)n(n+1)(n+2)}{1\cdot2\cdot3\cdot4}a^4y^4+\text{etc.}
+\end{align*}
+pro vna scribamus breuitatis gratia
+\[ 1+Aa^2y^2+Ba^4y^4+Ca^6y^6+\text{etc.} \]
+eritque
+\[ s=1+\tfrac{1}{n-1}Aa^2+\tfrac{1\cdot3}{(n-1)n}Ba^4+\tfrac{1\cdot3\cdot5}{\text{\sic{$(n-1)(n+1)$}}}Ca^6\text{ etc.} \]
+Statuatur\note{In the last denominator read $(n-1)n(n+1)$.} nunc
+\[ s=\tfrac1z\int dz(1+Aa^2y^2+Ba^4y^4+Ca^6y^6+\text{etc.}) \]
+ac fieri oportet
+\begin{align*}
+\int yydz&=\tfrac{1}{n-1}\int dz\\
+\int y^4dz&=\tfrac3n\int yydz\\
+\int y^6dz&=\tfrac{5}{n+1}\int y^4dz
+\end{align*}
+ideoque ingenere
+\[ \int y^{2\lambda}dz=\tfrac{2\lambda-1}{n+\lambda-2}\int y^{2\lambda-2}dz \]
+\page[31]{203}si post integrationem ipsi $y$ certus valor tribuatur.
+
+41. Ponamus ergo esse ingenere:
+\[ \int y^{2\lambda}dz=\frac{2\lambda-1}{n+\lambda-2}\int y^{2\lambda-2}dz+\frac{Qy^{2\lambda-1}}{n+\lambda-2} \]
+hincque differentiando et per $y^{2\lambda-2}$ diuidendo colligitur
+\[ (n+\lambda-2)yydz=(2\lambda-1)dz+ydQ+(2\lambda-1)Qdy \]
+quae aequatio pro omnibus numeris $\lambda$ locum habere debet, vnde erit
+\begin{align*}
+\text{tam }&yydz=2dz+2Qdy\\
+\text{quam }&(n-2)yydz=-dz+ydQ-Qdy\\
+\text{ergo }&dz=\tfrac{2Qdy}{yy-2}=\tfrac{ydQ-Qdy}{(n-2)yy+1}\text{ vnde fit}
+\end{align*}
+\[ \tfrac{dQ}{Q}=\tfrac{-(2n-3)ydy}{2-yy},\text{ et }Q=(2-yy)^{n-\uncertain{\frac32}} \]
+hincque
+\[ dz=-2dy(2-yy)^{n-\text{\sic{$\frac12$}}}. \]
+Quare\note{The fraction in the exponent of $Q$ is blurred; the calculation gives $\frac32$. In the exponent of $dz$, and in both exponents of
+the value of $s$ below, $\frac12$ has to be $\frac52$, for $dz=\frac{2Qdy}{yy-2}=-2dy(2-yy)^{n-\frac32-1}$. As printed the result is false:
+for $n=4$, $a=\frac{3}{10}$ the quotient of the integrals is $1,12182\ldots$ with $n-\frac12$, and $1,216515\ldots$ with $n-\frac52$,
+which is the value of the algebraic formula of §.\ 42. The slip is made three times over, as if $Q$ had been multiplied, not divided, by
+$2-yy$, or a badly written $5$ read as $1$.} posito post integrationem
+\[ y=\surd2\text{ fit }\int y^{2\lambda}dz=\tfrac{2\lambda-1}{n+\lambda-2}\int y^{2\lambda-2}dz \]
+reperiturque
+\[ s=\frac{\int dy(2-yy)^{n-\text{\sic{$\frac12$}}}((1+ay)^{-n+1}+(1-ay)^{-n+1})}{2\int dy(2-yy)^{n-\text{\sic{$\frac12$}}}} \]
+si post integrationem ponatur $y=\surd2$.
+
+42. Etsi autem haec methodus statim pro summa quaesita formulam integralem exhibet, tamen \page[32]{204}verum valorem in expressione
+algebraica non ostendit. In superioribus autem vidimus esse
+\[ \tfrac{dP}{dx}=\tfrac{x}{\surd(1-4x)}\bigl(\tfrac{1-\surd(1-4x)}{2}\bigr)^{n-2}, \]
+vnde concludimus fore hic
+\[ s=\frac{x^{2-n}}{\surd(1-4x)}\Bigl(\frac{1-\surd(1-4x)}{2}\Bigr)^{n-2}=\frac{1}{\surd(1-4x)}\Bigl(\frac{1-\surd(1-4x)}{2x}\Bigr)^{n-2}. \]
+Quare si statuamus $2x=aa$, et superioris formulae integralis casu $y=\surd2$ erit valor algebraicus:
+\[ s=\frac{1}{\surd(1-2aa)}\Bigl(\frac{1-\surd(1-2aa)}{aa}\Bigr)^{n-2} \]
+quae circumstantia minime contemnenda videtur, cum forte hinc plura alia praeclara in hoc genere deriuare liceat.
+
+\begin{center}\rule{5cm}{0.4pt}\end{center}
+\end{document}

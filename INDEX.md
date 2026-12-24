@@ -256,6 +256,7 @@
 | [429](transcripts/E429/E429.tex) | De variis integrabilitatis generibus | Novi Comm. Acad. Petrop. 17 (1773) | 70–104 | Claude, 2026-12-24 | 26 | 1 |
 | [430](transcripts/E430/E430.tex) | Observationes circa aequationem differentialem y dy + My dx + N dx = 0 | Novi Comm. Acad. Petrop. 17 (1773) | 105–124 | Claude (API), 2026-12-22 | 8 | 1 |
 | [431](transcripts/E431/E431.tex) | Consideratio aequationis differentio-differentialis (a+bx)ddz + (c+ex)dxdz/x + (f+gx)zdx²/xx = 0 | Novi Comm. Acad. Petrop. 17 (1773) | 125–154 | Claude, 2026-12-24 | 46 | 5 |
+| [432](transcripts/E432/E432.tex) | Exercitationes analyticae | Novi Comm. Acad. Petrop. 17 (1773) | 173–204 | Claude, 2026-12-24 | 45 | 4 |
 | [435](transcripts/E435/E435.tex) | De collisione corporum pendulorum, tam obliqua, quam motu gyratorio perturbata | Novi Comm. Acad. Petrop. 17 (1773) | 315–332 | Claude (API), 2026-12-22 | 15 | 3 |
 | [436](transcripts/E436/E436.tex) | De vera tautochrona in fluido | Novi Comm. Acad. Petrop. 17 (1773) | 333–348 | Claude (API), 2026-12-22 | 6 | 7 |
 | [437](transcripts/E437/E437.tex) | De tautochrona in medio rarissimo, quod resistit in ratione multiplicata quacunque celeritatis | Novi Comment. Acad. Petrop. 17 (1773) | 349–361 | Claude (API), 2026-12-22 | 11 | 6 |
