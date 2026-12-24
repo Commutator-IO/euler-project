@@ -1,0 +1,444 @@
+% The open problems and conjectures in Euler's works, and what became of them — standalone article.
+% Sources: the first-pass transcriptions of this repository (page numbers are those of the original printings).
+% pdfLaTeX. Compile: tectonic -X compile article.tex.
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amssymb,mathtools,booktabs,tabularx,longtable,array}
+\usepackage[margin=2.7cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{problem}{Problem}
+\theoremstyle{remark}
+\newtheorem*{status}{Status}
+\newcommand{\q}[1]{\guillemotleft\,#1\,\guillemotright}
+\newcommand{\la}[1]{\emph{#1}}
+\newcommand{\own}{\textsuperscript{(e)}}
+\newcommand{\E}[1]{\href{https://scholarlycommons.pacific.edu/euler-works/#1/}{E#1}}
+\newcommand{\sq}{\square}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\title[Euler's open problems]{The open problems and conjectures in Euler's works,\\ and what became of them}
+\author{Michel Hua}
+\address{Independent researcher, Paris, France}
+\thanks{ORCID 0009-0002-8304-0683. This text, the transcriptions it reads and the Lean proofs it cites were written by Claude (Anthropic) under the author's direction.}
+\date{24 December 2026}
+\subjclass[2020]{01A50; 11-03, 11D25, 11P05, 51-03}
+\keywords{Euler, open problems, conjectures, idoneal numbers, figurate numbers, concordant forms, sums of powers, zeta function}
+
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{abstract}
+Euler often says in print that he cannot prove something, that a method is wanting, or that he leaves a question to others. We searched the transcriptions of 647 of his works for such places and list twenty-nine of them, with the page where each is asked and what has become of it. Most are settled, a good many by Euler himself or by Gauss. Seven beliefs were wrong in whole or in part, among them the solution of equations by radicals, the impossibility of three biquadrates with a biquadrate for sum, and three less familiar ones: a criterion for primes of the form $bb-\alpha aa$ (E279), a rule of B\'eguelin's for sums of figurate numbers which Euler says he had noted thirty years earlier (E558), and a remark on knight's tours (E309). Eleven questions are still open in whole or in part, and three more, among them the completeness of the list of $65$ idoneal numbers, hang on machine-checked proofs announced at the end of 2026. One of the open ones, that five tetrahedral numbers suffice for every number, is contained in the rule of E558 and is usually credited to Pollock, around 1850. We also recompute two tables Euler gives for problems he could not solve. His list of the $N\le100$ for which $A^2+B^2$ and $A^2+NB^2$ are both squares (E702) omits 47, 83 and 93 and wrongly includes 64 and 81.
+\end{abstract}
+\maketitle
+
+\section{The works and the method}
+
+The Euler Archive gives scans of the original printings under their Enestr\"om numbers, the E of the references below. We worked from transcriptions of 647 of these works, and searched them for the words with which Euler marks a gap: \la{demonstratio adhuc desideratur}, \la{demonstrare non licuit}, \la{suspicor}, \la{coniectura}, \la{methodus certa}, \la{vires Analyseos superare}, \la{etiamnunc}, and their French equivalents. The passages found were read in context. We kept those where he states a mathematical claim without a proof, asks a question he does not answer, or sets a problem for others, and dropped routine omissions, questions of physics and astronomy, and steps he fills later in the same paper. Pages are those of the original printing.
+
+Three limits should be kept in mind. The transcriptions are machine readings that no one has checked in full against the scans, so a passage quoted here should be compared with the scan before it is used. A search by words misses a gap that Euler does not announce in these terms. And some works are not transcribed, among them E152 on amicable numbers, E242 on sums of four squares, E283 on large primes, E530 on the thirty-six officers and the unfinished treatise E792; the correspondence is not included either, so that Goldbach's conjecture, which belongs to the letters, does not appear below, and neither do the officers.
+
+Each problem gives the place, how Euler frames the question, and its status with the references we checked. Arguments and computations of our own are marked \own; they are elementary, and none has been refereed.
+
+\section{Primes and quadratic forms}
+
+\begin{problem}[\E{164}, pp.~151--169; \E{552}, \S\S38--39, pp.~82--84]\label{p:rec}
+Which primes divide the numbers $a^2\pm Nb^2$? For a given $N$ the answer depends only on the residue of the prime modulo $4N$, by rules that Euler lists.
+\end{problem}
+E164 gives fifty-nine theorems on the divisors of $paa\pm qbb$, for particular coefficients, followed by general rules, without proof. In E552 he reduces the matter to four theorems \q{quorum demonstratio adhuc desideratur}, whose proof is still wanting.
+
+\begin{status}
+Settled: the four theorems of E552 are together the law of quadratic reciprocity\own, proved by Gauss in 1801 \cite{gauss}; on Euler's part in it see also \cite{edwards}.
+\end{status}
+
+\begin{problem}[\E{272}, \S39, p.~128]\label{p:forms}
+Are all primes $20n+1$ and $20n+9$ of the form $pp+5qq$, and so on for \q{many others of the same kind}?
+\end{problem}
+He has just proved that primes $6n+1$ are of the form $pp+3qq$, and says he can treat $8n+1$ and $pp+2qq$ but does not yet see how to prove the others.
+
+\begin{status}
+True for $pp+5qq$, by the genus theory of binary quadratic forms \cite{gauss, cox}. The \q{others} are more delicate: congruences modulo $4N$ decide which primes are $pp+Nqq$ exactly when each genus of discriminant $-4N$ contains one class, that is, when $N$ is one of the idoneal numbers of Problem~\ref{p:idoneal} \cite{cox}.
+\end{status}
+
+\begin{problem}[\E{279}, \S32, p.~30, and \S38, p.~39]\label{p:pell}
+Is every prime contained in the formulas $4\alpha n+rr$ and $4\alpha n+rr-\alpha$ of the form $bb-\alpha aa$?
+\end{problem}
+The question is \q{altioris indaginis}, of deeper research, but \q{affirmanda videtur}; at the end of the paper it is among the propositions \q{which we believe true, although we are not able to prove them}. Euler needs it to decide when $\alpha xx+\gamma=yy$ can be solved in integers.
+
+\begin{status}
+False\own. For $\alpha=37$ the prime $3=148\cdot(-3)+22^2-37$ is of the form $4\alpha n+rr-\alpha$, but $yy-37xx=3$ has no solution in integers. The forms of discriminant $148$ fall into three classes and a single genus, and the congruences see only the genus. Euler's own example, $\alpha=13$, is a case where they suffice. (Allowing negative primes, as he does, $\alpha=34$ fails already: $-47=136\cdot(-2)+15^2$.)
+\end{status}
+
+\begin{problem}[\E{708}, \S48, p.~46; \E{719}, pp.~50--51; \E{725}]\label{p:idoneal}
+Are there exactly $65$ idoneal numbers, the last being $1848$?
+\end{problem}
+A number $N$ is idoneal if every odd number prime to $N$ that has a single representation $xx+Nyy$ (with $x,y\ge0$), and this one with $x$ and $y$ coprime, is a prime; Euler uses them to certify large primes. He finds $65$, goes on to $10000$ without meeting another (\E{715}), and calls it a remarkable paradox that a series given by a definite law should stop. In E725 he can prove only that $1$, $4$, $9$, $16$ and $25$ are the only squares among them, and hopes that the whole \q{fortasse hoc simili modo aliquando demonstrari poterit}.
+
+\begin{status}
+True if a recent proof stands. By Weinberger's argument at most two more numbers can exist \cite{weinberger, kani} (\q{at most one}, often repeated, is a mistake that Kani corrects), and none under the generalised Riemann hypothesis for Dirichlet $L$-functions. A proof of that hypothesis, written in Lean, was announced on 20 November 2026; independent checkers accept it \cite{sutherlandgrh}, but we know of no refereed account. There is no other idoneal number below $10^6$\own.
+\end{status}
+
+\begin{problem}[\E{26}, p.~105; \E{134}; \E{369}, \S16, p.~78]\label{p:prime}
+Find a prime larger than a given number.
+\end{problem}
+Fermat had proposed $2^{2^m}+1$, always prime as he thought; Euler's first paper on numbers refutes this with $641\mid 2^{32}+1$ and remarks that the problem therefore remains unsolved. Thirty years later it \q{adhuc vires ingenii humani superare videatur}, seems still beyond the powers of the human mind.
+
+\begin{status}
+Euclid's proof gives a procedure, so the question is one of labour. Whether a given number is prime can now be decided in polynomial time \cite{aks}; whether a prime above a given bound can be \emph{found} in polynomial time without recourse to chance is open: the best deterministic method known, Odlyzko's, takes about $N^{1/2}$ steps to find a prime near~$N$ \cite{polymath}.
+\end{status}
+
+\begin{problem}[\E{554}, \S51, p.~154]\label{p:root}
+Give a rule for the numbers $a$ whose powers leave all the residues modulo a prime $p$.
+\end{problem}
+These are the primitive roots. He knows no certain rule, \q{fateri cogor}, and gives instead a table by primes, starting at $p=3$.
+
+\begin{status}
+Gauss proved that they exist for every $p$ and gave a way of finding one by trial \cite{gauss}. No rule in Euler's sense is known. There is a deterministic method that always finds one, in about $p^{1/4}$ steps \cite{shparlinski}, and under the extended Riemann hypothesis the least primitive root is small enough to be reached quickly by trying $1,2,3,\dots$ \cite{shoup}; but no quick way is known even to recognise one when the factors of $p-1$ are not given. The converse question, for which primes a given $a$ is a primitive root, is Artin's conjecture of 1927 \cite{moree}.
+\end{status}
+
+\section{Sums of squares, figurate numbers and powers}
+
+\begin{problem}[\E{394}, \S\S23--25, pp.~184--185; \E{445}, pp.~68--69; \E{566}; \E{586}]\label{p:poly}
+Prove Fermat's assertion that every number is a sum of three triangular numbers, five pentagonal numbers, six hexagonal numbers, and so on.
+\end{problem}
+Fermat's proofs were lost, and Euler comes back to the loss for thirty years. After Lagrange had proved the case of four squares, he gave a shorter proof (E445), and noted that it says nothing about the other cases. His idea in E394 and E586 is to show that the cube of $1+x+x^3+x^6+x^{10}+\cdots$ contains every power of~$x$.
+
+\begin{status}
+Settled: triangular numbers by Gauss in 1801 \cite{gauss}, the general case by Cauchy \cite{nathanson}.
+\end{status}
+
+\begin{problem}[\E{558}, pp.~296--297 and \S10, p.~303]\label{p:figurate}
+Let the $k$-th term of a series be
+\[1,\quad \frac{n+a}{1},\quad \frac{(n+1)(n+2a)}{1\cdot2},\quad \frac{(n+1)(n+2)(n+3a)}{1\cdot2\cdot3},\ \dots\]
+Is every number a sum of at most $\Theta=a+2n-2$ of its terms?
+\end{problem}
+For $n=2$ these are the polygonal numbers and the rule is Fermat's. For larger $n$ they are the pyramidal and higher figurate numbers. Euler takes the rule from Nicolas de B\'eguelin of the Berlin Academy, who admitted that he had no proof. Euler thinks nothing of B\'eguelin's appeal to the principle of sufficient reason, but believes the rule, and adds that the same theorem stands in his own notebooks \q{iam ante triginta et plures annos}, more than thirty years before.
+
+\begin{status}
+False in general, open in the first case; the values not otherwise credited are ours\own. For $n=3$, $a=3$ the series is $1,6,18,40,75,\dots$ and the rule gives $7$, but $35$ needs eight terms: $35=18+6+6+5\cdot1$, and no choice does better. For $a=1$ it fails at $n=4$ ($1,5,15,35,70,\dots$: $64$ needs eight terms, not seven), as B\'eguelin had himself remarked in 1774 according to Dickson \cite[pp.~13--15]{dickson}; it fails also at $n=5$ ($220$ needs ten, not nine) and at $n=6$ ($839$ needs more than the eleven allowed). For $n=3$ and $a=1$ the terms are the tetrahedral numbers $1,4,10,20,35,\dots$ and the rule says that five suffice. This is the conjecture now named after Pollock, who published it around 1850 \cite{pollock}; it is open, and only $241$ numbers, the largest $343867$, are known to need five \cite{salzer, mwpollock}. We found the same $241$ up to $10^6$, and no failure of the rule for $n=3$, $a=2,4$ up to $3\cdot10^5$ and $a=5,6$ up to $10^5$. Dickson \cite{dickson} refers from B\'eguelin's rule to Pollock and back, but does not say that the rule contains Pollock's tetrahedral case, and we have not seen that case credited to B\'eguelin or Euler.
+\end{status}
+
+\begin{problem}[\E{566}, \S\S3--5, pp.~40--42]\label{p:gold}
+Is every number $4n+2$ a sum of two primes of the form $4n+1$, when $1$ is counted among them?
+\end{problem}
+A yes would give another proof of the four-square theorem, since such primes are sums of two squares. Euler checks the numbers up to $110$, declines to rely on it, and adds: \q{etiamsi fortasse certum sit et aliquando rigida demonstratione confirmari queat}, though it may be certain and may one day be confirmed by a rigorous proof.
+
+\begin{status}
+Open; it is a form of Goldbach's conjecture with primes in a progression, studied by Martin \cite{martin}, who does not mention Euler. It holds up to $2\cdot10^7$, and in that range $1$ is needed only for $2$, $6$, $14$, $38$ and $62$\own{} (the arXiv version of \cite{martin} has $18$ in place of $38$, but $18=5+13$).
+\end{status}
+
+\begin{problem}[\E{566}, \S\S6--8, pp.~45--46]\label{p:eight}
+Is every number $8n+3$ the sum of an odd square and the double of a prime $4n+1$, when $1$ is counted among them?
+\end{problem}
+This time a yes would give Fermat's three triangular numbers. Euler checks up to $187$. As the number grows there are more squares to try, which speaks for it; but $67$, $99$, $139$ and $163$ have only one decomposition each, and he ends: \q{ei non confidamus}, let us not trust it.
+
+\begin{status}
+Open as far as we know. It holds up to $2\cdot10^7$, and in that range only $3=1+2\cdot1$ needs the unit\own.
+\end{status}
+
+\begin{problem}[\E{272}, \S39, p.~127; \E{716}, \S2, p.~46]\label{p:fermat}
+Prove that $a^n+b^n=c^n$ is impossible for every $n>2$.
+\end{problem}
+In 1763 he does not see how his proof for cubes can be extended to higher powers. In 1778 he still finds that no geometer has penetrated \q{in hoc numerorum mysterium}.
+
+\begin{status}
+Settled by Wiles in 1995 \cite{wiles}.
+\end{status}
+
+\begin{problem}[\E{428}, \S1, p.~64; \E{716}, \S3, p.~46]\label{p:powers}
+Show that a sum of fewer than $n$ $n$-th powers is never an $n$-th power: no $a^4+b^4+c^4=d^4$, no $a^5+b^5+c^5+d^5=e^5$, no $a^6+\cdots+e^6=f^6$, and so on.
+\end{problem}
+E716 reports it as the view of many eminent geometers; for biquadrates it is \q{certum}, for higher powers \q{affirmari posse videtur}, and a proof would greatly advance the science. Euler also notes that nobody has yet found four biquadrates whose sum is a biquadrate, and that the claim must not be extended to differences, since $a^4+b^4=c^4+d^4$ has solutions, which he found himself.
+
+\begin{status}
+False for $n=5$, by $27^5+84^5+110^5+133^5=144^5$ \cite{lander}, and for $n=4$, by Elkies \cite{elkies}; the smallest solution, found by Frye \cite{frye}, is
+\[95800^4+217519^4+414560^4=422481^4.\]
+No counterexample is known for $n\ge6$, where the question is open. The four biquadrates exist: $30^4+120^4+272^4+315^4=353^4$  (Norrie, 1911, after \cite[p.~xvii]{dickson}). The identities for biquadrates are checked in Lean \cite{lean}.
+\end{status}
+
+\section{Diophantine equations}
+
+\begin{problem}[\E{683}, \S4, p.~5]\label{p:nagell}
+Find a method that yields a priori the $x$ for which $xx+7$ is a power of~$2$.
+\end{problem}
+He has $3$, $5$ and $11$, then nothing until $181$, where $181^2+7=2^{15}$. In \S17 (p.~14) he thinks it safe to say that there are no others, on heuristic grounds.
+
+\begin{status}
+Settled: Nagell proved in 1948 that $x=1,3,5,11,181$ are all \cite{nagell}. The question is usually dated from Ramanujan, 1913.
+\end{status}
+
+\begin{problem}[\E{696}, \S19, pp.~39--40; \E{755}]\label{p:quartic}
+Find a method that gives all integers $k$ for which $x^4+kx^2y^2+y^4$ can be made a square with $xy\ne0$; equivalently, all integers of the form $(nn-4)zz\pm n$ with $n$ and $z$ rational.
+\end{problem}
+A complete solution \q{etiamnunc plane vires Analyseos superare videtur}. E696 gives two tables of the values found up to $100$, positive and negative; E755, five years later, adds a few that came \q{praeter omnem expectationem}, beyond all expectation, and does not dare to say that the list is complete.
+
+\begin{status}
+Each $k$ can be decided in practice; whether there is a general method depends on a recent proof. The equation has the solutions wanted when a certain elliptic curve has positive rank, apart from a few values such as $k=7$ with $x=y$. The procedures in use for the rank are not proved to end in every case. They can be, if the rank is the order of vanishing of the $L$-function at $1$ (the weak form of the Birch and Swinnerton-Dyer conjecture): the search for points gives lower bounds, the numerical computation of derivatives upper bounds, and the two must meet\own. A Lean proof of that statement over~$\mathbf Q$ was released by OpenAI in December 2026 and accepted by independent checkers \cite{sutherlandbsd}; it has not been refereed. For $0<k<100$ the question was settled by Brown \cite{brown}, who found that Euler had missed $k=85$; see also \cite{bremner}, who go up to $|k|=3000$ under the conjectures then open. We recomputed the ranks for $|k|\le100$\own. The positive table of E696 lacks exactly $60$, $85$ and $99$, of which E755 supplies $60$ and $99$. The negative table lacks $-15$, $-39$, $-51$, $-72$, $-77$, $-79$, $-80$, $-85$, $-90$, $-96$ and $-99$; for instance $24^4-15\cdot24^2\cdot95^2+95^4=1951^2$. Nothing in either table is wrong. We did not compare the negative values with the formulas of E755.
+\end{status}
+
+\begin{problem}[\E{702}, \S\S1, 32, pp.~78--92]\label{p:conc}
+For which integers $N$ can $A^2+B^2$ and $A^2+NB^2$ both be squares, with $AB\neq0$?
+\end{problem}
+The title calls it a new kind of question for which a certain method is still wanting. Euler lists $42$ values up to $100$, says that the others \q{exclusi sunt putandi}, are to be thought excluded, and sees no criterion that separates the two classes.
+
+\begin{status}
+In the same position: for $N\neq0,1$ it asks whether the curve $y^2=x(x+1)(x+N)$ has positive rank, except for the possible torsion solutions \cite{ono}. Up to $100$ the ranks can be computed\own, and Euler's list needs five corrections. It omits $47$, $83$ and $93$:
+\begin{align*}
+14663^2+111384^2&=112345^2, & 14663^2+47\cdot111384^2&=763751^2,\\
+2873161^2+2401080^2&=3744361^2, & 2873161^2+83\cdot2401080^2&=22062761^2,\\
+37961^2+3120^2&=38089^2, & 37961^2+93\cdot3120^2&=48439^2.
+\end{align*}
+It includes $64$ and $81$, for which the rank is $0$. Both come from his formulas $2rr-8$ and $2rr+9$ with $r=6$ (\S21, p.~87), where they give the solution $A=0$ that he had excluded in \S2: $B^2$ and $NB^2$ are squares whenever $N$ is. The correct number is $43$. The first two identities, with a similar one for $53$, which Euler has, are given in \cite{mwconc} as missing from a table of 1857; that table has $93$ and neither $64$ nor $81$. We do not know who first found them.
+\end{status}
+
+\section{Divisor sums and partitions}
+
+\begin{problem}[\E{798}, \S8, p.~88]\label{p:odd}
+Is there an odd perfect number?
+\end{problem}
+\q{Difficillima est quaestio}: nobody has found one, and nobody has shown that there is none. He proves that one would have the form $(4m+1)^{4n+1}xx$ with $4m+1$ prime.
+
+\begin{status}
+Open. An odd perfect number exceeds $10^{1500}$ \cite{ochem}.
+\end{status}
+
+\begin{problem}[\E{100}, p.~267]\label{p:amicable}
+Are there infinitely many pairs of amicable numbers?
+\end{problem}
+There is \q{no doubt} of it, he writes, in the paper in which he gives thirty pairs, three of them known before.
+
+\begin{status}
+Open \cite{pomerance}.
+\end{status}
+
+\begin{problem}[\E{158}, \S36, p.~93; \E{175}; \E{243}, \S\S15--18, pp.~68--70]\label{p:penta}
+Prove that
+\[(1-x)(1-x^2)(1-x^3)\cdots=1-x-x^2+x^5+x^7-x^{12}-x^{15}+\cdots,\]
+and with it the law by which each sum of divisors is found from the preceding ones.
+\end{problem}
+He is certain of the law and cannot prove it; in E175 he presents it as an example of a truth known by induction alone, after the remark that the order of the primes is a mystery the human mind will never penetrate.
+
+\begin{status}
+Settled by Euler: in \E{244}, printed in the same volume as E243, and again in \E{541} \cite{andrews}.
+\end{status}
+
+\section{Series and constants}
+
+\begin{problem}[\E{352}, \S\S10--11, p.~94; \S20, pp.~105--106; \E{432}, \S\S2--4]\label{p:func}
+For every exponent $n$,
+\[\frac{1-2^{n-1}+3^{n-1}-4^{n-1}+\cdots}{1-2^{-n}+3^{-n}-4^{-n}+\cdots}
+=-\frac{1\cdot2\cdots(n-1)\,(2^n-1)}{(2^{n-1}-1)\,\pi^n}\cos\frac{n\pi}2,\]
+and there is a similar law for $1-3^{n-1}+5^{n-1}-\cdots$.
+\end{problem}
+\q{Je hazarderai la conjecture suivante}, he writes of the first; it will seem bold, but he checks it for integers and for $n=\frac12$. The second he offers to those who will look for \q{une démonstration parfaite}.
+
+\begin{status}
+Settled. With the divergent series summed by Abel's method, as Euler does, the first is the functional equation of the zeta function, proved by Riemann in 1859 \cite{riemann, ayoub}; the second is that of the Dirichlet series $1-3^{-s}+5^{-s}-\cdots$.
+\end{status}
+
+\begin{problem}[\E{352}, \S17, pp.~101--102]\label{p:odd-zeta}
+Find the sums $1+2^{-n}+3^{-n}+\cdots$ for $n$ odd.
+\end{problem}
+For even $n$ the sum is a rational multiple of $\pi^n$. For odd $n$ his efforts have been useless so far, and he holds it certain that the sums do not depend on $\pi^n$ in the same way.
+
+\begin{status}
+Open. Ap\'ery proved $\zeta(3)$ irrational \cite{apery}; at least one of $\zeta(5)$, $\zeta(7)$, $\zeta(9)$, $\zeta(11)$ is irrational \cite{zudilin}, and there are infinitely many irrational values, by a theorem of Rivoal \cite{rivoal}, with a better lower bound on their number in \cite{fischler}. That $\zeta(3)/\pi^3$ is irrational, which Euler took for certain, is not proved.
+\end{status}
+
+\begin{problem}[\E{583}, \S\S1--2, pp.~45--47]\label{p:gamma}
+Is the constant $C=0.5772156649\ldots$, the limit of $1+\frac12+\cdots+\frac1x-\log x$, the logarithm of some notable number?
+\end{problem}
+He had not been able to reduce it to any known measure, and computes $N=e^C\approx1.78107$ so that someone may recognise it.
+
+\begin{status}
+Open: it is not known whether $C$ is irrational \cite{lagarias}.
+\end{status}
+
+\begin{problem}[\E{565}, \S2, p.~32]\label{p:lambert}
+What kind of number is $1+\frac13+\frac17+\frac1{15}+\frac1{31}+\cdots$?
+\end{problem}
+He says it is easily understood to be neither rational nor an irrational of algebra, and that it is \q{satis certum} that neither logarithms nor circular arcs express it.
+
+\begin{status}
+Irrational: Erd\H{o}s \cite{erdos}, and Borwein for a wider class \cite{borwein}. We found no proof that it is transcendental, as Euler states. In \S5 he says that no finite equation, even with integrals, can be given for the curve $y=1+x+x^3+x^6+\cdots$. The series is a theta series, and Jacobi's theory gives $x$ and $y$ together through complete elliptic integrals of a parameter; whether this is an equation in Euler's sense is a matter of definition.
+\end{status}
+
+\section{Algebra and analysis}
+
+\begin{problem}[\E{30}, \S\S7--9; \E{282}, \S3, pp.~71--72; \E{395}, pp.~208--214; \E{644}, \S14, p.~33]\label{p:radicals}
+Every equation of degree $n$ without its second term has a resolvent of degree $n-1$, and its roots are sums of $n-1$ radicals of order $n$ of the roots of the resolvent.
+\end{problem}
+He conjectures this in E30 from the degrees $2$, $3$ and $4$, and some thirty years later does not doubt it, \q{neque etiam nunc dubito}; the difficulty he sees lies in the elimination.
+
+\begin{status}
+False from degree $5$ on, since the general equation is not solvable by radicals \cite{abel}.
+\end{status}
+
+\begin{problem}[\E{590}, \S8, pp.~81--82]\label{p:fta}
+Theorem I: every imaginary quantity, wherever it arises, is of the form $a+b\sqrt{-1}$.
+\end{problem}
+This is the first of three \q{analytical theorems whose proof is still wanting}, the title of the paper. He finds d'Alembert's proof insufficient, because it argues on infinitely small arcs of a curve.
+
+\begin{status}
+For roots of polynomials this is the fundamental theorem of algebra, on which Euler had worked himself \cite{dunham}; the first proofs generally accepted are those of the early nineteenth century. For every quantity of analysis the statement has no exact sense.
+\end{status}
+
+\begin{problem}[\E{590}, \S9, p.~82]\label{p:circle}
+Theorem II: no algebraic curve but the circle has all its arcs equal to arcs of a circle.
+\end{problem}
+
+\begin{status}
+False, and withdrawn by Euler: in \E{783}, presented in 1781, he gives infinitely many such curves, \q{sententiam igitur meam hic solenniter retractans}. The papers appeared in the wrong order of thought, the theorem in 1785 and the retraction in 1830.
+\end{status}
+
+\begin{problem}[\E{590}, \S18, p.~88]\label{p:log}
+Theorem III: no algebraic curve has arcs simply expressible by logarithms.
+\end{problem}
+
+\begin{status}
+False: All\'egret gave algebraic curves with logarithmic arcs in 1873 and noted that this goes against Euler's assertion \cite[pp.~154--155, 183--184]{allegret}.
+\end{status}
+
+\section{Geometry and combinatorics}
+
+\begin{problem}[\E{230}, \S33, p.~119, and \S65, pp.~139--140]\label{p:poly3}
+Prove that in every solid bounded by planes the number of vertices and the number of faces together exceed the number of edges by two.
+\end{problem}
+He verifies it on the usual kinds of solids, admits he has no firm proof, and publishes the elements of the subject so that others may be moved to look for one.
+
+\begin{status}
+Settled for convex solids. Euler gave a proof in the next paper, \E{231}, by cutting off vertices one at a time; it has a gap, analysed in \cite{francese}, where a repair is discussed. The first complete proof usually cited is Legendre's of 1794.
+\end{status}
+
+\begin{problem}[\E{423}, \S\S13--14, pp.~164--165, and \S19, p.~169]\label{p:lunes}
+If a lune can be squared with ruler and compass, must the angles of its two arcs be commensurable? Can two constructible angles be to one another as $1:\sqrt2$? Are there squarable lunes other than the five he finds?
+\end{problem}
+In the usual treatment the angles are taken commensurable, but \q{nondum autem est demonstratum} that nothing else can occur; and whether there are more than five lunes he leaves in doubt.
+
+\begin{status}
+Settled. The ratio of two constructible angles is rational or transcendental: if $\theta$ is constructible, $e^{i\theta}$ is algebraic, and for an irrational algebraic $\beta$ the number $e^{i\beta\theta}=(e^{i\theta})^{\beta}$ is transcendental by the theorem of Gelfond and Schneider \cite{baker}, so $\beta\theta$ is not constructible. The ratio $1:\sqrt2$ is therefore impossible. For the lunes with equal sectors that he considers, with half-angles $m$ and $n$, Euler has $m:n=\sin^2m:\sin^2n$, an algebraic ratio, so $m$ and $n$ are commensurable\own. The equality of the sectors is itself forced: the area of a constructible lune is an algebraic number plus $am-bn$ with $a$, $b$ algebraic, and by Baker's theorem \cite{baker} such a combination is algebraic only if it is zero\own; see also \cite{girstmair}, not consulted. That the five lunes are the only ones was proved by Chebotar\"ev when the two numbers in the ratio of the angles are odd, and by Dorodnov in the remaining cases \cite{chebotarev, dorodnov}; we have consulted neither paper.
+\end{status}
+
+\begin{problem}[\E{309}, \S42, p.~336]\label{p:knight}
+On a board three squares wide, can the knight visit every square and return to its starting point?
+\end{problem}
+Euler says that with length $5$ or $6$ no tour exists, and that with length $7$ or more tours exist, \q{pourtant sans rentrer}, but never closed ones. He gives no proof.
+
+\begin{status}
+False: a $3\times10$ board has a closed tour\own,
+\[\begin{array}{*{10}{r}}
+1&28&25&18&5&20&23&14&11&8\\
+26&17&30&3&24&15&6&9&22&13\\
+29&2&27&16&19&4&21&12&7&10
+\end{array}\]
+Schwenk determined all rectangular boards with a closed tour in 1991 (his theorem is quoted here from later papers); for width $3$ they are those of even length at least $10$ \cite{schwenk}.
+\end{status}
+
+\section{Questions he answered himself}
+
+Several gaps announced in one paper are filled in another. Fermat's little theorem is stated without proof in \E{26}, where Euler has no proof but is \q{certissimus} of its truth, and proved in \E{54}; the other theorems of E26 follow from it and from later work, and all are proved in Lean \cite{lean}. The theorem that primes $4n+1$ are sums of two squares is missing from \E{228} and proved in \E{241}. A converse on power residues, wanting in \E{134} (\S69, p.~46), is proved in \E{262}. In 1754 the \la{Nova acta eruditorum} carried a problem and a theorem on elliptic arcs to which \q{the geometers are invited} (\E{211}); nobody answered, and Euler published the solutions in \E{264}. In \E{407} (p.~76) he says of nine numbers in a square that the six conditions of orthogonality for the columns imply those for the rows, a theorem he thinks very hard to prove unless the problem is solved first. It is now a line of linear algebra: if ${}^tMM=1$, then $M{}^tM=1$. In \E{53} he states that a walk over the bridges exists when at most two regions have an odd number of them, and leaves the existence without proof; Hierholzer supplied one in 1873 \cite{hierholzer}.
+
+\section{Summary}
+
+In the table, \q{true} and \q{false} refer to what Euler believed or was inclined to believe. The last column says what is proved in the Lean files of the public repository \cite{lean}.
+
+{\small
+\begin{longtable}{@{}r>{\raggedright\arraybackslash}p{4.9cm}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{2.6cm}@{}}
+\toprule
+& Question & Source & Today & In Lean\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\ref{p:rec} & Prime divisors of $a^2\pm Nb^2$ & E164, E552 & true, Gauss 1801 & --\\
+\ref{p:forms} & Primes $20n+1$, $20n+9$ are $pp+5qq$ & E272 & true & --\\
+\ref{p:pell} & Primes of the form $bb-\alpha aa$ & E279 & false, $\alpha=37$ & --\\
+\ref{p:idoneal} & Exactly $65$ idoneal numbers & E708, E719 & true, if the 2026 proof of GRH stands & --\\
+\ref{p:prime} & Find a prime above a bound & E26, E369 & \textbf{open} in polynomial time & $641\mid2^{32}+1$\\
+\ref{p:root} & A rule for primitive roots & E554 & \textbf{open} & --\\
+\ref{p:poly} & Fermat's polygonal numbers & E394, E586 & true, Gauss, Cauchy & four squares\\
+\ref{p:figurate} & Figurate numbers, $\Theta=a+2n-2$ & E558 & false; \textbf{open} for tetrahedral numbers & --\\
+\ref{p:gold} & $4n+2$ as two primes $4n+1$ & E566 & \textbf{open} & --\\
+\ref{p:eight} & $8n+3$ as $s^2+2p$ & E566 & \textbf{open} & --\\
+\ref{p:fermat} & Fermat's last theorem & E272, E716 & true, Wiles 1995 & --\\
+\ref{p:powers} & Sums of like powers & E716 & false for $n=4,5$; \textbf{open} for $n\ge6$ & the counterexample for $n=4$\\
+\ref{p:nagell} & $xx+7=2^\lambda$ & E683 & solved, Nagell & exponents below $256$\\
+\ref{p:quartic} & $x^4+kx^2y^2+y^4=\sq$ & E696, E755 & a method exists, if the 2026 proof of weak BSD stands & --\\
+\ref{p:conc} & $A^2+B^2$, $A^2+NB^2$ both $\sq$ & E702 & a method exists, if the 2026 proof of weak BSD stands & --\\
+\ref{p:odd} & Odd perfect numbers & E798 & \textbf{open} & even case\\
+\ref{p:amicable} & Infinitely many amicable pairs & E100 & \textbf{open} & some of the pairs\\
+\ref{p:penta} & Pentagonal numbers, divisor sums & E158, E175 & true, Euler & recurrence for $n\le100$\\
+\ref{p:func} & Functional equation of zeta & E352, E432 & true, Riemann 1859 & --\\
+\ref{p:odd-zeta} & Sums $1+2^{-n}+\cdots$, $n$ odd & E352 & \textbf{open} & --\\
+\ref{p:gamma} & Nature of $C=0.5772\ldots$ & E583 & \textbf{open} & --\\
+\ref{p:lambert} & Nature of $\sum1/(2^n-1)$ & E565 & irrational; transcendence \textbf{open} & --\\
+\ref{p:radicals} & Solution by radicals & E30, E282 & false from degree $5$ & --\\
+\ref{p:fta} & Imaginary quantities are $a+b\sqrt{-1}$ & E590 & true for polynomials & --\\
+\ref{p:circle} & Curves with circular arcs & E590 & false, Euler (E783) & --\\
+\ref{p:log} & Curves with logarithmic arcs & E590 & false, All\'egret 1873 & --\\
+\ref{p:poly3} & $S+H=A+2$ & E230 & true for convex solids & --\\
+\ref{p:lunes} & Squarable lunes & E423 & solved: five & --\\
+\ref{p:knight} & Knight's tours of width $3$ & E309 & false, $3\times10$ & --\\
+\end{longtable}}
+
+
+Eleven entries are open in whole or in part: the search for primes, a rule for primitive roots, tetrahedral numbers, the two conjectures of E566, sums of like powers from the sixth on, odd perfect numbers, amicable pairs, and the nature of the values of zeta at odd integers, of $C$ and of the constant of E565. The idoneal numbers and the two families of quartics would have been on this list a few months ago. Of the things he believed and could not prove, those on residues, squares and divisor sums were right, and what he inferred from a few low degrees or small cases was often wrong. He knew the risk. He refused to trust his observation on $8n+3$, which has held as far as anyone has looked, and he accepted B\'eguelin's rule, which fails at $35$.
+
+\subsection*{Use of language models}
+The transcriptions, the search, the computations and the text are the work of Claude (Anthropic), directed by the author. The references were looked up one by one in publishers' or library records. Many of the older ones, and several recent papers behind a paywall, were seen only through their records, reviews or abstracts; where that matters the text says so. The computations were done with PARI/GP through its Python interface and with short programs. The ranks for Problems~\ref{p:quartic} and~\ref{p:conc} come from PARI's \texttt{ellrank}, whose upper and lower bounds agreed in every case, and each displayed solution was checked in exact arithmetic.
+
+\begin{thebibliography}{99}\small
+\bibitem{abel} N. H. Abel, Beweis der Unm\"oglichkeit, algebraische Gleichungen von h\"oheren Graden als dem vierten allgemein aufzul\"osen, \emph{J. reine angew. Math.} \textbf{1} (1826), 65--84, \href{https://doi.org/10.1515/crll.1826.1.65}{doi:10.1515/crll.1826.1.65}.
+\bibitem{aks} M. Agrawal, N. Kayal, N. Saxena, PRIMES is in P, \emph{Ann. of Math.} (2) \textbf{160} (2004), 781--793, \href{https://doi.org/10.4007/annals.2004.160.781}{doi:10.4007/annals.2004.160.781}.
+\bibitem{allegret} A. All\'egret, M\'emoire sur la repr\'esentation des transcendantes par des arcs de courbes, \emph{Ann. Sci. \'Ecole Norm. Sup.} (2) \textbf{2} (1873), 149--200, \href{https://doi.org/10.24033/asens.98}{doi:10.24033/asens.98}.
+\bibitem{andrews} G. E. Andrews, Euler's pentagonal number theorem, \emph{Math. Mag.} \textbf{56} (1983), 279--284, \href{https://doi.org/10.1080/0025570X.1983.11977058}{doi:10.1080/0025570X.1983.11977058}.
+\bibitem{apery} R. Ap\'ery, Irrationalit\'e de $\zeta(2)$ et $\zeta(3)$, \emph{Ast\'erisque} \textbf{61} (1979), 11--13.
+\bibitem{ayoub} R. Ayoub, Euler and the zeta function, \emph{Amer. Math. Monthly} \textbf{81} (1974), 1067--1086, \href{https://doi.org/10.1080/00029890.1974.11993738}{doi:10.1080/00029890.1974.11993738}.
+\bibitem{baker} A. Baker, \emph{Transcendental Number Theory}, Cambridge University Press, 1975, \href{https://doi.org/10.1017/CBO9780511565977}{doi:10.1017/CBO9780511565977}.
+\bibitem{borwein} P. B. Borwein, On the irrationality of certain series, \emph{Math. Proc. Cambridge Philos. Soc.} \textbf{112} (1992), 141--146, \href{https://doi.org/10.1017/S030500410007081X}{doi:10.1017/S030500410007081X}.
+\bibitem{bremner} A. Bremner, J. W. Jones, On the equation $x^4+mx^2y^2+y^4=z^2$, \emph{J. Number Theory} \textbf{50} (1995), 286--298, \href{https://doi.org/10.1006/jnth.1995.1021}{doi:10.1006/jnth.1995.1021}.
+\bibitem{brown} E. Brown, $x^4+dx^2y^2+y^4=z^2$: some cases with only trivial solutions, and a solution Euler missed, \emph{Glasgow Math. J.} \textbf{31} (1989), 297--307, \href{https://doi.org/10.1017/S0017089500007862}{doi:10.1017/S0017089500007862}.
+\bibitem{chebotarev} N. Tschebotar\"ow, \"Uber quadrierbare Kreisbogenzweiecke. I, \emph{Math. Z.} \textbf{39} (1934/35), 161--175, \href{https://doi.org/10.1007/BF01201352}{doi:10.1007/BF01201352}.
+\bibitem{cox} D. A. Cox, \emph{Primes of the Form $x^2+ny^2$}, Wiley, New York, 1989, \href{https://doi.org/10.1002/9781118032756}{doi:10.1002/9781118032756}.
+\bibitem{dickson} L. E. Dickson, \emph{History of the Theory of Numbers}, vol.~II, Carnegie Institution, Washington, 1920.
+\bibitem{dorodnov} A. V. Dorodnov, On circular lunes quadrable with the use of ruler and compass (in Russian), \emph{Doklady Akad. Nauk SSSR} \textbf{58} (1947), 965--968.
+\bibitem{dunham} W. Dunham, Euler and the fundamental theorem of algebra, \emph{College Math. J.} \textbf{22} (1991), 282--293, \href{https://doi.org/10.1080/07468342.1991.11973397}{doi:10.1080/07468342.1991.11973397}.
+\bibitem{edwards} H. M. Edwards, Euler and quadratic reciprocity, \emph{Math. Mag.} \textbf{56} (1983), 285--291, \href{https://doi.org/10.1080/0025570X.1983.11977059}{doi:10.1080/0025570X.1983.11977059}.
+\bibitem{elkies} N. D. Elkies, On $A^4+B^4+C^4=D^4$, \emph{Math. Comp.} \textbf{51} (1988), 825--835, \href{https://doi.org/10.1090/S0025-5718-1988-0930224-9}{doi:10.1090/S0025-5718-1988-0930224-9}.
+\bibitem{erdos} P. Erd\H{o}s, On arithmetical properties of Lambert series, \emph{J. Indian Math. Soc.} (N.S.) \textbf{12} (1948), 63--66.
+\bibitem{fischler} S. Fischler, J. Sprang, W. Zudilin, Many odd zeta values are irrational, \emph{Compositio Math.} \textbf{155} (2019), 938--952, \href{https://doi.org/10.1112/S0010437X1900722X}{doi:10.1112/S0010437X1900722X}.
+\bibitem{francese} C. Francese, D. Richeson, The flaw in Euler's proof of his polyhedral formula, \emph{Amer. Math. Monthly} \textbf{114} (2007), 286--296, \href{https://doi.org/10.1080/00029890.2007.11920417}{doi:10.1080/00029890.2007.11920417}.
+\bibitem{frye} R. E. Frye, Finding $95800^4+217519^4+414560^4=422481^4$ on the Connection Machine, in \emph{Proc. Supercomputing '88}, vol.~II, 1988, 106--116, \href{https://doi.org/10.1109/SUPERC.1988.74138}{doi:10.1109/SUPERC.1988.74138}.
+\bibitem{gauss} C. F. Gauss, \emph{Disquisitiones arithmeticae}, Leipzig, 1801.
+\bibitem{girstmair} K. Girstmair, Hippocrates' lunes and transcendence, \emph{Expo. Math.} \textbf{21} (2003), 179--183, \href{https://doi.org/10.1016/S0723-0869(03)80018-X}{doi:10.1016/S0723-0869(03)80018-X}.
+\bibitem{hierholzer} C. Hierholzer, Ueber die M\"oglichkeit, einen Linienzug ohne Wiederholung und ohne Unterbrechung zu umfahren, \emph{Math. Ann.} \textbf{6} (1873), 30--32, \href{https://doi.org/10.1007/BF01442866}{doi:10.1007/BF01442866}.
+\bibitem{kani} E. Kani, Idoneal numbers and some generalizations, \emph{Ann. Sci. Math. Qu\'ebec} \textbf{35} (2011), 197--227.
+\bibitem{lagarias} J. C. Lagarias, Euler's constant: Euler's work and modern developments, \emph{Bull. Amer. Math. Soc.} \textbf{50} (2013), 527--628, \href{https://doi.org/10.1090/S0273-0979-2013-01423-X}{doi:10.1090/S0273-0979-2013-01423-X}.
+\bibitem{lander} L. J. Lander, T. R. Parkin, Counterexample to Euler's conjecture on sums of like powers, \emph{Bull. Amer. Math. Soc.} \textbf{72} (1966), 1079, \href{https://doi.org/10.1090/S0002-9904-1966-11654-3}{doi:10.1090/S0002-9904-1966-11654-3}.
+\bibitem{lean} M. Hua, \emph{EulerArchivesProofs}, Lean 4 library, \url{https://github.com/Commutator-IO/EulerArchivesProofs}.
+\bibitem{martin} K. Martin, Refined Goldbach conjectures with primes in progressions, \emph{Exp. Math.} \textbf{31}, 226--232 (online 2019), arXiv:1806.00946, \href{https://doi.org/10.1080/10586458.2019.1596849}{doi:10.1080/10586458.2019.1596849}.
+\bibitem{moree} P. Moree, Artin's primitive root conjecture: a survey, \emph{Integers} \textbf{12} (2012), \href{https://doi.org/10.1515/integers-2012-0043}{doi:10.1515/integers-2012-0043}.
+\bibitem{mwconc} E. W. Weisstein, Concordant form, \emph{MathWorld}, \url{https://mathworld.wolfram.com/ConcordantForm.html}, read December 2026.
+\bibitem{mwpollock} E. W. Weisstein, Pollock's conjecture, \emph{MathWorld}, \url{https://mathworld.wolfram.com/PollocksConjecture.html}, read December 2026.
+\bibitem{nagell} T. Nagell, The Diophantine equation $x^2+7=2^n$, \emph{Ark. Mat.} \textbf{4} (1961), 185--187 (English version of a proof in \emph{Norsk Mat. Tidsskr.} \textbf{30} (1948), 62--64), \href{https://doi.org/10.1007/BF02592006}{doi:10.1007/BF02592006}.
+\bibitem{nathanson} M. B. Nathanson, A short proof of Cauchy's polygonal number theorem, \emph{Proc. Amer. Math. Soc.} \textbf{99} (1987), 22--24, \href{https://doi.org/10.1090/S0002-9939-1987-0866422-3}{doi:10.1090/S0002-9939-1987-0866422-3}.
+\bibitem{ochem} P. Ochem, M. Rao, Odd perfect numbers are greater than $10^{1500}$, \emph{Math. Comp.} \textbf{81} (2012), 1869--1877, \href{https://doi.org/10.1090/S0025-5718-2012-02563-4}{doi:10.1090/S0025-5718-2012-02563-4}.
+\bibitem{ono} K. Ono, Euler's concordant forms, \emph{Acta Arith.} \textbf{78} (1996), 101--123, \href{https://doi.org/10.4064/aa-78-2-101-123}{doi:10.4064/aa-78-2-101-123}.
+\bibitem{pollock} F. Pollock, On the extension of the principle of Fermat's theorem of the polygonal numbers to the higher orders of series whose ultimate differences are constant, \emph{Abstracts of the Papers Communicated to the Royal Society} \textbf{5} (1851), 922--924, \href{https://doi.org/10.1098/rspl.1843.0223}{doi:10.1098/rspl.1843.0223}.
+\bibitem{polymath} T. Tao, E. Croot, H. Helfgott (D. H. J. Polymath), Deterministic methods to find primes, \emph{Math. Comp.} \textbf{81} (2012), 1233--1246, arXiv:1009.3956, \href{https://doi.org/10.1090/S0025-5718-2011-02542-1}{doi:10.1090/S0025-5718-2011-02542-1}.
+\bibitem{pomerance} C. Pomerance, On amicable numbers, in \emph{Analytic Number Theory}, Springer, 2015, 321--327, \href{https://doi.org/10.1007/978-3-319-22240-0_19}{doi:10.1007/978-3-319-22240-0\_19}.
+\bibitem{riemann} B. Riemann, Ueber die Anzahl der Primzahlen unter einer gegebenen Gr\"osse, \emph{Monatsber. K\"onigl. Preuss. Akad. Wiss. Berlin}, November 1859; reprinted in \emph{Gesammelte mathematische Werke}, 136--144, \href{https://doi.org/10.1017/CBO9781139568050.008}{doi:10.1017/CBO9781139568050.008}.
+\bibitem{rivoal} T. Rivoal, La fonction z\^eta de Riemann prend une infinit\'e de valeurs irrationnelles aux entiers impairs, \emph{C. R. Acad. Sci. Paris S\'er. I Math.} \textbf{331} (2000), 267--270, \href{https://doi.org/10.1016/S0764-4442(00)01624-4}{doi:10.1016/S0764-4442(00)01624-4}.
+\bibitem{salzer} H. E. Salzer, N. Levine, Table of integers not exceeding 1000000 that are not expressible as the sum of four tetrahedral numbers, \emph{Math. Tables Aids Comput.} \textbf{12} (1958), 141--144, \href{https://doi.org/10.1090/S0025-5718-1958-0099756-3}{doi:10.1090/S0025-5718-1958-0099756-3}.
+\bibitem{schwenk} A. J. Schwenk, Which rectangular chessboards have a knight's tour?, \emph{Math. Mag.} \textbf{64} (1991), 325--332, \href{https://doi.org/10.1080/0025570X.1991.11977627}{doi:10.1080/0025570X.1991.11977627}.
+\bibitem{shoup} V. Shoup, Searching for primitive roots in finite fields, \emph{Math. Comp.} \textbf{58} (1992), 369--380, \href{https://doi.org/10.1090/S0025-5718-1992-1106981-9}{doi:10.1090/S0025-5718-1992-1106981-9}.
+\bibitem{shparlinski} I. Shparlinski, On finding primitive roots in finite fields, \emph{Theoret. Comput. Sci.} \textbf{157} (1996), 273--275, \href{https://doi.org/10.1016/0304-3975(95)00164-6}{doi:10.1016/0304-3975(95)00164-6}; not consulted, cited after D. Harvey, M. Hittmeir, arXiv:2601.11131.
+\bibitem{sutherlandbsd} A. V. Sutherland, Lean exports of OpenAI's proofs of weak BSD and related results, web page, \url{https://math.mit.edu/~drew/openai-bsd}, read 24 December 2026.
+\bibitem{sutherlandgrh} A. V. Sutherland, Verification files for the Lean proof of the Riemann Hypothesis, web page, \url{https://math.mit.edu/~drew/grh/}, read 24 December 2026.
+\bibitem{weinberger} P. J. Weinberger, Exponents of the class groups of complex quadratic fields, \emph{Acta Arith.} \textbf{22} (1973), 117--124, \href{https://doi.org/10.4064/aa-22-2-117-124}{doi:10.4064/aa-22-2-117-124}.
+\bibitem{wiles} A. Wiles, Modular elliptic curves and Fermat's last theorem, \emph{Ann. of Math.} (2) \textbf{141} (1995), 443--551, \href{https://doi.org/10.2307/2118559}{doi:10.2307/2118559}.
+\bibitem{zudilin} W. Zudilin, One of the numbers $\zeta(5)$, $\zeta(7)$, $\zeta(9)$, $\zeta(11)$ is irrational, \emph{Russian Math. Surveys} \textbf{56} (2001), 774--776, \href{https://doi.org/10.1070/RM2001v056n04ABEH000427}{doi:10.1070/RM2001v056n04ABEH000427}.
+\end{thebibliography}
+\end{document}
