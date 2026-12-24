@@ -793,6 +793,7 @@
 | [843](transcripts/E843/E843.tex) | Constructio Manometri densitatem aëris quovis tempore accurate monstrantis | Opera postuma 2 (1862) | 561–566 | Claude, 2026-12-22 | 2 | 14 |
 | [844](transcripts/E844/E844.tex) | Théorie générale de la Dioptrique | Opera postuma 2 (1862) | 567–604 | Claude, 2026-12-24 | 34 | 2 |
 | [845](transcripts/E845/E845.tex) | Sept chapitres d'un ouvrage de dioptrique | Opera postuma 2 (1862) | 605–667 | Claude, 2026-12-24 | 65 | 0 |
+| [846](transcripts/E846/E846.tex) | Recherche pour servir à la perfection des lunettes | Opera postuma 2 (1862) | 668–738 | Claude, 2026-12-24 | 75 | 13 |
 | [847](transcripts/E847/E847.tex) | De amplificatione campi apparentis in telescopiis | Opera Postuma 2 (1862) | 739–754 | Claude (API), 2026-12-22 | 6 | 58 |
 | [848](transcripts/E848/E848.tex) | De la construction des Microscopes | Opera Postuma 2 (1862) | 755–780 | Claude (API), 2026-12-22 | 10 | 133 |
 | [849](transcripts/E849/E849.tex) | Réflexions sur la détermination de la déclinaison de la boussole | Opera postuma 2 (1862) | 783–789 | Claude, 2026-12-22 | 6 | 0 |
