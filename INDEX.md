@@ -326,6 +326,7 @@
 | [338](transcripts/E338/E338.tex) | Sur la probabilité des séquences dans la lotterie génoise | Mém. Acad. Berlin 21 (1767) | 191–230 | Claude, 2026-12-24 | 11 | 1 |
 | [339](transcripts/E339/E339.tex) | Sur le mouvement d'une corde, qui au commencement n'a été ébranlée que dans une partie | Mém. Acad. Berlin 21 (1767) | 307–334 | Claude, 2026-12-24 | 10 | 5 |
 | [340](transcripts/E340/E340.tex) | Éclaircissemens plus détaillés sur la génération et la propagation du son, et sur la formation de l'écho | Mém. Acad. Berlin 21 (1767) | 335–363 | Claude, 2026-12-24 | 12 | 2 |
+| [341](transcripts/E341/E341.tex) | Nachricht von einem neuen Mittel zur Vermehrung des Getreides, und dem großen Nutzen desselben, welcher in einer außerordentlichen Ersparung des Saamens bestehet | Abh. der freyen oekonomischen Ges. St. Petersburg 6 (1767, German printing 1775) | 109–113 | Claude, 2026-12-24 | 0 | 1 |
 | [345](transcripts/E345/E345.tex) | Integratio aequationis dx/√(A+Bx+Cx²+Dx³+Ex⁴) = dy/√(A+By+Cy²+Dy³+Ey⁴) | Novi Comm. Acad. Petrop. 12 (1768) | 3–16 | Claude, 2026-12-23 | 4 | 3 |
 | [346](transcripts/E346/E346.tex) | De arcubus curvarum aeque amplis eorumque comparatione | Novi Comm. Acad. Petrop. 12 (1768) | 17–41 | Claude, 2026-12-23 | 5 | 3 |
 | [347](transcripts/E347/E347.tex) | Evolutio generalior formularum comparationi curvarum inservientium | Novi Comm. Acad. Petrop. 12 (1768) | 42–86 | Claude, 2026-12-24 | 20 | 4 |
@@ -685,6 +686,7 @@
 | [720](transcripts/E720/E720.tex) | Observatio singularis circa aequationes differentiales lineares | Nova Acta Acad. Petrop. 14 (1805) | 52–61 | Claude (API), 2026-12-22 | 4 | 3 |
 | [721](transcripts/E721/E721.tex) | De integrationibus difficillimis, quarum integralia tamen aliunde exhiberi possunt | Nova Acta Acad. Petrop. 14 (1805) | 62–74 | Claude (API), 2026-12-22 | 5 | 12 |
 | [722](transcripts/E722/E722.tex) | Disquisitiones analyticae super evolutione potestatis trinomialis (1+x+xx)^n | Nova Acta Acad. Petrop. 14 (1805) | 75–110 | Claude, 2026-12-24 | 44 | 7 |
+| [723](transcripts/E723/E723.tex) | Brief von Euler | Der nordische Merkur 2 (1805) | 249–252 | Claude, 2026-12-24 | 1 | 0 |
 | [724](transcripts/E724/E724.tex) | Recherches sur quelques intégrations remarquables dans l'analyse des fonctions à deux variables connues sous le nom de différences partielles | Nova Acta Acad. Petrop. 15 (1806) | 3–28 | Claude (API), 2026-12-22 | 35 | 7 |
 | [725](transcripts/E725/E725.tex) | Illustratio paradoxi circa progressionem numerorum idoneorum sive congruorum | Nova Acta Acad. Petrop. 15 (1806) | 29–32 | Claude, 2026-12-22 | 4 | 0 |
 | [726](transcripts/E726/E726.tex) | Demonstratio insignis theorematis numerici circa uncias potestatum binomialium | Nova Acta Acad. Petrop. 15 (1806) | 33–43 | Claude (API), 2026-12-22 | 9 | 4 |
@@ -815,6 +817,7 @@
 | [856](transcripts/E856/E856.tex) | Fragmentum ex Adversariis mathematicis depromtum | Opera postuma 2 (1862) | 824–826 | Claude, 2026-12-22 | 1 | 0 |
 | [857](transcripts/E857/E857.tex) | Auszüge aus Briefen von L. Euler an Johann I. Bernoulli 1729-1737 | Bihang till svenska vetenskaps-akademiens handlingar 5 (1880) | 1–24 | Claude (API), 2026-12-22 | 9 | 9 |
 | [858](transcripts/E858/E858.tex) | Lettres inédites d'Euler à d'Alembert | Bullett. di bibliogr. d. sc. matem. 19 (1886) | 136–148 | Claude (API), 2026-12-22 | 15 | 5 |
+| [859](transcripts/E859/E859.tex) | Several lines of a letter from Euler to Johann I Bernoulli, dated 27 August 1737 | Bibliotheca Mathematica, new series 4 (1890) | 23 | Claude, 2026-12-24 | 0 | 0 |
 | [861](transcripts/E861/E861.tex) | Extracts of letters to Johann I Bernoulli, 1739–1740 | Bibliotheca Mathematica 1897 | 43–48 | Claude, 2026-12-22 | 0 | 0 |
 | [862](transcripts/E862/E862.tex) | Extracts of letters to Johann I Bernoulli, 1728–1729 | Bibliotheca Mathematica 1899 | 20, 23–24, 46 | Claude, 2026-12-22 | 0 | 0 |
 | [864](transcripts/E864/E864.tex) | Three letters from Euler to Daniel Bernoulli, 1734-1740 | Bibliotheca Mathematica (3) 7 (1907) | 134–141, 145–153 | Claude, 2026-12-24 | 9 | 0 |
