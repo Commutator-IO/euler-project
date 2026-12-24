@@ -16,6 +16,9 @@
 | [12](transcripts/E012/E012.tex) | De innumerabilibus curvis tautochronis in vacuo | Comm. Acad. Petrop. 4 (1735) | 49–67 | Opus 5.5, 2026-12-13 | 10 | 1 |
 | [13](transcripts/E013/E013.tex) | Curva tautochrona in fluido resistentiam faciente secundum quadrata celeritatum | Comm. Acad. Petrop. 4 (1735) | 67–89 | Opus 5.5, 2026-12-13 | 8 | 1 |
 | [14](transcripts/E014/E014.tex) | Solutio problematis astronomici ex datis tribus stellae fixae altitudinibus et temporum differentiis invenire elevationem poli et declinationem stellae | Comm. Acad. Petrop. 4 (1735) | 98–101 | Opus 5.5, 2026-12-13 | 6 | 0 |
+| [15](transcripts/E015/) | Mechanica sive motus scientia analytice exposita | Tomus I, Petropoli, ex typographia Academiae scientiarum (1736) | 1–480 | Claude, 2026-12-24 | 316 | 6 |
+| [16](transcripts/E016/) | Mechanica sive motus scientia analytice exposita | Tomus II, Petropoli, ex typographia Academiae scientiarum (1736) | 1–500 | Claude, 2026-12-24 | 335 | 9 |
+| [17](transcripts/E017/) | Einleitung zur Rechen-Kunst zum Gebrauch des Gymnasii bey der Kayserlichen Academie der Wissenschafften in St. Petersburg | St. Petersburg, Gedruckt in der Academischen Buchdruckerey (1738) | 1–277 | Claude, 2026-12-24 | 64 | 6 |
 | [18](transcripts/E018/E018.tex) | De Indorum anno solari astronomico | T. S. Bayer, Historia Regni Graecorum Bactriani (1738) | 201–213 | Opus 5.6, 2026-12-22 | 7 | 4 |
 | [19](transcripts/E019/E019.tex) | De progressionibus transcendentibus seu quarum termini generales algebraice dari nequeunt | Comm. Acad. Petrop. 5 (1738) | 36–57 | Opus 5.5, 2026-12-20 | 8 | 2 |
 | [20](transcripts/E020/E020.tex) | De summatione innumerabilium progressionum | Comm. Acad. Petrop. 5 (1738) | 91–105 | Opus 5.5, 2026-12-20 | 17 | 3 |
@@ -30,6 +33,7 @@
 | [29](transcripts/E029/E029.tex) | De solutione problematum diophanteorum per numeros integros | Comm. Acad. Petrop. 6 (1738) | 175–188 | Opus 5.6, 2026-12-22 | 10 | 3 |
 | [30](transcripts/E030/E030.tex) | De formis radicum aequationum cuiusque ordinis coniectatio | Comm. Acad. Petrop. 6 (1738) | 216–231 | Opus 5.6, 2026-12-22 | 13 | 2 |
 | [31](transcripts/E031/E031.tex) | Constructio aequationis differentialis ax^n dx = dy + y² dx | Comm. Acad. Petrop. 6 (1738) | 231–246 | Opus 5.6, 2026-12-22 | 19 | 2 |
+| [33](transcripts/E033/) | Tentamen novae theoriae musicae ex certissimis harmoniae principiis dilucide expositae | Petropoli, ex typographia Academiae scientiarum (1739) | 1–263 | Claude, 2026-12-24 | 137 | 6 |
 | [34](transcripts/E034/E034.tex) | Dissertatio de igne, in qua eius natura et proprietates explicantur | Recueil des pièces qui ont remporté les prix, t. IV (reprint) | 5–21 | Opus 5.5, 2026-12-13 | 0 | 2 |
 | [36](transcripts/E036/E036.tex) | Solutio problematis arithmetici de inveniendo numero, qui per datos numeros divisus relinquat data residua | Comm. Acad. Petrop. 7 (1740) | 46–66 | Opus 5.5, 2026-12-06 | 4 | 2 |
 | [37](transcripts/E037/E037.tex) | De motu planetarum et orbitarum determinatione | Comm. Acad. Petrop. 7 (1740) | 67–85 | Opus 5.6, 2026-12-22 | 20 | 1 |
@@ -60,6 +64,8 @@
 | [62](transcripts/E062/E062.tex) | De integratione aequationum differentialium altiorum graduum | Miscellanea Berolinensia 7 (1743) | 193–242 | Claude, 2026-12-24 | 27 | 0 |
 | [63](transcripts/E063/E063.tex) | Démonstration de la somme de cette suite 1 + 1/4 + 1/9 + 1/16 + … | Journal littéraire d'Allemagne 2 (1743), read in Stäckel's reprint (Bibl. Math. 8, 1907) | 115–127 | Opus 5.5, 2026-12-06 | 5 | 2 |
 | [64](transcripts/E064/E064.tex) | Leonhardus Eulerus mathematicus acutissimus ad auctorem | Johannis Bernoulli Opera omnia 4 (1742) | 389 | Opus 5.6, 2026-12-22 | 0 | 0 |
+| [65](transcripts/E065/) | Methodus inveniendi lineas curvas maximi minimive proprietate gaudentes | Lausannæ & Genevæ, Bousquet (1744) | 1–322 | Claude, 2026-12-24 | 157 | 1 |
+| [66](transcripts/E066/) | Theoria motuum planetarum et cometarum | Berlin, Ambrosius Haude (1744) | 1–188 | Claude, 2026-12-24 | 133 | 16 |
 | [67](transcripts/E067/E067.tex) | Beantwortung verschiedener Fragen über die Beschaffenheit, Bewegung und Würckung der Cometen | Berlin (1744) | 1–56 | Claude, 2026-12-24 | 9 | 0 |
 | [68](transcripts/E068/E068.tex) | Fortgesetzte Beantwortung der Fragen über die Beschaffenheit, Bewegung und Würckung der Cometen | Berlin, Haude, 1744 | 1–92 | Claude, 2026-12-24 | 17 | 4 |
 | [69](transcripts/E069/E069.tex) | De communicatione motus in collisione corporum sese non directe percutientium | Comm. Acad. Petrop. 9 (1744) | 50–76 | Opus 5.6, 2026-12-22 | 24 | 2 |
@@ -106,6 +112,7 @@
 | [117](transcripts/E117/E117.tex) | Réflexions sur la dernière éclipse du Soliel du 25 julliet a. 1748 | Mémoires de l'académie des sciences de Berlin 3 (1749) | 250–273 | Claude (API), 2026-12-22 | 20 | 3 |
 | [118](transcripts/E118/E118.tex) | Sur la perfection des verres objectfs des lunettes | Mémoires de l'académie des sciences de Berlin 3 (1749) | 274–296 | Claude (API), 2026-12-22 | 19 | 2 |
 | [119](transcripts/E119/E119.tex) | De vibratione chordarum exercitatio | Nova Acta Erud. (1749) | 512–527 | Claude, 2026-12-22 | 8 | 1 |
+| [120](transcripts/E120/E120.tex) | Recherches sur la question des inégalités du mouvement de Saturne et de Jupiter | Pièces qui ont remporté le prix de l'Acad. roy. des sciences (1749), Prix 1748 | 1–123 | Claude, 2026-12-24 | 94 | 2 |
 | [122](transcripts/E122/E122.tex) | De productis ex infinitis factoribus ortis | Comm. Acad. Petrop. 11 (1750) | 3–31 | Claude, 2026-12-24 | 18 | 5 |
 | [123](transcripts/E123/E123.tex) | De fractionibus continuis observationes | Comm. Acad. Petrop. 11 (1750) | 32–81 | Claude, 2026-12-24 | 35 | 37 |
 | [124](transcripts/E124/E124.tex) | Determinatio caloris et frigoris graduum pro singulis terrae locis ac temporibus. | Commentarii Acad. Petrop. 11 (1750) | 82–Tab. I | Claude (API), 2026-12-22 | 13 | 7 |
@@ -169,6 +176,7 @@
 | [183](transcripts/E183/E183.tex) | Part of a letter to the Rev. Mr. Caspar Wetstein, concerning the gradual approach of the Earth to the Sun | Phil. Trans. (1752) | 203–205 | Claude, 2026-12-22 | 0 | 0 |
 | [184](transcripts/E184/E184.tex) | Part of a Letter from Mr. Professor Euler to the Reverend Mr. Wetstein, concerning the Contraction of the Orbits of the Planets | Phil. Trans. 46 (1749–1750) | 356–359 | Claude, 2026-12-22 | 0 | 0 |
 | [185](transcripts/E185/E185.tex) | Praefatio Euleri ad opus Examen temporum mediorum secundum principia astronomica et chronologica institutum ab Henrico Guilielmo Clemm | Berlin (1752) | 6 pp. (unnumbered) | Claude, 2026-12-24 | 3 | 0 |
+| [186](transcripts/E186/) | Dissertatio de principio minimae actionis / Dissertation sur le principe de la moindre action | Berlin, Michaelis, 1753 | 1–223 | Claude, 2026-12-24 | 28 | 1 |
 | [188](transcripts/E188/E188.tex) | Methodus aequationes differentiales altiorum graduum integrandi ulterius promota | Novi Comm. Acad. Petrop. 3 (1753) | 3–35 | Claude, 2026-12-24 | 27 | 0 |
 | [189](transcripts/E189/E189.tex) | De serierum determinatione seu nova methodus inveniendi terminos generales serierum | Novi Comm. Acad. Petrop. 3 (1753) | 36–85 | Claude, 2026-12-24 | 35 | 2 |
 | [190](transcripts/E190/E190.tex) | Consideratio quarumdam serierum, quae singularibus proprietatibus sunt praeditae | Novi Comment. Acad. Petrop. 3 (1750/1), 1753 | 86–108 | Claude (API), 2026-12-22 | 18 | 12 |
@@ -192,6 +200,7 @@
 | [209](transcripts/E209/E209.tex) | Essai d'une explication physique des couleurs engendrées sur des surfaces extrémement minces | Mémoires de l'académie des sciences de Berlin [8], (1752), 1754 | 262–282 | Claude (API), 2026-12-22 | 2 | 3 |
 | [210](transcripts/E210/E210.tex) | Letters relating to a Theorem of Mr. Euler, of the Royal Academy of Sciences at Berlin, and F.R.S., for correcting the Aberrations in the Object-Glasses of refracting Telescopes | Philosophical Transactions (London) 48:1 (1754) | 287–296 | Claude (API), 2026-12-22 | 16 | 0 |
 | [211](transcripts/E211/E211.tex) | Problema, ad cujus solutionem Geometræ invitantur; Theorema, ad cujus demonstrationem Geometræ invitantur | Nova acta eruditorum 1754 | 40 | Claude, 2026-12-22 | 0 | 0 |
+| [212](transcripts/E212/) | Institutiones calculi differentialis | Petropoli, Academia Imperialis Scientiarum (1755) | 1–880 | Claude, 2026-12-24 | 455 | 15 |
 | [213](transcripts/E213/E213.tex) | Remarques sur les memoires precedens de M. Bernoulli | Mémoires de l'académie des sciences de Berlin [9] (1755) | 196–222 | Claude (API), 2026-12-22 | 10 | 1 |
 | [214](transcripts/E214/E214.tex) | Principes de la trigonométrie sphérique tirés de la méthode des plus grands et plus petits | Mém. Acad. Berlin 9 (1755) | 223–257 | Claude, 2026-12-24 | 18 | 1 |
 | [215](transcripts/E215/E215.tex) | Élémens de la trigonométrie sphéroïdique tirés de la méthode des plus grands et plus petits | Mém. Acad. Berlin 9 (1755) | 258–293 | Claude, 2026-12-24 | 21 | 0 |
@@ -318,6 +327,7 @@
 | [338](transcripts/E338/E338.tex) | Sur la probabilité des séquences dans la lotterie génoise | Mém. Acad. Berlin 21 (1767) | 191–230 | Claude, 2026-12-24 | 11 | 1 |
 | [339](transcripts/E339/E339.tex) | Sur le mouvement d'une corde, qui au commencement n'a été ébranlée que dans une partie | Mém. Acad. Berlin 21 (1767) | 307–334 | Claude, 2026-12-24 | 10 | 5 |
 | [340](transcripts/E340/E340.tex) | Éclaircissemens plus détaillés sur la génération et la propagation du son, et sur la formation de l'écho | Mém. Acad. Berlin 21 (1767) | 335–363 | Claude, 2026-12-24 | 12 | 2 |
+| [341](transcripts/E341/E341.tex) | Nachricht von einem neuen Mittel zur Vermehrung des Getreides, und dem großen Nutzen desselben, welcher in einer außerordentlichen Ersparung des Saamens bestehet | Abh. der freyen oekonomischen Ges. St. Petersburg 6 (1767, German printing 1775) | 109–113 | Claude, 2026-12-24 | 0 | 1 |
 | [345](transcripts/E345/E345.tex) | Integratio aequationis dx/√(A+Bx+Cx²+Dx³+Ex⁴) = dy/√(A+By+Cy²+Dy³+Ey⁴) | Novi Comm. Acad. Petrop. 12 (1768) | 3–16 | Claude, 2026-12-23 | 4 | 3 |
 | [346](transcripts/E346/E346.tex) | De arcubus curvarum aeque amplis eorumque comparatione | Novi Comm. Acad. Petrop. 12 (1768) | 17–41 | Claude, 2026-12-23 | 5 | 3 |
 | [347](transcripts/E347/E347.tex) | Evolutio generalior formularum comparationi curvarum inservientium | Novi Comm. Acad. Petrop. 12 (1768) | 42–86 | Claude, 2026-12-24 | 20 | 4 |
@@ -487,6 +497,7 @@
 | [527](transcripts/E527/E527.tex) | Coniectura circa naturam aeris, pro explicandis phaenomenis in atmosphaera observatis | Acta Acad. Petrop. 1779: I (1782) | 162–187 | Claude, 2026-12-24 | 13 | 1 |
 | [528](transcripts/E528/E528.tex) | Annotatio in praecendentem dissertationem. | Acta Acad. Petrop. 1779: I (1782) | 201–202 | Claude (API), 2026-12-22 | 0 | 0 |
 | [529](transcripts/E529/E529.tex) | Theoria parallaxeos, ad figuram terrae sphaeroidicam accommodata | Acta Acad. Petrop. 1779: I (1782) | 241–278 | Claude, 2026-12-24 | 33 | 2 |
+| [530](transcripts/E530/) | Recherches sur une nouvelle espèce de quarrés magiques | Verh. Zeeuwsch Genootschap Vlissingen 9 (1782) | 85–239 | Claude, 2026-12-24 | 68 | 3 |
 | [532](transcripts/E532/E532.tex) | De serie Lambertina plurimisque eius insignibus proprietatibus | Acta Acad. Petrop. 1779: II (1783) | 29–51 | Claude (API), 2026-12-22 | 13 | 4 |
 | [533](transcripts/E533/E533.tex) | De motu oscillatorio pendulorum ex filo tenso dependentium | Acta Acad. Petrop. 1779: II (1783) | 95–105 | Claude (API), 2026-12-22 | 6 | 0 |
 | [534](transcripts/E534/E534.tex) | Dilucidationes super aliquot casus aequilibrii difficiliores | Acta Acad. Petrop. 1779: II (1783) | 106–115 | Claude (API), 2026-12-22 | 3 | 0 |
@@ -676,6 +687,7 @@
 | [720](transcripts/E720/E720.tex) | Observatio singularis circa aequationes differentiales lineares | Nova Acta Acad. Petrop. 14 (1805) | 52–61 | Claude (API), 2026-12-22 | 4 | 3 |
 | [721](transcripts/E721/E721.tex) | De integrationibus difficillimis, quarum integralia tamen aliunde exhiberi possunt | Nova Acta Acad. Petrop. 14 (1805) | 62–74 | Claude (API), 2026-12-22 | 5 | 12 |
 | [722](transcripts/E722/E722.tex) | Disquisitiones analyticae super evolutione potestatis trinomialis (1+x+xx)^n | Nova Acta Acad. Petrop. 14 (1805) | 75–110 | Claude, 2026-12-24 | 44 | 7 |
+| [723](transcripts/E723/E723.tex) | Brief von Euler | Der nordische Merkur 2 (1805) | 249–252 | Claude, 2026-12-24 | 1 | 0 |
 | [724](transcripts/E724/E724.tex) | Recherches sur quelques intégrations remarquables dans l'analyse des fonctions à deux variables connues sous le nom de différences partielles | Nova Acta Acad. Petrop. 15 (1806) | 3–28 | Claude (API), 2026-12-22 | 35 | 7 |
 | [725](transcripts/E725/E725.tex) | Illustratio paradoxi circa progressionem numerorum idoneorum sive congruorum | Nova Acta Acad. Petrop. 15 (1806) | 29–32 | Claude, 2026-12-22 | 4 | 0 |
 | [726](transcripts/E726/E726.tex) | Demonstratio insignis theorematis numerici circa uncias potestatum binomialium | Nova Acta Acad. Petrop. 15 (1806) | 33–43 | Claude (API), 2026-12-22 | 9 | 4 |
@@ -741,6 +753,7 @@
 | [787](transcripts/E787/E787.tex) | Solutio problematis in Actis Lipsiensibus A. 1745 propositi | Corresp. math. phys. (Fuss) 1 (1843) | 341–354 | Claude, 2026-12-23 | 7 | 0 |
 | [789](transcripts/E789/E789.tex) | Einige Zeilen aus einem Brief an Albrecht von Haller vom 4. Juli 1744 | Mitth. naturf. Ges. Bern 1843 | 27–28 | Claude, 2026-12-22 | 1 | 0 |
 | [790](transcripts/E790/E790.tex) | Commentatio de matheseos sublimioris utilitate | Journal für die reine und angewandte Mathematik 35 (1847) | 106–116 | Claude (API), 2026-12-22 | 7 | 0 |
+| [792](transcripts/E792/E792.tex) | Tractatus de numerorum doctrina capita XVI, quae supersunt | Comm. arith. coll. 2 (1849) | 503–575 | Claude, 2026-12-24 | 29 | 0 |
 | [793](transcripts/E793/E793.tex) | Considerationes circa analysin Diophanteam | Opera postuma 1 (1862); first in Comm. arith. coll. 2 (1849) | 128–139 | Opus 5.5, 2026-12-06 | 4 | 9 |
 | [794](transcripts/E794/E794.tex) | Theorema arithmeticum ejusque demonstratio | Opera postuma 1 (1862) | 152–156 | Claude, 2026-12-22 | 0 | 0 |
 | [795](transcripts/E795/E795.tex) | De quadratis magicis | Opera postuma 1 (1862) | 140–151 | Claude (API), 2026-12-22 | 4 | 14 |
@@ -753,6 +766,7 @@
 | [802](transcripts/E802/E802.tex) | Einige Zeilen aus Briefen an Johannes Schorndorf vom 27. April 1743 und vom 26. Mai 1750 | Mitth. naturf. Ges. Bern 1853 | 243 | Claude, 2026-12-22 | 1 | 0 |
 | [803](transcripts/E803/E803.tex) | Vierzehn Briefe oder Auszuge aus Briefen von L. Euler an W. J. G. Karsten, 1758-1765 | Allgemeine Monatschrift für Wissenschaft und Literatur (1854) | 327–340 | Claude (API), 2026-12-22 | 11 | 4 |
 | [804](transcripts/E804/E804.tex) | Zwei Briefe an G. B. Bülffinger, 1738 | Briefe von Christian Wolff (1860) | 232–235 | Claude, 2026-12-22 | 1 | 0 |
+| [806](transcripts/E806/E806.tex) | Fragmenta arithmetica ex Adversariis mathematicis deprompta | Opera postuma 1 (1862) | 157–266 | Claude, 2026-12-24 | 97 | 1 |
 | [807](transcripts/E807/E807.tex) | Sur les logarithmes des nombres négatifs et imaginaires | Opera postuma 1 (1862) | 269–281 | Claude (API), 2026-12-22 | 3 | 16 |
 | [808](transcripts/E808/E808.tex) | Problema algebraicum de inveniendis quatuor numeris, ex datis totidem productis uniuscujusque horum numerorum in summas trium reliquorum | Opera postuma 1 (1862) | 282–287 | Claude, 2026-12-22 | 0 | 0 |
 | [809](transcripts/E809/E809.tex) | Series maxime idoneae pro circuli quadratura proxime invenienda | Opera postuma 1 (1862) | 288–298 | Opus 5.5, 2026-12-06 | 11 | 1 |
@@ -780,6 +794,7 @@
 | [831](transcripts/E831/E831.tex) | De oscillationibus annulorum elasticorum | Opera postuma 2 (1862) | 129–131 | Claude, 2026-12-22 | 0 | 1 |
 | [832](transcripts/E832/E832.tex) | Von der Kraft der Rammen, Pfähle einzuschlagen | Opera Postuma 2 (1862) | 132–145 | Claude (API), 2026-12-22 | 5 | 25 |
 | [833](transcripts/E833/E833.tex) | Détermination de l’effet d’une machine hydraulique inventée par Mr. Segner, Prof. à Gottingue | Opera postuma 2 (1862) | 146–173 | Claude, 2026-12-24 | 32 | 19 |
+| [834](transcripts/E834/E834.tex) | Astronomia mechanica | Opera postuma 2 (1862) | 177–316 | Claude, 2026-12-24 | 119 | 0 |
 | [835](transcripts/E835/E835.tex) | Solutio duorum problematum, Astronomiam mechanicam spectantium | Opera Postuma 2 (1862) | 317–332 | Claude (API), 2026-12-22 | 5 | 88 |
 | [836](transcripts/E836/E836.tex) | Nouvelles Tables astronomiques pour calculer la place du soliel | Opera Postuma 2 (1862) | 335–353 | Claude (API), 2026-12-22 | 9 | 195 |
 | [837](transcripts/E837/E837.tex) | De emendatione tabularum lunarium per observationes eclipsium lunae | Opera Postuma 2 (1862) | 354–364 | Claude (API), 2026-12-22 | 4 | 109 |
@@ -788,6 +803,9 @@
 | [840](transcripts/E840/E840.tex) | De motu cometarum in orbitis parabolicis, solem in foco habentibus | Opera Postuma 2 (1862) | 402–415 | Claude (API), 2026-12-22 | 2 | 88 |
 | [841](transcripts/E841/E841.tex) | Recherche des inégalités causées au mouvement des planètes par des forces quelconques | Opera postuma 2 (1862) | 416–446 | Claude, 2026-12-24 | 34 | 12 |
 | [843](transcripts/E843/E843.tex) | Constructio Manometri densitatem aëris quovis tempore accurate monstrantis | Opera postuma 2 (1862) | 561–566 | Claude, 2026-12-22 | 2 | 14 |
+| [844](transcripts/E844/E844.tex) | Théorie générale de la Dioptrique | Opera postuma 2 (1862) | 567–604 | Claude, 2026-12-24 | 34 | 2 |
+| [845](transcripts/E845/E845.tex) | Sept chapitres d'un ouvrage de dioptrique | Opera postuma 2 (1862) | 605–667 | Claude, 2026-12-24 | 65 | 0 |
+| [846](transcripts/E846/E846.tex) | Recherche pour servir à la perfection des lunettes | Opera postuma 2 (1862) | 668–738 | Claude, 2026-12-24 | 75 | 13 |
 | [847](transcripts/E847/E847.tex) | De amplificatione campi apparentis in telescopiis | Opera Postuma 2 (1862) | 739–754 | Claude (API), 2026-12-22 | 6 | 58 |
 | [848](transcripts/E848/E848.tex) | De la construction des Microscopes | Opera Postuma 2 (1862) | 755–780 | Claude (API), 2026-12-22 | 10 | 133 |
 | [849](transcripts/E849/E849.tex) | Réflexions sur la détermination de la déclinaison de la boussole | Opera postuma 2 (1862) | 783–789 | Claude, 2026-12-22 | 6 | 0 |
@@ -800,6 +818,7 @@
 | [856](transcripts/E856/E856.tex) | Fragmentum ex Adversariis mathematicis depromtum | Opera postuma 2 (1862) | 824–826 | Claude, 2026-12-22 | 1 | 0 |
 | [857](transcripts/E857/E857.tex) | Auszüge aus Briefen von L. Euler an Johann I. Bernoulli 1729-1737 | Bihang till svenska vetenskaps-akademiens handlingar 5 (1880) | 1–24 | Claude (API), 2026-12-22 | 9 | 9 |
 | [858](transcripts/E858/E858.tex) | Lettres inédites d'Euler à d'Alembert | Bullett. di bibliogr. d. sc. matem. 19 (1886) | 136–148 | Claude (API), 2026-12-22 | 15 | 5 |
+| [859](transcripts/E859/E859.tex) | Several lines of a letter from Euler to Johann I Bernoulli, dated 27 August 1737 | Bibliotheca Mathematica, new series 4 (1890) | 23 | Claude, 2026-12-24 | 0 | 0 |
 | [861](transcripts/E861/E861.tex) | Extracts of letters to Johann I Bernoulli, 1739–1740 | Bibliotheca Mathematica 1897 | 43–48 | Claude, 2026-12-22 | 0 | 0 |
 | [862](transcripts/E862/E862.tex) | Extracts of letters to Johann I Bernoulli, 1728–1729 | Bibliotheca Mathematica 1899 | 20, 23–24, 46 | Claude, 2026-12-22 | 0 | 0 |
 | [864](transcripts/E864/E864.tex) | Three letters from Euler to Daniel Bernoulli, 1734-1740 | Bibliotheca Mathematica (3) 7 (1907) | 134–141, 145–153 | Claude, 2026-12-24 | 9 | 0 |

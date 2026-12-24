@@ -1,0 +1,2490 @@
+% Transcription — Leonhard Euler, E33, « Tentamen novae theoriae musicae ex certissimis harmoniae principiis dilucide
+% expositae » (St Petersburg, 1739), part 03: pp. 177–263 (end).
+% Chapter XII from the foot of §. 5, chapters XIII and XIV, and the two folded tables bound after p. 192.
+% From the scan of the original printing: Internet Archive, item tentamennovaethe00eule (archives/E033-ia.pdf, 312 PDF
+% pages). Printed p. n is PDF p. n+38 for pp. 177–192; PDF pp. 231 and 233 are the folded leaves « ad Pag. 192. No. I. » and
+% « No. II. », 232 and 234 their blank backs; then printed p. n is PDF p. n+42 for pp. 193–263. PDF pp. 306–312 are blank
+% leaves and binding. Every running head was read: no page is missing or doubled; p. 178 is numbered 179 in the print.
+% The offsets just before this part, checked too: PDF p. 200 is p. 168; 201 and 203 are folded plates of music « ad pag. 168 »,
+% 202 and 204 their blank backs; 205–210 are pp. 169–174; 211 is a folded plate « ad pag 174 », 212 its back; 213 is p. 175.
+% Pass: Claude, 2026-12-24 — first pass, unchecked against the scan by a human.
+% The part begins and ends with a whole word.
+% Normalised: long s; words broken across lines and pages joined; in the lists of sounds the points, semicolons and gaps that
+% stand between two sounds set as colons, and the full stop that ends some lines dropped; the column rules of these lists not
+% drawn. Points and parentheses lost at the rule in the tables of pp. 227, 228 and 241–243 are set without mark (see the notes
+% there); those lost elsewhere are in \supplied. Signatures, catchwords and running heads are not transcribed.
+% The sounds are typed with a figure for the strokes over the letter: c1 is c with one stroke, c2 with two, c3 with three.
+% Each page was typed with its image open; then every page of the part and the two folded leaves were read a second time
+% against the image of the scan, reopened beside the text, formulas and tables included.
+% Checked by computation: each of the 1069 lines of the tables of systems (pp. 183–192 and folded leaves) and of consonances
+% (pp. 200–237, 244–247): the sounds of exponent N, index M, for the given F, are the products of M by the divisors of N that
+% fall between C (3F/4) and c with three strokes (12F). Lines that differ have a note. Also: the numbers of systems of p. 194
+% (16, 33, 30, 36, 48, 66, in all 229); the lists of pp. 241–243 (complete); the exponents and the degree 16 of
+% pp. 249–250; the table of p. 262 against the triads of pp. 259–260.
+% Slips that seem Euler's own, or already in the copy, because they recur or are systematic:
+% – p. 181: « et C\textit{s} » among the impure variations of the triad that come back to pure ones: by the table of p. 179
+%   only three do, A, E, H, as he says (« tres »), and Cs is counted next among the five others.
+% – p. 191: Cs (25, F = 32) is left out in six lines.
+% – p. 222: 2^2.3.5(1) for F = 1 is without c with three strokes (12, which divides 60); the line is copied so on p. 244.
+% – p. 224: E (15, F = 16) is left out in four lines of 3.5(5), though the two lines before have it.
+% The other faults of the tables are single sounds or exponents, and may be the printer's.
+% Misprints kept with sic, with a note: pp. 179, 180, 181, 184, 186–192 and the folded leaves, 194, 199, 202–204, 207, 209, 210,
+% 213, 214, 217–219, 221, 224, 227–231, 233–240, 242, 243, 245–247, 257, 258. Sounds missing in the print, in notes: pp. 185,
+% 186, 191, 192, 222, 224, 225, 229–231, 234, 237, 238, 244, 245.
+% Not checked: the Opera Omnia; the musical judgements of the text.
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\usepackage{multicol}
+\enestrom{33}
+\worktitle{Tentamen novae theoriae musicae}
+\source{Petropoli, ex typographia Academiae scientiarum (1739), part 03}
+\pages{177}{263}
+% \nn{C:F:c1:cs2}: names of sounds; the figure after a small letter is the number of strokes printed over it.
+\ExplSyntaxOn
+\NewDocumentCommand{\nn}{m}{\tl_set:Nn \l_tmpa_tl {#1}
+  \regex_replace_all:nnN {([A-HJ-Za-h])(s?)([1-3]?)} {\c{notename}\cB\{\1\cE\}\cB\{\2\cE\}\cB\{\3\cE\}} \l_tmpa_tl
+  \regex_replace_all:nnN {:} {\c{notesep}} \l_tmpa_tl
+  \tl_use:N \l_tmpa_tl}
+\NewDocumentCommand{\xp}{m}{\tl_set:Nn \l_tmpb_tl {#1}
+  \regex_replace_all:nnN {\.} {\c{cdot}} \l_tmpb_tl
+  \ensuremath{\tl_use:N \l_tmpb_tl}}
+\cs_new_protected:Npn \eul_bar:nn #1#2 {\int_case:nnF{0#1}{{0}{#2}{1}{\ensuremath{\overline{\text{#2}}}}
+  {2}{\ensuremath{\overline{\overline{\text{#2}}}}}}{\ensuremath{\overline{\overline{\overline{\text{#2}}}}}}}
+\NewDocumentCommand{\notename}{mmm}{\mbox{\eul_bar:nn{#3}{\int_compare:nNnTF{`#1}<{97}{\textup{#1}}{\textit{#1}}}\textit{#2}}}
+\ExplSyntaxOff
+\newcommand{\notesep}{\,:\hspace{0.1em plus 0.15em}\allowbreak}
+\newcommand{\ro}[2]{\par\noindent\hangindent=3.1cm\hangafter=1\makebox[2.6cm][r]{\xp{#1}}\hspace{0.5cm}\nn{#2}}
+\newcommand{\siF}[2][]{\par\medskip{\centering Si $\mathrm F=#2$.#1\par}\nopagebreak\smallskip}
+\newcommand{\modi}[2]{\par\bigskip{\centering{\large #1}\par}\nopagebreak\noindent\makebox[2.6cm][r]{\textit{Modi.} \xp{#2}}\par
+  \nopagebreak\noindent\makebox[2.6cm][r]{\textit{Species.}}\par\nopagebreak}
+\newcommand{\konso}[1]{\par\medskip{\centering{\large Consonantiae \xp{#1}}\par}\nopagebreak}
+\newcommand{\formae}[2][]{\par\bigskip{\centering{\large\textit{Formae.}}\par}\nopagebreak\noindent\makebox[2.6cm][r]{\textit{Variat.} \xp{#2}}#1\par
+  \nopagebreak\noindent\makebox[2.6cm][r]{\textit{Species.}}\par\nopagebreak}
+\newcommand{\triad}[3]{\xp{#1}\quad Modus #2.\\*\textit{Triades harmonicae.}\\*\xp{#3}\\[6pt]}
+\newcommand{\trule}{\par\smallskip\noindent\rule{\linewidth}{0.4pt}\par}
+\newcommand{\srule}{\par\smallskip\noindent\rule{\linewidth}{0.4pt}\par\smallskip}
+\newcommand{\va}[2]{\par\noindent\xp{#1}\hfill\nn{#2}}
+\newcommand{\vb}[2]{\par\noindent\xp{#1}\hfill\textit{#2}}
+\newcommand{\vh}[1]{\par\smallskip\noindent\textit{#1}\par\smallskip}
+\newcommand{\vt}[2]{\par\medskip{\centering #1\par\xp{#2}\par}}
+\newcommand{\sect}[1]{\par\medskip\noindent\hspace*{1.5em}\S.\ #1.\ }
+\newcommand{\chap}[2]{\par\bigskip\begin{center}{\large #1}\\[4pt]#2\end{center}}
+\raggedbottom\vfuzz=1pt
+\allowdisplaybreaks
+\emergencystretch=3em
+\begin{document}
+\page[215]{177}rarissime ocurrat, tamen pariter in huiusmodi planis modulationibus non incongrue adhiberi posset.
+
+\sect{6}In tribus autem posterioribus modis vniuersa musica hodierna comprehenditur. Modi enim, quibus musici vti solent, omnes
+tanquam species in his tribus modis continentur. Namque qui modus a musicis durus vocari solet, is ad nostrum modum quartum
+pertinet, mollis vero ad nostrum quintum refertur. Potissimum autem hodierni musici in suis operibus modo vti solent composito ex
+duro et molli, qui ad sextum modum referri debet, isque in hodiernis operibus maxime conspicitur.
+
+\sect{7}Modi hi, quemadmodum eos sine indicibus expressimus, omnes pro basi habent sonum F, qui vnitate seu potestate binarii
+indicatur. Quilibet autem modus transponi potest, vt basis ad alium sonum transferatur, quo quidem modus in sua natura non mutatur.
+Has igitur modorum transpositiones, quae in musica frequentissime ocurrere solent, variationes modorum vocabimus quas indicibus cum
+exponentibus coniunctis indicabimus; ita vt index basin sit designaturus, ad quam ipse modus refertur. Sic si index fuerit 3, basis
+modi erit sonus C; et existente indice 5, basis erit A, prout ex praecedentibus intelligitur.
+
+\sect{8}Variatio porro vocabitur pura, si exponens modi cum indice coniunctus in genuino generis diatonico-chromatici exponente
+fuerit contentus, qui est $2^n\cdot 3^3\cdot 5^2$. Sin autem exponens modi cum indice fuerit magis compositus quam
+$2^n\cdot 3^3\cdot 5^2$. et tamen in $2^n\cdot 3^7\cdot 5^2$ contineatur, tum ea variatio impura nobis appellabitur, quia
+\page[216]{178}\note{The page is numbered 179 in the print, like the next one.}soni generis musici non exacte, sed tantum proxime
+congruunt. Quae autem variatio ne in hoc quidem exponente $2^n\cdot 3^7\cdot 5^2$ continetur, ea iure pro illicita et harmoniae
+contraria haberi poterit.
+
+\sect{9}Primus igitur modus cuius exponens est $2^n3^3$, tres habebit variationes puras nempe $2^n\cdot 3^3(1)$;
+$2^n\cdot 3^3(5)$; $2^n\cdot 3^3(5^2)$; quarum bases erunt F; A; C\textit{s}; impuras autem variationes 12 admittet, quae cum suis
+basibus erunt sequentes:
+\begin{gather*}
+\underset{\textstyle\text{C}}{2^n\cdot 3^3(3)};\quad \underset{\textstyle\text{G}}{2^n\cdot 3^3(3^2)};\quad
+\underset{\textstyle\text{D}}{2^n\cdot 3^3(3^3)};\quad \underset{\textstyle\text{\textit{A}}}{2^n\cdot 3^3(3^4)};\\
+\underset{\textstyle\text{E}}{2^n\cdot 3^3(3\cdot 5)};\quad \underset{\textstyle\text{H}}{2^n\cdot 3^3(3^2\cdot 5)};\quad
+\underset{\textstyle\text{F\textit{s}}}{2^n\cdot 3^3(3^3\cdot 5)};\quad
+\underset{\textstyle\text{\textit{Cs}}}{2^n\cdot 3^3\cdot(3^4\cdot 5)};\\
+\underset{\textstyle\text{G\textit{s}}}{2^n\cdot 3^3(3\cdot 5^2)};\quad
+\underset{\textstyle\text{D\textit{s}}}{2^n\cdot 3^3(3^2\cdot 5^2)};\quad
+\underset{\textstyle\text{B}}{2^n\cdot 3^3(3^3\cdot 5^2)};\quad \underset{\textstyle\text{\textit{F}}}{2^n\cdot 3^3(3^4\cdot 5^2)}
+\end{gather*}
+vbi soni secundarii \textit{A}, \textit{Cs}, \textit{F} cursiuo charactere sunt expressi.
+
+\sect{10}In tabula ergo sequente singulorum modorum omnes variationes tam puras quam impuras expressimus, atque pro quaque variatione
+clauem adscripsimus, qua basis indicatur. Quia autem tales variationes omnes quoque consonantiae admittunt, atque de iis etiam nosse
+expedit, quaenam variationes sint purae et quae impurae, in hac tabula non solum variationes modorum, sed etiam consonantiarum omnium
+ob oculos ponere visum est.
+
+\medskip\page[217]{179}\note{This table fills p. 179 and the greater part of p. 180, each in four columns separated by rules. The letters printed in
+italics are the secondary sounds of \S.~9.}
+\begin{multicols}{4}\small\raggedcolumns
+\vt{I.}{2^n.3}
+\vh{Variat. purae.}
+\va{2^n.3(1)}{F}
+\va{2^n.3(3)}{C}
+\va{2^n.3(5)}{A}
+\va{2^n.3(3^2)}{G}
+\va{2^n.3(3.5)}{E}
+\va{2^n.3(5^2)}{Cs}
+\va{2^n.3(3^2.5\supplied{)}}{H}
+\va{2^n.3(3.5^2)}{Gs}
+\va{2^n.3(3^2.5^2)}{Ds}
+\vh{Var. impurae.}
+\va{2^n.3(3^3)}{D}
+\vb{2^n.3(3^4)}{A}
+\va{2^n.3(3^3.5)}{Fs}
+\vb{2^n.3(3^5)}{E}
+\vb{2^n.3(3^4.5)}{Cs}
+\va{2^n.3(3^3.5^2)}{B}
+\vb{2^n.3(3^6)}{H}
+\vb{2^n.3(3^5.5)}{Gs}
+\vb{2^n.3(3^4.5^2)}{F}
+\vb{2^n.3(3^6.5)}{Ds}
+\vb{2^n.3(3^5.5^2)}{C}
+\vb{2^n.3(3^6.5^2)}{G}
+\srule
+\vt{II.}{2^n.5}
+\vh{Variat. purae.}
+\va{2^n.5(1)}{F}
+\va{2^n.5(3)}{C}
+\va{2^n.5(5)}{A}
+\va{2^n.5(3^2)}{G}
+\va{2^n.5(3.5)}{E}
+\va{2^n.5(3^3)}{D}
+\va{2^n.5(3^2.5)}{H}
+\va{2^n.5(3^3.5)}{Fs}
+\vh{Var. impurae.}
+\vb{2^n.5(3^4)}{A}
+\vb{2^n.5(3^5)}{E}
+\vb{2^n.5(3^4.5)}{Cs}
+\vb{2^n.5(3^6)}{H}
+\vb{2^n.5(\sic{$3^7$})}{Gs}\note{The first 3 is set with another sort. The index $3^7$ belongs to the basis Fs, and Gs to $3^5\cdot 5$; two lines, « $(3^5\cdot 5)$
+Gs » and « $(3^7)$ Fs », have been run into one, and the mode has eight impure variations, not seven.}
+\vb{2^n.5(3^6.5)}{Ds}
+\vb{2^n.5(3^7.5)}{B}
+\srule
+\vt{III.}{2^n.3^2}
+\vh{Variat. purae.}
+\va{2^n.3^2(1)}{F}
+\va{2^n.3^2(3)}{C}
+\va{2^n.3^2(5)}{A}
+\va{2^n.3^2(3.5)}{E}
+\va{2^n.3^2(5^2)}{Cs}
+\va{2^n.3^2(3.5^2)}{Gs}
+\vh{Var. impurae.}
+\va{2^n.3^2(3^2)}{G}
+\va{2^n.3^2(3^3)}{D}
+\va{2^n.3^2(3^2.5)}{H}
+\vb{2^n.3^2(3^4)}{A}
+\va{2^n.3^2(3^3.5)}{Fs}
+\va{2^n.3^2(3^2.5^2)}{Ds}
+\vb{2^n.3^2(3^5)}{E}
+\vb{2^n.3^2(3^4.5)}{Cs}
+\va{2^n.3^2(3^3.5^2)}{B}
+\vb{2^n.3^2(3^5.5)}{Gs}
+\va{2^n.3^2(3^4.5^2)}{F}
+\va{2^n.3^2(3^5.5^2)}{C}
+\srule
+\vt{IV.}{2^n.3.5}
+\vh{Variat. purae.}
+\va{2^n.3.5(1)}{F}
+\va{2^n.3.5(3)}{C}
+\va{2^n.3.5(5)}{A}
+\va{2^n.3.5.(3^2)}{G}
+\va{2^n.3.5(3.5)}{E}
+\va{2^n.3.5(3^2.5)}{H}
+\vh{Var. impurae.}
+\va{2^n.3.5(3^3)}{D}
+\va{2^n.3.5(3^3.5)}{Fs}
+\vb{2^n.3.5(3^4)}{A}
+\vb{2^n.3.5(3^4.5)}{Cs}
+\vb{2^n.3.5(3^5)}{E}
+\vb{2^n.3.5(\sic{$3^5$})}{Gs}\note{Read $(3^5\cdot 5)$.}
+\vb{2^n.3.5(3^6)}{H}
+\vb{2^n.3.5(3^6.5)}{Ds}
+\srule
+\vt{V.}{2^n.5^2}
+\vh{Variat. purae.}
+\va{2^n.5^2(1)}{F}
+\va{2^n.5^2(3)}{C}
+\va{2^n.5^2(3^2)}{G}
+\va{2^n.5^2(3^3)}{D}
+\vh{Var. impurae.}
+\vb{2^n.5^2(3^4)}{A}
+\vb{2^n.5^2(3^5)}{E}
+\vb{2^n.5^2(3^6)}{H}
+\vb{2^n.5^2(3^7)}{Fs}
+\srule
+\end{multicols}
+\page[218]{180}
+\begin{multicols}{4}\small\raggedcolumns
+\vt{\textit{Modus I.}}{2^n.3^3}
+\vh{Variat. purae.}
+\va{2^n.3^3(1)}{F}
+\va{2^n.3^3(5)}{A}
+\va{2^n.3^3.(5^2)}{Cs}
+\vh{Variat. impurae.}
+\va{2^n.3^3(3)}{C}
+\va{2^n.3^3(3.5)}{E}
+\va{2^n.3^3(3.5^2)}{Gs}
+\va{2^n.3^3(3^2)}{G}
+\va{2^n.3^3(3^2 5)}{H}
+\va{2^n.3^3(3^2.5^2)}{Ds}
+\va{2^n.3^3(3^3)}{D}
+\va{2^n.3^3(3^3 5)}{Fs}
+\va{2^n.3^3(3^3.5^2)}{B}
+\vb{2^n.3^3(3^4)}{A}
+\vb{2^n.3^3(3^4.5)}{Cs}
+\vb{2^n.3^3(3^4.5^2)}{F}
+\srule
+\vt{\textit{Modus II.}}{2^n.3^2.5}
+\vh{Variat. purae.}
+\va{2^n.3^2.5(1)}{F}
+\va{2^n.3^2.5(3)}{C}
+\va{2^n.3^2.5(5)}{A}
+\va{2^n.3^2.5(3.5)}{E}
+\vh{Variat. impurae.}
+\va{2^n.3^2.5(3^2)}{G}
+\va{2^n.3^2.5(3^2.5)}{H}
+\va{2^n.3^2.5(3^3)}{D}
+\va{2^n.3^2.5(3^3 5)}{\sic{Es}}\note{Read Fs.}
+\vb{2^n.3^2.5(3^4)}{A}
+\vb{2^n.3^2.5(3^4 5)}{Cs}
+\vb{2^n.3^2.5(3^5)}{E}
+\vb{2^n.3^2.5(3^5 5)}{Gs}
+\srule
+\vt{\textit{Modus III.}}{2^n.3.5^2}
+\vh{Variat. purae.}
+\va{2^n.3.5^2(1)}{F}
+\va{2^n.3.5^2(3)}{C}
+\va{2^n.3.5^2(3^2)}{G}
+\vh{Variat. impurae.}
+\va{2^n.3.5^2(3^3)}{D}
+\vb{2^n.3.5^2(3^4)}{A}
+\vb{2^n.3.5^2(3^5)}{E}
+\vb{2^n.3.5^2(3^6)}{H}
+\srule
+\vt{\textit{Modus IV.}}{2^n.3^3.5}
+\vh{Variat. purae.}
+\va{2^n.3^3.5(1)}{F}
+\va{2^n.3^3.5(5)}{A}
+\vh{Variat. impurae.}
+\va{2^n.3^3.5(3)}{C}
+\va{2^n.3^3.5(3.5)}{E}
+\va{2^n.3^3.5(3^2)}{G}
+\va{2^n.3^3.5(3^2 5)}{H}
+\va{2^n.3^3.5(3^3)}{D}
+\va{2^n.3^3.5(3^3 5)}{Fs}
+\vb{2^n.3^3.5(3^4)}{A}
+\vb{2^n.3^3.5(3^4 5)}{Cs}
+\srule
+\vt{\textit{Modus V.}}{2^n.3^2.5^2}
+\vh{Variat. purae.}
+\va{2^n.3^2.5^2(1)}{F}
+\va{2^n.3^2.5^2(3)}{C}
+\vh{Variat. impurae.}
+\va{2^n.3^2.5^2(3^2)}{G}
+\va{2^n.3^2.5^2(3^3)}{D}
+\vb{2^n.3^2.5^2(3^4)}{A}
+\vb{2^n.3^2.5^2(3^5)}{E}
+\srule
+\vt{\textit{Modus VI.}}{2^n.3^3.5^2}
+\vh{Variat. purae.}
+\va{2^n.3^3.5^2(1)}{F}
+\vh{Variat. impurae.}
+\va{2^n.3^3.5^2(3)}{C}
+\va{2^n.3^3.5^2(3^2)}{G}
+\va{2^n.3^3.5^2(3^3)}{D}
+\vb{2^n.3^3.5^2(3^4)}{A}
+\end{multicols}
+\trule
+
+\sect{11}Ex hac igitur tabula intelligitur, quot variationes tam puras quam impuras quaelibet consonantia pariter ac quilibet modus
+in instrumento recte attemperato admittat. Ita apparet triadem harmonicam, quae exponente $2^n\cdot 3\cdot 5$ continetur, sex habere
+variationes puras, \page[219]{181}et octo impuras; quarum tamen impurarum tres cum puris congruunt, quia bases secundariae \textit{A},
+\textit{E}, \textit{H} et \textit{\sic{Cs}}\note{« et Cs » is out of place: in the table (p.~179, IV) the pure variations have the bases F, C, A,
+G, E, H, so that only the three A, E, H come back, as « tres » says; and Cs is counted next among the five that remain.} iam in puris
+tanquam primariae extiterunt, ita ut quinque tantum impurae sint censendae, quarum bases sunt; D, F\textit{s}, \textit{Cs},
+\textit{Ds} et \textit{Gs}. Deinde etiam transpositiones modorum ex hac tabula determinantur tam purae quam impurae, atque statim
+apparet quanto interuallo datam modulationem transponere liceat, quo vel pura maneat, vel impura euadat; et quibus casibus etiam fiat
+illicita. Quae igitur de vna modi cuiusdam variatione dicentur, ea ad omnes reliquas facile erit transferre.
+
+\sect{12}Post variationes modorum diuersae cuiuslibet modi species sunt considerandae, quae oriuntur si loco indefinitae potestatis
+binarii in exponente modi potestates definitae substituantur. Ita modi $2^n\cdot 3^3\cdot 5$ species sequentibus exponentibus
+exprimentur $3^3\cdot 5$; $2\cdot 3^3\cdot 5$; $2^2\cdot 3^3\cdot 5$; $2^3\cdot 3^3\cdot 5$; $2^4\cdot 3^3\cdot 5$; etc. Substituendo
+scilicet loco $n$ successiue \sic{numero} integros affirmatiuos 0, 1, 2, 3, 4 etc. Quaelibet autem modi species easdem habet
+variationes tam puras quam impuras, quas ipse modus, cum variationes non ex potestate binarii, quae in exponente modi inest, sed
+tantum ex numeris indicibus 3 et 5 determinentur, qui in speciebus non immutantur.
+
+\sect{13}Eiusdem modi species inter se differunt ratione graduum suauitatis, ad quos pertinent. Eo enim simplicior cuiusque modi
+species habetur quo minor numerus loco $n$ substituitur. Ita cuiuslibet modi species simplicissima prodit, si ponatur $n=0$: vno autem
+gradu magis fit composita ponendo $n=1$; duobusque gradibus ascendet ponendo $n=2$, et ita porro: quemadmodum ex iis quae
+\page[220]{182}\supplied{s}upra\note{The s stands in the catchword of p.~181, not at the head of p.~182.} de inueniendo gradu suauitatis, ad quem
+quilibet exponens determinatus est referendus, intelligere licet.
+
+\sect{14}Specierum quidem cuiusque modi numerus in se spectatus esset infinitus, ob innumeros valores determinatos, qui loco $n$
+substitui possent. Sed praeterquam, quod ea, quae in sensus occurrunt, numerum infinitum respuant, interuallum inter infimam
+grauitatem et supremum acumen sonorum fixum in quolibet modo specierum numerum determinat. Quilibet enim modus in se complectitur
+datum sonorum primitiuorum numerum, qui augendo numerum $n$ in variis octauis saepius repetuntur, ita vt si idem sonus iam in omnibus
+octauis occurrat, vlterior numeri $n$ multiplicatio nullam amplius diuersitatem inducere possit.
+
+\sect{15}Quod quo clarius percipiatur, notandum est quemque modum suos habere sonos primitiuos, qui numeris imparibus exprimuntur, ex
+quibus per 2 vel eiusdem potestates multiplicatis, reliqui deriuatiui oriantur. Quo maior igitur fuerit potestas binarii, per quam fit
+multiplicatio, eo plures soni deriuatiui ex eodem primitiuo nascentur; atque tandem fixus octauarum numerus his sonis ita replebitur,
+vt etiamsi vltra augeretur potestas binarii, tamen plures soni locum inuenire nequeant. Haec autem ex sequentibus tabulis distincte
+apparebunt.
+
+\sect{16}Tertiam varietatem cuiusuis tam modi quam speciei affert accomodatio ad receptum in instrumentis musicis sonorum systema,
+quod vulgo quatuor octauas continere solet, in quibus grauissimus sonus hoc charactere C et acutissimus isto \nn{c3} designatur. Intra
+hos ergo limites soni cuiusuis modi et speciei, qui quidem in instrumentis \page[221]{183}sunt exprimendi, contenti esse debent; ita
+vt soni tam grauiores quam C quam acutiores quam \nn{c3} tanquam inutiles sint reiiciendi. Congeries autem hae sonorum cuiusuis
+speciei intra dictos limites contentorum systema istius speciei nobis appellabitur.
+
+\sect{17}Pluribus autem modis eadem species plerumque intra fixum illud sonorum interuallum includi potest, prout sonus F alia aliaque
+binarii potestate exprimitur. Nam si ponatur $\mathrm F=1$, omnes soni maioribus numeris quam 12 expressi reiici debebunt; atque si
+$\mathrm F=2$; ii tantum soni poterunt exprimi qui inter numeros 2 et 24 continentur. Si porro $\mathrm F=4$, soni idonei intra limites
+3 et 48. interiacebunt; et si $\mathrm F=8$ limites erunt 6 et 96; atque simili modo limites se habebunt pro aliis binarii potestatibus
+quibus clauis F exprimitur.
+
+\sect{18}Systema ergo cuiusque modorum speciei definitur data binarii potestate ad clauem F significandum assumta. Atque hoc pacto
+eadem species saepe numero plura habebit systemata, quae variis sonorum congeriebus constabunt. Huiusmodi systema sonorum, quos data
+species dato modo determinata continet a musicis ambitus vocari solet, qui ex genere diatonico-chromatico eas determinat claues, quas
+in data modulatione adhibere licet. Ambitum quidem vnicum pro quoque modo musici agnoscunt, sed ex sequentibus perspicietur, non solum
+quemlibet modum, sed etiam quamuis cuiusque modi speciem plura admittere systemata seu ambitus, quibus musica etiamnum mirifice
+poterit variari.
+
+\sect{19}Quo igitur completa omnium cuiuslibet modi specierum et systematum acquiratur notitia sequentem adieci tabulam, in qua
+singulos supra descriptos modos ita \page[222]{184}euolui, vt pro singulis clauis F exponentibus singulas eiusdem modi species cum suis
+systematibus recenseam. In hac ergo tabula non solum cuiusuis modi omnes species, quae quidem in interuallo 4 octauarum locum habent,
+comparent, sed etiam omnia systemata, in quibus claues notis consuetis sunt designatae.
+
+\modi{Systemata.}{2^n.3^3.}
+\siF{4}
+\ro{2^2.3^3}{C:F:c:g:c1:g1:d2:g2}
+\ro{2^3.3^3}{C:F:c:f:g:c1:g1:c2:d2:g2}
+\ro{2^4.3^3}{C:F:c:f:g:c1:f1:g1:c2:d2:g2:c3}
+\ro{2^5.3^3}{C:F:c:f:g:c1:f1:g1:c2:d2:f2:g2:c3}
+\siF{8}
+\ro{2^3.3^3}{C:F:G:c:g:c1:d1:g1:d2:g2}
+\ro{2^4.3^3}{C:F:G:c:f:g:c1:d1:g1:c2:d2:g2}
+\ro{2^5.3^3}{C:F:G:c:f:g:c1:d1:f1:g1:c2:d2:g2:c3}
+\ro{2^6.3^3}{C:F:G:c:f:g:c1:d1:f1:g1:c2:d2:f2:g2:c3}
+\siF{16}
+\ro{2^4.3^3}{C:F:G:c:d:g:c1:d1:g1:d2:g2}
+\ro{2^5.3^3}{C:F:G:c:d:f:g:c1:d1:g1:c2:d2:g2}
+\ro{2^6.3^3}{C:F:G:c:d:f:g:c1:d1:f1:g1:c2:d2:g2:c3}
+\ro{2^7.3^3}{C:F:G:c:d:f:g:c1:d1:f1:g1:c2:d2:f2:g2:\sic{g2}:c3}\note{The sound \nn{g2} is printed twice.}
+\siF{32}
+\ro{2^5.3^3}{C:D:F:G:c:d:g:c1:d1:g1:d2:g2}
+\ro{2^6.3^3}{C:D:F:G:c:d:f:g:c1:d1:g1:c2:d2:g2}
+\ro{2^7.3^3}{C:D:F:G:c:d:f:g:c1:d1:f1:g1:c2:d2:g2:c3}
+\ro{2^8.3^3}{C:D:F:G:c:d:f:g:c1:d1:f1:g1:c2:d2:f2:g2:c3}
+\trule
+
+\page[223]{185}
+\modi{Systemata.}{2^n.3^2.5.}
+\siF{1}
+\ro{3^2.5}{F:c1:a1:g2}
+\ro{2.3^2.5}{F:f:c1:a1:c2:g2:a2}
+\ro{2^2.3^2.5}{F:f:c1:f1:a1:c2:g2:a2:c3}
+\ro{2^3.3^2.5}{F:f:c1:f1:a1:c2:f2:g2:a2:c3}
+\siF{2}
+\ro{3^2.5}{c:a:g1:e2}
+\ro{2.3^2.5}{F:c:a:c1:g1:a1:e2:g2}
+\ro{2^2.3^2.5}{F:c:f:a:c1:g1:a1:c2:e2:g2:a2}
+\ro{2^3.3^2.5}{F:c:f:a:c1:f1:g1:a1:c2:e2:g2:a2:c3}
+\ro{2^4.3^2.5}{F:c:f:a:c1:f1:g1:a1:c2:e2:f2:g2:a2:c3}
+\siF{4}
+\ro{3^2.5}{C:A:g:e1:h2}
+\ro{2.3^2.5}{C:A:c:g:a:e1:g1:e2:h2}
+\ro{2^2.3^2.5}{C:F:A:c:g:a:c1:e1:g1:a1:e2:g2:h2}
+\ro{2^3.3^2.5}{C:F:A:c:f:g:a:c1:e1:g1:a1:c2:e2:g2:a2:h2}
+\ro{2^4.3^2.5}{C:F:A:c:f:g:a:c1:e1:f1:g1:a1:c2:e2:g2:a2:h2:c3}
+\ro{2^5.3^2.5}{C:F:A:c:f:g:a:c1:e1:f1:g1:a1:c2:e2:f2:g2:a2:h2:c3}
+\siF{8}
+\ro{2.3^2.5}{C:G:A:e:g:e1:h1:h2}
+\ro{2^2.3^2.5}{C:G:A:c:e:g:a:e1:g1:h1:e2:h2}
+\ro{2^3.3^2.5}{C:F:G:A:c:e:g:a:c1:e1:g1:a1:h1:e2:g2:h2}
+\ro{2^4.3^2.5}{C:F:G:A:c:e:f:g:a:c1:e1:g1:a1:h1:e2:g2:a2:h2}\note{Two colons before \nn{e2} show that \nn{c2} is missing there.}
+\ro{2^5.3^2.5}{C:F:G:A:c:e:f:g:a:c1:e1:f1:g1:a1:h1:c2:e2:g2:a2:h2:c3}
+\ro{2^6.3^2.5}{C:F:G:A:c:e:f:g:a:c1:e1:f1:g1:a1:h1:c2:e2:f2:g2:a2:h2:c3}
+\page[224]{186}
+\siF{16}
+\ro{2^2.3^2.5}{C:E:G:A:e:g:h:e1:h1:h2}
+\ro{2^3.3^2.5}{C:E:G:A:c:e:g:a:h:e1:g1:h1:e2:h2}
+\ro{2^4.3^2.5}{C:E:F:G:A:c:e:g:a:h:c1:e1:g1:a1:h1:e2:g2:h2}
+\ro{2^5.3^2.5}{C:E:F:G:A:c:e:f:g:a:h:c1:e1:g1:a1:h1:c2:e2:g2:a2:h2}
+\ro{2^6.3^2.5}{C:E:F:G:A:c:e:f:g:a:h:c1:e1:f1:g1:a1:h1:c2:e2:g2:a2:h2:c3}
+\ro{2^7.3^2.5}{C:E:F:G:A:c:e:f:g:a:h:c1:e1:f1:g1:a1:h1:c2:e2:f2:g2:a2:h2:c3}
+\siF{32}
+\ro{2^3.3^2.5}{C:E:G:A:H:e:g:h:e1:h1:h2}
+\ro{2^4.3^2.5}{C:E:G:A:H:c:e:g:a:h:e1:g1:h1:e2:h2}
+\ro{2^5.3^2.5}{C:E:F:G:A:H:c:e:\sic{f}:g:a:h:c1:e1:g1:a1:h1:e2:g2:h2}\note{The sound \nn{f}, 64, does not divide $2^5\cdot 3^2\cdot 5$ and does not belong here.}
+\ro{2^6.3^2.5}{C:E:F:G:A:H:c:e:f:g:a:h:c1:e1:g1:a1:h1:c2:e2:g2:a2:h2}
+\ro{2^7.3^2.5}{C:E:F:G:A:H:c:e:f:g:a:h:c1:e1:f1:g1:a1:h1:c2:e2:g2:a2:h2}\note{\nn{c3} is missing at the end.}
+\ro{2^8.3^2.5}{C:E:F:G:A:H:c:e:f:g:a:h:c1:e1:f1:g1:a1:h1:c2:e2:f2:g2:a2:h2:c3}
+\trule
+\modi{Systemata.}{2^n.3.5^2}
+\siF{4}
+\ro{3.5^2}{C:A:e1:cs2}
+\ro{2.3.5^2}{C:A:c:a:e1:cs2:e2}
+\ro{2^2.3.5^2}{C:F:A:c:a:c1:e1:a1:cs2:e2}
+\ro{2^3.3.5^2}{C:F:A:c:f:a:c1:e1:a1:c2:cs2:e2:a2}
+\ro{2^4.3.5^2}{C:F:A:c:f:a:c1:e1:f1:a1:c2:cs2:e2:a2:c3}
+\ro{2^5.3.5^2}{C:F:A:c:f:a:c1:e1:f1:a1:c2:cs2:e2:f2:a2:c3}
+\siF{8}
+\ro{2.3.5^2}{C:A:e:cs1:e1:cs2:gs2}
+\ro{2^2.3.5^2}{C:A:c:e:a:cs1:e1:cs2:e2:gs2}
+\ro{2^3.3.5^2}{C:F:A:c:e:a:c1:cs1:e1:a1:cs2:e2:gs2}
+\ro{2^4.3.5^2}{C:F:A:c:e:f:a:c1:cs1:e1:a1:c2:cs2:e2:gs2:a2}
+\ro{2^5.3.5^2}{C:F:A:c:e:f:a:c1:cs1:e1:f1:a1:c2:cs2:e2:gs2:a2:c3}
+\ro{2^6.3.5^2}{C:F:A:c:e:f:a:c1:cs1:e1:f1:a1:c2:cs2:e2:f2:gs2:a2:c3}
+\page[225]{187}
+\siF{16}
+\ro{2^2.3.5^2}{C:E:A:cs:e:cs1:e1:gs1:cs2:gs2}
+\ro{2^3.3.5^2}{C:E:A:c:cs:e:a:cs1:e1:gs1:cs2:e2:gs2}
+\ro{2^4.3.5^2}{C:E:F:A:c:cs:e:a:c1:cs1:e1:gs1:a1:cs2:e2:gs2}
+\ro{2^5.3.5^2}{C:E:F:A:c:cs:e:f:a:c1:cs1:e1:gs1:a1:c2:cs2:e2:gs2:a2}
+\ro{2^6.3.5^2}{C:E:F:A:c:cs:e:f:a:c1:cs1:e1:f1:gs1:a1:c2:cs2:e2:gs2:a2:c3}
+\ro{2^7.3.5^2}{C:E:F:A:c:cs:e:f:a:c1:cs1:e1:f1:gs1:a1:c2:cs2:e2:f2:gs2:a2:c3}
+\siF{32}
+\ro{2^3.3.5^2}{C:Cs:E:A:cs:e:gs:cs1:e1:gs1:cs2:gs2}
+\ro{2^4.3.5^2}{C:Cs:E:A:c:cs:e:gs:a:cs1:e1:gs1:cs2:e2:gs2}
+\ro{2^5.3.5^2}{C:Cs:E:F:A:c:cs:e:gs:a:c1:cs1:e1:gs1:a1:cs2:e2:gs2}
+\ro{2^6.3.5^2}{C:Cs:E:F:A:c:cs:e:f:gs:a:c1:cs1:e1:gs1:a1:c2:cs2:e2:gs2:a2}
+\ro{2^7.3.5^2}{C:Cs:E:F:A:c:cs:e:f:gs:a:c1:cs1:e1:f1:gs1:a1:c2:cs2:e2:gs2:a2:c3}
+\ro{2^8.3.5^2}{C:Cs:E:F:A:c:cs:e:f:gs:a:c1:cs1:e1:f1:gs1:a1:c2:cs2:e2:f2:gs2:a2:c3}
+\siF{64}
+\ro{2^4.3.5^2}{C:Cs:E:Gs:A:cs:e:gs:cs1:e1:gs1:cs2:gs2}
+\ro{2^5.3.5^2}{C:Cs:E:Gs:A:c:cs:e:gs:a:cs1:e1:gs1:cs2:e2:gs2}
+\ro{2^6.3.5^2}{C:Cs:E:F:Gs:A:c:cs:e:gs:a:c1:cs1:e1:gs1:a1:cs2:e2:gs2}
+\ro{\sic{$2^6$}.3.5^2}{C:Cs:E:F:Gs:A:c:cs:e:f:gs:a:c1:cs1:e1:gs1:a1:c2:cs2:e2:gs2:a2}\note{Read $2^7\cdot 3\cdot 5^2$.}
+\ro{2^8.3.5^2}{C:Cs:E:F:Gs:A:c:cs:e:f:gs:a:c1:cs1:e1:f1:gs1:a1:c2:cs2:e2:gs2:a2:c3}
+\ro{2^9.3.5^2}{C:Cs:E:F:Gs:A:c:cs:e:f:gs:a:c1:cs1:e1:f1:gs1:a1:c2:cs2:e2:f2:gs2:a2:c3}
+\page[226]{188}
+\modi{Systemata.}{2^n.3^3.5.}
+\siF{4}
+\ro{3^3.5}{C:A:g:e1:d2:h2}
+\ro{2.3^3.5}{C:A:c:g:a:e1:g1:d2:e2:h2}
+\ro{2^2.3^3.5}{C:F:A:c:g:a:c1:e1:g1:a1:d2:e2:g2:h2}
+\ro{2^3.3^3.5}{C:F:A:c:f:g:a:c1:e1:g1:a1:c2:d2:e2:g2:a2:h2}
+\ro{2^4.3^3.5}{C:F:A:c:f:g:a:c1:e1:f1:g1:a1:c2:d2:e2:g2:a2:h2:c3}
+\ro{2^5.3^3.5}{C:F:A:c:f:g:a:c1:e1:f1:g1:a1:c2:d2:e2:f2:g2:a2:h2:c3}
+\siF{8}
+\ro{2.3^3.5}{C:G:A:e:g:d1:e1:h1:d2:h2}
+\ro{2^2.3^3.5}{C:G:A:c:e:g:a:d1:e1:g1:\sic{h2}:d2:e2:h2}\note{The first of the two should be \nn{h1}.}
+\ro{2^3.3^3.5}{C:F:G:A:c:e:g:a:c1:d1:e1:g1:a1:h1:d2:e2:g2:h2}
+\ro{2^4.3^3.5}{C:F:G:A:c:e:f:g:a:c1:d1:e1:g1:a1:h1:c2:d2:e2:g2:a2:h2}
+\ro{2^5.3^3.5}{C:F:G:A:c:e:f:g:a:c1:d1:e1:f1:g1:a1:h1:c2:d2:e2:g2:a2:h2:c3}
+\ro{2^6.3^3.5}{C:F:G:A:c:e:f:g:a:c1:d1:e1:f1:g1:a1:h1:c2:d2:e2:f2:g2:a2:h2:c3}
+\siF{16}
+\ro{2^2.3^3.5}{C:E:G:A:d:e:g:h:d1:e1:h1:d2:fs2:h2}
+\ro{2^3.3^3.5}{C:E:G:A:c:d:e:g:a:h:d1:e1:g1:h1:d2:e2:fs2:h2}
+\ro{2^4.3^3.5}{C:E:F:G:A:c:d:e:g:a:h:c1:d1:e1:g1:a1:h1:d2:e2:fs2:g2:h2}
+\ro{2^5.3^3.5}{C:E:F:G:A:c:d:e:f:g:a:h:c1:d1:e1:g1:a1:h1:c2:d2:e2:fs2:g2:a2:h2}
+\ro{2^6.3^3.5}{C:E:F:G:A:c:d:e:f:g:a:h:c1:d1:e1:f1:g1:a1:h1:c2:d2:e2:fs2:g2:a2:h2:c3}
+\ro{2^7.3^3.5}{C:E:F:G:A:c:d:e:f:g:a:h:c1:d1:e1:f1:g1:a1:h1:c2:d2:e2:f2:fs2:g2:a2:h2:c3}
+\page[227]{189}
+\siF{32}
+\ro{2^3.3^3.5}{C:D:E:G:A:H:d:e:g:h:d1:e1:fs1:h1:d2:fs2:h2}
+\ro{2^4.3^3.5}{C:D:E:G:A:H:c:d:e:g:a:h:d1:e1:fs1:g1:h1:d2:e2:fs2:h2}
+\ro{2^5.3^3.5}{C:D:E:F:G:A:H:c:d:e:g:a:h:c1:d1:e1:fs1:g1:a1:h1:d2:e2:fs2:g2:h2}
+\ro{2^6.3^3.5}{C:D:E:F:G:A:H:c:d:e:f:g:a:h:c1:d1:e1:fs1:g1:a1:h1:c2:d2:e2:fs2:g2:a2:h2}
+\ro{2^7.3^3.5}{C:D:E:F:G:A:H:c:d:e:f:g:a:h:c1:d1:e1:f1:fs1:g1:a1:h1:c2:d2:e2:fs2:g2:a2:h2:c3}
+\ro{2^8.3^3.5}{C:D:E:F:G:A:H:c:d:e:f:g:a:h:c1:d1:e1:f1:fs1:g1:a1:h1:c2:d2:e2:f2:fs2:g2:a2:h2:c3}
+\siF{64}
+\ro{2^4.3^3.5}{C:D:E:G:A:H:d:e:fs:g:h:d1:e1:fs1:h1:d2:fs2:h2}
+\ro{2^5.3^3.5}{C:D:E:G:A:H:c:d:e:fs:g:a:h:d1:e1:fs1:g1:h1:d2:e2:fs2:h2}
+\ro{2^6.3^3.5}{C:D:E:F:G:A:H:c:d:e:fs:g:a:h:c1:d1:e1:fs1:g1:a1:\sic{h2}:d2:e2:fs2:\sic{g1}:h2}\note{The first \nn{h2} should be \nn{h1}, and the second
+\nn{g1} should be \nn{g2}.}
+\ro{2^7.3^3.5}{C:D:E:F:G:A:H:c:d:e:f:fs:g:a:h:c1:d1:e1:fs1:g1:a1:h1:c2:d2:e2:fs2:g2:a2:h2}
+\ro{2^8.3^3.5}{C:D:E:F:G:A:H:c:d:e:f:fs:g:a:h:c1:d1:e1:f1:fs1:g1:a1:h1:c2:d2:e2:fs2:g2:a2:h2:c3}
+\ro{2^9.3^3.5}{C:D:E:F:G:A:H:c:d:e:f:fs:g:a:h:c1:d1:e1:f1:fs1:g1:a1:h1:c2:d2:e2:f2:fs2:g2:a2:h2:c3}
+\siF{128}
+\ro{2^5.3^3.5}{C:D:E:Fs:G:A:H:d:e:fs:g:h:d1:e1:fs1:h1:d2:fs2:h2}
+\ro{2^6.3^3.5}{C:D:E:Fs:G:A:H:c:d:e:fs:g:a:h:d1:e1:fs1:g1:h1:d2:e2:fs2:h2}
+\ro{2^7.3^3.5}{C:D:E:F:Fs:G:A:H:c:d:e:fs:g:a:h:c1:d1:e1:fs1:g1:a1:h1:d2:e2:fs2:g2:h2}
+\ro{2^8.3^3.5}{C:D:E:F:Fs:G:A:H:c:d:e:f:fs:g:a:h:c1:d1:e1:fs1:g1:a1:h1:c2:d2:e2:fs2:g2:a2:h2}
+\ro{2^9.3^3.5}{C:D:E:F:Fs:G:A:H:c:d:e:f:fs:g:a:h:c1:d1:e1:f1:fs1:g1:a1:h1:c2:d2:e2:fs2:g2:a2:h2:c3}
+\ro{2^{10}.3^3.5}{C:D:E:F:Fs:G:A:H:c:d:e:f:fs:g:a:h:c1:d1:e1:f1:fs1:g1:a1:h1:c2:d2:e2:f2:fs2:g2:a2:h2:c3}
+\trule
+\page[228]{190}
+\modi{Systemata.}{2^n.3^2.5^2}
+\siF{4}
+\ro{3^2.5^2}{C:A:g:e1:cs2:h2}
+\ro{2.3^2.5^2}{C:A:c:g:a:e1:g1:cs2:e2:h2}
+\ro{2^2.3^2.5^2}{C:F:A:c:g:a:c1:e1:g1:a1:cs2:e2:g2:h2}
+\ro{2^3.3^2.5^2}{C:F:A:c:f:g:a:c1:e1:g1:a1:c2:cs2:e2:g2:a2:h2}
+\ro{2^4.3^2.5^2}{C:F:A:c:f:g:a:c1:e1:f1:g1:a1:c2:cs2:e2:g2:a2:h2:c3}
+\ro{2^5.3^2.5^2}{C:F:A:c:f:g:a:c1:e1:f1:g1:a1:c2:cs2:e2:f2:g2:a2:h2:c3}
+\siF{8}
+\ro{3^2.5^2}{G:e:cs1:h1:gs2}
+\ro{2.3^2.5^2}{C:G:A:e:g:cs1:e1:h1:cs2:gs2:h2}
+\ro{2^2.3^2.5^2}{C:G:A:c:e:g:a:cs1:e1:g1:h1:cs2:e2:gs2:h2}
+\ro{2^3.3^2.5^2}{C:F:G:A:c:e:g:a:c1:cs1:e1:g1:a1:h1:cs2:e2:g2:gs2:h2}
+\ro{2^4.3^2.5^2}{C:F:G:A:c:e:f:g:a:c1:cs1:e1:g1:a1:h1:c2:cs2:e2:g2:gs2:a2:h2}
+\ro{2^5.3^2.5^2}{C:F:G:A:c:e:f:g:a:c1:cs1:e1:f1:g1:a1:h1:c2:cs2:e2:g2:gs2:a2:h2:c3}
+\ro{2^6.3^2.5^2}{C:F:G:A:c:e:f:g:a:c1:cs1:e1:f1:g1:a1:h1:c2:cs2:e2:f2:g2:gs2:a2:h2:c3}
+\siF{16}
+\ro{2.3^2.5^2}{E:G:cs:e:h:cs1:gs1:h1:gs2}
+\ro{2^2.3^2.5^2}{C:E:G:A:cs:e:g:\sic{a}:h:cs1:e1:gs1:h1:cs2:gs2:h2}\note{\nn{a}, 40, does not divide $2^2\cdot 3^2\cdot 5^2$ and does not belong here.}
+\ro{2^3.3^2.5^2}{C:E:G:A:c:cs:e:g:a:h:cs1:e1:g1:gs1:h1:cs2:e2:gs2:h2}
+\ro{2^4.3^2.\sic{$5^5$}}{C:E:F:G:A:c:cs:e:g:a:h:c1:cs1:e1:g1:gs1:a1:h1:cs2:e2:g2:gs2:h2}\note{Read $5^2$.}
+\ro{2^5.3^2.5^2}{C:E:F:G:A:c:cs:e:f:g:a:h:c1:cs1:e1:g1:gs1:a1:h1:c2:cs2:e2:g2:gs2:a2:h2}
+\ro{2^6.3^2.5^2}{C:E:F:G:A:c:cs:e:f:g:a:h:c1:cs1:e1:f1:g1:gs1:a1:h1:c2:cs2:e2:g2:gs2:a2:h2:c3}
+\ro{2^7.3^2.5^2}{C:E:F:G:A:c:cs:e:f:g:a:h:c1:cs1:e1:f1:g1:gs1:a1:h1:c2:cs2:e2:f2:g2:gs2:a2:h2:c3}
+\page[229]{191}
+\siF{32}
+\ro{2^2.3^2.5^2}{Cs:E:G:H:cs:e:gs:h:cs1:gs1:h1:ds2:gs2}
+\ro{2^3.3^2.5^2}{C:E:G:A:H:cs:e:g:gs:h:cs1:e1:gs1:h1:\sic{cs1}:ds2:gs2:h2}\note{Read \nn{cs2}. In this line and the five that follow the sound C\textit{s}, 25, which stands rightly in the first, is left out,
+though it divides all these exponents.}
+\ro{2^4.3^2.5^2}{C:E:G:A:H:c:cs:e:g:gs:a:h:cs1:e1:g1:\sic{gs}:h1:cs2:ds2:e2:gs2:h2}\note{Read \nn{gs1}; the bar is wanting.}
+\ro{2^5.3^2.5^2}{C:E:F:G:A:H:c:cs:e:g:gs:a:h:c1:cs1:e1:g1:gs1:a1:h1:cs2:ds2:e2:g2:gs2:h2}
+\ro{2^6.3^2.5^2}{C:E:F:G:A:H:c:cs:e:f:g:gs:a:h:c1:cs1:e1:g1:gs1:a1:h1:c2:cs2:ds2:e2:g2:gs2:a2:h2}
+\ro{2^7.3^2.5^2}{C:E:F:G:A:H:c:cs:e:f:g:gs:a:h:c1:cs1:e1:f1:g1:gs1:a1:h1:c2:cs2:ds2:e2:g2:gs2:a2:h2:c3}
+\ro{2^8.3^2.5^2}{C:E:F:G:A:H:c:cs:e:f:g:gs:a:h:c1:cs1:e1:f1:g1:gs1:a1:h1:c2:cs2:ds2:e2:f2:g2:gs2:a2:h2:c3}
+\siF{64}
+\ro{2^3.3^2.5^2}{Cs:E:G:Gs:H:cs:e:gs:h:cs1:ds1:gs1:h1:ds2:gs2}
+\ro{2^4.3^2.5^2}{C:Cs:E:G:Gs:A:H:cs:e:g:gs:h:cs1:ds1:e1:gs1:h1:cs2:ds2:gs2:h2}
+\ro{2^5.3^2.5^2}{C:Cs:E:G:Gs:A:H:c:cs:e:g:gs:h:cs1:ds1:e1:g1:gs1:h1:cs2:ds2:e2:gs2:h2}\note{\nn{a}, 160, is missing.}
+\ro{2^6.3^2.5^2}{C:Cs:E:F:G:Gs:A:H:c:cs:e:g:gs:a:h:c1:cs1:ds1:e1:g1:gs1:a1:h1:cs2:ds2:e2:g2:gs2:h2}
+\ro{2^7.3^2.5^2}{C:Cs:E:F:G:Gs:A:H:c:cs:e:f:g:gs:a:h:c1:cs1:ds1:e1:g1:gs1:a1:h1:c2:cs2:ds2:g2:gs2:a2:h2}\note{\nn{e2} is missing.}
+\ro{2^8.3^2.5^2}{C:Cs:E:F:G:Gs:A:H:c:cs:e:f:g:gs:a:h:c1:cs1:ds1:e1:f1:g1:gs1:a1:h1:c2:cs2:ds2:e2:g2:gs2:a2:h2:c3}
+\ro{2^9.3^2.5^2}{C:Cs:E:F:G:Gs:A:H:c:cs:e:f:g:gs:a:h:c1:cs1:ds1:e1:f1:g1:gs1:a1:h1:c2:cs2:ds2:e2:f2:g2:gs2:a2:\uncertain{h2}:c3}\note{The last
+two letters are printed over one another.}
+\siF{128}
+\ro{2^4.3^2.5^2}{Cs:E:G:Gs:H:cs:ds:e:gs:h:cs1:ds1:gs1:h1:ds2:gs2}
+\ro{2^5.3^2.5^2}{C:Cs:E:G:Gs:A:H:cs:ds:e:g:gs:h:cs1:ds1:e1:gs1:h1:cs2:ds2:gs2:h2}
+\ro{2^6.3^2.5^2}{C:Cs:E:G:Gs:A:H:c:cs:ds:e:g:gs:a:h:cs1:ds1:e1:g1:gs1:h1:cs2:ds2:e2:gs2:h2}
+\ro{2^7.3^2.5^2}{C:Cs:E:F:G:Gs:A:H:c:cs:ds:e:g:gs:a:h:c1:cs1:ds1:e1:g1:gs1:a1:h1:cs2:ds2:e2:g2:gs2:h2}
+\ro{2^8.3^2.5^2}{C:Cs:E:F:G:Gs:A:H:c:cs:ds:e:f:g:gs:a:h:c1:cs1:ds1:e1:g1:gs1:a1:h1:c2:cs2:ds2:e2:g2:gs2:a2:h2}
+\ro{2^9.3^2.5^2}{C:Cs:E:F:G:Gs:A:H:c:cs:ds:e:f:g:gs:a:h:c1:cs1:ds1:e1:f1:g1:gs1:a1:h1:c2:cs2:ds2:e2:g2:gs2:a2:\uncertain{h2}:c3}\note{Only a
+trace of the last letter but one.}
+\ro{2^{10}.3^2.5^2}{C:Cs:E:F:G:Gs:A:H:c:cs:ds:e:f:g:gs:a:h:c1:cs1:ds1:e1:f1:g1:gs1:a1:h1:c2:cs2:ds2:e2:f2:g2:gs2:\uncertain{a2}:h2:c3}\note{Of
+\nn{a2} only a stroke remains, close to the \nn{h2}.}
+\page[230]{192}\note{The leaf of p.~192 is folded near the left margin, and the fold hides part of the first letters of the lines: the colon after the first letter
+throughout, and in the lines beginning with C:C\textit{s} part of the second C. These are set without further mark.}
+\siF{256}
+\ro{2^5.3^2.5^2}{\sic{C}:Ds:E:G:Gs:H:cs:ds:e:gs:h:cs1:\sic{g1}:gs1:h1:ds2:gs2}\note{Read C\textit{s} (the \textit{s} may be lost in the fold) and \nn{ds1}.}
+\ro{2^6.3^2.5^2}{C:Cs:Ds:E:G:Gs:A:H:\sic{c}:cs:ds:e:g:gs:h:cs1:ds1:e1:gs1:h1:cs2:ds2:gs2:h2}\note{\nn{c}, 384, does not divide $2^6\cdot 3^2\cdot 5^2$.}
+\ro{2^7.3^2.5^2}{C:Cs:Ds:E:G:Gs:A:H:c:cs:ds:e:g:gs:a:h:cs1:ds1:e1:g1:gs1:h1:cs2:ds2:e2:gs2:h2}
+\ro{2^8.3^2.5^2}{C:Cs:Ds:E:F:G:Gs:A:H:c:cs:ds:e:g:gs:a:h:c1:cs1:ds1:e1:g1:gs1:a1:h1:cs2:ds2:e2:g2:gs2:h2}
+\ro{2^9.3^2.5^2}{C:Cs:Ds:E:F:G:Gs:A:H:c:cs:ds:e:f:g:gs:a:h:c1:cs1:ds1:e1:g1:gs1:a1:h1:c2:cs2:ds2:e2:g2:gs2:a2:h2}
+\ro{2^{10}.3^2.5^2}{C:Cs:Ds:E:F:G:Gs:A:H:c:cs:ds:e:f:g:gs:a:h:c1:cs1:ds1:e1:f1:g1:gs1:a1:h1:c2:cs2:ds2:e2:g2:gs2:a2:h2:c3}
+\ro{2^{11}.3^2.5^2}{C:Cs:Ds:E:F:G:Gs:A:H:c:cs:ds:e:f:g:gs:a:h:c1:cs1:ds1:e1:f1:g1:gs1:a1:h1:c2:cs2:ds2:e2:f2:g2:gs2:a2:h2:c3}
+\trule
+\modi{Systemata.}{2^n.3^3.5^2}
+\siF{4}
+\ro{3^3.5^2}{C:A:g:e1:cs2:d2:h2}
+\ro{2.3^3.5^2}{C:A:c:g:a:e1:g1:cs2:d2:e2:h2}
+\ro{2^2.3^3.5^2}{C:F:A:c:g:a:c1:e1:g1:a1:cs2:d2:e2:g2:h2}
+\ro{2^3.3^3.5^2}{C:F:A:c:f:g:a:c1:e1:g1:a1:c2:cs2:d2:e2:g2:a2:h2}
+\ro{2^4.3^3.5^2}{C:F:A:c:f:g:a:c1:e1:f1:g1:a1:c2:cs2:d2:e2:g2:a2:h2:c3}
+\ro{2^5.3^3.5^2}{C:F:A:c:f:g:a:c1:e1:f1:g1:a1:c2:cs2:d2:e2:f2:g2:a2:h2:c3}
+\siF{8}
+\ro{3^3.5^2}{G:e:cs1:d1:h1:gs2}
+\ro{2.3^3.5^2}{C:G:A:e:g:cs1:d1:e1:h1:cs2:d2:gs2:h2}
+\ro{2^2.3^3.5^2}{C:G:A:c:e:g:a:cs1:d1:e1:g1:h1:cs2:d2:e2:gs2:h2}
+\ro{2^3.3^3.5^2}{C:F:G:A:c:e:g:a:c1:cs1:d1:e1:g1:a1:h1:cs2:d2:e2:g2:gs2:h2}
+\ro{2^4.3^3.5^2}{C:F:G:A:c:e:f:g:a:c1:cs1:d1:e1:g1:a1:h1:c2:cs2:d2:e2:g2:gs2:a2:h2}
+\ro{2^5.3^3.5^2}{C:F:G:A:c:e:f:g:a:c1:cs1:d1:e1:f1:g1:a1:h1:c2:cs2:d2:e2:g2:gs2:a2:h2:c3}
+\ro{2^6.3^3.5^2}{C:F:G:A:c:e:f:g:a:c1:cs1:d1:e1:f1:g1:a1:h1:c2:cs2:d2:e2:f2:g2:gs2:a2:h2:c3}
+\par\medskip\noindent\textit{ad Pag.}\ 192.\ \textit{No.\ I.}\note{Folded leaf, printed on one side, bound after p.~192 (PDF pp.~231 and 232); it has no page
+number of its own and continues the table.}
+\siF{16}
+\ro{3^3.5^2}{E:cs:d:h:gs1:fs2}
+\ro{2.3^3.5^2}{E:G:cs:d:e:h:cs1:d1:gs1:h1:fs2:gs2}
+\ro{2^2.3^3.5^2}{C:E:G:A:cs:d:e:g:h:cs1:d1:e1:gs1:h1:cs2:d2:fs2:gs2:h2}
+\ro{2^3.3^3.5^2}{C:E:G:A:c:cs:d:e:g:a:h:cs1:d1:e1:g1:gs1:h1:cs2:d2:e2:fs2:gs2:h2}
+\ro{2^4.3^3.5^2}{C:E:F:G:A:c:cs:d:e:g:a:h:c1:cs1:d1:e1:g1:gs1:a1:h1:cs2:d2:e2:fs2:g2:gs2:h2}
+\ro{2^5.3^3.5^2}{C:E:F:G:A:c:cs:d:e:f:g:a:h:c1:cs1:d1:e1:g1:gs1:a1:h1:c2:cs2:d2:e2:fs2:g2:gs2:a2:h2}
+\ro{2^6.3^3.5^2}{C:E:F:G:A:c:cs:d:e:f:g:a:h:c1:cs1:d1:e1:f1:g1:gs1:a1:h1:c2:cs2:d2:e2:fs2:g2:gs2:a2:h2:c3}
+\ro{2^7.3^3.5^2}{C:E:F:G:A:c:cs:d:e:f:g:a:h:c1:cs1:d1:e1:f1:g1:gs1:a1:h1:c2:cs2:d2:e2:f2:fs2:g2:gs2:a2:h2:c3}
+\siF{32}
+\ro{3^3.5^2}{Cs:D:H:gs:fs1:ds2}
+\ro{2.3^3.5^2}{Cs:D:E:H:cs:d:gs:h:fs1:gs1:ds2:fs2}
+\ro{2^2.3^3.5^2}{Cs:D:E:G:H:cs:d:e:gs:h:cs1:d1:fs1:gs1:h1:ds2:fs2:gs2}
+\ro{2^3.3^3.5^2}{C:Cs:D:E:G:A:H:cs:d:e:g:gs:h:cs1:d1:e1:fs1:gs1:h1:cs2:d2:ds2:fs2:gs2:h2}
+\ro{2^4.3^3.5^2}{C:Cs:D:E:G:A:H:c:cs:d:e:g:gs:a:h:cs1:d1:e1:fs1:g1:gs1:h1:cs2:d2:ds2:e2:fs2:gs2:h2}
+\ro{2^5.3^3.5^2}{C:Cs:D:E:F:G:A:H:c:cs:d:e:g:gs:a:h:c1:cs1:d1:e1:fs1:g1:gs1:a1:h1:cs2:d2:ds2:e2:fs2:g2:gs2:h2}
+\ro{2^6.3^3.5^2}{C:Cs:D:E:F:G:A:H:c:cs:d:e:f:g:gs:a:h:c1:cs1:d1:e1:fs1:g1:gs1:a1:h1:c2:cs2:d2:ds2:e2:fs2:g2:gs2:a2:h2}
+\ro{2^7.3^3.5^2}{C:Cs:D:E:F:G:A:H:c:cs:d:e:f:g:gs:a:h:c1:cs1:d1:e1:f1:fs1:g1:gs1:a1:h1:c2:cs2:d2:ds2:e2:fs2:g2:gs2:a2:h2:c3}
+\ro{2^8.3^3.5^2}{C:Cs:D:E:F:G:A:H:c:cs:d:e:f:g:gs:a:h:c1:cs1:d1:e1:f1:fs1:g1:gs1:a1:h1:c2:cs2:d2:ds2:e2:f2:fs2:g2:gs2:a2:h2:c3}
+\siF{64}
+\ro{2.3^3.5^2}{Cs:D:Gs:H:fs:gs:ds1:fs1:ds2:b2}
+\ro{2^2.3^3.5^2}{Cs:D:E:Gs:H:cs:d:fs:gs:h:ds1:fs1:gs1:ds2:fs2:b2}
+\ro{2^3.3^3.5^2}{Cs:D:E:G:Gs:H:cs:d:e:fs:gs:h:cs1:d1:ds1:fs1:gs1:h1:ds2:fs2:gs2:b2}
+\ro{2^4.3^3.5^2}{C:Cs:D:E:G:Gs:A:H:cs:d:e:fs:g:gs:h:cs1:d1:ds1:e1:fs1:gs1:h1:cs2:d2:ds2:fs2:gs2:b2:h2}
+\ro{2^5.3^3.5^2}{C:Cs:D:E:G:Gs:A:H:c:cs:d:e:fs:g:gs:a:h:cs1:d1:ds1:e1:fs1:g1:gs1:h1:cs2:d2:ds2:e2:fs2:gs2:b2:h2}
+\ro{2^6.3^3.5^2}{C:Cs:D:E:F:G:Gs:A:H:c:cs:d:e:fs:g:gs:a:h:c1:cs1:d1:ds1:e1:fs1:g1:gs1:a1:h1:cs2:d2:ds2:e2:fs2:g2:gs2:b2:h2}
+\ro{2^7.3^3.5^2}{C:Cs:D:E:F:G:Gs:A:H:c:cs:d:e:f:fs:g:gs:a:h:c1:cs1:d1:ds1:e1:fs1:g1:gs1:a1:h1:c2:cs2:d2:ds2:e2:fs2:g2:gs2:a2:b2:h2}
+\ro{2^8.3^3.5^2}{C:Cs:D:E:F:G:Gs:A:H:c:cs:d:e:f:fs:g:gs:a:h:c1:cs1:d1:ds1:e1:f1:fs1:g1:gs1:a1:h1:c2:cs2:d2:ds2:e2:fs2:g2:gs2:a2:b2:h2:c3}
+\ro{2^9.3^3.5^2}{C:Cs:D:E:F:G:Gs:A:H:c:cs:d:e:f:fs:g:gs:a:h:c1:cs1:d1:ds1:e1:f1:fs1:g1:gs1:a1:h1:c2:cs2:d2:ds2:e2:f2:fs2:g2:gs2:a2:b2:h2:c3}
+\par\medskip\noindent\textit{ad Pag.}\ 192 \textit{No.\ II.}\note{Second folded leaf after p.~192, printed on one side (PDF pp.~233 and 234). The bars over the letters
+are faint here in places, and the exponents were read with the help of the order of the lines.}
+\siF{128}
+\ro{2^2.3^3.5^2}{Cs:D:Fs:Gs:H:ds:fs:gs:ds1:fs1:b1:ds2:b2}
+\ro{2^3.3^3.5^2}{Cs:D:E:Fs:Gs:H:cs:d:ds:fs:gs:h:ds1:fs1:gs1:b1:ds2:fs2:b2}
+\ro{2^4.3^3.5^2}{Cs:D:E:Fs:G:Gs:H:cs:d:ds:e:fs:gs:h:cs1:d1:ds1:fs1:gs1:b1:h1:ds2:fs2:gs2:b2}
+\ro{2^5.3^3.5^2}{C:Cs:D:E:Fs:G:Gs:A:H:cs:d:ds:e:fs:g:gs:h:cs1:d1:ds1:e1:fs1:gs1:b1:h1:cs2:d2:ds2:\sic{e2}:fs2:gs2:b2:h2}\note{\nn{e2}, 960, does not divide $2^5\cdot 3^3\cdot 5^2$.}
+\ro{2^6.3^3.5^2}{C:Cs:D:E:Fs:G:Gs:A:H:c:cs:d:ds:e:fs:g:gs:a:h:cs1:d1:ds1:e1:fs1:g1:gs1:b1:h1:cs2:d2:ds2:e2:fs2:gs2:b2:h2}
+\ro{2^7.3^3.5^2}{C:Cs:D:E:F:Fs:G:Gs:A:H:c:cs:d:ds:e:fs:g:gs:a:h:c1:cs1:d1:ds1:e1:fs1:g1:gs1:a1:b1:h1:cs2:d2:ds2:e2:fs2:g2:gs2:b2:h2}
+\ro{2^8.3^3.5^2}{C:Cs:D:E:F:Fs:G:Gs:A:H:c:cs:d:ds:e:f:fs:g:gs:a:h:c1:cs1:d1:ds1:e1:fs1:g1:gs1:a1:b1:h1:c2:cs2:d2:ds2:e2:fs2:g2:gs2:a2:b2:h2}
+\ro{2^9.3^3.5^2}{C:Cs:D:E:F:Fs:G:Gs:A:H:c:cs:d:ds:e:f:fs:g:gs:a:h:c1:cs1:d1:ds1:e1:f1:fs1:g1:gs1:a1:b1:h1:c2:cs2:d2:ds2:e2:fs2:g2:gs2:a2:b2:h2:c3}
+\ro{2^{10}.3^3.5^2}{C:Cs:D:E:F:Fs:G:Gs:A:H:c:cs:d:ds:e:f:fs:g:gs:a:h:c1:cs1:d1:ds1:e1:f1:fs1:g1:gs1:a1:b1:h1:c2:cs2:d2:ds2:e2:f2:fs2:g2:gs2:a2:b2:c3}\note{\nn{h2} is missing.}
+\siF{256}
+\ro{2^3.3^3.5^2}{Cs:D:Ds:Fs:Gs:H:ds:fs:gs:b:ds1:fs1:b1:ds2:b2}
+\ro{2^4.3^3.5^2}{Cs:D:Ds:E:Fs:Gs:H:cs:d:ds:fs:gs:b:h:ds1:fs1:gs1:b1:ds2:fs2:b2}
+\ro{2^5.3^3.5^2}{Cs:D:Ds:E:Fs:G:Gs:H:cs:d:ds:e:fs:gs:b:h:cs1:d1:ds1:\sic{ds1}:fs1:gs1:b1:h1:ds2:fs2:gs2:b2}\note{\nn{ds1} is printed twice.}
+\ro{2^6.3^3.5^2}{C:Cs:D:Ds:E:Fs:G:Gs:A:H:cs:d:ds:e:fs:g:gs:b:h:cs1:d1:ds1:e1:fs1:gs1:b1:h1:cs2:d2:ds2:fs2:gs2:b2:h2}
+\ro{2^7.3^3.5^2}{C:Cs:D:Ds:E:Fs:G:Gs:A:H:c:cs:d:ds:e:fs:g:gs:a:b:h:cs1:d1:ds1:e1:fs1:g1:gs1:b1:h1:cs2:d2:ds2:e2:fs2:gs2:b2:h2}
+\ro{2^8.3^3.5^2}{C:Cs:D:Ds:E:F:Fs:G:Gs:A:H:c:cs:d:ds:e:fs:g:gs:a:b:h:c1:cs1:d1:ds1:e1:fs1:g1:gs1:a1:b1:h1:cs2:d2:ds2:e2:fs2:g2:gs2:b2:h2}
+\ro{2^9.3^3.5^2}{C:Cs:D:Ds:E:F:Fs:G:Gs:A:H:c:cs:d:ds:e:f:fs:g:gs:a:b:h:c1:cs1:d1:ds1:e1:fs1:g1:gs1:a1:b1:h1:c2:cs2:d2:ds2:e2:fs2:g2:gs2:a2:b2:h2}
+\ro{2^{10}.3^3.5^2}{C:Cs:D:Ds:E:F:Fs:G:Gs:A:H:c:cs:d:ds:e:f:fs:g:gs:a:b:h:c1:cs1:d1:ds1:e1:f1:fs1:g1:gs1:a1:b1:h1:c2:cs2:d2:ds2:e2:fs2:g2:gs2:a2:b2:h2:c3}
+\ro{2^{11}.3^3.5^2}{C:Cs:D:Ds:E:F:Fs:G:Gs:A:H:c:cs:d:ds:e:f:fs:g:gs:a:b:h:c1:cs1:d1:ds1:e1:f1:fs1:g1:gs1:a1:b1:h1:c2:cs2:d2:ds2:e2:f2:fs2:g2:gs2:a2:b2:h2:c3}
+\siF{512}
+\ro{2^4.3^3.5^2}{Cs:D:Ds:Fs:Gs:B:H:ds:fs:gs:b:ds1:fs1:b1:ds2:b2}
+\ro{2^5.3^3.5^2}{Cs:D:Ds:E:Fs:Gs:B:H:cs:d:ds:fs:gs:b:h:ds1:fs1:gs1:b1:ds2:fs2:b2}
+\ro{2^6.3^3.5^2}{Cs:D:Ds:E:Fs:G:Gs:B:H:cs:d:ds:e:fs:gs:b:h:cs1:d1:ds1:fs1:gs1:b1:h1:ds2:fs2:gs2:\uncertain{b2}}
+\ro{2^7.3^3.5^2}{C:Cs:D:Ds:E:Fs:G:Gs:A:B:H:cs:d:ds:e:fs:g:gs:b:h:cs1:d1:ds1:e1:fs1:gs1:b1:h1:cs2:\uncertain{d2}:ds2:fs2:gs2:b2:h2}
+\ro{2^8.3^3.5^2}{C:Cs:D:Ds:E:Fs:G:Gs:A:B:H:c:cs:d:ds:e:fs:g:gs:a:b:h:cs1:d1:ds1:e1:fs1:g1:gs1:b1:h1:cs2:d2:e2:fs2:gs2:b2:h2}\note{\nn{ds2} is missing.}
+\ro{2^9.3^3.5^2}{C:Cs:D:Ds:E:F:Fs:G:Gs:A:B:H:c:cs:d:ds:e:fs:g:gs:a:b:h:c1:cs1:d1:ds1:e1:fs1:g1:gs1:a1:b1:h1:cs2:d2:ds2:e2:fs2:g2:gs2:b2:h2}
+\ro{2^{10}.3^3.5^2}{C:Cs:D:Ds:E:F:Fs:G:Gs:A:B:H:c:cs:d:ds:e:f:fs:g:gs:a:b:h:c1:cs1:d1:ds1:e1:fs1:g1:gs1:a1:b1:h1:c2:cs2:d2:ds2:e2:fs2:g2:gs2:a2:b2:h2}
+\ro{2^{11}.3^3.5^2}{C:Cs:D:Ds:E:F:Fs:G:Gs:A:B:H:c:cs:d:ds:e:f:fs:g:gs:a:b:h:c1:cs1:d1:ds1:e1:f1:fs1:g1:gs1:a1:b1:h1:c2:cs2:d2:ds2:e2:fs2:g2:gs2:a2:b2:h2:c3}
+\ro{2^{12}.3^3.5^2}{C:Cs:D:Ds:E:F:Fs:G:Gs:A:B:H:c:cs:d:ds:e:f:fs:g:gs:a:b:h:c1:cs1:d1:ds1:e1:f1:fs1:g1:gs1:a1:b1:h1:c2:cs2:d2:ds2:e2:f2:fs2:g2:gs2:a2:b2:h2:c3}
+
+\page[235]{193}\sect{20}Circa compositionem musicam vero hic generatim sequentia sunt obseruanda. Primo electo modo tam species quam systema
+definitum eligi debet, in quo compositio fiat. Determinato autem systemate, omnes soni, qui in compositione musica hac occurrere
+possunt, definiuntur ita, vt quamdiu hoc systemate vtaris, alios sonos, praeter assignatos adhibere non liceat: nisi forte
+instrumentum musicum sonos vel C grauiores, vel ipso \nn{c3} acutiores complectatur, quo casu etiam tales soni vsurpari poterunt,
+quatenus scilicet in exponente speciei continentur, id quod ex ipso exponente facile videre licet.
+
+\sect{21}Primum igitur in hac tabula occurit, modus cuius exponens est $2^n\cdot 3^3$, ad cuius determinationem sonus per $3^3$ seu 27
+expressus adesse debet; Nullum igitur huius modi systema existit pro $\mathrm F=1$, neque pro $\mathrm F=2$, cum his casibus sonus 27
+supremum limitem \nn{c3} superaret. Hanc ob rem statim positum est $\mathrm F=4$, in qua hypothesi sonus $3^3$ claue \nn{d2}
+exprimitur; praeter hunc vero sonum opus quoque est sono per 1 vel binarii potestatem expresso, qui in hoc interuallum non cadit, nisi
+sit $n=2$. Primum ergo huius modi systema habet exponentem $2^2\cdot 3^3$, in hypothesi $\mathrm F=4$.
+
+\sect{22}Manente autem $\mathrm F=4$ iste modus quatuor admittit systemata, quorum exponentes sunt $2^2\cdot 3^3$; $2^3\cdot 3^3$;
+$2^4\,3^3$ et $2^5\cdot 3^3$. nec plura in quatuor octauarum interuallo dari possunt. Nam etsi exponens accipiatur $2^6\cdot 3^3$, tamen
+illi ipsi soni prodibunt, qui exponenti $2^5\cdot 3^3$, responderunt, ita vt diuersum systema non oriretur. Simili ratione si
+\page[236]{194}ponatur $\mathrm F=8$ quatuor habentur systemata, totidemque posito $\mathrm F=16$ atque $\mathrm F=32$, vbi iterum
+terminus figitur; in vltimo enim systemate, cuius exponens est $2^8\cdot 3^3$, iam in singulis octauis omnes soni primitiui adsunt,
+ideoque systema magis compositum non datur.
+
+\sect{23}Ita ergo primi modi cuius exponens est $2^n\cdot 3^3$, omnino 16 extant systemata, secundus vero modus cuius exponens est
+$2^n\cdot 3^2\cdot 5$ systemata habet 33. Tertii porro modi cuius exponens est $2^n\cdot 3\cdot 5^2$ numerus systematum est 30. Hunc
+sequitur modus quartus cuius exponens est $2^n\cdot 3^3\cdot 5$ a musicis hodiernis maxime vsitatus, in quo 36 diuersa systemata locum
+habent. In modo quinto, qui pariter saepissime vsurpari solet et exponentem habet $2^n\cdot 3^2\cdot 5^2$ systemata sunt 48. Sextus
+denique modus compositus et apud musicos hodiernos maxime frequens 66 obtinet systemata diuersa. Quocirca omnes hi sex modi
+coniunctim 229 diuersa systemata complectuntur.\note{The table has just these numbers of lines.}
+
+\sect{24}Qui formas omnium horum systematum attentius contemplabitur, \sic{obseruauit}\note{Read obseruabit.} in quolibet eorum
+interualla diapason diuersimode sonis esse referta, exceptis ultimis cuiusque modi systematis, quorum singulae octauae omnes modi sonos
+primitiuos continent, atque aequali sonorum numero sunt repletae. Alia autem systemata in infima octaua alia in mediis alia in
+suprema sonis magis sunt repleta, ex quo maxime idoneum systema pro dato concentu eligi poterit. Qui enim basso primarias partes in
+modulatione tribuere velit, systemate habet opus, in cuius infimis octauis soni frequentissime occurrant, contra vero systema, in quo
+supremae octauae sonis maxime sunt refertae, \page[237]{195}adhibebit, qui in discantu maximam varietatem collocare studet. Tandem
+etiam qui in mediis vocibus summam vim constituit, inueniet pari modo systemata ad institutum accommodata. Maximum autem hoc in modis
+discrimen hodierni musici iam quodammodo animaduertisse videntur, experientia potius quam theoria ducti; quare haec nostra enumeratio
+ipsis non parum subsidii afferet, ex qua distincte perspicient, quod ante tantum confuse erant suspicati.
+
+\chap{CAPVT DECIMVM TERTIVM.}{DE\\[2pt]{\large RATIONE COMPOSITIONIS}\\IN DATO MODO ET SYSTEMATE DATO.}
+
+\sect{1}INtegri operis musici exponens saepissime tam solet esse compositus, vt omnino percipi non possit, nisi per gradus constituatur.
+Hancobrem istiusmodi opus musicum in plures partes est distribuendum, quarum singulae exponentes habeant simpliciores et perceptu
+faciliores. Ad integrum ergo opus musicum componendum necesse est ante compositionem partium explicare, quarum coniunctione totum opus
+conficitur. Huiusmodi autem partis exponens nil aliud est nisi modus musicus; quapropter in compositione musica ante ratio
+compositionis in dato modo est exponenda, quam ad integrum opus com\-\page[238]{196}ponendum aggredi liceat. Hoc enim tradito tum demum
+erit explicandum, quomodo plures eiusmodi partes inter se coniungi, ex iisque totum opus musicum confici oporteat.
+
+\sect{2}Cum autem doctrina de modis in capite praeced.\ non solum fusius sed etiam acuratius quam vulgo fieri solet, sit pertractata,
+atque quilibet modus in suas species atque systemata sit distributus: praeter ipsum modum quoque determinatum eius systema erit
+eligendum, in quo compositio fiat. Variationes quidem modorum hic non spectantur, cum fiant per solam transpositionem, iisque mutua
+sonorum, qui in quouis systemate ocurrunt, relatio non varietur. Quamobrem in omnibus systematis basis seu sonus vnitate expressus
+erit clauis F seu alius sonus octauis aliquot gravior.
+
+\sect{3}Electo igitur apto ad institutum modo, tam eius species quam systema conueniens quaeri oportet. Quod etsi ab arbitrio
+componentis pendeat, tamen ipsum institutum quodammodo systema determinat, prout iam in superiore capite notauimus. Nam cui octauae
+maiorem vim tribuere volet, tale quoque systema amplectetur, in quo ea ipsa octaua sonis maxime sit referta. Sed sola cognitio
+tabulae supra datae ad hoc est sufficiens, ita vt superfluum foret haec pluribus persequi.
+
+\sect{4}Systemate autem dati modi dataeque eius speciei definito omnes praesto sunt soni in tabula superiori systematum quibus in
+compositione vti licebit; vnde soni ad istud systema pertinentes ab alienis discerni poterunt. Similis vero circumscriptio etiam a
+musicis peritioribus \page[239]{197}omnino obseruatur, si eorum opera ad normam nostrorum systematum examinentur. Ita patebit regulis
+harmoniae non repugnantibus fieri posse, vt eiusdem operis musici superior vox duris sonis, inferior vero mollibus vtatur; nam modi
+cuius exponens est $2^n\cdot 3^3\cdot 5$ species $2^6\cdot 3^3\cdot 5$ pro systemate $\mathrm F=32$ ita est comparata, vt in duabus
+grauioribus octauis insint claues F et \nn{f}, in superioribus vero \nn{fs1} et \nn{fs2}, quod imperitioribus ingens videri posset
+vitium. Simili modo plures aliae compositiones, quae musicis practicis paradoxae videantur, etiamsi de earum suauitate dubitare non
+possint, per hanc tabulam systematum comprobabuntur, et cum vera harmonia conciliabuntur. Fieri enim omnino nequit vt modulatio
+quaepiam sit suauis, quae non simul principiis nostris harmonicis esset consentanea.
+
+\sect{5}Assumto autem determinato systemate ipsa compositio maximam admittet varietatem. Cum enim compositio absoluatur pluribus
+consonantiis in seriem collocandis tam ordo consonantiarum quam ipsarum natura summam et fere infinitam pariet diuersitatem. Quod enim
+ad ipsas consonantias attinet, eae vel omnes ex eadem specie vel ex variis speciebus desumuntur: vnde compositio vel simplex nascitur
+vel mixta. Compositionem scilicet simplicem hoc loco vocabimus, quae constat ex consonantiis eiusdem speciei seu eodem exponente
+expressis; mixtam vero, in qua consonantiae variarum specierum constituuntur.
+
+\sect{6}Compositionis simplicis igitur primum ea species consideranda occurrit, quae ex solis sonis simplicibus constat; seu quod
+eodem redit ex consonantiis exponente 1 expressis. Huiusmodi compositio \page[240]{198}ad vnicam vocem pertinere dicitur, cum plus vno
+sono simul nunquam edatur; atque etiam in operibus compositis frequenter adhibetur, quando subinde vnicae voci omnis harmonia
+relinquitur.
+
+\sect{7}Talis autem compositio, quae ex meris sonis simplicibus constat nulla fere laborat difficultate. Assumto enim pro lubitu
+systemate ex tabula supra data, vnico aspectu omnes comparent soni, quibus in ista compositione vti licebit. Hos igitur sonos electi
+systematis quisque pro arbitrio inter se miscere, ex iisque conuenientem melodiam formare poterit; neque in hoc negotio aliud quicquam
+erit obseruandum, nisi vt successiones sonorum nimis durae euitentur, si quidem exponens systematis electi valde fuerit compositus, in
+simplicioribus enim systematibus tales soni, quorum successio nimis foret ingrata, nequidem insunt.
+
+\sect{8}Electo igitur systemate statim conueniet eas sonorum successiones annotare, quae sint perceptu difficiliores, easque vel
+nunquam vsurpare, vel tum saltem, quando affectus lugubris erit excitandus. Deinde etiam harmoniae non parum gratiae accedet, si ii
+soni, qui systemati proposito proprii sunt, atque in praecedentibus simplicioribus nondum inerant, parcius adhibeantur, ii autem
+saepius occurrant, qui systemati proposito cum simplicioribus sunt communes.
+
+\sect{9}Quando vero in dato systemate series consonantiarum siue eiusdem siue diuersarum specierum est componenda, tum ante omnia est
+exponendum quomodo quae\page[241]{199}uis consonantia et quibus sonis in eo systemate sit exprimenda. Consonantiae quidem respectu aliarum per
+exponentes et indices nobis indicantur, quibus soni eas constituentes innotescunt; at pro dato systemate insuper respiciendum est,
+quonam numero clauis F exprimatur. Quamobrem ad consonantiam propositam debitis sonis efferendam necesse est praeter exponentem et
+indicem ad eam binarii potestatem attendere, qua clauis F in assumto systemate indicatur.
+
+\sect{10}In hunc finem sequentem adieci tabulam, ex qua statim patebit quibus sonis quaelibet consonantia pro dato clauis F valore sit
+exprimenda. In priori scilicet columna quaeri debet consonantiae exponens cum indice; in altera vero valor ipsius F pro systemate
+assumto, quo facto haec altera columna exhibebit formam consonantiae exprimendae. Ita si ista consonantia $2^4\cdot 3\cdot 5\,(3^2)$ in
+systemate, in quo F per 32 indicatur foret exprimenda, tabula monstrabit eam his sonis \nn{D:G:H:d:g:h:d1:fs1:g1:h1:d2:\sic{fs1}:h2}\note{The second \nn{fs1} should be \nn{fs2}, as in the table (p.~225).}
+constare, ex quibus ii, qui instituto sunt idonei, poterunt eligi.
+
+\page[242]{200}
+\konso{2^n.}
+\formae{2^n(1)}
+\siF{1}
+\ro{1(1)}{F}
+\ro{2(1)}{F:f}
+\ro{2^2(1)}{F:f:f1}
+\ro{2^3(1)}{F:f:f1:f2}
+\trule
+\formae{2^n(3)}
+\siF{1}
+\ro{1(3)}{c1}
+\ro{2(3)}{c1:c2}
+\siF{2}
+\ro{1(3)}{c}
+\ro{2(3)}{c:c1}
+\ro{2^2(3)}{c:c1:c2}
+\siF{4}
+\ro{1(3)}{C}
+\ro{2(3)}{C:c}
+\ro{2^2(3)}{C:c:c1}
+\ro{2^3(3)}{C:c:c1:c2}
+\trule
+\formae{2^n(5)}
+\siF{1}
+\ro{1(5)}{a1}
+\ro{2(5)}{a1:a2}
+\siF{2}
+\ro{1(5)}{a}
+\ro{2(5)}{a:a1}
+\ro{2^2(5)}{a:a1:a2}
+\page[243]{201}
+\siF{4}
+\ro{1(5)}{A}
+\ro{2(5)}{A:a}
+\ro{2^2(5)}{A:a:a1}
+\ro{2^3(5)}{A:a:a1:a2}
+\trule
+\formae{2^n(3^2)}
+\siF{1}
+\ro{1(3^2)}{g2}
+\siF{2}
+\ro{1(3^2)}{g1}
+\ro{2(3^2)}{g1:g2}
+\siF{4}
+\ro{1(3^2)}{g}
+\ro{2(3^2)}{g:g1}
+\ro{2^2(3^2)}{g:g1:g2}
+\siF{8}
+\ro{1(3^2)}{G}
+\ro{2(3^2)}{G:g}
+\ro{2^2(3^2)}{G:g:g1}
+\ro{2^3(3^2)}{G:g:g1:g2}
+\trule
+\formae{2^n(3.5)}
+\siF{2}
+\ro{1(3.5)}{e2}
+\siF{4}
+\ro{1(3.5)}{e1}
+\ro{2(3.5)}{e1:e2}
+\siF{8}
+\ro{1(3.5)}{e}
+\ro{2(3.5)}{e:e1}
+\ro{2^2(3.5)}{e:e1:e2}
+\page[244]{202}
+\siF{16}
+\ro{1(3.5)}{E}
+\ro{2(3.5)}{E:e}
+\ro{2^2(3.5)}{E:e:e1}
+\ro{2^3(3.5)}{E:e:e1:e2}
+\trule
+\formae[{\note{Read $2^n(5^2)$, as in the lines below.}}]{2^n(\sic{$3^3$})}
+\siF{4}
+\ro{1(5^2)}{cs2}
+\siF{8}
+\ro{1(5^2)}{cs1}
+\ro{2(5^2)}{cs1:cs2}
+\siF{16}
+\ro{1(5^2)}{cs}
+\ro{2(5^2)}{cs:cs1}
+\ro{2^2(5^2)}{cs:cs1:cs2}
+\siF{32}
+\ro{1(5^2)}{Cs}
+\ro{2(5^2)}{Cs:cs}
+\ro{2^2(5^2)}{Cs:cs:cs1}
+\ro{2^3(5^2)}{Cs:cs:cs1:cs2}
+\trule
+\formae{2^n.(3^3)}
+\siF{4}
+\ro{1(3^3)}{d2}
+\siF{8}
+\ro{1(3^3)}{d1}
+\ro{2(3^3)}{d1:d2}
+\siF{16}
+\ro{1(3^3)}{d}
+\ro{2(3^3)}{d:d1}
+\ro{2^2(3^3)}{d:d1:d2}
+\page[245]{203}
+\siF{32}
+\ro{1(3^3)}{D}
+\ro{2(3^3)}{D:d}
+\ro{2^2(3^3)}{D:d:d1}
+\ro{2^3(3^3)}{D:d:d1:d2}
+\trule
+\formae{2^n(3^2.5)}
+\siF{4}
+\ro{1(3^2.5)}{h2}
+\siF{8}
+\ro{1(3^2.5)}{h1}
+\ro{2(3^2.5)}{h1:h2}
+\siF{16}
+\ro{1(3^2.5)}{h}
+\ro{2(3^2.5)}{h:h1}
+\ro{2^2(3^2.5)}{h:h1:h2}
+\siF{32}
+\ro{1(3^2.5)}{H}
+\ro{2(3^2.5)}{H:h}
+\ro{2^2(3^2.5)}{H:h:h1}
+\ro{2^3(3^2.5)}{H:h:h1:h2}
+\trule
+\formae{2^n(3.5^2)}
+\siF{8}
+\ro{1(3.5^2)}{gs2}
+\siF{16}
+\ro{1(3.5^2)}{gs1}
+\ro{\sic{1}(3.5^2)}{gs1:gs2}\note{Read 2.}
+\siF{32}
+\ro{1(3.5^2)}{gs}
+\ro{2(3.5^2)}{gs:gs1}
+\ro{2^2(3.5^2)}{gs:gs1:gs2}
+\page[246]{204}
+\siF[{\note{Read 64; for $\mathrm F=32$ the forms stand at the foot of p.~203.}}]{\sic{32}}
+\ro{1(3.\sic{5})}{Gs}\note{Read $(3\cdot 5^2)$.}
+\ro{2(3.5^2)}{Gs:gs}
+\ro{2^2(3.5^2)}{Gs:gs:gs1}
+\ro{2^3(3.5^2)}{Gs:gs:gs1:gs2}
+\trule
+\formae{2^n(3^3.5)}
+\siF{16}
+\ro{\sic{2}(3^3.5)}{fs2}\note{Read 1.}
+\siF{32}
+\ro{1(3^3.5)}{fs1}
+\ro{2(3^3.5)}{fs1:fs2}
+\siF{64}
+\ro{1(3^3.5)}{fs}
+\ro{2(3^3.5)}{fs:fs1}
+\ro{2^2(3^3.5)}{fs:fs1:fs2}
+\siF{128}
+\ro{1(3^3.5)}{Fs}
+\ro{2(3^3.5)}{Fs:fs}
+\ro{2^2(3^3.5)}{Fs:fs:fs1}
+\ro{2^3(\sic{$2^3$}.5)}{Fs:fs:fs1:fs2}\note{Read $3^3$.}
+\trule
+\formae{2^n(3^2.5^2)}
+\siF{32}
+\ro{1(3^2.5^2)}{ds2}
+\siF{64}
+\ro{1(3^2.5^2)}{ds1}
+\ro{2(3^2.5^2)}{ds1:ds2}
+\page[247]{205}
+\siF{128}
+\ro{1(3^2.5^2)}{ds}
+\ro{2(3^2.5^2)}{ds:ds1}
+\ro{2^2(3^2.5^2)}{ds:ds1:ds2}
+\siF{256}
+\ro{1(3^2.5^2)}{Ds}
+\ro{2(3^2.5^2)}{Ds:ds}
+\ro{2^2(3^2.5^2)}{Ds:ds:ds1}
+\ro{2^3(3^2.5^2)}{Ds:ds:ds1:ds2}
+\trule
+\formae{2^n(3^3.5^2)}
+\siF{64}
+\ro{1(3^3.5^2)}{b2}
+\siF{128}
+\ro{1(3^3.5^2)}{b1}
+\ro{2(3^3.5^2)}{b1:b2}
+\siF{256}
+\ro{1(3^3.5^2)}{b}
+\ro{2(3^3.5^2)}{b:b1}
+\ro{2^2(3^3.5^2)}{b:b1:b2}
+\siF{512}
+\ro{1(3^3.5^2)}{B}
+\ro{2(3^3.5^2)}{B:b}
+\ro{2^2(3^3.5^2)}{B:b:b1}
+\ro{2^3(3^3.5^2)}{B:b:b1:b2}
+\trule
+\page[248]{206}
+\konso{2^n.3}
+\formae{2^n 3.(1)}
+\siF{1}
+\ro{3(1)}{F:c1}
+\ro{2.3(1)}{F:f:c1:c2}
+\ro{2^2.3(1)}{F:f:c1:f1:c2:c3}
+\ro{2^3.3(1)}{F:f:c1:f1:c2:f2:c3}
+\siF{2}
+\ro{2.3(1)}{F:c:c1}
+\ro{2^2.3(1)}{F:c:f:c1:c2}
+\ro{2^3.3(1)}{F:c:f:c1:f1:c2:c3}
+\ro{2^4.3(1)}{F:c:f:c1:f1:c2:f2:c3}
+\siF{4}
+\ro{2^2.3(1)}{C:F:c:c1}
+\ro{2^3.3(1)}{C:F:c:f:c1:c2}
+\ro{2^4.3(1)}{C:F:c:f:c1:f1:c2:c3}
+\ro{2^5.3(1)}{C:F:c:f:c1:f1:c2:f2:c3}
+\trule
+\formae{2^n.3(3)}
+\siF{1}
+\ro{3(3)}{c1:g2}
+\ro{2.3(3)}{c1:c2:g2}
+\ro{2^2.3(3)}{c1:c2:g2:c3}
+\siF{2}
+\ro{3(3)}{c:g1}
+\ro{2.3(3)}{c:c1:g1:g2}
+\ro{2^2.3(3)}{c:c1:g1:c2:g2}
+\ro{2^3.3(3)}{c:c1:g1:c2:g2:c3}
+\page[249]{207}
+\siF{4}
+\ro{3(3)}{C:g}
+\ro{2.3(3)}{C:c:g:g1}
+\ro{2^2.3(3)}{C:c:g:c1:g1:g2}
+\ro{2^3.3(3)}{C:c:g:c1:g1:c2:g2}
+\ro{2^4.3(3)}{C:c:g:c1:g1:c2:g2:c3}
+\siF{8}
+\ro{2.3(3)}{C:G:g}
+\ro{2^2.3(3)}{C:G:c:g:g1}
+\ro{2^3.3(3)}{C:G:c:g:c1:g1:g2}
+\ro{2^4.3(3)}{C:G:c:g:c1:g1:c2:g2}
+\ro{2^5.3(3)}{C:G:c:g:c1:g1:c2:g2:c3}
+\trule
+\formae{2^n.3(5)}
+\siF{2}
+\ro{3(5)}{a:e2}
+\ro{2.3(\sic{3})}{a:a1:e2}\note{Read (5).}
+\ro{2^2.3(5)}{a:a1:e2:a2}
+\siF{4}
+\ro{3(5)}{A:e1}
+\ro{2.3(5)}{A:a:e1:e2}
+\ro{2^2.3(5)}{A:a:e1:a1:e2}
+\ro{2^3.3(5)}{A:a:e1:a1:e2:a2}
+\siF{8}
+\ro{2.3(5)}{A:e:e1}
+\ro{2^2.3(5)}{A:e:a:e1:e2}
+\ro{2^3.3(5)}{A:e:a:e1:a1:e2}
+\ro{2^4.3(5)}{A:e:a:e1:a1:e2:a2}
+\page[250]{208}
+\siF{16}
+\ro{2^2.3(5)}{E:A:e:e1}
+\ro{2^3.3(5)}{E:A:e:a:e1:e2}
+\ro{2^4.3(5)}{E:A:e:a:e1:a1:e2}
+\ro{2^5.3(5)}{E:A:e:a:e1:a1:e2:a2}
+\trule
+\formae{2^n.3(3^2)}
+\siF{4}
+\ro{3(3^2)}{g:d2}
+\ro{2.3(3^2)}{g:g1:d2}
+\ro{2^2.3(3^2)}{g:g1:d2:g2}
+\siF{8}
+\ro{3(3^2)}{G:d1}
+\ro{2.3(3^2)}{G:g:d1:d2}
+\ro{2^2.3(3^2)}{G:g:d1:g1:d2}
+\ro{2^3.3(3^2)}{G:g:d1:g1:d2:g2}
+\siF{16}
+\ro{2.3(3^2)}{G:d:d1}
+\ro{2^2.3(3^2)}{G:d:g:d1:d2}
+\ro{2^3.3(3^2)}{G:d:g:d1:g1:d2}
+\ro{2^4.3(3^2)}{G:d:g:d1:g1:d2:g2}
+\siF{32}
+\ro{2^2.3(3^2)}{D:G:d:d1}
+\ro{2^3.3(3^2)}{D:G:d:g:d1:d2}
+\ro{2^4.3(3^2)}{D:G:d:g:d1:g1:d2}
+\ro{2^5.3(3^2)}{D:G:d:g:d1:g1:d2:g2}
+\trule
+\formae{2^n.3(3.5)}
+\siF{4}
+\ro{3(3.5)}{e1:h2}
+\ro{2.3(3.5)}{e1:e2:h2}
+\page[251]{209}
+\siF{8}
+\ro{3(3.5)}{e:h1}
+\ro{2.3(3.5)}{e:e1:h1:h2}
+\ro{2^2.3(3.5)}{e:e1:h1:e2:h2}
+\siF{16}
+\ro{3(3.5)}{E:h}
+\ro{2.3(3.5)}{E:e:h:h1}
+\ro{2^2.3(3.5)}{E:e:h:e1:h1:h2}
+\ro{2^3.3(3.5)}{E:e:h:e1:h1:e2:h2}
+\siF{32}
+\ro{2.3(3.5)}{E:H:h}
+\ro{2^2.3(3.5)}{E:H:e:h:h1}
+\ro{2^3.3(3.5)}{E:H:e:h:e1:h1:h2}
+\ro{2^4.3(3.5)}{E:H:e:h:e1:h1:e2:h2}
+\trule
+\formae{2^n.3(5^2)}
+\siF{8}
+\ro{3(5^2)}{cs1:gs2}
+\ro{2.3(5^2)}{cs1:cs2:gs2}
+\siF{16}
+\ro{3(5^2)}{cs:gs1}
+\ro{2.3(5^2)}{cs:cs1:gs1:gs2}
+\ro{2^2.3(5^2)}{cs:cs1:gs1:cs2:\sic{gs1}}\note{The second \nn{gs1} should be \nn{gs2}.}
+\siF{32}
+\ro{3(5^2)}{Cs:gs}
+\ro{2.3(5^2)}{Cs:cs:gs:gs1}
+\ro{2^2.3(5^2)}{Cs:cs:gs:cs1:gs1:gs2}
+\ro{2^3.3(5^2)}{Cs:cs:gs:cs1:gs1:cs2:gs2}
+\siF{64}
+\ro{2.3(5^2)}{Cs:Gs:gs}
+\ro{2^2.3(5^2)}{Cs:Gs:cs:gs:gs1}
+\ro{2^3.3(5^2)}{Cs:Gs:cs:gs:cs1:gs1:gs2}
+\ro{2^4.3(5^2)}{Cs:Gs:cs:gs:cs1:gs1:cs2:gs2}
+\trule
+\page[252]{210}
+\formae{2^n.3(3^2.5)}
+\siF{16}
+\ro{3(3^2.5)}{h:fs2}
+\ro{2.3(3^2.5)}{h:h1:fs2}
+\ro{2^2.3(3^2.5)}{h:h1:fs2:h2}
+\siF{32}
+\ro{3(3^2.5)}{H:fs1}
+\ro{2.3(3^2.5)}{H:h:fs1:fs2}
+\ro{2^2.3(3^2.5)}{H:h:fs1:h1:fs2}
+\ro{2^3.3(3^2.5)}{H:h:fs1:h1:fs2:h2}
+\siF{64}
+\ro{2.3(3^2.5)}{H:fs:fs1}
+\ro{2^2.3(3^2.5)}{H:fs:h:fs1:fs2}
+\ro{2^3.3(3^2.5)}{H:fs:h:fs1:h1:fs2}
+\ro{2^4.3(3^2.5)}{H:fs:h:fs1:h1:fs2:h2}
+\siF{128}
+\ro{2^2.3(3^2.5)}{Fs:H:fs:fs1}
+\ro{2^3.3(3^2.5)}{Fs:H:fs:h:fs1:fs2}
+\ro{2^4.3(3^2.5)}{Fs:H:fs:h:fs1:h1:fs2}
+\ro{2^5.3(3^2.5)}{Fs:H:fs:h:fs1:h1:fs2:h2}
+\trule
+\formae{2^n.3(3.5^2)}
+\siF{32}
+\ro{3(3.5^2)}{gs:ds2}
+\ro{2.3(3.5^2)}{gs:gs1:ds2}
+\ro{2^2.3(3.\sic{$5^3$})}{gs:gs1:ds2:gs2}\note{Read $5^2$.}
+\siF{64}
+\ro{3(3.5^2)}{Gs:ds1}
+\ro{2.3(3.5^2)}{Gs:gs:ds1:ds2}
+\ro{2^2.3(3.5^2)}{Gs:gs:ds1:gs1:\sic{gs2}}\note{Read \nn{ds2}.}
+\ro{2^3.3(3.5^2)}{Gs:gs:ds1:gs1:ds2:gs2}
+\page[253]{211}
+\siF{128}
+\ro{2.3(3.5^2)}{Gs:ds:ds1}
+\ro{2^2.3(3.5^2)}{Gs:ds:gs:ds1:ds2}
+\ro{2^3.3(3.5^2)}{Gs:ds:gs:ds1:gs1:ds2}
+\ro{2^4.3(3.5^2)}{Gs:ds:gs:ds1:gs1:ds2:gs2}
+\siF{256}
+\ro{2^2.3(3.5^2)}{Ds:Gs:ds:ds1}
+\ro{2^3.3(3.5^2)}{Ds:Gs:ds:gs:ds1:ds2}
+\ro{2^4.3(3.5^2)}{Ds:Gs:ds:gs:ds1:gs1:ds2}
+\ro{2^5.3(3.5^2)}{Ds:Gs:ds:gs:ds1:gs1:ds2:gs2}
+\trule
+\formae{2^n.3(3^2.5^2)}
+\siF{64}
+\ro{3(3^2.5^2)}{ds1:b2}
+\ro{2.3(3^2.5^2)}{ds1:ds2:b2}
+\siF{128}
+\ro{3(3^2.5^2)}{ds:b1}
+\ro{2.3(3^2.5^2)}{ds:ds1:b1:b2}
+\ro{2^2.3(3^2.5^2)}{ds:ds1:b1:ds2:b2}
+\siF{256}
+\ro{3(3^2.5^2)}{Ds:b}
+\ro{2.3(3^2.5^2)}{Ds:ds:b:b1}
+\ro{2^2.3(3^2.5^2)}{Ds:ds:b:ds1:b1:b2}
+\ro{2^3.3(3^2.5^2)}{Ds:ds:b:ds1:b1:ds2:b2}
+\siF{512}
+\ro{2.3(3^2.5^2)}{Ds:B:b}
+\ro{2^2.3(3^2.5^2)}{Ds:B:ds:b:b1}
+\ro{2^3.3(3^2.5^2)}{Ds:B:ds:b:ds1:b1:b2}
+\ro{2^4.3(3^2.5^2)}{Ds:B:ds:b:ds1:b1:ds2:b2}
+\trule
+\page[254]{212}
+\konso{2^n.5.}
+\formae{2^n 5(1)}
+\siF{1}
+\ro{5(1)}{F:a1}
+\ro{2.5(1)}{F:f:a1:a2}
+\ro{2^2.5(1)}{F:f:f1:a1:a2}
+\ro{2^3.5(1)}{F:f:f1:a1:f2:a2}
+\siF{2}
+\ro{2\supplied{.}5(1)}{F:a:a1}
+\ro{2^2.5(1)}{F:f:a:a1:a2}
+\ro{2^3.5(1)}{F:f:a:f1:a1:a2}
+\ro{2^4.5(1)}{F:f:a:f1:a1:f2:a2}
+\siF{4}
+\ro{2^2.5(1)}{F:A:a:a1}
+\ro{2^3.5(1)}{F:A:f:a:a1:a2}
+\ro{2^4.5(1)}{F:A:f:a:f1:a1:a2}
+\ro{2^5.5(1)}{F:A:f:a:f1:a1:f2:a2}
+\trule
+\formae{2^n.5(3)}
+\siF{2}
+\ro{5(3)}{c:e2}
+\ro{2.5(3)}{c:c1:e2}
+\ro{2^2.5(3)}{c:c1:c2:e2}
+\siF{4}
+\ro{5(3)}{C:e1}
+\ro{2.5(3)}{C:c:e1:e2}
+\ro{2^2.5(3)}{C:c:c1:e1:e2}
+\ro{2^3.5(3)}{C:c:c1:e1:c2:e2}
+\page[255]{213}
+\siF{8}
+\ro{2.5(3)}{C:e:e1}
+\ro{2^2.5(3)}{C:c:e:e1:e2}
+\ro{2^3.5(3)}{C:c:e:c1:e1:e2}
+\ro{2^4.5(3)}{C:c:e:c1:e1:c2:e2}
+\siF{16}
+\ro{2^2.5(3)}{C:E:e:e1}
+\ro{2^3.5(3)}{C:E:c:e:e1:e2}
+\ro{2^4.5(3)}{C:E:c:e:c1:e1:e2}
+\ro{2^5.5(3)}{C:E:c:e:c1:e1:c2:e2}
+\trule
+\formae[{\note{Read $2^n\cdot 5(5)$.}}]{2^n.5(\sic{3})}
+\siF{4}
+\ro{5(5)}{A:cs2}
+\ro{2.5(5)}{A:a:cs2}
+\ro{2^2.5(5)}{A:a:a1:cs2}
+\ro{2^3.5(5)}{A:a:a1:cs2:a2}
+\siF{8}
+\ro{2.5(5)}{A:cs1:cs2}
+\ro{2^2.5(5)}{A:a:cs1:cs2}
+\ro{2^3.5(5)}{A:a:cs1:a1:cs2}
+\ro{2^4.5(5)}{A:a:cs1:a1:cs2:a2}
+\siF{16}
+\ro{2^2.5(5)}{A:cs:cs1:cs2}
+\ro{2^3.5(5)}{A:cs:a:cs1:cs2}
+\ro{2^4.5(5)}{A:cs:a:cs1:a1:cs2}
+\ro{2^5.5(5)}{A:cs:a:cs1:a1:cs2:a2}
+\siF{32}
+\ro{2^3.5(5)}{Cs:A:cs:cs1:cs2}
+\ro{2^4.5(5)}{Cs:A:cs:a:cs1:cs2}
+\ro{2^5.5(5)}{Cs:A:cs:a:cs1:a1:cs2}
+\ro{2^6.5(5)}{Cs:A:cs:a:cs1:a1:cs2:a2}
+\page[256]{214}
+\formae{2^n.5(3^2)}
+\siF{4}
+\ro{5(3^2)}{g:h2}
+\ro{2.5(3^2)}{g:g1:h2}
+\ro{\sic{2}.5(3^2)}{g:g1:g2:h2}\note{Read $2^2$.}
+\siF{8}
+\ro{5(3^2)}{G:h1}
+\ro{2.5(3^2)}{G:g:h1:h2}
+\ro{2^2.5(3^2)}{G:g:g1:h1:h2}
+\ro{2^3.5(3^2)}{G:g:g1:h1:g2:h2}
+\siF{16}
+\ro{2.5(3^2)}{G:h:h1}
+\ro{2^2.5(3^2)}{G:g:h:h1:h2}
+\ro{2^3.5(3^2)}{G:g:h:g1:h1:h2}
+\ro{2^4.5(3^2)}{G:g:h:g1:h1:g2:h2}
+\siF{32}
+\ro{2^2.5(3^2)}{G:H:h:h1}
+\ro{2^3.5(3^2)}{G:H:g:h:h1:h2}
+\ro{2^4.5(3^2)}{G:H:g:h:g1:h1:h2}
+\ro{2^5.5(3^2)}{G:H:g:h:g1:h1:g2:h2}
+\trule
+\formae{2^n 5(3.5)}
+\siF{8}
+\ro{5(3.5)}{e:gs2}
+\ro{2.5(3.5)}{e:e1:gs2}
+\ro{2^2.5(3.5)}{e:e1:e2:gs2}
+\siF{16}
+\ro{5(3.5)}{E:gs1}
+\ro{2.5(3.5)}{E:e:gs1:gs2}
+\ro{2^2.5(3.5)}{E:e:e1:gs1:gs2}
+\ro{2^3.5(3.5)}{E:e:e1:gs1:e2:gs2}
+\page[257]{215}
+\siF{32}
+\ro{2.5(3.5)}{E:gs:gs1}
+\ro{2^2.5(3.5)}{E:e:gs:gs1:gs2}
+\ro{2^3.5(3.5)}{E:e:gs:e1:gs1:gs2}
+\ro{2^4.5(3.5)}{E:e:gs:e1:gs1:e2:gs2}
+\siF{64}
+\ro{2^2.5(3.5)}{E:Gs:gs:gs1}
+\ro{2^3.5(3.5)}{E:Gs:e:gs:gs1:gs2}
+\ro{2^4.5(3.5)}{E:Gs:e:gs:e1:gs1:gs2}
+\ro{2^5.5(3.5)}{E:Gs:e:gs:e1:gs1:e2:gs2}
+\trule
+\formae{2^n.5(3^3)}
+\siF{16}
+\ro{5(3^3)}{d:fs2}
+\ro{2.5(3^3)}{d:d1:fs2}
+\ro{2^2.5(3^3)}{d:d1:d2:fs2}
+\siF{32}
+\ro{5(3^3)}{D:fs1}
+\ro{2.5(3^3)}{D:d:fs1:fs2}
+\ro{2^2.5(3^3)}{D:d:d1:fs1:fs2}
+\ro{2^3.5(3^3)}{D:d:d1:fs1:d2:fs2}
+\siF{64}
+\ro{2.5(3^3)}{D:fs:fs1}
+\ro{2^2.5(3^3)}{D:d:fs:fs1:fs2}
+\ro{2^3.5(3^3)}{D:d:fs:d1:fs1:fs2}
+\ro{2^4.5(3^3)}{D:d:fs:d1:fs1:d2:fs2}
+\siF{128}
+\ro{2^2.5(3^3)}{D:Fs:fs:fs1}
+\ro{2^3.5(3^3)}{D:Fs:d:fs:fs1:fs2}
+\ro{2^4.5(3^3)}{D:Fs:d:fs:d1:fs1:fs2}
+\ro{2^5.5(3^3)}{D:Fs:d:fs:d1:fs1:d2:fs2}
+\trule
+\page[258]{216}
+\formae{2^n.5(3^2.5)}
+\siF{32}
+\ro{5(3^2.5)}{H:ds2}
+\ro{2.5(3^2.5)}{H:h:ds2}
+\ro{2^2.5(3^2.5)}{H:h:h1:ds2}
+\ro{2^3.5(3^2.5)}{H:h:h1:ds2:h2}
+\siF{64}
+\ro{2.5(3^2.5)}{H:ds1:ds2}
+\ro{2^2.5(3^2.5)}{H:h:ds1:ds2}
+\ro{2^3.5(3^2.5)}{H:h:ds1:h1:ds2}
+\ro{2^4.5(3^2.5)}{H:h:ds1:h1:ds2:h2}
+\siF{128}
+\ro{2^2.5(3^2.5)}{H:ds:ds1:ds2}
+\ro{2^3.5(3^2.5)}{H:ds:h:ds1:ds2}
+\ro{2^4.5(3^2.5)}{H:ds:h:ds1:h1:ds2}
+\ro{2^5.5(3^2.5)}{H:ds:h:ds1:h1:ds2:h2}
+\siF{256}
+\ro{2^3.5(3^2.5)}{Ds:H:ds:ds1:ds2}
+\ro{2^4.5(3^2.5)}{Ds:H:ds:h:ds1:ds2}
+\ro{2^5.5(3^2.5)}{Ds:H:ds:h:ds1:h1:ds2}
+\ro{2^6.5(3^2.5)}{Ds:H:ds:h:ds1:h1:ds2:h2}
+\trule
+\formae{2^n.5(3^3.5)}
+\siF{64}
+\ro{5(3^3.5)}{fs:b2}
+\ro{2.5(3^3.5)}{fs:fs1:b2}
+\ro{2^2.5(3^3.5)}{fs:fs1:fs2:b2}
+\siF{128}
+\ro{5(3^3.5)}{Fs:b1}
+\ro{2.5(3^3.5)}{Fs:fs:b1:b2}
+\ro{2^2.5(3^3.5)}{Fs:fs:fs1:b1:b2}
+\ro{2^3.5(3^3.5)}{Fs:fs:fs1:b1:fs2:b2}
+\page[259]{217}
+\siF{256}
+\ro{2.5(3^3.5)}{Fs:b:b1}
+\ro{2^2.5(3^3.5)}{Fs:fs:b:b1:b2}
+\ro{2^3.5(3^3.5)}{Fs:fs:b:fs1:b1:b2}
+\ro{2^4.5(3^3.5)}{Fs:fs:b:fs1:b1:fs2:b2}
+\siF{512}
+\ro{2^2.5(3^3.5)}{Fs:B:b:b1}
+\ro{2^3.5(3^3.5)}{Fs:B:fs:b:b1:b2}
+\ro{2^4.5(3^3.5)}{Fs:B:fs:b:fs1:b1:b2}
+\ro{2^5.5(3^3.5)}{Fs:B:fs:b:fs1:b1:fs2:b2}
+\trule
+\konso{2^n.3^2.}
+\formae{2^n.3^2(1)}
+\siF{1}
+\ro{3^2(1)}{F:c1:g2}
+\ro{2.3^2(\sic{2})}{F:f:c1:c2:g2}\note{Read (1).}
+\ro{2^2.3^2(1)}{F:f:c1:f1:c2:g2:c3}
+\ro{2^3.3^2(1)}{F:f:c1:f1:c2:f2:g2:c3}
+\siF{2}
+\ro{2.3^2(1)}{F:c:c1:g1:g2}
+\ro{2^2.3^2(1)}{F:c:f:c1:g1:c2:g2}
+\ro{2^3.3^2(1)}{F:c:f:c1:f1:g1:c2:g2:c3}
+\ro{2^4.3^2(1)}{F:c:f:c1:f1:g1:c2:f2:g2:c3}
+\siF{4}
+\ro{2^2.3^2(1)}{C:F:c:g:c1:g1:g2}
+\ro{2^3.3^2(1)}{C:F:c:f:g:c1:g1:c2:g2}
+\ro{2^4.3^2(1)}{C:F:c:f:g:c1:f1:g1:c2:g2:c3}
+\ro{2^5.3^2(1)}{C:F:c:f:g:c1:f1:g1:c2:f2:g2:c3}
+\page[260]{218}
+\siF{8}
+\ro{2^3.3^2(1)}{C:F:G:c:g:c1:g1:g2}
+\ro{2^4.3^2(1)}{C:F:G:c:f:g:c1:g1:c2:g2}
+\ro{2^5.3^2(1)}{C:F:G:c:f:g:c1:f1:g1:c2:g2:c3}
+\ro{2^6.3^2(1)}{C:F:G:c:f:g:c1:f1:g1:c2:f2:g2:c3}
+\trule
+\formae{2^n.3^2(3)}
+\siF{4}
+\ro{3^2.(3)}{C:g:d2}
+\ro{2.3^2(3)}{C:c:g:g1:d2}
+\ro{2^2.3^2(3)}{C:c:g:c1:g1:d2:g2}
+\ro{2^3.3^2(3)}{C:c:g:c1:g1:c2:d2:g2}
+\siF{8}
+\ro{2.3^2(3)}{C:G:\sic{c}:g:d1:d2}\note{\nn{c}, 12, does not belong to $2\cdot 3^2(3)$.}
+\ro{2^2\supplied{.}3^2(3)}{C:G:c:g:d1:g1:d2}
+\ro{2^3.\sic{3}(3)}{C:G:c:g:c1:d1:g1:d2:g2}\note{Read $3^2$.}
+\ro{2^4.3^2(3)}{C:G:c:g:c1:d1:g1:c2:d2:g2}
+\siF{16}
+\ro{2^2.3^2(3)}{C:G:d:g:d1:d2}
+\ro{2^3.3^2(3)}{C:G:c:d:g:d1:g1:d2}
+\ro{2^4.3^2(3)}{C:G:c:d:g:c1:d1:g1:d2:g2}
+\ro{\sic{2}.3^2(3)}{C:G:c:d:g:c1:d1:g1:c2:d2:g2}\note{Read $2^5$; the place of the exponent is empty.}
+\siF{32}
+\ro{2^3.3^2(3)}{C:D:G:d:g:d1:d2}
+\ro{2^4.3^2(3)}{C:D:G:c:d:g:d1:g1:d2}
+\ro{2^5.3^2(3)}{C:D:G:c:d:g:c1:d1:g1:d2:g2}
+\ro{2^6.3^2(3)}{C:D:G:c:d:g:c1:d1:g1:c2:d2:g2}
+\trule
+\page[261]{219}
+\formae{2^n.3^2(5)}
+\siF{4}
+\ro{3^2(5)}{A:e1:h2}
+\ro{\sic{$2^3$}.3^2(5)}{A:a:e1:e2:h2}\note{Read 2.}
+\ro{2^2.3^2(5)}{A:a:e1:a1:e2:h2}
+\ro{\sic{$2^2$}.3^2(5)}{A:a:e1:a1:e2:a2:h2}\note{Read $2^3$.}
+\siF{8}
+\ro{\sic{$2^2$}.3^2(5)}{A:e:e1:h1:h2}\note{Read 2.}
+\ro{2^2.3^2(5)}{A:e:a:e1:h1:e2:h2}
+\ro{2^3.3^2(5)}{A:e:a:e1:a1:h1:e2:h2}
+\ro{2^4.3^2(5)}{A:e:a:e1:a1:h1:e2:a2:h2}
+\siF{16}
+\ro{2^2.3^2(5)}{E:A:e:h:e1:h1:h2}
+\ro{2^3.3^2(5)}{E:A:e:a:h:e1:h1:e2:h2}
+\ro{2^4.3^2(5)}{E:A:e:a:h:e1:a1:h1:e2:h2}
+\ro{2^5.3^2(5)}{E:A:e:a:h:e1:a1:h1:e2:a2:h2}
+\siF{32}
+\ro{2^3.3^2(5)}{E:A:H:e:h:e1:h1:h2}
+\ro{2^4.3^2(5)}{E:A:H:e:a:h:e1:h1:e2:h2}
+\ro{2^5.3^2(5)}{E:A:H:e:a:h:e1:a1:h1:e2:h2}
+\ro{2^6.3^2(5)}{E:A:H:e:a:h:e1:a1:h1:e2:a2:h2}
+\trule
+\formae{2^n.3^2(3.5)}
+\siF{16}
+\ro{3^2(3.5)}{E:h:fs2}
+\ro{2.3^2(3.5)}{E:e:h:h1:fs2}
+\ro{2^2.3^2(3.5)}{E:e:h:e1:h1:fs2:h2}
+\ro{2^3.3^2(3.5)}{E:e:h:e1:h1:e2:fs2:h2}
+\page[262]{220}
+\siF{32}
+\ro{2.3^2(3.5)}{E:H:h:fs1:fs2}
+\ro{2^2.3^2(3.5)}{E:H:e:h:fs1:h1:fs2}
+\ro{2^3.3^2(3.5)}{E:H:e:h:e1:fs1:h1:fs2:h2}
+\ro{2^4.3^2(3.5)}{E:H:e:h:e1:fs1:h1:e2:fs2:h2}
+\siF{64}
+\ro{2^2.3^2(3.5)}{E:H:fs:h:fs1:fs2}
+\ro{2^3.3^2(3.5)}{E:H:e:fs:h:fs1:h1:fs2}
+\ro{2^4.3^2(3.5)}{E:H:e:fs:h:e1:fs1:h1:fs2:h2}
+\ro{2^5.3^2(3.5)}{E:H:e:fs:h:e1:fs1:h1:e2:fs2:h2}
+\siF{128}
+\ro{2^3.3^2(3.5)}{E:Fs:H:fs:h:fs1:fs2}
+\ro{2^4.3^2(3.5)}{E:Fs:H:e:fs:h:fs1:h1:fs2}
+\ro{2^5.3^2(3.5)}{E:Fs:H:e:fs:h:e1:fs1:h1:fs2:h2}
+\ro{2^6.3^2(3.5)}{E:Fs:H:e:fs:h:e1:fs1:h1:e2:fs2:h2}
+\trule
+\formae{2^n.3^2(5^2)}
+\siF{32}
+\ro{3^2.(5^2)}{Cs:gs:ds2}
+\ro{2.3^2(5^2)}{Cs:cs:gs:gs1:ds2}
+\ro{2^2.3^2(5^2)}{Cs:cs:gs:cs1:gs1:ds2:gs2}
+\ro{2^3.3^2(5^2)}{Cs:cs:gs:cs1:gs1:cs2:ds2:gs2}
+\siF{64}
+\ro{2.3^2(5^2)}{Cs:Gs:gs:ds1:ds2}
+\ro{2^2.3^2(5^2)}{Cs:Gs:cs:gs:ds1:gs1:ds2}
+\ro{2^3.3^2(5^2)}{Cs:Gs:cs:gs:cs1:ds1:gs1:ds2:gs2}
+\ro{2^4.3^2(5^2)}{Cs:Gs:cs:gs:cs1:ds1:gs1:cs2:ds2:gs2}
+\page[263]{221}
+\siF{128}
+\ro{2^2.3^2(5^2)}{Cs:Gs:ds:gs:ds1:ds2}
+\ro{2^3.3^2(5^2)}{Cs:Gs:cs:ds:gs:ds1:gs1:ds2}
+\ro{2^4.3^2(5^2)}{Cs:Gs:cs:ds:gs:cs1:ds1:gs1:ds2:gs2}
+\ro{2^5.3^2(5^2)}{Cs:Gs:cs:ds:gs:cs1:ds1:gs1:cs2:ds2:gs2}
+\siF[{\note{Read 256.}}]{\sic{156}}
+\ro{2^3.3^2(5^2)}{Cs:Ds:Gs:ds:gs:ds1:ds2}
+\ro{2^4.3^2(5^2)}{Cs:Ds:Gs:cs:ds:gs:ds1:gs1:ds2}
+\ro{2^5.3^2(5^2)}{Cs:Ds:Gs:cs:ds:gs:cs1:ds1:gs1:ds2:gs2}
+\ro{2^6.3^2(5^2)}{Cs:Ds:Gs:cs:ds:gs:cs1:ds1:gs1:cs2:ds2:gs2}
+\trule
+\formae{2^n 3^2(3.5^2)}
+\siF{64}
+\ro{3^2(3.5^2)}{Gs:ds1:b2}
+\ro{2.3^2(3.5^2)}{Gs:gs:ds1:ds2:b2}
+\ro{2^2.3^2(3.5^2)}{Gs:gs:ds1:gs1:ds2:b2}
+\ro{2^3.3^2(3.5^2)}{Gs:gs:ds1:gs1:ds2:gs2:b2}
+\siF{128}
+\ro{2.3^2(3.5^2)}{Gs:ds:ds1:b1:b2}
+\ro{2^2.3^2(3.5^2)}{Gs:ds:gs:ds1:b1:ds2:b2}
+\ro{2^3.3^2(3.5^2)}{Gs:ds:gs:ds1:gs1:b1:ds2:b2}
+\ro{2^4.3^2(3.5^2)}{Gs:ds:gs:ds1:gs1:b1:ds2:gs2:b2}
+\siF{256}
+\ro{2^2.3^2(3.5^2)}{Ds:Gs:ds:b:ds1:b1:b2}
+\ro{2^3.3^2(3.5^2)}{Ds:Gs:ds:gs:b:ds1:b1:ds2:b2}
+\ro{2^4\supplied{.}3^2(3.5^2)}{Ds:Gs:ds:gs:b:ds1:gs1:b1:ds2:b2}
+\ro{2^5.3^2(3.5^2)}{Ds:Gs:ds:gs:b:ds1:gs1:b1:ds2:gs2:b2}
+\siF{512}
+\ro{2^3.3^2(3.5^2)}{Ds:Gs:B:ds:b:ds1:b1:b2}
+\ro{2^4.3^2(3.5^2)}{Ds:Gs:B:ds:gs:b:ds1:b1:ds2:b2}
+\ro{2^5.3^2(3\supplied{.}5^2)}{Ds:Gs:B:ds:gs:b:ds1:gs1:b1:ds2:b2}
+\ro{2^6\supplied{.}\sic{$3(3^2$}.5^2)}{Ds:Gs:B:ds:gs:b:ds1:gs1:b1:ds2:gs2:b2}\note{Read $2^6\cdot 3^2(3\cdot 5^2)$.}
+\trule
+\page[264]{222}
+\konso{2^n.3.5.}
+\formae{2^n.3.5(1)}
+\siF{1}
+\ro{3\supplied{.}5(1)}{F:c1:a1}
+\ro{2.3.5(1)}{F:f:c1:a1:c2:a2}
+\ro{2^2.3.5(1)}{F:f:c1:f1:a1:c2:a2}\note{\nn{c3} is missing at the end.}
+\ro{2^3.3.5(1)}{F:f:c1:f1:a1:c2:f2:a2:c3}
+\siF{2}
+\ro{3.5(1)}{c:a:e2}
+\ro{2.3.5(1)}{F:c:a:c1:a1:e2}
+\ro{2^2.3.5(1)}{F:c:f:a:c1:a1:c2:e2:a2}
+\ro{2^3.3.5(1)}{F:c:f:a:c1:f1:a1:c2:e2:a2:c3}
+\ro{2^4.3.5(1)}{F:c:f:a:c1:f1:a1:c2:e2:f2:a2:c3}
+\siF{4}
+\ro{3.5(1)}{C:A:e1}
+\ro{2.3.5(1)}{C:A:c:a:e1:e2}
+\ro{2^2.3.5(1)}{C:F:A:c:a:c1:e1:a1:e2}
+\ro{2^3.3.5(1)}{C:F:A:c:f:a:c1:e1:a1:c2:e2:a2}
+\ro{2^4.3.5(1)}{C:F:A:c:f:a:c1:e1:f1:a1:c2:e2:a2:c3}
+\ro{2^5.3.5(1)}{C:F:A:c:f:a:c1:e1:f1:a1:c2:e2:f2:a2:c3}
+\siF{8}
+\ro{2.3.5(1)}{C:A:e:e1}
+\ro{2^2.3.5(1)}{C:A:c:e:a:e1:e2}
+\ro{2^3.3.5(1)}{C:F:A:c:e:a:c1:e1:a1:e2}
+\ro{2^4.3.5(1)}{C:F:A:c:e:f:a:c1:e1:a1:c2:e2:a2}
+\ro{2^5.3.5(1)}{C:F:A:c:e:f:a:c1:e1:f1:a1:c2:e2:a2:c3}
+\siF{16}
+\ro{2^2.3.5(1)}{C:E:A:e:e1}
+\ro{2^3.3.5(1)}{C:E:A:c:e:a:e1:e2}
+\ro{2^4.3.5(1)}{C:E:F:A:c:e:a:c1:e1:a1:e2}
+\ro{2^5.3.5(1)}{C:E:F:A:c:e:f:a:c1:e1:a1:c2:e2:a2}
+\trule
+\page[265]{223}
+\formae{2^n.3.5(3)}
+\siF{2}
+\ro{3.5(3)}{c:g1:e2}
+\ro{2.3.5(3)}{c:c1:g1:e2:g2}
+\ro{2^2.3.5(3)}{c:c1:g1:c2:e2:g2}
+\siF{4}
+\ro{3.5(3)}{C:g:e1:h2}
+\ro{2.3.5(3)}{C:c:g:e1:g1:e2:h2}
+\ro{2^2.3.5(3)}{C:c:g:c1:e1:g1:e2:g2:h2}
+\ro{2^3.3.5(3)}{C:c:g:c1:e1:g1:c2:e2:g2:h2}
+\siF{8}
+\ro{3.5.(3)}{G:e:h1}
+\ro{2.3.5(3)}{C:G:e:g:e1:h1:h2}
+\ro{2^2.3.5(3)}{C:G:c:e:g:e1:g1:h1:e2:h2}
+\ro{2^3.3.5(3)}{C:G:c:e:g:c1:e1:g1:h1:e2:g2:h2}
+\ro{2^4.3.5(3)}{C:G:c:e:g:c1:e1:g1:h1:c2:e2:g2:h2}
+\siF{16}
+\ro{2.3.5(3)}{E:G:e:h:h1}
+\ro{2^2.3.5(3)}{C:E:G:e:g:h:e1:h1:h2}
+\ro{2^3.3.5(3)}{C:E:G:c:e:g:h:e1:g1:h1:e2:h2}
+\ro{2^4.3.5(3)}{C:E:G:c:e:g:h:c1:e1:g1:h1:e2:g2:h2}
+\ro{2^5.3.5(3)}{C:E:G:c:e:g:h:c1:e1:g1:h1:c2:e2:g2:h2}
+\siF{32}
+\ro{2^2.3.5(3)}{E:G:H:e:h:h1}
+\ro{2^3.3.5(3)}{C:E:G:H:e:g:h:e1:h1:h2}
+\ro{2^4.3.5(3)}{C:E:G:H:c:e:g:h:e1:g1:h1:e2:h2}
+\ro{2^5.3.5(3)}{C:E:G:H:c:e:g:h:c1:e1:g1:h1:e2:g2:h2}
+\trule
+\page[266]{224}
+\formae[{\note{Read $2^n\cdot 3\cdot 5(5)$, as in the lines below.}}]{\sic{$2^2\cdot 5(3\cdot 5)$}}
+\siF{4}
+\ro{3.5(5)}{A:e1:cs2}
+\ro{2.3.5(5)}{A:a:e1:cs2:e2}
+\ro{2^2.3.5(5)}{A:a:e1:a1:cs2:e2}
+\ro{2^3.3.5(5)}{A:a:\sic{c1}:a1:cs2:e2:a2}\note{Read \nn{e1}.}
+\siF{8}
+\ro{3.5(5)}{e:cs1:gs2}
+\ro{2.3.5(5)}{A:e:cs1:e1:cs2:gs2}
+\ro{2^2.3.5(5)}{A:e:a:cs1:e1:cs2:e2:gs2}
+\ro{2^3.3.5(5)}{A:e:a:cs1:e1:a1:cs2:e2:gs2}
+\ro{2^4.3.5(5)}{A:e:a:cs1:e1:a1:cs2:e2:gs2:a2}
+\siF{16}
+\ro{3.5(5)}{E:cs:gs1}
+\ro{2.3.5(5)}{E:cs:e:cs1:gs1:gs2}
+\ro{2^2.3.5(5)}{A:cs:e:cs1:e1:gs1:cs2:gs2}\note{In this line and the three that follow E is missing at the beginning, though it stands rightly in the
+two before.}
+\ro{2^3.3.5(5)}{A:cs:e:a:cs1:e1:gs1:cs2:e2:gs2}
+\ro{2^4.3.5(5)}{A:cs:e:a:cs1:e1:gs1:a1:cs2:e2:gs2}
+\ro{2^5.3.5(5)}{A:cs:e:a:cs1:e1:gs1:a1:cs2:e2:gs2:a2}
+\siF{32}
+\ro{2.3.5(5)}{Cs:E:cs:gs:gs1}
+\ro{2^2.3.5(5)}{Cs:E:cs:e:gs:cs1:gs1:gs2}
+\ro{2^3.3.5(5)}{Cs:E:A:cs:e:gs:cs1:e1:gs1:cs2:gs2}
+\ro{2^4.3.5(5)}{Cs:E:A:cs:e:gs:a:cs1:e1:gs1:cs2:e2:gs2}
+\ro{2^5.3.5(5)}{Cs:E:A:cs:e:gs:a:cs1:e1:gs1:a1:cs2:e2:gs2}
+\page[267]{225}
+\siF{64}
+\ro{2^2.3.5(5)}{Cs:E:Gs:cs:gs:gs1}
+\ro{2^3.3.5(5)}{Cs:E:Gs:cs:e:gs:cs1:gs1:gs2}
+\ro{2^4.3.5(5)}{Cs:E:Gs:A:cs:e:gs:cs1:e1:gs1:gs2}\note{\nn{cs2} is missing.}
+\ro{2^5.3.5(5)}{Cs:E:Gs:A:cs:e:gs:a:cs1:e1:gs1:cs2:e2:gs2}
+\trule
+\formae{2^n.3.5(3^2)}
+\siF{4}
+\ro{3.5(3^2)}{g:d2:h2}
+\ro{2.3.5(3^2)}{g:g1:d2:h2}
+\ro{2^2.3.5(3^2)}{g:g1:d2:g2:h2}
+\siF{8}
+\ro{3.5(3^2)}{G:d1:h1}
+\ro{2.3.5(3^2)}{G:g:d1:h1:d2:h2}
+\ro{2^2.3.5(3^2)}{G:g:d1:g1:h1:d2:h2}
+\ro{2^3.3.5(3^2)}{G:g:d1:g1:h1:d2:g2:h2}
+\siF{16}
+\ro{3.5(3^2)}{d:h:fs2}
+\ro{2.3.5(3^2)}{G:d:h:d1:h1:fs2}
+\ro{2^2.3\supplied{.}5(3^2)}{G:d:g:h:d1:h1:d2:fs2:h2}
+\ro{2^3.3.5(3^2)}{G:d:g:h:d1:g1:h1:d2:fs2:h2}
+\ro{2^4.3.5(3^2)}{G:d:g:h:d1:g1:h1:d2:fs2:g2:h2}
+\siF{32}
+\ro{3.5(3^2)}{D:H:fs1}
+\ro{2.3.5(3^2)}{D:H:d:h:fs1:fs2}
+\ro{2^2.3.5(3^2)}{D:G:H:d:h:d1:fs1:h1:fs2}
+\ro{2^3.3.5(3^2)}{D:G:H:d:g:h:d1:fs1:h1:d2:fs2:h2}
+\ro{2^4.3.5(3^2)}{D:G:H:d:g:h:d1:fs1:g1:h1:d2:fs2:h2}
+\ro{2^5.3.5(3^2)}{D:G:H:d:g:h:d1:fs1:g1:h1:d2:fs2:g2:h2}
+\page[268]{226}
+\siF{64}
+\ro{2.3.5(3^2)}{D:H:fs:fs1}
+\ro{2^2.3.5(3^2)}{D:H:d:fs:h:fs1:fs2}
+\ro{2^3.3.5(3^2)}{D:G:H:d:fs:h:d1:fs1:h1:fs2}
+\ro{2^4.3.5(3^2)}{D:G:H:d:fs:g:h:d1:fs1:h1:d2:fs2:h2}
+\ro{2^5.3.5(3^2)}{D:G:H:d:fs:g:h:d1:fs1:g1:h1:d2:fs2:h2}
+\siF{128}
+\ro{2^2.3.5(3^2)}{D:Fs:H:fs:fs1}
+\ro{2^3.3.5(3^2)}{D:Fs:H:d:fs:h:fs1:fs2}
+\ro{2^4.3.5(3^2)}{D:Fs:G:H:d:fs:h:d1:fs1:h1:fs2}
+\ro{2^5.3.5(3^2)}{D:Fs:G:H:d:fs:g:h:d1:fs1:h1:d2:fs2:h2}
+\trule
+\formae{2^n.3\supplied{.}5(3.5)}
+\siF{8}
+\ro{3.5(3.5)}{e:h1:gs2}
+\ro{2.3.5(3.5)}{e:e1:h1:gs2:h2}
+\ro{2^2.3.5(3.5)}{e:e1:h1:e2:gs2:h2}
+\siF{16}
+\ro{3.5(3.5)}{E:h:gs1}
+\ro{2.3.5(3.5)}{E:e:h:gs1:h1:gs2}
+\ro{2^2.3.5(3.5)}{E:e:h:e1:gs1:h1:gs2:h2}
+\ro{2^3.3.5(3.5)}{E:e:h:e1:gs1:h1:e2:gs2:h2}
+\siF{32}
+\ro{3.5(3.5)}{H:gs:ds2}
+\ro{2.3.5(3.5)}{E:H:gs:h:gs1:ds2}
+\ro{2^2.3.5(3.5)}{E:H:e:gs:h:gs1:h1:ds2:gs2}
+\ro{2^3.3.5(3.5)}{E:H:e:gs:h:e1:gs1:h1:ds2:gs2:h2}
+\ro{2^4.3.5(3.5)}{E:H:e:gs:h:e1:gs1:h1:ds2:e2:gs2:h2}
+\page[269]{227}\note{The closing parentheses and some points of the first column are lost on this page and the next, where the column meets the rule; they
+are set without further mark.}
+\siF{64}
+\ro{2.3.5(3.5)}{Gs:H:gs:ds1:ds2}
+\ro{2^2.3.5(3.5)}{E:Gs:H:gs:h:ds1:gs1:ds2}
+\ro{2^3.3.5(3.5)}{E:Gs:H:e:gs:h:ds1:gs1:h1:ds2:gs2}
+\ro{2^4.3.5(3.5)}{E:Gs:H:e:gs:h:ds1:e1:gs1:h1:\sic{ds1}:gs2:h2}\note{The second \nn{ds1} should be \nn{ds2}.}
+\ro{2^5.3.5(3.5)}{E:Gs:H:e:gs:h:ds1:e1:gs1:h1:ds2:e2:gs2:h2}
+\siF{128}
+\ro{2^2.3.5(3.5)}{Gs:H:ds:gs:ds1:ds2}
+\ro{2^3.3.5(3.5)}{E:Gs:H:ds:gs:h:ds1:gs1:ds2}
+\ro{2^4.3.5(3.5)}{E:Gs:H:ds:e:gs:h:ds1:gs1:h1:ds2:gs2}
+\ro{2^5.3.5(3.5)}{E:Gs:H:ds:e:gs:h:ds1:e1:gs1:h1:ds2:gs2:h2}
+\siF{256}
+\ro{2^3.3.5(3.5)}{Ds:Gs:H:ds:gs:ds1:ds2}
+\ro{2^4.3.5(3.5)}{Ds:E:Gs:H:ds:gs:h:ds1:gs1:ds2}
+\ro{2^5.3.5(3.5)}{Ds:E:Gs:H:ds:e:gs:h:ds1:gs1:h1:ds2:gs2}
+\trule
+\formae{2^n.3.5(3^2.5)}
+\siF{32}
+\ro{3.5(3^2.5)}{H:fs1:ds2}
+\ro{2.3.5(3^2.5)}{H:h:fs1:ds2:fs2}
+\ro{2^2.3.5(3^2.5)}{H:h:fs1:h1:ds2:fs2}
+\ro{2^3.3.5(3.\sic{$5^2$})}{H:h:fs1:h1:ds2:fs2:h2}\note{Read $(3^2\cdot 5)$.}
+\siF{64}
+\ro{3.5(3^2.5)}{fs:ds1:b2}
+\ro{2.3.5(3^2.5)}{H:fs:ds1:fs1:ds2:b2}
+\ro{2^2.3.5(3^2.5)}{H:fs:h:ds1:fs1:ds2:fs2:b2}
+\ro{2^3.3.5(3^2.5)}{H:fs:h:ds1:fs1:h1:ds2:fs2:b2}
+\ro{2^4.3.5(3^2.5)}{H:fs:h:ds1:fs1:h1:ds2:fs2:b2:h2}
+\page[270]{228}
+\siF{128}
+\ro{3.5(3^2.5)}{Fs:ds:b1}
+\ro{2.3.5(3^2.5)}{Fs:ds:fs:ds1:b1:b2}
+\ro{2^2.3.5(3^2.5)}{Fs:H:ds:fs:ds1:fs1:b1:ds2:b2}
+\ro{2^3.3.5(3^2.5)}{Fs:H:ds:fs:h:ds1:fs1:b1:ds2:fs2:b2}
+\ro{2^4.3.5(3^2.5)}{Fs:H:ds:fs:h:ds1:fs1:b1:h1:ds2:fs2:b2}
+\ro{2^5.3.5(3^2.5)}{Fs:H:ds:fs:h:ds1:fs1:b1:h1:ds2:fs2:b2:h2}
+\siF{256}
+\ro{2.3.5(3^2.5)}{Ds:Fs:ds:b:b1}
+\ro{2^2.3.5(3^2.5)}{Ds:Fs:ds:fs:b:ds1:b1:b2}
+\ro{2^3.3.5(3^2.5)}{Ds:Fs:H:ds:fs:b:ds1:fs1:b1:ds2:b2}
+\ro{2^4.3.5(3^2.5)}{Ds:Fs:H:ds:fs:b:h:ds1:fs1:b1:ds2:fs2:b2}
+\ro{2^5.3.5(3^2.5)}{\sic{D}:Fs:H:ds:fs:b:h:ds1:fs1:b1:h1:ds2:fs2:b2}\note{Read D\textit{s}.}
+\siF{512}
+\ro{2^2.3.5(3^2.5)}{Ds:Fs:B:ds:b:b1}
+\ro{2^3.3.5(3^2.5)}{Ds:Fs:B:ds:fs:b:ds1:b1:b2}
+\ro{2^4.3.5(3^2.5)}{Ds:Fs:B:H:ds:fs:b:ds1:fs1:b1:ds2:b2}
+\ro{2^5.3.5(3^2.5)}{Ds:Fs:B:H:ds:fs:b:h:ds1:fs1:b1:ds2:fs2:b2}
+\trule
+\konso{2^n.5^2.}
+\formae{2^n.5^2(1)}
+\siF{4}
+\ro{2^2.5^2(\sic{2})}{F:A:a:a1:cs2}\note{Read (1).}
+\ro{2^3.5^2(1)}{F:A:f:a:a1:cs2:a2}
+\siF{8}
+\ro{2^3.5^2(1)}{F:A:a:cs1:a1:cs2}
+\trule
+\page[271]{229}
+\formae{2^n.5^2(3)}
+\siF{8}
+\ro{2.5^2(3)}{C:e:e1:gs2}
+\ro{2^2.5^2(3)}{C:c:e:e1:e2:gs2}
+\ro{2^3.5^2(3)}{C:\sic{E}:c:e:c1:e1:e2:gs2}\note{E, whose number for $\mathrm F=8$ would be $\frac{15}2$, does not belong here.}
+\siF{16}
+\ro{2^2.5^2(3)}{C:E:e:e1:gs1:gs2}
+\ro{2^3.5^2(3)}{C:E:c:e:e1:gs1:e2:gs2}
+\siF{32}
+\ro{2^3.5^2(3)}{C:E:e:gs:e1:gs1:gs2}
+\trule
+\formae{2^n.5^2(3^2)}
+\siF{32}
+\ro{2^2.5^2(3^2)}{G:H:h:h1:ds2}
+\ro{2^3.5^2(3^2)}{G:H:g:h:h1:ds2:h2}
+\siF{64}
+\ro{2^3.5^2(3^2)}{G:H:h:h1:ds2:\sic{h2}}\note{\nn{ds1}, 225, is missing before \nn{h1}, and \nn{h2}, 720, does not belong to $2^3\cdot 5^2(3^2)$.}
+\trule
+\formae{2^n.5^2(3^3)}
+\siF{64}
+\ro{2.5^2(3^3)}{D:fs:fs1:b2}
+\ro{2^2.5^2(3^3)}{D:d:fs:fs1:fs2:b2}
+\ro{2^3.5^2(3^3)}{D:d:fs:d1:fs1:fs2:b2}
+\siF{128}
+\ro{2^2.5^2(3^3)}{D:Fs:fs:fs1:b1:b2}
+\ro{2^3.5^2(3^3)}{D:Fs:d:fs:fs1:b1:fs2:b2}
+\siF{256}
+\ro{2^3.5^2(3^3)}{D:Fs:fs:b:fs1:b1:b2}
+\trule
+\page[272]{230}
+\konso{2^n.3^3.}
+\formae{2^n 3^3(1)}
+\siF{4}
+\ro{2^2.3^3(1)}{C:F:c:g:c1:d2:g2}\note{\nn{g1} is missing; compare p.~184.}
+\ro{2^3.3^3(1)}{C:F:c:f:g:c1:g1:c2:d2:g2}
+\ro{2^4.3^3(1)}{C:F:c:f:g:c1:f1:g1:c2:d2:g2:c3}
+\ro{2^5.3^3(1)}{C:F:c:f:g:c1:f1:g1:c2:\sic{g2}:f2:g2:c3}\note{The first \nn{g2} should be \nn{d2}.}
+\siF{8}
+\ro{2^3.3^3(1)}{C:F:G:c:g:c1:d1:g1:d2:g2}
+\ro{2^4\supplied{.}3^3(1)}{C:F:G:c:f:g:c1:d1:g1:c2:d2:g2}
+\ro{2^5.3^3(1)}{C:F:G:c:f:g:c1:d1:f1:g1:c2:d2:g2:c3}
+\siF{16}
+\ro{2^4.3^3(1)}{C:F:G:c:d:g:c1:d1:g1:d2:g2}
+\ro{2^5.3^3(1)}{C:F:G:c:d:f:g:c1:d1:g1:c2:d2:g2}
+\siF{32}
+\ro{2^5.3^3(1)}{C:D:F:G:c:d:g:c1:d1:g1:d2:g2}
+\trule
+\formae{2^n.3^3(5)}
+\siF{16}
+\ro{2^2.3^3(5)}{E:A:e:h:e1:h1:fs2:h2}
+\ro{2^3.3^3(5)}{E:A:e:a:h:e1:h1:e2:fs2:h2}
+\ro{2^4.3^3(5)}{E:A:e:a:h:e1:a1:h1:e2:fs2:h2}
+\ro{2^5.3^3(5)}{E:A:e:a:h:e1:a1:h1:e2:fs2:a2:h2}
+\siF{32}
+\ro{2^3.3^3(5)}{E:A:H:e:h:e1:fs1:h1:fs2:h2}
+\ro{2^4.3^3(5)}{E:A:H:e:a:h:e1:fs1:h1:e2:fs2:h2}
+\ro{2^5.3^3(5)}{E:A:H:e:a:h:e1:fs1:a1:h1:e2:fs2:h2}
+\page[273]{231}
+\siF{64}
+\ro{2^4.3^3(5)}{E:A:H:e:fs:h:e1:fs1:h1:fs2:h2}
+\ro{2^5.3^3(5)}{E:A:H:e:fs:a:h:e1:fs1:h1:e2:fs2:h2}
+\siF{128}
+\ro{2^5.3^3(5)}{E:Fs:A:H:e:fs:h:e1:fs1:h1:fs2:h2}
+\trule
+\formae{2^n.3^3(5^2)}
+\siF{64}
+\ro{2.3^3(5^2)}{Cs:Gs:gs:ds1:ds2:b2}
+\ro{2^2.3^3(5^2)}{Cs:Gs:cs:gs:ds1:gs1:ds2:b2}
+\ro{2^3.\sic{3}(5^2)}{Cs:Gs:cs:gs:cs1:ds1:gs1:ds2:gs2:b2}\note{In this line and the next read $3^3$.}
+\ro{2^4.\sic{3}(5^2)}{Cs:Gs:cs:gs:cs1:ds1:gs1:cs2:ds2:gs2:b2}
+\siF{128}
+\ro{2^2.3^3(5^2)}{Cs:Gs:ds:gs:ds1:b1:ds2:b2}
+\ro{2^3.3^3(5^2)}{Cs:Gs:cs:ds:gs:ds1:gs1:b1:ds2:b2}
+\ro{2^4.3^3(5^2)}{Cs:Gs:cs:ds:gs:cs1:ds1:gs1:b1:ds2:gs2:b2}
+\ro{2^5.3^3(5^2)}{Cs:Gs:cs:ds:gs:cs1:ds1:gs1:b1:cs2:ds2:gs2:b2}
+\siF{256}
+\ro{2^3.3^3(5^2)}{Cs:Ds:Gs:ds:gs:b:ds1:b1:ds2:b2}
+\ro{2^4.3^3(5^2)}{Cs:Ds:Gs:cs:ds:gs:b:ds1:gs1:b1:ds2:b2}
+\ro{2^5.3^3(5^2)}{Cs:Ds:Gs:cs:ds:gs:b:ds1:gs1:b1:ds2:gs2:b2}\note{\nn{cs1} is missing.}
+\siF{512}
+\ro{2^4.3^3(5^2)}{Cs:Ds:Gs:B:ds:gs:b:ds1:b1:ds2:b2}
+\ro{2^5.3^3(5^2)}{Cs:Ds:Gs:B:cs:ds:gs:b:ds1:gs1:b1:ds2:b2}
+\trule
+\page[274]{232}
+\konso{2^n.3^2.5.}
+\formae{2^n 3^2.5(1)}
+\siF{1}
+\ro{3^2.5(1)}{F:c1:a1:g2}
+\ro{2.3^2.5(1)}{F:f:c1:a1:c2:g2:a2}
+\ro{2^2.3^2.5(1)}{F:f:c1:f1:a1:c2:g2:a2:c3}
+\ro{2^3.3^2.5(1)}{F:f:c1:f1:a1:c2:f2:g2:a2:c3}
+\siF{2}
+\ro{3^2.5(1)}{c:a:g1:e2}
+\ro{2.3^2.5(1)}{F:c:a:c1:g1:a1:e2:g2}
+\ro{2^2.3^2.5(1)}{F:c:f:a:c1:g1:a1:c2:e2:g2:a2}
+\ro{2^3.3^2.5(1)}{F:c:f:a:c1:f1:g1:a1:c2:e2:g2:a2:c3}
+\siF{4}
+\ro{3^2.5(1)}{C:A:g:e1:h2}
+\ro{2.3^2.5(1)}{C:A:c:g:a:e1:g1:e2:h2}
+\ro{2^2.3^2.5(1)}{C:F:A:c:g:a:c1:e1:g1:a1:e2:g2:h2}
+\ro{2^3.3^2.5(1)}{C:F:A:c:f:g:a:c1:e1:g1:a1:c2:e2:g2:a2:h2}
+\siF{8}
+\ro{2.3^2.5(1)}{C:G:A:e:g:e1:h1:h2}
+\ro{2^2.3^2.5(1)}{C:G:A:c:e:g:a:e1:g1:h1:e2:h2}
+\ro{2^3.3^2.5(1)}{C:F:G:A:c:e:g:a:c1:e1:g1:a1:h1:e2:g2:h2}
+\siF{16}
+\ro{2^2.3^2.5(1)}{C:E:G:A:e:g:h:e1:h1:h2}
+\ro{2^3.3^2.5(1)}{C:E:G:A:c:e:g:a:h:e1:g1:h1:e2:h2}
+\siF{32}
+\ro{2^3.3^2.5(1)}{C:E:G:A:H:e:g:h:e1:h1:h2}
+\trule
+\page[275]{233}
+\formae{2^n.3^2 5(3)}
+\siF{4}
+\ro{3^2.5(3)}{C:g:e1:d2:h2}
+\ro{2.3^2.5(3)}{C:c:g:e1:g1:d2:e2:h2}
+\ro{2^2.3^2.5(3)}{C:c:g:c1:e1:g1:d2:e2:g2:h2}
+\ro{2^3.3^2.5(3)}{C:c:g:c1:e1:g1:c2:d2:e2:g2:h2}
+\siF{8}
+\ro{3^2.5(3)}{G:e:d1:h1}
+\ro{2.3^2\supplied{.}5(3)}{C:G:e:g:d1:e1:h1:d2:h2}
+\ro{2^2.3^2.5(3)}{C:G:c:e:g:d1:e1:g1:h1:d2:e2:h2}
+\ro{2^3.3^2.5(3)}{C:G:c:e:g:c1:d1:e1:g1:h1:d2:e2:g2:h2}
+\siF{16}
+\ro{3^2.5(3)}{E:d:h:fs2}
+\ro{2.3^2.5(3)}{E:G:d:e:h:d1:h1:fs2}
+\ro{2^2.3^2.5(3)}{C:E:G:d:e:g:h:d1:e1:h1:d2:fs2:h2}
+\ro{2^3.3^2.5(3)}{C:E:G:c:d:e:g:h:d1:e1:g1:h1:d2:e2:fs2:h2}
+\siF{32}
+\ro{2.3^2.5(3)}{D:E:H:d:h:fs1:fs2}
+\ro{2^2.3^2.5(3)}{D:E:G:H:d:e:h:d1:fs1:h1:fs2}
+\ro{\sic{$2^2$}.3^2.5(3)}{C:D:E:G:H:d:e:g:h:d1:e1:fs1:h1:d2:fs2:h2}\note{Read $2^3$.}
+\siF{64}
+\ro{2^2.3^2.5(3)}{D:E:H:d:fs:h:fs1:fs2}
+\ro{2^3.3^2.5(3)}{D:E:G:H:d:e:fs:h:d1:fs1:h1:fs2}
+\siF{128}
+\ro{2^3.3^2.5(3)}{D:E:Fs:H:d:fs:h:fs1:fs2}
+\trule
+\page[276]{234}
+\formae{2^n.3^2.5(5)}
+\siF{4}
+\ro{3^2.5(5)}{A:e1:cs2:h2}
+\ro{2.3^2.5(5)}{A:a:e1:cs2:e2:h2}
+\ro{2^2.3^2.5(5)}{A:a:e1:a1:cs2:e2:h2}
+\ro{2^3.3^2.5(5)}{A:a:e1:a1:cs2:e2:a2:h2}
+\siF{8}
+\ro{3^2.5(5)}{e:cs1:h1:gs2}
+\ro{2.3^2.5(5)}{A:e:cs1:e1:h1:cs2:gs2:h2}
+\ro{2^2.3^2.5(5)}{A:e:a:cs1:e1:h1:cs2:e2:gs2:h2}
+\ro{2^3.3^2.5(5)}{A:e:a:cs1:e1:a1:h1:cs2:e2:gs2:h2}
+\siF{16}
+\ro{3^2.5(5)}{E:cs:\sic{e}:h:gs1}\note{\nn{e}, 30, does not belong to $3^2\cdot 5(5)$.}
+\ro{2.3^2.5(5)}{E:cs:e:h:cs1:gs1:h1:gs2}
+\ro{2^2.3^2.5(5)}{E:A:cs:e:h:cs1:e1:gs1:h1:cs2:gs2:h2}
+\ro{2^3.3^2.5(5)}{E:A:cs:e:a:h:cs1:e1:gs1:h1:cs2:e2:gs2:h2}
+\siF{32}
+\ro{3^2.5(5)}{Cs:H:gs:ds2}
+\ro{2.3^2.5(5)}{Cs:E:H:cs:gs:h:gs1:ds2}
+\ro{2^2.3^2.5(5)}{Cs:E:H:cs:e:gs:h:cs1:gs1:h1:ds2:gs2}
+\ro{2^3.3^2.5(5)}{Cs:E:H:cs:e:gs:h:cs1:e1:gs1:h1:cs2:ds2:gs2:h2}\note{A is missing.}
+\siF{64}
+\ro{2.3^2.5(5)}{Cs:Gs:H:gs:ds1:ds2}
+\ro{2^2.3^2.5(5)}{Cs:E:Gs:H:cs:gs:h:ds1:gs1:ds2}
+\ro{2^3.3^2.5(5)}{Cs:E:Gs:H:cs:e:gs:h:cs1:ds1:gs1:h1:ds2:gs2}
+\siF{128}
+\ro{2^2.3^2.5(5)}{Cs:Gs:H:ds:gs:ds1:ds2}
+\ro{2^3.3^2.5(5)}{Cs:E:Gs:H:cs:ds:gs:h:ds1:gs1:ds2}
+\siF{256}
+\ro{2^3.3^2.5(5)}{Cs:Ds:Gs:H:ds:gs:ds1:\sic{gs2}}\note{Read \nn{ds2}.}
+\trule
+\page[277]{235}
+\formae{2^n.3^2.5(3.5)}
+\siF{16}
+\ro{3^2.5(3.5)}{E:h:gs1:fs2}
+\ro{2.3^2.5(3.5)}{E:e:h:gs1:h1:fs2:gs2}
+\ro{2^2.3^2.5(3.5)}{E:e:h:e1:gs1:h1:fs2:gs2:h2}
+\ro{2^3.3^2.5(3.5)}{E:e:h:e1:gs1:h1:e2:fs2:gs2:h2}
+\siF{32}
+\ro{3^2.5(3.5)}{H:gs:fs1:ds2}
+\ro{2.3^2.5(3.5)}{E:H:gs:h:fs1:gs1:ds2:fs2}
+\ro{2^2.3^2.5(3.5)}{E:H:e:gs:h:fs1:gs1:h1:ds2:fs2:gs2}
+\ro{2^3.3^2.5(3.5)}{E:H:e:gs:h:e1:fs1:gs1:h1:ds2:fs2:gs2:h2}
+\siF{64}
+\ro{3^2.5(3.5)}{Gs:fs:ds1:\sic{b1}}\note{Read \nn{b2}.}
+\ro{2.3^2.5(3.5)}{Gs:H:fs:gs:ds1:fs1:ds2:b2}
+\ro{2^2.3^2.5(3.5)}{E:Gs:H:fs:gs:h:ds1:fs1:gs1:ds2:fs2:b2}
+\ro{2^3.3^2.5(3.5)}{E:Gs:H:e:fs:gs:h:ds1:fs1:gs1:h1:ds2:fs2:gs2:b2}
+\siF{128}
+\ro{2.3^2.5(3.5)}{Fs:Gs:ds:fs:ds1:b1:b2}
+\ro{2^2.3^2.5(3.5)}{Fs:Gs:H:ds:fs:gs:ds1:fs1:b1:ds2:b2}
+\ro{2^3.3^2.5(3.5)}{E:Fs:Gs:H:ds:fs:gs:h:ds1:fs1:gs1:b1:ds2:fs2:b2}
+\siF{256}
+\ro{2^2.3^2.5(3.5)}{Ds:Fs:Gs:ds:fs:b:ds1:b1:b2}
+\ro{2^3.3^2.5(3.5)}{Ds:Fs:Gs:H:ds:fs:gs:b:ds1:fs1:b1:ds2:b2}
+\siF{512}
+\ro{\sic{2}.\sic{3}.5.(3.5)}{Ds:Fs:Gs:B:ds:fs:b:ds1:b1:b2}\note{Read $2^3\cdot 3^2\cdot 5(3\cdot 5)$; the place of the first exponent is empty,
+and of the second only a dot is printed.}
+\trule
+\page[278]{236}
+\konso{2^n.3.5^2}
+\formae{2^n.3.5^2(1)}
+\siF{4}
+\ro{3.5^2(1)}{C:A:e1:cs2}
+\ro{2.3.5^2(1)}{C:A:c:a:e1:cs2:e2}
+\siF{8}
+\ro{2.3.5^2(\sic{2})}{C:A:e:cs1:e1:cs2:gs2}\note{Read (1).}
+\trule
+\formae{2^n.3.5^2(3)}
+\siF{8}
+\ro{3.5^2(3)}{G:e:h1:gs2}
+\ro{2.3.5^2(3)}{C:G:e:g:e1:h1:gs2:h2}
+\siF{16}
+\ro{2.3.5^2(3)}{E:G:e:h:gs1:h1:gs2}
+\trule
+\formae[{\note{Read $2^n\cdot 3\cdot 5^2(3^2)$, as in the lines below: the exponent stands with the wrong 3.}}]{2^n.\sic{$3^2$}\supplied{.}5^2(\sic{3})}
+\siF{32}
+\ro{3.5^2(3^2)}{D:H:fs1:ds2}
+\ro{2.3.5^2(3^2)}{D:H:d:h:fs1:ds2:fs2}
+\siF{64}
+\ro{2.3.5^2(3^2)}{D:H:fs:ds1:fs1:ds2:b2}
+\trule
+\konso{2^n.3^3.5.}
+\formae{2^n.3^3.5(1)}
+\siF{4}
+\ro{3^3.5(1)}{C:A:g:e1:d2:h2}
+\ro{2.3^3.5(1)}{C:A:c:g:a:e1:g1:d2:e2:h2}
+\siF{8}
+\ro{2.3^3\supplied{.}5(1)}{C:G:A:e:g:d1:e1:h1:d2:h2}
+\trule
+\page[279]{237}
+\formae{2^n.3^3.5(5)}
+\siF{16}
+\ro{3^3.5(5)}{E:cs:h:\sic{gs2}:fs2}\note{Read \nn{gs1}.}
+\ro{2.3^3.5(5)}{E:cs:e:h:cs1:gs1:h1:fs2:gs2}
+\siF{32}
+\ro{3^3.5(5)}{Cs:H:gs:fs1:ds2}
+\ro{2.3^3.5(5)}{Cs:E:H:cs:gs:h:fs1:gs1:ds2:fs2}
+\siF{64}
+\ro{2.3^3.5(5)}{Cs:Gs:H:fs:gs:ds1:fs1:ds2}\note{\nn{b2} is missing.}
+\trule
+
+\sect{11}Hoc modo ex ista tabula omnes consonantiae, quae gradum suauitatis duodecimum non transgrediuntur, in dato systemate exprimi
+poterunt. Praetermisi autem consonantias magis compositas, cum quod etiam apud musicos rarius occurrant, tum quod iis harmonia potius
+turbetur quam perficiatur. In his praeterea consonantiis, quae in hac tabula repraesentantur, tanta inest diuersitas, totque etiam
+dissonantiarum, prout a musicis appellantur, species, vt non solum superfluum sed etiam harmoniae noxium foret, alias magis compositas
+adhibere.
+
+\sect{12}Praeterea vero ista tabula ex hoc capite manca videri posset, quod cum exponentibus consonantiarum alii indices praeter
+impares non sint coniuncti: Sed hoc non obstante etiam tales consonantiae ope huius tabulae exprimi possunt, quae indices habeant
+pares. Sit enim consonantia E $(2i)$ pro systemate $\mathrm F=2^n$ exprimenda, vbi E exponentem, $i$ vero numerum imparem denotet;
+tum quaeratur forma consonantiae E $(i)$ pro systemate $\mathrm F=2^n$, \page[280]{238}et omnes soni vna octaua acutiores accipiantur;
+vel quod perinde est, sumatur forma consonantiae E $(i)$ pro systemate $\mathrm F=2^{n-1}$.
+
+\sect{13}Simili modo si consonantia exprimenda fuerit E $(4i)$ et $\mathrm F=2^n$; tum sumatur ex tabula vel consonantia E $(i)$ pro
+$\mathrm F=2^n$, et singuli soni duabus octauis acutiores \sic{cipiantur}\note{A letter is lost after the \textit{c}; read accipiantur, as above (or capiantur, as below).}, vel quaesito etiam satisfiet sumendo consonantiam E $(i)$ pro
+systemate $\mathrm F=2^{n-2}$. Pariter etiam consonantia E $(2^m\,i)$ ope tabulae exhiberi poterit pro casu $\mathrm F=2^n$; sumendo
+ex tabula consonantiam E $(i)$ pro casu $\mathrm F=2^{n-m}$; vel si iste casus $\mathrm F=2^{n-m}$ in tabula non reperiatur, tum
+sumatur consonantia E $(i)$ pro systemate $\mathrm F=2^n$ et singuli soni $m$ octauis acutiores capiantur.
+
+\sect{14}Quoties ergo consonantia exprimenda ocurrit, cuius index est numerus par, tum index per tantam binarii potestatem diuidatur,
+quoad quotus prodeat impar, deinde valor ipsius F in systemate assumto per eandem potestatem binarii diuidatur, atque pro isto
+systemate consonantia cum indice impari quoto scilicet ex priore orto exprimatur: sic si pro systemate in quo est $\mathrm F=32$
+requiratur ista consonantia $2^3\cdot 3\cdot 5\,(12)$, diuido 12 et 32 per 4 et quotos 3 et 8 loco illorum numerorum substituo, ita vt
+consonantia desiderata sit proditura, si sub valore $\mathrm F=8$ quaeratur consonantia $2^3\cdot 3\cdot 5\,(3)$, quae erit ex tabula
+\nn{C:G:c:e:g:c1:e1:g1:e2:g2:h2}.\note{\nn{h1}, which stands in the table (p.~223), is missing between \nn{g1} and \nn{e2}.}
+
+\sect{15}Sin autem in tabula exponenti consonantiae cum indice tantus valor ipsius F non respondeat, quantus habetur in systemate, in
+quo compositio suscipitur, tum \page[281]{239}etiam ista consonantia omnino exprimi nequit ob sonos nimis graues in instrumentis non
+obuios. Quo vero similis saltem consonantia tamen exprimi possit, oportet indicem vel per 2 vel aliam binarii potestatem multiplicare,
+donec valor ipsius F ex systemate assumto per illam \sic{binari}\note{Read binarii.} potestatem diuisus in tabula reperiatur. Vt si
+$\mathrm F=64$, consonantia $2^3\cdot 3\cdot 5\,(1)$ sonis consuetis exprimi nequit, hanc ob causam substitui poterit consonantia
+$2^3\cdot 3\cdot 5\,(4)$ quae congruet cum consonantia $2^3\cdot 3\cdot 5\,(1)$ systema\note{So in the print; a preposition (\textit{ad})
+seems to be missing.} $\mathrm F=16$ relata, quaeque erit \nn{C:E:A:c:e:a:e1:e2}.
+
+\sect{16}His de formatione consonantiarum expositis ad ipsam componendi rationem in dato systemate erit progrediendum. Quemadmodum
+autem exponens systematis omnes sonos simplices determinat, qui in eo systemate locum inueniunt, ita etiam iste ipse exponens omnes
+consonantias ad systema pertinentes definit. Aliae enim consonantiae ocurrere non possunt, nisi quarum exponentes per suos indices
+multiplicati in exponente systematis sint contenti, seu qui sint huius exponentis systematis diuisores; unde facile erit omnes
+consonantias, quae in dato systemate locum habent, assignare.
+
+\sect{\sic{7}}\note{Read 17.}Ante omnia autem definiendum est utrum vnico consonantiarum genere an diversis uti conueniat, quo
+facilius omnes consonantiae in systemate proposito locum inuenientes enumerari queant. Habentur vero sequentia decem consonantiarum
+genera.
+\page[282]{240}
+\begin{center}
+\begin{tabular}{ll@{\qquad}||@{\qquad}ll}
+I. & $2^n$ & VI. & $2^n\cdot 5^2$ \\
+II. & $2^n\cdot 3$ & VII. & $2^n\cdot 3^3$ \\
+III. & $2^n\cdot 5$ & VIII. & $2^n\cdot 3^2\cdot 5$ \\
+IV. & $2^n\cdot 3^2$ & IX. & $2^n\cdot 3\cdot 5^2$ \\
+V. & $2^n\cdot 3\cdot 5$ & X. & $2^n\cdot 3^3\cdot 5$
+\end{tabular}
+\end{center}
+excluduntur enim duo reliqua consonantiarum genera scilicet $2^n\cdot 3^2\cdot 5^2$ et $2^n\cdot 3^3\cdot 5^2$, cum ea nullas
+praebeant \sic{consonautias}\note{Read consonantias.}, quae duodecimum gradum non transgrediantur.
+
+\sect{18}Vno igitur vel pluribus horum generum electis inquirendum est, quot eorum species quotque variationes in exponente systematis
+contineantur. Species autem cuiusque generis determinantur potentia definita loco indefinitae $2^n$ substituenda: variationes vero per
+indices cum exponentibus coniunctos determinantur. Enumeratio igitur ita instituetur, vt primo exponens systematis per exponentes
+singularum specierum consonantiarum diuidatur, quotorumque omnes diuisores quaerantur; deinde hi diuisores successiue pro indicibus
+substituantur.
+
+\sect{19}Solent autem musici in plurium vocum concentibus potissimum genere quinto, cuius exponens est $2^n\cdot 3\cdot 5$ vti, quippe
+in quo non solum omnes triades harmonicae, sed etiam plures dissonantiae ita dictae continentur. Praeter has vero dissonantias etiam
+saepissime consonantias ex generibus IV; VIII et X tanquam dissonantias usurpant, vix autem unquam genera VI, VII et IX adhibent.
+Genera vero simpliciora scilicet I, II et III ipsis tantum in biciniis vel triciniis inseruiunt, cum reliqua his
+ca\page[283]{241}sibus plerumque fiant inepta ob nimis magnum sonorum numerum, qui in consonantias necessario ingrediuntur.
+
+\sect{20}Quo rem exemplo illustremus sit nobis propositum systema, cuius exponens est $2^5\cdot 3^3\cdot 5$ et $\mathrm F=8$: in hoc
+ergo exponente sequentes consonantiarum generis quinti species et variationes continentur.\note{In this table and the two that follow a
+few points and parentheses did not print; they are set without further mark.}
+\begin{center}
+\begin{tabular}{r@{\qquad}|@{\qquad}r@{\qquad}|@{\qquad}r}
+\hline
+\xp{3.5(1)} & \xp{3.5(3)} & \xp{3.5(3^2)} \\
+\xp{3.5(2)} & \xp{3.5(2.3)} & \xp{3.5(2.3^2)} \\
+\xp{3.5(2^2)} & \xp{3.5(2^2.3)} & \xp{3.5(2^23^2)} \\
+\xp{3.5(2^3)} & \xp{3.5(2^3.3)} & \xp{3.5(2^33^2)} \\
+\xp{3.5(2^4)} & \xp{3.5(2^4.3)} & \xp{3.5(2^43^2)} \\
+\xp{3.5(2^5)} & \xp{3.5(2^5.3)} & \xp{3.5(2^5.3^2)} \\
+\xp{2.3.5(1)} & \xp{2.3.5(3)} & \xp{2.3.5(3^2)} \\
+\xp{2.3.5(2)} & \xp{2.3.5(2.3)} & \xp{2.3.5(2.3^2)} \\
+\xp{2.3.5(2^2)} & \xp{2.3.5(2^2.3)} & \xp{2.3.5(2^2.3^2)} \\
+\xp{2.3.5(2^3)} & \xp{2.3.5(2^3.3)} & \xp{2.3.5(2^3.3^2)} \\
+\xp{2.3.5(2^4)} & \xp{2.3.5(2^4.3)} & \xp{2.3.5(2^4.3^2)} \\
+\xp{2^2.3.5(1)} & \xp{2^2.3.5(3)} & \xp{2^2.3.5(3^2)} \\
+\xp{2^2.3.5(2)} & \xp{2^2.3.5(2.3)} & \xp{2^2.3.5(2.3^2)} \\
+\xp{2^2.3.5(2^2)} & \xp{2^2.3.5(2^2.3)} & \xp{2^2.3.5(2^2.3^2)} \\
+\xp{2^2.3.5(2^3)} & \xp{2^2.3.5(2^3.3)} & \xp{2^2.3.5(2^3.3^2)} \\
+\xp{2^3.3.5(1)} & \xp{2^3.3.5(3)} & \xp{2^3.3.5(3^2)} \\
+\xp{2^3.3.5(2)} & \xp{2^3.3.5(2.3)} & \xp{2^3.3.5(2.3^2)} \\
+\xp{2^3.3.5(2^2)} & \xp{2^3.3.5(2^2.3)} & \xp{2^3.3.5(2^2.3^2)} \\
+\xp{2^4.3.5(1)} & \xp{2^4.3.5(3)} & \xp{2^4.3.5(3^2)} \\
+\xp{2^4.3.5(2)} & \xp{2^4.3.5(2.3)} & \xp{2^4.3.5(2.3^2)} \\
+\xp{2^5.3.5(1)} & \xp{2^5.3.5(3)} & \xp{2^5.3.5(3^2)} \\
+\hline
+\end{tabular}
+\end{center}
+
+\page[284]{242}\sect{21}Ex genere autem quarto sequentes in hoc systemate habebuntur consonantiae, quae a musicis tanquam dissonantiae
+vsurpari possunt.
+\begin{center}
+\begin{tabular}{r@{\quad}|@{\quad}r@{\quad}|@{\quad}r@{\quad}|@{\quad}r}
+\hline
+\xp{3^2(1)} & \xp{3^2(3)} & \xp{3^2(5)} & \xp{3^2(3.5)} \\
+\xp{3^2(2)} & \xp{3^2(2.3)} & \xp{3^2(2.5)} & \xp{3^2(2.3.5)} \\
+\xp{3^2(2^2)} & \xp{3^2(2^2.3)} & \xp{3^2(2^2.5)} & \xp{3^2(2^2.3.5)} \\
+\xp{3^2(2^3)} & \xp{3^2(2^3.3)} & \xp{3^2(2^3.5)} & \xp{3^2(2^3.3.5)} \\
+\xp{3^2(2^4)} & \xp{3^2(2^4.3)} & \xp{3^2(2^4.5)} & \xp{3^2(2^4.3.5)} \\
+\xp{3^2(2^5)} & \xp{3^2(2^5.3)} & \xp{3^2(2^5.5)} & \xp{3^2(2^5.3.5)} \\
+\xp{2.3^2(1)} & \xp{2.3^2(3)} & \xp{2.3^2(5)} & \xp{2.3^2}$($\sic{2}$\cdot 5)$\note{Read $(3\cdot 5)$.} \\
+\xp{2.3^2(2)} & \xp{2.3^2(2.3)} & \xp{2.3^2(2.5)} & \xp{2.3^2(2.3.5)} \\
+\xp{2.3^2(2^2)} & \xp{2.3^2(2^2.3)} & \xp{2.3^2(2^2.5)} & \xp{2.3^2(2^2.3.5)} \\
+\xp{2.3^2(2^3)} & \xp{2.3^2(2^3.3)} & \xp{2.3^2(2^3.5)} & \xp{2.3^2(2^3.3.5)} \\
+\xp{2.3^2(2^4)} & \xp{2.3^2(2^4.3)} & \xp{2.3^2(2^4.5)} & \xp{2.3^2(2^4.3.5)} \\
+\xp{2^2.3^2(1)} & \xp{2^2.3^2(3)} & \xp{2^2.3^2(5)} & \xp{2^2.3^2(3.5)} \\
+\xp{2^2.3^2(2)} & \xp{2^2.3^2(2.3)} & \xp{2^2.3^2(2.5)} & \xp{2^2.3^2(2.3.5)} \\
+\xp{2^2.3^2(2^2)} & \xp{2^2.3^2(2^2.3)} & \xp{2^2.3^2(2^2.5)} & \xp{2^2.3^2(2^2.3.5)} \\
+\xp{2^2.3^2(2^3)} & \xp{2^2.3^2(2^3.3)} & \xp{2^2.3^2(2^3.5)} & \xp{2^2.3^2(2^3.3.5)} \\
+\xp{2^3.3^2(1)} & \xp{2^3.3^2(3)} & \sic{$2^4$}\xp{.3^2(5)}\note{Read $2^3$.} & \xp{2^3.3^2(3.5)} \\
+\xp{2^3.3^2(2)} & \xp{2^3.3^2(2.3)} & \xp{2^3.3^2(2.5)} & \xp{2^3.3^2(2.3.5)} \\
+\xp{2^3.3^2(2^2)} & \xp{2^3.3^2(2^2.3)} & \xp{2^3.3^2(2^2.5)} & \xp{2^3.3^2(2^2.3.5)} \\
+\xp{2^4.3^2(1)} & \xp{2^4.3^2(3)} & \xp{2^4.3^2(5)} & \xp{2^4.3^2(3.5)} \\
+\xp{2^4.3^2(2)} & \xp{2^4.3^2(2.3)} & \xp{2^4.3^2(2.5)} & \xp{2^4.3^2(2.3.5)} \\
+\xp{2^5.3^2(1)} & \xp{2^5.3^2(3)} & \xp{2^5.3^2(5)} & \xp{2^5.3^2(3.5)} \\
+\hline
+\end{tabular}
+\end{center}
+
+\page[285]{243}\sect{22}Ex generibus porro VII, VIII et X sequentes habebuntur consonantiae.
+\par\medskip
+{\noindent
+\begin{tabular}[t]{@{}r@{}}
+\xp{3^3(1)} \\
+\xp{3^3(2)} \\
+\xp{3^3(2^2)} \\
+\xp{3^3(2^3)} \\
+\xp{3^3(2^4)} \\
+\xp{3^3(2^5)} \\
+\xp{2.3^3(1)} \\
+\xp{2.3^3(2)} \\
+\xp{2.3^3(2^2)} \\
+\xp{2.3^3(2^3)} \\
+\xp{2.3^3(2^4)} \\
+\xp{2^2.3^3(1)} \\
+\xp{2^2.3^3(2)} \\
+\xp{2^2.3^3(2^2)} \\
+\xp{2^2.3^3(2^3)} \\
+\xp{2^3.3^3(1)} \\
+\xp{2^3.3^3(2)} \\
+\xp{2^3.3^3(2^2)} \\
+\xp{2^4.3^3(1)} \\
+\xp{2^4.3^3(2)} \\
+\xp{2^5.3^3(1)} \\ \hline
+\end{tabular}\hfill
+\begin{tabular}[t]{@{}r@{}}
+\xp{3^3(5)} \\
+\xp{3^3(2.5)} \\
+\xp{3^3(2^2.5)} \\
+\xp{3^3(2^3.5)} \\
+\xp{3^3(2^4.5)} \\
+\xp{3^3(2^5.5)} \\
+\xp{2.3^3(5)} \\
+\xp{2.3^3(2.5)} \\
+\xp{2.3^3(2^2.5)} \\
+\xp{2.3^3(2^3.5)} \\
+\xp{2.3^3(2^4.5)} \\
+\xp{2^2.3^3(5)} \\
+\xp{2^2.3^3(2.5)} \\
+\xp{2^2.3^3(2^2.5)} \\
+\xp{2^2.3^3(2^3.5)} \\
+\xp{2^3.3^3(5)} \\
+\xp{2^3.3^3(2.5)} \\
+\xp{2^3.3^3(2^2.5)} \\
+\xp{2^4.3^3(5)} \\
+\xp{2^4.3^3(2.5)} \\
+\xp{2^5.3^3(5)} \\ \hline
+\end{tabular}\hfill
+\begin{tabular}[t]{@{}r@{}}
+\xp{3^2.5(1)} \\
+\xp{3^2.5(2)} \\
+\xp{3^2.5(2^2)} \\
+\xp{3^2.5(2^3)} \\
+\xp{3^2.5(2^4)} \\
+\xp{3^2.5(2^5)} \\
+\xp{2.3^2.5(1)} \\
+\xp{2.3^2.5(2)} \\
+\xp{2.3^2.5(2^2)} \\
+\xp{2.3^2.5(2^3)} \\
+\xp{2.3^2.5(2^4)} \\
+\xp{2^2.3^2.5(1)} \\
+\xp{2^2.3^2.5(2)} \\
+\xp{2^2.3^2.5(2^2)} \\
+\xp{2^2.3^2.5(2^3)} \\
+\xp{2^3.3^2.5(1)} \\
+\xp{2^3.3^2.5(2)} \\
+\xp{2^3.3^2.5(2^2)} \\ \hline
+\xp{3^2.5(3)} \\
+\xp{3^2.5(2.3)} \\
+\xp{3^2.5(2^2.3)} \\
+\xp{3^2.5(2^3.3)} \\
+\xp{3^2.5(2^4.3)} \\
+\xp{3^2.5(2^5.3)} \\ \hline
+\end{tabular}\hfill
+\begin{tabular}[t]{@{}r@{}}
+\xp{2.3^2.5(3)} \\
+\xp{2.3^2.5(2.3)} \\
+\xp{2.3^2.5(2^2.3)} \\
+\xp{2.3^2.5(2^3.3)} \\
+\xp{2.3^2.5(2^4.3)} \\
+\xp{2^2.3^2.5}$($\sic{2}$)$\note{Read (3).} \\
+\xp{2^2.3^2.5(2.3)} \\
+\xp{2^2.3^2.5(2^2.3)} \\
+\xp{2^2.3^2.5(2^3.3)} \\
+\xp{2^3.3^2.5(3)} \\
+\xp{2^3.3^2.5(2.3)} \\
+\xp{2^3.3^2.5(2^2.3)} \\ \hline
+\xp{3^3.5(1)} \\
+\xp{3^3.5(2)} \\
+\xp{3^3.5(2^2)} \\
+\xp{3^3.5(2^3)} \\
+\xp{3^3.5(2^4)} \\
+\xp{3^3.5(2^5)} \\
+\xp{2.3^3.5(1)} \\
+\xp{2.3^3.5(2)} \\
+\xp{2.3^3.5(2^2)} \\
+\xp{2.3^3.5(2^3)} \\
+\xp{2.3^3.5(2^4)} \\ \hline
+\end{tabular}\par}
+
+\page[286]{244}\sect{23}Si nunc hae consonantiae pro valore $\mathrm F=8$, quot quidem exprimi possunt ex tabula consonantiarum
+desumantur, prodibit sequens tam consonantiarum quam dissonantiarum copia.
+\par\medskip
+%F=8
+\ro{3\supplied{.}5(2)}{C:A:e1}
+\ro{3.5(2^2)}{c:a:e2}
+\ro{3.5(2^3)}{F:c1:a1}
+\ro{3.5(2^4)}{f:c2:a2}
+\ro{2.3.5(1)}{C:A:e:e1}
+\ro{2.3.5(2)}{C:A:c:a:e1:e2}
+\ro{2.3.5(2^2)}{F:c:a:c1:a1:e2}
+\ro{2.3.5(2^3)}{F:f:c1:a1:c2:a2}
+\ro{2.3.5(2^4)}{f:f1:c2:a2}\note{\nn{c3} is missing.}
+\ro{2^2.3.5(1)}{C:A:c:e:a:e1:e2}
+\ro{2^2.3.5(2)}{C:F:A:c:a:c1:e1:a1:e2}
+\ro{2^2.3.5(2^2)}{F:c:f:a:c1:a1:c2:e2:a2}
+\ro{2^2.3.5(2^3)}{F:f:c1:f1:a1:c2:a2}\note{\nn{c3} is missing, as in the table (p.~222), from which the line is taken.}
+\ro{2^3.3.5(1)}{C:F:A:c:e:a:c1:e1:a1:e2}
+\ro{2^3.3.5(2)}{C:F:A:c:f:a:c1:e1:a1:c2:e2:a2}
+\ro{2^3.3.5(2^2)}{F:c:f:a:c1:f1:a1:c2:e2:a2:c3}
+\ro{2^4.3.5(1)}{C:F:A:c:e:f:a:c1:e1:a1:c2:e2:a2}
+\ro{2^4.3.5(2)}{C:F:A:c:f:a:c1:e1:f1:a1:c2:e2:a2:c3}
+\ro{2^5.3.5(1)}{C:F:A:c:e:f:a:c1:e1:f1:a1:c2:e2:a2:c3}
+\trule\smallskip
+\ro{3.5(3)}{G:e:h1}
+\ro{3.5(2.3)}{C:g:e1:h2}
+\ro{3.5(2^2.3)}{c:g1:e2}
+\ro{2.3.5(3)}{C:G:e:g:e1:h1:h2}
+\page[287]{245}
+\ro{2.3.5(2.3)}{C:c:g:e1:g1:e2:h2}
+\ro{2.3.5(2^2.3)}{c:c1:g1:e2:g2}
+\ro{2^2.3.5(3)}{C:G:c:e:g:e1:g1:h1:e2:h2}
+\ro{2^2.3.5(2\supplied{.}3)}{C:c:g:c1:e1:g1:e2:g2:h2}
+\ro{2^2.3.5(2^2.3)}{c:c1:g1:e2:g2}\note{\nn{c2} is missing; compare p.~223.}
+\ro{2^3.3.5(3)}{C:G:c:e:g:c1:e1:g1:h1:e2:g2:h2}
+\ro{2^3.3.5(2.3)}{C:c:g:c1:e1:g1:c2:e2:g2:h2}
+\ro{2^4.3.5(3)}{C:G:c:e:g:c1:e1:g1:h1:c2:e2:g2:h2}
+\trule\smallskip
+\ro{3.5(3^2)}{G:d1:h1}
+\ro{3.5(2.3^2)}{g:d2:h2}
+\ro{2.3.5(3^2)}{G:g:d1:h1:d2:h2}
+\ro{2.3.5(2.3^2)}{g:g1:\sic{d1}:h2}\note{Read \nn{d2}.}
+\ro{2^2.3.5(3^2)}{G:g:d1:g1:h1:d2:h2}
+\ro{2^2.3.5(2.3^2)}{g:g1:d2:g2:h2}
+\ro{2^3.3.5(3^2)}{G:g:d1:g1:h1:d2:g2:h2}
+\trule\vspace{-6pt}\trule\smallskip
+\ro{3^2(2^3)}{F:c1:g2}
+\ro{2.3^2(2^2)}{F:c:c1:g1:g2}
+\ro{2.3^2(2^3)}{F:f:c1:c2:g2}
+\ro{2^2.3^2(2)}{C:F:c:g:c1:g1:g2}
+\ro{2^2.3^2(2^2)}{F:c:f:c1:g1:c2:g2}
+\ro{2^2.3^2(2^3)}{F:f:c1:f1:c2:g2:c3}
+\ro{2^3.3^2(1)}{C:F:G:c:g:c1:g1:g2}
+\ro{2^3.3^2(2)}{C:F:c:f:g:c1:g1:c2:g2}
+\ro{2^3.3^2(2^2)}{F:c:f:c1:f1:g1:c2:g2:c3}
+\ro{2^4.3^2(1)}{C:F:G:c:f:g:c1:g1:c2:g2}
+\ro{2^4.3^2(2)}{C:F:c:f:g:c1:f1:g1:c2:g2:c3}
+\ro{2^5.3^2(1)}{C:F:G:c:f:g:c1:f1:g1:c2:g2:c3}
+\trule\smallskip
+\page[288]{246}
+\ro{3^2(2.3)}{C:g:d2}
+\ro{2.3^2(3)}{C:G:g:d1:d2}
+\ro{2.3^2(2.3)}{C:c:g:g1:d2}
+\ro{2^2.3^2(3)}{C:G:c:g:d1:g1:d2}
+\ro{2^2.3^2(2.3)}{C:c:g:\sic{e1}:g1:d2:g2}\note{Read \nn{c1}.}
+\ro{2^3.3^2(3)}{C:G:c:g:c1:d1:g1:d2:g2}
+\ro{2^3.3^2(2.3)}{C:c:g:c1:g1:c2:d2:g2}
+\ro{2^4.3^2(3)}{C:G:c:g:c1:d1:g1:c2:d2:g2}
+\trule\smallskip
+\ro{3^2(2.5)}{A:e1:h2}
+\ro{2.3^2(5)}{A:e:e1:h1:h2}
+\ro{2.3^2(2.5)}{A:a:e1:e2:h2}
+\ro{2^2\supplied{.}3^2(5)}{A:e:a:e1:h1:e2:h2}
+\ro{2^2.3^2(2.5)}{A:a:e1:a1:e2:h2}
+\ro{2^3.3^2(5)}{A:e:a:e1:a1:h1:e2:h2}
+\ro{2^3.3^2(2.5)}{A:a:e1:a1:e2:a2:h2}
+\ro{2^4.3^2(5)}{A:e:a:e1:a1:h1:e2:a2:h2}
+\trule\smallskip
+\ro{2^2.3^3(2)}{C:F:c:g:c1:g1:d2:g2}
+\ro{2^3.3^3(1)}{C:F:G:c:g:c1:d1:g1:d2:g2}
+\ro{2^3.3^3(2)}{C:F:c:f:g:c1:g1:c2:d2:g2}
+\ro{2^4.3^3(1)}{C:F:G:c:f:g:c1:d1:g1:c2:d2:g2}
+\ro{2^4.3^3(2)}{C:F:c:f:g:c1:f1:g1:c2:d2:g2:c3}
+\ro{2^5.3^3(1)}{C:F:G:c:f:g:\sic{c}:d1:f1:g1:c2:d2:g2:c3}\note{The second \nn{c} should be \nn{c1}.}
+\trule\vspace{-6pt}\trule\smallskip
+\page[289]{247}
+\ro{3^2.5(2)}{C:A:g:e1:h2}
+\ro{3^2.5(2^2)}{c:a:g1:e2}
+\ro{3^2.5(2^3)}{F:c1:a1:g2}
+\ro{2.3^2.5(1)}{C:G:A:e:g:e1:h1:h2}
+\ro{2.3^2.5(2)}{C:A:c:g:a:e1:g1:e2:h2}
+\ro{2.3^2.5(2^2)}{F:c:a:c1:g1:a1:e2:g2}
+\ro{2.3^2.5(2^3)}{F:f:c1:a1:c2:g2:a2}
+\ro{2^2.3^2.5(1)}{C:G:A:c:e:g:a:e1:g1:h1:e2:h2}
+\ro{2^2.3^2.5(2)}{C:F:A:c:g:a:c1:e1:g1:a1:e2:g2:h2}
+\ro{2^2.3^2.5(2^2)}{F:c:f:a:c1:g1:a1:c2:e2:g2:a2}
+\ro{2^2.3^2.5(2^3)}{F:f:c1:f1:a1:c2:g2:a2:c3}
+\ro{2^3.3^2.5(1)}{C:F:G:A:c:e:g:a:c1:e1:g1:a1:h1:e2:g2:h2}
+\ro{2^3.3^2.5(2)}{C:F:A:c:f:g:a:c1:e1:g1:a1:c2:e2:g2:a2:h2}
+\ro{2^3.3^2\supplied{.}5(2^2)}{F:c:f:a:c1:f1:g1:a1:c2:e2:g2:a2:c3}
+\trule\smallskip
+\ro{3^2.5(3)}{G:e:d1:h1}
+\ro{3^2.5(2.3)}{C:g:e1:d2:h2}
+\ro{2.3^2.5(3)}{C:G:e:g:d1:e1:h1:d2:h2}
+\ro{2.3^2.5(2.3)}{C:c:g:e1:g1:d2:e2:h2}
+\ro{2^2.3^2.5(3)}{C:G:c:\sic{e:e}:g:d1:e1:g1:h1:d2:e2:h2}\note{\nn{e} is printed twice.}
+\ro{\sic{2}.3^2.5(2.3)}{C:c:g:c1:e1:g1:d2:e2:g2:h2}\note{Read $2^2$.}
+\ro{2^3.3^2.5(3)}{C:G:c:e:g:c1:d1:e1:g1:h1:d2:e2:g2:h2}
+\ro{2^3.3^2.5(2.3)}{C:c:g:c1:e1:g1:c2:d2:e2:g2:h2}
+\trule\vspace{-6pt}\trule\smallskip
+\ro{3^3.5(2)}{C:A:g:e1:d2:h2}
+\ro{2.3^3.5(1)}{C:G:A:e:g:d1:e1:h1:d2:h2}
+\ro{2.3^3.5(2)}{C:A:c:g:a:e1:g1:d2:e2:h2}
+\trule\vspace{-6pt}\trule
+
+\page[290]{248}\sect{24}En igitur ingentem tam consonantiarum quam dissonantiarum, prout quidem musici loqui solent, copiam, quibus in
+hoc solo systemate vti licet; consonantiarum vero numerus multo adhuc fit maior, si etiam consonantiae trium priorum generum
+adhibeantur, quas in hac recensione omisimus. Ex hoc ergo summa varietas compositionum, quae in vnico systemate exhiberi possunt,
+abunde intelligitur; maior vero etiam varietas locum habebit in systematibus magis compositis, quae scilicet magis compositos habeant
+exponentes, quemadmodum reliqua systemata eodem modo euoluenti facile patebit.
+
+\sect{25}Post talem autem consonantiarum et dissonantiarum in dato systemate enumerationem non difficile erit compositionem in eo
+systemate exhibere, consonantiis et dissonantiis pro lubitu inter se commiscendis. Suauitati vero maxime consuletur, si successiones
+consonantiarum nimis durae euitentur, quarum scilicet exponentes parum sint simpliciores ipso systematis exponente: id quod praecipue
+in iis systematibus erit tenendum, quorum exponentes sunt admodum compositi.
+
+\sect{26}Cum autem musica varietate maxime delectetur, consultum erit consonantias plurimum permutare neque plures affines successiue
+collocare; cuiusmodi sunt eae, quarum exponentes et indices non nisi binarii potestatibus inter se differunt. Obtinebitur autem hoc,
+si nusquam tres pluresue consonantiae successiue ponantur, quarum successionis exponens multum ab exponente systematis discrepet. Hoc
+etiam requirit natura systematis ipsa; nisi enim in quauis compositionis parte totius systematis expo\page[291]{249}nens contineretur,
+compositio facile in systema simplicius delapsa videri posset.
+
+\sect{27}Quod autem hic de qualibet compositionis parte est monitum, id in prima parte potissimum est obseruandum, quo auditor mox ex
+prima parte systematis exponentem cognoscat. Statim ergo ab initio tales constituendae erunt consonantiae, quarum coniunctim sumtarum
+exponens exhauriat ipsum systematis exponentem. Haecque eadem regula maxime quoque in compositionis vltima parte est tenenda, quo ex
+ipso fine intelligatur, ex quonam systemate compositio sit facta.
+
+\sect{28}Regulam hanc musici hodierni etiam in suis operibus vbique sollicite obseruant, dum suas clausulas finales ita instituunt, vt
+ex iis totius systematis exponens, quo in extrema saltem parte sunt vsi, percipi queat. Ad hoc clarius ostendendum iuuabit clausulam
+finalem in systemate ante euoluto, cuius exponens erat $2^5\cdot 3^3\cdot 5$ et $\mathrm F=8$, quod quidem ad musicorum modum C durum
+refertur, more recepto adornatam considerasse. Patet autem, nisi in secunda consonantia sonus \nn{f1}, qui est septima ad bassum G,
+adesset, exponentes harum trium consonantiarum successiuarum futuros esse $2^3\cdot 3^2\,(2\cdot 3)$: $2^2\cdot 3\cdot 5\,(3^2)$:
+$2^3\cdot 3\cdot 5\,(2\cdot 3)$ Foret ergo harum consonantiarum coniunctim consideratarum exponens communis $2^4\cdot 3^2\cdot 5$, ob
+indices omnes per 3 diuisibiles, qui vtique multo simplicior esset exponente systematis $2^5\cdot 3^3\cdot 5$.
+\figureplace{printed beside the last lines: two staves of five lines joined by a brace, with a double bar at the end. Upper staff, C clef
+on the lowest line, three chords in minims: \nn{g1:c2:d2}; \nn{f1:g1:h1:d2}; \nn{e1:g1:c2}. Lower staff, F clef on the second line from the top, three
+minims: \nn{g}; G; \nn{c}. Between the staves the figures 5 over 4 at the first chord, 7 over 3 at the second.}
+\noindent Hanc \page[292]{250}ob rem ad regulam datam congrue sonus \nn{f1} cuius exponens est $2^5$ intermiscetur, quo totius
+clausulae exponens prodeat $2^5\cdot 3^3\cdot 5$, atque auditus per hanc clausulam tota systematis indole et natura impleatur.
+
+\sect{29}Interim tamen haec licentia musicorum nimis audax regulisque harmoniae hactenus stabilitis contraria videri posset, cum solius
+mediae consonantiae exponens adiecto sono \nn{f1} fiat $2^5\cdot 3^3\cdot 5$, atque adeo ad gradum 16 pertineat, quod vix tolerari
+potest. Sed praeterquam quod ratio huius iam sit indicata, alio insuper nititur fundamento, quod circa dissonantias a musicis
+obseruari solet, atque a nobis hactenus nondum est tactum. Hucusque enim tantum consonantias principales, quarum quaeque per se
+consideratur, tractauimus, minus principales autem nondum attigimus.
+
+\sect{30}Discrimen autem hoc potissimum ex natura tactus ortum habet, cuius aliae partes principales censentur aliae minus
+principales, quae posteriores consonantiis minus principalibus replentur. Tales igitur consonantiae multis gradibus principales
+superare possunt, sine vllo harmoniae damno, dum modo cum ratione adhibeantur: neque enim in iis tam gradus suauitatis quam connexio
+consonantiarum principalium spectatur.
+
+\sect{31}Fit autem connexio haec inter binos sonos consonantiarum principalium mediis interpolandis; vt si inter sonos \nn{g1} et
+\nn{e1} medius \nn{f1} inseritur, et cum priore consonantia adhuc coniungitur, quemadmodum etiam in exemplo allato est factum. Tales
+sonorum insertiones, qui proprie ad consonantias non pertinent, transitus gratia fi\page[293]{251}unt, atque ideo etiam tolerantur.
+Deinde quoque in diminutionibus notarum musicarum frequenter soni in consonantiis non contenti adhibentur, quibus tamen harmonia non
+turbatur.
+
+\sect{32}Quanquam autem ratio horum sonorum ad compositionem ligatam et floridam pertinet, tamen hic obiter notari conuenit, eiusmodi
+sonos insertos in systemate contentos esse, atque in locis tactus minus principalibus adhiberi debere. Quod autem iis harmonia non
+turbetur, ratio est, quia in systemate continentur, iisque idea systematis auditui continuo plenius, quam per solas consonantias
+fieret, repraesentatur. Ipsae vero regulae, quas in hoc negotio obseruari oportet, a musicis abunde sunt expositae.
+
+\page[294]{252}
+\chap{CAPVT DECIMVM QVARTVM.}{DE\\[2pt]MODORVM ET SYSTEMATVM\\[2pt]{\large PERMVTATIONE.}}
+
+\sect{1}QVantumuis etiam multiplex sit varietas, quae in vnico systemate locum habet, tamen si idem systema diutius retineatur,
+fastidium potius quam delectationem pariat necesse est. Cum enim musica tam varietatem quam suauitatem in sonis et consonantiis
+requirat, saepius obiectum auditus permutandum est. Quemadmodum igitur per compositionem in capite praecedente traditam exponens
+systematis auditui repraesentatur, ita cum is iam satis fuerit perspectus, ad aliud systema transitus fieri debebit.
+
+\sect{2}Mutatio autem haec plurimis modis fieri potest; primo enim systema solum varias mutationes admittit, manentibus modo eiusque
+specie inuariatis. Deinde sensibilior fiet mutatio, si in aliam speciem modi vel alium etiam modum transitus fiat; cuiusmodi
+mutationes ex superiori tabula modorum et systematum abunde colligi possunt. Praeterea vero ipsi modi atque adeo etiam singulae eorum
+species et systemata plures admittunt variationes in tabula data non exhibitas, quae oriuntur si indices cum exponentibus coniungantur;
+vnde maxima varietas in musicam inducitur.
+
+\page[295]{253}\sect{3}Quemadmodum enim diuersarum consonantiarum comparatio inter se non per solos exponentes sed etiam per indices
+instituitur, ita etiam idem modus diuersis indicibus adiungendis diuersas formas induit, quae in tabula superioris capitis non sunt
+expressae, vbi perpetuo vnitas indicum locum tenet. Hic igitur vbi diuersos modos diuersaque systemata inter se comparare atque
+transitiones ex aliis in alia exponere instituimus, ad exponentem cuiusque modi et systematis indicem annectemus.
+
+\sect{4}Quo autem intelligatur, quomodo compositio in systemate, cuius exponens cum indice est coniunctus, fieri debeat, ab indicibus
+qui sunt binarii potestates ordiemur, sit igitur E $(2^n)$ exponens systematis, pro quo est $\mathrm F=2^m$; manifestum est
+compositionem pro exponente E fieri posse, eamque tum $n$ octauis acutiorem reddi debere. Hoc autem cum pluribus incommodis sit
+obnoxium, compositio fiat in systemate exponentis E pro valore $\mathrm F=2^{m-n}$; quae pariter ad propositum systema pertinebit.
+
+\sect{5}Si autem index non fuerit potestas binarii, sed quiuis alius numerus $p$, compositio in systemate cuius exponens est E $(p)$
+pro casu $\mathrm F=2^m$ fiet, componendo in systemate exponentis E, tumque singulos sonos interuallo $1:p$ eleuando. Cum autem hoc
+modo plerumque ad sonos nimis acutos perueniatur, sumatur potentia binarii ipsi $p$ proxima, quae sit $2^k$, atque compositio fiat in
+systemate exponentis E $(2^k)$ secundum casum priorem, quo facto tota compositio transponatur interuallo $2^k:p$. Hac itaque ratione
+secundum praecepta praecedentis capitis in quolibet systemate, cuius exponens cum indice est coniunctus, compositio musica formari
+poterit.
+
+\page[296]{254}\sect{6}Si igitur opus musicum ex pluribus partibus constet, quarum quaeque ad peculiare systema referatur, tum ante
+omnia exponens totius operis musici est considerandus, qui est minimus communis diuiduus omnium exponentium systematum, quae vsurpantur.
+Ex hoc itaque exponente pro lubitu assumto ipsa systemata eorumque exponentes vicissim deducentur, pari modo, quo ante ex exponente
+systematis singularum consonantiarum exponentes sunt deriuati.
+
+\sect{7}Electo autem pro arbitrio exponente, quo integrum opus musicum componendum contineatur, simul quoque potestatem binarii
+determinatam esse oportet, qua sonus F indicatur; quaeque in omnibus systematibus inuariata manere debet. Neque tamen ideo ea systemata
+sola, in quibus F eadem binarii potestate designatur, in tali opere musico locum inueniunt; sed praeter ea etiam omnia illa, in quibus
+valor ipsius F est minor. Accidit autem hoc propter indices cum exponentibus systematum coniunctos, qui, si pares fuerint, ad systemata
+reducuntur, in quibus minores binarii potestates sonum F exprimunt; quemadmodum ex ante tradita ratione componendi in systematibus,
+quorum exponentes cum indicibus sunt coniuncti, intelligitur.
+
+\sect{8}Antequam autem ipsa systemata, quae in operis musici exponente continentur, definiantur, modos in eo exponente contentos
+enumerari conuenit. Non solum vero ipsi modi in se spectati, quatenus exponentibus exhibentur, sunt recensendi, sed singulae etiam
+eiusdem modi variationes, quae per indices indicantur. Ex mo\page[297]{255}dis porro deriuabuntur species, quae simul ob valorem ipsius
+F datum, systemata praebent, pro quorum quolibet compositio, prout iam est praeceptum, instituenda est.
+
+\sect{9}Modi vero, si simpliciores excipiantur, praecipue sunt duo exponentibus $2^n\cdot 3^3\cdot 5$ et $2^n\cdot 3^2\cdot 5^2$
+expressi; nam ille modus, cuius exponens est $2^n\cdot 3^3\cdot 5^2$, ex his duobus compositus est censendus. Horum modorum prior
+$2^n\cdot 3^3\cdot 5$, a musicis modus durus, posterior vero $2^n\cdot 3^2\cdot 5^2$ modus mollis appellatur; hisce fere solis musici
+in suis operibus vtuntur. Vterque autem horum modorum plures variationes indicibus adiungendis complectitur, quae a musicis peculiares
+denominationes obtinuerunt, quas ex subiuncta tabella videre licet.
+\begin{center}
+\textit{Modi Duri.}\\*[4pt]
+\begin{tabular}{l@{\qquad\qquad}l}
+$2^n\cdot 3^3\cdot 5\,(2^m)$ & Modus C durus. \\
+$2^n\cdot 3^3\cdot 5\,(2^m\cdot 3)$ & Modus G durus. \\
+$2^n\cdot 3^3\cdot 5\,(2^m\cdot 5)$ & Modus E durus. \\
+$2^n\cdot 3^3\cdot 5\,(2^m\cdot 3^2)$ & Modus D durus. \\
+$2^n\cdot 3^3\cdot 5\,(2^m\cdot 3\cdot 5)$ & Modus H durus. \\
+$2^n\cdot 3^3\cdot 5\,(2^m\cdot 3^3)$ & Modus A durus. \\
+$2^n\cdot 3^3\cdot 5\,(2^m\cdot 3^2\cdot 5)$ & Modus F\textit{s} durus. \\
+$2^n\cdot 3^3\cdot 5\,(2^m\cdot 3^4)$ & Modus E durus. \\
+$2^n\cdot 3^3\cdot 5\,(2^m\cdot 3^3\cdot 5)$ & Modus C\textit{s} durus. \\
+$2^n\cdot 3^3\cdot 5\,(2^m\cdot 3^4\cdot 5)$ & Modus G\textit{s} durus.
+\end{tabular}\\[8pt]
+\textit{Modi molles.}\\[4pt]
+\begin{tabular}{l@{\qquad\qquad}l}
+$2^n\cdot 3^2\cdot 5^2\,(2^m)$ & Modus A mollis. \\
+$2^n\cdot 3^2\cdot 5^2\,(2^m\cdot 3)$ & Modus E mollis. \\
+\end{tabular}
+\end{center}
+\begin{center}
+\page[298]{256}\begin{tabular}{l@{\qquad\qquad}l}
+$2^n\cdot 3^2\cdot 5^2\,(2^m\cdot 3^2)$ & Modus H mollis. \\
+$2^n\cdot 3^2\cdot 5^2\,(2^m\cdot 3^3)$ & Modus F\textit{s} mollis. \\
+$2^n\cdot 3^2\cdot 5^2\,(2^m\cdot 3^4)$ & Modus C\textit{s} mollis. \\
+$2^n\cdot 3^2\cdot 5^2\,(2^m\cdot 3^5)$ & Modus G\textit{s} mollis.
+\end{tabular}
+\end{center}
+
+\sect{10}Hic eas tantum modorum variationes recensuimus, quae in exponente $2^n\cdot 3^7\cdot 5^2$ continentur, ad quem genus
+diatonico-chromaticum nunc vsu receptum satis commode et sine notabili harmoniae detrimento adhiberi posse adnotauimus. Ideo autem haec
+nomina istis modorum variationibus tribuimus; quia pleraque cuiusque horum modorum systemata eos ipsos sonos complectuntur, qui a
+musicis ambitus modorum nominatorum constituere censentur. Ita qui modi $2^n\cdot 3^3\cdot 5\,(2^m)$ pleraque systemata in tabula
+exposita contemplatur, deprehendet, iis ambitum modi C duri a musicis ita vocati contineri; pariterque modum
+$2^n\cdot 3^2\cdot 5^2\,(2^m)$ cum ambitu modi A mollis congruere.
+
+\sect{11}Quo igitur appareat, cuius modi binorum horum modorum variationes in quolibet opere musico locum inueniant, exponentes, qui
+ad integra opera musica exprimenda accipi possunt, consideremus, quos exponentem $2^n\cdot 3^7\cdot 5^2$ generis diatonico-chromatici
+latiori sensu accepti non superare debere, iam supra ostendimus. Erit itaque $2^n\cdot 3^3\cdot 5^2$ simplicissimus
+exponens,\note{One expects $2^k\cdot 3^3\cdot 5^2$, as in §§. 13 and 14: the next page speaks of $m+n$ not greater than $k$.} ex quo opera musica, in quibus quidem modorum variationes insunt, componi possunt; hincque sequentes quatuor modos in se
+complectitur.
+\begin{center}
+\page[299]{257}\begin{tabular}{l@{\qquad\qquad}l}
+$2^n\cdot 3^3\cdot 5\,(2^m)$ & Modus C durus. \\
+$2^n\cdot 3^3\cdot 5\,(2^m\cdot 5)$ & Modus E durus. \\
+$2^n\cdot 3^2\cdot 5^2\,(2^m)$ & Modus A mollis. \\
+$2^n\cdot 3^2\cdot 5^2\,(2^m\cdot 3)$ & Modus E mollis.
+\end{tabular}
+\end{center}
+Species vero omnes horum modorum eorumque variationum prodibunt, si loco $n$ et $m$ successiue singuli numeri integri substituantur,
+quae aggregatum $m+n$ non maius reddant quam $k$.
+
+\sect{12}In huius ergo generis operibus musicis iam summa varietas in permutandis systematibus inter se locum habere potest, vt vix
+opus esse videatur, opera musica magis compositorum exponentium requirere. Praeterquam enim, quod sufficiens varietas in hoc exponente
+contineatur, omnibus etiam huiusmodi operibus genus diatonico-chromaticum receptum apprime congruit, sine vlla aberratione, secus ac
+contingit in operibus magis compositis. A musicis etiam hodiernis horum modorum permutatio frequenter adhibetur, in quorum operibus
+solennes sunt transitus ex modo E duro in E mollem, ex hocque in C durum et A mollem et vicissim.
+
+\sect{13}Hoc genus operum musicorum, quod vti est simplicissimum, ita perfectissimum spectari meretur: sequitur hoc cuius exponens est
+$2^k\cdot 3^4\cdot 5^2$, in quo omnes modorum et systematum permutationes comprehenduntur, quae quidem a musicis plerumque adhiberi
+solent; ita vt in hoc exponente fere omnia opera musica contineantur\sic{.}\note{A comma was meant.} si scilicet debito modo
+transponantur. Non enim, qui opera musica ad hanc normam examinare cupit, ipsos mo\page[300]{258}dos per se permutatos consideret, sed
+eorum relationem mutuam, quam cum mutua relatione modorum hic \sic{exhibitornm}\note{Read exhibitorum.} conferat.
+
+\sect{14}Complectitur autem iste exponens $2^k\cdot 3^4\cdot 5^2$ in se sequentes septem modorum duri et mollis variationes.
+\begin{center}
+\begin{tabular}{l@{\qquad\qquad}l}
+$2^n\cdot 3^3\cdot 5\,(2^m)$ & Modus C durus \\
+$2^n\cdot 3^3\cdot 5\,(2^m\cdot 3)$ & Modus G durus \\
+$2^n\cdot 3^3\cdot 5\,(2^m\cdot 5)$ & Modus E durus \\
+$2^n\cdot 3^3\cdot 5\,(2^m\cdot 3\cdot 5)$ & Modus H durus \\
+$2^n\cdot 3^2\cdot 5^2\,(2^m)$ & Modus A mollis \\
+$2^n\cdot 3^2\cdot 5^2\,(2^m\cdot 3)$ & Modus E mollis \\
+$2^n\cdot 3^2\cdot 5^2\,(2^m\cdot 3^2)$ & Modus H mollis
+\end{tabular}
+\end{center}
+Qui nunc contempletur, quanta specierum et systematum copia in his modis contineatur, summam varietatem in hoc genere non solum
+admirabitur, sed etiam agnoscet, alias modorum permutationes a musicis nequidem vsurpari; ita vt superfluum foret exponentes magis
+compositos considerare.
+
+\sect{15}Enumeratis autem variis modis et systematibus, quibus in componendo integro opere musico vti licet, exponendum est, quinam
+modi commodissime inter se permutentur, et quomodo transitus ex vno modo in alium fieri debeat. Quemadmodum enim in eodem modo non
+licet omnes consonantias eo pertinentes promiscue inter se coniungere, sed eas tantum, quae sibi sunt affines atque successiones gratas
+efficiant; ita simili modo in compositione variorum modorum transitus inter ipsos gratus esse debet.
+
+\page[301]{259}\sect{16}Hinc intelligitur binos modos se inuicem subsequentes ita esse oportere comparatos, vt vnam pluresue
+consonantias inter se habeant communes. Quando enim ad talem consonantiam, quae vtrique modo communis est, peruenitur, tum commode
+prior modus finiri, posterior vero inchoari poterit, neque saltus seu lacuna intolerabilis hoc pacto sentietur. Praeterea etiam pausa
+interposita, vel principali operis parte finita nouus modus incipi potest; tum enim pausa consonantiae communis locum implere censetur.
+
+\sect{17}Cum igitur triades harmonicae, quae exponente $2^n\cdot 3\cdot 5$ continentur, a musicis sint potissimum receptae, quarum
+successione opera musica constant; videndum est, quinam modi communes habeant eius modi consonantias, quinamque minus, quo perspiciatur,
+in quos nam modos ex modo dato transitus fieri queat. Negligemus autem in hac disquisitione breuitatis gratia binarii potestates, tam in
+exponentibus quam indicibus, quia iis tantum species variantur.
+\begin{center}
+\triad{2^n.3^3.5(2^m)}{C durus}{3.5(1):3.5(3):3.5(3^2)}
+\triad{2^n.3^3.5(2^m.3)}{G durus}{3.5(3):3.5(3^2):3.5(3^3)}
+\page[302]{260}
+\triad{2^n.3^3.5(2^m.5)}{E durus}{3.5(5):3.5(3.5):3.5(3^2.5)}
+\triad{2^n.3^3.5(2^m.3.5)}{H durus}{3.5(3.5):3.5(3^2.5):3.5(3^3.5)}
+\triad{2^n.3^2.5^2(2^m)}{A mollis}{3.5(1):3.5(3):3.5(5):3.5(3.5)}
+\triad{2^n.3^2.5^2(2^m.3)}{E mollis}{3.5(3):3.5(3^2):3.5(3.5):3.5(3^2.5)}
+\triad{2^n.3^2.5^2(2^m.3^2)}{H mollis}{3.5(3^2):3.5(3^3):3.5(3^2.5):3.5(3^3.5)}
+\end{center}
+
+\sect{18}His inter se comparatis patebit primo ex modo C duro facile esse in modum G durum transire, atque vicissim, cum duas habeant
+triades communes scilicet $3\cdot 5\,(3)$ et $3\cdot 5\,(3^2)$: secundo ex modo C duro neque in modum E durum neque H durum transitum
+dari, neque vicissim, cum nulla adsit consonantia communis. Tertio facilis erit quoque transitus ex modo C duro in modum A mollem, quia
+duae consonantiae $3\cdot 5\,(1)$ et $3\cdot 5\,(3)$ vtrique sunt communes. Quarto aeque facilis erit transitus ex modo C duro in
+\page[303]{261}E mollem, quia etiam duae triades $3\cdot 5\,(3)$ et $3\cdot 5\,(3^2)$ ipsis sunt communes. Quinto intelligitur
+transitum ex modo C duro in H mollem difficiliorem esse, cum vnica tantum consonantia communis nempe $3\cdot 5\,(3^2)$ inter eos
+intercedat.
+
+\sect{19}Similiter quod ad modum G durum attinet, perspicitur primo ex eo neque in modum E durum, neque H durum transitum dari, ob
+nullam consonantiam communem. Secundo difficilem esse transitum ex modo G duro in A mollem, ob vnicam consonantiam $3\cdot 5\,(3)$
+vtrique communem. At tertio transitus facilis euadet ex modo G duro in E et H molles, ob duas vtrinque consonantias communes. Modus porro
+E durus facilem habet transitum in modum H durum, pariter quoque in modos A et E molles; quia vbique duae consonantiae sunt communes:
+difficilis vero erit transitus ex modo E duro in modum H mollem propter vnicam consonantiam communem.
+
+\sect{20}Ex modo autem H duro difficilis admodum est transitus in modum A mollem tam ob vnicam consonantiam communem, quam ob systemata
+nimis diuersa, quorum ratio mox fusius exponetur. At in modos E et H molles facilius ex modo H duro transibitur, ob duas consonantias
+communes. Porro facilis est transitus ex modo A molli in E mollem, nullus vero in modum H mollem: facilis denique habebitur transitus ex
+modo E molli in H mollem. Haec ve\page[304]{262}ro omnia vno conspectu in tabula hac repraesentantur:
+\begin{center}
+\small
+\begin{tabular}{r|c|c|c|c|c|c|c}
+ & C dur. & G dur. & E dur. & H dur. & A moll. & E moll. & H moll. \\ \hline
+C dur. & --- & facilis & nullus & nullus & facilis & facilis & difficilis \\ \hline
+G dur. & facilis & --- & nullus & nullus & difficilis & facilis & facilis \\ \hline
+E dur. & nullus & nullus & --- & facilis & facilis & facilis & difficilis \\ \hline
+H dur. & nullus & nullus & facilis & --- & difficilis & facilis & facilis \\ \hline
+A moll. & facilis & difficilis & facilis & difficilis & --- & facilis & nullus \\ \hline
+E moll. & facilis & facilis & facilis & facilis & facilis & --- & facilis \\ \hline
+H moll. & difficilis & facilis & difficilis & facilis & nullus & facilis & --- \\ \hline
+\end{tabular}
+\end{center}
+Perspicuum ergo est ex modo E molli in omnes reliquos transitum esse facilem.
+
+\sect{21}Hinc autem tantum intelligitur quotnam eiusdem generis consonantiarum variationes bini modi habeant communes, vnde quidem satis
+tuto iudicium de transitu ex alio modo in alium formari potest. Verum si accidat, vt duo modi etiamsi consonantiarum genera habeant
+communia, tamen species communes non admittant, tum superius iudicium cessare debebit. Hanc ob rem non solum modi in genere vt hic
+fecimus, sed ipsorum species et systemata sunt consideranda, quo pateat vtrum in iis consonantiae eaedem locum habeant. Hocque facto
+demum concludatur quales transitus admittantur et quomodo.
+
+\page[305]{263}\sect{22}Qui haec omnia cum musicorum hodiernorum ratione componendi ipsorumque operibus conferre dignabitur, eo maiorem
+congruentiam deprehendet, quo plus studii in comparationem impendet. Quamobrem non dubito, quin haec nostra de musica theoria expertis
+artificibus occasionem sit praebitura hanc scientiam ope verae theoriae etiamnum ignoratae ad maiorem perfectionis gradum euehendi.
+\begin{center}
+{\large F I N I S.}
+\end{center}
+\trule\vspace{-6pt}\trule
+\end{document}

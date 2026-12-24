@@ -1,0 +1,2604 @@
+% Transcription — Leonhard Euler, E66, « Theoria motuum planetarum et cometarum », Berolini, sumtibus Ambrosii Haude
+% (1744), part 02: pp. 95–188 with the tables, the plates and the final Nota.
+% From the scan of the original printing: Internet Archive (archives/E066-ia.pdf, 202 PDF pages). PDF p. n = p. n-4 up to
+% p. 184, p. n-10 for pp. 185–188; PDF p. 189 is blank, 190–194 hold the plates Tab. I–III and the « Tabula ad Additamentum ».
+% The number of p. 135 is printed 153, and that of p. 188 is 187 again.
+% Metadata: https://scholarlycommons.pacific.edu/euler-works/66/ (Berlin: Ambrosius Haude, pp. 1–188; Opera Omnia, Series 2,
+% Volume 28, pp. 105–251, given there and not checked).
+% Pass: Claude, 2026-12-24 — first pass, unchecked against the scan by a human.
+% Normalised: long s; words broken across lines and pages joined; the capitals of points and quantities in italics; the two
+% forms of beta set alike; some formulas of the running text set as displays. Signatures, catchwords and vignettes are not
+% transcribed. The computations in columns keep the lines and rules of the print.
+% Old handwriting, ink strokes and spots are left out. Characters hidden by them: \uncertain, \ill (pp. 178–180, 187).
+% \supplied: a comma or letter wanting in the print, pp. 131, 146, 167, 171.
+% Plates: only the figures cited in these pages are described; the right part of Tab. I (Fig. 8) is cut off in the scan.
+% Pages 173–180 and 188 were typed from notes taken earlier on the images, not with the image open; they were then compared
+% with the images word by word and number by number. The other pages were typed with the image open.
+% Second reading: every page 95–188, text, formulas and numbers, with the scan image reopened beside the text.
+% Checked by computation: the columns of pp. 104–128 and 157–176, line by line; the equations of pp. 130–133 and their
+% elimination; the formulas of pp. 141–151; the whole of the table pp. 181–187, values and differences. The observations of
+% Cassini (pp. 137–138) and those of 1742 (pp. 178–180) were compared with a fitted orbit only, which would not show an error
+% of a few minutes; the first place of 1742 is 1° 24' off in latitude, and is so printed.
+% Not checked: the Opera Omnia text; the observations and places of the Sun against their sources.
+% Slips that seem Euler's own (or his computer's), each in a note at its place:
+% – p. 112: 45°56'30.7" less 45° is taken as 0°46'30.7"; hypothesis A is wrong from there on. Redone: a = 23367, b = 46360,
+%   a period of about 56 years, not 41 (p. 127).
+% – pp. 118, 121, 123, 155, 166: the term -(2/3)nt^3 is missing in the series for the time (as in part 01); the times of
+%   p. 121 should be 42,710 and 43,257 days, not 43,205 and 43,355.
+% – p. 128: 0,2327 of a day is 5h35', not 5h45'; the date of the ascending node is taken from the parabola.
+% – pp. 130–133: some coefficients (483 for about 1483; 1233 for about 1900; -1817 for about -700), and slips in the
+%   elimination. The six equations as printed give beta = +67,5, an ellipse, not the hyperbola of p. 133; and the node there
+%   should be 1s14°18', not 1s17°41'.
+% – p. 159: log CP in hypothesis I is 4,457603, not 4,458603; p. 162: log 15412 is 4,187859, not 4,187159; p. 167: x is
+%   -2'54", not -3'54". They nearly compensate in the final orbit, p. 169.
+% – Table, pp. 181–187: the values or logarithms for 3°, 18°, 34°, 108°, 134°, 176° and 177° are wrong beyond the last places.
+% Misprints with \sic and a note: pp. 101, 102, 104, 110, 111, 113, 114, 125, 127, 131, 132, 137, 145, 146, 148–152, 154,
+% 155, 159–162, 164–168, 170, 174–176, 182–185.
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\enestrom{66}
+\worktitle{Theoria motuum planetarum et cometarum}
+\source{Theoria motuum planetarum et cometarum, Berolini, sumtibus Ambrosii Haude, 1744, part 02}
+\pages{95}{188}
+\newcommand{\head}[2]{\begin{center}{\Large #1}\\[3pt]{\large #2}\end{center}}
+\newcommand{\marg}[1]{\note{In the margin: #1}}
+% The tables of the calculation: a column of labels, then the hypotheses; \hr is the rule under the numbers.
+\usepackage{array}
+\setlength{\extrarowheight}{1.5pt}
+\newenvironment{calc}[1][r|r]{\[\begin{array}{r|#1}}{\end{array}\calcnote\gdef\calcnote{}\]\ignorespacesafterend}
+% \after{…}, written after \begin{calc}, puts a note at the end of the display
+\newcommand{\calcnote}{}
+\newcommand{\after}[1]{\gdef\calcnote{#1}}
+\newcommand{\hr}{\cline{2-3}}
+\newcommand{\hrt}{\cline{2-4}}
+\newcommand{\two}[2]{\begin{array}{@{}r@{}}#1\\#2\end{array}}
+\newcommand{\T}[1]{\text{#1}}
+\newcommand{\brac}[1]{\left\{\begin{array}{@{}r@{}}#1\end{array}\right.}
+% \room{…} asks for a new page unless so much of it is left, before a page mark followed by a large table
+\newcommand{\room}[1]{\par\penalty-100\begingroup\dimen0=#1\relax\dimen1=\pagegoal\advance\dimen1-\pagetotal
+  \ifdim\dimen0>\dimen1\ifdim\dimen1>0pt\vfil\break\fi\fi\endgroup}
+\raggedbottom\vfuzz=1pt
+\allowdisplaybreaks
+\emergencystretch=2.5em
+\begin{document}
+% The first syllable of this page ends the word « secundum », which is typed in part 01.
+\page[99]{95}\noindent methodum, quam in superiore dissertatione de Cometa A.~1742. tradidi, ulterius corrigi, atque cum
+accuratissimæ observationes per satis longum temporis spatium suppetant, fere ad eum perfectionis gradum perduci, ut axis
+transversus ejus orbitæ definiri, atque adeo ejus tempus revolutionis assignari queat. Quem laborem aliis relinquens interim ex hac
+cometæ orbita inventa, tanquam esset vera, tempus periodicum investigabo. Cum igitur sit
+\[\begin{array}{r@{\;=\;}r}
+\text{Distantia perihelii a sole }a&656,4525\\
+\text{erit }2a&1312,9050\\
+\text{subtrahatur }b&1312,7650\\ \cline{2-2}
+\text{erit }2a-b&0,1400\\ \cline{2-2}
+\text{At est }la&2,8172032\\ \cline{2-2}
+\text{unde }laa&5,6344064\\
+\text{subtr. }l(2a-b)&9,1461280\\ \cline{2-2}
+l\text{ semi-axis transversi}&6,4882784\\
+\text{addatur semissis}&3,2441392\\ \cline{2-2}
+\multicolumn{1}{r}{}&9,7324176\\
+\text{subtrahatur }lc\surd c&7,5000000\\ \cline{2-2}
+\multicolumn{1}{r}{}&2,2324176\\ \cline{2-2}
+\text{Unde erit tempus periodicum}&170,77\text{ annorum.}
+\end{array}\]
+Reverteretur itaque iste cometa ad perihelium post annos centenos \& septuaginta; \& quamvis exiguum discrimen in valore $2a-b$
+vehementer hoc tempus immutare possit, tamen non adeo a veritate aberrabit. Neque enim contra hanc reversionem quicquam valet
+objectio, quod idem cometa annis 170 antea non sit observatus, neque in Tabula Halleji unquam ante ullus sit observatus, qui cum hoc
+consentiret. Primum enim
+\page[100]{96}status cometæ apparens plurimum a loco terræ in orbita sua pendet, quæ si versetur in iisdem signis, quibus cometa est
+proximus, cometa maxime fulgens conspicietur, \& caudæ longitudo apparens non ex ejus vera quantitate, sed potissimum e situ relativo
+respectu nostri æstimatur. Utraque opportunitas locum habuit A.~1680, quo tempore non solum cometa satis prope ad locum terræ
+accessit,\marg{Fig.~8.} sed etiam caudæ directio $Cc$ ita ratione terræ $T$ erat disposita, ut ejus magnitudo apparens seu angulus
+$CTc$, fuerit vehementer magnus; quanquam \& hic cometa ob summam in perihelio vicinitatem cum sole præ reliquis multo majori cauda
+instructus est putandus. Ex his autem intelligitur, si idem hic cometa vel in posterum redeat, vel ante jam aliquoties ad perihelium
+accesserit, nisi terra tempore in iisdem fere orbitæ suæ locis sit versata, longe alia specie hunc eundem cometam conspici debuisse,
+ut ex terra visus nullo modo pro eodem haberi potuerit. Tum vero ad quod maxime est attendendum, hic insignis cometa sæpius ad solem
+reverti poterit, incolis terræ prorsus inconspicuus. In hoc enim Cometa idem, quod de cometa anni 1742 notavi, usu venit, quod
+disparuerit, fere antequam ejus distantia a terra distantiam solis superasset. Quare cum terra eo tempore, quo iste cometa ante
+redierit, in orbita sua ita sita esse possit, ut is perpetuo longius quam sol a terra fuerit remotus, nequidem observari potuit; unde
+eo minus est mirandum, hunc cometam ante nunquam esse animadversum, quantum quidem ex observationibus sufficienti studio institutis
+colligere licet. Confirmatur
+\page[101]{97}itaque maxime illa conjectura, quam ante feci, nullum cometam nobis esse conspicuum, nisi terræ sit propior quam sol,
+sicque sine dubio complures cometæ ad solem in orbitis suis sæpius revertuntur, aspectum nostrum prorsus fugientes. Et hanc ob rem
+numerus cometarum systema solare exornantium multo erit major, quam suspicamur; utrum autem quandoque cometas, qui ad aliarum
+stellarum fixarum systemata pertineant, spectare nobis liceat; hoc nullo modo affirmari poterit, cum eorum distantia plus quam
+millies superare deberet eam, in qua cometæ nostri systematis se demum spectandos exhibeant.
+
+\figureplace{Fig.~8 (named in the margin), on Tab.~I; the right part of the plate, with the Sun and the Earth, is cut off in the scan: the comet $C$ with its tail $Cc$, and the beginnings of the lines drawn from $C$ and $c$}
+
+Quoniam ceterum cometæ sunt corpora non admodum ingentia, \& terram in perigæo celerrime præterire solent, effectus eorum ratione
+attractionis in perturbatione motus terræ non minimus esse nequit: nisi forte proxime ad terram accedant; quod quidem fieri non
+potest, nisi dum in alterutro nodo versantes per ipsam terræ semitam transeant, ibique terram offendant; unde non solum ob
+attractionem mutuam, sed etiam a mutuo conflictu effectus maxime funesti resultare deberent. Quod autem in majoribus distantiis motum
+terræ vix perturbare valeant, ratio est, quia vis solis, qua terra in orbita sua retinetur, incomparabiliter est major, quam illa
+vis, quæ unquam a cometa proficisci posset; ita ut vis cometæ a vi solis longissime superetur ac penitus absorbeatur. Hoc vero tantum
+est tenendum de viribus cometarum, quarum directiones in planum eclipticæ incidunt; aliter enim comparata est ratio earum
+virium,
+\page[102]{98}quarum directio ad planum eclipticæ est normalis. Cum enim hæ vires a vi solis non afficiantur, nihil impedit, quominus
+effectum suum producant; qui dum terram de plano eclipticæ vel boream vel austrum versus retrahere nituntur, actu\note{The word is
+under a blot of ink; its beginning and end can be made out.} orbitam terræ in aliud planum deducent; unde cum axis terræ non afficiatur, obliquitas eclipticæ atque
+positio punctorum æquinoctialium \& solstitialium immutabitur, qui effectus eo magis erit sensibilis, quo propius cometa ad terram
+accesserit, simulque quo major eo tempore fuerit ejus latitudo. Hinc non dubitarim mutabilitatem obliquitatis eclipticæ, quæ nunc
+quidem extra dubium posita videtur, pariter ac variationem, quam in stellarum fixarum longitudine \& latitudine deprehendunt, soli
+cometarum actioni tanquam veræ causæ adscribere; facile autem erit in posterum hanc conjecturam per observationes vel confirmare vel
+refellere, cum si hypothesis hæc esset vera, istæ mutationes subito post apparitionem cujusque cometæ contingere deberent. Quod
+quidem ad cometam anni 1742 attinet, ejus actione obliquitas eclipticæ aliquantum augeri debuisset, quamobrem Astronomi sunt rogandi,
+ut quam primum fieri licet, obliquitatem eclipticæ nunc quidem omni studio investigent, ut intelligi possit, utrum ea major
+reperiatur, quam ante hujus cometæ apparitionem est inventa, an secus. Generatim vero cometarum, qui in perigæo satis prope ad terram
+accedunt, simulque notabilem latitudinem habent, effectus ita erit comparatus; ut sequens tabella declarat:
+
+\page[103]{99}
+\begin{center}Si cometæ Latitudo fuerit borealis \&\end{center}
+\begin{center}\begin{tabular}{@{}l@{ }p{9.5cm}@{}}
+Locus solis sit in ♈.&Puncta æquinoctialia non afficientur, obliquitas eclipticæ autem augebitur.\\
+Locus solis sit in ♋.&Puncta æquinoctialia promovebuntur, obliquitas eclipticæ non mutabitur.\\
+Locus solis sit in ♎.&Puncta æquinoctialia non afficientur, obliquitas eclipticæ diminuetur.\\
+Locus solis in ♑.&Puncta æquinoctialia regredientur, obliquitas eclipticæ non afficietur.
+\end{tabular}\end{center}
+Sin cometæ latitudo fuerit australis, effectus isti erunt contrarii. Probe autem ista æquinoctiorum variatio distingui debet a
+præcessione æquinoctiorum satis perspecta, quæ non a mutabilitate eclipticæ, sed a mutatione ipsius axis terræ proficiscitur, qui a
+cometis non variatur. Hinc autem recepta Astronomorum regula, qua statuunt, puncta æquinoctialia quotannis $50''$ regredi, non parum
+perturbabitur. Quod autem ab antiquissimis temporibus obliquitas eclipticæ satis sensibiliter sit minuta, concludendum est, vel plures
+cometas cum latitudine boreali, dum sol in signis borealibus versabatur, vel cum latitudine australi, dum sol in signis australibus
+versabatur, ad terram accessisse: horumque effectum prævaluisse.
+
+\page[104]{100}
+\begin{center}{\large Investigatio}\\[3pt]{\LARGE Orbitæ Cometæ}\\[3pt]qui A.~1744. apparuit.\end{center}
+
+\noindent Observationes, ex quibus orbitam hujus cometæ sum determinaturus, mecum Parisiis sunt communicatæ, quæ cum videantur omni
+cura institutæ, perquam sunt idoneæ, ad quas computus secundum methodum meam accommodetur. Prima quidem observatio facta est
+Lausannæ jam die 13 Decembr.\ anni præterlapsi, quæ cum omnium, quas quidem adhuc mihi videre contigit, prima sit, merito in hunc
+finem adhibetur. Hæc autem cum reliquis, quas accepi, ad meridianum Parisinum revocata sequenti modo se habebat.
+\begin{center}\begin{tabular}{l@{ }r@{, }r@{, }r@{, }r|r@{, }r@{, }r|r@{, }r@{, }r}
+\multicolumn{5}{c|}{Parisiis Temp.\ appar.}&\multicolumn{3}{c|}{Long.\ Cometæ}&\multicolumn{3}{c}{Lat.\ Com.\ bor.}\\
+1743 Dec.&$13^d$&$8^h$&$1'$&$45''$&♈ $28°$&$26'$&$13''$&$15°$&$11'$&$0''$\\
+1744 Jan.&3&5&27&40&♈ 14&11&10&17&32&50\\
+\hfill Jan.&7&5&1&43&♈ 12&3&10&17&51&30\\
+\hfill Jan.&18&7&2&0&♈ \phantom{0}6&57&15&18&37&5
+\end{tabular}\end{center}
+Quoniam igitur ad calculum instituendum mihi opus est tribus observationibus, inter quas temporum intervalla non nimis sint inter se
+inæqualia, ex his elegi primam secundam \& quartam, omittendo tertiam utpote secundæ nimis vicinam. Quia enim longitudo hujus cometæ
+hoc temporis intervallo parum fuit mutata, præstat observationes aliquantum a se invicem remotas adhibere, quam nimis vicinas.
+Reductis ergo his observationibus ad tempus medium, supputatisque pro earum
+\page[105]{101}momentis terræ solisve locis una cum distantiis solis a terra, sequentia prodierunt data:
+\begin{center}\begin{tabular}{c|l@{ }r@{, }r@{, }r|r@{, }r@{, }r@{, }r|r@{, }r@{, }r}
+Ordo Obs.&\multicolumn{4}{c|}{Berol.\ temp.\ medio}&\multicolumn{4}{c|}{Longit.\ Comet.}&\multicolumn{3}{c}{Latitudo Com.}\\
+I.&1743 Dec.&$13^d$&$8^h$&$40'$&$0^s$&$28°$&$26'$&$13''$&$15°$&$11'$&$0''$\\
+II.&1744 Jan.&3&6&17&0&14&11&10&17&32&50\\
+III.&\hfill Jan.&18&7&57&0&6&57&15&18&37&5
+\end{tabular}
+
+\begin{tabular}{c|r@{, }r@{, }r@{, }r|c}
+Temp.\ Obs.&\multicolumn{4}{c|}{Locus solis}&Log.\ dist.\ ☉ a Terra\\
+I.&$8^s$&$21°$&$30'$&$14''$&4, 992903\\
+II.&9&12&48&18&4, 992721\\
+III.&9&28&9&37&4, 993032
+\end{tabular}\end{center}
+Temporis ergo intervalla inter primam \& secundam itemque secundam \& tertiam observationem erunt
+\begin{center}\begin{tabular}{r@{\qquad}r@{, }r@{, }r}
+Inter I \& II.&$20^d$&$21^h$&$37'$\\
+II \& III.&15&1&40
+\end{tabular}\end{center}
+Exprimantur horæ cum minutis in partibus diei decimalibus, ut obtineantur valores pro litteris $\alpha$ \& $\beta$, quæ in calculum
+ingrediuntur, erit
+\[\begin{array}{r@{\;=\;}l@{\quad|\quad}r@{\;=\;}l}
+\alpha&20,9008&l\alpha&1,\sic{320136}\\
+\beta&15,0694&l\beta&1,178096
+\end{array}\note{For $l\alpha=1,320163$, two digits being interchanged.}\]
+Delineetur jam figura his observationibus conveniens,\marg{Fig.~9.} sitque tabula planum eclipticæ repræsentante, $S$ locus solis,
+$f$, $g$, $h$, loca terræ in sua orbita momentis trium observationum; sit porro $f\zeta$ longitudo cometæ in observatione prima,
+$g\eta$ in secunda \& $h\theta$ in tertia. Ductisque his lineis, quarum prima \& tertia se in $k$, prima autem \& secunda se in $m$,
+\& secunda cum tertia in $q$ intersecet, erunt cum lineæ tum anguli:
+
+\figureplace{Fig.~9 (named in the margin), on Tab.~III: the Sun $S$, the places $f$, $g$, $h$ of the Earth, the lines of longitude $f\zeta$, $g\eta$, $h\theta$ meeting in $k$, $m$, $q$, the places $F$, $G$, $H$ of the comet above $\zeta$, $\eta$, $\theta$, the chord $FH$ cut in $O$ and its projection $\zeta\theta$ in $o$, both produced to $N$ on the line of nodes $SN$, the perpendicular $\theta P$, and the points $i$, $n$, $\nu$}
+
+\room{0.15\textheight}
+\page[106]{102}
+\[\begin{array}{r@{\;=\;}l|r@{\;=\;}r}
+lSf&4,992903&Sf\zeta&126°, 55', 59''\\
+lSg&4,992721&Sg\eta&91\phantom{°}, 22\phantom{'}, 52\phantom{''}\\
+lSh&4,993032&Sh\theta&68\phantom{°}, 47\phantom{'}, 38\phantom{''}\\ \hline
+fSg&21°, 18', 4''&fk\theta&21\phantom{°}, 28\phantom{'}, 58\phantom{''}\\
+gSh&15\phantom{°}, 21\phantom{'}, 19&fmg&14\phantom{°}, 15\phantom{'}, \phantom{0}3\phantom{''}\\
+fSh&36\phantom{°}, 39\phantom{'}, \sic{28}&g\sic{\eta}h&7\phantom{°}, 13\phantom{'}, 55\phantom{''}
+\end{array}\note{The angle $fSh$, the sum of the two above, is $36°, 39', 23''$. For $g\eta h$ read $gqh$.}\]
+His præparatis, si nota esset cometæ a terra distantia vera in observatione media, orbita cometæ posset determinari, deficiente autem
+hac notitia, plures distantiæ fingi debebunt, ex singulisque orbita cometæ, quam esset habiturus, deduci, ut pateat, quænam hypothesis
+proxime ad parabolam manuducat, quoniam tuto assumere possumus, veram cometæ orbitam parum a parabola discrepare. Siquis autem de hoc
+dubitet, poterit cometæ observatio quædam quarta ab assumtis satis remota in subsidium vocari, atque ex orbitis, quas singulæ
+hypotheses suppeditaverunt, ad hoc tempus locus cometæ supputari, quo pateat, quænam earum proxime cum observatione hac quarta
+conveniat. In hunc finem adhibui observationem hic in Observatorio Academico factam die 18.\ Febr.\ cum cometa stellæ Marchab esset
+proximus, hinc autem collecta fuit.
+\begin{center}\begin{tabular}{l|c|c}
+Temp.\ medio Berol.&Longitudo Cometæ&Latitudo Bor.\\
+A.~1744.\ Febr.\ $18^{\sic{h}}, 6^h, 43\sic{''}$\note{For $18^d, 6^h, 43'$.}&$11^s, 19°, 57', 0''$&$19°, 10', 56''$
+\end{tabular}\end{center}
+\noindent Hoc autem tempore erat
+
+\noindent Locus Solis $10^s, 29°, 30', 40''$
+
+\noindent \& log.\ dist.\ solis a terra $=4,995309$.
+
+\noindent Pluribus igitur factis hypothesibus circa distantiam cometæ a
+\page[107]{103}terra in observatione media, eam maxime huic observationi satisfacere deprehendi, quæ simul proxime parabolam
+exhiberet. Primum quidem suspicatus sum, cum iste cometa tantopere fulgeret, eum a nobis non admodum fuisse remotum, ideoque initio
+hanc distantiam finxi, 20000 \& 30000 posita media terræ a sole distantia 100000, hinc autem orbita prodiit elliptica parum
+excentrica, non multum a circulo discrepans; unde hæ hypotheses nimium a veritate abhorrebant. Majores igitur valores tribui huic
+distantiæ, neque prius orbita in hyperbolam abire coeperat, quam istam distantiam $=110000$ posuissem; limites autem, intra quos ea
+distantiæ magnitudo, quæ observationi quartæ satisfaceret, inveni 101000 \& 106000; sicque præter expectationem distantia cometæ a
+terra multo major evasit, quam initio putaveram. Cometa igitur a nobis fere æque erat remotus ac sol, \& cum ejus diameter apparens
+æstimaretur unius circiter minuti primi, ejus diameter vera ad diametrum terræ rationem fere habebat triplam.
+
+Sit igitur $G$ verus cometæ locus in observatione secunda, ex quo ad eclipticam demittatur perpendiculum $G\eta$, \& quoniam
+distantia $Gg$ tanquam cognita assumitur, ob angulum $Gg\eta$ latitudini observatæ, $17°\ 32', 50''$ æqualem; prodibit
+$G\eta=Gg\cdot\sin Gg\eta$ \& $g\eta=Gg\cdot\cos Gg\eta$. Factis ergo binis memoratis hypothesibus, calculus sequenti modo
+instituatur:
+
+\room{0.15\textheight}
+\page[108]{104}
+\begin{calc}
+\after{\note{For $5,025306$; the sums below are made with the right number.}}%
+&\T{Hypoth. A.}&\T{Hypoth. B.}\\
+Gg=&101000&106000\\ \hr
+lGg=&5,004321&5,\sic{025206}\\
+\T{add. }\brac{l\sin Gg\eta=\\l\cos Gg\eta=}&\begin{array}{@{}r@{}}9,479275\\9,979306\end{array}&\begin{array}{@{}r@{}}9,479275\\9,979306\end{array}\\ \hr
+lG\eta=&4,483596&4,504581\\
+lg\eta=&4,983627&5,004612
+\end{calc}
+Ducatur nunc ex sole recta $S\eta$, \& cum in triangulo $Sg\eta$ dentur latera $Sg$, $g\eta$ cum angulo intercepto
+$Sg\eta=91°, \sic{22°}, 52''$ erit angulorum reliquorum summa $=88, 37, 8$, \& semisumma $=44°, 18', 34''$ unde per trigonometriam
+reliqui anguli reperiuntur, quibus inventis erit $S\eta=\dfrac{Sg\cdot\sin Sg\eta}{\sin S\eta g}$.
+\begin{calc}
+&\T{A.}&\T{B.}\\
+\T{A }lSg=&4,992721&4,992721\\
+\T{subtr. }lg\eta=&4,983627&5,004612\\ \hr
+l\T{ tang.}&10,009094&-10,011891\\
+\T{anguli.}&45°,36',-\tfrac12''&-45°,47'\,3''.6\\
+\T{subtrahatur}&45°\phantom{,36',-\tfrac12''}&45°\phantom{,47'\,3''.6}\\ \hr
+\T{rest. ang.}&0,36,-\tfrac12&0,47,3.6\\ \hr
+l\T{ tang.}=&8,019943&8,136401\\
+l\T{ tang. }\tfrac12\T{ summæ.}&9,989530&9,989530\\ \hr
+l\T{ tang. }\tfrac12\T{ diff.}&8,009473&8,125931\\ \hr
+\tfrac12\T{ diff.}=&0,35,\phantom{0}8&0,45,56\\
+\tfrac12\T{ summa}=&44,18,34&44,18,34\\ \hr
+S\eta g=&44,53,42&43,32,38\\
+gS\eta=&43,43,26&45,\phantom{0}4,30
+\end{calc}
+
+\room{0.18\textheight}
+\page[109]{105}
+\begin{calc}
+&\T{A}&\T{B}\\
+\T{Porro est }lSg=&4,992721&4,992721\\
+l\sin Sg\eta=&9,999874&9,999874\\ \hr
+&4,992595&4,992595\\
+\T{subtr. }l\sin S\eta g=&9,848687&9,838162\\ \hr
+lS\eta=&5,143908&5,154433\\
+\T{\& }S\eta=&139287&142703
+\end{calc}
+Quia nunc in triangulo $GS\eta$ ad $\eta$ rectangulo dantur latera $S\eta$ \& $G\eta$, erit tang $GS\eta=\dfrac{G\eta}{S\eta}$ \&
+$GS=\dfrac{S\eta}{\cos GS\eta}$.
+\begin{calc}
+\T{A }lG\eta=&4,483596&4,504581\\
+\T{subtr. }lS\eta=&5,143908&5,154433\\ \hr
+l\T{ tang }GS\eta=&9,339688&9,350148\\
+\T{II. Lat. hel. }GS\eta=&12,19,55&12,37,23\\
+\T{subtr. }l\cos GS\eta=&9,989861&9,989374\\
+\T{a }lS\eta=&5,143908&5,154433\\ \hr
+\T{II. Dist. Com. a ☉ }lSG=&5,154047&5,165059
+\end{calc}
+Invento puncto $G$, sint $F$ \& $H$ loca cometæ vera in prima ac tertia observatione, \& ducta corda $FH$ secet $SG$ in $O$. Ostendi
+autem in dissertatione mea fore intervallum $GO=\dfrac{2c^3\sin\alpha\tau\cdot\sin\beta\tau}{SG^2\cos(\alpha-\beta)\tau}$, ubi $\tau$
+denotat motum terræ semidiurnum medium $29', 34''.098$, ita ut in minutis secundis sit $\tau=1774,098$, \& $l\tau=3,248977$, hinc ob
+litterarum $\alpha$ \& $\beta$ valores ante datos reperiuntur anguli $\alpha\tau$ \& $\beta\tau$ hoc modo:
+
+\room{0.12\textheight}
+\page[110]{106}
+\begin{calc}
+l\tau=&3,248977&\\
+\T{add. }\brac{l\alpha=\\l\beta=}&\begin{array}{@{}r@{}}1,320163\\1,178096\end{array}&\\ \cline{2-2}
+l\alpha\tau=&4,569140&\\
+l\beta\tau=&4,427073&\\ \hr
+\T{unde }\alpha\tau=&37080''=&10°,18',0''\\
+\beta\tau=&26734\phantom{''}=&7,25,34\\ \hr
+(\alpha-\beta)\tau=&10346\phantom{''}=&2,52,26
+\end{calc}
+Cum igitur $c$ denotet distantiam solis a terra mediam $=100000$, valor sagittæ $GO$ sequenti modo definietur.
+\begin{calc}
+&\T{A}&\T{B}\\
+\T{add }\brac{l\sin\alpha\tau=\\l\sin\beta\tau=}&\begin{array}{@{}r@{}}9,252373\\9,111422\end{array}&\\ \cline{2-2}
+&8,363795&\\
+\T{subtr. }l\cos(\alpha-\beta)\tau=&9,999453&\\ \cline{2-2}
+&8,364342&\\
+\T{add. }l2c^3=&15,301030&\\ \cline{2-2}
+&13,665372&13,665372\\
+\T{subtr. }2lSG=&10,308094&10,330118\\ \hr
+lGO=&3,357278&3,335254\\
+\T{add. }l\cos GS\eta=&9,989861&9,989374\\ \hr
+\T{prodibit }l\eta o=&3,347139&3,324628\\
+\T{unde }\eta o=&2224&2112\\
+\T{subtr. ab }S\eta=&139287&142703\\ \hr
+\T{remanebit }So=&137063&140591
+\end{calc}
+demisso scilicet ex puncto $O$ in planum eclipticæ perpendiculo $Oo$. Nunc secet recta $S\eta$ reliquas cometæ longitudines in $\mu$
+\& $\nu$, ad quæ puncta invenienda in triangulo $Sf\mu$ primum dantur:
+
+\room{0.24\textheight}
+\page[111]{107}
+\begin{calc}
+&\T{A}&\T{B}\\
+lSf=&4,992903&4,992903\\
+\T{ang. }Sf\mu=&126,55,59&126,55,59\\
+\T{cujus deinc.}&53,\phantom{0}4,\phantom{0}1&53,\phantom{0}4,\phantom{0}1\\
+\T{Ob ang. }gS\eta=&43,43,26&45,\phantom{0}4,30\\
+\T{subtr. }fSg=&21,18,\phantom{0}4&21,18,\phantom{0}4\\ \hr
+\T{remanebit }fS\mu=&22,25,22&23,46,26\\
+\T{qui ablatus ab }Sfk=&53,\phantom{0}4,\phantom{0}1&53,\phantom{0}4,\phantom{0}1\\ \hr
+\T{relinquet }S\mu f=&30,38,39&29,17,35
+\end{calc}
+Ob datos ergo omnes angulos erit $f\mu=\dfrac{Sf\cdot\sin fS\mu}{\sin S\mu f}$ \& $S\mu=\dfrac{Sf\cdot\sin Sf\mu}{\sin S\mu f}$, unde
+calculus dabit
+\begin{calc}
+\T{A }lSf=&4,992903&4,992903\\
+\T{subtr. }l\sin S\mu f=&9,707318&9,689554\\ \hr
+&5,285585&5,303349\\
+\T{add. }\brac{l\sin fS\mu=\\l\sin Sf\mu=}&\begin{array}{@{}r@{}}9,581424\\9,902730\end{array}&\begin{array}{@{}r@{}}9,605443\\9,902730\end{array}\\ \hr
+lf\mu=&4,867009&4,908792\\
+lS\mu=&5,188315&5,206079\\ \hr
+\T{Ergo }f\mu=&73622&81057\\
+S\mu=&154282&160723\\
+\T{subtr. }So=&137063&140591\\ \hr
+\T{restabit }o\mu=&17219&20132
+\end{calc}
+simili modo in triangulo $Sh\nu$ data reperiuntur.
+\begin{calc}
+lSh=&4,993032&4,993032\\
+\T{ang. }Sh\nu=&68,47,38&68,47,38\\
+\T{Ejus deinceps:}&111,12,22&111,12,22\\
+\T{Deinde ob }gS\eta=&43,43,26&45,\phantom{0}4,30\\
+\T{add. }gSh=&15,21,19&15,21,19\\ \hr
+\end{calc}
+
+\room{0.12\textheight}
+\page[112]{108}
+\begin{calc}
+&\T{A}&\T{B}\\
+\T{erit }hS\nu=&59,\phantom{0}4,45&60,25,49\\
+\T{qui ablatus ab externo}=&111,12,22&111,12,22\\ \hr
+\T{relinquit }S\nu h=&52,\phantom{0}7,37&50,46,33
+\end{calc}
+Ob datos ergo omnes angulos cum latere $Sh$ erit $h\nu=\dfrac{Sh\cdot\sin hS\nu}{\sin S\nu h}$ \&
+$S\nu=\dfrac{Sh\cdot\sin Sh\nu}{\sin S\nu h}$. Ergo
+\begin{calc}
+\T{A }lSh=&4,993032&4,993032\\
+\T{subtr. }l\sin S\nu h=&9,897282&9,889121\\ \hr
+&5,095750&5,103911\\
+\T{add. }\brac{l\sin hS\nu=\\l\sin Sh\nu=}&\begin{array}{@{}r@{}}9,933425\\9,969548\end{array}&\begin{array}{@{}r@{}}9,939397\\9,969548\end{array}\\ \hr
+lh\nu=&5,029175&5,043308\\
+lS\nu=&5,065298&5,073459\\ \hr
+\T{Ergo }h\nu=&106949&110486\\
+S\nu=&116225&118429\\
+\T{subtr. ab }So=&137063&140591\\ \hr
+\T{remanebit }o\nu=&20838&22162
+\end{calc}
+Nunc per punctum $o$ duci debet linea recta $\zeta o\theta$, cujus partes $\zeta o$ \& $\theta o$ sint in ratione temporum
+$\alpha:\beta$. Producatur ergo $o\nu$ usque ad $i$, ut sit $oi:\nu o=\alpha:\beta$. seu $oi=\dfrac{\alpha}{\beta}\cdot o\nu$, tum
+ducatur recta $i\zeta$ parallela ipsi $h\nu$, eritque recta $\zeta o\theta$ recta quæsita.
+\begin{calc}
+\T{Ad }lo\nu=&4,318856&4,345609\\
+\T{add. }l\alpha:\beta=&0,142067&0,142067\\ \hr
+loi=&4,460923&4,487676\\
+\T{Ergo }oi=&28902&30738\\
+\T{subtr. }o\mu=&17219&20132\\ \hr
+\T{remanebit }\mu i=&11683&10606
+\end{calc}
+
+\page[113]{109}Nunc in triangulo $\mu\zeta i$ dantur omnes anguli cum latere $\mu i$
+\begin{calc}
+&\T{A}&\T{B}\\
+l\mu i=&4,067565&4,025551\\
+\T{ang. }\zeta\mu i=&30,38,39&29,17,35\\
+\mu\zeta i=&21,28,58&21,28,58\\
+180-\mu i\zeta=&52,\phantom{0}7,37&50,46,33
+\end{calc}
+Erit ergo $\zeta\mu=\dfrac{\mu i\cdot\sin\mu i\zeta}{\sin\mu\zeta i}$ \& $\zeta i=\dfrac{\mu i\cdot\sin\zeta\mu i}{\sin\mu\zeta i}$.
+\begin{calc}
+\T{A }l\mu i=&4,067565&4,025551\\
+\T{subtr. }l\sin\mu\zeta i=&9,563743&9,563743\\ \hr
+&4,503822&4,461808\\
+\T{add. }\brac{l\sin\mu i\zeta=\\l\sin\zeta\mu i=}&\begin{array}{@{}r@{}}9,897282\\9,707318\end{array}&\begin{array}{@{}r@{}}9,889121\\9,689554\end{array}\\ \hr
+l\zeta\mu=&4,401104&4,350929\\
+l\zeta i=&4,211140&4,151362\\ \hr
+\T{Ergo }\zeta\mu=&25183&22435\\
+\T{add. }f\mu=&73622&81057\\ \hr
+\T{erit }f\zeta=&98805&103492
+\end{calc}
+Jam in triangulo $oi\zeta$ dantur duo latera cum angulo intercepto $oi\zeta$
+\begin{calc}
+\T{A }loi=&4,460923&4,487676\\
+\T{subtr. }l\zeta i=&4,211140&4,151362\\ \hr
+l\T{ tang:}&10,249783&10,336314\\
+\T{ang:}&60,38,13&65,15,3.8\\
+\T{subtr.}&45\phantom{,38,13}&45\phantom{,15,3.8}\\ \hr
+&15,38,13&20,15,3.8\\
+\T{summa ang:}&52,\phantom{0}7,37&50,46,33\\
+\T{semi summa.}&26,\phantom{0}3,48.5&25,23,16.5\\
+l\T{ tang. semis:}&9,689401&9,676306\\
+l\T{ tang. ang.}&9,447002&9,566955\\ \hr
+\end{calc}
+
+\room{0.15\textheight}
+\page[114]{110}
+\begin{calc}
+&\T{A}&\T{B}\\
+l\T{ tang semid:}&9,136403&9,243261\\
+\T{semi diff.}&7,47,43&9,55,52\\
+\T{semi summa}&26,\phantom{0}3,48&25,23,16\\ \hr
+o\zeta i=&33,51,31&35,19,\phantom{0}8\\
+\zeta oi=&18,16,\phantom{0}5&15,27,24
+\end{calc}
+Porro est $o\zeta=\dfrac{oi\cdot\sin oi\zeta}{\sin\sic{oi\zeta}}$\note{The denominator should be $\sin o\zeta i$, as in the
+calculation which follows.} unde invenitur hoc modo
+\begin{calc}
+\T{Ad }loi=&4,460923&4,487676\\
+\T{add. }l\sin oi\zeta=&9,897282&9,889121\\ \hr
+&4,358205&4,376797\\
+\T{subtr. }l\sin o\zeta i=&9,745968&9,762022\\ \hr
+lo\zeta=&4,612237&4,614775
+\end{calc}
+si itaque corda $\theta\zeta$ producatur in $n$ ob $h\theta n=o\zeta i$ erit
+\begin{calc}
+\T{ang. }h\theta n=&33,51,31&35,19,8
+\end{calc}
+Nunc ob triangula $\nu o\theta$ \& $io\zeta$ similia erit $\theta\nu=\dfrac{\beta}{\alpha}\cdot\zeta i$ \&
+$\theta o=\dfrac{\beta}{\alpha}\cdot o\zeta$, unde sequenti modo invenientur
+\begin{calc}
+\T{A }l\zeta i=&4,211140&4,151362\\
+\T{subtr. }l\alpha:\beta=&0,142067&0,142067\\ \hr
+l\theta\nu=&4,069073&4,009295\\
+\theta\nu=&11724&10216\\
+\T{subtr. a }h\nu=&106949&110486\\ \hr
+\T{erit }h\theta=&95225&100270\\ \hr
+\T{A }lo\zeta=&4,612237&4,614775\\
+\T{subtr. }l\alpha:\beta\phantom{{}={}}&0,142067&0,142067\\ \hr
+l\theta o=&4,470170&4,472708\\
+\T{At est }o\zeta=&40948&41188\\
+\T{\& }o\theta=&29524&29696\\ \hr
+\T{unde }\zeta\theta=&70472&70884
+\end{calc}
+
+\page[115]{111}Inventis punctis $\zeta$ \& $\theta$ ducantur rectæ $S\zeta$ \& $S\theta$, ad quas inveniendas consideretur primum
+triangulum $Sf\zeta$, in quo ob data latera $Sf$ \& $f\zeta$ cum angulo intercepto $Sf\zeta$ invenientur reliqua hoc modo.
+\begin{calc}
+\T{subtr. }lSf=&4,992903&4,992903\\
+\T{ab }lf\zeta=&4,994779&5,014906\\ \hr
+l\T{ tang:}&10,001876&10,022003\\
+\T{ang:}&45,7,25.5&46,27,2.8\\
+&45,\phantom{7,25.5}&45,\phantom{27,2.8}\\ \hr
+&0,7,25.5&1,27,2.8\\
+\T{summa angul.}&53,4,1&53,4,1\\
+\T{semi summa}&26,32,0.5&26,32,0.5\\
+l\T{ tang. semis.}&9,698371&9,698371\\
+l\T{ tang. ang.}&7,334519&8,403571\\ \hr
+l\T{ tang semid:}&7,032890&8,101942\\
+\T{semi diff:}&0,3,42&0,43,28\\
+\T{semi summa}&26,32,0&26,32,0\\ \hr
+fS\zeta=&26,35,42&27,15,28\\
+S\zeta f=&26,28,18&25,48,32
+\end{calc}
+Jam erit $S\zeta=\dfrac{Sf\cdot\sin Sf\zeta}{\sin S\zeta f}$, hinc fiet
+\begin{calc}
+\after{\note{The word $\sin$ is wanting: $l\sin Sf\zeta$.}}%
+lSf=&4,992903&4,992903\\
+\T{add. }\sic{lSf\zeta}=&9,902730&9,902730\\ \hr
+&4,895633&4,895633\\
+\T{subtr. }l\sin S\zeta f=&9,649096&9,638859\\ \hr
+lS\zeta=&5,246537&5,256774
+\end{calc}
+Simili modo in triangulo $Sh\theta$ ob data latera $Sh$, $h\theta$ cum angulo intercepto invenietur:
+
+\room{0.45\textheight}
+\page[116]{112}
+\begin{calc}
+\after{\note{For $0,56,30.7$: a slip of Euler's own, which is carried through hypothesis A (the logarithm $8,131313$ is that of the tangent
+of $0°\,46'\,30''.7$). With $56'$ the half difference is $1°\,22'\,32''$ and the angle $hS\theta$ is $54°\,13'\,39''$. The whole
+calculation done again gives for A, instead of the elements of pp.~121--122: $a=23367$, $b=46360$, distance of the perihelion from the
+node $151°\,34'$, node $1^s\,15°\,27'$, inclination $42°\,46'$, and a period of about 56 years, not 41 as on p.~127. The same
+calculation returns Euler's figures for B to some $20''$.}}%
+&\T{A}&\T{B}\\
+\T{A }lSh=&4,993032&4,993032\\
+\T{subtr. }lh\theta=&4,978751&5,001171\\ \hr
+l\T{ tang:}&10,014281&-10,008139\\
+\T{anguli}=&45,56,30.7&45,32,12.6\\
+\T{subtr.}=&45\phantom{,56,30.7}&45\phantom{,32,12.6}\\ \hr
+&0,\sic{46},30.7&0,32,12.6\\
+\T{summa ang:}&111,12,22&111,12,22\\ \hr
+\T{semi summa}=&55,36,11&55,36,11\\
+l\T{ tang semi sum:}=&10,164540&10,164540\\
+l\T{ tang. ang:}=&8,131313&7,971728\\ \hr
+l\T{ tang. semid:}=&8,295853&8,136268\\
+\T{semidiff:}=&1,7,56&0,47,3\\
+\T{semi summa}=&55,36,11&55,36,11\\ \hr
+hS\theta=&54,28,15&56,23,14\\
+S\theta h=&56,44,\phantom{0}7&54,49,\phantom{0}8
+\end{calc}
+Deinde cum sit $S\theta=\dfrac{Sh\cdot\sin Sh\theta}{\sin S\theta h}$ fiet
+\begin{calc}
+\T{Ad }lSh=&4,993032&4,993032\\
+\T{add. }l\sin Sh\theta=&9,969548&9,969548\\ \hr
+&4,962580&4,962580\\
+\T{subtr. }l\sin S\theta h=&9,922281&9,912399\\ \hr
+lS\theta=&5,040299&5,050181
+\end{calc}
+Ex his longitudo Cometæ heliocentrica ad tempora trium observationum determinabitur hoc modo.
+\begin{calc}
+\T{Cum sit }fS\zeta=&26,35,42&27,15,28\\
+\T{Long. terræ ad I.}&2,21,30,14&2,21,30,14\\ \hr
+\T{I. Long. Cometæ helioc.}&1,24,54,32&1,24,14,46\\ \hr
+\T{subtr. }gS\eta=&1,13,43,26&1,15,\phantom{0}4,30\\
+\T{a Long. terræ ad II.}&3,12,48,18&3,12,48,18\\ \hr
+\end{calc}
+
+\room{0.15\textheight}
+\page[117]{113}
+\begin{calc}
+&\T{A}&\T{B}\\
+\T{II. Long. Cometæ helioc.}&1,29,\phantom{0}4,52&1,27,43,48\\ \hr
+\T{Porro }hS\vartheta=&1,24,28,15&1,26,23,14\\
+\T{Long. terræ ad III}&3,28,\phantom{0}9,37&3,28,\phantom{0}9,37\\ \hr
+\T{III. Long. Cometæ helioc.}=&2,\phantom{0}3,41,22&2,\phantom{0}1,46,23\\
+\T{Hinc erit ang. }\zeta S\vartheta=&8,46,50&7,31,37
+\end{calc}
+Cum igitur longitudo cometæ a prima ad tertiam observationem crescat, manifestum est, verum cometæ motum fuisse directum, etiamsi ex
+terra retrogradus apparuerit.
+
+Deinde etiam positio rectæ $\zeta\theta$ respectu linearum $S\zeta$ \& $S\theta$ cognoscetur, hac linea ultra $\theta$ in $n$
+producenda
+\begin{calc}
+\T{Cum enim sit }h\vartheta n=&33,51,31&35,19,\phantom{0}8\\
+\T{subtr. ab }S\vartheta h=&56,44,\phantom{0}7&54,49,\phantom{0}8\\ \hr
+\T{erit }S\vartheta n=&22,52,36&19,30,\phantom{0}0\\
+\T{subtr. }\vartheta S\zeta=&8,46,50&7,31,37\\ \hr
+\T{prodit ang. }S\zeta n=&14,\phantom{0}5,46&11,58,23
+\end{calc}
+Ex latitudinibus nunc geocentricis, inveniuntur perpendicula $F\zeta$ \& $H\theta$, cum veris cometæ a terra distantiis $Ff$, $Hh$:
+Erit enim $F\zeta=f\zeta\cdot\T{tang lat. I.}$ $Ff=\dfrac{f\zeta}{\T{cos. lat. I.}}$: atque $H\theta=h\theta\cdot\T{tang lat. III.}$
+\& $Hh=\dfrac{h\theta}{\T{cos. lat. III.}}$.
+\begin{calc}
+\after{\note{For $4,994779$, as on p. 111.}}%
+lf\zeta=&\sic{3},994779&5,014906\\
+\T{add. }l\T{ tang. lat. I}\phantom{{}={}}&9,433580&9,433580\\
+\T{subtr. }l\T{ cos lat. I}\phantom{{}={}}&9,984569&9,984569\\ \hr
+\T{erit }lF\zeta=&4,428359&4,448486\\
+\T{\& }lFf=&5,010210&5,030337\\ \hr
+\T{Hinc fit }F\zeta=&26813&28085\\
+\T{I. Dist. Com. a terra }Ff=&102379&107235\\ \hr
+\end{calc}
+
+\room{0.24\textheight}
+\page[118]{114}
+\begin{calc}
+\after{\note{For $4,528656$, which is what the sum gives and what is used below.}}%
+&\T{A}&\T{B}\\
+\T{Porro }lh\vartheta=&4,978751&5,001171\\
+\T{add. }l\T{ tang lat. III}=&9,527485&9,527485\\
+\T{subtr. }l\T{ cos lat. III}=&9,976656&9,976656\\ \hr
+\T{erit }lH\vartheta=&4,506236&4,\sic{529656}\\
+\T{\& }lHh=&5,002095&5,024515\\ \hr
+\T{Hinc fit }H\vartheta=&32080&33780\\
+\T{III. Dist. Com. a terra }Hh=&100484&105807\\
+\T{II. Dist. Com. a terra }Gg=&101000&106000
+\end{calc}
+Cognitis nunc perpendiculis $H\vartheta$ \& $F\zeta$, producatur recta $HF$, donec cum $\vartheta\zeta$ prolongata concurrat in $N$,
+eritque recta $SN$ linea nodorum cometæ: erit autem $\dfrac{H\vartheta-F\zeta}{\zeta\vartheta}=\T{tang }HN\vartheta$ \&
+$\vartheta N=\dfrac{H\vartheta}{\T{tang }HN\vartheta}$: Ergo
+\begin{calc}
+\T{A }H\vartheta=&32080&33780\\
+\T{subtr. }F\zeta=&26813&28085\\ \hr
+\T{erit }H\vartheta-F\zeta=&5267&5695\\
+\T{\& }l(H\vartheta-F\zeta)=&3,721563&3,755494\\
+\T{subtr. }l\zeta\vartheta=&4,848017&4,850548\\ \hr
+l\T{ tang }HN\vartheta=&8,873546&8,904946\\
+\T{subtr. a }lH\vartheta=&4,506236&4,528656\\ \hr
+l\vartheta N=&5,632690&5,623710
+\end{calc}
+Consideretur nunc triangulum $S\vartheta N$, in quo cum dentur latera $S\vartheta$. $\vartheta N$ cum angulo intercepto, reperietur
+angulus $\vartheta SN$.
+\begin{calc}
+\after{\note{For $5,632690$, as just above.}}%
+\T{A }l\vartheta N=&\sic{4},632690&5,623710\\
+\T{subtr. }lS\vartheta=&5,040299&5,050181\\ \hr
+\end{calc}
+
+\room{0.42\textheight}
+\page[119]{115}
+\begin{calc}
+&\T{A}&\T{B}\\
+l\T{ tang.}&10,592391&10,573529\\
+\T{ang.}&75,39,39&75,3,7\\
+\T{subtr.}&45\phantom{,39,39}&45\phantom{,3,7}\\ \hr
+&30,39,39&30,3,7\\
+\T{summa ang: }S\vartheta n=&22,52,36&19,30,0\\
+\T{semi summa}=&11,26,18&9,45,0\\ \hr
+l\T{ tang semis:}=&9,306063&9,235102\\
+l\T{ tang ang:}=&9,772930&9,762348\\ \hr
+l\T{ tang semid:}=&9,078993&8,997450\\
+\T{Ergo semid:}&6,50,23&5,40,38\\
+\T{semis:}&11,26,18&9,45,0\\ \hr
+\T{Ang. }\vartheta SN=&18,16,41&15,25,38\\
+\T{III. Long. helioc. puncti }\vartheta=&2,3,41,22&2,1,46,23\\ \hr
+\T{Longit. Nodi Ascend: ☊}=&1,15,24,41&1,16,20,45
+\end{calc}
+Demittatur nunc ex $\vartheta$ in lineam nodorum $SN$ perpendiculum $\vartheta P$, ductaque $HP$ erit angulus $HP\vartheta$ æqualis
+inclinationi orbitæ cometæ ad Eclipticam; Fiet autem $\vartheta P=S\vartheta\sin\vartheta SN$ \& tang.\
+$HP\vartheta=\dfrac{H\vartheta}{\vartheta P}$.
+\begin{calc}
+\T{Ad }lS\vartheta=&5,040299&5,050181\\
+\T{add. }l\sin\vartheta SN=&9,496415&9,424905\\ \hr
+l\vartheta P=&4,536714&4,475086\\
+\T{a }lH\vartheta=&4,506236&4,528656\\ \hr
+l\T{ tang }HP\vartheta=&9,969522&10,053570\\
+\T{Ergo ang. }HP\vartheta=&42,59,28&48,31,29\\ \hr
+\T{ideoque\hspace{2em}}&&\\
+\begin{array}{@{}l@{}}\T{Inclinatio Orbitæ Come-}\\\T{tæ ad Eclipticam}\end{array}=&42,59,28&48,31,29
+\end{calc}
+
+\page[120]{116}Determinemus nunc quoque latitudines cometæ heliocentricas; quæ erunt: tang.\ $FS\zeta=\dfrac{F\zeta}{S\zeta}$ \&
+tang $HS\vartheta=\dfrac{H\vartheta}{S\vartheta}$. Distantiæ vero cometæ a Sole erunt $SF=\dfrac{S\zeta}{\cos FS\zeta}$ \&
+$SH=\dfrac{S\vartheta}{\cos HS\vartheta}$.
+\begin{calc}
+\T{A }lF\zeta=&4,428359&4,448486\\
+\T{subtr. }lS\zeta=&5,246537&5,256774\\ \hr
+l\T{ tang. }FS\zeta=&9,181822&9,191712\\
+\T{I. Lat. helioc. }FS\zeta=&8,38,32&8,50,18\\ \hr
+\T{A }lS\zeta=&5,246537&5,256774\\
+\T{subtr. }l\cos FS\zeta=&9,995040&9,994813\\ \hr
+\T{I. Dist. Com. a Sole }lSF=&5,251497&5,261961\\ \hr
+\T{A }lH\vartheta=&4,506236&4,528656\\
+\T{subtr. }lS\vartheta=&5,040299&5,050181\\ \hr
+l\T{ tang }HS\vartheta=&9,465937&9,478475\\
+\T{III. Lat. helioc. }HS\vartheta=&16,17,51&16,44,54\\
+\T{A }lS\vartheta=&5,040299&5,050181\\
+\T{subtr. }l\cos HS\vartheta=&9,982188&9,981175\\ \hr
+\T{III. Dist. Com. a Sole. }lSH=&5,058111&5,069006
+\end{calc}
+Determinemus nunc quoque elongationes cometæ heliocentricas a nodo ascendente seu linea $SN$, eritque
+$\cos FSN=\cos FS\zeta\cdot\cos\zeta SN$ \& $\cos HSN=\cos HS\vartheta\cdot\cos\vartheta SN$.
+\begin{calc}
+\T{A }\vartheta SN=&18,16,41&15,25,38\\
+\T{subtr. }\vartheta S\zeta=&8,46,50&7,31,37\\ \hr
+\T{remanet }\zeta SN=&9,29,51&7,54,\phantom{0}1\\ \hr
+l\cos FS\zeta=&9,995040&9,994813\\
+l\cos\zeta SN=&9,994006&9,995858\\ \hr
+\end{calc}
+
+\room{0.24\textheight}
+\page[121]{117}
+\begin{calc}
+&\T{A}&\T{B}\\
+l\cos FSN=&9,989046&9,990671\\
+\T{Ergo ang. }FSN=&12,48,52&11,49,59\\ \hr
+l\cos HS\vartheta=&9,982188&9,981175\\
+l\cos\theta SN=&9,977516&9,984063\\ \hr
+l\cos HSN=&9,959704&9,965238\\
+\T{Ergo ang. }HSN=&24,18,\phantom{0}6&22,37,11\\
+\T{subtr. }FSN=&12,48,52&11,49,59\\ \hr
+\T{Erit ang. }FSH=&11,29,14&10,47,12
+\end{calc}
+Quoniam igitur duo habemus puncta cometæ in orbita vera, nempe $F$ \& $H$, quorum distantiæ a foco $S$ una cum angulo $FSH$ sunt
+cognitæ, hinc naturam orbitæ determinare poterimus. Quia vero $SH<SF$ apparet cometam his observationum temporibus ad suum Perihelium
+accessisse. Sit igitur\marg{Fig.~10.} $AHF$ vera orbita cometæ, circa focum $S$, quem sol occupat, descripta, cujus vertex seu
+perihelium sit in $A$. Sit distantia perihelii a sole $AS=a$. applicata ex foco $S$ ad axem normalis seu semilatus rectum $SB=b$,
+anomalia vera seu angulus $ASH=v$; tum vero ponantur cognita $SH=y$; $SF=z$; \& angulus $FSH=\varphi$. atque tempus, quo cometa
+spatium $FH$ percurrit, in diebus expressum sit $=T$. Ex his primum invenitur semilatus rectum
+$b=\dfrac{y^2z^2}{4m^2T^2}(\sin\varphi)^2+\dfrac{\surd yz}{3}(\sin\varphi)^2$ existente $m=271989,735$ \& $lm=5,4345525$. hincque
+$l2m=5,7355825$. Deinde fit tang $v=\cot\varphi-\dfrac{(z-b)y}{(y-b)z\sin\varphi}$. tandemque
+$a=\dfrac{by\cos v}{b-y+y\cos v}$. Ponatur postea $\dfrac{2a-b}{b}=n$;
+\page[122]{118}tangensque anguli $\frac12v=t$ fietque, si orbita proxime ad parabolam accedat, tempus quo cometa a loco $H$ in
+perihelium $A$ pervenit
+\[\frac{aa}{m\surd b}\left(\begin{array}{@{}r@{\;}l@{}}t+\frac13t^3&-\frac25nt^5+\frac37n^2t^7-\frac49n^3t^9+\T{\&c.}\\[4pt]
+&+\frac35n^2t^5-\frac47n^3t^7+\frac59n^4t^9-\T{\&c.}\end{array}\right)\note{The term $-\frac23nt^3$ is wanting in the second line: the time is
+$\frac{aa}{m\surd b}\int\frac{(1+tt)\,dt}{(1+ntt)^2}$, that is $t+\frac13t^3-\frac23nt^3-\frac25nt^5+\frac35n^2t^5+\ldots$ It is
+wanting also in the calculation of p.~121 and in the formulas of p.~123. With it the times of p.~121 are, from the same numbers,
+$42,710$ days for A and $43,257$ for B, instead of $43,205$ and $43,355$.}\]
+quod tempus erit expressum in diebus, dieique partibus decimalibus. Quia igitur tempus tertiæ observationis, quo cometa in puncto $H$
+hæsit, cognitum est, hinc momentum, quo per perihelium transiit cognoscitur.
+\begin{calc}
+&\T{A.}&\T{B.}\\
+\T{Erit ergo }ly=&5,058111&5,069006\\
+lz=&5,251497&5,261961\\ \hr
+ly.z=&10,309608&10,330967\\
+T=\alpha+\beta=&35,9702&\\
+lT=&1,555941&\\
+\varphi=&11,29,14&10,47,12\\
+l\sin\varphi=&9,299178&9,272196\\
+lT^2=&3,111882&\\
+l4m^2=&11,471165&\\ \cline{2-2}
+l4m^2T^2=&14,583047&\\
+ly^2z^2=&20,619216&20,661934\\
+\T{add. }2l\sin\varphi=&8,598356&8,544392\\ \hr
+&19,217572&19,206326\\
+\T{subtr. }l4m^2T^2=&14,583047&14,583047\\ \hr
+l\T{ Partis prior.}=&4,634525&4,623279\\ \hr
+l\surd yz=&5,154804&5,165484\\
+\T{add. }2l\sin\varphi=&8,598356&8,544392\\ \hr
+&3,753160&3,709876\\
+\T{subtr. }l3\phantom{{}={}}&0,477121&0,477121\\ \hr
+\end{calc}
+
+\figureplace{Fig.~10 (named in the margin), on Tab.~III: the orbit $ABHFN$ of the comet with perihelion $A$, the axis $AS$, the Sun $S$ in the focus, the semi-latus rectum $SB$ and the radii $SH$, $SF$, $SN$}
+
+\room{0.87\textheight}
+\page[123]{119}
+\begin{calc}
+&\T{A}&\T{B}\\
+l\T{ part. post.}=&3,276039&3,232755\\
+\T{Pars prior}=&43105&42003\\
+\T{Pars post.}=&1888&1709\\ \hr
+b=&44993&43712\\
+y=&114317&117221\\
+z=&178442&182794\\ \hr
+y-b=&69324&73509\\
+z-b=&133449&139082\\ \hr
+\T{A }l(z-b)=&5,125316&5,143270\\
+\T{subtr. }l(y-b)=&4,840884&4,866341\\ \hr
+&0,284432&0,276929\\
+\T{add. }l\tfrac yz=&9,806614&9,807045\\ \hr
+&0,091046&0,083974\\
+\T{subtr. }l\sin\varphi=&9,299178&9,272196\\ \hr
+l\T{ part. subtr.}=&0,791868&0,811778\\ \hr
+\T{Pars subtr.}=&6,19253&6,48303\\
+\T{a }\cot\varphi=&4,92077&5,24883\\ \hr
+-\T{ tang }v=&1,27176&1,23420\\
+\T{Ergo }180-v=&51,49,18&50,59,3\\
+\T{\& anomalia vera }v=&128,10,42&129,0,57\\
+\T{ideoque ang. }ASH=&4^s,8,10,42&4,9,0,57\\
+\T{add. }HSN=&24,18,\phantom{0}6&22,37,11\\ \hr
+\T{Dist. Perihelii a Nodo ☊:}&5,2,28,48&5,1,38,8\\
+\T{Dist ☋ a perihelio}=&27,31,12&28,21,52\\ \hr
+l-\cos v=&9,791067&9,799021\\
+ly=&5,058111&5,069006\\ \hr
+l-y\cos v=&4,849178&4,868027\\
+\T{add. }lb=&4,653145&4,640601\\ \hr
+l-\T{Numer:}&9,502323&9,508628
+\end{calc}
+
+\room{0.87\textheight}
+\page[124]{120}
+\begin{calc}
+&\T{A}&\T{B}\\
+-y\cos v=&70661&73795\\
+\T{add. }y-b=&69324&73509\\ \hr
+-b+y-y\cos v=&139985&147304\\
+l-\T{Denom.}=&5,146081&5,168214\\
+\T{a }l-\T{Num.}=&9,502323&9,508628\\ \hr
+la=&4,356242&4,340414\\
+\T{Dist. Perih. a Sole }a=&22711&21898\\
+\T{hinc }2a=&45422&43796\\
+b=&44993&43712\\ \hr
+2a-b=&429&84\\
+l(2a-b)=&2,632458&1,924280\\
+\T{subtr. }lb=&4,653145&4,640601\\ \hr
+ln=&7,979313&7,283679\\ \hr
+laa=&8,712484&8,680828\\
+\T{subtr. }l\surd b=&2,326572&2,320300\\ \hr
+&6,385912&6,360528\\
+\T{subtr. }lm=&5,434553&5,434553\\ \hr
+l\tfrac{aa}{m\surd b}=&0,951359&0,925975\\ \hr
+\T{Ob }v=&128,10,42&129,\phantom{0}0,57\\
+\T{erit }\tfrac12v=&64,\phantom{0}5,21&64,30,28\\
+\T{\& }lt=&0,313536&0,321655\\
+lt^2=&0,627072&0,643310\\
+lt^3=&0,940608&0,964965\\
+lt^5=&1,567680&1,608275\\
+lt^7=&2,194752&2,251585\\
+lt^9=&2,821824&2,894895\\ \hr
+lnt^5=&9,546993&8,891954\\
+ln^2t^5=&7,526306&6,175633\\ \hr
+\end{calc}
+
+\room{0.51\textheight}
+\page[125]{121}
+\begin{calc}
+&\T{A}&\T{B}\\
+ln^2t^7=&8,153378&6,818943\\
+ln^3t^7=&6,132691&4,102622\\
+ln^3t^9=&6,759763&4,745932\\ \hr
+\T{Ergo }t=&2,05843&2,09727\\
++\frac13t^3=&2,90728&3,07499\\ \hr
+&4,96571&5,17226\\
+\T{subt. }\frac25nt^5+\frac47n^3t^7+\frac49n^3t^9=&0,14126&0,03119\\ \hr
+&4,82445&5,14107\\
+\T{add. }\frac35n^2t^5+\frac37n^2t^7+\T{\&c.}=&811&9\\ \hr
+t+\frac13t^3+\T{\&c.}=&4,83256&5,14116\\ \hr
+l(t+\frac13t^3+\T{\&c.}=&0,684177&0,711062\\
+\T{add. }l\tfrac{aa}{m\surd b}=&0,951359&0,925975\\ \hr
+l\T{ temp.}=&1,635536&1,637037\\
+\T{Temp.}=&43,205&43,355\\
+\T{seu\hspace{2em}}&43^d,4^h,55'&43^d,8^h,31'\\
+\T{At tertia Observ. Jan.}&18,7,57&18,7,57\\ \hr
+\T{Cometa in Perih. Mart.}&1,12,52&1^d,16,28
+\end{calc}
+Orbita ergo Cometæ sequentibus sex momentis determinabitur:
+\begin{calc}
+\T{Pro hypoth. }Gg=&101000&106000\\ \hr
+\begin{array}{@{}r@{}}\T{1. Distantia Perihelii}\\\T{a Sole seu }a=\\\T{\& }la=\end{array}&\begin{array}{@{}r@{}}\\22711\\4,356242\end{array}&\begin{array}{@{}r@{}}\\21898\\4,340414\end{array}\\ \hr
+\begin{array}{@{}r@{}}\T{2. Semilatus rectum}\\\T{orbitæ seu }b=\\\T{\& }lb=\end{array}&\begin{array}{@{}r@{}}\\44993\\4,653145\end{array}&\begin{array}{@{}r@{}}\\43712\\4,640601\end{array}\\ \hr
+\end{calc}
+
+\room{0.12\textheight}
+\page[126]{122}
+\begin{calc}
+&\T{A}&\T{B}\\
+\begin{array}{@{}l@{}}\T{3. Cometa per perihelium}\\\T{transiit A. 1744}\\\T{Mense Martio}\\\T{Temp. medio Berol.}\end{array}&1^d,12^h,52'&1^d,16^h,28'\\ \hr
+\begin{array}{@{}l@{}}\T{4. Distantia Perihelii}\\\T{a nodo ascendente ☊}=\end{array}&152°,28',48''&151°,38',8''\\
+\begin{array}{@{}l@{}}\T{Hinc a Perihelio ad}\\\T{nodum descendentem ☋}=\\\T{est anomalia vera}=\end{array}&27,31,12&28,21,52\\ \hr
+\begin{array}{@{}l@{}}\T{5. Longitudo heliocentri-}\\\T{ca Nodi ascend.}\end{array}&1^s,15°,24',41''&1^s,16°,20',45''\\
+\begin{array}{@{}l@{}}\T{longitudo heliocentrica}\\\T{nodi descendentis}=\end{array}&7^s,15°,24',41''&7^s,16°,20',45''\\ \hr
+\begin{array}{@{}l@{}}\T{6. Inclinatio Orbitæ Come-}\\\T{tæ ad Eclipticam}\end{array}&42°,59',28''&48°,31',29''
+\end{calc}
+Mox autem apparebit veram Cometæ orbitam intra hos duos limites tam parum a se invicem discrepantes contineri.
+
+Computetur ergo ex utroque limite locus cometæ ad tempus observationis factæ d.\ 18 Febr.\ quæ adhuc ante appulsum ad perihelium
+contigit. Quæratur igitur primo intervallum temporis inter transitum cometæ per perihelium \& momentum observationis, idque in diebus,
+dieique partibus decimalibus exprimatur, quod deinde vocetur $=T$.
+\begin{calc}
+\T{Perihel. Cometæ Mart.}&1^d,12^h,52'&1^d,16^h,28'\\
+\T{subtrahatur\qquad Febr.}&18,6,43&18,6,43\\ \hr
+&12,6,9&12,9,45\\
+\T{Ergo est }T=&12,2562&12,4062\\
+\T{\& }lT=&1,088355&1,093639
+\end{calc}
+
+\page[127]{123}Ponatur anomalia vera huic tempori respondens $=v$, sitque tang.\ $\frac12v=t$, erit
+\[T=\frac{aa}{m\surd b}\left(\begin{array}{@{}r@{}}t+\frac13t^3-\frac25nt^5\\[2pt]+\frac35n^2t^5\end{array}\T{ \&c.}\right)\note{In
+this formula and the next ones too the terms in $nt^3$ and $n\theta^3$ are wanting; see the note to p. 118.}\]
+Quoniam orbita parum a parabola discrepat, quæratur ex tabula motus in parabola $\theta$, ut sit
+$\theta+\frac13\theta^3=\dfrac{m\surd b}{aa}\cdot T$ seu areæ parabolicæ, quo valore ipsius $\theta$ invento erit
+\[\theta+\tfrac13\theta^3=\begin{array}{@{}r@{}}t+\frac13t^3-\frac25nt^5+\frac37n^2t^7-\\[2pt]+\frac35n^2t^5-\frac47n^3t^7+\end{array}\T{ \&c.}\]
+\& quia $t$ vehementer parum a $\theta$ discrepat, ponatur $t=\theta+q$ erit
+\[o=\begin{array}{@{}r@{}}q+\theta\theta q-\frac25n\theta^5+\frac37n^2\theta^7-\\[2pt]+\frac35n^2\theta^5-\frac47n^3\theta^7+\end{array}\T{ \&c.}\]
+ideoque fiet proxime
+\[q=\frac{(\frac25n-\frac35n^2)\theta^5-(\frac37n^2-\frac47n^3)\theta^7+(\frac49n^3-\frac59n^4)\theta^9-\T{\&c.}}{1+\theta\theta}\]
+Ita ergo calculus instituatur:
+\begin{calc}
+&\T{A}&\T{B}\\
+\T{A }lT=&1,088355&1,093639\\
+\T{subtr. }l\tfrac{aa}{m\surd b}=&0,951359&0,925975\\ \hr
+l(\theta+\frac13\theta^3)=&0,136996&0,167664\\
+\T{Ergo 2 A tang }\theta=&91°,3',20''&93°,41',55''\\
+\T{\& A tang }\theta=&45°,31,40&46,50,57\\
+\T{\& }l\theta=&0,008001&0,028052\\
+l\theta^2=&0,016002&0,056104\\ \hr
+l\theta^5=&0,040005&0,140260\\
+ln=&7,979313&7,283679\\ \hr
+ln\theta^5=&8,019318&7,423939\\
+ln^2\theta^5=&5,998631&4,707618\\ \hr
+\end{calc}
+
+\room{0.60\textheight}
+\page[128]{124}
+\begin{calc}
+&\T{A}&\T{B}\\
+ln^2\theta^7=&6,014633&4,763722\\
+ln^3\theta^7=&3,977946&\\ \hr
++\frac25n\theta^5=&0,004182&0,001062\\
+-\frac35n^2\theta^5=&59&3\\ \hr
+&0,004123&0,001059\\
+-\frac37n^2\theta^7=&44&3\\ \hr
+\T{Numerator}=&0,004079&0,001056\\ \hr
+\theta^2=&1,037535&1,137900\\
+\T{Denom }1+\theta^2\T{.}=&2,037535&2,137900\\ \hr
+l\T{ Numerat.}=&7,610554&7,023664\\
+l\T{ denom.}=&0,309104&0,329987\\ \hr
+lq=&7,301450&6,693677\\
+q=&0,002002&0,000494\\
+\theta=&1,018595&1,066725\\ \hr
+t=&1,020597&1,067219\\ \hr
+\T{Ergo }\frac12v=&45,35,2&46,51,45\\
+\T{Anomalia vera }v=&91,10,4&93,43,30\\
+\T{Perihelium a Nodo ascend.}=&152,28,48&151,38,8\\ \hr
+\T{Dist. Cometæ a Nodo}=&61,18,44&57,54,38\\ \hr
+\end{calc}
+Porro distantia cometæ a Sole est $=\dfrac{b}{1+\frac{b-a}{a}\cos v}$.
+\begin{calc}
+\T{Ergo a }b=&44993&43712\\
+\T{subtr. }a=&22711&21898\\ \hr
+b-a=&22282&21814\\
+l(b-a)=&4,347954&4,338735\\
+\T{subtr. }la=&4,356242&4,340414\\ \hr
+\T{erit }l\tfrac{(b-a)}{a}=&9,991712&9,998321\\
+\T{add. }l-\cos v=&8,309196&8,812697\\ \hr
+\end{calc}
+
+\room{0.21\textheight}
+\page[129]{125}
+\begin{calc}
+\after{\note{For $-\frac{b-a}{a}\cos v$.}}%
+&\T{A}&\T{B}\\
+l\tfrac{a-b}{a}\cos v=&8,300908&8,811018\\
+-\tfrac{b\sic{+}a}{a}\cos v=&0,019994&0,064717\\ \hr
+\T{Denomin.}\phantom{{}={}}&0,980005&0,935282\\
+lb=&4,653145&4,640601\\
+l\T{ Denom.}=&9,991228&9,970942\\ \hr
+l\T{ Dist. Com. a Sole}=&4,661917&4,669659\\ \hr
+\end{calc}
+Resolvendum nunc est triangulum sphæricum\marg{Fig.~11} ☊$Cc$, in quo est $C$☊ distantia cometæ a nodo ascendente, \& angulus ☊
+inclinatio orbitæ ad Eclipticam. Erit vero $\sin Cc=\sin ☊C\cdot\sin ☊$ \& tang $☊c=\T{tang }☊C\cdot\cos ☊$.
+\begin{calc}
+\after{\note{The labels of four lines are out of place; by the numbers they should be, in order, $l\sin Cc$, $l\,\mathrm{tang}\,☊C$,
+$l\cos☊$, $l\,\mathrm{tang}\,☊c$; and « \& $☊C$ » below should be « \& $☊c$ ». In column B the longitude of the earth should begin with
+4, not 1. In the margin at the line « Ang.\ $TSc$ »: Fig.~12.}}%
+☊C=&61,18,44&57,54,38\\
+\T{ang. }☊=&42,59,28&48,31,29\\ \hr
+l\sin ☊C=&9,943122&9,927995\\
+l\sin ☊=&9,833710&9,874621\\ \hr
+\sic{l\T{ tang }☊C}=&9,776832&9,802616\\ \hr
+\sic{l\cos ☊}=&10,261847&10,202702\\
+\sic{l\T{ tang }☊C}=&9,864190&9,821052\\ \hr
+\sic{l\sin Cc}=&10,126037&10,023754\\ \hr
+\T{Ergo lat. helioc. }Cc=&36,44,20&39,24,10\\
+\T{\& }\sic{☊C}=&1^s,23,12,0&1,16,34,0\\
+\T{addatur longitudo }☊=&1,15,24,41&1,16,20,45\\ \hr
+\T{Long. helioc. Cometæ}=&3,8,36,41&3,2,54,45\\
+\T{Long. helioc. terræ}=&4,29,30,40&\sic{1},29,30,40\\ \hr
+\T{Ang. }TSc=&1,20,53,59&1,26,35,55\\
+\T{summa ang.}=&129,6,1&123,24,5\\
+\T{semi summa}=&64,33,0&61,42,2\\ \hr
+lSC=&4,661917&4,669659\\
+l\sin CSc=&9,776824&9,802615\\
+l\cos CSc=&9,903833&9,888012\\ \hr
+\end{calc}
+
+\figureplace{Fig.~11 (named in the margin), on Tab.~III: the spherical triangle ☊$Cc$, with $c$ on the ecliptic below the comet $C$}
+
+\figureplace{Fig.~12 (named in the margin), on Tab.~III: the Sun $S$, the Earth $T$, the comet $C$ and its foot $c$ on the ecliptic, with the lines joining them}
+
+\room{0.45\textheight}
+\page[130]{126}
+\begin{calc}
+&\T{A}&\T{B}\\
+lCc=&4,438741&4,472274\\
+lSc=&4,565750&4,557671\\
+\T{a }lST=&4,995309&4,995309\\ \hr
+l\T{ tang:}=&10,429559&10,437638\\
+\T{ang:}&69,35,57&69,56,42\\
+\T{subtr.}&45\phantom{,35,57}&45\phantom{,56,42}\\ \hr
+&24,35,57&24,56,42\\
+l\T{tang:}&9,660692&9,667583\\
+l\T{ tang }\frac12\T{ summæ:}&10,322480&10,268869\\ \hr
+l\T{ tang semid:}&9,983172&9,936452\\
+\T{semi diff:}&43,53,25&40,49,25\\
+\T{semi summa:}&64,33,0&61,42,2\\ \hr
+\T{ang. }STc=&20,39,35&20,52,37\\
+\T{Addatur longitudo Solis}&10,29,30,40&10,29,30,40\\ \hr
+\T{Longitudo Cometæ Geoc.}&11,20,10,15&11,20,23,17
+\end{calc}
+Cum igitur longitudo cometæ observata sit: $11^s, 19°, 57', 0''$ vera orbita extra hos limites cadere videtur, ita ut statui deberet
+$Gg=96000$.\note{With the slip of p.~112 and the omission of p.~118 put right, hypothesis A gives for this moment the longitude
+$11^s\,18°\,46'$ and the latitude $18°\,52'$, and B $11^s\,20°\,12'$ and $19°\,19'$: both the observed longitude and the observed
+latitude ($19°\,10'\,56''$) then fall between the two, at a distance $Gg$ of about 105000.} Videamus ergo quoque latitudinem, est
+autem $Tc=\dfrac{Sc\sin TSc}{\sin STc}$.
+\begin{calc}
+lSc=&4,565750&4,557671\\
+\T{sub }l\sin STc=&9,547550&9,551890\\ \hr
+&5,018200&5,005781\\
+\T{add }l\sin TSc=&9,889887&9,921600\\ \hr
+lTc=&4,908087&4,927381\\
+\T{a }lCc=&4,438741&4,472274\\ \hr
+l\T{ tang lat:}&9,530654&9,544893\\ \hr
+\T{Lat. Geocentrica:}&18°,44',50''&19°,19',30''
+\end{calc}
+
+\page[131]{127}Cum igitur latitudo geocentrica esset observata $19°, 10', 56''$, orbita vera intra limites hosce contineri deberet:
+Videtur autem latitudini plus fidi oportere, quam longitudini; sin autem utrique æqualiter fidere velimus, aberrationesque in
+utramque æqualiter distribuere, tum hypothesis A veram orbitam cometæ præbere esset censenda. Quoniam vero quoque error in
+observationibus tribus assumtis inesse potest, qui etiamsi sit minimus, tamen notabile discrimen in orbitam inferat, plus affirmare
+non licet, quam hos duos limites proxime ad veritatem accedere.
+
+Interim tamen hoc tuto concludi posse videtur, orbitam cometæ neque hyperbolam esse, neque parabolam, sed ellipsin vehementer
+oblongam: unde statum habebit tempus periodicum. Erit enim distantia aphelii a sole $=\dfrac{ab}{2a-b}$, tum semi axis transversus
+$=\dfrac{aa}{2a-b}=e$
+\begin{calc}
+\after{\note{For $8,680828$, as on p. 120.}}%
+&\T{A}&\T{B}\\
+\T{Ergo a }2la=&8,712484&\sic{4},680828\\
+\T{subtr. }l(2a-b)=&2,632458&1,924280\\ \hr
+le\phantom{{}={}}&6,080026&6,756548\\
+l\surd e=&3,040013&3,378274\\ \hr
+\T{unde }le\surd e=&9,120039&10,134822\\
+\T{subtr. }lc\surd c=&7,500000&7,500000\\ \hr
+&1,620039&2,634822\\
+\begin{array}{@{}l@{}}\T{Hinc tempus periodi-}\\\T{cum Cometæ prodiret}\\\T{\quad annorum:}\end{array}&41,\tfrac{68}{100}&431,\tfrac{34}{100}
+\end{calc}
+Cometa denique in suo perihelio propius ad solem accessit, quam Mercurius, dum in suo perihelio versatur. Hoc enim
+\page[132]{128}tempore distantia mercurii a sole est $=30740$, \& quia medium inter utramque hypothesin sumendo distantia Cometæ in
+perihelio erat circiter 22000, illa ad hanc rationem proxime habebit ut 7 ad 5.
+
+Definiamus vero adhuc tempus, quo cometa per suum nodum descendentem transierit; quo tempore erat ejus anomalia vera.
+\begin{calc}
+&\T{A}&\T{B}\\
+v=&27°,31',12''&28°,21',52''
+\end{calc}
+Cum autem angulus $\frac12v$ fiat satis parvus, valor ipsius $t+\frac13t^3+\T{\&c.}$ proxime ex hypothesi parabolæ reperietur.
+fietque.
+\begin{calc}
+\after{\note{For $5^h,35'$: the decimals $0,2327$ of a day are $5^h\,35'$; the sum below is made with $45'$.}}%
+l(t+\frac13t^3+\T{\&c.})=&9,397478&9,411748\\
+\T{add }l\tfrac{aa}{m\surd b}=&0,951359&0,925975\\ \hr
+&0,348837&0,337723\\
+\T{Tempus a Perihelio in diebus}=&2,2327&2,1764\\
+\T{seu\hspace{2em}}=&2^d,5^h,\sic{45'}&2^d,4^h,13'\\
+\begin{array}{@{}r@{}}\T{Addatur temp. Perih.}\\\T{Mart.}\end{array}&1,12,52&1,16,28\\ \hr
+\begin{array}{@{}l@{}}\T{Cometæ per nodum}\\\T{descendentem transiit}\\\T{A. 1744 Martio}\end{array}&3^d,18^h,37&3^d,20^h,41'
+\end{calc}
+Quare cometa die quarto mensis martii circa ortum solis per eclipticam austrum versus est transgressus; motus ergo circa solem fuit
+celerrimus, quia duobus diebus fere 30 gradus in orbita sua absolvit. Tempus quo Cometa per nodum ascendentem transiit tam accurate
+definiri nequit, quia ob ingentem anomaliam veram $151°$, minimus error in orbita ingens discrimen producere valet. Interim ex limite
+B colligitur cometa per nodum ascendentem transiisse. A.~1743. Mensis Augusti die septimo.\note{This is the day which the parabola
+gives (206,7 days from the perihelion); the ellipse of B gives about 200,8 days, hence 13 August.}
+
+\page[133]{129}Quanquam orbita cometæ hoc modo inventa parum a veritate discrepat, tamen per easdem, quibus usus sum observationes
+multo accuratius potest determinari eo modo, quem exposui in Miscell.\ Berol.\ Volumine VII. ubi ostendi, quemadmodum, si orbita
+cometæ jam fere sit cognita, ea per observationes corrigi debeat. Fingamus ergo orbitam a veritate parum discrepantem parabolicam;
+quæ contineatur his conditionibus
+\begin{center}\begin{tabular}{l|c|c}
+&Orbita ficta&sitque orbita vera\\
+Perihel.\ a sole&22000&$22000-\alpha$\\
+ratio $b:a$&$2:1$&$2-\frac{\beta}{10000}:1$\\
+Com.\ in Perih.\ Mart.&$1^d, 6^h, 0'$.&$1^d, 6^h, \gamma'$\\
+Dist.\ Perih.\ a ☊&$151°$,&$151°, \delta'$\\
+Long.\ hel.\ ☊&$1^s, 16°$&$1^s, 16°-\varepsilon'$\\
+Incl.\ Orbitæ&$45°$&$45°+\zeta$.
+\end{tabular}\end{center}
+Ut jam valores litterarum $\alpha$, $\beta$, $\gamma$, $\delta$, $\varepsilon$ \& $\zeta$ determinem, sex constituo hypotheses, quarum
+quælibet unica conditione ab orbita ficta discrepet. sintque:
+\begin{center}\begin{tabular}{c|c|c|c|c|c}
+Hyp.\ I&Hyp.\ II&Hyp.\ III&Hyp.\ IV&Hyp.\ V&Hyp.\ VI\\
+22000&22000&22000&22000&\underline{21000}&22000\\
+$2:1$&$2:1$&$2:1$&$2:1$&$2:1$&\underline{$2-\frac{50}{10000}:1$}\\
+$1^d, 6^h$&$1^d, 6^h$,&$1^d, 6^h$&\underline{$1^d, 18^h$}&$1^d, 6^h$&$1^d, 6^h$\\
+$151°$&$151°$&\underline{$152°$}&$151°$&$151°$&$151°$\\
+$1^s, 16°$&\underline{$1^s, 15°$}&$1^s, 16°$&$1^s, 16°$&$1^s, 16°$&$1^s, 16°$\\
+\underline{$50°$}&$45°$&$45°$&$45°$&$45°$&$45°$
+\end{tabular}\end{center}
+His constitutis eligo quatuor observationes omni cura institutas,
+\page[134]{130}ad earumque tempora ex ficta orbita atque ex hypothesibus investigo longitudinem \& latitudinem geocentricam cometæ;
+atque ex discrimine singularum hypothesium ab orbita ficta colligi poterit locus cometæ, quem orbita vera esset datura; qui cum
+observato comparatus dabit æquationem. Quoniam vero tantum sex opus est æquationibus, ex quatuor illis observationibus duas
+latitudines rejiciamus, quippe quæ per reliqua sponte determinantur. Hoc modo cum absolvissem calculum satis molestum, quem ob
+prolixitatem hic prætermitto, sex sequentes æquationes sum adeptus:
+\begin{center}
+I. Ex longitudine Dec.\ $13^d, 8^h, 40'$ observata:\\
+$\sic{483}\zeta+9383\varepsilon-6366\delta-46\gamma+335\alpha+4220\beta-41000=0$\note{The place of the comet was computed again
+from the fictitious orbit and its variations, in units of a hundredth of a second. The terms constant and most of the coefficients
+come out as here, within a few units in a hundred, but the coefficient of $\zeta$ in I is near $1483$, not 483 (Euler goes on with
+483); that of $\delta$ in IV is near $1900$, not 1233; and that of $\varepsilon$ in VI is near $-700$, not $-1817$.}\\[3pt]
+II. Ex longitudine Jan.\ $3^d, 6^h, 17'$ observata\\
+$1550\zeta+6116\varepsilon-3716\delta-130\gamma+179\alpha+3620\beta-124000=0$\\[3pt]
+III. Ex latitudine Jan.\ $3^d, 6^h, 17'$ observata\\
+$1260\zeta-1566\varepsilon+6866\delta-88\gamma-495\alpha-1380\beta-421000=0$\\[3pt]
+IV. Ex longitudine Jan.\ $18^d, 7^h, 57'$ observata\\
+$1517\zeta+3883\varepsilon-1233\delta-188\gamma+63\alpha+2640\beta-156000=0$\\[3pt]
+V. Ex latitudine Jan.\ $18^d, 7^h, 57'$ observata\\
+$1257\zeta-1566\varepsilon+5583\delta-86\gamma-459\alpha-1100\beta-378000=0$\\[3pt]
+VI. Ex longitudine Febr.\ $18^d, 6^h, 43'$ observata\\
+$1140\zeta-1817\varepsilon+1733\delta-544\gamma-250\alpha+560\beta-131000=0$
+\end{center}
+Ex his sex æquationibus orientur sex sequentes valores ipsius $\zeta$.
+
+\room{0.15\textheight}
+\page[135]{131}
+\[\begin{array}{@{}l@{}l@{}l@{}l@{}l@{}l@{}l@{}}
+0=\zeta&{}+19,426\varepsilon&{}-13,180\delta&{}-0,0952\gamma&{}+0,6936\alpha&{}+8,737\beta&{}-84,886\\
+0=\zeta&{}+3,946\varepsilon&{}-2,397\delta&{}-0,0838\gamma&{}+0,1154\alpha&{}+2,335\beta&{}-80,000\\
+0=\zeta&{}-1,243\varepsilon&{}+5,449\delta&{}-0,0705\gamma&{}-0,3930\alpha&{}-1,100\beta&{}-334,127\\
+0=\zeta&{}+2,559\varepsilon&{}-\sic{9,813}\delta&{}-0,1239\gamma&{}+0,0415\alpha&{}+1,740\beta&{}-102,834\\
+0=\zeta&{}-1,246\varepsilon&{}+4,442\delta&{}-0,0684\gamma&{}-0,3651\alpha&{}-0,875\beta&{}-300,716\\
+0=\zeta&{}-1,594\varepsilon&{}+1,520\delta&{}-0,4772\gamma&{}-0,2193\alpha&{}+\sic{0,291}\beta&{}-114,912
+\end{array}\note{For $0,813\delta$ in the fourth equation, and $0,491\beta$ in the last; the subtraction which follows uses the right
+numbers.}\]
+subtrahantur singulæ æquationes a prima eritque
+\[\begin{array}{@{}l@{}l@{}l@{}l@{}l@{}l@{}}
+0=15,480\varepsilon&{}-10\supplied{,}783\delta&{}-0,0114\gamma&{}+0,5782\alpha&{}+6,402\beta&{}-4,886\\
+0=\sic{20,699}\varepsilon&{}-18,629\delta&{}-0,0247\gamma&{}+1,0866\alpha&{}+9,837\beta&{}+249,241\\
+0=16,867\varepsilon&{}-12,367\delta&{}+0,0287\gamma&{}+0,6521\alpha&{}+6,997\beta&{}+17,948\\
+0=20,672\varepsilon&{}-17,622\delta&{}-0,0268\gamma&{}+1,0587\alpha&{}+9,612\beta&{}+215,830\\
+0=21,020\varepsilon&{}-14,700\delta&{}+0,3820\gamma&{}+\sic{0,9189}\alpha&{}+8,246\beta&{}+30,026
+\end{array}\note{For $20,669\varepsilon$, which the division uses. In the last equation the subtraction gives $0,9129\alpha$, but
+$0,9189$ is what is used below.}\]
+hinc oriuntur quinque valores pro $\varepsilon$,
+\[\begin{array}{@{}l@{}l@{}l@{}l@{}l@{}l@{}}
+0=\varepsilon&{}-0,6966\delta&{}-0,0007\gamma&{}+0,0373\alpha&{}+0,4135\beta&{}-0,3156\\
+0=\varepsilon&{}-0,9013\delta&{}-0,0012\gamma&{}+0,0526\alpha&{}+\sic{0,4776}\beta&{}+12,0587\\
+0=\varepsilon&{}-0,7332\delta&{}+0,0017\gamma&{}+0,0387\alpha&{}+0,4148\beta&{}+1,0641\\
+0=\varepsilon&{}-0,8525\delta&{}-0,0013\gamma&{}+0,0512\alpha&{}+0,4650\beta&{}+10,4410\\
+0=\varepsilon&{}-0,6993\delta&{}+0,0182\gamma&{}+0,0437\alpha&{}+0,3923\beta&{}+1,4284
+\end{array}\note{The quotient $9,837:20,669$ is $0,4759$; the wrong value is carried on.}\]
+Subtrahantur ab ultimo omnes reliqui, atque orientur quatuor sequentes æquationes.
+\[\begin{array}{@{}l@{}l@{}l@{}l@{}l@{}}
+0=0,0189\gamma&{}-0,0027\delta&{}+0,0064\alpha&{}-0,0212\beta&{}+1,7440\\
+0=0,0194\gamma&{}+0,2020\delta&{}-0,0089\alpha&{}-0,0853\beta&{}-10,6303\\
+0=0,0165\gamma&{}+0,0339\delta&{}+0,0050\alpha&{}-0,0225\beta&{}+0,3643\\
+0=0,0195\gamma&{}+0,1532\delta&{}-0,0075\alpha&{}-0,0727\beta&{}-9,0126
+\end{array}\]
+\page[136]{132}invenientur ergo quatuor valores pro $\gamma$.
+\[\begin{array}{@{}l@{}l@{}l@{}l@{}l@{}}
+0=\gamma&{}-0,1428\delta&{}+0,3386\alpha&{}-1,1217\beta&{}+92,275\\
+0=\gamma&{}+10,4124\delta&{}-0,4587\alpha&{}-\sic{4,4890}\beta&{}-547,950\\
+0=\gamma&{}+\sic{0,2054}\delta&\sic{{}-{}}0,3030\alpha&{}-1,3636\beta&{}+22,078\\
+0=\gamma&{}+7,8564\delta&{}-0,3846\alpha&{}-3,7282\beta&{}-\sic{162,485}
+\end{array}\note{In the third equation the sign of $\alpha$ should be $+$, and in the fourth the last term $-462,185$: the
+subtraction which follows has them right. But two quotients are wrong and are carried on: $0,0853:0,0194$ is $4,3969$, not $4,4890$, and
+$0,0339:0,0165$ is $2,0545$, not $0,2054$.}\]
+Subtrahantur prima ac tertia a secunda itemque prima a quarta.
+\[\begin{array}{@{}l@{}l@{}l@{}l@{}}
+0=10,5552\delta&{}-0,7973\alpha&{}-3,3673\beta&{}-640,225\\
+0=10,2070\delta&{}-0,7617\alpha&{}-3,1254\beta&{}-570,028\\
+0=7,9992\delta&{}-0,7232\alpha&{}-2,6065\beta&{}-554,460
+\end{array}\]
+Unde tres valores ipsius $\delta$ deducuntur:
+\[\begin{array}{@{}l@{}l@{}l@{}}
+\delta=0,07554\alpha&{}+0,31902\beta&{}+60,655\\
+\delta=0,07462\alpha&{}+0,30620\beta&{}+55,846\\
+\delta=0,09041\alpha&{}+0,32585\beta&{}+69,315
+\end{array}\]
+subtrahatur medius ab utroque, eritque:
+\[\begin{array}{@{}l@{}l@{}l@{}}
+0=0,00092\alpha&{}+0,01282\beta&{}+4,809\\
+0=0,01579\alpha&{}+0,01965\beta&{}+13,469
+\end{array}\]
+hincque bini valores pro $\beta$ nascuntur:
+\[\begin{array}{@{}l@{}l@{}}
+\beta=-0,07176\alpha&{}-375,118\\
+\beta=-0,80356\alpha&{}-685,492
+\end{array}\]
+subtrahatur posterior a priori eritque
+\[0,73180\alpha+310,374=0\]
+\room{0.15\textheight}
+\page[137]{133}
+\[\begin{array}{r@{\quad}r@{\;=\;}r@{\qquad}r@{\;=\;}l}
+\T{unde}&\alpha&-424,125&l-\alpha&2,627493\\
+\T{hincque}&\beta&-344,680&l-\beta&2,537416\\
+&\delta&-81,345&l-\delta&1,910331\\
+&\gamma&-346,889&l-\gamma&2,540190\\
+&\varepsilon&+101,755&l+\varepsilon&2,007555\\
+&\zeta&+311,44\phantom{0}&l+\zeta&2,493374
+\end{array}\]
+Hinc ergo ob $\beta$ negativum fiet orbita cometæ hyperbola\note{The sign of $\beta$ comes from the slips of the elimination. The six equations of p.~130, as printed, are solved
+exactly by $\zeta=16,0$; $\varepsilon=18,6$; $\delta=29,2$; $\gamma=209,8$; $\alpha=-689,1$; $\beta=+67,5$: an ellipse, not a hyperbola;
+Euler's values leave $-59600$ in the fourth and $-30300$ in the third. With 1483 for 483 in the first $\beta=+96,6$. The orbit which
+satisfies the same six observed places exactly was also found by successive approximation: $a=21915$, $b:a=1,9964:1$, perihelion
+$1^d\,9^h\,33'$, distance from the node $151°\,51'$, node $1^s\,16°\,2'$, inclination $47°\,29'$, an ellipse again. In the table below the
+longitude of the node should be $1^s\,14°\,18'$, since it was put $=1^s\,16°-\varepsilon'$ on p.~129.} sequentibus sex conditionibus determinata.
+\begin{calc}[l]
+\T{Distantia perihelii a Sole }a=&22424\\
+\T{ratio }b:a=&2+\frac{344}{10000}:1\\
+\T{Ergo semilatus rectum }b=&45619\\
+\begin{array}{@{}l@{}}\T{Cometa per Perihelium}\\\T{transiit A. 1744. Mart.}\end{array}&1^d,0^h,14'\\
+\T{Dist. Perihelii a ☊}&149°,39'\\
+\T{Long. helioc. Nodi ☊}&1^s,\sic{17°,41'}\\
+\T{Inclinatio orbitæ}&50°,11'
+\end{calc}
+Patet autem has determinationes maxime pendere a bonitate observationum, in quibus si vel minimum esset aberratum, orbita, quæ hic
+prodiit hyperbola, facile in ellipsin transmutari potuisset. Tum vero calculus quoque summa cura institui debet, ita ut in locis, quæ
+singulæ hypotheses præbent, ne minuta quidem secunda negligantur. Tantum laborem autem, nisi in observationibus tantam fiduciam
+collocare liceat, suscipere operæ non est pretium. Quare mihi quidem methodum ostendisse sufficiat, cujus ope, si
+accuratissimæ
+\page[138]{134}observationes suppetant, veræ orbitæ natura investigari queat; quod negotium aliis expediendum relinquo.
+
+Quoniam ergo ob defectum plurium observationum satis exactarum circa orbitæ naturam, utrum sit in se rediens an in infinitum
+excurrens, nihil concludere licet, finem huic dissertationi imponam, postquam quædam de hujus cometæ cursu tam observato quam futuro
+monuero. Primum igitur iste cometa neque eclipticam neque æquatorem trajecisse visus est, sed quamdiu apparuit tam latitudinem quam
+declinationem habuit borealem, interim tamen si ad ejus tempus periodicum spectemus, quod si ullum est, plurium seculorum esse debet.
+Semestre tantum spatium in hemisphærio boreali est versatus, reliquo vero tot annorum spatio perpetuo in regione cœli australi est
+commoratus. Deinde a 7 die Augusti, quo per nodum ascendentem transiit usque ad Februarii diem 25 ab ecliptica recessit, hinc vero
+cursu satis celeri jam die Martii 4to per nodum descendentem est transgressus, quæ ingens anomalia certe cum nulla alia theoria,
+præter Neutonianam, consistere potest. Sub finem ergo apparitionis ejus via apparens vehementer a circulo cœli maximo deflexit: unde
+manifestum est, hunc cometam non in plano per centrum terræ transeunte esse motum. Cum in nodo descendente
+\page[139]{135}\note{The page bears the number 153 by mistake.}versaretur, soli quidem propior fuit quam Mercurius, ab hoc vero tam
+parum fuit remotus, ut, si vim attractivam pro ratione molis habuerit, notabilis perturbatio in motu mercurii oriri
+debuisset:\note{Printed \emph{debnisset}, with a turned letter.} hoc enim tempore longitudo Cometæ heliocentrica erat, in Scorpii
+gradu 15, Mercurius vero in ejusdem signi gradu 26 hærebat; atque corpus cometæ, si diametrum apparentem eo tempore, quo in distantia
+solis a nobis erat remotus, statuamus $1'$, plusquam tricies corpus terræ superavit. Quamobrem operæ pretium erit investigare, utrum
+mercurius adhuc in motu suo cum tabulis astronomicis consentiat, an vero perturbationem a cometa sit passus.
+
+Post Februarii diem ultimum, quo cometa adhuc ante solis ortum erat conspicuus, penitus evanuit, cum ob solis vicinitatem, tum ob
+diminutam ejus latitudinem borealem. Quia enim post diem Martii quartum in hemisphærium australe processit, ante ortum solis non
+amplius supra horizontem nostrum ascendit. Quibus autem in cœli locis postea versetur, ex his inventis satis accurate indicari
+poterit. Sic Aprilis die 15 iterum erit directus, \& apparebit in 8vo Arietis gradu cum latitudine australi $30°$ fere, \& cum
+distantia a terra futura sit paulo major quam solis, incolis terræ australibus adhuc erit conspicuus; qui post quartum diem martii
+hunc cometam ante solis ortum eximio
+\page[140]{136}splendore videre debuerunt. Quare si in his regionibus commorarentur Astronomi, diu adhuc post nos eundem cometam
+observare potuissent. Atque si eum exquisitis tubis prosequerentur, fortasse ultra mensem Julium conspicere possent, namque primo die
+Julii ejus longitudo esse debebit ♈ $27°$, cum latitudine australi $48°$, sexto autem die septembris longitudo iterum erit ♈ $3°$,
+cum latitudine $53°$, ejus vero distantia a terra se habebit ad distantiam solis ut $2\frac12$ ad 1, unde nisi per bona telescopia
+vix spectari poterit. Hujusmodi autem observationes in regionibus terræ australibus factæ maxime essent optandæ, cum ex iis facile
+omnia, quæ adhuc circa ejus orbitæ cognitionem desiderantur, deduci ac suppleri possent. Utinam hoc tempore in capite bonæ spei
+idoneus astronomiæ cultor commoraretur, a quo istud supplementum expectare liceret.
+
+\page[141]{137}
+\begin{center}{\LARGE Additamentum.}\end{center}
+\begin{center}1.\end{center}
+
+\noindent Cum superiorem dissertationem absolvissem, atque orbitæ cometæ determinationem ex observationibus initio commemoratis
+deductam ad Academiam Regiam Parisinam misissem; Celeb.\ Cassinus, ut desiderio meo theoriam per observationes comprobandi
+satisfaceret, omnes quas fecerat, observationes mecum benevole communicavit. Sunt autem sequentes.
+\begin{center}\begin{tabular}{l@{ }r@{, }r@{, }r|r@{, }r@{, }r@{, }r|r@{, }r@{, }r}
+\multicolumn{4}{c|}{\emph{Parisiis} tempore apparente}&\multicolumn{4}{c|}{Longitudo Cometæ observata}&\multicolumn{3}{c}{Latitudo observata B.}\\
+1743. Dec.&$21^d$&$6^h$&$58\sic{''}$&$0^s$&$22°$&$23'$&$0''$&$16°$&$18'$&$57''$\\
+&30&5&54&0&16&29&38&17&12&55\\
+1744. Jan.&1&5&41&0&15&19&35&17&23&23\\
+&3&5&28&0&14&11&18&17&32&39\\
+&4&5&21&0&13&38&11&17&37&27\\
+&5&5&14&0&13&5&57&17&42&16\\
+&6&5&8&0&12&34&44&17&46&20\\
+&7&5&2&0&12&3&12&17&51&23\\
+&8&4&55&0&11&33&8&17&55&50\\
+&10&9&42&0&10&24&34&18&5&14\\
+&11&9&1&0&9&58&40&18&9&35\\
+&12&9&11&0&9&31&15&18&13&26\\
+&13&7&52&0&9&5&30&18&17&4\\
+&16&8&43&0&7&45&15&18&30&26\\
+&17&7&41&0&7&20&58&18&34&22\\
+&18&7&0&0&6&56&46&18&38&2\\
+\end{tabular}\end{center}
+
+\page[142]{138}\note{The table goes on. The minutes of the times are marked by mistake with $''$ in its first line. An orbit fitted
+to the four observations of pp.~101--102 (see the note to p.~133) represents the 31 observations of the table within about $5'$; no
+number in it stands out.}
+\begin{center}\begin{tabular}{l@{ }r@{, }r@{, }r|r@{, }r@{, }r@{, }r|r@{, }r@{, }r}
+\phantom{1744. }Febr.&1&7&55&0&1&9&54&19&34&0\\
+&3&7&49&0&0&18&26&19&42&53\\
+&7&7&55&11&28&16&22&19&53&54\\
+&10&7&17&11&26&32&1&19&56&23\\
+&11&5&47&11&25&52&41&19&57&35\\
+&12&5&51&11&25&12&45&19&56&4\\
+&13&5&39&11&24&28&25&19&53&15\\
+&15&6&46&11&22&46&47&19&44&15\\
+&16&6&19&11&21&54&54&19&36&0\\
+&17&6&30&11&20&55&51&19&23&0\\
+&18&6&3&11&19&54&0&19&10&30\\
+&23&5&34&11&13&12&44&16&41&3\\
+&24&5&47&11&11&36&30&15&48&4\\
+&25&5&22&11&9&52&46&14&39&7\\
+&29&18&44&11&2&31&59&6&28&21
+\end{tabular}\end{center}
+
+2. Primo quidem intuitu nostra hujus cometæ theoria his observationibus mirifice confirmatur. Cum enim cometa ab initio apparitionis
+usque ad diem 18mum Februarii latitudinem fere eandem tenuisset, atque etiam secundum longitudinem satis tarde esset motus, hinc
+quasi subito cursum eclipticam versus inflectit, simulque secundum longitudinem motu citatiori progreditur. Ita igitur facile
+perspicitur, quomodo cometa jam ante quartum Diem Martii ad eclipticam pervenire potuerit, uti theoria postulabat. Quin etiam si ad
+ista observationum tempora ex orbita ante inventa cometæ loca supputentur, vix notabile discrimen deprehenditur: hincque adeo certe
+nobis concludere licet, affectiones orbitæ cometicæ detectas ad veritatem proxime accedere.
+
+\page[143]{139}3. At vero quod caput rei est, \& unde hoc additamentum est natum, istæ observationes adhiberi possunt, ad exiguas
+illas aberrationes, quibus orbita supra determinata adhuc laborat, emendandas, atque ad verum cometæ motum accuratissime definiendum.
+Hunc in finem ea ipsa methodus, quæ in hac dissertatione est exposita, hic quoque in usu vocari posset; quia autem tria loca cometæ
+admodum vicina requirit, multitudo \& insigne observationum intervallum, quæ duæ res tamen maxime orbitis cometarum cognoscendis
+inserviunt, parum subsidii afferrent. Neque etiam hac methodo nunc amplius indigemus, cum orbita jam prope sit nota, atque aliam
+dederimus methodum orbitas jam vero proximas per plures observationes corrigendi.
+
+4. Interim tamen \& hæc methodus, qua jam sumus usi ad cursum cometæ ex observationibus accuratius determinandum, non contemnendas
+habet difficultates. Primo enim nimis longum ac tædiosum calculum requirit, ac deinde multitudo incognitarum, quas ex aberrationibus
+definiri oportet non solum operationem reddit molestissimam, sed etiam ob tot quantitates neglectas, minus certam. Quanquam enim istæ
+quantitates tam sunt parvæ, ut singulæ sine errore rejici possent, tamen eæ conjunctim sumtæ, errorem notabilem procreare possunt.
+Hanc ob causam in aliam methodum inquisivi, cujus ope orbita cometæ jam propemodum cognita non solum facilius \& expeditius emendari
+queat, sed quæ etiam pauciores
+\page[144]{140}incognitas ad negotium absolvendum requirat. Cum igitur hoc desideratum aliquamdiu animo volvissem, sequentem methodum
+sum assecutus, cujus ope ex datis tribus tantum cometæ observationibus quibuscunque orbita jam pæne cognita exactissime assignari
+potest.
+
+5. Ne igitur sex illa capita, quibus orbita cometæ determinatur, simul in computum inducantur, ex iis tantum aliquot tanquam cognita
+assumamus, unde ex dato quovis loco observato cometæ locus heliocentricus concludi queat. Hoc autem fieri potest ex positione lineæ
+nodorum, \& inclinatione orbitæ ad eclipticam: his enim duobus tantum capitibus cognitis, ex quovis loco cometæ geocentrico ejus locus
+heliocentricus atque distantia a sole definiri potest, quæ methodus pro planetis jam pridem est nota \& passim explicata; interim
+tamen ob nimis parvam inclinationem orbitarum planetarum, nisi observationes sint fere ad minuta secunda exactæ, tuto adhiberi
+nequit. Si enim inclinatio plane evanesceret, tum hinc nihil prorsus concludi posset: ex quo facile colligitur, quo minor sit orbitæ
+cujuspiam inclinatio, eo minus tuto hanc methodum adhiberi posse. Cum igitur cometarum orbitæ plerumque magnos angulos cum ecliptica
+constituant, ad eos hæc methodus maxime est accommodata, atque felicissimo successu usurpari poterit.
+
+6. Si ergo assumamus positionem lineæ nodorum atque inclinationem orbitæ ad eclipticam esse datas, ex quovis cometæ
+\page[145]{141}loco observato ejus locum verum in cœlo assignare poterimus, ope sequentis problematis. Quanquam autem hæ duæ res
+tantum prope sunt cognitæ, solutio tamen istius problematis maximam afferet utilitatem, quoniam deinceps monstrabo, quemadmodum per
+tres observationes eædem accuratius determinari queant.
+
+\begin{center}{\large Problema I.}\end{center}
+\emph{Datis orbitæ cometæ intersectione cum ecliptica \& ejus inclinatione ad eam, ad datum quodvis tempus, quo longitudo \& latitudo
+cometæ geocentrica est observata, ejus locum verum heliocentricum cum ejus a sole distantia invenire.}
+\begin{center}Solutio.\end{center}
+
+7. Computetur ad tempus propositum locus solis, sitque distantia terræ a sole\note{In the margin: Fig.~1. The figures of the
+Additamentum have their own numbers, on the last plate, « Tabula ad Additamentum ».} $ST=c$. Denotet scilicet $S$ solem, $T$ terram,
+sitque $SN$ linea nodorum, cujus positio cum sit data, dabitur angulus $TSN$ qui ponatur $=s$. Deinde ducatur secundum longitudinem
+cometæ observatam recta $TN$ lineam nodorum intersecans in $N$, eritque angulus $STN$ differentia longitudinum solis \& cometæ, \&
+propterea datus. Posito ergo angulo hoc $STN=t$, erit angulus $SNT=180°-s-t$, qui ponatur $=n$. Hinc in triangulo $STN$ ob omnes
+angulos cum latere $ST=c$ cognitos, reperietur $TN=\dfrac{ST\sin s}{\sin n}$ \& $SN=\dfrac{ST\sin t}{\sin n}$. His præparatis sit $C$
+locus cometæ
+\page[146]{142}verus in sublimi positus, unde ad planum eclipticæ $TSN$ demittatur perpendiculum $Cc$, eritque $CTc$ latitudo cometæ
+geocentrica, quæ si ponatur $=p$, erit ang.\ $CTc=p$. Tum si ex $c$ ad $SN$ ducatur perpendicularis $cP$ jungaturque recta $CP$,
+repræsentabit angulus $CPc$ inclinationem orbitæ ad Eclipticam, ponatur ea $=i$, eritque $CPc=i$. Ex his considerationibus
+determinabitur punctum $c$. Posita enim $cN=x$; \& $TN=\dfrac{c\sin s}{\sin n}=a$, erit $Tc=a-x$. Deinde in triangulo $cNP$ fiet
+$cP=x\sin n$, \& ex triangulo $CPc$ fiet $Cc=x\sin n\cdot\T{tang }i$. At ex triangulo $CTc$ sequitur $Cc=(a-x)\T{ tang }p$; quibus
+duobus valoribus æquatis reperitur
+\[x=\frac{a\T{ tang }p}{\T{tang }p+\sin n\cdot\T{tang }i}=cN\]
+\begin{sloppypar}\& $Tc=\dfrac{a\sin n\cdot\T{tang }i}{\T{tang }p+\sin n\cdot\T{tang }i}=\dfrac{c\sin s\cdot\T{tang }i}{\T{tang }p+\sin n\cdot\T{tang }i}$
+hincque $TC=\dfrac{c\sin s\cdot\T{tang }i}{\sin p+\sin n\cdot\cos p\T{ tang }i}$ quæ est distantia cometæ a terra. Porro vero invento
+$cN=x$, habebitur $PN=x\cos n$ \& $cP=x\sin n$; cognosceturque $SP=SN-NP$; unde oritur tang $cSN=\dfrac{cP}{SP}$, cognitoque angulo
+$cSN$ erit $Sc=\dfrac{cP}{\sin cSN}=\dfrac{SP}{\cos cSN}$. Tum vero erit tang $CSc=\dfrac{Cc}{Sc}$; sicque innotescit latitudo
+heliocentrica $CSc$, ex qua efficitur distantia cometæ a sole $SC=\dfrac{Cc}{\sin CSc}=\dfrac{Sc}{\cos CSc}$. Denique cum sit
+$\dfrac{SP}{SC}=\cos
+CSN$,
+\page[147]{143}hic angulus indicabit elongationem cometæ heliocentricam a nodo $N$, in sua orbita. Cum igitur planum orbitæ cometæ
+detur, ex angulo $NSC$ \& recta $SC$ definitur locus cometæ verus heliocentricus. Q.~E.~J.\end{sloppypar}
+
+\figureplace{Fig.~1 (named in the margin), on the « Tabula ad Additamentum »: the Sun $S$, the Earth $T$, the line of nodes $SN$ with the point $P$, the line $TN$ through the foot $c$ of the comet $C$, and the lines $SC$, $Sc$, $CP$, $cP$, $CT$}
+
+\begin{center}Coroll.\ 1.\end{center}
+
+\begin{sloppypar}8. Cum sit $a=\dfrac{c\sin s}{\sin n}$, erit $x=cN=\dfrac{c\sin s\T{ tang }p}{\sin n(\T{tang }p+\sin n\T{ tang }i)}$ \&
+$cP=\dfrac{c\sin s\T{ tang }p}{\T{tang }p+\sin n\T{ tang }i}$; ideoque
+$CP=\dfrac{c\sin s\T{ tang }p:\cos i}{\T{tang }p+\sin n\cdot\T{tang }i}$. Tum vero erit
+$PN=\dfrac{c\sin s\T{ tang }p\cot n}{\T{tang }p+\sin n\T{ tang }i}$, qui valor subtractus ab $SN=\dfrac{c\sin t}{\sin n}$ relinquit
+\[SP=\frac{c(\sin t\T{ tang }p+\sin n\cdot\sin t\cdot\T{tang }i-\cos n\cdot\sin s\T{ tang }p)}{\sin n(\T{tang }p+\sin n\T{ tang }i)}.\]
+At ob $\sin t=\sin n\cos s+\cos n\cdot\sin s$, habebitur $SP=\dfrac{c(\cos s\T{ tang }p+\sin t\T{ tang }i)}{\T{tang }p+\sin n\T{ tang }i}$.\end{sloppypar}
+
+\begin{center}Coroll.\ 2.\end{center}
+
+\begin{sloppypar}9. Quia igitur $\dfrac{CP}{SP}$ dat tangentem anguli $CSN$, erit tang
+$CSN=\dfrac{\sin s\T{ tang }p}{\cos i\cos s\T{ tang }p+\sin t\sin i}$. Hinc ergo erit
+$\cot CSN=\dfrac{\cos i}{\T{tang }s}+\dfrac{\sin t\sin i}{\sin s\T{ tang }p}$. Ex solis ergo angulis cognitis $s$, $t$, $i$, \& $p$
+invenitur elongatio cometæ a nodo seu angulus $CSN$.\end{sloppypar}
+
+\page[148]{144}
+\begin{center}Coroll.\ 3.\end{center}
+
+\begin{sloppypar}10. Invento angulo $CSN$, ponatur iste angulus $CSN=m$, ut sit
+$\cot m=\dfrac{\cos i}{\T{tang }s}+\dfrac{\sin t\sin i}{\sin s\T{ tang }p}$, fiet
+$\dfrac{\sin i}{\T{tang }p}=\dfrac{\sin s\cot m}{\sin t}-\dfrac{\sin s\cos i}{\sin t\T{ tang }s}$. Cum igitur inventum sit
+$CP=\dfrac{c\sin s\T{ tang }p:\cos i}{\T{tang }p+\sin n\cdot\T{tang }i}=\dfrac{c\sin s}{\cos i+\sin n\cdot\sin i:\T{tang }p}$, si hic
+valor ille loco $\dfrac{\sin i}{\T{tang }p}$ substituatur, erit $CP=\dfrac{c\sin t}{\cos i\cos n+\sin n\cdot\cot m}$.\end{sloppypar}
+
+\begin{center}Coroll.\ 4.\end{center}
+
+\begin{sloppypar}11. Quia porro $\dfrac{CP}{\sin m}$ dat distantiam cometæ a sole $SC$ erit
+$CS=\dfrac{c\sin t}{\sin m\cdot\cos n\cdot\cos i+\sin n\cdot\cos m}$. Hincque ex distantia terræ a sole $ST=c$, \& angulis $m$, $n$,
+$i$ \& $t$ reperitur distantia cometæ a sole $CS$. At vero ob $\sin m\cdot\cos n=\frac12\sin(m+n)+\frac12\sin(m-n)$;
+$\cos m\cdot\sin n=\frac12\sin(m+n)-\frac12\sin(m-n)$ atque $\dfrac{1+\cos i}{2}=(\cos\frac12i)^2$ \&
+$\dfrac{1-\cos i}{2}=(\sin\frac12i)^2$ erit $CS=\dfrac{c\sin t}{\sin(m+n)(\cos\frac12i)^2-\sin(m-n)(\sin\frac12i)^2}$.\end{sloppypar}
+
+\begin{center}Coroll.\ 5.\end{center}
+
+12. Commodissime ergo calculus instituetur, quærendo primum has quantitates:
+
+\page[149]{145}
+\begin{align*}
+\cot CSN&=\frac{\cos i}{\T{tang }s}+\frac{\sin t\cdot\sin i}{\sin s\T{ tang }p}\\
+\frac{ST}{CP}&=\frac{\cos i}{\sin s}+\frac{\sin n\cdot\sin i}{\sin s\cdot\T{tang }p}
+\end{align*}
+Quibus inventis erit $SC=\dfrac{CP}{\sin CSN}$.
+
+\begin{center}Coroll.\ 6.\end{center}
+
+13. Inventa autem recta $CP$ statim innotescet distantia cometæ a terra $CT$. Cum enim sit
+$\sin p=\dfrac{Cc}{\sic{cT}}$\note{For $CT$.} \& $\sin i=\dfrac{Cc}{CP}$ erit $\dfrac{\sin p}{\sin i}=\dfrac{CP}{CT}$ ideoque
+$CT=\dfrac{CP\cdot\sin i}{\sin p}$. Ad institutum autem nostrum distantia cometæ a terra non indigemus
+
+\begin{center}Coroll.\ 7.\end{center}
+
+14. Si cometa in ipsa ecliptica observetur, ita ut ejus latitudo geocentrica $p$ sit nulla, fiet $\cot CSN=\infty$ ideoque ipse
+angulus $CSN$ evanescet. Versabitur ergo Cometa in ipso puncto $N$, eritque ejus distantia a sole $=\dfrac{c\sin t}{\sin n}$.
+
+\begin{center}Coroll.\ 8.\end{center}
+
+15. Si terra in ipsa linea nodorum versetur, fiet angulus $TSN=s=0$. Quo casu \& $CP$ \& angulus $CSN$ evanescere videtur. At vero hoc
+casu quoque fiet tang $p+\sin n\cdot\T{tang }i=0$, ita ut nihilominus lineæ $cP$ \& $CP$ finitum valorem retineant. Quantæ autem sint
+istæ lineæ una cum angulis hoc casu definiri nequit. Quanquam autem hujusmodi
+observationes
+\page[150]{146}ad præsens institutum inutiles videntur, tamen eæ inservient, si positio lineæ nodorum jam fuerit cognita, ad
+inclinationem orbitæ accurate definiendam, erit enim tang \supplied{$i$} $=-\dfrac{\T{tang }p}{\sin n}$: unde ad orbitas planetarum
+determinandas insignis usus redundat.
+
+\begin{center}Coroll.\ 9.\end{center}
+
+16. Si fiat angulus $n=0$, quod evenit, si longitudo cometæ geocentrica congruat cum longitudine nodi heliocentrica, erunt sinus
+angulorum $s$ \& $t$ æquales, habebiturque distantia cometæ a terra $TC=\dfrac{c\sin s\T{ tang }i}{\sin p}$, \&
+$\cot CSN=\dfrac{\cos i}{\T{tang }s}+\dfrac{\sin i}{\T{tang }p}$ atque $\dfrac{ST}{CP}=\dfrac{\cos i}{\sin s}$ seu
+$CP=\dfrac{\sin s}{\cos i}\cdot ST$.
+
+\begin{center}Coroll.\ \sic{17}.\note{For 10.}\end{center}
+
+17. Si cometa in oppositione vel conjunctione solis secundum longitudinem fuerit observatus, erit $\sin t=0$: hoc ergo casu habebitur
+$\cot CSN=\dfrac{\cos i}{\T{tang }s}$, atque $\dfrac{ST}{CP}=\dfrac{\cos i}{\sin s}+\dfrac{\sin i}{\T{tang }p}$ ob $\sin n=\sin s$.
+
+\begin{center}Coroll.\ 11.\end{center}
+
+18. Si tandem inclinatio orbitæ cometæ ad eclipticam evanesceret, ut esset $i=0$: tum necesse est ut quoque latitudo
+\page[151]{147}observata $p$ sit nulla, hocque ergo casu ob fractionem $\dfrac{\sin i}{\T{tang }p}$ indefinitam nihil concludi posset.
+
+\begin{center}Coroll.\ 12.\end{center}
+
+19. Nisi ergo tempore observationis locus terræ fuerit prope lineam nodorum, ex loco cometæ geocentrico observato semper ejus locus
+verus, hoc est elongatio ejus heliocentrica ab altero nodo una cum ejus distantia a sole definiri potest.
+
+20. Positis ergo linea nodorum \& inclinatione orbitæ cognitis, si tria loca cometæ observata ad hunc calculum revocentur, invenientur
+tria loca cometæ vera in sua orbita. Quam cum constet esse sectionem conicam, cujus alter focus in ipso centro solis sit situs, ex
+istis tribus punctis inventis sectio conica poterit determinari, quem in finem sequens problema resolvemus.
+
+\begin{center}{\large Problema II.}\end{center}
+\emph{Datis tribus cometæ locis veris, una cum ejus distantiis a sole, invenire ejus orbitam; hoc est positionem perihelii, ejus a sole
+distantiam, atque quantitatem lateris recti.}
+\begin{center}Solutio.\end{center}
+
+21. Repræsentet planum tabulæ id ipsum planum in quo\marg{Fig.~2.} cometa movetur, in quo sit $S$ centrum solis \& recta ☊$S$☋ linea
+nodorum seu intersectio hujus plani cum ecliptica. Sint $F$, $G$ \& $H$ tria cometæ loca vera in ejus orbita, dabunturque primum
+distantiæ $SF=f$, $SG=g$ \& $SH=h$; tum
+\page[152]{148}vero per methodum præcedentem cognoscuntur anguli $FS$☋, $GS$☋ \& $HS$☋; ex quibus sit $FSG=\varphi$ \& $FSH=\psi$. His
+datis contemplemur, quæ quæruntur, sitque $A$ orbitæ perihelium, $ASC$ orbitæ axis, ad quem in $\sic{F}$\note{For $S$.} applicata
+normalis $SB$ exhibebit semi-latus rectum. Ponatur $AS=a$, $BS=b$, sitque angulus $ASF=v$, quæ est anomalia vera respondens loco $F$.
+Erit ergo $ASG=v+\varphi$ \& $ASH=v+\psi$. At ex sectionum conicarum proprietatibus erit $f=\dfrac{ab}{a+(b-a)\cos v}$ unde fit
+$a=\dfrac{bf\cos v}{b-f+f\cos v}$. Simili modo ex secundo loco $G$ erit $a=\dfrac{bg\cos(v+\varphi)}{b-g+g\cos(v+\varphi)}$ atque ex
+tertio loco $H$ habetur $a=\dfrac{bh\cos(v+\psi)}{b-h+h\cos(v+\psi)}$. Ex prima \& secunda æquatione sequitur
+$(b-g)f\cos v=(b-f)g\cos(v+\varphi)=(b-f)g(\cos v\cdot\cos\varphi-\sin v\cdot\sin\varphi)$; ac dividendo per $\cos v$ proveniet
+$(b-g)f=(b-f)g\cos\varphi-(b-f)g\sin\varphi\T{ tang }v$, unde obtinetur tang
+$v=\cot\varphi-\dfrac{f(b-g)}{g(b-f)}\T{ cosec.\ }\varphi=\dfrac{1}{\T{tang }\varphi}-\dfrac{f(b-g)}{g(b-f)\sin\varphi}$. Similiter
+prima æquatio cum tertia conjuncta dabit: tang $v=\dfrac{1}{\T{tang }\psi}-\dfrac{f(b-h)}{h(b-f)\sin\psi}$. Hisque binis ipsius tang $v$
+valoribus coæquatis erit $\dfrac{1}{\T{tang }\varphi}-\dfrac{f(b-g)}{g(b-f)\sin\varphi}=\dfrac{1}{\T{tang }\psi}-\dfrac{f(b-h)}{h(b-f)\sin\psi}$ seu
+\room{0.12\textheight}
+\page[153]{149}
+\[\frac{b-f}{f\T{ tang }\varphi}-\frac{b\T{\sic{$+$}}g}{g\sin\varphi}=\frac{b-f}{f\T{ tang }\psi}-\frac{b\T{\sic{$+$}}h}{h\sin\psi}:\note{For
+$b-g$ and $b-h$, as the next formula supposes, which is right.}\]
+unde concluditur
+\[b=\frac{\dfrac{1}{\T{tang }\varphi}-\dfrac{1}{\sin\varphi}-\dfrac{1}{\T{tang }\psi}+\dfrac{1}{\sin\psi}}
+{\dfrac{1}{f\T{ tang }\varphi}-\dfrac{1}{g\sin\varphi}-\dfrac{1}{f\T{ tang }\psi}+\dfrac{1}{h\sin\psi}},\]
+quæ formula ad calculum satis est apta, faciliusque adhibebitur, quam constructiones geometricæ, quæ de hoc problemate passim
+inveniuntur. Invento igitur semi-latere recto $b$ positio lineæ absidum definietur ex angulo $v$, qui ex alterutra harum æquationum
+eruetur:
+\[\T{tang }v=\frac{1}{\T{tang }\varphi}-\frac{f(b-g)}{g(b-f)\sin\varphi};\quad
+\T{tang }v=\frac{1}{\T{tang }\psi}-\frac{f(b-h)}{h(b-f)\sin\psi}\]
+Hincque denique assignari poterit distantia perihelii a sole $a=\dfrac{bf\cos v}{b-f+f\cos v}$, sicque orbita cometæ cognoscetur.
+Q.~E.~J.
+
+\figureplace{Fig.~2 (named in the margin), on the « Tabula ad Additamentum »: the orbit ☋$AFGBH$ with perihelion $A$ and axis $ASC$, the line of nodes ☋$S$☊, the semi-latus rectum $SB$ and the radii $SF$, $SG$, $SH$}
+
+\begin{center}Coroll.\ 1.\end{center}
+
+22. Si ex æquatione supra inventa:
+\[(b-g)f=(b-f)g\cos\varphi-(b-f)g\sin\varphi\T{ tang }v\]
+loco tang $v$ eliminemus $b$, reperitur, $b=\dfrac{fg-fg\cos\varphi+fg\sin\varphi\T{ tang }v}{f-g\cos\varphi+g\sin\varphi\T{ tang }v}$.
+Simili vero modo ex tertia observatione erit $b=\dfrac{fh-fh\cos\psi+fh\sin\psi\T{ tang }v}{f-h\cos\psi+h\sin\psi\T{ tang }v}$ Quibus
+inter se comparatis erit:
+
+\room{0.12\textheight}
+\page[154]{150}
+\[\begin{array}{r@{\,}l@{\;}l}
+&g(1-\cos\varphi)(f-h\cos\psi)&+\;g(f-h\cos\psi)\sin\varphi\T{ tang }v\\
+-&h(1-\cos\psi)(f-g\cos\varphi)&+\;gh(1-\cos\varphi)\sin\psi\T{ tang }v=\T{\sic{$v$}}.\\
+&&-\;h(f-g\cos\varphi)\sin\psi\T{ tang }v\\
+&&-\;gh(1-\cos\psi)\sin\varphi\T{ tang }v
+\end{array}\note{For $=0$.}\]
+seu $f(g-h)-g(f-h)\cos\varphi+h(f-g)\cos\psi+g(f-h)\sin\varphi\T{ tang }v-h(f-g)\sin\psi\T{ tang }v=0$ unde invenitur
+\[\T{tang }v=\frac{f(h-g)-g(h-f)\cos\varphi+h(g-f)\cos\psi}{h(g-f)\sin\psi-g(h-f)\sin\varphi},\]
+
+\begin{center}Coroll.\ 2.\end{center}
+
+23. Si alter angulus $\varphi$ æquetur duobus rectis ita ut rectæ $FS$, $\sic{FG}$\note{For $GS$.} in directum sint positæ ob
+$\sin\varphi=0$ \& tang $\varphi=0$, fiet
+\[b=\frac{\dfrac{1}{\T{tang }\varphi}-\dfrac{1}{\sin\varphi}}{\dfrac{1}{f\T{ tang }\varphi}-\dfrac{1}{g\sin\varphi}}
+=\frac{\cos\varphi-1}{\dfrac{\cos\varphi}{f}-\dfrac1g}.\]
+At est $\cos\varphi=-1$, unde erit $b=\dfrac{2fg}{f+g}$ quæ est eximia sectionum conicarum proprietas jam quidem nota.
+
+\begin{center}Coroll.\ 3.\end{center}
+
+24. Expressio autem generalis, quam pro valore semi-lateris recti invenimus, si ad lineas revocetur, sequens suppeditabit theorema,
+naturam sectionum conicarum non parum illustrans.
+
+\begin{center}{\large Theorema.}\end{center}
+
+\emph{Si a tribus quibuscunque sectionis conicæ punctis $F$. $G$. $H$\marg{Fig.~3.} ad ejus alterum focum $S$ ducantur rectæ $FS$,
+$GS$, \& $HS$ atque duo eorum $G$ \& $H$ cum tertio $F$ jungantur rectis $GF$ \& $HF$, ac denique ex $G$ ducatur recta $GIK$ parallela
+ipsi $FS$ secans rectas $HF$, $HS$ \page[155]{151}si opus est productas in $I$ \& $K$; erit $GI$ ad $SK+KG-SG$ uti $SF$ ad semissem
+lateris recti.}
+
+\figureplace{Fig.~3 (named in the margin), on the « Tabula ad Additamentum »: the points $F$, $G$, $H$ and the focus $S$ joined, the line $GIKL$ parallel to $FS$, the perpendicular $SL$, and $KM$ parallel to $HF$}
+
+\begin{center}Demonstratio.\end{center}
+
+25. Vocentur ut ante distantiæ $FS=f$; $GS=g$ \& $HS=h$ itemque anguli $FSG=\varphi$ \& $FSH=\psi$. Demittatur ex $S$ in $GIK$
+perpendiculum $SL$, quod vocetur $=r$. Cum igitur anguli $GSL$, $KSL$, sint complementa angulorum $\varphi$ \& $\psi$ erit
+$GL=\dfrac{r}{\T{tang }\varphi}$; $KL=\dfrac{r}{\T{tang }\psi}$: $SG=\dfrac{r}{\sin\varphi}$ \& $SK=\dfrac{r}{\sin\psi}$. Hinc
+$SK+KG-SG=\dfrac{r}{\sin\psi}+\dfrac{r}{\T{tang }\varphi}-\dfrac{r}{\T{tang }\psi}-\dfrac{r}{\sin\varphi}$. Ducatur $KM$ parallela
+ipsi $HF$; erit $SH:SK=SF:SM$, seu $h:\dfrac{r}{\sin\psi}=f:SM$; unde fit $SM=\dfrac{fr}{h\sin\psi}$, ideoque
+$FM=IK=f-\dfrac{fr}{h\sin\psi}=\dfrac{fr}{r}-\dfrac{fr}{h\sin\psi}$. At ob $SG=\dfrac{r}{\sin\varphi}=g$ erit $r=g\sin\varphi$, hincque
+$IK=\dfrac{fr}{g\sin\varphi}-\dfrac{fr}{h\sin\psi}$. Quare
+$GI=GK-KI=\dfrac{r}{\T{tang }\varphi}-\dfrac{r}{\T{tang }\psi}-\dfrac{fr}{g\sin\varphi}+\dfrac{fr}{h\sin\psi}$. Cum igitur invenerimus
+esse
+\begin{align*}
+b&=\frac{\dfrac{1}{\T{tang }\varphi}-\dfrac{1}{\sin\varphi}-\dfrac{1}{\T{tang }\psi}+\dfrac{1}{\sin\psi}}
+{\dfrac{1}{f\T{ tang }\varphi}-\dfrac{1}{g\sin\varphi}-\dfrac{1}{f\T{ tang }\psi}+\dfrac{1}{h\sin\psi}}\\
+&=\frac{\dfrac{r}{\T{tang }\varphi}-\dfrac{r}{\sin\varphi}-\dfrac{r}{\T{tang }\psi}+\dfrac{r}{\sin\psi}}
+{\dfrac{r}{\T{tang }\varphi}-\dfrac{\T{\sic{$r$}}}{g\sin\varphi}-\dfrac{r}{\T{tang }\psi}+\dfrac{fr}{h\sin\psi}}\,f,\note{In the last
+denominator the second term should be $\frac{fr}{g\sin\varphi}$.}
+\end{align*}
+erit semi-latus rectum
+\page[156]{152}$b=\dfrac{SK+KG-SG}{GI}\cdot SF$, ideoque $GI:SF=SK+KG-SG:$ semi-latus rectum. Q.~E.~D.
+
+\sic{27}.\note{There is no § 26, and two §§ 27.} Hactenus temporum, quæ inter observationes effluxerunt nullam habuimus rationem. Nunc
+igitur cognita orbita ope præceptorum supra traditorum definiri poterunt tempora, quibus cometa a perihelio $A$, ad unumquodque trium
+punctorum $F$, $G$, \& $H$ pervenire debuit, hisque inventis prodibunt temporum intervalla inter observationes elapsa, quæ si cum
+temporibus observatis convenire deprehendantur, hoc certum erit signum, positionem lineæ nodorum atque inclinationem orbitæ cometæ ad
+eclipticam recte esse assumtas. Sin autem hæc tempora per calculum eruta cum observatis minus \sic{conguant}\note{For
+\emph{congruant}.}, concludendum erit vel in assumtione lineæ nodorum, vel inclinationis vel utriusque esse aberratum. Qui error si
+fuerit satis parvus, debebit autem esse talis, si quidem hæc elementa jam per methodum primam proxime noverimus, ex ipsa aberrationis
+quantitate corrigi poterit. Et quia duo habemus temporum intervalla, quæ cum calculo comparari possunt, duæ resultabunt comparationes,
+quæ ad utrumque errorem, qui forte sint commissi, emendandum sufficient. Ita igitur tres cometæ observationes sufficient ad ejus
+orbitam vere cognoscendam.
+
+27. Postquam ergo ope methodi ante expositæ orbita cometæ jam propemodum fuerit determinata, exinde tam positio lineæ nodorum quam
+inclinatio orbitæ ad eclipticam satis exacte ad hoc institutum cognoscentur; neque etiam opus erit illum
+\page[157]{153}calculum summo studio ad finem perducere, sed sufficiet ope constructionum geometricarum hæc momenta saltem circiter
+determinavisse; quo pacto totus labor mirifice contrahi poterit. Quando igitur eousque tantum fuerit perventum, ut certo sciamus lineam
+nodorum una cum inclinatione ad eclipticam non multum a veritate abhorrere: statim hac altera methodo uti licebit, quam in sequente
+problemate explicabo.
+
+\begin{center}{\large Problema III.}\end{center}
+
+\emph{Cognitis jam propemodum positione lineæ nodorum \& inclinatione orbitæ cometæ ad eclipticam, veram cometæ orbitam ex tribus
+observationibus exacte determinare.}
+
+\begin{center}Solutio.\end{center}
+
+28. Sit $L$ longitudo nodi puta ascendentis per superiorem methodum inventa, \& $I$ sit inclinatio orbitæ ad eclipticam, ibidem eruta.
+Constituantur tres hypotheses, in quarum prima longitudo nodi assumatur $=L$ \& inclinatio $=I$. In secunda hypothesi longitudo nodi
+denuo statuatur $=L$, inclinatio autem assumatur $=I+\eta$, sumendo pro $\eta$ unum, duosve gradus, prouti errorem minorem majoremve
+æstimamus. In tertia hypothesi statuatur longitudo nodi $=L+\lambda$, inclinatio vero maneat $=I$, ubi iterum ipsi $\lambda$ valor
+arbitrarius tribui potest, major minorve, prout discrepantiam ipsius $L$ a veritate majorem minoremve judicamus. Quo autem propius jam
+noverimus valores ipsarum $L$ \& $I$, eo minores poterimus litteras $\eta$ \& $\lambda$ assumere, dummodo veritas inter tres hypotheses
+tanquam limites contineatur. His hypothesibus constitutis eligantur tres cometæ observationes quæcunque, quæ quo longius a se invicem
+fuerint remotæ, eo accuratiorem reddent determinationem: interim tamen evitari debebunt ejusmodi observationes, quæ sint institutæ tum,
+cum terra prope lineam nodorum versaretur.
+
+\page[158]{154}Deinde ad tempora harum observationum supputentur loca solis, cum ejus a terra distantiis, tum secundum problema primum
+hujus additamenti pro unaquaque hypothesi definiantur cometæ a sole distantiæ, atque elongationes a linea nodorum. Quo facto ex
+superiori problemate determinetur orbita cometæ unicuique hypothesi conveniens, sicque obtinebuntur tres diversæ orbitæ, inter quas vera
+continebitur; Ad quam inveniendam calculo eruantur temporum intervalla, quæ secundum quamlibet hypothesin inter observationes binas
+præterlabi debuissent. Sit $T$ tempus inter primam \& secundam observationem, quod ex prima hypothesi invenitur; $T+p$ tempus quod ex
+secunda, \& $T+q$ tempus quod ex tertia hypothesi eruitur. Tempus autem observatum sit $=T+k$. Si jam sumamus in orbita cometæ vera esse
+longitudinem nodi \sic{accendentis}\note{For \emph{ascendentis}.} $=L+x$ \& inclinationem ad eclipticam $=I+y$, ut res hoc modo se
+habeat.
+\[\begin{array}{l|c|c|c|c}
+&\T{Hypoth.\ I}&\T{Hyp.\ II}&\T{Hyp.\ III}&\T{Orbita vera}\\
+\T{Longitudo nodi}&L&L&L+\lambda&L+x\\
+\T{Inclinatio}&I&I+\eta&I&I+y\\ \cline{2-5}
+\begin{array}{@{}l@{}}\T{Tempus inter I \&}\\ \T{II observationem}\end{array}&T&T+p&T+q&T+k
+\end{array}\]
+Nunc ita ratiocinemur, quoniam si inclinationi $I$ augmentum $=\eta$ tribuitur, tempus $T$ incrementum capit $=p$ incrementum $y$
+inclinationis dabit temporis incrementum $=\dfrac{py}{\eta}$. Deinde quoniam longitudinis nodi incrementum $\lambda$ producit temporis
+incrementum $=q$, longitudinis $L$ incrementum $=x$ producet temporis incrementum $=\dfrac{qx}{\lambda}$. Quare ex orbita vera erit
+intervallum temporis inter primam \& secundam observationem $=T+\dfrac{py}{\eta}+\dfrac{qx}{\lambda}$, quod cum
+\page[159]{155}æquale esse debeat tempori observato $T+k$: habebitur æquatio $\dfrac{py}{\eta}+\dfrac{qx}{\lambda}=k$. Similis æquatio
+elicietur ex intervallo temporis inter primam \& tertiam observationem, atque ex his duabus æquationibus definientur quantitates $x$ \&
+$y$, hincque innotescent \& vera longitudo nodi ascendentis $=L+x$, \& vera inclinatio orbitæ ad eclipticam $=I+y$. Denique cum ex
+comparatione trium \sic{assumtarun}\note{For \emph{assumtarum}.} hypothesium constet, quantum incrementa $\eta$ \& $\lambda$ cum latus
+rectum orbitæ $b$ tum distantiam perihelii a sole $a$, item anomaliam veram primæ observationis $v$ una cum tempore a perihelio ad primam
+observationem elapso, immutaverint, per regulam auream definientur harum rerum mutationes ex incrementis $x$ \& $y$ simul sumtis oriundæ.
+Hocque modo determinabuntur orbitæ veræ latus rectum, distantia perihelii a sole, elongatio perihelii a loco primæ observationis, ideoque
+etiam ab altero, ac tandem tempus quo cometa per perihelium transierit. Q.~E.~J.
+
+\begin{center}Coroll.\ 1.\end{center}
+
+29. Cognitis anomaliis veris cometæ in singulis observationibus, tempora, quibus eæ a transitu cometæ per perihelium distant modo supra
+exposito assignabuntur. Sit enim $a$ distantia perihelii a sole, $b$ semi-latus rectum \& $v$ anomalia vera cometæ in observatione
+proposita. Ponatur $\dfrac{2a-b}{b}=n$ erit $n$ numerus valde parvus si orbita proxime fuerit parabolica, sitque $t=\T{tang }\frac12v$. \&
+quæratur valor sequentis seriei
+\[\begin{array}{r@{\,}l}
+S=t+\frac13t^3&-\;\frac25nt^5+\frac37n^2t^7-\frac49n^3t^9+\frac5{11}n^4t^{11}\\[2pt]
+&+\;\frac35n^2t^5-\frac47n^3t^7+\frac59n^4t^9-\frac6{11}n^5t^{11}
+\end{array}\T{ \&c.}\note{As on p.~118, the term $-\frac23nt^3$ is wanting: $\int\frac{(1+tt)\,dt}{(1+ntt)^2}=t+\frac13t^3-\frac23nt^3
+-\frac25nt^5+\frac35n^2t^5+\ldots$}\]
+quo invento erit tempus quæsitum in diebus expressum $=\dfrac{aa}{m\surd b}S$, existente $m=271989,739$ \&c.\ $lm=5,4345525139$.
+
+\begin{center}Coroll.\ 2.\end{center}
+
+30. Si correctiones $x$ \& $y$, quæ hoc modo inveniuntur prodeant nimis magnæ, minus quoque erunt accuratæ. Quod enim posuimus
+\page[160]{156}variationes ab incrementis, quas longitudini nodi \& inclinationi tribuimus, oriundas his ipsis incrementis esse
+proportionales, hoc tantum locum habere potest, si incrementa fuerint minima. Interim tamen iste labor non erit inutilis, sed ejus ope
+cognoscemus positionem lineæ nodorum \& inclinationem orbitæ ad eclipticam multo propius, quam assumseramus; sicque exinde novas
+hypotheses veritati magis consentaneas \& inter se propiores formare poterimus. Quo facto si idem calculus, qui in solutione hujus
+problematis est præscriptus, denuo instituatur, tum exacte orbita cometæ vera cognoscetur, quantum quidem per minimos errores, quibus
+etiam exactissimæ observationes sunt obnoxiæ, sperare licet.
+
+31. Hac igitur methodo usus sum ad orbitam cometæ priori methodo repertam corrigendam. Quoniam vero observationes, quæ tum erant in
+potestate, nimis longe a perihelio erant remotæ, inclinatio imprimis ad eclipticam nimis prodiit incerta, quoniam parva mutatio in
+hypothesi distantiæ cometæ a terra facta differentiam aliquot graduum produxerat. Hanc obrem coactus fui, calculum hic traditum bis
+applicare: atque ex prima operatione statim cognovi inclinationem orbitæ ad eclipticam notabiliter minorem esse, quam supra essem
+suspicatus, atque $47°$ vix excedere. Feci igitur pro secunda operatione hypotheses cum inter se tum veritati propiores. Elegi ad hoc
+institutum ex observationibus a Celeb.\ Cassino mecum communicatis primam \& ultimam, utpote maxime a se invicem remotas, ac propterea
+orbitam cometæ accuratissime determinantes; cum ultima fere in ipso perihelio sit facta, ubi motus erat velocissimus, ac minima
+aberratio satis sensibile discrimen producere debebat. Præterea vero elegi observationem penultimam, quæ etsi ratione temporis ultimæ
+nimis vicina videatur, tamen angulus, quem cometa interea circa solem descripsit, satis est notabilis, ita ut ista tria puncta aptissima
+videantur ad orbitam determinandam. Hunc igitur calculum integrum, quo secunda operatio constabat, hic apponam, prætermisso priori,
+quippe cujus ratio ex hoc facile perspicitur.
+
+\page[161]{157}
+\begin{center}{\large Tempore medio Parisino St.\ novi.}\end{center}
+\[\begin{array}{r|r|l}
+\T{A. 1743.}\quad&\T{Long.\ Cometæ}&\T{Lat.\ Com.\ boreal.}\\
+\T{Dec.\ }21^d, 6^h, 57'\quad&0^s,22°,23',0''&16°,18',57''=p\\
+\T{Locus Solis,}\quad&8,29,36,0\phantom{''}&4,992675=lST\\
+t=STN=&3,22,47,0=&112°,47',0''
+\end{array}\]
+\begin{calc}[r|r|r]
+&\T{Hypoth.\ I.}&\T{Hypoth.\ II.}&\T{Hypoth.\ III}\\
+\T{Incl.\ ad Ecl.\ }=i=&46°,50',0''&47°,10',0''&46°,50',0''\\
+\T{Long.\ ☊ helioc.\ }=&1^s,15,50,0\phantom{''}&1,15,50,0\phantom{''}&1,16,10,0\phantom{''}\\
+\T{Long.\ Terræ}=&2,29,36,0\phantom{''}&2,29,36,0\phantom{''}&2,29,36,0\phantom{''}\\ \hrt
+s=TSN=&43,46,0\phantom{''}&43,46,0\phantom{''}&43,26,0\phantom{''}\\
+t=STN=&112,47,0\phantom{''}&112,47,0\phantom{''}&112,47,0\phantom{''}\\ \hrt
+s+t=&156,33,0\phantom{''}&156,33,0\phantom{''}&156,13,0\phantom{''}\\
+n=SNT=&23,27,0\phantom{''}&23,27,0\phantom{''}&23,47,0\phantom{''}\\ \hrt
+\T{A }l\cos i=&9,835134&9,832425&9,835134\\
+\T{subtr. }\brac{l\T{ tang }s=\\l\sin s=}&\two{9,981297}{9,839932}&\two{9,981297}{9,839932}&\two{9,976238}{9,837279}\\ \hrt
+l\cos i:\T{tang }s=&9,853837&9,851128&9,858896\\
+l\cos i:\sin s=&9,995202&9,992493&9,997855\\ \hrt
+\T{Ad }l\T{ tang }p=&9,466453&9,466453&9,466453\\
+\T{add. }l\sin s=&9,839932&9,839932&9,837279\\ \hrt
+&9,306385&9,306385&9,303732\\
+\T{subtr.\ a }l\sin i=&9,862946&9,865302&9,862946\\ \hrt
+&0,556561&0,558917&0,559214\\
+\T{add }\brac{l\sin t=\\l\sin n=}&\two{9,964719}{9,599827}&\two{9,964719}{9,599827}&\two{9,964719}{9,605606}\\ \hrt
+l\sin t\cdot\sin i:\sin s\cdot\T{tang }p=&0,521280&0,523636&0,523933\\
+l\sin n\cdot\sin i:\sin s\cdot\T{tang }p=&0,156388&0,158744&0,164820\\ \hrt
+\cos i:\T{tang }s=&0,714228&0,709787&0,722597\\
+\sin t\cdot\sin i:\sin s\cdot\T{tang }p=&3,321080&3,339160&3,341440\\ \hrt
+\cot CSN=&4,035308&4,048947&4,064037\\
+l\cot CSN=&10,605876&10,607342&10,608958
+\end{calc}
+
+\room{0.27\textheight}
+\page[162]{158}
+\begin{calc}[r|r|r]
+\T{Ergo }CSN=&13°,55',5''&13°,52',25''&13°,49',25'\phantom{'}\\ \hrt
+\cos i:\sin s=&0,989015&0,982865&0,995075\\
+\sin n\cdot\sin i:\sin s\cdot\T{tang }p=&1,433470&1,441270&1,461576\\ \hrt
+&2,422485&2,424135&2,456651\\
+\T{log:}=&0,384260&0,384556&0,390343\\
+\T{a }lST=&4,992675&4,992675&4,992675\\ \hrt
+lCP=&4,608415&4,608119&4,602332\\
+\T{subtr. }l\sin CSN=&9,381170&9,379810&9,378270\\ \hrt
+lSC=&5,227245&5,228309&5,224062\\
+SC=&168754\phantom{,}&169165\phantom{,}&167518\phantom{,}
+\end{calc}
+\begin{center}Tempore medio Parisino St.\ novi\end{center}
+\[\begin{array}{r|r|l}
+\T{A. 1744.}\quad&\T{Long.\ Com.}&\T{Lat.\ Com.\ Bor.}\\
+\T{Febr.\ }25^d, 5^h, 36'\quad&11^s9°,52',46''&14°,39',7''=p\\
+\T{Locus solis}\quad&11,6,31,37\phantom{''}&4,996003=lST\\
+t=STN=&3,21,10\phantom{''}&
+\end{array}\]
+\begin{calc}[r|r|r]
+&\T{Hypoth.\ I}&\T{Hypoth.\ II}&\T{Hypoth.\ III}\\
+\T{Incl.\ ad Ecl.\ }=i=&46,50,0&47,10,0&46,50,0\\
+\T{Long.\ ☊ helioc.}\phantom{=}&1,15,50,0&1,15,50,0&1,16,10,0\\
+\T{Long.\ Terræ}\,-&5,6,31,40&5,6,31,40&5,6,31,40\\ \hrt
+s=TSN=&3,20,41,40&3,20,41,40&3,20,21,40\\
+t=STN=&3,21,10&3,21,10&3,21,10\\ \hrt
+s+t=&3,24,\phantom{0}2,50&3,24,\phantom{0}2,50&3,23,42,50\\
+n=SNT=&65,57,10&65,57,10&66,17,10\\ \hrt
+\T{A }l\cos i=&9,835134&9,832425&9,835134\\
+\T{subtr. }\brac{l-\T{tang }s=\\l\sin s=}&\two{10,422787}{9,971034}&\two{10,422787}{9,971034}&\two{10,430481}{9,971980}\\ \hrt
+l-\cos i:\T{tang }s=&9,412347&9,409638&9,404653\\
+l\cos i:\sin s=&9,864100&9,861391&9,863154\\ \hrt
+\T{Ad }l\T{ tang }p=&9,417386&9,417386&9,417386\\
+\T{add }l\sin s=&9,971034&9,971034&9,971980
+\end{calc}
+
+\room{0.60\textheight}
+\page[163]{159}
+\begin{calc}[r|r|r]
+\after{\note{The logarithm of $CP$ in hypothesis I should be $4,457603$ ($4,996003-0,538400$); hence $lSC=4,459132$ and
+$SC=28783$, not 28849. The error of 0,001 is carried on.}}%
+&9,388420&9,388420&9,389366\\
+\T{a }l\sin i=&9,862946&9,865302&9,862946\\ \hrt
+&0,474526&0,476882&0,473580\\
+\T{add. }\brac{l\sin t=\\l\sin n=}&\two{8,767038}{9,960571}&\two{8,767038}{9,960571}&\two{8,767038}{9,961689}\\ \hrt
+l\sin t\cdot\sin i:\sin s\cdot\T{tang }p=&9,241564&9,243920&9,240618\\
+l\sin n\cdot\sin i:\sin s\cdot\T{tang }p=&0,435097&0,437453&0,435269\\ \hrt
+-\cos i:\T{tang }s=&0,258433&0,256826&0,253895\\
+\sin t\cdot\sin i:\sin s\cdot\T{tang }p=&0,174407&0,175356&0,174027\\ \hrt
+-\cot CSN=&0,084026&0,081470&0,079868\\
+l-\cot CSN=&8,924414&8,910998&8,902373\\
+\T{Ergo }CS\T{☋}=&85,11,45&85,20,35&85,26,0\\ \hrt
+\cos i:\sin s=&0,731308&0,726760&0,729716\\
+\sin n\cdot\sin i:\sin s\cdot\T{tang }p=&2,723313&2,738135&2,724390\\ \hrt
+&3,454621&3,464895&3,454106\\
+\T{log}=&0,538400&0,539690&0,538335\\
+\T{a }lST=&4,996003&4,996003&4,996003\\ \hrt
+lCP=&4,\T{\sic{$458603$}}&4,456313&4,457668\\
+\T{subtr. }l\sin CS\T{☋}=&9,998471&9,998564&9,998619\\ \hrt
+lSC=&4,460132&4,457749&4,459049\\
+SC=&28849\phantom{,}&28691\phantom{,}&28777\phantom{,}
+\end{calc}
+\begin{center}Tempore medio Parisino St.\ novi\end{center}
+\[\begin{array}{r|r|l}
+\T{A. 1744}\quad&\T{Long.\ Cometæ}&\T{Lat.\ Com.\ bor.}\\
+\T{Febr.\ }29^d, 18^h, 57'\quad&11^s,2°,32',0''&6°,28',21''=p\\
+\T{Locus solis}=&11,11,5,40\phantom{''}&4,996506=lST\\
+-t=STN=&8°,33',40''&
+\end{array}\]
+\begin{calc}[r|r|r]
+\after{\note{In hypothesis II read $8,33,40$.}}%
+&\T{Hypoth.\ I}&\T{Hypoth.\ II}&\T{Hypoth.\ III}\\
+\T{Incl.\ ad Ecl.\ }=i=&46°,50',0''&47°,10',0''&46°,50',0''\\
+\T{Long.\ ☊ helioc.\ }=&1^s,15,50,0\phantom{''}&1^s,15,50,0\phantom{''}&1^s,16,10,0\phantom{''}\\
+\T{Long Terræ}=&5,11,5,40\phantom{''}&5,11,5,40\phantom{''}&5,11,5,40\phantom{''}\\ \hrt
+s=TSN=&3,25,15,40\phantom{''}&3,25,15,40\phantom{''}&3,24,55,40\phantom{''}\\
+-t=STN=&8,33,40\phantom{''}&8,33,\T{\sic{48}}\phantom{''}&8,33,40\phantom{''}
+\end{calc}
+
+\room{0.87\textheight}
+\page[164]{160}
+\begin{calc}[r|r|r]
+\after{\note{In the label of the twelfth line read $\sin i$; in « Ergo $CS$☊ » read $CS$☋, as below, the cotangent of $CSN$ being
+negative.}}%
+s+t=&3,16,42,0&3,16,42,0&3,16,22,0\\
+n=SNT=&73,18,0&73,18,0&73,38,0\\ \hrt
+\T{A }l\cos i=&9,835134&9,832425&9,835134\\
+\T{subtr. }\brac{l\T{ tang }s=\\l\sin s=}&\two{10,326180}{9,956347}&\two{10,326180}{9,956347}&\two{10,332758}{9,957531}\\ \hrt
+l-\cos i:\T{tang }s=&9,508954&9,506245&9,502376\\
+l\cos i:\sin s=&9,878787&9,876078&9,877603\\ \hrt
+\T{Ad }l\T{ tang }p=&9,054784&9,054784&9,054784\\
+\T{add. }l\sin s=&9,956347&9,956347&9,957531\\ \hrt
+&9,011131&9,011131&9,012315\\
+\T{a }l\sin\T{\sic{$s$}}=&9,862946&9,865302&9,862946\\ \hrt
+&0,851815&0,854171&0,850631\\
+\T{add. }\brac{l-\sin t=\\l\sin n=}&\two{9,172790}{9,981285}&\two{9,172790}{9,981285}&\two{9,172790}{9,982035}\\ \hrt
+l-\sin t\cdot\sin i:\sin s:\T{tang }p=&0,024605&0,026961&0,023421\\
+l\sin n\cdot\sin i:\sin s:\T{tang }p=&0,833100&0,835456&0,832666\\ \hrt
+-\cos i:\T{tang }s=&0,322815&0,320808&0,317963\\
+-\sin t\cdot\sin i:\sin s\cdot\T{tang }p=&1,058290&1,064050&1,055410\\ \hrt
+-\cot CSN=&1,381105&1,384858&1,373373\\
+l-\cot CSN=&10,140226&10,141405&10,137788\\
+\T{Ergo }CS\T{\sic{☊}}=&35,54,25&35,50,0&36,3,35\\ \hrt
+\cos i:\sin s=&0,756462&0,751759&0,754404\\
+\sin n\cdot\sin i:\sin s\cdot\T{tang }p=&6,809265&6,846300&6,802460\\ \hrt
+&7,565727&7,598059&7,556864\\
+\T{log:}=&0,878850&0,880702&0,878341\\
+\T{a }lST=&4,996506&4,996506&4,996506\\ \hrt
+lCP=&4,117656&4,115804&4,118165\\
+\T{subtr. }l\sin CS\T{☋}=&9,768246&9,767474&9,769840\\ \hrt
+lSC=&4,349410&4,348330&4,348325\\
+SC=&22357\phantom{,}&22301\tfrac12&22301\phantom{,}
+\end{calc}
+
+\room{0.72\textheight}
+\page[165]{161}
+\begin{calc}[r|r|r]
+\after{\note{Hypothesis III: read $36,3,35$, as on p.~160, whence $130,7,0$; $49,22,25$ is right. The hour of 21 Dec.\ is marked
+$^d$ by mistake.}}%
+\T{A. 1744. Febr.}\phantom{=}&\T{Hypoth.\ I}&\T{Hypoth.\ II}&\T{Hypoth.\ III}\\
+29^d, 18^h, 57'\;f=&22357\phantom{,}&22301\tfrac12&22301\phantom{,}\\
+lSF=lf=&4,349410&4,348330&4,348325\\
+\T{☋}SF=&35,54,25&35,50,0&36,3,\T{\sic{25}}\\ \hrt
+\T{A. 1744. Febr.}\phantom{=}&&&\\
+25^d, 5^h, 36'\;g=&28849\phantom{,}&28691\phantom{,}&28777\phantom{,}\\
+lSG=lg=&4,460132&4,457749&4,459049\\
+\T{☋}SG=&85,11,45&85\;20,35&85,26,0\\ \hrt
+\T{A. 1743. Dec.}\phantom{=}&&&\\
+21^d, 6^{\T{\sic{$d$}}}, 57'\;h=&168754\phantom{,}&169165\phantom{,}&167518\phantom{,}\\
+lSH=lh=&5,227245&5,228309&5,224062\\
+\T{☋}SH=&166,4,55&166,7,35&166,10,35\\ \hrt
+FSG=\varphi=&49,17,20&49,30,35&49,22,25\\
+FSH=\psi=&130,10,30&130,17,35&130,7,0\\
+180-\psi=\chi=&49,49,30&49,42,25&49,53,0\\ \hrt
+l\dfrac{1}{\T{tang }\chi}=l\cot\chi=&9,926506&9,928321&9,925609\\[8pt]
+lf=&4,349410&4,348330&4,348325\\ \hrt
+l\dfrac{1}{f\T{ tang }\chi}=&5,577096&5,579991&5,577284\\[8pt] \hrt
+l\sin\chi=&9,883137&9,882380&9,883510\\ \hrt
+l\dfrac{1}{\sin\chi}=&0,116862&0,117619&0,116489\\[8pt]
+lh=&5,227245&5,228309&5,224062\\ \hrt
+l\dfrac{1}{h\sin\chi}=&4,889617&4,889310&4,892427\\[8pt] \hrt
+l\dfrac{1}{\T{tang }\varphi}=&9,934737&9,931342&9,933437\\[8pt]
+lf=&4,349410&4,348330&4,348325\\ \hrt
+l\dfrac{1}{f\T{ tang }\varphi}=&5,585327&5,583012&5,585112
+\end{calc}
+
+\room{0.84\textheight}
+\page[166]{162}
+\begin{calc}[r|r|r]
+\after{\note{In hypothesis III $f$ is 22301, as the difference below supposes. In hypothesis I the logarithm of $b-g=15412$ is
+$4,187859$; with it tang $v$ would be $0,1411$ and $v=8°\,1'\,54''$ on the next page, where the wrong logarithm is carried on.}}%
+&\T{Hypoth.\ I}&\T{Hypoth.\ II}&\T{Hypoth.\ III}\\
+l\sin\varphi=&9,879674&9,881109&9,880225\\ \hrt
+l\dfrac{1}{\sin\varphi}=&0,120325&0,118890&0,119774\\[8pt]
+lg=&4,460132&4,457749&4,459049\\ \hrt
+l\dfrac{1}{g\sin\varphi}=&5,660193&5,661141&5,660725\\[8pt] \hrt
+1:\T{tang }\chi=&0,844319&0,847854&0,842576\\
+1:\sin\chi=&1,308770&1,311055&1,307643\\
+1:\T{tang }\varphi=&0,860472&0,853772&0,857900\\ \hrt
+&3,013561&3,012681&3,008119\\
+1:\sin\varphi=&1,319246&1,314892&1,317573\\ \hrt
+\T{Numer:}\phantom{=}&1,694315&1,697789&1,690546\\ \hrt
+l\T{ Num:}\phantom{=}&0,228994&0,229883&0,228026\\
+1:f\T{ tang }\chi=&377656&380182&377820\\
+1:f\T{ tang }\varphi=&384882&382835&384691\\
+1:h\sin\chi=&77556&77502&78060\\ \hrt
+&840094&840519&840571\\
+1:g\sin\varphi=&457292&458291&457852\\ \hrt
+\T{Denom:}=&382802&382228&382719\\
+l\T{ Denom:}=&5,582974&5,582322&5,582879\\
+l\T{ Num:}=&0,228994&0,229883&0,228026\\ \hrt
+lb=&4,646020&4,647561&4,645147\\ \hrt
+b=&44261&44418&44172\\
+g=&28849&28691&28777\\
+f=&22357&22301&\T{\sic{23301}}\\ \hrt
+b-g=&15412&15727&15395\\
+b-f=&21904&22117&21871\\ \hrt
+lf=&4,349410&4,348330&4,348325\\
+l\,1:g\sin\varphi=&5,660193&5,661141&5,660725\\
+l\,b-g=&4,\T{\sic{$187159$}}&4,196646&4,187380
+\end{calc}
+
+\room{0.90\textheight}
+\page[167]{163}
+\begin{calc}[r|r|r]
+&\T{Hypoth.\ I}&\T{Hypoth II}&\T{Hypoth III}\\
+&4,196762&4,206117&4,196430\\
+l(b-f)=&4,340523&4,344726&4,339869\\ \hrt
+&9,856239&9,861391&9,856561\\
+\T{Numer.}=&0,718190&0,726760&0,718723\\
+\T{a }\cot\varphi=&0,860472&0,853772&0,857900\\ \hrt
+\T{tang }v=&0,142282&0,127012&0,139177\\
+l\T{ tang }v=&9,153150&9,103844&9,143566\\ \hrt
+v=&8°,5',50''&7°,14',10''&7°,55',20''\\ \hrt
+l\cos v=&9,995648&9,996527&9,995835\\
+lf=&4,349410&4,348330&4,348325\\ \hrt
+lf\cos v=&4,345058&4,344857&4,344160\\
+lb=&4,646020&4,647561&4,645147\\ \hrt
+l\T{ Num:}=&8,991078&8,992418&8,989307\\ \hrt
+f\cos v=&22134&22123&22088\\
+b-f=&21904&22117&21871\\ \hrt
+\T{Denom:}=&44038&44240&43959\\ \hrt
+l\T{ Denom:}=&4,643827&4,645815&4,643048\\
+\T{A }l\T{ Num:}=&8,991078&8,992418&8,989307\\ \hrt
+la=&4,347251&4,346603&4,346259\\
+a=&22246&22213&22195\\
+2a=&44492&44426&44390\\
+b=&44261&44418&44172\\ \hrt
+2a-b=&231&8&218\\
+l(2a-b)=&2,363612&0,903090&2,338456\\
+lb=&4,646020&4,647561&4,645147\\ \hrt
+ln=&7,717592&6,255529&7,693309\\ \hrt
+laa=&8,694502&8,693206&8,692518\\
+l\surd b=&2,323010&2,323780&2,322573\\ \hrt
+&6,371492&6,369426&6,369945\\
+lm=&5,434553&5,434553&5,434553
+\end{calc}
+
+\room{0.36\textheight}
+\page[168]{164}
+\begin{calc}[r|r|r]
+\after{\note{In hypothesis II $lnt^5$ should be $4,917784$, the sum of the two lines above; the line below, $2,173313$, and the
+subtraction $0,00003$ suppose $5,917784$. In the last label read $\frac25nt^5$.}}%
+lN=&0,936939&0,934873&0,935392\\ \hrt
+\tfrac12v=&4°,2',55''&3,37,5&3,57,40\\ \hrt
+lt=&8,849906&8,800928&8,840387\\
+lt^3=&6,549718&6,402784&6,521161\\
+l3=&0,477121&0,477121&0,477121\\ \hrt
+l\tfrac13t^3=&6,072597&5,925663&6,044040\\
+lN=&0,936939&0,934873&0,935392\\ \hrt
+lNt=&9,786845&9,735801&9,775779\\
+l\tfrac13Nt^3=&7,009536&6,860536&6,979432\\ \hrt
+Nt=&0,61213&0,54425&0,59673\\
+\tfrac13Nt^3=&0,00102&0,00072&0,00095\\ \hrt
+\begin{array}{@{}r@{}}\T{A Perih.\ ad I.}\\ \T{observationem}\end{array}\;&\two{0,61315}{14^h,42'}&\two{0,54497}{13^h,5\phantom{'}}&\two{0,59768}{14^h,20'}\\
+\T{Com.\ per Perih.}\;&29,18,57&29,18,57&29,18,57\\ \hrt
+\T{trans: 1744. Mart.}\;&1^d,9^h,39'&1^d,8^h,2'&1^d,9^h,17'\\ \hrt
+\tfrac12v=&4,2,55&3,37,5&3,57,40\\
+\tfrac12\varphi=&24,38,40&24,45,17\tfrac12&24,41,12\tfrac13\\ \hrt
+\tfrac12v^1=&28,41,35&28,22,20&28,38,50\\ \hrt
+lt=&9,738250&9,732451&9,737421\\
+lt^3=&9,214750&9,197353&9,212263\\
+l3=&0,477121&0,477121&0,477121\\ \hrt
+l\tfrac13t^3=&8,737629&8,720232&8,735142\\ \hrt
+lt^5=&8,691250&8,662255&8,687105\\
+ln=&7,717592&6,255529&7,693309\\ \hrt
+lnt^5=&6,408842&\T{\sic{$5,977784$}}&6,380414\\
+ln^2t^5=&4,126434&2,173313&4,073723\\ \hrt
+t=&0,54733&0,54007&0,54629\\
+\tfrac13t^3=&0,05465&0,05251&0,05434\\ \hrt
+&0,60198&0,59258&0,60063\\
+\T{subtr. }\tfrac25nt^{\T{\sic{2}}}=&0,00010&0,00003&0,00010
+\end{calc}
+
+\room{0.87\textheight}
+\page[169]{165}
+\begin{calc}[r|r|r]
+\after{\note{In hypothesis II $\frac12v''$ should be $68,45,52\frac12$: $\frac12\psi$ is $65,8,47\frac12$ (p.~161) and the sum
+$68°$; the logarithm below it is that of the tangent of $68°\,45'\,40''$.}}%
+&\T{Hypoth.\ I.}&\T{Hypoth.\ II.}&\T{Hypoth.\ III}\\
+S=&0,60188&0,59255&0,60053\\
+lS=&9,779510&9,772725&9,778535\\
+lN=&0,936939&0,934873&0,935392\\ \hrt
+\T{A Perih: ad}\;&0,716449&0,707598&0,713927\\ \hrt
+\T{II Observ: dier:}\;&5,2053&5,1003&5,1752\\
+\T{A Per.\ ad I - -}\;&0,6131&0,5449&0,5977\\ \hrt
+\T{A I ad II - - - -}\;&4,5922&4,5554&4,5775\\
+\tfrac12v=&4,2,55&3,37,5''&3,57,40\\
+\tfrac12\psi=&65,5,15&65,8,\T{\sic{37}}&65,3,30\\ \hrt
+\tfrac12v''=&69,8,10&\T{\sic{69}},45,40&69,1,10\\ \hrt
+lt=&0,418914&0,410435&0,416263\\
+lt^3=&1,256742&1,231305&1,248789\\
+l3=&0,477121&0,477121&0,477121\\ \hrt
+l\tfrac13t^3=&0,779621&0,754184&0,771668\\ \hrt
+lt^5=&2,094570&2,052175&2,081315\\
+ln=&7,717592&6,255529&7,693309\\ \hrt
+lnt^5=&9,812162&8,307704&9,774624\\
+ln^2t^5=&7,529754&4,563233&7,467933\\
+lt^2=&0,837828&0,820870&0,832526\\ \hrt
+ln^2t^7=&8,367582&5,384103&8,300459\\
+ln=&7,717592&6,255529&7,693309\\ \hrt
+ln^3t^7=&6,085174&1,639632&5,993768\\
+lt^2=&0,837828&0,820870&0,832526\\ \hrt
+ln^3t^9=&6,923002&2,460502&6,826294\\
+ln=&7,717592&-\;-\;-\;-&7,693309\\ \hrt
+ln^4t^9=&4,640594&&4,519603\\
+ln^4t^{11}=&5,478422&&5,352129\\ \hrt
+t=&2,62370&2,57297&2,60774\\
++\tfrac13t^3=&6,02034&5,67785&5,91110
+\end{calc}
+
+\room{0.54\textheight}
+\page[170]{166}
+\begin{calc}[r|r|r]
+\after{\note{Read $\frac35n^2t^5$ in the label of the fourth line, and in hypothesis II $8,24271$ and $0,5449$; the numbers are
+computed with these. With the term $-\frac23nt^3$, wanting in the series, the last line would be about $71,5$, $70,4$ and
+$70,4$.}}%
+&8,64404&8,25082&8,51884\\
+-\tfrac25nt^5=&0,25956&0,00812&0,23806\\ \hrt
+&8,38448&8,24270&8,28078\\
++\T{\sic{$\tfrac25$}}n^2t^5=&203&&176\\ \hrt
+&8,38651&8,24270&8,28254\\
++\tfrac37n^2t^7=&1000&1&856\\ \hrt
+&8,39651&\T{\sic{0}},24271&8,29110\\
+-\tfrac47n^3t^7=&0,00007&&0,00005\\ \hrt
+&8,39644&8,24271&8,29105\\
+-\tfrac49n^3t^9=&0,00037&&0,00029\\ \hrt
+&8,39607&8,24271&8,29076\\
++\tfrac5{11}n^4t^{11}=&1&&1\\ \hrt
+S=&8,39608&8,24271&8,29077\\ \hrt
+lS=&0,924076&0,916070&0,918595\\
+lN=&0,936939&0,934873&0,935392\\ \hrt
+\T{A Perihelio}\;&1,861015&1,850943&1,853987\\
+\T{a III Observ.\ dies}\;&72,6131&70,9485&71,4475\\
+\T{A Perih.\ ad I - -}\;&0,6131&\T{\sic{5}},5449&0,5977\\ \hrt
+\T{A I ad III - - -}\;&72,0000&70,4036&70,8498
+\end{calc}
+
+32. Si igitur correctionem in §.~28. traditam adhibere velimus, fiet: $L=1,15,50,0$ \& $I=46°,50',0''$ item $\lambda=20'$ \&
+$\eta=20'$. Ponatur ergo pro orbita vera Longitudo nodi asc.\ ☊ $=1^s,15°,50'+x'$
+
+Inclinatio orbitæ ad Eclipt.\ $=46°,50'+y'$
+
+\noindent Consideremus nunc intervallum temporis inter primam \& secundam observationem, quod revera erat. $4^d,13^h,21'=4,5562$ dies.
+Calculo vero ita prodiit\note{A stop follows, under a stroke of ink.}
+\begin{calc}[r|r|r]
+\begin{array}{@{}r@{}}\T{Tempus}\\ \T{a I ad II}\end{array}\;&\two{\T{Hypoth.\ I}}{4,5922}&\two{\T{Hypoth.\ II}}{4,5554}&\two{\T{Hypoth.\ III}}{4,5775}\\
+T+k=&4,5562&4,5922&4,5922\\ \hrt
+\multicolumn{1}{r}{}&\multicolumn{1}{r}{k=-360;}&\multicolumn{1}{r}{p=-368;}&\multicolumn{1}{r}{q=-147\phantom{;}}
+\end{calc}
+
+\page[171]{167}Cum ergo sit $\dfrac{py}{\eta}+\dfrac{qx}{\lambda}=k$ erit $360=18,4\,y+7,3\,x$ Simili modo cum tempus inter primam \& tertiam
+observationem fuerit $=70^d,12^h=\T{\sic{7}},5000$,\note{For $70,5000$.} hypotheses vero habeant.
+\begin{calc}[r|r|r]
+\after{\note{Read \emph{ab I ad III}.}}%
+\begin{array}{@{}r@{}}\T{Tempus}\\ \T{\sic{ad} I ad III}\end{array}\;&\two{\T{Hyp.\ I}}{72,0000}&\two{\T{Hyp.\ II}}{70,4036}&\two{\T{Hyp.\ III}}{70,8498}\\
+T+k=&70,5000&72,0000&72,0000\\ \hrt
+\multicolumn{1}{r}{}&\multicolumn{1}{r}{k=-1,5000}&\multicolumn{1}{r}{p=-1,5964}&\multicolumn{1}{r}{q=-1,1502}
+\end{calc}
+Erit ergo $15000=798,2\,y+575,1\,x$. Ex prima æquatione fit $x=49,3-2,5\,y$, qui valor in altera substitutus dat $6395\,y=133524$, unde
+fit: $y=20',53''$ hincque erit $x=-\sic{3}',54''$.\note{$49,3-2,5\cdot20,88=-2,9$, that is $x=-2',54''$, and the node $1^s,15°,47',6''$.
+The value $-3,9$ is used in the interpolations below. The other slips noted here (the logarithms of p.~159 and p.~162 and the term
+wanting in the series) nearly compensate: the three observations of pp.~157--160 are satisfied, by an exact computation, by the node
+$1^s\,15°\,48'\,25''$, the inclination $47°\,7'\,49''$, $a=22222,8$, $b=44432,5$, the perihelion on 1 March, $8^h\,5\frac12'$, at
+$28°\,33'\,53''$ from ☋, very near the elements of p.~169.} Quare habebitur
+
+\noindent Pro orbita cometæ vera:
+
+\noindent\begin{tabular}{@{}l@{\quad}r}
+Longitudo nodi ascendentis&$1^s, 15°, 46', \phantom{5}6''$\\
+Inclinatio Orbitæ ad Eclipticam&$47°, 10', 53''$
+\end{tabular}
+
+33. Hinc reliqua elementa per interpolationem determinabuntur.
+\begin{calc}[r|r|r]
+\after{\note{The letter $a$ before the sign $=$ is wanting in the scan.}}%
+&\T{Hypoth.\ I}&\T{Hypoth.\ II}&\T{Hypoth.\ III}\\
+\T{\supplied{$a$}}=&22246&22213&22195\\
+&&22246&22246\\ \hrt
+\multicolumn{1}{r}{}&\multicolumn{1}{r}{}&\multicolumn{1}{r}{p=-33}&\multicolumn{1}{r}{q=-51}
+\end{calc}
+Cum igitur sit quantitas ad $a$ addenda $k=\dfrac{py}{\eta}+\dfrac{qx}{\lambda}$ fiet $k=-34+10=-24$, ideoque vere $a=22222$.
+
+\room{0.12\textheight}
+\page[172]{168}
+\begin{calc}[r|r|r]
+\begin{array}{@{}r@{}}\T{Deinde in}\\ \T{erat }b=\end{array}&\two{\T{Hypoth.\ I}}{44261}&\two{\T{Hyp.\ II}}{44418}&\two{\T{Hyp.\ III}}{44172}\\
+&&44261&44261\\ \hrt
+\multicolumn{1}{r}{}&\multicolumn{1}{r}{}&\multicolumn{1}{r}{p=157;}&\multicolumn{1}{r}{q=-89}
+\end{calc}
+Ad $b$ ergo addi debet quantitas $k=\dfrac{py}{\eta}+\dfrac{qx}{\lambda}$; hoc est $k=164+17=181$, unde fit vere $b=44442$
+\begin{calc}[r|r|r]
+\begin{array}{@{}r@{}}\T{Cometa per}\\ \T{Perih.\ transiit}\\ \T{A. 1744 Mart.}\end{array}\;&\two{\T{Hyp.\ I}}{1^d,9^h,39'}&\two{\T{Hyp.\ II.}}{1^d,8^h,2'}&\two{\T{Hyp.\ III}}{1^d,9^h,17'}\\
+&&1,9,39\phantom{'}&1,9,39\phantom{'}\\ \hrt
+\multicolumn{1}{r}{}&\multicolumn{1}{r}{}&\multicolumn{1}{r}{p=-1,37}&\multicolumn{1}{r}{q=-22'}
+\end{calc}
+Hinc $k=\dfrac{py}{\eta}+\dfrac{qx}{\lambda}=-1^h,38'$. Quare revera:
+
+\noindent Cometa per perihelium transiit:
+
+\noindent A. 1744 Martii $1^d,8^h,2'$.
+\begin{calc}[r|r|r]
+\after{\note{For $27,48,35$.}}%
+\T{Denique}\;&\T{Hyp.\ I}&\T{Hyp.\ II}&\T{Hyp.\ III}\\
+\T{I. Obs.\ an.\ vera}\;&8°,5',50''&7,14,10&7,55,20\\
+\T{I. Obs.\ a ☋}\;&35,54,25&35,50,0&36,3,35\\ \hrt
+\T{☋ a Perihel.}\;&27,48,35&28,35,50&28,8,15\\
+&&27,48,35&\T{\sic{37}},48,35\\
+\multicolumn{1}{r}{}&\multicolumn{1}{r}{}&\multicolumn{1}{r}{p=47,15;}&\multicolumn{1}{r}{q=19,40}
+\end{calc}
+Ergo $k=\dfrac{py}{\eta}+\dfrac{qx}{\lambda}=45',33''$. Quocirca distantia nodi descendentis a perihelio erit $28°,34',8''$. Orbita igitur
+cometæ vera sequentibus sex elementis definietur.
+
+\room{0.30\textheight}
+\page[173]{169}
+\begin{center}\begin{tabular}{r@{ }l@{\quad}r@{$\;$}r}
+I.&Distantia perihelii a sole&$a=$&$22222$\\
+&&$la=$&$4,346783$\\ \cline{3-4}
+II.&Semi-latus rectum\; -\; -\; -&$b=$&$44442$\\
+&&$lb=$&$4,647793$\\ \cline{3-4}
+III.&Cometa per Perihelium\\
+&\quad transiit A. 1744 Mart.&&$1^d,8^h,2'$\\
+&\quad tempore medio Parisino.\\
+IV.&Elongatio nodi descendentis ☋\\
+&\quad a perihelio seu angulus $AS$☋&$=$&$28°,34',8''$\\
+V.&Longitudo nodi ascendentis ☊&-&$1^s,15°,46',6''$\\
+VI.&Inclinatio orbitæ ad Eclipticam&&$47°,10',53''$
+\end{tabular}\end{center}
+
+34. Orbita ergo hujus cometæ tam parum a parabola discrepat, ut sine sensibili errore in calculo pro parabola haberi possit. Hinc
+necesse est, ut ejus tempus periodicum sit longissimum, plurimisque demum seculis absolvatur; quod quoque experientia confirmatur, cum
+nullum in tabula Cometarum Hallejana vestigium inveniamus cujusquam cometæ, cujus orbita saltem ratione quorumdam elementorum cum
+præsenti conveniat. Quoniam autem hæc determinatio cum tribus electis observationibus perfecte congruit, dubitare non poterimus, quin
+eadem \& reliquis observationibus sit satis factura. Quod ut appareat, supputemus ex hac theoria locum cometæ geocentricum pro Februarii
+$3^d,8^h,3\frac12'$ tempore medio Parisino, quo tempore observata est
+\begin{center}\begin{tabular}{r@{\quad}r}
+longitudo Cometæ&$0^s, 0°, 18', 26''$\\
+Latitudo Cometæ&$19, 42, 53''$
+\end{tabular}\end{center}
+
+\page[174]{170}Ex \sic{tabnlis}\note{A turned letter, for \emph{tabulis}.} autem solaribus reperitur pro hoc tempore
+\begin{center}\begin{tabular}{r@{\quad}r}
+Longitudo solis&$10^s, 14,26,13$\\
+\& log.\ dist Solis a Terra&$4,993967$
+\end{tabular}
+
+\begin{tabular}{l@{\quad}r@{ }r}
+Subtrahatur ergo tempus propositum&Febr.&$3^d, 8^h, 3\frac12'$\\
+a tempore perihelii — — — —&Febr.&$30, 8, 2\phantom{'}$\\ \cline{2-3}
+\multicolumn{1}{r}{erit temp.\ intervallum}&$=$&$27^d-1\frac12'$\\
+\multicolumn{1}{r}{seu — — —}&$=$&$26,9989$ dieb.
+\end{tabular}\end{center}
+Jam ad anomaliam veram inveniendam, quæratur numerus $N=\dfrac{aa}{m\surd b}$.
+\[\begin{array}{r|r}
+la^2=&8,693586\\
+l\surd b=&2,323896\\ \cline{2-2}
+&6,369690\\
+lm=&5,434553\\ \cline{2-2}
+lN=&0,935137\\
+\T{subtr.\ a }l\T{ int.\ temp.}\;&1,431346\\ \cline{2-2}
+l(t+\tfrac13t^3-\tfrac25nt^5)=&0,496209
+\end{array}\]
+
+35. Quoniam vero numerus $n$ tantopere est exiguus ut pro nihilo haberi queat, hinc anomalia vera $v$ ex tabula pro motu cometarum
+parabolico ad finem hujus opusculi annexa inveniri poterit. Prodibit autem interpolatione adhibita.
+\[\begin{array}{r|r}
+v=&117°,27',24''\\
+\T{Perih.\ a ☊ }-&151,25,52\phantom{''}\\ \cline{2-2}
+\T{Elongatio Cometæ a ☊ }-&33°,58',28''
+\end{array}\]
+
+\page[175]{171}Ex anomalia vera $v$ reperitur distantia cometæ a sole $SC=f$. Cum enim sit $f=\dfrac{ab}{a+(b-a)\cos v}$ ob $b=2a$ erit
+$f=\dfrac{2a}{1+\cos v}=\dfrac{a}{(\cos\frac12v)^2}$. Cum ergo sit
+\[\begin{array}{r|r}
+\tfrac12v=&58°,43',42\\ \cline{2-2}
+\T{erit }l\cos\tfrac12v=&9,715250\\
+2\,l\cos\tfrac12v=&9,430500\\
+\T{a }la=&4,346783\\ \cline{2-2}
+\T{Erit }lf=&4,916283
+\end{array}\]
+Hæc igitur ad figuram primam referendo. Cum sit:
+\[\begin{array}{r@{\quad}r}
+\T{Locus Nodi ☊ }-&1^s,15°,46',6''\\
+\T{Long.\ Terræ }-&4,14,26,13\phantom{''}\\
+\T{Erit angulus }TSN=s=&88°,40,7''
+\end{array}\]
+
+36. Ex determinationibus, quas supra in explicatione hujus figuræ invenimus, dum posuimus: $ST=c$, $SC=f$; $CSN=\varphi$, $TSN=s$,
+inclinationem orbitæ ad Eclipticam $=i$; atque ang.\ $SNT=n$, \& latitudinem cometæ geocentricam $=p$; ex supra inquam inventis formulis
+colligitur fore: tang $n=\dfrac{c\sin s-f\sin\varphi\cos i}{f\cos\varphi-\supplied{$c$}\cos s}$\note{The letter $c$ is wanting in print;
+it stands in the next formula and is used in the calculation.}, \&
+\[\frac{\cos n}{\T{tang }p}=\frac{f\cos\varphi-c\cos s}{f\sin\varphi\sin i}.\]
+
+\page[176]{172}Quæ formulæ fortasse commodiores sunt ad locum geocentricum ex heliocentrico inveniendum, quam modus trigonometricus
+usitatus. Cum igitur sit
+\[\begin{array}{r|r}
+lc=&4,993967\\
+lf=&4,916283\\
+i=&47°,10',53''\\
+s=&88°,40,\phantom{0}7''\\
+\varphi=&33°,58',28''
+\end{array}\]
+calculus sequenti modo commodissime instituetur.
+\[\begin{array}{r|r}
+lc=&4,993967\\
+\T{add }\brac{l\sin s=\\l\cos s=}&\two{9,999882}{8,366080}\\ \cline{2-2}
+lc\sin s=&4,993849\\
+lc\cos s=&3,359967\\ \cline{2-2}
+lf=&4,916283\\
+\T{add. }\brac{l\sin\varphi=\\l\cos\varphi=}&\two{9,747270}{9,918705}\\ \cline{2-2}
+lf\cos\varphi=&4,834988\\
+lf\sin\varphi=&4,663553\\
+\T{add. }\brac{l\cos i=\\l\sin i=}&\two{9,832300}{9,865400}\\ \cline{2-2}
+lf\sin\varphi\cos i=&4,495853\\
+lf\sin\varphi\sin i=&4,528953\\ \cline{2-2}
+c\sin s=&98594\\
+f\sin\varphi\cos i=&31322\\ \cline{2-2}
+\T{Num:}=&67272\\ \cline{2-2}
+f\cos\varphi=&68389\\
+c\cos s=&2291
+\end{array}\]
+
+\room{0.48\textheight}
+\page[177]{173}
+\[\begin{array}{r|r}
+\T{Denom.}=&66098\\ \cline{2-2}
+l\T{ Num:}=&4,827834\\
+l\T{ Den.}=&4,820188\\ \cline{2-2}
+l\T{ tang }n=&10,007646\\ \cline{2-2}
+\T{Ergo }n=&45,30,15\\
+\T{add. }s=&88,40,\phantom{0}7\\ \cline{2-2}
+&134,10,22\\
+STN=t=&45,49,38\\
+\T{seu }t=&1^s,15,49,38\\
+\T{Locus solis}=&10,14,26,13\\ \cline{2-2}
+\T{Longitudo Cometæ}=&0^s,0,15,51\\ \cline{2-2}
+l\cos n=&9,845630\\
+lf\sin\varphi\sin i=&4,528953\\ \cline{2-2}
+&4,374583\\
+l\T{ Denom.}=&4,820188\\ \cline{2-2}
+l\T{ tang }p=&9,554395\\ \cline{2-2}
+\T{Latitudo Geocentr.}\;&19°,43',5''
+\end{array}\]
+Longitudo ergo per calculum inventa $2',35''$, \& latitudo tantum $12''$ ab observationibus discrepant. Hujus modi autem tantilli
+errores cum adeo in planetis majores quandoque occurrere soleant, merito condonantur.
+
+37. Determinemus jam temporis momenta, quibus cometa per suos nodos transierit. Quorum locorum cum constent anomaliæ veræ, calculus ita
+se habebit.
+
+\room{0.48\textheight}
+\page[178]{174}
+\begin{calc}[r|r@{}l]
+\after{\note{For ☊ read $2,317529$, the sum of the two lines above, from which the $207,744$ days follow; and $8^h$ for $8'$.}}%
+&\T{Pro ☊}&\T{Pro ☋}\\
+\T{Anomalia vera }v=&151,25,52&28,34,8\\ \hr
+\tfrac12v=&75,42,55&14,17,5\\ \hr
+lt=&0,594110&9,405870\\
+lt^3=&1,782330&8,217610\\
+l3=&0,477121&0,477121\\ \hr
+l\tfrac13t^3=&1,305209&7,740489\\ \hr
+t=&3,9274&0,25461\\
+\tfrac13t^3=&20,1934&0,00550\\ \hr
+S=&24,1208&0,26011\\
+lS=&1,382392&9,415157\\
+lN=&0,935137&0,935137\\ \hr
+&2,\T{\sic{$313529$}}&0,350294\\ \hr
+\T{Temp.\ a Perihelio}\;&207,744&2,2402\\ \hr
+\T{seu in diebus:}\;&207^d,17^h,50\phantom{'}&2^d,5^h,45'\\
+\T{Perihelium accidit A. 1743. Aug.}\;&214,8\T{\sic{$'$}},2&1,8,2\T{ Mart. 1744}\\ \hr
+\T{A. 1743. Aug.}\;&6,14,12&3,13,47\T{ Mart. 1744}
+\end{calc}
+Hinc cognoscimus cometam per suum nodum ascendentem jam transiisse anno 1743 Mensis Augusti die 7\textsuperscript{mo} mane: Per nodum
+autem descendentem transiit A. 1744 Mart.\ d.~3, $13^h,47'$ tempore Parisino medio, quæ satis congruunt cum iis, quæ supra jam ex orbita
+cometæ minus exacte cognita derivavimus. Ex observationibus autem Cassinianis quilibet facile concludet, cometam hoc circiter tempore
+eclipticam trajicere debuisse, propterea quod ejus latitudo a Febr.\ d.~25.\ usque ad 29\textsuperscript{mum} jam octo gradibus
+decrevisset, hocque posteriori tempore adhuc tantum esset
+\page[179]{175}6 graduum, quos æstimatione circiter tribus diebus conficere debuisset.
+
+38. Omnino ergo citra eclipticam iste cometa commoratus est $209^d,23^h,35'$, quod tempus si a toto tempore periodico, quod plurium est
+seculorum subtrahatur, relinquetur spatium temporis, quo cometa in hemisphærio australi est versatus; sicque summa inæqualitas inter ejus
+moram cis \& trans eclipticam perspicitur. Cum autem ab Augusto mense anni elapsi in regiones boreales migrasset, tamdiu ab ecliptica
+boream versus recessit, quoad ejus latitudo heliocentrica maxima seu ipsi inclinationi orbitæ æqualis esset facta, quod evenit dum ab
+utroque nodo angulo recto esset elongatus. Simili modo post tertium diem Martii austrum versus ab ecliptica recessit, donec a nodo
+descendente esset angulo $90°$ remotus. Quando ergo istæ binæ cometæ ab ecliptica maximæ elongationes evenerint investigemus.
+\begin{calc}
+\after{\note{For $61°,25',52''$.}}%
+\T{Pro maxima Elongatione}\;&\T{boreali}&\T{Australi}\\
+\T{Anomalia vera Cometæ }v=&61°,25'52\T{\sic{$'$}}&118°,34',8''\\ \hr
+\tfrac12v=&30°,42,56\phantom{'}&59,17',4\phantom{''}\\ \hr
+lt=&9,773875&0,226123\\
+lt^3=&9,321625&0,678369\\
+l3=&0,477121&0,477121\\ \hr
+l\tfrac13t^3=&8,844504&0,201248\\
+lN=&0,935137&0,935137
+\end{calc}
+
+\room{0.24\textheight}
+\page[180]{176}
+\[\begin{array}{r|r|r@{\;}l}
+lNt=&0,709012&1,161260\\
+l\tfrac13Nt^3=&9,779641&1,136385\\ \hr
+Nt=&5,11696&14,4964\\
+\tfrac13Nt^3=&0,60206&13,6894\\ \hr
+\T{A Perihelio ad Elon-}\;&5,71902&28,1858\\
+\T{gationem maximam}\;&5^d,17^h,15'&28^d,4^h,27'\\
+\T{Perihelium erat Mart.}\;&1,8,2\phantom{'}&1,8,2\phantom{'}\\
+\T{seu Febr.}\;&30,8,2\phantom{'}\\ \hr
+\T{Febr.}\;&24,14,47\phantom{'}&29,12,29'&\T{Mart.}
+\end{array}\]
+Cometa ergo maximam habuit latitudinem borealem heliocentricam Mense Februario $24^d,14^h,47'$, hinc ab \sic{Augugusto}\note{One
+syllable twice, at the end of a line and at the beginning of the next.} anni præteriti cometa usque ad hoc tempus ab ecliptica recessit
+per tempus $202^d,0^h,35'$; inde autem ad eclipticam reversus est 7 diebus 23 horis. Deinde postquam nostris oculis se subduxisset ob
+nimiam declinationem australem, latitudo ejus heliocentrica increvit usque ad Martii diem 29, $12^h$, $29'$, quo tempore erat
+$47°,10',53''$. Nunc igitur iterum ad eclipticam accedit, quam tamen non attinget nisi postquam ab aphelio reversus pervenerit ad
+anomaliam veram $151°,25',52''$, quod demum post complura secula eveniet.
+
+39. Quanquam hanc postremam methodum adhibendo tres tantum cometæ observationes sufficiunt ad ejus orbitam determinandam, tamen quoque in
+hunc finem plures observationes in usum vocari, sicque errores, qui forte in observationes irrepserint inter omnes æqualiter distribui
+poterunt ut hoc modo orbita eo propius ad veritatem perducatur.
+\page[181]{177}Sumta scilicet quacunque observatione quarta, ex ea computetur tantum ejus elongatio a linea nodorum pro singulis tribus
+assumtis hypothesibus neque enim ejus distantia a sole opus erit. Quo facto ex elementis ope trium priorum observationum inventis, pro
+singulis quoque hypothesibus quæratur tempus, quo cometa a perihelio ad eam anomaliam veram, quæ quartæ observationi competere
+deprehensa est, pervenire deberet, seu computetur ad unamquamque hypothesin, tempus, quod inter primam observationem \& quartam
+interjacet, hocque intervallum cum observato comparatum, dabit novam æquationem pro erroribus $x$ \& $y$ definiendis, ita ut omnino tres
+habeantur ejusmodi æquationes, ex quibus duplici modo has litteras $x$ \& $y$ determinare licebit Quodsi utroque modo iidem pro his
+litteris valores prodeant, indicio id erit, jam primam determinationem esse exactam, sin autem quæpiam discrepantia resultet, tum pro
+$x$ \& $y$ valores inter utrosque medii assumantur, quo aberratio theoriæ ab observationibus singulis circiter æqualis reddatur. Simili
+autem modo quinta, sexta, pluresque observationes in subsidium vocari poterunt, quarum ope, si ista præcepta observentur, vera cometæ
+orbita satis accurate definiri poterit, etiamsi singulæ observationes non nimis fuerint exactæ. Hac autem correctione orbita cometæ hic
+jam inventa non indigere videtur, cum omnibus observationibus tam prope satisfaciat, ut major consensus expectari non debeat.
+
+\page[182]{178}\note{An orbit fitted to the 46 places of this table represents most of them within $10'$ or $20'$; the first is off by
+more than $1°$ in latitude. The digits marked as doubtful on this page and the next are under strokes of ink.}
+\begin{center}{\large Cometæ, qui Anno 1742 apparuit, loca observata ad tempus astronomicum medium stili veteris \& meridianum
+Londinensem reducta.}\end{center}
+\begin{center}\begin{tabular}{l|r@{, }r@{, }r|r@{, }r@{, }r@{, }r|r@{, }r@{, }r}
+Locus&\multicolumn{3}{c|}{Tempus æquale}&\multicolumn{4}{c|}{Longitudo}&\multicolumn{3}{c}{Latitudo}\\
+observationis&\multicolumn{3}{c|}{Londini St.\ vet.}&\multicolumn{4}{c|}{Cometæ}&\multicolumn{3}{c}{Cometæ bor.}\\
+&\multicolumn{3}{c|}{Febr.\ 1742}&\multicolumn{4}{c|}{}&\multicolumn{3}{c}{}\\
+Peckini&$18^d$&$8^h$&$57'$&$9^s$&$12°$&$24'$&$0''$&$16°$&$58'$&$0''$\\
+Peckini&19&10&27&9&13&35&0&22&54&0\\
+Peckini&20&8&26&9&14&44&0&28&4&0\\
+Peckini&21&9&11&9&16&2&0&33&33&0\\
+Parisiis&21&17&34&9&16&6&5&35&9&55\\
+Parisiis&22&17&34&9&17&46&35&40&58&37\\
+Peckini&23&8&26&9&19&32&0&45&9&0\\
+Petropoli&25&10&0&9&24&13&0&56&29&0\\
+Peckini&27&6&55&10&3&6&0&66&22&0\\
+Petropoli&27&10&13&10&3&16&0&66&41&0\\
+Petropoli&28&6&49&10&9&\uncertain{3}&0&70&30&0\\
+Peckini&28&8&55&10&9&56&0&70&53&0\\
+Petropoli&28&15&8&10&11&56&0&71&54&0\\
+&\multicolumn{3}{c|}{Mart.}&\multicolumn{4}{c|}{}&\multicolumn{3}{c}{}\\
+Peckini&1&7&39&10&18&19&0&74&20&0\\
+Petropoli&1&7&57&10&19&12&0&74&30&0
+\end{tabular}\end{center}
+
+\room{0.78\textheight}
+\page[183]{179}
+\begin{center}\begin{tabular}{l|r@{, }r@{, }r|r@{, }r@{, }r@{, }r|r@{, }r@{, }r}
+Petropoli&1&15&10&10&22&13&0&75&20&0\\
+Petropoli&2&7&2&11&1&49&0&77&24&0\\
+Petropoli&2&7&39&11&2&15&0&77&28&0\\
+Peckini&2&8&24&11&2&20&0&77&33&0\\
+Parisiis&2&8&44&11&2&30&5&77&29&3\\
+Peckini&3&7&39&11&19&20&0&79&22&0\\
+Peckini&4&8&23&0&8&\uncertain{1}5&0&79&59&0\\
+Petropoli&4&14&34&0&13&2\uncertain{0}&0&79&55&0\\
+Peckini&5&8&53&0&26&\uncertain{1}7&0&79&31&0\\
+Peckini&6&8&23&1&10&11&0&78&23&0\\
+Petropoli&6&13&55&1&12&24&0&77&46&0\\
+Petropoli&6&14&15&1&12&44&0&77&37&0\\
+Parisiis&7&7&58&1&19&44&40&76&42&27\\
+Peckini&7&8&22&1&20&27&0&76&49&0\\
+Londini&7&10&13&1&20&9&0&76&38&0\\
+Parisiis&7&10&37&1&20&34&0&76&32&10\\
+Peckini&8&0&42&1&24&46&0&75&53&0\\
+Peckini&11&1&21&2&8&19&0&71&5&0\\
+Londini&11&8&33&2&8&32&0&71&8&0\\
+Peckini&12&2&6&2&10&52&0&69&41&0\\
+Peckini&13&2&36&2&12&53&0&68&23&0\\
+Petropoli&15&6&45&2&16&18&0&65&20&0\\
+Petropoli&16&6&38&2&17&31&0&64&16&0\\
+Peckini&17&0&59&2&18&34&0&63&32&0\\
+Peckini&17&\ill{}&\ill{}9&2&18&56&0&63&8&0\\
+Petropoli&17&7&50&2&18&52&0&63&13&0\\
+Peckini&18&6&19&2&19&38&0&62&21&0
+\end{tabular}\end{center}
+
+\room{0.12\textheight}
+\page[184]{180}
+\begin{center}\begin{tabular}{l|r@{, }r@{, }r|r@{, }r@{, }r@{, }r|r@{, }r@{, }r}
+Peckini&19&6&43&2&20&19&0&61&33&0\\
+Peckini&20&7&8&2&20&56&0&60&47&0\\
+Parisiis&20&9&4&2&21&12&30&60&4\uncertain{2}&40\\
+Peckini&21&7&30&2&22&9&0&59&43&\uncertain{0}
+\end{tabular}\end{center}
+\begin{center}Orbita hujus Cometæ determinata prostat\\ {\large Tom.\ VII. Miscellan.\ Berolinensium.}\end{center}
+\noindent\begin{tabular}{@{}l@{\quad}l}
+Distantia perihelii a sole \quad $a=$&$73766,36$\\
+\multicolumn{1}{r}{$la=$}&$4,8678584$\\
+\multicolumn{2}{@{}l}{Semilatus rectum $b$ est ad $a$ ut 192952 ad 100000}\\
+\multicolumn{2}{@{}l}{Cometa per perihelium transiit Londini M. Jan.\ $21^d,21^h,52'$}\\
+Distantia perihelii a nodo ascendente,&$30°\;32'\;55''$\\
+Longitudo nodi ascendentis&$6^s\;16°\;8'\;55''$\\
+Inclinatio orbitæ ad eclipticam&$56°\;35'\;7''$
+\end{tabular}
+
+\room{.9\textheight}
+\page[185]{181}\note{The table was recomputed in full: apart from units of the last places it is right, except where the notes say so. Each value is followed by its difference to the next. Here the logarithm for $3°$ should be $8,4181671$ (the slip of $0,001$ is in the differences too), and that for $18°$ $9,2033289$.}\begin{center}{\LARGE TABULA}\\[3pt]{\Large MOTUS COMETAE}\\[3pt]{\large IN PARABOLA.}\\[6pt]
+Anom.\ vera $=v$ \& $t=\text{tang }\frac12v$.\end{center}
+\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{r|r|r|r|r|r}
+$v.$&$t+\frac13t^3$&$l(t+\frac13t^3)$&$v.$&$t+\frac13t^3$&$l(t+\frac13t^3)$\\
+An.vera&Area Parab.&Logar. Ar.&An.vera&Area Parab.&Lo. Ar. Par.\\ \hline
+grad.\ 0&0,0000000&$-\infty$&grad.\ 9.&0,0788642&8,8968799\\ \hline
+&87271&$\infty$&&88477&461787\\
+1.&0,0087271&7,9408700&10&0,0877119&8,9430586\\ \hline
+&87297&3010946&&88747&418584\\
+2.&0,0174568&8,2419646&11.&0,0965866&8,9849170\\ \hline
+&87351&1752024&&89046&382992\\
+3.&0,0261919&8,4171670&12.&0,1054912&9,0232162\\ \hline
+&87431&1260937&&89374&353183\\
+4.&0,0349350&8,5432607&13.&0,1144286&9,0585345\\ \hline
+&87536&971075&&89731&327867\\
+5.&0,0436886&8,6403682&14.&0,1234017&9,0913212\\ \hline
+&87672&794253&&90114&306097\\
+6.&0,0524558&8,7197935&15.&0,1324131&9,1219309\\ \hline
+&87831&672339&&90530&287215\\
+7.&0,0612389&8,7870274&16.&0,1414661&9,1506524\\ \hline
+&88019&583237&&90976&270679\\
+8.&0,0700408&8,8453511&17.&0,1505637&9,1777203\\ \hline
+&88234&515288&&91451&255974\\
+9.&0,0788642&8,8968799&18.&0,1597088&9,2033177\\ \hline
+\end{tabular}\end{center}
+
+\room{.9\textheight}
+\page[186]{182}\note{Read $9,3710124$, $9,5798321$, and $139159$ for the difference before $36°$. The value for $34°$ should be $0,3152564$, its logarithm $9,4986639$; the slip is in the differences too.}
+\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{r|r|r|r|r|r}
+$v.$&$t+$\sic{$\frac12$}$t^3$&$l(t+\frac13t^3)$&$v.$&$t+\frac13t^3$&$l(t+\frac13t^3)$\\
+An.vera&Ar. \sic{Parob.}&Logar. Ar.&An.vera&Ar. Parab.&Lo. Ar. Par.\\ \hline
+grad.\ 18&0,1597088&9,2033177&grad.\ 33&0,3048770&9,4841247\\ \hline
+&91959&243240&&103816&145422\\
+19.&0,1689047&9,2276417&34.&0,3152586&9,4986669\\ \hline
+&92497&231548&&104885&142137\\
+20.&0,1781544&9,2507965&35.&0,3257471&9,5128806\\ \hline
+&93068&221149&&106068&\sic{139059}\\
+21.&0,1874612&9,2729114&36.&0,3363539&9,5267965\\ \hline
+&93672&211763&&107278&136352\\
+22.&0,1968284&9,2940877&37.&0,3470817&9,5404317\\ \hline
+&94310&203259&&108539&133731\\
+23.&0,2062594&9,3144136&38.&0,3579356&9,5538048\\ \hline
+&94982&195525&&109852&131283\\
+24.&0,2157576&9,3339661&39.&0,3689208&9,5669331\\ \hline
+&95691&188466&&111216&128990\\
+25.&0,2253267&9,3528127&40.&0,3800424&\sic{6},5798321\\ \hline
+&96433&181997&&112641&126850\\
+26.&0,2349700&\sic{6},3710124&41.&0,3913065&9,5925171\\ \hline
+&97212&176060&&114118&124843\\
+27.&0,2446912&9,3886184&42.&0,4027183&9,6050014\\ \hline
+&98033&170599&&115660&122971\\
+28.&0,2544945&9,4056783&43.&0,4142843&9,6172985\\ \hline
+&98888&165557&&117260&121216\\
+29.&0,2643833&9,4222340&44.&0,4260103&9,6294201\\ \hline
+&99784&160895&&118926&119577\\
+30.&0,2743617&9,4383235&45.&0,4379029&9,6413778\\ \hline
+&100724&156582&&120658&118045\\
+31.&0,2844341&9,4539817&46.&0,4499687&9,6531823\\ \hline
+&101703&152575&&122459&116614\\
+32.&0,2946044&9,4692392&47.&0,4622146&9,6648437\\ \hline
+&102726&148855&&124331&115276\\
+33.&0,3048770&9,4841247&48.&0,4746477&9,6763713\\ \hline
+\end{tabular}\end{center}
+
+\room{.9\textheight}
+\page[187]{183}\note{Read $9,8071969$ for $60°$ and $0,6895081$ for $63°$, as the differences require.}
+\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{r|r|r|r|r|r}
+$v.$&$t+\frac13t^3$&$l(t+\frac13t^3)$&$v.$&$t+\frac13t^3$&$l(t+\frac13t^3)$\\
+An.vera&Ar. Parab.&Lo. Ar. Par.&An.vera&Ar. Parab.&Lo. Ar. Par.\\ \hline
+grad.\ 48&0,4746477&9,6763713&grad.\ 62.&0,6731708&9,8281252\\ \hline
+&126281&114036&&163373&104142\\
+49.&0,4872758&9,6877749&63.&0,689\sic{6}081&9,8385394\\ \hline
+&128303&112873&&166905&103875\\
+50.&0,5001061&9,6990622&64.&0,7061986&9,8489269\\ \hline
+&130409&111796&&170584&103657\\
+51.&0,5131470&9,7102418&65.&0,7232570&9,8592926\\ \hline
+&132601&110800&&174422&103493\\
+52.&0,5264071&9,7213218&66.&0,7406992&9,8696419\\ \hline
+&134876&109873&&178421&103374\\
+53.&0,5398947&9,7323091&67.&0,7585413&9,8799793\\ \hline
+&137244&109020&&182590&103300\\
+54.&0,5536191&9,7432111&68.&0,7768003&9,8903093\\ \hline
+&139707&108235&&186942&103279\\
+55.&0,5675898&9,7540346&69.&0,7954945&9,9006372\\ \hline
+&142270&107517&&191480&103298\\
+56.&0,5818168&9,7647863&70.&0,8146425&9,9109670\\ \hline
+&144935&106860&&196220&103368\\
+57.&0,5963103&9,7754723&71.&0,8342645&9,9213038\\ \hline
+&147708&106266&&201166&103479\\
+58.&0,6110811&9,7860989&72.&0,8543811&9,9316517\\ \hline
+&150594&105729&&206334&103635\\
+59.&0,6261405&9,7966718&73.&0,8750145&9,9420152\\ \hline
+&153598&105251&&211731&103837\\
+60.&0,6415003&9,807196\sic{0}&74.&0,8961876&9,9523989\\ \hline
+&156725&104827&&217378&104084\\
+61.&0,6571728&9,8176796&75.&0,9179254&9,9628073\\ \hline
+&159980&104456&&223277&104375\\
+62.&0,6731708&9,8281252&76.&0,9402531&9,9732448\\ \hline
+\end{tabular}\end{center}
+
+\room{.9\textheight}
+\page[188]{184}\note{Read $300151$ for the difference before $86°$, $10,2572376$ for $101°$.}
+\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{r|r|r|r|r|r}
+$v.$&$t+\frac13t^3$&$l(t+\frac13t^3)$&$v.$&$t+\frac13t^3$&$l(t+\frac13t^3)$\\
+An.vera&Ar. Parab.&Lo. Ar. Par.&An.vera&Ar. Parab.&Lo. Ar. Par.\\ \hline
+76.&0,9402531&9,9732448&91.&1,3688601&10,1363592\\ \hline
+&229451&104709&&368111&115245\\
+77.&0,9631982&9,9837157&92.&1,4056712&10,1478837\\ \hline
+&235911&105087&&381665&116346\\
+78.&0,9867893&9,9942244&93.&1,4438377&10,1595183\\ \hline
+&242677&105512&&395965&117500\\
+79.&1,0110570&10,0047756&94.&1,4834342&10,1712683\\ \hline
+&249760&105982&&411070&118708\\
+80.&1,0360330&10,0153738&95.&1,5245412&10,1831391\\ \hline
+&257185&106491&&427036&119978\\
+81.&1,0617515&10,0260229&96.&1,5672448&10,1951369\\ \hline
+&264969&107052&&443914&121302\\
+82.&1,0882484&10,0367281&97.&1,6116362&10,2072671\\ \hline
+&273131&107655&&461777&122686\\
+83.&1,1155615&10,0474936&98.&1,6578139&10,2195357\\ \hline
+&281699&108304&&480706&124140\\
+84.&1,1437314&10,0583240&99.&1,7058845&10,2319497\\ \hline
+&290689&109001&&500758&125650\\
+85.&1,1728003&10,0692241&100.&1,7559603&10,2445147\\ \hline
+&\sic{300141}&109749&&522027&127129\\
+86.&1,2028154&10,0801990&101.&1,8081630&\sic{0},2572376\\ \hline
+&310074&110539&&544617&128869\\
+87.&1,2338228&10,0912529&102.&1,8626247&10,2701245\\ \hline
+&320519&111378&&568605&130604\\
+88.&1,2658747&10,1023907&103.&1,9194852&10,2831849\\ \hline
+&331508&112270&&594116&132373\\
+89.&1,2990255&10,1136177&104.&1,9788968&10,2964222\\ \hline
+&343078&113209&&621261&134256\\
+90.&1,3333333&10,1249386&105.&2,0410229&10,3098478\\ \hline
+&355268&114206&&650185&136192\\
+91.&1,3688601&10,1363592&106.&2,1060414&10,3234670\\ \hline
+\end{tabular}\end{center}
+
+% The three plates and the plate of the Additamentum (pdf pp. 190–192, 194) are bound here, between pp. 184 and 185.
+
+\room{.9\textheight}
+\page[195]{185}\note{The value for $108°$ should be $2,2455337$ (logarithm $10,3513196$), and that for $134°$ $6,7142109$ (logarithm $10,8269950$); both slips are in the differences too.}
+\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{r|r|r|r|r|r}
+$v.$&$t+$\sic{$\frac12$}$t^3$&$l(t+\frac13t^3)$&$v.$&$t+\frac13t^3$&$l(t+\frac13t^3)$\\
+An.vera&Ar. \sic{Parob.}&Lo. Ar. Par.&An.vera&Ar. Parab.&Lo. Ar. Par.\\ \hline
+106.&2,1060414&10,3234670&120.&3,4641016&10,5395906\\ \hline
+&681009&138210&&1439648&176840\\
+107.&2,1741423&10,3372880&121.&3,6080664&10,5572746\\ \hline
+&715916&140702&&1531254&180508\\
+108.&2,2457339&10,3513582&122.&3,7611918&10,5753254\\ \hline
+&747051&142120&&1630816&184339\\
+109.&2,3204390&10,3655702&123.&3,9242734&10,5937593\\ \hline
+&786624&144783&&1739121&188323\\
+110.&2,3991014&10,3800485&124.&4,0981855&10,6125916\\ \hline
+&826836&147157&&1857152&192478\\
+111.&2,4817850&10,3947642&125.&4,2839007&10,6318394\\ \hline
+&869928&149623&&1985965&196806\\
+112.&2,5687778&10,4097265&126.&4,4824972&10,6515200\\ \hline
+&916132&152190&&2126822&201322\\
+113.&2,6603910&10,4249455&127.&4,6951794&10,6716522\\ \hline
+&965746&154857&&2281094&206031\\
+114.&2,7569656&10,4404312&128.&4,9232888&10,6922553\\ \hline
+&1019103&157641&&2450375&210947\\
+115.&2,8588759&10,4561953&129.&5,1683263&10,7133500\\ \hline
+&1076486&160525&&2636466&216076\\
+116.&2,9665245&10,4722478&130.&5,4319729&10,7349576\\ \hline
+&1138350&163535&&2841418&221434\\
+117.&3,0803595&10,4886013&131.&5,7161147&10,7571010\\ \hline
+&1205088&166665&&3067691&227035\\
+118.&3,2008683&10,5052678&132.&6,0228838&10,7798045\\ \hline
+&1277168&169919&&3317927&232890\\
+119.&3,3285851&10,5222597&133.&6,3546765&10,8030935\\ \hline
+&1355165&173309&&3593349&238885\\
+120.&3,4641016&10,5395906&134.&6,7140114&10,8269820\\ \hline
+\end{tabular}\end{center}
+
+\room{.9\textheight}
+\page[196]{186}\note{The value for $134°$ is as on p.~185.}
+\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{r|r|r|r|r|r}
+$v.$&$t+\frac13t^3$&$l(t+\frac13t^3)$&$v.$&$t+\frac13t^3$&$l(t+\frac13t^3)$\\
+An.vera&Area Parab.&Lo. Ar. Par.&An.vera&Area Parab.&Lo. Ar. Par.\\ \hline
+134.&6,7140114&10,8269820&148.&17,625464&11,2461405\\ \hline
+&3905592&245558&&1,608797&379350\\
+135.&7,1045706&10,8515378&149.&19,234261&11,2840755\\ \hline
+&4246883&252144&&1,824706&393616\\
+136.&7,5292589&10,8767522&150.&21,058967&11,3234371\\ \hline
+&4630260&259188&&2,078751&408835\\
+137.&7,9922849&10,9026710&151.&23,137718&11,3643206\\ \hline
+&5059412&266572&&2,379354&425102\\
+138.&8,4982261&10,9293282&152.&25,517072&11,4068308\\ \hline
+&5541169&274327&&2,737148&442525\\
+139.&9,0523430&10,9567609&153.&28,254220&11,4510833\\ \hline
+&6083643&282480&&3,165844&461238\\
+140.&9,6607073&10,9850089&154.&31,420064&11,4972071\\ \hline
+&669622&291052&&3,683004&481379\\
+141.&10,330329&11,0141141&155.&35,103068&11,5453450\\ \hline
+&739010&300076&&4,311613&503130\\
+142.&11,069339&11,0441217&156.&39,414681&11,5956580\\ \hline
+&817891&309590&&5,081856&526683\\
+143.&11,887230&11,0750807&157.&44,496537&11,6483263\\ \hline
+&907868&319629&&6,034015&552278\\
+144.&12,795098&11,1070436&158.&50,530552&11,7035541\\ \hline
+&1,010869&330233&&7,222367&580197\\
+145.&13,805967&11,1400669&159.&57,752919&11,7615738\\ \hline
+&1,129269&341451&&8,720981&610774\\
+146.&14,935236&11,1742120&160.&66,473900&11,8226512\\ \hline
+&1,265913&353338&&10,632908&644416\\
+147.&16,201149&11,2095458&161.&77,106808&11,8870928\\ \hline
+&1,424315&365947&&13,102930&681607\\
+148.&17,625464&11,2461405&162.&90,209738&11,9552535\\ \hline
+\end{tabular}\end{center}
+
+\room{.9\textheight}
+\page[197]{187}\note{The value for $176°$ should be $7856,2129$ (logarithm $13,8952132$), and that for $177°$ $18602,342$ (logarithm $14,2695676$); the slips are in the differences too.}
+\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{r|r|r|r|r|r}
+$v.$&$t+\frac13t^3$&$l(t+\frac13t^3)$&$v.$&$t+\frac13t^3$&$l(t+\frac13t^3)$\\
+An.vera&Ar. Parab.&Lo. Ar. Par.&An.vera&Ar. Parab.&Lo. Ar. Par.\\ \hline
+162.&90,209738&11,9552535&171.&696,50162&12,8429220\\ \hline
+&16,339289&722960&&292,67111&1523501\\
+163.&106,549027&12,0275495&172.&989,17273&12,9952721\\ \hline
+&20,64650&769223&&484,0461&1729950\\
+164.&127,19553&12,1044718&173&1473,2188&13,1682671\\ \hline
+&26,48042&821340&&861,6103&1999880\\
+165.&153,67595&12,1866058&174.&2334,8291&13,3682551\\ \hline
+&34,54088&880526&&1693,0339&2368196\\
+166.&188,21683&12,2746584&17\uncertain{5}.&4027,8630&13,6050747\\ \hline
+&45,93237&948342&&3802,5759&2887114\\
+167.&234,14920&12,3694926&176.&7830,4389&13,8937861\\ \hline
+&62,45521&1026849&&10737,522&3749781\\
+168.&296,60441&12,4721775&177.&18567,960&14,2687642\\ \hline
+&87,15848&1118855&&44167,208&5287469\\
+169.&383,76289&12,5840630&178.&62735,168&14,7975111\\ \hline
+&125,43102&1228203&&438917,01&9028915\\
+170.&509,19391&12,7068833&179.&501652,17&15,7004026\\ \hline
+&187,30771&1360387&&$\infty$&$\infty$\\
+171.&696,50162&12,8429220&180.&infinitum.&infinitum.\\ \hline
+\end{tabular}\end{center}
+
+\page[198]{188}\note{The page bears the number 187 a second time.}
+\begin{center}{\large\textsc{Nota.}}\end{center}
+\noindent Orbita Cometæ A. 1742.\ quæ hic ex Volumine VII. Miscellan.\ Berol.\ recensetur, est ea quidem, quæ per correctionem ibi
+adhibitam prodiit, cum autem ea sit nimis lubrica atque a vero vehementer seducere possit, si in observationes vel minimus error
+irrepserit, præstabit orbitam ibi primo inventam retinuisse, donec ea per methodum ultimam hic expositam emendetur: Erat ergo.
+
+\noindent\begin{tabular}{@{}r@{ }l@{\quad}l}
+I.&Distantia Perihelii a Sole&$=75210$\\
+II.&Semi-latus rectum&$=150420$\\
+III.&\multicolumn{2}{l}{Cometa per perih.\ transiit Tempore Lond.\ medio St.\ vet.}\\
+&\hfill A. 1742. M. Januario&$27^d,4^h,14'$\\
+IV.&Distantia Perihelii a nodo ascendente&$31°,17',16''$\\
+V.&Longitudo helioc.\ Nodi ascendentis&$6^s,9°,32',7''$\\
+VI.&Inclinatio Orbitæ ad Eclipticam.&$61,43,44$
+\end{tabular}
+
+\begin{center}\emph{Berolini} 1744.\\[-4pt]\rule{4cm}{0.4pt}\\\textsc{Ære Michaelis.}\end{center}
+\end{document}
