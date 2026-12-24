@@ -81,6 +81,7 @@
 | [103](transcripts/E103/E103.tex) | Recherches physiques sur la cause de la queüe des cometes, de la lumière boréale, et de la lumière zodiacale | Mémoires de l'académie des sciences de Berlin [2] (1748) | 117–140 | Claude (API), 2026-12-22 | 12 | 5 |
 | [105](transcripts/E105/E105.tex) | Mémoire sur la plus grande équation des planètes | Mémoires de l'académie des sciences de Berlin [2] (1746), 1748 | 225–248 | Claude (API), 2026-12-22 | 19 | 2 |
 | [107](transcripts/E107/E107.tex) | Extract of a letter to the Rev. Mr. Cha. Wetstein, concerning the discoveries of the Russians on the north-east coast of Asia | Phil. Trans. 44 (1748) | 421–423 | Claude, 2026-12-22 | 1 | 1 |
+| [109](transcripts/E109/E109.tex) | Dissertatio de magnete | Pièces qui ont remporté le prix de l'Acad. roy. des sciences (1748), Prix 1744 | 1–47 | Claude, 2026-12-24 | 7 | 1 |
 | [113](transcripts/E113/E113.tex) | Méthode pour trouver les vrais momens tant des nouvelles que des pleines lunes | Mémoires de l'académie des sciences de Berlin 3 (1749) | 154–173 | Claude (API), 2026-12-22 | 26 | 13 |
 | [114](transcripts/E114/E114.tex) | Méthode de trouver le vrai lieu géocentrique de la lune par l'observation de l'occultation d'une étoile fixe | Mém. Acad. Berlin 3 (1749) | 174–177 | Claude, 2026-12-22 | 4 | 0 |
 | [115](transcripts/E115/E115.tex) | Méthode de déterminer la longitude des lieux par l'observation d'occultations des étoiles fixes par la lune | Mém. Acad. Berlin 3 (1749) | 178–179 | Claude, 2026-12-22 | 2 | 0 |
@@ -112,6 +113,7 @@
 | [155](transcripts/E155/E155.tex) | Auszug eines Briefs von Hrn. Euler über die Vorstellung der Sternenbilder auf der Himmelskugel | Göttingische Zeitungen von gelehrten Sachen (1750) | 475–477 | Claude, 2026-12-22 | 0 | 0 |
 | [158](transcripts/E158/E158.tex) | Observationes analyticae variae de combinationibus | Comm. Acad. Petrop. 13 (1751) | 64–93 | Claude, 2026-12-24 | 61 | 2 |
 | [160](transcripts/E160/E160.tex) | De descensu corporum super plano inclinato aspero | Commentarii acad. sc. Petrop. 13 (1751) | 197–Tab. IV | Claude (API), 2026-12-22 | 31 | 2 |
+| [161](transcripts/E161/E161.tex) | De motu corporum super plano horizontali aspero | Comm. Acad. Petrop. 13 (1751) | 220–254 | Claude, 2026-12-24 | 36 | 1 |
 | [164](transcripts/E164/E164.tex) | Theoremata circa divisores numerorum in hac forma paa±qbb contentorum | Comm. Acad. Petrop. 14 (1751) | 151–181 | Claude, 2026-12-24 | 16 | 6 |
 | [165](transcripts/E165/E165.tex) | De motu corporum flexibilium | Commentarii academiae scientiarum Petropolitanae 14 (1751) | 182– | Claude (API), 2026-12-22 | 6 | 2 |
 | [166](transcripts/E166/E166.tex) | De reductione linearum curvarum ad arcus circulares | Novi Comm. Acad. Petrop. 2 (1751) | 3–38 | Claude, 2026-12-24 | 26 | 2 |
@@ -203,6 +205,7 @@
 | [293](transcripts/E293/E293.tex) | Remarques générales sur le mouvement diurne des planètes | Mémoires de l'académie des sciences de Berlin [14] (1758) | 194–218 | Claude (API), 2026-12-22 | 13 | 6 |
 | [294](transcripts/E294/E294.tex) | Remarques de M. Euler sur quelques passages qui se trouvent dans le troisieme volume des Opuscules Mathématiques de M. d'Alembert | Journal encyclopédique 2, 3 (1765) | 114–127 | Claude (API), 2026-12-22 | 7 | 5 |
 | [296](transcripts/E296/E296.tex) | Elementa calculi variationum (summary only, common with E297; memoir pp. 51–93 not in the scan) | Novi Comm. Acad. Petrop. 10 (1766) | 9–13 | Claude, 2026-12-24 | 0 | 0 |
+| [297](transcripts/E297/E297.tex) | Analytica explicatio methodi maximorum et minimorum | Novi Comm. Acad. Petrop. 10 (1766) | 94–134 | Claude, 2026-12-24 | 37 | 0 |
 | [298](transcripts/E298/E298.tex) | De insigni promotione methodi tangentium inversae | Novi Comm. Acad. Petrop. 10 (1766) | 135–155 | Claude (API), 2026-12-22 | 11 | 5 |
 | [299](transcripts/E299/E299.tex) | Dilucidationes de tautochronis in medio resistente | Novi Comm. Acad. Petrop. 10 (1766) | 156–178 | Claude (API), 2026-12-22 | 21 | 7 |
 | [300](transcripts/E300/E300.tex) | Demonstratio theorematis Bernoulliani quod ex evolutione curvae cuiuscinque rectangulae in infinitum continuata tandem cycloides naxcantur | Novi Commentarii Acad. Petrop. 10 (1766) | 179–198 | Claude (API), 2026-12-22 | 7 | 9 |
@@ -281,6 +284,7 @@
 | [411](transcripts/E411/E411.tex) | De ictu glandium contra tabulam explosarum | Novi commentarii academiae scientiarum Petropolitanae 15 (1771) | 414–436 | Claude (API), 2026-12-22 | 10 | 1 |
 | [412](transcripts/E412/E412.tex) | Solution d'une question tres difficile dans le calcul des probabilités | Mémoires de l'académie des sciences de Berlin [25] (1771) | 285–302 | Claude (API), 2026-12-22 | 4 | 2 |
 | [419](transcripts/E419/E419.tex) | De solidis quorum superficiem in planum explicare licet | Novi Comm. Acad. Petrop. 16 (1772) | 3–34 | Claude, 2026-12-24 | 9 | 1 |
+| [420](transcripts/E420/E420.tex) | Methodus nova et facilis calculum variationum tractandi | Novi Comm. Acad. Petrop. 16 (1772) | 35–70 | Claude, 2026-12-24 | 27 | 2 |
 | [422](transcripts/E422/E422.tex) | Problematis cuiusdam geometrici prorsus singularis evolutio | Novi Comm. Acad. Petrop. 16 (1772) | 140–159 | Claude (API), 2026-12-22 | 3 | 2 |
 | [423](transcripts/E423/E423.tex) | Considerationes cyclometricae |  | 160–170 | Claude (API), 2026-12-22 | 2 | 5 |
 | [427](transcripts/E427/E427.tex) | Problematis cuiusdam Diophantei evolutio | Novi Comm. Acad. Petrop. 17 (1773) | 24–63 | Claude, 2026-12-24 | 44 | 3 |
@@ -388,6 +392,7 @@
 | [552](transcripts/E552/E552.tex) | Observationes circa divisionem quadratorum per numeros primos | Opuscula analytica 1 (1783) | 64–84 | Claude, 2026-12-23 | 3 | 3 |
 | [553](transcripts/E553/E553.tex) | Observationes analyticae | Opuscula analytica 1 (1783) | 85–120 | Claude, 2026-12-24 | 25 | 18 |
 | [554](transcripts/E554/E554.tex) | Disquisitio accuratior circa residua ex divisione quadratorum altiorumque potestatum per numeros primos relicta | Opusc. anal. 1 (1783) | 121–156 | Opus 5.5, 2026-12-06 | 15 | 9 |
+| [555](transcripts/E555/E555.tex) | De eximio usu methodi interpolationum in serierum doctrina | Opuscula analytica 1 (1783) | 157–210 | Claude, 2026-12-24 | 30 | 13 |
 | [556](transcripts/E556/E556.tex) | De criteriis aequationis fxx + gyy = hzz, utrum ea resolutionem admittat nec ne? | Opuscula analytica 1 (1783) | 211–241 | Claude, 2026-12-24 | 32 | 3 |
 | [558](transcripts/E558/E558.tex) | Proposita quacunque progressione ab vnitate incipiente, quaeritur, quot eius terminos ad minimum addi oporteat, vt omnes numeri producantur | Opusc. anal. 1 (1783) | 296–309 | Opus 5.5, 2026-12-06 | 6 | 2 |
 | [559](transcripts/E559/E559.tex) | Nova subsidia pro resolutione formulae axx + 1 = yy | Opuscula analytica 1 (1783) | 310–328 | Claude, 2026-12-23 | 18 | 0 |
