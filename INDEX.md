@@ -177,6 +177,7 @@
 | [184](transcripts/E184/E184.tex) | Part of a Letter from Mr. Professor Euler to the Reverend Mr. Wetstein, concerning the Contraction of the Orbits of the Planets | Phil. Trans. 46 (1749–1750) | 356–359 | Claude, 2026-12-22 | 0 | 0 |
 | [185](transcripts/E185/E185.tex) | Praefatio Euleri ad opus Examen temporum mediorum secundum principia astronomica et chronologica institutum ab Henrico Guilielmo Clemm | Berlin (1752) | 6 pp. (unnumbered) | Claude, 2026-12-24 | 3 | 0 |
 | [186](transcripts/E186/) | Dissertatio de principio minimae actionis / Dissertation sur le principe de la moindre action | Berlin, Michaelis, 1753 | 1–223 | Claude, 2026-12-24 | 28 | 1 |
+| [187](transcripts/E187/) | Theoria motus lunae exhibens omnes eius inaequalitates | Impensis Academiae Imperialis Scientiarum Petropolitanae (1753) | 1–347 | Claude, 2026-12-24 | 419 | 5 |
 | [188](transcripts/E188/E188.tex) | Methodus aequationes differentiales altiorum graduum integrandi ulterius promota | Novi Comm. Acad. Petrop. 3 (1753) | 3–35 | Claude, 2026-12-24 | 27 | 0 |
 | [189](transcripts/E189/E189.tex) | De serierum determinatione seu nova methodus inveniendi terminos generales serierum | Novi Comm. Acad. Petrop. 3 (1753) | 36–85 | Claude, 2026-12-24 | 35 | 2 |
 | [190](transcripts/E190/E190.tex) | Consideratio quarumdam serierum, quae singularibus proprietatibus sunt praeditae | Novi Comment. Acad. Petrop. 3 (1750/1), 1753 | 86–108 | Claude (API), 2026-12-22 | 18 | 12 |
