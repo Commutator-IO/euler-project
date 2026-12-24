@@ -89,6 +89,7 @@
 | [105](transcripts/E105/E105.tex) | Mémoire sur la plus grande équation des planètes | Mémoires de l'académie des sciences de Berlin [2] (1746), 1748 | 225–248 | Claude (API), 2026-12-22 | 19 | 2 |
 | [107](transcripts/E107/E107.tex) | Extract of a letter to the Rev. Mr. Cha. Wetstein, concerning the discoveries of the Russians on the north-east coast of Asia | Phil. Trans. 44 (1748) | 421–423 | Claude, 2026-12-22 | 1 | 1 |
 | [109](transcripts/E109/E109.tex) | Dissertatio de magnete | Pièces qui ont remporté le prix de l'Acad. roy. des sciences (1748), Prix 1744 | 1–47 | Claude, 2026-12-24 | 7 | 1 |
+| [112](transcripts/E112/E112.tex) | Recherches sur le mouvement des corps célestes en général | Mém. Acad. Berlin 3 (1749) | 93–143 | Claude, 2026-12-24 | 52 | 2 |
 | [113](transcripts/E113/E113.tex) | Méthode pour trouver les vrais momens tant des nouvelles que des pleines lunes | Mémoires de l'académie des sciences de Berlin 3 (1749) | 154–173 | Claude (API), 2026-12-22 | 26 | 13 |
 | [114](transcripts/E114/E114.tex) | Méthode de trouver le vrai lieu géocentrique de la lune par l'observation de l'occultation d'une étoile fixe | Mém. Acad. Berlin 3 (1749) | 174–177 | Claude, 2026-12-22 | 4 | 0 |
 | [115](transcripts/E115/E115.tex) | Méthode de déterminer la longitude des lieux par l'observation d'occultations des étoiles fixes par la lune | Mém. Acad. Berlin 3 (1749) | 178–179 | Claude, 2026-12-22 | 2 | 0 |
@@ -725,6 +726,7 @@
 | [819](transcripts/E819/E819.tex) | Continuatio Fragmentorum ex Adversariis mathematicis depromtorum | Opera postuma 1 (1862) | 487–518 | Claude, 2026-12-24 | 30 | 2 |
 | [820](transcripts/E820/E820.tex) | Sex litterae ad Nicolaum Bernoullium II, Basileensem J. U. D. datae 1742 ad 1745 | Opera postuma 1 (1862) | 519–549 | Claude, 2026-12-24 | 27 | 0 |
 | [821](transcripts/E821/E821.tex) | Duae litterae ad Fredericum II, Regem Borussorum, datae annis 1749 et 1763 | Opera postuma 1 (1862) | 550–554 | Claude, 2026-12-22 | 6 | 0 |
+| [822](transcripts/E822/E822.tex) | Octodecim litterae ad Cel. Lagrange datae annis 1755 ad 1775 | Opera postuma 1 (1862) | 555–588 | Claude, 2026-12-24 | 75 | 1 |
 | [823](transcripts/E823/E823.tex) | Statica | Opera postuma 2 (1862) | 3–38 | Claude, 2026-12-24 | 20 | 0 |
 | [824](transcripts/E824/E824.tex) | Vera vires existimandi ratio | Opera postuma 2 (1862) | 39–42 | Claude, 2026-12-22 | 1 | 4 |
 | [825](transcripts/E825/E825.tex) | De motu corporum circa punctum fixum mobilium | Opera Postuma 2 (1862) | 43–62 | Claude (API), 2026-12-22 | 2 | 2 |
