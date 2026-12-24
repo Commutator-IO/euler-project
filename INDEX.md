@@ -420,6 +420,7 @@
 | [479](transcripts/E479/E479.tex) | Nova methodus motum corporum rigidorum determinandi | Novi Comm. Acad. Petrop. 20 (1776) | 208–238 | Claude, 2026-12-24 | 43 | 12 |
 | [480](transcripts/E480/E480.tex) | Regula facilis pro diiudicanda firmitate pontis aliusve corporis similis excognita firmitate moduli | Novi commentarii academiae scientiarum Petropolitanae 20 (1776) | 271–285 | Claude (API), 2026-12-22 | 8 | 1 |
 | [481](transcripts/E481/E481.tex) | De gemina methodo tam aequilibrium quam motum corporum flexibilium determinandi et utriusque egregio consensu | Novi Comment. Acad. Petrop. 20 (1776) | 286–303 | Claude (API), 2026-12-22 | 18 | 8 |
+| [482](transcripts/E482/E482.tex) | De pressione funium tensorum in corpora subiecta eorumque motu a frictione impedito. Ubi praesertim methodus traditur, motum corporum tam perfecte flexibilium quam utcunque elasticorum non in eodem plano sitorum determinandi | Novi Comm. Acad. Petrop. 20 (1776) | 304–342 | Claude, 2026-12-24 | 35 | 2 |
 | [483](transcripts/E483/E483.tex) | De traiectu citissimo stellae per duos circulos almicantarath datos pro qualibet elevatione poli | Novi Comm. Acad. Petrop. 20 (1776) | 503–508 | Claude, 2026-12-22 | 4 | 0 |
 | [484](transcripts/E484/E484.tex) | De circulo maximo fixo in coelo constituendo, ad quem orbitae planetarum et cometarum referantur | Novi Comm. Acad. Petrop. 20 (1776) | 509–540 | Claude, 2026-12-24 | 38 | 2 |
 | [486](transcripts/E486/E486.tex) | Réponse à la question proposée par l'Académie royale des sciences de Paris, pour l'année 1772 | Recueil des pièces qui ont remporté les prix de l'Académie royale des sciences 9 (1777) | 1–38 | Claude, 2026-12-24 | 47 | 0 |
@@ -535,6 +536,7 @@
 | [599](transcripts/E599/E599.tex) | Solutio quaestionis ad calculum probabilitatis pertinentis: Quantum duo coniuges persolvere debeant, ut suis haeredibus post utriusque mortem certa argenti summa persolvatur | Opuscula analytica 2 (1785) | 315–330 | Claude, 2026-12-23 | 14 | 1 |
 | [600](transcripts/E600/E600.tex) | Solutio quarundam quaestionum difficiliorum in calculo probabilium | Opuscula analytica 2 (1785) | 331–346 | Claude, 2026-12-23 | 14 | 3 |
 | [601](transcripts/E601/E601.tex) | De symptomatibus quatuor punctorum, in eodem plano sitorum | Acta academiae scientiarum Petropolitanae 1782: I (1786) | 3–18 | Claude (API), 2026-12-22 | 11 | 1 |
+| [602](transcripts/E602/E602.tex) | Methodus facilis omnia symptomata linearum curvarum non in eodem plano sitarum investigandi | Acta Acad. Petrop. 1782: I (1786) | 19–57 | Claude, 2026-12-24 | 62 | 0 |
 | [603](transcripts/E603/E603.tex) | De descensu baculi super hypomochlio cylindrico fixo delabentis | Acta Acad. Petrop. 1782: I (1786) | 117–156 | Claude, 2026-12-24 | 33 | 2 |
 | [604](transcripts/E604/E604.tex) | De traiectoriis reciprocis tam rectangulis quam obliquangulis | Acta Acad. Petrop. 1782: II (1786) | 3–33 | Claude, 2026-12-24 | 26 | 1 |
 | [605](transcripts/E605/E605.tex) | De miris proprietatibus curvae elasticae sub aequatione y = ∫ xx dx / √(1 − x⁴) contentae | Acta Acad. Petrop. 1782: II (1786) | 34–61 | Claude, 2026-12-24 | 16 | 3 |

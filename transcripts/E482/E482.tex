@@ -1,0 +1,746 @@
+% Transcription — Leonhard Euler, E482, « De pressione funium tensorum in corpora subiecta eorumque motu a frictione impedito.
+% Ubi praesertim methodus traditur, motum corporum tam perfecte flexibilium quam utcunque elasticorum non in eodem plano sitorum
+% determinandi » (Dissertatio prior, Dissertatio altera), Novi Commentarii academiae scientiarum Petropolitanae 20
+% (written 1775, published 1776), pp. 304–342; Opera Omnia II.11, pp. 194–222 (metadata of the Euler Archive,
+% https://scholarlycommons.pacific.edu/euler-works/482/).
+% From a scan of the original printing: archive.org item novicommentariac20impe, PDF pages 390–428 (pp. 304–342), 740 and 742
+% (plates Tab. V and Tab. VI). archives/E482-ia.pdf holds these 41 pages; \page[n]{p} gives its page n. The text was read on the page
+% images of the same item (leaves n389–n427), which show the faint strokes better than the PDF.
+% Pass: Claude, 2026-12-24 — first pass, unchecked against the scan by a human.
+%
+% The figures are not redrawn: \figureplace describes them from the plates, whose lines are faint in the scan (in Tab. V, fig. 2 the curve
+% is not visible). Tab. VI also carries a Fig. 6 which this memoir does not cite. The signature marks and catchwords are left out.
+%
+% Slips that seem Euler's own (each reread on the scan; see the notes):
+%  - Diss. prior, §. 11 (pp. 314–315): the sign of G/2rr in Phi sqrt(1+pp) should be minus. Checked by numerical integration on an
+%    ellipse: with - the constant C is constant, with + it is not. No effect on the circle of §. 12.
+%  - Diss. altera, §. 17 (p. 337) and all that rests on it (§§. 19–22): T = Pi r is applied to a rope with mass that moves along the
+%    curve; the force v^2/(2g r) along the normal is left out. With it the equation of §. 21 is integrable, (F-Gq) dq/dt = E t, and the
+%    problem is not among the "difficillima". Checked by integrating the tension along a circle: only this motion gives the
+%    tension that B requires.
+%  - Diss. prior, §§. 26–27 (p. 325): 27 and 243 for e^pi = 23.14 and e^(5 pi/3) = 187.9 (powers of the rounded value 3).
+%  - Diss. prior, §. 28 (p. 326): only approximate, as Euler says himself in Diss. altera, §. 12.
+% Misprints are kept with \sic; those that change the sense are on pp. 312, 315, 317, 318, 320, 324, 325, 329, 338, 340.
+%
+% Checked: every derivation of both dissertations redone by hand; by computation the pressure and tension formulas of §§. 11 and 19–23
+% (on an ellipse), the numbers of §§. 26–27, the motion of Problem 2 for one numerical case.
+% Not checked: the general equations of the Theoria generalis (pp. 305–306), which Euler takes from an earlier memoir, beyond their use
+% in the plane.
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\enestrom{482}
+\worktitle{De pressione funium tensorum in corpora subiecta eorumque motu a frictione impedito}
+\source{Novi Commentarii academiae scientiarum Petropolitanae 20 (1776)}
+\pages{304}{342}
+\newcommand{\Cos}{\operatorname{cos.}}\newcommand{\Sin}{\operatorname{sin.}}\newcommand{\Tang}{\operatorname{tang.}}
+\newcommand{\head}[1]{\begin{center}{\large #1}\end{center}}
+\raggedbottom\vfuzz=1pt
+\allowdisplaybreaks
+\emergencystretch=2.5em
+\begin{document}
+\page[1]{304}\begin{center}
+{\large DE PRESSIONE}\\[3pt]
+{\LARGE FVNIVM TENSORVM}\\[3pt]
+IN CORPORA SVBIECTA, EORVMQVE MOTV\\ A FRICTIONE IMPEDITO.\\[6pt]
+{\small VBI PRAESERTIM METHODVS TRADITVR, MOTVM\\ CORPORVM TAM PERFECTE FLEXIBILIVM QVAM\\ VTCVNQVE ELASTICORVM NON IN EODEM\\
+PLANO SITORVM DETERMINANDI.}\\[8pt]
+{\large DISSERTATIO PRIOR.}\\[8pt]
+Auctore\\[2pt]
+\textit{L. EVLERO.}
+\end{center}
+
+\noindent Quanta vi funis cylindro circumplicatus premat, et quantum eius motus ob frictionem impediatur iam passim quidem a Geometris
+est ostensum. Sed methodi quibus sunt vsi plerumque minus sunt directae; ac praeterea quaestiones quas tractauerunt ad casus nimis
+particulares sunt restrictae; ita vt in hoc genere solutiones magis directae latiusque patentes merito desiderari queant. Facile
+autem intelligitur, hoc argumentum ad theoriam perfectam aequilibrii et motus corporum flexibilium esse referendum, quam cum nuper
+demum ex primis principiis tam Staticae quam Mechanicae deductam tradidissem, ex ea quoque solutiones omnium quaestionum, quae tam
+super pressione quam motu funium \page[2]{305}corpori cuicunque circumplicatorum formari possunt potissimum peti debebunt. Ne igitur
+opus sit principia huius Theoriae aliunde conquirere, hic ea denuo succincte ob oculos exponam.
+
+\head{THEORIA GENERALIS\\ circa aequilibrium et motum filorum siue perfecte flexibilium siue vtcunque elasticorum ad ternas
+\sic{dimensionns} extensa.}
+
+Positis, pro fili puncto quocunque $z$ ternis coordinatis $OX=x$, $XY=y$, $YZ=z$, sit fili portionis $EZ$ longitudo $=s$ et elementi
+$ds$ massula $=Sds$. Tum vero eidem elemento secundum ternas directiones principales $ZP$, $ZQ$, $ZR$ applicatae sint vires $Pds$,
+$Qds$, $Rds$. Pro incuruatione fili in $Z$ facta sit elasticitas absoluta $=G$, hincque vis ipsa elastica $=\frac{G}{r}$, denotante
+$r$ radium osculi in hoc loco. His positis pro statu aequilibrii sequentes tres aequationes \uncertain{sunt}\note{The last letter is
+damaged and looks like $c$.} inuentae:
+\begin{align*}
+\text{I. }&\int dy\int Pds-\int dx\int Qds=\frac{G(dyddx-dxddy)}{ds^3}\\
+\text{II. }&\int dz\int Qds-\int dy\int Rds=\frac{G(dzddy-dyddz)}{ds^3}\\
+\text{III. }&\int dx\int Rds-\int dz\int Pds=\frac{\sic{G(dxddz-dzddx}}{ds^3}
+\end{align*}
+quarum quidem binae tertiam iam in se complectuntur, ita vt sufficiat binas tantum euoluisse.
+Tum vero tensio fili in puncto $Z$, qua secundum tangentem versus $E$ vrgetur erit
+\[=-\left(\frac{dx}{ds}\right)\cdot\int Pds-\left(\frac{dy}{ds}\right)\int Qds-\left(\frac{dz}{ds}\right)\cdot\int Rds;\]
+\page[3]{306}hae scilicet formulae valent pro statu aequilibrii. At si filum ab iisdem viribus sollicitatum vtcunque moveatur,
+ternae coordinatae $x$, $y$, $z$ tanquam functiones duarum variabilium, scilicet ipsius $s$ et temporis $t$ spectari debent. Tum
+igitur capiantur valores sequentes:
+\[P'=P-\frac{S}{2g}\left(\frac{ddx}{dt^2}\right);\ Q'=Q-\frac{S}{2g}\left(\frac{ddy}{dt^2}\right);\
+R'=R-\frac{S}{2g}\left(\frac{ddz}{dt^2}\right)\]
+vbi $g$ denotat altitudinem lapsus grauium vno minuto secundo. Qui valores, si loco $P$, $Q$, $R$ scribantur in praecedentibus
+formulis pro aequilibrio datis, eaedem motum fili determinabunt; quin etiam formula pro tensione data tensionem in statu motus
+indicabit. Ceterum si radius osculi fili in puncto $Z$ ponatur $=r$, is sequenti formula exprimitur:
+\[r=\frac{ds^3}{\surd((dzddx-dxddz)^2+(dzddy-dyddz)^2+(dyddx-dxddy)^2)}.\]
+Tum vero si ista formula radicalis prolixa indicatur littera $\Omega$, planum, in quo fit incuruatio ita ad terna plana principalia
+$AOB$, $BOC$, $COA$ inclinabitur, vt trium istarum inclinationum Cosinus sint
+\[\frac{dyddx-dxddy}{\Omega};\ \frac{dzddy-dyddz}{\Omega};\ \frac{dxddz-dzddx}{\Omega}.\]
+
+Hae quidem formulae praecipue ad eiusmodi casus sunt accommodatae, quibus vires solicitantes $P$, $Q$, $R$ vt datae spectantur, ex
+iisque figura ad quam corpus flexile se componit quaeritur. At vero in praesenti nostro instituto figura funis pro data assumitur:
+ipsas autem vires in singulis punctis solicitantes determinari oportet, ex quo necesse erit vsum harum formularum inuertere.
+
+\figureplace{Tab. V. Fig. 1 (beside the first lines of the Theoria generalis): the axes $OA$, $OB$, the thread $EzF$, the coordinates $OX$, $XY$, $YZ$ and the directions $P$, $Q$, $R$ at the point $z$.}
+
+\page[4]{307}\head{DE VIRIBVS\\ quibus funis circa corpus cylindricum circumductus superficiem subiectam in singulis punctis premit.}
+
+\S.~1. Concipiatur corpus cylindricum, cuius axis secundum longitudinem ductus sit horizontalis, cui normaliter facta sit sectio
+verticalis $AYB$, eique incumbat funis $AYB$ vtroque termino $A$ et $B$ ponderibus $M$ et $N$ onustus. Primo autem animum ab omni
+frictione abstrahamus; ac manifestum est, funem in aequilibrio manere non posse nisi ambo pondera vtrinque appensa $M$ et $N$ sint
+inter se aequalia. His positis quaeritur, quanta vi iste funis superficiem cylindri cui incumbit in singulis punctis sit pressurus.
+Hic igitur figura funis nobis est data, quandoquidem figuram corporis cylindrici sequitur et directiones virium vtrinque tendentium
+$AM$ et $BN$ verticales assumuntur; perpetuo autem ipse cylindrus, cui figuram quamcunque tribuimus, prorsus immobilis assumitur.
+Neque verum hic tantum cylindros circulares, qui vulgo hoc nomine designari solent, intelligi oportet, sed istam vocem in latissimo
+sensu accipiamus, ita vt ea omnia corpora complectatur, quorum omnes sectiones ad axem longitudinalem, quem hic perpetuo horizontalem
+statuimus, normaliter factae, sint inter se aequales, ita vt figura $AYB$ indolem huius corporis cylindrici exhibeat.
+
+\figureplace{Tab. V. Fig. 2 (beside the lines of \S.~1 on the sectio verticalis $AYB$): the horizontal $AB$ with $X$ and $\Pi$, the point $Y$, and the weights $M$ and $N$ hanging at $A$ and $B$; the curve is not visible in the scan of the plate.}
+
+\page[5]{308}\S.~2. Cum hic igitur totus funis in eodem plano verticali versetur, pro eius figura in calculum introducenda tantum
+opus erit binas coordinatas considerare; quem \sic{infinem} ducatur recta horizontalis $AB$, ad quam ex singulis funis punctis $Y$
+perpendiculares $YX$ ductae intelligantur, vt pro puncto $Y$ binae coordinatae sint $AX=x$ et $XY=y$, inter quas igitur aequationem
+quamcunque dari assumimus, quae quidem ita sit comparata, vt in puncto $A$ ambae coordinatae euanescant simulque tangens in $A$ fiat
+verticalis; quandoquidem funis vltra $A$ in $M$ protensus talem situm habere ponitur. Hoc ergo casu tertia applicata $z$ penitus ex
+calculo egredietur, et littera $s$ ipsum arcum curuae $AY$ designabit: funi autem vbique eandem crassitiem tribuamus ita vt massula
+elementi $ds$ per ipsum $ds$ exprimi queat, hincque fiat $S=1$. His positis manifestum est, funem aliam pressionem exerere non posse
+nisi secundum directionem ad curuam normalem $\Pi$, quae hoc loco ita exprimatur littera $\Pi$, vt vis quam elementum $Yy=ds$
+sustinet sit $=\Pi ds$, quod ita est intelligendum, pressionem in hoc loco tantam esse ac si basis $=1$ ab incumbente pondere $\Pi$
+premeretur; tum enim portiuncula istius basis $=ds$ vtique pressionem $\Pi ds$ sustinebit.
+
+\S.~3. Quod si iam istam pressionem tanquam cognitam spectemus, et elemento $Yy$ vim normalem $Y\pi$ applicatam concipiamus, tum
+totus funis ab istis viribus elementaribus solicitatis eam ipsam figuram induere debebit, quam ipsi tribuimus, si\page[6]{309}quidem
+vires ponderum sollicitantes simul in computum ducantur. Hocque modo praesens quaestio ad nostras formulas generales reducetur.
+
+\S.~4. Cum igitur in Theoria alias vires non in calculum induxerimus, nisi quarum directiones sequantur coordinatas, istam vim
+$Y\pi=\Pi ds$ secundum directiones binarum nostrarum coordinatarum $AX$ et $XY$ resoluamus ac prodibit vis horizontalis secundum
+$XA=\Pi dy$ et verticalis secundum $XY=\Pi dx$, vnde pro viribus supra assumtis habebimus $Pds=-\Pi dy$ et $Qds=\Pi dx$; tertia vero
+vis $Rds$ hic euanescit. Hinc fit $\int Pds=-\int\Pi dy$ at $\int Qds=\int\Pi dx$, a qua posteriori summa subtrahi debet pondus $M$,
+quippe quod in eadem directione contrarie agit. Denique vero sumamus funem esse perfecte flexilem, vt fiat elasticitas $G=0$.
+
+\S~5. His constitutis, quoniam est tam $Z=0$ quam $R=0$, \sic{natnra} aequilibrii hac vnica aequatione exprimetur:
+\[-\int dy\int\Pi dy-\int dx\left(\int\Pi dx-M\right)=0\]
+ex qua igitur pressionem hactenus incognitam $\Pi$ elici oportet. Differentiando ergo hinc habebimus
+\[-dy\int\Pi dy-dx\left(\int\Pi dx-M\right)=0\]
+statuamus nunc $dy=pdx$, quandoquidem aequatio inter $x$ et $y$ nobis datur, eritque
+\begin{gather*}
+-p\int\Pi dy-\int\Pi dx+M\ \text{siue}\\
+M=p\int\Pi dy+\int\Pi dx
+\end{gather*}
+\page[7]{310}quae\note{In the last formula but one $=0$ is wanting after $M$, as it is in the first formula of the next page.} denuo
+differentiata praebet
+\begin{gather*}
+dp\int\Pi dy+p\Pi dy+\Pi dx\ \text{siue}\\
+0=dp\int\Pi pdx+pp\Pi dx+\Pi dx
+\end{gather*}
+quae per $dp$ diuisa ponendo $dp=qdx$ dat
+\[0=\int\Pi pdx+\frac{\Pi(1+pp)}{q}\]
+vnde valorem litterae $\Pi$ elici oportet. Quo autem hoc facilius fieri queat, statuamus pro penultima aequatione
+$\int\Pi pdx=\Phi$, fietque $d\Phi=\Pi pdx$ ideoque $\Pi dx=\frac{d\Phi}{p}$, ex quo resultabit haec aequatio a signo integrali
+libera:
+\[0=\Phi dp+\frac{d\Phi}{p}(1+pp)\]
+vnde fit
+\[\frac{d\Phi}{\Phi}=-\frac{pdp}{1+pp}\]
+cuius integrale est
+\begin{gather*}
+l\Phi=-l\surd(1+pp)+lC\ \text{ideoque}\\
+\Phi=\frac{C}{\sqrt{1+pp}}=\int\Pi pdx.
+\end{gather*}
+Iam haec aequatio differentiata praebet
+\begin{gather*}
+\Pi pdx=-\frac{Cpdp}{(1+pp)^{\frac{3}{2}}}\ \text{hincque tandem}\\
+\Pi=-\frac{Cdp}{dx(1+pp)^{\frac{3}{2}}}.
+\end{gather*}
+
+\S.~6 Constat autem, si radius osculi nostrae curuae in puncto $Y$ ponatur $=r$, fore
+\[r=-\frac{dx(1+pp)^{\frac{3}{2}}}{dp};\]
+\page[8]{311}vnde formula inuenta transit in hanc $\Pi=\frac{C}{r}$. Hinc discimus pressionem funis in curuam datam in singulis punctis
+reciproce proportionalem esse radio curvaturae. Tantum autem superest, vt quantitas constans $C$ definiatur. Hunc in finem quaeramus
+formulas integrales valorem primo inuentum
+\[M=p\int\Pi dy+\int\Pi dx\]
+ingredientes, quas ita sumamus, vt in ipso initio $A$ vbi pondus $M$ dependet euanescant, et quoniam funis in hoc loco curuam tangere
+accipitur, ibi erit $p=\infty$ quo notato erit
+\[\int\Pi pdx=-C\int\frac{pdp}{(1+pp)^{\frac{3}{2}}}=\frac{C}{\sqrt{1+pp}}\]
+quod iam sponte euanescit posito $p=\infty$. Tum vero erit
+\[\int\Pi dx=-C\int\frac{dp}{(1+pp)^{\frac{3}{2}}}=\frac{-Cp}{\sqrt{1+pp}}+C,\]
+quibus valoribus substitutis fiet $M=C$; vnde igitur \sic{inotescit} quantitas constans $C=M$, ita vt pressio quaesita in genere sit
+$\Pi=\frac{M}{r}$.
+
+\S.~7. Quaeramus nunc quoque pro singulis curuae punctis tensionem funis, quae ex formulis generalibus erit
+\[-\left(\frac{dx}{ds}\right)\int Pds-\frac{dy}{ds}\int Qds=\frac{dx}{ds}\int\Pi dy-\frac{dy}{ds}\left(\int\Pi dx-M\right).\]
+Modo autem inuenimus esse
+\begin{gather*}
+\int\Pi dy=\int\Pi pdx=\frac{M}{\sqrt{1+pp}}\ \text{et}\\
+\int\Pi dx=-\frac{Mp}{\sqrt{1+pp}}+M
+\end{gather*}
+\page[9]{312}quibus substitutis erit tensio funis
+\[=\frac{Mdx}{ds\sqrt{1+pp}}+\frac{Mpdy}{ds\sqrt{1+pp}}.\]
+Cum igitur sit $dy=pdx$, hincque $ds=dx\sqrt{1+pp}$ erit ista tensio $=M$, ita vt in singulis curuae punctis tensio sit eadem atque
+adeo aequalis ipsi ponderi trahenti $M$, quod cum etiam in altero curuae termino \sic{$A$}\note{For $B$, where the other weight $N$
+hangs.} eueniat, euidens est alterum $N$ etiam esse debere $=M$, quemadmodum ex natura aequilibrii per se est perspicuum.
+
+\S.~8. Quod si ergo funis cylindro ordinario seu circulari circumuoluatur, cuius radius sit $=c$ tum pressio in singulis punctis
+contactus erit $=\frac{M}{c}$, vnde patet, quo gracilior fuerit cylindrus eo maiorem fore pressionem. Vbique autem haec pressio tanta
+erit, quanta foret, si basi horizontali $=1$ incumberet pondus $=\frac{M}{c}$.
+
+\S.~9. Probe autem hic est obseruandum, has determinationes tum tantum locum habere, quando funis omni plane elasticitate pariter ac
+grauitate est destitutus, ita vt sit $G=0$. Praeterea vero imprimis necesse est, vt nulla sit frictio; quanquam enim in statu
+aequilibrii frictionis nulla ratio tenenda videtur: tamen si quaeratur, quantum pondus $M$ appendi debeat, vt funis saltem protrahi
+incipiat, tum vtique frictio in computum duci debet, quando quidem hoc casu euenire potest, vt funis in quiete perseueret, etiamsi
+ambo pondera $M$ et $N$ vehementer inter se discrepent.
+
+\page[10]{313}\S.~10. Ante autem quam frictionem in computum trahamus, examini subiciamus casum, quo funis aliquam habeat
+elasticitatem, siue rigorem, quo incuruationi quodammodo resistit, cuius quantitatem in formulis generalibus littera $G$
+designauimus. Et quoniam prima tantum aequatio negotium conficit, formula $\frac{G(dyddx-dxddy)}{ds^3}$ abit in hanc:
+$\frac{G}{r}$, denotante scilicet $r$ radium osculi curvae in puncto $Y$. Pro hac vero formula $\frac{G}{r}$ scribamus breuitatis
+gratia litteram $u$, ac pro statu aequilibrii habebimus hanc aequationem:
+\[-\int dy\int\Pi dy-\int dx\int\Pi dx+Mx=u,\]
+cuius differentiale dat
+\[-dy\int\Pi dy-dx\int\Pi dx+Mdx=du\]
+et posito iterum $dy=pdx$ erit
+\[-p\int\Pi dy-\int\Pi dx+M=\frac{du}{dx}\]
+haecque denuo differentiata fit
+\[-dp\int\Pi pdx-\Pi ppdx-\Pi dx=\frac{ddu}{dx}.\]
+Fiat hic iterum $\int\Pi pdx=\Phi$ vt sit $\Pi dx=\frac{d\Phi}{p}$ atque habebimus
+\begin{gather*}
+-\Phi dp-\frac{d\Phi}{p}(1+pp)=\frac{ddu}{dx}\ \text{siue}\\
+\Phi pdp+d\Phi(1+pp)=-\frac{pddu}{dx},
+\end{gather*}
+quae diuisa per $\sqrt{1+pp}$ fit
+\[\frac{\Phi pdp}{\sqrt{1+pp}}+d\Phi(\surd1+pp)=-\frac{pddu}{dx\sqrt{1+pp}},\]
+cuius prius membrum sponte est integrabile, ita vt prodeat
+\[\Phi\sqrt{1+pp}=-\int\frac{pddu}{dx\sqrt{1+pp}},\]
+vnde simul atque innotescerit valor ipsius $\Phi$, habebitur pressio quaesita $\frac{d\Phi}{pdx}$.
+
+\page[11]{314}\S.~11. Totum negotium igitur huc redit, vt inuestigemus integrale $\int\frac{pddu}{dx\sqrt{1+pp}}$, quod per
+reductionem solitam ita resoluitur:
+\[\int\frac{pddu}{dx\sqrt{1+pp}}=\frac{pdu}{dx\sqrt{1+pp}}-\int\frac{du}{dx}\cdot\frac{dp}{(1+pp)^{\frac{3}{2}}}.\]
+Quia autem $r=-\dfrac{dx(1+pp)^{\frac{3}{2}}}{dp}$, postremum membrum
+$-\displaystyle\int\frac{du}{dx}\cdot\frac{dp}{(1+pp)^{\frac{3}{2}}}$ abit in $+\displaystyle\int\frac{du}{r}$. Quia igitur
+$u=\frac{G}{r}$ erit $du=-\frac{Gdr}{rr}$ hincque
+\[\int\frac{du}{r}=-G\int\frac{dr}{r^3}=+\frac{G}{2rr}+C.\]
+Substituantur igitur isti valores et obtinebitur sequens aequatio:
+\[\Phi\sqrt{1+pp}=\frac{Gpdr}{rrdx\sqrt{1+pp}}\mathbin{\sic{+}}\frac{G}{2rr}+C\]
+consequenter\note{The sign of $\frac{G}{2rr}$ should be $-$, and the slip is Euler's own, since it runs through all that follows to
+\S.~12: $\Phi\surd(1+pp)$ is the integral of \S.~11 taken negatively, so that both its members change sign, but only the first is
+changed here. In the final formula of \S.~11 the second term then becomes $+\frac{Gpdr}{r^3dx\surd(1+pp)}$ and the third
+$-\frac{G}{2r^3}$. For the circle nothing depends on it, as the constant $C$ is determined anew.} habebimus
+\[\Phi=\int\Pi pdx=\frac{Gpdr}{rrdx(1+pp)}+\frac{G}{2rr\sqrt{1+pp}}+\frac{C}{\sqrt{1+pp}}\]
+quae denuo differentiata praebet
+\begin{align*}
+\Pi pdx={}&G\cdot\frac{p}{1+pp}\cdot d\cdot\frac{dr}{rrdx}+G\cdot\frac{dr}{rrdx}\cdot d\cdot\frac{p}{1+pp}\\
+&-\frac{Gdr}{r^3\sqrt{1+pp}}-\frac{Gpdp}{2rr(1+pp)^{\frac{3}{2}}}-\frac{Cpdp}{(1+pp)^{\frac{3}{2}}}
+\end{align*}
+quo circa colligimus
+\begin{align*}
+\Pi={}&\frac{G}{dx(1+pp)}\cdot d\cdot\frac{dr}{rrdx}+\frac{Gdr}{prrdx^2}\,d\cdot\frac{p}{1+pp}\\
+&-\frac{Gdr}{pr^3dx\sqrt{1+pp}}-\frac{Gdp}{2rrdx(1+pp)^{\frac{3}{2}}}-\frac{Cdp}{dx(1+pp)^{\frac{3}{2}}}
+\end{align*}
+\page[12]{315}que reduci potest ad hanc formam:
+\begin{align*}
+\Pi={}&-\frac{G}{dx^2(1+pp)}\cdot dd\,\frac{1}{r}+\frac{Gdpdr(1-pp)}{prrdx^2(1+pp)^2}-\frac{Gdr}{pr^3dx\sqrt{1+pp}}\\
+&-\frac{Gdp}{2rrdx(1+pp)^{\frac{3}{2}}}-\frac{Cdp}{dx(1+pp)^{\frac{3}{2}}}.
+\end{align*}
+Quia autem est
+\begin{gather*}
+r=-\frac{dx(1+pp)^{\frac{3}{2}}}{dp}\ \text{erit}\\
+dp=-\frac{dx(1+pp)^{\frac{3}{2}}}{r},
+\end{gather*}
+quo valore loco $dp$ vbique substituto prodibit
+\[\Pi=-\frac{G}{dx^2(1+pp)}\cdot dd\cdot\frac{1}{r}-\frac{Gdr(2-pp)}{pr^3dx\surd(1+pp)}+\frac{G}{2r^3}+\frac{C}{r}.\]
+
+\S.~12. Ponamus autem hic curuam nostram $AYB$ esse circulum, cuius radius $=c$, ita vt habeamus $r=c$ ideoque $dr=0$, fietque
+$\Pi=+\frac{G}{2c^3}+\frac{C}{c}$, quae cum sit quantitas constans, si ponatur $\Pi=\frac{C}{c}$, fiet vt supra integrando
+$\int\Pi dx=\frac{Cx}{c}$ et $\int\Pi dy=\frac{Cy}{c}$, quibus valoribus in aequatione
+\[-p\int\Pi dy-\int\Pi dx+M=0\]
+substitutis fit $-\frac{Cpy}{c}-\frac{Cx}{c}+M=0$, vbi cum sit ob circulum $y=\sic{\surd2(cx-xx)}$\note{For $\surd(2cx-xx)$, as the
+value of $p$ that follows shows.} ideoque $p=\frac{dy}{dx}=\frac{c-x}{\sqrt{2cx-xx}}$ erit $-C+M=0$, ideoque prorsus vt supra $C=M$,
+ita vt elasticitas hoc casu nihil plane mutare \sic{videdeatur} in pressione. Verum pro
+aequatione principali hinc prodiret
+\[-\int dy\int\Pi dy-\int dx\int\Pi dx+Mx=0\]
+\page[13]{316}cum tamen aequari deberet quantitati $\frac{G}{c}$. Vnde intelligitur, praeter pondus appensum insuper vim applicari
+debere, cuius momentum respectu puncti $A$ sit $=\frac{G}{c}$, quippe quod requiritur ad funem cylindro vbique applicandum, quod ergo
+eo maius esse debebit, quo maior fuerit elasticitas absoluta $G$; tum vero, quo minor fuerit radius $c$. Cum autem hic potissimum
+funes nobis sint propositi, quorum elasticitas contemni potest, hunc casum fusius prosequi hic non est locus.
+
+\head{De motu funis super cylindro fixo ob\\ frictionem impedito.}
+
+\S.~13. Si nulla adesset frictio, funis cylindro circumductus in aequilibrio esse non posset, nisi in vtroque termino a viribus
+aequalibus tenderetur, et simul atque tensio alterius termini alteram superaret funis super cylindro moueri inciperet. Frictionis
+autem effectus in hoc potissimum consistit, vt funis in quiete manere possit, etiamsi vires vtrinque tendentes fuerint inter se
+inaequales: hocque discrimen eo maius esse poterit, tam quo maior fuerit frictio, quam quo maiorem portionem funis in cylindro
+occupauerit. Ob hanc rationem funis tum demum super cylindro prorepere incipiet, quando differentia inter vires vtrinque tendentes
+certum limitem superauerit.
+
+\S.~14. Ponamus igitur inaequalitatem virium tendentium ad ipsum hunc terminum esse perductam, \page[14]{317}vt funis etiamnunc in
+quiete retineatur, simul ac vero tensio maior vel tantillum augeretur motum esset insecuturus. Hoc igitur modo quaestio quam hic
+tractare constituimus, etiamsi ad motum pertinere videatur, tamen ex \sic{principius} aequilibrii resolui debebit. Hic autem vt ante
+nomen cylindri omnes plane formas sub se complectatur, cuius sectio transversa repraesentetur figura $AYB$; neque etiam necesse est,
+vt axis huius cylindri sit horizontalis; quandoquidem hic vires tendentes quascunque sumus consideraturi, ita vt funis in $A$ secundum
+directionem tangentis $AM$ a vi $=M$ trahatur, in altero vero termino $B$ itidem in directione tangentis \sic{$BM$} a vi \sic{$M$}:
+necesse etiam non est vt hae directiones sint inter se parallelae. Quo posito assumimus, vim tendentem \sic{$A$} tantum superare
+alteram vim \sic{$M$}\note{The force at $B$ is $N$ along $BN$ (figure 3 and \S.~16); so read $BN$, $N$ here, and then: vim tendentem
+$M$ tantum superare alteram vim $N$.}, vt funis tantum non moueri incipiat.
+
+\S.~15. Sumatur igitur pro axe recta $AB$, ad directionem tensionis \sic{maiorem}\note{Probably for maioris.} $AM$ normalis, ita vt
+funis curuae $AYy$ applicatus sit concipiendus, et pro puncto quouis $Y$ vocentur vt ante coordinatae $AX=x$ et $XY=y$, ipse vero
+arcus $AY=s$, vt sit eius elementum
+\[Yy=ds=\sqrt{dx^2+dy^2}.\]
+In hoc autem elemento statuatur pressio $=\Pi ds$, agens secundum directionem normalem $Y\Pi$ Huius igitur pressionis certa quaedam
+pars dabit frictionem secundum tangentem curuae vrgentem, cuius vero quantitas sit $=\lambda\Pi ds$. Hinc igitur ipse funis in
+\page[15]{318}elemento $Yy$ secundum directionem normalem $Y\pi$ sollicitari est censendus; et quoniam motus iamiam generandus funem
+in directione $YA$ promouere conatur, ei frictio se opponet in directione contraria \sic{$Xy$}\note{For $Yy$.} vi $=\lambda\Pi ds$;
+et nunc solutio quaestionis huc redit, vt cunctae istae vires normales et \sic{tangentialas} cum tensione $M$ in aequilibrio
+consistant.
+
+\figureplace{Tab. V. Fig. 3 (beside the first lines of \S.~15): the axis $AB$ with $X$ and $\Pi$, the curve from $A$ through $Y$, $v$ to $F$, the lines $YL$, $mYn$, the tangent and the normal at $Y$, and the forces along $AM$ and $FN$.}
+
+\S.~16. Ad igitur necesse est, vt tensio funi\uncertain{s} in ipso termino $A$ fiat aequalis vi tendenti $=M$ Hinc vero per $Y$ progrediendo
+tensio ob frictionem continuo diminuatur, cui tandem in altero termino $B$ vbicunque is accipiatur altera tensio $N$ aequalis statui
+debebit.
+
+\S.~17. Nunc igitur ante omnia ambas vires normalem $Y\pi=\Pi ds$ et tangentialem $\lambda\Pi ds$ secundum directiones coordinatarum
+$x$ et $y$ resolui oportebit: ac manifestum est, ex vi normali $\Pi ds$ vim secundum $Ym=\Pi dy$ et vim secundum $Yl=\Pi dx$ oriri. Ex
+vi autem tangentiali $\lambda\Pi ds$ oritur vis secundum $Yn=\lambda\Pi dx$ et secundum $Yl=\lambda\Pi dy$; sicque ex vtraque
+generatur vis in directione $Yn$ siue $AX=\lambda\Pi dx-\Pi dy$, quae in formulis generalibus posita est $Pds$; deinde vero vis in
+directione $Yl$ siue $XY=\lambda\Pi dy+\Pi dx$, quae posita est $Qds$. Hinc igitur erit
+\begin{gather*}
+\int Pds=\lambda\int\Pi dx-\int\Pi dy\ \text{et}\\
+\int Qds=\lambda\int\Pi dy+\int\Pi dx
+\end{gather*}
+vnde subtrahi oportet ipsam vim tendentem $M$ in puncto, $A$ secundum $AM$ agentem, ita vt habeamus
+\[\int Qds=\lambda\int\Pi dy+\int\Pi dx-M.\]
+
+\page[16]{319}\S.~18. His viribus inuentis pro statu aequilibrii Theoria supra data nobis suppeditat hanc aequationem:
+\[\lambda\int dy\int\Pi dx-\int dy\int\Pi dy-\lambda\int dx\int\Pi dy-\int dx\int\Pi dx+Mx=0\]
+tum vero pro tensione funis in puncto $Y$ ab $Y$ versus $A$ hanc:
+\begin{gather*}
+-\frac{\lambda dx}{ds}\int\Pi dx+\frac{dx}{ds}\int\Pi dy-\frac{\lambda dy}{ds}\int\Pi dy-\frac{dy}{ds}\int\Pi dx\\
++\frac{Mdy}{ds}=-\left(\frac{\lambda dx}{ds}+\frac{dy}{ds}\right)\int\Pi dx+\left(\frac{dx}{ds}-\frac{\lambda dy}{ds}\right)\int\Pi dy
++\frac{Mdy}{ds}
+\end{gather*}
+vbi formulas integrales $\int\Pi dx$ et $\int\Pi dy$ ita sumi conueniet, vt in ipso initio $A$, vbi fit $x=0$ et $y=0$ euanescant.
+Sicque quia hoc loco $\frac{dy}{ds}=1$, tensio in $A$ erit $=M$, vti status quaestionis postulat.
+
+\S.~19. Aequatio igitur pro aequilibrio inuenta differentietur, ac posito $dy=pdx$ prodibit haec aequatio:
+\[M+(\lambda p-1)\int\Pi dx-(p+\lambda)\int\Pi dy=0,\]
+quae diuisa per $p+\lambda$ praebet
+\[\int\Pi dy=\frac{M}{p+\lambda}+\frac{\lambda p-1}{p+\lambda}\int\Pi dx,\]
+ex qua igitur statim ac valor formulae $\int\Pi dx$ fuerit inuentus innotescit valor formulae $\int\Pi dy$. Praeterea vero, quoniam
+est $ds=dx\sqrt{1+pp}$, tensio funis in $Y$ ita erit expressa:
+\[\frac{Mp}{\sqrt{1+pp}}-\frac{\lambda+p}{\sqrt{1+pp}}\int\Pi dx+\frac{1-\lambda p}{\sqrt{1+pp}}\int\Pi dy,\]
+vnde si loco $\int\Pi dy$ valor modo assignatus scribatur, tensio ita exprimetur:
+\[\frac{M\sqrt{1+pp}}{p+\lambda}-\frac{(\lambda\lambda+1)\sqrt{1+pp}}{p+\lambda}\int\Pi dx
+=\frac{\sqrt{1+pp}}{p+\lambda}\left(M-(\lambda\lambda+1)\int\Pi dx\right)\sic{)}.\]
+
+\page[17]{320}\S.~20. Nunc aequatio pro aequilibrio eruta denuo differentietur, ac prodibit
+\[\Pi pdx=-\frac{Mdp}{(p+\lambda)^2}+\left(\frac{\lambda p-1}{p+\lambda}\right)\Pi dx+\frac{(\lambda\lambda+1)dp}{(p+\lambda)^2}
+\int\Pi dx.\]
+Statuatur nunc $\int\Pi dx=z$ et ob $\Pi pdx=pdz$ aequatio nostra fiet
+\[pdz=-\frac{Mdp}{(p+\lambda)^2}+\left(\frac{\lambda p-1}{p+\lambda}\right)dz+z\frac{(\lambda\lambda+1)dp}{(p+\lambda)^2},\]
+quae reducitur ad hanc formam:
+\begin{gather*}
+0=-\frac{Mdp}{(p+\lambda)^2}+\frac{(1+\lambda\lambda)zdp}{(p+\lambda)^2}-\frac{(1+pp)dz}{p+\lambda}\ \text{siue}\\
+\frac{dp}{(p+\lambda)^2}((1+\lambda\lambda)z-M)=\frac{(1+pp)dz}{p+\lambda}
+\end{gather*}
+vnde conficitur
+\[\frac{dz}{(1+\lambda\lambda)z-M}=\frac{dp}{(1+pp)(p+\lambda)}\]
+vbi ergo ambae nostrae variabiles $z$ et $p$ sunt a se inuicem separatae.
+
+\S.~21. Integretur igitur ista aequatio; et ex parte sinistra orietur hoc integrale
+\[\frac{1}{1+\lambda\lambda}\,l\sic{(}1+\lambda\lambda)z-M).\]
+Formula\note{The second opening bracket is wanting: $l((1+\lambda\lambda)z-M)$.} autem dextra in partes resoluta praebet:
+\[\frac{1}{1+\lambda\lambda}\,\frac{dp}{p+\lambda}+\frac{(\lambda-p)dp}{(1+\lambda\lambda)(1+pp)}\]
+cuius integrale est
+\[\frac{1}{1+\lambda\lambda}l(p+\lambda)-\frac{1}{1+\lambda\lambda}l\sqrt{1+pp}+\frac{\lambda}{1+\lambda\lambda}\text{ A tang.}\,p
++\frac{lC}{1+\lambda\lambda}\]
+quocirca aequatio nostra integralis erit
+\[l((\sic{1\lambda\lambda})z-M)=l(p+\lambda)-l\sqrt{1+pp}+\lambda\text{ A tang.}\,p+lC\]
+hincque\note{For $1+\lambda\lambda$, as in the next line.} ad numeros transeundo
+\[(1+\lambda\lambda)z-M=\frac{C(p+\lambda)}{\sqrt{1+pp}}e^{\lambda\text{ A tang.}\,p}\]
+\page[18]{321}vnde ergo erit
+\[z=\frac{M}{1+\lambda\lambda}+\frac{C(p+\lambda)}{(1+\lambda\lambda)\sqrt{1+pp}}\cdot e^{\lambda\text{ A tang.}\,p}.\]
+
+\S.~22. Quo hanc expressionem commodiorem reddamus, introducamus in calculum amplitudinem arcus curuae $AY$, cuius mensura est
+angulus $A\Pi Y$, ducta scilicet normali $Y\Pi$; ac ponamus istum angulum $A\Pi Y=\Phi$, et cum sit subnormalis
+\[X\Pi=\frac{ydy}{dx}=py\]
+erit $\Tang\Phi=\frac{1}{p}$, hincque $\Tang(90^\circ-\Phi)=p$, vnde patet esse A tang.~$p=90^\circ-\Phi$. Sicque erit
+\[e^{\lambda\text{ A tang.}\,p}=e^{\lambda(90-\Phi)}=\frac{e^{\lambda90^\circ}}{e^{\lambda\Phi}}.\]
+Et nunc pro factore constante $Ce^{\lambda90^\circ}$ scribamus $D$ eritque
+\[z=\frac{M}{1+\lambda\lambda}+\frac{D(p+\lambda)e^{-\lambda\Phi}}{(1+\lambda\lambda)\sqrt{1+pp}}=\int\Pi dx\]
+tum vero hinc porro habebimus
+\[\int\Pi dy=\frac{M}{p+\lambda}+\frac{M(\lambda p-1)}{\sic{((}1+\lambda\lambda)(p+\lambda)}
++\frac{D(\lambda p-1)e^{-\lambda\Phi}}{(1+\lambda\lambda)\sqrt{1+pp}}\]
+siue
+\[\int\Pi dy=\frac{\lambda}{1+\lambda\lambda}M+\frac{D(\lambda p-1)e^{-\lambda\Phi}}{(1+\lambda\lambda)\sqrt{1+pp}}.\]
+Ac si eundem valorem in formula pro tensione inventa substituamus, fiet tensio $=-De^{-\lambda\Phi}$; vnde cum in ipso initio $A$
+tensio sit cognita $=M$, ibique fiat $\Phi=0$, erit $M=-D$, vnde discimus esse $D=-M$, \page[19]{322}ita vt nunc habeamus
+\[z=\frac{M}{1+\lambda\lambda}-\frac{M(p+\lambda)e^{-\lambda\Phi}}{(1+\lambda\lambda)\sqrt{1+pp}}=\int\Pi dx\]
+atque
+\[\int\Pi dy=\frac{\lambda}{1+\lambda\lambda}M-\frac{M(\lambda p-1)e^{-\lambda\Phi}}{(1+\lambda\lambda)\sqrt{1+pp}}\]
+ac denique tensio $=Me^{-\lambda\Phi}$.
+
+\S.~23. Hinc vero etiam poterimus ipsam pressionem $\Pi$, quam funis in cylindrum exercet, definire: tantum enim opus est aequationem
+\[\int\Pi dx=\frac{M}{1+\lambda\lambda}-\frac{M(p+\lambda)e^{-\lambda\Phi}}{(1+\lambda\lambda)\sqrt{1+pp}}\]
+differentiare. Quia igitur est $\Phi=$ A tang.~$\frac{1}{p}$, erit $d\Phi=-\frac{dp}{1+pp}$ ideoque differentiando
+\begin{align*}
+\Pi dx={}&-\frac{Mdp(1-\lambda p)e^{-\lambda\Phi}}{(1+\lambda\lambda)(1+pp)^{\frac{3}{2}}}
+-\frac{\lambda M(p+\lambda)dpe^{-\lambda\Phi}}{(1+\lambda\lambda)(1+pp)^{\frac{3}{2}}}\\
+={}&-\frac{Mdpe^{-\lambda\Phi}}{\sic{(1+pp}^{\frac{3}{2}}}.
+\end{align*}
+Cum\note{The closing bracket in the last denominator is wanting.} igitur sit radius osculi
+$r=-\dfrac{dx(1+pp)^{\frac{3}{2}}}{dp}$ erit eo introducto $\Pi=\frac{M}{r}e^{-\lambda\Phi}$.
+
+\S.~24. Ecce ergo quemadmodum praeter omnem expectationem formulae, quas theoria nostra suppeditabat et quae taediosos calculos
+minari videbantur, ad valores maxime concinnos tandem deduxerint; vbi \page[20]{323}imprimis notari meretur, quaecunque fuerit figura
+cylindri siue curua $AYB$, eius duo tantum elementa in calculo esse relicta, scilicet radium osculi curuae in $Y$ qui est $r$ et
+amplitudinem arcus $AY$ cuius mensura est angulus $A\Pi Y=\Phi$. Atque ita tota solutio nostrae quaestionis his duabus
+determinationibus continebitur:
+
+I. Pressionem funis in puncto $Y$ esse $\Pi=\frac{M}{r}e^{-\lambda\Phi}$
+
+II. Tensionem funis in eodem loco esse $=Me^{-\lambda\Phi}$
+
+\noindent quae ergo, quo longius ab initio $A$ progredimur, quoniam amplitudo $\Phi$ continuo crescit, eo fiet minor. Vnde si alter
+funis terminus in puncto curuae quocunque $T$ statuatur et amplitudo arcus $AYT$ fuerit $=\theta$, tensio in hoc loco $T$ erit
+$Me^{-\lambda\theta}$; ideoque, si in hoc loco vis tendens huic aequalis fuerit applicata, totus funis in aequilibrio constet; ita
+tamen, vt si vel tensio $M$ tantillum augeretur vel tensio $N$ tantillum diminueretur, statim funis ad motum concitaretur ab $Y$
+versus $A$. Vbi maxime mirandum occurrit, quod hic tantum amplitudo curuae in censum veniat, dum radius osculi tantum in
+determinationem pressionis ingreditur.
+
+\S.~25. Quod si iam tensionem minorem $N$ vt datam spectemus, erit maior $M=Ne^{\lambda\theta}$, quae ergo etiamnunc cum illa in
+aequilibrio consistit. Vbi imprimis notandum est, quamdiu vis $M$ minor fuerit quam $Ne^{\lambda\theta}$ aequilibrium nihilo minus
+locum esse habiturum. Probe autem tenendum est tum \page[21]{324}frictionem non amplius totam suam vim exerere, et quouis casu
+litteram $\lambda$ eum valorem recipere, qui aequatione $M$ conuenit: fiet scilicet $\lambda=\frac{1}{\theta}l\frac{M}{N}$. Vnde
+patet, si fuerit $M=N$ fore $\lambda=0$, siue frictionem hoc casu nullam vim exerere; sin autem fuerit $M<N$, frictio in contrariam
+partem verget et funis in quiete perseuerabit, quamdiu vis $M$ non infra valorem $Ne^{-\lambda\theta}$ diminuitur, siquidem pro
+$\lambda$ maximus valor accipiatur. Hinc ergo dum vis \sic{$M$}\note{For $N$, since it is $M$ that is then enclosed between the two
+limits.} vt data spectatur, aequilibrium perpetuo locum habebit, quamdiu altera tensio $M$ intra limites $Ne^{+\lambda\theta}$ et
+$Ne^{-\lambda\theta}$ continetur, quod igitur interuallum eo maius erit quo maior fuerit amplitudo.
+
+\S.~26. Consideremus cylindrum horizontaliter fixum, cuius sectio transuersa verticalis sit figura quaecunque $AEBF$ in se rediens,
+cui incumbat funis $MAEBN$ in vtroque termino $A$ et $B$ ponderibus $M$ et $N$ onustus, vbi ergo amplitudo arcus $AEB$ sit
+$180^\circ=\pi$; ac posita frictione, vti vulgo fieri solet, tertiae parti pressionis aequali, vt sit $\lambda=\frac{1}{3}$ et
+$\theta=\pi$, funis in aequilibrio manebit, quamdiu ponderum ratio $M$ intra hos limites $e^{+\frac{1}{3}\pi}$ et
+$e^{-\frac{1}{3}\pi}$ continetur. Cum igitur sit proxime $e^{\frac{1}{3}\pi}=3$, limites intra quos aequilibrium subsistet erunt $3$
+et $\frac{1}{3}$, hoc est, quamdiu alterum pondus non plus quam triplo maius fuerit minusue altero. Sin autem funis circa cylindrum
+integram reuolutionem et insuper arcum $AEB$ amplectatur, quoniam amplitudo erit $3\pi$, \page[22]{325}ob $e^{\sic{3\pi}}=27$
+circiter\note{For $e^{\pi}$, since $\lambda\theta=\frac{1}{3}\cdot3\pi$. The numbers $27$ and $243$ are the powers $3^3$ and $3^5$ of the rounded value $e^{\frac{1}{3}\pi}=3$; in truth
+$e^{\frac{1}{3}\pi}=2{,}850$, $e^{\pi}=23{,}14$ and $e^{\frac{5}{3}\pi}=187{,}9$, and one more turn multiplies the limits by
+$e^{\frac{2}{3}\pi}=8{,}12$, not by $9$.}, limites aequilibrii erunt $27$ et $\frac{1}{27}$; ita vt quamdiu maius pondus $M$ non plus
+quam $27$ vicibus superet minus, funis in quiete sit mansurus; at si super arcum $AEB$ duas integras reuolutiones conficiat, vt sit
+$\theta=5\pi$, limites erunt $243$ et $\frac{1}{243}$: accedente scilicet vna reuolutione integra, hi limites euadent nouies maiores
+et minores. Vnde intelligitur, quomodo ob frictionem maximum pondus a minimo in quiete seruari possit.
+
+\figureplace{Tab. V. Fig. 4 (beside the lines of \S.~26 on the figure $AEBF$): the closed section $AEBF$ with the horizontal $AB$ and the weights $M$ and $N$ hanging at $A$ and $B$.}
+
+\S.~27. Neque vero opus est vt figura sectionis sit in se rediens; sed solutio inuenta aeque locum habebit, si funis per gyros
+quotcunque siue continuo maiores siue minores circumplicetur, quoniam totum negotium in amplitudine arcus quem amplectitur consistit.
+Scilicet si funis per gyros $AEFGHIKB$ circumducatur, antequam alteri termino in $B$ pondus $N$ appendatur, quoniam hic
+\sic{habentnr} duo gyri integri cum semisse, ita vt sit $\theta=5\pi$, maius pondus $M$ ad minus $N$ rationem tenere poterit, vt
+$243:1$, antequam motus incipiat: neque hic casus a praecedente discrepat, nisi quod minores gyri a fune maiorem pressionem sustineant
+quam maiores, pro paribus videlicet amplitudinibus, quandoquidem \sic{vidimns}, pressionem in quouis loco esse
+$=\frac{M}{r}e^{-\lambda\theta}$.
+
+\figureplace{Tab. V. Fig. 5 (beside the first lines of \S.~27): the rope $AEFGHIKB$ wound inwards in a spiral, with the weights $M$ at $A$ and $N$ at $B$.}
+
+\S.~28. Verum si fuerit $M>Ne^{\frac{1}{3}\theta}$, tum funis non amplius manebit in quiete, sed a maiore pondere deorsum trahetur;
+quem motum haud difficulter sequenti modo definire poterimus. Sit enim \page[23]{326}$M=Ne^{\alpha\theta}$, existente
+$\alpha>\frac{1}{3}$, ac manifestum est, si frictio vsque ad $\alpha$ augeri posset, tum funem etiamnunc in aequilibrio esse
+versaturum, et totam frictionem fore $=M=Ne^{\alpha\theta}$. At vero frictio non vltra terminum $Ne^{\frac{1}{3}\theta}$ increscere
+potest, quae ergo vis tantum actioni ponderis $M$ aduersatur, vnde excessus vis sollicitantis supra impedimentum frictionis erit
+$=M-Ne^{\frac{1}{3}\theta}=N(e^{\alpha\theta}-e^{\frac{1}{3}\theta})$, quae vis ergo per massam mouendam diuisa dabit accelerationem;
+quae cum sit constans, motus inde orietur vniformiter acceleratus. Hac autem determinatione acquiescere poterimus, nisi forte ex ipsis
+motus principiis initio expositis omnia motus phaenomena accurate inuestigare voluerimus, id quod calculos maxime perplexos
+postularet, quos nunc quidem euoluere non vacat.\note{What is called the whole friction here is the resistance to $M$, friction and
+the weight $N$ together; the friction alone is $M-N$. For a rope without mass the weights must be reduced by their acceleration in the
+law of \S.~25: with $M(1-\gamma)=N(1+\gamma)e^{\frac{1}{3}\theta}$, $\gamma$ being the acceleration in terms of gravity,
+$\gamma=\frac{M-Ne^{\frac{1}{3}\theta}}{M+Ne^{\frac{1}{3}\theta}}$. The force is thus as Euler gives it, but the divisor is
+$M+Ne^{\frac{1}{3}\theta}$, not the mass $M+N$ of the two bodies. In \S.~12 of the Dissertatio altera Euler
+himself calls the present solution only approximate.}
+
+\begin{center}\rule{4cm}{0.4pt}\end{center}
+
+\page[24]{327}\begin{center}
+{\large DE PRESSIONE}\\[3pt]
+{\LARGE FVNIVM TENSORVM}\\[3pt]
+IN CORPORA SVBIECTA, EORVMQVE\\ MOTV A FRICTIONE IMPEDITO.\\[8pt]
+{\large DISSERTATIO ALTERA.}\\[8pt]
+Auctore\\[2pt]
+\textit{L. EVLERO.}
+\end{center}
+
+\begin{center}\S.~1.\end{center}
+
+\noindent In superiore dissertatione solutionem huius problematis ex theoria vniuersalissima aequilibrii et motus corporum tam perfecte
+flexibilium quam elasticorum repetiuimus, vnde factum est, vt solutio primum ad formulas non parum complicatas fuerit perducta, quas
+autem tandem ad pulcherrimam simplicitatem deducere licuit. Quoties autem talis reductio quasi praeter omnem expectationem succedere
+deprehenditur, semper certi esse possumus, aliam dari viam magis naturalem et directam, quae sine tantis ambagibus statim ad solutionem
+finalem manuducere queat, quod ipsum etiam in praesente quaestione vsu venit, dummodo Theoriam illam generalissimam ante propius ad
+praesens institutum accommodemus, quam solutionem inde deriuare voluerimus. Primum igitur inde theorema non ita
+\page[25]{328}latissime patens constitui conueniet, quo quasi vno ictu pleraeque illae ambages resecentur, atque adeo istius theorematis
+primo demonstrationem directam ex ipsis aequilibrii principiis petitam dabimus; tum vero eius egregium consensum cum formulis
+generalissimis sumus ostensuri.
+
+\head{Theorema.}
+
+\S.~2. \textit{Si funis seu filum perfecte flexile $AYE$ in singulis elementis $Yy=ds$ secundum directionem normalem $Y\Pi$ vrgeatur a
+viribus $=\Pi ds$, ac praeterea in hoc elemento fuerit tensio $=T$; tum posito radio osculi huius curuae in puncto $Y=r$, status
+aequilibrii semper postulat vt sit $T=\Pi r$.}
+
+\figureplace{Tab. VI. Fig. 1 (beside the first lines of \S.~2): the curve $AYE$ with the element $Yy$ and the normal $Y\Pi$.}
+
+\head{Demonstratio ex primis Staticae principiis\\ petita.}
+
+\S.~3. Vtrinque circa punctum $Y$ considerentur bina curuae elementa $Yy$ et $Yv=ds$, in quibus ergo datur tensio $T$, ita vt punctum
+$Y$ secundum has directiones $Yy$ et $Yv$ sollicitetur a viribus $=T$; tum vero sit $Y\Pi$ vis illa normaliter applicata $=\Pi ds$, ac
+status aequilibrii postulat vt tres istae vires puncto $Y$ applicatae se inuicem destruant. Quamobrem ex binis lateribus $Yy$ et $Yv$
+compleamus parallelogrammum $Yy\pi v$, et necesse est vt sit vis $\Pi ds$ quae nunc per diagonalem $Y\pi$ repraesentatur ad alterutram
+vim $T$ vt $Y\pi$ ad $Yy$, ideoque $\Pi ds:T=Y\pi:Yy$. Iam cum recta $\Pi Y\pi$ producta angulum $vYy$ bisecet, ducatur ad
+\page[26]{329}eam recta $yR$, ita vt angulus $YRy$ fiat aequalis $Yy\pi$, hincque triangulum $YRy\backsim$ triangulo $Yy\pi$, quamobrem
+$Y\pi:Yy=Yy:Y\sic{r}$\note{For $YR$.}. Ex Geometria autem nunc constat fore $R$ centrum circuli per tria puncta $vYy$ ducendi; quia
+igitur circulus curuam osculatur, erit vtique recta $YR$ radius osculi curvae $=r$, vnde cum sit $Yy=ds$, erit $Y\pi:Yy=ds:r$ ideoque
+$\Pi ds:T=ds:r$. Hinc sequitur id ipsum quod est demonstrandum scilicet esse $T=\Pi r$.
+
+\figureplace{Tab. VI. Fig. 2 (not cited in the text or margin; it belongs to \S.~3): the parallelogram $Yy\pi V$ of the two elements at $Y$, its diagonal $\Pi Y\pi$ produced to $R$, and $yR$.}
+
+\head{Alia demonstratio ex formulis nostris generalissimis petita.}
+
+\S.~4. Consideremus igitur totam funis figuram $AYy$ tanquam in eodem plano sitam, pro qua ad axem fixum $AB$ relata vocentur
+coordinatae $AX=x$ et $XY=y$; ipse vero arcus $AY=s$, ita vt sit eius elementum $Yy=ds$; et ducta applicata proxima $xy$ axique
+parallela $Yv$, erit $Yv=dx$ et $vy=dy$. Porro autem applicata $XY$ producatur in $q$, existente $Yp$ axi parallela.
+
+\figureplace{Tab. VI. Fig. 3 (beside the first lines of \S.~4): the axis with $A$, $X$, $x$, the curve $AYE$, the ordinates $XY$, $xy$, the normal $Y\Pi$ and the lines $Yp$, $Yq$, $Yv$.}
+
+His positis sit $Y\Pi$ vis illa normalis $\Pi ds$ curuae in puncto $Y$ applicata, quae resoluta secundum directiones $Yp$ et $Yq$
+praebebit vim $Yp=\Pi dy$ et vim $Yq=\Pi dx$. Praeterea vero quoniam ipsam tensionem $T$ hic nondum contemplari licet ponamus praeter vim
+$Y\Pi=\Pi ds$ puncto $Y$ applicatam esse vim tangentialem $=\Theta ds$; quae quia in directione $Yy$ agit per resolutionem praebet vim
+secundum $Yv=\Theta dx$ et secundum $Yq$ vim $=\Theta dy$. Colligendis igitur his quatuor viribus elementum cur\page[27]{330}vae $ds$
+sollicitabitur secundum directionem $AX$ vi $=\Theta dx-\Pi dy$, quam in theoria generali vocavimus $Pds$; tum vero secundum directionem
+$XY$ vi $=\Theta dy+\Pi dx$, quae supra erat $Qds$. Hinc igitur erit
+\[\int Pds=\int\Theta dx-\int\Pi dy\ \text{et}\ \int Qds=\int\Theta dy+\int\Pi dx.\]
+
+\S.~5. Quoniam igitur hic totam curuam in eodem plano sitam concipimus, pro statu aequilibrii vnicam habebimus aequationem
+\[\int dy\int\Theta dx-\int dy\int\Pi dy-\int dx\int\Theta dy-\int dx\int\Pi dx=0.\]
+Tum vero quia ipsam tensionem in $Y$ vt datam spectamus $=T$, erit
+\[T=-\frac{dx}{ds}\left(\int\Theta dx-\int\Pi dy\right)-\frac{dy}{ds}\left(\int\Theta dy+\int\Pi dx\right.\]
+vnde\note{The last bracket is not closed.} sumtis differentialibus positoque $dy=pdx$, vt sit $ds=dx\sqrt{1+pp}$ hae duae aequationes
+sequentes induent formas:
+\begin{gather*}
+p\left(\int\Theta dx-\int\Pi dy\right)=\int\Theta dy+\int\Pi dx\ \text{et}\\
+T=-\frac{1}{\sqrt{1+pp}}\left(\int\Theta dx-\int\Pi dy\right)-\frac{p}{\sqrt{1+pp}}\left(\int\Theta dy+\int\Pi dx\right)
+\end{gather*}
+in qua si ex priore loco $\int\Pi dx+\int\Theta dy$ substituatur valor $p\left(\int\Theta dx-\int\Pi dy\right)$ prodibit
+\[T=-\sqrt{1+pp}\left(\int\Theta dx-\int\Pi dy\right).\]
+Differentietur prior aequatio, fietque
+\[dp\left(\int\Theta dx-\int\Pi dy\right)+p(\Theta dx-\Pi dy)=\Theta dy+\Pi dx\]
+siue
+\[dp\left(\int\Theta dx-\int\Pi dy\right)=\Pi(1+pp)dx\]
+ideoque
+\[\int\Theta dx-\int\Pi dy=\frac{1+pp}{dp}\Pi dx\]
+\page[28]{331}quo valore in altera aequatione substituto habebimus $T=-\dfrac{(1+pp)^{\frac{3}{2}}}{dp}\Pi dx$. Quare cum sit radius
+osculi $r=-\dfrac{dx(1+pp)^{\frac{3}{2}}}{dp}$, erit $T=\Pi r$; sicque patet theorema nostrum cum formulis generalibus egregie conuenire.
+
+\S.~6. Vt autem etiam relationem vis tangentialis in calculum introductae $\Theta ds$ ad vires datas $T$ et $\Pi ds$ definiamus, valorem
+inuentum
+\[T=-\sqrt{1+pp}\left(\int\Theta dx-\int\Pi dy\right)\]
+differentiemus, fietque
+\[dT=-\frac{\sic{1p}dp}{\sqrt{1+pp}}\left(\int\Theta dx-\int\Pi dy\right)-\sqrt{1+pp}(\Theta dx-\Pi dy).\]
+Et\note{A broken sign, like a figure $1$, stands before $p$ in the first numerator, which is $pdp$.} quia est
+\[dp\left(\int\Theta dx-\int\Pi dy\right)=\Pi(1+pp)dx,\]
+erit nunc $dT=-\sqrt{1+pp}\,\Theta dx$, hoc est $dT=-\Theta ds$ ita vt vis tangentialis assumta $\Theta ds$ ipsi differentiali
+tensionis $T$ negatiue sumto aequetur. Quoniam enim tensionem $T$ ab $Y$ versus $A$ vergere assumsimus, ea vtique a vi tangentiali
+$\Theta ds$ diminuitur. His iam inuentis problema in superiore dissertatione solutum facillime resolui poterit.
+
+\head{Problema 1.}
+
+\S.~7. \textit{Si funis incumbat cylindro horizontali, cuius sectio transuersa verticalis sit $AYB$, eiusque terminis appensa sint
+pondera $M$ et $N$ definire statum aequilibrii, quod ob frictionem subsistere poterit.}
+
+\figureplace{Tab. VI. Fig. 4 (beside the first lines of \S.~7): the section $AYyEB$ on the horizontal $AB$ with $X$, $O$, $o$, the normals $\Pi YOR$ and $yoR$ meeting in $R$, the weights $M$ and $N$ at $A$ and $B$, and the tangent $EN'$ at $E$.}
+
+\page[29]{332}\head{Solutio.}
+
+\S.~8. Supponamus ambo pondera $M$ et $N$, seu potius vires funem in vtroque termino tendentes tantopere inter se discrepare, vt si vis
+maior $M$ tantillum augeretur funis in hanc partem cedere inciperet, ita vt hoc statu frictio vim suam totam exerat. Iam ponamus
+tensionem in funis puncto $Y$ esse $=T$, quam versus $A$ directam concipiamus; tum vero statuamus pressionem quam cylindri elementum
+$Yy=ds$ a fune sustinet $=\Pi ds$, et quia frictio vbique certae parti pressionis aequari censetur, sit ea $=\lambda\Pi ds$, quae ergo
+secundum directionem $Yy$ sese motui iamiam generando opponet, ita vt nunc habeamus vim tangentialem $\Theta ds=\lambda\Pi ds$. Cum
+igitur funis ob reactionem a cylindro vrgeatur in directione normali $Y\Pi$ vi $=\Pi ds$, necesse est vt funis ab his viribus in
+aequilibrio teneatur.
+
+\S.~9. Quod si igitur radium osculi curuae in puncto $Y$ statuamus $=r$, per ea quae in praecedente theoremate sunt demonstrata, ob
+$\Theta=\lambda\Pi$ habebimus has duas aequationes:
+\[\text{I. }T=\Pi r.\quad\text{II. }dT=-\lambda\Pi ds.\]
+Diuidamus nunc posteriorem per priorem vt nanciscamur hanc aequationem: $\frac{dT}{T}=-\frac{\lambda ds}{r}$. Sit nunc recta $YO$ ad
+curuam normalis, quae cum axe $AO$ faciat angulum $AOY=\Phi$, qui ergo amplitudinem arcus $AY$ metietur; vnde si $YR$ sit radius osculi
+$=r$ et ducatur recta $yR$, erit angulus $Aoy=\Phi+d\Phi$ \page[30]{333}ideoque angulus ad $R=d\Phi$; qui cum etiam sit
+$=\frac{Yy}{YR}=\frac{ds}{r}$ ob $\frac{ds}{r}=d\Phi$ aequatio illa
+\[\frac{dT}{T}=-\frac{\lambda ds}{r}=-\lambda d\Phi\]
+integrata praebet $lT=+lC-\lambda\Phi$; sicque habebimus hanc aequationem: $T=Ce^{-\lambda\Phi}$, vbi pro constante $C$ determinanda
+remoueamus punctum $Y$ vsque in $A$, vbi fit $\Phi=0$, et quia hic tensio ipsi ponderi $M$ \sic{aequatnr} erit $M=C$, ita vt habeamus
+hanc aequationem determinatam $T=Me^{-\lambda\Phi}$.
+
+\S.~10. Inuenta igitur tensione funis in singulis locis ex aequatione $\Pi=\frac{T}{r}$, etiam pressionem funis in singulis punctis
+assignare poterimus: Scilicet per elementum $Yy=ds$ pressio erit
+\[\Pi ds=\frac{Tds}{r}=Me^{-\lambda\Phi}\frac{ds}{r}=Me^{-\lambda\Phi}d\Phi.\]
+Haec igitur solutio cum ea quam supra inuenimus perfecte congruit et sine vllis ambagibus ope praecedentis theorematis est eruta.
+
+\S.~11. Statuamus iam pro altero termino $B$, vbi funis a vi minore $N$ tenditur amplitudinem totius arcus $AYB=\theta$, quae quidem hoc
+casu foret $=\pi=180^\circ$. Verum si forte funis in alio quocunque puncto $E$ cylindrum deserat, ibique secundum tangentem minorem $N$
+trahatur, denotet angulus $\theta$ amplitudinem arcus $AYE$; et quia in hoc loco erit tensio $=Me^{-\lambda\theta}$, ei vis tendens $N$
+debet esse aequalis; ex quo habebimus $N=Me^{-\lambda\theta}$ siue etiam $M=Ne^{\lambda\theta}$; vnde omnia phaenomena quae supra sunt
+memorata sponte fluunt.
+
+\page[31]{334}\S~12. Quin etiam ex hoc ipso principio hic demonstrato vlterius progredi, atque adeo motum, quem funis accipiet si vis
+tendens $M$ maior fuerit quam $Ne^{\lambda\theta}$ accurate determinare licebit. Ea enim solutio quae supra est tradita, tantum ad
+veritatem \sic{propinguare} est censenda; ibi enim assumsimus frictionem durante motu adhuc eandem manere quae pro aequilibrio erat
+inuenta, cum tamen in ipso motu pressio funis ad cylindrum non exiguam mutationem sine dubio patiatur: mutata autem pressione etiam
+frictio mutabitur; vnde perspicuum est, solutionem supra traditam in omni rigore admitti neutiquam posse; neque etiam ausi fuimus, eam ex
+theoria generali motus deducere, quandoquidem in calculos maxime complicatos et taediosos fuissemus delapsi, qui tamen per molestissimas
+reductiones tandem sine dubio ad expressiones satis concinnas reuocari potuisset. Nunc autem theoremate nostro stabilito ista solutio haud
+difficulter expediri poterit.
+
+\head{Problema 2.}
+
+\S.~13. \textit{Si discrimen inter binas vires $M$ et $N$ maius fuerit quam vt aequilibrium consistere possit, determinare motum, quo
+funis super cylindro a vi maiori protrahetur.}
+
+\head{Solutio.}
+
+\S.~14. Sit figura $AYB$ sectio transuersa cylindri eaque verticalis, cui circumductus sit funis altero termino onustus pondere $M$,
+altero vero $N$; \page[32]{335}ita vt sit $M>Ne^{\lambda\pi}$. Quoniam enim ambae ponderum directiones sunt verticales, amplitudo totius
+arcus $AYB$ fit $\theta=\pi=180^\circ$. Iam motus initio ponamus pondus $M$ fuisse in ipso \sic{pnncto} $A$, alterum vero $N$ dependisse
+vsque in $C$, ita vt tota funis longitudo sit $=$ arc.~$AYB+BC$. Vocemus igitur totum arcum $AYB=b$ et altitudinem $BC=c$, ita vt tota
+funis longitudo sit $b+c$; crassitiem autem funis vbique vnitate designemus, vt longitudo $b+c$ simul eius massam exhibeat. Ipsum autem
+funem tanquam grauitatis expertem spectemus, quo calculus facilior reddatur: deinceps enim non difficile erit eius quoque rationem habere.
+Hoc modo vires sollicitantes erunt ambo pondera $M$ et $N$; litterae autem $M$ et $N$ tam ipsa pondera quam eorum massas exprimant.
+
+\figureplace{Tab. VI. Fig. 5 (beside the first lines of \S.~14): the arc $AYB$ on the horizontal $AB$ with $X$, $O$, the tangent $TY$ and the normal $\Pi YO$, the weight $M$ below $A$, and $N$, $C$ on the vertical below $B$.}
+
+\S.~15. Elapso autem tempore $t$, quod semper in minutis secundis exprimi assumimus, descenderit corpus $M$ ex $A$ vsque in $M$, confecto
+spatio $AM=q$. Alterum igitur pondus $N$ interea ascendisse necesse est per aequale spatium $CN=q$, vnde portio funis etiamnunc hic
+dependens erit $BN=c-q$. In hoc porro statu sit $v$ celeritas, qua funis mouetur, quippe quae in omnibus eius punctis eadem erit, vbi $v$
+denotat spatium quod hac celeritate vno minuto secundo percurri posset. Ergo elapso tempore $t+dt$ celeritas funis erit $=v+dv$ et
+$\frac{dv}{dt}$ exprimet accelerationem funis in singulis punctis, ex quo vis acceleratrix erit $=\frac{dv}{2gdt}$, denotante $g$
+altitudinem, per quam grauia vno minuto secundo dela\page[33]{336}%
+buntur. Ponamus autem breuitatis gratia hanc vim acceleratricem $\frac{dv}{2gdt}=u$, quae ergo per massam cuiusque portionis multiplicata
+dabit vim motricem, cuius directio vbique in sensum $NBYAM$ vergit. Ceterum quemadmodum initio huius motus est $q=0$, ita motus diutius
+durare nequit, quam donec fiat ex altera parte $BN=c-q=0$: hoc est donec fiat $q=c$.
+
+\S~16. Ad motum igitur inuestigandum concipiamus toti funi in singulis elementis vires esse applicatas viribus illis motricibus aequales
+et contrarias, atque necesse est, vt tum totus funis ad statum aequilibrii perducatur. Consideremus igitur funis elementum quodcunque
+$Yy=ds$, cuius ergo massa quoque erit $=ds$; et cum motus eius secundum tangentem $YT$ dirigetur et acceleretur vi motrice $=uds$, ei vim
+contrariam secundum directionem $Yy$ applicatam concipiamus $=uds$. Vbi notandum, dum hoc modo totum funem secundum elementa prosequimur,
+quantitatem $u$ pro constante esse habenda, propterea quod haec quantitas tantum cum tempore mutatur. Hic autem statum pro eodem temporis
+momento perscrutamur. Praeterea vero sit pressio, quam elementum $Yy=ds$ a fune sustinet $=\Pi ds$, quae ergo secundum directionem
+normalem $Y\Pi$ applicata est intelligenda. Ex ea autem oritur frictio $=\lambda\Pi ds$ pariter secundum directionem $Yy$ agens
+quandoquidem motus directioni $YT$ est contraria; vnde praeter vim nor\page[34]{337}malem $\Pi ds$ habebimus vim tangentialem
+$=uds+\lambda\Pi ds$, quam supra per $\Theta ds$ indicauimus. Hoc modo ergo obtinemus omnes vires quas funis portio $AYB$ sustinet: at vero
+eius portio ab $A$ dependens scilicet $AM=q$ ob accelerationem sursum vrgeri censenda est vi $=uq$; simulque etiam corpus $M$ vi $=Mu$, dum
+a grauitate deorsum vrgetur vi $=M$. Ex altera vero parte portio funis $BN=c-q$, cum pondere $N$ ob accelerationem deorsum sollicitabitur
+vi $=(c-q)u+Nu$, atque in eadem directione etiam vrget grauitas vi $=N$. Hae ergo omnes vires iunctim sumtae in aequilibrio seruari
+debebunt.
+
+\S.~17. Ponamus nunc tensionem funis in puncto $Y$ esse $=T$, ac posito radio osculi curuae in hoc loco $=r$, per theorema nostrum
+habebimus hanc aequationem: $T=\Pi r$\note{A slip of Euler's own. The rope has mass and moves along a curve, so that to the forces of
+\S.~16 the one along the normal, $\frac{v^2}{2g}\cdot\frac{ds}{r}$, must be added; the pressure is then $\Pi=\frac{1}{r}(T-\frac{v^2}{2g})$,
+not $\frac{T}{r}$. At the first instant, where $v=0$, all that follows is right; afterwards it is not. See the note to \S.~21.}; praeterea
+vero cum sit quoque $dT=-\Theta ds$ (videatur \S.~6.) ideoque $dT=-uds-\lambda\Pi ds$, ex priore vero aequatione fit $\Pi=\frac{T}{r}$,
+hoc valore substituto erit $dT=-uds-\frac{\lambda Tds}{r}$ siue $dT+\frac{\lambda Tds}{r}=-uds$. Vocemus iam vt supra amplitudinem arcus
+$AY$ seu angulum $AOY=\Phi$, eritque $\frac{ds}{r}=d\Phi$, vnde aequatio modo inuenta multiplicetur per $e^{\lambda\Phi}$, vt prodeat
+\[e^{\lambda\Phi}(dT+\lambda Td\Phi)=-udse^{\lambda\Phi}\]
+cuius integrale est
+\[e^{\lambda\Phi}T=\text{Const.}-u\int e^{\lambda\Phi}ds,\]
+vbi constans etiam vtcunque a tempore $t$ siue celeritate $v$, quippe quae vt functio ipsius $t$ spectanda, \page[35]{338}pendere potest,
+pro qua igitur scribamus litteram $U$. Integrale autem $\int e^{\lambda\Phi}ds$ ita capiatur, vt euanescat posito $s=0$ vel $\Phi=0$. Quo
+obseruato erit tensio
+\[T=Ue^{-\lambda\Phi}-e^{-\lambda\Phi}u\int e^{\lambda\Phi}ds.\]
+
+\S.~18. Ponamus nunc primo $s=0$ et $\Phi=0$, vt obtineamus tensionem in ipso puncto $A$, quae ergo erit $T=U$ quae, quia neglecta massa
+funis pondus $M$ in quiete sustinere debet, sursum agere est censenda. Ea ergo cum viribus pro hac parte ante notatis, quae erant
+$u(q+\sic{N})$\note{For $u(q+M)$, as in the equation that follows.} sursum, et ipsum pondus $M$ deorsum in aequilibrio esse debet; vnde
+nascitur ista aequatio: $U=M-u(q+M)$ quae est vna aequatio pro motus determinatione, alteram vero nobis suppeditabit status alterius
+portionis a puncto $B$ dependentis, quam deorsum vrgeri vidimus viribus $u(c-q)+Nu+N$.
+
+\S.~19. Quaeramus igitur funis tensionem in ipso termino $B$, et quia totius arcus $AYB$ amplitudo est $180^\circ$ erit $\Phi=\pi$; tum vero
+vocemus valorem formulae integralis $\int e^{\lambda\Phi}ds$ per totum arcum $AYB$ extensum $=C$, eritque tensio funis in puncto
+$B=Ue^{-\lambda\pi}-ue^{-\lambda\pi}C$ sursum vergens, propterea quod pondus $N$ in aequilibrio seruare debet, quae ergo aequalis esse
+debet viribus deorsum vergentibus pro portione $BN$, vnde ex hac parte nanciscimur hanc aequationem:
+\[Ue^{-\lambda\pi}-ue^{-\lambda\pi}C=u(c-q)+Nu+N\]
+ex qua aequatione cum praecedente coniuncta eliminari poterit quantitas constans $U$, quae adhuc \page[36]{339}manserat incognita, quia
+enim $U=M-u(q+M)$, hoc valore hic substituto impetrabimus aequationem finalem istam:
+\[-ue^{-\lambda\pi}(q+M+C)+Me^{-\lambda\pi}=u(c-q)+Nu+N\]
+vnde elicimus
+\[u=\frac{Me^{-\lambda\pi}-N}{e^{-\lambda\pi}(q+M+C)+c-q+N}.\]
+
+\S.~20. Scripsimus autem breuitatis gratia litteram $u$ loco $\frac{dv}{2gdt}$; dein quia pondus $M$ celeritate $v$ descendere assumitur,
+hocque motu spatium $AM=q$ tempusculo $dt$ incrementum accipit $=dq$, erit $dq=vdt$, ideoque $q=\int vdt$. Praestabit autem quantitatem $q$
+in calculo retinere; vnde cum sit $v=\frac{dq}{dt}$ erit sumto elemento temporis $dt$ constante $\frac{dv}{dt}=\frac{ddq}{dt^2}$ ideoque
+$u=\frac{ddq}{2gdt^2}$, quo valore adhibito aequatio motum funis determinans erit
+\[\frac{ddq}{2gdt^2}=\frac{Me^{-\lambda\pi}-N}{e^{-\lambda\pi}(q+M+C)+c-q+N},\]
+ex qua statim patet, motum in sensum $BYA$ oriri non posse, nisi haec formula fuerit positiua, hoc est nisi sit $Me^{-\lambda\pi}>N$,
+prorsus vti in problemate est stabilitum. Praeterea vero ex hac aequatione intelligitur, determinationem motus nostri funis multo
+difficiliorem esse quam in praecedente dissertatione erat visum, propterea quod haec aequatio est differentialis secundi gradus et praeter
+$ddq$ etiam ipsa littera $q$ ingreditur.
+
+\S.~21. Quo autem hanc aequationem facilius tractare liceat, pro quantitatibus constantibus statua\page[37]{340}mus breuitatis gratia
+$2g(Me^{-\lambda\pi}-N)=E$, $e^{-\lambda\pi}(M+C)+c+N=F$ et $e^{-\lambda\pi}-1=-G$ vt habeamus hanc aequationem:
+$\frac{ddq}{dt^2}=\frac{E}{F-Gq}$, quae multiplicata per $dq$ et integrata praebet
+\[\frac{dq^2}{2dt^2}=-\frac{E}{G}l(F-Gq)+\frac{E}{G}lA\]
+ita vt iam sit $\frac{dq^2}{dt^2}=-\frac{2E}{G}l\frac{F-Gq}{A}$. Vbi notetur $q$ nunquam maius euadere quam $c$; tum autem semper erit
+$F>Gq$ quia $F>Gc$. Ad hanc constantem $A$ definiendam, recordemur, ipso initio fuisse $=0$\note{The letter $q$ is wanting: $q=0$.}, et
+quia motum a quiete inchoasse assumimus erit etiam celeritas $\frac{dq}{dt}=0$, vnde patet sumi debere $A=F$. Sicque aequatio pro motu erit
+$\frac{dq}{dt}=+\surd\sic{(}\frac{2E}{G}l\frac{F}{F-Gq}$, vnde porro colligitur
+$dt=\dfrac{dq}{\surd\left(\frac{2E}{G}l\frac{F}{F-Gq}\right)}$, vnde intelligitur hinc nullo modo integrationem exspectari posse. Tantum
+ergo abest, vt hoc Problema tam facile resolui possit, vti ante erat visum: vt potius inter difficillima sit numerandum.\note{The
+difficulty comes from the omission in \S.~17. With $\Pi=\frac{1}{r}(T-\frac{v^2}{2g})$ the tension at $B$ gains the term
+$\frac{v^2}{2g}(1-e^{-\lambda\pi})$, and the equation becomes $(F-Gq)\frac{ddq}{dt^2}-G\frac{dq^2}{dt^2}=E$, whose left side is a complete
+differential: $(F-Gq)\frac{dq}{dt}=Et$, and $Fq-\frac{1}{2}Gqq=\frac{1}{2}Ett$. The motion is thus given by a quadratic equation. For small
+$\frac{Gq}{F}$ this agrees with the approximation of \S.~22.}
+
+\S.~22. Per approximationem autem solutio succedit si fractio $\frac{G}{F}$ fuerit quam minima. Cum igitur sit
+\[\frac{G}{F}=\frac{1-e^{-\lambda\pi}}{e^{-\lambda\pi}(M+C)+c+N}\]
+haec quantitas si fuerit valde parua ponatur ea $=n$, eritque
+\[l\frac{F}{F-Gq}=\sic{\frac{1}{1-nq}}=-l(1-nq)=+nq\]
+\page[38]{341}proxime\note{The $l$ is wanting before $\frac{1}{1-nq}$.}. Hoc ergo casu habebimus
+$dt=\dfrac{dq}{\surd\frac{2E}{G}nq}$ siue $dt\surd\frac{2En}{G}=\frac{dq}{\surd q}$, vnde integrando erit $t\surd\frac{2En}{G}=2\surd q$;
+atque hic vicissim nanciscemur $q=\frac{Entt}{2G}$, ita vt spatium percursum $AM=q$ quadrato temporis sit proportionale, vti vsu venit in
+lapsu grauium libero; verum motus multo magis erit retardatus, ob $n$ fractionem minimam. Hinc igitur ob $n=\frac{G}{F}$ erit
+$q=\frac{Ett}{2F}$; ac loco $E$ et $F$ restitutis valoribus
+\[q=\frac{g(Me^{-\lambda\pi}-N)tt}{e^{-\lambda\pi}(M+C)+c+N}.\]
+
+\S.~23. Ceterum hic notasse iuuabit, istum casum quem per calculum euoluere licuit conuenire cum solutione in superiore dissertatione
+tradita; vnde intelligimus, eam quoque eatenus tantum valere, quatenus fractio $\frac{G}{F}$ est valde parua; quod nisi contigerit, solutio
+vtique euadet maxime ardua, ita vt ne per approximationes quidem commode expediri possit. \sic{Praetea} vero ista solutio facile transferri
+potest ad casum quo funis antequam ad terminum $B$ dependet vnam pluresue integras reuolutiones circa cylindrum compleuerit: tum enim nil
+aliud requiritur, nisi vt loco litterae $\pi$ scribamus vel $3\pi$, vel $5\pi$, vel $7\pi$ etc. quemadmodum ex superiore dissertatione satis
+est manifestum.
+
+\S.~24. Denique si quem forte offendat, quod supra pro termino $A$ tensionem sursum vergere assumsimus, cum tamen valor litterae $T$
+deorsum directus fuerit inuentus, is perpendat, hanc directio\page[39]{342}nem vis $T$ locum habere, quatenus ea puncto $Y$ applicatur.
+Manifestum autem est, si haberetur filum tensum inter terminos $A$ et $Y$, tum quidem punctum $Y$ versus $A$ et vicissim $A$ versus $Y$, hoc
+est sursum vrgeri debere. Atque hinc etiam perspicuum est, quoniam funis cylindro incumbens $AYB$ in statu tensionis versatur, tum vtrumque
+terminum $A$ et $B$ ob eandem tensionem sursum sollicitari debere, prorsus quemadmodum in hac solutione assumsimus.
+
+\S.~25. Quod si cylindrus cui funis circumvoluitur fuerit circularis, cuius radius sit $=a$, ideoque $r=a$, tum erit $ds=ad\Phi$, hincque
+formula integralis $\int e^{\lambda\Phi}ds$ euadet $\frac{a}{\lambda}e^{\lambda\Phi}-\frac{a}{\lambda}$. Huius ergo valor sumto $\Phi=\pi$
+erit $=\frac{a}{\lambda}(e^{\lambda\pi}-1)$, quem in solutione generali posuimus $C$; vnde pro hoc casu erit
+\begin{gather*}
+F=Me^{-\lambda\pi}+\frac{a}{\lambda}(1-e^{-\lambda\pi})+c+N\ \text{ideoque}\\
+\frac{G}{F}=n=\frac{1-e^{-\lambda\pi}}{Me^{-\lambda\pi}+\frac{a}{\lambda}(1-e^{-\lambda\pi})+c+N}
+\end{gather*}
+qui ergo valor si fuerit valde paruus approximatio ante exposita locum habebit, vbi iterum loco $\pi$ scribi oportebit vel $3\pi$, vel $5\pi$,
+vel $7\pi$ etc.\ si funis circa cylindrum vnam, vel duas, vel tres integras revolutiones fuerit complexus.
+
+\begin{center}\rule{4cm}{0.4pt}\end{center}
+\end{document}
