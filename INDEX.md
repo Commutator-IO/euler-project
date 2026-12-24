@@ -757,6 +757,7 @@
 | [802](transcripts/E802/E802.tex) | Einige Zeilen aus Briefen an Johannes Schorndorf vom 27. April 1743 und vom 26. Mai 1750 | Mitth. naturf. Ges. Bern 1853 | 243 | Claude, 2026-12-22 | 1 | 0 |
 | [803](transcripts/E803/E803.tex) | Vierzehn Briefe oder Auszuge aus Briefen von L. Euler an W. J. G. Karsten, 1758-1765 | Allgemeine Monatschrift für Wissenschaft und Literatur (1854) | 327–340 | Claude (API), 2026-12-22 | 11 | 4 |
 | [804](transcripts/E804/E804.tex) | Zwei Briefe an G. B. Bülffinger, 1738 | Briefe von Christian Wolff (1860) | 232–235 | Claude, 2026-12-22 | 1 | 0 |
+| [806](transcripts/E806/E806.tex) | Fragmenta arithmetica ex Adversariis mathematicis deprompta | Opera postuma 1 (1862) | 157–266 | Claude, 2026-12-24 | 97 | 1 |
 | [807](transcripts/E807/E807.tex) | Sur les logarithmes des nombres négatifs et imaginaires | Opera postuma 1 (1862) | 269–281 | Claude (API), 2026-12-22 | 3 | 16 |
 | [808](transcripts/E808/E808.tex) | Problema algebraicum de inveniendis quatuor numeris, ex datis totidem productis uniuscujusque horum numerorum in summas trium reliquorum | Opera postuma 1 (1862) | 282–287 | Claude, 2026-12-22 | 0 | 0 |
 | [809](transcripts/E809/E809.tex) | Series maxime idoneae pro circuli quadratura proxime invenienda | Opera postuma 1 (1862) | 288–298 | Opus 5.5, 2026-12-06 | 11 | 1 |
