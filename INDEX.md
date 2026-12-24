@@ -163,6 +163,7 @@
 | [255](transcripts/E255/E255.tex) | Solutio generalis quorundam problematum Diophantaeorum quae vulgo nonnisi solutiones speciales admittere videntur | Novi Comm. Acad. Petrop. 6 (1761) | 155–184 | Claude, 2026-12-24 | 36 | 7 |
 | [259](transcripts/E259/E259.tex) | De motu et reactione aquae per tubos mobiles transfluentis | Novi Comment. Acad. Petrop. 6 (1756/7), 1761 | 312–Tab. V | Claude (API), 2026-12-22 | 11 | 6 |
 | [262](transcripts/E262/E262.tex) | Theoremata circa residua ex divisione potestatum relicta | Novi Comm. Acad. Petrop. 7 (1761) | 49–82 | Claude, 2026-12-24 | 10 | 4 |
+| [264](transcripts/E264/E264.tex) | Demonstratio theorematis et solutio problematis in actis erud. Lipsiensibus propositorum | Novi Comm. Acad. Petrop. 7 (1761) | 128–162 | Claude, 2026-12-24 | 23 | 1 |
 | [267](transcripts/E267/E267.tex) | Extrait d'une lettre de M. Euler, écrite à M. du Hamel le 3 Février 1756 | Mém. Acad. Paris 1756 (1762) | 214–216 | Claude, 2026-12-22 | 0 | 0 |
 | [268](transcripts/E268/E268.tex) | Lettre de M. Euler à M. de la Grange | Mélanges de philosophie et de mathématique de la société royale de Turin 2 (1762) | 1–10 | Claude (API), 2026-12-22 | 6 | 3 |
 | [270](transcripts/E270/E270.tex) | Solutio problematis de investigatione trium numerorum, quorum tam summa quam productum nec non summa productorum ex binis sint numeri quadrati | Novi Comment. Acad. Petrop. 8 (1763) | 64–73 | Claude (API), 2026-12-22 | 2 | 2 |

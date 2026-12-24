@@ -1,0 +1,918 @@
+% Transcription — Leonhard Euler, E264, « Demonstratio theorematis et solutio problematis in actis erud. Lipsiensibus
+% propositorum », Novi Commentarii academiae scientiarum Petropolitanae 7 (1758/59, publ. 1761), pp. 128–162;
+% Opera Omnia I.20, pp. 201–234. The Euler Archive: read to the Berlin Academy on 13 February 1755 (Jacobi), presented to
+% the Petersburg Academy on 18 August 1755.
+% From the scan of the original printing: Euler Archive,
+% https://scholarlycommons.pacific.edu/euler-works/264/ (archives/E264.pdf, 37 PDF pages: PDF p. n = p. n+127 for
+% n = 1 to 35, checked on the running heads, no page missing; PDF pp. 36–37 are the plates, Tab. III and Tab. IV).
+% Pass: Claude, 2026-12-24 — first pass, unchecked against the scan by a human.
+% Normalised: long s; words broken across lines and pages joined; capital letters of points and of quantities set in
+% italics like the rest of the formulas, though the print has them upright; the old italic h (like a closed b) as h.
+% The signatures and catchwords are not transcribed.
+% Scan: worn type; signs and letters of which only a trace is left are given without mark where the calculation leaves no
+% doubt, those wholly wanting are marked as supplied.
+% Fig. 5 of Tab. IV (a polygon) is not used in this memoir.
+% Checked: every formula by hand; and numerically (mpmath, 25 digits, ellipses a:b = 2:3 and 5:3) the relation of §. 22,
+% the difference of arcs of §§. 20, 23, the formulas of §§. 39–50, the half of an arc (§. 43) and of the quadrant (§. 46)
+% against the integrals, and the roots of the equation of the eighth degree (§. 56); for n = 1/2 (§. 57) the arc pq is
+% one third of the perimeter to 25 digits. The theorem and the problem are right.
+% Slips that may be Euler's own, all without effect on the results:
+% – p. 141, §. 24: for the parabola √(bb – nff) = b√(1 + ff/cc), printed 1 – ff/cc.
+% – p. 162, §. 57: p – q = 1,2496717 b, printed 1,2496712 b, whence the last digits of p and q are also off.
+% Misprints kept with sic, with a note: pp. 135, 136, 137, 138, 139, 141, 142, 146, 148, 149, 150, 152, 153, 155, 160.
+% Not checked: the Opera Omnia text; the publication years beyond the Euler Archive's 1761; the text of the Acta Eruditorum.
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\enestrom{264}
+\worktitle{Demonstratio theorematis et solutio problematis in actis erud. Lipsiensibus propositorum}
+\source{Novi Commentarii academiae scientiarum Petropolitanae 7 (1761)}
+\pages{128}{162}
+\newcommand{\head}[1]{\begin{center}{\large #1}\end{center}}
+\newcommand{\q}[1]{A+B#1#1+C#1^4}   % the quartic A + Bff + Cf^4 of one letter
+\newcommand{\fA}{\mathfrak{A}}
+\newcommand{\fB}{\mathfrak{B}}
+\newcommand{\fC}{\mathfrak{C}}
+\newcommand{\cu}{\overset{3}{\surd}}
+\newcommand{\sg}{9aa+14ab+9bb}
+\newcommand{\fD}{\mathfrak{D}}
+\newcommand{\g}[1]{bb-#1#1}
+\newcommand{\m}[1]{bb-n#1#1}
+\raggedbottom\vfuzz=1pt
+\allowdisplaybreaks
+\emergencystretch=2.5em
+\begin{document}
+\page[1]{128}\begin{center}
+{\large DEMONSTRATIO}\\[4pt]
+{\Large THEOREMATIS ET SOLVTIO}\\[4pt]
+{\large PROBLEMATIS IN ACTIS ERVD. LIPSIENSIBVS\\ PROPOSITORVM.}\\[8pt]
+Auctore\\[4pt]
+\textit{L. EVLERO.}
+\end{center}
+
+\noindent Theorema istud et Problema versantur circa arcus ellipticos; illo semissis ellipseos quaeque ita secatur, vt partium
+differentia sit geometrice assignabilis, hoc vero constructio geometrica arcus postulatur, qui sit semissis quadrantis elliptici. Tam
+demonstratio Theorematis, quam solutio Problematis, sequuntur ex iis, quae iam aliquoties de comparatione linearum curuarum praelegi;
+et quoniam methodus, qua hoc argumentum pertractaui, non solum noua, sed etiam plurimum recondita videbatur, has propositiones ideo
+publicare constitueram, vt alii quoque vires suas in iis euoluendis exercerent, nouisque methodis, quibus forte eo pertingerent, fines
+Analyseos amplificarent. Cum autem nemo adhuc sit inuentus, qui hoc negotium cum successu susceperit, etiamsi vix dubitare liceat, quin
+plures id frustra tentauerint, merito mihi quidem inde concludere videor, praeter methodum, qua ego sum vsus, vix vllam aliam viam ad
+huiusmodi speculationes patere. Quia enim haec methodus perquam indirecte, et quasi per ambages procedit, neque
+\page[2]{129}verisimile sit, eam cuiquam, qui huiusmodi problemata sit aggressurus, vnquam in mentem venire, mirum non est, has
+quaestiones ab aliis intactas esse relictas. Etsi igitur iam aliquot specimina huius methodi singularis ediderim, tamen operae pretium
+fore arbitror, si eius explicationem magis illustrauero, atque ad enodationem Problematis ac Theorematis propositi, accuratius
+accommodauero, vt ea, saepius tractando, magis trita et familiaris reddatur. Cum enim eius ope ad maxime absconditas proprietates
+ellipsis aliarumque curuarum, quasi inopinato sim deductus, nullum est dubium, quin in ea plurima alia profundissimae indaginis
+contineantur, quae non nisi post frequentiorem tractionem inde eruere liceat.
+
+\head{Lemma I.}
+
+1. Si binae variabiles $x$ et $y$ ita a se inuicem pendeant, vt sit:
+\[ 0=\alpha+\beta(xx+yy)+2\gamma xy+\delta xxyy \]
+erit siue summa, siue differentia, harum formularum integralium
+\[ \int\frac{dy}{\surd(-\alpha\beta+(\gamma\gamma-\alpha\delta-\beta\beta)yy-\beta\delta y^4)}\pm
+\int\frac{dx}{\surd(-\alpha\beta+(\gamma\gamma-\alpha\delta-\beta\beta)xx-\beta\delta x^4)} \]
+aequalis quantitati constanti.
+
+\head{Demonstratio.}
+
+Cum enim sit $0=\alpha+\beta\supplied{$($}xx+yy)+2\gamma xy+\delta xxyy$, erit inde vtramque radicem extrahendo:
+\begin{align*}
+y&=\frac{-\gamma x\pm\surd(-\alpha\beta+(\gamma\gamma-\alpha\delta-\beta\beta)xx-\beta\delta x^4)}{\beta+\delta xx}\\
+x&=\frac{-\gamma y\pm\surd(-\alpha\beta+(\gamma\gamma-\alpha\delta-\beta\beta)yy-\beta\delta y^4)}{\beta+\delta yy}
+\end{align*}
+\page[3]{130}vnde sequitur fore:
+\begin{align*}
+\beta y+\gamma x+\delta xxy&=\pm\surd(-\alpha\beta+(\gamma\gamma-\alpha\delta\supplied{$-$}\beta\beta)xx\supplied{$-$}\beta\delta x^4)\\
+\beta x+\gamma y+\delta xyy&=\pm\surd(-\alpha\beta+(\gamma\gamma-\alpha\delta-\beta\beta)yy-\beta\delta y^4)
+\end{align*}
+Quodsi vero aequatio proposita differentietur, orietur:
+\[ 0=\beta xdx+\beta ydy+\gamma ydx+\gamma xdy+\delta xyydx+\delta xxydy \]
+seu $0=dx(\beta x+\gamma y+\delta xyy)+dy(\beta y+\gamma x+\delta xxy)$, quae abit in hanc:
+\[ \frac{dy}{\beta x+\gamma y+\delta xyy}+\frac{dx}{\beta y+\gamma x+\delta xxy}=0. \]
+Substituantur loco denominatorum formulae illae irrationales, vt prodeant duo membra differentialia, in quibus variabiles $x$ et $y$
+sint a se inuicem separatae, ac sumendis integralibus obtinebitur:
+\[ \int\frac{dy}{\surd(-\alpha\beta+(\gamma\gamma-\alpha\delta-\beta\beta)yy-\beta\delta y^4)}\pm
+\int\frac{dx}{\surd(-\alpha\beta+(\gamma\gamma-\alpha\delta-\beta\beta)xx-\beta\delta x^4)}=\text{Const.} \]
+
+\head{Coroll.\ 1.}
+
+2. Summa harum formularum integralium erit constans, si in vtraque radicis extractione signis radicalibus paria tribuantur signa; sin
+autem signa statuantur disparia, tum differentia formularum integralium erit constans.
+
+\head{Coroll.\ 2.}
+
+3. Si ponamus:
+\[ -\alpha\beta=Ak;\ \gamma\gamma-\alpha\delta-\beta\beta=Bk;\ -\beta\delta=Ck, \]
+vnde fiet:
+\[ \alpha=\frac{-Ak}{\beta};\ \delta=\frac{-Ck}{\beta},\ \text{et }\gamma=\frac{\surd(ACkk+Bk\beta\beta+\beta^4)}{\beta} \]
+Quare si relatio inter $x$ et $y$ hac aequatione exprimatur:
+\[ 0=-Ak+\beta\beta(xx+yy)+2xy\surd(ACkk+Bk\beta\beta+\beta^4)-Ckxxyy \]
+\page[4]{131}erit
+\[ \int\frac{dy}{\surd(A+Byy+Cy^4)}\pm\int\frac{dx}{\surd(A+Bxx+Cx^4)}=\text{Const.} \]
+
+\head{Coroll.\ 3.}
+
+4. Substitutis autem loco $\alpha$, $\delta$, $\gamma$ his valoribus, erit
+\begin{align*}
+y&=\frac{-x\surd(ACkk+Bk\beta\beta+\beta^4)\pm\beta\surd k(\q{x})}{\beta\beta-Ckxx}\\
+x&=\frac{-y\surd(ACkk+Bk\beta\beta+\beta^4\supplied{$)$}\pm\beta\surd k(\q{y})}{\beta\beta-Ckyy}
+\end{align*}
+qui ergo sunt valores illi aequationi integrali conuenientes, et quia in his formulis inest constans arbitraria
+$\dfrac{\beta\beta}{k}$, eae integrale completum exhibere sunt censendae.\note{After $\beta\beta-Ckyy$ in the last denominator the print has
+the parenthesis that is wanting after $\beta^4$.}
+
+\head{Coroll.\ 4.}
+
+5. Ad has formulas commodiores reddendas, quia posito $x=0$ fit $y=\pm\dfrac{\surd Ak}{\beta}$, ponatur $\dfrac{\surd Ak}{\beta}=f$; et
+prodibit:
+\begin{align*}
+y&=\frac{x\surd A(\q{f})+f\surd A(\q{x})}{A-Cffxx}\\
+x&=\frac{y\surd A(\q{f})\pm f\surd A(A+Byy+\supplied{$C$}y^4)}{A-Cffyy}
+\end{align*}
+quae sunt radices huius aequationis:
+\[ 0=-Aff+A(xx+yy)-2xy\surd A(\q{f})-Cffxxyy \]
+
+\head{Coroll.\ 5.}
+
+6. Si ergo relatio inter $x$ et $y$ hac aequatione exprimatur:
+\[ 0=-Aff+A(xx+yy)\pm 2xy\surd A(\q{f})-Cffxxyy \]
+tum erit:
+\[ \int\frac{dy}{\surd(\q{y})}\pm\int\frac{dx}{\surd(\q{x})}=\text{Const.} \]
+seu
+\[ \frac{dy}{\surd(\q{y})}\pm\frac{dx}{\surd(\q{x})}=0. \]
+
+\head{\page[5]{132}Coroll.\ 6.}
+
+7. Vicissim ergo si habeatur haec aequatio differentialis:
+\[ \frac{dy}{\surd(\q{y})}+\frac{dx}{\surd(\q{x})}=0 \]
+relatio inter $x$ et $y$ ita se habebit, vt sit:
+\[ y=\frac{-x\surd A(\q{f})+f\surd A(\q{x})}{A-Cffxx} \]
+seu
+\[ x=\frac{-y\surd A(\q{f})+f\surd A(\q{y})}{A-Cffyy}. \]
+
+\head{Coroll.\ 7.}
+
+8. Verum proposita hac aequatione differentiali:
+\[ \frac{dy}{\surd(\q{y})}-\frac{dx}{\surd(\q{x})}=0 \]
+aequatio integralis completa erit:
+\[ y=\frac{x\surd A(\q{f})+f\surd A(\q{x})}{A-Cffxx}, \]
+seu
+\[ x=\frac{y\surd A(\q{f})-f\surd A(\q{y})}{A-Cffyy}. \]
+
+\head{Scholion.}
+
+9. Retinebo determinationes huius postremi casus, quibus efficitur, quod si relatio inter binas variabiles $x$ et $y$ fuerit
+\[ 0=-Aff+A(xx+yy)-2xy\surd A(\q{f})-Cffxxyy, \]
+siue
+\[ y=\frac{x\surd A(\q{f})+f\surd A(\q{x})}{A-Cffxx} \]
+et
+\[ x=\frac{y\surd A(\q{f})-f\surd A(\q{y})}{A-Cffyy} \]
+tum hanc aequationem differentialem locum habere:
+\[ \frac{dy}{\surd(\q{y})}-\frac{dx}{\surd(\q{x})}=0, \]
+seu sumtis integralibus fore:
+\[ \int\frac{dy}{\surd(\q{y})}-\int\frac{dx}{\surd(\q{x})}=\text{Const.} \]
+\page[6]{133}Pro hoc ergo casu erit:
+\[ \surd(\q{x})=\frac{y(A-Cffxx)-x\surd A(\q{f})}{f\surd A} \]
+et
+\[ \surd(\q{y})=\frac{-x(A-Cffyy)+y\surd A(\q{f})}{f\surd A} \]
+sicque fiet:
+\[ \frac{fdy\surd A}{y\surd A(\q{f})-x(A-Cffyy)}+\frac{fdx\surd A}{x\surd A(\q{f})-y(A-Cffxx)}=0. \]
+
+\head{Lemma 2.}
+
+10. Eadem manente relatione inter binas variabiles $x$ et $y$, vt sit $0=-Aff+A(xx+yy)-2xy\surd A(\q{f})-Cffxxyy$,\note{The print has
+a stray closing parenthesis after $xxyy$.} seu
+\[ y=\frac{x\surd A(\q{f})+f\surd A(\q{x})}{A-Cffxx} \]
+et
+\[ x=\frac{y\surd A(\q{f})-f\surd A(\q{y})}{A-Cffyy} \]
+erit differentia harum formularum integralium
+\[ \int\frac{dy(\fA+\fB yy)}{\surd(\q{y})}-\int\frac{dx(\fA+\fB xx)}{\surd(\q{x})} \]
+geometrice assignabilis.
+
+\head{Demonstratio.}
+
+Ad hoc ostendendum ponamus hanc differentiam $=V$, vt sit:
+\[ \frac{dy(\fA+\fB yy)}{\surd(\q{y})}-\frac{dx(\fA+\fB xx)}{\surd(\q{x})}=dV \]
+Quare cum sit $\dfrac{dy}{\surd(\q{y})}=\dfrac{dx}{\surd(\q{x})}$, erit
+\[ dV=\frac{\fB(yy-xx)dx}{\surd(\q{x})}=\frac{\fB f(yy-xx)dx\surd A}{y(A-Cffxx)-x\surd A(\q{f})}. \]
+Ponamus iam $xy=u$, vt sit $y=\dfrac{u}{x}$; et
+\[ 0=-Aff+Axx+\frac{Auu}{xx}-2u\surd A(\q{f})-Cffuu \]
+qua aequatione differentiata fit:
+\[ 0=Axdx-\frac{Auudx}{x^3}+\frac{Audu}{xx}-du\surd A(\q{f})-Cffudu; \]
+\page[7]{134}vnde, ob $\dfrac{u}{x}=y$, per $x$ multiplicando oritur:
+\[ \frac{dx}{y(A-Cffxx)-x\surd A(\q{f})}=\frac{du}{A(yy-xx)} \]
+quae multiplicata per $\fB f(yy-xx)\surd A$ praebet:
+\[ dV=\frac{\fB fdu}{\surd A}\text{ et }V=\text{Const.}+\frac{\fB fxy}{\surd A}. \]
+Quam ob rem pro formularum integralium differentia habebimus:
+\[ \int\frac{dy(\fA+\fB yy)}{\surd(\q{y})}-\int\frac{dx(\fA+\fB xx)}{\surd(\q{x})}=\text{Const.}+\frac{\fB fxy}{\surd A} \]
+quae vtique est geometrice assignabilis.
+
+\head{Coroll.\ 1.}
+
+11. Propositis ergo duabus formulis integralibus similibus
+\[ \int\frac{dy(\fA+\fB yy)}{\surd(\q{y})}\text{ et }\int\frac{dx(\fA+\fB xx)}{\surd(\q{x})} \]
+eiusmodi relatio inter $x$ et $y$ exhiberi potest, vt harum formularum differentia fiat geometrice assignabilis.
+
+\head{Coroll.\ 2.}
+
+12. Hunc scilicet in finem talis relatio inter variabiles $x$ et $y$ statui debet, vt sit:
+\[ 0=-Aff+A(xx+yy)-2xy\surd A(\q{f})-Cffxxyy \]
+cuius aequationis resolutio cum sit ambigua, capi debet:
+\[ y=\frac{x\surd A(\q{f})+f\surd A(\q{x})}{A-Cffxx} \]
+et
+\[ x=\frac{y\surd A(\q{f})-f\surd A(\q{y})}{A-Cffyy}. \]
+
+\head{\page[8]{135}Coroll.\ 3.}
+
+13. Quemadmodum hic $y$ per $x$ et $f$, atque $x$ per $y$ et $f$ definitur, ita etiam simili modo $f$ per $x$ et $y$ definiri potest.
+Erit enim
+\[ f=\frac{y\surd A(\q{x})-x\surd A(\q{y})}{A-Cxxyy} \]
+vnde patet, si sit $x=0$, fore $y=f$, ex quo casu constans illa, in valorem ipsius $V$ ingrediens, definiri debet.
+
+\head{Scholion.}
+
+14. Simili modo demonstrari potest, etiam harum formularum integralium differentiam
+\[ \int\frac{dy(\fA+\fB yy+\fC y^4+\fD y^6)}{\surd(\q{y})}-\int\frac{dx(\fA+\fB xx+\fC x^4+\fD x^6)}{\surd(\q{x})}=V \]
+esse geometrice assignabilem: Posito enim $xy=u$ erit:
+\[ dV=\frac{fdu}{(yy-xx)\surd A}\cdot(\fB(yy-xx)+\fC(y^4-x^4)+\fD(y^6-x^6)),\text{ ideoque} \]
+\[ dV=\frac{fdu}{\sic{$A\surd$}}(\fB+\fC(yy+xx)+\fD(y^4+xxyy+x^4)) \]
+At\note{$A\surd$ in the last denominator: read $\surd A$.} ex aequatione canonica habemus:
+\[ xx+yy=\frac{Aff+2u\surd A(\q{f})+Cffuu}{A} \]
+Ponamus breuitatis gratia $\surd A(\q{f})=Fff$, vt sit
+\[ xx+yy=\frac{ff}{A}(A+2Fu+Cuu), \]
+eritque ob $y^4+xxyy+x^4=\sic{$(xx+yy)$}-uu$
+\[ dV=\frac{fdu}{\surd A}\left\{\begin{aligned}&\fB+\frac{\fC ff}{A}(A+2Fu+Cuu)\\&{}+\frac{\fD f^4}{AA}(A+2Fu+Cuu)^2-\fD uu\end{aligned}\right\} \]
+ideoque\note{For $xx+yy-uu$ above read $(xx+yy)^2-uu$, as the last formula has it.} integrando:
+\[ V=\frac{f}{\surd A}\left\{\begin{aligned}&\fB u+\frac{\fC ff}{A}(Au+Fuu+\tfrac13Cu^3)-\tfrac13\fD u^3\\
+&{}+\frac{\fD f^4}{AA}(AAu+2AFuu+\tfrac23(AC+2FF)u^3+CFu^4+\tfrac15CCu^5)\end{aligned}\right\} \]
+\page[9]{136}Verum pro praesenti instituto, quo ellipsis nobis est proposita, formulae in lemmate exhibitae sufficiunt.
+
+\head{Lemma 3.}
+
+15. Si\note{In the margin: Tab.~III. Fig.~1.} $C$ sit centrum ellipseos, eiusque semiaxes $CA=a$, $CB=b$; atque ad
+verticem $A$ ducatur tangens $AD$, in qua sumatur portio indefinita $AZ=z$, et ex $Z$ ad $AD$ perpendicularis erigatur $ZMV$, erit arcus,
+huic abscissae $AZ=z$ respondens, $AM=\displaystyle\int\frac{dz}{b}\surd\frac{b^4-(b^2-aa)zz}{bb-zz}$.
+
+\figureplace{Tab.~III, Fig.~1: the quadrant $AMB$ of an ellipse with centre $C$ and the tangent $AD$ at $A$; over the points $F$, $P$, $Q$, $Z$, $R$ of the tangent the points $f$, $p$, $q$, $M$, $r$ of the arc, the perpendicular $ZM$ being produced to $V$ on $CB$}
+
+\head{Demonstratio.}
+
+Ponatur $ZM=v$; et ipse arcus $AM=s$; erit ex natura ellipsis:
+\begin{gather*}
+VM=a-v=\frac ab\surd(bb-zz),\text{ hincque}\\
+v=a-\frac ab\surd(bb-zz)\text{ et }dv=\frac{azdz}{b\surd(\sic{$ab$}-zz)}.
+\end{gather*}
+Quare\note{Read $bb-zz$ in the last denominator.} cum sit $ds=\surd(dz^2+dv^2)$, erit
+\[ ds=dz\surd\Bigl(1+\frac{aazz}{bb(bb-zz)}\Bigr)=\frac{dz}{b}\surd\frac{b^4-(bb-aa)zz}{bb-zz}. \]
+et integrando:
+\[ s=\text{Arc.}\,AM=\int\frac{dz}{b}\surd\frac{b^4-(bb-aa)zz}{bb-zz} \]
+integrali ita accepto, vt euanescat, posito $z=0$.
+
+\head{Coroll.\ 1.}
+
+16. Ad hanc formulam contrahendam ponamus hic et in sequentibus perpetuo $\dfrac{bb-aa}{bb}=n$, vt sit $a=b\surd(1-n)$, eritque
+\[ \text{Arcus abscissae }AZ=z\text{ respondens }AM=\int dz\surd\frac{bb-nzz}{bb-zz}. \]
+\page[10]{137}Seu cum sit $AM=\displaystyle\int\frac{dz(bb-nzz\supplied{$)$}}{\surd(b^4-(n+1)bbzz+nz^4)}$, haec expressio ad nostram formam tractatam
+$\displaystyle\int\frac{dz(\fA+\fB zz)}{\surd(\q{z})}$ reducetur ponendo:
+\[ \fA=bb;\ \fB=-n;\ A=b^4;\ B=-(n+1)bb;\ C=n \]
+ita vt sit $\surd(\q{z})=\surd(bb-zz)(bb-nzz)$.
+
+\head{Coroll.\ 2.}
+
+17. Cum ob $a=b\surd(1-n)$ sit $dv=\dfrac{zdz\surd(1-n)}{\surd(bb-zz)}$ et $ds=dz\surd\dfrac{bb-nzz}{bb-zz}$, erit anguli $AMZ$ sinus
+$=\dfrac{dz}{ds}=\surd\dfrac{bb-zz}{bb-nzz}$; cosinus $=\dfrac{dv}{ds}=\dfrac{z\surd(1-n)}{\surd(bb-nzz)}$ et tangens
+$=\dfrac{dz}{dv}=\dfrac{\surd(bb-zz)}{z\surd(1-n)}$: quas formulas probe notasse iuuabit
+\begin{align*}
+\text{sinus }AMZ&=\surd\frac{bb-zz}{bb-nzz}\\
+\text{cosinus }AMZ&=\frac{z\surd(1-n)}{\surd(bb-nzz)}\\
+\text{tang }AMZ&=\frac{\surd(bb-zz)}{z\surd(1-n)}.
+\end{align*}
+
+\head{Coroll.\ 3.}
+
+18. Designabo porro arcum $AM$, qui abscissae cuique $AZ=z$ respondet, hac expressione $\Pi:z$, vt sit
+$AM=\Pi:z=\displaystyle\int dz\surd\frac{bb-nzz}{bb-zz}$. Hinc si variae abscissae ponantur
+\[ AF=f;\ AP=p;\ AQ=q;\ AR=r;\ AD=\sic{$AB$}=b \]
+erunt\note{Read $AD=CB=b$.} arcus respondentes:
+\[ Af=\Pi:f;\ Ap=\Pi:p;\ Aq=\Pi:q;\ Ar=\Pi:r;\ AMB=\Pi:b. \]
+
+\head{Coroll.\ 4.}
+
+19. Hoc modo etiam arcus, qui non in puncto $A$ terminantur, commode exprimi poterunt; sic enim erit:\page[11]{138}
+\begin{gather*}
+\text{arcus }fp=\Pi:p-\Pi:f;\ \text{arcus }pq=\Pi:q-\Pi:p\\
+\text{arcus }qr=\Pi:r-\Pi:q;\ \text{arcus }pr=\Pi:r-\Pi:p\\
+\text{item arcus }Bp=\Pi:b-\Pi:p;\ \text{arcus }Bq=\Pi:b-\Pi:q
+\end{gather*}
+Denotat enim $\Pi:b$ arcum totius quadrantis $AMB$; ideoque $4\Pi:b$ totam ellipsis peripheriam.
+
+\head{Problema 1.}
+
+20. Proposito\note{In the margin: Tab.~III. Fig.~1.} in ellipsi arcu $Af$ in vertice $A$ terminato, ab alio quouis puncto $p$ arcum
+abscindere $pq$, qui ab illo arcu $Af$ discrepet quantitate geometrice assignabili.
+
+\head{Solutio.}
+
+Positis abscissis, quae punctis $f$, $p$ et $q$ respondent, $AF=f$; $AP=p$; et $AQ=q$, ex datis $f$ et $p$ conuenienter determinari oportet
+$q$. Cum igitur pro lemmate secundo sit
+\[ \fA=bb;\ \fB=-n;\ A=b^4;\ B=-(n+1)bb,\text{ et }C=n \]
+capiatur $q$ ita, vt sit:
+\[ q=\frac{bbp\surd(\g{f})(\m{f})+bbf\surd(\g{p})(\m{p})}{b^4-nffpp} \]
+eritque per lemmatis conclusionem:
+\[ \int dq\sic{${}={}$}\surd\frac{\m{q}}{\g{q}}-\int dp\surd\frac{\m{p}}{\g{p}}=\text{Const.}-\frac{nfpq}{bb}. \]
+At\note{The first sign of equality is a slip of the printer.} est $\displaystyle\int dq\surd\frac{\m{q}}{\g{q}}=\Pi:q$ et
+$\displaystyle\int dp\surd\frac{\m{p}}{\g{p}}=\Pi:p$, vnde
+\[ \Pi:q-\Pi:p=\text{Const.}-\frac{nfpq}{bb} \]
+vbi tantum superest, vt constans debite definiatur. Verum quia posito $p=0$, fit $q=f$, ad quem casum
+\page[12]{139}aequatione translata fiet: $\Pi:f=\text{Const.}$ quo valore introducto habebimus:
+\[ \Pi:q-\Pi:p=\Pi:f-\frac{nfpq}{bb} \]
+siue Arc : $pq=\text{Arc : }Af-\dfrac{nfpq}{bb}$.
+
+\head{Coroll.\ 1.}
+
+21. Quia vero eidem abscissae $AQ=q$, bina in ellipsi puncta $q$ respondent, ad hoc punctum perfecte determinandum, etiam applicatae
+$Qq$ magnitudo definiri debet: Est vero
+\begin{gather*}
+Qq=a-\frac ab\surd(\g{q})=(b-\surd(\g{q}))\surd(1-n),\text{ et}\\
+\surd(\g{q})=\frac{b^3\surd(\g{f})(\g{p})-bfp\surd(\m{f})(\m{p}\supplied{$)$}}{b^4-nffpp}
+\end{gather*}
+Tum etiam notari meretur
+\[ \surd(\m{q})=\frac{b^3\surd(\m{f})(\m{p})-\sic{$nbf$}\surd(\g{f})(\g{p})}{b^4-nffpp} \]
+si\note{Read $nbfp$ for $nbf$, as in §.~22.} igitur valor ipsius $\surd(\g{q})$ fit negatiuus, punctum $q$ in superiori ellipsis quadrante capi debet.
+
+\head{Coroll.\ 2.}
+
+22. Hic igitur primo relatio notari debet, quae inter tria puncta $f$, $p$ et $q$ intercedit, quae ita est comparata, vt ex binis datis
+tertium inueniri possit:
+\begin{gather*}
+\text{I. Si $f$ et $p$ sint data, erit}\\
+\begin{aligned}
+q&=\frac{bbp\surd(\g{f})(\m{f})+bbf\surd(\g{p})(\m{p})}{b^4-nffpp}\\
+\surd(\g{q})&=\frac{b^3\surd(\g{f})(\g{p})-bfp\surd(\m{f})(\m{p})}{b^4-nffpp}\\
+\surd(\m{q})&=\frac{b^3\surd(\m{f})(\m{p})-nbfp\surd(\g{f})(\g{p})}{b^4-nffpp}
+\end{aligned}
+\end{gather*}
+\noindent\page[13]{140}
+\begin{gather*}
+\text{II. Si $f$ et $q$ sint data, erit:}\\
+\begin{aligned}
+p&=\frac{bbq\surd(\g{f})(\m{f})-bbf\surd(\g{q})(\m{q})}{b^4-nffqq}\\
+\surd(\g{p})&=\frac{b^3\surd(\g{f})(\g{q})+bfq\surd(\m{f})(\m{q})}{b^4-nffqq}\\
+\surd(\m{p})&=\frac{b^3\surd(\m{f})(\m{q})+nbfq\surd(\g{f})(\g{q})}{b^4-nffqq}
+\end{aligned}\\
+\text{III. Si $p$ et $q$ sint data, erit:}\\
+\begin{aligned}
+f&=\frac{bbq\surd(\g{p})(\m{p})-bbp\surd(\g{q})(\m{q})}{b^4-nppqq}\\
+\surd(\g{f})&=\frac{b^3\surd(\g{p})(\g{q})+bpq\surd(\m{p})(\m{q})}{b^4-nppqq}\\
+\surd(\m{f})&=\frac{b^3\surd(\m{p})(\m{q})+nbpq\surd(\g{p})(\g{q})}{b^4-nppqq}.
+\end{aligned}
+\end{gather*}
+Hae autem formulae omnes ex hac nascuntur:
+\[ 0=-b^4ff+b^4pp+b^4qq-2bbpq\surd(\g{f})(\m{f})-nffppqq \]
+quae adeo ad hanc rationalem, in qua $f$, $p$, et $q$ aequaliter insunt, reducitur:
+\begin{multline*}
+0=b^8(f^4+p^4+q^4)+4(n+1)b^6ffppqq-2b^8(ffpp+ffqq\\
++ppqq)-2nb^4ffppqq(ff+pp+qq)+nnf^4p^4q^4.
+\end{multline*}
+
+\head{Coroll.\ 3.}
+
+23. Harum formularum igitur ope, si trium punctorum $f$, $p$ et $q$ data sint bina quaecunque, tertium inueniri poterit, vt arcuum
+$Af$ et $pq$ differentia geometrice fiat assignabilis: Erit enim
+\[ \text{Arc.}\,Af-\text{Arc.}\,pq=\text{Arc.}\,Ap-\text{Arc.}\,fq=\frac{nfpq}{bb}. \]
+
+\head{Coroll.\ 4.}
+
+24. Denotat autem $b$ semiaxem ellipsis $CB$; et posito altero $CA=a$, fecimus $\dfrac{bb-aa}{bb}=n$: vnde si $n=0$
+\page[14]{141}ellipsis abit in circulum, et arcuum assignatorum differentia euanescit. Ellipsis autem abibit in parabolam, cuius
+semiparameter $=c$, si $bb=ac$, et $a=\infty$: Hoc ergo casu fiet $n=\dfrac{c-a}{c}=-\dfrac ac$; et $\dfrac{n}{bb}=-\dfrac1{cc}$: ideoque
+$n=-\dfrac{bb}{cc}$ et $\surd(bb-ff)=b$; $\surd(bb-nff)=b\surd\bigl(1\sic{$-$}\dfrac{ff}{cc}\bigr)$:\note{Read
+$b\surd\bigl(1+\frac{ff}{cc}\bigr)$, since $n=-\frac{bb}{cc}$.} vnde formulae superiores ad parabolam transferri poterunt.
+
+\head{Coroll.\ 5.}
+
+25. Si easdem formulas ad hyperbolam accommodare velimus, semiaxem $b$ ita imaginarium statui oportet, vt eius quadratum $bb$ fiat
+quantitas negatiua. Seu, quod eodem redit, in nostris formulis vbique loco $bb$ scribatur $-bb$, et semiaxis $a$ capiatur negatiue, tum
+vero $n$ erit numerus vnitate maior.
+
+\head{Problema 2.}
+
+26. In\note{In the margin: Tab.~III. Fig.~2.} quadrante elliptico $AB$, dato puncto quocunque $f$, inuenire aliud punctum $g$, vt arcuum
+$Af$ et $Bg$ differentia sit geometrice assignabilis.
+
+\figureplace{Tab.~III, Fig.~2: the quadrant $AfgB$ with centre $C$, the tangent $AD$, the tangent $TfV$ at $f$ with the perpendicular $CS$ upon it, the normal at $f$, and the ordinates $Ff$, $Gg$ produced to the axis $CB$}
+
+\head{Solutio.}
+
+Ex praecedente problemate hoc facile resoluitur; positis enim semiaxibus $CA=a$, $CB=b$ et $\dfrac{bb-aa}{bb}=n$, punctum $q$ in
+praecedente problemate in $B$ vsque promoueri oportet, vt fiat $q=b$; tum sint abscissae super tangente $AD$ vel axe
+\sic{$AB$} sumtae,\note{Read $CB$.} punctis $f$ et $g$ respondentes, $AF=\sic{$Cf$}=f$ et $AG=C\mathfrak{G}=g$, ita\note{The second letter of $Cf$ should be that of
+the foot of the ordinate $Ff$ on the axis $CB$, as the $\mathfrak G$ which follows; in the figure this point has a sign like a
+$\Theta$, which may be meant for $\mathfrak F$.} vt, quod ante erat $p$, nunc sit $g$, atque ex dato puncto $f$
+\page[15]{142}determinatio puncti $g$ per formulas (§. 22.) ita se habebit, ob $p=g$ et $q=b$.
+\begin{align*}
+g&=\frac{b^3\surd(\g{f})(\m{f})}{b^4-nbbff}=b\surd\frac{\g{f}}{\m{f}}:\\
+\surd(\g{g})&=\frac{bbf\surd(\m{f})(\m{b})}{b^4-nbbff}=\frac{bf\surd(1-n)}{\surd(\m{f})}\\
+\surd(\m{g})&=\frac{b^3\surd(\m{f})(\m{b})}{b^4-nbbff}=\frac{bb\surd(1-n)}{\surd(\m{f})}.
+\end{align*}
+Vnde si anguli, quos applicatae $Ff$ et $Gg$ cum curua faciunt, in computum ducantur, erit
+\[ g=b\sin AfF\text{ et }f=b\sin AgG. \]
+Atque hinc sequitur ista constructio pro puncto $g$ inueniendo: Ad punctum $f$ ducatur tangens $fT$, donec axi $CA$ producto occurrat in
+$T$, tum in ea, si opus est, producta capiatur $TV=CB=b$, et per $V$ agatur recta $\mathfrak{G}G$ axi $CA$ parallela, eritque punctum
+$g$ quaesitum, ita vt arcuum $Af$ et $Bg$ differentia sit geometrice assignabilis. Verum ex problemate praecedente, ob $p=g$ et $q=b$,
+erit haec differentia:
+\[ \text{Arc.}\,Af-\text{Arc.}\,Bg=\frac{nfg}{b}=nf\surd\frac{\g{f}}{\m{f}}. \]
+Ad quam construendam notetur esse:
+\[ \sic{$Ff$}=\frac{AF}{\sin AfF}=f\surd\frac{\m{f}}{\g{f}} \]
+et\note{Read $Tf$, the tangent, here and in the next sentence: $Ff$ is the ordinate.} ex natura ellipsis:
+\[ CT=\frac{ab}{\surd(\g{f})}=\frac{bb\surd(1-n)}{\surd(\g{f})}. \]
+Hinc si ex centro ellipsis $C$ in tangentem \sic{$Ff$} demittatur perpendiculum $CS$, ob ang. $CTS=$ ang. $AfF$, eiusque sinum
+$=\surd\dfrac{\g{f}}{\m{f}}$ et cosinum $=\dfrac{f\surd(1-n)}{\surd(\m{f})}$, erit
+\begin{gather*}
+TS=CT\cos CTS=\frac{bbf(1-n)}{\surd(\g{f})(\m{f})}\text{ hincque}\\
+Sf=Tf-TS=\frac{bbf-nf^3-bbf+nbbf}{\surd(\g{f})(\m{f})}=\frac{nf(\g{f})}{\surd(\g{f})(\m{f})}=nf\surd\frac{\g{f}}{\m{f}}.
+\end{gather*}
+\page[16]{143}Portio igitur tangentis $fS$, inter perpendiculum $CS$ et punctum contactus $f$ contenta, praebebit differentiam arcuum
+$Af$ et $Bg$, ita vt sit:
+\[ \text{Arc.}\,Af-\text{Arc.}\,Bg=\text{Arc.}\,Ag-\text{Arc}\,Bf=Sf. \]
+
+\head{Coroll.\ 1.}
+
+27. Haec differentia arcuum facilius inueniri potest, si in $f$ ad tangentem ducatur normalis $f\mathfrak{S}$; tum enim ex natura
+ellipsis statim constat, esse $C\mathfrak{S}=f-\dfrac{aa}{bb}f=nf$. Quare cum $CS$ ipsi $\mathfrak{S}f$ sit parallela, et angulus
+$BCS=CTS=TfF$, eiusque ergo sinus $=\surd\dfrac{\g{f}}{\m{f}}$, erit
+\[ Sf=C\mathfrak{S}\sin BCS=nf\surd\frac{\g{f}}{\m{f}}. \]
+
+\head{Coroll.\ 2.}
+
+28. Simili modo ex puncto $g$ definietur punctum $f$; si enim ad $g$ ducatur tangens vsque ad axem $CA$, atque ab intersectione eius cum
+axe in ea capiatur portio alteri semiaxi $CB$ aequalis, haec praecise in recta $Ff$ terminabitur, ideoque punctum $f$ monstrabit.
+
+\head{Coroll.\ 3.}
+
+29. Constructio ergo puncti $g$ ex dato puncto $f$ ita se habebit: Ad punctum $f$ ducatur tangens, axi $CA$ producto occurrens in $T$, in
+eaque a $T$ abscindatur portio $TV$, semiaxi $CB$ aequalis, et recta $G\mathfrak{G}$ axi $CA$ parallela, per punctum $V$ acta, in ellipsi
+punctum quaesitum $g$ definiet. Tum enim, si ex centro ellipsis $C$ in illam tangentem perpendiculum $CS$ demittatur,
+\page[17]{144}erit $\text{Arc.}\,Af-\text{Arc.}\,Bg=\text{Rectae }Sf$, hincque etiam $\text{Arc.}\,Af-\text{Recta}\,fS=\text{Arc.}\,Bg$.
+
+\head{Coroll.\ 4.}
+
+30. Casus\note{In the margin: Tab.~III. Fig.~3.} notabilis est, quo bina puncta $f$ et $g$ in vnum colliquescunt, ita vt arcus quadrantis
+$AfB$ in puncto $f$ ita secari iubeatur, vt partium $Af$ et $Bf$ differentia fiat geometrice assignabilis. Hunc in finem ponatur in
+solutione $g=f$, vnde fit $f=b\surd\dfrac{\g{f}}{\m{f}}$ hincque $2bbff-nf^4=b^4$, et
+$\dfrac{bb}{ff}=1+\surd(1-n)=\dfrac{a+b}{b}$. Quare pro puncto hoc $f$ capi debet abscissa $AF=f=b\surd\dfrac{b}{a+b}$: atque, ob
+$\surd\dfrac{\g{f}}{\m{f}}=\dfrac fb$, erit partium differentia $Af-Bf=\dfrac{nff}{b}=\dfrac{nbb}{a+b}$, quae cum sit
+$n=\dfrac{bb-aa}{bb}$, abit in $Af-Bf=b-a$, ita vt aequalis euadat differentiae semiaxium. Vnde puncto $f$ hoc modo definito, vt sit
+$f=b\surd\dfrac{b}{a+b}$, erit etiam
+\[ AC+Af=BC+Bf \]
+seu ducto radio $Cf$ ambo trilinea $ACf$ et $BCf$ pari perimetro includuntur.
+
+\figureplace{Tab.~III, Fig.~3: the quadrant $AfB$ with centre $C$, the ordinate $Ff$ produced to $CB$, the radius $Cf$ dotted, the middle point $O$ of $CB$, and the tangent $Tf$ meeting $CA$ produced in $T$}
+
+\head{Coroll.\ 5.}
+
+31. Quia supra habuimus $CT=\dfrac{ab}{\surd(\g{f})}$, erit pro praesenti casu $CT=\surd(aa+ab)$ ob $ff=\dfrac{b^3}{a+b}$; vnde sequens
+concinna puncti $f$ constructio deducitur. Bisecto semiaxe $BC$ in $O$, interuallo $OT=OC+AC$, definiatur in $CA$ producta punctum $T$,
+vnde interuallo $Tf=BC$ punctum $f$ in ellipsi designetur: eritque $f$ punctum quaesitum, et recta $Tf$ eius tangens.
+
+\head{\page[18]{145}Problema 3.}
+
+32. Proposita\note{In the margin: Tab.~III. Fig.~4.} semiellipsi $AB\alpha$, in eaque sumto quocunque puncto $p$, definire punctum $q$ ita,
+vt arcus $pBq$ differat a quadrante elliptico $ApB$ quantitate geometrice assignabili.
+
+\figureplace{Tab.~III, Fig.~4: the semi-ellipse $ApBq\alpha$ with centre $C$, the tangent $AD$, the ordinates $Pp$ and $QqK$, the radius $Cp$, the parallel $CLK$ to the tangent at $p$, and the perpendicular from $p$ upon it, which meets $CK$ in $N$ and $CB$ in $\mathfrak{N}$}
+
+\head{Solutio.}
+
+Positis, vt hactenus, semiaxibus $CA=a$, $CB=b$ et ad abbreuiandum $n=\dfrac{bb-aa}{bb}$, in solutione problematis primi promoueatur
+punctum $f$ in $B$ vsque, eritque vi eius arcuum $AB$ et $pq$ differentia geometrice assignabilis, vti requiritur. Demissis ergo ad
+tangentem $AD$ ex $p$ et $q$ perpendiculis $pP$ et $qQ$, sint $AP=p$ et $AQ=q$, atque ob $f=b$ habebimus ex (22)
+\begin{align*}
+q&=\frac{b\surd(\g{p})(\m{p})}{\m{p}}=b\surd\frac{\g{p}}{\m{p}}\\
+\surd(\g{q})&=\frac{-p\surd(\m{b})(\m{p})}{\m{p}}=\frac{-bp\surd(1-n)}{\surd(\m{p})}
+\end{align*}
+cuius quantitatis signum $-$ indicat, vlteriorem intersectionem perpendiculi $QK$ pro puncto $q$ accipi oportere, secus atque in
+problemate praecedente. Cum igitur $\surd\dfrac{\g{p}}{\m{p}}$ exprimat sinum anguli, quem applicata $Pp$ cum curua facit, erit
+$q=b\sin ApP$. Ad $Qq$, si opus est, productam, ex centro $C$ dirigatur recta $CK$, semiaxi $CB=b$ aequalis, vt sit $CK=b$, eritque
+$\dfrac qb=\dfrac{CQ}{CK}=\sin ApP$, hincque $\sin CKQ=\sin ApP$ et $CKQ=ApP$. Ex quo patet rectam $CK$ parallelam fore tangenti in puncto
+$p$. Quare iuncta $Cp$, eaque, vt semidiametro spectata, erit $CL$ eius semidiameter coniugata, in qua proinde producta, si capiatur $CK=CB$,
+\page[19]{146}perpendiculum $KQ$ ad $CB$ demissum in ellipsi definiet punctum $q$. Quo inuento ob $f=b$; et
+$q=b\surd\dfrac{\g{p}}{\m{p}}$ erit arcuum differentia:
+\[ \text{Arc.}\,AB-\text{Arc.}\,pq=\frac{nfpq}{bb}=np\surd\frac{\g{p}}{\m{p}}=np\sin ApP. \]
+Ducatur ad ellipsin in $p$ normalis $p\mathfrak{N}$, erit $C\mathfrak{N}=np$, et producta $p\mathfrak{N}$ in $N$ angulus
+$C\mathfrak{N}N=$ ang. $ApP$: quare cum haec $pN$ futura sit normalis in diametrum coniugatam $CL$, erit $CN=np\sin ApP$; vnde demisso
+ex $p$ in $CL$ perpendiculo, interuallum $CN$ aequabitur differentiae illorum arcuum, ita vt sit:
+\[ \text{Arc.}\,AB-\text{Arc.}\,pq=CN. \]
+
+\head{Coroll.\ 1.}
+
+33. Cum igitur punctum $p$ pro lubitu assumi possit, infiniti arcus $pq$ exhiberi possunt, qui a quadrante $AB$ differunt quantitate
+geometrice assignabili. Quare etiam hi arcus inter se different quantitate geometrice assignabili.
+
+\head{Coroll.\ 2.}
+
+34. Ex dato ergo puncto $p$ punctum $q$ ita definitur: Ad ductam $Cp$ iungatur semidiameter coniugata $CL$ in $K$ producenda, vt fiat
+$CK$ aequalis semiaxi $CB$, ad quem ex $K$ perpendiculum demittatur $KQ$, ellipsin secans in $q$, erit $q$ punctum quaesitum. Atque
+demisso ex $p$ in $CL$ perpendiculo $pN$, erit $AB\sic{${}={}$}pq=CN$.\note{Read $AB-pq=CN$.}
+
+\head{\page[20]{147}Coroll.\ 3.}
+
+35. Quoties\note{In the margin: Tab.~III. Fig.~5.} perpendiculum $pN$ intra $C$ et $K$ cadit, arcus $pq$ erit minor quadrante $AB$,
+contra autem, si ad alteram partem cadit, maior. Ita si prius punctum in $\pi$ detur, et rectae $C\pi$ conueniat semidiameter coniugata
+$CL$, qua producta in $K$, vt sit $CK=CB$, et ex $K$ ad $CB$, demisso perpendiculo $KQ$ secante ellipsin in $q$, quia hic perpendiculum
+$\pi\nu$ in $CL$ demissum ad alteram partem cadit, erit arcus $\pi q-\text{arcu }AB=C\nu$.
+
+\figureplace{Tab.~III, Fig.~5: the whole ellipse $AB\alpha b$ (the fourth vertex, $\beta$ in the text, is lettered $b$) with the diameter $p\pi$, the conjugate diameter $L\lambda$ produced to $K$, the perpendiculars $pN$ and $\pi\nu$ upon it, $KqQ$ perpendicular to $CB$, and $\eta kq$ perpendicular to $C\alpha$}
+
+\head{Theorema demonstrandum.}
+
+36. Si\note{In the margin: Fig.~5.} ellipsis $AB\alpha\beta$ diametro quacunque $p\pi$ fuerit bisecta, ad eamque ducatur diameter
+coniugata $L\lambda$, cuius semissis $CL$ producatur in $K$, vt fiat $CK$ alteri semiaxi principali $CB$ aequalis, ad quem ex $K$
+demittatur perpendiculum $KQ$, ellipsin secans in $q$, tum ellipsis semiperimeter $pBL\alpha\pi$ ita secabitur in $q$, vt partium
+$\pi\alpha q$ et $pBq$ differentia sit geometrice assignabilis. Ductis enim ex $p$ et $\pi$ ad diametrum coniugatam $L\lambda$ normalibus
+$pN$ et $\pi\nu$, interuallum $N\nu$ illi differentiae ita aequabitur, vt sit $\text{Arc.}\,\pi\alpha q-\text{Arc.}\,pBq=N\nu$.
+
+\head{Demonstratio.}
+
+Quia $CL$ est semidiameter coniugata conueniens semidiametro $Cp$, ex constructione, qua punctum $q$ est definitum, patet per §. 34. fore:
+\[ \text{Arc.}\,AB-\text{Arc.}\,pq=CN. \]
+\page[21]{148}Deinde, quia $CL$ est quoque semidiameter coniugata conueniens semidiametro $C\pi$, ex §. 35. patet esse
+\[ \text{Arc.}\,\pi q-\text{Arc.}\,AB=C\nu. \]
+Addantur hae duae aequationes, ac resultabit
+\[ \text{Arc.}\,\pi q-\text{Arc.}\,pq=CN+C\nu=N\nu. \]
+
+\head{Coroll.}
+
+37. Perinde est, vtri semiaxi principali semidiameter $CL$ producta, eiusue portio, aequalis capiatur, dummodo ex eius termino ad eum
+ipsum axem perpendiculum demittatur. Ita in $CL$ potuisset abscindi portio $Ck$ semiaxi minori $C\alpha$ aequalis; recta enim
+$\sic{$qkq$}$,\note{Read $\eta kq$, as in the figure.} per $k$ ad $C\alpha$ normaliter ducta, in ellipsi idem punctum $q$ prodidisset.
+
+\head{Scholion.}
+
+38. En ergo demonstrationem completam Theorematis in Actis Erud. Lips. propositi, quae ita est comparata, vt nullo modo ex vulgaribus
+ellipsis proprietatibus deriuari potuisset, neque etiam Analysis infinitorum multum auxilii attulerit, nisi hoc ipso modo, quo hic sum
+vsus, in subsidium vocetur. Ex profundis quidem speculationibus Ill. Comitis Fagnani hanc quoque demonstrationem deducere liceret; verum
+inde vix via pateret, ad problema ibidem propositum resolvendum, in cuius ergo gratiam sequentia sunt praemittenda.
+
+\head{Problema 4.}
+
+39. Arcum\note{In the margin: Tab.~IV. Fig.~1.} ellipticum quemcunque $Ag$ ad alterum axem principalem in $A$ terminatum ita secare in
+\page[22]{149}$f$, vt partium $Af$ et $fg$ differentia sit geometrice assignabilis.
+
+\figureplace{Tab.~IV, Fig.~1: the quadrant $AB$ of an ellipse with centre $C$ and the tangent $AD$ at $A$; over the points $F$, $G$, $H$, $P$ of the tangent the points $f$, $g$, $h$, $p$ of the arc; $Q$ is marked on the tangent beyond $P$, near the fold of the plate}
+
+\head{Solutio.}
+
+Positis semiaxibus $CA=a$, $CB=b$, et breuitatis gratia $n=\dfrac{bb-aa}{bb}$, in verticis $A$ tangente $AD$ sumantur abscissae, ac
+ponatur abscissa toti arcui $Ag$ dato respondens $AG=g$, quaesita autem, quae puncto $f$ respondeat, sit $AF=f$. Cum igitur differentia
+arcuum $Af$ et $fg$ debeat esse geometrice assignabilis, quaestio continetur in Probl.\ I. sumendo ibi $p=f$, et ponendo $q=g$, vnde
+obtinebimus has formulas:
+\begin{align*}
+g&=\frac{2bbf\surd(\g{f})(\m{f})}{b^4-nf^4}\\
+\surd(\g{g})&=\frac{b^3(\g{f})-bff(\m{f})}{b^4-nf^4}=\frac{b(b^4-2bbff+nf^4)}{b^4-nf^4}\\
+\surd(\m{g})&=\frac{b^3(\m{f})-nbff(\g{f})}{b^4-nf^4}=\frac{b(b^4-2nbbff+nf^4)}{b^4-nf^4}
+\end{align*}
+Ex quibus combinatione oritur:
+\[ \surd(\m{g})-n\surd(\g{g})=\frac{(1-n)b(b^4+nf^4)}{b^4-nf^4}\text{ hincque} \]
+\[ \frac{nf^4}{b^4}=\frac{\surd(\m{g})-n\surd(\g{g})-(1-n)b}{\surd(\m{g})-n\surd(\g{g})+(1-n)b} \]
+quae formula reducitur ad
+\[ \frac{nnf^4}{b^4}=\frac{(\surd(\m{g})-n\surd(\g{g})-(1-n)b)^2}{2bb-(1+n)gg-2\surd(\g{g})(\m{g})} \]
+vnde radice quadrata extracta fit:
+\[ \frac{nff}{bb}=\frac{\surd(\m{g})-n\surd(\g{g})-(1-n)b}{\surd(\m{g})-\surd(\g{g})}=\frac{(b-\surd(\g{g}))(b-\surd(\m{g}))}{gg} \]
+ex qua porro elicimus:
+\begin{align*}
+\frac{\m{f}}{bb}&=\frac{(1-n)(b-\surd(\g{g})\supplied{$)$}}{\surd(\m{g})-\surd(\g{g})}=
+\frac{(b-\surd(\g{g}))(\surd(\m{g}\sic{$($}+\surd(\g{g}))}{gg}\\
+\frac{n(\g{f})}{bb}&=\frac{(1-n)(b-\surd(\m{g}))}{\surd(\m{g})-\surd(\g{g})}=\frac{(b-\surd(\m{g}))(\surd(\m{g})+\surd(\g{g}))}{gg}
+\end{align*}
+\page[23]{150}Punctum igitur quaesitum $f$ ita determinabitur, vt sit:
+\begin{align*}
+f&=\frac{b}{g\surd n}\surd(b-\surd(\g{g}))(b-\surd(\m{g}))\\
+\surd(\g{f})&=\frac{b}{g\surd n}\surd(b-\surd(\m{g}))(\surd(\g{g})+\surd(\sic{$bbn-gg$}))\\
+\surd(\m{f})&=\frac bg\surd(b-\surd(\g{g}))(\surd(\g{g})+\surd(\m{g}))
+\end{align*}
+Verum\note{Read $bb-ngg$ at the end of the second formula.} hoc puncto $f$ ita determinato, ob $p=f$ et $q=g$, partium inuentarum
+differentia erit
+\[ \text{Arc.}\,Af-\text{Arc.}\,fg=\frac{nffg}{bb}=\frac{(b-\surd(\g{g}))(b-\surd(\m{g}))}{g} \]
+
+\head{Coroll.\ 1.}
+
+40. Casum huius problematis iam soluimus (§. 30), quo arcus secandus $Ag$ toti quadranti $AB$ assumitur aequalis. Si enim ponamus $g=b$,
+reperietur, vt ibi,
+\[ f=b\surd\frac{1-\surd(1-n)}{n}=b\surd\frac{b(b-a)}{bb-aa}=\frac{b\surd b}{\surd(\uncertain{a}+b)} \]
+et partium differentia prodit $=b-b\surd(1-n)=b-a$.
+
+\head{Coroll.\ 2.}
+
+41. Si arcus dati $Ag$ alter terminus in superiori quadrante existat, eique eadem abscissa $AG=g$ respondeat, eaedem hae formulae
+valent, nisi quod valor radicalis $\surd(\g{g})$ negatiue capi debeat, radicali $\surd(\m{g})$ non mutato.
+
+\head{Coroll.\ 3.}
+
+42. Ita si proponatur tota semiperipheria, erit $g=0$, et $\surd(\g{g})=-b$, vnde pro hoc casu obtinebitur:
+\[ f=\frac{b}{g\surd n}\surd 2b(b-\surd(\m{g}))=b \]
+\page[24]{151}scilicet arcus $Af$ abibit in quadrantem ellipsis. Sin autem integra ellipsis peripheria proponeretur, tum esset et $g=0$
+et $\surd(\g{g})=+b$, sicque valor ipsius $f$ prodiret euanescens, at pro $\surd(\g{f})$ capi deberet $-b$.
+
+\head{Problema 5.}
+
+43 Proposito in ellipsi arcu $Ag$ altero termino $A$, in axe principali terminato assignare arcum $pq$, qui sit praecise semissis arcus
+dati $Ag$.
+
+\head{Solutio.}
+
+Manentibus superioribus denominationibus, sint abscissae, punctis $p$ et $q$ respondentes, $AP=p$, et $AQ=q$, atque ex puncto $p$, quasi
+esset datum, quaeratur $q$, vt differentia arcuum $Af$ et $pq$ fiat geometrice assignabilis, tum enim quoque differentia arcuum $fg$ et
+$pq$ geometrice assignari poterit, siquidem secundum problema praecedens arcus datus $Ag$, pro quo est $AG=g$, ita sectus est in $f$, vt
+partium $Af$ et $fg$ differentia sit geometrice assignabilis. Hunc ergo in finem esse debet:
+\[ q=\frac{bbp\surd(\g{f})(\m{f})+bbf\surd(\g{p})(\m{p})}{b^4-nffpp} \]
+seu
+\[ 0=b^4(pp+qq-ff)-2bbpq\surd(\g{f})(\m{f})-nffppqq \]
+Quo facto erit
+\begin{gather*}
+\text{Arc.}\,Af-\text{Arc.}\,pq=\frac{nfpq}{bb};\text{ ideoque}\\
+2\,\text{Arc.}\,Af-2\,\text{Arc.}\,pq=\frac{2nfpq}{bb}
+\end{gather*}
+At ex problemate praecedente habemus:
+\[ \text{Arc.}\,Af-\text{Arc.}\,fg=\frac{nffg}{bb} \]
+\page[25]{152}qua aequatione ab illa subtracta relinquitur:
+\[ \text{Arc.}\,Ag-2\,\text{Arc.}\,pq=\frac{2nfpq}{bb}-\frac{nffg}{bb} \]
+Quae differentia cum in nihilum abire debeat, habebimus:
+\[ 2nfpq=nffg\text{ et }2pq=fg. \]
+Pro $pq$ substituatur iste valor $\frac12fg$, et obtinebimus
+\[ b^4(pp+qq)=b^4ff+bbfg\surd(\g{f})(\m{f})+\tfrac14nf^4gg \]
+existente $g=\dfrac{2bbf\surd(\g{f})(\m{f})}{b^4-nf^4}$, vel potius pro $f$ introducatur valor ante inuentus:
+\[ f=\frac{b}{g\surd n}\surd(b-\surd(\g{g}))(b-\surd(\m{g})) \]
+vnde fit:
+\[ \surd(\g{f})(\m{f})=\frac{bb(\surd(\g{g})+\surd(\m{g}))}{gg\surd n}\surd(b-\surd(\g{g}))(b-\surd(\m{g})) \]
+Postea vero ambae abscissae $p$ et $q$ ex hac aequatione duplicata definiri poterunt:
+\[ pp\pm\sic{$2pp$}+qq=\frac{b^4ff\pm b^4fg+bbfg\surd(\g{f})(\m{f})+\frac14nf^4gg}{b^4} \]
+vel\note{Read $2pq$ for $2pp$.} sublata ista irrationalitate ob $bbfg\surd(\g{f})(\m{f})=\frac12gg(b^4-nf^4)$ habebimus:
+\begin{align*}
+p+q&=\frac{\surd(b^4ff+b^4fg+\frac12b^4gg-\frac14nf^4gg)}{bb}\\
+q-p&=\frac{\surd(b^4ff-b^4fg+\frac12b^4gg-\frac14nf^4gg)}{bb}
+\end{align*}
+vnde vtraque abscissa $p$ et $q$ seorsim facile assignatur.
+
+\head{Coroll.\ 1.}
+
+44. Si quantitatem subsidiariam $f$ penitus eliminemus, perueniemus ad has duas formulas:\page[26]{153}
+\begin{gather*}
+pp+qq=\frac{1}{4ngg}(b-\surd(\g{g}))(b-\surd(\m{g}))\text{ in}\\
+(5bb+3b\surd(\g{g})+3b\surd(\m{g})+\surd(\g{g})(\m{g}))\\
+2pq=\frac{b}{\sic{$n\surd$}}\surd(b-\surd(\g{g})\supplied{$)$}(b-\surd(\m{g})).
+\end{gather*}
+
+\head{Coroll.\ 2.}
+
+45. Si\note{In the last formula read $\frac{b}{\surd n}$.} arcus propositus $Ag$ sit semiperipheriae aequalis, ideoque $g=0$ et
+$\surd(\g{g})=-b$, et $\surd(\m{g})=b-\dfrac{ngg}{2b}$, fiet pro hoc casu:
+\[ pp+qq=bb\text{ et }2pq=bg=0 \]
+ideoque $p=0$ et $q=b$. Arcus scilicet $pq$ abibit in quadrantem $AB$, vt natura rei postulat.
+
+\head{Problema soluendum.}
+
+46. In\note{In the margin: Tab.~IV. Fig.~2.} quadrante elliptico $AB$, arcum assignare $pq$, qui praecise sit semissis arcus quadrantis $AB$.
+
+\figureplace{Tab.~IV, Fig.~2: the quadrant $ApqB$ with centre $C$, the tangent $AD$, the ordinates $Pp$, $Qq$, the radii $Cp$, $Cq$, and the tangent $Tp$ meeting $CA$ produced in $T$}
+
+\head{Solutio.}
+
+Ponantur ellipsis semiaxes $CA=a$, $CB=b$, sitque breuitatis gratia $\dfrac{bb-aa}{bb}=n$. Tum ad $A$ ducatur tangens, in eamque ex
+punctis quaesitis $p$ et $q$ demissa concipiantur perpendicula $pP$ et $qQ$, vocenturque $AP=p$ et $AQ=q$. Iam manifestum est, hoc
+problema esse casum praecedentis, quo punctum $g$ in $B$ assumitur, ita vt hoc sit $g=b$. Quo valore inducto formulae (§. 44.) praebebunt
+\begin{align*}
+pp+qq&=\frac{1-\surd(1-n)}{4n}(5bb\sic{${}-{}$}3bb\surd(1-n))\text{ et}\\
+2pq&=bb\surd\frac{1-\surd(1-n)}{n}.
+\end{align*}
+\page[27]{154}At\note{In the formula for $pp+qq$ read $5bb+3bb\surd(1-n)$, as §.~44 gives; the next formula has it right.} ob
+$n=\dfrac{bb-aa}{bb}$ est $\surd(1-n)=\dfrac ab$ et $\dfrac{1-\surd(1-n)}{n}=\dfrac{b}{b+a}$ vnde fiet:
+\[ pp+qq=\frac{bb(5b+3a)}{4(a+b)}\text{ et }2pq=\frac{bb\surd b}{\surd(a+b)} \]
+hincque:
+\begin{align*}
+q+p&=\tfrac12b\surd\frac{5b+3a+4\surd b(a+b)}{a+b}\\
+q-p&=\tfrac12b\surd\frac{5b+3a-4\surd b(a+b)}{a+b}
+\end{align*}
+ideoque ipsae abscissae erunt:
+\begin{align*}
+AP&=\tfrac14b\surd\frac{5b+3a+4\surd b(a+b)}{a+b}-\tfrac14b\surd\frac{5b+3a-4\surd b(a+b)}{a+b}\\
+AQ&=\tfrac14b\surd\frac{5b+3a+4\surd b(a+b)}{a+b}+\tfrac14b\surd\frac{5b+3a-4\surd b(a+b)}{a+b}
+\end{align*}
+qui ambo valores geometrice per circinum et regulam construi possunt.
+
+Haecque est solutio adaequata problematis in Actis Erud. Lipsiensibus propositi.
+
+\head{Coroll.\ 1.}
+
+47. Si distantiae binorum punctorum $p$ et $q$ a centro ellipsis desiderentur, notetur posita $AP=p$ fore $Cp=\surd(aa+npp)$, atque hinc
+colligitur fore
+\begin{align*}
+Cp&=\frac{\surd(5aa-2ab+5bb+(a-b)\surd(\sg)\supplied{$)$}}{2\surd2}\\
+Cq&=\frac{\supplied{$\surd$}(5aa-2ab+5bb+(b-a)\surd(\sg))}{2\surd2}.
+\end{align*}
+
+\head{Coroll.\ 2.}
+
+48. Ambae abscissae $p$ et $q$ etiam hoc modo ad constructionem fortasse aptius exprimi possunt, vt sit:
+\begin{align*}
+AP=p&=\frac{b\surd(5b+3a-\surd(\sg))}{2\surd2(a+b)}\\
+AQ=q&=\frac{b\surd(5b+3a+\surd(\sg))}{2\surd2(a+b)}.
+\end{align*}
+
+\head{\page[28]{155}Coroll.\ 3.}
+
+49. Si\note{In the denominators of §.~48 the second sign of root is to be taken over the whole product $2(a+b)$.} ad puncta $p$ et $q$
+tangentes ducantur ad occursum axis $CA$, magnitudo harum tangentium commode exprimitur. Reperietur enim
+\[ Tp=\frac{\surd(9aa+14ab+\sic{q}bb)-3a-b}{4} \]
+pro\note{Read $9bb$.} puncto autem $q$ erit eadem tangens $=\dfrac{\surd(\sg)+3a+b}{4}$.
+
+\head{Coroll.\ 4.}
+
+50. Concipiatur tangens $Tp$ ad alterum vsque axem $CB$ continuata, et concursus littera $\Theta$ notari, eritque permutatis literis $a$
+et $b$:
+\[ \Theta p=\frac{\surd(\sg)+a+3b}{4} \]
+ideoque $\Theta p-\sic{$Ap$}=a+b$.\note{Read $\Theta p-Tp$, as in §.~51.}
+
+\head{Coroll.\ 5.}
+
+51. Solutio igitur huius problematis ad hanc quaestionem mere geometricam reducitur:
+
+\textit{In\note{In the margin: Tab.~IV. Fig.~3.} quadrante elliptico $AB$ duo eiusmodi puncta} p \textit{et} q \textit{assignare, ita vt
+ad ea ductis tangentibus $Tp\Theta$, $tq\theta$ quoad axibus productis occurrant, sit pro vtroque}
+\[ \Theta p-Tp=CA+CB\text{ et }tq-\theta q=CA+CB \]
+\textit{seu vt differentia partium vtriusque tangentis aequalis sit semisummae axium principalium.}
+
+Hoc problemate constructo, puncta $p$ et $q$ simul ita sunt comparata, vt arcus interceptus $pq$ ad totum quadrantem $AB$ rationem teneat
+subduplam.
+
+\figureplace{Tab.~IV, Fig.~3: the quadrant $ApqB$ with centre $C$, the tangent at $p$ from $T$ on $CA$ produced to the axis $CB$ produced (that end is not lettered), and the tangent $tq\theta$ at $q$}
+
+\head{\page[29]{156}Scholion.}
+
+52. Demonstrato nunc Theoremate, solutoque Problemate, quae in Actis Erud. Lips. extant proposita, antequam huic inuestigationi finem
+imponam, problema adhuc multo difficilius pertractabo, quo in ellipsi arcus assignari iubetur, qui totius perimetri ellipseos sit triens.
+Quoniam enim facillime arcus assignatur, qui totius perimetri sit semissis, vel quadrans, vel ope problematis praecedentis etiam octans,
+haud parum notatu dignus videtur casus, quo triens postulatur, cuius solutio, etiamsi ob summam facilitatem, qua res de semissi et
+quadrante expeditur, non admodum difficilis videatur, tamen ad inuestigationes perquam prolixas et operosas deducitur, quas superare
+tentabo.
+
+\head{Problema 7.}
+
+53. Datum\note{In the margin: Tab.~IV. Fig.~1.} ellipsis arcum $Ah$, ad alterum axem principalem in $A$ terminatum, ita secare in duobus
+punctis $f$ et $g$, vt trium partium $Af$, $fg$ et $gh$ binae quaeuis quantitate geometrice assignabili discrepent.
+
+\head{Solutio.}
+
+Ex punctis $f$, $g$, $h$ ad rectam $AD$, quae ellipsin in $A$ tangit, demissis perpendiculis vocentur abscissae:
+\[ AF=f;\ AG=g;\text{ et }AH=h \]
+quarum haec $AH=h$ datur, illas vero duas $f$ et $g$ determinari oportet. Cum autem arcuum $Af$ et $fg$ differentia geometrica esse
+debeat, erit ex praecedentibus:
+\[ g=\frac{2bbf\surd(\g{f})(\m{f})}{b^4-nf^4} \]
+et $Af-fg=\dfrac{nffg}{bb}$.
+
+\page[30]{157}Deinde quia arcuum $Af$ et $gh$ differentia debet esse geometrica, erit per formulas superiores:
+\[ g=\frac{bbh\surd(\g{f})(\m{f})-bbf\surd(\g{h})(\m{h})}{b^4-nffhh} \]
+et $Af-gh=\dfrac{nfgh}{bb}$.
+
+Tum igitur quoque tertia differentia erit
+\[ fg-gh=\frac{nfg}{bb}(h-f). \]
+Quodsi iam ambo hi valores ipsius $g$ inter se aequentur, obtinebitur aequatio inter $f$ et $h$, per quam propterea abscissa $f$
+determinabitur, qua inuenta porro abscissa $g$ innotescit.
+
+\head{Coroll.\ 1.}
+
+54. Aequatis autem duobus valoribus ipsius $g$, eruetur:
+\begin{multline*}
+(b^4h-nf^4h-2b^4f+2nf^3hh)\surd(\g{f})(\m{f})\\
+=(b^4f-nf^5)\surd(\g{h})(\m{h})
+\end{multline*}
+quae, sumtis vtrinque quadratis, ad duodecimum gradum ascendit.
+
+\head{Coroll.\ 2.}
+
+55. Si sit $h=b$, seu arcus $Ah$ in $B$ terminetur, habebitur ista aequatio resoluenda:
+\[ b^5-nbf^4-2b^4f+2nbbf^3=0 \]
+seu
+\[ nf^4-2nbf^3+2b^3f-b^4=0. \]
+
+\head{Problema 8.}
+
+56. In\note{In the margin: Tab.~IV. Fig.~4.} ellipsi arcum $pq$ assignare, qui sit tertia pars totius perimetri ellipsis.
+
+\figureplace{Tab.~IV, Fig.~4: the whole ellipse $AB\alpha b$ (for the text's $\beta$ the plate has $b$) with centre $C$ and the tangent $AD$ at $A$ produced both ways; upon it the feet $F$, $P$ on the side of $B$ and $Q$, $G$ on the other, of the ordinates of $f$, $p$ and of two points both lettered $q$ (the one over $G$ is the $g$ of the text)}
+
+\head{\page[31]{158}Solutio.}
+
+Positis semiaxibus $CA=a$, $CB=b$, et breuitatis ergo $n=\dfrac{bb-aa}{bb}$, diuidatur primo tota peripheria ellipsis ita in punctis
+$f$ et $g$, vt partium $ABf$, $f\alpha g$, $g\beta A$ differentiae sint geometrice assignabiles. Statuantur his punctis $f$ et $g$
+abscissae respondentes $AF=f$ et $AG=-g$ quatenus haec in plagam oppositam cadit. Problema igitur praecedens ad hunc casum
+accommodabitur, si ob punctum $h$ in $A$ incidens ponatur $h=0$ et $\surd(\g{h})=+b$, quo facto habebimus:
+\[ g=\frac{2bbf\surd(\g{f})(\m{f})}{b^4-nf^4}\text{ et }g=-f \]
+sicque erit $AG=AF=f$: et ternae partes ellipsis ita different, vt sit:
+\[ f\alpha g-ABf=\frac{nf^3}{bb}\text{ et }ABf-A\beta g=0. \]
+Cum autem sit $g=-f$ erit:
+\[ 2bbf\surd(\g{f})(\m{f})=-(b^4-nf^4)f \]
+vnde quadratis sumtis elicitur:
+\[ nnf^8-6nb^4f^4+4(n+1)b^6ff-3b^8=0. \]
+Ad hanc aequationem resoluendam fingantur eius factores:
+\[ (nf^4+Pff+Q)(nf^4-Pff+R)=0 \]
+esseque oportet:
+\[ -6nb^4=n(Q+R)-PP;\ 4(n+1)b^6=P(R-Q);\ -3b^8=QR \]
+ex quibus fit:
+\[ R+Q=\frac{PP-6nb^4}{n};\ R-Q=\frac{4(n+1)b^6}{P} \]
+\page[32]{159}vnde valores ipsarum $Q$ et $R$ in postrema aequatione substituta praebent:
+\[ P^6-12nb^4P^4+48nnb^8P^2=16nn(n+1)^2b^{12} \]
+vbi commode euenit, vt subtrahendo vtrinque $64n^3b^{12}$ cubus relinquatur, cuius radice extracta fiet:
+\[ PP-4nb^4=2b^4\cu 2nn(1-n)^2 \]
+et
+\[ P=bb\surd(4n+2\cu 2nn(1-n)^2) \]
+Quo valore substituto, reperietur:
+\begin{align*}
+R+Q&=\frac{-2b^4(n-\cu 2nn(1-n)^2)}{n}\\
+R-Q&=\frac{2b^4\surd(4nn-2n\cu 2nn(1-n)^2+\cu 4n^4(1-n)^4)}{n}
+\end{align*}
+Deinde vero ipsa resolutio suppeditat:
+\[ ff=\frac{-P\pm\surd(PP-4nQ)}{2n}\text{ et }ff=\frac{+P\pm\surd(PP-4nR)}{2n} \]
+vnde, substitutis valoribus inuentis, obtinebitur:
+\begin{align*}
+\frac{2nff}{bb}&=-\surd(4n+2\cu 2nn(1-n)^2)\pm\surd(8n-2\cu 2nn(1-n)^2\\
+&\qquad{}+4\surd(4nn-2n\cu 2nn(1-n)^2+\cu 4n^4(1-n)^4))\\
+\frac{2nff}{bb}&=+\surd(4n+2\cu 2nn(1-n)^2)\pm\surd(8n-2\cu 2nn(1-n)^2\\
+&\qquad{}-4\surd(4nn-2n\cu 2nn(1-n)^2+\cu 4n^4(1-n)^4))
+\end{align*}
+ex his autem quaternis valoribus alii locum habere nequeunt, nisi qui $ff$ praebeant positiuum et minus quam $bb$.
+
+\noindent Inuento iam valore idoneo pro $f$, pro punctis quaesitis $p$ et $q$ ponantur abscissae $AP=p$ et $AQ=q$, ac statuatur:
+\[ 0=b^4(pp+qq-ff)-2bbpq\surd(\g{f})(\m{f})-nffppqq \]
+\page[33]{160}eritque $Af-pq=\dfrac{nfpq}{bb}$; hincque
+\begin{gather*}
+3Af-3pq=\frac{3nfpq}{bb}.\text{ Supra autem habebamus}\\
+fg-Af=\frac{nf^3}{bb}\\
+Ag-Af=0
+\end{gather*}
+quae tres aequationes additae dant:
+\[ Af+fg+gA-3pq=\frac{3nfpq+nf^3}{bb}. \]
+Quare vt arcus $pq$ praecise sit triens totius peripheriae, necesse est, vt sit $\sic{$3pq=ff$}$,\note{Read $3pq=-ff$, as the next
+equation has it.} seu $pq=-\frac13ff$, vnde fit:
+\[ pp+qq=ff-\frac{2ff}{3bb}\surd(\g{f})(\m{f})+\frac{nf^6}{9b^4} \]
+hincque porro:
+\[ qq\pm2pq+pp=ff\sic{${}+{}$}\tfrac23ff-\frac{2ff}{3bb}\surd(\g{f})(\m{f})+\frac{nf^6}{9b^4} \]
+Fiet\note{For the double sign on the left read $ff\mp\frac23ff$ on the right; the two values that follow are right.} ergo:
+\begin{align*}
+q-p&=\frac{f}{3bb}\surd(15b^4+nf^4-6bb\surd(\g{f})(\m{f}))\\
+q+p&=\frac{f}{3bb}\surd(3b^4+nf^4-6bb\surd(\g{f})(\m{f})\supplied{$)$}.
+\end{align*}
+Quia rectangulum $pq=-\frac13ff$ est negatiuum, patet binarum abscissarum $p$ et $q$ alteram esse positiuam, alteram negatiuam. Cum
+autem singulis abscissis bina curvae puncta respondeant, vtrum conueniat ex valoribus $\surd(\g{p})$ et $\surd(\g{q})$ siue sint
+positiui, siue negatiui, dignoscitur. Eorum autem signa ita comparata esse oportet, vt satisfiat huic formulae.
+\[ \surd(\g{q})=\frac{b^3\surd(\g{f})(\g{p})-bfp\surd(\m{f})(\m{p})}{b^4-nffpp}. \]
+
+\head{Casus $n=\frac12$}
+
+57. Prae ceteris hic casus $n=\frac12$, seu $bb=2aa$, est notatu dignus, quod hoc solo radicale cubicum
+\page[34]{161}rationale euadit.\note{Right, if $n=-1$ is counted as the same case: $2nn(1-n)^2=k^3$ leads to $yy=1+x^3$ with
+$y=1-2n$ and $x=-2n(1-n)/k$, whose only rational points give $n=\frac12$, $n=-1$ (the same ellipse with the axes exchanged), $n=2$ (an
+hyperbola) and $n=0$, $n=1$.} Erit scilicet $\cu 2nn(1-n)^2=\frac12$,
+et $P=bb\surd3$; vnde $R+Q=0$ et $R-Q=2b^4\surd3$; ideoque $Q=-b^4\surd3$, et $R=+b^4\surd3$. Cum iam sit
+\[ ff=-P\pm\surd(PP-2Q)\text{ et }ff=+P\pm\surd(PP-2R) \]
+erit
+\[ \frac{ff}{bb}=-\surd3\pm\supplied{$\surd$}(3+2\surd3)\text{ et }\frac{ff}{bb}=+\surd3\pm\surd(3-2\surd3) \]
+Horum quatuor valorum bini posteriores sunt imaginarii, priorum vero solus positiuus locum habet, ita vt sit:
+\[ ff=bb(-\surd3+\surd(3+2\surd3)),\text{ quia hinc }ff<bb. \]
+Cum porro punctum $f$ supra axem ellipsis $CB$ existat, erit
+\begin{align*}
+\surd(\g{f})&=-b\surd(1+\surd3-\surd(3+2\surd3))\text{ et}\\
+\surd(\m{f})&=\frac{b}{\surd2}\surd(2+\surd3-\surd(3+2\surd3))\text{ vnde}\\
+\surd(\g{f})(\m{f})&=\frac{-bb}{\surd2}\surd(8+5\surd3-(3+2\surd3)\surd(3+2\surd3))
+\end{align*}
+siue
+\[ \surd(\g{f})(\m{f})=-\tfrac12bb(\surd(9+6\surd3)-2-\surd3). \]
+Cum nunc sit $ff=bb(\surd(3+2\surd3)-\surd3)$, erit
+\begin{align*}
+2pq&=-\tfrac23bb(\surd(3+2\surd3)-\surd3)\text{ et}\\
+pp+qq&=+\tfrac23bb(3-\tfrac13\surd(9+6\surd3))
+\end{align*}
+ex quibus fit
+\begin{align*}
+(q+p)^2&=\tfrac23bb(+3+\surd3-\surd(3+2\surd3)-\tfrac13\surd(9+6\surd3))\\
+(q-p)^2&=\tfrac23bb(+3-\surd3+\surd(3+2\surd3)-\tfrac13\surd(9+6\surd3))
+\end{align*}
+et radicibus extractis
+\begin{align*}
+q+p&=\tfrac13b\surd(3+\surd3)(6-2\surd(3+2\surd3))\\
+q-p&=\tfrac13b\surd(3-\surd3)(6+2\surd(3+2\surd3))
+\end{align*}
+\page[35]{162}Hinc in fractionibus decimalibus erit
+\begin{gather*}
+ff=0,8104090bb;\quad f=0,9002272b\\
+\surd(\g{f})=-0,4354205b;\quad\surd(\m{f})=+0,7712300b\\
+2pq=-0,5402727bb;\quad(q+p)^2=0,4811342bb\\
+pp+qq=+1,0214069bb;\quad(q-p)^2=1,5616796bb\\
+q+p=0,6936383b,\quad p=0,9716548b\\
+p-q=\sic{$1,2496712b$};\quad q=-0,2780165b
+\end{gather*}
+quos\note{The last digits are not all exact: $\surd(\m{f})=0{,}7712299\,b$, $2pq=-0{,}5402726\,bb$, $pp+qq=1{,}0214068\,bb$,
+$(q-p)^2=1{,}5616794\,bb$, and, a slip in the extraction of the root, $p-q=1{,}2496717\,b$, whence $p=0{,}9716550\,b$ and
+$q=-0{,}2780167\,b$.} valores pro $p$ et $q$ figura propemodum refert: atque ex formula $\surd(\g{p})$ et $\surd(\g{q})$ inuoluente
+intelligitur, punctum $p$ infra axem $\beta B$, punctum $q$ vero supra eum capi debere.
+\end{document}
