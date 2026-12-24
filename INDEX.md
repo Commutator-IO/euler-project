@@ -60,6 +60,7 @@
 | [62](transcripts/E062/E062.tex) | De integratione aequationum differentialium altiorum graduum | Miscellanea Berolinensia 7 (1743) | 193–242 | Claude, 2026-12-24 | 27 | 0 |
 | [63](transcripts/E063/E063.tex) | Démonstration de la somme de cette suite 1 + 1/4 + 1/9 + 1/16 + … | Journal littéraire d'Allemagne 2 (1743), read in Stäckel's reprint (Bibl. Math. 8, 1907) | 115–127 | Opus 5.5, 2026-12-06 | 5 | 2 |
 | [64](transcripts/E064/E064.tex) | Leonhardus Eulerus mathematicus acutissimus ad auctorem | Johannis Bernoulli Opera omnia 4 (1742) | 389 | Opus 5.6, 2026-12-22 | 0 | 0 |
+| [67](transcripts/E067/E067.tex) | Beantwortung verschiedener Fragen über die Beschaffenheit, Bewegung und Würckung der Cometen | Berlin (1744) | 1–56 | Claude, 2026-12-24 | 9 | 0 |
 | [69](transcripts/E069/E069.tex) | De communicatione motus in collisione corporum sese non directe percutientium | Comm. Acad. Petrop. 9 (1744) | 50–76 | Opus 5.6, 2026-12-22 | 24 | 2 |
 | [70](transcripts/E070/E070.tex) | De constructione aequationum | Comm. Acad. Petrop. 9 (1744) | 85–97 | Opus 5.6, 2026-12-22 | 16 | 4 |
 | [71](transcripts/E071/E071.tex) | De fractionibus continuis dissertatio | Comm. Acad. Petrop. 9 (1744) | 98–137 | Opus 5.6, 2026-12-22 | 22 | 2 |
@@ -161,6 +162,7 @@
 | [182](transcripts/E182/E182.tex) | Lettre de M. Euler à M. Merain | Mémoires de l'académie des sciences de Berlin [6] (1750), 1752 | 520–532 | Claude (API), 2026-12-22 | 14 | 3 |
 | [183](transcripts/E183/E183.tex) | Part of a letter to the Rev. Mr. Caspar Wetstein, concerning the gradual approach of the Earth to the Sun | Phil. Trans. (1752) | 203–205 | Claude, 2026-12-22 | 0 | 0 |
 | [184](transcripts/E184/E184.tex) | Part of a Letter from Mr. Professor Euler to the Reverend Mr. Wetstein, concerning the Contraction of the Orbits of the Planets | Phil. Trans. 46 (1749–1750) | 356–359 | Claude, 2026-12-22 | 0 | 0 |
+| [185](transcripts/E185/E185.tex) | Praefatio Euleri ad opus Examen temporum mediorum secundum principia astronomica et chronologica institutum ab Henrico Guilielmo Clemm | Berlin (1752) | 6 pp. (unnumbered) | Claude, 2026-12-24 | 3 | 0 |
 | [188](transcripts/E188/E188.tex) | Methodus aequationes differentiales altiorum graduum integrandi ulterius promota | Novi Comm. Acad. Petrop. 3 (1753) | 3–35 | Claude, 2026-12-24 | 27 | 0 |
 | [189](transcripts/E189/E189.tex) | De serierum determinatione seu nova methodus inveniendi terminos generales serierum | Novi Comm. Acad. Petrop. 3 (1753) | 36–85 | Claude, 2026-12-24 | 35 | 2 |
 | [190](transcripts/E190/E190.tex) | Consideratio quarumdam serierum, quae singularibus proprietatibus sunt praeditae | Novi Comment. Acad. Petrop. 3 (1750/1), 1753 | 86–108 | Claude (API), 2026-12-22 | 18 | 12 |
