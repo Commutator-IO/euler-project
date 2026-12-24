@@ -241,9 +241,11 @@
 | [403](transcripts/E403/E403.tex) | Des Herrn Leonhard Eulers nothige Berechnung zur Einrichtung einer Witwencasse | Neues Hamburgisches Magazin 43 (1770) | 3–13 | Claude (API), 2026-12-22 | 5 | 4 |
 | [405](transcripts/E405/E405.tex) | Solutio problematis, quo duo quaeruntur numeri, quorum productum tam summa quam differentia eorum sive auctum sive minutum fiat quadratum | Novi Comm. Acad. Petrop. 15 (1771) | 29–50 | Opus 5.5, 2026-12-06 | 18 | 9 |
 | [406](transcripts/E406/E406.tex) | Observationes circa radices aequationum | Novi commentarii academiae scientiarum Petropolitanae 15 (1771) | 51–74 | Claude (API), 2026-12-22 | 14 | 2 |
+| [407](transcripts/E407/E407.tex) | Problema algebraicum ob affectiones prorsus singulares memorabile | Novi Comm. Acad. Petrop. 15 (1771) | 75–106 | Claude, 2026-12-24 | 26 | 0 |
 | [408](transcripts/E408/E408.tex) | De curva rectificabili in superficie sphaerica | Novi Comm. Acad. Petrop. 15 (1771) | 195–216 | Claude (API), 2026-12-22 | 13 | 1 |
 | [411](transcripts/E411/E411.tex) | De ictu glandium contra tabulam explosarum | Novi commentarii academiae scientiarum Petropolitanae 15 (1771) | 414–436 | Claude (API), 2026-12-22 | 10 | 1 |
 | [412](transcripts/E412/E412.tex) | Solution d'une question tres difficile dans le calcul des probabilités | Mémoires de l'académie des sciences de Berlin [25] (1771) | 285–302 | Claude (API), 2026-12-22 | 4 | 2 |
+| [419](transcripts/E419/E419.tex) | De solidis quorum superficiem in planum explicare licet | Novi Comm. Acad. Petrop. 16 (1772) | 3–34 | Claude, 2026-12-24 | 9 | 1 |
 | [422](transcripts/E422/E422.tex) | Problematis cuiusdam geometrici prorsus singularis evolutio | Novi Comm. Acad. Petrop. 16 (1772) | 140–159 | Claude (API), 2026-12-22 | 3 | 2 |
 | [423](transcripts/E423/E423.tex) | Considerationes cyclometricae |  | 160–170 | Claude (API), 2026-12-22 | 2 | 5 |
 | [428](transcripts/E428/E428.tex) | Observationes circa bina biquadrata, quorum summam in duo alia biquadrata resolvere liceat | Novi Comm. Acad. Petrop. 17 (1773) | 64–69 | Claude, 2026-12-22 | 5 | 0 |
