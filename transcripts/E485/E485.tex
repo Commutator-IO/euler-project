@@ -1,0 +1,2490 @@
+% Transcription — Leonhard Euler, E485, « Réponse à la question proposée par l'Académie royale des sciences de Paris, pour
+% l'année 1770 » (inner title: « Théorie de la Lune »), Recueil des pièces qui ont remporté les prix de l'Académie royale des
+% sciences 9 (1777), pp. 1–94. The Euler Archive page gives no place in the Opera Omnia; none is stated here.
+% From a scan of the original printing: archive.org, recueildespces09piec (Natural History Museum Library, London; found by its
+% identifier, not by its title), leaves 363–456 = pp. 1–94, complete (archives/E485-ia.pdf, PDF p. n = p. n); images
+% CC BY-NC 3.0, the work itself public domain.
+% Pass: Claude, 2026-12-24 — first pass, unchecked against the scan by a human.
+% Normalised: long s; the cursive beta, the two forms of italic z, the forms of delta; decimals without the space after the comma;
+% words broken across lines and pages joined; worn or turned letters (n for u, f for long s, v for y in small type) read
+% silently where the sense is certain. Running heads, signatures, catchwords and vignettes left out. The arrangement of the
+% lines of the equations is kept, mostly.
+% The letter v stands in the print both for the eccentricity of the Earth's orbit (here \ecc) and for a value of y; both print as v.
+% Parentheses not closed or not opened (pp. 69, 70, 72, 77, 91, 92) are left as they stand, without a mark each time; so is
+% epsilon for the coefficient E in Sect. 3, §§ XIV–XVIII.
+% Otherwise as printed: the spelling and accents are uneven (déja, premiere / première, coefficient / coëfficient).
+% Checked by computation:
+%  - Section 1: the equations derived again by hand from the attractions of Earth and Sun;
+%  - m, n, l, lambda, mu from the mean motions printed;
+%  - Sections 2–6: the coefficients of the equations recomputed and the linear equations solved again numerically;
+%  - the final table, pp. 90–93, compared term by term with the results of the sections.
+%  Differences are given in the notes.
+% Second reading: every page compared again with its reopened image, text and formulas.
+% Not checked: the Opera Omnia text; the figures taken from the astronomical tables; the comparison with observations.
+% Slips that seem Euler's own or his calculators':
+%  - from p. 11 on: the term 3az cos p of the equation for z has the wrong sign; hence p. 75, 0,1803 and 0,0656 for
+%    0,1635 and 0,0595;
+%  - p. 41: his two equations give n = 13,25426, not 13,28473: the motion of the apogee in 30 days is 3° 23' 23'', within
+%    about 3' of the tables, not 51' 9'' too small;
+%  - p. 46: coefficients of the angle 2p-2q, hence p. 47, d^I and delta^I; pp. 49–51: some terms in c^3;
+%  - p. 54: coefficient of xx in the tangent of the latitude, 2 for 1;
+%  - p. 59: terms with B taken with the opposite sign (B is negative);
+%  - p. 63: a^II put with the sign + in two equations; b^II, beta^II should be 0,01875, -0,02088;
+%  - p. 86: the constants of nos. X and XII, terms doubled; hence e^I, e^II, epsilon^I, epsilon^II;
+%  - p. 88: signs of D' and E', hence A'; carried into the final value of Z/a, p. 93.
+% Misprints kept with sic, with a note where not plain: pp. 4–7, 9–18, 23, 24, 26, 27, 29–31, 34, 35, 39–41, 43–45, 47–50, 55,
+% 57–60, 62, 63, 68, 70, 74–81, 83–88, 90–93.
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\babelprovide[import]{french}
+\enestrom{485}
+\worktitle{Réponse à la question proposée par l'Académie royale des sciences de Paris, pour l'année 1770}
+\source{Recueil des pièces qui ont remporté les prix de l'Académie royale des sciences 9 (1777)}
+\pages{1}{94}
+\newcommand{\head}[1]{\par\medskip\begin{center}{\large #1}\end{center}\par}
+\newif\ifkeep \keepfalse % set after a heading: no page break wanted before the next one
+\newcommand{\room}[1]{\par\ifkeep\else\vskip0pt plus #1\baselineskip\penalty-200\vskip0pt plus -#1\baselineskip\fi}
+\newcommand{\art}[2]{\room{9}\global\keeptrue\medskip{\centering\rule{.8\linewidth}{.4pt}\par}\nopagebreak\begin{center}{\large #1}\\[4pt]\textit{#2}\end{center}\par}
+\newcommand{\sect}[1]{\room{4}\global\keepfalse\begin{center}#1\end{center}}
+\newcommand{\Cos}{\mathop{\mathit{cos.}}\nolimits}
+\newcommand{\Sin}{\mathop{\mathit{sin.}}\nolimits}
+\newcommand{\Tang}{\mathop{\mathit{tang.}}\nolimits}
+\newcommand{\ecc}{v} % the eccentricity of the Earth's orbit, printed with the same letter as the distance v
+\newcommand{\notetext}[1]{\footnotetext{\textit{#1}}} % text of a \note whose mark stands inside a display
+\raggedbottom\vfuzz=1pt
+\setlength{\jot}{5pt}
+\allowdisplaybreaks
+\emergencystretch=2.5em
+\begin{document}
+\selectlanguage{french}
+\page[1]{1}
+\begin{center}
+{\LARGE RÉPONSE}\\[6pt]
+{\large\textsc{A la} Question proposée par l'\textsc{Académie Royale des Sciences} de Paris, pour l'année 1770.}
+\end{center}
+
+\begin{center}\begin{minipage}{.85\linewidth}
+\textit{Perfectionner les methodes sur lesquelles est fondée la théorie de la Lune, de fixer par ce moyen celles des équations de ce
+Satellite, qui sont encore incertaines, \& d'examiner en particulier si l'on peut rendre raison, par cette théorie de l'équation
+séculaire du mouvement de la Lune.}
+\end{minipage}\end{center}
+
+\page[2]{2}\figureplace{woodcut, alone on this page: the line $SA$ with the feet $Q$ and $P$; the line $STB$ with the point $x$; the line $TC$ with
+the point $X$; $L$ joined to $S$, $T$, $x$, $X$, $P$ and to ☾; ☾ joined to $S$ and $T$ by dotted lines; $TQ$ and $LP$ perpendicular to
+$SA$; the angle $BTC$ is marked $p$.}
+
+\page[3]{3}
+\begin{center}
+{\LARGE THÉORIE}\\[4pt]
+{\Large\textit{DE LA LUNE.}}\\[8pt]
+{\small Errantemque canit Lunam. \textit{Virg.}}\\[10pt]
+{\large PREMIÈRE SECTION}\\[3pt]
+\textit{Des formules différentielles qui déterminent le mouvement de la Lune.}
+\end{center}
+
+\art{ARTICLE PREMIER.}{Des formules tirées immédiatement de l'action du Soleil \& de la Terre.}
+
+\sect{\S. I.}
+
+\noindent\textsc{Que} le plan de l'écliptique soit représenté par celui de la planche: soit $S$ le centre du Soleil considéré en repos, \&
+$SA$ une ligne fixe tirée vers l'équinoxe du printems. Qu'à un temps proposé, la Terre se trouve en $T$ \& la Lune hors du plan de
+l'écliptique en ☾; d'où l'on baisse sur ce plan la perpendiculaire ☾$L$. Enfin ayant mené \page[4]{4}les droites $LS$, $ST$, $TL$, $S$☾ \&
+$T$☾, qu'on tire sur $SA$ les perpendiculaires $TQ$ \& $LP$.
+
+\sect{II.}
+
+Cela posé, qu'on nomme $ST=u$: l'angle $AST=\varphi$; la distance $SL=v$; \& $TL=\omega$; ensuite les trois coordonnées pour le lieu de la
+Lune: $SP=X$, $PL=Y$, $L☾=Z$; \& on aura $SQ=u\Cos\varphi$; $QT=u\Sin\varphi$; \& les distances $S☾=\surd(vv+ZZ)$;
+$T☾=\surd(\omega\omega+ZZ)$. D'où exprimant les masses du Soleil \& de la Terre par $S$ \& $T$, les forces dont la Lune est sollicitée, seront
+\[\text{Selon }☾S=\frac{S}{vv+ZZ}\text{ \& selon }☾T=\frac{T}{\omega\omega+ZZ}\]
+qu'on décomposera aisément suivant les directions de nos trois coordonnées.
+
+\sect{III.}
+
+Que $t$ marque un angle proportionnel au temps pour lequel nous prendrons dans la suite l'anomalie moyenne du Soleil, \& prenant le
+différentiel $dt$ pour constant, les principes de Méchanique nous fournissent ces trois équations.
+\begin{align*}
+1.\ \frac{ddX}{dt^2}&=-\frac{S.X}{(vv+ZZ)^{\frac32}}-\frac{T.(X-u\Cos\varphi)}{(\omega\omega+ZZ)^{\frac32}}:\\
+2.\ \frac{ddY}{dt^2}&=-\frac{S.Y}{(vv+ZZ)^{\frac32}}-\frac{T.(Y-u\Sin\varphi)}{(\omega\omega+ZZ)^{\frac32}}:\\
+3.\ \frac{ddZ}{dt^2}&=-\frac{S.Z}{(vv+ZZ)^{\frac32}}-\frac{T.Z}{(\omega\omega+ZZ)^{\frac32}}:
+\end{align*}
+
+\sect{IV.}
+
+Nous poserons dans \sic{le} suite la distance moyenne de la Terre au Soleil $=1$, \& puisque $t$ marque l'anomalie \page[5]{5}moyenne du
+Soleil, on sait, par la théorie du mouvement des Planètes que la lettre $S$ sera aussi exprimée par l'unité, ou $S=1$. De-là on sait aussi
+que posant l'excentricité de l'orbite de la Terre $=\ecc$,\note{The print uses one and the same italic v for the eccentricity, here,
+and for the distance SL. The two are told apart by the sense.} dont la valeur est: $\ecc=0{,}01676$. On aura $u=1+\ecc\Cos t$ \&
+$\dfrac{d\varphi}{dt}=1-2\ecc\Cos t$. Ces valeurs seront suffisantes pour notre dessein, \& on pourra hardiment négliger les termes où la
+lettre $\ecc$ auroit deux \& plusieurs dimensions.
+
+\sect{V.}
+
+Puisque la distance $v$ est \sic{extrêment} grande, par rapport à l'ordonnée $Z$, \& à plus forte raison $vv$ à l'égard de $ZZ$, il sera permis
+de négliger dans la formule $vv+ZZ$ le terme $ZZ$. Cela remarqué, nos trois équations prendront les formes suivantes.
+\begin{align*}
+1.\ -\frac{ddX}{dt^2}-\frac{X}{v^3}&=\frac{T.(X-u\Cos\varphi)}{(\omega\omega+ZZ)^{\frac32}}:\\
+2.\ -\frac{ddY}{dt^2}-\frac{Y}{v^3}&=\frac{T.(Y-u\Sin\varphi)}{(\omega\omega+ZZ)^{\frac32}};\\
+3.\ -\frac{ddZ}{dt^2}-\frac{Z}{v^3}&=\frac{T.Z}{(\omega\omega+ZZ)^{\frac32}}
+\end{align*}
+
+\art{ARTICLE II.}{Réduction de ces formules à d'autres coordonnées qui se rapportent au lieu de la Terre.}
+
+\sect{VI.}
+
+\textsc{Ayant} prolongé la ligne $ST$ en $B$, de sorte que $B$ marque l'opposition du Soleil vu de la Terre, qu'on y tire la perpendiculaire
+$Lx$, \& qu'on pose les trois coordonnées $Tx=x$; $xL=y$ \& $L☾=Z=z$, \& nous aurons $vv=(u+x)^2+yy$; $\omega\omega=xx+yy$. De-là puisque
+$x$ \& $y$ \page[6]{6}sont très-petites par rapport à $u$, à cause de $vv=uu+2ux+xx+yy$, nous aurons, en négligeant les termes où $x$ \& $y$
+auroient plus de deux dimensions $\dfrac1{v^3}=\dfrac1{u^3}-\dfrac{3x}{u^4}+\dfrac{6xx}{u^5}-\dfrac{3yy}{2u^5}$. Ou l'on pourra même
+rejetter les termes $xx$ \& $yy$, à moins qu'il ne s'agisse de déterminer les inégalités de la Lune qui dépendent de la parallaxe du Soleil.
+
+\sect{VII.}
+
+Maintenant pour réduire les coordonnées précédentes à celle-ci, il est évident qu'on aura $X=(u+x)\Cos\varphi-y\Sin\varphi$, \&
+$Y=y\Cos\varphi+(u+x)\Sin\varphi$; d'où l'on pourroit calculer les valeurs de $dX$, $dY$, $ddX$ \& $ddY$; mais comme cela nous méneroit à
+des calculs trop embarrassés, nous commencerons à substituer à la place des deux premières équations, les deux suivantes:\\
+$I\times\Cos\varphi+II\times\Sin\varphi$ \& $II\Cos\varphi-I\times\Sin\varphi$ qui seront
+\begin{align*}
+1.\ &-\frac{ddX.\Cos\varphi\mathbin{\sic{-}}ddY.\Sin\varphi}{dt^2}-\frac{X.\Cos\varphi\mathbin{\sic{-}}Y.\Sin\varphi}{v^3}
+=\frac{T.(X\Cos\varphi+Y.\Sin\varphi-u)}{(\omega\omega+ZZ)^{\frac32}}\footnotemark\\
+2.\ &-\frac{ddY.\Cos\varphi\mathbin{\sic{+}}ddX.\Sin\varphi}{dt^2}-\frac{Y.\Cos\varphi\mathbin{\sic{+}}X.\Sin\varphi}{v^3}
+=\frac{T.(Y.\Cos\varphi-X.\Sin\varphi)}{(\omega\omega+ZZ)^{\frac32}}:
+\end{align*}
+\notetext{The four signs marked are inverted in the print (perhaps a habit of notation, the minus before the fraction being taken as acting on
+the first term only): the combinations announced give \(ddX.\Cos\varphi+ddY.\Sin\varphi\) and \(ddY.\Cos\varphi-ddX.\Sin\varphi\), and
+likewise with X and Y.}
+Auxquelles on doit toujours joindre la troisième,
+\[3.\ -\frac{ddZ}{dt^2}-\frac{Z}{v^3}=\frac{T.Z.}{(\omega\omega+ZZ)^{\frac32}}.\]
+
+\sect{VIII.}
+
+Pour faire le plus succinctement les substitutions nécessaires, tirons d'abord des valeurs de $X$ \& $Y$ les rapports suivans:
+$X.\Cos\varphi+Y.\Sin\varphi=u+x$, $Y.\Cos\varphi-X.\Sin\varphi=y$: différentions ces formules, \& nous obtiendrons\\
+$dX.\Cos\varphi+dY.\Sin\varphi+d\varphi(Y.\Cos\varphi-X.\Sin\varphi)=du+dx$ \page[7]{7}par conséquent\\
+$dX.\Cos\varphi+dY.\Sin\varphi=du+dx-yd\varphi$\\
+\& de la même manière\\
+$dY.\Cos\varphi-dX.\Sin\varphi=dy+(u+x)d\varphi$\\
+Ces formules étant encore une fois différentiées, fourniront
+\begin{align*}
+ddX.\Cos\varphi+ddY.\Sin\varphi&=ddu+ddx-ydd.\varphi-2dyd\varphi-(u+x)d\varphi^2\ \&\\
+ddY.\Cos\varphi-ddX.\Sin\varphi&=ddy+(u+x)dd\varphi+2dud\varphi+2dxd\varphi-yd\varphi^2.
+\end{align*}
+
+\sect{IX.}
+
+On voit que par cette réduction, les $\Sin\varphi$ \& $\Cos\varphi$ s'en vont par tout du calcul, \& maintenant nos trois équations
+fondamentales seront:
+\begin{align*}
+1.\ &-\frac{ddx}{dt^2}+\frac{2dyd\varphi}{dt^2}+\frac{ydd\varphi}{dt^2}+\frac{xd\varphi^2}{dt^2}-\frac{ddu}{dt^2}+\frac{ud\varphi^2}{dt^2}
+-\frac{u\mathbin{\sic{-}}x}{v^3}\\
+&=Tx.(\omega\omega+ZZ)^{-\frac32}\\
+2.\ &-\frac{ddy}{dt^2}\mathbin{\sic{+}}\frac{2dxd\varphi}{dt^2}-\frac{xdd\varphi}{dt^2}+\frac{yd\varphi^2}{dt^2}-\frac{udd\varphi}{dt^2}
+-\frac{2dud\varphi}{dt^2}-\frac{y}{v^3}\\
+&=Ty.(\omega\omega+ZZ)^{-\frac32}\\
+3.\ &-\frac{ddZ}{dt^2}-\frac{Z}{v^3}=TZ.(\omega\omega+ZZ)^{-\frac32}
+\end{align*}
+Ce sont\note{In the first equation $u+x$ is meant, in the second $-2dxd\varphi$, as the formulas of \S.~VIII give and as \S.~X has them.} donc
+nos équations rapportées aux trois coordonnées $x$, $y$ \& $Z$.
+
+\sect{X.}
+
+Avant que de passer plus loin, substituons ici au lieu de $\dfrac1{v^3}$ la valeur donnée ci-dessus (\S. VI), \& rejettons toujours les
+termes où $x$ \& $y$ auroient plus de deux dimensions: alors nos trois équations prendront les formes qui suivent.
+\page[8]{8}
+\begin{align*}
+1.\ &-\frac{ddx}{dt^2}+\frac{2dyd\varphi}{dt^2}+\frac{ydd\varphi}{dt^2}+\frac{xd\varphi^2}{dt^2}-\frac{ddu}{dt^2}+\frac{ud\varphi^2}{dt^2}
+-\frac1{uu}+\frac{2x}{u^3}\\
+&-\frac{3xx}{u^4}+\frac{3yy}{2u^4}=Tx.(\omega\omega+ZZ)^{-\frac32};\\
+2.\ &-\frac{ddy}{dt^2}-\frac{2dxd\varphi}{dt^2}+\frac{yd\varphi^2}{dt^2}-\frac{xdd\varphi}{dt^2}-\frac{udd\varphi}{dt^2}
+-\frac{2dud\varphi}{dt^2}-\frac{y}{u^3}\\
+&+\frac{3xy}{u^4}=Ty.(\omega\omega+ZZ)^{-\frac32};\\
+3.\ &-\frac{ddZ}{dt^2}-\frac{Z}{u^3}+\frac{3xZ}{u^4}=TZ.(\omega\omega+ZZ)^{-\frac32}.
+\end{align*}
+
+\art{ARTICLE III.}{Réduction ultérieure de ces formules à des coordonnées, qui se rapportent à la distance moyenne de la Lune au Soleil.}
+
+\sect{XI.}
+
+\textsc{Comme} l'angle $BTL$ marque la véritable élongation de la Lune à l'opposition du Soleil $B$ sur l'écliptique, soit $p$ l'élongation
+moyenne de la Lune au même terme $B$, \& tirons la droite $TC$, ensorte que l'angle $BTC$ soit $=p$. Qu'on abaisse sur cette $TC$ de $L$ la
+perpendiculaire $LX$, \& qu'on nomme les trois coordonnées $TX=X$; $XL=Y$; $L☾=z=Z$, auxquelles il s'agit de réduire nos trois équations
+différentio-différentielles. Pour cet effet, remarquons que le rapport de $dp$ à $dt$ est donné par les Tables Astronomiques, d'où prenant un
+intervalle de 30 jours, on trouve
+$\dfrac{dp}{dt}=\dfrac{12^{\text{s}}\ 5°\ 43'\ 21''.\,1}{0^{\text{s}}\ 29°\ 34'\ 4''.\,5}$, ou
+$\dfrac{dp}{dt}=\dfrac{1316601.\,1}{106444.\,5}=12{,}3688974$. Je poserai, pour abréger, $dp=mdt$, desorte que $m=12{,}3688974$.
+
+\page[9]{9}\sect{XII.}
+
+Ces nouvelles coordonnées tiennent aux précédentes les \sic{rappports} suivans:\\
+$x=X\Cos p-Y\Sin p$; $y=Y\Cos p+X\Sin p$\\
+\& réciproquement,\\
+$x\Cos p+y\Sin p=X$; $y\Cos p-x\Sin p=Y$.
+
+Il sera bon d'avertir ici, qu'il ne faut pas confondre ces lettres majuscules $X$ \& $Y$ avec celles dont je me suis servi au premier
+article, \& que je regarde comme entièrement oubliées.
+
+\sect{XIII.}
+
+Pour éviter les calculs trop prolixes, je transformerai encore les deux premières équations du \S. X en d'autres, par ces combinaisons,\\
+$I.\Cos p+II.\Sin p$ \& $II.\Cos p-I.\Sin p$;\\
+dont la première donnera:
+\begin{align*}
+&-\frac{ddx\Cos p\mathbin{\sic{-}}ddy\Sin p}{dt^2}+\frac{2d\varphi(dy\Cos p-dx\Sin p)}{dt^2}+\frac{dd\varphi(y\Cos p-x\Sin p)}{dt^2}\\
+&+\frac{d\varphi^2(x\Cos p+y\Sin p)}{dt^2}-\frac{ddu\Cos p}{dt^2}-\frac{udd\varphi\Sin p}{dt^2}+\frac{ud\varphi^2\Cos p}{dt^2}\\
+&-\frac{2dud\varphi\Sin p}{dt^2}-\frac{\Cos p}{uu}+\frac{2x\Cos p}{u^3}-\frac{y\Sin p}{u^3}+\frac{3yy\Cos p}{2u^4}\\
+&+\frac{3xy\Sin p}{u^4}\mathbin{\sic{+}}\frac{3xx\Cos p}{u^4}=\frac{T(x\Cos p+y\Sin p)}{(\omega\omega+ZZ)^{\frac32}}
+\end{align*}
+\& la seconde donnera\note{In the first formula $ddx\Cos p+ddy\Sin p$ and $-3xx\Cos p$ are meant; in the second $ddy\Cos p-ddx\Sin p$, and
+the denominator on the right is $(\omega\omega+ZZ)^{3/2}$. The formulas of \S.~XV are right in all this.}
+\begin{align*}
+&-\frac{ddy\Cos p\mathbin{\sic{+}}ddx\Sin p}{dt^2}-\frac{2d\varphi(dx\Cos p+dy\Sin p)}{dt^2}-\frac{dd\varphi(x\Cos p+y\Sin p)}{dt^2}\\
+&+\frac{d\varphi^2(y\Cos p-x\Sin p)}{dt^2}-\frac{udd\varphi\Cos p}{dt^2}+\frac{ddu\Sin p}{dt^2}-\frac{2dud\varphi\Cos p}{dt^2}\\
+&-\frac{ud\varphi^2\Sin p}{dt^2}+\frac{\Sin p}{uu}-\frac{y\Cos p}{u^3}-\frac{2x\Sin p}{u^3}-\frac{3yy\Sin p}{2u^4}+\frac{3xy\Cos p}{u^4}\\
+&+\frac{3xx\Sin p}{u^4}=\frac{T(y\Cos p-x\Sin p)}{\sic{u^4}}.
+\end{align*}
+
+\page[10]{10}\sect{XIV.}
+
+A présent il ne sera plus difficile de faire les substitutions; car comme $x\Cos p+y\Sin p=X$; $y\Cos p-x\Sin p=Y$; nous en tirerons, en
+différentiant,\\
+$dx\Cos p+dy\Sin p=dX-Ydp$;\\
+$dy\Cos p-dx\Sin p=dY+Xdp$: ensuite\\
+$ddx\Cos p+ddy\Sin p=ddX\mathbin{\sic{+}}2dYdp-Xdp^2$;\note{Read $-2dYdp$; the equation of \S.~XV has it right.}\\
+$ddy\Cos p-ddx\Sin p=ddY+2dXdp-Ydp^2$.
+
+\sect{XV.}
+
+A l'aide de ces réductions, \& à cause de $dp=mdt$, notre première équation deviendra, après avoir arrangé tous les termes selon les $X$ \&
+$Y$:
+\begin{align*}
+1.\ &-\frac{ddX}{dt^2}+\frac{2dY}{dt}\left(m+\frac{d\varphi}{dt}\right)+X\Bigl(mm+\frac{2md\varphi}{dt}+\frac{d\varphi^2}{dt^2}\\
+&+\frac{2\Cos p^2-\Sin p^2}{u^3}\Bigr)+Y\left(\frac{dd\varphi}{dt^2}-\frac{3\Sin p.\Cos p}{u^3}\right)+\frac{3XX\Cos p}{u^4}\\
+&(\tfrac32\Sin p^2-\Cos p^2)+\frac{3XY\Sin p}{u^4}(4\Cos p^2-\Sin p^2)+\frac{3YY\Cos p}{u^4}\\
+&(\tfrac12\Cos p^2-2\Sin p^2)-\frac{\Cos p}{uu}-\frac{ddu\Cos p}{dt^2}+\frac{ud\varphi^2\Cos p}{dt^2}-\frac{udd\varphi\Sin p}{dt^2}\\
+&-\frac{2dud\varphi\Sin p}{dt^2}=T.X(\omega\omega+ZZ)^{-\frac32}.
+\end{align*}
+
+De la même manière, nous trouverons la seconde équation.
+\begin{align*}
+2.\ &-\frac{ddY}{dt^2}-\frac{2dX}{dt}\left(m+\frac{d\varphi}{dt}\right)+Y\Bigl(mm+\frac{2md\varphi}{dt}+\frac{d\varphi^2}{dt^2}\\
+&+\frac{2\Sin p^2-\Cos p^2}{u^3}\Bigr)-X\left(\frac{dd\varphi}{dt^2}+\frac{3\Sin p.\Cos p}{u^3}\right)+\frac{3YY\Sin p}{u^4}\\
+&(\Sin p^2-\tfrac32\Cos p^2)+\frac{3XY\Cos p}{u^4}(\Cos p^2-4\Sin p^2)+\frac{3XX\Sin p}{u^4}
+\end{align*}
+\page[11]{11}
+\begin{align*}
+&(2\Cos p^2-\tfrac12\Sin p^2)+\frac{\Sin p}{uu}-\frac{udd\varphi\Cos p}{dt^2}-\frac{2dud\varphi\Cos p}{dt^2}+\frac{ddu\Sin p}{dt^2}\\
+&-\frac{ud\varphi^2\Sin p}{dt^2}=T.Y(\omega\omega+ZZ)^{-\frac32}
+\end{align*}
+
+Et la troisième équation sera\note{The two terms divided by $u^4$ have the wrong sign, here and in \S\S.~XVII, XVIII: as $x=X\Cos p-Y\Sin p$,
+the term $+\frac{3xZ}{u^4}$ of \S.~X gives $+\frac{3XZ\Cos p}{u^4}-\frac{3YZ\Sin p}{u^4}$. As it comes three times this is a slip of the
+author rather than of the printer.}
+\[3.\ -\frac{ddZ}{dt^2}-\frac{Z}{u^3}\mathbin{\sic{-}}\frac{3XZ\Cos p}{u^4}\mathbin{\sic{+}}\frac{3YZ\Sin p}{u^4}
+=T.Z(\omega\omega+ZZ)^{-\frac32}.\]
+
+\art{ARTICLE IV.}{Troisième réduction de ces formules, en les appliquant à la question proposée.}
+
+\sect{XVI.}
+
+\textsc{Nos} équations différentio-différentielles deviendront beaucoup plus simples, si l'on a égard à la théorie du Soleil, par laquelle on
+sait que \textit{I.}~$\dfrac{udd\varphi+2dud\varphi}{dt^2}=0$; \textit{II.}~$\dfrac{ddu-ud\varphi^2}{dt^2}=-\dfrac1{uu}$, \& de là
+$uud\varphi=dt$ ou $\dfrac{d\varphi}{dt}=\dfrac1{uu}$ \& $\dfrac{dd\varphi}{dt^2}=\dfrac{d.\,\frac1{uu}}{dt}$. Car en substituant ces
+relations dans les formules trouvées, tous les termes où il n'y a ni $X$ ni $Y$ se détruiront.
+
+\sect{XVII.}
+
+Nous obtiendrons de là les équations suivantes:
+\begin{align*}
+1.\ &-\frac{ddX}{dt^2}+\frac{2dY}{dt}\left(m+\frac1{uu}\right)+X\Bigl(mm+\frac{2m}{uu}+\frac1{u^4}\\
+&+\frac{2\Cos p^2-\Sin p^2}{u^3}\Bigr)+Y\left(\frac{d.\,\frac1{uu}}{dt}-\frac{3\Sin p\Cos p}{u^3}\right)+\frac{3XX\Cos p}{u^4}
+\end{align*}
+\page[12]{12}
+\begin{align*}
+&(\tfrac32\Sin p^2-\Cos p^2)+\frac{3XY\Sin p}{u^4}(4\Cos p^2-\Sin p^2)+\frac{3YY\Cos p}{u^4}\\
+&(\tfrac12\Cos p^2-2\Sin p^2)=TX(\omega\omega+ZZ)^{-\frac32}\\
+2.\ &-\frac{ddY}{dt^2}-\frac{2dX}{dt}\left(m+\frac1{uu}\right)+Y\Bigl(mm+\frac{2m}{uu}+\frac1{u^4}\\
+&+\frac{2\Sin p^2-\Cos p^2}{u^3}\Bigr)-X\left(\frac{d.\,\frac1{uu}}{dt}+\frac{3\Sin p\Cos p}{u^3}\right)+\frac{3YY\Sin p}{u^4}\\
+&(\Sin p^2-\tfrac32\Cos p^2)+\frac{3XY\Cos p}{u^4}(\Cos p^2-4\Sin p^2)+\frac{3XX\Sin p}{u^4}\\
+&(2\Cos p^2-\tfrac12\Sin p^2)=T.\sic{Z}(\omega\omega+ZZ)^{-\frac32}\footnotemark\\
+3.\ &-\frac{ddZ}{dt^2}-\frac{Z}{u^3}\mathbin{\sic{-}}\frac{3Z(X\Cos p-Y\Sin p)}{u^4}=T.Z(\omega\omega+ZZ)^{-\frac32}
+\end{align*}
+\notetext{Read T.Y. For the sign in the third equation see the note to \S.~XV.}
+
+\sect{XVIII.}
+
+En substituant les sinus \& cosinus des angles multiples à la place des produits des sinus \& cosinus de l'angle simple $p$, ces trois
+équations différentio-différentielles prendront ces formes.
+\[1.\ \left.\begin{aligned}
+&-\frac{ddX}{dt^2}+\frac{2dY}{dt}\left(m+\frac1{uu}\right)+X\Bigl(mm+\frac{2m}{uu}\\
+&+\frac1{u^4}+\frac{1+3\Cos2p}{2u^3}\Bigr)+Y\left(\frac{d.\,\frac1{uu}}{dt}-\frac{3\Sin2p}{2u^3}\right)\\
+&-\frac{XX(9\Cos p+15\Cos3p)}{8u^4}+\frac{XY(3\Sin p+15\Sin3p)}{4u^4}\\
+&-\frac{YY(3\Cos p-15\Cos3p)}{8u^4}-T.X(XX+YY+ZZ)^{-\frac32}
+\end{aligned}\right\}=0.\]
+\[2.\ \left.\begin{aligned}
+&-\frac{ddY}{dt^2}-\frac{2dX}{dt}\left(m+\frac1{uu}\right)+Y\Bigl(mm+\frac{2m}{uu}\\
+&+\frac1{u^4}+\frac{1-3\Cos2p}{2u^3}\Bigr)-X\left(\frac{d.\,\frac1{uu}}{dt}+\frac{3\Sin2p}{2u^3}\right)\\
+&+\frac{YY(9\Sin p-15\Sin3p)}{8u^4}-\frac{XY(3\Cos p-15\Cos3p)}{4u^4}\\
+&+\frac{XX(3\Sin p+15\Sin3p)}{8u^4}-T.Y(XX+YY+ZZ)^{-\frac32}
+\end{aligned}\right\}=0.\]
+\page[13]{13}
+\[3.\ \left.\begin{aligned}
+&-\frac{ddZ}{dt^2}-\frac{Z}{u^3}\mathbin{\sic{-}}\frac{3ZX\Cos p}{u^4}\mathbin{\sic{+}}\frac{3ZY\Sin p}{u^4}\\
+&-T.Z(XX+YY+ZZ)^{-\frac32}
+\end{aligned}\right\}\text{. . . . }=0\]
+A cause de $\omega\omega=XX+YY$.
+
+\art{ARTICLE V.}{Dernière réduction de ces formules différentio-différentielles.}
+
+\sect{XIX.}
+
+\textsc{Comme} les deux coordonnées $Y$ \& $Z$ sont toujours très-petites à l'égard de la troisième $X$, dont la moyenne valeur est $a$, il
+sera bon d'introduire au lieu de ces coordonnées trois autres inconnues qui conservent entr'elles une plus grande égalité: je poserai pour
+cet effet, $X=a(1+x)$; $Y=ay$ \& $Z=az$, en avertissant encore qu'il ne faudra pas confondre ces $x$, $y$ \& $z$ avec les coordonnées
+employées au second article. Cette substitution nous procurera aussi l'avantage de pouvoir développer en général les formules irrationelles
+qui entrent dans nos équations différentio-différentielles, \& qui sans cela embarrasseroient beaucoup lorsque nous voudrions en faire
+l'application aux inégalités des mouvemens de la Lune.
+
+\sect{XX.}
+
+Ayant $XX+YY+ZZ=aa(1+2x+xx+yy+zz)$, nous aurons d'abord
+$(XX+YY+ZZ)^{-\frac32}=\dfrac1{a^3}(1-3x+6xx-\tfrac32yy-\tfrac32zz-10x^3+\tfrac{15}2xyy+\tfrac{15}2xzz)$, en negligeant les quatrièmes \&
+les plus hautes puissances de $x$, $y$, \& $z$. Soit maintenant $\dfrac{T}{a^3}=\lambda$, dont la valeur, quelle
+\page[14]{14}qu'elle soit, sera toujours constante, \& nous obtiendrons, pour les derniers membres de nos trois équations, ces valeurs:
+\begin{align*}
+T.X(XX+YY+ZZ)^{-\frac32}&=\lambda a(1-2x+3xx-\tfrac32yy\\
+&\quad-\tfrac32zz-4x^3+6yyx+6xzz)\\
+T.Y(XX+YY+ZZ)^{-\frac32}&=\lambda a(y-3yx+6yxx\\
+&\quad-\tfrac32y^3-\tfrac32yzz)\\
+T.Z(XX+YY+ZZ)^{-\frac32}&=\lambda a(z-3zx+6zxx\\
+&\quad-\tfrac32zyy-\tfrac32z^3).
+\end{align*}
+
+\sect{XXI.}
+
+D'où nos trois équations deviendront, après les avoir \sic{diviséés} par $a$:\note{In the first equation $\frac{15}8\Cos3p$ is meant in the
+term $-\frac{a}{u^4}$, as in \S.~XXIII.}
+\[1.\ \left.\begin{aligned}
+&-\frac{ddx}{dt^2}+\frac{2dy}{dt}\left(m+\frac1{uu}\right)+mm+\frac{2m}{uu}+\frac1{u^4}\\
+&+\frac1{2u^3}-\lambda+\frac{3\Cos2p}{2u^3}+x\Bigl(mm+\frac{2m}{uu}+\frac1{u^4}\\
+&+\frac1{2u^3}+2\lambda\Bigr)+y.\frac{d.\,\frac1{uu}}{dt}+\frac{3x\Cos2p}{2u^3}-\frac{3y\Sin2p}{2u^3}\\
+&-3\lambda xx+\tfrac32\lambda yy+\tfrac32\lambda zz+4\lambda x^3-6\lambda xyy\\
+&-6\lambda xzz-\frac{a}{u^4}(\tfrac98\Cos p+\sic{\tfrac{15}4}\Cos3p)-\frac{ax}{u^4}\\
+&(\tfrac94\Cos p+\tfrac{15}4\Cos3p)+\frac{ay}{u^4}(\tfrac34\Sin p+\tfrac{15}4\Sin3p)
+\end{aligned}\right\}=0.\]
+\[2.\ \left.\begin{aligned}
+&-\frac{ddy}{dt^2}-\frac{2dx}{dt}\left(m+\frac1{uu}\right)-\frac{d.\,\frac1{uu}}{dt}-\frac{3\Sin2p}{2u^3}\\
+&+y\Bigl(mm+\frac{2m}{uu}+\frac1{u^4}+\frac1{2u^3}-\lambda\Bigr)-x\frac{d.\,\frac1{uu}}{dt}\\
+&-\frac{3y\Cos2p}{2u^3}-\frac{3x\Sin2p}{2u^3}+3\lambda xy-6\lambda yxx+\tfrac32\lambda y^3\\
+&+\tfrac32\lambda yzz+\frac{a}{u^4}(\tfrac38\Sin p+\tfrac{15}8\Sin3p)\\
+&-\frac{ay}{u^4}(\tfrac34\Cos p-\tfrac{15}4\Cos3p)+\frac{ax}{u^4}(\tfrac34\Sin p+\tfrac{15}4\Sin3p)
+\end{aligned}\right\}=0.\]
+\page[15]{15}
+\[3.\ \left.\begin{aligned}
+&-\frac{ddz}{dt^2}-\frac{z}{u^3}-\lambda z+3\lambda zx-6\lambda zxx\\
+&+\tfrac32\lambda zyy+\tfrac32\lambda z^3\mathbin{\sic{-}}\frac{3az\Cos p}{u^4}
+\end{aligned}\right\}=\ldots0.\]
+En omettant les termes affectés par $axx$, $ayy$, $axy$, $axz$ \& $ayz$, puisque les inégalités qui en dépendent ne pourront pas monter à une
+seconde.\note{In the third equation the wrong sign of \S.~XV remains: $+3az\Cos p$ is meant, here and in \S.~XXIII.}
+
+\sect{XXII.}
+
+Enfin comme la théorie de la Terre fournit, pour la distance $u$, cette valeur $u=1+\ecc\Cos t$, nous aurons, en négligeant les puissances de
+$\ecc$: $\dfrac1{uu}=1-2\ecc\Cos t$; $\dfrac1{u^3}=1-3\ecc\Cos t$; $\dfrac1{u^4}=1-4\ecc\Cos t$; donc $\dfrac{d.\,\frac1{uu}}{dt}=2\ecc\Sin t$
+\begin{align*}
+\frac{3\Sin2p}{2u^3}&=\tfrac32\Sin2p-\tfrac94\ecc\Sin(2p-t)-\tfrac94\ecc\Sin(2p+t):\\
+\frac{3\Cos2p}{2u^3}&=\tfrac32\Cos2p-\tfrac94\ecc\Cos(2p-t)-\tfrac94\ecc\Cos(2p+t):\text{\&c.}
+\end{align*}
+
+\sect{XXIII.}
+
+D'où en substituant ces valeurs dans nos trois équations différentio différentielles, \& en arrangeant leurs termes selon leur importance,
+nous parviendrons enfin aux équations, \& qui seront celles dont je me servirai dans les recherches présentes.
+
+\begin{center}\textit{Équations qui renferment toutes les inégalités du mouvement de la Lune.}\end{center}
+\[1.\ \left.\begin{aligned}
+&-\frac{ddx}{dt^2}+\frac{2(m+1)dy}{dt}+x(mm+2m+\tfrac32+2\lambda)\\
+&+mm+2m+\tfrac32-\lambda+\tfrac32\Cos2p+\tfrac32x\Cos2p\\
+&-\tfrac32y\Sin2p-3\lambda xx+\tfrac32\lambda yy+\tfrac32\lambda zz+4\lambda x^3\\
+&-6\lambda xyy-6\lambda xzz-a(\tfrac98\Cos p+\tfrac{15}8\Cos3p)
+\end{aligned}\right|\]
+\page[16]{16}
+\[\left.\begin{aligned}
+&-ax(\tfrac94\Cos p+\tfrac{15}4\Cos3p)+ay(\tfrac34\Sin p+\tfrac{15}4\Sin3p)\\
+&-\ecc\bigl((4m+\tfrac{11}2)\Cos t+\tfrac94\Cos(2p-t)+\tfrac94\Cos(2p+t)\bigr)\\
+&-4\ecc\Cos t.\frac{dy}{dt}-\ecc x\bigl((4m+\tfrac{11}2)\Cos t+\tfrac94\Cos(2p-t)\\
+&+\tfrac94\Cos(2p+t)\bigr)+\ecc y\bigl(2\Sin t+\tfrac94\Sin(2p-t)\\
+&+\tfrac94\Sin(2p+t)\bigr)
+\end{aligned}\right\}=0.\]
+\[2.\ \left.\begin{aligned}
+&-\frac{ddy}{dt^2}-\frac{2(m+1)dx}{dt}+y(mm+2m+\tfrac32-\lambda)\\
+&-\tfrac32\Sin2p-\tfrac32y\Cos2p-\tfrac32x\Sin2p+3\lambda xy+\tfrac32\lambda y^3\\
+&-6\lambda xxy+\tfrac32\lambda zzy+a(\tfrac38\Sin p+\tfrac{15}8\Sin3p)\\
+&-ay(\tfrac34\Cos p-\tfrac{15}4\Cos3p)+ax(\tfrac34\Sin p+\tfrac{15}4\Sin3p)\\
+&-\ecc\bigl(2\Sin t-\tfrac94\Sin(2p-t)-\tfrac94\Sin(2p+t)\bigr)\\
+&+4\ecc\Cos t\,\frac{dx}{dt}-\ecc y\bigl((4m+\tfrac{11}2)\Cos t-\tfrac94\Cos(2p-t)\\
+&-\tfrac94\Cos(2p+t)\bigr)-\ecc x\bigl(2\Sin t-\tfrac94\Sin(2p-t)\\
+&-\tfrac94\Sin(2p+t)\bigr)
+\end{aligned}\right\}=0.\]
+\[3.\ \left.\begin{aligned}
+&-\frac{ddz}{dt^2}-(1+\lambda)z+3\lambda xz+\tfrac32\lambda z^3-6\lambda xxz\\
+&+\tfrac32\lambda yyz\mathbin{\sic{-}}3az\Cos p+3\ecc z\Cos t
+\end{aligned}\right\}=0.\]
+
+Tous les autres termes que j'ai négligés ici, sont trop petits pour qu'il en puisse résulter une erreur de deux à trois secondes dans le
+lieu de la Lune.
+
+\sect{XXIV.}
+
+Au reste il sera bon de répéter ici que $m=12{,}3688974$ \& par conséquent $2(m+1)=26{,}7377948$;
+$mm+2m+\tfrac32=179{,}2274177$; $4m+\tfrac{11}2=54{,}9755896$. Ensuite l'unité exprimant ici la distance moyenne de la Terre au Soleil, nous
+aurons à-peu-près $\ecc=0{,}01676$ \& $a=0{,}0025$: je dis \textit{à-peu-près}, car les vraies valeurs de ces rapports se doivent déterminer,
+lorsqu'on comparera \page[17]{17}les inégalités trouvées par nos équations à celles que les observations fournissent.
+
+\sect{XXV.}
+
+Or ayant trouvé les \sic{valeur} de $x$, $y$, $z$, nous obtiendrons pour les coordonnées $TX=X=a(1+x)$; $LX=Y=ay$; $L☾=Z=az$: \& delà
+$TL=\surd(XX+YY)$; $T☾=\surd(XX+YY+ZZ)$; la tangente de l'angle $LTX=\dfrac{Y}{X}$; \& la tangente de l'angle
+$☾TL=\dfrac{Z}{\surd(XX+YY)}$.
+
+\art{ARTICLE VI.}{Réflexions sur les formules qu'on vient de trouver.}
+
+\sect{XXVI.}
+
+\textsc{Puisque} la droite $TC$ est tirée, ensorte que l'angle $BTC$ est égal à l'élongation moyenne de la Lune à l'opposition du Soleil, \&
+qu'on trouve en additionnant six signes à la différence des longitudes moyennes du Soleil \& de la Lune, on voit qu'en ajoutant à cet angle
+le petit angle $CTL$, dont la \sic{tangette} est $\dfrac{Y}{X}$, on aura la véritable élongation de la Lune à l'opposition du Soleil; donc,
+quand on y ajoute encore l'angle $BSA$, qui exprime l'excès de la longitude vraie du Soleil sur six signes, on aura la vraie longitude de la
+Lune dans l'écliptique. Or, la vraie longitude du Soleil étant égale à la moyenne plus son équation du centre, il s'ensuit que pour trouver
+la vraie longitude de la Lune, on n'a qu'à ajouter à sa longitude moyenne premièrement l'angle $CTL$ \& outre cela encore l'équation du
+centre du Soleil: c'est-à-dire \page[18]{18}Long. vraie de la ☾ $=$ long. moyenne de la ☾ $+$ angle dont la tangente est
+$\dfrac{Y}{X}+$ l'équation du centre du ☉.
+
+\sect{XXVII.}
+
+Comme je tâcherai dans la suite de déterminer l'angle $\sic{TCL}$\note{The C is almost lost in the print. The angle meant is CTL.} aussi
+exactement qu'on puisse le souhaiter, on comprend que cet angle n'est pas égal à la somme de toutes les équations que les Tables ordinaires
+contiennent pour la Lune; mais qu'il ne donne que l'excès de cette somme entière sur l'équation du Soleil; ou bien, si nous ajoutons
+l'équation du Soleil à notre angle $CTL$, cette somme doit être égale au résultat de toutes les équations dont on se sert ordinairement pour
+trouver le lieu de la Lune. Je ne parle ici que de la longitude réduite à l'écliptique: la latitude se déterminera aisément par notre
+troisième coordonnée $L☾=Z$, attendu que $\dfrac{Z}{\surd(XX+YY)}$ \sic{donnne} d'abord la tangente de la latitude de la Lune. Enfin, comme
+la distance $T☾=\surd(XX+YY+ZZ)$, on en connoîtra aisément la parallaxe horizontale de la Lune avec son diamètre apparent.
+
+\sect{XXVIII.}
+
+Voila donc en quoi consiste principalement la différence entre cette nouvelle méthode \& celle dont on s'est servi jusqu'ici, où l'on s'est
+donné toutes les peines imaginables pour trouver les inégalités dans le mouvement de la Lune, chacune séparément des autres. Mon but étant ici
+de chercher les trois coordonnées $TX=X$, $XL=Y$ \& $L☾=Z$, il est bien vrai qu'elles dépendront de toutes les inégalités; mais ce n'est
+qu'après les avoir déterminées toutes, \& en avoir conclu les vraies valeurs de ces lignes, qu'on pourra assigner l'angle $CTL$: outre cela
+je ne trouve pas cet angle immédiatement, mais sa \page[19]{19}tangente, dont il faut encore chercher l'angle dans les Tables. Or j'ose bien
+assurer que l'expression de cette tangente devient beaucoup moins compliquée que si l'on en vouloit déduire toutes les équations partielles
+indépendamment l'une de l'autre. Tout ceci deviendra plus clair, quand j'aurai réussi à trouver les justes valeurs des trois coordonnées $X$,
+$Y$ \& $Z$.
+
+\sect{XXIX.}
+
+Mais le plus grand avantage de cette nouvelle méthode consiste en ce que j'y ai d'abord introduit l'élongation moyenne de la Lune au Soleil,
+ce qui me mettra en état de déterminer toutes les inégalités, par des angles proportionnels aux tems, \& qu'on pourra aisément trouver dans
+les Tables des moyens mouvemens. Aulieu que, selon la méthode ordinaire, la vraie élongation de la Lune au Soleil entre par-tout dans les
+calculs, \& qu'il est presque impossible de les en délivrer. Cet inconvénient demande non-seulement les plus pénibles calculs, mais il nous
+laisse encore incertains sur la véritable quantité de plusieurs équations, outre que le nombre de ces équations devient presque effroyable.
+
+\art{ARTICLE VII.}{Plan des opérations à faire pour la détermination du lieu de la Lune.}
+
+\sect{XXX.}
+
+\textsc{Quelque} grand que soit le nombre des inégalités qui se trouvent dans le mouvement de la Lune, on peut les rapporter toutes à de
+certaines classes, que je me propose de déveloper l'une après l'autre. On n'a qu'à bien considérer
+\page[20]{20}les diverses sources d'où naissent toutes ces inégalités, pour établir les caractères qui distinguent ces classes entr'elles.
+Ces sources sont:
+
+1.° La différente action du Soleil par rapport à ses différentes phases ou aspects.
+
+2.° L'excentricité de l'orbite de la Lune.
+
+3.° L'inclinaison de cet orbite à l'écliptique.
+
+4.° La parallaxe du Soleil, ou le vrai rapport entre les distances de la Lune \& du Soleil à la Terre.
+
+5.° Enfin les inégalités du mouvement du Soleil ou de la Terre.
+
+\sect{XXXI.}
+
+La première source considérée en elle-même produit l'inégalité connue sous le nom de la \textit{variation}, ou de \textit{réflexion}, comme
+Képler l'a nommée. Elle dépend uniquement de l'angle $p$, c'est-à-dire de l'angle $BTC$ qui marque l'élongation moyenne de la Lune à
+l'opposition du Soleil. Ce sera donc le sujet de mes premières recherches, où je ferai abstraction de toutes les autres sources, par
+lesquelles le mouvement de la Lune est troublé.
+
+\sect{XXXII.}
+
+En second lieu, j'aurai égard à l'excentricité de l'orbite de la Lune, par laquelle un nouvel angle sera introduit dans le calcul. Cet angle
+sera l'anomalie moyenne de la Lune, \& je le marquerai par la lettre $q$: l'angle $q$ sera donc aussi proportionnel au tems, \& son rapport à
+l'anomalie du Soleil que j'ai nommée $t$, nous conduira à l'importante recherche du mouvement de l'apogée de la Lune. Je serai obligé de
+partager la recherche des inégalités de cette classe en trois parties.
+
+La \textit{première} contiendra celles qui dépendent simplement de l'excentricité, \& qui renferment le simple angle $q$.
+
+\page[21]{21}La \textit{seconde} partie roulera sur les inégalités qui dépendent de l'excentricité ou qui renferment le double angle $2q$, \&
+dans
+
+La \textit{troisième} partie, seront déterminées les inégalités qui résultent du cube de l'excentricité; celles-ci dépendront du triple angle
+$3q$, \& seront déja si petites, qu'on pourra bien se passer des suivantes; aussi nos formules ne s'étendent pas au delà des troisièmes
+dimensions.
+
+\sect{XXXIII.}
+
+En troisième lieu, je chercherai les inégalités qui résultent de l'inclinaison de l'orbite de la Lune. Cette circonstance introduira vn
+troisieme angle $r$ dans le calcul, qui est celui qu'on nomme l'argument de latitude, \& qui est aussi proportionnel au temps. La recherche
+de son rapport à l'angle $t$ renfermera le mouvement de la ligne des nœuds. Il suffira ici de déterminer les inégalités qui dépendront du
+simple \& du double de cet angle, sans s'embarrasser de celles qui dépendroient du triple ou bien du cube de l'inclinaison, qui seroit trop
+petit pour qu'on fût obligé d'en tenir compte.
+
+\sect{XXXIV.}
+
+En quatrième lieu, ayant regardé jusqu'ici la distance du Soleil comme étant infiniment plus grande que celle de la Lune, \& ayant négligé
+pour cet effet les termes qui sont affectés du rapport $a$; je ferai à-présent aussi entrer ces termes dans les équations générales, pour
+rechercher les inégalités qui en résultent, \& qu'on peut nommer \textit{inégalités parallactiques}, puisqu'elles dépendent de la parallaxe
+du Soleil.
+
+\page[22]{22}\sect{XXXV.}
+
+Enfin la cinquième classe contiendra les inégalités qui résultent de l'excentricité de l'orbite de la Terre; ces inégalités sont contenues
+dans les termes affectés par $\ecc$, \& c'est par celles-ci que l'anomalie moyenne du Soleil, marquée par $t$ est aussi introduite dans le
+calcul. Dans cette recherche, il suffira de considérer cette simple excentricité: aussi ai-je négligé tous les termes qui renfermeroient le
+quarré \& les plus hautes dimensions de cette excentricité.
+
+Ce sera donc le plan que je me propose de développer dans les recherches suivantes.
+
+\page[23]{23}
+\room{14}\global\keeptrue
+\begin{center}
+{\large DEUXIÈME SECTION.}\\[3pt]
+\textit{Recherches des inégalités du mouvement de la Lune de la première Classe, comprises communément sous le nom de la Variation.}
+\end{center}
+
+\art{ARTICLE PREMIER.}{Application des formules \sic{généaales} à cette recherche.}
+
+\sect{\S. I.}
+
+\textsc{Puisqu'il} ne s'agit ici que de déterminer les inégalités qui dépendent uniquement de l'angle $p$, où l'on ne regarde que le mouvement
+de la Lune sur l'écliptique, nous ferons abstraction de l'inclinaison de son orbite, en posant $Z=az=0$, \& par-là toute la troisième
+équation s'en va du calcul En second lieu, je ferai abstraction de l'excentricité de l'orbite de la Terre, ou bien je mettrai $\ecc=0$; \& en
+troisième lieu, puisqu'il n'est pas encore question des inégalités parallactiques, je négligerai dans les formules trouvées tous les termes
+affectés par $a$.
+
+\sect{II.}
+
+De cette manière nos équations différentio-différentielles deviendront beaucoup plus simples, \& par conséquent plus propres à en déduire les
+inégalités, qui sont \page[24]{24}l'objet de cette première recherche. Voilà donc les formules qu'il faut prendre en considération.
+\[1.\ \left.\begin{aligned}
+&-\frac{ddx}{dt^2}+\frac{2(m+1)dy}{dt}+x(mm+2m+\tfrac32+2\lambda)\\
+&+mm+2m+\tfrac32-\lambda+\tfrac32\Cos2p+\tfrac32x\Cos2p\\
+&-\tfrac32y\Sin2p-3\lambda xx+\tfrac32\lambda yy+4\lambda x^3\\
+&-6\lambda xyy.
+\end{aligned}\right\}=0\]
+\[2.\ \left.\begin{aligned}
+&-\frac{ddy}{dt^2}-\frac{2(m+1)dx}{dt}+y(mm+2m+\tfrac32-\lambda)\\
+&-\tfrac32\Sin2p-\tfrac32y\Cos2p-\tfrac32x\Sin2p\\
+&+3\lambda xy+\tfrac32\lambda y^3-6\lambda xxy.
+\end{aligned}\right\}=0\]
+
+\sect{III.}
+
+D'abord je remarque que la Lune ne sauroit avoir un mouvement uniforme autour de la Terre, comme il arrive dans le mouvement des planettes
+principales. Car pour que l'angle $CTL$ devienne $=0$, il faudroit qu'il fût $Y=0$, ou bien $y=0$, ce qui est contraire à la seconde formule.
+Ensuite on voit que $x$ ne sauroit être constante, mais qu'elle renferme nécessairement l'angle $p$; \& comme cette $x$ est toujours une
+quantité très-petite, nous voyons d'abord qu'il faudra mettre $\lambda=mm+2m+\tfrac32$, ou bien $\lambda=179{,}2274177$. (Sect. 1. \S~24).
+
+\sect{IV.}
+
+D'où nos deux équations seront;\note{In the first, $3\lambda x$ and $\frac32x\Cos2p$ are meant.}
+\begin{align*}
+1.\ &-\frac{ddx}{dt^2}+\frac{2(m+1)dy}{dt}+\sic{3yx}+\tfrac32\Cos2p+\sic{\tfrac32\Cos2p}\\
+&-\tfrac32y\Sin2p-3\lambda xx+\tfrac32\lambda yy+4\lambda x^3-6\lambda xyy=0.
+\end{align*}
+\page[25]{25}
+\begin{align*}
+2.\ &-\frac{ddy}{dt^2}-\frac{2(m+1)dx}{dt}-\tfrac32\Sin2p-\tfrac32y\Cos2p\\
+&-\tfrac32x\Sin2p+3\lambda xy+\tfrac32\lambda y^3-6\lambda xxy=0.
+\end{align*}
+
+\art{ARTICLE II.}{Détermination des inégalités de la Lune de cette premiere Classe.}
+
+\sect{V.}
+
+\textsc{Première Approximation.} Ne considérons d'abord que les premiers termes de nos deux équations, pour avoir:
+\begin{align*}
+1.\ &-\frac{ddx}{dt^2}+\frac{2(m+1)dy}{dt}+3\lambda x+\tfrac32\Cos2p=0;\\
+\text{\& }2.\ &-\frac{ddy}{dt^2}-\frac{2(m+1)dx}{dt}-\tfrac32\Sin2p=0.
+\end{align*}
+\& il est clair que pour remplir ces deux conditions, il faudra mettre $x=b\Cos2p$ \& $y=\beta\Sin2p$. Je substitue donc ces valeurs dans nos
+deux équations \& comme à cause de $\dfrac{dp}{dt}=m$; $\dfrac{dx}{dt}=-2mb\Sin2p$; $\dfrac{ddx}{dt^2}=-4mmb\Cos2p$;
+$\dfrac{dy}{dt}=+2m\beta\Cos2p$; $\dfrac{ddy}{dt^2}=-4mm\beta\Sin2p$; nous obtiendrons ces deux déterminations:\\
+$4mmb\Cos2p+4m(m+1)\beta\Cos2p+3\lambda b\Cos2p+\tfrac32\Cos2p=0$; \& $4mm\beta\Sin2p+4m(m+1)b\Sin2p-\tfrac32\Sin2p=0$,\\
+ou bien en divisant par $\Cos2p$:
+\page[26]{26}
+\begin{gather*}
+(4mm+3\lambda)b+4m(m+1)\beta+\tfrac32=0;\\
+\text{\& }4m(m+1)b+4mm\beta-\tfrac32=0,
+\end{gather*}
+ou enfin à cause de $m=12{,}3688974$ \& $\lambda=179{,}2274177$, nous aurons $1149{,}64074\,b+661{,}43408.\,\beta=-1{,}5$ \&
+$661{,}43408.\,b+611{,}95849.\,\beta=+1{,}5$\\
+d'où l'on trouvera $b=-0{,}0071800$ \& $\beta=+0{,}0102118$.
+
+\sect{VI.}
+
+\textsc{Seconde Approximation.} Soit maintenant $x=b\Cos2p+x^{\mathrm I}$ \& $y=\beta\Sin2p+y^{\mathrm I}$; ou bien écrivons dans nos deux
+équations du \S. 4, $x+x^{\mathrm I}$ \& $y+y^{\mathrm I}$ au lieu de $x$ \& $y$; \sic{\& \&} comme nous avons fait évanouir
+\begin{align*}
+&-\frac{ddx}{dt^2}+\frac{2(m+1)dy}{dt}+3\lambda x+\tfrac32\Cos2p\\
+\text{\& }&-\frac{ddy}{dt^2}-\frac{2(m+1)dx}{dt}-\tfrac32\Sin2p,\text{ il nous restera}
+\end{align*}
+encore ces deux conditions à remplir.\note{In the second equation the fractions printed $\frac33$ are to be $\frac32$.}
+\[1.\ \left.\begin{aligned}
+&-\frac{ddx^{\mathrm I}}{dt^2}+\frac{2(m+1)dy^{\mathrm I}}{dt}+3\lambda x^{\mathrm I}+\tfrac32x\Cos2p\\
+&-\tfrac32y\Sin2p-3\lambda xx+\tfrac32\lambda yy+\tfrac32x^{\mathrm I}\Cos2p\\
+&-\tfrac32y^{\mathrm I}\Sin2p-6\lambda xx^{\mathrm I}+3\lambda yy^{\mathrm I}+4\lambda x^3\\
+&-6\lambda xyy
+\end{aligned}\right\}=0\]
+\[2.\ \left.\begin{aligned}
+&-\frac{ddy^{\mathrm I}}{dt^2}-\frac{2(m+1)dx^{\mathrm I}}{dt}-\sic{\tfrac33}y\Cos2p\\
+&-\tfrac32x\Sin2p+3\lambda xy-\tfrac32y^{\mathrm I}\Cos2p\\
+&-\sic{\tfrac33}x^{\mathrm I}\Sin2p+3\lambda xy^{\mathrm I}+3\lambda x^{\mathrm I}y+\tfrac32\lambda y^3\\
+&-6\lambda xxy
+\end{aligned}\right\}=0\]
+
+\page[27]{27}\sect{VII.}
+
+J'ai négligé ici les termes qui contiendroient $x^{\mathrm I}xx$, $x^{\mathrm I}x^{\mathrm I}$, \&c. car comme $x^{\mathrm I}$ \&
+$y^{\mathrm I}$ sont dejà équivalens à $xx$, $xy$, \& $yy$, ces termes négligés seroient équivalens aux quatriemes dimensions de $x$ \& $y$,
+que nous avons toujours omis, comme donnant des inégalités qui ne sont d'aucune importance.
+
+\sect{VIII.}
+
+Commençons par satisfaire à ces deux équations:
+\begin{align*}
+1.\ &-\frac{ddx^{\mathrm I}}{dt^2}+\frac{2(m+1)dy^{\mathrm I}}{dt}+3\lambda x^{\mathrm I}+\tfrac32x\Cos2p-\tfrac32y\\
+&\Sin2p.-3\lambda xx+\tfrac32\lambda yy=0.\\
+2.\ &-\frac{ddy^{\mathrm I}}{dt^2}-\frac{2(m+1)dx^{\mathrm I}}{dt}-\tfrac32y\Cos2p-\tfrac32x\Sin2p.\\
+&+3\lambda xy=0.
+\end{align*}
+Comme $x=b\Cos2p$ \& $y=\beta\Sin2p$, nous aurons $x\Cos2p=\tfrac12b+\tfrac12b\Cos4p$;
+$y\Sin2p.=\tfrac12\beta-\tfrac12\beta\Cos4p$; $x\Sin2p=\tfrac12b\Sin4p$; $y\Cos2p=\tfrac12\beta\Sin4p$; $xx=\tfrac12bb+\tfrac12bb\Cos4p$;
+$xy=\tfrac12b\beta\Sin4p$ \& $yy=\tfrac12\beta\beta-\tfrac12\beta\beta\Cos4p$;\\
+d'où nos deux équations deviendront\note{In the first, the constant term $+\frac34\lambda\beta\beta$ is left out in the print; it stands
+in \S.~IX.}
+\begin{align*}
+1.\ &-\frac{ddx^{\mathrm I}}{dt^2}+\frac{2(m+1)dy^{\mathrm I}}{dt}+3\lambda x^{\mathrm I}+\tfrac34b-\tfrac34\beta-\sic{\tfrac32\lambda bb}\\
+&+(\tfrac34b+\tfrac34\beta-\tfrac32\lambda bb-\tfrac34\lambda\beta\beta)\Cos4p=0.\\
+2.\ &-\frac{ddy^{\mathrm I}}{dt^2}-\frac{2(m+1)dx^{\mathrm I}}{dt}-(\tfrac34\beta+\tfrac34b-\tfrac32\lambda b\beta)\\
+&\Sin4p.=0.
+\end{align*}
+\page[28]{28}\sect{IX.}
+
+Il est donc évident qu'il faudra supposer $x^{\mathrm I}=a^{\mathrm I}+b^{\mathrm I}\Cos4p$ \& $y^{\mathrm I}=\beta^{\mathrm I}\Sin4p$,\\
+d'où nous aurons ces deux équations:
+\[1.\ \left.\begin{aligned}
+&3\lambda a^{\mathrm I}+\tfrac34b-\tfrac34\beta-\tfrac32\lambda bb+\tfrac34\lambda\beta\beta\\
+&+\bigl((16mm+3\lambda)b^{\mathrm I}+8m(m+1)\beta^{\mathrm I}+\tfrac34b+\tfrac34\beta\\
+&-\tfrac32\lambda bb-\tfrac34\lambda\beta\beta\bigr)\Cos4p.
+\end{aligned}\right\}=0.\]
+\[2.\ \left.\begin{aligned}
+&\bigl(16mm\beta^{\mathrm I}+8m(m+1)b^{\mathrm I}-\tfrac34\beta-\tfrac34b\\
+&+\tfrac32\lambda b\beta\bigr)\Sin4p.
+\end{aligned}\right\}=0\]
+\& par conséquent les trois déterminations suivantes
+\begin{align*}
+&3\lambda a^{\mathrm I}+\tfrac34b-\tfrac34\beta-\tfrac32\lambda bb+\tfrac34\lambda\beta\beta=0.\\
+&(16mm+3\lambda)b^{\mathrm I}+8m(m+1)\beta^{\mathrm I}+\tfrac34b+\tfrac34\beta\\
+&\qquad-\tfrac32\lambda bb-\tfrac34\lambda\beta\beta=0.\\
+&8m(m+1)b^{\mathrm I}+16mm\beta^{\mathrm I}-\tfrac34b-\tfrac34\beta\\
+&\qquad+\tfrac32\lambda b\beta=0
+\end{align*}
+ou bien en nombres, à cause de $b=-0{,}0071800$ \& $\beta=+0{,}0102118$; $537{,}68225.a^{\mathrm I}-0{,}0129146=0$;
+$2985{,}51622.b^{\mathrm I}+1322{,}86816.\beta^{\mathrm I}-0{,}0257316=0$; \& $1322{,}86816.b^{\mathrm I}+2447{,}83396.\beta^{\mathrm I}-0{,}0220264=0$, par conséquent\\
+$a^{\mathrm I}=+0{,}0000240$; $b^{\mathrm I}=+0{,}0000061$; \& $\beta^{\mathrm I}=+0{,}0000057$.
+
+\sect{X.}
+
+\textsc{Derniere Approximation.} Il me reste à déterminer les additions de la troisième classe, ou bien \page[29]{29}les inégalités qui
+dépendent des termes affectés par $x^3$, $xyy$, $xxy$, $y^3$, $xx^{\mathrm I}$, $yy^{\mathrm I}$, $x^{\mathrm I}\Cos2p$, \&c. Je poserai pour cet effet
+$x^{\mathrm I}=a^{\mathrm I}+b^{\mathrm I}\Cos4p+\sic{x^{\mathrm I}}$ \& $\sic{y^{\mathrm{II}}}=\beta^{\mathrm I}\Sin4p+y^{\mathrm{II}}$;\note{That is, $x^{\mathrm{II}}$ at the end of the first, $y^{\mathrm I}$ at
+the head of the second.} ou bien j'écrirai dans les deux équations du \S~6 $x^{\mathrm I}+x^{\mathrm{II}}$ \& $y^{\mathrm I}+y^{\mathrm{II}}$ au lieu de $x^{\mathrm I}$ \& $y^{\mathrm I}$; \& comme nous
+avons déja satisfait aux termes $\tfrac32x\Cos2p-\tfrac32y\Sin2p-3\lambda xx+\tfrac32\lambda yy$ \&
+$-\tfrac32y\Cos2p-\tfrac32x\Sin2p+3\lambda xy$, en négligeant tous les termes, où $x$ \& $y$ auroient ensemble plus de trois dimensions, en
+comptant toujours $x^{\mathrm I}$ \& $y^{\mathrm I}$ pour deux \& $x^{\mathrm{II}}$ \& $y^{\mathrm{II}}$ pour trois dimensions, il nous restera encore ces deux conditions à remplir.
+\begin{align*}
+1.\ &-\frac{ddx^{\mathrm{II}}}{dt^2}+\frac{2(m+1)dy^{\mathrm{II}}}{dt}+3\lambda x^{\mathrm{II}}+\tfrac32x^{\mathrm I}\Cos2p\\
+&-\tfrac32y^{\mathrm I}\Sin2p-6\lambda xx^{\mathrm I}+3\lambda yy^{\mathrm I}+4\lambda x^3\\
+&-6\lambda xyy=0.\\
+2.\ &-\frac{ddy^{\mathrm{II}}}{dt^2}-\frac{2(m+1)dx^{\mathrm{II}}}{dt}-\tfrac32y^{\mathrm I}\Cos2p-\tfrac32x^{\mathrm I}\Sin2p\\
+&+3\lambda xy^{\mathrm I}+3\lambda x^{\mathrm I}y+\tfrac32\lambda y^3-6\lambda xxy=0\text{ en}
+\end{align*}
+omettant les termes, où $x^{\mathrm{II}}$ \& $y^{\mathrm{II}}$ sont multipliés par $\Sin2p$ \& $\Cos2p$.
+
+\sect{XI.}
+
+Ayant $x=b\Cos2p$; $y=\beta\Sin2p$; $x^{\mathrm I}=a^{\mathrm I}+b^{\mathrm I}\Cos4p$; $y^{\mathrm I}=\beta^{\mathrm I}\Sin4p$, ces deux équations deviendront
+\[1.\ \left.\begin{aligned}
+&-\frac{ddx^{\mathrm{II}}}{dt^2}+\frac{2(m+1)dy^{\mathrm{II}}}{dt}+3\lambda x^{\mathrm{II}}+(\tfrac32a^{\mathrm I}+\tfrac34b^{\mathrm I}\\
+&-\tfrac34\beta^{\mathrm I}-6\lambda ba^{\mathrm I}-3\lambda bb^{\mathrm I}+\tfrac32\lambda\beta\beta^{\mathrm I}+3\lambda b^3\\
+&-\tfrac32\lambda b\beta\beta)\Cos2p+(\tfrac34b^{\mathrm I}+\tfrac34\beta^{\mathrm I}-3\lambda bb^{\mathrm I}\\
+&-\tfrac32\lambda\beta\beta^{\mathrm I}+\lambda b^3+\tfrac32\lambda b\beta\beta)\Cos6p.
+\end{aligned}\right\}=0\]
+\page[30]{30}
+\[2.\ \left.\begin{aligned}
+&-\frac{ddy^{\mathrm{II}}}{dt^2}-\frac{2(m+1)dx^{\mathrm{II}}}{dt}+(-\tfrac34\beta^{\mathrm I}+\tfrac34b^{\mathrm I}-\tfrac32a^{\mathrm I}\\
+&+\tfrac32\lambda b\beta^{\mathrm I}-\tfrac32\lambda\beta b^{\mathrm I}+3\lambda\beta a^{\mathrm I}+\tfrac98\lambda\beta^3-\sic{\lambda bb\beta})\\
+&\Sin2p+(-\tfrac34\beta^{\mathrm I}-\tfrac34b^{\mathrm I}+\tfrac32\lambda b\beta^{\mathrm I}+\tfrac32\lambda\beta b^{\mathrm I}\\
+&-\tfrac38\lambda\beta^3-\tfrac32\lambda bb\beta)\Sin6p.
+\end{aligned}\right\}=0\]
+
+\sect{XII.}
+
+Delà\note{In the equation above $-\frac32\lambda bb\beta$ is meant, as below. In the first of the determinations below
+$-\frac34\beta^{\mathrm I}$ is meant for $-\frac34\beta$; the number that follows is computed with it.} il est évident qu'il faudroit donner à
+$x^{\mathrm{II}}$ \& $y^{\mathrm{II}}$ ces formes $x^{\mathrm{II}}=b^{\mathrm{II}}\Cos2p+\Cos6p$; $y^{\mathrm{II}}=\beta^{\mathrm{II}}\Sin2p+\Sin6p$; mais comme il est aisé de prévoir que les coefficiens de
+$\Sin6p$ \& $\Cos6p$ deviendroient plus petits que $0{,}0000001$, nous les négligerons en nous contentant de supposer simplement
+$x^{\mathrm{II}}=b^{\mathrm{II}}\Cos2p$ \& $y^{\mathrm{II}}=\beta^{\mathrm{II}}\Sin2p$; d'où nous obtiendrons en divisant nos deux équations, la premiere par $\Cos2p$ \& la seconde par
+$\Sin2p$, ces deux déterminations:
+\begin{align*}
+&(4mm+3\lambda)b^{\mathrm{II}}+4m(m+1)\beta^{\mathrm{II}}+\tfrac32a^{\mathrm I}+\tfrac34b^{\mathrm I}-\sic{\tfrac34\beta}\\
+&\qquad-6\lambda ba^{\mathrm I}-3\lambda bb^{\mathrm I}+\tfrac32\lambda\beta\beta^{\mathrm I}+3\lambda b^3-\tfrac32\lambda b\beta\beta=0.\\
+&4m(m+1)b^{\mathrm{II}}+4mm\beta^{\mathrm{II}}-\tfrac34\beta^{\mathrm I}+\tfrac34b^{\mathrm I}-\tfrac32a^{\mathrm I}+\tfrac32\lambda b\beta^{\mathrm I}\\
+&\qquad-\tfrac32\lambda\beta b^{\mathrm I}+3\lambda\beta a^{\mathrm I}+\tfrac98\lambda\beta^3-\tfrac32\lambda bb\beta=0.
+\end{align*}
+Or $b=-0{,}0071800$, $\beta=+0{,}0102118$, $b^{\mathrm I}=+0{,}0000061$; $\beta^{\mathrm I}=+0{,}0000057$ \& $a^{\mathrm I}=0{,}0000240$; donc en substituant ces valeurs
+numériques, nous aurons:
+\begin{gather*}
+1149{,}64074.b^{\mathrm{II}}+661{,}43408.\beta^{\mathrm{II}}=-0{,}0002631;\\
+661{,}43408.b^{\mathrm{II}}+611{,}95849.\beta^{\mathrm{II}}=-0{,}0001417;
+\end{gather*}
+\& par conséquent\\
+$b^{\mathrm{II}}=-0{,}0000002{,}5$ \& $\beta^{\mathrm{II}}=+0{,}0000000{,}4$;\\
+d'où l'on voit que cette dernière approximation nous \page[31]{31}mène déja à des inégalités si petites, qu'on pourroit hardiment les
+négliger.
+
+\sect{XIII.}
+
+\textsc{Conclusion.} Toutes les inégalités de cette classe se réduisent donc à ces deux expressions:
+\[\sic{x^{\mathrm I}}=a^{\mathrm I}+(b+b^{\mathrm{II}})\Cos2p+b^{\mathrm I}\Cos4p\]
+\&
+\[y=(\beta+\beta^{\mathrm{II}})\Sin2p+\beta^{\mathrm I}\Sin4p;\]
+ou bien en nombres:
+\[x=0{,}0000240-0{,}0071802.\Cos2p+0{,}0000061.\Cos4p\]
+\&
+\[y=*+0{,}0102118.\Sin2p+0{,}0000057.\Sin4p.\]
+d'où nos deux \sic{cordonnées} $X$ \& $Y$ seront\\
+$X=a(1{,}0000240-0{,}0071802.\Cos2p+0{,}0000061.\Cos4p)$\\
+$Y=a(0{,}0102118.\Sin2p+0{,}0000057.\Sin4p.)$
+
+\sect{XIV.}
+
+Ces valeurs nous feront déja connoître assez près la variation; \& puisque la plus grande répond aux octans, posons l'élongation moyenne de la
+Lune à l'opposition du Soleil $p=45°$, de sorte que $2p=90°$, \& nous aurons la tangente de la variation
+\[\frac YX=\frac{0{,}0102118}{1{,}0000240-0{,}0000061}=0{,}0102115\]
+à laquelle répond un angle de $35'\ 6''$, qui à la vérité est de $1'\ 4''$ plus petite que ne la donnent les tables; mais il faut remarquer
+que la variation que nous venons de \page[32]{32}trouver, recevra encore quelqu'augmentation par les inégalités qui dépendent de l'excentricité
+de la Lune \& sur tout par les inégalités parallactiques, comme on le verra dans la suite.
+
+Voilà donc un échantillon de ma nouvelle méthode pour déterminer les inégalités des mouvemens de la Lune: Je conviens que dans cette première
+recherche, j'ai été un peu trop prolixe; mais je croyois qu'un tel detail dans le commencement ne sauroit être désagréable. Dans la suite, je
+tâcherai d'être d'autant plus brief.
+
+\page[33]{33}
+\room{14}\global\keeptrue
+\begin{center}
+{\large TROISIÈME SECTION.}\\[3pt]
+\textit{Recherches des inégalités du mouvement de la Lune de la seconde Classe, qui dépendent de l'excentricité de l'orbite de la Lune.}
+\end{center}
+
+\art{ARTICLE PREMIER.}{Réflexions générales sur la nature de ces inégalités.}
+
+\sect{I.}
+
+\textsc{Les} valeurs de $x$ \& $y$, que nous venons de trouver, entant qu'elles satisfont à nos deux équations différentio-différentielles, ne
+sauroient être regardées, que comme une intégrale particuliere, vu qu'il n'y entre que deux constantes arbitraires, l'une étant marquée par la
+lettre $a$, \& l'autre comprise dans l'angle $p$; car puisque $dp=mdt$, on en a $p=mt+C$, \& cette constante $C$ se rapporte au point fixe,
+d'où l'on compte cet angle. Or, ayant deux équations différentio-différentielles, leurs intégrales complettes, doivent nécessairement renfermer
+quatre constantes arbitraires, d'où l'on comprend que pour trouver ces intégrales, il faut encore introduire dans nos formules un autre angle
+proportionnel au tems, avec un co efficient indéterminé, qui joint à la constante contenue dans l'angle même, en se rapportant à son
+commencement, fournira les quatre constantes arbitraires, qui constituent le caractère de l'intégrale complette.
+
+\page[34]{34}\sect{II.}
+
+Cependant, puisque nos valeurs trouvées, expriment déja une intégrale de nos équations différentio-différentielles, elles auroient pû avoir
+lieu dans le mouvement de la Lune, si ce corps avoit reçu au commencement un certain mouvement conforme à ces intégrales; ce qui arriveroit
+effectivement si l'excentricité de l'orbite de la Lune étoit nulle, \& dans ce cas, nous serions déjà en état d'expliquer tous les phénomènes
+de son mouvement, bien entendu, en faisant abstraction des inégalités du mouvement de la Terre \& du mouvement de la Lune en latitude. Dans ce
+cas donc, les inégalités de la Lune se réduiroient uniquement à la variation que nous venons de déterminer \& qui ne dépend que de l'angle $p$,
+lequel exprime son élongation moyenne à l'opposition du Soleil.
+
+\sect{III.}
+
+Mais pour arriver à une intégrale complette de nos deux équations différentio différentielles, il s'agit d'introduire dans nos formules un
+nouvel angle $q$, qui ait aussi un certain rapport au tems $t$; de sorte \sic{pue} $dq=ndt$, où $n$ marquera un nombre, dont la valeur doit
+être déterminée par la théorie, \& qui comme nous allons voir, renfermera le mouvement de l'\sic{appogée} de la Lune. Puisque le commencement
+de cet angle peut être regardé comme arbitraire, il doit y entrer un co-efficient arbitraire, qui réponde à ce qu'on nomme excentricité de
+l'orbite lunaire, \& qui dépend uniquement des observations, ou bien du mouvement, qui a été imprimé à la Lune au premier commencement.
+
+\page[35]{35}\sect{IV.}
+
+On verra bientôt que ce nouvel angle $q$ est le même que celui qu'on nomme anomalie moyenne de la Lune. Par conséquent, en posant $dq=ndt$, le
+nombre $n$ sera à l'unité, comme le mouvement de l'anomalie moyenne de la Lune à celui de l'anomalie moyenne du Soleil. Donc pour le tems de
+trente jours, le mouvement de l'anomalie moyenne de la Lune étant: $13^{\text{s}}\ 1°\ 56'\ 59''=1411019''$ \& le mouvement de l'anomalie
+moyenne du Soleil $29°\ 34'\ 4''{,}5=106444\sic{'''}{,}5$, nous en concluons: $n=\dfrac{1411019}{106444{,}5}=13{,}2559127$. Mais quoique
+cette valeur soit tirée des observations, il faudroit que la théorie nous fournisse la même, si le mouvement de l'apogée étoit uniquement
+produit par les forces du Soleil \& de la Terre. Or, on verra que ce nombre est en effet très-conforme à la Théorie.
+
+\art{ARTICLE II.}{Préparation aux articles suivans.}
+
+\sect{V.}
+
+\textsc{Comme} dans les recherches présentes il ne s'agit ni de l'inclinaison de l'orbite de la Lune, ni de l'excentricité de l'orbite de la
+Terre, ni enfin des inégalités parallacti\-%
+\page[36]{36}ques, les inégalités de cette classe seront encore enfermées dans les deux équations données au quatrième \S. de la seconde
+Section, qui sont
+\[1.\ \left.\begin{aligned}
+&-\frac{ddx}{dt^2}+\frac{2(m+1)dy}{dt}+3\lambda x+\tfrac32\Cos2p+\tfrac32x\Cos2p\\
+&-\tfrac32y\Sin2p-3\lambda xx+\tfrac32\lambda yy+4\lambda x^3\\
+&-6\lambda xyy.
+\end{aligned}\right\}=0\]
+\[2.\ \left.\begin{aligned}
+&-\frac{ddy}{dt^2}-\frac{2(m+1)dx}{dt}-\tfrac32\Sin2p-\tfrac32y\Cos2p\\
+&-\tfrac32x\Sin2p+3\lambda xy+\tfrac32\lambda y^3-6\lambda xxy.
+\end{aligned}\right\}=0\]
+
+\sect{VI.}
+
+Pour accommoder ces équations aux recherches présentes, soient $u$ \& $v$ les valeurs de $x$ \& $y$, que nous avons trouvées en cherchant les
+inégalités de la première classe; de sorte qu'en omettant les termes affectés par $\Cos4p$ \& $\Sin4p$ comme très-petits à l'égard des
+autres, nous ayons $u=a^{\mathrm I}+b\Cos2p$; \& $v=\beta\Sin2p$; ou $a=+0{,}0000240$; $b=-0{,}0071802$ \& $\beta=+0{,}0102118$. Il seroit même
+suffisant de prendre $u=b\Cos2p$ \& $v=\beta\Sin2p$, puisque $a^{\mathrm I}$ est déja une quantité de la seconde classe. Ecrivons dans nos deux
+équations $u+x$ \& $v+y$ au lieu de $x$ \& $y$, \& ayant déja rempli ces deux conditions:
+\begin{align*}
+&-\frac{ddu}{dt^2}+\frac{2(m+1)dv}{dt}+3\lambda u+\tfrac32\Cos2p+\tfrac32u\Cos2p\\
+&-\tfrac32v\Sin2p-3\lambda uu\ \text{\&c.}=0.\\
+&-\frac{ddv}{dt^2}-\frac{2(m+1)du}{dt}-\tfrac32\Sin2p-\tfrac32v\Cos2p-\tfrac32u\Sin2p\\
+&\qquad\text{\&c}=0.
+\end{align*}
+il nous restera encore de satisfaire à ces deux équations;
+\page[37]{37}
+\[1.\ \left.\begin{aligned}
+&-\frac{ddx}{dt^2}+\frac{2(m+1)dy}{dt}+3\lambda x+x(\tfrac32\Cos2p-6\lambda u\\
+&+12\lambda uu-6\lambda vv)+y(-\tfrac32\Sin2p+3\lambda v-12\lambda uv)\\
+&-3\lambda xx(1-4u)-12\lambda xy.v+\tfrac32\lambda yy(1-4u)\\
+&+4\lambda x^3-6\lambda xyy.
+\end{aligned}\right\}=0\]
+\[2.\ \left.\begin{aligned}
+&-\frac{ddy}{dt^2}-\frac{2(m+1)dx}{dt}+y(-\tfrac32\Cos2p+3\lambda u\\
+&+\tfrac92\lambda vv-6\lambda uu)+x(-\tfrac32\Sin2p+3\lambda v-12\lambda uv)\\
+&+\tfrac92\lambda yy.v+3\lambda xy(1-4u)-6\lambda xx.v\\
+&+\tfrac32\lambda y^3-6\lambda xxy.
+\end{aligned}\right\}=0\]
+
+\sect{VII.}
+
+Substituons pour $u$ \& $v$ leurs valeurs \& nous obtiendrons ces deux équations, qui renferment toutes les inégalités de cette seconde
+classe:
+\[1.\ \left.\begin{aligned}
+&-\frac{ddx}{dt^2}+\frac{2(m+1)dy}{dt}+(3\lambda+A)x+Bx\Cos2p\\
+&+Cy\Sin2p-xx(D+E\Cos2p)-Fxy\Sin2p\\
+&+yy(\tfrac12D+\tfrac12E\Cos2p)+4\lambda x^3-6\lambda xyy
+\end{aligned}\right\}=0\]
+\[2.\ \left.\begin{aligned}
+&-\frac{ddy}{dt^2}-\frac{2(m+1)dx}{dt}+A^{\mathrm I}y+B^{\mathrm I}y\Cos2p+Cx\Sin2p\\
+&+\tfrac38Fyy\Sin2p+xy(D+E\Cos2p)\\
+&-\tfrac12Fxx\Sin2p+\tfrac32\lambda y^3-6\lambda xxy.
+\end{aligned}\right\}=0\]
+où j'ai posé pour abréger:\\
+$A=-6\lambda a^{\mathrm I}+6\lambda bb-3\lambda\beta\beta+12\lambda a^{\mathrm I}a^{\mathrm I}=-0{,}0264574$;\\
+$A^{\mathrm I}=+3\lambda a^{\mathrm I}-3\lambda bb+\tfrac94\lambda\beta\beta-6\lambda a^{\mathrm I}a^{\mathrm I}=+0{,}0272462$;\\
+\page[38]{38}$B=+\tfrac32-6\lambda b+24\lambda a^{\mathrm I}b=+9{,}220588$;\\
+$B^{\mathrm I}=-\tfrac32+3\lambda b-12\lambda a^{\mathrm I}b=-5{,}360294$;\\
+$C=-\tfrac32+3\lambda\beta-12\lambda a^{\mathrm I}\beta=+3{,}990175$;\\
+$D=+3\lambda-12\lambda a^{\mathrm I}=+537{,}63059$;\\
+$E=-12\lambda b=+15{,}44266$;\\
+$F=+12\lambda\beta=+21{,}96282$.
+
+\art{ARTICLE III.}{Détermination des inégalités qui dépendent de la simple excentricité de l'orbite de la Lune.}
+
+\sect{VIII.}
+
+\textsc{Equations} \textit{qui renferment ces inégalités.} Comme il ne s'agit ici que de la simple excentricité de l'orbite lunaire, il ne sera
+question que des termes affectés par $x$ \& $y$; en omettant donc tous ceux où $x$ \& $y$ ont plus d'une dimension, les équations qui
+renferment toutes les inégalités que je me propose de déterminer dans cet article, seront
+\begin{align*}
+1.\ &-\frac{ddx}{dt^2}+\frac{2(m+1)dy}{dt}+(3\lambda+A)x+Bx\Cos2p\\
+&+Cy\Sin2p=0.\\
+2.\ &-\frac{ddy}{dt^2}-\frac{2(m+1)dx}{dt}+A^{\mathrm I}y+B^{\mathrm I}y\Cos2p+Cx\\
+&\Sin2p=0.
+\end{align*}
+
+\page[39]{39}\sect{IX.}
+
+\textit{Première Approximation.} Ne considérons d'abord que les trois premiers termes de ces équations, \& négligeons les deux suivans, pour
+avoir
+\[-\frac{ddx}{dt^2}+\frac{2(m+1)dy}{dt}+(3\lambda+A)x=0\]
+\&
+\[-\frac{ddy}{dt^2}-\frac{2(m+1)dx}{dt}+A^{\mathrm I}y=0.\]
+
+Soit pour satisfaire à ces deux conditions $x=c.\Cos q$ \& $y=\gamma.\Sin q$, \& à cause de $dq=ndt$, nous obtiendrons en substituant ces
+valeurs dans nos deux équations, les déterminations suivantes
+\[\bigl((nn+3\lambda+A)c+2(m+1)n\gamma\bigr)\Cos q=0\]
+\&
+\[\bigl((nn+A^{\mathrm I})\gamma+2(m+1)nc\bigr)\Sin q=0.\]
+
+D'où nous trouverons
+\begin{align*}
+&\text{de la première }\frac\gamma c=\frac{-nn-3\lambda\mathbin{\sic{+}}A}{2(m+1).n}\\
+&\text{\& de la seconde }\frac\gamma c=\frac{-2(m+1).n}{nn+A^{\mathrm I}};
+\end{align*}
+par conséquent
+\[n^4+(3\lambda+A+A^{\mathrm I})nn+(3\lambda+A)A^{\mathrm I}=4(m+1)^2nn\]
+ou bien
+\[n^4-177{,}2266289.nn+14{,}6469900=0.\]
+A cette équation satisfait $n=13{,}3095$, qui est trop grande de $0{,}0536$. Or, si nous supposons avec les Tables \page[40]{40}Astronomiques
+$n=13{,}2559127$, nous obtiendrons pour $\dfrac\gamma c$ ces deux valeurs: de la premiere $\dfrac\gamma c=-2{,}0127$ \& de la seconde
+$\dfrac\gamma c=-2{,}0167$, cette différence provenant de ce que nous avons négligé ici les deux derniers termes de nos équations.
+
+\sect{X.}
+
+\textit{Seconde Approximation.} Reprenons nos équations complettes\note{In the second the sign $-$ is wanting before the second fraction, and
+the bracket after $\Sin2p$ is too many.}
+\begin{align*}
+1.\ &-\frac{ddx}{dt^2}+\frac{2(m+1)dy}{dt}+(3\lambda+A)x+Bx\Cos2p\\
+&+Cy\Sin2p=0;\\
+2.\ &-\sic{\frac{ddy}{dt^2}\ \frac{2(m+1)dx}{dt}}+A^{\mathrm I}y+B^{\mathrm I}y\Cos2p\\
+&+Cx\Sin2p\sic{)}=0;
+\end{align*}
+\& il est clair que pour satisfaire pleinement à ces équations, il faudra donner à $x$ \& $y$ les formes qui suivent
+\begin{align*}
+x&=c\Cos q+d\Cos(2p-q)+e\Cos(2p+q);\\
+y&=\gamma\Sin q+\delta\Sin(2p-q)+\varepsilon\Sin(2p+q).
+\end{align*}
+Substituons donc ces formes dans nos équations, \& nous obtiendrons les six déterminations suivantes
+\begin{align*}
+1.\ &(nn+3\lambda+A)c+2(m+1)n\gamma+\tfrac12B(d+e)\\
+&\qquad+\tfrac12C(\delta+\varepsilon)=0;\\
+2.\ &(nn+A^{\mathrm I})\gamma+2(m+1)nc-\tfrac12B^{\mathrm I}(\delta-\varepsilon)\\
+&\qquad+\tfrac12C(d-e)=0;\\
+3.\ &\bigl((2m-n)^2+3\lambda+A\bigr)d+2(m+1)(2m-n)\delta\\
+&\qquad+\tfrac12Bc+\tfrac12C\gamma=0;
+\end{align*}
+\page[41]{41}
+\begin{align*}
+4.\ &\bigl((2m-n)^2+A^{\mathrm I}\bigr)\delta+2(m+1)(2m-n)d\\
+&\qquad-\tfrac12B^{\mathrm I}\gamma+\tfrac12Cc=0;\\
+5.\ &\bigl((2m+n)^2+3\lambda+A\bigr)e+2(m+1)(2m+n)\varepsilon\\
+&\qquad+\tfrac12Bc-\tfrac12C\gamma=0;\\
+6.\ &\bigl((2m+n)^2+A^{\mathrm I}\bigr)\varepsilon+2(m+1)(2m+n)e\\
+&\qquad+\tfrac12B^{\mathrm I}\gamma+\tfrac12Cc=0.
+\end{align*}
+
+\sect{XI.}
+
+Posons selon les Tables Astronomiques $n=13{,}2559127$ \& les quatre dernières déterminations donneront
+\begin{align*}
+d&=-0{,}0007597.c-0{,}0937565.\gamma;\\
+\delta&=-0{,}0133585.c+0{,}1979618.\gamma;\\
+e&=-0{,}0025319.c+0{,}0000859.\gamma;\\
+\varepsilon&=+0{,}0004000.c+0{,}0017960.\gamma.
+\end{align*}
+
+Substituons ces valeurs dans les deux premières équations, \& nous aurons
+\begin{align*}
+&(nn+537{,}6147782)c+(26{,}7377948.n-0{,}0333415)\gamma=0;\\
+&(nn+0{,}3657538)\gamma+(26{,}7377948.n\mathbin{\sic{+}}0{,}0333360)\sic{\gamma}=0;
+\end{align*}
+\begin{align*}
+\text{de-là }\frac\gamma c&=\frac{-nn-537{,}6147782}{26{,}7377948.n-0{,}0333415}\\
+&=\frac{-26{,}7377948.n\mathbin{\sic{-}}0{,}0333360}{nn+0{,}3657538}
+\end{align*}
+ce qui donneroit $n=\sic{13{,}28473}$.\note{Two things. In the second equation the coefficient of $c$ (printed $\gamma$) must be
+$26{,}7377948.n-0{,}0333360$, and the numerator below $-26{,}7377948.n+0{,}0333360$: so the substitution gives, and with this sign the
+number $354{,}4005376$ of \S.~XII is computed. And the two fractions become equal for $n=13{,}25426$, not for $13{,}28473$ (with the sign as
+printed it would be $13{,}25936$). The root therefore lies close to the $13{,}25591$ of the Tables, as the almost equal values
+$2{,}012791$ and $2{,}012667$ in \S.~XII show too, and the motion of the apogee in 30 days becomes $3°\,23'\,23''$, too great by about
+$3'$ only, not too small by $51'\,9''$. The great difference between theory and observations deplored here comes from this slip in the
+solution of the equation.} Par conséquent $m-n=-0{,}91584$ \& de-là le mouvement de l'apogée pour 30 jours $=2°\ 29'\ 23''$ qui est trop
+petite de $51'\ 9''$. On comprend donc que, quoique cette méthode donne encore pour le mouvement de l'apogée de la Lune une
+\page[42]{42}différence bien grande entre la théorie \& les observations, elle n'est cependant pas aussi énorme que celle que donne la
+méthode ordinaire. Au reste, il est très-certain que l'action des autres planètes a une influence sur le mouvement de l'apogée de la Lune,
+sachant que sans cette action l'apogée du Soleil devroit être immobile. Enfin, les petites quantités que nous avons négligées ici, \& les
+augmentations que les coëfficiens de $\Sin2p$ \& $\Cos2p$ prendront dans la suite, lorsque nous déterminerons les inégalités qui résultent du
+quarré de l'excentricité de la Lune \& de l'inclinaison de son orbite augmenteront encore considérablement le mouvement de l'apogée de la Lune
+que nous venons de déterminer ici.
+
+\sect{XII.}
+
+Toutefois cette différence quelle qu'elle soit ne nous empêche pas d'aller plus loin; car posant dans les deux valeurs trouvées pour
+$\dfrac\gamma c$ selon les Tables Astronomiques $n=13{,}2559127$; nous aurons de la première
+\[\frac\gamma c=\frac{-713{,}3339997}{354{,}4005321}=-2{,}012791\]
+\& de la seconde
+\[\frac\gamma c=\frac{-354{,}4005376}{176{,}0849753}=-2{,}012667.\]
+Comme donc cette différence est très-petite, \& qu'elle n'influe presque rien sur les valeurs des coëfficiens $d$, $\delta$, $e$ \&
+$\varepsilon$, il me sera permis de prendre pour $\dfrac\gamma c$ un nombre moyen. Soit donc $\gamma=-2{,}012729.c$, \& nous aurons pour les
+inégalités de cette classe
+\page[43]{43}
+\begin{gather*}
+d=+0{,}187947.c;\ \delta=-0{,}411802.c;\\
+e=-0{,}002705.c;\ \varepsilon=-0{,}003215.c.
+\end{gather*}
+Or, nous avions supposé
+\begin{align*}
+x&=c.\Cos q+d.\Cos(2p-q)+e.\Cos(2p+q)\\
+\text{\& }y&=\gamma.\Sin q+\delta.\Sin(2p-q)+\varepsilon.\Sin(2p+q)
+\end{align*}
+de sorte que maintenant\note{In the second line read $-2{,}012729$, as in \S.~XII.}
+\begin{align*}
+x&=c.\Cos q+0{,}187947.c.\Cos(2p-q)\\
+&\quad-0{,}002705.c.\Cos(2p+q)\\
+\text{\& }y&=-\sic{2{,}112729}.c.\Sin q-0{,}411802.c.\Sin(2p-q)\\
+&\quad-0{,}003215.c.\Sin(2p+q).
+\end{align*}
+
+\sect{XIII.}
+
+On pourra aisément pousser cette approximation plus loin, en cherchant aussi les coëfficiens des \textit{cosinus} \& \textit{sinus} des angles
+$4p\pm q$, \& alors on trouvera qu'il faudra encore ajouter aux expressions que je viens d'écrire, les termes suivans
+\begin{align*}
+x&=.\ .\ .\ .\ .\ .\ -0{,}000512.c.\Cos(4p-q)\\
+&\quad-0{,}000012.c.\Cos(4p+q)\\
+y&=.\ .\ .\ .\ .\ .\ -0{,}000728.c.\Sin(4p-q)\\
+&\quad-0{,}000025.c.\Sin(4p+q)\text{ qui en effet sont}
+\end{align*}
+très-petites.
+\page[44]{44}
+\art{ARTICLE IV.}{Détermination des inégalités qui dépendent du quarré de l'excentricité de l'orbite de la Lune.}
+
+\sect{XIV.}
+
+\textsc{Préparation.} Ces inégalités dépendront donc de la double anomalie moyenne de la Lune, ou bien de l'angle $2q$. Les observations nous
+apprennent qu'elles sont très petites, il me sera donc permis de ne combiner ce double angle $2q$ qu'avec $2p$. Or, voici les équations qu'il
+s'agit de considérer ici. \S~7.\note{In \S\S.~XIV--XVIII the print has $\varepsilon$ for the coefficient $E$ of \S.~VII; kept, not marked each
+time. In the second equation here the sign $-$ stands twice before the first fraction.}
+\begin{align*}
+1.\ &-\frac{ddx}{dt^2}+\frac{2(m+1)dy}{dt}+(3\lambda+A)x+Bx\Cos2p\\
+&+Cy\Sin2p-xx(D+\varepsilon\Cos2p)-Fxy\Sin2p\\
+&+yy(\tfrac12D+\tfrac12\varepsilon\Cos2p)+4\lambda x^3-6\lambda xyy=0.\\
+2.\ &\mathbin{\sic{-}}\frac{-ddy}{dt^2}-\frac{2(m+1)dx}{dt}+A^{\mathrm I}y+B^{\mathrm I}y\Cos2p+Cx\Sin2p\\
+&+\tfrac38Fyy\Sin2p+xy(D+\varepsilon\Cos2p)-\tfrac12Fxx\Sin2p\\
+&+\tfrac32\lambda y^3-6\lambda xxy=0.
+\end{align*}
+
+\sect{XV.}
+
+Soient encore $u$ \& $v$ les valeurs trouvées pour $x$ \& $y$ dans l'article précédent, de sorte que
+\begin{align*}
+u&=c.\Cos q+d\Cos(2p-q)+e\Cos(2p+q)\\
+\text{\& }v&=\gamma\Sin q+\delta\Sin(2p-q)+\varepsilon\Sin(2p+q).
+\end{align*}
+Ecrivons dans nos deux \sic{équatiuns} $u+x$ \& $v+y$ au \page[45]{45}lieu de $x$ \& $y$, \& ayant déja fait évanouir ces
+expressions\note{In the first, $2(m+1)dv$ is meant.}
+\begin{align*}
+&-\frac{ddu}{dt^2}+\frac{2(m+\sic{2})dv}{dt}+(3\lambda+A)u+Bu\Cos2p\\
+&+Cv\Sin2p
+\end{align*}
+\&
+\[\frac{-ddv}{dt^2}-\frac{2(m+1)du}{dt}+A^{\mathrm I}v+B^{\mathrm I}v\Cos2p+Cu\Sin2p\]
+Il nous restera encore à résoudre ces deux équations.
+\begin{align*}
+1.\ &\frac{-ddx}{dt^2}+\frac{2(m+1)dy}{dt}+(3\lambda+A)x-D(uu-\tfrac12vv)\\
+&-\varepsilon(uu-\tfrac12vv)\Cos2p-Fuv\Sin2p+Bx\Cos2p\\
+&+Cy\Sin2p+x(-2Du-2\varepsilon u\Cos2p-Fv\Sin2p)\\
+&+y(Dv+\varepsilon v\Cos2p-Fu\Sin2p)+4\lambda u^3-6\lambda uvv=0.\\
+2.\ &\frac{-ddy}{dt^2}-\frac{2(m+1)dx}{dt}+A^{\mathrm I}y+Duv-F(\tfrac12uu-\tfrac38vv)\\
+&\Sin2p+\varepsilon uv\Cos2p+B^{\mathrm I}y\Cos2p+Cx\Sin2p\\
+&+y(Du+\varepsilon u\Cos2p+\tfrac34Fv\Sin2p)+x(Dv+\varepsilon v\times\\
+&\Cos2p-Fu\Sin2p)+\tfrac32\lambda v^3-6\lambda uuv
+\end{align*}
+en omettant tous les termes qui renfermeroient le biquarré de l'excentricité.
+
+\sect{XVI.}
+
+\begin{center}\textit{Equations qui renferment les inégalités qui dépendent du quarré de l'excentricité.}\end{center}
+
+On n'a qu'à omettre les quatre derniers termes des équations précédentes pour avoir celles dont il est question ici, \& qui seront
+\page[46]{46}
+\begin{align*}
+1.\ &\frac{-ddx}{dt^2}+\frac{2(m+1)dy}{dt}+(3\lambda+A)x-D(uu-\tfrac12vv)\\
+&-\varepsilon(uu-\tfrac12vv)\Cos2p-Fuv\Sin2p+Bx\Cos2p\\
+&+Cy\Sin2p=0.\\
+2.\ &\frac{-ddy}{dt^2}-\frac{2(m+1)dx}{dt}+A^{\mathrm I}y+Duv-F(\tfrac12uu-\tfrac38vv)\\
+&\Sin2p+\varepsilon uv\Cos2p+B^{\mathrm I}y\Cos2p+Cx\Sin2p=0.
+\end{align*}
+Substituons pour $u$ \& $v$ leurs valeurs trouvées dans l'article précédent \& nous aurons pour les inégalités que nous cherchons ces deux
+équations.\note{Recomputed from the $u$ and $v$ of \S.~XII, all the coefficients agree to a few units of the third decimal except those of the
+angle $2p-2q$: $121{,}1108$ for $121{,}1496$ and $-12{,}1634$ for $-12{,}3107$. The difference matters, because $m-n$ is small: see the note
+to \S.~XVII.}
+\begin{align*}
+1.\ &\frac{-ddx}{dt^2}+\frac{2(m+1)dy}{dt}+537{,}6558.x+Bx\Cos2p\\
+&+Cy\Sin2p+288{,}7579.cc-312{,}3584.cc\Cos2p\\
+&-810{,}7657.cc.\Cos2q+121{,}1496.cc.\Cos(2p-2q)\\
+&-23{,}0175.cc.\Cos(2p+2q)=0.\\
+2.\ &\frac{-ddy}{dt^2}-\frac{2(m+1)dx}{dt}+0{,}0272.y+B^{\mathrm I}y\Cos2p+Cx\\
+&\Sin2p-203{,}0193.cc.\Sin2p-538{,}9855.cc.\\
+&\Sin2q-12{,}3107.cc.\Sin(2p-2q)-18{,}2562.cc.\\
+&\Sin(2p+2q)=0.
+\end{align*}
+
+\sect{XVII.}
+
+\textit{Détermination de ces inégalités.} On voit bien que $x$ \& $y$ doivent avoir ces formes
+\begin{align*}
+x&=a^{\mathrm{II}}+b^{\mathrm{II}}\Cos2p+c^{\mathrm I}\Cos2q+d^{\mathrm I}\Cos(2p-2q)\\
+&\quad+e^{\mathrm I}\Cos(2p+2q).\\
+y&=\beta^{\mathrm{II}}\Sin2p+\gamma^{\mathrm I}\Sin2q+\delta^{\mathrm I}\Sin(2p-2q)\\
+&\quad+\varepsilon^{\mathrm I}\Sin(2p+2q);
+\end{align*}
+\page[47]{47}d'où nous obtiendrons les neuf déterminations suivantes.
+\begin{align*}
+1.\ &537{,}6558.a^{\mathrm{II}}=-288{,}7579.cc-\tfrac12Bb^{\mathrm{II}}-\tfrac12C\beta^{\mathrm{II}}.\\
+2.\ &(4m^2+537{,}6558)b^{\mathrm{II}}+4m(m+1)\beta^{\mathrm{II}}=312{,}3584.cc\\
+&\quad-Ba^{\mathrm{II}}.\\
+3.\ &4m(m+1)b^{\mathrm{II}}+(4mm+0{,}0272)\beta^{\mathrm{II}}=203{,}0193.cc\\
+&\quad-Ca^{\mathrm{II}}.\\
+4.\ &(4nn+537{,}6558)c^{\mathrm I}+4(m+1)n.\gamma^{\mathrm I}=+810{,}7657.cc\\
+&\quad-\tfrac12B(d^{\mathrm I}+e^{\mathrm I})-\tfrac12C(\delta^{\mathrm I}+\varepsilon^{\mathrm I})\\
+5.\ &4n(m+1)c^{\mathrm I}+(4nn+0{,}0272)\gamma^{\mathrm I}=+538{,}9855.cc\\
+&\quad+\tfrac12B^{\mathrm I}(\delta^{\mathrm I}-\varepsilon^{\mathrm I})-\tfrac12C(d^{\mathrm I}-e^{\mathrm I}).\\
+6.\ &\bigl(4(m-n)^2+537{,}6558\bigr)d^{\mathrm I}+4(m+1)(m-n)\delta^{\mathrm I}\\
+&\quad=-121{,}1496.cc-\tfrac12Bc^{\mathrm I}-\tfrac12C\gamma^{\mathrm I}.\\
+7.\ &4(m+1)(m-n)d^{\mathrm I}+\bigl(4(m-n)^2+0{,}0272\bigr)\delta^{\mathrm I}\\
+&\quad=+12{,}3107.cc+\tfrac12B^{\mathrm I}\gamma^{\mathrm I}-\tfrac12Cc^{\mathrm I}.\\
+8.\ &\bigl(4(m+n)^2+\sic{537{,}7558}\bigr)e^{\mathrm I}+4(m+1)(m+n)\varepsilon^{\mathrm I}\\
+&\quad=+23{,}0175.cc-\tfrac12Bc^{\mathrm I}+\tfrac12C\gamma^{\mathrm I}.\\
+9.\ &4(m+1)(m+n)e^{\mathrm I}+\bigl(4(m+n)^2+0{,}0272\bigr)\varepsilon^{\mathrm I}\\
+&\quad=+18{,}2562.cc-\tfrac12B^{\mathrm I}\gamma^{\mathrm I}-\tfrac12Cc^{\mathrm I}.
+\end{align*}
+Les trois premières équations donnent l'élimination:\\
+$a^{\mathrm{II}}=-0{,}53931.cc$; $b^{\mathrm{II}}=+0{,}21986.cc$; $\beta^{\mathrm{II}}=+0{,}09763.cc$\\
+\& les six autres fournissent\note{In no.~8 read $537{,}6558$. The nine equations solved again give Euler's values, only
+$e^{\mathrm I}=0{,}00483$ and $\varepsilon^{\mathrm I}=0{,}00430$ for $0{,}00468$ and $0{,}00464$. But with the right coefficients of $2p-2q$
+(note to \S.~XVI) nos.~6 and 7 give $d^{\mathrm I}=-0{,}1935$, $\delta^{\mathrm I}=+0{,}4068$ for $-0{,}20629$ and $+0{,}26228$.}
+\begin{align*}
+&c^{\mathrm I}=+0{,}50962.cc;\ d^{\mathrm I}=-0{,}20629.cc;\\
+&\quad e^{\mathrm I}=+0{,}00468.cc;\\
+&\gamma^{\mathrm I}=+0{,}25237.cc;\ \delta^{\mathrm I}=+0{,}26228.cc;\\
+&\quad\varepsilon^{\mathrm I}=+0{,}00464.cc.
+\end{align*}
+\page[48]{48}par conséquent
+\begin{align*}
+x&=-0{,}53931.cc+0{,}21986.cc.\Cos2p+0{,}50962.cc.\\
+&\quad\Cos2q-0{,}20629.cc.\Cos(2p-2q)+0{,}00468.cc.\\
+&\quad\Cos(2p+2q).\\
+y&=\qquad*\qquad+0{,}09763.cc.\Sin2p+0{,}25237.cc.\\
+&\quad\Sin2q+0{,}26228.cc.\Sin(2p-2q)+0{,}00464.cc.\\
+&\quad\Sin(2p+2q).
+\end{align*}
+
+\art{ARTICLE V.}{Détermination des inégalités qui dépendent du cube de l'excentricité de l'orbite de la Lune.}
+
+\sect{XVIII.}
+
+\textsc{Préparation.} En écrivant $x+x^{\mathrm I}$ \& $y+y^{\mathrm I}$ à la place de $x$ \& $y$, il nous restera encore ces deux équations à résoudre.
+(\S. 15.)\note{In the second the sign $-$ is wanting before the second fraction, and the sign $\times$ is too many.}
+\begin{align*}
+1.\ &-\frac{ddx^{\mathrm I}}{dt^2}+\frac{2(m+1)dy^{\mathrm I}}{dt}+(3\lambda+A)x^{\mathrm I}+Bx^{\mathrm I}\Cos2p\\
+&+Cy^{\mathrm I}\Sin2p+x(-2Du-2\varepsilon u\Cos2p-Fv\Sin2p)\\
+&+y(Dv+\varepsilon v\Cos2p-Fu\Sin2p)+4\lambda u^3-6\lambda uvv.\\
+2.\ &\sic{\frac{-ddy^{\mathrm I}}{dt^2}\ \frac{2(m+1)dx^{\mathrm I}}{dt}}+A^{\mathrm I}y^{\mathrm I}+B'y^{\mathrm I}\Cos2p+Cx^{\mathrm I}\Sin2p\\
+&+y(Du+\varepsilon u\Cos2p+\tfrac34Fv\Sin2p)\mathbin{\sic{\times}}\\
+&+x(Dv+\varepsilon v\Cos2p-Fu\Sin2p)+\tfrac32\lambda v^3-6\lambda uuv.
+\end{align*}
+Substituons ici pour $u$, $v$, $x$ \& $y$ leurs valeurs trouvées aux \S\S. 12 \& 17, \& nous obtiendrons.
+
+\page[49]{49}\sect{XIX.}
+
+\begin{center}\textit{Equations qui renferment les inégalités qui dépendent du cube de l'excentricité de la Lune.}\end{center}
+\begin{align*}
+1.\ &-\frac{ddx^{\mathrm I}}{dt^2}+\frac{2(m+1)dy^{\mathrm I}}{dt}+(3\lambda+A)x^{\mathrm I}+\sic{B^{\mathrm I}x}\Cos2p\\
+&+Cy^{\mathrm I}\Sin2p-484{,}398.c^3\Cos q-56{,}493.c^3\times\\
+&\Cos(2p-q)+680{,}467.c^3\Cos(2p+q)+1130{,}384.c^3\times\\
+&\Cos3q-248{,}289.c^3\Cos(2p-3q)-5{,}190.c^3\times\\
+&\Cos(2p+3q)=0.\\
+2.\ &-\frac{ddy^{\mathrm I}}{dt^2}-\frac{2(m+1)dx^{\mathrm I}}{dt}+A^{\mathrm I}y^{\mathrm I}+B^{\mathrm I}y^{\mathrm I}\Cos2p+Cx^{\mathrm I}\Sin2p\\
+&-239{,}210.c^3\Sin q-13{,}466.c^3\Sin(2p-q)\\
+&+529{,}371.c^3\Sin(2p+q)+881{,}177.c^3\Sin3q\\
+&+135{,}471.c^3\Sin(2p-3q)-5{,}043.c^3\Sin(2p+3q).\\
+&=0.
+\end{align*}
+
+\sect{XX.}
+
+\textit{Détermination}\note{In the first equation of \S.~XIX $Bx^{\mathrm I}$ is meant. Recomputed from the $u$, $v$, $x$, $y$ of Euler, the
+coefficients agree to a few tenths except $-5{,}190$ ($-6{,}183$) and those of the angle $2p-q$: $-46{,}503$ and $-22{,}288$ for $-56{,}493$
+and $-13{,}466$.} \textit{de ces inégalités.} Soit
+\begin{align*}
+x^{\mathrm I}&=c^{\mathrm{II}}\Cos q+d^{\mathrm{II}}\Cos(2p-q)+e^{\mathrm{II}}\Cos(2p+q)\\
+&\quad+c^{\mathrm{III}}\Cos\sic{2}q+d^{\mathrm{III}}\Cos(2p-3q)+e^{\mathrm{III}}\Cos(2p+3q).\\
+y^{\mathrm I}&=\gamma^{\mathrm{II}}\Sin q.+\delta^{\mathrm{II}}\Sin(2p-q)+\varepsilon^{\mathrm{II}}\Sin(2p+q)\\
+&\quad+\gamma^{\mathrm{III}}\Sin3q+\delta^{\mathrm{III}}\Sin(2p-3q)+\varepsilon^{\mathrm{III}}\Sin(2p+3q).
+\end{align*}
+Et la substitution nous fournira les \sic{douzes} équations suivantes.\note{Before, $\Cos3q$ is meant for $\Cos2q$. In no.~VI below $2m+n$ is
+meant both times, in no.~XI $2m+3n$; the numbers agree with that.}
+\begin{align*}
+\text{I. }&(nn+3\lambda+A)c^{\mathrm{II}}+2(m+1)n.\gamma^{\mathrm{II}}=\\
+&+484{,}398.c^3-\tfrac12B(d^{\mathrm{II}}+e^{\mathrm{II}})-\tfrac12C(\delta^{\mathrm{II}}+\varepsilon^{\mathrm{II}}).
+\end{align*}
+\page[50]{50}
+\begin{align*}
+\text{II. }&2(m+1)n.c^{\mathrm{II}}+(nn+A^{\mathrm I}).\gamma^{\mathrm{II}}=\\
+&+239{,}210.c^3-\tfrac12C(d^{\mathrm{II}}-e^{\mathrm{II}})+\tfrac12B^{\mathrm I}(\delta^{\mathrm{II}}-\varepsilon^{\mathrm{II}}).\\
+\text{III. }&\bigl((2m-n)^2+3\lambda+A\bigr)d^{\mathrm{II}}+2(m+1)(2m-n)\delta^{\mathrm{II}}=\\
+&+56{,}493.c^3-\tfrac12Bc^{\mathrm{II}}-\tfrac12C\gamma^{\mathrm{II}}.\\
+\text{IV. }&2(m+1)(2m-n)d^{\mathrm{II}}+\bigl((2m-n)^2+A^{\mathrm I}\bigr)\delta^{\mathrm{II}}=\\
+&+13{,}466.c^3-\tfrac12Cc^{\mathrm{II}}+\tfrac12B^{\mathrm I}\gamma^{\mathrm{II}}.\\
+\text{V. }&\bigl((2m+n)^2+3\lambda+A\bigr)e^{\mathrm{II}}+2(m+1)(2m+n)\varepsilon^{\mathrm{II}}=\\
+&-680{,}467.c^3-\tfrac12Bc^{\mathrm{II}}+\tfrac12C\gamma^{\mathrm{II}}.\\
+\text{VI. }&2(m+1)(2m\mathbin{\sic{-}}n)e^{\mathrm{II}}+\bigl((2m\mathbin{\sic{-}}n)^2+A^{\mathrm I}\bigr)\varepsilon^{\mathrm{II}}=\\
+&-529{,}371.c^3-\tfrac12Cc^{\mathrm{II}}-\tfrac12B^{\mathrm I}\gamma^{\mathrm{II}}.\\
+\text{VII. }&(9nn+3\lambda+A)c^{\mathrm{III}}+6(m+1)n.\gamma^{\mathrm{III}}=\\
+&-1130{,}384.c^3-\tfrac12B(d^{\mathrm{III}}+e^{\mathrm{III}})-\tfrac12C(\delta^{\mathrm{III}}+\varepsilon^{\mathrm{III}}).\\
+\text{VIII. }&6(m+1)n.c^{\mathrm{III}}+(9nn+A^{\mathrm I}).\gamma^{\mathrm{III}}=\\
+&-881{,}177.c^3-\tfrac12C(d^{\mathrm{III}}-e^{\mathrm{III}})+\tfrac12B^{\mathrm I}(\delta^{\mathrm{III}}-\varepsilon^{\mathrm{III}}).\\
+\text{IX. }&\bigl((2m-3n)^2+3\lambda+A\bigr)d^{\mathrm{III}}+2(m+1)(2m-3n)\delta^{\mathrm{III}}=\\
+&+248{,}289.c^3-\tfrac12Bc^{\mathrm{III}}-\tfrac12C\gamma^{\mathrm{III}}.\\
+\text{X. }&2(m+1)(2m-3n)d^{\mathrm{III}}+\bigl((2m-3n)^2+A^{\mathrm I}\bigr)\delta^{\mathrm{III}}=\\
+&-135{,}471.c^3-\tfrac12Cc^{\mathrm{III}}+\tfrac12B^{\mathrm I}\gamma^{\mathrm{III}}.\\
+\text{XI. }&\bigl((2m+3n)^2+3\lambda+A\bigr)e^{\mathrm{III}}+2(m+1)(2m+\sic{2n})\varepsilon^{\mathrm{III}}=\\
+&+5{,}190.c^3-\tfrac12Bc^{\mathrm{III}}+\tfrac12C\gamma^{\mathrm{III}}.\\
+\text{XII. }&2(m+1)(2m+3n)e^{\mathrm{III}}+\bigl((2m+3n)^2+A^{\mathrm I}\bigr)\varepsilon^{\mathrm{III}}=\\
+&+5{,}043.c^3-\tfrac12Cc^{\mathrm{III}}-\tfrac12B^{\mathrm I}\gamma^{\mathrm{III}}.
+\end{align*}
+D'où l'on trouvera par élimination les valeurs qui suivent\note{Solved again. Nos.~III--VIII, XI, XII give Euler's values from his
+$c^{\mathrm{II}}$, $\gamma^{\mathrm{II}}$, with $e^{\mathrm{II}}=-0{,}2455$, as printed in the summary below (here $-0{,}2445$, a misprint).
+Nos.~IX and X give $d^{\mathrm{III}}=+0{,}2559$, $\delta^{\mathrm{III}}=-0{,}1374$ for $+0{,}1782$, $-0{,}2850$: Euler's pair satisfies IX
+but in X gives $-136{,}0$ for $-133{,}9$. Nos.~I and II are nearly dependent, $n$ being chosen so as to make them so: they do not determine
+$c^{\mathrm{II}}$ and $\gamma^{\mathrm{II}}$ but the correction of order $cc$ of $n$. Euler's pair satisfies no.~I, while in no.~II it leaves
+a difference of about $5{,}7$. With the forcing recomputed (note to \S.~XX) nos.~III and IV would give $+0{,}158$, $-0{,}203$ for
+$-0{,}5166$, $+1{,}3000$.}
+\begin{align*}
+&c^{\mathrm{II}}=+0{,}8899.c^3;\ d^{\mathrm{II}}=-0{,}5166.c^3;\\
+&\quad e^{\mathrm{II}}=-\sic{0{,}2445}.c^3;
+\end{align*}
+\page[51]{51}
+\begin{align*}
+&\gamma^{\mathrm{II}}=-0{,}4207.c^3;\ \delta^{\mathrm{II}}=+1{,}3000.c^3;\\
+&\quad\varepsilon^{\mathrm{II}}=-0{,}1960.c^3;\\
+&c^{\mathrm{III}}=-0{,}3832.c^3;\ d^{\mathrm{III}}=+0{,}1782.c^3;\\
+&\quad e^{\mathrm{III}}=+0{,}0011.c^3;\\
+&\gamma^{\mathrm{III}}=-0{,}2996.c^3;\ \delta^{\mathrm{III}}=-0{,}2850.c^3;\\
+&\quad\varepsilon^{\mathrm{III}}=+0{,}0007.c^3.
+\end{align*}
+Par conséquent
+\[x^{\mathrm I}=\left\{\begin{aligned}
+&+0{,}8899.c^3.\Cos q-0{,}5166.c^3.\Cos(2p-q)\\
+&\quad-0{,}2455.c^3.\Cos(2p+q)\\
+&-0{,}3832.c^3.\Cos3q+0{,}1782.c^3.\Cos(2p-3q)\\
+&\quad+0{,}0011.c^3.\Cos(2p+3q).
+\end{aligned}\right.\]
+\[y^{\mathrm I}=\left\{\begin{aligned}
+&-0{,}4207.c^3.\Sin q+1{,}3000.c^3.\Sin(2p-q)\\
+&\quad-0{,}1960.c^3.\Sin(2p+q)\\
+&-0{,}2996.c^3.\Sin3q-0{,}2850.c^3.\Sin(2p-3q)\\
+&\quad+0{,}0007.c^3.\Sin(2p+3q).
+\end{aligned}\right.\]
+
+\page[52]{52}
+\room{14}\global\keeptrue
+\begin{center}
+{\large QUATRIÈME SECTION.}\\[3pt]
+\textit{Recherches des inégalités du mouvement de la Lune de la troisième Classe, qui dépendent de l'inclinaison de l'orbite de la Lune à
+l'écliptique.}
+\end{center}
+
+\art{ARTICLE PREMIER.}{Recherches préliminaires sur la nature de ces inégalités.}
+
+\sect{I.}
+
+\textsc{J'ai} supposé jusqu'ici que la Lune se meut sur le plan de l'écliptique, dont les inégalités ont été tirées des deux premières de nos
+trois équations générales; à présent je n'ai qu'à y ajouter la troisième. Or, comme l'inclinaison de la Lune est fort petite, il me sera
+permis de faire abstraction de l'excentricité de l'orbite de la Terre, \& encore à plus forte raison des inégalités qui dépendent de la
+parallaxe du Soleil. J'omettrai donc encore les termes affectés par $\ecc$ \& $a$, \& les trois équations que nous aurons à considérer ici
+seront (Sect. 1. \S~23).
+\[1.\ \left.\begin{aligned}
+&-\frac{ddx}{dt^2}+\frac{2(m+1)dy}{dt}+3\lambda x+\tfrac32\Cos2p+\tfrac32x\Cos2p\\
+&-\tfrac32y\Sin2p-3\lambda xx+\tfrac32\lambda yy+4\lambda x^3\\
+&-6\lambda xyy+\tfrac32\lambda(1-4x)zz.
+\end{aligned}\right\}=0\]
+\page[53]{53}
+\[2.\ \left.\begin{aligned}
+&-\frac{ddy}{dt^2}-\frac{2(m+1)dx}{dt}-\tfrac32\Sin2p-\tfrac32y\Cos2p\\
+&-\tfrac32x\Sin2p+3\lambda xy+\tfrac32\lambda y^3-6\lambda xxy\\
+&+\tfrac32\lambda y.zz.
+\end{aligned}\right\}=0\]
+\[3.\ -\frac{ddz}{dt^2}-(\lambda+1)z+\tfrac32\lambda z^3+\tfrac32\lambda(2x-4xx+yy)z=0.\]
+
+\sect{II.}
+
+Les deux équations sont donc les mêmes que celles que nous avons développées jusqu'ici, aux derniers termes près qui renferment $zz$,
+auxquels il nous faudra encore satisfaire, \& d'où résulteront quelques nouvelles inégalités dans $x$ \& $y$; mais qui pourront être négligées
+dans la recherche de la valeur de $z$, laquelle étant fort petite, il suffira d'y prendre seulement les principales parties qui constituent les
+valeurs de $x$ \& $y$. Ensuite en déterminant $z$, je négligerai le terme $\tfrac32\lambda z^3$, puisqu'il donneroit des inégalités qui
+dépendent du cube de l'inclinaison, \& qu'on pourra hardiment rejetter.
+
+\sect{III.}
+
+Pour commencer les recherches présentes, ne considerons d'abord que la troisième équation, \& supposons premiérement $x=0$ \& $y=0$, de sorte
+que $-\dfrac{ddz}{dt^2}-(1+\lambda)z=0$; d'où il est clair que $z$ exprimera le \textit{sinus} ou \textit{cosinus} d'un certain angle
+proportionnel au tems multiplié par un coëfficient arbitraire. Soit donc $r$ cet angle \& posons $dr=ldt$, de sorte que mettant
+$z=\omega\Sin r$, nous ayons $\dfrac{dz}{dt}=l\omega\Cos r$ \& $\dfrac{ddz}{dt^2}=-ll\omega\Sin r$, \page[54]{54}ces valeurs étant
+substituées donneront $ll\omega\Sin r-(1+\lambda)\omega\Sin r=0$; donc $l=\surd(1+\lambda)$. Or ayant trouvé ci-dessus
+$\lambda=mm+2m+\tfrac32=179{,}2274177$. (Sect. 2 \S. 3), nous aurons $l=13{,}42488$.
+
+\sect{IV.}
+
+Examinons maintenant plus soigneusement la nature de cet angle $r$, que nous venons de trouver, \& puisque la tangente de la latitude de la
+Lune est $Z:\surd(XX+YY)=z(1-x+2xx-\tfrac12yy)$,\note{The coefficient of $xx$ is 1, not 2:
+$\frac{1}{\sqrt{(1+x)^2+yy}}=1-x+xx-\frac12yy$ to the second order.} nous voyons que quand $r=0$ ou $r=180°$, la Lune se trouvera dans
+l'écliptique \& que sa latitude sera la plus grande lorsque $r=90°$ ou $r=270°$; d'où il est évident que cet angle $r$ exprime ce qu'on nomme
+en Astronomie: \textit{Argument de Latitude}; \& par conséquent cet angle $r$ doit résulter quand on soustrait la longitude du nœud de la
+longitude moyenne de la Lune.
+
+\sect{V.}
+
+Voyons donc si ce mouvement est conforme aux observations. Les Tables Astronomiques donnent pour le tems de 30 jours le mouvement du nœud de la
+Lune rétrograde $1°\ 35'\ 19''=5719''$; le mouvement moyen de la Lune $13^{\text{s}}\ 5°\ 17'\ 31''=1423051''$: donc le mouvement moyen de la
+Lune moins le mouvement de son nœud $1428770''$. Mais le mouvement moyen de l'anomalie du Soleil pour ce même tems de 30 jours est
+$29°\ 34'\ 4''{,}5=106444''{,}5$; d'où les observations donneront $l=\dfrac{dr}{dt}=\dfrac{1428770}{106444{,}5}=13{,}4226756$; \& dont il
+faudra se servir dans la suite, la petite différence provenant tant de ce que nous avons négligé au \S~3. les inégalités de la
+\page[55]{55}Lune, que principalement de l'action des autres planètes sur la Lune.
+
+\sect{VI.}
+
+Ensuite pour le coëfficient $\omega$, il est clair qu'il exprimera la valeur de $z$ lorsque la latitude moyenne de la Lune devient la plus
+grande; car prenant $r=90°$, il devient $z=\omega$; or $z$ est alors la tangente de la latitude. La valeur d'$\omega$ doit donc être déterminée
+par les observations de la même manière que l'excentricité $c$, \& cette valeur sera à peu près $\omega=\sic{\tfrac9{10}}$;\note{Read
+$\frac9{100}$: the inclination is about $5°\,9'$.} celle de l'excentricité étant, peu s'en faut, $c=\tfrac1{20}$.
+
+\art{ARTICLE II.}{Détermination des inégalités auxquelles est assujettie la latitude de la Lune.}
+
+\sect{VII.}
+
+\textsc{Ayant} trouvé la partie principale de la valeur de $z$; qui est $z=\omega\Sin r$, il faut chercher les inégalités, ausquelles ce $z$
+est assujetti à cause des inégalités mêmes de la Lune, dont il suffira de prendre les principales, \& qui sont contenues dans les valeurs déja
+trouvées pour $x$ \& $y$. Soit donc
+\begin{align*}
+x&=a^{\mathrm I}+b\Cos2p+c'\Cos q+d\Cos(2p-q)\\
+&\quad+f\Cos2q+g\Cos(2p-2q)
+\end{align*}
+\&
+\begin{align*}
+y&=\beta\Sin2p+\gamma\Sin q+\delta\Sin(2p-q)\\
+&\quad+\xi\Sin2q+\theta\Sin(2p-2q);
+\end{align*}
+\page[56]{56}\& nous obtiendrons
+\begin{align*}
+2x-4xx+yy&=2a^{\mathrm I}-4a^{\mathrm I}a^{\mathrm I}-2bb+\tfrac12\beta\beta-2c^{\mathrm I}c^{\mathrm I}\\
+&+\tfrac12\gamma\gamma-2dd+\tfrac12\delta\delta+(2b-8a^{\mathrm I}b-4c^{\mathrm I}d-\gamma\delta)\\
+&\Cos2p+(2c^{\mathrm I}-8a^{\mathrm I}c^{\mathrm I}-4bd+\beta\delta)\Cos q\\
+&+(2d-8a^{\mathrm I}d-4bc^{\mathrm I}+\beta\gamma)\Cos(2p-q)\\
+&+(2f-8a^{\mathrm I}f-4bg+\beta\theta-2c^{\mathrm I}c^{\mathrm I}-\tfrac12\gamma\gamma)\\
+&\Cos2q.+(2g-8a^{\mathrm I}g-4bf+\beta\xi-4c^{\mathrm I}d+\gamma\delta)\\
+&\Cos(2p-2q).
+\end{align*}
+D'où en substituant pour $\lambda$, $a^{\mathrm I}$, $b$, $\beta$, $c^{\mathrm I}$, $\gamma$ \&c. leurs valeurs trouvées, nous trouverons cette équation.
+
+\sect{VIII.}
+
+\begin{center}\textit{Equation qui renferme toutes les inégalités du mouvement de la Lune en latitude.}\end{center}
+\begin{align*}
+&-\frac{ddz}{dt^2}+z(A+B\Cos2p+C\Cos q+D\Cos(2p-q)\\
+&+E\Cos2q+F\Cos(2p-2q))=0,
+\end{align*}
+où j'ai posé pour abréger\note{Recomputed from the formulas of \S.~VII and Euler's coefficients, the terms of order $cc$ of
+$a^{\mathrm I}$ and $b$ (Sect. 3, \S.~XVII) being included as he does: $A=-180{,}2282-277{,}316\,cc$; $B=-3{,}8603-315{,}064\,cc$;
+$C=537{,}951\,c$; $D=103{,}242\,c$; $E=-809{,}07\,cc$; $F=-85{,}56\,cc$.}
+\begin{align*}
+-180{,}2354-280{,}0737.cc&=A;\\
+-3{,}8603-311{,}8370.cc&=B;\\
++541{,}9150.c&=C;\\
++102{,}3782.c&=D;\\
+-810{,}4568.cc&=E\\
+\text{\& }\quad-87{,}1502.cc&=F.
+\end{align*}
+
+\page[57]{57}\sect{IX.}
+
+\begin{center}\textit{Détermination de ces inégalités.}\end{center}
+
+Donnons donc à $z$ la forme suivante:\note{The last coefficient should be $f'$, the letter $a'$ being used before.}
+\begin{align*}
+z&=\omega\Sin r+A'\omega\Sin(2p-r)+a'\omega\Sin(2p+r)\\
+&+B'\omega\Sin(q-r)+b'\omega\Sin(q+r)+C'\omega\Sin(2p-q-r)\\
+&+c'\omega\Sin(2p-q+r)+D'\omega\Sin(2q-r)\\
+&+d'\omega\Sin(2q+r)+F'\omega\Sin(2p-2q-r)\\
+&+\sic{a'}\omega\Sin(2p-2q+r).
+\end{align*}
+
+Et substituons cette forme dans l'équation différentio-différentielle au lieu de $z$, \& nous aurons en négligeant les termes qui dépendroient
+du cube \& du biquarré de l'excentricité $c$ ces déterminations:
+
+Pour le coëfficient de $\Sin r$; $ll+A-\tfrac12B(A'-a')-\tfrac12C(B'-b')-\tfrac12D(C'-c')=0$.
+
+Pour le coëfficient de $\Sin(2p-r)$; $\bigl((2m-l)^2+A\bigr)A'-\tfrac12B+\tfrac12CC'+\tfrac12DB'=0$.
+
+Pour le coëfficient de $\Sin(2p+r)$; $\bigl((2m+l)^2+A\bigr)a'+\tfrac12B+\tfrac12Cc'+\tfrac12Db'=0$.
+
+Pour le coëfficient de $\Sin(q-r)$; $\bigl((n-l)^2+A\bigr)B'-\tfrac12C-\tfrac12Bc'+\tfrac12DA'=0$.
+
+Pour le coëfficient de $\Sin(q+r)$; $\bigl((n+l)^2+A\bigr)b'+\tfrac12C-\tfrac12BC'+\tfrac12Da'=0$.
+
+Pour le coëfficient de $\Sin(2p-q-r)$; $\bigl((2m-n-l)^2+A\bigr)C'-\tfrac12D-\tfrac12Bb'+\tfrac12CA'=0$.
+
+Pour le coëfficient de $\Sin(2p-q+r)$; $\bigl((2m-n+l)^2+A\bigr)c'+\tfrac12D-\tfrac12BB'+\tfrac12Ca'=0$.
+
+\page[58]{58}Pour le coëfficient de $\Sin(2q-r)$; $\bigl((2n-l)^2+A\bigr)D'-\tfrac12Bf'-\tfrac12E+\tfrac12CB'+\tfrac12FA'=0$.
+
+Pour le coëfficient de $\Sin(2q+r)$; $\bigl((2n+l)^2+A\bigr)d'-\tfrac12B\sic{f'}+\tfrac12E+\tfrac12Cb'+\tfrac12Fa'=0$.
+
+Pour le coëfficient de $\Sin(2p-2q-r)$;
+$\bigl((2m-2n-l)^2+A\bigr)\sic{f'}-\tfrac12Bd'-\tfrac12F+\tfrac12CC'-\tfrac12Db'+\tfrac12EA'=0$.
+
+Pour le coëfficient de $\Sin(2p-2q+r)$;
+$\bigl((2m-2n+l)^2+A\bigr)f'-\tfrac12BD'+\tfrac12F+\tfrac12Cc'-\tfrac12D\sic{E'}+\tfrac12Ea'=0$.
+
+D'où l'on voit\note{In the last four lines read $F'$ for $f'$ in $-\frac12Bf'$ (second line) and as the unknown of the third, and $DB'$ for
+$DE'$ in the fourth. The coefficients called below $E'$, $e'$ are $F'$, $f'$.} que les coëfficiens $A'$ \& $a'$ auront chacun deux parties,
+dont l'une ne dépend point du tout de l'excentricité \& dont l'autre renferme le quarré de l'excentricité $cc$. Ensuite les coëfficiens $B'$,
+$b'$, $C'$, $c'$ dépendront uniquement de la simple excentricité $c$, \& les coëfficiens $D'$, $d'$, $E'$, $e'$ renfermeront le seul quarré de
+l'excentricité $cc$.
+
+La première de ces onze équations déterminera plus exactement la valeur de $l$, déja connue par les Tables Astronomiques \& les dix autres
+équations donneront les valeurs des coëfficiens $A'$, $a'$, $B'$, $b'$, $C'$, $c'$, $D'$, $d'$, $E'$, $e$, $F'$, $f'$ où il sera permis de
+mettre dans la valeur de $A$, pour $cc=\dfrac1{400}$; de sorte que $A=-180{,}2354-\dfrac{280{,}0737}{400}=-180{,}9355$.
+
+\sect{X.}
+
+Après avoir fait les calculs j'ai trouvé pour $z$ cette valeur:
+
+\page[59]{59}
+\begin{center}\textsc{Valeur} de $z$ ou de $\dfrac{Z}{a}$\end{center}
+\begin{align*}
+z&=\omega\Sin r+(0{,}036484+0{,}3498.cc)\omega\Sin(2p-r)\\
+&+(0{,}001877+0{,}2102.cc)\omega\Sin(2p+r)\\
+&-1{,}48582.c\omega\Sin(q-r)-0{,}51163.c\omega\Sin(q+r)\\
+&-0{,}22643.c\omega\Sin(2p-q-r)-0{,}12553.c\omega\\
+&\quad\Sin(2p-q+r)\\
+&+0{,}1195.cc\omega\Sin(2q-r)+0{,}3850.cc\omega.\Sin(2q+r)\\
+&+0{,}1523.cc\omega\Sin(2p-2q-r)-0{,}0614.cc\omega\\
+&\quad\Sin(2p-2q+r).
+\end{align*}
+
+\sect{XI.}
+
+\textsc{Détermination\note{The equations of \S.~IX, solved again with the $A$, $B$, \dots\ of \S.~VIII, give in the same order:
+$0{,}036484+0{,}2844\,cc$; $0{,}001514+0{,}1663\,cc$; $-1{,}48863$; $-0{,}50974$; $-0{,}23868$; $-0{,}11092$; $0{,}0386$; $0{,}3841$;
+$0{,}1809$; $+0{,}0450$. Euler's numbers come out nearly ($-1{,}4861$; $-0{,}5114$; $-0{,}2276$; $-0{,}1240$; $0{,}109$; $0{,}385$;
+$0{,}149$; $-0{,}042$; $0{,}3438$ for the part in $cc$ of the first) if the terms $\mp\frac12Bc'$, $\frac12BC'$, $\frac12Bb'$, $\frac12BB'$,
+\&c.\ are taken with the opposite sign: it seems to have been forgotten that $B$ is negative.} plus exacte du rapport} $l$. Si nous substituons
+les valeurs trouvées pour $A'$, $a'$, $B'$, $b'$, $C'$ \& $c'$ dans la première équation, qui est
+\[ll+A\mathbin{\sic{+}}\tfrac12B(A'-a')-\tfrac12C(B'-b')-\tfrac12D(C'-c')=0\]
+nous obtiendrons
+\[ll+A=-0{,}080286-269{,}4531.cc\]
+\& de-là
+\[ll=+180{,}1551+10{,}6240.cc;\]
+par conséquent
+\[l=13{,}42219+0{,}3956.cc\]
+\& en posant\note{The sign before $\frac12B$ is $-$, as in \S.~IX. Euler's own coefficients then give $ll+A=-0{,}0668-274{,}794\,cc$, hence
+$l=13{,}42269+0{,}1967\,cc$; for $cc=\frac1{400}$ this is $13{,}42318$ again, the two differences cancelling. With the coefficients solved
+again (note above) it is $13{,}42291$.} $cc=\dfrac1{400}$, il sera $l=13{,}42318$.\\
+Or, nous avons trouvé par les Tables Astronomiques $l=13{,}42267$; d'où l'on voit le parfait accord entre la théorie \& les observations,
+cette petite différence de $0{,}00051$ provenant tant de l'action des autres planètes
+\page[60]{60}sur la Lune, que de ce que nous n'avons pas encore pu mettre pour l'excentricité $c$ sa juste valeur, qui probablement sera plus
+petite que $\dfrac1{20}$.
+
+\art{ARTICLE III.}{Détermination des inégalités de la Lune qui résultent de l'inclinaison de son orbite.}
+
+\sect{XII.}
+
+\textsc{Ces} inégalités sont connues sous le nom de \textit{Réduction à l'Ecliptique} \& elles résultent des derniers termes de nos deux
+premières équations différentio-différentielles, qui sont
+\begin{align*}
+1.\ &\frac{-ddx}{dt^2}+\frac{2(m+1)dy}{dt}+3\lambda x+\tfrac32\Cos2p+\tfrac32x\Cos2p\\
+&-\tfrac32y\Sin2p-3\lambda xx+\tfrac32\lambda yy+4\lambda x^3-6\lambda xyy\\
+&+\tfrac32\lambda(1-4x)zz=0.\\
+2.\ &\frac{-ddy}{dt^2}-\frac{2(m+1)dx}{dt}\mathbin{\sic{+}}\tfrac32\Sin2p-\tfrac32y\Cos2p-\tfrac32x\\
+&\Sin2p+3\lambda xy+\tfrac32\lambda y^3-6\lambda xxy+\tfrac32\lambda y.zz=0.
+\end{align*}
+
+\sect{XIII.}
+
+\begin{center}\textit{Préparation.}\end{center}
+
+Soient\note{In the second equation read $-\frac32\sin2p$, as on p.~53.} $u$ \& $v$ les valeurs déja trouvées pour $x$ \& $y$ \& écrivons
+$u+x^{\mathrm I}$ \& $v+y^{\mathrm I}$ au lieu de $x$ \& $y$, pour avoir ces deux équations
+
+\page[61]{61}
+\begin{align*}
+1.\ &\frac{-ddx^{\mathrm I}}{dt^2}+\frac{2(m+1)dy^{\mathrm I}}{dt}+3\lambda x^{\mathrm I}+x^{\mathrm I}(\tfrac32\Cos2p-6\lambda u\\
+&+12\lambda uu-6\lambda vv)+y^{\mathrm I}(-\tfrac32\Sin2p+3\lambda v-12\lambda uv)\\
+&+\tfrac32\lambda(1-4u)zz=0.\\
+2.\ &\frac{-ddy^{\mathrm I}}{dt^2}-\frac{2(m+1)dx^{\mathrm I}}{dt}+y^{\mathrm I}(-\tfrac32\Cos2p+3\lambda u+\tfrac92\lambda vv\\
+&-6\lambda uu)+x^{\mathrm I}(-\tfrac32\Sin2p+3\lambda v-12\lambda uv)\\
+&+\tfrac32\lambda vzz=0.
+\end{align*}
+qui renfermeront donc les corrections comprises sous le nom de Réduction à l'écliptique.
+
+\sect{XIV.}
+
+\begin{center}\textit{Détermination de ces corrections.}\end{center}
+
+Soit $u=0{,}0000240-0{,}0071802.\Cos2p$ \& $v=+0{,}0102118.\Sin2p$, en omettant toutes les inégalités qui dépendent de l'excentricité de
+l'orbite de la Lune ou de la quantité $c$; qu'on fasse maintenant les substitutions \& nos deux équations deviendront: (Voyez Sect. 3.
+\S~7.)
+\begin{align*}
+1.\ &-\frac{ddx^{\mathrm I}}{dt^2}+\frac{2(m+1)dy^{\mathrm I}}{dt}+537{,}6558.x^{\mathrm I}+9{,}220588.x^{\mathrm I}.\\
+&\Cos2p+3{,}990175.y^{\mathrm I}.\Sin2p+268{,}8154.zz\\
+&+7{,}721336.zz.\Cos2p=0.\\
+2.\ &\frac{-ddy^{\mathrm I}}{dt^2}-\frac{2(m+1)dx^{\mathrm I}}{dt}+0{,}0272.y^{\mathrm I}-5{,}360294.y^{\mathrm I}.\Cos2p\\
+&+3{,}990175.x^{\mathrm I}.\Sin2p+2{,}745353.zz.\Sin2p=0.
+\end{align*}
+Or comme $z=\omega\Sin r+0{,}036484\omega\Sin(2p-r)+0{,}001877\omega\Sin(2p+r)$ nous aurons
+
+\page[62]{62}
+\begin{align*}
+zz&=0{,}500667.\omega\omega-0{,}034607.\omega\omega.\Cos2p\\
+&-0{,}499933.\omega\omega.\Cos2r+0{,}036484.\omega\omega.\\
+&\Cos(2p-2r)\mathbin{\sic{+}}0{,}001877.\omega\omega.\Cos(2p+2r);
+\end{align*}
+de-là\note{Read $-0{,}001877$: $2\sin r\sin(2p+r)=\cos2p-\cos(2p+2r)$; the forms that follow have the right sign.} nos deux équations.
+\begin{align*}
+1.\ &-\frac{ddx^{\mathrm I}}{dt^2}+\frac{2(m+1)dy^{\mathrm I}}{dt}+537{,}6558.x^{\mathrm I}+9{,}220588.x^{\mathrm I}\\
+&\Cos2p+3{,}990175.y^{\mathrm I}\Sin2p+134{,}4534.\omega\omega\\
+&-5{,}4371.\omega\omega.\Cos2p-134{,}2561.\omega\omega.\Cos2r\\
+&+7{,}8774.\omega\omega.\Cos(2p-2r)-2{,}4346.\omega\omega.\\
+&\Cos(2p+2r)=0.\\
+2.\ &\mathbin{\sic{-}}\,\frac{-ddy^{\mathrm I}}{dt^2}-\frac{2(m+1)dx^{\mathrm I}}{dt}+0{,}0272462.y^{\mathrm I}\\
+&-5{,}360294.y^{\mathrm I}\Cos2p+3{,}990175.x^{\mathrm I}.\Sin2p\\
+&+1{,}3745.\omega\omega.\Sin2p+0{,}0526.\omega\omega.\Sin2r\\
+&-0{,}6862.\omega\omega.\Sin(2p-2r)-0{,}6862.\omega\omega.\\
+&\Sin(2p+2r)=0.
+\end{align*}
+
+\sect{XV.}
+
+Supposons\note{In the second equation the minus sign is printed twice, before the fraction and in its numerator; it counts once.}
+\begin{align*}
+x^{\mathrm I}&=a^{\mathrm{II}}\omega\omega+b^{\mathrm{II}}\omega\omega\Cos2p+f\omega\omega\Cos2r+g\omega\omega\\
+&\Cos(2p-2r)+h\omega\omega\Cos(2p+2r)
+\end{align*}
+\&
+\begin{align*}
+y^{\mathrm I}&=\beta^{\mathrm{II}}\omega\omega\Sin2p+\zeta\omega\omega\Sin2r+\eta\omega\omega\Sin(2p-2r)\\
+&+\theta\omega\omega\Sin(2p+2r),
+\end{align*}
+d'où nous obtiendrons les déterminations suivantes;
+\begin{align*}
+&537{,}6558.a^{\mathrm{II}}+4{,}610294.b^{\mathrm{II}}+1{,}995087.\beta^{\mathrm{II}}\\
+&\quad+134{,}4534=0.\\
+&(4mm+537{,}6558)b^{\mathrm{II}}+4m(m+1)\beta^{\mathrm{II}}+9{,}220588.a^{\mathrm{II}}\\
+&\quad-5{,}43707=0.
+\end{align*}
+\page[63]{63}
+\begin{align*}
+&4m(m+1)b^{\mathrm{II}}+(4mm+0{,}0272)\beta^{\mathrm{II}}+3{,}990175.a^{\mathrm{II}}\\
+&\quad+1{,}37451=0.\\
+&(4ll+537{,}6558)f+4l(m+1)\zeta+4{,}610294(g+h)\\
+&\quad+1{,}995087(\eta+\theta)-134{,}2561=0.\\
+&4l(m+1)f+(4ll+0{,}0272)\zeta+1{,}995087(g-h)\\
+&\quad+2{,}680147(\eta-\theta)+0{,}05265=0.\\
+&\bigl(4(m-l)^2+\sic{537{,}6568}\bigr)g+4(m-l)(m+1)\eta+\\
+&\quad4{,}610294.f+1{,}995087.\zeta+7{,}87739=0.\\
+&4(m-l)(m+1)g+\bigl(\sic{(m-l)^2}+0{,}0272\bigr)\eta+1{,}995087.f\\
+&\quad+2{,}680147.\zeta-0{,}68624=0.\\
+&\bigl(4(m+l)^2+537{,}6558\bigr)h+4(m+l)(m+1)\theta+\\
+&\quad4{,}610294.f\sic{\ }1{,}995087.\zeta-2{,}43463=0.\\
+&4(m+l)(m+1)h+\bigl(4(m+l)^2+0{,}0272\bigr)\theta+1{,}995087.f\\
+&\quad-2{,}680147.\zeta-0{,}68624=0.
+\end{align*}
+
+\sect{XVI.}
+
+De-là\note{Three misprints in the equations: read $537{,}6558$ in the first equation for $g$, $4(m-l)^2$ in the second, and supply the sign
+$-$ before $1{,}995087.\zeta$ in the first equation for $h$. The values that follow for $\eta$ and $h$ come from the right forms.} on aura:
+$a^{\mathrm{II}}=-0{,}25012$:\note{The equations, solved again, give $a^{\mathrm{II}}=-0{,}25016$; $f$, $h$, $\zeta$, $\theta$ as printed; $g=-0{,}01326$ and
+$\eta=+0{,}02378$; but $b^{\mathrm{II}}=+0{,}01875$ and $\beta^{\mathrm{II}}=-0{,}02088$. Euler's $0{,}01310$ and $-0{,}01804$ are exactly
+what comes out if $a^{\mathrm{II}}$ is put with the sign $+$ in the second and third equations: a slip of his own.}
+\begin{align*}
+b^{\mathrm{II}}&=+0{,}01310;&f&=+0{,}24723;\\
+g&=-\sic{0{,}01530};&h&=+0{,}00042;\\
+\beta^{\mathrm{II}}&=-0{,}01804;&\zeta&=-0{,}24635;\\
+\eta&=+0{,}02334;&\theta&=-0{,}00039;
+\end{align*}
+par\note{$g$: read $-0{,}01330$, as in the expression of $x^{\mathrm I}$ just below.} conséquent
+\begin{align*}
+x^{\mathrm I}&=-0{,}25012.\omega\omega+0{,}01310.\omega\omega\Cos2p\\
+&+0{,}24723.\omega\omega\Cos2r-0{,}01330.\omega\omega.\Cos(2p-2r)\\
+&+0{,}00042.\omega\omega\Cos(2p+2r)
+\end{align*}
+
+\page[64]{64}\&
+\begin{align*}
+y^{\mathrm I}&=-0{,}01804.\omega\omega\Sin2p-0{,}24635.\omega\omega\Sin2r\\
+&+0{,}02334.\omega\omega\Sin(2p-2r)-0{,}00039.\omega\omega\\
+&\Sin(2p+2r).
+\end{align*}
+
+Au reste la réduction à l'écliptique ou cette petite correction qui résulte de l'inclinaison de l'orbite de la Lune, dépendroit aussi de son
+excentricité; mais comme les inégalités qui en naîtroient pour les coordonnées $X$ \& $Y$ seroient toutes multipliées par $c.\omega\omega$,
+j'ai cru pouvoir me dispenser d'en rechercher la valeur. Cependant si l'on vouloit les déterminer par la méthode dont je me suis servi
+jusqu'ici, on ne rencontreroit pas, à ce que je pense, la moindre difficulté.
+
+\page[65]{65}
+\room{14}\global\keeptrue
+\begin{center}
+{\large CINQUIÈME SECTION.}\\[3pt]
+\textit{Recherches des inégalités du mouvement de la Lune de la quatrième Classe, qui dépendent de la parallaxe du Soleil.}
+\end{center}
+
+\art{ARTICLE PREMIER.}{Introduction à la Recherche de ces inégalités.}
+
+\sect{I.}
+
+\textsc{J'ai} supposé jusqu'ici la distance du Soleil à la Terre infiniment plus grande que celle de la Lune, \& j'avois pour cet effet
+négligé les termes qui sont affectés par le rapport $a$. Maintenant je ferai entrer ces termes dans les équations générales (Sect. 1. \S~23)
+pour rechercher les inégalités qui en résulteront. Je remarque d'abord que comme les inégalités de cette classe sont très-petites Il suffira
+de prendre les termes où $x$, $y$ \& $z$ n'ont tout au plus que deux dimensions; je négligerai donc tous ceux où la troisième dimension
+entre. Ensuite il est aussi clair que le terme $\tfrac32\lambda zz$ dans la première équation ne vient point en considération, \& comme il
+n'est pas encore question des inégalités qui dépendent de l'excentricité de l'orbite de la Terre, j'omettrai dans les recherches présentes
+tous les termes affectés par $\ecc$. En mettant donc pour $\lambda$ sa valeur $\lambda=mm+2m+\tfrac32$, les inégalités que \page[66]{66}je me
+propose de déterminer ici devront être déduites de ces équations:
+\begin{align*}
+1.\ &\frac{-ddx}{dt^2}+\frac{2(m+1)dy}{dt}+3\lambda x+\tfrac32\Cos2p+\tfrac32x\Cos2p\\
+&-\tfrac32y\Sin2p-3\lambda xx+\tfrac32\lambda yy-a(\tfrac98\Cos p+\tfrac{15}8\Cos3p)\\
+&-ax(\tfrac94\Cos p+\tfrac{15}4\Cos3p)+ay\times\\
+&(\tfrac34\Sin p+\tfrac{15}4\Sin3p)=0.\\
+2.\ &\frac{-ddy}{dt^2}-\frac{2(m+1)dx}{dt}-\tfrac32\Sin2p-\tfrac32y\Cos2p\\
+&-\tfrac32x\Sin2p+3\lambda xy+a(\tfrac38\Sin p+\tfrac{15}8\Sin3p)\\
+&-ay(\tfrac34\Cos p-\tfrac{15}4\Cos3p)+ax(\tfrac34\Sin p+\tfrac{15}4\Sin3p.)\\
+&=0.\\
+3.\ &\frac{-ddz}{dt^2}-(1+\lambda)z+3\lambda xz-3az\Cos p=0.
+\end{align*}
+
+\sect{II.}
+
+Séparons\note{The last term of the third equation should be $+3az\cos p$, here and in \S.~III (see the note on p.~11); the two others are
+right.} d'abord de ces équations tous les termes auxquels nous ayons déja satisfait. Soient $u$, $v$ \& $w$ les valeurs de $x$, $y$ \& $z$ qui
+font évanouir ces trois expressions:
+\begin{align*}
+1.\ &-\frac{ddu}{dt^2}+\frac{2(m+1)dv}{dt}+3\lambda u+\tfrac32\Cos2p+\tfrac32u\Cos2p\\
+&-\tfrac32v\Sin2p-3\lambda uu+\tfrac32\lambda vv.\\
+2.\ &\frac{-ddv}{dt^2}-\frac{2(m+1)du}{dt}-\tfrac32\Sin2p-\tfrac32v\Cos2p-\tfrac32u\\
+&\Sin2p+3\lambda uv.\\
+3.\ &\frac{-ddw}{dt^2}-(1+\lambda)w+3\lambda uw
+\end{align*}
+
+Posons $x=u+x^{\mathrm I}$; $y=v+y^{\mathrm I}$ \& $z=w+z^{\mathrm I}$, de sorte que $x^{\mathrm I}$, $y^{\mathrm I}$, $z^{\mathrm I}$ contiennent les inégalités qui résultent \page[67]{67}du rapport $a$,
+\& nous obtiendrons les équations suivantes qu'il s'agit de résoudre ici.
+
+\sect{III.}
+
+\begin{center}\textit{Equations qui renferment les inégalités parallactiques.}\end{center}
+\begin{align*}
+1.\ &-\frac{ddx^{\mathrm I}}{dt^2}+\frac{2(m+1)dy^{\mathrm I}}{dt}+3\lambda x^{\mathrm I}+(\tfrac32\Cos2p-6\lambda u)x^{\mathrm I}\\
+&-(\tfrac32\Sin2p-3\lambda v)y^{\mathrm I}-a(\tfrac98\Cos p+\tfrac{15}8\Cos3p)\\
+&-au(\tfrac94\Cos p+\tfrac{15}4\Cos3p)+av(\tfrac34\Sin p+\tfrac{15}4\Sin3p)\\
+&=0.\\
+2.\ &-\frac{ddy^{\mathrm I}}{dt^2}-\frac{2(m+1)dx^{\mathrm I}}{dt}-(\tfrac32\Cos2p-3\lambda u)y^{\mathrm I}\\
+&-(\tfrac32\Sin2p-3\lambda v)x^{\mathrm I}+a(\tfrac38\Sin p+\tfrac{15}8\Sin3p)\\
+&-av(\tfrac34\Cos p-\tfrac{15}4\Cos3p)+au(\tfrac34\Sin p+\tfrac{15}4\Sin3p)\\
+&=0.\\
+3.\ &-\frac{ddz^{\mathrm I}}{dt^2}-(1+\lambda)z^{\mathrm I}+3\lambda uz^{\mathrm I}+3\lambda x^{\mathrm I}w-3aw\Cos p=0.
+\end{align*}
+
+\art{ARTICLE II.}{Détermination des inégalités parallactiques, qui affectent le mouvement de la Lune dans l'écliptique.}
+
+\sect{IV.}
+
+\textsc{Considérons} donc d'abord les deux premières équations, \& commençons par le cas le plus simple, en posant $u=0$ \& $v=0$, de sorte que
+nos deux équations soient:
+
+\page[68]{68}
+\begin{align*}
+1.\ &-\frac{ddx^{\mathrm I}}{dt^2}+\frac{2(m+1)dy^{\mathrm I}}{dt}+3\lambda x^{\mathrm I}+\tfrac32x^{\mathrm I}\Cos2p-\tfrac32y^{\mathrm I}\\
+&\Sin2p-\tfrac98a\Cos p-\tfrac{15}8a\Cos3p=0.\\
+2.\ &-\frac{ddy^{\mathrm I}}{dt^2}-\frac{2(m+1)dx^{\mathrm I}}{dt}-\tfrac32y^{\mathrm I}\Cos2p-\tfrac32x^{\mathrm I}\Sin2p\\
+&+\tfrac38a\Sin p+\tfrac{15}8a\Sin3p=0.
+\end{align*}
+D'où l'on voit qu'il faut mettre
+\[x^{\mathrm I}=b^{\mathrm I}a\Cos p+b^{\mathrm{II}}a\Cos3p\]
+\&
+\[y^{\mathrm I}=\beta^{\mathrm I}a\Sin p+\beta^{\mathrm{II}}a\Sin3p.\]
+
+Substituons ces valeurs dans nos deux équations, \& nous obtiendrons ces quatre conditions à remplir.
+\begin{align*}
+&(mm+3\lambda)b^{\mathrm I}+2m(m+1)\beta^{\mathrm I}+\tfrac34b^{\mathrm I}-\tfrac34\beta^{\mathrm I}+\tfrac34b^{\mathrm{II}}\\
+&\quad-\tfrac34\beta^{\mathrm{II}}-\tfrac98=0.\\
+&mm\beta^{\mathrm I}+2m(m+1)b^{\mathrm I}+\tfrac34\beta^{\mathrm I}-\tfrac34b^{\mathrm I}-\tfrac34\beta^{\mathrm{II}}+\tfrac34b^{\mathrm{II}}\\
+&\quad+\tfrac38=0.\\
+&(9mm+3\lambda)b^{\mathrm{II}}+6m(m+1)\beta^{\mathrm{II}}+\tfrac34(b^{\mathrm I}+\beta^{\mathrm I})\\
+&\quad-\tfrac{15}8=0.\\
+&9mm\beta^{\mathrm{II}}+6m(m+1)b^{\mathrm{II}}-\tfrac34(b^{\mathrm I}+\beta^{\mathrm I})+\tfrac{15}8=0.
+\end{align*}
+D'où l'on trouvera
+\begin{align*}
+&b^{\mathrm I}=-0{,}11535;\ \beta^{\mathrm I}=\mathbin{\sic{-}}+0{,}24511;\\
+&b^{\mathrm{II}}=+0{,}00255\ \text{\& }\beta^{\mathrm{II}}=-0{,}00313;
+\end{align*}
+par\note{$\beta^{\mathrm I}$ has two signs in the printing; $+$ is right.} conséquent
+\[x^{\mathrm I}=-0{,}11535.a.\Cos p+0{,}00255.a.\Cos3p\]
+\&
+\[y^{\mathrm I}=+0{,}24511.a.\Sin p-0{,}00313.a.\Sin3p.\]
+
+\page[69]{69}\sect{V.}
+
+\begin{center}\textit{Approximation ultérieure.}\end{center}
+
+Donnons à $u$ \& $v$ leurs valeurs principales qui sont
+\begin{align*}
+u&=b\Cos2p+c\Cos q+d\Cos(2p-q)+e\Cos(2p+q);\\
+v&=\beta\Sin2p+\gamma\Sin q+\delta\Sin(2p-q)+\varepsilon\Sin(2p+q);
+\end{align*}
+ou
+\[b=-0{,}0071800;\ \beta=+0{,}0102118.\ \text{(Sect. 2. \S~5.)}\]
+\&
+\begin{align*}
+&\gamma=-2{,}012729.c;\ d=+0{,}187947.c;\\
+&\delta=-0{,}411802.c;\ e=-0{,}002705.c;\\
+&\varepsilon=-0{,}003215.c\ \text{(Sect. 3. \S. 12.).}
+\end{align*}
+Calculons d'abord
+\[-au(\tfrac94\Cos p.+\tfrac{15}4\Cos3p)+av(\tfrac34\Sin p+\tfrac{15}4\Sin3p)\]
+dont la valeur sera
+\begin{align*}
+&+0{,}0445166.a\Cos p+0{,}0042481.a\Cos3p\\
+&-2{,}246594\,ac.\Cos(p-q)-1{,}492918.ac.\Cos(p+q)\\
+&-5{,}705881.ac.\Cos(3p-q)+1{,}903115.ac.\Cos(3p+q).
+\end{align*}
+De même nous trouverons
+\begin{align*}
+&-av(\tfrac34\Cos p-\tfrac{15}4\Cos3p)+au(\tfrac34\Sin p+\tfrac{15}4\Sin3p=\\
+&-0{,}0337465.a\Sin p-0{,}0065219.a\Sin3p\\
+&-0{,}294871.ac.\Sin(p-q)+2{,}256521.ac.\\
+&\Sin(p+q)+5{,}873773.ac.\Sin(3p-q)\\
+&-1{,}898676.ac.\Sin(3p+q).
+\end{align*}
+Ensuite\note{In this display and the next several parentheses are not closed, or not opened, in the printing; they are left as they stand.}
+\begin{align*}
+3\lambda u&=-3{,}8605.\Cos2p+537{,}6822.c(\Cos q\\
+&+101{,}0558.c(\Cos(2p-q)-1{,}4544.c(\Cos(2p+q)
+\end{align*}
+\&
+\page[70]{70}
+\begin{align*}
+3\lambda v&=+5{,}4907.\Sin2p-1082{,}2087.c(\Sin q\\
+&-221{,}4187.c(\Sin(2p-q)-1{,}7286.c(\Sin(2p+q)
+\end{align*}
+d'où nos équations deviendront
+\begin{align*}
+1.\ &-\frac{ddx^{\mathrm I}}{dt^2}+\frac{2(m+1)dy^{\mathrm I}}{dt}+537{,}6822.x^{\mathrm I}+(9{,}2211.\\
+&\Cos2p-1075{,}3644.c.\Cos q-202{,}1116.c.\\
+&\Cos(2p-q)+2{,}9088.c.\Cos(2p+q)x^{\mathrm I}\\
+&+(3{,}9907.\Sin2p-1082{,}2087.c.\Sin q\\
+&-221{,}4187.c.\Sin(2p-q)-1{,}7286.c.\\
+&\Sin(2p+q)y^{\mathrm I}-1{,}0804834.a\Cos p-1{,}8707519.a\\
+&\Cos3p-2{,}246594.ac.\Cos(p-q)-1{,}492918.ac.\\
+&\Cos(p+q)-5{,}705881.ac.\Cos(3p-q)\\
+&+1{,}903115.ac.\Cos(3p+q)=0.\\
+2.\ &-\frac{ddy^{\mathrm I}}{dt^2}-\frac{2(m+1)dx^{\mathrm I}}{dt}+(-5{,}3605.\Cos2p\\
+&+537{,}6822.c.\Cos q+101{,}0558.c.\Cos(2p-q)\\
+&-1{,}4544.c.\Cos(2p+q)y^{\mathrm I}+(+3{,}9907.\Sin2p\\
+&-1082{,}2087.c.\Sin q-221{,}4187.c.\Sin(2p-q)\\
+&-1{,}7286c\Sin2p+q)x^{\mathrm I}+0{,}3412535.a\Sin p\\
+&+1{,}8684781.a\Sin3p-0{,}294871.ac\Sin(p-q)\\
+&+2{,}256521.ac\Sin(p+q)+5{,}873773.ac\\
+&\Sin(3p-q)-1{,}898676.ac.\Sin(3p+q).
+\end{align*}
+
+\sect{VI.}
+
+Posons\note{In the next line read $x^{\mathrm I}=b^{\mathrm I}$ for $x^{\mathrm I}+b^{\mathrm I}$.} donc
+\begin{align*}
+x^{\mathrm I}&\mathrel{\sic{+}}b^{\mathrm I}.a.\Cos p+b^{\mathrm{II}}.a.\Cos3p+c^{\mathrm I}.ac\Cos(p-q)\\
+&+c^{\mathrm{II}}.ac\Cos(p+q)+d^{\mathrm I}.ac\Cos(3p-q)+d^{\mathrm{II}}ac\\
+&\Cos(3p+q).\\
+y^{\mathrm I}&=\beta^{\mathrm I}.a\Sin p+\beta^{\mathrm{II}}.a\Sin3p+\gamma^{\mathrm I}.ac\Sin(p-q)\\
+&+\gamma^{\mathrm{II}}.ac.\Sin(p+q)+\delta^{\mathrm I}.ac\Sin(3p-q)+\delta^{\mathrm{II}}ac\\
+&\Sin(3p+q),
+\end{align*}
+
+\page[71]{71}\& nous obtiendrons d'abord pour les coëfficiens $b^{\mathrm I}$, $b^{\mathrm{II}}$, $\beta^{\mathrm I}$ \& $\beta^{\mathrm{II}}$ ces quatre équations
+\begin{align*}
+1.\ &(mm+542{,}2927)b^{\mathrm I}+(2m(m+1)+1{,}9953)\beta^{\mathrm I}\\
+&+4{,}6105.b^{\mathrm{II}}+1{,}9953.\beta^{\mathrm{II}}-1{,}0804834=0.\\
+2.\ &(2m(m+1)+1{,}9953)b^{\mathrm I}+(mm+2{,}6802)\beta^{\mathrm I}\\
+&-1{,}9953.b^{\mathrm{II}}-2{,}6802.\beta^{\mathrm{II}}+0{,}3412535=0.\\
+3.\ &(9mm+537{,}6822)b^{\mathrm{II}}+6m(m+1)\beta^{\mathrm{II}}+4{,}6105.b^{\mathrm I}\\
+&-1{,}9953.\beta^{\mathrm I}-1{,}8707519=0.\\
+4.\ &6m(m+1)b^{\mathrm{II}}+9mm\beta^{\mathrm{II}}+1{,}9953.b^{\mathrm I}-2{,}6802.\beta^{\mathrm I}\\
+&+1{,}8684781=0.
+\end{align*}
+
+D'où l'on trouvera
+\begin{align*}
+&b^{\mathrm I}=-0{,}11411;\ b^{\mathrm{II}}=+0{,}00300;\\
+&\beta^{\mathrm I}=+0{,}24168;\ \beta^{\mathrm{II}}=-0{,}00287.
+\end{align*}
+Par conséquent
+\[x^{\mathrm I}=-0{,}11411.a.\Cos p+0{,}00300.a.\Cos3p\]
+\&
+\[y^{\mathrm I}=+0{,}24168.a.\Sin p-0{,}00287.a.\Sin3p.\]
+
+\sect{VII.}
+
+Passons aux inégalités qui dépendent du produit $ac$; celles-ci seront renfermées dans les huit équations suivantes:
+\begin{align*}
+\text{1.}\ &\bigl((m-n)^2+537{,}6822\bigr)c^{\mathrm I}+2(m+1)(m-n)\gamma^{\mathrm I}\\
+&+4{,}6105(c^{\mathrm{II}}+d^{\mathrm I})+1{,}9953(\gamma^{\mathrm{II}}+\delta^{\mathrm I})\\
+&-638{,}7380.b^{\mathrm I}-651{,}8136.\beta^{\mathrm I}+1{,}4544.b^{\mathrm{II}}\\
+&-0{,}8643.\beta^{\mathrm{II}}-2{,}246594.
+\end{align*}
+\page[72]{72}
+\begin{align*}
+\text{II.}\ &2(m+1)(m-n)c^{\mathrm I}+(m-n)^2\gamma^{\mathrm I}+2{,}6802\\
+&(\gamma^{\mathrm{II}}-\delta^{\mathrm I})+1{,}9953(c^{\mathrm{II}}-d^{\mathrm I})+218{,}3132.\beta^{\mathrm I}\\
+&+430{,}3950.b^{\mathrm I}-0{,}7272.\beta^{\mathrm{II}}+0{,}8643.b^{\mathrm{II}}\\
+&-0{,}294871=0.\\
+\text{III.}\ &\bigl((m+n)^2+537{,}6822\bigr)c^{\mathrm{II}}+2(m+1)(m+n)\gamma^{\mathrm{II}}\\
+&+4{,}6105(c^{\mathrm I}+d^{\mathrm{II}})+1{,}9953(\gamma^{\mathrm I}+\delta^{\mathrm{II}})\\
+&-536{,}2278.b^{\mathrm I}+540{,}2400.\beta^{\mathrm I}-101{,}0558.b^{\mathrm{II}}\\
+&-110{,}7093.\beta^{\mathrm{II}}-1.492918=0.\\
+\text{IV.}\ &2(m+1)(m+n)c^{\mathrm{II}}+(m+n)^2\gamma^{\mathrm{II}}+2{,}6802\\
+&(\gamma^{\mathrm I}-\delta^{\mathrm{II}})+1{,}9953(c^{\mathrm I}-d^{\mathrm{II}}+269{,}5683.\beta^{\mathrm I}\\
+&-541{,}9686.b^{\mathrm I}+50{,}5279.\beta^{\mathrm{II}}+110{,}7093.b^{\mathrm{II}}\\
+&+2{,}256521=0.\\
+\text{V.}\ &\bigl((3m-n)^2+537{,}6822\bigr)d^{\mathrm I}+2(m+1)(3m-n)\delta^{\mathrm I}\\
+&+4{,}6105.c^{\mathrm I}-1{,}9953.\gamma^{\mathrm I}-101{,}0558.b^{\mathrm I}\\
+&+110{,}7093.\beta^{\mathrm I}-537{,}6822.b^{\mathrm{II}}-541{,}1043.\beta^{\mathrm{II}}\\
+&-5{,}705881=0.\\
+\text{VI.}\ &2(m+1)(3m-n)d^{\mathrm I}+(3m-n)^2\delta^{\mathrm I}-2{,}6802.\gamma^{\mathrm I}\\
+&+1{,}9953.c^{\mathrm I}+50{,}5279.\beta^{\mathrm I}-110{,}7093.b^{\mathrm I}\\
+&+268{,}8411.\beta^{\mathrm{II}}+541{,}1043.b^{\mathrm{II}}\\
+&+5{,}873773=0.\\
+\text{VII.}\ &\bigl((3m+n)^2+537{,}6822\bigr)d^{\mathrm{II}}+2(m+1)\\
+&(3m+n)\delta^{\mathrm{II}}+4{,}6105.c^{\mathrm{II}}-1{,}9953.\gamma^{\mathrm{II}}\\
+&+1{,}4544.b^{\mathrm I}+0{,}8643.\beta^{\mathrm I}-537{,}6822.b^{\mathrm{II}}\\
+&+541{,}1043.\beta^{\mathrm{II}}+1{,}903115=0.
+\end{align*}
+\page[73]{73}
+\begin{align*}
+\text{VIII.}\ &2(m+1)(3m+n)d^{\mathrm{II}}+(3m+n)^2\delta^{\mathrm{II}}\\
+&-2{,}6802.\gamma^{\mathrm{II}}+1{,}9953.c^{\mathrm{II}}-0{,}7272.\beta^{\mathrm I}\\
+&-0{,}8643.b^{\mathrm I}+268{,}8411.\beta^{\mathrm{II}}-541{,}1043.b^{\mathrm{II}}\\
+&-1{,}898676.
+\end{align*}
+D'où l'on trouvera ces déterminations:\note{The eight equations, all of whose coefficients are confirmed, give when solved again:
+$c^{\mathrm I}=+0{,}0421$; $c^{\mathrm{II}}=-0{,}1200$; $d^{\mathrm I}=+0{,}0141$; $d^{\mathrm{II}}=-0{,}0003$; $\gamma^{\mathrm I}=-2{,}7393$;
+$\gamma^{\mathrm{II}}=-0{,}0609$; $\delta^{\mathrm I}=-0{,}0844$; $\delta^{\mathrm{II}}=+0{,}0019$.}
+\begin{align*}
+&c^{\mathrm I}=+0{,}0467;\ c^{\mathrm{II}}=-0{,}1213;\\
+&d^{\mathrm I}=+0{,}0168;\ d^{\mathrm{II}}=-0{,}0001;\\
+&\gamma^{\mathrm I}=-2{,}6343;\ \gamma^{\mathrm{II}}=-0{,}0554;\\
+&\delta^{\mathrm I}=-0{,}0917;\ \delta^{\mathrm{II}}=+0{,}0014.
+\end{align*}
+
+\sect{VIII.}
+
+Les inégalités de cette classe se réduiront donc aux formules suivantes.
+\begin{align*}
+x^{\mathrm I}&=-0{,}11411.a.\Cos p+0{,}00300.a.\Cos3p\\
+&+0{,}0467.ac.\Cos(p-q)-0{,}1213.ac.\\
+&\Cos(p+q)+0{,}0168.ac.\Cos(3p-q)-0{,}0001.ac.\\
+&\Cos(3p+q).\\
+y^{\mathrm I}&=+0{,}24168.a.\Sin p-0{,}00287.a.\Sin3p\\
+&-2{,}6343.ac.\Sin(p-q)-0{,}0554.ac.\\
+&\Sin(p+q)-0{,}0917.ac.\Sin(3p-q)+0{,}0014.ac.\\
+&\Sin(3p+q).
+\end{align*}
+
+\page[74]{74}
+\art{ARTICLE III.}{Détermination des inégalités parallactiques qui affectent la latitude de la Lune.}
+
+\sect{IX.}
+
+\textsc{Ces} inégalités sont très-petites, étant multipliées par le produit $a\omega$ dont la valeur est à peu près $0{,}00025$. Pour les
+déterminer, reprenons notre troisième équation, qui est (\S. 3.)
+\[\frac{-ddz^{\mathrm I}}{dt^2}\mathbin{\sic{+}}(1+\lambda)z^{\mathrm I}+3\lambda uz^{\mathrm I}+3\lambda x^{\mathrm I}w-3aw\Cos p=0.\]
+
+Posons\note{Read $-(1+\lambda)z^{\mathrm I}$, as on p.~67 and in the next display.} $u=b\Cos2p$; $w=\omega\Sin r$ \& $x^{\mathrm I}=b^{\mathrm I}.a\Cos p$; \&
+notre équation deviendra
+\begin{align*}
+&\frac{-ddz^{\mathrm I}}{dt^2}-(1+\lambda)z^{\mathrm I}+3\lambda bz^{\mathrm I}\Cos2p-\tfrac32(\lambda b^{\mathrm I}-1)a\omega\\
+&\Sin(p-r)+\tfrac32(\lambda b^{\mathrm I}-1)a\omega\Sin(p+r)=0.
+\end{align*}
+Soit donc $z^{\mathrm I}=A'a\omega\Sin(p-r)+a'a\omega\Sin(p+r)$, \& nous obtiendrons
+\begin{align*}
+&\bigl((m-l)^2-\lambda-1\bigr)A'-\tfrac32\lambda b.a'-\tfrac32(\lambda b^{\mathrm I}-1)=0.\\
+&\bigl((m+l)^2-\lambda-1\bigr)a'-\tfrac32\lambda b.A'+\tfrac32(\lambda b^{\mathrm I}-1)=0.
+\end{align*}
+
+\sect{X.}
+
+Mettons pour $m$, $l$, $\lambda$, $b$ \& $b^{\mathrm I}$ leurs valeurs numériques, savoir:
+\begin{align*}
+&m=12{,}3688974;\ l=13{,}4226756;
+\end{align*}
+\page[75]{75}
+\begin{align*}
+&\lambda=179{,}2274;\ b=-0{,}00718
+\end{align*}
+\&
+\[b^{\mathrm I}=-0{,}11411,\ \text{\& nous trouverons}\]
+\begin{align*}
+&-179{,}1169.A'+1{,}9303.a'+32{,}17736=0.\\
+&+484{,}9778.a'+1{,}9303.A'-32{,}17736=0.
+\end{align*}
+D'où les coëfficiens $A'$ \& $a'$ seront déterminés de cette façon
+\[\sic{A}=+0{,}1803;\ a'=+0{,}0656;\]
+par\note{Read $A'$. The arithmetic is right; but the term $-3az\cos p$ has the wrong sign from p.~11 on (it should be $+3az\cos p$), so that
+$\lambda b^{\mathrm I}-1$ should be $\lambda b^{\mathrm I}+1$ and the constant $29{,}17746$. The coefficients then become
+$A'=+0{,}1635$ and $a'=+0{,}0595$.} conséquent
+\[z^{\mathrm I}=+0{,}1803.a\omega\Sin(p-r)+0{,}0656.a\omega\Sin(p+r).\]
+
+\page[76]{76}
+\room{14}\global\keeptrue
+\begin{center}
+{\large SIXIÈME SECTION.}\\[3pt]
+\textit{Recherches des inégalités du mouvement de la Lune de la cinquième Classe, qui dépendent de l'excentricité de l'orbite de la Terre.}
+\end{center}
+
+\art{ARTICLE PREMIER.}{Introduction à la Recherche de ces inégalités.}
+
+\sect{I.}
+
+\textsc{Les} inégalités de cette classe sont renfermées dans les termes affectés par $\ecc$, \& ce $\ecc$ marque l'excentricité de la Terre.
+Soit pour abréger $\sic{mm}+\tfrac{11}2=\mu$;\note{Read $4m+\frac{11}2$, as in Sect.~1, \S.~XXIII; the value given for $\mu$ is that of
+$4m+\frac{11}2$.} de sorte que $\mu=54{,}9755896$. Reprenons les trois équations différentio-différentielles, comme je les avois données au
+\S~23 de la première section, \& posons-y $mm+2m+\tfrac32=\lambda$; effaçons d'abord les termes multipliés par $a$ auxquels nous venons de
+satisfaire dans la section précédente \& négligeons tous ceux où $x$, $y$ \& $z$ ont ensemble plus de deux dimensions. Ecrivons enfin $u+x^{\mathrm I}$
+au lieu de $x$, $v+y^{\mathrm I}$ au lieu d'$y$ \& $w+z^{\mathrm I}$ au lieu de $z$, où $u$, $v$ \& $w$ signifient les valeurs de $x$, $y$ \& $z$ trouvées dans
+les sections précédentes, de sorte que nous ayons déja fait évanouir ces trois expressions
+
+\page[77]{77}
+\begin{align*}
+&-\frac{ddu}{dt^2}+\frac{2(m+1)\sic{du}}{dt}+3\lambda u+\tfrac32\Cos2p+\tfrac32u\Cos2p\\
+&\quad-\tfrac32v\Sin2p-3\lambda uu+\tfrac32\lambda vv;\\
+&-\frac{ddv}{dt^2}-\frac{2(m+1)du}{dt}-\tfrac32\Sin2p-\tfrac32v\Cos2p-\tfrac32u\\
+&\quad\Sin2p+3\lambda uv,
+\end{align*}
+\&\note{In the first expression read $\frac{2(m+1)dv}{dt}$.}
+\[-\frac{ddw}{dt^2}-(1+\lambda)w+3\lambda uw.\]
+Et nous obtiendrons les équations suivantes, auxquelles il nous reste à satisfaire.
+
+\sect{II.}
+
+\begin{center}\textit{Equations qui renferment les inégalités de cette dernière Classe.}\end{center}
+\begin{align*}
+1.\ &-\frac{ddx^{\mathrm I}}{dt^2}+\frac{2(m+1)dy^{\mathrm I}}{dt}+(3\lambda x^{\mathrm I}+(\tfrac32\Cos2p-6\lambda u)x^{\mathrm I}\\
+&-(\tfrac32\Sin2p-3\lambda v)y^{\mathrm I}-\ecc\bigl((\mu\Cos t+\tfrac94\Cos(2p-t)\bigr)\\
+&\sic{(2p-t)+\tfrac94\Cos}-4\ecc\Cos t.\frac{dv}{dt}-\ecc u\bigl((\mu\Cos t+\tfrac94\\
+&\Cos(2p-t)+\tfrac94\Cos(2p+t)\bigr)+\ecc v\bigl(2\Sin t+\tfrac94\\
+&\Sin(2p-t)+\tfrac94\Sin(2p+t)\bigr).\\
+2.\ &-\frac{ddy^{\mathrm I}}{dt^2}-\frac{2(m+1)dx^{\mathrm I}}{dt}-(\tfrac32\Cos2p-3\lambda u)y^{\mathrm I}\\
+&-(\tfrac32\Sin2p-3\lambda v)x^{\mathrm I}-\ecc\bigl(2\Sin t-\tfrac94\Sin(2p-t)\\
+&-\tfrac94\Sin(2p+t)\bigr)+4\ecc\Cos t.\frac{du}{dt}-\ecc v\bigl((\mu\Cos t\\
+&-\tfrac94\Cos(2p-t)-\tfrac94\Cos(2p+t)\bigr)-\ecc u\bigl(2\Sin t\\
+&-\tfrac94\Sin(2p-t)-\tfrac94\Sin(2p+t)\bigr).
+\end{align*}
+\page[78]{78}
+\begin{align*}
+3.\ &\frac{-ddz^{\mathrm I}}{dt^2}-(1+\lambda)z^{\mathrm I}+3\lambda uz^{\mathrm I}+3\lambda x^{\mathrm I}w+3\ecc w\\
+&\Cos t=0,
+\end{align*}
+où\note{The types of the first equation are out of order at the turn of a line; the term meant is
+$-\ecc\bigl(\mu\cos t+\frac94\cos(2p-t)+\frac94\cos(2p+t)\bigr)$. The letter $v$ stands here both for the eccentricity (first factor of the
+terms $\ecc\bigl(\dots$, $4\ecc\cos t$, $\ecc u$, $\ecc v$, $3\ecc w$) and for the value of $y$.} il est à remarquer que
+\[m=12{,}3688974;\ 2(m+1)=26{,}7377948.\]
+\[\lambda=179{,}2274177\ \text{\& }\mu=54{,}9755896:\]
+Or il est à peu près $\ecc=\sic{0{,}0676}$.\note{Read $0{,}01676$, as in Sect.~1.}
+
+\art{ARTICLE II.}{Détermination des inégalités de cette Classe qui affectent le mouvement de la Lune dans l'écliptique.}
+
+\sect{III.}
+
+\textsc{Je} ne considérerai donc d'abord que les deux premières équations, mais je ne m'arrêterai pas à la première approximation en posant
+$u=0$ \& $v=0$: je commencerai tout d'un coup par mettre pour $u$ \& $v$ leurs valeurs principales qui sont
+\begin{align*}
+u&=b\Cos2p+c\Cos q+d\Cos(2p-q)+e\Cos(2p+q)\\
+v&=\beta\Sin2p+\gamma\Sin q+\delta\Sin(2p-q)+\varepsilon\Sin(2p+q),
+\end{align*}
+de sorte que
+\begin{align*}
+&b=-0{,}00718;\ \beta=+0{,}0102118;\ \gamma=-2{,}012729.c;\\
+&d=+0{,}187947c;\ \delta=-0{,}411802.c;\\
+&e=-0{,}002705.c;\ \varepsilon=-0{,}003215.c,
+\end{align*}
+\& où $c$ marque l'excentricité de l'orbite lunaire,
+
+\page[79]{79}\sect{IV.}
+
+De-là je tire d'abord pour les quatre derniers termes de la première équation.
+
+Le coefficient de $\Cos t$ $\ecc\bigl(-\mu-\tfrac94(b-\beta)\bigr)=-54{,}93646.\ecc$.
+
+Le coefficient de $\Cos(2p-t)$ $\ecc\bigl(-\tfrac94-(4m-1)\beta-\tfrac12\mu b\bigr)\mathrel{\sic{-}}-2{,}54826.\ecc$.\note{The first dash
+stands for the sign $=$. Recomputed: $-2{,}54766$; the other coefficients of \S\S.~IV and V are confirmed.}
+
+Le coefficient de $\Cos(2p+t)$ $\ecc\bigl(-\tfrac94-(4m+1)\beta-\tfrac12\mu b\bigr)=-2{,}56809.\ecc$.
+
+Le coefficient de $\Cos(q-t)$ $\ecc\bigl(-(2n-1)\gamma-\tfrac12\mu c-\tfrac98(d+e-\delta-\varepsilon)\bigr)=+23{,}18529.\ecc c$.
+
+Le coefficient de $\Cos(q+t)$ $\ecc\bigl(-(2n+1)\gamma-\tfrac12\mu c-\tfrac98(d+e-\delta-\varepsilon)\bigr)=+27{,}21076.\ecc c$.
+
+Le coefficient de $\Cos(2p-q-t)$ $\ecc\bigl(-(2(\sic{m-n})-1)\delta-\tfrac12\mu d+\tfrac98(\gamma-c)\bigr)=+0{,}48915.\ecc c$.\note{Read
+$2(2m-n)-1$, which the number requires.}
+
+Le coefficient de $\Cos(2p-q+t)$ $\ecc\bigl(-(2(2m-n)+1)\delta-\tfrac12\mu d+\tfrac98(\gamma-c)\bigr)=+1{,}31275.\ecc c$.
+
+Le coefficient de $\Cos(2p+q-t)$ $\ecc\bigl(-(2(2m+n)-1)\varepsilon-\tfrac12\mu e-\tfrac98(c+\gamma)\bigr)=+1{,}45475.\ecc c$.
+
+Le coefficient de $\Cos(2p+q+t)$ $\ecc\bigl(-(2(2m+n)+1)\varepsilon-\tfrac12\mu e-\tfrac98(c+\gamma)\bigr)=+1{,}46119.\ecc c$.
+
+\sect{V.}
+
+Ensuite les quatre derniers termes de la seconde équation donneront
+
+\page[80]{80}Le coëfficient de $\Sin t$ $\ecc(-2)=-2\ecc$.
+
+Le coefficient de $\Sin(2p-t)$ $\ecc\bigl(+\tfrac94-(4m-1\sic{(}b-\tfrac12\mu\beta\bigr)=+2{,}31735.\ecc$.\note{Read $(4m-1)b$.}
+
+Le coefficient de $\Sin(2p+t)$ $\ecc\bigl(+\tfrac94-(4m+1)b-\tfrac12\mu\beta\bigr)=+2{,}33171.\ecc$.
+
+Le coefficient de $\Sin(q-t)$ $\ecc\bigl(-(2n-1)c-\tfrac12\mu\gamma-\tfrac98(\delta-\varepsilon-d+e)\bigr)=+30{,}48777.\ecc c$.
+
+Le coefficient de $\Sin(q+t)$ $\ecc\bigl(-(2n+1)c-\tfrac12\mu\gamma-\tfrac98(\delta-\varepsilon-d+\sic{\varepsilon})\bigr)=+28{,}48777.\ecc
+c$.\note{Read $+e$.}
+
+Le coefficient de $\Sin(2p-q-t)$ $\ecc\bigl(-(2(2m-n)-1)d-\tfrac12\mu\delta-\tfrac98(\gamma-c)\bigr)=+10{,}58083.\ecc c$.
+
+Le coefficient de $\Sin(2p-q+t)$ $\ecc\bigl(-(2(2m-n)+1)d-\tfrac12\mu\delta-\tfrac98(\gamma-c)\bigr)=+10{,}20493.\ecc c$.
+
+Le coefficient de $\Sin(2p+q-t)$ $\ecc\bigl(-(2(2m+n)-1)e-\tfrac12\mu\varepsilon+\tfrac98(\gamma+c)\bigr)=-0{,}84811.\ecc c$.
+
+Le coefficient de $\Sin(2p+q+t)$ $\ecc\bigl(-(2(2m+n)+1)e-\tfrac12\mu\varepsilon+\tfrac98(\gamma+c)\bigr)=-0{,}84270.\ecc c$.
+
+\sect{VI.}
+
+On voit donc par-là qu'il faut donner à $x^{\mathrm I}$ \& $y^{\mathrm I}$ les valeurs suivantes
+\begin{align*}
+x^{\mathrm I}&=a^{\mathrm I}\ecc\Cos t+b^{\mathrm I}\ecc\Cos(2p-t)+c^{\mathrm I}\ecc c\Cos(q-t)\\
+&+d^{\mathrm I}\ecc c\Cos(2p-q-t)+e^{\mathrm I}\ecc c\Cos(2p+q-t)\\
+&+b^{\mathrm{II}}\ecc\Cos(2p+t)+c^{\mathrm{II}}\ecc c\Cos(q+t)+d^{\mathrm{II}}\ecc c\\
+&\Cos(2p-q+t)+e^{\mathrm{II}}\ecc c\Cos(2p+q+t).
+\end{align*}
+\page[81]{81}
+\begin{align*}
+y^{\mathrm I}&=\alpha^{\mathrm I}\ecc\Sin t+\beta^{\mathrm I}\ecc\Sin(2p-t)+\gamma^{\mathrm I}\ecc c\Sin(q-t)\\
+&+\delta^{\mathrm I}\ecc c\Sin(2p-q-t)+\varepsilon^{\mathrm I}\ecc c\Sin(2p+q-t)\\
+&+\beta^{\mathrm{II}}\ecc\Sin(2p+t)+\gamma^{\mathrm{II}}\ecc c\Sin(q+t)\;\delta^{\mathrm{II}}\ecc c\\
+&\Sin(2p-q+t)+\varepsilon^{\mathrm{II}}\ecc c\Sin(2p+q+t).
+\end{align*}
+
+\sect{VII.}
+
+En\note{The sign $+$ before $\delta^{\mathrm{II}}\ecc c$ is wanting in the printing.} substituant ces valeurs dans les équations
+différentio-différentielles pour $x^{\mathrm I}$ \& $y^{\mathrm I}$, on obtiendra pour les cinq \sic{premier} termes de la première équation.
+
+Coefficient de $\Cos t$ $(1+3\lambda)a^{\mathrm I}\ecc+2(m+1)\alpha^{\mathrm I}\ecc-\tfrac12(6\lambda b-\tfrac32)(b^{\mathrm I}+b^{\mathrm{II}})\ecc
++\tfrac12(3\lambda\beta-\tfrac32)(\beta^{\mathrm I}+\beta^{\mathrm{II}})\ecc$.
+
+Coefficient de $\Cos(2p-t)$ $\bigl((2m-1)^2+3\lambda\bigr)b^{\mathrm I}\ecc+2(m+1)(2m-1)\beta^{\mathrm I}\ecc-\tfrac12(6\lambda b-\tfrac32)a^{\mathrm I}\ecc
++\tfrac12(3\lambda\beta-\tfrac32)\alpha^{\mathrm I}\ecc$.
+
+Coefficient de $\Cos(2p+t)$ $\bigl((2m+1)^2+3\lambda\bigr)b^{\mathrm{II}}\ecc+2(m+1)(2m+1)\beta^{\mathrm{II}}\ecc-\tfrac12(6\lambda b-\tfrac32)a^{\mathrm I}\ecc
+-\tfrac12(3\lambda\beta-\tfrac32)\alpha^{\mathrm I}\ecc$.
+
+Coefficient de $\Cos(q-t)$ $\bigl((n-1)^2+3\lambda\bigr)c^{\mathrm I}\ecc c+2(m+1)(n-1)\gamma^{\mathrm I}\ecc c-\tfrac12(6\lambda b-\tfrac32)(d^{\mathrm{II}}+e^{\mathrm I})\ecc c
++\tfrac12(3\lambda\beta-\tfrac32)(\delta^{\mathrm{II}}+\varepsilon^{\mathrm I})\ecc c-3\lambda c.a^{\mathrm I}\ecc+\tfrac32\lambda\gamma.\alpha^{\mathrm I}\ecc-3\lambda d.b^{\mathrm I}\ecc
++\tfrac32\lambda\delta.\beta^{\mathrm I}\ecc-3\lambda e.b^{\mathrm{II}}\ecc+\tfrac32\lambda\varepsilon.\beta^{\mathrm{II}}\ecc$.
+
+Coefficient de $\Cos(q+t)$ $\bigl((n+1)^2+3\lambda\bigr)c^{\mathrm{II}}\ecc c+2(m+1)(n+1)\gamma^{\mathrm{II}}\ecc c-\tfrac12(6\lambda b-\tfrac32)(d^{\mathrm I}+e^{\mathrm{II}})\ecc c
++\tfrac12(3\lambda\beta-\tfrac32)(\delta^{\mathrm I}+\varepsilon^{\mathrm{II}})\ecc c-3\lambda c.a^{\mathrm I}\ecc-\tfrac32\lambda\gamma.\alpha^{\mathrm I}\ecc-3\lambda d.b^{\mathrm{II}}\ecc
++\tfrac32\lambda\delta.\beta^{\mathrm{II}}\ecc-3\lambda e.b^{\mathrm I}\ecc+\tfrac32\lambda\varepsilon.\sic{\beta}\ecc$.\note{Read $\beta^{\mathrm I}$.}
+
+\page[82]{82}Le coefficient de $\Cos(2p-q-t)$ $\bigl((2m-n-1)^2+3\lambda\bigr)d^{\mathrm I}.\ecc c+2(m+1)(2m-n-1)\delta^{\mathrm I}.\ecc c
+-\tfrac12(6\lambda b-\tfrac32)c^{\mathrm{II}}.\ecc c+\tfrac12(3\lambda\beta-\tfrac32)\gamma^{\mathrm{II}}.\ecc c-3\lambda d.a^{\mathrm I}\ecc
++\tfrac32\lambda\delta.\alpha^{\mathrm I}\ecc-3\lambda c.b^{\mathrm I}\ecc+\tfrac32\lambda\gamma.\beta^{\mathrm I}\ecc$
+
+Coefficient de $\Cos(2p-q+t)$ $\bigl((2m-n+1)^2+3\lambda\bigr)d^{\mathrm{II}}.\ecc c+2(m+1)(2m-n+1)\delta^{\mathrm{II}}\ecc c
+-\tfrac12(6\lambda b-\tfrac32)c^{\mathrm I}.\ecc c+\tfrac12(3\lambda\beta-\tfrac32)\gamma^{\mathrm I}.\ecc c-3\lambda d.a^{\mathrm I}\ecc
+-\tfrac32\lambda\delta.\alpha^{\mathrm I}\ecc-3\lambda c.b^{\mathrm{II}}\ecc+\tfrac32\lambda\gamma.\beta^{\mathrm{II}}\ecc$.
+
+Coefficient de $\Cos(2p+q-t)$ $\bigl((2m+n-1)^2+3\lambda\bigr)e^{\mathrm I}.\ecc c+2(m+1)(2m+n-1)\varepsilon^{\mathrm I}.\ecc c
+-\tfrac12(6\lambda b-\tfrac32)c^{\mathrm I}.\ecc c-\tfrac12(3\lambda\beta-\tfrac32)\gamma^{\mathrm I}.\ecc c-3\lambda e.a^{\mathrm I}\ecc
++\tfrac32\lambda\varepsilon\alpha^{\mathrm I}\ecc-3\lambda c.b^{\mathrm I}\ecc-\tfrac32\lambda\gamma.\beta^{\mathrm I}\ecc$
+
+Coefficient de $\Cos(2p+q+t)$ $\bigl((2m+n+1)^2+3\lambda\bigr)e^{\mathrm{II}}.\ecc c+2(m+1)(2m+n+1)\varepsilon^{\mathrm{II}}.\ecc c
+-\tfrac12(6\lambda b-\tfrac32)c^{\mathrm{II}}.\ecc c-\tfrac12(3\lambda\beta-\tfrac32)\gamma^{\mathrm{II}}.\ecc c-3\lambda e.a^{\mathrm I}\ecc
+-\tfrac32\lambda\varepsilon.\alpha^{\mathrm I}\ecc-3\lambda c.b^{\mathrm{II}}\ecc-\tfrac32\lambda\gamma.\beta^{\mathrm{II}}\ecc$.
+
+\sect{VIII.}
+
+Ensuite pour les quatre premiers termes de la seconde équation on trouvera
+
+Coefficient de $\Sin t$ $\alpha^{\mathrm I}.\ecc+2(m+1)a^{\mathrm I}.\ecc-\tfrac12(3\lambda b-\tfrac32)(\beta^{\mathrm I}-\beta^{\mathrm{II}})
++\tfrac12(3\lambda\beta-\tfrac32)(b^{\mathrm I}-b^{\mathrm{II}})$.
+
+Coefficient de $\Sin(2p-t)$ $(2m-1)^2.\beta^{\mathrm I}.\ecc+2(m+1)(2m-1)b^{\mathrm I}.\ecc-\tfrac12(3\lambda b-\tfrac32)\alpha^{\mathrm I}.\ecc
++\tfrac12(3\lambda\beta-\tfrac32)a^{\mathrm I}.\ecc$.
+
+Coefficient de $\Sin(2p+t)$ $(2m+1)^2\beta^{\mathrm{II}}.\ecc+2(m+1)(2m+1)b^{\mathrm{II}}.\ecc+\tfrac12(3\lambda b-\tfrac32)\alpha^{\mathrm I}.\ecc
++\tfrac12(3\lambda\beta-\tfrac32)a^{\mathrm I}.\ecc$
+
+\page[83]{83}Coefficient de $\Sin(q-t)$ $(n-1)^2\gamma^{\mathrm I}.\ecc c+2(m+1)(n-1)c^{\mathrm I}.\ecc c
+-\tfrac12(3\lambda b-\tfrac32)(\delta^{\mathrm{II}}-\varepsilon^{\mathrm I}).\ecc c+\tfrac12(3\lambda\beta-\tfrac32)(d^{\mathrm{II}}-e^{\mathrm I}).\ecc c
+-\tfrac32\lambda c.\sic{a^{\mathrm I}}\ecc+\tfrac32\lambda\gamma.a^{\mathrm I}\ecc+\tfrac32\lambda d.\beta^{\mathrm I}\ecc-\tfrac32\lambda\delta.b^{\mathrm I}\ecc
+-\tfrac32\lambda e.\beta^{\mathrm{II}}\ecc+\tfrac32\lambda\varepsilon.b^{\mathrm{II}}\ecc$.\note{Read $-\frac32\lambda c.\alpha^{\mathrm I}\ecc$.}
+
+Coefficient de $\Sin(q+t)$ $(n+1)^2\gamma^{\mathrm{II}}.\ecc c+2(m+1)(n+1)c^{\mathrm{II}}.\ecc c-\tfrac12(3\lambda b-\tfrac32)(\delta^{\mathrm I}-\varepsilon^{\mathrm{II}}).\ecc c
++\tfrac12(3\lambda\beta-\tfrac32)(d^{\mathrm I}-e^{\mathrm{II}}).\ecc c+\tfrac32\lambda c.\alpha^{\mathrm I}\ecc+\tfrac32\lambda\gamma.a^{\mathrm I}\ecc
++\tfrac32\lambda d.\beta^{\mathrm{II}}\ecc-\tfrac32\lambda\delta.b^{\mathrm{II}}\ecc-\tfrac32\lambda e\beta^{\mathrm I}\ecc+\tfrac32\lambda\varepsilon.b^{\mathrm I}\ecc$.
+
+Coefficient de $\Sin(2p-q-t)$ $(2m-n-1)^2\delta^{\mathrm I}.\ecc c+2(m+1)(2m-n-1)d^{\mathrm I}.\ecc c-\tfrac12(3\lambda b-\tfrac32)\gamma^{\mathrm{II}}.\ecc c
++\tfrac12(3\lambda\beta-\tfrac32)c^{\mathrm{II}}.\ecc c-\tfrac32\lambda d.\alpha^{\mathrm I}\ecc+\tfrac32\lambda\delta.a^{\mathrm I}\ecc+\tfrac32\lambda c.\beta^{\mathrm I}\ecc
+-\tfrac32\lambda\gamma.b^{\mathrm I}\ecc$.
+
+Coefficient de $\Sin(2p-q+t)$ $(2m-n+1)^2\delta^{\mathrm{II}}.\ecc c+2(m+1)(2m-n+1)d^{\mathrm{II}}.\ecc c-\tfrac12(3\lambda b-\tfrac32)\gamma^{\mathrm I}.\ecc c
++\tfrac12(3\lambda\beta-\tfrac32)c^{\mathrm I}.\ecc c+\tfrac32\lambda d.\alpha^{\mathrm I}\ecc+\tfrac32\lambda\delta.a^{\mathrm I}\ecc+\tfrac32\lambda c.\beta^{\mathrm{II}}\ecc
+-\tfrac32\lambda\gamma.b^{\mathrm{II}}\ecc$.
+
+Coefficient de $\Sin(2p+q-t)$ $(2m+n-1)^2\varepsilon^{\mathrm I}.\ecc c+2(m+1)(2m+n-1)e^{\mathrm I}.\ecc c+\tfrac12(3\lambda b-\tfrac32)\gamma^{\mathrm I}\ecc c
++\tfrac12(3\lambda\beta-\tfrac32)c^{\mathrm I}.\ecc c-\tfrac32\lambda e.\alpha^{\mathrm I}\ecc+\tfrac32\lambda\varepsilon.a^{\mathrm I}\ecc+\tfrac32\lambda c.\beta^{\mathrm I}\ecc
++\tfrac32\lambda\gamma.b^{\mathrm I}\ecc$.
+
+Coefficient de $\Sin(2p+q+t)$ $(2m+n+1)^2\varepsilon^{\mathrm{II}}.\ecc c+2(m+1)(2m+n+1)e^{\mathrm{II}}.\ecc c+\tfrac12(3\lambda b-\tfrac32)\gamma^{\mathrm{II}}.\ecc c
++\tfrac12(3\lambda\beta-\tfrac32)c^{\mathrm{II}}.\ecc c+\tfrac32\lambda e.\sic{a^{\mathrm I}}\ecc+\tfrac32\lambda\varepsilon.a^{\mathrm I}\ecc
++\tfrac32\lambda c.\beta^{\mathrm{II}}\ecc+\tfrac32\lambda\gamma.b^{\mathrm{II}}\ecc$.\note{Read $+\frac32\lambda e.\alpha^{\mathrm I}\ecc$. With the corrections
+marked, all the formulas of \S\S.~VII and VIII are confirmed.}
+
+\page[84]{84}Où il convient de remarquer que
+\begin{align*}
+&\tfrac12(6\lambda b-\tfrac32)=-4{,}6105;\ \tfrac12(3\lambda b-\tfrac32)=-2{,}6802;\\
+&\quad\tfrac12(3\lambda\beta-\tfrac32)=+1{,}9953.\\
+&3\lambda b=-3{,}8605;\ 3\lambda c=+\sic{537{,}6882}.c;\\
+&3\lambda d=+101{,}0558.c;\ 3\lambda e=\sic{-{,}4544}.c;\\
+&3\lambda\beta=+5{,}4907;\ 3\lambda\gamma=-1082{,}2087.c;\\
+&3\lambda\delta=-221{,}4187.c;\ 3\lambda\varepsilon=-1{,}7286.c.
+\end{align*}
+
+\sect{IX.}
+
+\begin{center}\textit{Détermination des inégalités qui ne dépendent que de la simple excentricité de la Terre. $\ecc$.}\end{center}
+
+Ces\note{In the values just given read $3\lambda c=537{,}6822.c$ and $3\lambda e=-1{,}4544.c$, as on p.~69.} inégalités dépendront des angles
+$t$, $2p-t$, \& $2p+t$, \& seront déterminées par les six équations suivantes:
+\begin{align*}
+\text{I.}\ &538{,}6822.a^{\mathrm I}+26{,}7378.\alpha^{\mathrm I}-54{,}93646\\
+&\quad+4{,}6105(b^{\mathrm I}+b^{\mathrm{II}})+1{,}9953(\beta^{\mathrm I}+\beta^{\mathrm{II}})=0.\\
+\text{II.}\ &26{,}7378.a^{\mathrm I}+1{,}0000.\alpha^{\mathrm I}-2{,}00000\\
+&\quad+1{,}9953(b^{\mathrm I}-b^{\mathrm{II}})+2{,}6805(\beta^{\mathrm I}-\beta^{\mathrm{II}})=0.\\
+\text{III.}\ &1101{,}1651.b^{\mathrm I}+634{,}6963.\beta^{\mathrm I}-2{,}54826\\
+&\quad+4{,}6105.a^{\mathrm I}+1{,}9953.\sic{a^{\mathrm I}}=0.\\
+\text{IV.}\ &634{,}6963.b^{\mathrm I}+563{,}4829.\beta^{\mathrm I}+2{,}31735\\
+&\quad+1{,}9953.a^{\mathrm I}+2{,}6805.\alpha^{\mathrm I}=0.\\
+\text{V.}\ &1200{,}1163.b^{\mathrm{II}}+688{,}1718.\beta^{\mathrm{II}}-2{,}56809\\
+&\quad+4{,}6105.a^{\mathrm I}-1{,}9953.\alpha^{\mathrm I}=0.\\
+\text{VI.}\ &688{,}1718.b^{\mathrm{II}}+662{,}4341.\beta^{\mathrm{II}}+2{,}33171\\
+&\quad+1{,}9953.a^{\mathrm I}-2{,}6805.\alpha^{\mathrm I}=0.
+\end{align*}
+
+\page[85]{85}D'où l'on trouvera:\note{In no.~III read $1{,}9953.\alpha^{\mathrm I}$. The six equations solved again:
+$a^{\mathrm I}=0{,}00151$; $b^{\mathrm I}=0{,}01870$; $b^{\mathrm{II}}=0{,}00699$; $\alpha^{\mathrm I}=2{,}02259$;
+$\beta^{\mathrm I}=-0{,}03481$; $\beta^{\mathrm{II}}=-0{,}00260$.}
+\begin{align*}
+&a^{\mathrm I}=+0{,}00148;\ b^{\mathrm I}=+0{,}01868;\\
+&\quad b^{\mathrm{II}}=+0{,}00699.\\
+&\alpha^{\mathrm I}=+2{,}02314;\ \beta^{\mathrm I}=-0{,}03476;\\
+&\quad\beta^{\mathrm{II}}=-0{,}00264.
+\end{align*}
+
+Qu'on ne soit point surpris de ce que le coefficient $\alpha^{\mathrm I}$, qui est celui de $\Sin t$, soit ici trouvé si grand; par ce que j'ai
+remarqué au \S~26 de la première section, il est évident que l'inégalité qui dépend de l'angle $t$, ou bien de l'anomalie du Soleil, doit
+nécessairement contenir aussi l'équation du centre du Soleil, qui est, comme on le peut voir par les Tables du Soleil, de $1°\ 55'\ 15''$
+lorsqu'elle est la plus grande.
+
+\sect{X.}
+
+\begin{center}\textit{Détermination des inégalités qui dépendent du produit des deux excentricités de l'orbite de la Terre \& de la Lune
+$\ecc c$.}\end{center}
+
+Ces inégalités dépendront des angles
+\[q-t,\ q+t,\ 2p-q-t,\ 2p-q+t,\ 2p+q-t\ \text{\& }2p+q+t,\]
+\& seront déterminées par les douze équations suivantes, où j'ai déja pour $a^{\mathrm I}$, $\alpha^{\mathrm I}$, $b^{\mathrm I}$, $\beta^{\mathrm I}$, $b^{\mathrm{II}}$, \& $\beta^{\mathrm{II}}$ substitué
+leurs valeurs:
+\begin{align*}
+\text{I.}\ &687{,}8896.c^{\mathrm I}+327{,}6961.\gamma^{\mathrm I}+4{,}6105(d^{\mathrm{II}}+e^{\mathrm I})\\
+&\quad+1{,}9953(\delta^{\mathrm{II}}+\varepsilon^{\mathrm I})-1070{,}3727=0.\\
+\text{II.}\ &327{,}6961.c^{\mathrm I}+150{,}2074.\gamma^{\mathrm I}+1{,}9953(d^{\mathrm{II}}-\sic{e^{\mathrm{IV}}})\\
+&\quad+2{,}6802(\delta^{\mathrm{II}}-\varepsilon^{\mathrm I})-513{,}9141=0.
+\end{align*}
+\page[86]{86}
+\begin{align*}
+\text{III.}\ &740{,}9133.c^{\mathrm{II}}+381{,}1716.\gamma^{\mathrm{II}}+4{,}6105(d^{\mathrm I}+e^{\mathrm{II}})\\
+&\quad+1{,}9953(\delta^{\mathrm I}+\varepsilon^{\mathrm{II}})+1120{,}7892=0.\\
+\text{IV.}\ &381{,}1716.c^{\mathrm{II}}+203{,}2310.\gamma^{\mathrm{II}}+1{,}9953(d^{\mathrm I}-e^{\mathrm{II}})\\
+&\quad+2{,}6802(\delta^{\mathrm I}-\varepsilon^{\mathrm{II}})+572{,}4573=0.\\
+\text{V.}\ &647{,}5521.d^{\mathrm I}+280{,}2624.\delta^{\mathrm I}+4{,}6105.c^{\mathrm{II}}\\
+&\quad+1{,}9953.\gamma^{\mathrm{II}}-214{,}8829=0.\\
+\text{VI.}\ &280{,}2624.d^{\mathrm I}+109{,}8698.\delta^{\mathrm I}+1{,}9953.c^{\mathrm{II}}\\
+&\quad+2{,}6802.\gamma^{\mathrm{II}}-91{,}0404=0.\\
+\text{VII.}\ &693{,}4796.d^{\mathrm{II}}+333{,}7380.\delta^{\mathrm{II}}+4{,}6105.c^{\mathrm I}\\
+&\quad+1{,}9953.\gamma^{\mathrm I}+222{,}8099=0.\\
+\text{VIII.}\ &333{,}7380.d^{\mathrm{II}}+155{,}7974.\delta^{\mathrm{II}}+1{,}9953.c^{\mathrm I}\\
+&\quad+2{,}6802.\gamma^{\mathrm I}+115{,}3429=0.\\
+\text{IX.}\ &1906{,}2157.e^{\mathrm I}+989{,}1299.\varepsilon^{\mathrm I}+4{,}6105.c^{\mathrm I}\\
+&\quad-1{,}9953.\gamma^{\mathrm I}-29{,}1470=0.\\
+\text{X.}\ &989{,}1299.e^{\mathrm I}+1368{,}5335.\varepsilon^{\mathrm I}+1{,}9953.c^{\mathrm I}\\
+&\quad-2{,}6802.\gamma^{\mathrm I}-36{,}8205=0.\\
+\text{XI.}\ &2058{,}1906.e^{\mathrm{II}}+1042{,}6055.\varepsilon^{\mathrm{II}}+4{,}6105.c^{\mathrm{II}}\\
+&\quad-1{,}9953.\gamma^{\mathrm{II}}-1{,}9787=0.\\
+\text{XII.}\ &1042{,}6055.e^{\mathrm{II}}+1520{,}5084.\varepsilon^{\mathrm{II}}+1{,}9953.c^{\mathrm{II}}\\
+&\quad-2{,}6802.\sic{\gamma}-12{,}7796=0.
+\end{align*}
+D'où l'on détermine\note{In no.~II read $e^{\mathrm I}$, in no.~XII $\gamma^{\mathrm{II}}$. The constants of nos.~X and XII are wrong: by the
+formulas of \S.~VIII they are $-18{,}831$ and $-6{,}807$. Euler's $-36{,}82$ and $-12{,}78$ come out if the terms with $\frac32\lambda$ are
+taken with $3\lambda$, twice too great. (In no.~IV the constant should be $572{,}189$; the others are right.) The equations with these
+constants give: $c^{\mathrm I}=+1{,}6551$; $c^{\mathrm{II}}=-1{,}8106$; $d^{\mathrm I}=+0{,}2294$; $d^{\mathrm{II}}=-1{,}0705$;
+$e^{\mathrm I}=+0{,}0086$; $e^{\mathrm{II}}=+0{,}0024$; $\gamma^{\mathrm I}=-0{,}2025$; $\gamma^{\mathrm{II}}=+0{,}5748$;
+$\delta^{\mathrm I}=+0{,}2623$; $\delta^{\mathrm{II}}=+1{,}5352$; $\varepsilon^{\mathrm I}=+0{,}0047$;
+$\varepsilon^{\mathrm{II}}=+0{,}0062$. With Euler's own constants $e^{\mathrm I}$, $e^{\mathrm{II}}$, $\varepsilon^{\mathrm I}$,
+$\varepsilon^{\mathrm{II}}$ would be $-0{,}0023$, $-0{,}0007$, $+0{,}0257$, $+0{,}0122$.}
+\begin{align*}
+&c^{\mathrm I}=+1{,}6566;\ c^{\mathrm{II}}=-1{,}7983;\ d^{\mathrm I}=+0{,}2302;\\
+&d^{\mathrm{II}}=-1{,}0772;\ e^{\mathrm I}=-0{,}0067;\ e^{\mathrm{II}}=+0{,}0045,\\
+&\gamma^{\mathrm I}=-0{,}2056;\ \gamma^{\mathrm{II}}=+0{,}5509;\ \delta^{\mathrm I}=+0{,}2604;\\
+&\delta^{\mathrm{II}}=+1{,}5491;\ \varepsilon^{\mathrm I}=+0{,}0345;\ \varepsilon^{\mathrm{II}}=+0{,}0019,
+\end{align*}
+
+\page[87]{87}\sect{XI.}
+
+Les inégalités de cette classe se réduiront donc aux formules suivantes:
+\begin{align*}
+x^{\mathrm I}&=+0{,}00148.\ecc.\Cos t+0{,}01868.\ecc.\Cos(2p-t)\\
+&+0{,}00699.\ecc.\Cos(2p+t)+1{,}6566.\ecc c.\Cos(q-t)\\
+&-1{,}7983.\ecc c.\Cos(q+t)+0{,}2302.\ecc c.\Cos(2p-q-t)\\
+&-1{,}0772.\ecc c.\Cos(2p-q+t)-0{,}0067.\ecc c.\\
+&\Cos(2p+q-t)+0{,}0045.\ecc c.\Cos(2p+q+t).\\
+y^{\mathrm I}&=+2{,}02314.\ecc.\Sin t-\sic{0{,}03476}.\Sin(2p-t)\\
+&-0{,}00264.\ecc.\Sin(2p+t)-0{,}2056.\ecc c.\Sin(q-t)\\
+&+0{,}5509.\ecc c.\Sin(q+t)+0{,}2604.\ecc c.\Sin(2p-q-t)\\
+&+1{,}5491.\ecc c.\Sin(2p-q+t)+0{,}0345.\ecc c.\\
+&\Sin(2p+q-t)+0{,}0019.\ecc c.\Sin(2p+q+t).
+\end{align*}
+
+\art{ARTICLE III.}{Détermination des inégalités de cette classe, qui affectent la latitude de la Lune.}
+
+\sect{XII.}
+
+\textsc{Ces}\note{In the expression of $y^{\mathrm I}$ read $0{,}03476.v.\sin(2p-t)$, the factor $v$ being left out.} inégalités sont contenues
+dans notre troisième équation:
+\[\frac{-ddz^{\mathrm I}}{dt^2}-(1+\lambda)z^{\mathrm I}+3\lambda uz^{\mathrm I}+3\lambda x^{\mathrm I}w+3\ecc\sic{\omega}\Cos t=0;\]
+
+Je\note{In the last term read $w$ for $\omega$, as on p.~78.} me contenterai ici de mettre
+\[u=b.\Cos2p;\ w=\omega\Sin r\]
+
+\page[88]{88}\&
+\[x^{\mathrm I}=a^{\mathrm I}\ecc\Cos t+b^{\mathrm I}\ecc\Cos(2p-t)+b^{\mathrm{II}}\ecc\Cos(2p+t)\]
+de sorte que
+\begin{align*}
+&b=-0{,}00718;\ b^{\mathrm I}=+0{,}01868;\\
+&b^{\mathrm{II}}=+0{,}00699;\ a^{\mathrm I}=+0{,}00148.
+\end{align*}
+De-là les deux derniers termes de notre équation donneront:
+\begin{align*}
+&\tfrac32(1+\lambda a^{\mathrm I})\ecc\omega.\Sin(r-t)+\tfrac32(1+\lambda a^{\mathrm I})\ecc\omega.\Sin(r+t)\\
+&\quad-\tfrac32\lambda b^{\mathrm I}\ecc\omega.\Sin(2p-r-t)+\tfrac32\lambda b^{\mathrm I}\ecc\omega.\\
+&\quad\Sin(2p+r-\sic{b})-\tfrac32\lambda b^{\mathrm{II}}\ecc\omega.\Sin(2p-r+t)\\
+&\quad+\tfrac32\lambda b^{\mathrm{II}}\ecc\omega.\Sin(2p+r+t).
+\end{align*}
+
+\sect{XIII.}
+
+Soit\note{Just above read $\sin(2p+r-t)$; below, in no.~IV, $\frac32\lambda bA'$.} donc:
+\begin{align*}
+z^{\mathrm I}&=A'\ecc\omega\Sin(r-t)+B'\ecc\omega\Sin(r+t)\\
+&+C'\ecc\omega\Sin(2p-r-t)+D'\ecc\omega\Sin(2p+r-t)\\
+&+E'\ecc\omega\Sin(2p-r+t)+F'\ecc\omega\Sin(2p+r+t).
+\end{align*}
+Et nous obtiendrons les six déterminations suivantes:
+\begin{align*}
+\text{I.}\ &\bigl((l-1)^2-\lambda-1\bigr)A'+\tfrac32\lambda b(D'-E')+\tfrac32(1+\lambda a^{\mathrm I})=0.\\
+\text{II.}\ &\bigl((l+1)^2-\lambda-1\bigr)B'-\tfrac32\lambda b(C'-F')+\tfrac32(1+\lambda a^{\mathrm I})=0.\\
+\text{III.}\ &\bigl((2m-l-1)^2-\lambda-1\bigr)C'-\tfrac32\lambda b.B'-\tfrac32\lambda b^{\mathrm I}=0.\\
+\text{IV.}\ &\bigl((2m+l-1)^2-\lambda-1\bigr)D'+\sic{\tfrac33}\lambda bA'+\tfrac32\lambda b^{\mathrm I}=0.\\
+\text{V.}\ &\bigl((2m-l+1)^2-\lambda-1\bigr)E'-\tfrac32\lambda bA'-\tfrac32\lambda b^{\mathrm{II}}=0.\\
+\text{VI.}\ &\bigl((2m+l+1)^2-\lambda-1\bigr)F'+\tfrac32\lambda bB'+\tfrac32\lambda b^{\mathrm{II}}=0.
+\end{align*}
+D'où l'on trouvera:\note{The equations are right; solved again they give $A'=+0{,}06901$; $B'=-0{,}06356$; $C'=-0{,}06969$;
+$D'=-0{,}00407$; $E'=-0{,}06112$; $F'=-0{,}00148$. Euler gives $D'$ and $E'$ the wrong sign: in no.~IV both terms free of $A'$ are positive
+beside a positive factor, in no.~V the factor $(2m-l+1)^2-\lambda-1$ is negative ($-28{,}6$). His $A'=0{,}07747$ comes from no.~I with these
+wrong signs. The slip passes into the final value of $\frac Za$, p.~93.}
+\begin{align*}
+&A'=+0{,}07747;\ B'=-0{,}06327;\ C'=-0{,}06967;\\
+&D'=+0{,}00406;\ E'=+0{,}06055;\ F'=-0{,}00148.
+\end{align*}
+
+\page[89]{89}Par conséquent
+\begin{align*}
+z^{\mathrm I}&=+0{,}07747.\ecc\omega.\Sin(r-t)-0{,}06327.\ecc\omega.\\
+&\Sin(r+t)-0{,}06967.\ecc\omega.\Sin(2p-r-t)\\
+&+0{,}00406.\ecc\omega.\Sin(2p+r-t)+0{,}06055.\ecc\omega.\\
+&\Sin(2p-r+t)-0{,}00148.\ecc\omega.\Sin(2p+r+t).
+\end{align*}
+
+\begin{center}
+{\large\textit{CONCLUSION.}}\\[4pt]
+\textit{Trouver le lieu de la Lune pour un tems quelconque.}
+\end{center}
+
+\textsc{Qu'on} cherche pour ce tems proposé, par les Tables des moyens mouvemens du Soleil \& de la Lune.
+
+1. L'Anomalie moyenne du Soleil\ .\ .\ .\ .\ $t$.
+
+2. L'Élongation moyenne de la Lune à l'opposition du Soleil\ .\ .\ .\ .\ .\ .\ .\ .\ .\ $p$.
+
+3. L'Anomalie moyenne de la Lune\ .\ .\ .\ .\ $q$.
+
+4. L'Argument de latitude de la Lune\ .\ $r$.
+
+Qu'on en forme les angles suivans:
+\begin{align*}
+&2p;\ 3p;\ 4p;\ 2p-t;\ 2p+t;\ 2q;\ 3q;\ q-t;\ q+t;\ p-q;\\
+&p+q;\ 2p-q;\ 2p+q;\ 3p-q;\ 3p+q;\ 4p-q;\ 4p+q;\\
+&2p-2q;\ 2p+2q;\ 2p-q-t;\ 2p-q+t;\ 2p+q-t;\\
+&2p+q+t;\ 2\supplied{r};\ r-t;\ r+t;\ 2p-r;\ 2p+r;\ p-r;\\
+&2p-2r;\ p+r;\ 2p+2r;\ 2p-r-t;\ 2p-r+t;\\
+&2p+r-t;\ 2p+r+t;\ q-r;\ q+r;\ 2q-r;\ 2q+r;\\
+&2p-q-r;\ 2p-q+r;\ 2p-2q-r;\ 2p-2q+r;\\
+&2p-3q;\ 2p+3q;
+\end{align*}
+
+Et nous obtiendrons pour nos trois coordonnées $X$, $Y$, $Z$ les valeurs suivantes:\note{Compared term by term with the results of the six
+sections. Differences: in $\frac Xa$, $\cos2p$, read $0{,}0071802-0{,}21986.cc$ (p.~48 has $b^{\mathrm{II}}=+0{,}21986.cc$), and in
+$\cos(2p-q+t)$ $vc$ for $ac$; in $\frac Ya$, $\sin2p$, $0{,}09768$ stands for the $0{,}09763$ of pp.~47, 48, and in $\sin(2p-q)$ the factor $c$
+is wanting after $1{,}3000.cc)$; in $\frac Za$, $\sin(2p-2q-r)$, $0{,}1522$ stands for the $0{,}1523$ of p.~59. In the list of angles the
+letter after the 2 has not come out in the scan; $2r$ is needed for $\frac Xa$ and $\frac Ya$.}
+
+\page[90]{90}
+\begin{align*}
+\frac Xa&=1{,}0000240-0{,}53931.cc-0{,}25012.\omega\omega\\
+&-0{,}11411.a.\Cos p\\
+&-(0{,}0071802\mathbin{\sic{+}}0{,}21986.cc-0{,}01310.\omega\omega)\Cos2p\\
+&+0{,}00300.a.\Cos3p\\
+&+0{,}0000061.\Cos4p.\\
+&+0{,}00148.\ecc.\Cos t\\
+&+0{,}01868.\ecc.\Cos(2p-t)\\
+&+0{,}00699.\ecc.\Cos(2p+t)\\
+&+(1+0{,}8899.cc)c.\Cos q\\
+&+0{,}50962.cc.\Cos2q\\
+&-0{,}3832.c^3.\Cos3q\\
+&+1{,}6566.\ecc c.\Cos(q-t)\\
+&-1{,}7983.\ecc c.\Cos(q+t)\\
+&+0{,}0467.ac.\Cos(p-q)\\
+&-0{,}20629.cc.\Cos(2p-2q)\\
+&-0{,}1213.ac.\Cos(p+q)\\
+&+0{,}00468.cc.\Cos(2p+2q)\\
+&+(0{,}187947-0{,}5166.cc)c.\Cos(2p-q)\\
+&-(0{,}002705+0{,}2455.cc)c.\Cos(2p+q)\\
+&+0{,}1782.c^3.\Cos(2p-3q)\\
+&+0{,}0011.c^3.\Cos(2p+3q)\\
+&+0{,}0168.ac.\Cos(3p-q)\\
+&-0{,}0001.ac.\Cos(3p+q)\\
+&-0{,}000512.c.\Cos(4p-q)
+\end{align*}
+\page[91]{91}
+\begin{align*}
+&-0{,}000012.c.\Cos(4p+q)\\
+&+0{,}2302.\ecc c.\Cos(2p-q-t)\\
+&-1{,}0772.\sic{a}c.\Cos(2p-q+t)\\
+&-0{,}0067.\ecc c.\Cos(2p+q-t)\\
+&+0{,}0045.\ecc c.\Cos(2p+q+t)\\
+&+0{,}24723.\omega\omega.\Cos2r\\
+&-0{,}01330.\omega\omega.\Cos(2p-2r)\\
+&+0{,}00042.\omega\omega.\Cos(2p+2r)\\
+\frac Ya&=+0{,}24168.a.\Sin p\\
+&+(0{,}0102118+0{,}09768.cc-0{,}01804.\omega\omega)\Sin2p\\
+&-0{,}00287.a\Sin3p\\
+&+0{,}0000057.\Sin4p\\
+&+2{,}02314.\ecc.\Sin t\\
+&-0{,}03476.\ecc.\Sin(2p-t)\\
+&-0{,}00264.\ecc.\Sin(2p+t)\\
+&-(2{,}012729+0{,}4207.cc)c.\Sin q\\
+&+0{,}25237.cc.\Sin2q\\
+&-0{,}2996.c^3.\Sin3q\\
+&-0{,}2056.\ecc c.\Sin(q-t)\\
+&+0{,}5509.\ecc c.\Sin(q+t)\\
+&-2{,}6343.ac.\Sin(p-q)\\
+&+0{,}26228.cc.\Sin(2p-2q)\\
+&-0{,}0554.ac\Sin(p+q
+\end{align*}
+\page[92]{92}
+\begin{align*}
+&+0{,}00464.cc.\Sin(2p+2q)\\
+&-(0{,}411802-1{,}3000.\sic{cc}.\Sin(2p-q)\\
+&-(0{,}003215+0{,}1960.cc)c.\Sin(2p+q)\\
+&-0{,}2850.c^3.\Sin(2p-3q)\\
+&+0{,}0007.c^3.\Sin(2p+3q)\\
+&-0{,}0917.ac.\Sin(3p-q)\\
+&+0{,}0014.ac.\Sin(3p+q\\
+&-0{,}000728.c.\Sin(4p-q)\\
+&-0{,}000025.c.\Sin(4p+q)\\
+&+0{,}2604.\ecc c.\Sin(2p-q-t)\\
+&+1{,}5491.\ecc c.\Sin(2p-q+t)\\
+&+0{,}0345.\ecc c.\Sin(2p+q-t)\\
+&+0{,}0019.\ecc c.\Sin(2p+q+t)\\
+&-0{,}24635.\omega\omega.\Sin2r\\
+&+0{,}02334.\omega\omega.\Sin(2p-2r)\\
+&-0{,}00039.\omega\omega.\Sin(2p+2r)\\
+\frac Za&=\omega\Sin r\\
+&+0{,}1803.a\omega.\Sin(p-r)\\
+&+0{,}0656.a\omega.\Sin(p+r)\\
+&+(0{,}036484+0{,}3498.cc)\omega\Sin(2p-r)\\
+&+(0{,}001877+0{,}2102.cc)\omega\Sin(2p+r)\\
+&-1{,}48582.c\omega.\Sin(q-r)\\
+&-0{,}51163.c\omega.\Sin(q+r)\\
+&-0{,}22643.c\omega.\Sin(2p-q-r)
+\end{align*}
+\page[93]{93}
+\begin{align*}
+&-0{,}12553.c\omega.\Sin(2p-q+r)\\
+&+0{,}1195.cc\omega.\Sin(2q-r)\\
+&+0{,}3850.cc\omega.\Sin(2q+r)\\
+&+\sic{0{,}1522}.cc\omega.\Sin(2p-2q-r)\\
+&-0{,}0614.cc\omega.\Sin(2p-2q+r)\\
+&+0{,}07747.\ecc\omega.\Sin(r-t)\\
+&-0{,}06327.\ecc\omega.\Sin(r+t)\\
+&-0{,}06967.\ecc\omega.\Sin(2p-r-t)\\
+&+0{,}06055.\ecc\omega.\Sin(2p-r+t)\\
+&+0{,}00406.\ecc\omega.\Sin(2p+r-t)\\
+&-0{,}00148.\ecc\omega.\Sin(2p+r+t)
+\end{align*}
+où $a$ marque la moyenne distance de la Lune au centre de la Terre dans l'écliptique;
+
+\indent$c$. L'excentricité de l'orbite de la Lune.
+
+\indent$\ecc$. L'excentricité de l'orbite du Soleil ou de la Terre.
+
+\noindent\&
+
+\indent$\omega$. La tangente de la plus grande latitude moyenne de la Lune.
+
+De ces quatre Lettres $a$, $c$, $\omega$ \& $\ecc$, on ne connoît ici que la seule $\ecc$, les autres trois doivent être déterminées par la
+comparaison de ces formules avec les observations; outre cela, cette comparaison fera aussi connoître ce qu'il faudra ajouter aux angles $p$,
+$q$ \& $r$; de sorte qu'il y aura en tout six constantes arbitraires à déterminer, ce qui constitue le caractère d'une intégrale complette des
+trois équations différentielles du second degré.
+
+Or ayant trouvé les valeurs des trois coordonnées, on \page[94]{94}en connoîtra par ce que j'ai dit au \S~26 \& suivans de la premiere Section,
+tout ce qu'il faut pour déterminer le lieu de la Lune.
+
+Il me semble avoir pleinement satisfait à la Question proposée par \textsc{l'Académie Royale des Sciences}. La nouvelle Théorie de la Lune,
+que j'ai l'honneur de lui présenter ici, fixe absolument toutes les équations de ce Satellite; il n'y en a aucune qui soit restée incertaine,
+\& maintenant il paroît bien constaté, que l'équation séculaire du mouvement de la Lune ne sauroit être produite par les forces de
+l'attraction.
+
+\begin{flushright}\textit{Errantemque canit Lunam.} \textsc{Virg}.\end{flushright}
+
+\begin{center}Cette Pièce est de \textsc{M. Euler}.\\[6pt]\textit{FIN.}\end{center}
+
+\end{document}
