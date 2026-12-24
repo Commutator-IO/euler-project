@@ -303,6 +303,7 @@
 | [416](transcripts/E416/E416.tex) | Meditationes in quæstionem utrum motus medius planetarum semper maneat æque velox, an successu temporis quampiam mutationem patiatur? & quæ sit ejus causa? | Pièces qui ont remporté les prix de l'Acad. roy. des sciences 8 (1771) | 1–44 | Claude, 2026-12-24 | 71 | 0 |
 | [419](transcripts/E419/E419.tex) | De solidis quorum superficiem in planum explicare licet | Novi Comm. Acad. Petrop. 16 (1772) | 3–34 | Claude, 2026-12-24 | 9 | 1 |
 | [420](transcripts/E420/E420.tex) | Methodus nova et facilis calculum variationum tractandi | Novi Comm. Acad. Petrop. 16 (1772) | 35–70 | Claude, 2026-12-24 | 27 | 2 |
+| [421](transcripts/E421/E421.tex) | Evolutio formulae integralis ∫ x^(f−1) dx (lx)^(m/n) integratione a valore x=0 ad x=1 extensa | Novi Comm. Acad. Petrop. 16 (1772) | 91–139 | Claude, 2026-12-24 | 13 | 4 |
 | [422](transcripts/E422/E422.tex) | Problematis cuiusdam geometrici prorsus singularis evolutio | Novi Comm. Acad. Petrop. 16 (1772) | 140–159 | Claude (API), 2026-12-22 | 3 | 2 |
 | [423](transcripts/E423/E423.tex) | Considerationes cyclometricae |  | 160–170 | Claude (API), 2026-12-22 | 2 | 5 |
 | [427](transcripts/E427/E427.tex) | Problematis cuiusdam Diophantei evolutio | Novi Comm. Acad. Petrop. 17 (1773) | 24–63 | Claude, 2026-12-24 | 44 | 3 |
