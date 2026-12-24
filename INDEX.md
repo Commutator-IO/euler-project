@@ -742,6 +742,7 @@
 | [787](transcripts/E787/E787.tex) | Solutio problematis in Actis Lipsiensibus A. 1745 propositi | Corresp. math. phys. (Fuss) 1 (1843) | 341–354 | Claude, 2026-12-23 | 7 | 0 |
 | [789](transcripts/E789/E789.tex) | Einige Zeilen aus einem Brief an Albrecht von Haller vom 4. Juli 1744 | Mitth. naturf. Ges. Bern 1843 | 27–28 | Claude, 2026-12-22 | 1 | 0 |
 | [790](transcripts/E790/E790.tex) | Commentatio de matheseos sublimioris utilitate | Journal für die reine und angewandte Mathematik 35 (1847) | 106–116 | Claude (API), 2026-12-22 | 7 | 0 |
+| [792](transcripts/E792/E792.tex) | Tractatus de numerorum doctrina capita XVI, quae supersunt | Comm. arith. coll. 2 (1849) | 503–575 | Claude, 2026-12-24 | 29 | 0 |
 | [793](transcripts/E793/E793.tex) | Considerationes circa analysin Diophanteam | Opera postuma 1 (1862); first in Comm. arith. coll. 2 (1849) | 128–139 | Opus 5.5, 2026-12-06 | 4 | 9 |
 | [794](transcripts/E794/E794.tex) | Theorema arithmeticum ejusque demonstratio | Opera postuma 1 (1862) | 152–156 | Claude, 2026-12-22 | 0 | 0 |
 | [795](transcripts/E795/E795.tex) | De quadratis magicis | Opera postuma 1 (1862) | 140–151 | Claude (API), 2026-12-22 | 4 | 14 |
