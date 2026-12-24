@@ -114,6 +114,7 @@
 | [149](transcripts/E149/E149.tex) | Réflexions sur l'espace et le tems | Mém. Acad. Berlin 4 (1750) | 324–333 | Claude, 2026-12-22 | 2 | 0 |
 | [151](transcripts/E151/E151.tex) | Coniectura physica circa propagationem soni ac luminis | Opuscula varii argumenti 2 (1750) | 1–22 | Claude (API), 2026-12-22 | 8 | 31 |
 | [153](transcripts/E153/E153.tex) | Demonstratio gemina theorematis Neutoniani, quo traditur relatio inter coefficientes cuiusvis aequationis algebraicae et summas potestatum radicum eiusdem | Opuscula varii argumenti 2 (1750) | 108–120 | Claude, 2026-12-22 | 10 | 2 |
+| [154](transcripts/E154/E154.tex) | Animadversiones in rectificationem ellipsis | Opuscula varii argumenti 2 (1750) | 121–166 | Claude, 2026-12-24 | 48 | 1 |
 | [155](transcripts/E155/E155.tex) | Auszug eines Briefs von Hrn. Euler über die Vorstellung der Sternenbilder auf der Himmelskugel | Göttingische Zeitungen von gelehrten Sachen (1750) | 475–477 | Claude, 2026-12-22 | 0 | 0 |
 | [157](transcripts/E157/E157.tex) | De extractione radicum ex quantitatibus irrationalibus | Comm. Acad. Petrop. 13 (1751) | 16–60 | Claude, 2026-12-24 | 78 | 0 |
 | [158](transcripts/E158/E158.tex) | Observationes analyticae variae de combinationibus | Comm. Acad. Petrop. 13 (1751) | 64–93 | Claude, 2026-12-24 | 61 | 2 |
@@ -192,6 +193,7 @@
 | [259](transcripts/E259/E259.tex) | De motu et reactione aquae per tubos mobiles transfluentis | Novi Comment. Acad. Petrop. 6 (1756/7), 1761 | 312–Tab. V | Claude (API), 2026-12-22 | 11 | 6 |
 | [261](transcripts/E261/E261.tex) | Specimen alterum methodi novae quantitates transcendentes inter se comparandi; de comparatione arcuum ellipsis | Novi Comm. Acad. Petrop. 7 (1761) | 3–48 | Claude, 2026-12-24 | 48 | 0 |
 | [262](transcripts/E262/E262.tex) | Theoremata circa residua ex divisione potestatum relicta | Novi Comm. Acad. Petrop. 7 (1761) | 49–82 | Claude, 2026-12-24 | 10 | 4 |
+| [263](transcripts/E263/E263.tex) | Specimen novae methodi curvarum quadraturas et rectificationes aliasque quantitates transcendentes inter se comparandi | Novi Comm. Acad. Petrop. 7 (1761) | 83–127 | Claude, 2026-12-24 | 27 | 0 |
 | [264](transcripts/E264/E264.tex) | Demonstratio theorematis et solutio problematis in actis erud. Lipsiensibus propositorum | Novi Comm. Acad. Petrop. 7 (1761) | 128–162 | Claude, 2026-12-24 | 23 | 1 |
 | [265](transcripts/E265/E265.tex) | De aequationibus differentialibus secundi gradus | Novi Comm. Acad. Petrop. 7 (1761) | 163–202 | Claude, 2026-12-24 | 16 | 7 |
 | [267](transcripts/E267/E267.tex) | Extrait d'une lettre de M. Euler, écrite à M. du Hamel le 3 Février 1756 | Mém. Acad. Paris 1756 (1762) | 214–216 | Claude, 2026-12-22 | 0 | 0 |
