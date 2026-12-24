@@ -1,0 +1,676 @@
+% Transcription — Leonhard Euler, E266, « Constructio lentium obiectivarum ex duplici vitro quae neque confusionem a figura
+% sphaerica oriundam neque dispersionem colorum pariant », a separate book, Petropoli, Typis Academiae Scientiarum, 1762,
+% 31 pp. and a plate; Fuss 701; Opera Omnia III.6, pp. 115–139 (Euler Archive page, read 2026-12-24).
+% From a scan of the original printing on archive.org, item b30412559 (Wellcome Library;
+% https://archive.org/details/b30412559; archives/E266-ia.pdf, 32 PDF pages: PDF p. n = p. n, p. 2 blank, p. 32 = the plate,
+% « Euler de Constructione lentium », Fig. 1–6). Complete.
+% Pass: Claude, 2026-12-24 — first pass, unchecked against the scan by a human.
+% Every page was typed with its page image open, and read a second time against the reopened page image, formulas and numbers included.
+% Normalised: long s; words broken across lines and pages joined; the marginal « Fig. 1. » etc. in brackets where they stand; a
+% point printed for the decimal comma given as a comma; « + » with a rule below it as \pm.
+%
+% Checked by computation:
+% - §§ 9–23, the derivation: right (the substitution of § 22 by sympy); the aberration of § 18 by exact ray tracing: right once
+%   the misprint (f – p) is put right as (f – p)^2.
+% - All numbers of §§ 26–37 and of the appendix recomputed. §§ 28 (y = –2), 33, 36 and 43–47 right to the last figures, apart
+%   from what follows. The lenses put through an exact ray tracing.
+% - § 48: with c = –0,9538 and any d from –2 to –4 the aberration stays below 0,5 per cent of that of a simple lens: right.
+% Slips that seem Euler's own (or his computer's), each in a note:
+% - p. 18: lambda = 1,015315 for 1,015362 (the logarithm before it is right); carried into p, q and all radii of case I, and on
+%   p. 19 into case II (0,984685 for 0,984870). With 132,24 for 131,8 this spoils the lens: by exact ray tracing the radii of
+%   p. 18 leave a spherical aberration of –319 x^2/k, against 1,67 x^2/k for a simple biconvex lens; those of p. 20, 146 x^2/k.
+% - p. 23: b = –c is reached at y = –0,746, not –7/8.
+% - p. 24: A = 2,76215 for 2,76852, carried into c and d.
+% - p. 26: d = –3,82758 for m = 1,35 agrees neither with § 36 nor with the right value –3,84403; the column « 1,33 » is for 4/3.
+% - p. 28: for lambda = 2 the terms 1271 – 1122 lambda are left out: nu = 1,07512, not 1,76033; c = –0,51157 k, d = +7,32137 k.
+% Physics: the law dm : dn = m lm : n ln (§ 14) is Euler's hypothesis; see the note there.
+% Misprints kept with sic, each with a note: pp. 11, 13, 14, 17, 18, 21, 24, 26.
+% Not checked: what is said of Dollond, Short, Huygens and Newton; the apertures as a matter of practice; the Opera Omnia text.
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\usepackage{array}
+\renewcommand{\note}[1]{\footnote{\foreignlanguage{english}{\textit{#1}}}}
+\makeatletter
+\@tfor\eu@l:=ABCDEFGHIJKLMNOPQRSTUVWXYZ\do{%
+  \expandafter\DeclareMathSymbol\expandafter{\eu@l}{\mathalpha}{operators}{\expandafter`\eu@l}}
+\makeatother
+\setlength{\jot}{6pt}\setlength{\lineskip}{3pt}\setlength{\lineskiplimit}{2pt}\allowdisplaybreaks\emergencystretch=3em
+\renewcommand{\arraystretch}{1.2}
+\newcommand{\mn}[1]{{\small[#1]}}
+\newcommand{\cas}[1]{\begin{center}{\large Casus #1.}\end{center}}
+\enestrom{266}
+\worktitle{Constructio lentium obiectivarum ex duplici vitro quae neque confusionem a figura sphaerica oriundam neque dispersionem colorum pariant}
+\source{Petropoli, Typis Academiae Scientiarum (1762)}
+\pages{1}{31}
+\begin{document}
+
+\page[1]{1}
+\begin{center}
+{\LARGE CONSTRVCTIO LENTIVM OBIECTIVARVM}\\[3pt]
+EX\\[3pt]
+{\Large DVPLICI VITRO}\\[4pt]
+{\large quae neque confusionem a figura sphaerica oriundam, neque dispersionem colorum pariant,}\\[6pt]
+Auctore\\[2pt]
+{\large LEONHARDO EVLERO.}\\[4pt]
+\rule{6cm}{0.4pt}\\[3pt]
+DISSERTATIO\\[2pt]
+occasione Quaestionis de Perfectione Telescopiorum ab Imperiali Academia Scientiarum Petropolitana pro praemio propositae
+conscripta.\\[14pt]
+\textit{PETROPOLI}\\[2pt]
+Typis Academiae Scientiarum\\[2pt]
+1762.
+\end{center}
+
+\bigskip
+\begin{center}\page[3]{3}1.\end{center}
+
+LEntes obiectiuas, quae vulgo ad Telescopia adhiberi solent, duplici vitio laborare, iam pridem est obseruatum. Primum
+enim ob figuram sphaericam, quae vtrique faciei inducitur, (quoniam ad alias figuras, quae aptiores essent futurae, praxis
+vitra poliendi nondum est accommodata,) a radiis extremis alia imago efformatur atque a mediis, quo fit, vt quo maior tali
+lenti apertura concedatur, eo maior confusio in imaginem redundet. Alterum autem vitium, quo radii diuersorum colorum haud
+pari refractione per vitrum transmittuntur, ideoque disperguntur, non minus lentes infestat, dum imagines a diuersis coloribus
+formatae, eo magis a se inuicem diuelluntur, quo maior earum a lente fuerit distantia. Atque ambo haec vitia ita arcte cum
+vitri natura et sphaerica figura sunt coniuncta, vt a lentibus nullo modo separari queant.
+
+2. Loquor hic autem de lentibus simplicibus ex vitro paratis; quodsi enim duas pluresue lentes coniungere velimus, vt vnicam
+quasi lentem referant, iam
+\page[4]{4}%
+dudum modum exposui, quo vtrumque vitium seorsim euitari potest. Binis enim pluribusue lentibus coniungendis ostendi, quomodo
+singulas comparatas esse oporteat, vt confusio ob sphaericam figuram oriunda penitus tollatur, quod etiam in praxi vsu haud
+caruisse videtur. Alterum autem vitium, in dispersione colorum positum, multiplicandis lentibus non solum non destruere, sed
+ne diminuere quidem licet, siquidem lentes ex simili materia pellucida parentur.
+
+3. Tum equidem credideram, omne vitrum ratione refractionis perinde esse comparatum, ideoque in mentem mihi venerat, lentes
+ex vitro et aqua, aliaue materia fluida pellucida, parare, ita vt fluidum intra binas lentes vitreas includeretur. Atque
+examine instituto inueni, figuram lentium vtique ita attemperari posse, vt dispersio colorum coerceatur. Feci hac de re plurima
+experimenta, quibus istiusmodi lentes a dispersione colorum immunes deprehendi, verum alterum vitium eas tanto magis inquinabat,
+vt nullus plane vsus inde expectandus videretur. Etsi enim priori scopo infinitis modis satisfieri poterat, inter quos alii
+magis, alii minus, altero vitio essent infecti, tamen partim prolixitas calculi, quam haec inuestigatio postulat, me deterruit,
+ne in figuras lentium aptiores inquirerem, partim vero desperaui, tales figuras, si quas inuenissem, quam accuratissime per
+praxin obtineri posse. Alio autem tempore hoc negotium diligentius persequi constitui.
+
+\page[5]{5}%
+4. Theoria autem refractionis, cui illam lentium aqua repletarum confectionem superstruxi, etsi certissimis principiis innixa,
+plane erat noua, ac Theoriae \textit{Newtonianae} aduersabatur, in qua assumitur, nunquam vllo modo dispersionem colorum ne
+diminui quidem posse, quotcunque etiam diuersa media refringentia in vsum vocentur. Etsi autem Vir summus hoc principium
+nusquam demonstrauerat, sed id potius precario assumserat, ne intricatioribus inuestigationibus, quae ad eius institutum minus
+pertinerent, se implicaret; tamen acrem ob hanc causam adeptus sum aduersarium \textit{Dollondum} Anglum, qui mea principia,
+vtpote a \textit{Newtonianis} discrepantia, penitus censuit profliganda, quod mihi occasionem dedit Theoriam meam firmissimis
+rationibus confirmandi, et ab omnibus dubiis liberandi.
+
+5. Tantum abest, vt defensio mea Viro Clarissimo displicuisse videatur, vt potius omni studio principium illud
+\textit{Newtonianum} per experimenta explorauerit. Mox quidem binis prismatibus, altero vitreo, altero aqueo, coniunctis
+deprehendit, opinionem illam \textit{Newtono} tributam subsistere non posse, dum obseruauit, sublata refractione dispersionem
+colorum non tolli ac vicissim; quod experimentum meae Theoriae corroborandae mirifice inseruit. (Vid. Transact. vol.~L)
+Deinceps vero etiam varias vitri species pari modo examini subiecit, paratisque inde variis cuneis animaduertit, dispersionem
+colorum a refractionis quantitate non pendere, ideoque diuersas vitri species diuersa vi refringendi esse praeditas. Vnde recte
+conclusit, binis lentibus ex di\-%
+\page[6]{6}%
+versis vitri speciebus factis, coniungendis, vtique fieri posse, vt dispersio colorum penitus tollatur. Hunc in finem necesse
+erat, alteram lentem conuexam confici, ita vt conuexitas ad concauitatem datam teneret rationem a diuersitate refractionis
+determinatam.
+
+6. Cum hac ratione tantum distantia foci vtriusque lentis definiatur, pro eadem vero distantia foci innumerabiles lentes confici
+possint, merito suspicatus est, inter hos infinitos casus eiusmodi binarum lentium fabricam reperiri, quae etiam ab altero vitio
+confusionis a sphaerica figura natae esset immunis. Non videtur Vir Clar.\ calculo, vel vlla Theoria, ad hanc inuestigationem
+esse vsus; sed potius plurimis huiusmodi lentibus diuersae formae elaboratis, binis coniungendis explorauit, quo casu confusio
+imaginis minima, atque adeo nulla, esset proditura. Hoc modo eiusmodi constructionem se eruisse profitetur, quae lentem talem
+compositam ab vtroque vitio liberam praestaret; quod sine dubio summum est inuentum, quod quidem in Dioptrica desiderari queat,
+ac merito a Cel.\ \textit{Shorto} summis laudibus condecoratur.
+
+7. Minime autem quicquam de gloria Clar.\ Inventoris detracturus, hoc argumentum, meo more, per solam Theoriam pertractabo, quo
+clarius appareat, quomodo experientia cum Theoria consentiat, ac num forte haec constructio lentium compositarum ad maiorem
+perfectionis gradum euehi queat. Assumo igitur, dari duplicis generis vitrum, atque in solutionem hu\-%
+\page[7]{7}%
+ius problematis sum inquisiturus, \textit{quomodo inde binas lentes confici oporteat, quae coniunctae obiecta vehementer remota
+tam sine vlla colorum dispersione, quam sine vlla confusione a figura sphaerica oriunda, repraesentent.} Quatuor ergo hic
+occurrunt facies sphaericae, quarum singularum, siue sint conuexae, siue concauae, radii determinari debent, vt huic duplici
+conditioni satisfiat; ex quo patet, etiamsi lentis compositae distantia foci praescribatur, tres tamen quantitates determinandas
+remanere, ideoque ob duas tantum conditiones adimplendas, infinitas adhuc solutiones locum habere posse, ex quibus deinceps eam,
+quae ad praxin commodissima videbitur, eligere licebit.
+
+8. Sint igitur $AB$ et $CD$ \mn{Fig.~1.} binae lentes ad communem axem $FK$ constitutae, quas tanquam vtrinque conuexas spectabo, et
+quarum illa $AB$ obiecta versus dirigatur. Pro radiis lucis mediae naturae sit ratio refractionis ex aere in vitrum, ex quo
+prior lens $AB$ est confecta, vt $\zeta$ ad $\eta$; ratio autem refractionis ex aere in vitrum, ex quo lens posterior $CD$
+constat, sit vt $\zeta$ ad $\theta$, singulae facies porro harum lentium sint sphaericae, et quidem:
+\figureplace{Fig.~1: the two lenses $AaBb$ (glass $\eta$) and $CcDd$ (glass $\theta$) on the axis $FabcdK$, in air ($\zeta$)}
+\[
+\begin{aligned}
+&\text{pro lente priori }AB\text{ sit radius faciei }&&\left\{\begin{aligned}&\text{anterioris }AaB=a\\&\text{posterioris }AbB=b\end{aligned}\right.\\
+&\text{pro lente altera }CD\text{ sit radius faciei }&&\left\{\begin{aligned}&\text{anterioris }CcD=c\\&\text{posterioris }CdD=d.\end{aligned}\right.
+\end{aligned}
+\]
+Ambas autem lentes proxime esse coniunctas pono, et vtriusque crassitiem quam minimam, vt eam in calculo negligere liceat.
+
+\page[8]{8}%
+9. Statuatur porro prioris lentis $AB$ distantia focalis $=p$, posterioris vero lentis distantia focalis $=q$, eritque ex
+principiis dioptricis:
+\[ p=\frac{\eta ab}{(\zeta-\eta)(a+b)}\qquad\text{et }q=\frac{\theta cd}{(\zeta-\theta)(c+d)} \]
+\[ \text{seu }\tfrac1p=\bigl(\tfrac\zeta\eta-1\bigr)\bigl(\tfrac1a+\tfrac1b\bigr)\qquad\text{et }\tfrac1q=\bigl(\tfrac\zeta\theta-1\bigr)\bigl(\tfrac1c+\tfrac1d\bigr), \]
+qui valores quidem pro radiis lucis mediae naturae, iisque tantum, qui proxime ad axem transeunt, valent. Quodsi iam pro lente
+$AB$ distantia obiecti ante eam fuerit $=f$, imago post eam cadet ad distantiam $g$, vt sit $g=\frac{fp}{f-p}$, seu
+$\frac1g=\frac1p-\frac1f$, ideoque pro $p$ restituto valore erit
+$\frac1f+\frac1g=(\frac\zeta\eta-1)(\frac1a+\frac1b)$.\\
+Simili modo si ante alteram lentem $CD$ obiecti distantia sit $=h$, imago post eam reperietur ad distantiam $=k$, vt sit
+$\frac1h+\frac1k=(\frac\zeta\theta-1)(\frac1c+\frac1d)$.
+
+10. Iunctis igitur his lentibus, manenteque distantia obiecti ante primam $=f$, quia imago ab ea proiecta vicem gerit obiecti
+respectu alterius lentis $CD$, erit $h=-g$, hincque imago per lentem duplicatam cadet ad distantiam $k$, vt sit
+\[ \tfrac1f+\tfrac1k=\bigl(\tfrac\zeta\eta-1\bigr)\bigl(\tfrac1a+\tfrac1b\bigr)+\bigl(\tfrac\zeta\theta-1\bigr)\bigl(\tfrac1c+\tfrac1d\bigr) \]
+seu $\frac1f+\frac1k=\frac1p+\frac1q$; ita vt, sumta distantia $f$ infinita, lentis duplicatae distantia focalis sit
+$k=\frac{pq}{p+q}$.\\
+Quae si fuerit data, patet, non solum vtriusque lentis distantias focales $p$ et $q$ infinitis modis variari posse, ita vt,
+altera data, altera definiri possit, sed etiam vtraque lens pro data eius distantia focali infinitas variationes respectu
+facierum recipere potest, ita vt, altera facie data, alteram semper determinare liceat.
+
+\page[9]{9}%
+11. His in genere animaduersis primo satisfaciamus huic conditioni, vt nulla colorum dispersio oriatur, seu lentis duplicatae
+distantia imaginis $k$ nullam variationem patiatur, etiamsi rationes refractionis $\zeta:\eta$ et $\zeta:\theta$ ob diuersam
+radiorum lucis naturam immutentur. Cum autem haec immutatio sit quasi infinite parua, differentiando huic conditioni satisfieri
+poterit. Ponamus ergo pro radiis mediae naturae:
+\[ \tfrac\zeta\eta=m\text{ et }\tfrac\zeta\theta=n \]
+ita vt habeamus hanc aequationem:
+\[ \tfrac1f+\tfrac1k=(m-1)\bigl(\tfrac1a+\tfrac1b\bigr)+(n-1)\bigl(\tfrac1c+\tfrac1d\bigr) \]
+in qua literae $a$, $b$, $c$, $d$, $f$ et $k$ vt quantitates constantes sunt spectandae, literae vero $m$ et $n$ vt variabiles,
+ita vt haec aequatio perinde subsistat, etiamsi ea differentietur. Differentiatio vero praebet:
+\[ dm\bigl(\tfrac1a+\tfrac1b\bigr)+dn\bigl(\tfrac1c+\tfrac1d\bigr)=0. \]
+
+12. Cum igitur distantias focales $p$ et $q$ vtriusque lentis introducendo, ob $\frac1a+\frac1b=\frac1{(m-1)p}$ et
+$\frac1c+\frac1d=\frac1{(n-1)q}$, sit $\frac{dm}{(m-1)p}+\frac{dn}{(n-1)q}=0$, seu $q=\frac{-p(m-1)dn}{(n-1)dm}$; hinc ratio inter
+distantias focales vtriusque lentis $p$ et $q$ determinatur, vt diuersa radiorum natura nullam colorum dispersionem pariat, sed
+ab omnis generis radiis lucis imagines vniantur. Ac si talis statuatur ratio inter distantias focales, vt sit
+$q=-\frac{(m-1)dn}{(n-1)dm}p$, erit pro omnis generis radiis $\frac1f+\frac1k=\frac1p+\frac1q$; neque haec determinatio ad obiecta
+infinite remota est restricta, sed quaecunque fuerit obiecti distantia $f$, imago sine vlla colorum
+\page[10]{10}%
+dispersione post lentem geminatam ad distantiam $=k$ cernetur.
+
+13. Quodsi ambae lentes ex pari vitro conficiantur, vt esset $n=m$, ac propterea $dn=dm$, foret $q=-p$, et distantia foci
+lentis compositae prodiret infinita, quae ratio est, quod ex vitro eiusdem indolis, quotcunque etiam lentes adhibeantur,
+dispersio colorum nullo modo destrui possit. Admisso autem duplicis generis vitro, vt numeri $m$ et $n$ sint inaequales, eatenus
+tantum dispersio colorum tolli potest, quatenus non est $\frac{(m-1)dn}{(n-1)dm}=1$, quia tum superius incommodum recurreret.
+Quare si esset $dm:dn=m-1:n-1$, vti \textit{Newtonus} statuisse perhibetur, lentes vtique compositae aeque parum ab hoc vitio
+liberari possent, ac simplices. Cum autem haec opinio non solum firmissimis argumentis a me sit profligata, sed etiam per
+experimenta a Cl.\ \textit{Dollondo} sufficienter refutata, destructio colorum ob hanc rationem locum habere est censenda.
+
+14. Quoniam $dm$ et $dn$ variationem refractionis radiorum a media natura discrepantium exprimunt, vera ratio ita se habet, vt
+sit $dm:dn=mlm:nln$, quemadmodum alio loco sufficienter demonstraui.\note{A hypothesis of Euler, not a law of nature: for the crown and flint glass of Dollond (1{,}53 and 1{,}58) it gives $dm:dn=1:1{,}11$, where E446 takes $2:3$ from Dollond’s experiments.} Hac igitur stabilita ratione ex vitri differentia ratio
+distantiarum focalium $p:q$ ita se habebit, vt sit $q=-\frac{(m-1)nln}{(n-1)mlm}p$. Statuamus ergo breuitatis gratia:
+$\frac{(m-1)nln}{(n-1)mlm}=\lambda$, vt sit $q=-\lambda p$, neque $\lambda$ vnitati aequetur, lentis compositae distantia
+focalis erit $k=\frac{-\lambda pp}{p-\lambda p}$, seu $k=\frac{\lambda p}{\lambda-1}$. Data ergo ista distantia focali $k$,
+vtriusque lentis simplicis
+\page[11]{11}%
+distantia focalis ita debet definiri, vt sit $p=\frac{\lambda-1}{\lambda}k$ et $q=-(\lambda-1)k$.
+
+15. Si ergo numerus $\lambda$ fuerit vnitate maior, lens prior $AB$ erit conuexa, seu distantiam focalem habebit positiuam,
+posterior vero $CD$ concaua, seu distantiam focalem habebit negatiuam; sin autem $\lambda$ sit fractio vnitate minor,
+contrarium eueniet. Quo autem indoles numeri $\lambda$ facilius perspici queat, quia numeri $m$ et $n$ non multum vnitatem
+excedunt, erit per series:
+\begin{align*}
+lm&=l(1+m-1)=m-1-\tfrac12(m-1)^2+\tfrac13(m-1)^3-\tfrac14(m-1)^4+\text{ etc.}\\
+ln&=l(1+n-1)=n-1-\tfrac12(n-1)^2+\tfrac13(n-1)^3-\tfrac14(n-1)^4+\text{ etc.}
+\end{align*}
+hincque numerus $\lambda$ ita definietur:
+\[ \lambda=\frac{n\bigl(1-\frac12(n-1)+\frac13(n-1)^2-\frac14(n-1)^3+\text{ etc.}\bigr)}
+{m\bigl(1-\frac12(m-1)+\frac13(m-1)^2-\frac14(m-1)^3+\text{\sic{ etc.}}\hphantom{\bigr)}} \]
+seu\note{In the denominator of the display above the closing bracket is missing in print.} scribendo $m=1+m-1$ et $n=1+n-1$, erit
+\[ \lambda=\frac{1+\frac12(n-1)-\frac16(n-1)^2+\frac1{12}(n-1)^3-\text{ etc.}}
+{1+\frac12(m-1)-\frac16(m-1)^2+\frac1{12}(m-1)^3-\text{ etc.}}; \]
+vnde patet, si $n>m$ fore $\lambda>1$, at si $n<m$ fore $\lambda<1$.
+
+16. Inuentis autem distantiis focalibus $p$ et $q$, facies vtriusque lentis infinitas adhuc determinationes admittunt, quod quo
+facilius perspiciatur, introducamus binos nouos numeros indeterminatos $\mu$ et $\nu$, et cum esse debeat
+$\frac1a+\frac1b=\frac1{(m-1)p}$ et $\frac1c+\frac1d=\frac1{(n-1)q}$, statuamus:
+\[ a=\tfrac{m-1}\mu p;\quad b=\tfrac{m-1}{1-\mu}p;\quad c=\tfrac{n-1}\nu q;\quad d=\tfrac{n-1}{1-\nu}q. \]
+\page[12]{12}%
+Quomodocunque enim hi numeri $\mu$ et $\nu$ accipiantur, lentes semper praescriptas distantias focales obtinebunt, ac sumto
+$p=\frac{\lambda-1}\lambda k$ et $q=-(\lambda-1)k$, binae lentes coniunctae non solum distantiam focalem praescriptam $k$
+habebunt, sed etiam imagines quorumuis obiectorum sine vlla colorum dispersione repraesentabunt. Superest igitur, vt numeros
+$\mu$ et $\nu$ ita definiamus, vt etiam lens composita ab altero vitio, confusione scilicet a figura sphaerica facierum lentium
+oriunda, liberetur.
+
+17. Primum igitur dispiciendum erit, quomodo in vnica lente imago a radiis extremis formata, ab imagine, quae a radiis per
+medium lentis transeuntibus formatur, discrepet. Sit igitur proposita lens $AB$, cuius faciei $AaB$ radius sit $=a$, faciei vero
+$AbB=b$; quam vtramque vt conuexam specto, ratio refractionis autem ex aere in vitrum, quo haec lens constat, sit
+$\zeta:\eta$, seu $m:1$, posito $\frac\zeta\eta=m$. Hinc eius distantia focalis erit $p=\frac{ab}{(m-1)(a+b)}$, vt sit
+$\frac1p=(m-1)(\frac1a+\frac1b)$, vnde vt ante ponamus $a=\frac{m-1}\mu p$ et $b=\frac{m-1}{1-\mu}p$. Iam si obiecti $F$ ab hac
+lente distantia sit $aF=f$, a radiis axi proximis imago referetur in $G$, vt sit distantia $bG=\frac{fp}{f-p}$; per radios autem
+extremos $FA$, $FB$ imago propius repraesentatur in $g$, et spatiolum $Gg$ interuallum confusionis appellari solet, quod igitur
+sollicite inuestigari oportet.
+\figureplace{Fig.~2: the lens $AaBb$, the object at $F$, the image $G$ of the rays near the axis and the image $g$ of the rays $FA$, $FB$ (not cited in the text)}
+
+18. Denotet $x$ semidiametrum aperturae, atque calculo non parum taedioso, quem idcirco hic repetere nolo, spatium illud
+confusionis ita reperitur expressum:
+
+\page[13]{13}%
+\[ \frac{\left\{\begin{aligned}&\bigl((m+2)\mu\mu-m(2m+1)\mu+m^3\bigr)ff\\&+(m-1)\bigl(4(m+1)\mu-m(3m+1)\bigr)fp\\&+(m-1)^2(3m+2)pp\end{aligned}\right.}
+{2m(m-1)^2\text{\sic{$(f-p)$}}}\cdot\frac{xx}p=Gg. \]
+Vnde\note{The brace in the numerator is ours. In the denominator $(f-p)^2$ is meant: so the dimensions require, so $N$ in § 19
+has it, and an exact ray tracing confirms it.} patet, si obiecti distantia $f$ fuerit infinita, fore hoc spatium diffusionis:
+\[ Gg=\frac{(m+2)\mu\mu-m(2m+1)\mu+m^3}{2m(m-1)^2}\cdot\frac{xx}p \]
+quod euanescere nequit, quicunque valor numero $\mu$ tribuatur. Minimum autem euadit, si capiatur $\mu=\frac{m(2m+1)}{2(m+2)}$;
+quem casum, quo diffusio imaginis in foco fit minima, \textit{Hugenius} iam elicuit.
+
+19. Reuertamur iam ad lentem nostram geminatam ante descriptam, ac ponamus obiecti distantiam esse quasi infinitam, eritque pro
+radiis per medium lentis transeuntibus distantia imaginis $G$, a sola prima lente proiectae $dG=p$, ac per lentes ambas proiectae
+$dK=\frac{pq}{p+q}$. Pro radiis vero extremis, posita aperturae semidiametro $=x$, per solam primam lentem imago erit in $g$, vt
+sit $dg=p-M\cdot\frac{xx}p$ existente
+\[ M=\frac{(m+2)\mu\mu-m(2m+1)\mu+m^3}{2m(m-1)^2} \]
+quae imago cum locum teneat obiecti ratione posterioris lentis, ponatur haec distantia negatiue sumta $-p+M\cdot\frac{xx}p=g$;
+eritque imaginis per alteram lentem proiectae in $k$ distantia $dk=\frac{gq}{g-q}-N\cdot\frac{xx}q$, siquidem ponatur:
+\figureplace{Fig.~3: the two lenses $AaBb$, $CcDd$, the rays $FA$, $FB$ parallel to the axis, and on the axis the images $k$, $K$ of both lenses and $g$, $G$ of the first alone (not cited in the text)}
+\[ N=\frac{\left\{\begin{aligned}&\bigl((n+2)\nu\nu-n(2n+1)\nu+n^3\bigr)gg\\&+(n-1)\bigl(4(n+1)\nu-n(3n+1)\bigr)gq\\&+(n-1)^2(3n+2)qq\end{aligned}\right.}
+{2n(n-1)^2(g-q)^2}. \]
+
+\page[14]{14}%
+20. Cum iam sit $g=-p+M\cdot\frac{xx}p$, erit
+$\displaystyle\frac{gq}{g-q}=\frac{-q\bigl(p-M\cdot\frac{xx}p\bigr)}{-p-q+M\cdot\frac{xx}p}$ vbi cum particulam $\frac{xx}p$ vt valde
+paruam spectare liceat, erit satis exacte
+\[ \tfrac{gq}{g-q}=\tfrac{pq}{p+q}-\tfrac{qq}{(p+q)^2}M\cdot\tfrac{xx}p. \]
+Quam ob rem imago per lentem duplicatam a radiis extremis exhibita cadet in $k$, vt sit:
+\[ dk=\tfrac{pq}{p+q}-\tfrac{qq}{(p+q)^2}M\cdot\tfrac{xx}p-N\cdot\tfrac{xx}q \]
+in valore autem numeri $N$, quia particulam minimam $\frac{xx}q$ afficit, loco $g$ scribere licet valorem vero proximum $-p$,
+ita vt sit:
+\[ N=\frac{\left\{\begin{aligned}&+\bigl((n+2)\nu\nu-n(2n+1)\nu+n^3\bigr)pp\\&-(n-1)\bigl(4(n+1)\nu-n(3n+1)\bigr)pq\\&+(n-1)^2(3n+2)qq\end{aligned}\right.}
+{2n(n-1)^2(p+q)^2} \]
+et spatium diffusionis est $Kk=\bigl(\frac{qq}{p(p+q)^2}M+\frac1qN\bigr)xx$.
+
+21. Totum ergo negotium huc reductum est, vt hoc spatium diffusionis ad nihilum redigatur, seu vt fiat:
+\[ Mq^3+Np(p+q)^2=0 \]
+quae aequatio per $2n(n-1)^2$ multiplicata praebet:
+\[ \left.\begin{aligned}
+\tfrac{n(n-1)^2}{m(m-1)^2}\bigl((m+2)\mu\mu-m(2m+1)\mu+m^3\bigr)q^3\\
+{}+\bigl((n+2)\nu\nu-n(2n+1)\nu+n^3\bigr)p^3\\
+{}-(n-1)\bigl(4(n+1)\nu-n(3n+1\text{\sic{)}}\,ppq\\
+{}+(n-1)^2(3n+2)pqq
+\end{aligned}\right\}=0 \]
+\page[15]{15}%
+Quia\note{In the third line of the equation at the end of § 21 a bracket is missing: $(4(n+1)\nu-n(3n+1))$.} ergo prior
+conditio dedit $q=-\lambda p$, existente $\lambda=\frac{(m-1)nln}{(n-1)mlm}$, habebimus:
+\[ \begin{aligned}
+\tfrac{n(n-1)^2}{m(m-1)^2}\lambda^3\bigl((m+2)\mu\mu-m(2m+1)\mu+m^3\bigr)=\\
+(n+2)\nu\nu-n(2n+1)\nu+n^3\quad\\
+{}+\lambda(n-1)\bigl(4(n+1)\nu-n(3n+1)\bigr)\\
+{}+\lambda\lambda(n-1)^2(3n+2)\quad
+\end{aligned} \]
+ex qua aequatione sine dubio bini numeri $\mu$ et $\nu$ infinitis modis realiter definiri possunt.
+
+22. Cum haec aequatio nimis sit perplexa, eam ad formam simpliciorem reducamus, ponendo:
+\[ \mu=\tfrac{m(2m+1)+my}{2(m+2)}\text{ et }\nu=\tfrac{n(2n+1)-4\lambda(nn-1)+nz}{2(n+2)} \]
+ac facta substitutione peruenietur ad hanc aequationem:
+\[ \tfrac{m(n-1)^2(n+2)}{n(m-1)^2(m+2)}\lambda^3(yy+4m-1)=zz-4\lambda(\lambda-1)(n-1)^2+4n-1. \]
+Statuatur breuitatis gratia $\frac{m(n-1)^2(n+2)}{n(m-1)^2(m+2)}\lambda^3=A$, qui numerus plerumque parum ab vnitate differet,
+eritque:
+\[ zz=A(4m-1)-(4n-1)+4\lambda(\lambda-1)(n-1)^2+Ayy \]
+nisi igitur fuerit $4n-1>A(4m-1)$, pro $y$ omnes numeros accipere, et ex singulis numerum $z$ definire licet; sin autem
+$4n-1>A(4m-1)$, minores tantum valores ipsius $y$ excluduntur.\note{The small term $4\lambda(\lambda-1)(n-1)^2$ is left out of
+account in these two conditions.}
+
+23. Ad vsum practicum autem inprimis curandum est, vt numeri $\mu$ et $\nu$ intra limites 0 et 1 contineantur, vel saltem ne
+multum eos transgrediantur, id quod plerumque eueniet, quando numeris $y$ et $z$ quam minimos valores tribuere licuerit. Tum
+vero etiam obseruandum est, quicunque numeri pro $y$ et $z$
+\page[16]{16}%
+satisfaciant, eos aeque affirmatiue ac negatiue accipi posse, vnde quadruplices numeri pro $\mu$ et $\nu$ obtinebuntur, sicque
+solutionum multitudo vehementer augetur. Dummodo ergo duae vitri species ratione refractionis notabiliter diuersae habeantur,
+facile erit, infinitas huiusmodi lentium geminatarum constructiones exhibere, quae vtroque vitio, quo lentes ordinariae
+inquinantur, careant, atque ex illis eas, quae ad praxin maxime videantur accommodatae, eligi conueniet, sicque nullum erit
+dubium, quin huiusmodi lentes perfectae confici atque ad vsum transferri queant.
+
+24. Clar.\ \textit{Dollond} quidem rationem refractionis pro vtraque vitri specie, qua vsus est, non definiuit, neque ergo
+lentes duplicatas ab eo confectas mihi ad calculum reuocare licet. Ex ipsis autem calculi formulis perspicuum est, vtramque
+refractionis legem, numeris $m$ et $n$ contentam, exactissime cognitam esse debere, cum leuis error saepe ingens discrimen in
+fabricam lentium inducere valeat. Consultum ergo erit, pro quouis casu oblato aliquot hypotheses pro numeris $m$ et $n$ fingere,
+quae a vero in vtramque partem declinent, vt appareat, quanta inde differentia in constructione lentium nascatur. Inprimis vero
+necesse erit, calculo peracto, plura experimenta instituere, sicque Theoria adiuti tandem ad optatum finem pertingemus. Quin
+etiam merito sperare licet, hoc modo non solum lentes solitis multo praestantiores, sed etiam plane perfectissimas obtineri
+posse, in quo negotio certe neque sumtibus neque labori parcendum videtur.
+
+\page[17]{17}%
+25. Cum igitur ad certas vitri species calculum applicari nondum liceat, fingam, binas species vitri mihi proponi, alteram
+densiorem, pro qua radiorum ex aere intrantium ratio refractionis sit, $31:20$; altera vero species aliquanto minus sit densa,
+ita vt ratio refractionis sit vt $3:2$. Illa species eius videtur vitri, quod vulgo ad lentes dioptricas adhiberi solet, haec
+vero fortasse vitrum vilius continet. Etiamsi autem talis species non daretur, tamen euolutio huius casus nobis satis perspicue
+monstrabit, quomodo binae lentes, ex vitro densiori et rariori paratae, formari debeant, vt effectum desideratum praestent.
+Duplicem autem hic inuestigationem institui conueniet, prout lens prior ex vitro, vel rariori, vel densiori, conficiatur; primo
+igitur in constructionem lentium perfectarum inquiram, quando ponitur $m=\sic{\frac23}$\note{Misprint for $\frac32$.} et
+$n=\frac{31}{20}$; tum vero vice versa ponam $m=\frac{31}{20}$ et $n=\frac32$; pro vtroque vero casu calculus haud multum
+discrepabit.
+
+\begin{center}{\large I. Casus, quo $m=\frac\zeta\eta=\frac32$ et $n=\frac\zeta\theta=\frac{31}{20}$.}\end{center}
+
+26. Hic igitur primo pro radiis singularum facierum habemus:
+\[ a=\tfrac1{2\mu}p;\quad b=\tfrac1{2(1-\mu)}p;\quad c=\tfrac{11}{20\nu}q;\quad d=\tfrac{11}{20(1-\nu)}q \]
+tum vero quaeratur numerus $\lambda=\frac{31ln}{33lm}$. Est vero
+\[ \begin{array}{r@{}l@{\qquad}r@{}l@{\qquad}r@{}l}
+ln&{}=0{,}1903317;&lln&{}=9{,}2795111;&llm&{}=9{,}2457380\\
+lm&{}=0{,}1760913;&l31&{}=1{,}4913617;&l33&{}=1{,}5185139\\\cline{3-6}
+&&&\phantom{{}={}}0{,}7708728&&\phantom{{}={}}0{,}7642519\\
+&&&\phantom{{}={}}0{,}7642519&&\\\cline{3-4}
+&&l\lambda&{}=0{,}0066209.&&
+\end{array} \]
+
+\page[18]{18}%
+Ergo $\lambda=\sic{1{,}015315}$;\note{The antilogarithm of $0{,}0066209$ is $1{,}015362$. The slip goes on into $p$, $q$
+($0{,}015130\,k$ and $-0{,}015362\,k$), into the radii below, and into the second case, § 28, where $\lambda$ is $0{,}984870$.
+$A$, taken from the logarithm, is not touched.} et $q=-1{,}015315p$; tum vero si lentis compositae distantia focalis esse debeat
+$=k$, erit:
+\[ p=0{,}015083k\text{ et }q=-0{,}015315k, \]
+sicque lens prior erit conuexa, posterior vero concaua. Porro reperitur
+\[ \begin{array}{l@{\qquad}r@{}l}
+A=\frac{25773}{21700}\lambda^3\text{ \sic{\textit{dt}}}&l\lambda^3&{}=0{,}0198627\\
+&l25773&{}=4{,}4111650\\\cline{2-3}
+\text{hinc }A=1{,}24328.&&\phantom{{}={}}4{,}4310277\\
+&l21700&{}=4{,}3364597\\\cline{2-3}
+\text{ideoque aequatio resoluenda}&lA&{}=0{,}0945680
+\end{array} \]
+\begin{align*}
+zz&=5A-5{,}2+0{,}018815+Ayy,\text{ seu}\\
+zz&=1{,}035215+1{,}24328yy.
+\end{align*}
+
+27. A\note{In the calculation above, \emph{dt} is a misprint for \emph{et}.} numeris autem $y$ et $z$ ita pendent numeri $\mu$ et
+$\nu$, vt sit:
+\[ \mu=\tfrac{12+3y}{14}\text{ et }\nu=\tfrac{\text{\sic{$132{,}24$}}+310z}{1420}. \]
+Hi\note{With Euler's $\lambda$ the number is $131{,}82$, with the right one $131{,}76$; the slip changes $\nu$ by $0{,}0003$ only, but see the note at the head of p.~19.}
+valores fere ad medium limitum 0 et 1 perduci possunt, sumendo $y=-\frac53$, quo fiat exacte $\mu=\frac12$; tum vero erit:
+\[ zz=1{,}035215+3{,}453555=4{,}488770 \]
+et $z=2{,}11867$, hincque $\nu=\frac{789{,}0277}{1420}=0{,}55565$; vnde deducimus $a=p$; $b=p$; $c=\frac{0{,}55}{0{,}5556}q$;
+$d=\frac{0{,}55}{0{,}4444}q$. Cum nunc sit $p=0{,}015083k$ et $q=-0{,}015315k$, radii facierum lentis ita se habebunt:
+\begin{align*}
+a&=0{,}015083k;& c&=-0{,}015159k\\
+b&=0{,}015083k;& d&=-0{,}018956k.
+\end{align*}
+\page[19]{19}%
+In\note{The radii just given do not cancel the aberration: by an exact ray tracing they leave $Kk=-319\frac{xx}k$, where a simple biconvex lens of the same focal length has $1{,}67\frac{xx}k$. The right radii are $a=b=0{,}0151300\,k$, $c=-0{,}0152152\,k$, $d=-0{,}0190009\,k$; even these, cut to the six decimals of the print, leave $-11\frac{xx}k$.} fig.\ 4.\ et 5.\ \mn{Fig.~4.\ et 5.} talem lentem duplicatam exhibeo pro casu $k=10000$ scrup.\ pedis, seu 10 pedum.
+Prior quidem ad maiores arcus extenditur, qui vix admitti posse videntur; posterior nimis magnos arcus non inuoluit, at vero
+etiam sufficientis aperturae, qualem distantia focalis 10 pedum postulat, non est capax. Quodsi vero huiusmodi lentes ad multo
+maiores distantias focales construantur, aperturam satis magnam recipere poterunt.
+\figureplace{Fig.~4 and 5: the convex lens $AB$ and close behind it the biconcave lens $CD$, in two sizes}
+
+\begin{center}{\large II. Casus, quo $m=\frac{31}{20}$ et $n=\frac32$.}\end{center}
+
+28. Hic statim fit pro facierum radiis:
+\[ a=\tfrac{11}{20\mu}p;\quad b=\tfrac{11}{20(1-\mu)}p;\quad c=\tfrac1{2\nu}q;\quad d=\tfrac1{2(1-\nu)}q \]
+numeri vero $\lambda$ valor praecedentis fit reciprocus, scilicet:
+\[ \lambda=\sic{0{,}984685}\text{ et }l\lambda=9{,}9933791\text{ hincque} \]
+\[ p=-0{,}015315k\text{ et }q=0{,}015083k, \]
+vbi\note{$\lambda=0{,}984870$; the print has $2-1{,}015315$ and not the reciprocal of $1{,}015315$, which would be
+$0{,}984916$.} ratio inter conuexitatem et concauitatem eadem est atque ante. Quin etiam valor ipsius $A$ praecedentis est
+reciprocus, ideoque $A=0{,}804326$, vnde obtinetur haec aequatio:
+\[ zz=4{,}182495-5-0{,}014855+0{,}804326yy \]
+seu $zz=-0{,}832360+0{,}804326yy$; tum vero est
+\[ \mu=\tfrac{1271+310y}{1420}\text{ et }\nu=\tfrac{2{,}15312+3z}{14} \]
+si capiatur $y=\frac32$, reperitur $zz=0{,}977373$ et $z=\pm0{,}98860$,\\
+at si $y=2$, reperitur $zz=2{,}384944$ et $z=\pm1{,}54432$.
+
+29. Euidens est, postremum casum, si ipsius $z$ capiatur valor positiuus, ipsius $y$ vero negatiuus, numeros $\mu$ et $\nu$
+proxime ad $\frac12$ reducere; erit ergo:
+\page[20]{20}%
+\[ \mu=\tfrac{651}{1420}=0{,}45845\text{ et }\nu=\tfrac{6{,}78608}{14}=0{,}48472, \]
+hincque
+\[ a=\tfrac{0{,}55}{0{,}45845}p;\quad b=\tfrac{0{,}55}{0{,}54155}p;\quad c=\tfrac q{0{,}96944};\quad d=\tfrac q{1{,}03056} \]
+qui valores per distantiam focalem $k$ lentis ipsius compositae ita exprimuntur:
+\begin{align*}
+a&=-0{,}018373k;& c&=+0{,}015558k\\
+b&=-0{,}015554k;& d&=+0{,}014636k.
+\end{align*}
+Haec igitur lens composita vix differt a praecedente, si inuertatur, et lens concaua obiectum versus dirigatur. Interim tamen
+calculus non ostendit, talem inuersionem semper locum habere; vnde et hoc casu inuersio proxime tantum valet, et fortuito euenire
+censenda est. Probe autem tenendum est, mensuras calculo erutas summo studio in praxi obseruari oportere; si enim vel minimum ab
+iis aberrauerimus, lens inde confecta ingentia vitia facile contrahet.
+
+30. Inprimis autem numerus $\lambda$ accuratissime est obseruandus, cum leuissima aberratio dispersionem colorum vix minuat, id
+quod hoc modo ostendi potest: Concipiatur lens simplex distantiae focalis $=k$, et ob diuersam radiorum refrangibilitatem focus
+diffundetur per spatiolum $dk$, vt sit $\frac{-dk}{kk}=\frac{dm}{(m-1)k}$. Nunc vero pro lente nostra composita spatiolum
+diffusionis $dk$ ita exprimitur, vt sit $-\frac{dk}{kk}=\frac{dm}{(m-1)p}+\frac{dn}{(n-1)q}$, quod ponamus non ad nihilum redigi,
+sed parti $\frac1\alpha$ illius spatioli $\frac{dm}{(m-1)k}$ aequari debere; vt sit ob $\frac1k=\frac1p+\frac1q$:
+\[ \tfrac{dm}{(m-1)p}+\tfrac{dn}{(n-1)q}=\tfrac{dm}{\alpha(m-1)p}+\tfrac{dm}{\alpha(m-1)q} \]
+\page[21]{21}%
+vnde fit
+$\frac qp=\frac{-\alpha(m-1)dn}{(\alpha-1)(n-1)dm}+\frac1{\alpha-1}=\frac{-\alpha\lambda}{\alpha-1}+\frac1{\alpha-1}$
+ideoque $q=-(\lambda+\frac{\lambda-1}{\alpha-1})p$. Dummodo ergo dispersio colorum modice imminuenda sit, proxime fit
+$q=-\lambda p$; vnde intelligitur, a vero valore ipsius $\lambda$ minime esse recedendum.
+
+31. Cum in lentibus simplicibus, quae ingentem foci distantiam habere debent, magnitudo sphaerarum, facies earum determinantium,
+in praxi maximam difficultatem creare soleat, hic commode vsu venit, vt etiam pro maxima distantia focali admodum exiguae
+sphaerae negotium absoluant; veluti si foci distantia $k$ debeat esse 100 pedum, ex casu primo radii facierum ita se habebunt:
+\begin{align*}
+a&=1{,}5083\text{ ped.}& c&=-1{,}5159\text{ ped.}\\
+b&=1{,}5083\text{ ped.}& d&=-1{,}8956\text{ ped.}
+\end{align*}
+sicque ne sphaera quidem opus est, cuius radius ad duos pedes exsurgat; ac talis lens facile aperturam 5 pollicum admittit,
+quantam distantia focalis 100 pedum exigit, quin etiam \sic{aperruram}\note{For \emph{aperturam}.} 10 pollicum admitteret, vnde
+tubus confici posset aeque amplificans, ac vulgaris 400 pedum, qui insuper a dispersione radiorum sit immunis. Verum pro exiguis
+telescopiis huiusmodi lentes compositae nullum vsum praestabunt, quia debitae aperturae sunt incapaces, quemadmodum iam pro
+distantia focali decem pedum obseruaui, vbi apertura vix vnum pollicem superare potest.
+
+32. Ratio huius incommodi manifesto in hoc est sita, quod binae vitri species nimis parum ratione refractionis discrepant; si
+alia daretur materia diaphana,
+\page[22]{22}%
+multo magis a vitri ratione discrepans, nullum est dubium, quin duplicem scopum multo felicius attingere liceat. Aqua quidem
+multo minori refractionis gradu est praedita, sed ob fluiditatem figurae lentium refragatur; crustis autem vitreis inclusa etiam
+vitri refractio accedit, et negotium turbat. Verum hoc incommodum tolli posse videtur, si crustae vbique aequaliter sint crassae,
+seu instar meniscorum parentur, in quibus radius conuexitatis praecise sit radio concauitatis aequalis, simulque crassities sit
+minima. Tales ergo lentes tanquam aqueas spectare licebit, operaeque pretium erit, constructionem eiusmodi lentium compositarum
+euoluere, vbi altera sit vitrea, altera aquea.
+
+\begin{center}{\large III. Casus, quo lens $AB$ est aquea et lens $CD$ vitrea.}\end{center}
+
+33. Pro lente ergo priori est $m=\frac43$ et pro posteriori $n=\frac{31}{20}$, hinc fit $a=\frac1{3\mu}p$;
+$b=\frac1{3(1-\mu)}p$; $c=\frac{11}{20\nu}q$; $d=\frac{11}{20(1-\nu)}q$; tum vero
+$\lambda=\frac{31}{44}\frac{ln}{lm}=1{,}073304$ et $l\lambda=0{,}0307228$ et $A=\frac{77319}{31000}\lambda^3=3{,}08385$, atque
+\[ \begin{aligned}p&=+0{,}06830k;\\q&=-0{,}07330k.\end{aligned}\quad\text{ tum }
+\mu=\tfrac{11+3y}{15}\text{ et }\nu=\tfrac{6{,}6753+31z}{142}; \]
+Nunc vero numeros $y$
+et $z$ ex hac aequatione definiri oportet:
+\[ zz=8{,}25855+3{,}08385yy \]
+Sumamus $y$ ita, vt fiat $\mu=\frac12$, eritque $y=-\frac76$, et
+\[ zz=12{,}45601,\text{ ideoque }z=\pm3{,}52930 \]
+Sumatur valor positiuus, fietque $\nu=0{,}81749$, hincque
+\page[23]{23}%
+$a=b=\frac23p$; $c=\frac{0{,}55}{0{,}81749}q$; et $d=\frac{0{,}55}{0{,}18251}q$; vnde radii facierum ita se habebunt:
+\begin{align*}
+a&=0{,}04553k;& c&=-0{,}049315k\\
+b&=0{,}04553k;& d&=-0{,}220892k
+\end{align*}
+si $y=-\frac12$ reperitur $\mu=\frac{19}{30}$; $\nu=0{,}70301$
+\begin{align*}
+a&=0{,}035947;& c&=-0{,}057346\\
+b&=0{,}062091;& d&=-0{,}135745
+\end{align*}
+si $y=\sic{-\frac78}$, fit $b=-c$, qui casus notandus.\note{Not so: at $y=-\frac78$, $b=0{,}05155\,k$ and $c=-0{,}05316\,k$; they become equal, $0{,}05474\,k$, at $y=-0{,}746$, nearly $-\frac34$.}
+
+34. In figura apposita \mn{Fig.~6.} sumsi $k=5$ ped.\ vel 50 dig.\ mensurae Rhenanae, ita vt in digitis sit:
+\[ \begin{aligned}
+&\text{pro lente }AB\text{ vtriusque faciei radius conuex.}=2{,}276\text{ dig.}\\
+&\text{\supplied{p}ro lente autem }CD\text{ radius faciei}\left\{\begin{aligned}&\text{anter.}=-2{,}466\text{ dig.}\\&\text{poster.}=-11{,}045\text{ dig.}\end{aligned}\right.
+\end{aligned} \]
+vbi lentem anteriorem aqueam crustis vitreis inclusam repraesentaui, quae duabus meniscis constat, quarum tam conuexitatis quam
+concauitatis radius sit 2,276 dig. Has igitur lentes iungendo oritur lens composita, distantiam focalem 5 pedum habens, quae si
+aperturam 2 dig.\ admitteret, ad multiplicationem sexagies adhiberi posset. Sin autem mensurae assignatae duplicentur, vt lens
+composita consequatur distantiam focalem 10 pedum, ea certe aperturam vltra 3 digitos admittet, ideoque obiecta plus quam centies
+multiplicare poterit.
+\figureplace{Fig.~6: the lens of water $AB$ between two thin menisci of glass, and behind it the lens of glass $CD$, its hinder face nearly plane}
+
+35. Hic posita ratione refractionis ex aere in vitrum $=1{,}55:1$, pro ratione refractionis ex aere in aquam assumsi
+$=1{,}33:1$, quae si forte a veritate aberret, constructio lentis compositae hic descriptae voto
+\page[24]{24}%
+minime respondebit, siquidem, vt vidimus, minima aberratio omnem nostram expectationem fallere potest. Huic autem incommodo
+remedium afferri posse videtur, si mixtura ex aqua et spiritu vini ita praeparetur, vt differentia refractionum accuratissime
+conueniat cum ea, quae in calculo fuerit assumta. Cum igitur ratio refractionis ex aere in spiritum vini sit fere $=1{,}37:1$,
+ponamus, eiusmodi fieri mixturam, in qua ratio refractionis sit $1{,}35:1$.\ quae semper certe obtineri poterit, atque retenta
+vitri refractione $=1{,}55:1$, determinationes vtriusque lentis pro hoc casu quaeramus, vbi quidem lentem anteriorem ex aqua,
+posteriorem vero ex vitro confici ponamus.
+
+\begin{center}{\large IV. Casus, quo $m=1{,}35$ et $n=1{,}55$.}\end{center}
+
+36. Erit ergo $a=\frac{0{,}35}\mu p$; $b=\frac{0{,}35}{1-\mu}p$; $c=\frac{0{,}55}\nu q$; $d=\frac{0{,}55}{1-\nu}q$, tum
+$\lambda=\frac{(m-1)nln}{(n-1)mlm}=1{,}06698$ et $l\lambda=0{,}0281572$ et $p=(1-\frac1\lambda)k=0{,}06278k$;
+$q=-(\lambda-1)k=-0{,}06698k$. Porro $A=\frac{m(n-1)^2(n+2)}{n(m-1)^2(m+2)}\lambda^3=\sic{2{,}76215}$.\note{The value is
+$2{,}76852$. The slip goes on: $zz=11{,}17861$, $z=3{,}34344$, $\nu=0{,}78191$, $c=-0{,}047116\,k$, $d=-0{,}168924\,k$; the radii of
+§ 37 change to 2{,}3558 and 8{,}4462 dig.} Iam statuamus esse
+$\mu=\frac12$, ac fit $my=2-2mm$, hinc $y=-1{,}218518$ et aequatio, ex qua $z$ definiri debet, est
+\[ zz=12{,}15346-5{,}2+0{,}08648+4{,}11065 \]
+seu $zz=11{,}15059$ et $z=3{,}33925$,\\
+vnde $\nu=\frac{n(2n+1)\text{\sic{$+$}}4\lambda(nn-1)+nz}{2(n+2)}=0{,}78099$.\note{Misprint for $-4\lambda(nn-1)$, as in § 22; the
+number is calculated with $-$.} Ergo $a=b=0{,}7p$; $c=\frac{0{,}55q}{0{,}78099}$; $d=\frac{0{,}55q}{0{,}21901}$; ex quo lentis
+constructio ita se habebit:
+\begin{align*}
+a&=0{,}043946k;& c&=-0{,}04717k\\
+b&=0{,}043946k;& d&=-0{,}16807k.
+\end{align*}
+
+\page[25]{25}%
+37. Forma huius lentis parum differt a praecedente, et quo distantia focalis $k$ fiat 50 dig.\ lentis aqueae $AB$ conuexae radium
+vtriusque faciei sumi oportet $=2{,}1973$ dig.\ pro altera autem lente vitrea $CD$ statui debet
+\[ \text{radius faciei}\left\{\begin{aligned}&\text{anterioris}=2{,}3585\text{ dig.}\\&\text{posterioris}=8{,}4035\text{ dig.}\end{aligned}\right. \]
+vtraque facta concaua. Quodsi talis lens omni cura fuerit elaborata, tum variae praeparentur mixturae ex aqua et spiritu vini
+secundum diuersas proportiones, et experimentando exploretur, quaenam earum binis meniscis inclusa optatum effectum producat:
+haecque methodus lentem omnibus numeris absolutam obtinendi commodissima videtur, et ad praxin maxime idonea. Distantiam quidem
+focalem non nimis paruam assumi conuenit, quia talis lens sufficientem aperturam non admitteret, et hanc ob causam ea non infra 5
+pedes sumenda videtur; quo maior autem statuatur, eo luculentius erit lucrum prae lentibus simplicibus eiusdem foci.
+
+38. Ex his casibus euolutis colligimus, si duae materiae pellucidae diuersae indolis praesto sint, ac lens anterior seu obiecta
+respiciens ex ea, quae minore refractione gaudet, conficiatur, eam vtrinque aeque conuexam fieri posse; tum autem alteram, ex
+materia magis refringente factam vtrinque quidem concauam, sed inaequaliter, confici debere. Operae igitur pretium erit, si lentis
+anterioris $AB$ vtriusque faciei radius detur, conspectui exponere, quomodo radii vtriusque faciei concauae, alterius lentis
+definiantur\supplied{.} Cum igitur in casibus expositis sit ratio refractionis pro lente po\-%
+\page[26]{26}%
+steriori $n=\frac{31}{20}$, posito $a=b=1$, radii $c$ et $d$ ita se habebunt:
+\[ \begin{array}{l|l|l|l|l}
+&\text{si }m=1{,}55&\text{si }m=1{,}50&\text{si }m=1{,}35&\text{si }m=\sic{1{,}33}\\
+a=1&c=-1{,}0000&c=-1{,}00506&c=-1{,}07336&c=-1{,}08314\\
+b=1&d=-1{,}0000&d=-1{,}25680&d=\sic{-3{,}82758}&d=-4{,}85157
+\end{array} \]
+vnde\note{Recalculated, $c$ and $d$ are $-1{,}00563$ and $-1{,}25585$ for $m=1{,}50$, $-1{,}07217$ and $-3{,}84403$ for
+$m=1{,}35$. For $m=1{,}35$ even the radii of § 36 as printed give $d=-3{,}82447$. The last column belongs to $m=\frac43$, not to
+$1{,}33$, for which it would be $-1{,}08543$ and $-5{,}11718$.} etiam pro casibus mediis valores $c$ et $d$ concludere licet.
+
+\begin{center}{\large APPENDIX}\\[3pt]{\Large de lentium obiectiuarum vulgarium emendatione.}\end{center}
+
+\sic{30}.\note{For 39.} Si vel duplicis generis vitrum, cuius quidem refractionis ratio satis sit diuersa, comparari nequeat,
+vel si aquae vsus minus ex voto succedat, calculus supra euolutus summa cum vtilitate ad emendationem lentium vulgarium adhiberi
+poterit, neglecta priori conditione, qua dispersioni colorum occurritur. Iam pridem quidem lentium multiplicatione confusionem a
+figura sphaerica oriundam imminuere, atque adeo ad nihilum redigere sum conatus, verum ibi singulas lentes seorsim minimam
+confusionem parere assumsi, qui casus ad praxin maxime accommodatus videbatur; neque tum hunc scopum binis lentibus attingere
+licuit. Si autem lentes quascunque admittere velimus binis coniungendis confusio omnis tolli poterit, vbi autem probe tenendum
+est, multo maiorem sollertiam ad eas efformandas ab artifice requiri.
+
+40. Quo igitur huic tantum conditioni satisfaciamus, ambas lentes ex pari vitri specie confectas assu\-%
+\page[27]{27}%
+mo, vt sit $n=m$; ac posita prioris $AB$ distantia focali $=p$, posterioris $CD$ vero $=q$, facies lentium ita se habebunt, vt
+sint earum radii $a=\frac{m-1}\mu p$; $b=\frac{m-1}{1-\mu}p$; $c=\frac{m-1}\nu q$, et $d=\frac{m-1}{1-\nu}q$. Nunc cum de colorum
+dispersione tollenda non sit quaestio, numerus $\lambda$ pro arbitrio assumatur, seu sit $q=-\lambda p$, vnde posita lentis
+compositae distantia focali $=k$, erit $p=(1-\frac1\lambda)k$, et $q=-(\lambda-1)k$. Tum vero si ponamus
+$\mu=\frac{m(2m+1)+my}{2(m+2)}$ et $\nu=\frac{m(2m+1)-4\lambda(mm-1)+mz}{2(m+2)}$ ob quantitatem $A=\lambda^3$, vniuersa
+determinatio ad huius aequationis resolutionem perducitur:
+\[ zz=(4m-1)(\lambda^3-1)+4(m-1)^2\lambda(\lambda-1)+\lambda^3yy, \]
+vbi patet, singulos valores pro $y$ et $z$ inueniendos tam affirmatiue quam negatiue accipi posse.
+
+41. Statuamus ergo pro vitro, vnde ambae lentes parantur, $m=\frac{31}{20}=1{,}55$, quo valore substituto habebimus:
+\[ a=\tfrac{0{,}55}\mu p;\quad b=\tfrac{0{,}55}{1-\mu}p;\quad c=\tfrac{0{,}55}\nu q;\quad d=\tfrac{0{,}55}{1-\nu}q \]
+tum vero $p=(1-\frac1\lambda)k$ et $q=-(\lambda-1)k$.\\
+Porro $\mu=\frac{1271+310y}{1420}$ et $\nu=\frac{1271-1122\lambda+310z}{1420}$ vnde aequatio resoluenda erit:
+\[ zz=(\tfrac{26}5+yy)\lambda^3+1{,}21\lambda\lambda-1{,}21\lambda-\tfrac{26}5 \]
+vbi euidens est, pro $y$ omnes numeros pro lubitu assumi posse, cum pro $zz$ semper numerus positiuus prodeat, dum sit
+$\lambda>1$. At si $\lambda<1$, ob terminos negatiuos praeualentes, numerus $y$ certum limitem superare debet. Verum pro $\lambda$
+valorem negatiuum omnino assumere non licet. Perpetuo autem cauendum est, ne
+\page[28]{28}%
+numeri $\mu$ et $\nu$ extra limites 0 et 1 excurrant, quippe quo casu menisci orientur, in quibus leuissimus error funestus esse
+potest.
+
+42. Statuatur ergo lens prior $AB$ vtrinque aequaliter conuexa, seu $\mu=\frac12$, sumique debet $310y=710-1271$, seu
+$y=-\frac{561}{310}$, et $yy=3{,}27493$. vnde nostra aequatio erit:
+\[ zz=8{,}47493\lambda^3+1{,}21\lambda\lambda-1{,}21\lambda-5{,}2 \]
+et habebimus $a=b=1{,}1p=\frac{11}{10}(1-\frac1\lambda)k$\\
+si $\lambda=2$; $a=b=0{,}55k$; $c=\frac{-55k}{\text{\sic{$176{,}033$}}}$; $d=\frac{55k}{\text{\sic{$76{,}033$}}}$\\
+seu $c=-0{,}31244k$; $d=+0{,}72337k$.\note{Here $\nu$ has been taken as $\frac{310z}{1420}=1{,}76033$ ($z=8{,}06346$), the terms
+$1271-1122\lambda=-973$ being forgotten. The formula of § 41 gives $\nu=1{,}07512$, $c=-0{,}51157\,k$, $d=+7{,}32137\,k$; an exact
+ray tracing confirms these radii. The conclusion below, that $\nu$ passes 1, stands.}\\
+Hic primo obseruo, si esset $\lambda=1$, fieret $zz=yy$, hoc autem casu ambae distantiae focales $p$ et $q$ euanescerent. Tum si
+$\lambda$ parum superet vnitatem, quantitates $p$ et $q$ nimis fierent exiguae, quod in praxi non parum est incommodum. In
+superiori Casu III.\ habuimus $\lambda=1{,}073$, quo ergo valore hic maiores assumamus. Neque vero opus est, vt ad valorem
+$\lambda=2$ ascendamus, quia tum numerus $\nu$ limites 0 et 1 transgrederetur. Sequentes ergo casus euoluamus.
+
+\cas{I}
+
+43. Sit $\lambda=\frac{11}{10}$, erit $p=\frac1{11}k$; $q=-\frac1{10}k$ et $a=b=\frac1{10}k$; tum vero $zz=6{,}21323$ et
+$z=\pm2{,}49263$, cuius sumto valore positiuo fit $\nu=\frac{809{,}5155}{1420}=0{,}57008$, ergo $c=\frac{0{,}55q}{0{,}57008}$ et
+$d=\frac{0{,}55q}{0{,}42992}$. Ex quo binarum lentium radii facierum erunt:
+\begin{align*}
+a&=0{,}10000k;& c&=-0{,}09649k\\
+b&=0{,}10000k;& d&=-0{,}12796k
+\end{align*}
+\page[29]{29}%
+haec ergo lens ad summum admittit aperturam, cuius diameter $=\frac{64}{1000}k=\frac1{16}k$; quae ergo ad satis paruas distantias
+focales adhiberi potest.
+
+\cas{II}
+
+44. Sit $\lambda=\frac{12}{10}=1{,}2$; erit $p=\frac16k$ et $q=-\frac15k$; atque $a=b=\frac{11}{60}k=0{,}18333k$. Tum vero reperitur:
+\[ zz=9{,}73507\text{ et }z=3{,}12011, \]
+hincque $\nu=\frac{1271-1346+967{,}231}{1420}=0{,}62805$\\
+ergo $c=\frac{0{,}55q}{0{,}62805}$ et $d=\frac{0{,}55q}{0{,}37195}$,\\
+vnde pro lentibus construendis radii ita se habent:
+\begin{align*}
+a&=0{,}18333k;& c&=-0{,}17514k\\
+b&=0{,}18333k;& d&=-0{,}29573k
+\end{align*}
+quae lens admittit aperturam $\frac19k$ in diametro.
+
+\cas{III}
+
+45. Sit $\lambda=\frac{13}{10}=1{,}3$; erit $p=\frac3{13}k$; $q=-\frac3{10}k$ atque $a=b=\frac{33}{130}k=0{,}253846k$; tum vero
+prodit:
+\[ zz=13{,}89130\text{ et }z=3{,}72710 \]
+hinc $\nu=\frac{967{,}801}{1420}=0{,}68155$; $c=\frac{0{,}55q}{0{,}68155}$ et
+$d=\frac{0{,}55q}{\text{\uncertain{$0{,}31845$}}}$\\
+vnde radii pro vtraque lente ita se habent:
+\begin{align*}
+a&=0{,}25385k;& c&=-0{,}24209k\\
+b&=0{,}25385k;& d&=-0{,}51813k
+\end{align*}
+aperturae diameter esse potest $\frac16k$.
+
+\cas{IV}
+
+46. Sit $\lambda=\frac{14}{10}=1{,}4$; erit $p=\frac27k$ et $q=-\frac25k$; atque $a=b=\frac{22}{70}k$; tum vero prodit:
+\[ zz=18{,}73277\text{ et }z=4{,}32814 \]
+\page[30]{30}%
+hinc $\nu=\frac{1041{,}923}{1420}=0{,}73375$\\
+Ergo $c=\frac{0{,}55q}{0{,}73375}$ et $d=\frac{0{,}55q}{0{,}26625}$, vnde radii vtriusque faciei erunt:
+\begin{align*}
+a&=0{,}31429k;& c&=-0{,}29981k\\
+b&=0{,}31429k;& d&=-0{,}82625k
+\end{align*}
+hic diameter aperturae esse potest $\frac15k$.
+
+\cas{V}
+
+47. Sit $\lambda=\frac32=1{,}5$; erit $p=\frac13k$, $q=-\frac12k$ atque $a=b=\frac{11}{30}k$; tum vero prodit:
+\[ zz=24{,}31033\text{ et }z=4{,}93056 \]
+hincque $\nu=\frac{1116{,}4706}{1420}=0{,}78624$.\\
+Ergo $c=\frac{0{,}55q}{0{,}78624}$ et $d=\frac{0{,}55q}{0{,}21376}$, vnde radii vtriusque faciei nostrarum lentium sunt:
+\begin{align*}
+a&=0{,}36666k;& c&=-0{,}34976k\\
+b&=0{,}36666k;& d&=-1{,}28650k
+\end{align*}
+cuius diameter aperturae fere ad $\frac14k$ exsurgere potest, siquidem sumamus, in huiusmodi lentibus diametrum aperturae duabus
+partibus tertiis radii minimi aequari posse; vt arcus nullus 40 gradibus maior in aperturam ingrediatur.
+
+48. Cum eadem ergo lente priori $AB$ infinitae lentes concauae coniungi possunt, prout alia atque alia distantia focalis
+requiritur. Ita si lentis $AB$ vterque radius vnitate exprimatur, alterius lentis $CD$ radii vtriusque concauitatis ita se
+habebunt secundum 5 casus euolutos:
+\[ \begin{array}{l@{\;}l|l|l|l|l}
+&\text{Cas. I}&\text{Cas. II}&\text{Cas III}&\text{Cas. IV}&\text{Cas. V}\\
+a=1;&c=-0{,}9649&\supplied{-}0{,}9553&-0{,}9537&-0{,}9539&-0{,}9539\\
+b=1;&d=-1{,}2796&-1{,}6131&-2{,}0411&-2{,}6290&-3{,}5086
+\end{array} \]
+\page[31]{31}%
+vbi imprimis notatu dignum euenit, quod in casibus II, III, IV et V valor ipsius $c$ vix mutetur. Quodsi ergo lentis vtrinque
+aequaliter conuexae radius ponatur $=1$, alterius vero lentis concauae altera facies ita formetur, vt eius radius sit
+$=0{,}9538$, altera eius facies arbitrio nostro relinquitur, dummodo sit concaua, eiusque radius intra limites 2 et 4
+contineatur; id quod in praxi maximum commodum praestat, cum non sit necesse, vt artifex tantopere sit sollicitus in hac postrema
+facie effingenda.
+
+\begin{center}\rule{8cm}{0.4pt}\end{center}
+\end{document}

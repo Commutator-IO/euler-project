@@ -61,6 +61,7 @@
 | [63](transcripts/E063/E063.tex) | Démonstration de la somme de cette suite 1 + 1/4 + 1/9 + 1/16 + … | Journal littéraire d'Allemagne 2 (1743), read in Stäckel's reprint (Bibl. Math. 8, 1907) | 115–127 | Opus 5.5, 2026-12-06 | 5 | 2 |
 | [64](transcripts/E064/E064.tex) | Leonhardus Eulerus mathematicus acutissimus ad auctorem | Johannis Bernoulli Opera omnia 4 (1742) | 389 | Opus 5.6, 2026-12-22 | 0 | 0 |
 | [67](transcripts/E067/E067.tex) | Beantwortung verschiedener Fragen über die Beschaffenheit, Bewegung und Würckung der Cometen | Berlin (1744) | 1–56 | Claude, 2026-12-24 | 9 | 0 |
+| [68](transcripts/E068/E068.tex) | Fortgesetzte Beantwortung der Fragen über die Beschaffenheit, Bewegung und Würckung der Cometen | Berlin, Haude, 1744 | 1–92 | Claude, 2026-12-24 | 17 | 4 |
 | [69](transcripts/E069/E069.tex) | De communicatione motus in collisione corporum sese non directe percutientium | Comm. Acad. Petrop. 9 (1744) | 50–76 | Opus 5.6, 2026-12-22 | 24 | 2 |
 | [70](transcripts/E070/E070.tex) | De constructione aequationum | Comm. Acad. Petrop. 9 (1744) | 85–97 | Opus 5.6, 2026-12-22 | 16 | 4 |
 | [71](transcripts/E071/E071.tex) | De fractionibus continuis dissertatio | Comm. Acad. Petrop. 9 (1744) | 98–137 | Opus 5.6, 2026-12-22 | 22 | 2 |
@@ -88,10 +89,11 @@
 | [99](transcripts/E099/E099.tex) | Solutio problematis cuiusdam a celeberrimo Daniele Bernoullio propositi | Comm. Acad. Petrop. 10 (1747) | 164–180 | Claude, 2026-12-22 | 17 | 0 |
 | [100](transcripts/E100/E100.tex) | De numeris amicabilibus | Nova Acta Erud. (1747) | 267–269 | Claude, 2026-12-22 | 6 | 0 |
 | [101](transcripts/E101/) | Introductio in analysin infinitorum, tomus primus | Lausannæ, Bousquet (1748) | 1–320 | Claude, 2026-12-24 | 158 | 7 |
-| [102](transcripts/E102/) | Introductio in analysin infinitorum, tomus secundus, part 01 | Lausanne, Bousquet, 1748 | 1–398 | Claude, 2026-12-24 | 198 | 2 |
+| [102](transcripts/E102/) | Introductio in analysin infinitorum, tomus secundus | Lausannæ, Bousquet (1748) | 1–398 | Claude, 2026-12-24 | 198 | 2 |
 | [103](transcripts/E103/E103.tex) | Recherches physiques sur la cause de la queüe des cometes, de la lumière boréale, et de la lumière zodiacale | Mémoires de l'académie des sciences de Berlin [2] (1748) | 117–140 | Claude (API), 2026-12-22 | 12 | 5 |
 | [104](transcripts/E104/E104.tex) | Mémoire sur l'effet de la propagation successive de la lumiere dans l'apparition tant des planetes que des cometes | Mém. Acad. Berlin 2 (1748) | 141–181 | Claude, 2026-12-24 | 38 | 0 |
 | [105](transcripts/E105/E105.tex) | Mémoire sur la plus grande équation des planètes | Mémoires de l'académie des sciences de Berlin [2] (1746), 1748 | 225–248 | Claude (API), 2026-12-22 | 19 | 2 |
+| [106](transcripts/E106/E106.tex) | Solutio problematis catoptrici in Novis Actis Eruditorum Lipsiensibus pro mense Novembri A. 1745 propositi | Nova Acta Eruditorum 1748 | 27–46, 61–75, 169–184 | Claude, 2026-12-24 | 45 | 0 |
 | [107](transcripts/E107/E107.tex) | Extract of a letter to the Rev. Mr. Cha. Wetstein, concerning the discoveries of the Russians on the north-east coast of Asia | Phil. Trans. 44 (1748) | 421–423 | Claude, 2026-12-22 | 1 | 1 |
 | [108](transcripts/E108/E108.tex) | De observatione inclinationis magneticae dissertatio | Pièces qui ont remporté le prix de l'Acad. roy. des sciences (1748), Prix 1743 | 63–96 | Claude, 2026-12-24 | 6 | 0 |
 | [109](transcripts/E109/E109.tex) | Dissertatio de magnete | Pièces qui ont remporté le prix de l'Acad. roy. des sciences (1748), Prix 1744 | 1–47 | Claude, 2026-12-24 | 7 | 1 |
@@ -241,6 +243,7 @@
 | [263](transcripts/E263/E263.tex) | Specimen novae methodi curvarum quadraturas et rectificationes aliasque quantitates transcendentes inter se comparandi | Novi Comm. Acad. Petrop. 7 (1761) | 83–127 | Claude, 2026-12-24 | 27 | 0 |
 | [264](transcripts/E264/E264.tex) | Demonstratio theorematis et solutio problematis in actis erud. Lipsiensibus propositorum | Novi Comm. Acad. Petrop. 7 (1761) | 128–162 | Claude, 2026-12-24 | 23 | 1 |
 | [265](transcripts/E265/E265.tex) | De aequationibus differentialibus secundi gradus | Novi Comm. Acad. Petrop. 7 (1761) | 163–202 | Claude, 2026-12-24 | 16 | 7 |
+| [266](transcripts/E266/E266.tex) | Constructio lentium obiectivarum ex duplici vitro quae neque confusionem a figura sphaerica oriundam neque dispersionem colorum pariant | Petropoli, Acad. Scient. (1762) | 1–31 | Claude, 2026-12-24 | 17 | 1 |
 | [267](transcripts/E267/E267.tex) | Extrait d'une lettre de M. Euler, écrite à M. du Hamel le 3 Février 1756 | Mém. Acad. Paris 1756 (1762) | 214–216 | Claude, 2026-12-22 | 0 | 0 |
 | [268](transcripts/E268/E268.tex) | Lettre de M. Euler à M. de la Grange | Mélanges de philosophie et de mathématique de la société royale de Turin 2 (1762) | 1–10 | Claude (API), 2026-12-22 | 6 | 3 |
 | [269](transcripts/E269/E269.tex) | De integratione aequationum differentialium | Novi Comm. Acad. Petrop. 8 (1763) | 3–63 | Claude, 2026-12-24 | 44 | 1 |
@@ -332,6 +335,7 @@
 | [361](transcripts/E361/E361.tex) | Réfléxions sur la manière d'examiner la réfraction du verre par le moyen des prismes | Mémoires de l'académie des sciences de Berlin [22] (1768) | 202–212 | Claude (API), 2026-12-22 | 5 | 1 |
 | [362](transcripts/E362/E362.tex) | Corrections nécessaires pour la théorie de la déclinaison magnétique, proposée dans le XIII volume des Mémoires | Mém. Acad. Berlin 22 (1768) | 213–264 | Claude, 2026-12-24 | 56 | 12 |
 | [363](transcripts/E363/E363.tex) | Précis d'une théorie générale de la dioptrique | Mémoires de l'académie des sciences de Paris 1765 (1768) | 555–Pl. | Claude (API), 2026-12-22 | 18 | 20 |
+| [365](transcripts/E365/E365.tex) | Extraits de quelques lettres d'Euler à d'Alembert | D'Alembert, Opuscules mathématiques 4 (1768) | 342–343, 146, 162 | Claude, 2026-12-24 | 1 | 0 |
 | [368](transcripts/E368/E368.tex) | De curva hypergeometrica hac aequatione expressa y = 1.2.3.....x | Novi Comm. Acad. Petrop. 13 (1769) | 3–66 | Claude, 2026-12-24 | 48 | 9 |
 | [369](transcripts/E369/E369.tex) | Quomodo numeri praemagni sint explorandi, utrum sint primi nec ne | Novi Comm. Acad. Petrop. 13 (1769) | 67–88 | Opus 5.5, 2026-12-06 | 2 | 1 |
 | [370](transcripts/E370/E370.tex) | Nova criteria radices aequationum imaginarias dignoscendi | Novi Comm. Acad. Petrop. 13 (1769) | 89–119 | Claude, 2026-12-24 | 11 | 2 |
@@ -399,6 +403,7 @@
 | [443](transcripts/E443/E443.tex) | De motu vibratorio laminarum elasticarum, ubi plures novae vibrationum species hactenus non pertractatae evolvuntur | Novi Comm. Acad. Petrop. 17 (1773) | 449–487 | Claude, 2026-12-24 | 49 | 2 |
 | [444](transcripts/E444/E444.tex) | De motu gravium citissimo super curvis specie datis | Novi Comm. Acad. Petrop. 17 (1773) | 488–504 | Claude (API), 2026-12-22 | 9 | 4 |
 | [445](transcripts/E445/E445.tex) | Novae demonstrationes circa resolutionem numerorum in quadrata | Acta Acad. Petrop. 1777: II (1780) | 48–69 | Claude (API), 2026-12-22 | 9 | 29 |
+| [446](transcripts/E446/E446.tex) | Instruction détaillée pour porter les lunettes de toutes les différentes especes au plus haut degré de perfection | St. Petersburg, Acad. Imp. Sci. (1774) | 1–83 | Claude, 2026-12-24 | 23 | 1 |
 | [447](transcripts/E447/E447.tex) | Summatio progressionum sin(φ<sup>λ</sup>) + sin(2φ<sup>λ</sup>) + sin(3φ<sup>λ</sup>) + ... + sin(nφ<sup>λ</sup>); cos(φ<sup>λ</sup>) + cos(2φ<sup>λ</sup>) + cos(3φ<sup>λ</sup>) + ... + cos(nφ<sup>λ</sup>) | Novi Comm. Acad. Petrop. 18 (1774) | 24–36 | Claude (API), 2026-12-22 | 11 | 1 |
 | [448](transcripts/E448/E448.tex) | Nova series infinita maxime convergens perimetrum ellipsis exprimens | Novi Comm. Acad. Petrop. 18 (1774) | 71–84 | Claude (API), 2026-12-22 | 8 | 9 |
 | [449](transcripts/E449/E449.tex) | Demonstrationes circa residua ex divisione potestatum per numeros primos resultantia | Novi Comm. Acad. Petrop. 18 (1774) | 85–135 | Claude, 2026-12-24 | 10 | 4 |
