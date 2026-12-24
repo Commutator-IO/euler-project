@@ -365,8 +365,10 @@
 | [547](transcripts/E547/E547.tex) | Determinatio facilis orbitae cometae, cuius transitum per eclipticam bis observare licuit | Acta Acad. Petrop. 1780: I (1783) | 243–254 | Claude (API), 2026-12-22 | 3 | 0 |
 | [548](transcripts/E548/E548.tex) | De variis motuum generibus, qui in satellitibus planetarum locum habere possunt. | Acta Acad. Petrop. 1780: I (1783) | 255–279 | Claude (API), 2026-12-22 | 14 | 4 |
 | [549](transcripts/E549/E549.tex) | De motibus maxime irregularibus, qui in systemate mundano locum habere possent, una cum methodo hujusmodi motus per temporis spatium quantumvis magnum prosequendi. | Acta Acad. Petrop. 1780: I (1783) | 280–302 | Claude (API), 2026-12-22 | 15 | 4 |
+| [550](transcripts/E550/E550.tex) | De seriebus in quibus producta ex binis terminis contiguis datam constituunt progressionem | Opuscula analytica 1 (1783) | 3–47 | Claude, 2026-12-24 | 16 | 16 |
 | [551](transcripts/E551/E551.tex) | Varia artificia in serierum indolem inquirendi | Opusc. anal. 1 (1783) | 48–63 | Opus 5.5, 2026-12-06 | 3 | 8 |
 | [552](transcripts/E552/E552.tex) | Observationes circa divisionem quadratorum per numeros primos | Opuscula analytica 1 (1783) | 64–84 | Claude, 2026-12-23 | 3 | 3 |
+| [553](transcripts/E553/E553.tex) | Observationes analyticae | Opuscula analytica 1 (1783) | 85–120 | Claude, 2026-12-24 | 25 | 18 |
 | [554](transcripts/E554/E554.tex) | Disquisitio accuratior circa residua ex divisione quadratorum altiorumque potestatum per numeros primos relicta | Opusc. anal. 1 (1783) | 121–156 | Opus 5.5, 2026-12-06 | 15 | 9 |
 | [556](transcripts/E556/E556.tex) | De criteriis aequationis fxx + gyy = hzz, utrum ea resolutionem admittat nec ne? | Opuscula analytica 1 (1783) | 211–241 | Claude, 2026-12-24 | 32 | 3 |
 | [558](transcripts/E558/E558.tex) | Proposita quacunque progressione ab vnitate incipiente, quaeritur, quot eius terminos ad minimum addi oporteat, vt omnes numeri producantur | Opusc. anal. 1 (1783) | 296–309 | Opus 5.5, 2026-12-06 | 6 | 2 |
