@@ -484,6 +484,7 @@
 | [624](transcripts/E624/E624.tex) | De superficie coni scaleni, ubi imprimis intentes difficultates, quae in hac investigatione occurrunt, perpenduntur | Nova Acta Acad. Petrop. 3 (1788) | 69–89 | Claude (API), 2026-12-22 | 17 | 4 |
 | [625](transcripts/E625/E625.tex) | De viribus centripetis, ad curvas non in eodem plano sitas describendas, requisitis | Nova Acta Acad. Petrop. 3 (1788) | 111–125 | Claude (API), 2026-12-22 | 19 | 3 |
 | [626](transcripts/E626/E626.tex) | De motu trium corporum se mutuo attrahentium super eadem linea recta | Nova Acta Acad. Petrop. 3 (1788) | 126–141 | Claude (API), 2026-12-22 | 13 | 3 |
+| [627](transcripts/E627/E627.tex) | Solutio problematis mechanici | Nova Acta Acad. Petrop. 3 (1788) | 142–148 | Claude, 2026-12-24 | 4 | 0 |
 | [628](transcripts/E628/E628.tex) | Éclaircissemens sur le mémoire de Mr. de La Grange concernant la méthode de prendre le milieu entre les résultats de plusieurs observations | Nova Acta Acad. Petrop. 3 (1788) | 289–297 | Claude, 2026-12-22 | 8 | 0 |
 | [629](transcripts/E629/E629.tex) | Evolutio formulae integralis ∫∂x∙(1/(1–x) + 1/log(x)) a termino x=0 ad x=1 extensae | Nova Acta Acad. Petrop. 4 (1789) | 3–Tab. I | Claude (API), 2026-12-22 | 6 | 7 |
 | [630](transcripts/E630/E630.tex) | Uberior explicatio methodi singularis nuper expositae integralia alias maxime abscondita investigandi | Nova Acta Acad. Petrop. 4 (1789) | 17–54 | Claude, 2026-12-24 | 33 | 0 |
@@ -583,6 +584,7 @@
 | [727](transcripts/E727/E727.tex) | Accuratior evolutio problematis de linea brevissima in superficie quacunque ducenda | Nova Acta Acad. Petrop. 15 (1806) | 44–54 (50–51 not in the scan) | Claude, 2026-12-23 | 13 | 3 |
 | [728](transcripts/E728/E728.tex) | De resolutione fractionum compositarum in simpliciores | Mémoires de l’académie des sciences de St.-Pétersbourg 1 (1809) | 3–25 | Claude (API), 2026-12-22 | 12 | 2 |
 | [729](transcripts/E729/E729.tex) | Dilucidationes super Problemate geometrico de quadrisectione trianguli a Iacobo Bernoulli olum tractato | Mémoires de l'académie des sciences de St.-Pétersbourg 1 (1809) | 26–Tab. I | Claude (API), 2026-12-22 | 9 | 2 |
+| [730](transcripts/E730/E730.tex) | Solutio completa problematis de quadrisectione trianguli per duas rectas inter se normales | Mém. Acad. Sci. St.-Pétersbourg 1 (1809) | 49–87 | Claude, 2026-12-24 | 42 | 1 |
 | [731](transcripts/E731/E731.tex) | Solutio problematis ob singularia calculi artificia memorabilis | Mém. Acad. Sci. St.-Pétersbourg 2 (1810) | 3–9 | Claude, 2026-12-22 | 5 | 0 |
 | [732](transcripts/E732/E732.tex) | Solutio facilior problematis Diophantei circa triangulum, in quo rectae ex angulis latera opposita bisecantes rationaliter exprimantur | Mém. Acad. Sci. St.-Pétersbourg 2 (1810) | 10–16 | Claude, 2026-12-22 | 7 | 0 |
 | [733](transcripts/E733/E733.tex) | Solutio facilis problematis, quo quaeritur sphaera, quae datas quatuor sphaeras utcunque dispositas contingat | Mémoires de l'académie des sciences de St.-Pétersbourg 2 (1810) | 17–28 | Claude (API), 2026-12-22 | 9 | 1 |
