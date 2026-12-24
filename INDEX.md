@@ -111,6 +111,7 @@
 | [117](transcripts/E117/E117.tex) | Réflexions sur la dernière éclipse du Soliel du 25 julliet a. 1748 | Mémoires de l'académie des sciences de Berlin 3 (1749) | 250–273 | Claude (API), 2026-12-22 | 20 | 3 |
 | [118](transcripts/E118/E118.tex) | Sur la perfection des verres objectfs des lunettes | Mémoires de l'académie des sciences de Berlin 3 (1749) | 274–296 | Claude (API), 2026-12-22 | 19 | 2 |
 | [119](transcripts/E119/E119.tex) | De vibratione chordarum exercitatio | Nova Acta Erud. (1749) | 512–527 | Claude, 2026-12-22 | 8 | 1 |
+| [120](transcripts/E120/E120.tex) | Recherches sur la question des inégalités du mouvement de Saturne et de Jupiter | Pièces qui ont remporté le prix de l'Acad. roy. des sciences (1749), Prix 1748 | 1–123 | Claude, 2026-12-24 | 94 | 2 |
 | [122](transcripts/E122/E122.tex) | De productis ex infinitis factoribus ortis | Comm. Acad. Petrop. 11 (1750) | 3–31 | Claude, 2026-12-24 | 18 | 5 |
 | [123](transcripts/E123/E123.tex) | De fractionibus continuis observationes | Comm. Acad. Petrop. 11 (1750) | 32–81 | Claude, 2026-12-24 | 35 | 37 |
 | [124](transcripts/E124/E124.tex) | Determinatio caloris et frigoris graduum pro singulis terrae locis ac temporibus. | Commentarii Acad. Petrop. 11 (1750) | 82–Tab. I | Claude (API), 2026-12-22 | 13 | 7 |
