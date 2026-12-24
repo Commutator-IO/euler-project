@@ -245,6 +245,7 @@
 | [284](transcripts/E284/E284.tex) | De resolutione aequationis dy + ayy dx = bx<sup>m</sup> dx | Novi Comment. Acad. Sci. Petrop. 9 (1764) | 154–169 | Claude (API), 2026-12-22 | 12 | 15 |
 | [285](transcripts/E285/E285.tex) | Investigatio functionum ex data differentialium conditione | Novi Comm. Acad. Petrop. 9 (1764) | 170–212 | Claude, 2026-12-24 | 21 | 6 |
 | [286](transcripts/E286/E286.tex) | De motu vibratorio fili flexilis, corpusculis quotcunque onusti | Novi Comm. Acad. Petrop. 9 (1764) | 215–245 | Claude, 2026-12-24 | 40 | 3 |
+| [287](transcripts/E287/E287.tex) | De motu vibratorio cordarum inaequaliter crassarum | Novi Comm. Acad. Petrop. 9 (1764) | 246–304 | Claude, 2026-12-24 | 49 | 2 |
 | [288](transcripts/E288/E288.tex) | Cogitationes de aggeribus construendis | Novi commentarii academiae scientiarum Petropolitanae 9, (1762/3) (1764) | 352–378 | Claude (API), 2026-12-22 | 25 | 7 |
 | [291](transcripts/E291/E291.tex) | Recherches sur la connoissance mécanique des corps | Mémoires de l'académie des sciences de Berlin 14 (1758) | 131–153 | Claude (API), 2026-12-22 | 17 | 3 |
 | [292](transcripts/E292/E292.tex) | Du mouvement de rotation des corps solides autour d'un axe variable | Mém. Acad. Berlin 14 (1765) | 154–193 | Claude, 2026-12-24 | 18 | 0 |
@@ -447,6 +448,7 @@
 | [523](transcripts/E523/E523.tex) | De tribus numeris quadratis, quorum tam summa quam summa productorum ex binis sit quadratum | Acta Acad. Petrop. 1779: I (1782) | 30–39 | Claude (API), 2026-12-22 | 8 | 0 |
 | [524](transcripts/E524/E524.tex) | Trigonometria sphaerica universa, ex primis principiis breviter et dilucide derivata | Acta Acad. Petrop. 1779: I (1782) | 72–86 | Claude (API), 2026-12-22 | 5 | 3 |
 | [525](transcripts/E525/E525.tex) | De motu oscillatorio mixto plurium pendulorum ex eodem corpore mobili suspensorum | Acta Acad. Petrop. 1779: I (1782) | 89–102 | Claude (API), 2026-12-22 | 8 | 2 |
+| [526](transcripts/E526/E526.tex) | Investigatio motuum, quibus laminae et virgae elasticae contremiscunt | Acta Acad. Petrop. 1779: I (1782) | 103–161 | Claude, 2026-12-24 | 53 | 1 |
 | [528](transcripts/E528/E528.tex) | Annotatio in praecendentem dissertationem. | Acta Acad. Petrop. 1779: I (1782) | 201–202 | Claude (API), 2026-12-22 | 0 | 0 |
 | [529](transcripts/E529/E529.tex) | Theoria parallaxeos, ad figuram terrae sphaeroidicam accommodata | Acta Acad. Petrop. 1779: I (1782) | 241–278 | Claude, 2026-12-24 | 33 | 2 |
 | [532](transcripts/E532/E532.tex) | De serie Lambertina plurimisque eius insignibus proprietatibus | Acta Acad. Petrop. 1779: II (1783) | 29–51 | Claude (API), 2026-12-22 | 13 | 4 |
