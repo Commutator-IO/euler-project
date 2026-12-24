@@ -74,6 +74,7 @@
 | [84](transcripts/E084/E084.tex) | Leonhardi Euleri animadversio ad libri praecedentis sec. 83 et seq. de curvis elasticis | Nova Acta Eruditorum (1746) | 92–95 | Opus 5.6, 2026-12-22 | 2 | 0 |
 | [85](transcripts/E085/E085.tex) | Solutio problematis catoptrici in his actis A. 1745 Mense Septembri P. I pag. 523 propositi | Nova Acta Eruditorum (1746) | 230–233 | Opus 5.6, 2026-12-22 | 0 | 0 |
 | [87](transcripts/E087/E087.tex) | Tabulae astronomicae solis et lunae | Opuscula varii argumenti 1 (1746) | 137–168 | Claude, 2026-12-24 | 41 | 6 |
+| [88](transcripts/E088/E088.tex) | Nova theoria lucis et colorum | Opuscula varii argumenti 1 (1746) | 169–244 | Claude, 2026-12-24 | 26 | 1 |
 | [89](transcripts/E089/E089.tex) | De relaxatione motus planetarum | Opuscula varii argumenti 1 (1746) | 245–276 | Claude, 2026-12-24 | 18 | 3 |
 | [90](transcripts/E090/E090.tex) | Enodatio quaestionis utrum materiae facultas cogitandi tribui possit necne | Opuscula varii argumenti 1 (1746) | 277–286 | Claude, 2026-12-22 | 0 | 1 |
 | [91](transcripts/E091/E091.tex) | Recherches physiques sur la nature des moindres parties de la matière | Opuscula varii argumenti 1 (1746) | 287–300 | Claude, 2026-12-22 | 5 | 9 |
