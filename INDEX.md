@@ -190,6 +190,7 @@
 | [256](transcripts/E256/E256.tex) | Specimen de usu observationum in mathesi pura | Novi Comm. Acad. Petrop. 6 (1761) | 185–230 | Claude, 2026-12-24 | 28 | 1 |
 | [258](transcripts/E258/E258.tex) | Principia motus fluidorum | Novi Comm. Acad. Petrop. 6 (1761) | 271–311 | Claude, 2026-12-24 | 35 | 0 |
 | [259](transcripts/E259/E259.tex) | De motu et reactione aquae per tubos mobiles transfluentis | Novi Comment. Acad. Petrop. 6 (1756/7), 1761 | 312–Tab. V | Claude (API), 2026-12-22 | 11 | 6 |
+| [261](transcripts/E261/E261.tex) | Specimen alterum methodi novae quantitates transcendentes inter se comparandi; de comparatione arcuum ellipsis | Novi Comm. Acad. Petrop. 7 (1761) | 3–48 | Claude, 2026-12-24 | 48 | 0 |
 | [262](transcripts/E262/E262.tex) | Theoremata circa residua ex divisione potestatum relicta | Novi Comm. Acad. Petrop. 7 (1761) | 49–82 | Claude, 2026-12-24 | 10 | 4 |
 | [264](transcripts/E264/E264.tex) | Demonstratio theorematis et solutio problematis in actis erud. Lipsiensibus propositorum | Novi Comm. Acad. Petrop. 7 (1761) | 128–162 | Claude, 2026-12-24 | 23 | 1 |
 | [265](transcripts/E265/E265.tex) | De aequationibus differentialibus secundi gradus | Novi Comm. Acad. Petrop. 7 (1761) | 163–202 | Claude, 2026-12-24 | 16 | 7 |
