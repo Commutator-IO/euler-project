@@ -136,6 +136,7 @@
 | [159](transcripts/E159/E159.tex) | De motu oscillatorio corporum flexibilium | Comm. Acad. Petrop. 13 (1751) | 124–166 | Claude, 2026-12-24 | 43 | 1 |
 | [160](transcripts/E160/E160.tex) | De descensu corporum super plano inclinato aspero | Commentarii acad. sc. Petrop. 13 (1751) | 197–Tab. IV | Claude (API), 2026-12-22 | 31 | 2 |
 | [161](transcripts/E161/E161.tex) | De motu corporum super plano horizontali aspero | Comm. Acad. Petrop. 13 (1751) | 220–254 | Claude, 2026-12-24 | 36 | 1 |
+| [162](transcripts/E162/E162.tex) | Methodus integrandi formulas differentiales rationales unicam variabilem involventes | Comm. Acad. Petrop. 14 (1751) | 3–91 | Claude, 2026-12-24 | 63 | 3 |
 | [163](transcripts/E163/E163.tex) | Methodus facilior atque expeditior integrandi formulas differentiales rationales | Comm. Acad. Petrop. 14 (1751) | 99–150 | Claude, 2026-12-24 | 35 | 4 |
 | [164](transcripts/E164/E164.tex) | Theoremata circa divisores numerorum in hac forma paa±qbb contentorum | Comm. Acad. Petrop. 14 (1751) | 151–181 | Claude, 2026-12-24 | 16 | 6 |
 | [165](transcripts/E165/E165.tex) | De motu corporum flexibilium | Commentarii academiae scientiarum Petropolitanae 14 (1751) | 182– | Claude (API), 2026-12-22 | 6 | 2 |
@@ -202,6 +203,7 @@
 | [234](transcripts/E234/E234.tex) | Expériences pour déterminer la réfraction de toutes sortes de liqueurs transparentes | Mém. Acad. Berlin 12 (1758) | 235–266 | Claude, 2026-12-24 | 14 | 0 |
 | [235](transcripts/E235/E235.tex) | Sur l'action des scies | Mémoires de l'académie des sciences de Berlin 12 (1758) | 267–Tab. III | Claude (API), 2026-12-22 | 15 | 6 |
 | [236](transcripts/E236/E236.tex) | Exposition de quelques paradoxes dans le calcul intégral | Mém. Acad. Berlin 12 (1758) | 300–321 | Claude, 2026-12-24 | 31 | 0 |
+| [237](transcripts/E237/E237.tex) | Recherches sur la déclinaison de l'aiguille aimantée | Mém. Acad. Berlin 13 (1759) | 175–251 | Claude, 2026-12-24 | 71 | 4 |
 | [238](transcripts/E238/E238.tex) | Sur la force des colonnes | Mém. Acad. Berlin 13 (1759) | 252–282 | Claude, 2026-12-24 | 29 | 23 |
 | [239](transcripts/E239/E239.tex) | Règles générales pour la construction des télescopes et des microscopes, de quelque nombre de verres qu'ils soient composés | Mém. Acad. Berlin 13 (1759) | 283–322 | Claude, 2026-12-24 | 25 | 2 |
 | [240](transcripts/E240/E240.tex) | Recherches sur les lunettes à trois verres qui représentent les objets renversés | Mém. Acad. Berlin 13 (1759) | 323–372 | Claude, 2026-12-24 | 61 | 0 |

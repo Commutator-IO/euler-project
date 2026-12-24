@@ -1,0 +1,1851 @@
+% Transcription — Leonhard Euler, E162, « Methodus integrandi formulas differentiales rationales unicam variabilem
+% involventes », Commentarii academiae scientiarum Petropolitanae 14 (written 1748, publ. 1751), pp. 3–91; Opera
+% Omnia I.17, pp. 70–148 (Euler Archive page).
+% From the scan of the original printing: Euler Archive,
+% https://scholarlycommons.pacific.edu/euler-works/162/ (89 PDF pages: PDF p. n = p. n+2; order and numbers checked on
+% the running heads).
+% Pass: Claude, 2026-12-24 — first pass, unchecked against the scan by a human.
+% Second reading: every page of the scan compared, words and formulas, with the compiled text.
+% Normalised: long s; words broken across lines and pages joined, words run together by the printer spaced; beta,
+% printed in three shapes, always as beta; the roman a, b, c that stand in small fractions for the German letters set
+% as German letters; signs printed below the exponents (pp. 43, 52, 84) set on the line; formulas too long for one
+% line of the page here broken otherwise; heads and catchwords left out. Otherwise the spelling (u, v; adiicimus) and
+% the uneven pointing after cos, sin, A are as printed, save that « cos. A. » is always given both its points.
+% Checked by computation: the coefficients of §§ 3–6 and the formulas of §§ 14–17 (by hand); the V of §§ 21–26 and the
+% example of § 31 (exact); the sums of §§ 38, 39 and the formulas of pp. 47, 50, 52–54 (exact, or for n = 8, 9, 10);
+% the general integrals of Problems 1–4 for n = 1 to 5 and every m allowed, and of Problem 5 also for h = 0.3 and
+% -0.45, by quadrature from 0 to 0.6; all the examples, and the forms of §§ 66 and 68, in the same way. With the
+% misprints below corrected all agree.
+% Not checked: the Opera Omnia text and the translations.
+% Slips of Euler's own (each with a note at the place):
+% - §§ 29, 30 (pp. 32–34), again § 42 (p. 49): the V in which the n-th differential of Q stands is right in value at
+%   the point, but not as a function of p to be differentiated further, so that it fails from the second term of the
+%   repeated factor on: P = 1, Q = (1+x)^2 (1+2x) would give -8/(1+x) instead of -2/(1+x). The form with the quotient
+%   of Q by the factor is right, and is the one he uses.
+% - § 62 (p. 81): with k even, 1 + cos (2n+1)psi is 2, not 0. The rule drawn from it, that 1 + 2x cos psi + xx divides
+%   1 + x^k when 1 + cos k psi = 0, is false for k odd (k = 3, psi = pi/3: 1+x+xx divides 1-x^3); the product of the k
+%   factors is then 1 - x^k (computed for k = 1 to 8). Hence in § 63 (p. 83) the roots listed for x^k + 1 = 0 are for k
+%   odd those of x^k - 1 = 0.
+% Remark, not a slip: § 35 takes for granted that the imaginary factors go in pairs into real trinomials.
+% Misprints kept with sic, each with a note: pp. 4, 5, 7 (alpha for the German a), 14, 17, 18, 20, 21, 22, 25, 27, 28,
+% 32, 35, 36 (a minus left out; an exponent 3 for 2), 41, 42, 43, 44, 52, 53, 54, 55, 58, 61, 63 (2n for 2), 65 (3 for 5,
+% twice), 72 (n for m; 2 for 1), 75 (pq for q), 78 (- for +), 79 (praedente; vnus for par), 81 (3 pi for 4 pi), 84
+% (oriund), 85 (pq for px), 89 (a double sign for +).
+% Signs, figures or brackets left out by the printer and supplied: pp. 6, 7, 41–43, 45–48, 50, 52, 54, 62, 65, 66, 69,
+% 72–74, 76, 79, 86–88.
+% Scan: black and white, clean on the whole; doubtful are an exponent of p. 36, a worn figure of p. 71 and a letter of
+% p. 88, each decided by the computation or the context and marked.
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\enestrom{162}
+\worktitle{Methodus integrandi formulas differentiales rationales unicam variabilem involventes}
+\source{Commentarii academiae scientiarum Petropolitanae 14 (1751)}
+\pages{3}{91}
+% Capitals upright in formulas, as printed.
+\makeatletter
+\@tfor\eu@l:=ABCDEFGHIJKLMNOPQRSTUVWXYZ\do{%
+  \expandafter\DeclareMathSymbol\expandafter{\eu@l}{\mathalpha}{operators}{\expandafter`\eu@l}}
+\makeatother
+\newcommand{\etc}{\text{ etc.}}
+\newcommand{\fr}[1]{\mathfrak{#1}}
+\newcommand{\cA}{\text{cos.\,A.}\,}
+\newcommand{\sA}{\text{sin.\,A.}\,}
+\newcommand{\tA}{\text{ A tang.\,}}
+% logarithm and arc of the integrals of Problems 1 and following: #1 the arc
+\newcommand{\lp}[1]{l(1+2x\cA#1+xx)}
+\newcommand{\lm}[1]{l(1-2x\cA#1+xx)}
+\newcommand{\lqt}[1]{l\,\frac{1+2x\cA#1+xx}{1-2x\cA#1+xx}}
+\newcommand{\at}[1]{\tA\frac{x\,\sA#1}{1+x\,\cA#1}}
+\newcommand{\aq}[1]{\tA\frac{2x\,\sA#1}{1-xx}}
+\newcommand{\lx}[1]{l(1-2xx\cA#1+x^4)}
+\newcommand{\ax}[1]{\tA\frac{xx\,\sA#1}{1-xx\,\cA#1}}
+\newcommand{\am}[1]{\tA\frac{x\,\sA#1}{1-x\,\cA#1}}
+\setlength{\jot}{6pt}
+\setlength{\lineskip}{3pt}
+\setlength{\lineskiplimit}{2pt}
+\allowdisplaybreaks
+\raggedbottom
+\emergencystretch=3em
+\begin{document}
+\page[1]{3}\begin{center}
+{\Large METHODVS INTEGRANDI}\\[3pt]
+{\large FORMVLAS DIFFERENTIALES RATIONALES VNICAM VARIABILEM INVOLVENTES.}\\[3pt]
+{\small AVCTORE}\\[2pt]
+{\large\textit{L. Eulero.}}
+\end{center}
+
+\begin{center}\S\ 1.\end{center}
+
+\noindent Omnes formulae differentiales, quarum integrationem hic sum traditurus, continentur in hac forma generali $Xdx$, vbi $X$
+denotat functionem quamcunque rationalem ipsius $x$. Cum igitur omnis functio rationalis sit vel integra vel fracta, tractatio nostra
+esset bipartita constituenda, nisi integratio illis casibus, quibus $X$ est functio integra, nulla laboraret difficultate. Si enim
+$X$ huiusmodi est functio, denominatore, qui quidem variabilem $x$ complectatur, destituta, semper ad hanc formam reuocabitur, vt sit:
+\[ X=A+Bx+Cx^2+Dx^3+Ex^4+Fx^5\etc \]
+hocque casu erit
+\[ \int Xdx=\Delta+Ax+\tfrac12Bx^2+\tfrac13Cx^3+\tfrac14Dx^4+\tfrac15Ex^5+\etc \]
+vbi $\Delta$ constantem quamcunque denotat. Latius autem ratio huius integrationis patet, atque ad exponentes ipsius $x$ non solum
+integros affirmatiuos sed etiam negatiuos et fractos extenditur. Ita si $m$, $n$, $p$, $q$ etc.\ exponant numeros quoscunque siue
+integros siue fractos, siue positiuos siue negatiuos, fueritque
+\page[2]{4}
+\[ X=Ax^m+Bx^n+Cx^p+Dx^q\etc \]
+erit, vti sponte patet
+\[ \int Xdx=\frac{1}{m+1}Ax^{m+1}+\frac{1}{n+1}Bx^{n+1}+\frac{1}{p+1}Cx^{p+1}+\frac{1}{q+1}Dx^{q+1}\etc \]
+Quae cum sint iam fere triuialia, huic priori generi, quo $X$ est functio ipsius $x$ integra, amplius non immoror, sed ad functiones,
+quae forma exprimuntur fracta, progredior.
+
+\S. 2. Sit igitur $X$ functio quaecunque fracta ipsius $x$, numeratore ac denominatore contenta, atque semper in huiusmodi forma
+latissime patente continebitur:
+\[ X=\frac{A+Bx+Cx^2+Dx^3+Ex^4+\etc}{\alpha+\beta x+\gamma x^2+\delta x^3+\varepsilon x^4+\zeta x^5+\etc} \]
+De qua primum obserua, si $x$ in numeratore tot vel plures habeat dimensiones quam in denominatore, formulam ad aliam reuocari posse,
+in qua summa ipsius $x$ dimensio in numeratore minor sit quam in denominatore: quae reducta vti constat diuisione absoluitur, si enim
+sit
+\[ X=\frac{A+Bx+Cx^2+Dx^3+Ex^4}{\alpha+\beta x+\gamma x^2+\delta x^3}\text{ fiet} \]
+\[ X=\tfrac{E}{\delta}x+\frac{A+(B-\frac{E\alpha}{\delta})x+(C-\frac{E\beta}{\delta})x^2+(D-\frac{E\gamma}{\delta})\sic{x}}
+{\alpha+\beta x+\gamma x^2+\delta x^3} \]
+atque\note{In the last term of the numerator above read $x^3$.} vlterius resoluendo
+\[ X=\sic{\tfrac{E}{\delta}x\bigl(\tfrac{D}{\delta}-\tfrac{E\gamma}{\delta\delta}\bigr)+{}}
+\frac{\begin{aligned}[b]&A-\tfrac{D\alpha}{\delta}+\tfrac{E\alpha\gamma}{\delta\delta}\sic{)}
++\bigl(B-\tfrac{E\alpha}{\delta}-\tfrac{D\beta}{\delta}+\tfrac{E\beta\gamma}{\delta\delta}\bigr)x\\
+&\quad+\bigl(C-\tfrac{E\beta}{\delta}-\tfrac{D\gamma}{\delta}+\tfrac{E\gamma\gamma}{\delta\delta}\bigr)xx\end{aligned}}
+{\alpha+\beta x+\gamma x^2+\delta x^3} \]
+Cum\note{Read $\frac{E}{\delta}x+\frac{D}{\delta}-\frac{E\gamma}{\delta\delta}+{}$, as the next sentence has it; the closing bracket
+after $\frac{E\alpha\gamma}{\delta\delta}$ has no opening one. In the print the fraction line runs only under the second line of
+the numerator.} iam prioris partis $\frac{E}{\delta}x+\frac{D}{\delta}-\frac{E\gamma}{\delta\delta}$, si per $dx$
+\page[3]{5}multiplicetur, integratio sit obuia, tota difficultas ad integrationem partis posterioris, quae est vera forma fracta,
+reducitur. Ideoque cardo rei versatur in integratione huiusmodi formae $Xdx$, si fuerit:
+\[ X=\frac{A+Bx+Cx^2+Dx^3+Ex^4+\etc}{\alpha+\beta x+\gamma x^2+\delta x^3+\varepsilon x^4+\zeta x^5+\etc} \]
+vbi quidem summa potestas ipsius $x$ in numeratore minor sit, quam summa potestas ipsius $x$ in denominatore. Ex quo regulas sequentes
+tantum ad huiusmodi formulas sum relaturus.
+
+\S. 3. Si in denominatore terminus primus $\alpha$ vel aliquot termini initiales desint seu euanescant, integratio multum leuari atque
+ad casum faciliorem, quem postmodum tractabimus, reduci potest. Reductio autem in hoc constat, quod
+\sic{denominatur}\note{Read \emph{denominator}.} tum habeat vnum factorem cognitum, qui erit vel $x$, vel $x^2$, vel $x^3$, etc.\ prout
+vnus pluresue termini initiales denominatoris euanescant, ideoque poterit fractio proposita in duas alias fractiones resolvi, quarum
+altera, cum habeat potestatem ipsius $x$ simplicem pro denominatore, nullo negotio integratur, ita vt tantum altera remaneat, cuius
+integrale quaeratur. Sic si primus tantum terminus denominatoris desit, erit formula differentialis proposita huiusmodi.
+\[ \frac{A+Bx+Cx^2+Dx^3+Ex^4+\etc}{x(\alpha+\beta x+\gamma x^2+\delta x^3+\varepsilon x^4+\etc)}\,dx \]
+quae aequalis est his duabus iunctim sumtis
+\[ \frac{A}{\alpha x}\,dx+\frac{(B-\frac{A\beta}{\alpha}+(C-\frac{A\gamma}{\alpha})x+(D-\frac{A\delta}{\alpha})x^2
++(E-\frac{A\varepsilon}{\alpha})x^3\etc}{\alpha+\beta x+\gamma x^2+\delta x^3+\varepsilon x^4+\etc}\,dx \]
+\page[4]{6}quarum\note{The bracket opened before $B$ is not closed in the print.} prioris partis $\frac{Adx}{\alpha x}$ integrale est
+$\frac{A}{\alpha}lx$. posterioris vero partis integrale methodo deinceps tradenda reperiri debet.
+
+\S. 4. Si bini termini initiales denominatoris euanescant, formula differentialis erit huiusmodi.
+\[ \frac{A+Bx+Cx^2+Dx^3+Ex^4+\etc}{x^2(\alpha+\beta x+\gamma x^2+\delta x^3+\varepsilon x^4+\etc\supplied{)}}\cdot dx \]
+quae vt resoluatur in duas fractiones factores hos denominatoris pro denominatoribus habentes, ponatur ea aequalis his duabus
+fractionibus:
+\[ \frac{\fr a+\fr bx}{x^2}\,dx+\frac{\fr A+\fr Bx+\fr Cx^2+\fr Dx^3+\fr Ex^4+\etc}
+{\alpha+\beta x+\gamma x^2+\delta x^3+\varepsilon x^4+\etc}\,dx \]
+Addantur hae fractiones more consueto, ac denominator summae quidem sponte aequalis fiet denominatori fractionis propositae, numerator
+autem erit:
+\[ \left.\begin{aligned}\fr a\alpha&{}+\fr a\beta x+\fr a\gamma x^2+\fr a\delta x^3+\fr a\varepsilon x^4+\etc\\
+&{}+\fr b\alpha x+\fr b\beta x^2+\fr b\gamma x^3+\fr b\delta x^4+\etc\\
+&\phantom{{}+\fr b\alpha x}+\fr Ax^2+\fr Bx^3+\fr Cx^4+\etc\end{aligned}\right\}dx \]
+qui vt numeratori proposito aequalis fiat, termini singuli homologi aequentur vnde elicietur.
+\begin{align*}
+\fr a&=\tfrac{A}{\alpha}\\
+\fr b&=\tfrac{B}{\alpha}-\tfrac{\fr a\beta}{\alpha}=\tfrac{B}{\alpha}-\tfrac{A\beta}{\alpha^2}\\
+\fr A&=C-\tfrac{A\gamma}{\alpha}-\tfrac{B\beta}{\alpha}+\tfrac{A\beta^2}{\alpha^2}\\
+\fr B&=D-\tfrac{A\delta}{\alpha}-\tfrac{B\gamma}{\alpha}+\tfrac{A\beta\gamma}{\alpha^2}\\
+\fr C&=E-\tfrac{A\varepsilon}{\alpha}-\tfrac{B\delta}{\alpha}+\tfrac{A\beta\delta}{\alpha^2}\\
+&\etc
+\end{align*}
+\page[5]{7}His coefficientibus initio assumtis determinatis innotescent binae fractiones simpliciores, in quas proposita resoluitur; ac
+prioris quidem $\frac{\fr a+\fr bx}{xx}dx$ integrale est $=-\frac{\fr a}{x}+\fr blx$; ita vt integratio formulae propositae iam ad
+integrationem partis posterioris reducatur. Ceterum ex ipsa terminorum comparatione intelligitur non opus fuisse, vt numeratori
+fractionis prioris $\fr a+\fr bx$ plures quam duos terminos tribueremus; cum litterarum determinandarum numerus hoc modo cum numero
+aequationum congruat: vnicus autem terminus $\sic{\alpha}$\note{Read $\mathfrak a$.} ad hoc non suffecisset, eo quod si posuissemus $\fr b=0$, secundae aequationi
+$B=\fr a\beta$ ob $\fr a$ iam determinatum satisfieri non potuisset.
+
+\S. 5. Ponamus iam tres terminos initiales denominatoris formulae initio propositae abesse; ac formula differentialis integranda erit
+huiusmodi
+\[ \frac{A+Bx+Cx^2+Dx^3+Ex^4+\etc}{x^3(\alpha+\beta x+\gamma x^2+\delta x^3+\varepsilon x^4+\etc\supplied{)}}\cdot dx \]
+quae in duas fractiones huius formae resolui poterit:
+\[ \frac{\fr a+\fr bx+\fr cx^2}{x^3}\,dx+\frac{\fr A+\fr Bx+\fr Cx^2+\fr Dx^3+\etc}{\alpha+\beta x+\gamma x^2+\delta x^3+\etc}\,dx \]
+quarum summae denominator cum denominatore proposito congruit, numerator vero erit
+\begin{align*}
+\fr a\alpha&{}+\fr a\beta x+\fr a\gamma x^2+\fr a\delta x^3+\fr a\varepsilon x^4+\etc\\
+&{}+\fr b\alpha x+\fr b\beta x^2+\fr b\gamma x^3+\fr b\delta x^4+\etc\\
+&\phantom{{}+\fr b\alpha x}+\fr c\alpha x^2+\fr c\beta x^3+\fr c\gamma x^4+\etc\\
+&\phantom{{}+\fr b\alpha x+\fr c\alpha x^2}+\fr Ax^3+\fr Bx^4+\etc
+\end{align*}
+qui vt aequalis reddatur numeratori proposito debebit esse
+\page[6]{8}
+\begin{align*}
+\fr a&=\tfrac{A}{\alpha}\\
+\fr b&=\tfrac{B}{\alpha}-\tfrac{\fr a\beta}{\alpha}=\tfrac{B}{\alpha}-\tfrac{A\beta}{\alpha^2}\\
+\fr c&=\tfrac{C}{\alpha}-\tfrac{\fr a\gamma}{\alpha}-\tfrac{\fr b\beta}{\alpha}
+=\tfrac{C}{\alpha}-\tfrac{A\gamma}{\alpha^2}-\tfrac{B\beta}{\alpha^2}+\tfrac{A\beta^2}{\alpha^3}\\
+&\text{atque}\\
+\fr A&=D-\tfrac{A\delta}{\alpha}-\tfrac{B\gamma}{\alpha}+\tfrac{2A\beta\gamma}{\alpha^2}-\tfrac{C\beta}{\alpha}
++\tfrac{B\beta^2}{\alpha^2}-\tfrac{A\beta^3}{\alpha^3}\\
+\fr B&=E-\tfrac{A\varepsilon}{\alpha}-\tfrac{B\delta}{\alpha}+\tfrac{A\beta\delta}{\alpha^2}-\tfrac{C\gamma}{\alpha}
++\tfrac{A\gamma\gamma}{\alpha^2}+\tfrac{B\beta\gamma}{\alpha^2}-\tfrac{A\beta^2\gamma}{\alpha^3}\\
+&\etc
+\end{align*}
+Apparet igitur nec plures nec pauciores terminos pro numeratore fractionis prioris accipi oportuisse, quam tres; atque ex natura rei
+generaliter intelligitur pro numeratore prioris fractionis tot terminos assumi debere, quoad perveniatur ad exponentem ipsius $x$ vnitate
+minorem, quam continet exponens denominatoris, seu quod eodem redit, numerator tot terminos habere debet, quot vnitates continet exponens
+denominatoris.
+
+\S\ 6. Ex his iam satis patet modus, quemadmodum fractio differentialis, cuius denominator factorem habeat, qui sit potestas ipsius $x$,
+cuiusmodi est
+\[ \frac{A+Bx+Cx^2+Dx^3+Ex^4+\etc}{x^n(\alpha+\beta x+\gamma x^2+\delta x^3+\etc)}\,dx \]
+resolui debeat in binas alias fractiones, quarum denominatores sint hi bini factores seorsim sumti. Scilicet ea transmutabitur in
+huiusmodi binas formulas:
+\begin{multline*}
+\frac{\fr a+\fr bx+\fr cx^2+\fr dx^3\ldots\ldots+\fr nx^{n-1}}{x^n}\,dx\\
++\frac{\fr A+\fr Bx+\fr Cx^2+\fr Dx^3+\fr Ex^4+\etc}{\alpha+\beta x+\gamma x^2+\delta x^3+\varepsilon x^4+\etc}\,dx
+\end{multline*}
+\page[7]{9}habebuntque coefficientes assumti hos valores:
+\begin{align*}
+\fr a&=\tfrac{A}{\alpha}\\
+\fr b&=\tfrac{B}{\alpha}-\tfrac{\fr a\beta}{\alpha}\\
+\fr c&=\tfrac{C}{\alpha}-\tfrac{\fr a\gamma}{\alpha}-\tfrac{\fr b\beta}{\alpha}\\
+\fr d&=\tfrac{D}{\alpha}-\tfrac{\fr a\delta}{\alpha}-\tfrac{\fr b\gamma}{\alpha}-\tfrac{\fr c\beta}{\alpha}\\
+&\etc\\
+\fr A&=P-\fr n\beta-\fr m\gamma-\fr l\delta-\fr k\varepsilon-\etc\\
+\fr B&=Q-\fr n\gamma-\fr m\delta-\fr l\varepsilon-\fr k\zeta-\etc\\
+\fr C&=R-\fr n\delta-\fr m\varepsilon-\fr l\zeta-\fr k\eta-\etc\\
+&\etc
+\end{align*}
+vbi in numeratore proposito $A+Bx+Cx^2+\etc$ denotat $P$ coefficientem potestatis $x^n$, et $Q$ coefficientem potestatis $x^{n+1}$, et $R$
+coefficientem potestatis $x^{n+2}$, et ita porro. Hac ergo facta resolutione prioris fractionis integrale est in promtu per \S. 2, ita vt
+ad plenam integrationem supersit modus integrandi fractionem posteriorem. Hanc obrem tota difficultas huc redit, vt modus tradatur
+integrandi huiusmodi formulam
+\[ \frac{A+Bx+Cx^2+Dx^3+Ex^4+\etc}{\alpha+\beta x+\gamma x^2+\delta x^3+\varepsilon x^4+\etc}\cdot dx \]
+in cuius denominatore primus terminus $\alpha$ non sit $=0$.
+
+\S. 7. Casus simplicissimus, qui in hac forma continetur, erit, si in numeratore omnes termini, praeter primum, in denominatore vero omnes
+praeter duos primos euanescant, ita vt haec habeatur formula integranda:
+\[ \frac{A}{\alpha+\beta x}\,dx. \]
+\page[8]{10}Ponatur ea $=dy$; vt sit $dy=\frac{Adx}{\alpha+\beta x}$ erit $\frac{\beta dy}{A}=\frac{\beta dx}{\alpha+\beta x}$ quod cum sit
+differentiale ipsius $l(\alpha+\beta x)$ erit $\frac{\beta y}{A}=l(\alpha+\beta x)$, ideoque integrale quaesitum
+\[ \int\frac{A}{\alpha+\beta x}\,dx=y=\frac{A}{\beta}\,l(\alpha+\beta x) \]
+seu adiiciendo constantem $\int\frac{A}{\alpha+\beta x}=\frac{A}{\beta}\,l\frac{\alpha+\beta x}{\alpha}$. simili modo si numerator totus per
+$dx$ multiplicatus sit differentiale denominatoris, integratio facile per logarithmos expedietur. Si enim formula integranda sit:
+\[ \frac{\beta+2\gamma x+3\delta x^2+4\varepsilon x^3}{\alpha+\beta x+\gamma x^2+\delta x^3+\varepsilon x^4}\,dx \]
+integrale erit logarithmus denominatoris, scilicet $l(\alpha+\beta x+\gamma x^2+\delta x^3+\varepsilon x^4)$. Quodsi autem formula
+differentialis sit huiusmodi, vt numerator in $dx$ ductus sit multiplum quodpiam denominatoris, nempe:
+\[ dy=\frac{n\beta+2n\gamma x+3n\delta x^2+4n\varepsilon x^3}{\alpha+\beta x+\gamma x^2+\delta x^3+\varepsilon x^4}\,dx \]
+erit pariter per logarithmos integrale quaesitum
+\[ y=nl(\alpha+\beta x+\gamma x^2+\delta x^3+\varepsilon x^4). \]
+
+\S. 8. Deinde etiam alius casus est obuius, si denominator sit quaepiam potestas, ac numerator in $dx$ ductus sit differentiale radicis
+denominatoris, vel eius multiplum veluti si fuerit
+\[ dy=\frac{n\beta+2n\gamma x+3n\delta x^2+4n\varepsilon x^3}{(\alpha+\beta x+\gamma x^2+\delta x^3+\varepsilon x^4)^m}\,dx \]
+Ponatur breuitatis ergo denominatoris radix
+\[ \alpha+\beta x+\gamma x^2+\delta x^3+\varepsilon x^4=z \]
+erit $(\beta+2\gamma x+3\delta x^2+4\varepsilon x^3)dx=dz$ \page[9]{11}hincque habebitur $dy=\frac{ndz}{z^m}$, cuius integrale erit
+$y=-\frac{n}{(m-1)z^{m-1}}$ atque valore ipsius $z$ restituto prodibit integrale quaesitum
+\[ y=-\frac{n}{(m-1)(\alpha+\beta x+\gamma x^2+\delta x^3+\varepsilon x^4)^{m-1}} \]
+cui insuper pro arbitrio quantitatem constantem adiicere licet. Praeterea vero etiam vsu venire potest, vt integrale sit quantitas
+algebraica, etiamsi numerator non sit ita comparatus, vti in hoc casu assumsimus. Omnes autem hi casus vna formula comprehendi poterunt,
+si in genere huiusmodi functio
+\[ \frac{\fr A+\fr Bx+\fr Cx^2+\fr Dx^3+\etc}{(\alpha+\beta x+\gamma x^2+\delta x^3+\varepsilon x^4+\etc)^{m-1}} \]
+differentietur; cum enim differentiale huiusmodi habiturum sit formam:
+\[ \frac{A+Bx+Cx^2+Dx^3+\etc}{(\alpha+\beta x+\gamma x^2+\delta x^3+\varepsilon x^4+\etc)^m}\,dx \]
+huius formulae vicissim integrale habebitur.
+
+\S. 9. His casibus exceptis, nulla alia via ad huiusmodi formulas differentiales fractas integrandas patet, nisi vt denominator
+$\alpha+\beta x+\gamma x^2+\etc$ in suos factores simplices resoluatur, vbi quidem, cum non sit $\alpha=0$, pro $\alpha$ vnitas scribi
+potest, quod opus autem saepenumero maximis difficultatibus est obnoxium, quas tollere huius non est loci. Quanquam enim radicum
+inuestigatio, cum qua resolutio in factores congruit, adhuc non vltra aequationes quatuor dimensionum generatim est perducta, tamen
+\page[10]{12}in integrationum negotio merito nobis resolutionem aequationum quotcunque dimensionum concedi postulamus. Atque is formulae
+seu aequationis differentialis integrationem perfecte dedisse censendus est, qui eam ad resolutionem seu constructionem aequationis
+algebraicae reuocauerit. Quamobrem assumamus denominatoris propositi:
+\[ 1+\alpha x+\beta x^2+\gamma x^3+\delta x^4+\etc \]
+factores simplices, in quibus $x$ vnicam habeat dimensionem, esse hos:
+\[ (1+px)(1+qx)(1+rx)(1+sx)(1+tx)\etc \]
+quorum factorum numerus, vti constat, aequalis est maximae dimensioni ipsius $x$, quam habet in denominatore proposito. Praeterea vero
+manifestum est coefficientes $p$, $q$, $r$, $s$, etc.\ cum coefficientibus cognitis $\alpha$, $\beta$, $\gamma$, $\delta$, etc.\ ita esse
+connexos, vt sit
+\begin{align*}
+\alpha&=p+q+r+s+\etc&&=\text{summae singulorum}\\
+\beta&=pq+pr+ps+qr+\etc&&=\text{sum.\ factor.\ ex binis}\\
+\gamma&=pqr+pqs+qrs+\etc&&=\text{sum.\ factor.\ ex ternis}\\
+\delta&=pqrs+pqrt+\etc&&=\text{sum.\ factor.\ ex quat.}\\
+\varepsilon&=pqrst+\etc&&=\text{sum.\ factor.\ ex quinis}\\
+&\qquad\text{et ita porro.}
+\end{align*}
+Quamobrem has quantitates $p$, $q$, $r$, $s$ etc.\ tanquam datas ac determinatas per cognitas $\alpha$, $\beta$, $\gamma$, $\delta$, etc.\
+iure accipere licet.
+
+\S. 10. Hac posita denominatoris in factores resolutione, formula differentialis
+\[ \frac{A+Bx+Cx^2+Dx^3+\etc}{1+\alpha x+\beta x^2+\gamma x^3+\etc}\,dx \]
+abibit in hanc formam:
+\page[11]{13}
+\[ \frac{A+Bx+Cx^2+Dx^3+Ex^4+\etc}{(1+px)(1+qx)(1+rx)(1+sx)\etc}\cdot dx \]
+quae porro resolui poterit in fractiones totidem simplices, quot denominator continet factores, sintque haec fractiones simplices
+differentiales hae:
+\[ \frac{Pdx}{1+px}+\frac{Qdx}{1+qx}+\frac{Rdx}{1+rx}+\frac{Sdx}{1+sx}+\etc \]
+Patet enim his fractionibus addendis expressionem esse prodituram superiori similem; namque denominator summae sponte aequalis fiet
+denominatori oblato: numerator quidem illi non congruens orietur, verum tamen tot non prodibunt dimensiones ipsius $x$ in numeratore quam in
+denominatore; quamobrem litterae adhuc ignotae $P$, $Q$, $R$, $S$, etc.\ ita determinari poterunt vt numerator ipsi proposito congruat.
+Tot enim sunt litterae $P$, $Q$, $R$, etc.\ quot $x$ habet dimensiones in denominatore, totidem vero numerator continet terminos, ita vt
+haec operatio sufficiat ad omnes litteras $P$, $Q$, $R$, etc.\ determinandas. Ex hocque patet ratio, cur $x$ in numeratore pauciores habere
+debeat quam in denominatore; si enim totidem haberet vel plures, litterae assumtae $P$, $Q$, $R$, etc.\ non sufficerent ad numeratorem
+propositum producendum.
+
+\S. 11. Si ad valores litterarum $P$, $Q$, $R$, $S$ etc.\ inueniendos, omnes fractiones simplices actu addere, ac numeratorem resultantem
+cum numeratore proposito congruentem reddere velimus, poterimus quidem valores illarum litterarum $P$, $Q$, $R$, etc.\ omnium assignare,
+verum si numerus fractionum simplicium fuerit modicus tantum, labor fere fit insuperabilis. Eaedem autem aequationes multo facilius
+eruentur; si singulae fractiones simplices \page[12]{14}reiiciendo $dx$ per diuisionem in series conuertantur, quo facto prodibit summa omnium
+per seriem expressa:
+\begin{gather*}
++P-Ppx+Pp^2x^2-Pp^3x^3+Pp^4x^4-Pp^5x^5+\etc\\
++Q-Qqx+Qq^2x^2-Qq^3x^3+Qq^4x^4-Qq^5x^5+\etc\\
++R-Rrx+Rr^2x^2-Rr^3x^3+Rr^4x^4-Rr^5x^5+\etc\\
++S-Ssx+Ss^2x^2-Ss^3x^3+Ss^4x^4-Ss^5x^5+\etc\\
+\etc
+\end{gather*}
+Quarum summa cum aequalis esse debeat fractioni propositae reiecto pariter factore differentiali $dx$;
+\[ \frac{A+Bx+Cx^2+Dx^3+Ex^4+Fx^5+\etc}{1+\alpha x+\beta x^2+\gamma x^3+\delta x^4+\varepsilon x^5+\etc} \]
+conuertatur haec pariter per diuisionem in seriem infinitam, quae erit series recurrens;
+\[ \begin{array}{@{}l@{}r@{}r@{}r@{}l}
+A&{}-A\alpha x&{}+A\alpha^2x^2&{}-A\alpha^3x^3&{}+{}\\
+&{}+Bx&{}-B\alpha x^2&{}+B\alpha^2x^3&{}-{}\\
+&&{}-A\beta x^2&{}+2A\alpha\beta \sic{x^2}&{}-{}\\
+&&{}+Cx^2&{}-B\beta x^3&{}+{}\qquad\etc\\
+&&&{}-A\gamma x^3&{}+{}\\
+&&&{}-C\alpha x^3&{}+{}\\
+&&&{}+Dx^3&{}-{}\\
+&&&&{}-{}
+\end{array} \]
+Quod\note{In the third line read $2A\alpha\beta x^3$. The signs at the ends of the lines stand for the terms that follow.} si iam termini
+homologi inter se comparentur, atque inter se aequales reddantur, obtinebuntur sequentes aequationes:
+\begin{align*}
+&P+Q+R+S+\etc=A\\
+&Pp+Qq+Rr+Ss+\etc=A\alpha-B\\
+&Pp^2+Qq^2+Rr^2+Ss^2+\etc=A(\alpha^2-\beta)-B\alpha+C\\
+&Pp^3+Qq^3+Rr^3+Ss^3+\etc=A(\alpha^3-2\alpha\beta+\gamma)-B(\sic{\alpha\text{-}^2\beta})+C\alpha-D\\
+&\etc
+\end{align*}
+\page[13]{15}Harum\note{In the fourth equation read $B(\alpha^2-\beta)$: the exponent has slipped behind the sign.} aequationum, quarum numerus
+quidem est infinitus, capiantur tot, quot habentur litterae determinandae $P$, $Q$, $R$, etc.\ ex iisque earum valores more consueto
+definiantur.
+
+\S. 12. Calculus hac methodo instituendus fit autem admodum prolixus, si plures habeantur litterae determinandae: attamen si a
+simplicioribus ad magis composita progrediamur, per inductionem certam non difficulter deprehendetur, valores quaesitos sequenti modo
+expressum iri, vt sit:
+\begin{align*}
+P&=\frac{A-\frac1pB+\frac1{p^2}C-\frac1{p^3}D+\etc}{(1-\frac qp)(1-\frac rp)(1-\frac sp)(1-\frac tp)\etc}\\
+Q&=\frac{A-\frac1qB+\frac1{q^2}C-\frac1{q^3}D+\etc}{(1-\frac pq)(1-\frac rq)(1-\frac sq)(1-\frac tq)\etc}\\
+R&=\frac{A-\frac1rB+\frac1{r^2}C-\frac1{r^3}D+\etc}{(1-\frac pr)(1-\frac qr)(1-\frac sr)(1-\frac tr)\etc}\\
+S&=\frac{A-\frac1sB+\frac1{s^2}C-\frac1{s^3}D+\etc}{(1-\frac ps)(1-\frac qs)(1-\frac rs)(1-\frac ts)\etc}\\
+&\etc
+\end{align*}
+Inductio haec, qua valores litterarum $P$, $Q$, $R$, $S$ etc.\ eruimus, etsi est certissima, tamen non sine ingenti molestia, atque loco
+$\alpha$, $\beta$, $\gamma$, etc.\ suos valores per $p$, $q$, $r$, $s$ etc.\ expressos substituendo reperitur, quare cum non cuique liceat
+hunc calculum repetere alium modum faciliorem idem efficiendi proponamus, cuius simul in sequentibus amplior sit vsus.
+
+\page[14]{16}\S. 13. In hac methodo tantum ad vnicum factorem $1+px$ tanquam cognitum respicimus, atque sine respectu ad reliquos factores
+simplices determinabimus valorem litterae $P$ pro fractione simplici vna $\frac{Pdx}{1+px}$. Pari deinceps ratione, qua vna fractio simplex
+est inuenta reperientur reliquae omnes $\frac{Qdx}{1+qx}$, $\frac{Rdx}{1+rx}$ etc.\ quarum omnium summa aequetur formulae differentiali
+propositae. Discerpamus igitur formulam differentialem propositam
+\[ \frac{A+Bx+Cx^2+Dx^3+Ex^4+\etc}{1+\alpha x+\beta x^2+\gamma x^3+\delta x^4+\etc}\,dx \]
+in cuius numeratore pauciores inesse ponimus dimensiones ipsius $x$ quam in denominatore; discerpamus inquam hanc formulam in binas partes
+quarum altera sit $=\frac{Pdx}{1+px}$, alterius vero denominator erit quotus qui resultat, si ille denominator formulae propositae per
+$1+px$ diuidatur, id quod vtique fieri potest, cum $1+px$ sit factor illius denominatoris. Ponamus quotum ex hac diuisione oriundum esse
+$1+\fr ax+\fr bx^2+\fr cx^3+\fr dx^4+\etc$ in quo ergo maximus dimensionum numerus ipsius $x$ vnitate deficit ab illo, quem habet in
+denominatore primo
+\[ 1+\alpha x+\beta x^2+\gamma x^3+\delta x^4+\etc\text{:} \]
+Sit igitur altera pars praeter $\frac{Pdx}{1+px}$, in quam formula proposita resoluitur haec
+\[ \frac{\fr A+\fr Bx+\fr Cx^2+\fr Dx^3+\etc}{1+\fr ax+\fr bx^2+\fr cx^3+\fr dx^4+\etc}\,dx \]
+vbi ob eandem rationem in numeratore $x$ pauciores habere debet dimensiones quam in denominatore.
+
+\page[15]{17}\S. 14. Cum igitur summa harum duarum formularum
+\[ \frac{Pdx}{1+px}+\frac{\fr A+\fr Bx+\fr Cx^2+\fr Dx^3+\etc}{1+\fr ax+\fr bx^2+\fr cx^3+\fr dx^4\etc}\,dx \]
+aequalis esse debeat formulae propositae
+\[ \frac{A+Bx+Cx^2+Dx^3+Ex^4+\etc}{1+\alpha x+\beta x^2+\gamma x^3+\delta x^4+\varepsilon x^5+\etc}\,dx \]
+primum ob denominatores aequales habebitur
+\begin{align*}
+\alpha&=\fr a+p&\fr a&=\alpha-p\\
+\beta&=\fr b+\fr ap&\fr b&=\beta-\alpha p+p^2\\[-4pt]
+&&&\hspace{-3em}\etc\\[-4pt]
+\gamma&=\fr c+\fr bp&\fr c&=\gamma-\beta p+\alpha p^2-p^3\\
+\delta&=\fr d+\fr cp&\fr d&=\delta-\gamma p+\beta p^2-\alpha p^3+p^4\\
+&\etc&&\etc
+\end{align*}
+Vel cum formulae $1+\fr ax+\fr bx^2+\fr cx^3+\fr dx^4+\etc$ factores sint $(1+qx)(1+rx)(1+sx)\etc$ fiet $\fr a$ quantitatum
+\sic{$p$},\note{Read $q$.} $r$, $s$, etc.\ summa, $\fr b$ summa factorum ex binis, $\fr c$ summa factorum ex ternis, $\fr d$ ex quaternis et
+ita porro. Quamobrem valores litterarum $\fr a$, $\fr b$, $\fr c$, $\fr d$, etc.\ duplici modo cognoscuntur, primo scilicet ex coefficientibus
+$\alpha$, $\beta$, $\gamma$, $\delta$, etc.\ ac deinde etiam ex factoribus $(1+px)(1+qx)(1+rx)\etc$ in quos denominator
+$1+\alpha x+\beta x^2+\gamma x^3+\etc$ resoluitur. Quodsi ergo praeter primum factorem $1+px$ quem hic solum contemplamur, alii reliqui
+fuerint incogniti, priori modo, quo litteras $\fr a$, $\fr b$, $\fr c$, etc.\ determinauimus, vtendum erit.
+
+\S. 15. Cum iam per additionem more solito absolvendam denominator summae congruens prodeat cum de\page[16]{18}nominatore formulae propositae,
+superest vt numeratores identicos reddamus. Fiet itaque
+\[ \begin{array}{@{}l|l@{}}
+A=\fr A+P&\fr A=A-P\\
+B=\fr Ap+\fr B+\fr aP&\fr B=B-Ap+P(p-\fr a)\\
+C=\sic{B}p+\fr C+\fr bP&\fr C=C-Bp+Ap^2-P(p^2-\fr ap+\fr b)\\
+D=\fr Cp+\fr D+\fr cP&\fr D=D-Cp+Bp^2-Ap^3+P(p^3-\fr ap^2+\fr bp-\fr c)\\
+E=\fr Dp+\fr E+\fr dP&\fr E=E-Dp+Cp^2-Bp^3+Ap^4\\
+&\qquad{}-P(p^4-\fr ap^3+\fr bp^2-\fr cp+\fr d)\\
+\multicolumn{1}{c}{\etc}&\multicolumn{1}{c}{\etc}
+\end{array} \]
+Quoniam\note{In the third line read $\fr Bp$.} vero termini numeratoris $\fr A+\fr Bx+\fr Cx^2+\etc$ non in infinitum progrediuntur, sed ibi
+terminantur vbi exponens ipsius $x$ est vnitate minor, quam maximus exponens in denominatore, in litteris $\fr A$, $\fr B$, $\fr C$, $\fr D$,
+etc.\ tandem peruenietur ad euanescentem, postquam sequentes omnes euanescent; ac tum valorem ipsius $P$ definire licebit. Quo igitur valor
+ipsius $P$ generatim determinetur, ponamus successiue numeratorem $\fr A+\fr Bx+\fr Cx^2+\fr Dx^3+\etc$ nullo tum vnico, post duobus, tribus,
+quatuor etc.\ terminis tantum constare, eritque si
+\begin{align*}
+\fr A&=0;\ P=A\\
+\fr B&=0;\ P=\frac{Ap-B}{p-\fr a}\\
+\fr C&=0;\ P=\frac{Ap^2-Bp+C}{p^2\sic{\,\fr a\,}+\fr b}\\
+\fr D&=0;\ P=\frac{Ap^3-Bp^2+Cp-D}{p^3-\fr ap^2+\fr bp-\fr c}\\
+&\etc
+\end{align*}
+Hinc\note{In the denominator of the third fraction read $p^2-\fr ap+\fr b$; between $p^2$ and $\fr a$ and after $\fr a$ only specks are
+seen.} facile concluditur fore generaliter quotcunque affuerint dimensiones ipsius $x$;
+\[ P=\frac{A-\frac1pB+\frac1{p^2}C-\frac1{p^3}D+\frac1{p^4}E-\etc}{1-\frac1p\fr a+\frac1{p^2}\fr b-\frac1{p^3}\fr c+\frac1{p^4}\fr d-\etc} \]
+\page[17]{19}quae expressio perpetuo terminatur, si formula differentialis proposita finito terminorum numero constet.
+
+\S. 16. Numeratorem quidem huius fractionis, quam pro valore ipsius $P$ inuenimus apprime conuenit cum numeratore fractionis praecedenti
+modo \S. 12.\ pro eadem quantitate $P$ inventae. At denominatores a se inuicem discrepare videntur: re autem propius perpensa apparebit
+summum inter vtrosque esse consensum. Sumamus enim denominatorem priorem: $(1-\frac qp)(1-\frac rp)(1-\frac sp)(1-\frac tp)\etc$ atque
+patebit actuali multiplicatione eiusmodi prodituram esse expressionem:
+\[ 1-\tfrac{\fr P}{p}+\tfrac{\fr Q}{p^2}-\tfrac{\fr R}{p^3}+\tfrac{\fr S}{p^4}-\tfrac{\fr T}{p^5}+\etc \]
+in qua sit
+\begin{align*}
+\fr P&=\text{summae quantitatum $q$, $r$, $s$, $t$ etc.}\\
+\text{et }\fr Q&=\text{summae factorum ex binis}\\
+\fr R&=\text{summae factorum ex ternis}\\
+\fr S&=\text{summae factorum ex quaternis}\\
+&\etc
+\end{align*}
+Cum igitur expressio $1+\fr ax+\fr bx^2+\fr cx^3+\fr dx^4+\etc$ aequalis sit producto $(1+qx)(1+rx)(1+sx)(1+tx)\etc$ (\S. 14.) erit ob
+eandem rationem
+\begin{align*}
+\fr a&=\text{summae quantitatum $q$, $r$, $s$, $t$, etc.}\\
+\fr b&=\text{summae factorum ex binis}\\
+\fr c&=\text{summae factorum ex ternis}\\
+\fr d&=\text{summae factorum ex quaternis}\\
+&\etc
+\end{align*}
+Consequenter erit $\fr P=\fr a$; $\fr Q=\fr b$; $\fr R=\fr c$; $\fr S=\fr d$; etc.\ ideoque denominator prius inuentus
+\[ (1-\tfrac qp)(1-\tfrac rp)(1-\tfrac sp)(1-\tfrac tp)\etc \]
+transmutabitur in sequentem,
+\[ 1-\tfrac1p\fr a+\tfrac1{p^2}\fr b-\tfrac1{p^3}\fr c+\tfrac1{p^4}\fr d-\etc \]
+\page[18]{20}qui est ipse denominator modo posteriori erutus, qui adeo priori est aequalis.
+
+\sic{e}. 17.\note{Read \emph{\S. 17.}} Denominatorem hunc etiam poterimus exprimere per coefficientes $\alpha$, $\beta$, $\gamma$, $\delta$,
+etc.\ qui continentur in denominatore formulae differentialis propositae, eo quod supra \S. 14 per hos \sic{coefficentes} valores literarum
+$\fr a$, $\fr b$, $\fr c$, $\fr d$, $\fr e$ etc.\ determinauimus. In hoc autem negotio nosse oportebit, ex quot omnino terminis constet
+expressio $1-\frac1p\fr a+\frac1{p^2}\fr b-\frac1{p^3}\fr c+\etc$ Ponamus ergo eam constare ex
+\[ \begin{array}{@{}r|l@{}}
+\text{terminis}&\text{erit valor ipsius expressionis}\\
+1&1\\
+2&2-\frac1p\alpha\\
+3&3-\frac2p\alpha+\frac1{p^2}\beta\\
+4&4-\frac3p\alpha+\frac2{p^2}\beta-\frac1{p^3}\gamma\\
+5&5-\frac4p\alpha+\frac3{p^2}\beta-\frac2{p^3}\gamma+\frac1{p^4}\delta\\
+\vdots&\\
+n&n-\frac{(n-1)\alpha}{p}+\frac{(n-2)\beta}{p^2}-\frac{(n-3)\gamma}{p^3}+\frac{(n-4)\delta}{p^4}-\etc
+\end{array} \]
+Vbi numerus $n$ indicat quot sint termini in formula $1+\alpha x+\beta x^2+\gamma x^3+\delta x^4+\etc$ seu si forte qui termini desint, $n-1$
+dat maximum ipsius $x$ exponentem in denominatore formulae differentialis propositae. Cum autem $1+px$ sit factor huius expressionis, ea si
+loco $x$ ponatur $-\frac1p$ euadet $=0$, hoc est, erit
+\[ 0=1-\tfrac\alpha p+\tfrac\beta{p^2}-\tfrac\gamma{p^3}+\tfrac\delta{p^4}-\tfrac\varepsilon{p^5}+\etc \]
+quae ab illa $n$ vicibus subtracta relinquit hanc expressionem
+\[ \tfrac\alpha p-\tfrac{2\beta}{p^2}+\tfrac{3\gamma}{p^3}-\tfrac{4\delta}{p^4}+\tfrac{5\varepsilon}{p^5}-\etc \]
+\page[19]{21}quae ergo est tertia expressio eandem denominatorem pro fractione ipsi $P$ aequali suppeditans.
+
+\S. 18. Si ergo proposita fuerit formula differentialis
+\[ \frac{A+Bx+Cx^2+Dx^3+Ex^4+\etc}{1+\alpha x+\beta x^2+\gamma x^3+\delta x^4+\varepsilon x^5+\etc}\,dx \]
+in cuius numeratore $x$ pauciores habeat dimensiones, quam in denominatore; tum ea in tot formulas differentiales simplices logarithmicas
+resolui poterit, quot vnitates contineat maximus ipsius $x$ dimensionum numerus in denominatore. Ad quas inueniendas ponamus denominatorem
+esse productum ex his factoribus
+\[ (1+px)(1+qx)(1+rx)(1+sx)\etc \]
+atque \sic{vnusqnisque}\note{Read \emph{vnusquisque}.} factor vnam suppeditabit fractionem simplicem; nempe ex factore $1+px$ orietur formula
+differentialis $\frac{Pdx}{1+px}$, eritque
+\begin{gather*}
+P=\frac{A-\frac1pB+\frac1{p^2}C-\frac1{p^3}D+\frac1{p^4}E-\etc}{(\sic{-\frac qp})(1-\frac rp)(1-\frac sp)(1-\frac tp)\etc}\\
+\text{vel quod eodem redit}\\
+P=\frac{A-\frac1pB+\frac1{p^2}C-\frac1{p^3}D+\frac1{p^4}E-\etc}
+{\frac1p\alpha-\frac2{p^2}\beta+\frac3{p^3}\gamma-\frac4{p^4}\delta+\frac5{p^5}\varepsilon-\etc}
+\end{gather*}
+Simili\note{In the first of the two values read $(1-\frac qp)$.} autem modo, quo hic ex factore $1+px$ formulam differentialem
+$\frac{Pdx}{1+px}$ inuenimus, ex reliquis omnibus factoribus totidem formulae differentiales $\frac{Qdx}{1+qx}$, $\frac{Rdx}{1+rx}$,
+$\frac{Sdx}{1+sx}$ etc.\ reperientur. Quibus omnibus inuentis erit formulae propositae differentialis integrale quaesitum $=$
+\[ \tfrac Ppl(1+px)+\tfrac Qql(1+qx)+\tfrac Rrl(1+rx)+\tfrac Ssl\sic{)}1+sx)\etc \]
+\page[20]{22}tot\note{In the last term read $l(1+sx)$.} constans membris \sic{longarithmicis}, quot $x$ in denominatore formulae propositae
+habet dimensiones.
+
+\S. 19. Fieri autem nequit, vt horum membrorum vllum euanescat, seu vt vnquam fiat $P=0$, nisi in ipsa formula differentiali proposita
+communis diuisor numeratoris ac denominatoris existat. Quod vt clarius appareat ponamus numeratorem fractionis valorem ipsius $P$
+exhibentis $=\sic{v}$\note{Read $=0$.} hoc est $A-\frac1pB+\frac1{p^2}C-\frac1{p^3}D+\etc=0$. Haec autem expressio resultat ex numeratore
+formulae differentialis
+\[ A+Bx+Cx^2+Dx^3+\etc \]
+ponendo $-\frac1p$ loco $x$; quare cum haec postrema expressio fiat $=0$ posito $-\frac1p$ loco $x$, sequitur $x+\frac1p$ seu $1+px$ eius
+diuisorem esse; hocque casu quo $P=0$ necesse est, vt numerator et denominator formulae differentialis propositae communem habeant
+diuisorem. Contra autem facile euenire potest, vt valor ipsius $P$ in infinitum excrescat euanescente denominatore
+\[ (1-\tfrac qp)(1-\tfrac rp)(1-\tfrac sp)(1-\tfrac tp)\etc \]
+quod eueniet si inter reliquas litteras $q$, $r$, $s$, $t$, etc.\ vna pluresue reperiantur ipsi $p$ aequales. Ponamus esse $p=q$, seu
+denominatorem $1+\alpha x+\beta x^2+\etc$, duos habere factores aequales, tum in vtraque fractione $\frac{Pdx}{1+px}$ et $\frac{Qdx}{1+qx}$
+numerator in infinitum excrescet. Interim tamen integrale ipsum non erit infinitum, ob bina ista infinita se destruentia, sed finitum,
+atque adeo ad quantitatem algebraicam reducetur quantitas alias perpetuo a logarithmis pendens. Tradamus igitur modum illam integralis
+partem, quae a duobus factoribus aequalibus oritur
+\page[21]{23}definiendi, cum ea ex praecedentibus formulis infinitis difficulter colligi queat.
+
+\S. 20. Si igitur duo pluresue denominatoris factores interse fuerint aequales, eos a se inuicem disiungi non conuenit, sed integralis
+membrum, quod ex illis coniunctim nascitur, peculiari modo est inuestigandum. Sint igitur duo denominatoris factores $(1+px)^2$ aequales
+atque ponamus formulam differentialem propositam
+\[ \frac{A+Bx+Cx^2+Dx^3+Ex^4+\etc}{1+\alpha x+\beta x^2+\gamma x^3+\delta x^4+\varepsilon x^5+\etc}\,dx \]
+resolui in has duas partes
+\[ \frac{\fr Pdx+\fr Qxdx}{1+2px+ppxx}+\frac{\fr A+\fr Bx+\fr Cx^2+\etc}{1+\fr ax+\fr bx^2+\fr cx^3+\etc}\,dx \]
+erit primo vt per additionem denominator propositus proveniat
+\[ \begin{array}{@{}l|l@{}}
+\alpha=\fr a+2p&\fr a=\alpha-2p\\
+\beta=\fr b+2p\fr a+pp&\fr b=\beta-2\alpha p+3pp\\
+\gamma=\fr c+2p\fr b+pp\fr a&\fr c=\gamma-2\beta p+3\alpha pp-4p^3\\
+\delta=\fr d+2p\fr c+pp\fr b&\fr d=\delta-2\gamma p+3\beta pp-4\alpha p^3+5p^4
+\end{array} \]
+Deinde vt numerator propositus producatur esse oportebit
+\begin{align*}
+A&=\fr A+\fr P\\
+B&=\fr B+2\fr Ap+\fr Q+\fr P\fr a\\
+C&=\fr C+2\fr Bp+\fr App+\fr Q\fr a+\fr P\fr b\\
+D&=\fr D+2\fr Cp+\fr Bpp+\fr Q\fr b+\fr P\fr c\\
+E&=\fr E+2\fr Dp+\fr Cpp+\fr Q\fr c+\fr P\fr d\\
+&\etc
+\end{align*}
+Ex his aequationibus vicissim elicientur valores litterarum $\fr A$, $\fr B$, $\fr C$, $\fr D$, etc.\ sequentes.
+\page[22]{24}
+\begin{align*}
+\fr A&=A-\fr P\\
+\fr B&=B-2Ap+\fr P(2p-\fr a)-\fr Q\\
+\fr C&=C-2Bp+3App-\fr P(3p^2-2\fr ap+\fr b)+\fr Q(2p-\fr a)\\
+\fr D&=D-2Cp+3Bpp-4Ap^3+\fr P(4p^3-3\fr ap^2+2\fr bp-\fr c)-\fr Q(3pp-2\fr ap+\fr b)\\
+&\etc
+\end{align*}
+Hae aequationes eousque sunt continuandae, donec in expressione $\fr A+\fr Bx+\fr Cx^2+\etc$ quae finito constat terminorum numero, ad finem
+perueniatur; tum enim ob sequentes valores in serie litterarum $\fr A$, $\fr B$, $\fr C$, etc.\ euanescentes statim occurrent duae
+aequationes ex quibus coefficientes $\fr P$ et $\fr Q$ determinari poterunt.
+
+\S. 21. Si ordine progrediamur, ac primo $\fr A$ et $\fr B$, deinde $\fr B$ et $\fr C$, tum $\fr C$ et $\fr D$ etc.\ euanescentes ponamus, tum
+pro casibus particularibus valores litterarum $\fr P$ et $\fr Q$ inuenimus, ex earum autem formis difficulter generales expressiones
+colligentur. Interim tamen alio modo satis concinne valores ipsarum $\fr P$ et $\fr Q$ determinari poterunt: Ponatur
+\[ \frac{A-\frac1pB+\frac1{p^2}C-\frac1{p^3}D+\etc}{\frac1p-\frac1{p^2}\fr a+\frac1{p^3}\fr b-\frac1{p^4}\fr c+\etc}=V \]
+erit $V$ functio ipsius $p$ et quantitatum cognitarum $A$, $B$, $C$, etc.\ et $\fr a$, $\fr b$, $\fr c$, $\fr d$, etc. Quodsi ergo quantitas
+haec $V$ differentietur ponendo tantum $p$ variabili fiet $\frac{dV}{dp}$ quantitas algebraica eaque cognita. Iam dico valores ipsarum
+$\fr P$ et $\fr Q$ ita definiri vt sit
+\[ \fr P=\frac{dV}{dp}\text{ et }\fr Q=\frac{pp}{dp}\,d\cdot\frac Vp=\frac{pdV}{dp}-V \]
+Ad quas expressiones demonstrandas, notari debet cum in serie litterarum $\fr A$, $\fr B$, $\fr C$, $\fr D$, etc.\ ad euanescentes
+lit\page[23]{25}teras fuerit peruentum, tum binas eiusmodi prodituras esse aequationes.
+\begin{gather*}
+\begin{aligned}
+&nAp^{n-1}-(n-1)Bp^{n-2}+(n-2)Cp^{n-3}-(n-3)Dp^{n-4}+\etc\\
+&=\fr P(np^{n-1}-(n-1)\fr ap^{n-2}+(n-2)\fr bp^{n-3}-(n-3)\fr cp^{n-4}+\etc)\\
+&-\fr Q\sic{(}n-1)p^{n-2}-(n-2)\sic{p^{n-3}}+(n-3)\fr bp^{n-4}-(n-4)\fr cp^{n-5}+\etc)
+\end{aligned}\\
+\text{et}\\
+\begin{aligned}
+&(n+1)Ap^n-nBp^{n-1}+(n-1)Cp^{n-2}-(n-2)Dp^{n-3}+\etc\\
+&=\fr P((n+1)p^n-n\fr ap^{n-1}+(n-1)\fr bp^{n-2}-(n-2)\fr cp^{n-3}+\etc)\\
+&-\fr Q(np^{n-1}-(n-1)\fr ap^{n-2}+(n-2)\fr bp^{n-3}-(n-3)\fr cp^{n-4}+\etc)
+\end{aligned}
+\end{gather*}
+Ponatur\note{In the third line above read $-\fr Q((n-1)p^{n-2}-(n-2)\fr ap^{n-3}+\etc$} iam:
+\begin{align*}
+Ap^n-Bp^{n-1}+Cp^{n-2}-Dp^{n-3}+\etc&=M\\
+p^{n-1}-\fr ap^{n-2}+\fr bp^{n-3}-\sic{2}p^{n-4}+\etc&=N
+\end{align*}
+atque\note{For the 2 read $\fr c$.} binae illae aequationes transibunt in has
+\begin{align*}
+\frac{dM}{dp}&=\frac{\fr Pd.Np}{dp}-\frac{\fr QdN}{dp}\\
+\frac{d.Mp}{\sic{e}p}&=\frac{\fr Pd.Np^2}{dp}-\frac{\fr Qd.Np}{dp}
+\end{align*}
+ex\note{For $ep$ read $dp$.} quibus elicitur:
+\begin{align*}
+\fr Q&=\frac{\fr PNdp+\fr PpdN-dM}{dN}\text{ et}\\
+\fr Q&=\frac{2\fr PNpdp+\fr Pp^2dN-Mdp-pdM}{Ndp+pdN}
+\end{align*}
+Atque ex harum comparatione oritur
+\begin{align*}
+\fr P&=\frac{NdM-MdN}{N^2dp}=\frac1{dp}\,d.\frac MN\\
+\fr Q&=-\frac MN+\frac{p(NdM-MdN)}{N^2dp}=-\frac MN+\frac p{dp}\,d.\frac MN
+\end{align*}
+Ponatur iam $\frac MN=V$ vt sit
+\[ V=\frac{Ap^n-Bp^{n-1}+Cp^{n-2}-Dp^{n-3}+\etc}{p^{n-1}-\fr ap^{n-2}+\fr bp^{n-3}-\fr cp^{n-4}+\etc} \]
+erit si numerator et denominator per $p^n$ diuidatur, prorsus vt ante assumsimus
+\page[24]{26}
+\[ V=\frac{A-\frac1pB+\frac1{p^2}C-\frac1{p^3}D+\etc}{\frac1p-\frac1{p^2}\fr a+\frac1{p^3}\fr b-\frac1{p^4}\fr c+\etc} \]
+Hocque adeo valore ipsius $V$ assumto habebimus:
+\[ \fr P=\frac{dV}{dp}\text{ et }\fr Q=\frac{pdV}{dp}-V\text{ seu }\fr P=\frac p{dp}\cdot\frac{dV}p\ \ \fr Q=\frac{pp}{dp}\,d.\frac Vp. \]
+
+\S. 22. Simili modo si formulae propositae
+\[ \frac{A+Bx+Cx^2+Dx^3+Ex^4+\etc}{1+\alpha x+\beta x^2+\gamma x^3+\delta x^4+\varepsilon x^5+\etc}\,dx \]
+denominator habeat tres factores simplices aequales, ita vt sit diuisibilis per $(1+px)^3$, tum resolutio in duas istiusmodi partes fieri
+debet
+\[ \frac{\fr Pdx+\fr Qxdx+\fr Rx^2dx}{1+3px+3p^2x^2+p^3x^3}+\frac{\fr A+\fr Bx+\etc}{1+\fr ax+\fr bx^2+\etc}\,dx \]
+vt iam summae denominator cum proposito congruat, oportebit esse
+\begin{align*}
+\fr a&=\alpha-3p\\
+\fr b&=\beta-3\alpha p+6pp\\
+\fr c&=\gamma-3\beta p+6\alpha pp-10p^3\\
+\fr d&=\delta-3\gamma p+6\beta pp-10\alpha p^3+15p^4\\
+&\etc
+\end{align*}
+Numeratorum autem identitas dabit has aequationes:
+\begin{align*}
+A&=\fr A+\fr P\\
+B&=\fr B+3\fr Ap+\fr Q+\fr P\fr a\\
+C&=\fr C+3\fr Bp+3\fr Ap^2+\fr R+\fr Q\fr a+\fr P\fr b\\
+D&=\fr D+3\fr Cp+3\fr Bp^2+\fr Ap^3+\fr R\fr a+\fr Q\fr b+\fr P\fr c\\
+E&=\fr E+3\fr Dp+3\fr Cp^2+\fr Bp^3+\fr R\fr b+\fr Q\fr c+\fr P\fr d\\
+&\etc
+\end{align*}
+\page[25]{27}Hincque vicissim sequentes valores pro litteris $\fr A$, $\fr B$, $\fr C$, $\fr D$, etc.\ eliciuntur.
+\begin{align*}
+\fr A&=A-\fr P\\
+\fr B&=B-3Ap+\fr P(3p-\fr a)-\fr Q\\
+\fr C&=C-3Bp+6Ap^2-\fr P(6pp-3\fr ap+\fr b)+\fr Q(3p-\fr a)-\fr R\\
+\fr D&=D-3Cp+6Bp^2-10Ap^3+\fr P(10p^3-6\fr ap^2+3\fr bp-\fr c)\\
+&\qquad-\fr Q(6pp-3\fr ap+\fr b)+\fr R(3p-\fr a)\\
+&\etc
+\end{align*}
+Ponatur iam vt ante fecimus:
+\begin{gather*}
+Ap^n-Bp^{n-1}+Cp^{n-2}-Dp^{n-3}+\etc=M\\
+\text{et}\\
+p^{n-2}-\fr ap^{n-3}+\fr bp^{n-4}-\fr cp^{n-5}+\etc=N
+\end{gather*}
+erit vbi ad valores euanescentes peruenitur
+\begin{gather*}
+ddM-\fr Pdd.Np^2+\fr Qdd.Np-\fr RddN=0\\
+dd.Mp-\fr Pdd.Np^3+\fr Qdd.Np^2-\fr Rdd.Np=0\\
+dd.Mp^2-\fr Pdd.Np^4+\fr Qdd.Np^3-\fr Rdd.Np^2=0
+\end{gather*}
+posito in duplici differentiatione $dp$ constante. Quod si iam ponatur $\frac MN=V$ ita vt sit
+\[ V=\frac{A-\frac1pB+\frac{\sic{C}}{p^2}C-\frac1{p^3}D+\etc}{\frac1{pp}-\frac{\fr a}{p^3}+\frac{\fr b}{p^4}-\frac{\fr c}{p^5}+\etc} \]
+reperientur\note{Read $\frac1{p^2}C$.} sequentes valores pro $\fr P$, $\fr Q$ et $\fr R$.
+\begin{align*}
+\fr P&=\frac{ddV}{2dp^2}=\frac p{2dp^2}\cdot\frac{ddV}p\\
+\fr Q&=\frac{pddV}{dp^2}-\frac{dV}{dp}=\frac{pp}{dp^2}\cdot d\cdot\frac{dV}p\\
+\fr R&=\frac{ppddV}{2dp^2}-\frac{pdV}{dp}+V=\frac{p^3}{2dp^2}\cdot dd\cdot\frac Vp.
+\end{align*}
+
+\S. 23. Haec iam sufficiunt ad legem cognoscendam cuius beneficio resolutio formulae propositae in duas partes \page[26]{28}absolui debeat, si
+denominator quotcunque habeat factores simplices aequales. Quae lex vt facilius perspiciatur repetamus \sic{breuitur},\note{Read
+\emph{breuiter}.} quae hactenus sunt tradita. Sitque proposita haec formula
+\[ \frac{A+Bx+Cx^2+Dx^3+Ex^4+\etc}{1+\alpha x+\beta x^2+\gamma x^3+\delta x^4+\varepsilon x^5+\etc}\,dx \]
+cuius integrale requiritur in cuius numeratore $x$ pauciores habeat dimensiones quam in denominatore; sitque denominatoris factor aliquis
+$1+px$. Quod si iam hic factor $1+px$ alium non habeat sui aequalem, ex ipso integralis quaesiti pars reperietur $\int\frac{\fr Pdx}{1+px}$,
+in quo coefficiens $\fr P$ ita determinabitur. Diuidatur primo denominator $1+\alpha x+\beta x^2+\gamma x^3+\etc$ per $1+px$ sitque quotus
+$=1+\fr ax+\fr bx^2+\fr cx^3+\etc$ Tum ponatur
+\[ \frac{A-\frac1pB+\frac1{p^2}C-\frac1{p^3}D+\etc}{1-\frac1p\fr a+\frac1{p^2}\fr b-\frac1{p^3}\fr c+\etc}=V \]
+eritque $\fr P=p\cdot\frac Vp$, atque integrale ex factore $1+px$ ortum erit
+\[ p\cdot\frac Vp\int\frac{dx}{1+px}=\frac Vp\,l(1+px) \]
+hocque modo ex singulis denominatoris factoribus simplicibus respondentes integralis partes eruantur, quae simul sumtae totum integrale
+quaesitum praebebunt.
+
+\S. 24. Quod si autem denominator duos factores simplices habeat aequales, seu $(1+px)^2$ factor fuerit denominatoris, tum ex hoc factore
+quadrato integralis pars inueniri debet, quae erit huiusmodi $\int\frac{\fr Pdx+\fr Qxdx}{(1+px)^2}$; in qua coefficientes $\fr P$ et $\fr Q$
+hoc modo reperientur. Diuidatur \page[27]{29}denominator $1+\alpha x+\beta x^2+\etc$ per $(1+px)^2$ sitque quotus
+$=1+\fr ax+\fr bx^2+\fr cx^3+\etc$ Tum ponatur
+\[ \frac{A-\frac1pB+\frac1{p^2}C-\frac1{p^3}D+\etc}{\frac1p-\frac1{p^2}\fr a+\frac1{p^3}\fr b-\frac1{p^4}\fr c+\etc}=V \]
+erit $V$ functio ipsius $p$ quae differentietur more consueto ponendo tantum $p$ variabile, fietque
+\begin{align*}
+\fr P&=\frac p{1dp}\cdot\frac{dV}p\\
+\fr Q&=\frac{pp}{1dp}\cdot d\cdot\frac Vp
+\end{align*}
+Atque integrale ex factore $(1+px)^2$ oriundum erit
+\begin{gather*}
+\frac p{1dp}\,d\frac Vp\int\frac{dx}{1+px}+p\cdot\frac V{pp}\int\frac{dx}{(1+px)^2}\\
+\text{seu }\frac1{1dp}\,d\cdot\frac Vp\,l(1+px)-\frac V{pp}\cdot\frac1{1+px}.
+\end{gather*}
+
+\S. 25. Habeat denominator tres factores simplices aequales, seu sit $(1+px)^3$ eius diuisor; tum ex hoc toto factore quaeratur integralis
+pars, quae sit
+\[ \int\frac{\fr Pdx+\fr Qxdx+\fr Rx^2dx}{(1+px)^3}. \]
+Coefficientes autem $\fr P$, $\fr Q$, et $\fr R$ hoc modo definientur. Diuidatur denominator $1+\alpha x+\beta x^2+\gamma x^3+\etc$ per
+$(1+px)^3$ sitque quotus $1+\fr ax+\fr bx^2+\fr cx^3+\etc$ Tum ponatur
+\[ \frac{A-\frac1pB+\frac1{pp}C-\frac1{p^3}D+\etc}{\frac1{p^2}-\frac1{p^3}\fr a+\frac1{p^4}\fr b-\frac1{p^5}\fr c+\etc}=V \]
+ex hoc ipsius $V$ valore cognito erit
+\begin{align*}
+\fr P&=\frac p{1.2dp^2}\cdot\frac{ddV}p\\
+\fr Q&=\frac{2p^2}{1.2dp^2}\cdot d\cdot\frac{dV}p\\
+\fr R&=\frac{p^3}{1.2dp^2}\cdot dd\cdot\frac Vp
+\end{align*}
+\page[28]{30}Atque integralis quaesiti membrum ex factore hoc $(1+px)^3$ oriundum erit:
+\begin{gather*}
+\frac p{1.2dp^2}\,dd.\frac Vp\int\frac{dx}{1+px}+\frac p{1dp}.d.\frac V{p^2}\int\frac{dx}{(1+px)^2}+p.\frac V{p^3}\int\frac{dx}{(1+px)^3}\\
+\text{seu}\\
+\frac{dd.\frac Vp}{1.2dp^2}\,l(1+px)-\frac{d.\frac V{p^2}}{1dp}\cdot\frac1{1+px}-\frac V{p^3}\cdot\frac1{2(1+px)^2}
+\end{gather*}
+
+\S. 26. Habeat denominator formulae differentialis propositae quatuor factores simplices inter se aequales, ita vt $(1+px)^4$ sit eius
+diuisor, tum ex toto hoc factore quaeratur integralis pars
+\[ \int\frac{\fr Pdx+\fr Qxdx+\fr Rx^2dx+\fr Sx^3dx}{(1+px)^4} \]
+vbi coefficientes $\fr P$, $\fr Q$, $\fr R$, et $\fr S$ hoc modo determinabuntur. Diuidatur denominator propositus
+$1+\alpha x+\beta x^2+\gamma x^3+\etc$ per $(1+px)^4$ sitque quotus $1+\fr ax+\fr bx^2+\fr cx^3+\etc$ Tum ponatur
+\[ \frac{A-\frac1pB+\frac1{p^2}C-\frac1{p^3}D+\etc}{\frac1{p^3}-\frac1{p^4}\fr a+\frac1{p^5}\fr b-\frac1{p^6}\fr c+\etc}=V \]
+Atque ex hoc ipsius $V$ valore cognito erit
+\begin{align*}
+\fr P&=\frac p{1.2.3dp^3}\cdot\frac{d^3V}p\\
+\fr Q&=\frac{3p^2}{1.2.3dp^3}\,d.\frac{ddV}p\\
+\fr R&=\frac{3p^3}{1.2.3dp^3}\,dd.\frac{dV}p\\
+\fr S&=\frac{p^4}{1.2.3dp^3}\,d^3.\frac Vp
+\end{align*}
+Hinc integralis membrum ex factore $(1+px)^4$ oriundum erit:
+\begin{gather*}
+\frac p{1.2.3dp^3}\,d^3.\frac Vp\int\frac{dx}{1+px}+\frac p{1.2dp^2}\,d^2.\frac V{pp}\int\frac{dx}{(1+px)^2}\\
+{}+\frac p{1dp}\,d.\frac V{p^3}\cdot\int\frac{dx}{(1+px)^3}+p.\frac V{p^4}\int\frac{dx}{(1+px)^4}.
+\end{gather*}
+
+\page[29]{31}\S. 27. Perspicitur hinc duplex lex, altera quam valores coefficientium assumtorum $\fr P$, $\fr Q$, $\fr R$, etc.\ inter se
+tenent, altera vero, quam formulae integrales ipsae obseruant; atque ex vtraque integralis quaesiti membrum id poterit definiri quod oritur
+ex potestate quacunque factoris cuiuspiam simplicis $1+px$. Sufficit autem alteram tantum legem notasse, cum altera ex altera sequatur; ac
+posterior quidem non solum facilior videtur, verum etiam maiorem praestat vtilitatem, cum ex ea statim integrale formari queat. Probe autem
+cauendum est ne vera variabilis $x$ cum variabili assumtitia $p$ confundatur; nam in formula differentiali proposita vnica inest variabilis
+$x$, praeter quam omnes reliquae quantitates non excepta $p$ sunt constantes et in integratione qua tales tractantur: quando vero
+coefficientes per se quidem constantes inuestigantur, tum vera variabilis $x$ non amplius in computum ducitur; sed inuestigatio per meras
+constantes absoluitur. In hoc autem opere ingens nanciscimur subsidium ad coefficientes determinandos ope differentiationis, vbi
+quantitatem $V$ tanquam functionem variabilis $p$ consideramus, eamque differentiamus semel, bis pluriesue ponendo $dp$ constans. Est adeo
+haec differentiatio tantum operatio subsidiaria, quae ad coefficientes indagandos suscipitur; qui, quam primum fuerint inuenti, tum rursus
+quantitas $p$ tanquam constans tractatur; et integrale more consueto expressum exhibetur.
+
+\S. 28. Vnicam difficultatem, quae saepenumero maximam molestiam parere posset, hic adhuc remouere possumus, quo ipso calculus mirum in
+modum contrahetur. \page[30]{32}Haec autem difficultas versatur in inuentione seriei
+$1+\fr ax+\fr bx^2+\fr c\sic{x^2}+\fr d\sic{x^3}+\etc$\note{Read $\fr cx^3+\fr dx^4$.} quae resultat si denominator
+$1+\alpha x+\beta x^2+\gamma x^3+\etc$ vel per $1+px$ vel per $(1+px)^2$ vel per $(1+px)^3$ vel etc.\ diuidatur. Facilior igitur calculus
+reddetur si pro quouis casu in valore ipsius $V$ loco litterarum $\fr a$, $\fr b$, $\fr c$, etc.\ earum valores per $\alpha$, $\beta$,
+$\gamma$, etc.\ substituamus, qui cum sint sponte cogniti inuentione litterarum $\fr a$, $\fr b$, $\fr c$, $\fr d$, etc.\ supersedere
+poterimus. Casu igitur primo \S. 23.\ pertractato, quo denominator $1+\alpha x+\beta x^2+\gamma x^3+\etc$ semel tantum diuisorem $1+px$
+admittit, erit:
+\[ V=\frac{A-\frac1pB+\frac1{p^2}C-\frac1{p^3}D+\etc}{\frac\alpha p-\frac{2\beta}{p^2}\sic{{}-{}}\frac{3\gamma}{p^3}\sic{{}+{}}
+\frac{4\delta}{p^4}-\etc}\qquad(\S.\ 18.) \]
+quae\note{In the denominator read $+\frac{3\gamma}{p^3}-\frac{4\delta}{p^4}+\etc$, as in \S. 18.} operatio, vt adhuc breuius absolui queat,
+ponatur in formula differentiali proposita
+\[ \frac{A+Bx+Cx^2+Dx^3+Ex^4+\etc}{1+\alpha x+\beta x^2+\gamma x^3+\delta x^4+\varepsilon x^5+\etc}\,dx \]
+numerator $A+Bx+Cx^2+Dx^3+\etc=P$ et denomin: $1+\alpha x+\beta x^2+\gamma x^3+\etc=Q$ erit $V=\frac{Ppdx}{dQ}$ posito $-\frac1p$ loco $x$;
+quo facto obtinebit $V$ eum ipsum valorem per $p$ expressum, qui ipsi conuenit pro casu, quo $1+px$ est factor denominatoris $Q$; ex hocque
+factore integralis quaesiti pars oritur haec
+\[ \frac Vp\int\frac{pdx}{1+px} \]
+
+\S. 29. Si denominator $Q$ factorem habeat $(1+px)^2$ tum sumatur $V=\frac{1.2Pp^3dx^2}{ddQ}$\note{A slip of Euler's own. This has the
+right value for the root itself, but not as a function of $p$ to be differentiated, which is what is then asked: $ddQ$ taken at
+$x=-\frac1p$ with $p$ free is not $2p^2$ times the quotient $Q:(1+px)^2$. With $P=1$, $Q=(1+x)^2(1+2x)$ the rule gives $-\frac8{1+x}$ for
+the member with the simple denominator, whereas the true one is $-\frac2{1+x}$. The same holds for the values with $d^3Q$, $d^4Q$ below and
+with $d^nQ$ in \S. 30. The other form given there, with $\frac{(1+px)^n}{Q}$ worked out as a quotient before $x=-\frac1p$ is put, is
+right, and it alone is used in the example of \S. 31.} ponendo in differentiatione ipsius $Q$ $x$ variabile et $dx$ constans, tumque loco
+$x$ scribendo $-\frac1p$, quo facto $V$ fiet functio ipsius $p$, quae proin \page[31]{33}posita hac $p$ variabili differentiari poterit.
+Erit autem integralis quaesiti membrum ex factore $(1+px)^2$ oriundum:
+\[ \frac{d.\frac Vp}{1dp}\int\frac{pdx}{1+px}+\frac V{p^2}\int\frac{pdx}{(1+px)^2}. \]
+Sin denominator $Q$ factorem habeat $(1+px)^3$ tum sumatur $V=\frac{1.2.3Pp^5dx^3}{d^3Q}$; vbi primo in differentiatione ipsius
+$Q=1+\alpha x+\beta x^2+\gamma x^3+\etc$ ponatur $x$ variabile et in sequentibus differentiationibus $dx$ constans; tum fiat $x=-\frac1p$, vt
+prodeat $V$ functio ipsius $p$ deinceps differentianda posito $p$ variabili. Atque integralis quaesiti pars ex factore $(1+px)^3$ oriunda
+erit
+\[ \frac{dd.\frac Vp}{1.2dp^2}\int\frac{pdx}{1+px}+\frac{d.\frac V{p^2}}{1dp}\int\frac{pdx}{(1+px)^2}+\frac V{p^3}\int\frac{pdx}{(1+px)^3}. \]
+Si denominator $Q$ factorem habeat $(1+px)^4$ tum sumatur $V=\frac{1.2.3.4Pp^7dx^4}{d^4Q}$ et seruatis iisdem circa differentiationes
+legibus erit integralis portio ex denominatoris factore $(1+px)^4$ oriunda $=$
+\[ \frac{d^3.\frac Vp}{1.2.3dp^3}\int\frac{pdx}{1+px}+\frac{d^2.\frac V{pp}}{1.2dp^2}\int\frac{pdx}{(1+px)^2}
++\frac{d.\frac V{p^3}}{1dp}\int\frac{pdx}{(1+px)^3}+\frac V{p^4}\int\frac{pdx}{(1+px)^4} \]
+sicque vlterius, quousque libuerit, progredi licebit.
+
+\S. 30. Generatim igitur, quae hactenus sunt tradita huc redeunt. Si proposita sit formula differentialis rationalis
+\[ \frac{A+Bx+Cx^2+Dx^3+Ex^4+\etc}{1+\alpha x+\beta x^2+\gamma x^3+\delta x^4+\varepsilon x^5+\etc}\,dx \]
+\page[32]{34}in qua variabilis $x$ pauciores habeat dimensiones in numeratore quam in denominatore huiusque integrale quaeratur: dico
+integrale ex tot compositum fore partibus, quot denominator contineat factores simplices a se inuicem diversos. Atque ex quolibet factore
+denominatoris simplici eiusque potentia quacunque pars integralis quaesiti sequenti modo inuestigatur. Sit
+\[ (1+px)^n\text{ factor seu diuisor denominatoris} \]
+Atque ponatur breuitatis gratia:
+\begin{align*}
+\text{numerator }&A+Bx+Cx^2+Dx^3+\etc=P\\
+\text{denominat.\ }&1+\alpha x+\beta x^2+\gamma x^3+\etc=Q
+\end{align*}
+Tum continuo differentiando denominatorem $Q$, posito $x$ variabili et $dx$ constanti, capiatur
+\[ V=\frac{Pp^{2n-1}dx^n}{d^nQ}\text{ vel quodidem est }V=\frac{Pp^{n-1}(1+px)^n}{1.2.3\ldots.n.Q} \]
+ac fiat postea $x=-\frac1p$, vt exeat ex hac expressione $x$, maneatque $V$ functio ipsius $p$ et constantium; quae deinceps differentietur
+ponendo $p$ variabile et $dp$ constans. Quo facto ex factore $(1+px)^n$ nascetur integralis quaesiti ista pars:
+\begin{gather*}
+\frac{nd^{n-1}.\frac Vp}{dp^{n-1}}\int\frac{pdx}{1+px}+\frac{n(n-1)d^{n-2}.\frac V{p^2}}{dp^{n-2}}\int\frac{pdx}{(1+px)^2}
++\frac{n(n-1)(n-2)d^{n-3}.\frac V{p^3}}{dp^{n-3}}\int\frac{pdx}{(1+px)^3}\\
+{}+\frac{n(n-1)(n-2)(n-3)d^{n-4}.\frac V{p^4}}{dp^{n-4}}\int\frac{pdx}{(1+px)^4}+\etc
+\end{gather*}
+quae tot constabit membris, quot $n$ continet vnitates.
+
+\S. 31. Habemus hic valorem ipsius $V$ duplici modo expressum, quorum eo, qui commodior visus fuerit, vti conueniet. Si quidem denominator
+$Q$ iam fuerit in suos \page[33]{35}factores resolutus, tum expediet vti modo posteriori quo est
+\[ V=\frac{Pp^{n-1}(1+px)^n}{1.2.3\ldots..nQ} \]
+tum enim statim fiet $\frac Q{(1+px)^n}$ quantitas integra, eo, quod denominatorem $Q$ diuisibilem esse ponimus per $(1+px)^n$. Quod autem
+diximus inuento hoc modo valore ipsius $V$ loco $x$ poni debere $-\frac1p$; hic probe cauendum est, ne loco $p$ numerum determinatum
+scribendo contra institutum peccemus, ac talem pro $V$ expressionem obtineamus, quae differentiari nequeat. Quamobrem etsi reuera $p$ eam
+quantitatem determinatam denotat, quae reddat $(1+px)^n$ divisorem denominatoris $Q$, tamen loco $-\frac1x$ non illa quantitas determinata,
+sed potius character $p$, quasi adhuc esset incognitus, indeterminate substitui debet, quem etiam tamdiu retinebit donec per
+differentiationem singuli integralis coefficientes fuerint reperti. Quod vt clarius ob oculos ponatur, sit integranda ista formula
+differentialis
+\[ \frac{xdx}{(1\sic{{}+{}}x)^3(1+x)^2(1+2x)} \]
+Erit\note{For the first factor read $(1-x)^3$, as in what follows.} ergo $P=x$ et $Q=(1-x)^3(1+x)^2(1+2x)$ atque integrale ex tribus
+constabit partibus, quae ex tribus factoribus $(1-x)^3$, $(1+x)^2$ et $1+2x$ reperientur. Sumatur primum factor $(1-x)^3$, ex quo est $p=-1$
+quem autem valorem tum demum loco $p$ substituemus, cum omnes coefficientes fuerint determinati. \page[34]{36}Erit ergo $n=3$ et
+$\frac Q{(1+px)^3}=(1+x)^2(1+2x)$, ex quo fit $V=\frac{p^2x}{6(1+x)^2(1+2x)}=\frac{-p^4}{6(p-1)^2(p-2)}$. Hinc erit
+$\frac V{p^3}=\frac{-p}{6(p-1)^2(p-2)}$ et $\frac{6V}{p^3}=\frac{-p}{p^3-4pp+5p-2}$; $\frac{6d.\frac V{pp}}{dp}=
+\frac{p^3+pp-4p}{(p-1)^3(p-2)^2}$ itemque $\frac{3V}p=\frac{-p^3}{2(p-1)^2(p-2)}$ vnde erit
+$\frac3{dp}d.\frac Vp=\frac{2p^3-3pp}{(p-1)^3(p-2)^2}$; atque $\frac3{dp^2}d^2.\frac Vp=\frac{-4p^4+7p^3+6pp-12p}{(p-1)^4(p-2)^3}$. Cum nunc
+sit $p=-1$ erit
+\begin{align*}
+\frac3{dp^2}\,d^2.\frac Vp&=\sic{\frac7{16.27}}\\
+\frac6{dp}\,d.\frac V{p^2}&=\frac{-4}{8.9}\\
+6\,\frac V{p^3}&=\frac{-1}{4.3}
+\end{align*}
+atque\note{In the first line read $\frac{-7}{16.27}$; the integral that follows has the right sign, each term taking a further factor
+$p=-1$.} integrale ex factore $(1-x)^3$ oriundum erit
+\[ \tfrac7{16.27}\int\tfrac{dx}{1-x}+\tfrac4{8.9}\int\tfrac{dx}{(1-x)^2}+\tfrac1{4.3}\int\tfrac{dx}{(1-x)^3}
+=\tfrac7{16.27}\,l\tfrac1{1-x}+\tfrac4{8.9}\cdot\tfrac1{1-x}+\tfrac1{8.3(1-x)^{\sic{3}}}. \]
+Porro\note{In the last term read $(1-x)^2$, as on p.~37.} sumatur factor $(1+x)^2$ erit $n=2$, et $p=1$ atque
+$V=\frac{px}{2(1-x)^3(1+2x)}=\frac{-p^4}{2(p+1)^3(p-2)}$. Hinc est $2.\frac V{pp}=\frac{-pp}{(p+1)^3(p-2)}=\frac18$ posito $p=1$: ac
+$\frac2{dp}d.\frac Vp=\frac{p^4-2p^3+6pp}{(p+1)^4(p-2)^{\uncertain{2}}}=\frac5{16}$ posito $p=1$. Ergo ex denominatoris factore $(1+x)^2$
+nascitur integralis pars haec.
+\[ \tfrac5{16}\int\frac{dx}{1+x}+\tfrac18\int\frac{dx}{(1+x)^2}=\tfrac5{16}\,l(1+x)-\frac1{8(1+x)} \]
+Denique ex factore $1+2x$, fit $n=1$ et $p=2$ oriturque $V=\frac x{(1-x)^3(1+x)^2}=\frac{-p^4}{(p+1)^3(p-1)^2}$ et quia nulla differentiatione
+opus est ponatur $p=2$ fiet $\frac Vp=\frac{-8}{27}$ et integralis pars ex factore $1+2x$ oriunda erit
+$=\frac{-8}{27}\int\frac{2dx}{1+2x}=\frac{-8}{27}l(1+2x)$ \page[35]{37}Ex his itaque formulae differentialis huius
+\[ \frac{xdx}{(1-x)^3(1+x)^2.(1+2x)} \]
+integrale completum colligitur esse:
+\begin{multline*}
+\tfrac7{16.27}\,l\tfrac1{1-x}+\tfrac5{16}\,l(1+x)+\tfrac8{27}\,l\tfrac1{1+2x}+\tfrac1{18(1-x)}\\
++\tfrac1{24(1-x)^2}-\tfrac1{8(1+x)}+\text{Const.}
+\end{multline*}
+
+\S. 32. Ex his igitur dilucide perspicitur, quibus operationibus cuiuscunque formulae differentialis, dummodo sit rationalis, integrale
+inueniri oporteat, Primum enim si denominator formulae propositae fuerit diuisibilis per $x$, vel eius potestatem quamcunque, tum docuimus
+formulam in duas partes discerpere, quarum altera integrationem sponte admittat, habens pro denominatore illam ipsam potestatem ipsius $x$,
+altera pars autem habeat denominatorem non amplius diuisibilem per $x$; quae adeo reducetur ad hanc formam:
+\[ \frac{A+Bx+Cx^2+Dx^3+Ex^4+\etc}{1+\alpha x+\beta x^2+\gamma x^3+\delta x^4+\etc}\,dx \]
+in cuius integrale inquiri oporteat. Secundo videndum est vtrum in hac forma variabilis $x$ in numeratore tot vel plures habeat dimensiones
+quam in denominatore, an pauciores. Nam si tot habeat vel plures dimensiones, tum iterum formula differentialis in duas partes discerpi
+poterit, quarum altera sit nullo negotio integrabilis, altera autem habitura sit in numeratore pauciores dimensiones ipsius $x$, quam in
+denominatore; quae ideo erit istius modi:
+\[ \frac{A+Bx+Cx^2+Dx^3+Ex^4+\etc}{1+\alpha x+\beta x^2+\gamma x^3+\delta x^4+\varepsilon x^5+\etc} \]
+\page[36]{38}in qua fractione variabilis $x$ in denominatore plures habeat dimensiones quam in numeratore. Tertio ergo tota integrandi
+difficultas reducitur ad integrationem istiusmodi formularum; ad quam absoluendam oportet denominatorem
+\[ 1+\alpha x+\beta x^2+\gamma x^3+\delta x^4+\varepsilon x^5+\etc \]
+in suos factores simplices singulos huius formae $1+px$ resolvere, quorum vnusquisque modo exposito tractatus dabit vnam integralis quaesiti
+partem, ita vt singulis his partibus, quae ex singulis denominatoris factoribus oriuntur, colligendis obtineatur integrale quaesitum. In
+hoc autem negotio molestiam facessit, si duo pluresue istorum factorum simplicium fuerint inter se aequales, huic vero incommodo remedium
+attulimus, dum docuimus, quomodo ex factoribus aequalibus coniunctis integralis pars ex ipsis oriunda inueniri debeat. Vnicum autem
+incommodum adhuc saepenumero accedit, quod in hoc consistit, vt quoties denominator habeat factores imaginarios, toties integralis partes ex
+iis oriundae fiant quoque imaginariae: quae etsi coniunctim sumtae quantitatem realem praebent, tamen ea ex imaginariis non tam liquido
+appareat. Quamobrem operam dabimus, vt integrale ab imaginariis omnino liberam ac solis quantitatibus realibus expressum exhibeamus.
+
+\S. 33. Dubium enim est nullum, quin formulae differentialis realis integrale pariter sit reale; namque integrale nil aliud est nisi summa
+omnium valorum differentialium formulae propositae a minimo ipsius $x$ valore ad maximum continuo progredientium, qui cum sint omnes reales,
+necesse est, vt etiam eorum summa, hoc est integrale sit, quantitas realis. Quocirca
+\page[37]{39}etiam si denominator formulae differentialis habeat factores imaginarios, qui proinde integralis partes producant imaginarias,
+tamen totum integrale speciem tantum imaginarii prae se feret, atque re ipsa erit quantitas realis. Ita vidimus integrale huius formulae
+$\frac{dx}{1+xx}$, si denominator $1+xx$ in suos factores simplices imaginarios $1+x\surd-1$ et $1-x\surd-1$ resoluatur, integrale componi
+ex duobus logarithmis imaginariis $\frac1{2\surd-1}l(1+x\surd-1)-\frac1{2\surd-1}l(1-x\surd-1)$ qui autem simul sumti reducuntur ad
+quadraturam circuli, ita vt integrale sit arcus circuli, cuius tangens est $=x$ posito radio $=1$. Cum igitur quilibet factor simplex
+imaginarius in integrale inferat logarithmum imaginarium, iure concludimus cunctos hos logarithmos imaginarios simul sumtos ad quadraturam
+circuli aliusue curuae redire, quae eorum loco substituta integrali formam realem inducat. Demonstrabimus autem omnes logarithmos
+imaginarios, cuiuscunque demum sint formae, dummodo quantitatem realem referant, ad quadraturam circuli reuocari posse, ita vt nullam aliam
+quadraturam introducere sit opus. Hincque patebit omnis formulae differentialis rationalis, vt cunque fuerit composita, integrale per
+logarithmos et quadraturam circuli perpetuo exhiberi posse, neque ad hoc vllam aliam quadraturam requiri.
+
+\S. 34. Dico autem quotcunque denominator formulae differentialis propositae habeat factores simplices imaginarios, tum eorum numerum semper
+esse parem, binosque ex iis semper ita esse comparatos, vt eorum productum fiat reale. Quod ad numerum parem factorum imaginariorum attinet,
+id quidem iam pridem constat, atque fir\page[38]{40}missimis argumentis est confirmatum. Factores enim simplices expressionis algebraicae
+formantur ex radicibus eiusdem expressionis nihilo aequalis positae, sic si aequationis huius
+\[ z^n+\alpha z^{n-1}+\beta z^{n-2}+\gamma z^{n-3}+\etc=0 \]
+radices fuerint $z=p$; $z=q$; $z=r$; etc.\ tum huius expressionis algebraicae:
+\[ z^n+\alpha z^{n-1}+\beta z^{n-2}+\gamma z^{n-3}+\etc \]
+factores simplices erunt: $z-p$; $z-q$; $z-r$; etc.\ itaque inuentio factorum simplicium absoluitur inuentione radicum aequationis
+algebraicae: atque radices reales praebebunt factores simplices reales imaginariae vero imaginarios. Demonstratum autem est, si maximus
+ipsius $z$ exponens $n$ sit numerus impar, tum aequationem vel vnam habere radicem realem, vel tres, vel quinque, vel septem, etc.\ ex quo
+numerus radicum non realium seu imaginariarum erit par, eo quod numerus radicum omnium aequetur numero $n$ qui est impar. Deinde etiam
+demonstratum est si maximus incognitae $z$ exponens $n$ fuerit numerus par, tum aequationem vel nullam habere radicem realem, vel duas, vel
+quatuor, vel sex, etc.\ vnde etiam hoc casu numerus radicum imaginariarum erit par. Ex quibus colligitur, si quaecunque expressio algebraica
+habuerit factores simplices imaginarios, tum eorum numerum perpetuo esse parem, ideoque factores imaginarios habebit vel nullum, vel duos,
+vel quatuor, vel sex, etc.\ secundum numeros pares.
+
+\S. 35. Si iam haec ad denominatorem formulae nostrae differentialis propositae accommodenus, is vel nullum habebit factorem simplicem
+imaginarium, quo casu \page[39]{41}vtique integrale per methodum traditam in forma reali reperitur; vel habebit duos factores simplices
+imaginarios, vel quatuor, vel sex, vel octo etc. Ponamus denominatorem duos tantum habere factores simplices imaginarios, reliquos vero omnes
+reales: ac diuidamus eum per productum ex omnibus factoribus realibus, quod vtique erit quantitas realis; manifestum est quotum fore
+quantitatem realem. At quotus erit productum ex binis illis factoribus imaginariis; ideoque horum productum erit quantitas realis. Hinc si
+denominator $1+\alpha x+\beta x^2\supplied{+}\gamma x^3+\delta x^4+\etc$ duos tantum habeat factores imaginarios, eorum productum erit
+huiusmodi $1+px+qx^2$, in quo \sic{ceofficientes} $p$ et $q$ sint reales; ideoque iste denominator loco duorum factorum simplicium
+imaginariorum habebit vnum factorem trinomialem $1+px+qx^2$ realem, cuius factores cum sint imaginarii erit $q>\frac{pp}4$. Cum igitur sit
+$\frac{pp}4$ quantitas positiua, erit $q$ etiam quantitas positiua atque maior quam quadratum semissis ipsius $p$. Quodsi iam in producto
+omnium factorum simplicium realium ponamus in coefficientibus eiusmodi mutationem fieri, vt vnus factor fiat imaginarius, simul alium
+imaginarium fieri oportebit, horumque duorum productum per idem ratiocinium fiet reale. Vnde colligitur loco omnium factorum simplicium
+imaginariorum, quorum numerus sit $=2m$, factores trinomiales huius formae $1+px+qxx$ reales, quorum numerus sit $=m$ substitui posse.
+
+\S. 36. Si igitur formulae differentialis propositae
+\[ \frac{A+Bx+Cx^2+Dx^3+Ex^4+\etc}{1+\alpha x+\beta x^2+\gamma x^3+\delta x^4+\varepsilon x^5+\etc}\,dx \]
+\page[40]{42}denominator habeat quotcunque factores simplices imaginarios, eorum loco poterimus adhibere factores trinomiales $1+px+qxx$
+reales; hocque modo resoluemus denominatorem in factores meros reales. Scilicet tot simplices quot habebit reales, ac pro imaginariis
+factores trinomiales reales introducemus. Quare cum iam ostenderimus, quomodo ex singulis factoribus simplicibus partes integralis
+respondentes inueniri oporteat; superest vt modum tradamus inueniendi integralis partes ex factoribus trinomialibus oriundas. Sit igitur
+factor denominatoris trinomialis $1+px+qxx$, atque formula differentialis proposita in has duas partes discerpi concipiatur:
+\[ \frac{\fr Pdx+\fr Qxdx}{1+px+qxx}+\frac{\fr Adx+\fr Bxdx+\fr Cx^2dx+\text{ \sic{ect.}}}{1+\fr ax+\fr bx^2+\fr cx^3+\etc} \]
+Atque ex parte $\dfrac{\fr Pdx+\fr Qxdx}{1+px+qxx}$ nascetur integrale
+\[ \frac{\fr Q}{2q}\,l(1+px+qxx)+\frac{2\fr Pq-\fr Qp}{q\surd(4q-pp)}\text{A tang.}\frac{x\surd(4q-pp)}{2+px} \]
+erit enim ob duos factores simplices imaginarios in $1+px+qxx$ contentos $4q>pp$. Quodsi autem hi bini factores essent reales, et $4q<pp$, tum
+integrale formulae $\dfrac{\fr Pdx+\fr Qxdx}{1+px+qxx}$ a solis logarithmis penderet foretque
+\[ \frac{\fr Q}{2q}\,l(1+px+qxx\supplied{)}+\frac{2\fr Pq-\fr Qp}{2q\surd(pp-4q)}\,l\frac{2qx+p-\surd(pp-4q)}{2qx+p+\surd(pp-4q)} \]
+
+\S. 37. Valores autem coefficientium $\fr P$ et $\fr Q$ ex his aequationibus definientur:
+\page[41]{43}
+\begin{align*}
+A&=\fr A+\fr P\\
+B&=\fr B+\fr Ap+\fr Q+\fr P\fr a\\
+C&=\fr C+\fr Bp+\fr Aq+\fr Q\fr a+\fr P\fr b\\
+D&=\fr D+\fr Cp+\fr Bq+\fr Q\fr b+\fr P\fr c\\
+&\etc
+\end{align*}
+ex quibus eliciuntur sequentes valores:
+\begin{align*}
+\fr A&=A-\fr P\\
+\fr B&=B-Ap+\fr P(p-\fr a)-\fr Q\\
+\fr C&=C-Bp+A(pp-q)-\fr P(pp-q-\fr ap+\fr b)+\fr Q(p-\fr a)\\
+\fr D&=D-Cp+B(pp-q)-A(p^3-2pq)+{}\\
+&\qquad\fr P(p^3-2pq-\fr a(p^2-q)+\fr bp-\sic{2})-\fr Q(pp-q-\fr ap+\fr b)\\
+&\etc
+\end{align*}
+vbi\note{In the value of $\fr D$, for the 2 read $\fr c$.} cum in serie litterarum $\fr A$, $\fr B$, $\fr C$, etc.\ tandem ad euanescentes
+perueniatur, prodibunt aequationes, ex quibus $\fr P$ et $\fr Q$ determinari poterunt. His autem aequationibus implicabitur haec series
+\[ 1;\ p;\ p^2-q;\ p^3-2pq;\ p^4-3p^2q+qq;\etc \]
+cuius terminus generalis seu indici $n$ respondens est $=$
+\[ \frac{(\frac12p+\surd(\frac14pp-q))^n-(\frac12p-\surd(\frac14pp-q))^n}{\surd(pp-4q)}. \]
+Ponatur brevitatis gratia $\frac12p+\surd(\frac14pp-q)=r$ et $\frac12p-\surd(\frac14pp-q)=s$ atque cum ad coefficientes $\fr A$, $\fr B$,
+$\fr C$, etc.\ euanescentes fuerit peruentum, habebitur ista aequatio indefinita\note{In the print the signs after the first of each row are
+set below the exponents.}
+\begin{align*}
+&+\fr P(r^n-\fr ar^{n-1}+\fr br^{n-2}-\sic{2}r^{n-3}+\etc\supplied{)}-\fr P(s^n-\fr as^{n-1}+\fr bs^{n-2}-\etc)\\
+&-\fr Q(r^{n-1}-\fr ar^{n-2}+\fr br^{n-3}-\etc)+\fr Q(s^{n-1}-\fr as^{n-2}+\fr bs^{n-3}-\etc)\\
+&=Ar^n-Br^{n-1}+Cr^{n-2}-\etc-As^n+Bs^{n-1}-Cs^{n-2}+\etc
+\end{align*}
+cuius\note{For the 2 read $\fr c$ again.} duo casus sufficient ad valores ipsorum $\fr P$ et $\fr Q$ determinandos.
+
+\page[42]{44}\S. 38. Ponamus breuitatis gratia:
+\begin{align*}
+Ar^n-Br^{n-1}+Cr^{n-2}-Dr^{n-3}+\etc&=R\\
+As^n-Bs^{n-1}+Cs^{n-2}-Ds^{n-3}+\etc&=S\\
+r^{n-1}-\fr ar^{n-2}+\fr br^{n-3}-\fr cr^{n-4}+\etc&=P\\
+s^{n-1}-\fr a\sic{r}^{n-2}+\fr b\sic{r}^{n-3}-\fr cs^{n-4}+\etc&=Q
+\end{align*}
+atque\note{In the last line read $s^{n-2}$ and $s^{n-3}$.} obtinebimus hanc aequationem:
+\[ \fr PPr-\fr PQs-\fr QP+\fr QQ=R-S \]
+hancque pari modo sequetur ista in loco $n+1$
+\[ \fr PPr^2-\fr PQs^2-\fr QPr+\fr QQs=Rr-Ss \]
+ex his eliminando $\fr Q$ reperitur:
+\[ \fr Q=\frac{\fr P(Pr-Qs)-R+S}{P-Q}=\frac{\fr P(Pr^2-Qs^2)-Rr+Ss}{\sic{S}r-Qs} \]
+hincque\note{In the last denominator read $Pr-Qs$.} obtinebuntur sequentes determinationes.
+\begin{align*}
+\fr P&=\frac{QR-PS}{(r-s)PQ}=\frac{QR-PS}{PQ\surd(pp-4q)}=\frac1{r-s}\Bigl(\frac RP-\frac SQ\Bigr)\\
+\fr Q&=\frac{QRs-PSr}{(r-s)PQ}=\frac{QRs-PSr}{PQ\surd(pp-4q)}=\frac1{r-s}\Bigl(\frac{Rs}P-\frac{Sr}Q\Bigr)
+\end{align*}
+at in his valoribus est independenter ab $n$;
+\begin{align*}
+\frac RP&=\frac{A-\frac1rB+\frac1{r^2}C-\frac1{r^3}D+\etc}{\frac1r-\frac{\fr a}{r^2}+\frac{\fr b}{r^3}-\frac{\fr c}{r^4}+\etc}\\
+\frac SQ&=\frac{A-\frac1sB+\sic{\frac1s}C-\sic{\frac1s}D+\etc}{\frac1s-\frac{\fr a}{s^2}+\frac{\fr b}{s^3}-\frac{\fr c}{s^4}+\etc}
+\end{align*}
+Denotant\note{In the last numerator read $\frac1{s^2}C-\frac1{s^3}D$.} autem $\fr a$, $\fr b$, $\fr c$, $\fr d$, etc.\ sequentes valores
+\begin{align*}
+\fr a&=\alpha-p\\
+\fr b&=\beta-\alpha p+pp-q\\
+\fr c&=\gamma-\beta p+\alpha(pp-q)-(p^3-2pq)\\
+\fr d&=\delta-\gamma p+\beta(pp-q)-\alpha(p^3-2pq)+(p^4-3ppq+qq)\\
+&\etc
+\end{align*}
+\page[43]{45}vel cum sit $p=r+s$, et $q=rs$ erit vt sequitur
+\begin{align*}
+-\fr a&=r+s-\alpha\\
++\fr b&=rr+rs+ss-\alpha(r+s)+\beta\\
+-\fr c&=r^3+r^2s+rss+s^3-\alpha(rr+rs+ss)+\beta(r+s)-\gamma
+\end{align*}
+His valoribus substitutis prodibit denominator
+\[ \tfrac1r-\tfrac{\fr a}{rr}+\tfrac{\fr b}{r^3}-\tfrac{\fr c}{r^4}+\tfrac{\fr d}{r^5}-\etc \]
+aequalis huic expressioni pro $n$ dimensionibus
+\begin{align*}
+&\tfrac nr+\tfrac{(n-1)s}{rr}+\tfrac{(n-2)ss}{r^3}+\tfrac{(n-3)s^3}{r^4}+\tfrac{(n-4)s^4}{r^5}+\etc\\
+&-\tfrac\alpha r\bigl(\tfrac{n-1}r+\tfrac{(n-2)s}{r^2}+\tfrac{(n-3)s^2}{r^3}+\tfrac{(n-4)s^3}{r^4}+\etc\supplied{)}\\
+&+\tfrac\beta{r^2}\bigl(\tfrac{n-2}r+\tfrac{(n-3)s}{r^2}+\tfrac{(n-4)s^2}{r^3}+\etc\bigr)\\
+&\supplied{{}-{}}\tfrac\gamma{r^3}\bigl(\tfrac{n-3}r+\tfrac{(n-4)s}{rr}+\etc\supplied{)}\\
+&\qquad\etc
+\end{align*}
+quae series, cum sint omnes summabiles, habebitur
+\begin{multline*}
+\frac1{\supplied{(}r-s)^2}\Bigl(nr-(n+1)s+\frac{s^{n+1}}{r^n}-\frac\alpha r\Bigl((n-1)r-ns+\frac{s^n}{r^{n-1}}\Bigr)\\
++\frac\beta{r^2}\Bigl((n-2)r-(n-1)s+\frac{s^{n-1}}{r^{n-2}}\Bigr)-\etc\Bigr)
+\end{multline*}
+
+\S. 39. Quoniam autem $1+px+qxx$ euanescit posito loco $x$ vel $-\frac1r$ vel $-\frac1s$, eaque ipsa quantitas est diuisor denominatoris
+$1+\alpha x+\beta x^2+\gamma x^3+\etc$ erit quoque posito pro $x$ vel $-\frac1r$ vel $-\frac1s$
+\begin{align*}
+0&=1-\tfrac\alpha r+\tfrac\beta{rr}-\tfrac\gamma{r^3}+\tfrac\delta{r^4}-\etc\\
+0&=1-\tfrac\alpha s+\tfrac\beta{ss}-\tfrac\gamma{s^3}+\tfrac\delta{s^4}-\etc
+\end{align*}
+Hinc itaque erit
+\page[44]{46}
+\begin{gather*}
+\frac{s^{n+1}}{r^n}-\frac\alpha r\cdot\frac{s^n}{r^{n-1}}+\frac\beta{rr}\cdot\frac{s^{n-1}}{r^{n-2}}
+-\frac\gamma{r^3}\cdot\frac{s^{n-2}}{r^{n-3}}+\etc=0\\
+\text{atque}\\
+nr-(n+1)s-\tfrac\alpha r(nr-(n+1)s)+\tfrac\beta{r^2}(nr-(n+1)s)-\etc=0
+\end{gather*}
+quae duae expressiones si coniunctim subtrahantur a superiori, transmutabitur ista expressio
+\[ \tfrac1r-\tfrac{\fr a}{r^2}+\tfrac{\fr b}{r^3}-\tfrac{\fr c}{r^4}+\etc\text{ in hanc} \]
+\[ \tfrac1{(r-s)^2}\bigl(\tfrac{\alpha(r-s)}r-\tfrac{2\beta(r-s)}{r^2}+\tfrac{3\gamma(r-s)}{r^3}-\tfrac{4\delta(r-s)}{r^4}+\etc\bigr) \]
+quae cum diuidi queat per $r-s$ emergit:
+\[ \tfrac1{r-s}\bigl(\tfrac\alpha r-\tfrac{2\beta}{r^2}+\tfrac{3\gamma}{r^3}-\tfrac{4\delta}{r^4}+\etc\bigr) \]
+simili modo ista expressio:
+\[ \tfrac1s-\tfrac{\fr a}{s^2}+\tfrac{\fr b}{s^3}-\tfrac{\fr c}{s^4}+\tfrac{\fr d}{s^5}-\etc \]
+factis substitutionibus transibit in hanc:
+\[ \tfrac1{s-r}\bigl(\tfrac\alpha s-\tfrac{2\beta}{s^2}+\tfrac{3\gamma}{s^3}-\tfrac{4\delta}{s^4}+\etc\bigr) \]
+Quare tandem pro \S. 38.\ habebitur:
+\begin{align*}
+\frac R{(r-s)P}&=\frac{A-\frac1rB+\frac1{r^2}C-\frac1{r^3}D+\etc}
+{\frac\alpha r-\frac{2\beta}{r^2}+\frac{3\gamma}{r^3}-\frac{4\delta}{r^4}+\etc}\\
+\frac{-S}{\supplied{(}r-s)Q}&=\frac{A-\frac1sB+\frac1{s^2}C-\frac1{s^3}D+\etc}
+{\frac\alpha s-\frac{2\beta}{s^2}+\frac{3\gamma}{s^3}-\frac{4\delta}{s^4}+\etc}
+\end{align*}
+Hisque inuentis est $\fr P=\frac R{(r-s)P}-\frac S{(r-s)Q}$ atque $\fr Q=\frac{Rs}{(r-s)P}-\frac{Sr}{(r-s)Q}$; et
+$2\fr Pq-\fr Qp=\frac{Rs}P+\frac{Sr}Q$.
+
+\S. 40. Etsi hic quantitates $r$ et $s$ habeant valores imaginarios, tamen in valoribus pro $\fr P$ et $\fr Q$ imaginaria se destruunt,
+atque orientur valores reales. Ponatur enim primum productum amborum denominatorum.
+\page[45]{47}
+\[ \bigl(\tfrac\alpha r-\tfrac{2\beta}{r^2}+\tfrac{3\gamma}{r^3}-\etc\bigr)
+\bigl(\tfrac\alpha s-\tfrac{2\beta}{s^2}+\tfrac{3\gamma}{s^3}-\etc\bigr)=W \]
+erit ob $rs=q$ et $r+s=p$ multiplicatione peracta
+\begin{align*}
+W=&+\tfrac{\alpha^2}q+\tfrac{4\beta^2}{qq}+\tfrac{9\gamma^2}{q^3}+\tfrac{16\delta^2}{q^4}+\tfrac{25\varepsilon^2}{q^5}+\etc\\
+&-p\bigl(\tfrac{2\alpha\beta}{qq}+\tfrac{6\beta\gamma}{q^3}+\tfrac{12\gamma\delta}{q^4}+\tfrac{20\delta\varepsilon}{q^5}+\etc\bigr)\\
+&+(pp-2q)\bigl(\tfrac{3\alpha\gamma}{q^3}+\tfrac{8\beta\delta}{q^4}+\tfrac{15\gamma\varepsilon}{q^5}+\tfrac{24\delta\zeta}{q^6}+\etc\bigr)\\
+&-(p^3-3pq)\bigl(\tfrac{4\alpha\delta}{q^4}+\tfrac{10\beta\varepsilon}{q^5}+\tfrac{18\gamma\zeta}{q^6}+\etc\bigr)\\
+&\qquad\etc
+\end{align*}
+Ex his inuenitur $\fr P$ et $\fr Q$ vti sequitur
+\begin{align*}
+\fr P&=\left\{\begin{aligned}
+&+\tfrac AW\bigl(\tfrac{\alpha p}q-\tfrac{2\beta(pp-2q)}{qq}+\tfrac{3\gamma(p^3-3pq)}{q^3}-\tfrac{4\delta(p^4-4p^2q+2qq)}{q^4}+\etc\bigr)\\
+&-\tfrac BW\bigl(\tfrac{2\alpha}q-\tfrac{2\beta p}{qq}+\tfrac{3\gamma(pp-2q)}{q^3}-\tfrac{4\delta(p^3-3pq)}{q^4}+\etc\bigr)\\
+&+\tfrac CW\bigl(\tfrac{\alpha p}{qq}-\tfrac{4\beta}{qq}+\tfrac{3\gamma p}{q^3}-\tfrac{4\delta(pp-2q)}{q^4}+\etc\bigr)\\
+&-\tfrac DW\bigl(\tfrac{\alpha(pp-2q)}{q^3}-\tfrac{2\beta p}{q^3}+\tfrac{6\gamma}{q^3}-\tfrac{4\delta p}{q^4}+\etc\bigr)\end{aligned}\right.\\
+&\qquad\qquad\etc\\
+\fr Q&=\left\{\begin{aligned}
+&+\tfrac AW\bigl(2\alpha-\tfrac{2\beta p}q+\tfrac{3\gamma(pp-2q)}{qq}-\tfrac{4\delta(p^3-3pq)}{q^3}+\etc\bigr)\\
+&-\tfrac BW\bigl(\tfrac{\alpha p}q-\tfrac{4\beta}q+\tfrac{3\gamma p}{qq}-\tfrac{4\delta(pp-2q)}{q^3}+\etc\bigr)\\
+&+\tfrac CW\bigl(\tfrac{\alpha(pp-2q)}{qq}-\tfrac{2\beta p}{qq}+\tfrac{6\gamma}{qq}-\tfrac{4\delta p}{q^3}+\etc\bigr)\\
+&-\tfrac DW\bigl(\tfrac{\alpha(p^3-3pq)}{q^3}-\tfrac{2\beta(pp-2q)}{q^3}+\tfrac{3\gamma p}{q^3}-\tfrac{8\delta}{q^3}+\etc\bigr)\end{aligned}\right.\\
+&\qquad\qquad\etc
+\end{align*}
+Inuentis ergo hoc modo $\fr P$ et $\fr Q$ reperietur integrale, quod ex denominatoris factore $1+px+qxx$ oritur, quippe quod est
+\[ \frac{\fr Q}{2q}\,l(1+px+qxx\supplied{)}+\frac{2\fr Pq-\fr Qp}{q\surd(4q-pp)}\text{ A tang.\ }\frac{x\surd(4q-pp)}{2+px} \]
+In casibus autem particularibus saepenumero praestat litteras $r$ et $s$ retinere, donec valores pro $\fr P$ et $\fr Q$ fuerint
+\page[46]{48}inuenti; etsi enim hi valores sunt imaginarii, tamen ordo progressionis, quo in formulas $\fr P$ et $\fr Q$ ingrediuntur,
+facilius apparet, simulque sponte imaginaria se tollunt. Huius adeo methodi beneficio omnis formulae differentialis rationalis, vtcunque
+factoribus imaginariis scateat, integrale reale ope logarithmorum et arcuum circularium poterit exhiberi.
+
+\S. 41. Quae hic non mediocri labore pro factore trinomiali inuenimus, ea multo facilius directe ex iis quae de factoribus simplicibus
+attulimus, deriuari possunt. Sit enim in formula differentiali proposita
+\[ \frac{A+Bx+Cx^2+Dx^3+Ex^4+\etc}{1+\alpha x+\beta x^2+\gamma x^3+\delta x^4+\varepsilon x^5+\etc} \]
+vbi $x$ vti ponimus iam pauciores habeat dimensiones in numeratore quam in denominatore. Sit inquam $1+px+qxx$ factor trinomialis, isque
+realis denominatoris $1+\alpha x+\beta x^2+\gamma x^3+\delta x^4+\varepsilon x^5+\etc$ cuiusmodi factores vtique dantur; bini enim factores
+simplices in $1+px+qxx$ contenti sunt vel reales vel imaginarii, atque vtroque casu eorum productum est reale. Sint igitur $1+rx$ et $1+sx$
+bini factores simplices siue reales siue imaginarii, quorum productum sit $=1+px+qxx$ ita vt sit $r=\frac{p+\surd(pp-4q)}2$ et
+$s=\frac{p-\surd(pp-4q)}2$; et quaerantur integralis partes, quae ex vtroque factore simplici oriuntur. Pro primo quidem factore si ponatur
+\[ R=\frac{A\supplied{{}-{}}\frac1rB+\frac1{r^2}C-\frac1{r^3}D+\frac1{r^4}E-\etc}
+{\frac\alpha r-\frac{2\beta}{r^2}+\frac{3\gamma}{r^3}-\frac{4\delta}{r^4}+\frac{5\varepsilon}{r^5}-\etc} \]
+erit integralis pars inde oriunda $=\int\frac{Rdx}{1+rx}$. \page[47]{49}At pro altero factore $1+sx$, si ponatur:
+\[ S=\frac{A-\frac1sB+\frac1{s^2}C-\frac1{s^3}D+\frac1{s^4}E-\etc}
+{\frac\alpha s-\frac{2\beta}{s^2}+\frac{3\gamma}{s^3}-\frac{4\delta}{s^4}+\frac{5\varepsilon}{s^5}-\etc} \]
+erit integralis pars inde oriunda $=\int\frac{Sdx}{1+sx}$. Quamobrem ex vtroque factore coniunctim hoc est ex factore trinomiali $1+px+qxx$
+orietur integralis pars haec $\int\frac{Rdx}{1+rx}+\int\frac{Sdx}{1+sx}=\int\frac{(R+S)dx+(Rs+Sr)xdx}{1+px+qxx}$ vbi tam $R+S$ quam $Rs+Sr$
+erunt quantitates reales; atque hoc integrale vel a solis logarithmis vel simul a quadratura circuli pendebit, prout $r$ et $s$ fuerint vel
+quantitates reales, vel imaginariae: hocque apprime congruit cum eo, quod ante inuenimus.
+
+\S. 42. Simili modo si denominator fuerit diuisibilis per $(1+px+qxx)^2$, atque factores simplices ipsius $1+px+qxx$, qui sint $1+rx$ et
+$1+sx$ fuerint imaginarii, integralis portio inde oriunda in forma reali dabitur. Cum enim ipsius $(1+px+qxx)^2$ factores sint $(1+rx)^2$ et
+$(1+sx)^2$, tractetur vterque modo supra exposito. Scilicet pro factore $(1+rx)^2$ ponatur
+\[ R=\frac{A-\frac1rB+\frac1{r^2}C-\frac1{r^3}D+\etc}{\frac1{r^3}(1.2\beta-\frac{2.3\gamma}r+\frac{3.4\delta}{r^2}-\etc)} \]
+eritque\note{This is $V=\frac{Pp^3dx^2}{ddQ}$ of \S. 30, and the same slip: to be differentiated, $R$ must be formed from the quotient of the
+denominator by $(1+rx)^2$; the second member is right, the first is not.} integrale hinc oriundum:
+\[ \frac{2d.\frac Rr}{dr}\int\frac{rdx}{1+rx}+2.1.\frac R{r^2}\int\frac{rdx}{(1+rx)^2} \]
+Simili modo pro factore $(1+sx)^2$ ponatur:
+\[ S=\frac{A-\frac1sB+\frac1{s^2}C-\frac1{s^3}D+\etc}{\frac1{s^3}(1.2\beta-\frac{2.3\gamma}s+\frac{3.4\delta}{s^2}-\etc)} \]
+\page[48]{50}atque hinc orietur integralis portio:
+\[ \frac{2d.\frac Ss}{ds}\int\frac{sdx}{1+sx}+2.1\frac S{s^2}\int\frac{sdx}{(1+sx)^2} \]
+quae duae formae si $r$ et $s$ fuerint quantitates imaginariae inuicem addantur, prodibitque formula differentialis integranda realis huius
+formae
+\[ \frac{\fr Pdx+\fr Qxdx+\fr Rx^2dx+\fr Sx^3dx}{(1+px+qxx)^2} \]
+cuius integrale resoluitur in has duas partes
+\begin{gather*}
+\frac{\fr Pp-2\fr Q+\fr R\frac pq-\fr S(\frac{pp-2q}{qq})+(2\fr Pq-\fr Qp+\fr R(\frac{pp-2q}q)-\fr S(\frac{p^3-3pq}{qq})\supplied{)}x}
+{(4q-pp)(1+px+qxx)}\\
+{}+\int\frac{(2\fr Pq-\fr Qp+2\fr R-\fr S\frac pq)dx-\fr S(\frac{pp-4q}q)xdx}{(4q-pp)(1+px+qxx)}
+\end{gather*}
+quae ergo integratio ope logarithmorum et arcuum circularium absolui potest. Pari autem modo erit procedendum, si denominatoris factor
+fuerit $(1+px+qxx)^3$ vel alta altior potestas quaecunque.
+
+\S. 43. Ex his igitur intelligitur, quomodo formulae cuiuscunque differentialis rationalis integrale inueniri atque adeo in forma reali
+exhiberi oporteat; postquam enim differentiale per modos prius expositos ad formam posterius pertractatam fuerit perductum, tum totius
+negotii cardo vertetur in inuentione factorum realium denominatoris, qui, vti ostendimus, sunt vel simplices binomiales vel trinomiales;
+atque quilibet factor dabit partem integralis quaesiti; quare si methodo praescripta ex singulis factoribus integralis partes respondentes
+fuerint inuentae, tum omnium harum partium aggregatum erit integrale quaesi\page[49]{51}tum. Ex his porro patet veritas non exigui momenti,
+quod omnis formulae differentialis rationalis perpetuo concessis logarithmis et arcubus circularibus exhiberi queat; ita vt integratio si
+algebraice absolui nequeat alias quantitates transcendentes non requirat praeter logarithmos et arcus circulares. Cum igitur modus, quo ad
+integrale perueniendum est, satis sit expositus; nil aliud super est, nisi vt vsum eius in aliquot exemplis alias difficilioribus
+monstremus; quae partim iam sint ab aliis tractata, partim hic de nouo producta vel saltem fusius exposita. In hoc autem negotio, quia
+praecipuum opus in inuentione factorum versatur, alia exempla proferre non licet, nisi in quibus factores denominatoris actu exhiberi
+queant; hanc obrem in subsidium vocabimus praecipua illa artificia a Celeb.\ Moivraeo aliisque excogitata, quorum beneficio factores
+propositae cuiuspiam expressionis assignari possunt, sicque plura occurrent ad algebrae finitae incrementum facientia, quae etsi huc minus
+pertinent, tamen fusius prosequemur.
+
+\begin{center}{\large Problema 1.}\end{center}
+
+\S. 44. Inuenire integrale huius formulae differentialis $\dfrac{x^mdx}{1+x^{2n}}$ existente $m$ numero integro minore, quam $2n$.
+
+\begin{center}{\large Solutio.}\end{center}
+
+\noindent Si exponens $m$ maior esset quam $2n$ tum per diuisionem formula ad casum praesentem perduceretur; perspicuum autem est
+denominatorem nullum omnino factorem simplicem realem habere, ex quo factores trinomiales quaeri debebunt reales quorum numerus erit $n$. Sit
+huiusmodi \page[50]{52}factor $=1+px+qxx$ realis, qui sit productum ex his imaginariis $(1+rx)(1+sx)$, existente $r+s=p$ et $rs=q$. His ad
+paragr.\ 41.\ reuocatis erit $R=(-\frac1r)^m:-2n(-\frac1r)^{2n}=\frac{-(-r)^{2n-m}}{2n}$ in subsidium vocatis quae \S. 28.\ sunt tradita.
+Simili modo est $S=\frac{-(-s)^{2n-m}}{2n}$; vnde ex factore $1+px+qxx$ orietur ista integralis pars
+\[ \int\frac{-((-r)^{2n-m}+(-s)^{2n-m})dx+rs((-r)^{2n-m-1}+(-s)^{2n-m-1})xdx}{2n(1+px+qxx)} \]
+est vero $r=\frac{p+\surd(pp-4q)}2$ et $s\supplied{{}={}}\frac{p-\surd(pp-4q)}2$ Formetur hinc series, cuius terminus generalis sit
+$=(-r)^k+(-s)^k$, eiusque termini ita progredientur
+\[ \overset1{-p};\ \overset2{+(pp-2q)};\ \overset3{-(p^3-3pq)};\ \overset4{+(p^4-4p^2q+2qq)};\etc \]
+ponatur huius seriei terminus, cuius index est $2n-m-1$ $=M$ et terminus sequens cuius index est $=2n-m$ sit $=N$, habebiturque istud
+integrale
+\[ \int\frac{-Ndx+Mqxdx}{2n(1+px+qxx)} \]
+quod per logarithmos et arcus circulares dat:
+\[ +\frac M{4n}\,l(1+px+qxx)-\frac{2N\sic{{}-{}}Mp}{2n\surd(4q-pp)}\text{ A tang.\ }\frac{x\surd(4q-pp)}{2+px} \]
+at\note{Read $2N+Mp$, as below.} ex natura serierum recurrentium $M$ et $N$ ita a se invicem pendent, vt sit
+$N^2+MNp+M^2q=-q^{2n-m-1}(pp-4q)$ seu $N=-\frac{Mp}2+\sic{(}4q-pp)(q^{2n-m-1}-\frac{M^2}4)$\note{The sign $\surd$ is wanting: read
+$+\surd(4q-pp)(q^{2n-m-1}-\frac{M^2}4)$.} Cum ergo sit $2N+Mp=\surd(4q-pp)(4q^{2n-m-1}-M^2)$ erit integrale formulae
+$\int\frac{-Ndx+Mqxdx}{2n(1+px+qxx)}=$
+\[ +\frac M{4n}\,l(1+px+qxx)-\frac{\surd(4q^{2n-m-1}-M^2)}{2n}\text{ A tang.\ }\frac{x\surd(4q-pp\supplied{)}}{2+px} \]
+estque $M=\pm\Bigl(\dfrac{p+\surd(pp-4q)}2\Bigr)^{2n-m-1}\pm\Bigl(\dfrac{p-\surd(pp-4q)}2\Bigr)^{2n-m-1}$ \page[51]{53}vbi signa superiora $+$
+valent si $\sic{2}-m-1$\note{Read $2n-m-1$.} fuerit numerus par, sin sit impar, signa inferiora $-$ sunt capienda. Haec expressio $M$
+autem commode per multiplicationem arcuum circularium exprimi potest, si quidem est $4q>pp$, vti ponimus. Nam si arcus cuiuspiam circuli
+$\Phi$ cosinus fuerit $=u$, ita vt sit $\Phi=\text{A cos.\,}u$ posito sinu toto $=1$. erit cosinus arcus
+$k\Phi=\frac{(u+\surd(uu-1))^k+(u-\surd(uu-1))^k}2$. Quodsi iam ponamus $u=\frac p{2\surd q}$, ita vt sit
+$\Phi=\text{A cos.\,}\frac p{2\surd q}$, orietur: $M=\sic{\mp}2q^{\frac{2n-m-1}2}\text{cos.\,A.}(2n-m-1)\Phi$; vbi signum $+$ habet locum si
+fuerit $2n-m-1$ numerus par, contrarium autem $-$, si $2n-m-1$ sit numerus impar. Hinc fiet
+$\surd(4q^{2n-m-1}-MM)=\sic{\mp}2q^{\frac{2n-m-1}2}\text{sin.\,A.}(2n-m-1)\Phi$;\note{Here and just before the upper sign must be $+$ for an
+even number $2n-m-1$: read $\pm$, as the next formula requires.} ideoque integrale ex denominatoris factore $1+px+qxx$ oriundum erit
+\begin{multline*}
+=\pm\frac{q^{\frac{2n-m-1}2}\text{cos.\,A.}(2n-m-1)\Phi}{2n}\,l(1+px+qxx)\\
+\mp\frac{q^{\frac{2n-m-1}2}\text{sin.\,A.}(2n-m-1)\Phi}n\text{ A tang.\ }\frac{x\surd(4q-pp)}{2+px}
+\end{multline*}
+existente $\Phi$ arcu circuli, cuius cosinus est $=\frac p{2\surd q}$, in circulo cuius radius $=1$. Valent autem signa superiora si $2n-m-1$
+fuerit numerus par, inferiora autem si sit numerus impar. Cum igitur singuli factores denominatoris $1+x^{2n}$ huius formae $1+px+qxx$
+praebeant partes integralis, quae ex cognitis coefficientibus $p$ et $q$ modo praescripto asignari queant, hos ipsos factores trinomiales
+denominatoris $1+x^{2n}$ eruere debemus. At ex theoremate quodam Moivreano si habeatur expressio huiusmodi
+$1+ax+bx^2+cx^3+\ldots..$ \page[52]{54}${}+mx^n+\ldots..+cx^{2n-3}+bx^{2n-2}+ax^{2n-1}+x^{2n}$ cuius coefficientes finales ordine retrogrado
+\sic{congrunt}\note{Read \emph{congruunt}.} cum coefficientibus initialibus; ea resoluitur in factores trinomiales $1+\alpha x+xx$;
+$1+\beta x+xx$; $1+\gamma x+xx$; $1+\delta x+xx$; etc.\ quorum numerus est $n$ eruntque coefficientes $\alpha$, $\beta$, $\gamma$, $\delta$,
+etc.\ radices huius aequationis $n$ dimensionum.
+\[ Z^n-Az^{n-1}+Bz^{n-2}-Cz^{n-3}+Dz^{n-4}-\etc=0 \]
+cuius coefficientes sequentem tenent legem:
+\begin{align*}
+A&=a\\
+B&=b-n\\
+C&=c-(n-1)a\\
+D&=d-(n-2)b+\tfrac{n(n-3)}{1.2}\\
+E&=e-(n-3)c+\tfrac{(n-1)(n-4)}{1.2}a\\
+F&=f-(n-4)d+\tfrac{(n-2)(n-5)}{1.2}b-\tfrac{n(n-4)(n-5)}{1.2.3}\\
+G&=g-(n-5)e+\tfrac{(n-3)(n-6)}{1.2}c-\tfrac{(n-1)(n-5)(n-6)}{1.2.3}a\\
+H&=h-(n-6)f+\tfrac{(n-4)(n-7\supplied{)}}{1.2}d-\tfrac{(n-2)(n-6)(n-7)}{1.2.3}b+\tfrac{n(n-5)(n-6)(n-7)}{1.2.3.4}\\
+&\etc
+\end{align*}
+His valoribus substitutis habebimus hanc aequationem
+\[ \left.\begin{aligned}
+&z^n-nz^{n-2}+\tfrac{n(n-3)}{1.2}z^{n-4}-\tfrac{n(n-4)(n-5)}{1.2.3}z^{n-6}+\etc)\\
+&-a(z^{n-1}-(n-1)z^{n-3}+\tfrac{(n-1)(n-4)}{1.2}z^{n-5}-\tfrac{(n-1)(n-5)(n-6)}{1.2.3}z^{n-7}+\etc)\\
+&+b(z^{n-2}-(n-2)z^{n-4}+\tfrac{(n-2\sic{(}(n-5)}{1.2}z^{n-6}-\tfrac{(n-2)(n-6)(n-7)}{1.2.3}z^{n-8}+\etc)\\
+&-c(z^{n-3}-(n-3)z^{n-5}+\tfrac{(n-3)(n-6\supplied{)}}{1.2}z^{n-7}-\tfrac{(n-3)(n-7)(n-8)}{1.2.3}z^{n-9}+\etc)\\
+&\qquad\etc
+\end{aligned}\right\}=0 \]
+\page[53]{55}Ad expressionem hanc distinctius cognoscendam sit $\psi$ arcus circuli cuius cosinus $=\frac z2$, erit
+\[ 2\cA k\psi=z^k-kz^{k-2}+\tfrac{k(k-3)}{1.2}z^{k-4}-\tfrac{k(k-4)(k-5)}{1.2.3}z^{k-6}+\etc \]
+vnde superior aequatio pro incognita $z$ transmutabitur in sequentem:
+\[ \cA n\psi-a\,\cA(n-1)\psi+b\,\cA(n-2)\psi-c\,\cA(n-3)\psi+\ldots\pm\tfrac m2=0 \]
+Ex \sic{hoc} aequatione reperientur $n$ diuersi valores pro $\psi$, quorum cosinus bis sumti dabunt totidem valores quaesitos pro
+$\alpha$, $\beta$, $\gamma$, $\delta$, etc. Ex hac generali reductione theorematis Moivreani pro nostro casu, quo omnes litterae $a$, $b$,
+$c$, etc.\ euanescunt, obtinemus hanc simplicem aequationem $\cA n\psi=0$. Quaeramus ergo omnes arcus, quorum cosinus sunt $=0$, qui sunt
+\[ \tfrac\pi2;\ \tfrac{3\pi}2;\ \tfrac{5\pi}2;\ \tfrac{7\pi}2;\ \tfrac{9\pi}2;\ \tfrac{11\pi}2;\etc \]
+denotante $1:\pi$ rationem diametri ad peripheriam ex his valoribus capiantur $n$, qui erunt totidem valores pro $n\psi$, vnde ipsius $\psi$
+valores erunt sequentes arcus in circulo cuius radius $=1$
+\[ \tfrac\pi{2n};\ \tfrac{3\pi}{2n};\ \tfrac{5\pi}{2n};\ \tfrac{7\pi}{2n};\ \tfrac{9\pi}{2n};\ \tfrac{11\pi}{2n};\ \ldots..
+\tfrac{(2n-1)\pi}{2n}. \]
+Ex his valores pro coefficientibus $\alpha$, $\beta$, $\gamma$, $\delta$, etc.\ erunt
+\[ 2\cA\tfrac\pi{2n};\ 2\cA\tfrac{3\pi}{2n};\ 2\cA\tfrac{5\pi}{2n};\ 2\cA\tfrac{7\pi}{2n};\ \ldots;\ 2\cA\tfrac{(2n-1)\pi}{2n}. \]
+At est $\cA\frac{(2n-1)\pi}{2n}=-\cA\frac\pi{2n}$; $\cA\frac{(2n-3)\pi}{2n}=-\cA\frac{3\pi}{2n}$ vnde si $n$ fuerit numerus par, valores
+pro $\alpha$, $\beta$, $\gamma$, $\delta$, etc.\ erunt.
+\[ \pm2\cA\tfrac\pi{2n};\ \pm2\cA\tfrac{\text{\sic{7}}\pi}{2n};\ \pm2\cA\tfrac{5\pi}{2n};\ \ldots.\pm2\cA\tfrac{(n-1)\pi}{2n} \]
+sin\note{In the second term read $\frac{3\pi}{2n}$.} autem $n$ sit numerus impar, tum valores \page[54]{56}litterarum $\alpha$, $\beta$,
+$\gamma$, $\delta$, etc.\ erunt sequentes
+\[ \pm2\cA\tfrac\pi{2n};\ \pm2\cA\tfrac{3\pi}{2n};\ \pm2\cA\tfrac{5\pi}{2n};\ \ldots.\pm2\cA\tfrac{(n-2)\pi}{2n}+2\cA\tfrac\pi2. \]
+Ex quo patet casus, quibus $n$ vel est numerus par vel impar, probe a se inuicem esse distinguendos in nostro instituto. Denominatoris ergo
+nostri $1+x^{2n}$ factores trinomiales omnes continentur in hac forma generali
+\[ 1+2x\cA\tfrac{k\pi}{2n}+xx \]
+denotante $k$ omnes numeros impares minores quam $2n$. Comparetur forma assumta $1+px+qxx$ cum hac inventa, erit $q=1$, et
+$p=+2\cA\frac{k\pi}{2n}$: hincque $\frac p{2\surd q}=\cA\frac{k\pi}{2n}$. Cum iam $\Phi$ sit arcus circuli cuius cosinus est
+$\frac p{2\surd q}$, erit $\Phi=\frac{k\pi}{2n}$. Ex isto igitur factore generali reperietur pars integralis inde oriunda haec:
+\[ \pm\tfrac1{2n}\cA\tfrac{(2n-m-1)k\pi}{2n}\lp{\tfrac{k\pi}{2n}}\mp\tfrac1n\sA\tfrac{(2n-m-1)k\pi}{2n}\at{\frac{k\pi}{2n}} \]
+vbi signorum ambiguorum ante coefficientes superiora valent, si $2n-m-1$ sit numerus par, inferiora si impar. In casu quo $k=n$, quo occurrit
+si $n$ est numerus impar, tum fit $\cA\frac{k\pi}{2n}=0$, et denominatoris diuisor erit $1+xx$ ex quo nascitur integrale
+\[ \pm\tfrac1{2n}\cA\tfrac{(2n-m-1)\pi}2\,l(1+xx)\mp\tfrac1n\sA\tfrac{(2n-m-1)\pi}2\tA x \]
+Quod si iam loco $k$ successiue substituantur omnes numeri impares minores quam $2n$, et omnes expressiones in \page[55]{57}vnam summam
+colligantur, habebitur integrale quaesitum formulae differentialis propositae
+\[ \frac{x^mdx}{1+x^{2n}} \]
+si quidem $m$ fuerit numerus minor quam $2n$.
+
+\begin{center}Q. E. I.\end{center}
+
+\begin{center}{\large Exemplum. 1.}\end{center}
+
+\S. 45. Formulae differentialis $\frac{dx}{1+xx}$ integrale inuenire: Hic fit $m=0$; $n=1$; $2n-m-1=1$ numero impari, valent ergo signa
+inferiora, habebiturque
+\[ -\tfrac12\cA\tfrac{k\pi}2\lp{\tfrac{k\pi}2}+\sA\tfrac{k\pi}2\at{\frac{k\pi}2} \]
+Ob $2n=2$ habebit $k$ vnicum valorem nempe $k=1$ ex quo propter $\cA\frac\pi2=0$, et $\sA\frac\pi2=1$, reperietur integrale quaesitum
+$=\tA x$.
+
+\begin{center}{\large Exemplum. 2.}\end{center}
+
+\S. 46. Formulae differentialis $\frac{dx}{1+x^4}$ integrale inuenire: Hic fit $m=0$; $n=2$; $2n-m-1=3$ numero impari, ita vt signa
+inferiora valeant: habetur ergo
+\[ -\tfrac14\cA\tfrac{3k\pi}4\lp{\tfrac{k\pi}4}+\tfrac12\sA\tfrac{3k\pi}4.\at{\frac{k\pi}4} \]
+ob $2n=4$ tribuendi sunt ipsi $k$ duo valores 1 et 3 successiue, ex quo integrale quaesitum erit:
+\page[56]{58}
+\begin{align*}
+&-\tfrac14\cA\tfrac{3\pi}4.\lp{\tfrac\pi4}+\tfrac12\sA\tfrac{3\pi}4\at{\frac\pi4}\\
+&-\tfrac14\cA\tfrac{9\pi}4.\lp{\tfrac{3\pi}4}+\tfrac12\sA\tfrac{9\pi}4.\at{\frac{3\pi}4}
+\end{align*}
+At est $\cA\frac{3\pi}4=-\cA\frac\pi4$; et $\cA\frac{9\pi}4=\cA\frac\pi4$; itemque $\sA\frac{3\pi}4=\sA\frac\pi4$ et
+$\sA\frac{9\pi}4=\sA\frac\pi4$ vnde tandem formulae propositae integrale prodit:
+\begin{align*}
+&+\tfrac14\cA\sic{\pi}.\lp{\tfrac\pi4}+\tfrac12\sA\tfrac\pi4.\at{\frac\pi4}\\
+&-\tfrac14\cA\tfrac\pi4\lm{\tfrac\pi4}+\tfrac12\sA\tfrac\pi4.\tA\frac{x\,\sA\frac\pi4}{1-x\,\cA\frac\pi4}
+\end{align*}
+quod\note{In the first line read $\cA\frac\pi4$.} ad formam simpliciorem reductum ob $\sA\frac\pi4=\cA\frac\pi4=\frac1{\surd2}$ dabit
+\[ \frac1{4\surd2}\,l\,\frac{1+x\surd2+xx}{1-x\surd2+xx}+\frac1{2\surd2}\tA\frac{x\surd2}{1-xx}. \]
+
+\begin{center}{\large Exemplum. 3.}\end{center}
+
+\S. 47. Formulae differentialis $\frac{dx}{1+x^6}$ integrale inuenire. Hic est $m=0$, $n=3$, $2n-m-1=5$ numero impari, vnde haec habetur
+partium integralis forma
+\[ -\tfrac16\cA\tfrac{5k\pi}6\lp{\tfrac{k\pi}6}+\tfrac13\sA\tfrac{5k\pi}6\at{\frac{k\pi}6} \]
+vbi loco $k$ successiue substitui debent numeri 1, 3, 5, at est
+\page[57]{59}
+\begin{align*}
+&\cA\tfrac{5\pi}6=-\cA\tfrac\pi6,\ \sA\tfrac{5\pi}6=\sA\tfrac\pi6\\
+&\cA\tfrac{15\pi}6=\cA\tfrac\pi2;\ \sA\tfrac{15\pi}6=\sA\tfrac\pi2\\
+&\cA\tfrac{25\pi}6=\cA\tfrac\pi6;\ \sA\tfrac{25\pi}6=\sA\tfrac\pi6
+\end{align*}
+Ex quibus ob $\cA\frac\pi2=0$ et $\sA\frac\pi2=1$ colligitur integrale quaesitum:
+\begin{gather*}
++\tfrac16\cA\tfrac\pi6\lp{\tfrac\pi6}+\tfrac13\sA\tfrac\pi6,\at{\frac\pi6}\\
+-\tfrac16\cA\tfrac\pi6\lm{\tfrac\pi6}+\tfrac13\tA x+\tfrac13\sA\tfrac\pi6.\at{\frac{5\pi}6}
+\end{gather*}
+Cum iam sit $\cA\frac\pi6=\frac{\surd3}2$; $\sA\frac\pi6=\frac12$; erit integrale
+\[ \frac{\surd3}{12}\,l\,\frac{1+x\surd3+xx}{1-x\surd3+xx}+\tfrac13\tA x+\tfrac16\tA\frac x{2+x\surd3}+\tfrac16\tA\frac x{2-x\surd3}. \]
+
+\begin{center}{\large Exemplum. 4.}\end{center}
+
+\S. 48. Formulae differentialis $\frac{dx}{1+x^8}$ integrale inuenire. Hic est $m=0$, $n=4$, et $2n-m-1=7$, ex quo erit partium integralis
+forma:
+\[ -\tfrac18\cA\tfrac{7k\pi}8\lp{\tfrac{k\pi}8}+\tfrac14\sA\tfrac{7k\pi}8\at{\frac{k\pi}8} \]
+At quia $k$ est numerus impar quippe 1, 3, 5, 7 successiue est $-\cA\frac{7k\pi}8=\cA\frac{k\pi}8$; et
+$\sA\frac{7k\pi}8=\sA\frac{k\pi}8$ vnde substituendo loco $k$ valores 1, 3, 5, 7, erit integrale
+\[ +\tfrac18\cA\tfrac\pi8\lqt{\frac\pi8}+\tfrac14\sA\tfrac\pi8\aq{\frac\pi8} \]
+\page[58]{60}
+\[ +\tfrac18\cA\tfrac{3\pi}8\lqt{\frac{3\pi}8}+\tfrac14\sA\tfrac{3\pi}8\aq{\frac{3\pi}8} \]
+
+\begin{center}{\large Exemplum 5.}\end{center}
+
+\S. 49. Formulae differentialis $\dfrac{dx}{1+x^{2n}}$ integrale invenire. Si $2n$ fuerit numerus pariter par, seu $n$ numerus par, tum
+integrale erit
+\begin{gather*}
++\tfrac1{2n}\cA\tfrac\pi{2n}\lqt{\frac\pi{2n}}+\tfrac1n\sA\tfrac\pi{2n}\aq{\frac\pi{2n}}\\
++\tfrac1{2n}\cA\tfrac{3\pi}{2n}\lqt{\frac{3\pi}{2n}}+\tfrac1n\sA\tfrac{3\pi}{2n}\aq{\frac{3\pi}{2n}}\\
++\tfrac1{2n}\cA\tfrac{5\pi}{2n}\lqt{\frac{5\pi}{2n}}+\tfrac1n\sA\tfrac{5\pi}{2n}\aq{\frac{5\pi}{2n}}\\
+\vdots\\
++\tfrac1{2n}\cA\tfrac{(n-1)\pi}{2n}\lqt{\frac{(n-1)\pi}{2n}}+\tfrac1n\sA\tfrac{(n-1)\pi}{2n}\aq{\frac{(n-1)\pi}{2n}}
+\end{gather*}
+Sin autem $2n$ fuerit numerus impariter par, seu $n$ numerus impar, tum erit integrale
+\page[59]{61}
+\begin{gather*}
++\tfrac1{2n}\cA\tfrac\pi{2n}\lqt{\frac\pi{2n}}+\tfrac1n\sA\tfrac\pi{2n}.\aq{\frac\pi{2n}}\\
++\tfrac1{2n}\cA\tfrac{3\pi}{2n}l\,\frac{1+2x\cA\frac{3\pi}{2n}+xx}{1-\sic{x2}\cA\frac{3\pi}{2n}+xx}
++\tfrac1n\sA\tfrac{3\pi}{2n}.\aq{\frac{3\pi}{2n}}\\
++\tfrac1{2n}\cA\tfrac{5\pi}{2n}\lqt{\frac{5\pi}{2n}}+\tfrac1n\sA\tfrac{5\pi}{2n}.\aq{\frac{5\pi}{2n}}\\
+\vdots\\
++\tfrac1{2n}\cA\tfrac{(n-2)\pi}{2n}\lqt{\frac{(n-2)\pi}{2n}}\\
+\qquad{}+\tfrac1n\sA\tfrac{(n-2)\pi}{2n}\aq{\frac{(n-2)\pi}{2n}}+\tfrac1n\tA x
+\end{gather*}
+
+\begin{center}{\large Exemplum 6.}\end{center}
+
+\S. 50. Formulae differentialis $\dfrac{x^mdx}{1+x^{2n}}$ integrale invenire existente $m$ numero pari. Quoniam $m$ est numerus par erit
+$2n-m-1$ numerus impar, ideoque signa inferiora valent; Porro autem erit $\cA\frac{(2n-m-1)k\pi}{2n}=-\cA\frac{(m+1)k\pi}{2n}$ ob $k$ numerum
+imparem et $\sA\frac{(2n-m-1)k\pi}{2n}=\sA\frac{(m+1)k\pi}{2n}$; tum etiam ha\page[60]{62}betur
+$\cA\frac{(m+1)(2n-k)\pi}{2n}=-\cA\frac{(m+1)k\pi}{2n}$ atque $\sA\frac{(m+1)(2n-k)\pi}{2n}=\sA\frac{(m+1)k\pi}{2n}$. His positis distinguendi
+sunt casus, quibus $n$ est vel numerus par vel impar. Ac primo quidem si $n$ est numerus par erit integrale
+\begin{gather*}
++\tfrac1{2n}\cA\tfrac{(m+1)\pi}{2n}\lqt{\frac\pi{2n}}+\tfrac1n\sA\tfrac{(m+1)\pi}{2n}\aq{\frac\pi{2n}}\\
++\tfrac1{2n}\cA\tfrac{3(m+1)\pi}{2n}\lqt{\frac{3\pi}{2n}}+\tfrac1n\sA\tfrac{3(m+1)\pi}{2n}\aq{\frac{3\pi}{2n}}\\
++\tfrac1{2n}\cA\tfrac{5(m+1)\pi}{2n}\lqt{\frac{5\pi}{2n}}+\tfrac1n\sA\tfrac{5(m+1)\pi}{2n}\aq{\frac{5\pi}{2n}}\\
+\vdots\\
+\begin{aligned}&+\tfrac1{2n}\cA\tfrac{(n-1)(m+1)\pi}{2n}\lqt{\frac{(n-1)\pi}{2n}}\\
+&\qquad+\tfrac1n\sA\tfrac{(n-1)(m+1)\supplied{\pi}}{2n}\aq{\frac{(n-1)\pi}{2n}}\end{aligned}
+\end{gather*}
+Deinde si $n$ sit numerus impar erit integrale:
+\begin{gather*}
++\tfrac1{2n}\cA\tfrac{(m+1)\pi}{2n}\lqt{\frac\pi{2n}}+\tfrac1n\sA\tfrac{(m+1)\pi}{2n}\aq{\frac\pi{2n}}
+\end{gather*}
+\page[61]{63}
+\begin{gather*}
++\tfrac1{2n}\cA\tfrac{3(m+1)\pi}{2n}\lqt{\frac{3\pi}{2n}}+\tfrac1n\sA\tfrac{3(m+1)\pi}{2n}\aq{\frac{3\pi}{2n}}\\
++\tfrac1{2n}\cA\tfrac{5(m+1)\pi}{2n}\lqt{\frac{5\pi}{2n}}+\tfrac1n\sA\tfrac{5(m+1)\pi}{2n}\aq{\frac{5\pi}{2n}}\\
+\vdots\\
+\begin{aligned}&+\tfrac1{2n}\cA\tfrac{(n-2)(m+1)\pi}{2n}\lqt{\frac{(n-2)\pi}{2n}}\\
+&\qquad+\tfrac1n\sA\tfrac{(n-2)(m+1)\pi}{2n}\aq{\frac{(n-2)\pi}{2n}}\end{aligned}\\
++\tfrac1n\sA\tfrac{(m+1)\pi}{\text{\sic{$2n$}}}\tA x.
+\end{gather*}
+vbi\note{In the last term read $\frac{(m+1)\pi}2$, as in the next words.} si $m$ est numerus pariter par, erit $\sA\frac{(m+1)\pi}2=1$ at si
+$m$ est impariter par, erit $\sA\frac{(m+1)\pi}2=-1$.
+
+\begin{center}{\large Exemplum. 7.}\end{center}
+
+\S. 51. Formulae differentialis $\dfrac{x^mdx}{1+x^{2n}}$ integrale inuenire, si $m$ sit numerus impar. Quoniam $2n-m-1$ est numerus par,
+signa superiora valent, eritque integralis pars quaeuis huius formae
+\page[62]{64}
+\[ -\tfrac1{2n}\cA\tfrac{(m+1)k\pi}{2n}\lp{\tfrac{k\pi}{2n}}-\tfrac1n\sA\tfrac{(m+1)k\pi}{2n}\at{\frac{k\pi}{2n}} \]
+vbi loco $k$ omnes numeri impares vsque ad $2n-1$ substitui debent. Si pro $k$ ponamus $2n-k$, habebitur haec forma
+\[ -\tfrac1{2n}\cA\tfrac{(m+1)k\pi}{2n}\lm{\tfrac{k\pi}{2n}}+\tfrac1n\sA\tfrac{(m+1)k\pi}{2n}.
+\tA\frac{x\,\sA\frac{k\pi}{2n}}{1-x\,\cA\frac{k\pi}{2n}} \]
+quae duae formae coniunctim sumtae dabunt:
+\[ -\tfrac1{2n}\cA\tfrac{(m+1)k\pi}{2n}\lx{\tfrac{k\pi}n}+\tfrac1n\sA\tfrac{(m+1)k\pi}{2n}\ax{\frac{k\pi}n} \]
+Hoc modo bini valores ipsius $k$ coniunguntur, vnde si $n$ sit numerus par integrale reperitur si loco $k$ successiui omnes numeri impares
+vsque ad $n-1$ substituantur, erit ergo integrale:
+\begin{gather*}
+-\tfrac1{2n}\cA\tfrac{(m+1)\pi}{2n}\lx{\tfrac\pi n}+\tfrac1n\sA\tfrac{(m+1)\pi}{2n}\ax{\frac\pi n}\\
+-\tfrac1{2n}\cA\tfrac{3(m+1)\pi}{2n}\lx{\tfrac{3\pi}n}+\tfrac1n\sA\tfrac{3(m+1)\pi}{2n}\ax{\frac{3\pi}n}\\
+-\tfrac1{2n}\cA\tfrac{5(m+1)\pi}{2n}\lx{\tfrac{5\pi}n}+\tfrac1n\sA\tfrac{5(m+1)\pi}{2n}\ax{\frac{5\pi}n}
+\end{gather*}
+\page[63]{65}
+\begin{gather*}
+\vdots\\
+\begin{aligned}&-\tfrac1{2n}\cA\tfrac{(n-1)(m+1)\pi}{2n}l(1-2xx\cA\tfrac{(n-1)\pi}n+x^4\supplied{)}\\
+&\qquad+\tfrac1n\sA\tfrac{(n-1)(m+1)\pi}{2n}\ax{\frac{(n-1)\pi}n}\end{aligned}
+\end{gather*}
+Quodsi autem $n$ sit numerus impar, tum loco $k$ substitui debent omnes numeri impares vsque ad $n-2$, et numerus impar medius $n$ erit
+solitarius, vnde sequens prodibit integrale.
+\begin{gather*}
+-\tfrac1{2n}\cA\tfrac{(m+1)\pi}{2n}\lx{\tfrac\pi n}+\tfrac1n\sA\tfrac{(m+1)\pi}{2n}\ax{\frac\pi n}\\
+-\tfrac1{2n}\cA\tfrac{3(m+1)\pi}{2n}\lx{\tfrac{3\pi}n}+\tfrac1n\sA\tfrac{3(m+1)\pi}{2n}\ax{\frac{3\pi}n}\\
+-\tfrac1{2n}\cA\tfrac{\text{\sic{3}}(m+1)\pi}{2n}\lx{\tfrac{5\pi}n}
++\tfrac1n\sA\tfrac{\text{\sic{3}}(m+1)\pi}{2n}\ax{\frac{5\pi}n}\\
+\vdots\\
+\begin{aligned}&-\tfrac1{2n}\cA\tfrac{(n-2)(m+1)\pi}{2n}\lx{\tfrac{(n-2)\pi}n}\\
+&\qquad+\tfrac1n\sA\tfrac{(n-2)(m+1)\pi}{2n}\ax{\frac{(n-2)\pi}n}\end{aligned}\\
+-\tfrac1{2n}\cA\tfrac{(m+1)\pi}2\,l(1+xx)
+\end{gather*}
+\page[64]{66}vbi\note{In the third line above read $5(m+1)\pi$ twice; the small figure is worn and looks like a 3.} $\cA\frac{(m+1)\pi}2$ erit
+vel $+1$ vel $-1$, prout $m+1$ fuerit vel numerus pariter par vel impariter par.
+
+\begin{center}{\large Problema 2.}\end{center}
+
+\S. 52. Inuenire integrale huius formulae differentialis $\dfrac{x^mdx}{1+x^{2n+1}}$, existente $m$ numero integro minore quam $2n+1$.
+
+\begin{center}{\large Solutio.}\end{center}
+
+\noindent Huius formulae denominator $1+x^{2n+1}$ vnum habet factorem realem $1+x$, reliqui factores simplices omnes sunt imaginarii; eorumque
+adeo loco factores trinomiales accipi debent. Quod ad factorem simplicem $1+x$ attinet; intelligitur si pro eo ponatur $1+rx$, inde hanc
+integralis partem esse orituram $\frac{-(-r)^{2n-m+1}}{(2n+1\supplied{)}}\int\frac{dx}{1+rx}$. Sit ergo $r=1$, atque ex denominatoris factore
+$1+x$ nascetur integralis pars $\frac{-(-1)^{2n-m+1}}{(2n+1)}l(1+x)=\frac{(-1)^{2n-m}}{(2n+1)}l(1+x)$ quae adeo erit $\pm\frac1{2n+1}l(1+x)$
+vbi signum $+$ valet, si $2n-m$ fuerit numerus par, seu si $m$ sit numerus par, alterum vero signum $-$ valet, si $m$ sit numerus impar. Quod
+iam ad factores trinomiales attinet, sit eorum quilibet $1+px+qxx$; atque ex solutione praecedentis problematis ponendo $2n+1$ loco $2n$
+colligitur integralis pars ex hoc factore oriunda $=$
+\[ \pm q^{\frac{2n-m}2}\frac{\cA(2n-m)\Phi}{2n+1}\,l(1+px+qxx)\mp2q^{\frac{2n-m}2}\frac{\sA(2n-m)\Phi}{2n+1}\tA\frac{x\surd(4q-pp)}{2+px} \]
+\page[65]{67}denotante $\Phi$ arcum circuli, cuius cosinus $=\frac p{2\surd q}$; valent autem signorum ambiguorum superiora, si $2n-m$ fuerit
+numerus par, hoc est si $m$ fuerit numerus par, sin autem $m$ sit numerus impar, valebunt signa inferiora. Iam ad factores trinomiales
+inueniendos diuidatur denominator $1+x^{2n+1}$ per factorem simplicem $1+x$, prodibitque quotus:
+\[ 1-x+x^2-x^3+\ldots\ldots-x^{2n-3}+x^{2n-2}-x^{2n-1}+x^{2n} \]
+cuius factores trinomiales quaeri oportet, id quod fiet ope theorematis in solutione praecedente adhibiti. Erunt scilicet factores trinomiales
+huiusmodi $1+\alpha x+xx$; $1+\beta x+xx$; $1+\gamma x+xx$ etc.\ quorum numerus erit $n$, et cum sit $a=-1$, $b=+1$, $c=-1$, etc.\ formanda
+est aequatio
+\[ \cA n\psi+\cA(n-1)\psi+\cA(n-2)\psi+\ldots..+\cA\psi+\tfrac12=0 \]
+ex qua aequatione $n$ valores pro arcu $\psi$ orientur, quorum cosinus bis sumti in loca litterarum $\alpha$, $\beta$, $\gamma$, etc.\ substitui
+debent. Aequatio autem haec resolui poterit ex isto principio, quod cosinus arcuum in arithmetica progressione crescentium tenent seriem
+recurrentem: est nempe $\cA n\psi=z\,\cA(n-1)\psi-\cA(n-2)\psi$ existente $\cA\psi=\frac z2$. Cum iam sit
+\begin{gather*}
++\cA n\psi+\cA(n-1)\psi+\ldots.+\cA2\psi+\cA\psi+1=\tfrac12\\
+\text{erit }+z\,\cA n\psi+z\,\cA(n-1)\psi+z\,\cA(n-2)\psi+\ldots..+z\,\cA\psi+z=\tfrac z2\\
+-\cA n\psi-\cA(n-1)\psi-\cA(n-2)\psi-\cA(n-3)\psi-\ldots..-1=\tfrac{-1}2
+\end{gather*}
+subtrahantur inferiores aequationes a superiore, orietur
+\[ (1-z)\cA n\psi+\cA(n-1)\psi+\cA\psi+1-z=1-\tfrac z2 \]
+\page[66]{68}quae ob $\cA\psi=\frac z2$ transmutatur in hanc
+\begin{gather*}
+(1-z)\cA n\psi+\cA(n-1)\psi=0\text{ seu}\\
+\cA n\psi-2\cA\psi.\cA n\psi+\cA(n-1)\psi=0\\
+\text{at est }\cA(n-1)\psi=\cA\psi.\cA n\psi+\sA\psi\,\sA n\psi\\
+\text{erit ergo}\\
+(1-\cA\psi)\cA n\psi+\sA\psi.\sA n\psi=0;\text{ vnde}
+\end{gather*}
+concluditur fore
+\[ \text{tang.\,A.}\,\tfrac\psi2+\text{tang.\,A.}\,n\psi=0. \]
+At ex natura tangentium constat esse:
+\[ \text{tang.\,A.}\,\tfrac\psi2+\text{tang.\,A}(k\pi-\tfrac\psi2)=0 \]
+denotante $k$ numerum quemcunque integrum; ex quo erit $n\psi=k\pi-\frac\psi2$, hincque $\psi=\frac{2k\pi}{2n+1}$. Substituendo ergo pro $k$
+successiue numeros $1,2,3,4.\ldots n$, oriuntur $n$ valores pro arcu $\psi$, quorum cosinus bis sumti dabunt coefficientes $\alpha$, $\beta$,
+$\gamma$, $\delta$, etc.\ in factoribus $1+\alpha x+xx$; $1+\beta x+xx$; $1+\gamma x+xx$; etc. Quilibet ergo factor continetur in hac forma
+$1+2x\cA\frac{2k\pi}{2n+1}+xx$. Quare cum pro factore generali assumserimus hanc formam $1+px+qxx$ erit $q=1$ et $p=2\cA\frac{2k\pi}{2n+1}$
+atque $\frac p{2\surd q}=\cA\frac{2k\pi}{2n+1}$; quia nunc $\Phi$ est arcus, cuius cosinus $=\frac p{2\surd q}$ erit
+$\Phi=\frac{2k\pi}{2n+1}$; et hanc obrem ex factore $1+2x\cA\frac{2k\pi}{2n+1}+xx$ orietur integralis pars
+\begin{multline*}
+\pm\tfrac1{2n+1}\cA\tfrac{2k(2n-m)\pi}{2n+1}\lp{\tfrac{2k\pi}{2n+1}}\\
+\mp\tfrac2{2n+1}\sA\tfrac{2k(2n-m)\pi}{2n+1}\at{\frac{2k\pi}{2n+1}}
+\end{multline*}
+\page[67]{69}vbi signa superiora valent si $m$ fuerit numerus par, inferiora autem si $m$ numerus impar. At est
+$\cA\frac{2k(2n-m)\pi}{2n+1}=\cA\frac{2k(m+1)\pi}{2n+1}$ atque $\sA\frac{2k(2n-m)\pi}{2n+1}=-\sA\frac{2k(m+1)\pi}{2n+1}$, vnde cuiusque partis
+integralis ex factore denominatoris trinomiali oriunda est
+\[ \pm\tfrac1{2n+1}\cA\tfrac{2k(m+1)\pi}{2n+1}\lp{\tfrac{2k\pi}{2n+1}}\pm\tfrac2{2n+1}\sA\tfrac{2k(m+1)\supplied{\pi}}{2n+1}
+\at{\frac{2k\pi}{2n+1}} \]
+successiue scilicet loco $k$ scribantur omnes numeri integri $1,2,3,\ldots..n$; addanturque formae resultantes, atque ad summam addantur
+insuper integrale ex factore simplici $1+x$ oriundum $\pm\frac1{2n+1}l(1+x)$, quo facto habebitur formulae differentialis propositae
+$\dfrac{x^mdx}{1+x^{2n+1}}$ integrale quaesitum hoc:
+\begin{gather*}
+\pm\tfrac1{2n+1}l(1+x)\\
+\pm\tfrac1{2n+1}\cA\tfrac{2(m+1)\pi}{2n+1}\lp{\tfrac{2\pi}{2n+1}}\pm\tfrac2{2n+1}\sA\tfrac{2(m+1)\pi}{2n+1}\at{\frac{2\pi}{2n+1}}\\
+\pm\tfrac1{2n+1}\cA\tfrac{4(m+1)\pi}{2n+1}\lp{\tfrac{4\pi}{2n+1}}\pm\tfrac2{2n+1}\sA\tfrac{4(m+1)\pi}{2n+1}\at{\frac{4\pi}{2n+1}}
+\end{gather*}
+\page[68]{70}
+\begin{gather*}
+\pm\tfrac1{2n+1}\cA\tfrac{6(m+1)\pi}{2n+1}\lp{\tfrac{6\pi}{2n+1}}\pm\tfrac2{2n+1}\sA\tfrac{6(m+1)\pi}{2n+1}\at{\frac{6\pi}{2n+1}}\\
+\vdots\\
+\pm\tfrac1{2n+1}\cA\tfrac{2n(m+1)\pi}{2n+1}\lp{\tfrac{2n\pi}{2n+1}}\\
+\qquad{}\pm\tfrac2{2n+1}\sA\tfrac{2n(m+1)\pi}{2n+1}\at{\frac{2n\pi}{2n+1}}
+\end{gather*}
+vbi signorum ambiguorum superiora valent, si $m$ fuerit numerus par, inferiora autem sunt capienda, si $m$ sit numerus impar. Q. E. I.
+
+\begin{center}{\large Exemplum 1.}\end{center}
+
+\S. 53. Huius formulae differentialis $\frac{dx}{1+x^3}$ integrale invenire. Hic est $m=0$, et $n=1$, atque $2n+1=3$. Deinde habemus
+\begin{gather*}
+\cA\tfrac{2(m+1)\pi}{2n+1}=\cA\tfrac{2\pi}3=\cA120°=-\tfrac12\\
+\sA\tfrac{2(m+1)\pi}{2n+1}=\sA\tfrac{2\pi}3=\sA120°=\tfrac{\surd3}2
+\end{gather*}
+Quoniam igitur ob $m$ numerum parem signa superiora valent, erit formulae propositae integrale
+\begin{gather*}
++\tfrac13l(1+x)\\
+-\tfrac16l(1-x+xx)+\tfrac1{\surd3}\tA\frac{x\surd3}{2-x}
+\end{gather*}
+vbi constantem non adiicimus, quia hoc integrale iam euanescit posito $x=0$.
+
+\page[69]{71}\begin{center}{\large Exemplum. 2.}\end{center}
+
+\S. 54. Huius formulae differentialis $\frac{xdx}{1+x^3}$ integrale invenire. Hic est $m=1$ et $n=1$, ex quo signa inferiora valebunt. Erit
+autem pro hoc casu:
+\begin{align*}
+&\cA\tfrac{2(m+1)\pi}{2n+1}=\cA\tfrac{4\pi}3=-\cA\tfrac\pi3=-\tfrac12\\
+&\cA\tfrac{2\pi}{2n+1}=\cA\tfrac{2\pi}3=-\cA\tfrac\pi3=-\tfrac12\\
+&\sA\tfrac{2(m+1)\pi}{2n+1}=\sA\tfrac{4\pi}3=-\sA\tfrac\pi3=-\tfrac{\surd3}2\\
+&\sA\tfrac{2\pi}{2n+1}=\sA\tfrac{2\pi}3=\sA\tfrac\pi3=\tfrac{\surd3}2
+\end{align*}
+vnde integrale quaesitum erit hoc
+\begin{gather*}
+-\tfrac13l(1+x)\\
++\uncertain{\tfrac16}l(1-x+xx)+\tfrac1{\surd3}\tA\frac{x\surd3}{2-x}
+\end{gather*}
+
+\begin{center}{\large Corollarium.}\end{center}
+
+\S. 55. Huius ergo formulae differentialis $\frac{(1-x)dx}{1+x^3}$ integrale erit
+$\frac23l(1+x)-\frac13l(1-x+xx)=\frac13l\,\frac{1+2x+xx}{1-x+xx}$
+
+\begin{center}{\large Exemplum. 3.}\end{center}
+
+\S. 56. Huius formulae differentialis $\frac{dx}{1+x^5}$ integrale invenire. Hic est $m=0$, ideoque signa superiora valent, et $n=2$, vnde
+integrale quaesitum erit:
+\begin{gather*}
++\tfrac15l(1+x)\\
++\tfrac15\cA\tfrac{2\pi}5\lp{\tfrac{2\pi}5}+\tfrac25\sA\tfrac{2\pi}5\at{\frac{2\pi}5}
+\end{gather*}
+\page[70]{72}
+\[ -\tfrac15\cA\tfrac\pi5\lm{\tfrac\pi5}+\tfrac25\sA\tfrac\pi5\am{\frac\pi5} \]
+At est $\cA\frac\pi5=\frac{1+\surd5}4$; $\sA\frac\pi5=\frac{\surd(10-2\surd5)}4$; atque $\cA\frac{2\pi}5=\frac{-1+\surd5}4$ et
+$\sA\frac{2\pi}5=\frac{\surd(10+2\surd5)}4$
+
+\begin{center}{\large Exemplum. 4.}\end{center}
+
+\S. 57. Huius formulae differentialis $\frac{xdx}{1+x^5}$ integrale invenire Hic est $\sic{n}=1$,\note{Read $m=1$.} ideoque signa inferiora
+valent, et $n=2$. ex quo integrale quaesitum erit.
+\begin{gather*}
+-\tfrac15l(1+x)\\
++\tfrac15\cA\tfrac\pi5\lp{\tfrac{2\pi}5}\supplied{{}-{}}\tfrac25\sA\tfrac\pi5\at{\frac{2\pi}5}\\
+-\tfrac15\cA\tfrac{2\pi}5\lm{\tfrac\pi5}+\tfrac25\sA\tfrac{2\pi}5\am{\frac\pi5}
+\end{gather*}
+
+\begin{center}{\large Exemplum. 5.}\end{center}
+
+\S. 58. Huius formulae differentialis $\frac{xxdx}{\text{\sic{2}}+x^5}$\note{Read $1+x^5$.} integrale invenire. Hic est $n=2$ et $m=2$, vnde
+signa superiora valent: ex quo integrale quaesitum erit
+\begin{gather*}
++\tfrac15l(1+x)\\
+-\tfrac15\cA\tfrac\pi5\lp{\tfrac{2\pi}5}-\tfrac25\sA\tfrac\pi5.\at{\frac{2\pi}5}
+\end{gather*}
+\page[71]{73}
+\[ +\tfrac15\cA\tfrac{2\pi}5l\supplied{(}1-2x\cA\tfrac\pi5+xx)+\tfrac25\sA\tfrac{2\pi}5.\am{\frac\pi5} \]
+
+\begin{center}{\large Exemplum. 6.}\end{center}
+
+\S. 59. Huius formulae differentialis $\frac{x^3dx}{1+x^5}$ integrale invenire. Hic est $n=2$ et $m=3$, vnde signa inferiora valent, ex quo
+integrale quaesitum erit:
+\begin{gather*}
+-\tfrac15l(1+x)\\
+-\tfrac15\cA\tfrac{2\pi}5\lp{\tfrac{2\pi}5}+\tfrac25\sA\tfrac{2\pi}5\at{\frac{2\pi}5}\\
++\tfrac15\cA\tfrac\pi5\lm{\tfrac\pi5}+\tfrac25\sA\tfrac\pi5\am{\frac\pi5}
+\end{gather*}
+
+\begin{center}{\large Problema. 3.}\end{center}
+
+\S. 60. Inuenire integrale huius formulae differentialis $\dfrac{x^mdx}{1-x^{2n+1}}$ existente $m$ numero integro minore, quam $2n+1$.
+
+\begin{center}{\large Solutio.}\end{center}
+
+\noindent Quia denominator $1-x^{2n+1}$ hic habet vnum factorem simplicem realem $1-x$, per quem, diuisione peracta, resultat quotus
+$1+x+x^2+x^3+\ldots..+x^{2n}$ huius factores trinomiales perinde ac in praecedente problemate poterunt inueniri, ex iisque integrale quaesitum
+determinari. At si rem probe perpendamus, solutio praecedentis pro\page[72]{74}blematis simul nobis suppeditabit solutionem praesentis; nam si
+hic ponamus $x=-y$, habebimus hanc formulam $\dfrac{-(-y)^mdy}{1+y^{2n+1}}$ seu $\dfrac{\mp y^mdy}{1+y^{2n+1}}$; vbi signum superius valet, si
+$m$ fuerit numerus par, inferius vero, si $m$ numerus impar. Huius autem formulae integrale iam inuenimus in solutione praecedentis
+problematis, vbi simul hoc commode accedit, vt signa illa ambigua tollantur, et vbique idem signum $-$ locum habeat: tum vero in illa
+solutione loco $x$ poni oportet $-x$; hincque formulae nostrae propositae integrale erit:
+\begin{gather*}
+-\tfrac1{2n+1}l(1-x)\\
+-\tfrac1{2n+1}\cA\tfrac{2(m+1)\pi}{2n+1}\lm{\tfrac{2\pi}{2n+1}}+\tfrac2{2n+1}\sA\tfrac{2(m+1)\pi}{2n+1}\am{\frac{2\pi}{2n+1}}\\
+-\tfrac1{2n+1}\cA\tfrac{4(m+1)\pi}{2n+1}\lm{\tfrac{4\pi}{2n+1}}+\tfrac2{2n+1}\sA\tfrac{4(m+1)\pi}{2n+1}
+\tA\frac{x\,\sA\frac{\supplied{4}\pi}{2n+1}}{1-x\,\cA\frac{4\pi}{2n+1}}\\
+-\tfrac1{2n+1}\cA\tfrac{6(m+1)\pi}{2n+1}\lm{\tfrac{6\pi}{2n+1}}+\tfrac2{2n+1}\sA\tfrac{6(m+1)\pi}{2n+1}\am{\frac{6\pi}{2n+1}}\\
+\vdots\\
+-\tfrac1{2n+1}\cA\tfrac{2n(m+1)\pi}{2n+1}\lm{\tfrac{2n\pi}{2n+1}}\\
+\qquad{}+\tfrac2{2n+1}\sA\tfrac{2n(m+1)\pi}{2n+1}\am{\frac{2n\pi}{2n+1}}
+\end{gather*}
+\begin{center}Q. E. I.\end{center}
+
+\page[73]{75}\begin{center}{\large Problema. 4.}\end{center}
+
+\S. 61. Inuenire integrale huius formulae differentialis $\dfrac{x^mdx}{1-x^{2n+2}}$, existente $m$ numero integro minore, quam $2n+2$.
+
+\begin{center}{\large Solutio.}\end{center}
+
+\noindent Denominator $1-x^{2n+2}$ duos habet factores reales, nempe $1+x$ et $1-x$, reliqui factores simplices omnes sunt imaginarii. Sit ergo
+$1+rx$ factor simplex. Ex eo si consulatur \S. 41., orietur $R=\dfrac{(-r)^{2n-m+2}}{2n+2}$, atque integralis pars ex factore $1+rx$ oriunda
+erit $=\dfrac1{2n+2}\displaystyle\int\dfrac{(-r)^{2n-m+2}dx}{1+rx}$. Sit iam primo $r=+1$, ac factor $1+x$ in integrale dabit hanc partem
+\[ \frac1{2n+2}\int\frac{\pm dx}{1+x}=\pm\frac1{2n+2}l(1+x) \]
+vbi signum superius valet, si $m$ fuerit numerus par, inferius si $m$ impar. Sit nunc $r=-1$; ac factor $1-x$ in integrale inducet hoc:
+\[ \frac1{2n+2}\int\frac{dx}{1-x}=-\frac1{2n+2}l(1-x). \]
+Pro factoribus trinomialibus sit nobis propositus iste: $1+px+qxx=(1+rx)(1+sx)$, ita vt sit $r+s=p$ et $rs=\sic{p}q$.\note{Read $rs=q$.} Quare
+cum ex factore simplici $1+rx$ oriatur integralis pars haec: $\dfrac1{2n+2}\displaystyle\int\dfrac{(-r)^{2n-m+2}dx}{1+rx}$; ex factore
+composito $1+px+qxx=(1+rx)(1+sx)$ orietur pro integrali
+\page[74]{76}
+\[ \int\frac{((-r)^{2n-m+2}+(-s\supplied{)}^{2n-m+2})dx-rs((-r)^{2n-m+1}+(-s)^{2n-m+1})xdx}{(2n+2)(1+px+qxx)} \]
+quae formula cum ea, quam in solutione problematis 1.\ habuimus, ita congruit, vt si ibi loco $2n$ ponamus $2n+2$, prodeat haec nostra negatiue
+sumta. His consideratis, si sit $\Phi$ arcus circuli, cuius cosinus est $=\frac p{2\surd q}$, ex factore trinomiali $1+px+qxx$ orietur ista
+integralis pars:
+\begin{multline*}
+\pm\frac{q^{\frac{2n-m+1}2}\cA(2n-m+1)\Phi}{2n+2}\,l(1+px+qxx)\\
+\mp\frac{q^{\frac{2n-m+1}2}\sA(2n-m+1)\Phi}{n+1}\tA\frac{x\surd(4q-pp)}{2+px}
+\end{multline*}
+vbi signa superiora valent, si $m$ sit numerus par; inferiora vero, si $m$ sit numerus impar. Superest igitur, vt in factores trinomiales
+denominatoris $1-x^{2n+2}$ inquiramus, ex quibus ob $1-xx$ factorem iam in computum ductum constet productum:
+\[ 1+x^2+x^4+x^6+\ldots\ldots\ldots+x^{2n} \]
+Haec forma, si cum theoremate in solutione primi problematis allegato comparetur, erit alternatim $a=0$, $b=1$, $c=0$, $d=1$, etc. At quod ad
+terminum medium attinet, quem posuimus $mx^n$, erit vtique $m=1$, si $n$ sit numerus par; at erit $m=0$ si $n$ sit numerus impar. Quare duo
+casus sunt tractandi, alter quo $n$ est numerus par, qui dat hanc aequationem:
+\[ \cA n\psi+\cA(n-2)\psi+\cA(n-4)\psi+\ldots..+\cA2\psi+\tfrac12=0 \]
+alter casus, quo $n$ est numerus impar, dat hanc aequationem:
+\page[75]{77}
+\[ \cA n\psi+\cA(n-2)\psi+\cA(n-4)\psi+\ldots..+\cA\psi=0 \]
+ex quibus $n$ diuersi arcus $\psi$ eruuntur, quorum cosinus bis sumti praebebunt valores pro $p$ substituendos in factore generali $1+px+qxx$,
+et $q$ semper est $=1$ ita vt factor quisque trinomialis sit futurus
+\[ 1+2x\cA\psi+xx,\text{ estque }\Phi=\psi \]
+Sit primo $n$ numerus par, atque aequatio
+\[ \cA n\psi+\cA(n-2)\psi+\cA(n-4)\psi+\ldots\ldots.+\cA2\psi+\tfrac12=0 \]
+quae eodem modo, quo in solutione probl.\ 2.\ tractata tandem dabit $\psi=\frac{k\pi}{n+1}$, atque loco $k$ substituendo successiue numeros 1,
+2, 3, etc.\ldots..$n$, prodibunt $n$ diversi valores pro $\psi$ simulque pro $\Phi$. Quamobrem casu quo $n$ est numerus par, formulae
+propositae differentialis $\dfrac{x^mdx}{1-x^{2n+2}}$ integrale erit
+\begin{gather*}
+\pm\tfrac1{2(n+1)}l(1+x)-\tfrac1{2(n+1)}l(1-x)\\
+\pm\tfrac1{2(n+1)}\cA\tfrac{(m+1)\pi}{n+1}\lp{\tfrac\pi{n+1}}\pm\tfrac1{n+1}\sA\tfrac{(m+1)\pi}{n+1}\at{\frac\pi{n+1}}\\
+\pm\tfrac1{2(n+1)}\cA\tfrac{2(m+1)\pi}{n+1}\lp{\tfrac{2\pi}{n+1}}\pm\tfrac1{n+1}\sA\tfrac{2(m+1)\pi}{n+1}\at{\frac{2\pi}{n+1}}
+\end{gather*}
+\page[76]{78}
+\begin{gather*}
+\pm\tfrac1{2(n+1)}\cA\tfrac{3(m+1)\pi}{n+1}\lp{\tfrac{3\pi}{n+1}}\pm\tfrac1{n+1}\sA\tfrac{3(m+1)\pi}{n+1}\at{\frac{3\pi}{n+1}}\\
+\vdots\\
+\pm\tfrac1{2(n+1)}\cA\tfrac{n(m+1)\pi}{n+1}\lp{\tfrac{n\pi}{n+1}}\pm\tfrac1{n+1}\sA\tfrac{n(m+1)\pi}{n+1}\at{\frac{n\pi}{n+1}}
+\end{gather*}
+vbi signorum ambiguorum superiora valent, si $m$ est numerus par, inferiora vero si $m$ numerus impar.
+
+Ponamus iam $n$ esse numerum imparem, atque ad arcuum $\psi$ vel $\Phi$ valores inueniendos, resolui oportet hanc aequationem.
+\[ \cA n\psi+\cA(n-2)\psi+\cA(n-4)\psi+\ldots\ldots+\cA3\psi+\cA\psi=0 \]
+Quorum arcuum in progressione arithmetica progredientium cum sit differentia $=2\psi$, erit $\cA n\psi=2\cA2\psi.\,\cA(n-2)\psi-\cA(n-4)\psi$.
+Formemus ergo has aequationes:
+\begin{gather*}
++\cA n\psi+\ldots\ldots\ldots+\cA5\psi+\cA3\psi+\cA\psi=0\\
+-2\cA2\psi\,\cA n\psi-2\cA2\psi.\cA(n-2)\psi\\
+\qquad{}-\ldots-2\cA2\psi\,\cA3\psi-2\cA2\psi\,\cA\psi=0\\
++\cA n\psi+\cA(n-2)\psi+\cA(n-4)\psi+\ldots\sic{{}-{}}\cA\psi=0
+\end{gather*}
+quarum\note{In the third of these the last sign should be $+$.} summa dabit hanc aequationem:
+\[ (1-2\cA2\psi)\cA n\psi+\cA(n-2)\psi+\cA3\psi+(1-2\cA2\psi)\cA\psi=0 \]
+\begingroup\emergencystretch=8em At est $\cA3\psi=\allowbreak\cA\psi\,\cA2\psi-\sA\psi.\,\sA2\psi$ et $\cA3\psi-2\cA\psi\,\cA2\psi=\allowbreak-\cA\psi\,\cA2\psi-\sA\psi\,\sA2\psi=\allowbreak-\cA\psi$ ex quo erit
+$\cA3\psi+\allowbreak(1-2\cA2\psi)\cA\psi=0$. Deinde est $\cA(n-2)\psi=\allowbreak\sA2\psi\,\sA n\psi$ $+$
+\page[77]{79}$\cA2\psi.\,\cA n\psi$. Quibus substitutis habetur haec aequatio:\par\endgroup
+\begin{gather*}
+\cA n\psi+\sA2\psi.\,\sA n\psi-\cA2\psi.\,\cA n\psi=0\\
+\text{seu}\\
+\cA n\psi=\cA(n+2)\psi
+\end{gather*}
+At est generaliter $\cA n\psi=\cA(2k\pi-n\psi)$ denotante $k$ numerum quemcunque integrum: vnde fit $2k\pi-n\psi=(n+2)\psi$, atque
+$\psi=\frac{k\pi}{n+1}$, qui valor quia congruit cum eo, quem casu praecedente, quo $n$ est numerus par, inuenimus. Patet quoque isto casu idem
+proditurum esse integrale, quod in casu praecedente. Quocirca siue $n$ sit numerus par siue impar idem prodit integrale, hocque integrale iam
+casu \sic{praedente}\note{Read praecedente.} exhibuimus: ita vt problemati ex asse sit satisfactum. Q. E. I.
+
+\begin{center}{\large Scholion 1.}\end{center}
+
+\S. 62. Quod ambae aequationes, quas pro arcu $\psi$ determinando inuenimus, cum casu, quo $n$ est numerus par tum quo est impar, eosdem plane
+valores arcus $\psi$ praebeant, etiamsi ipsae aequationes omnino discrepant, mirum videri potest. Sin autem rem curatius inspiciamus,
+reperiemus binas illas aequationes in hac vna contineri:
+\begin{multline*}
+0=\cA n\psi+\cA(n-2)\psi\supplied{{}+{}}\cA(n-4)\psi\\
++\ldots+\cA{-(n-4)}\psi+\cA{-(n-2)}\psi+\cA{-n}\psi
+\end{multline*}
+cum enim cosinus arcuum negatiuorum aequentur cosinibus eorundem arcuum affirmatiue sumtorum, termini extremi inter se sunt aequales, ideoque
+eundem terminum duplicatum dabunt, et si $n$ sit numerus \sic{vnus},\note{Read par: the middle term $\cA0\psi$ occurs only when $n$ is even.}
+terminus in medio: $\cA0\psi=1$ solitarius relinquetur. Quare cum resolutio huius aequationis pro vtroque casu valeat, necesse
+\page[78]{80}est, vt eadem reperiatur expressio pro arcu $\psi$, siue $n$ sit numerus par siue impar. Si enim ad modum serierum recurrentium
+summam omnium terminorum inuestigemus, proueniet $0=(1-2\cA2\psi)\cA n\psi+\cA(n-2)\psi+(1-2\cA2\psi)\cA{-n}\psi+\cA{-(n-2)}\psi$ hoc est ob
+$\cA{-n}\psi=\cA n\psi$ et $\cA{-(n-2)}\psi=\cA(n-2)\psi$ erit $0=\cA(n-2)\psi-2\cA2\psi\,\cA n\psi+\cA n\psi$, atque ex lege progressionis ob
+$\cA(n+2)\psi=2\cA2\psi.\,\cA n\psi-\cA(n-2)\psi$ erit $\cA(n+2)\psi=\cA n\psi$. At est generaliter $\cA n\psi=\cA(2k\pi-n\psi)$, vnde oritur
+$2k\pi-n\psi=(n+2)\psi$, hincque $\psi=\frac{k\pi}{n+1}$; siue $n$ sit numerus affirmatiuus siue negatiuus. Adnotari hic conuenit arcum $\psi$
+esse eiusmodi, vt $2n+2$ vicibus sumtus det peripheriam totam aliquoties sumtam, ex quo erit $\cA2(n+1)\psi=1$. Quamobrem si expressionis
+$1-x^{2n+2}$ factor seu diuisor fuerit $1\pm2x\cA\psi+xx$, arcus $\psi$ ita erit comparatus, vt sit $1-\cA(2n+2)\psi=0$, quo ipso ingens
+analogia cum expressione $1-x^{2n+2}$ perspicitur in reliquis casibus confirmanda. Iste autem factor $1+2x\cA\psi+xx$ non solum factores
+trinomiales formae $1-x^{2n+2}$ in se complectitur, verum etiam ipsos factores simplices reales eiusdem formulae nempe $1+x$ et $1-x$ indicat:
+namque vi determinationis esse potest $\psi=\pi$ et $\psi=2\pi$; priori casu fit $\cA\psi=-1$, altero $\cA\psi=1$, vnde oriuntur hi factores
+$1+2x+xx$ et $1-2x+xx$, qui sunt quadrata factorum simplicium $1+x$ et $1-x$. Neque vero discrimen inter quadrata et radices scrupulum mouere
+potest, cum in logarithmis, ad quos totum negotium refertur, totum discrimen in coefficientes \page[79]{81}cadat, quos hic non respicimus. Haec
+vero obseruatio confirmatur in reliquis formulis adhuc tractatis; nam si formae $1+x^{2n}$ factor sit $1+2x\cA\psi+xx$, erit
+$\psi=\frac{k\pi}{2n}$, denotante $k$ numerum quemcunque imparem; erit ergo $2n\psi=k\pi$ et $1+\cA2n\psi=0$. In problemate secundo vidimus, si
+formulae $1+x^{2n+1}$ factor seu diuisor sit $1+2x\cA\psi+xx$, fore $\psi=\frac{k\pi}{2n+1}$ denotante $k$ numerum parem, ex quo erit
+$1+\cA(2n+1)\psi=0$.\note{Euler's slip: $k$ being even, $\cA(2n+1)\psi=\cA k\pi=+1$, so that it is $1-\cA(2n+1)\psi$ which vanishes. The rule
+that follows is therefore wrong, for the upper sign, whenever its exponent $k$ is odd: with $k=3$ and $\psi=\frac\pi3$ the divisor $1+x+xx$
+belongs to $1-x^3$, not to $1+x^3$, and the product of the $k$ factors $\surd(1+2x\cA\psi+xx)$ is $1-x^k$ for $k$ odd (tested for $k=1$ to $8$).
+It is right for $k$ even, and right for every $k$ if the factor is written $1-2x\cA\psi+xx$ with either sign of $x^k$.} Atque ex solutione
+problematis 3 colligitur, si formae $1-x^{2n+1}$ factor fuerit $1-2x\cA\psi+xx$ fore $1-\cA(2n+1)\psi=0$. Haecque omnia huc redeunt, vt si
+expressionis $1\pm x^k$ diuisor fuerit $1\pm2x\cA\psi+xx$ fore $1\pm\cA k\psi=0$. In casu ergo signi superioris $+$ arcus $\psi$ valores sunt
+$\frac\pi k$; $\frac{3\pi}k$; $\frac{5\pi}k$; etc.\ pro signo autem inferiore sunt $\frac{0\pi}k$; $\frac{2\pi}k$; $\frac{4\pi}k$;
+$\frac{6\pi}k$; etc. Si pro $\psi$ tot capiantur termini, quot $k$ continet vnitates, quilibet factor $1\pm2x\cA\psi+xx$ bis occurrunt, exceptis
+aliquot casibus, quibus est $\cA\psi$ vel $+1$ vel $-1$. Ex quo sequitur $1\pm x^k$ esse productum ex $k$ factoribus huius formae
+$\surd(1\pm2x\cA\psi+xx)$, tribuendo ipsi $\psi$ successiue valores, huius progressionis
+\[ \tfrac\pi k;\ \tfrac{3\pi}k;\ \tfrac{5\pi}k;\ \tfrac{7\pi}k;\ \ldots\ \tfrac{(2k-1)\pi}k \]
+si signum $+$ valeat, at pro signo $-$, hos
+\[ \tfrac{0\pi}k;\ \tfrac{2\pi}k;\ \tfrac{\text{\sic{3}}\pi}k;\ \tfrac{6\pi}k;\ \ldots\ \tfrac{(2k-2)\pi}k. \]
+Huius\note{In the third term read $\frac{4\pi}k$, as a few lines above.} igitur theorematis ope per diuisionem circuli factores tam simplices
+quam trinomiales formulae $1\pm x^k$ exhiberi possunt: hocque theorema elegantissimum Cotesio debetur. Est vero $\surd(1\pm2x\cA\psi+xx)={}$
+\page[80]{82}$\surd((x\pm\cA\psi)^2+(\sA\psi)^2)$; vnde satis illa concinna constructio geometrica sponte sequitur.
+
+\begin{center}{\large Scholion. 2.}\end{center}
+
+\S. 63. Inueniri hinc possunt per circuli diuisionem omnes radices huius aequationis $x^k\pm1=0$: hoc est omnes numeri siue reales siue
+imaginarii, quorum potestates exponentis $k$ faciunt vel $-1$ vel $+1$. Ac primo quidem aequationis $x^k-1=0$ radices inuenientur ex aequatione
+$xx-2x\cA\psi+1=0$ substituendo loco $\psi$ successiue hos numero $k$ arcus:
+\[ \tfrac{0\pi}k;\ \tfrac{2\pi}k;\ \tfrac{4\pi}k.\ \ldots\ldots\ \tfrac{(2k-2)\pi}k \]
+eritque $x=\cA\psi+\surd-1,\ \sA\psi$. Ex quo omnes radices, quarum numerus est $k$, huius aequationis
+\[ x^k-1=0 \]
+erunt sequentes:
+\begin{align*}
+x&=\cA\tfrac{0\pi}k-\tfrac1{\surd-1}.\,\sA\tfrac{0\pi}k=1\\
+x&=\cA\tfrac{2\pi}k-\tfrac1{\surd-1}.\,\sA\tfrac{2\pi}k\\
+x&=\cA\tfrac{4\pi}k-\tfrac1{\surd-1}.\,\sA\tfrac{4\pi}k\\
+&\qquad\vdots\\
+x&=\cA\tfrac{(2k-2)\pi}k-\tfrac1{\surd-1}\,\sA\tfrac{(2k-2)\pi}k
+\end{align*}
+Harum ergo expressionum omnium potestates, quarum exponens est $=k$, faciunt vnitatem.
+
+\page[81]{83}Deinde aequationis $x^k+1=0$ radices omnes inueniuntur ex aequatione $xx+2x\cA\psi+1=0$ substituendo loco $\psi$ successiue hos
+arcus numero $k$; qui sunt:
+\[ \tfrac\pi k;\ \tfrac{3\pi}k;\ \tfrac{5\pi}k;\ \tfrac{7\pi}k\ldots\ldots\tfrac{(2k-1)\pi}k. \]
+eritque adeo $x=-\cA\psi+\frac1{\surd-1}.\,\sA\psi$. Hanc obrem omnes radices huius aequationis
+\[ x^k+1=0 \]
+quarum numerus est $k$ erunt sequentes
+\begin{align*}
+x&=-\cA\tfrac\pi k+\tfrac1{\surd-1}\,\sA\tfrac\pi k\\
+x&=-\cA\tfrac{3\pi}k+\tfrac1{\surd-1}\,\sA\tfrac{3\pi}k\\
+x&=-\cA\tfrac{5\pi}k+\tfrac1{\surd-1}\,\sA\tfrac{5\pi}k\\
+&\qquad\vdots\\
+x&=-\cA\tfrac{(2k-1)\pi}k+\tfrac1{\surd-1}\,\sA\tfrac{(2k-1)\pi}k
+\end{align*}
+harumque expressionum omnium potestates exponentis $k$ faciunt $-1$.\note{True only for $k$ even, by the slip of p.\ 81. For $k$ odd the $k$th
+powers of these expressions are $+1$: with $k=3$ the first is $-\frac12-\frac{\surd-3}2$, whose cube is $+1$. The first term should have the sign
+$+$, or the equation be $xx-2x\cA\psi+1=0$.}
+
+\begin{center}{\large Problema 5.}\end{center}
+
+\S. 64. Inuenire integrale huius formulae differentialis $\dfrac{x^mdx}{1+2hx^n+x^{2n}}$ existente $m$ numero integro minore quam $2n$, et
+$hh<1$.
+
+\begin{center}{\large Solutio.}\end{center}
+
+\noindent Quia est $hh<1$ denominator $1+2hx^n+x^{2n}$ factorem simplicem realem non habebit: quare is in factores trinomiales resolui debet.
+Sit factor trinomialis $1+px+qxx$ qui sit productum ex his duobus simplicibus imagi\page[82]{84}nariis $(1+rx)(1+sx)$. Quaeratur ergo integralis
+pars ex vtroque factore simplici $1+rx$ et $1+sx$ \sic{oriund}\note{Read oriunda.} secundum praecepta \S. 28. Hunc in finem erit numerator
+$P=x^m$ et denominator $Q=1+2hx^n+x^{2n}$, vnde $\frac{dQ}{dx}=2nhx^{n-1}+2nx^{2n-1}$. Ex his fit propter $p=r$ vel $s$ illo loco:
+\[ V=\frac{x^mp}{2n(hx^{n-1}+x^{2n-1})}=\frac{r(-\frac1r)^m}{2n(h(-\frac1r)^{n-1}+(-\frac1r)^{2n-1})} \]
+seu $V=\dfrac{-(-r)^{2n-m}}{2n+2nh(-r)^n}$. Atque ex factore $1+px+qxx=(1+rx)(1+sx)$ nascitur integralis pars haec
+\[ \frac{-(-r)^{2n-m}}{2n(1+h(-r)^n)}\int\frac{dx}{1+rx}\quad\frac{-(-s)^{2n-m}}{2n(1+h(-s)^n)}\int\frac{dx}{1+sx} \]
+\begin{center}seu\end{center}
+\[ \int\frac{\begin{aligned}&-((-r)^{2n-m}+(-s)^{2n-m}+hq^n(-r)^{n-m}+hq^n(-s)^{n-m})dx\\
+&+(q(-r)^{2n-m-1}+q(-s)^{2n-m-1}+hq^{n+1}(-r)^{n-m-1}+hq^{n+1}(-s)^{n-m-1})xdx\end{aligned}}{2n(1+h(-r)^n+h(-s)^n+hhq^n)(1+px+qxx)} \]
+At est $(-r)^k+(-s)^k=\pm r^k\pm s^k$ vbi signa superiora valent, si sit $k$ numerus par, inferiora, si sit impar. Hinc ad eundem modum, quo in
+solutione problematis primi, posito $\Phi$ arcu circuli, cuius cosinus $=\frac p{2\surd q}$; erit
+$(-r)^k+(-s)^k=\pm2q^{\frac k2}\cA k\Phi=2q^{\frac k2}\cA k(\pi-\Phi)$ Hinc facta substitutione erit integrale ex factore $1+px+qxx$ oriundum
+\page[83]{85}
+\[ \frac{\begin{aligned}&\textstyle\int(-2q^{\frac{2n-m}2}\cA(2n-m)(\pi-\Phi)-2hq^{\frac{3n-m}2}\cA(n-m)(\pi-\Phi))dx\\
+&\textstyle\int+(2q^{\frac{2n-m+1}2}\cA(2n-m-1)(\pi-\Phi)+2hq^{\frac{3n-m+1}2}\cA(n-m-1)(\pi-\Phi))xdx\end{aligned}}
+{2n(1+2hq^{\frac n2}\cA n(\pi-\Phi)+hhq^n)(1+px+qxx)} \]
+cuius integrale est
+\begin{gather*}
+\frac{+q^{\frac{2n-m-1}2}\cA(2n-m-1)(\pi-\Phi)+hq^{\frac{3n-m-1}2}\cA(n-m-1)(\pi-\Phi)}{2n(1+2hq^{\frac n2}\cA n(\pi-\Phi)+hhq^n)}\\
+\hspace{12em}l(1+px+qxx)\\
+\frac{+q^{\frac{2n-m-1}2}\sA(2n-m-1)(\pi-\Phi)+hq^{\frac{3n-m-1}2}\sA(n-m-1)(\pi-\Phi)}{n(1+2hq^{\frac n2}\cA n(\pi-\Phi)+hhq^n)}\\
+\hspace{12em}\tA\frac{x\surd(4q-pp)}{2+p\sic{q}}
+\end{gather*}
+superest,\note{In the last denominator read $2+px$.} vt singulos factores trinomiales denominatoris inuestigemus: in quem finem theorema in
+solutione primi problematis adhibitum huc transferamus; eritque $m=2h$; et obtinebimus hanc aequationem $\cA n\psi\pm h=0$, signum $+$ valet si
+$n$ sit numerus par, signum $-$ vero si $n$ numerus impar. Sit $\omega$ arcus cuius cosinus $=\mp h$, nempe $-h$, si $n$ sit numerus par, et
+$+h$; si $n$ sit impar; eritque $\cA n\psi=\cA\omega=\cA(2k\pi-\omega)$, vnde nascitur $\psi=\frac{2k\pi-\omega}n$; cuius $n$ sunt valores
+differentes ponendo loco $k$ successiue numeros 0, 1, 2, 3, \ldots.$(n-1)$ Quilibet ergo factor trinomialis denominatoris continetur in hac
+forma
+\[ 1+2x\cA\tfrac{2k\pi-\omega}n+xx \]
+\page[84]{86}et huiusmodi factorum numerus erit $=n$, quare, cum hactenus $1+px+qxx$ pro factore generali assumserimus, erit $q=1$ et
+$p=2\cA\frac{2k\pi-\omega}n$, hincque $\Phi=\frac{2k\pi-\omega}n$. Integralis ergo quaesitae pars ex vnoquoque denominatoris factore trinomiali
+oriunda erit
+\begin{gather*}
+\frac{+\cA(2n-m-1)(\frac{(n-2k)\pi+\omega}n)+h\,\cA(n-m-1)(\frac{(n-2k)\pi+\omega}n)}{2n(1+2h\,\cA(n\pi+\omega)+hh)}\\
+\hspace{12em}l(1+2x\cA\tfrac{2k\pi-\omega}n+xx\supplied{)}\\
+\frac{+\sA(2n-m-1)(\frac{(n-2k)\pi+\omega}n\supplied{)}+h\,\sA(n-m-1)(\frac{(n-2k)\pi+\omega}n)}{n(1+2h\,\cA(n\pi+\omega)+hh)}\\
+\hspace{12em}\at{\frac{2k\pi-\omega}n}
+\end{gather*}
+Completum ergo integrale obtinebitur, si loco $k$ successiue numeri 0, 1, 2, 3, \ldots..$(n-1)$ substituantur, atque omnes valores resultantes
+in vnam summam colligantur: existente $\omega=\text{A\,cos.}\mp h$. Scilicet si $n$ est numerus par, erit $\omega=\text{A\,cos.}-h$, et si $n$
+est numerus impar, erit $\omega=\text{A\,cos.}+h$. Q. E. I.
+
+\begin{center}{\large Exemplum 1.}\end{center}
+
+\S. 65. Huius formulae differentialis $\frac{dx}{1+2hx^2+x^4}$ integrale inuenire, existente $hh<1$. Hic est $m=0$, et $n=2$, vnde $\omega$ erit
+arcus cuius cosinus $=-h$; seu, si arcus, cuius cosinus $=+h$ sit $\varrho$ erit $\omega=\pi-\varrho$. Cognito ergo arcu $\omega$, erunt bini
+denominatoris factores $1+2x\cA\frac\omega2+xx$ et $1-2x\cA\frac\omega2+xx$, ex quibus nascetur integrale quaesitum
+\page[85]{87}
+\begin{gather*}
+\frac{-\cA\frac{3\omega}2-h\,\cA\frac\omega2}{4(1+2h\,\cA\omega+hh)}\lp{\tfrac\omega2}\\[3pt]
+\qquad{}+\frac{\sA\frac{3\omega}2+h\,\sA\frac\omega2}{2(1+2h\,\cA\omega+hh)}\at{\frac\omega2}\\
+\frac{+\cA\frac{3\omega}2+h\,\cA\frac\omega2}{4(1+2h\,\cA\omega+hh)}l\supplied{(}1-2x\cA\tfrac\omega2+xx)\\[3pt]
+\qquad{}+\frac{\sA\frac{3\omega}2+h\,\sA\frac\omega2}{2(1+2h\,\cA\omega+hh)}\am{\frac\omega2}
+\end{gather*}
+At cum sit $\cA\omega=-h$ erit $1+2h\,\cA\omega+hh=1-hh$, et $\cA\frac{3\omega}2+h\,\cA\frac\omega2=-\sA\omega.\,\sA\frac\omega2$, vnde erit
+integrale quaesitum
+\[ \frac1{8\,\cA\frac\omega2}\,l\,\frac{1+2x\cA\frac\omega2+xx}{1-2x\cA\frac\omega2+xx}+\frac1{4\,\sA\frac\omega2}\tA\frac{2x\,\sA\frac\omega2}{1-xx} \]
+
+\begin{center}{\large Scholion.}\end{center}
+
+\S. 66. Ex hoc exemplo videmus generaliter esse $1+2h\,\cA(n\pi+\omega)+hh=1-hh=\sA\omega\,\sA\omega$ nam si $n$ sit numerus par, erit
+$\cA(n\pi+\omega)=\cA\omega=-h$; et, si $n$ sit numerus impar, erit $\cA(n\pi+\omega)=-\cA\omega=-h$. Deinde etiam numeratores in genere
+compendiosius exprimere poterimus. Si enim $n$ sit numerus par, quo casu est $h=-\cA\omega$ erit
+$\cA n(\frac{(n-2k)\pi+\omega}n)=\cA\omega$, et $\cA(2n-m-1)(\frac{(n-2k)\pi+\omega}n)=\cA\omega\,\cA(n-m-1)(\frac{(n-2k)\pi+\omega}n\supplied{)}
+-\sA\omega.\,\sA(n-m-1)(\frac{(n-2k)\pi+\omega}n\supplied{)}$ atque $\sA(2n-m-1)(\frac{(n-2k)\pi+\omega}n)=
+\sA\omega.\,\cA(n-m-1)(\frac{(n-2k)\pi+\omega}n)+\cA\omega.\,\sA(n-m-1)(\frac{(n-2k)\pi+\omega}n)$.
+
+\page[86]{88}Casu ergo, quo $n$ est numerus par, erit forma integralis:
+\begin{multline*}
+\frac{-\sA(n-m-1)(\frac{(n-2k)\pi+\omega}n)}{2n\,\sA\omega}\lp{\tfrac{2k\pi-\omega}n}\\
++\frac{\cA(n-m-1)(\frac{(n-2k)\pi+\omega}n)}{n\,\sA\omega}\at{\frac{2k\pi-\omega}n}
+\end{multline*}
+Sit iam $n$ numerus impar, erit $h=\cA\omega$, et $\cA((n-2k)\pi+\omega)=-\cA\omega$; $\sA((n-2k\supplied{)}\pi+\omega)=-\sA\omega$ ex his
+oritur $\cA(2n-m-1)(\frac{(n-2k)\pi+\omega}n\supplied{)}=-h\,\cA(n-m-1)(\frac{(n-2k)\pi+\omega}n)
++\sA\omega.\,\sA(n-m-1)(\frac{(n-2k)\pi+\omega}n)$; parique modo $\sA(2n-m-1)(\frac{(n-2k)\pi+\omega}n)=
+-\sA\omega.\,\cA(n-m-1)(\frac{(n-2k)\pi+\omega}n)-\cA\omega.\,\sA(n-m-1)(\frac{(n-2k)\pi+\omega}n)$, ex quo casu quo $n$ est numerus impar, erit
+integralis forma
+\begin{multline*}
+\frac{+\sA(n-m-1)(\frac{(n-2k)\pi+\omega}n)}{2n\,\sA\omega}\lp{\tfrac{2k\pi-\omega}n}\\
+-\frac{\cA(n-m-1)(\frac{(n-2k)\pi+\omega}n)}{n\,\sA\omega}\at{\frac{2k\pi-\omega}n}
+\end{multline*}
+quae duae expressiones vtique multo sunt simpliciores ea, quae in solutione prodiit.
+
+\begin{center}{\large Exemplum 2.}\end{center}
+
+\S. 67. Huius formulae differentialis $\frac{dx}{1+2\uncertain{h}x^3+x^6}$ integrale inuenire, existente $hh<1$. Hic est $m=0$, $n=3$, ideoque
+forma scholii posterior valet, et erit $\omega=\text{A\,cos.}\,h$, hinc erit integrale quaesitum.
+\[ \frac{+\sA\frac23\omega}{6\,\sA\omega}\lp{\tfrac\omega3}+\frac{\cA\frac23\omega}{3\,\sA\omega}\at{\frac\omega3} \]
+\page[87]{89}
+\begin{gather*}
+\frac{+\sA\frac23(\pi+\omega)}{6\,\sA\omega}\lp{\tfrac{2\pi-\omega}3}-\frac{\cA\frac23(\pi+\omega)}{3\,\sA\omega}\at{\frac{2\pi-\omega}3}\\
+\frac{-\sA\frac23(\pi-\omega)}{6\,\sA\omega}\lp{\tfrac{2\pi+\omega}3}\sic{\mp}\frac{\cA\frac23(\pi-\omega)}{3\,\sA\omega}\at{\frac{2\pi+\omega}3}
+\end{gather*}
+
+\begin{center}{\large Scholion. 2.}\end{center}
+
+\S. 68. Formulae\note{In the last line of the integral above the sign $\mp$ should be $+$ alone; with it the three lines give the integral
+(computed for $x=0.6$, $h=0.3$ and $-0.45$).} illae integrales adhuc commodius exprimi possunt, ita vt nunquam arcus negatiui occurrant. Primo
+nimirum, si $n$ sit numerus par, quo casu est $\cA\omega=-h$, erit cuiusuis partis integralis haec forma, posito $n-m-1=i$
+\begin{multline*}
+\frac{-\sA\frac in((n+2k)\pi+\omega)}{2n\,\sA\omega}\lp{\tfrac{2k\pi+\omega}n}\\
+-\frac{\cA\frac in((n+2k)\pi+\omega)}{n\,\sA\omega}\at{\frac{2k\pi+\omega}n}
+\end{multline*}
+Altero autem casu quo est $n$ numerus impar et $\cA\omega=+h$, posito iterum $n-m-1=i$ erit integralis portio quaecunque:
+\begin{multline*}
+\frac{+\sA\frac in((n+2k)\pi+\omega)}{2n\,\sA\omega}\lp{\tfrac{2k\pi+\omega}n}\\
++\frac{\cA\frac in((n+2k)\pi+\omega)}{n\,\sA\omega}\at{\frac{2k\pi+\omega}n}
+\end{multline*}
+In vtroque casu integrale constabit ex $n$ huiusmodi partibus, quae obtinentur, si loco $k$ successiue substituantur nu\page[88]{90}meri, 0, 1,
+2, 3, \ldots.$(n-1)$. Praeterea hic notandum est, si sit $i$ numerus par, fore
+\begin{align*}
+&\sA\tfrac in((n+2k)\pi+\omega)=\sA\tfrac in(2k\pi+\omega)\text{ et}\\
+&\cA\tfrac in((n+2k)\pi+\omega)=\cA\tfrac in(2k\pi+\omega).
+\end{align*}
+Quodsi autem fuerit $i$ numerus impar, erit
+\begin{align*}
+&\sA\tfrac in((n+2k)\pi+\omega)=-\sA\tfrac in(2k\pi+\omega)\text{ et}\\
+&\cA\tfrac in((n+2k)\pi+\omega)=-\cA\tfrac in(2k\pi+\omega).
+\end{align*}
+
+\begin{center}{\large Exemplum 3.}\end{center}
+
+\S. 69. Huius formulae differentialis $\frac{xxdx}{1+2hx^4+x^8}$ integrale inuenire, existente $hh<1$. Erit hic $m=2$, et $n=4$, ex quo formula
+priori erit vtendum. Sit igitur $\omega$ arcus; cuius cosinus $=-h$; et quia $n-m-1=i=1$, numero impari, erit
+\begin{align*}
+&\sA\tfrac in((n+2k)\pi+\omega)=-\sA\tfrac{2k\pi+\omega}4\text{ et}\\
+&\cA\tfrac in((n+2k)\pi+\omega)=-\cA\tfrac{2k\pi+\omega}4
+\end{align*}
+Hanc obrem formulae propositae integrale reperietur sequenti modo expressum:
+\begin{gather*}
+\frac{+\sA\frac\omega4}{8\,\sA\omega}\lp{\tfrac\omega4}+\frac{\cA\frac\omega4}{4\,\sA\omega}\at{\frac\omega4}\\
+\frac{+\sA\frac{2\pi+\omega}4}{8\,\sA\omega}\lp{\tfrac{2\pi+\omega}4}+\frac{\cA\frac{2\pi+\omega}4}{4\,\sA\omega}\at{\frac{2\pi+\omega}4}
+\end{gather*}
+\page[89]{91}
+\begin{gather*}
+\frac{+\sA\frac{4\pi+\omega}4}{8\,\sA\omega}\lp{\tfrac{4\pi+\omega}4}+\frac{\cA\frac{4\pi+\omega}4}{4\,\sA\omega}\at{\frac{4\pi+\omega}4}\\
+\frac{+\sA\frac{6\pi+\omega}4}{8\,\sA\omega}\lp{\tfrac{6\pi+\omega}4}+\frac{\cA\frac{6\pi+\omega}4}{4\,\sA\omega}\at{\frac{6\pi+\omega}4}
+\end{gather*}
+
+\begin{center}{\large Scholion 3.}\end{center}
+
+\S. 70. Si in formula differentiali proposita $\dfrac{x^mdx}{1+2hx^n+x^{2n}}$ foret $hh>1$, tum integratio per problemata praecedentia absolui
+poterit. Namque hoc casu denominator in hos duos factores reales $1+x^n(h+\surd(hh-1))$ et $1+x^n(h-\surd(hh-1))$ resoluitur, ex quo ipsa
+formula differentialis proposita distribui poterit in binas formulas, quarum denominatores erunt hi duo factores, atque hancobrem earum
+integralia reperiri poterunt per praecepta ante tradita. Idem praestari poterit, si formula differentialis proposita fuerit
+$\dfrac{x^mdx}{1+2hx^n-x^{2n}}$, quippe quo casu denominator pariter resolui poterit in duos factores reales, cuiusmodi ante tractauimus.
+
+\end{document}
