@@ -158,6 +158,7 @@
 | [253](transcripts/E253/E253.tex) | De problematibus indeterminatis quae videntur plus quam determinata | Novi Comm. Acad. Petrop. 6 (1761) | 85–114 | Claude, 2026-12-24 | 12 | 2 |
 | [255](transcripts/E255/E255.tex) | Solutio generalis quorundam problematum Diophantaeorum quae vulgo nonnisi solutiones speciales admittere videntur | Novi Comm. Acad. Petrop. 6 (1761) | 155–184 | Claude, 2026-12-24 | 36 | 7 |
 | [259](transcripts/E259/E259.tex) | De motu et reactione aquae per tubos mobiles transfluentis | Novi Comment. Acad. Petrop. 6 (1756/7), 1761 | 312–Tab. V | Claude (API), 2026-12-22 | 11 | 6 |
+| [262](transcripts/E262/E262.tex) | Theoremata circa residua ex divisione potestatum relicta | Novi Comm. Acad. Petrop. 7 (1761) | 49–82 | Claude, 2026-12-24 | 10 | 4 |
 | [267](transcripts/E267/E267.tex) | Extrait d'une lettre de M. Euler, écrite à M. du Hamel le 3 Février 1756 | Mém. Acad. Paris 1756 (1762) | 214–216 | Claude, 2026-12-22 | 0 | 0 |
 | [268](transcripts/E268/E268.tex) | Lettre de M. Euler à M. de la Grange | Mélanges de philosophie et de mathématique de la société royale de Turin 2 (1762) | 1–10 | Claude (API), 2026-12-22 | 6 | 3 |
 | [270](transcripts/E270/E270.tex) | Solutio problematis de investigatione trium numerorum, quorum tam summa quam productum nec non summa productorum ex binis sint numeri quadrati | Novi Comment. Acad. Petrop. 8 (1763) | 64–73 | Claude (API), 2026-12-22 | 2 | 2 |
@@ -177,6 +178,7 @@
 | [291](transcripts/E291/E291.tex) | Recherches sur la connoissance mécanique des corps | Mémoires de l'académie des sciences de Berlin 14 (1758) | 131–153 | Claude (API), 2026-12-22 | 17 | 3 |
 | [293](transcripts/E293/E293.tex) | Remarques générales sur le mouvement diurne des planètes | Mémoires de l'académie des sciences de Berlin [14] (1758) | 194–218 | Claude (API), 2026-12-22 | 13 | 6 |
 | [294](transcripts/E294/E294.tex) | Remarques de M. Euler sur quelques passages qui se trouvent dans le troisieme volume des Opuscules Mathématiques de M. d'Alembert | Journal encyclopédique 2, 3 (1765) | 114–127 | Claude (API), 2026-12-22 | 7 | 5 |
+| [296](transcripts/E296/E296.tex) | Elementa calculi variationum (summary only, common with E297; memoir pp. 51–93 not in the scan) | Novi Comm. Acad. Petrop. 10 (1766) | 9–13 | Claude, 2026-12-24 | 0 | 0 |
 | [298](transcripts/E298/E298.tex) | De insigni promotione methodi tangentium inversae | Novi Comm. Acad. Petrop. 10 (1766) | 135–155 | Claude (API), 2026-12-22 | 11 | 5 |
 | [299](transcripts/E299/E299.tex) | Dilucidationes de tautochronis in medio resistente | Novi Comm. Acad. Petrop. 10 (1766) | 156–178 | Claude (API), 2026-12-22 | 21 | 7 |
 | [300](transcripts/E300/E300.tex) | Demonstratio theorematis Bernoulliani quod ex evolutione curvae cuiuscinque rectangulae in infinitum continuata tandem cycloides naxcantur | Novi Commentarii Acad. Petrop. 10 (1766) | 179–198 | Claude (API), 2026-12-22 | 7 | 9 |
