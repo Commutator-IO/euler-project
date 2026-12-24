@@ -178,6 +178,7 @@
 | [273](transcripts/E273/E273.tex) | Consideratio formularum, quarum integratio per arcus sectionum conicarum absolvi potest | Novi Comm. Acad. Petrop. 8 (1763) | 129–149 | Claude (API), 2026-12-22 | 25 | 5 |
 | [274](transcripts/E274/E274.tex) | Constructio aequationis differentio-differentialis $Aydu^2+(B+Cu)dudy+(D+Eu+Fuu)ddy=0$, sumto elemento $du$ constante | Novi Comm. Acad. Petrop. 8 (1763) | 150–156 | Claude, 2026-12-22 | 5 | 6 |
 | [275](transcripts/E275/E275.tex) | Annotationes in locum quendam Cartesii ad circuli quadraturam spectantem | Novi Commentarii Acad. Petrop. 8 (1763) | 157–168 | Claude (API), 2026-12-22 | 4 | 6 |
+| [276](transcripts/E276/E276.tex) | Dilucidationes de resistentia fluidorum | Novi Comm. Acad. Petrop. 8 (1763) | 197–229 | Claude, 2026-12-24 | 10 | 0 |
 | [277](transcripts/E277/E277.tex) | Principia theoriae machinarum | Novi Comm. Acad. Petrop. 8 (1763) | 230–253 | Claude (API), 2026-12-22 | 2 | 2 |
 | [278](transcripts/E278/E278.tex) | De motu et attrutu lentium dum super catinis poliuntur | Novi Comm. Acad. Petrop. 8 (1763) | 254–Tab. V | Claude (API), 2026-12-22 | 6 | 10 |
 | [279](transcripts/E279/E279.tex) | De resolutione formularum quadraticarum indeterminatarum per numeros integros | Novi Comm. Acad. Petrop. 9 (1764) | 3–39 | Claude, 2026-12-24 | 27 | 0 |
@@ -264,6 +265,7 @@
 | [406](transcripts/E406/E406.tex) | Observationes circa radices aequationum | Novi commentarii academiae scientiarum Petropolitanae 15 (1771) | 51–74 | Claude (API), 2026-12-22 | 14 | 2 |
 | [407](transcripts/E407/E407.tex) | Problema algebraicum ob affectiones prorsus singulares memorabile | Novi Comm. Acad. Petrop. 15 (1771) | 75–106 | Claude, 2026-12-24 | 26 | 0 |
 | [408](transcripts/E408/E408.tex) | De curva rectificabili in superficie sphaerica | Novi Comm. Acad. Petrop. 15 (1771) | 195–216 | Claude (API), 2026-12-22 | 13 | 1 |
+| [410](transcripts/E410/E410.tex) | Genuina principia doctrinae de statu aequilibrii et motu corporum tam perfecte flexibilium quam elasticorum | Novi Comm. Acad. Petrop. 15 (1771) | 381–413 | Claude, 2026-12-24 | 26 | 0 |
 | [411](transcripts/E411/E411.tex) | De ictu glandium contra tabulam explosarum | Novi commentarii academiae scientiarum Petropolitanae 15 (1771) | 414–436 | Claude (API), 2026-12-22 | 10 | 1 |
 | [412](transcripts/E412/E412.tex) | Solution d'une question tres difficile dans le calcul des probabilités | Mémoires de l'académie des sciences de Berlin [25] (1771) | 285–302 | Claude (API), 2026-12-22 | 4 | 2 |
 | [419](transcripts/E419/E419.tex) | De solidis quorum superficiem in planum explicare licet | Novi Comm. Acad. Petrop. 16 (1772) | 3–34 | Claude, 2026-12-24 | 9 | 1 |
