@@ -345,6 +345,7 @@
 | [393](transcripts/E393/E393.tex) | De summis serierum numeros Bernoullianos involventium | Novi Comm. Acad. Petrop. 14 (1770) | 129–167 | Claude, 2026-12-24 | 23 | 0 |
 | [394](transcripts/E394/E394.tex) | De partitione numerorum in partes tam numero quam specie datas | Novi Comm. Acad. Petrop. 14 (1770) | 168–187 | Claude, 2026-12-23 | 6 | 2 |
 | [395](transcripts/E395/E395.tex) | De inventione quotcunque mediarum proportionalium citra radicum extractionem | Novi Comm. Acad. Petrop. 14 (1770) | 188–214 | Claude, 2026-12-24 | 11 | 2 |
+| [396](transcripts/E396/E396.tex) | Sectio secunda de principiis motus fluidorum | Novi Comm. Acad. Petrop. 14: I (1770) | 270–386 | Claude, 2026-12-24 | 50 | 2 |
 | [398](transcripts/E398/E398.tex) | Nouvelle méthode de déterminer les dérangemens dans le mouvement des corps célestes, causés par leur action mutuelle | Mém. Acad. Berlin 19 (1770) | 141–179 | Claude, 2026-12-24 | 17 | 0 |
 | [399](transcripts/E399/E399.tex) | Réflexions sur les diverses manières dont on peut représenter le mouvement de la lune | Mémoires de l'académie des sciences de Berlin [19] (1770) | 180–193 | Claude (API), 2026-12-22 | 6 | 0 |
 | [400](transcripts/E400/E400.tex) | Considérations sur le problème des trois corps | Mém. Acad. Berlin 19 (1770) | 194–220 | Claude, 2026-12-24 | 18 | 7 |
