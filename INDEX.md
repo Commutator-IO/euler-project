@@ -160,6 +160,7 @@
 | [251](transcripts/E251/E251.tex) | De integratione aequationis differentialis (m dx)/√(1–x<sup>4</sup>) = (n dy)/√(1–y<sup>4</sup>) | Novi Comment. Acad. Petrop. 6 (1761) | 37–57 | Claude (API), 2026-12-22 | 5 | 10 |
 | [252](transcripts/E252/E252.tex) | Observationes de comparatione arcuum curvarum irrectificabilium | Novi Comm. Acad. Petrop. 6 (1761) | 58–84 | Claude, 2026-12-24 | 20 | 1 |
 | [253](transcripts/E253/E253.tex) | De problematibus indeterminatis quae videntur plus quam determinata | Novi Comm. Acad. Petrop. 6 (1761) | 85–114 | Claude, 2026-12-24 | 12 | 2 |
+| [254](transcripts/E254/E254.tex) | De expressione integralium per factores | Novi Comm. Acad. Petrop. 6 (1761) | 115–154 | Claude, 2026-12-24 | 46 | 10 |
 | [255](transcripts/E255/E255.tex) | Solutio generalis quorundam problematum Diophantaeorum quae vulgo nonnisi solutiones speciales admittere videntur | Novi Comm. Acad. Petrop. 6 (1761) | 155–184 | Claude, 2026-12-24 | 36 | 7 |
 | [259](transcripts/E259/E259.tex) | De motu et reactione aquae per tubos mobiles transfluentis | Novi Comment. Acad. Petrop. 6 (1756/7), 1761 | 312–Tab. V | Claude (API), 2026-12-22 | 11 | 6 |
 | [262](transcripts/E262/E262.tex) | Theoremata circa residua ex divisione potestatum relicta | Novi Comm. Acad. Petrop. 7 (1761) | 49–82 | Claude, 2026-12-24 | 10 | 4 |
@@ -282,6 +283,7 @@
 | [458](transcripts/E458/E458.tex) | Nova methodus motus planetarum principalium ad tabulas astronomicas reducendi | Novi Comment. Acad. Petrop. 18 (1774) | 354–376 | Claude (API), 2026-12-22 | 18 | 14 |
 | [461](transcripts/E461/E461.tex) | Extrait d'une lettre de M. Euler le Pere à M. Bernoulli, concernant le Mémoire imprimé parmi ceux de 1771. p. 318 | Nouv. Mém. Acad. Berlin 1772 (1774) | 35–36 | Claude, 2026-12-22 | 2 | 0 |
 | [462](transcripts/E462/E462.tex) | De valore formulae integralis ∫ (z^(m−1) ± z^(n−m−1))/(1 ± z^n) dz casu quo post integrationem ponitur z = 1 | Novi Comm. Acad. Petrop. 19 (1775) | 3–29 | Claude, 2026-12-24 | 23 | 18 |
+| [463](transcripts/E463/E463.tex) | De valore formulae integralis ∫ (z^(λ−ω) ± z^(λ+ω))/(1 ± z^(2λ)) dz/z (lz)^μ casu quo post integrationem ponitur z = 1 | Novi Comm. Acad. Petrop. 19 (1775) | 30–65 | Claude, 2026-12-24 | 53 | 6 |
 | [465](transcripts/E465/E465.tex) | Demonstratio theorematis Neutoniani de evolutione potestatum binomii pro casibus, quibus exponentes non sunt numeri integri | Novi Comm. Acad. Petrop. 19 (1775) | 103–111 | Claude, 2026-12-22 | 2 | 2 |
 | [466](transcripts/E466/E466.tex) | Problema Diophanteum singulare | Novi Comm. Acad. Petrop. 19 (1775) | 112–131 | Opus 5.5, 2026-12-06 | 18 | 17 |
 | [468](transcripts/E468/E468.tex) | De oscillationibus minimis penduli quotunque pondusculis onusti | Novi Comm. Acad. Petrop. 19 (1775) | 285–301 | Claude (API), 2026-12-22 | 13 | 11 |
@@ -400,6 +402,7 @@
 | [608](transcripts/E608/E608.tex) | Accuratior evolutio formularum pro filorum flexibilium aequilibrio et motu inventarum | Acta Acad. Petrop. 1782: II (1786) | 148–169 | Claude (API), 2026-12-22 | 25 | 3 |
 | [610](transcripts/E610/E610.tex) | Novae demonstrationes circa divisores numerorum formae xx + nyy | Nova Acta Acad. Petrop. 1 (1787) | 47–74 (48–51 missing from the scan) | Opus 5.5, 2026-12-06 | 13 | 3 |
 | [612](transcripts/E612/E612.tex) | De motu globi heterogenei super plano horizontali, una cum dilucidationibus necessariis super motu vacillatorio | Nova Acta Acad. Petrop. 1 (1787) | 119–Tab. VII | Claude (API), 2026-12-22 | 10 | 9 |
+| [613](transcripts/E613/E613.tex) | Dilucidationes in capita postrema calculi mei differentialis de functionibus inexplicabilibus | Mém. Acad. Sci. St.-Pétersbourg 4 (1813) | 88–119 | Claude, 2026-12-24 | 25 | 0 |
 | [614](transcripts/E614/E614.tex) | Commentatio de curvis tractoriis | Nova Acta Acad. Petrop. 2 (1788) | 3–27 | Claude (API), 2026-12-22 | 18 | 3 |
 | [615](transcripts/E615/E615.tex) | De curvis tractoriis compositis | Nova Acta Acad. Petrop. 2 (1788) | 28–35 | Claude, 2026-12-22 | 4 | 0 |
 | [616](transcripts/E616/E616.tex) | De transformatione seriei divergentis 1 – mx + m(m+n)x<sup>2</sup> – m(m+n)(m+2n)x<sup>3</sup> + etc. in fractionem continuam | Nova Acta Acad. Petrop. 2 (1788) | 36–45 | Claude (API), 2026-12-22 | 5 | 2 |
@@ -445,6 +448,7 @@
 | [659](transcripts/E659/E659.tex) | Methodus facilis omnium virium momenta respectu axis cuiuscunque determinandi | Nova Acta Acad. Petrop. 7 (1793) | 205–214 | Claude (API), 2026-12-22 | 4 | 0 |
 | [661](transcripts/E661/E661.tex) | Variae considerationes circa series hypergeometricas | Nova Acta Acad. Petrop. 8 (1794) | 3–14 | Claude (API), 2026-12-22 | 6 | 2 |
 | [662](transcripts/E662/E662.tex) | De vero valore formulae integralis ∫∂x∙(log(1/x))<sup>n</sup> a termino x=0 usque ad terminum x=1 extensae | Nova Acta Acad. Petrop. 8 (1794) | 15–31 | Claude (API), 2026-12-22 | 14 | 3 |
+| [663](transcripts/E663/E663.tex) | Plenior expositio serierum illarum memorabilium, quae ex unciis potestatum binomii formantur | Nova Acta Acad. Petrop. 8 (1794) | 32–68 | Claude, 2026-12-24 | 22 | 0 |
 | [664](transcripts/E664/E664.tex) | Exercitatio analytica | Nova Acta Acad. Petrop. 8 (1794) | 69–72 | Claude, 2026-12-22 | 1 | 0 |
 | [665](transcripts/E665/E665.tex) | Evolutio problematis cuius solutio analytica est difficillima dum synthetica per se est obvia | Nova Acta Acad. Petrop. 8 (1794) | 73–86 | Claude (API), 2026-12-22 | 5 | 0 |
 | [666](transcripts/E666/E666.tex) | Problema geometricum ob singularia symptomata imprimis memorabile | Nova Acta Acad. Petrop. 8 (1794) | 87–115 | Claude, 2026-12-24 | 22 | 0 |

@@ -1,0 +1,955 @@
+% Transcription — Leonhard Euler, E254, « De expressione integralium per factores », Novi Commentarii academiae
+% scientiarum Petropolitanae 6 (written 1753 according to the Euler Archive, published 1761), pp. 115–154; Opera Omnia
+% I.17, pp. 233–267.
+% From the scan of the original printing: Euler Archive,
+% https://scholarlycommons.pacific.edu/euler-works/254/ (archives/E254.pdf, 40 PDF pages: PDF p. n = p. n+114; no page
+% missing).
+% Pass: Claude, 2026-12-24 — first pass, unchecked against the scan by a human.
+% Normalised: long s; words broken across lines and pages joined; the many specks of the scan that look like stops or
+% colons left out. The signatures and catchwords are not transcribed. Theorema 1 is in italics in the print, the others
+% are not. v beside u, imprimis beside inprimis, as printed. The local macros \I and \J only abbreviate the integrals
+% of x^p dx (1-x^n)^q and of x^p dx (1-x)^q.
+% The letter kappa: the printer has it now with its own type, now with an italic x (pp. 124–126, 129); each is given as
+% it stands, see the note to §. 16.
+% Scan: clear on the whole, the small type of exponents worn or clogged; the doubtful places are marked.
+% Numbering: §. 54 twice; « Problema 2. » on p. 147 is the seventh.
+% Checked: every formula, by hand, and numerically (mpmath, Beta functions and quadrature, arbitrary values): the products
+% of §§. 18, 21–25, the formulas of §§. 29–41, those of §§. 54–58. Not checked: the reference to Comment. Petrop. XI;
+% the Opera Omnia text.
+% Slip that seems Euler's own: §§. 48, 49 (pp. 145, 146): the integral of y^(m-1) dy/(1+y^n) from 0 to infinity is given
+% the value pi/(n sin(m pi/n)) also for m > n, where it is infinite, so that positive integrands get negative
+% integrals; likewise §. 57 V, VI and the third quotient of §. 58 (p. 153), where both integrals are infinite and their
+% quotient tends to 1, not to 1/sqrt 2. True of the continued functions, as he says of negative exponents in §. 39.
+% Smaller: §. 30, the implication on the smaller factors holds only in the other direction. See the notes.
+% Misprints kept with sic and explained in notes where not plain: pp. 118, 120, 123–129, 131–133, 134–137, 140–142,
+% 145–147, 150, 153.
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\enestrom{254}
+\worktitle{De expressione integralium per factores}
+\source{Novi Commentarii academiae scientiarum Petropolitanae 6 (1761)}
+\pages{115}{154}
+\newcommand{\head}[1]{\begin{center}{\large #1}\end{center}}
+\newcommand{\I}[2]{\int x^{#1}dx(1-x^n)^{#2}}
+\newcommand{\J}[2]{\int x^{#1}dx(1-x)^{#2}}
+\raggedbottom\vfuzz=1pt
+\allowdisplaybreaks
+\emergencystretch=2.5em
+\begin{document}
+\page[1]{115}\begin{center}
+DE\\[4pt]
+{\LARGE EXPRESSIONE INTEGRALIVM}\\[3pt]
+{\large PER FACTORES.}\\[8pt]
+Auctore\\[2pt]
+\textit{L. EVLERO.}
+\end{center}
+
+\noindent In integralibus ad series infinitas reuocandis Geometrae adhuc plurimum fuere occupati, cum ad naturam serierum
+accuratius perspiciendam, tum ob summum vsum, quem series praestant ad integralium valores proxime cognoscendos. Iam vero
+ostendi in Tomo Comment. Petrop. XI. ob easdem rationes reductionem integralium ad producta ex infinitis factoribus constantia
+non minus esse dignam, quae omni cura excolatur, ibique plurima iam huius reductionis dedi specimina, quae in Analysi haud
+contemnendum vsum afferre videntur; etiamsi ipsa pertractatio nondum satis fuerit polita atque in ordinem digesta. Quam ob rem hoc
+argumentum denuo ita resumere est visum, vt primo fundamenta, quibus innititur, luculentius exponerem, tum vero plures casus,
+qui inprimis memorabiles videntur, accuratius euoluerem.
+
+Ante omnia autem notari conuenit, hunc modum, integralia per factores exprimendi, non in genere ita tradi posse, vt ad omnes
+quantitatis variabilis valores aeque pateat, ad quod institutum series infinitae potissimum sunt accommodatae, sed factores tum
+solum \page[2]{116}commode in vsum vocari possunt, quando is integralis tantum valor inuestigatur, cum variabili valor quidem
+determinatus tribuitur. Neque vero hunc valorem pro lubitu assumere licet, sed potius ita comparatum esse oportet, vt iam in
+formula differentiali singulari gaudeat proprietate, dum eam, vel ad nihilum, vel ad infinitum, redigit.
+
+Huiusmodi autem casus iam prae ceteris notatu inprimis digni, atque in applicatione ad praxin potissimum quaeri solent, ita vt
+plerumque quaestio versari soleat in valore integralium pro huiusmodi quodam casu inueniendo. Ita si de circuli quadratura
+agitur, vel huius formulae $\int\frac{dx}{\surd(1-xx)}$ valor desideratur, casu, quo $x=1$, vel huius formulae
+$\int\frac{dx}{1+xx}$, casu, quo $x=\infty$: ibi autem hoc casu differentiale ipsum euadit infinitum, hic vero euanescit.
+
+Quo igitur rem generalius complectar, duplicis generis formulas integrales hic euoluam: quae sint $\int x^{m-1}dx(1-x^n)^k$ et
+$\int\dfrac{x^{m-1}dx}{(1+x^n)^k}$, quarum vtramque ita integrari assumo, vt euanescat posito $x=0$. Tum vero prioris integralis
+$\int x^{m-1}dx(1-x^n)^k$ eum tantum valorem determinare in animo est, quem accipit si ponatur $x=1$: posterioris vero integralis
+$\int\dfrac{x^{m-1}dx}{(1+x^n)^k}$ illum valorem, quem casu $x=\infty$ sortitur, tantum inuestigabo. Euidens autem est hos
+integralium casus prae reliquis tali eminenti praerogatiua gaudere, vt inprimis euolui mereantur.
+
+\page[3]{117}Quanquam hic elegantiae consulens coefficientes omisi, tamen perspicuum est, has formulas aeque late patere, ac si
+tales coefficientes essent adiecti. Formula namque huiusmodi $\int\gamma y^{m-1}dy(\alpha-\beta y^n)^k$, posito
+$\dfrac{\beta y^n}{\alpha}=x^n$ manifesto ad allatam $\int x^{m-1}dx(1-x^n)^k$, reducitur, neque propterea latius patere est
+censenda, ac simili reductione haec formula $\int\dfrac{\gamma y^{m-1}dy}{(\alpha+\beta y^n)^k}$ in altera
+$\int\dfrac{x^{m-1}dx}{(1+x^n)^k}$ continetur, vnde omnino superfluum esset, loco formularum nostrarum simpliciori specie
+expressarum, has magis complicatas adhibere velle.
+
+Verum etiam altera formularum sumtarum in altera continetur, ita vt sufficiat alterutram tantummodo, quam sum traditurus,
+tractasse. Si enim ponatur $x=\dfrac{y}{(1+y^n)^{\frac{1}{n}}}$, erit $1-x^n=\dfrac{1}{1+y^n}$:
+$x^m=\dfrac{y^m}{(1+y^n)^{\frac{m}{n}}}$ et $\dfrac{dx}{x}=\dfrac{dy}{y(1+y^n)}$: quibus valoribus substitutis obtinebitur
+\[ \int x^{m-1}dx(1-x^n)^k=\int\frac{y^{m-1}dy}{(1+y^n)^{k+1+\frac{m}{n}}}, \]
+his integralibus ita sumtis, vt euanescant posito $x=0$ et $y=0$; quae conditio hic semper subintelligi debet. Cum igitur posito
+$y=\infty$, fiat $x=1$, habebimus sequens Theorema.
+
+\page[4]{118}\head{Theorema I.}
+
+1. \textit{Valor formulae integralis $\int x^{m-1}dx(1-x^n)^k$ casu $x=1$, aequalis est valori huius formulae \sic{integrali}
+$\int\dfrac{y^{m-1}dy}{(1+y^n)^{k+1+\frac{m}{n}}}$ casu $y=\infty$.}
+
+\noindent Cuius aequalitatis ratio est, quod illa forma actu transmutatur in hanc, si ponatur
+$x=\dfrac{y}{(1+y^n)^{\frac{1}{n}}}$\supplied{.}
+
+Sequens Theorema, quod per similem reductionem oritur, non parum quoque vtilitatis habebit, quod ideo cum sua demonstratione
+apponam.
+
+\head{Theorema 2.}
+
+2. Valor huius formulae integralis $\int x^{m-1}dx(1-x^n)^k$ casu $x=1$, aequalis est valori huius formulae integralis
+$\int y^{nk+n-1}dy(1-y^n)^{\frac{m-n}{n}}$ etiam casu $y=1$.
+
+\head{Demonstratio.}
+
+Ponatur $x=(1-y^n)^{\frac{1}{n}}$, vt sit $1-x^n=y^n$; $x^m=(1-y^n)^{\frac{m}{n}}$ et $\dfrac{dx}{x}=\dfrac{-y^{n-1}dy}{1-y^n}$,
+quibus valoribus substitutis habebitur
+\[ x^{m-1}dx(1-x^n)^k=-y^{nk+n-1}dy(1-y^n)^{\frac{m-n}{n}} \]
+Sit $\mathrm{Y}=\int y^{nk+n-1}dy(1-y^n)^{\frac{m-n}{n}}$, integrali ita sumto, vt euanescat posito $y=0$; tum posito $y=1$, abeat Y
+in A. Iam cum illas formulas ita integrari oporteat, vt euanescant posito $x=0$, quo casu fit $y=1$, erit:
+\[ \int x^{m-1}dx(1-x^n)^k=\mathrm{A}-\mathrm{Y}. \]
+\page[5]{119}Ponatur nunc $x=1$, quo casu fit $y=0$ ideoque et $\mathrm{Y}=0$, et formula nostra integralis fiet $=\mathrm{A}$: seu
+integrale $\int x^{m-1}dx(1-x^n)^k$ casu $x=1$ aequale erit integrali $\int y^{nk+n-1}dy(1-y^n)^{\frac{m-n}{n}}$ casu $y=1$. Q. E. D.
+
+\head{Coroll. 1.}
+
+3. Cum igitur hae tres formulae:
+\[ \text{I. }\int x^{m-1}dx(1-x^n)^k;\ \text{II. }\int\frac{y^{m-1}dy}{(1+y^n)^{k+1+\frac{m}{n}}};\ \text{III. }
+\int z^{nk+n-1}dz(1-z^n)^{\frac{m-n}{n}} \]
+ita a se inuicem pendeant, vt prima transeat in secundam posito $x=\dfrac{y}{(1+y^n)^{\frac{1}{n}}}$, at vero posito
+$x=(1-z^n)^{\frac{1}{n}}$ ea abeat in tertiam negatiue sumtam, manifestum est, quoties vna harum fuerit absolute integrabilis,
+toties et binas reliquas fore absolute integrabiles.
+
+\head{Coroll. 2.}
+
+4. Prima autem absolute est integrabilis, vti per se est perspicuum, si sit $k$ numerus integer affirmativus: quicunque numerus
+pro $m$ statuatur. Excipiuntur tamen casus, quibus $m$ aequatur cuipiam numero huius progressionis: $0$, $-n$; $-2n$; $-3n$;
+$\ldots\ldots$ $-kn$; his enim casibus pars integralis pendebit a logarithmis. Casus ergo hi excipiendi huc redeunt, vt integratio
+absoluta succedat, existente $k$ numero integro affirmatiuo, nisi $-\frac{m}{n}$ sit numerus integer affirmatiuus, vel minor, quam
+$k$, vel ipsi $k$ aequalis. Vel nisi $k+\frac{m}{n}$ sit numerus integer affirmatiuus non maior quam $k$.
+
+\page[6]{120}\head{Coroll. 3.}
+
+5. Simili modo forma secunda erit integrabilis, si $-k-1-\frac{m}{n}$ fuerit numerus integer affirmatiuus, puta $i$; casus autem
+excipiuntur, quibus $-\frac{m}{n}$ pariter est numerus integer affirmatiuus non maior quam $i$. Vel si denotet $\omega$ numerum
+quemcunque affirmatiuum integrum ex hac serie:
+\[ 0,\ 1,\ 2,\ \ldots\ldots\ i, \]
+casus excipiuntur, quibus $-\frac{m}{n}=\omega$.
+
+\head{Coroll. 4.}
+
+6. Tertia autem formula absolute erit integrabilis, si $\frac{m-n}{n}$ fuerit numerus integer affirmatiuus, puta $i$; excipiuntur
+autem casus, quibus $-k-1=\omega$, denotante $\omega$ numerum quemcunque integrum affirmatiuum, non maiorem, quam $i$.
+
+\head{Coroll. 5.}
+
+7. His ergo notatis formula $\int x^{m-1}dx(1-x^n)^k$ absolute erit integrabilis, casibus sequentibus, in quibus $i$ numerum
+affirmatiuum integrum quemcunque denotat, $\omega$ autem quemlibet numerum integrum affirmatiuum ipso $i$ non maiorem.
+
+\begin{tabular}{@{\quad}r@{\ }ll}
+I.&Si $k=i$&neque tamen $-\frac{m}{n}=\omega$.\\[3pt]
+II.&Si \sic{$k-1$}$-\frac{m}{n}=i$&neque tamen $-\frac{m}{n}=\omega$ (vel $-k-1=\omega$)\\[3pt]
+III.&Si $\frac{m-n}{n}=i$&neque tamen $-k-1=\omega$.
+\end{tabular}\note{In II the sign before $k$ has dropped out: $-k-1-\frac{m}{n}=i$, by §.~5.}
+
+\head{Coroll. 6.}
+
+8. Manifestum autem est, hos eosdem integrabilitatis casus locum esse habituros in formula hac latius \page[7]{121}patente
+$\int x^{m-1}dx(a+bx^n)^k$, pro quo demonstratio pari modo adornatur. Atque ex his tribus conditionibus casus integrabilitatis
+omnium huiusmodi formularum diiudicari solent.
+
+Quanquam haec ad meum institutum non pertinent, tamen quia tam facile ex binis Theorematibus praemissis fluunt, non incongruum est
+visum, ea his adiicere. Nunc igitur ad verum fundamentum dicendorum progredior, quod reductione integralium ad alias formas
+nititur. Quam quo distinctius exponam, hanc formam algebraicam contemplor: $x^\alpha(1-x^n)^\gamma=\mathrm{P}$, qua differentiata
+obtineo:
+\[ d\mathrm{P}=\alpha x^{\alpha-1}dx(1-x^n)^\gamma-\gamma nx^{\alpha+n-1}dx(1-x^n)^{\gamma-1} \]
+quae adhuc aliis modis in duo membra dispesci potest, veluti:
+\[ d\mathrm{P}=\alpha x^{\alpha-1}dx(1-x^n)^{\gamma-1}-(\alpha+\gamma n)x^{\alpha+n-1}dx(1-x^n)^{\gamma-1} \]
+Tum vero, si in membro posteriori pro $x^n$ scribatur $1-(1-x^n)$, prior forma dabit
+\[ d\mathrm{P}=(\alpha+\gamma n)x^{\alpha-1}dx(1-x^n)^\gamma-\gamma nx^{\alpha-1}dx(1-x^n)^{\gamma-1} \]
+posterior vero eodem redit. Vnde integrando obtinemus
+\begin{align*}
+&\mathrm{P}=\alpha\I{\alpha-1}{\gamma}-\gamma n\I{\alpha+n-1}{\gamma-1}\\
+&\mathrm{P}=\alpha\I{\alpha-1}{\gamma-1}-(\alpha+\gamma n)\I{\alpha+n-1}{\gamma-1}\\
+&\mathrm{P}=(\alpha+\gamma n)\I{\alpha-1}{\gamma}-\gamma n\I{\alpha-1}{\gamma-1}
+\end{align*}
+Quae integralia cum euanescere debeant posito $x=0$, necesse est, vt eodem casu P\supplied{$=$}$x^\alpha(1-x^n)^\gamma$ euanescat,
+quod quidem semper fit, si $\alpha$ sit numerus positiuus quicunque. Iam si $\gamma$ quoque fuerit numerus positiuus,
+eui\page[8]{122}dens est posito $x=1$, et hoc casu fieri $\mathrm{P}=0$: vnde sequentia elicimus Theoremata:
+
+\head{Theorema. 3.}
+
+9. Si $\alpha$ et $\gamma$ fuerint numeri positiui, ac post integrationem ponatur $x=1$, habebuntur sequentes formularum
+integralium aequalitates.
+\begin{align*}
+\text{I. }&\alpha\I{\alpha-1}{\gamma}=\gamma n\I{\alpha+n-1}{\gamma-1}\\
+\text{II. }&\alpha\I{\alpha-1}{\gamma-1}=(\alpha+\gamma n)\I{\alpha+n-1}{\gamma-1}\\
+\text{III. }&(\alpha+\gamma n)\I{\alpha-1}{\gamma}=\gamma n\I{\alpha-1}{\gamma-1}.
+\end{align*}
+
+\head{Demonstratio.}
+
+Cum enim post integrationem ponatur $x=1$, pro hoc casu in superioribus formulis fit $\mathrm{P}=0$, indeque aperte sequuntur
+aequationes hic propositae. Q. E. D.
+
+\head{Coroll. 1.}
+
+10. Harum trium aequationum quaelibet iam in duabus reliquis continetur, vnde eae in hac forma comprehendentur:
+\[ \I{\alpha+n-1}{\gamma-1}=\tfrac{\alpha}{\gamma n}\I{\alpha-1}{\gamma}=\tfrac{\alpha}{\alpha+\gamma n}\I{\alpha-1}{\gamma-1} \]
+seu sequentes tres formulae integrales inter se aequabuntur:
+\[ \tfrac{1}{\alpha}\I{\alpha+n-1}{\gamma-1}=\tfrac{1}{\gamma n}\I{\alpha-1}{\gamma}=\tfrac{1}{\alpha+\gamma
+n}\I{\alpha-1}{\gamma-1} \]
+si quidem $\alpha$ et $\gamma$ fuerint numeri positiui.
+
+\head{Coroll. 2.}
+
+11. Cum sit per Theor. 2. $\int x^{m-1}dx(1-x^n)^k=\int x^{nk+n-1}dx(1-x^n)^{\frac{m-n}{n}}$ posito itidem $x=1$,
+aequa\page[9]{123}litas habebitur inter sex sequentes formulas integrales:
+\begin{gather*}
+\text{I. }\tfrac{1}{\alpha}\I{\alpha+n-1}{\gamma-1};\ \text{II. }\tfrac{1}{\gamma n}\I{\alpha-1}{\gamma};\ \text{III.
+}\tfrac{1}{\alpha+\gamma n}\I{\alpha-1}{\gamma-1}\\
+\text{IV. }\tfrac{1}{\alpha}\I{n\gamma-1}{\frac{\alpha}{n}};\ \text{V. }\tfrac{1}{\gamma
+n}\I{n\gamma+n-1}{\frac{\alpha-n}{n}};\ \text{VI. }\tfrac{1}{\alpha+\gamma n}\I{n\gamma-1}{\frac{\alpha-n}{n}}
+\end{gather*}
+dummodo exponentes $\alpha$ et $\gamma$ fuerint affirmatiui.
+
+\head{Coroll. 3.}
+
+12. Si $\alpha$ fuerit numerus infinitus, erit
+\[ \I{\alpha+n-1}{\gamma-1}=\I{\alpha-1}{\gamma-1} \]
+atque ob eandem rationem, erit
+\[ \I{\alpha+2n-1}{\gamma-1}=\I{\alpha+n-1}{\gamma-1}=\I{\alpha-1}{\gamma-1} \]
+vnde generatim colligitur fore
+$\I{\alpha+\mu-1}{\gamma-1}=\int x^{\alpha-1}dx(1-x^n)^{\text{\uncertain{$\gamma-1$}}}$ dummodo\note{The end of the last exponent is a blot in the
+scan.} $\mu$ fuerit numerus finitus existente $\alpha$ infinito.
+
+\head{Coroll. 4.}
+
+13. Pari modo si $\gamma$ fuerit numerus infinitus, erit
+\[ \I{\alpha-1}{\gamma}=\I{\alpha-1}{\gamma-1} \]
+eodemque modo erit $\I{\alpha-1}{\gamma+1}=\I{\alpha-1}{\gamma}$, vnde generatim colligitur fore:
+\[ \I{\alpha-1}{\gamma\pm\mu}=\I{\alpha-1}{\gamma} \]
+siquidem $\mu$ sit numerus finitus existente $\gamma$ infinito.\note{In §§.~12, 13 the equality is to be taken as that of the ratio to
+$1$: both integrals vanish.}
+
+\head{Problema 1.}
+
+14. Si $m$ et $k$ sint numeri positiui, atque $i$ denotet numerum integrum affirmatiuum quemcunque, \uncertain{definire} rationem
+formulae $\I{m-1}{k-1}$ ad \uncertain{formulam} $\int x^{m-1}dx(1-x^n)^{\text{\sic{$k+1$}}}$ casu $x=1$.\note{Two words are damaged in the
+scan. The second exponent must be $k+i$; in the types of this and the next page 1 and $i$ are confused in the same place several
+times, and §.~17 has it right.}
+
+\page[10]{124}\head{Solutio.}
+
+Cum sit $\I{\alpha-1}{\gamma-1}=\tfrac{\alpha+\gamma n}{\gamma n}\I{\alpha-1}{\gamma}$, erit ponendo $m$ \textit{et} $k$ pro $\alpha$
+et $\gamma$:
+\[ \I{m-1}{k-1}=\tfrac{m+kn}{kn}\I{m-1}{k} \]
+si nunc manente $\alpha=m$ ponatur $\gamma=k+1$, erit $\gamma$ multo magis numerus affirmatiuus, cum $k$ sit talis; ideoque pari
+modo habebitur
+\[ \I{m-1}{k}=\tfrac{m+(k+1)n}{(k+1)n}\I{m-1}{k+1} \]
+ac pari modo progrediendo, erit
+\[ \I{m-1}{k+1}=\tfrac{m+(k+2)n}{(k+2)n}\I{m-1}{k+2}. \]
+Hinc ergo ingenere concluditur fore, denotante $i$ numerum integrum quemcunque:
+\[ \frac{\I{m-1}{k-1}}{\I{m-1}{\text{\sic{$k+1$}}}}=\frac{m+kn}{kn}\cdot\frac{m+kn+n}{kn+n}\cdot\frac{m+kn+2n}{kn+2n}\cdot
+\frac{m+kn+3n}{kn+3n}\cdots\frac{m+kn+in}{\text{\sic{$k+in$}}} \]
+Q. E. I.\note{Read $k+i$ for the exponent, and $kn+in$ for the last denominator.}
+
+\head{Coroll. 1.}
+
+15. Cum sit $\I{m-1}{k-1}=\I{nk-1}{\frac{m-n}{n}}$ ideoque etiam:
+\[ \I{m-1}{\text{\sic{$k+1$}}}=\I{kn+in+n-1}{\frac{m-n}{n}}, \]
+erit quoque\note{Read $k+i$ for $k+1$; $(1-x^n)^{\frac{m-n}{n}}$ in the denominator; $kn+2n$ for $kn+2nn$.}
+\[ \frac{\I{kn-1}{\frac{m-n}{n}}}{\int x^{kn+in+n-1}dx\text{\sic{$(2\ \;x^n)$}}^{\text{\sic{$\frac{m-1}{n}$}}}}=\frac{m+kn}{kn}\cdot
+\frac{m+kn+n}{kn+n}\cdot\frac{m+kn+2n}{\text{\sic{$kn+2nn$}}}\cdots\cdots\frac{m+kn+in}{kn+in} \]
+
+\head{Coroll. 2.}
+
+16. Si hic ponatur $kn=\mu$; et $\frac{m}{n}=\text{\sic{$x$}}$ seu $m=xn$,\note{The new letter is a Greek \textup{kappa}, which the printer
+has now with its own type $\varkappa$, now with an italic $x$. Here, on pp.~124--126, each is given as it stands in the print; the $x$
+beside $n$, in a coefficient, or in the exponent of $1-x^n$, is the kappa.} ita vt iam $\mu$ et $x$ sint numeri affirmatiui, habebitur
+haec reductio:
+\page[11]{125}
+\[ \frac{\I{\mu-1}{x-1}}{\int x^{\text{\sic{$\mu+in-n-1$}}}dx\supplied{(}1-x^n)^{x-1}}=\frac{\mu+xn}{\mu}\cdot\frac{\mu+xn+n}{\mu+n}\cdot
+\frac{\mu+xn+2n}{\mu+2n}\cdots\frac{\mu+xn+in}{\mu+in} \]
+scriptis\note{Read $\mu+in+n-1$ in the exponent of the denominator, as in the next formula.} autem pro $\mu$ et $x$ litteris $m$ et $k$,
+erit:
+\[ \frac{\I{m-1}{k-1}}{\I{m+in+n-1}{k-1}}=\frac{m+kn}{m}\cdot\frac{m+kn+n}{m+n}\cdot\frac{m+kn+2n}{m+2n}\cdots\frac{m+kn+in}{m+in}. \]
+
+\head{Coroll. 3.}
+
+17. Si haec expressio per expressionem in problemate inuentam diuidatur, prodibit:
+\[ \frac{\I{m-1}{k+i}}{\I{m+in+n-1}{k-1}}=\frac{kn}{m}\cdot\frac{kn+n}{m+n}\cdot\frac{kn+2n}{m+2n}\cdots\cdots\frac{kn+in}{m+in} \]
+in quibus factoribus tam numeratores quam denominatores in arithmetica progressione progrediuntur, cuius differentia est $=n$.
+
+\head{Problema 2.}
+
+18. Valorem formulae $\I{m-1}{k-1}$, quem accipit casu $x=1$, per factores infinitos exprimere, siquidem exponentes $m$ et $k$ sint
+positiui.
+
+\head{Solutio.}
+
+Statuatur in forma praecedentis problematis numerus $i$ infinitus; et habebitur:
+\[ \frac{\I{m-1}{k-1}}{\I{m-1}{\text{\sic{$k+1$}}}}=\frac{m+kn}{kn}\cdot\frac{m+kn+n}{kn+n}\cdot\frac{m+kn+2n}{kn+2n}\cdot
+\frac{m+kn+3n}{kn+3n}\cdot\ \text{etc. in infinitum.} \]
+Iam\note{Again $k+i$ for $k+1$.} manente $i$ eodem numero infinito, loco $k$ alius sumatur numerus finitus $\varkappa$ quicunque; et
+habebitur simili modo:
+\page[12]{126}
+\[ \frac{\I{m-1}{\varkappa-1}}{\I{m-1}{\varkappa+i}}=\frac{m+xn}{xn}\cdot\frac{m+xn+n}{xn+n}\cdot\frac{m+xn+2n}{xn+2n}\cdot
+\frac{m+xn+3n}{xn+3n}\ \text{etc.} \]
+vbi numerus factorum aequalis est numero factorum praecedentis expressionis, vtrinque scilicet infinitus $=i+1$. At ob $i$ infinitum,
+est vti §.~13. notauimus $\I{m-1}{k+i}=\I{m-1}{\varkappa+i}$ quare priori forma per posteriorem diuisa orietur:
+\[ \frac{\I{m-1}{\text{\sic{$\varkappa-1$}}}}{\I{m-1}{\varkappa-1}}=\frac{x(m+kn)}{k(m+xn)}\cdot\frac{(x+1)(m+kn+n)}{(k+1)(m+xn+n)}\cdot
+\frac{(x+2)(m+kn+2n)}{(k+2)(m+xn+2n)}\ \text{etc.} \]
+statuatur\note{In the numerator the exponent should be $k-1$.} iam $x=1$, eritque
+$\I{m-1}{x-1}=\dfrac{x^m}{\text{\sic{$n2$}}}=\dfrac{1}{m}$ posito\note{$n2$ stands for $m$.} $\varkappa=1$, vnde fiet
+\[ \I{m-1}{k-1}=\tfrac{1}{m}\,\tfrac{1(m+kn)}{k(m+n)}\cdot\tfrac{2(m+kn+n)}{(k+1)(m+2n)}\cdot\tfrac{3(m+kn+2n)}{(k+2)(m+3n)}\cdot
+\tfrac{4(m+kn+3n)}{(k+3)(m+4n)}\ \text{etc.} \]
+Q. E. I.
+
+\head{Aliter.}
+
+Tractetur simili modo forma §.~16. inuenta, statuendo $i$ numerum infinitum, eritque:
+\[ \frac{\I{m-1}{k-1}}{\I{m+in-1}{k-1}}=\frac{m+kn}{m}\cdot\frac{m+kn+n}{m+n}\cdot\frac{m+kn+2n}{m+2n}\cdot\frac{m+kn+3n}{m+3n}\
+\text{etc.} \]
+Iam posito pro $m$ alio numero finito, $\mu$ erit pari modo
+\[ \frac{\I{\mu-1}{k-1}}{\I{\mu+in-1}{k-1}}=\frac{\mu+kn}{\mu}\cdot\frac{\mu+kn+n}{\mu+n}\cdot\frac{\mu+kn+2n}{\mu+2n}\cdot
+\frac{\mu+kn+3n}{\mu+3n}\ \text{etc.} \]
+Cum autem sit ob $i$ numerum infinitum:
+\[ \I{m+in-1}{k-1}=\I{\mu+in-1}{k-1}=\I{in}{k-1} \]
+euanescentibus quantitatibus finitis prae infinitis; et quia vtrinque idem factorum numerus habetur, formam priorem per posteriorem
+diuidendo orietur:
+\page[13]{127}
+\[ \frac{\text{\sic{$\int x^{m-1}dx(1-x)^{k-1}$}}}{\text{\sic{$\int x^{\mu-1}dx(1-x)^{k-1}$}}}=\frac{\mu(m+kn)}{m(\mu+kn)}\cdot
+\frac{(\mu+n)(m+nk+n)}{(m+n)(\mu+kn+n)}\cdot\frac{(\mu+2n)(\text{\sic{$\mu+kn+2n$}})}{(m+2n)(\mu+kn+\text{\sic{$2u$}})}\ \text{etc.} \]
+statuatur\note{Read $(1-x^n)$ in both integrals, $(m+kn+2n)$ in the third numerator and $2n$ in the last denominator.} iam $\mu=n$,
+fiet $\I{n-1}{k-1}=\dfrac{1-(1-x^n)^k}{nk}$ integratione ita peracta, vt euanescat posito $x=0$. Posito nunc $x=1$, iste valor abit
+in $\frac{1}{nk}$, vnde obtinebitur:
+\[ \I{m-1}{k-1}=\tfrac{1}{nk}\cdot\tfrac{1(m+kn)}{m(1+k)}\cdot\tfrac{2(m+kn+n)}{(m+n)(2+k)}\cdot\tfrac{3(m+kn+2n)}{(m+2n)(3+k)}\
+\text{etc.} \]
+En ergo aliud productum ex infinitis factoribus constans, priori non admodum dissimile, eique adeo aequale, quo valor quaesitus
+formulae integralis propositae exprimitur. Q. E. I.
+
+\head{Coroll. 1.}
+
+19. Has autem duas formas in infinitum \sic{excurentes} inter se esse aequales, per se perspicuum est: posteriori enim per priorem
+diuisa, ob singulorum membrorum numeratores aequales, prodit:
+\[ 1=\tfrac{m}{nk}\cdot\tfrac{k(m+n)}{m(k+1)}\cdot\tfrac{(k+1)(m+2n)}{(m+n)(k+2)}\cdot\tfrac{(k+2)(m+3n)}{(m+2n)(k+3)}\ \text{etc.} \]
+At duo factores primi dant $\frac{m+n}{n(k+1)}$; tres $\frac{m+2n}{n(k+2)}$; quatuor $\frac{m+3n}{n(k+3)}$ et infiniti dant
+$\frac{m+in}{n(k+i)}=\frac{in+m}{in+kn}=1$.
+
+\head{Coroll. 2.}
+
+20. Huiusmodi formae factorum infinitorum innumerabiles formari possunt, quarum valor $=1$. Cum enim sit
+\page[14]{128}
+\begin{gather*}
+\frac{p}{p+q}\cdot\frac{p+q}{p+2q}\cdot\frac{p+2q}{p+3q}\cdot\frac{p+3q}{p+4q}\cdots\cdot=\frac{p}{p+\text{\sic{$l$}}q}=\frac{p}{iq}\\
+\frac{r+s}{r}\cdot\frac{r+2s}{r+s}\cdot\frac{r+3s}{r+2s}\cdot\frac{r+4s}{r+3s}\cdots\cdot=\frac{r+is}{r}=\frac{is}{r}
+\end{gather*}
+multiplicando\note{In the first line read $p+iq$.} has duas formas habebimus
+\[ 1=\tfrac{qr}{ps}\cdot\tfrac{p(r+s)}{r(p+q)}\cdot\tfrac{(p+q)(r+2s)}{(r+s)(p+2q)}\cdot\tfrac{(p+2q)(r+3s)}{(r+2s)(p+3q)}\cdot\
+\text{etc.} \]
+
+\head{Coroll. 3.}
+
+21. Si ergo valor formulae integralis inuentus per hanc expressionem $=1$ multiplicetur, prodibit expressio latius patens eidem
+aequalis, scilicet:
+\[ \I{m-1}{k-1}=\tfrac{qr}{knps}\cdot\tfrac{1(m+kn)p(r+s)}{m(k+1)r(p+q)}\cdot\tfrac{2(m+kn+n)(p+q)(r+2s)}{(m+n)(k+2)(r+s)(p+2q)}\cdot
+\tfrac{3(m+kn+2n)(p+2q)(r+3s)}{(m+2n)(k+3)(r+2s)(p+3q)}\cdot\ \text{etc.} \]
+vbi pro $p$, $q$, $r$, $s$ numeros quoscunque assumere licet. Pluribus modis ergo ita accipi possunt, vt quilibet factor ad formam
+simpliciorem redigatur.
+
+\head{Coroll. 4.}
+
+22. Sit $p=m$, et $q=n$, eritque:
+\[ \I{m-1}{k-1}=\tfrac{r}{mks}\cdot\tfrac{1(m+kn\supplied{)}(r+s)}{(m+n)(k+1)r}\cdot\tfrac{2(m+kn+n)(r+2s)}{(m+2n)(k+2)(r+s)}\cdot
+\tfrac{3(m+kn+2n)(r+3s)}{(m+3n)(k+3)(r+2s)}\cdot\ \text{etc.} \]
+si porro ponatur $r=k$, et $s=1$, erit,
+\[ \I{m-1}{k-1}=\tfrac{1}{m}\cdot\tfrac{1(m+kn)}{(m+n)k}\cdot\tfrac{2(m+kn+n\supplied{)}}{(m+2n)(k+1)}\cdot
+\tfrac{3(m+kn+2n)}{(m+3n)(k+2)}\cdot\ \text{etc.} \]
+quae est expressio primum inuenta. Sin autem sit $r=m+kn$, et $s=n$, erit,
+\[ \I{m-1}{k-1}=\tfrac{m+kn}{mkn}\cdot\tfrac{1(m+kn+n)}{(m+n)(k+1)}\cdot\tfrac{2(m+kn+2n)}{(m+2n)(k+2)}\cdot
+\tfrac{3(m+kn+3n)}{(m+3n)(k+3)}\cdot\ \text{etc.} \]
+
+\head{Coroll. 5.}
+
+23. Si ponatur $p=k+1$, et $q=1$, erit:
+\[ \int x^{m-1}dx(1\supplied{-}x^n)^{k-1}=\tfrac{r}{k(k+1)ns}\cdot\tfrac{1(m+kn)(r+s)}{mr(k+2)}\cdot
+\tfrac{2(m+kn+n)(r+2s)}{(m+n)(r+s)(k+3)}\ \tfrac{3(m+kn+2n)(r+3s)}{(m+2n)(r+2s)(k+4)} \]
+\page[15]{129}sit porro $r=1$, et $s=1$, erit:
+\[ \I{m-1}{k-1}=\tfrac{1}{k(k+1)n}\cdot\tfrac{2(m+kn)}{m(k+2)}\cdot\tfrac{3(\text{\sic{$3m$}}+kn+n)}{(m+n)(k+3)}\
+\tfrac{4(m+kn+2n)}{(m+2n)(k+4)}\ \text{etc.} \]
+sin\note{Read $3(m+kn+n)$ in the third factor.} \sic{auten} ponatur $r=m+kn$, et $s=n$, erit:
+\[ \I{m-1}{k-1}=\tfrac{m+kn}{k(k+1)nn}\cdot\tfrac{1(m+kn+n)}{m(k+2)}\cdot\tfrac{2(m+kn+2n)}{(m+n)(k+3)}\
+\tfrac{3(m+kn+3n)}{(m+2n)(k+4)}\cdot\ \text{etc.} \]
+
+\head{Coroll. 6.}
+
+24. Si manente exponente $k$ reliquos exponentes $m$ et $n$ mutemus, habebimus
+\[ \int x^{\mu-1}dx(1-x^\nu)^{k-1}=\tfrac{1}{\mu}\cdot\tfrac{1(\mu+k\nu)}{(\mu+\nu)k}\cdot\tfrac{2(\mu+k\nu+\nu)}{(\mu+2\nu)(k+1)}\cdot
+\tfrac{3(\mu+k\nu+2\nu)}{(\mu+3\nu)(k+2)}\ \text{etc.} \]
+dummodo $\mu$, $\nu$ et $k$ sint numeri affirmatiui. Diuisa ergo illa forma per hanc obtinebimus:\note{Read $\mu+3\nu$ in the last numerator.}
+\[ \frac{\I{m-1}{k-1}}{\int x^{\mu-1}dx(1-x^\nu)^{k-1}}=\tfrac{\mu}{m}\cdot\tfrac{(\mu+\nu)(m+kn)}{(m+n)(\mu+k\nu)}\cdot
+\tfrac{(\mu+2\nu)(m+kn+n)}{(m+2n)(\mu+k\nu+\nu)}\cdot\tfrac{(\mu+\text{\sic{$2$}}\nu)(m+kn+2n)}{(m+3n)(\mu+k\nu+2\nu)}\cdot\ \text{etc.} \]
+
+\head{Coroll. 7.}
+
+25. Sin autem etiam in altera forma $k$ in $\varkappa$ mutetur, habebitur:
+\[ \frac{\I{m-1}{k-1}}{\text{\sic{$\I{m-1}{\varkappa-1}$}}}=\tfrac{\mu}{m}\cdot
+\tfrac{\varkappa(\mu+\nu)(m+kn)}{k(m+n)(\mu+\varkappa\nu)}\cdot\tfrac{(x+1)(\mu+2\nu)(m+kn+n)}{(k+1)(m+2n)(\mu+\varkappa\nu+\nu)}\cdot
+\tfrac{(x+2)(\mu+3\nu)(m+kn+2n)}{(k+2)(m+3n)(\mu+\varkappa\nu+2\nu)}\cdot\ \text{etc.} \]
+posito\note{The denominator should be $\int x^{\mu-1}dx(1-x^\nu)^{\varkappa-1}$; the $x$ in $x+1$, $x+2$ is again $\varkappa$.} post
+integrationem $x=1$, et existentibus omnibus exponentibus $m$, $n$, $k$ ac $\mu$, $\nu$, $\varkappa$ affirmatiuis.
+
+\head{Scholion.}
+
+26. His conuersionibus formularum integralium in factores infinitos expositis, videamus vicissim quomodo proposita huiusmodi
+expressio infinita per factores procedens, ad integrationes formularum casu, quo $x=1$, \page[16]{130}reduci debeat. Hic autem ante
+omnia spectari debent membra, quae illud productum infinitum constituunt, ex quot illa factoribus sint composita: quae membra primum
+ita comparata esse debent, vt infinitesima in vnitatem abeant. In hunc finem erunt fracta, et ex certo, tam numeratorum, quam
+denominatorum, numero constabunt, et vtrique per singula membra secundum progressionem arithmeticam procedent, ita vt in illis eadem
+habeatur differentia; etiamsi enim variae partes diuersas obtineant differentias, eae tamen facile ad eandem reducentur. Cum igitur
+nihil obstet, quo minus haec differentia vnitati aequalis constituatur, pro diuerso factorum cuiusque membri numero, sequentes
+huiusmodi productorum infinitorum ordines habebimus:
+\begin{gather*}
+\frac{a}{b}\cdot\frac{a+1}{b+1}\cdot\frac{a+2}{b+2}\cdot\frac{a+3}{b+3}\cdot\frac{a+4}{b+4}\cdot\frac{a+5}{b+5}\cdot\ \text{etc.}\\
+\frac{ac}{be}\cdot\frac{(a+1)(c+1)}{(b+1)(e+1)}\cdot\frac{(a+2)(c+2)}{(b+2)(e+2)}\cdot\frac{(a+3)(c+3)}{(b+3)(e+3)}\cdot\ \text{etc.}\\
+\frac{acf}{beg}\cdot\frac{(a+1)(c+1)(f+1)}{(b+1)(e+1)(g+1)}\cdot\frac{(a+2)(c+2)(f+2)}{(b+2)(e+2)(g+2)}\cdot\ \text{etc.}\\
+\frac{acfh}{begk}\cdot\frac{(a+1)(c+1)(f+1)(h+1)}{(b+1)(e+1)(g+1)(k+1)}\cdot
+\frac{(a+2)\supplied{(}c+2)\supplied{(}f+2)(h+2)}{(b+2)(e+2)(g+2)(k+2)}\cdot\ \text{etc.}
+\end{gather*}
+Quomodo ergo cuiusque horum productorum valor per formulas integrales exprimendus sit, videamus.
+
+\page[17]{131}\head{Problema 3.}
+
+27. Per formulas integrales definire valorem huius producti infiniti ex membris simplicibus constantis:
+\[ \mathrm{P}=\frac{a}{b}\cdot\frac{a+1}{b+1}\cdot\frac{a+2}{b+2}\cdot\frac{a+3}{b+3}\cdot\frac{a+4}{b+4}\cdot\frac{a+5}{b+5}\cdot\
+\text{etc.} \]
+
+\head{Solutio.}
+
+Denotante $i$ numerum infinitum vidimus esse
+\[ \frac{\I{m-1}{k-1}}{\int x^{\text{\sic{$m$}}}dx(1-x^n)^{k-1}}=\frac{m+kn}{m}\cdot\frac{m+kn+n}{m+n}\cdot\frac{m+kn+2n}{m+2n}\cdot\
+\text{etc.} \]
+quae\note{The exponent in the denominator should be $in$, as on p.~126.} forma ad propositam reducetur ponendo $n=1$; $m+k=a$, et
+$m=b$, vnde fit $k=a-b$. Cum ergo $k$ debeat esse numerus affirmatiuus, si fuerit $a>b$, erit
+\[ \mathrm{P}=\frac{\int x^{b-1}dx(1-x)^{a-b-1}}{\int x^idx(1-x)^{a-b-1}}=\frac{\int x^{a-b-1}dx(1-x)^{b-1}}{\int
+x^{a-b-1}dx(1-x)^i} \]
+sin autem sit $b>a$, erit inuerse:
+\[ \mathrm{P}=\frac{\int x^idx(1-x)^{b-a-1}}{\int x^{a-1}dx(1-x)^{b-a-1}}=\frac{\int x^{b-a-1}dx(1-x)^i}{\int
+x^{b-a-1}dx(1-x)^{a-1}}.\ \text{Q. E. I.} \]
+
+\head{Corollarium.}
+
+28. Manifestum autem est, si sit $a>b$, valorem P fore infinitum, sin autem sit $b>a$, fore $\mathrm{P}=0$. Casu autem $a=b$ fit
+$\mathrm{P}=1$: qui casus cum ad vtrumque expositorum aeque pertineat, euidens est, esse
+$\int\dfrac{x^{a-1}dx}{1-x}=\int\dfrac{x^idx}{1-x}$ quae integralia casu $x=1$ vtique fiunt ita infinita, vt rationem aequalitatis
+obtineant. Est autem in genere $\int\dfrac{x^{a-1}dx}{1-x}=\int\dfrac{x^{b-1}dx}{1-x}$.
+
+\page[18]{132}\head{Problema 4.}
+
+29. Per formulas integrales definire valorem huius producti infiniti ex membris duplicatis constantis:
+\[ \mathrm{P}=\frac{ac}{be}\cdot\frac{(a+1)(c+1)}{(b+1)(e+1\supplied{)}}\cdot\frac{(a+2)(c+2)}{(b+2)(e+2)}\cdot
+\frac{(a+3)(c+3)}{(b+3)(e+3)}\cdot\ \text{etc.} \]
+
+\head{Solutio.}
+
+Cum sit per §.~24. denotantibus $m$, $n$, $k$, $\mu$, $\nu$ numeros positiuos
+\[ \tfrac{(\mu+\nu)(m+kn)}{(m+n)(\mu+k\nu)}\cdot\tfrac{(\mu+2\nu)(m+kn+n)}{(m+2n)(\mu+k\nu+\nu)}\ \text{etc.}=\tfrac{m}{\mu}\cdot
+\frac{\I{m-1}{k-1}}{\int x^{\mu-1}dx(1-x^\nu)^{k-1}} \]
+ponatur $n=1$; $\nu=1$; $\mu+1=a$; $m+k=c$, $m+\text{\sic{$i$}}=b$;\note{Read $m+1=b$.} $\mu+k=e$; erit $\mu=a-1$; $m=b-1$; et
+$k=c-b+1=e-a+1$. Quare, quo haec forma ad propositam possit reuocari, necesse est, vt sit $c-b=e-a$; nisi enim haec conditio locum
+habeat, valor producti propositi P esset vel infinitus, vel euanescens. Quod incommodum ne locum habeat, sit $c-b=e-a$, seu
+$a+c=b+e$; atque dum sint $a-1$; $b-1$; et $c-b$, vel $e-a$, numeri affirmatiui, erit:
+\[ \mathrm{P}=\frac{b-1}{a-1}\cdot\frac{\J{b-2}{c-b}}{\J{a-2}{e-a}}. \]
+Vel consideretur haec forma:
+\[ \tfrac{\mu(m+kn-n)}{m(\mu+k\nu-\nu)}\cdot\tfrac{(\mu+\nu)(m+kn)}{(m+n)(\mu+k\nu)}\cdot\ \text{etc.}=\tfrac{m+kn-n}{\mu+k\nu-\nu}
+\frac{\I{m-1}{k-1}}{\int x^{\mu-1}dx(1-x^{\text{\sic{$n$}}})^{k-1}} \]
+quae\note{In the denominator read $1-x^\nu$.} ex illa luculenter nascitur, ac ponatur $n=1$; $\nu=1$, $\mu=a$; $m=b$; $c=m+k-1$; et
+$e=\mu+k-1$; \page[19]{133}eritque $k-1=c-b=e-a$; iterum ergo esse debet $a+c=b+e$. Nunc ergo, dummodo sint $a$, $b$, et $c-b+1$, vel
+$e-a+1$, numeri positiui, erit
+\[ \mathrm{P}=\frac{c}{e}\cdot\frac{\J{b-1}{c-b}}{\J{a-1}{e-a}}. \]
+Quoties ergo fuerit $a+c=b+e$, valor \sic{qnaesitus} P est finitus: ac per has formulas \sic{iutegrales} casu $x=1$ innotescit.
+Q. E. I.
+
+\head{Coroll. 1.}
+
+30. Cum sit $a+c=b+e$, si sit $c>b$, erit quoque $e>a$, et $a$ et $b$ in primo membro $\frac{ac}{be}$ denotant factores minores
+numeratoris et denominatoris.\note{This is so only in the other direction: if $a$ and $b$ are the smaller factors, then $c>b$ and
+$e>a$. But $a=5$, $c=3$, $b=2$, $e=6$ has $c>b$, $e>a$ and $a>c$. The formula does not depend on it, as the next sentence says.}
+Requiritur autem tantum, vt $c-b+1$ sit numerus positiuus. Quare si etiam $c-e+1$ sit numerus positivus, alio insuper modo valor
+quaesitus P exprimi poterit: scilicet permutandis $b$ et $e$ hoc modo:
+\[ \mathrm{P}=\frac{c}{b}\cdot\frac{\J{e-1}{c-e}}{\J{a-1}{b-a}}. \]
+
+\head{Coroll. 2.}
+
+31. Atque quaelibet harum formularum locum habebit:
+\begin{multline*}
+\mathrm{P}=\frac{c}{b}\frac{\J{e-1}{c-e}}{\J{a-1}{b-a}}=\frac{c}{e}\frac{\J{b-1}{c-b}}{\int
+x^{a-1}dx(1\supplied{-}x)^{e-a}}\\
+=\frac{a}{b}\cdot\frac{\int x^{e-1}dx(1\supplied{-}x)^{\text{\uncertain{$a-e$}}}}{\J{c-1}{b-c}}=
+\frac{a}{e}\cdot\frac{\J{b-1}{a-b}}{\int x^{c-1}dx(1-x)^{\text{\uncertain{$e-c$}}}}
+\end{multline*}
+Quarum\note{The last letters of the two exponents marked are clogged or blotted in the scan; the first of them looks more like $c$, but
+$a-e$ is what the formula requires, and what stands in the next sentence.} prima locum habet, si $c-e+1=b-a+1$ sit $>0$, secunda si
+$c-b+1=e-a+1>\text{\sic{$1$}}$,\note{Read $>0$, as in §.~29 and for the three other formulas.} tertia si $a-e+1=b-c+1>0$, et quarta, si
+$a-b+1=e-c+1>0$.
+
+\page[20]{134}\head{Coroll. 3.}
+
+32. Prima forma et quarta simul valebunt, si differentia inter $a$ et $b$ sit vnitate minor, ideoque et inter $c$ et $e$. Atque omnes
+quatuor simul locum habebunt, si insuper differentia inter $a$ et $e$ fuerit vnitate minor.
+
+\head{Coroll. 4.}
+
+33. Si ergo ponatur $a=p+m$; $b=p+n$; $c=p-m$ et $e=p-n$, vt sit $a+c=b+e=2p$, fueritque $m+n<1$, erit
+\begin{gather*}
+\mathrm{P}=\frac{p-m}{p+n}\cdot\frac{\J{p-n-1}{n-m}}{\int x^{p+\text{\uncertain{$m$}}-1}dx(1-x)^{n-m}}=\frac{p+m}{p+n}\cdot
+\frac{\J{p-n-1}{n+m}}{\J{p-m-1}{n+m}}\\
+\mathrm{P}=\frac{p-m}{p-n}\cdot\frac{\J{p+n-1}{-n-m}}{\J{p+m-1}{-n-m}}=\frac{p+m}{p-n}\,\frac{\J{p+n-1}{m-n}}{\J{p-m-1}{m-n}}
+\end{gather*}
+Atque hae quatuor formulae inter se erunt aequales.
+
+\head{Problema 5.}
+
+34. Per formulas integrales exprimere valorem huius producti infiniti ex membris triplicatis \sic{constantes}.
+\[ \mathrm{P}=\frac{acf}{beg}\cdot\frac{(a+1)(c+1)(f+1)}{(b+1)(e+1)(g+1)}\cdot\frac{(a+2)(c+2)(f+2)}{(b+2)(e+2)(g+2)}\cdot\
+\text{etc.} \]
+
+\head{Solutio.}
+
+Cum inuenerimus §.~25.
+\[ \tfrac{\varkappa(\mu+\nu)(m+kn)}{k(m+n)(\mu+\varkappa\nu)}\cdot
+\tfrac{(\varkappa+1)(\mu+2\nu)(m+kn+n)}{(k+1)(m+2n)(\mu+\varkappa\nu+\nu)}\cdot\ \text{etc.}=\tfrac{m}{\mu}
+\frac{\I{m-1}{k-1}}{\int x^{\mu-1}dx(1-x^\nu)^{\varkappa-1}} \]
+\page[21]{135}erit membrum anterius adhuc adiiciendo:
+\[ \tfrac{(\varkappa-1)\mu(m+kn-n)}{(k-1)m(\mu+\varkappa\nu-\nu)}\cdot\tfrac{\varkappa(\mu+\nu)(m+kn)}{k(m+n)(\mu+\varkappa\nu)}\cdot\
+\text{etc.}=\tfrac{(\varkappa-1)(m+kn-n)}{(k-1)(\text{\sic{$\mu+\varkappa\nu+\nu$}})}\cdot
+\frac{\I{m-1}{k-1}}{\int x^{\mu-1}dx(1-x^\nu)^{\varkappa-1}} \]
+quae\note{Read $\mu+\varkappa\nu-\nu$ in the last denominator.} forma quo ad propositam reducatur, statuatur: $\varkappa-1=a$; $k-1=b$;
+$\mu=c$; $m=e$; $n=1$; $\nu=1$; ac $m+k-1=e+b$\sic{$+$}$f$;\note{Read $m+k-1=e+b=f$.} $\mu+\varkappa-1=c+a=g$. Cum ergo haec reductio non
+succedat, nisi ista conditione sit $f=b+e$ et $g=a+c$; vt habeatur hoc productum infinitum:
+\[ \mathrm{P}=\frac{ac(b+e)}{be(a+c)}\cdot\frac{(a+1)(c+1)(b+e+1)}{(b+1)(e+1)(a+c+1)}\cdot
+\frac{(a+2)(c+2)(b+e+2)}{(b+2)(e+2)(a+c+2)}\ \text{etc.} \]
+Quare cum hoc casu sit $m=e$; $k=b+1$; $\mu=c$ et $\varkappa=a+1$; existentibus $n=\nu=1$, erit
+\[ \mathrm{P}=\frac{a(b+e)}{b(a+c)}\cdot\frac{\J{e-1}{b}}{\J{c-1}{a}} \]
+dummodo sint $c$, $e$, $b+1$ et $a+1$ numeri positiui. Q\supplied{.} E. I.
+
+\head{Coroll. 1.}
+
+35. Cum per §.~9. sit $\J{\alpha-1}{\gamma-1}=\frac{\alpha+\gamma}{\alpha}\J{\alpha}{\gamma-1}$, erit
+$\J{e-1}{b}=\frac{b+e+1}{e}\J{e}{b}$, ideoque
+\[ \mathrm{P}=\frac{ac(b+e)(b+e+1)}{be(a+c)(a+c+1)}\cdot\frac{\J{e}{b}}{\J{c}{a}} \]
+Et cum sit $\J{\alpha-1}{\gamma}=\frac{\gamma}{\alpha+\gamma}\J{\alpha-1}{\gamma-1}$, erit
+$\J{e-1}{b}=\frac{b}{b+e}\J{e-1}{b-1}$; habebitur quoque
+\[ \mathrm{P}=\frac{\J{e-1}{b-1}}{\J{c-1}{a-1}} \]
+
+\page[22]{136}\head{Coroll. 2.}
+
+36. Formula haec autem locum habet, dummodo $a$, $b$, $c$ et $e$ sint numeri affirmatiui: et quia iam $a$ et $c$ item $b$ et $e$
+inter se permutari possunt, erit quoque $\mathrm{P}=\dfrac{\J{b-1}{e-1}}{\J{a-1}{c-1}}$: quae conuersio autem ex Th.~2. per se est
+manifesta.
+
+\head{Scholion 1.}
+
+37. Problema ergo propositum non in genere est solutum, sed tantum casu, quo $f=b+e$; et $g=a+c$; sicque solutio nostra duplici
+limitatione restringitur. Vnica vero tantum restrictione est opus, ne valor ipsius P vel fiat infinitus, vel euanescens, qua
+requiritur, vt sit $a+c+f=b+e+g$. Quo autem problema pro hac vnica limitatione soluatur, necesse est plures formulas integrales in
+computum ducere, quod hoc modo praestari poterit. Posito igitur $a+c+f=b+e+g$, cum sit
+\[ \mathrm{P}=\tfrac{acf}{beg}\cdot\tfrac{(a+1)(c+1)(f+1)}{(b+1)(e+1)(g+1)}\cdot\tfrac{(a+2)(c+2)(f+2)}{(b+2)(e+2)(g+2)}\cdot\
+\text{etc.} \]
+statuatur $\mathrm{P}=\mathrm{QR}$, sitque
+\begin{gather*}
+\mathrm{Q}=\tfrac{(p+q)(p-q)}{(p+r)(p-r)}\cdot\tfrac{(p+q+1)(p-q+1)}{(p+r+1)(p\text{\sic{$+$}}r+1)}\cdot\ \text{etc.}\supplied{=}
+\tfrac{p+q}{p+r}\cdot\frac{\J{p-r-1}{q+r}}{\J{p-q-1}{q+r}}\\
+\text{et }\mathrm{R}=\tfrac{\alpha\gamma(\beta+\varepsilon)}{\beta\varepsilon(\alpha+\gamma)}\cdot
+\tfrac{(\alpha+1)(\gamma+1)(\beta+\varepsilon+1)}{(\beta+\text{\sic{$\varepsilon$}})(\varepsilon+1)(\alpha+\gamma+1)}\ \text{etc.}=
+\frac{\J{\beta-1}{\varepsilon-1}}{\J{\alpha-1}{\gamma-1}}
+\end{gather*}
+Fiat\note{In Q read $(p+r+1)(p-r+1)$ and in R $(\beta+1)(\varepsilon+1)$.} iam primum membrum producti QR aequale primo membro formae
+propositae P, scilicet \page[23]{137}$\frac{\alpha\gamma(\beta+\varepsilon)(p+q)(p-q)}{\beta\varepsilon(\alpha+\gamma)(p+r)(p-r)}=
+\frac{acf}{beg}$, quod pluribus modis fieri potest. Primum enim illud pluribus modis ad tres factores potest reduci, ponatur scilicet
+$\beta+\varepsilon=p+r$ et $\alpha+\gamma=p+q$; vt habeatur $q=\alpha+\gamma-p$; et $r=\beta+\varepsilon-p$; eritque:
+\[ \frac{\alpha\gamma(2p-\alpha-\gamma)}{\beta\varepsilon(2p-\beta-\varepsilon)}=\frac{acf}{beg}. \]
+Quod si ergo statuatur $\alpha=a$; $\beta=b$; $\gamma=c$; $\varepsilon=e$; et $2p=a+c+f=b+e+g$; erit $q=a+c-p$; et $r=b+e-p$. Sicque
+nulla alia restrictio hic involuitur, nisi vt sit $a+c+f=b+e+g=2p$. Pro hoc ergo casu erit producti infiniti propositi valor
+\[ \mathrm{P}=\frac{a+c}{b+e}\cdot\frac{\J{2p-b-e-1}{a+b+c+e-2p}}{\J{2p-a-c-1}{a+b+c+e-2p}}\cdot\frac{\J{b-1}{e-1}}{\int
+x^{a-1}dx(1-x)^{c-\text{\uncertain{$1$}}}} \]
+vbi iam tam litteras $a$ et $c$, quam $b$ et $e$ pro lubitu inter se permutari licet.
+
+Alio modo statuatur $\gamma=p+r$ et $\varepsilon=p-q$, vt sit
+\[ \frac{\alpha(\beta+\varepsilon)(p+q)}{\beta(\alpha+\gamma)(p-r)}=\frac{acf}{beg}. \]
+Iam sit $\alpha=a$; $\beta=b$; $\varepsilon=c-b$; $\gamma=e-a$; erit $q=p-c+b$ et $r=e-a-p$; hincque $f=2p-c+b$ et $g=2p-e+a$. Sin autem
+ponatur summa $a+c+f=b+e+g=s$; erit $a+b+2p=s$, et $2p=s-a-b$; sicque $p+q=s-a-c=f$; $p-q=c-b$; $p+r=e-a$; $p-r=s-b-e=g$; et
+$q+r=b+e-a-c$. Atque hinc oritur:
+\[ \mathrm{P}=\frac{s-a-c}{e-a}\cdot\frac{\J{s-b-e-1}{b+e-a-c}}{\J{c-b-1}{b+e-a-c}}\cdot\frac{\J{b-1}{c-b-1}}{\J{a-1}{e-a-1}} \]
+\page[24]{138}Vbi iterum tam litteras $a$ et $c$, quam $b$ et $e$ inter se permutare licet. Vel erit etiam ob plures valores ipsius Q
+\[ \mathrm{P}=\frac{c-b}{e-a}\cdot\frac{\J{g-1}{c+e-s}}{\J{f-1}{c+e-s}}\cdot\frac{\J{b-1}{c-b-1}}{\J{a-1}{e-a-1}} \]
+At formula prius inuenta, ponendo $s$ pro $2p$, abit in hanc,
+\[ \mathrm{P}=\frac{a+c}{b+e}\cdot\frac{\J{g-1}{b+e-f}}{\J{f-1}{b+e-f}}\cdot\frac{\J{b-1}{e-1}}{\J{a-1}{c-1}} \]
+
+\head{Scholion 2.}
+
+38. Quodsi iam omnes istae permutationes adhibeantur, quae pro formula Q obtinent, atque formula proposita fuerit:
+\[ \mathrm{P}=\tfrac{acf}{beg}\cdot\tfrac{(a+1)(c+1)(f+1)}{(b+1)(e+1)(g+1)}\cdot\tfrac{(a+2)(c+2)(f+2)}{(b+2)(e+2)(g+2)}\cdot\
+\text{etc.} \]
+fueritque $a+c+f=b+e+g$, reperientur sequentes valores pro valore P, scilicet:
+\begin{align*}
+\mathrm{P}&=\frac{f}{g}\cdot\frac{\J{e-a-1}{a+f-e}}{\J{c-b-1}{a+f-e}}\cdot\frac{\J{b-1}{c-b-1}}{\J{a-1}{e-a-1}}\\
+\mathrm{P}&=\frac{f}{e-a}\cdot\frac{\J{g-1}{f-g}}{\J{c-b-1}{f-g}}\cdot\frac{\J{b-1}{c-b-1}}{\J{a-1}{e-a-1}}\\
+\mathrm{P}&=\frac{c-b}{g}\cdot\frac{\J{e-a-1}{g-f}}{\J{f-1}{g-f}}\cdot\frac{\J{b-1}{c-b-1}}{\J{a-1}{e-a-1}}\\
+\mathrm{P}&=\frac{c-b}{e-a}\cdot\frac{\J{g-1}{e-a-f}}{\J{f-1}{e-a-f}}\cdot\frac{\J{b-1}{c-b-1}}{\J{a-1}{e-a-1}}\\
+\mathrm{P}&=\frac{f}{g}\cdot\frac{\J{b+e-1}{f-b-e}}{\J{a+c-1}{f-b-e}}\cdot\frac{\J{b-1}{e-1}}{\J{a-1}{c-1}}
+\end{align*}
+\page[25]{139}
+\begin{align*}
+\mathrm{P}&=\frac{f}{b+e}\cdot\frac{\J{g-1}{f-g}}{\J{a+c-1}{f-g}}\cdot\frac{\J{b-1}{e-1}}{\J{a-1}{c-1}}\\
+\mathrm{P}&=\frac{a+c}{g}\cdot\frac{\J{b+e-1}{g-f}}{\J{f-1}{g-f}}\cdot\frac{\J{b-1}{e-1}}{\J{a-1}{c-1}}\\
+\mathrm{P}&=\frac{a+c}{b+e}\cdot\frac{\J{g-1}{b+e-f}}{\J{f-1}{b+e-f}}\cdot\frac{\J{b-1}{e-1}}{\J{a-1}{c-1}}
+\end{align*}
+Porro autem hic tam ternas litteras $a$, $c$, $f$, quam has $b$, $e$, $g$, pro lubitu inter se permutare licet, ex quo maxima copia
+formularum, quae omnes eidem valori P sunt aequales, enascetur.
+
+\head{Scholion 3.}
+
+39. Hinc etiam pro producto simpliciori
+\[ \mathrm{P}=\tfrac{ac}{be}\cdot\tfrac{(a+1)(c+1)}{(b+1)(e+1)}\cdot\tfrac{(a+2)(c+2)}{(b+2)(e+2)}\cdot\ \text{etc.} \]
+si fuerit $a+c=b+e$, praeter valores supra inuentos plures alii exhiberi poterunt. Primum enim quia $a+c=b+e$ valor in problemate 5
+inuentus huc pertinet: $\mathrm{P}=\dfrac{\J{e-1}{b-1}}{\J{c-1}{a-1}}$. Deinde si in serie §. praec. vna litterarum $a$, $c$, $f$ vni
+ex $b$, $e$, $g$ aequalis statuatur, vel haec eadem expressio, vel aliae obtinebuntur, quae cum praecedentibus erunt:
+\begin{align*}
+\mathrm{P}&=\frac{\J{e-1}{a-e-1}}{\J{c-1}{b-c-1}};&\mathrm{P}&=\frac{\J{b-1}{a-b-1}}{\J{c-1}{e-c-1}}\\
+\mathrm{P}&=\frac{\J{e-1}{c-e-1}}{\J{a-1}{b-a-1}};&\mathrm{P}&=\frac{\J{b-1}{c-b-1}}{\J{a-1}{e-a-1}}
+\end{align*}
+\page[26]{140}
+\begin{gather*}
+\mathrm{P}=\frac{\J{b-1}{e-1}}{\J{a-1}{c-1}};\quad\mathrm{P}=\frac{\J{b-1}{\text{\sic{$e\ b-1$}}}}{\J{a-1}{e-a-1}}\\
+\text{vbi est }e-a=c-b\text{ et }c-e=b-a.
+\end{gather*}
+In\note{In the second formula read $c-b-1$; it is then the same as the last of the preceding page.} sequentibus est $n$ numerus
+arbitrarius:
+\begin{align*}
+\mathrm{P}&=\frac{\J{e-n-1}{n+a-e-1}}{\J{c-n-1}{n+b-c-1}}\cdot\frac{\J{n-1}{c-n-1}}{\J{n-1}{e-n-1}}\\
+\mathrm{P}&=\frac{\J{n+b-1}{c-b-n-1}}{\int x^{n+a-1}dx(1-x)^{\text{\sic{$e-b-n-1$}}}}\cdot\frac{\J{n-1}{b-1}}{\J{n-1}{a-1}}\\
+\mathrm{P}&=\frac{\int x^{e-1}dx(1-x)^{n+b-\text{\uncertain{$c$}}-1}}{\int x^{c-1}dx(1-x)^{n+b\supplied{-}c-1}}\cdot
+\frac{\J{n-1}{b-1}}{\J{n-1}{a-1}}\\
+\mathrm{P}&=\frac{\J{n-1}{a-1}}{\J{c-1}{a-1}}\cdot\frac{\J{b-1}{e-1}}{\J{a-1}{n-1}}=\frac{\J{b-1}{e-1}}{\J{c-1}{a-1}}
+\end{align*}
+quae\note{In the second of the four formulas the exponent in the denominator should be $e-a-n-1$, equal to $c-b-n-1$. In the third the
+letter marked is a blot; the formula requires $n+b-c-1$, or, what is the same, $n+a-e-1$, both above and below.} postrema iam in
+praecedentibus continetur. Hic autem monendum est, superfluum esse hic rationem exponentium definire, vti supra factum est. Cum enim
+valor P certo sit finitus, si $a+c=b+e$; si quaepiam formularum integralium habeat exponentes negativos infra $-1$; tum eam ad
+exponentes maiores reducere licet, ac tum verus valor ipsius P obtinebitur. Formulae autem simpliciores continentur in hoc
+Theoremate:
+
+\head{Theorema 4.}
+
+40. Si fuerit $a+c=b+e=s$; tum erit
+\[ \frac{\J{a-1}{c-1}}{\J{b-1}{e-1}}=\frac{\J{a-1}{s-a-b-1}}{\J{b-1}{s-a-b-1}} \]
+si quidem post integrationem statuatur $x=1$.
+
+\page[27]{141}\head{Demonstratio.}
+
+\noindent Est enim ex praecedentibus formulis
+\[ \frac{\J{a-1}{c-1}}{\J{b-1}{e-1}}=\frac{\J{a-1}{c-b-1}}{\J{b-1}{e-a-1}}. \]
+At ob $a+c=b+e=s$, est $c=s-a$; et $e=s-b$; vnde erit $c-b=e-a=\text{\sic{$s-a+b$}}$,\note{Read $s-a-b$.} vnde forma proposita conficitur.
+Q. E. D.
+
+\head{Coroll. 1.}
+
+41. Hic licet tam numeros $a$ et $c$, quam $b$ et $e$ inter se permutare, vnde quatuor obtinentur formulae primae aequales; scilicet
+singulae harum formularum:
+\begin{align*}
+&\frac{\J{a-1}{s-a-b-1}}{\J{b-1}{s-a-b-1}};&&\frac{\J{a-1}{s-a-e-1}}{\J{e-1}{s-a-e-1}}\\
+&\frac{\J{c-1}{s-b-c-1}}{\J{b-1}{s-b-c-1}};&&\frac{\J{c-1}{s-c-e-1}}{\J{e-1}{s-c-e-1}}
+\end{align*}
+aequales sunt huic formae $\dfrac{\J{a-1}{c-1}}{\int x^{b-1}dx(1-x)^{\supplied{$e$}-1}}$.
+
+\head{Coroll. 2.}
+
+42. Valor autem vniuscuiusque harum formularum aequalis est huic producto ex factoribus infinitis constanti:
+\[ \tfrac{be}{ac}\cdot\tfrac{(b+1)(e+1)}{(a+1)(c+1)}\cdot\tfrac{(b+2)(e+2)}{(a+2)(c+2)}\cdot\ \text{etc.} \]
+
+\page[28]{142}\head{Coroll. 3.}
+
+43. Si sit $e=1$; ideoque $b=s-1$; $a=s-c$; erit, posito
+\[ \mathrm{P}=\tfrac{1(s-1)}{c(s-c)}\cdot\tfrac{2\cdot s}{(c+1)(s-c+1)}\cdot\tfrac{3(s+1)}{(c+2)(s-c+2)}\cdot\ \text{etc.} \]
+ob $\J{b-1}{e-1}=\int x^{s-2}dx=\frac{1}{s-1}$.\note{In the second formula below the last member $=(s-1)$ has no sense; perhaps the beginning of the first formula, repeated. The rest is
+right.}
+\begin{gather*}
+\mathrm{P}=(s-1)\J{s-c-1}{c-1}\\
+\mathrm{P}=(c-1)\J{s-c-1}{c-2}\text{\sic{$=(s-1)$}}\\
+\mathrm{P}=(s-c-1)\J{c-1}{s-c-2}\\
+\mathrm{P}=\frac{\J{s-c-1}{c-s}}{\J{s-2}{c-s}}=\frac{\J{c-1}{-c}}{\J{s-2}{-c}}=(s-1)\J{s-c-1}{c-1}.
+\end{gather*}
+
+\head{Scholion.}
+
+44. Quoniam vero huiusmodi formularum integralium comparationes iam plures exposui, hic imprimis nonnullos valores prae reliquis
+notabiles persequar, et quemadmodum ii per formulas integrales exprimi queant, ostendam. Notatu autem potissimum digna sunt illa
+producta infinita, quibus sinus et cosinus cuiusque anguli exprimitur. Denotante enim $\varrho$ angulum rectum, et $\Phi$ angulum
+quemcunque, constat esse
+\begin{align*}
+\text{sin.}\,\Phi&=\Phi\Bigl(1-\tfrac{\Phi\Phi}{4\varrho\varrho}\Bigr)\Bigl(1-\tfrac{\Phi\Phi}{16\varrho\varrho}\Bigr)
+\Bigl(1-\tfrac{\Phi\Phi}{36\varrho\varrho}\Bigr)\Bigl(1-\tfrac{\Phi\Phi}{64\varrho\varrho}\Bigr)\ \text{etc.}\\
+\text{et cos.}\,\Phi&=\Bigl(1-\tfrac{\Phi\Phi}{\varrho\varrho}\Bigr)\Bigl(1-\tfrac{\Phi\Phi}{9\varrho\varrho}\Bigr)
+\Bigl(1-\tfrac{\Phi\Phi}{25\varrho\varrho}\Bigr)\Bigl(1-\tfrac{\Phi\Phi}{49\varrho\varrho}\Bigr)\ \text{etc.}
+\end{align*}
+Quodsi iam ponatur $\Phi=\frac{m}{n}\varrho$, erit
+\begin{gather*}
+\Bigl(1-\tfrac{mm}{4nn}\Bigr)\Bigl(1-\tfrac{mm}{16nn}\Bigr)\Bigl(1-\tfrac{mm}{36nn}\Bigr)\ \text{etc.}=\tfrac{n}{m\varrho}\
+\text{sin.}\,\tfrac{m}{n}\varrho\\
+\Bigl(1-\tfrac{mm}{nn}\Bigr)\Bigl(1-\tfrac{mm}{9nn}\Bigr)\Bigl(1-\tfrac{mm}{25nn}\Bigr)\ \text{etc.}=\text{cos.}\,\tfrac{m}{n}\varrho
+\end{gather*}
+\page[29]{143}Vel si angulus duobus rectis aequalis $\pi$ introducatur, et ob $\varrho=\frac{1}{2}\pi$ pro $m$ scribatur $2m$, erit
+factores euolve\supplied{n}do
+\begin{gather*}
+\tfrac{(n\supplied{-}m)(n+m)}{\supplied{n}\,\cdot\,n}\cdot\tfrac{(2n-m)(2n+m)}{2n\,\cdot\,2n}\cdot\tfrac{(3n-m)(3n+m)}{3n\,\cdot\,3n}\
+\text{etc.}=\tfrac{n}{m\pi}\ \text{sin.}\,\tfrac{m}{n}\pi\\
+\tfrac{(n-2m)(n+2m)}{n\,\cdot\,n}\cdot\tfrac{(3n-2m)(3n+2m)}{3n\,\cdot\,3n}\cdot\tfrac{(5n-2m)(5n+2m)}{5n\,\cdot\,5n}\cdot\
+\text{etc.}=\text{cos.}\,\tfrac{m}{n}\pi.
+\end{gather*}
+R\supplied{ed}ucendo autem differentias ad vnitatem, erit
+\begin{gather*}
+\frac{(1-\frac{m}{\supplied{n}})(1+\frac{m}{n})}{1\cdot1}\cdot\frac{(2-\frac{m}{n})(2+\frac{m}{n})}{2\cdot2}\cdot
+\frac{(3-\frac{m}{n})(3+\frac{m}{n})}{3\cdot3}\ \text{etc.}=\frac{n}{m\pi}\ \text{sin.}\,\frac{m}{n}\pi\\
+\frac{(\frac{1}{2}-\frac{m}{n})(\frac{1}{2}+\frac{m}{n})}{\frac{1}{2}\cdot\frac{1}{2}}\cdot
+\frac{(\frac{3}{2}-\frac{m}{n})(\frac{3}{2}+\frac{m}{n})}{\frac{3}{2}\cdot\frac{3}{2}}\cdot\ \text{etc.}=\text{cos.}\,\frac{m}{n}\pi.
+\end{gather*}
+
+\head{Problema 6.}
+
+45. Inuenire formulam integralem, cuius valor casu $x=1$ praebeat sin.~$\frac{m}{n}\pi$.
+
+\head{Solutio.}
+
+Cum sit
+\[ \frac{n}{m\pi}\ \text{sin}\,\frac{m}{n}\pi=\frac{(1-\frac{m}{n})(1+\frac{m}{n})}{1\cdot1}\cdot
+\frac{(2-\frac{m}{n})(2+\frac{m}{n})}{2\cdot2}\ \text{etc.} \]
+comparetur hoc productum infinitum cum forma generali
+\[ \mathrm{P}=\tfrac{be}{ac}\cdot\tfrac{(b+1)(e+\supplied{1})}{(a+1)(c+1)}\ \tfrac{(b+2)(e+2)}{(a+2)(c+2)}\cdot\ \text{etc.} \]
+cuius valor ante §.~41. pluribus modis in formulis integralibus est exhibitus. Statui ergo oportet $a=1$; $c=1$; $b=1-\frac{m}{n}$;
+et $e=1+\frac{m}{n}$: eritque $s=a+c=b+e=2$; tum vero
+\begin{align*}
+s-a-b-1&=-1+\tfrac{m}{n};&s-a-e-1&=-1-\tfrac{m}{n},\\
+s-b-c-1&=-1+\tfrac{m}{n};&s-c-e-1&=-1-\tfrac{m}{n}.
+\end{align*}
+\page[30]{144}Hinc ergo pro P prodit sequens expressio:
+\[ \mathrm{P}=1\ \frac{\int dx(1-x)^0}{\int x^{\frac{-m}{n}}dx(1-x)^{\frac{m}{n}}}=\frac{1}{\int
+x^{\frac{-m}{n}}dx(1-x)^{\frac{m}{n}}} \]
+ad quam reliquae omnes facile reducuntur. Haec igitur forma dat
+\[ \int x^{\frac{-m}{n}}dx(1-x)^{\frac{m}{n}}=\int\frac{x^{\frac{m}{n}}dx}{(1-x)^{\frac{m}{n}}}=\frac{m\pi}{n\,\text{sin.}\,\frac{m}{n}\pi} \]
+et posito $x=y^n$, habebitur
+\[ \int\frac{y^{m+n-1}dy}{(1-y^n)^{\frac{m}{n}}}=\frac{m\pi}{nn\,\text{sin.}\,\frac{m}{n}\pi}\ \text{seu}\
+\int\frac{y^{m-1}dy}{(1-y^n)^{\frac{m}{n}}}=\frac{\pi}{n\,\text{sin.}\,\frac{m}{n}\pi}. \]
+Inuenimus ergo sin.~$\frac{m}{n}\pi=\dfrac{\text{\uncertain{$\pi$}}}{n}:\displaystyle\int\frac{y^{m-1}dy}{(1-y^n)^{\frac{m}{n}}}$. Q. E. I.
+
+\head{Coroll. 1.}
+
+46. Per Theorema ergo primum haec forma $\int y^{m-1}dy(1-y^n)^{\frac{-m}{n}}$ ob $k=-\frac{m}{n}$ conuertitur in hanc
+$\int\dfrac{y^{m-1}dy}{1+y^n}$, ideoque habebitur
+\[ \int\frac{y^{m-1}dy}{1+y^n}=\frac{\pi}{n\,\text{sin.}\,\frac{m}{n}\pi}\ \text{casu }y=\infty, \]
+quae forma ob simplicitatem imprimis est notatu digna.
+
+\head{Coroll. 2.}
+
+47. Habemus ergo has duas aequalitates admodum notabiles:
+\begin{gather*}
+\frac{m\pi}{n\,\text{sin.}\,\frac{m}{n}\pi}=\int\frac{my^{m-1}dy}{(1-y^n)^{\frac{m}{n}}}\ \text{posito }y=1\\
+\text{et }\frac{m\pi}{n\,\text{sin.}\,\frac{m}{n}\pi}=\int\frac{my^{m-1}dy}{1+y^n}\ \text{posito }y=\infty
+\end{gather*}
+\page[31]{145}quibus igitur casibus vtriusque formulae integrale satis commode exhiberi potest.
+
+\head{Coroll. 3.}
+
+48. Cum ergo posito $x=1$, et $y=\infty$, sit
+\[ \frac{\pi}{n\,\text{sin}\,\frac{m}{n}\pi}=\int\frac{x^{m-1}dx}{(1-x^n)^{\frac{m}{n}}}=\int\frac{y^{m-1}dy}{1+y^n} \]
+si pro $m$ scribatur $2in+m$, ob sin.~$\frac{2in+m}{n}\pi=$ sin.~$\frac{m}{n}\pi$, erit quoque
+\begin{align*}
+&\int\frac{x^{2in+m-1}dx}{(1-x^n)^{\frac{2in+m}{\text{\sic{$2$}}}}}=\int\frac{x^{m-1}dx}{(1-x^n)^{\frac{m}{n}}}=
+\text{\sic{$\textstyle\int$}}\frac{\pi}{n\,\text{sin.}\,\frac{m}{n}\pi}\ \text{et}\\
+&\int\frac{y^{2in+m-1}dy}{1+y^n}=\int\frac{y^{m-1}dy}{1+y^n}=\frac{\pi}{n\,\text{sin.}\,\frac{m}{n}\pi}
+\end{align*}
+denotante\note{Read $\frac{2in+m}{n}$ in the first exponent; the $\int$ before the last fraction is superfluous. The equalities of
+§§.~48, 49 hold only of values reduced as at the end of §.~39 (integrating by parts and leaving out the infinite algebraic terms), that
+is of the continued function $\frac{\pi}{n\sin(m\pi/n)}$, and not of the integrals themselves. The value $\frac{\pi}{n\sin(m\pi/n)}$ is that
+of $\int\frac{y^{m-1}dy}{1+y^n}$ from $0$ to $\infty$ only for $0<m<n$. For $n=3$, $m=1$, $i=1$ the integral
+$\int\frac{y^6dy}{1+y^3}$ is infinite, not $\frac{2\pi}{3\sqrt{3}}$; and in §.~49 a positive integrand is given a negative integral.} $i$
+numerum integrum quemcunque.
+
+\head{Coroll. 4.}
+
+49. Quia porro denotante $i$ numerum integrum quemcunque, si pro $m$ scribatur $2in-m$, est sin.~$\frac{2in-m}{n}\pi=-$
+sin.~$\frac{m}{n}\pi$, erit
+\begin{align*}
+&\int\frac{x^{2in-m-1}dx}{(1-x^n)^{\frac{2in-m}{n}}}=-\int\frac{x^{m-1}dx}{(1-x^n)^{\frac{m}{n}}}=
+-\frac{\pi}{n\,\text{sin.}\,\frac{m}{n}\pi}\ \text{et}\\
+&\int\frac{y^{2in-m-1}dy}{1+y^n}=-\int\frac{y^{m-1}dy}{1+y^n}=-\frac{\pi}{n\,\text{sin.}\,\frac{m}{n}\pi}
+\end{align*}
+\page[32]{146}Deinde si pro $m$ scribatur $(2i-1)n-m$, ob sin.~$\frac{(2i-1)n-m}{n}\pi=$ sin~$\frac{m}{n}\pi$, erit
+\begin{align*}
+&\int\frac{x^{(2i-1)n-m-1}dx}{(1-x^n)^{\frac{(2i-\supplied{1})n-m}{n}}}=\int\frac{x^{m-1}dx}{(1-x^n)^{\frac{m}{n}}}=
+\frac{\pi}{n\,\text{sin.}\,\frac{m}{n}\pi}\\
+&\int\frac{y^{(2i-1)n-\text{\sic{$n$}}-1}dy}{1+y^n}=\int\frac{y^{m-1}dy}{1+y^n}=\frac{\pi}{n\,\text{sin.}\,\frac{m}{n}\pi}.
+\end{align*}
+Denique\note{Read $y^{(2i-1)n-m-1}$ in the second line.} erit eodem modo
+\begin{align*}
+&\int\frac{x^{(2i-1)n+m-1}dx}{(1-x^n)^{\frac{(2i-1)n+m}{n}}}=-\int\frac{x^{m-1}dx}{(1-x^n)^{\frac{m}{n}}}=
+-\frac{\pi}{n\,\text{sin.}\,\frac{m}{n}\pi}\\
+&\int\frac{y^{(2i-1)n+m-1}dy}{1+y^n}=-\int\frac{y^{m-1}dy}{1+y^n}=-\frac{\pi}{n\,\text{sin.}\,\frac{m}{n}\pi}.
+\end{align*}
+
+\head{Coroll. 5.}
+
+50. Cum formula integralis $\int\dfrac{y^{m-1}dy}{1+y^n}$ saepius occurrat, operae pretium erit, eius valores pro praecipuis casibus
+exponere, posito $y=\infty$. Erit ergo
+\begin{align*}
+&\int\frac{dy}{1+yy}=\frac{\pi}{2\,\text{sin.}\,\frac{\pi}{2}}=\frac{\pi}{2}\ \text{ob sin.}\,\frac{\pi}{2}=1\\
+&\int\frac{dy}{1+y^3}=\frac{\pi}{3\,\text{sin.}\,\frac{\pi}{3}}=\frac{2\pi}{3\surd3}\ \text{ob sin.}\,\frac{\pi}{3}=\frac{\surd3}{2}\\
+&\int\frac{ydy}{1+y^3}=\frac{\pi}{3\,\text{sin.}\,\frac{2\pi}{3}}=\frac{2\pi}{3\surd3}\ \text{ob
+sin.}\,\frac{2\pi}{3}=\frac{\surd3}{2}
+\end{align*}
+\page[33]{147}
+\begin{align*}
+&\int\frac{dy}{1+y^4}=\frac{\pi}{4\,\text{sin.}\,\frac{\pi}{4}}=\frac{\pi}{2\surd2}\\
+&\int\frac{y^2dy}{1+y^4}=\frac{\pi}{4\,\text{sin.}\,\frac{3\pi}{4}}=\frac{\pi}{2\surd2}\\
+&\int\frac{dy}{1+y^5}=\int\frac{y^3dy}{1+y^5}=\frac{\pi}{5\,\text{sin.}\,\frac{\pi}{5}}\\
+&\int\frac{ydy}{1+y^5}=\int\frac{y^2dy}{1+y^5}=\frac{\pi}{5\,\text{sin.}\,\frac{2\pi}{5}}\\
+&\int\frac{dy}{1+y^6}=\int\frac{y^4dy}{1+y^6}=\frac{\pi}{6\,\text{sin.}\,\frac{\pi}{6}}=\frac{\pi}{3}
+\end{align*}
+et ita porro.
+
+\head{Problema \sic{2}.\note{It is the seventh problem.}}
+
+51. Inuenire formulam integralem, cuius valor casu $x=1$ praebeat cos.~$\frac{m}{n}\pi$.
+
+\head{Solutio.}
+
+Cum sit
+\[ \text{cos.}\,\frac{m}{n}\pi=\frac{(\frac{1}{2}-\frac{m}{n})(\frac{1}{2}+\frac{m}{n})}{\frac{1}{2}\cdot\frac{1}{2}}\cdot
+\frac{(\frac{3}{2}-\frac{m}{\supplied{n}}\supplied{)}(\frac{3}{2}+\frac{m}{n})}{\text{\uncertain{$\frac{3}{2}$}}\cdot\frac{3}{2}}\cdot\ \text{etc.} \]
+comparetur cum hoc producto infinito forma generalis
+\[ \mathrm{P}=\frac{be}{ac}\cdot\frac{(b+1)(e+1)}{(a+1)(c+1)}\cdot\ \text{etc.} \]
+\page[34]{148}hincque statuatur $a=\frac{1}{2}$; $c=\frac{1}{2}$; $b=\frac{1}{2}-\frac{m}{n}$; $e=\frac{1}{2}+\frac{m}{n}$ ita, vt
+sit $s=a+c=b+e=1$, atque
+\begin{align*}
+s-a-b-1&=-1+\tfrac{m}{n};&s-a-e-1&=-1-\tfrac{m}{n};\\
+s-b-c-1&=-1+\tfrac{m}{n};&s-c-e-1&=-1-\tfrac{m}{n};
+\end{align*}
+Eritque idcirco:
+\[ \mathrm{P}=\frac{\J{-\frac{1}{2}}{-\frac{1}{2}}}{\int
+x^{-\frac{1}{2}-\frac{m}{n}}dx\supplied{(}1-x)^{-\frac{1}{2}+\frac{m}{n}}}=\frac{\int dx:\surd(x-xx)}{\displaystyle\int
+\frac{x^{\frac{m}{n}-\frac{1}{2}}dx}{(1-x)^{\frac{1}{2}+\frac{m}{n}}}} \]
+At est $\int\dfrac{dx}{\surd(x-xx)}=\pi$, posito $x=1$. Vnde fit
+\[ \mathrm{P}=\text{cos.}\,\frac{m}{n}\pi=\frac{\pi}{\displaystyle\int\frac{x^{\frac{m}{n}-\frac{1}{2}}dx}{(1-x)^{\frac{1}{2}+\frac{m}{n}}}} \]
+Per reliquas vero formulas ipsius P habebitur:
+\[ \mathrm{P}=\text{cos.}\,\frac{m}{n}\pi=\frac{\J{-\frac{1}{2}}{-1+\frac{m}{n}}}{\J{-\frac{1}{2}-\frac{m}{n}}{-1+\frac{m}{n}}}=
+\frac{\J{-\frac{1}{2}}{-1-\frac{m}{n}}}{\J{-\frac{1}{2}+\frac{m}{n}}{-1-\frac{m}{n}}} \]
+Q. E. I.
+
+\head{Coroll. 1.}
+
+52. Ponatur $x=y^2$, et prior forma abit in hanc:
+\[ \text{cos.}\,\frac{m}{n}\pi=\frac{\pi}{\displaystyle2\int\frac{y^{\frac{2m}{n}}dy}{(1-yy)^{\frac{1}{2}+\frac{m}{n}}}} \]
+\page[35]{149}ita vt sit
+\[ \int\frac{x^{\frac{2m}{n}}dx}{(1-xx)^{\frac{1}{2}+\frac{m}{n}}}=\frac{\pi}{2\,\text{cos.}\,\frac{m}{n}\pi}. \]
+
+\head{Coroll. 2.}
+
+53. Est vero etiam per Theorema primum
+\[ \J{\frac{m}{n}-\frac{1}{2}}{-\frac{1}{2}-\frac{m}{n}}=\int\frac{y^{\frac{m}{n}-\frac{1}{2}}dy}{1+y},\ \text{posito }y=\infty, \]
+Cum igitur sit $\int\dfrac{y^{\frac{m}{n}-\frac{1}{2}}dy}{1+y}=\dfrac{\pi}{\text{cos.}\,\frac{m}{n}\pi}$ ponatur $y^n$ pro $y$ et erit
+\[ \int\frac{y^{m+\frac{1}{2}n-1}dy}{1+y^n}=\frac{\pi}{n\,\text{cos.}\,\frac{m}{n}\pi}=\int\frac{y^{\frac{1}{2}n-m-1}dy}{1+y^n}. \]
+
+\head{Coroll. 3.}
+
+54. Si et reliquae formulae per Theorema primum conuertantur, prodibit:
+\begin{gather*}
+\J{-\frac{1}{2}}{-1+\frac{m}{n}}=\int\frac{y^{-\frac{1}{2}}dy}{(1+y)^{\frac{1}{2}+\frac{m}{n}}}=
+\int\frac{y^{\frac{m}{n}-1}dy}{(1+y)^{\frac{1}{2}+\frac{m}{n}}}\\
+\J{-\frac{1}{2}-\frac{m}{n}}{-1+\frac{m}{n}}=\int\frac{y^{-\frac{1}{2}-\frac{m}{n}}dy}{\surd(1+y)}=
+\int\frac{y^{\frac{m}{n}-1}dy}{\surd(1+y)}
+\end{gather*}
+\page[36]{150}posito $y=\infty$. Posito ergo $y^n$ pro $y$, erit\note{The types of the last exponent are displaced: read $\frac{1}{2}n-m-1$.}
+\[ \text{cos.}\,\frac{m\pi}{n}=
+\frac{\displaystyle\int\frac{y^{m-1}dy}{(1+y^n)^{\frac{1}{2}+\frac{m}{n}}}}{\displaystyle\int\frac{y^{m-1}dy}{\surd(1+y^n)}}=
+\frac{\displaystyle\int\frac{y^{\frac{1}{2}n-1}dy}{(1+y^n)^{\frac{1}{2}+\frac{m}{n}}}}{\displaystyle
+\int\frac{y^{\text{\sic{$\frac{1}{2}-n-m\,1$}}}dy}{\surd(1+y^n)}}. \]
+
+\head{Coroll. 4.}
+
+\sic{54}.\note{The number 54 is given twice; the sections that follow go on from 55.} Si pro $m$ scribatur $\frac{1}{2}n-m$, ob
+cos~$(\frac{1}{2}n-m)\frac{\pi}{n}=$ sin.~$\frac{m}{n}\pi$, obtinebitur primum
+$\dfrac{\pi}{n\,\text{sin}\,\frac{m}{n}\pi}=\displaystyle\int\frac{y^{m-1}dy}{1+y^n}$ vt ante; reliquae vero formulae dabunt:
+\[ \text{sin.}\,\frac{m}{n}\pi=
+\frac{\displaystyle\int\frac{y^{\frac{1}{2}n-m-1}dy}{(1+y^n)^{1-\frac{m}{n}}}}{\displaystyle\int\frac{y^{\frac{1}{2}n-m-1}dy}{\surd(1+y^n)}}=
+\frac{\displaystyle\int\frac{y^{\frac{1}{2}n-1}dy}{(1+y^n)^{1\supplied{-}\frac{m}{n}}}}{\displaystyle\int\frac{y^{m-1}dy}{\surd(1+y^n)}} \]
+et quia pro cosinu licet $m$ negatiue sumere erit quoque\note{The first pair of formulas is one of finite integrals if $m<\frac{1}{2}n$, the second pair if $m$ lies between $\frac{1}{2}n$ and
+$n$. See the note to §.~58.}
+\[ \text{sin.}\,\frac{m}{n}\pi=
+\frac{\displaystyle\int\frac{y^{m-\frac{1}{2}n-1}dy}{(1+y^n\supplied{)}^{\frac{m}{n}}}}{\displaystyle\int\frac{y^{m-\frac{1}{2}n-1}dy}{\surd(1+y^n)}}=
+\frac{\displaystyle\int\frac{y^{\frac{1}{2}n-1}dy}{(1+y^n)^{\frac{m}{n}}}}{\displaystyle\int\frac{y^{n-m-1}dy}{\surd(1+y^n)}} \]
+
+\page[37]{151}\head{Coroll. 5.}
+
+55. At vero etiam ex praeced. problemate aliam formulam pro cosinu licet elicere: Cum enim, posito $2m$ pro $m$, sit
+\[ \frac{\pi}{n\,\text{sin.}\,\frac{2m}{n}\pi}=\frac{\pi}{2n\,\text{sin.}\,\frac{m}{n}\pi\ \text{cos.}\,\frac{m}{n}\pi}=
+\int\frac{y^{2m-1}dy}{1+y^n}. \]
+et $\displaystyle\int\frac{y^{m-1}dy}{1+y^n}=\frac{\pi}{n\,\text{sin.}\,\frac{m}{n}\pi}$ si haec forma per illam dividatur, habebimus:
+\[ 2\,\text{cos.}\,\frac{m}{n}\pi=\frac{\displaystyle\int\frac{y^{m-1}dy}{1+y^n}}{\displaystyle\int\frac{y^{2m-1}dy}{1+y^n}}\ \text{seu
+cos.}\,\frac{m}{n}\pi=\frac{\displaystyle\tfrac{1}{2}\int\frac{y^{m-1}dy}{1+y^n}}{\displaystyle\int\frac{y^{2m-1}dy}{1+y^n}} \]
+
+\head{Coroll. 6.}
+
+56\supplied{.} En ergo plures formas integrales, quae casu $y=\infty$ praebent sin.~$\frac{m}{n}\pi$
+\begin{align*}
+&\text{I. }\frac{\pi}{\displaystyle n\int\frac{y^{m-1}dy}{1+y^n}};&&\text{II.
+}\frac{\displaystyle\int\frac{y^{\frac{1}{2}n-m-1}dy}{1+y^n}}{\displaystyle2\int\frac{y^{n-2m-1}dy}{1+y^n}};\\[4pt]
+&\text{III.
+}\frac{\displaystyle\int\frac{y^{\frac{1}{2}n-1}dy}{(1+y^n)^{\frac{m}{n}}}}{\displaystyle\int\frac{y^{n-m-1}dy}{\surd(1+y^n)}};&&\text{IV.
+}\frac{\displaystyle\int\frac{y^{m-\frac{1}{2}n-1}dy}{(1+y^n)^{\frac{m}{n}}}}{\displaystyle\int\frac{y^{m-\frac{1}{2}n-1}dy}{\surd(1+y^n)}}
+\end{align*}
+\page[38]{152}
+\[ \text{V.
+}\frac{\displaystyle\int\frac{y^{\frac{1}{2}n-1}dy}{(1+y^n)^{1-\frac{m}{n}}}}{\displaystyle\int\frac{y^{m-1}dy}{\surd(1+y^n)}}.\qquad\text{VI.
+}\frac{\displaystyle\int\frac{y^{\frac{1}{2}n-m-1}dy}{(1+y^n)^{1-\frac{m}{n}}}}{\displaystyle\int\frac{y^{\frac{1}{2}n-m-1}dy}{\surd(1+y^n)}}. \]
+vbi notandum est, in formis III et IV, item in V et VI, seorsim numeratores et denominatores inter se esse aequales.
+
+\head{Coroll. 7.}
+
+57. Simili modo totidem habebimus formulas pro cos.~$\frac{m}{n}\pi$ quae sunt:
+\begin{align*}
+&\text{I. }\frac{\pi}{\displaystyle n\int\frac{y^{\frac{1}{2}n-m-1}dy}{1+y^n}};&&\text{II.
+}\frac{\displaystyle\int\frac{y^{m-1}dy}{1+y^n}}{\displaystyle2\int\frac{y^{2m-1}dy}{1+y^n}}\\[4pt]
+&\text{III.
+}\frac{\displaystyle\int\frac{y^{m-1}dy}{(1+y^n)^{\frac{1}{2}+\frac{m}{n}}}}{\displaystyle\int\frac{y^{m-1}dy}{\surd(1+y^n)}}&&\text{IV.
+}\frac{\displaystyle\int\frac{y^{\frac{1}{2}n-1}dy}{(1+y^n)^{\frac{1}{2}+\frac{m}{n}}}}{\displaystyle\int\frac{y^{\frac{1}{2}n-m-1}dy}{\surd(1+y^n)}}\\[4pt]
+&\text{V.
+}\frac{\displaystyle\int\frac{y^{-m-1}dy}{(1+y^n)^{\frac{1}{2}-\frac{m}{n}}}}{\displaystyle\int\frac{y^{-m-1}dy}{\surd(1+y^n)}};&&\text{VI.
+}\frac{\displaystyle\int\frac{y^{\frac{1}{2}n-1}dy}{(1+y^n)^{\frac{1}{2}-\frac{m}{n}}}}{\displaystyle\int\frac{y^{\frac{1}{2}n+m-1}dy}{\surd(1+y^n)}}.
+\end{align*}
+
+\page[39]{153}\head{Scholion.}
+
+58. Hinc vero etiam plures formulas pro tangente anguli $\frac{m}{n}\pi$ deducere licet, quarum quae sunt simpliciores, hic exhibebo.
+\begin{gather*}
+\text{tang.}\,\text{\sic{$-$}}\frac{m}{n}\pi=\frac{\displaystyle\int\frac{y^{\frac{1}{2}n-m-1}dy}{1+y^n}}{\displaystyle\int\frac{y^{m-1}dy}{1+y^n}};\\[4pt]
+\text{tang.}\,\frac{m}{n}\pi=\frac{\displaystyle\int\frac{y^{\frac{1}{2}n-1}dy}{(1+y^n)^{1-\frac{m}{n}}}}{\displaystyle
+\int\frac{y^{m-1}dy}{(1+y^n)^{\frac{1}{2}+\frac{m}{n}}}}=
+\frac{\displaystyle\int\frac{y^{\frac{1}{2}n-m-1}dy}{(1+y^n)^{1-\frac{m}{n}}}}{\displaystyle
+\int\frac{y^{\frac{1}{2}n-1}dy}{(1+y^n)^{\frac{1}{2}+\frac{m}{n}}}}
+\end{gather*}
+Deinde\note{In the first formula the sign before $\frac{m}{n}$ must go: the quotient is $+\tan\frac{m}{n}\pi$.} vero ex combinatione harum
+formularum insignes proprietates innotescent, veluti si $n=4$ et $m=1$, erit
+\[ \frac{1}{\surd2}=\frac{\pi}{\displaystyle4\int\frac{dy}{1+y^4}}=\frac{\displaystyle\int\frac{dy}{1+y^4}}{\displaystyle2\int\frac{ydy}{1+y^4}}=
+\frac{\displaystyle\int\frac{ydy}{\sqrt[4]{(1+y^4)}}}{\displaystyle\int\frac{yydy}{\surd(1+y^4)}} \]
+\page[40]{154}
+\[ =\frac{\displaystyle\int\frac{ydy}{\sqrt[4]{(1+y^4)^3}}}{\displaystyle\int\frac{dy}{\surd(1+y^4)}}=
+\frac{\displaystyle\int\frac{dy}{\sqrt[4]{(1+y^4)^3}}}{\displaystyle\int\frac{dy}{\surd(1+y^4)}} \]
+vnde\note{The third quotient, $\int\frac{ydy}{\sqrt[4]{(1+y^4)}}:\int\frac{yydy}{\surd(1+y^4)}$, is formula III of §.~56, which needs
+$m>\frac{1}{2}n$; for $n=4$, $m=1$ both integrals are infinite, and their quotient, taken to a $y$ that grows without limit, tends to $1$
+and not to $\frac{1}{\surd2}$. In the same way the quotients V and VI of §.~57 are taken from infinite integrals for every positive $m$. The
+equalities are true of the values of the functions continued beyond the convergence of the integrals. The other quotients here, and the
+conclusion that follows, are right.} colligitur fore $\int\dfrac{ydy}{\sqrt[4]{(1+y^4)^3}}=\int\dfrac{dy}{\sqrt[4]{(1+y^4)^3}}$ casu
+$y=\infty$, seu esse $\int\dfrac{(1-y)dy}{\sqrt[4]{(1+y^4)^3}}=0$; talibus autem proprietatibus eruendis hic non immoror.
+
+\begin{center}\rule{0.5\textwidth}{0.4pt}\end{center}
+\end{document}
