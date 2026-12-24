@@ -50,22 +50,22 @@ On the question in the comments of which came first: E26 already states Fermat's
 
 https://hsm.stackexchange.com/questions/12801/how-did-euler-obtain-this-formula-from-a-paper-work-in-1748
 
-I can't confirm the 1748 reference, but the whole derivation is in *Subsidium calculi sinuum* ([E246](https://scholarlycommons.pacific.edu/euler-works/246/)), Novi Commentarii 5 (1760), §§49–53, pp. 200–204.
+I have not found the 1748 source your book refers to, but Euler gives the whole derivation in *Subsidium calculi sinuum* ([E246](https://scholarlycommons.pacific.edu/euler-works/246/)), Novi Commentarii 5 (1760), §§49–53, pp. 200–204.
 
 **The formula.** Put $u=\cos\varphi+\sqrt{-1}\sin\varphi$ and $v=\cos\varphi-\sqrt{-1}\sin\varphi$, so that $uv=1$ and $u^k+v^k=2\cos k\varphi$. Sum the geometric series
 $$u+au^2+a^2u^3+\cdots=\frac{u}{1-au},\qquad v+av^2+a^2v^3+\cdots=\frac{v}{1-av}.$$
-Half the sum, and the difference divided by $2\sqrt{-1}$, give (§51, p. 202)
+Half the sum of the two is the cosine series, and their difference divided by $2\sqrt{-1}$ is the sine series (§51, p. 202):
 $$\cos\varphi+a\cos2\varphi+a^2\cos3\varphi+\cdots=\frac{\cos\varphi-a}{1+a^2-2a\cos\varphi},$$
 $$\sin\varphi+a\sin2\varphi+a^2\sin3\varphi+\cdots=\frac{\sin\varphi}{1+a^2-2a\cos\varphi}.$$
-Multiply the first by $a$ and add 1, and you have the formula in your book, with $a=r$.
+Multiply the first by $a$ and add 1, and you have the cosine formula in your book, with $a=r$. The second multiplied by $a$ is the sine formula.
 
-**The series for $x/2$.** He sets $a=-1$ (p. 202):
+**The series for $x/2$.** Euler sets $a=-1$ in the first formula (p. 202):
 $$\cos\varphi-\cos2\varphi+\cos3\varphi-\cdots=\tfrac12,$$
 then multiplies by $d\varphi$ and integrates term by term (p. 204):
 $$\sin\varphi-\tfrac12\sin2\varphi+\tfrac13\sin3\varphi-\cdots=\frac{\varphi}{2}.$$
-No constant is needed, he says, because both sides vanish at $\varphi=0$. Integrating once more and putting $\varphi=0$, he checks the result against $1-\frac14+\frac19-\frac1{16}+\cdots=\frac{\pi^2}{12}$.
+No constant is needed, he says, because both sides vanish at $\varphi=0$. Integrating once more he gets $\cos\varphi-\frac14\cos2\varphi+\frac19\cos3\varphi-\cdots=\alpha-\frac{\varphi^2}4$. Putting $\varphi=0$ gives the constant, $\alpha=1-\frac14+\frac19-\cdots=\frac{\pi^2}{12}$, a sum he already knew.
 
-**Convergence.** You are right that the series with $a=\pm1$ diverge, and in these paragraphs Euler does not discuss it. The argument can be repaired: for $|a|<1$ everything converges and may be integrated term by term, and then one lets $a\to-1$ (Abel's theorem). In modern terms, $\frac12$ is the Abel sum of the divergent series. The final formula holds for $-\pi<\varphi<\pi$, a restriction he does not state there.
+**Convergence.** You are right that the series with $a=\pm1$ diverge, and in these paragraphs Euler does not discuss the point. The argument can be repaired: for $|a|<1$ everything converges and may be integrated term by term, and then one lets $a\to-1$ (Abel's theorem). In modern terms, $\frac12$ is the Abel sum of the divergent series. The final formula holds for $-\pi<\varphi<\pi$, a restriction he does not state there.
 
 ---
 

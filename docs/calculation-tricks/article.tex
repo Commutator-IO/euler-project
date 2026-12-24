@@ -1,0 +1,272 @@
+% Euler's calculation tricks: twelve of them, read in the original papers and recomputed.
+% Page numbers are those of the original printings.
+% pdfLaTeX. Compile: tectonic -X compile article.tex.
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amssymb,mathtools,booktabs,tabularx,array}
+\usepackage[margin=2.7cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\q}[1]{\guillemotleft\,#1\,\guillemotright}
+\newcommand{\la}[1]{\emph{#1}}
+\newcommand{\own}{\textsuperscript{(e)}}
+\newcommand{\E}[1]{\href{https://scholarlycommons.pacific.edu/euler-works/#1/}{E#1}}
+\newcommand{\src}[1]{\noindent{\small\textsc{Source.} #1}\par\smallskip}
+\DeclareMathOperator{\At}{arctan}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\title[Euler's calculation tricks]{Twelve calculation tricks from Euler's papers}
+\author{Michel Hua}
+\address{Independent researcher, Paris, France}
+\thanks{ORCID 0009-0002-8304-0683. This text and the transcriptions it reads were written by Claude (Anthropic) under the author's direction.}
+\date{24 December 2026}
+\subjclass[2020]{01A50; 11-03, 40-03, 65-03}
+\keywords{Euler, numerical computation, acceleration of series, Euler--Maclaurin formula, computation of pi, divergent series, primality, pentagonal numbers, Pell's equation}
+
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{abstract}
+Euler computed by hand, and his papers are full of devices for doing less of it. We describe twelve, each with the page where he uses it and a number he obtained with it: six decimals of $\zeta(2)$ from about fourteen terms, sixteen figures of $\pi$ by divisions that are mostly shifts of the decimal point, a value for the divergent series $1-1+2-6+24-\cdots$, the factor $641$ of $2^{32}+1$ after at most five divisions, the factors of $1000009$ after nineteen subtractions. All the numbers quoted were recomputed. Most are right to the last figure or nearly so. The recomputation also turned up some slips. The most curious concerns $\zeta(2)$ in E47: the correction terms Euler prints give fifteen decimals, and the value he prints is right to twenty.
+\end{abstract}
+\maketitle
+
+\section{What is collected here}
+
+The methods below are known, and several carry Euler's name. What we add is the exact place in the original papers, the worked number, and a check of that number. We kept a device when Euler carries it through to a figure or says that it spares labour, and when it can be explained in a few lines. The choice is ours, and other readers would make another. The \la{Introductio} and the \la{Institutiones calculi differentialis}, where he taught several of these devices, were not used.
+
+Pages are those of the original printing, except for E175, read in the reprint of 1862. The symbol \own{} marks computations and remarks of our own. Euler's notation is modernised: he writes $l$ for the logarithm and $A\,\mathrm{tang.}$ for the arctangent. Table~\ref{t:all} lists the twelve.
+
+\begin{table}[ht]
+\small
+\begin{tabularx}{\textwidth}{@{}rYll@{}}
+\toprule
+ & Trick & Paper & Number obtained\\
+\midrule
+1 & Cut an integral in two to speed up a series & E20 & $\zeta(2)=1.644934$\\
+2 & Add ten terms, then correct the tail & E47 & $\zeta(2)$, 20 decimals\\
+3 & Split an arc into arcs with small rational tangents & E74 & series for $\pi$ without roots\\
+4 & Make the ratio of the series a decimal fraction & E705 & $\pi$, 16 figures\\
+5 & Replace a series by its differences & E247 & $0.5963473621$\\
+6 & Work out the coefficients once for all angles & E128 & $\sin 9^\circ$, 28 decimals\\
+7 & Treat a power series as a polynomial & E41 & $\zeta(2),\dots,\zeta(12)$\\
+8 & Go through $\sqrt{-1}$ and come back & E246 & sums of sines and cosines\\
+9 & Restrict the possible divisors & E134, E283 & $641\mid 2^{32}+1$\\
+10 & Look for a second representation & E699, E718 & $1000009=293\cdot3413$\\
+11 & Find a recurrence with few terms & E175, E191 & divisor sums, partitions\\
+12 & Stop half-way, or start again closer & E323, E643 & $x^2-61y^2=1$, $\sqrt{10}$\\
+\bottomrule
+\end{tabularx}
+\medskip\caption{The twelve tricks.}\label{t:all}
+\end{table}
+
+\section{Series}
+
+\subsection*{1. Cut an integral in two}
+\src{\E{20}, \S22, pp.~104--105 (written 1731, published 1738).}
+The sum $1+\frac14+\frac19+\cdots$ is hopeless by direct addition: Euler remarks that more than a thousand terms would be needed to reach his value. After $1000$ terms the error is still about $0.001$\own. He integrates $-\log(1-y)/y$ and splits the interval at a point $y$. With $z=1-y$ this gives
+\[
+\sum_{n\ge1}\frac1{n^2}=\sum_{n\ge1}\frac{y^n+z^n}{n^2}+\log y\,\log z .
+\]
+Any $y$ between $0$ and $1$ will do, and the best is $y=z=\frac12$:
+\[
+\sum_{n\ge1}\frac1{n^2}=(\log2)^2+\Bigl(1+\frac18+\frac1{36}+\frac1{128}+\frac1{400}+\cdots\Bigr).
+\]
+The logarithm of $2$ comes from $\sum 1/(n2^n)$, a series of the same speed. Euler finds $1.164481+0.480453=1.644934$, right to the last figure. Fourteen terms of the new series are enough for that\own. The value $\pi^2/6$ came later (trick~7).
+
+\subsection*{2. Add ten terms, then correct the tail}
+\src{\E{47}, \S\S31--33, p.~21 (written 1735, published 1741).}
+What is now called the Euler--Maclaurin formula gives, for the sum of the first $x$ terms,
+\[
+1+\frac14+\cdots+\frac1{x^2}=C-\frac1x+\frac1{2x^2}-\frac1{6x^3}+\frac1{30x^5}-\frac1{42x^7}+\cdots
+\]
+where $C$ is the sum to infinity. The trick is to take $x=10$. The sum of ten terms is a short addition, $1.549767731166540$, and every correction is then a simple fraction moved some places to the right. Euler gets
+\[
+C=1.64493406684822643647,
+\]
+which is $\zeta(2)$ with all twenty decimals right. Direct addition would need some $10^{20}$ terms. The same page has $\zeta(3)=1.202056903159594$, also right to the last figure. For $\zeta(4)$ he prints $1.08232323371110824$, wrong from the fourteenth decimal.
+
+The corrections he writes out do not account for the twenty decimals of $\zeta(2)$\own. He prints nine terms in all, from $\frac1{10}$ down to $\frac7{6}\cdot10^{-15}$, followed by \q{etc.}, and with these the sum is $1.64493406684822650\ldots$, right to fifteen decimals. To reach his last figure one must go on to the term in $x^{-25}$. He may have done so without saying it, or he may have taken the figures from $\pi^2/6$, which he found the same year. The page does not tell.
+
+\subsection*{3. Split the arc}
+\src{\E{74}, \S\S9--14, pp.~227--232 (published 1744).}
+To compute $\pi$ from $\At x=x-\frac{x^3}3+\frac{x^5}5-\cdots$ one wants $x$ small and rational, but no convenient fraction of the circle has such a tangent. Before Euler, Sharp used $x=1/\sqrt3$, and had to extract $\sqrt{12}$ to every figure wanted before starting. Euler drops the requirement that each arc be a known part of the circle. It is enough that their sum be one:
+\[
+\frac\pi4=\At\frac12+\At\frac13=2\At\frac13+\At\frac17 ,
+\]
+and there is no root to extract. The rule he uses to go on splitting is
+\[
+\At\frac1p=\At\frac1{p+q}+\At\frac q{p^2+pq+1}.
+\]
+He also gives $4\At\frac15-\At\frac1{239}$, usually credited to Machin, as perhaps the most convenient choice.
+
+A second device in the same paper replaces the tail of the series, after an even number $n$ of terms, by one fraction:
+\[
+\At\frac1p\approx\frac1p-\frac1{3p^3}+\cdots-\frac1{(2n-1)p^{2n-1}}+\frac1{p^{2n-1}\bigl(2n(1+p^2)+p^2-1\bigr)} .
+\]
+For $p=2$ and $n=154$ the error falls\own{} from $2.5\cdot10^{-96}$ to $1.7\cdot10^{-101}$, which confirms his claim that $154$ terms give a hundred figures. His count of $96$ terms for $p=3$ is slightly short, and $98$ are needed\own.
+
+\subsection*{4. Make the ratio a decimal fraction}
+\src{\E{705}, \S\S4--21, pp.~136--147 (presented 1779, published 1798).}
+Thirty-five years later Euler complains that dividing again and again by $49$, as $\At\frac17$ requires, is still a nuisance, and that one would like a power of ten. He finds one by transforming the series:
+\[
+\At t=\frac t{1+t^2}\Bigl[1+\frac23\,u+\frac{2\cdot4}{3\cdot5}\,u^2+\frac{2\cdot4\cdot6}{3\cdot5\cdot7}\,u^3+\cdots\Bigr],\qquad u=\frac{t^2}{1+t^2}.
+\]
+Now $t=\frac13$ gives $u=\frac1{10}$ and $t=\frac17$ gives $u=\frac2{100}$. Each term follows from the one before by moving the decimal point, doubling in the second case, and taking off a third, a fifth, a seventh, and so on. Eight terms of each series give $\pi=3.14159265$. With sixteen of the first and ten of the second he prints
+\[
+\pi=3.14159265358979315,
+\]
+of which the first sixteen figures are right.
+
+Splitting once more, he reaches
+\[
+\pi=20\At\frac17+8\At\frac3{79},\qquad u=\frac2{100}\ \text{ and }\ u=\frac{144}{100000}.
+\]
+Multiplying by $144$ should put no one off, he says, since it is multiplying by $12$ twice. He thinks it especially worth noting that the first five terms of the second series add up to a decimal that stops at the $26$th place. It does\own. Six terms of it, with twelve of the other, give $\pi$ with an error\own{} below $10^{-18}$.
+
+\subsection*{5. Replace a series by its differences}
+\src{\E{247}, \S\S13--25, pp.~213--231 (written 1746, published 1760).}
+For an alternating series $s=a-b+c-d+\cdots$, take the differences of $a,b,c,\dots$, then the differences of these, and let $\alpha,\beta,\gamma,\dots$ be the first term of each row. Then
+\[
+s=\frac a2-\frac\alpha4+\frac\beta8-\frac\gamma{16}+\cdots
+\]
+A slow series becomes a fast one, and some divergent series become convergent or finite. Thus $1-3+9-27+\cdots$ turns into $\frac12-\frac12+\frac12-\cdots$, and a second pass gives $\frac14$. One can apply the transformation again to its own result.
+
+Euler tries it on the \q{hypergeometric} series $A=1-1+2-6+24-120+\cdots$, which diverges violently. Several passes give $\frac{38077}{65536}=0.581$. One of the differences is wrong, $9407$ for $9403$. With the right number the same steps give $\frac{38015}{65536}=0.580$\own, so the slip does not matter much, and he says himself that the method is not suited to an exact value here.
+
+He therefore attacks the same number from other sides. As an area, $A=\int_0^1 e^{1-1/x}\,\frac{dx}x$, cut into ten trapezia, gives $0.59637$. As a continued fraction,
+\[
+A=\cfrac1{1+\cfrac1{1+\cfrac1{1+\cfrac2{1+\cfrac2{1+\cfrac3{1+\cdots}}}}}}
+\]
+has convergents alternately too small and too large, so he averages neighbours, and averages can be compared in their turn. For the last figures he cuts the fraction far down and estimates the remainder by supposing that the remainders $r,s,t$ at three evenly spaced places satisfy $r+t=2s$, which leaves a cubic equation for $s$. The result is $0.5963473621$, right to nine decimals; the true value is $0.5963473623\ldots$\own. When a method cannot be trusted, agreement between several is his test.
+
+\subsection*{6. Work out the coefficients once}
+\src{\E{128}, \S\S20--24, pp.~204--212 (written 1739, published 1750).}
+To compute a table of sines, Euler does not put the arc into the series each time. He writes the angle as $\frac mn$ of a right angle and absorbs the powers of $\frac\pi2$ into the coefficients:
+\[
+\sin\Bigl(\frac mn\,90^\circ\Bigr)=1.5707963267\ldots\frac mn-0.6459640975\ldots\frac{m^3}{n^3}+0.0796926262\ldots\frac{m^5}{n^5}-\cdots
+\]
+He gives these coefficients, and those of the cosine, to $28$ decimals, \q{vt alios calculo tam taedioso liberem}, to free others from so tedious a calculation. As a check he sets $\frac mn=1$ and recovers $1$ with an error of $5$ in the last place. Then he takes $9^\circ$, where $\frac mn=\frac1{10}$. The multiplications disappear, since each coefficient is only shifted, and eight terms give
+\[
+\sin9^\circ=0.1564344650402308690101053195,
+\]
+right to the $28$th decimal\own.
+
+\subsection*{7. Treat a series as a polynomial}
+\src{\E{41}, \S\S5--8 and 16--18, pp.~125--133 (written 1735, published 1740).}
+If a polynomial with constant term $1$ has roots $A,B,C,\dots$, it is the product of the factors $1-\frac sA$, $1-\frac sB$, and so on, and its coefficients give the sum of the $\frac1A$, the sum of their products two by two, etc. Euler applies this to an equation of infinite degree,
+\[
+0=1-\frac{s^2}{1\cdot2\cdot3}+\frac{s^4}{1\cdot2\cdot3\cdot4\cdot5}-\cdots,
+\]
+whose roots are $\pm\pi,\pm2\pi,\pm3\pi,\dots$ Comparing the coefficients of $s^2$ gives $\frac16=\sum\frac1{n^2\pi^2}$, that is $\zeta(2)=\frac{\pi^2}6$.
+
+The part that saves labour comes next. The sums of the squares, cubes and higher powers of the $\frac1{n^2\pi^2}$ follow from the same coefficients $\alpha=\frac1{3!}$, $\beta=\frac1{5!}$, $\gamma=\frac1{7!},\dots$ by a recurrence, each from the ones before:
+\[
+P=\alpha,\quad Q=P\alpha-2\beta,\quad R=Q\alpha-P\beta+3\gamma,\ \dots
+\]
+In a few lines he has $\zeta(4)=\frac{\pi^4}{90}$, $\zeta(6)=\frac{\pi^6}{945}$, $\zeta(8)=\frac{\pi^8}{9450}$, $\zeta(10)=\frac{\pi^{10}}{93555}$ and $\zeta(12)=\frac{691\,\pi^{12}}{6825\cdot93555}$. The argument assumes that the infinite product behaves like a finite one, which needs a proof that this paper does not contain. The number computed four years before by trick~1 agreed.
+
+\subsection*{8. Go through $\sqrt{-1}$ and come back}
+\src{\E{246}, \S\S49--51, pp.~200--202 (published 1760).}
+Suppose the sum $Z(z)=Az^m+Bz^{m+n}+Cz^{m+2n}+\cdots$ is known. Then the two series
+\[
+S=A\cos m\varphi+B\cos(m+n)\varphi+\cdots,\qquad T=A\sin m\varphi+B\sin(m+n)\varphi+\cdots
+\]
+are known too. Put $u=\cos\varphi+\sqrt{-1}\,\sin\varphi$ and $v=\cos\varphi-\sqrt{-1}\,\sin\varphi$. Then $S+T\sqrt{-1}=Z(u)$ and $S-T\sqrt{-1}=Z(v)$, so half the sum and half the difference give both series at once. From the geometric series he obtains in this way
+\[
+\cos\varphi+a\cos2\varphi+a^2\cos3\varphi+\cdots=\frac{\cos\varphi-a}{1+a^2-2a\cos\varphi},
+\]
+and the companion with sines and numerator $\sin\varphi$. He then sets $a=\pm1$, where the series no longer converge. The values he states are the limits as $a\to\pm1$\own.
+
+\section{Whole numbers}
+
+\subsection*{9. Restrict the possible divisors}
+\src{\E{26}, pp.~104--105 (published 1738); \E{134}, \S\S29--32, pp.~32--33 (written 1747, published 1750); \E{283}, pp.~104--121 (written 1760, published 1764).}
+In E26 Euler announces that $641$ divides $2^{32}+1=4294967297$, against Fermat's belief that all numbers $2^{2^m}+1$ are prime, and does not say how he found it. E134 explains. Every prime divisor of $a^{2^m}+b^{2^m}$, for $a$ and $b$ without common factor, is $2$ or of the form $2^{m+1}n+1$. For $2^{32}+1$ only the primes $64n+1$ need be tried, and these begin $193$, $257$, $449$, $577$, $641$. The fifth one works. Trying every prime in order would have meant $116$ divisions\own.
+
+In E283 he turns the idea into a sieve for the numbers $a^2+1$. Their odd prime divisors are all of the form $4n+1$. Instead of dividing each $a^2+1$, he finds for each such prime $p$ the residues $\pm r$ for which $p$ divides $r^2+1$ ($\pm2$ for $5$, for instance), and writes $p$ beside every $a=pm\pm r$ in a list. An $a$ with nothing beside it gives a prime. With $a$ up to $2000$ the list reaches four millions, so that primes above a million can be read from it, and the numbers marked only with $2$ or only with $5$ give primes $\frac{a^2+1}2$ and $\frac{a^2+1}5$ as well.
+
+\subsection*{10. Look for a second representation}
+\src{\E{699}, \S\S1--14, pp.~63--73 (presented 1778, published 1797); \E{718}, pp.~3--10 (presented 1778, published 1805).}
+A number $4n+1$ that is a sum of two squares in one way only ($0$ counting as a square), the two being coprime, is prime. If there is a second way, the two together give the factors. Now $1000009=1000^2+3^2$. Is there another? Looking at the last digit, Euler sees that one of the squares must be divisible by $25$. Writing the other as $(25a+3)^2$ and sorting $a$ by its remainders, he is left with a few expressions such as
+\[
+39969-224c-400c^2,
+\]
+one of which must be a square. He does not evaluate them one by one. The differences between successive values grow by $800$ each time, so a column of subtractions produces them all. After nineteen subtractions\own{} the square $2209=47^2$ appears, whence
+\[
+1000009=1000^2+3^2=972^2+235^2=293\cdot3413 .
+\]
+This corrects his own earlier table of primes above a million (\E{467}), which had the number as prime. For $1000081=1000^2+9^2$ thirty-seven subtractions\own{} show no second way, and the number is prime. Euler finds it remarkable to be sure of this by so easy a calculation, \q{tam facili calculo}. To divide by all primes $4n+1$ below $1000$ would take $80$ trials\own.
+
+E718, presented the same day, runs the argument backwards to produce primes. Since $232$ is one of his \la{numeri idonei}, for which one representation $x^2+232y^2$ again means a prime, $232a^2+1$ can be composite only if
+\[
+a^2-x^2=\tfrac12\,z(29z\pm1)
+\]
+for some $z\geq1$. He factors the right-hand side for $z=1,2,3,\dots$, reads off the values of $a$ to be excluded, and keeps the others. No division of a large number occurs. For $a<300$ he lists $135$ primes, the largest above twenty millions. Eleven are in fact composite, because an exclusion was missed. The other $124$ are prime, and none is lacking\own; the summary in the Euler Archive also counts $124$.
+
+\subsection*{11. Find a recurrence with few terms}
+\src{\E{175}, \S\S5--7, pp.~78--80 of the reprint (written 1747, published 1751); \E{191}, \S\S33--41, pp.~149--156 (published 1753).}
+Let $\sigma(n)$ be the sum of the divisors of $n$. To know it one would seem to need the factors of $n$. Euler found that
+\[
+\sigma(n)=\sigma(n-1)+\sigma(n-2)-\sigma(n-5)-\sigma(n-7)+\sigma(n-12)+\sigma(n-15)-\cdots,
+\]
+where one stops at negative arguments and reads $\sigma(0)$ as $n$. The numbers $1,2,5,7,12,15,\dots$ are easy to continue, since their differences are alternately $1,2,3,\dots$ and $3,5,7,\dots$ With $28$ terms he finds $\sigma(301)=4939-4587=352$. Since this is not $302$, the number $301$ is composite, and no factor has been looked for. In E175 he says plainly that he has tested the law and not proved it. On its proof, which rests on the expansion of $(1-x)(1-x^2)(1-x^3)\cdots$, see Andrews \cite{andrews}.
+
+The same expansion gives the number $p(n)$ of ways to write $n$ as a sum, by the same rule except that $p(0)=1$. His check in E191 is
+\[
+p(30)=4565+3718-1958-1255+385+176-22-5=5604 .
+\]
+When the parts may not exceed $m$, he builds the table by additions alone. The ways to write $n$ with parts up to $m$ are those with parts up to $m-1$, together with the ways to write $n-m$ with parts up to $m$. So he finds that $60$ can be written in $791131$ ways with parts up to $20$, which is right\own.
+
+\subsection*{12. Stop half-way, or start again closer}
+\src{\E{323}, \S\S10 and 37--39, pp.~34--35 and 59--61 (published 1767); \E{643}, \S8, pp.~18--19 (presented 1776, published 1790).}
+To solve $p^2=zq^2+1$ Euler expands $\sqrt z$ in a continued fraction, with whole numbers only at each step. For $z=61$ the quotients are
+\[
+7;\ 1,\,4,\,3,\,1,\,2,\ 2,\,1,\,3,\,4,\,1,\,14 .
+\]
+They read the same backwards, up to the last. So one may stop as soon as they begin to return, which spares half the work. The convergents $\frac{164}{21}$ and $\frac{453}{58}$, reached at the middle, give
+\[
+x=58\cdot453+21\cdot164=29718,\qquad y=58^2+21^2=3805,
+\]
+with $x^2-61y^2=-1$. Then $p=2x^2+1=1766319049$ and $q=2xy=226153980$, the smallest solution. Ten-figure numbers appear only in the last line.
+
+In E643 the economy is in the starting point. From $\sqrt{b^2+c}=b+\frac c{2b}-\cdots$ with $b=3$, $c=1$ he has $\sqrt{10}\approx3\frac16$. Rather than compute more terms, he begins again with $b=\frac{19}6$. Then $c=-\frac1{36}$, and two terms give
+\[
+\sqrt{10}\approx3\tfrac16-\tfrac1{12\cdot19}=3\tfrac{37}{228},
+\]
+whose square exceeds $10$ by $\frac1{51984}$. Repeated, this is what we call Newton's method\own.
+
+\section{How far the numbers can be trusted}
+
+Of the results above, those which recomputation does not confirm are few\own, apart from a last figure here and there: the last figures of $\zeta(4)$ in E47, a wrong difference in E247, the count of $96$ terms in E74, and eleven of the $135$ primes of E718. The first three do no harm to what is described here. The list of primes is different, since a missed exclusion there makes a false statement about a number, and nothing in the method gives a warning.
+
+Euler knew the danger, and several of the tricks carry their own check. The coefficients of E128 are tried on $90^\circ$ before they are used. The value of the divergent series is reached by four roads. The law for divisor sums is tested on $101$ and $301$, where the answer is known. And the factorisation of $1000009$ is itself the correction of a table he had published.
+
+Many of these devices would no longer save anyone time. Three have lasted as methods: the Euler--Maclaurin formula, the transformation by differences, and the sieving of the values of a polynomial by the residues of its roots.
+
+\subsection*{Use of language models}
+The transcriptions, the choice of passages, the computations and the text are the work of Claude (Anthropic), directed by the author. The transcriptions are machine readings that have not been checked in full against the scans by a human reader, so a passage should be compared with the scan before it is quoted. The numbers were recomputed in Python with exact fractions or at least sixty decimals.
+
+\begin{thebibliography}{99}\small
+\bibitem{andrews} G. E. Andrews, Euler's pentagonal number theorem, \emph{Math. Mag.} \textbf{56} (1983), 279--284, \href{https://doi.org/10.1080/0025570X.1983.11977058}{doi:10.1080/0025570X.1983.11977058}.
+\bibitem{e20} L. Euler, De summatione innumerabilium progressionum (E20), \emph{Comm. acad. sci. Petrop.} \textbf{5} (1738), 91--105.
+\bibitem{e26} L. Euler, Observationes de theoremate quodam Fermatiano aliisque ad numeros primos spectantibus (E26), \emph{Comm. acad. sci. Petrop.} \textbf{6} (1738), 103--107.
+\bibitem{e41} L. Euler, De summis serierum reciprocarum (E41), \emph{Comm. acad. sci. Petrop.} \textbf{7} (1740), 123--134.
+\bibitem{e47} L. Euler, Inventio summae cuiusque seriei ex dato termino generali (E47), \emph{Comm. acad. sci. Petrop.} \textbf{8} (1741), 9--22.
+\bibitem{e74} L. Euler, De variis modis circuli quadraturam numeris proxime exprimendi (E74), \emph{Comm. acad. sci. Petrop.} \textbf{9} (1744), 222--236.
+\bibitem{e128} L. Euler, Methodus facilis computandi angulorum sinus ac tangentes tam naturales quam artificiales (E128), \emph{Comm. acad. sci. Petrop.} \textbf{11} (1750), 194--230.
+\bibitem{e134} L. Euler, Theoremata circa divisores numerorum (E134), \emph{Novi Comm. acad. sci. Petrop.} \textbf{1} (1750), 20--48.
+\bibitem{e175} L. Euler, D\'ecouverte d'une loi tout extraordinaire des nombres, par rapport \`a la somme de leurs diviseurs (E175), \emph{Biblioth\`eque impartiale} \textbf{3} (1751), 10--31; read in \emph{Opera postuma} \textbf{1} (1862), 76--84.
+\bibitem{e191} L. Euler, De partitione numerorum (E191), \emph{Novi Comm. acad. sci. Petrop.} \textbf{3} (1753), 125--169.
+\bibitem{e246} L. Euler, Subsidium calculi sinuum (E246), \emph{Novi Comm. acad. sci. Petrop.} \textbf{5} (1760), 164--204.
+\bibitem{e247} L. Euler, De seriebus divergentibus (E247), \emph{Novi Comm. acad. sci. Petrop.} \textbf{5} (1760), 205--237.
+\bibitem{e283} L. Euler, De numeris primis valde magnis (E283), \emph{Novi Comm. acad. sci. Petrop.} \textbf{9} (1764), 99--153.
+\bibitem{e323} L. Euler, De usu novi algorithmi in problemate Pelliano solvendo (E323), \emph{Novi Comm. acad. sci. Petrop.} \textbf{11} (1767), 28--66.
+\bibitem{e467} L. Euler, De tabula numerorum primorum usque ad millionem et ultra continuanda (E467), \emph{Novi Comm. acad. sci. Petrop.} \textbf{19} (1775), 132--183.
+\bibitem{e643} L. Euler, Methodus generalis investigandi radices omnium aequationum per approximationem (E643), \emph{Nova acta acad. sci. Petrop.} \textbf{6} (1790), 16--24.
+\bibitem{e699} L. Euler, Utrum hic numerus: 1000009 sit primus, nec ne, inquiritur (E699), \emph{Nova acta acad. sci. Petrop.} \textbf{10} (1797), 63--73.
+\bibitem{e705} L. Euler, Investigatio quarundam serierum, quae ad rationem peripheriae circuli ad diametrum vero proxime definiendam maxime sunt accommodatae (E705), \emph{Nova acta acad. sci. Petrop.} \textbf{11} (1798), 133--149.
+\bibitem{e718} L. Euler, Facillima methodus plurimos numeros primos praemagnos inveniendi (E718), \emph{Nova acta acad. sci. Petrop.} \textbf{14} (1805), 3--10.
+\end{thebibliography}
+\end{document}
