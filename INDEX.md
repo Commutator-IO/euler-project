@@ -281,6 +281,7 @@
 | [286](transcripts/E286/E286.tex) | De motu vibratorio fili flexilis, corpusculis quotcunque onusti | Novi Comm. Acad. Petrop. 9 (1764) | 215–245 | Claude, 2026-12-24 | 40 | 3 |
 | [287](transcripts/E287/E287.tex) | De motu vibratorio cordarum inaequaliter crassarum | Novi Comm. Acad. Petrop. 9 (1764) | 246–304 | Claude, 2026-12-24 | 49 | 2 |
 | [288](transcripts/E288/E288.tex) | Cogitationes de aggeribus construendis | Novi commentarii academiae scientiarum Petropolitanae 9, (1762/3) (1764) | 352–378 | Claude (API), 2026-12-22 | 25 | 7 |
+| [289](transcripts/E289/) | Theoria motus corporum solidorum seu rigidorum | Rostochii et Gryphiswaldiae, litteris et impensis A. F. Röse, 1765 | 1–520 | Claude, 2026-12-26 | 318 | 20 |
 | [291](transcripts/E291/E291.tex) | Recherches sur la connoissance mécanique des corps | Mémoires de l'académie des sciences de Berlin 14 (1758) | 131–153 | Claude (API), 2026-12-22 | 17 | 3 |
 | [292](transcripts/E292/E292.tex) | Du mouvement de rotation des corps solides autour d'un axe variable | Mém. Acad. Berlin 14 (1765) | 154–193 | Claude, 2026-12-24 | 18 | 0 |
 | [293](transcripts/E293/E293.tex) | Remarques générales sur le mouvement diurne des planètes | Mémoires de l'académie des sciences de Berlin [14] (1758) | 194–218 | Claude (API), 2026-12-22 | 13 | 6 |
