@@ -27,7 +27,8 @@ function origin(w: Work, n: number | null): { label: string; href: string } {
   return { label: 'the library’s site', href: s.k === 'link' ? s.url : '' };
 }
 
-export function Facsimile({ work, printed, n }: { work: Work; printed: string; n: number | null }) {
+/** `local`: the scan is on this computer, and the development server gives it. */
+export function Facsimile({ work, printed, n, local = false, over }: { work: Work; printed: string; n: number | null; local?: boolean; over?: React.ReactNode }) {
   const [zoom, setZoom] = useState(1);
   const src = image(work.scan, printed, n, 1200);
   const from = origin(work, n);
@@ -41,21 +42,21 @@ export function Facsimile({ work, printed, n }: { work: Work; printed: string; n
         </span>
       </div>
       <div className="min-h-0 flex-1 overflow-auto p-3">
-        {src ? <Leaf key={src} src={src} alt={`Scan of page ${printed}`} zoom={zoom} />
-          : work.scan.k === 'ea' && RELAY && n != null ? <Pdf url={`${RELAY}${work.e}.pdf`} direct={kept(work) ? `${kept(work)}#page=${n}` : catalogue(work.n)} n={n} zoom={zoom} />
+        {src ? <Leaf key={src} src={src} alt={`Scan of page ${printed}`} zoom={zoom} over={over} />
+          : (local || work.scan.k === 'ea') && RELAY && n != null ? <Pdf url={`${RELAY}${work.e}.pdf`} direct={kept(work) ? `${kept(work)}#page=${n}` : catalogue(work.n)} n={n} zoom={zoom} over={over} />
           : <Elsewhere href={kept(work) ? `${kept(work)}#page=${n ?? 1}` : from.href} other={kept(work) ? from.href : null} n={work.scan.k === 'ea' ? n : null} printed={printed} />}
       </div>
     </div>
   );
 }
 
-function Leaf({ src, alt, zoom }: { src: string; alt: string; zoom: number }) {
+function Leaf({ src, alt, zoom, over }: { src: string; alt: string; zoom: number; over?: React.ReactNode }) {
   const [state, set] = useState<'wait' | 'ok' | 'no'>('wait');
   return (
     <>
       {state === 'wait' && <p className="p-6 text-center text-sm text-ink-500">Loading the scan from the library…</p>}
       {state === 'no' && <p className="p-6 text-center text-sm text-ink-600">The library did not send this page. <a className="lien" href={src} target="_blank" rel="noreferrer">Try it directly</a></p>}
-      <img src={src} alt={alt} onLoad={() => set('ok')} onError={() => set('no')} style={{ width: `${zoom * 100}%`, display: state === 'no' ? 'none' : undefined }} className="mx-auto max-w-none bg-white shadow" />
+      <div className="relative mx-auto" style={{ width: `${zoom * 100}%`, display: state === 'no' ? 'none' : undefined }}><img src={src} alt={alt} onLoad={() => set('ok')} onError={() => set('no')} className="w-full max-w-none bg-white shadow" />{state === 'ok' && over}</div>
     </>
   );
 }
@@ -72,7 +73,25 @@ function Elsewhere({ href, other, n, printed }: { href: string; other: string | 
   );
 }
 
+/** A page as a picture of its own: the address of its image, or a canvas drawn from the PDF. */
+export async function picture(work: Work, printed: string, n: number | null, local: boolean): Promise<{ src: string } | { canvas: HTMLCanvasElement } | null> {
+  const src = image(work.scan, printed, n, 1200);
+  if (src) return { src };
+  if (!(local || work.scan.k === 'ea') || !RELAY || n == null) return null;
+  const doc = await pdf(`${RELAY}${work.e}.pdf`), page = await doc.getPage(Math.min(n, doc.numPages));
+  const viewport = page.getViewport({ scale: 1500 / page.getViewport({ scale: 1 }).width }), canvas = document.createElement('canvas');
+  canvas.width = viewport.width; canvas.height = viewport.height;
+  await page.render({ canvas, viewport }).promise;
+  return { canvas };
+}
+
 const docs = new Map<string, Promise<PDFDocumentProxy>>();
+/** The last two PDFs are kept open. */
+function pdf(url: string): Promise<PDFDocumentProxy> {
+  let p = docs.get(url);
+  if (!p) { for (const k of [...docs.keys()].slice(0, -1)) docs.delete(k); p = open(url); p.catch(() => docs.delete(url)); docs.set(url, p); }
+  return p;
+}
 async function open(url: string) {
   const pdfjs = await import('pdfjs-dist');
   pdfjs.GlobalWorkerOptions.workerSrc = (await import('pdfjs-dist/build/pdf.worker.min.mjs?url')).default;
@@ -80,14 +99,13 @@ async function open(url: string) {
   return pdfjs.getDocument({ url, disableAutoFetch: true, disableStream: true, wasmUrl: `${dir}wasm/`, iccUrl: `${dir}iccs/`, standardFontDataUrl: `${dir}standard_fonts/` }).promise;
 }
 
-function Pdf({ url, direct, n, zoom }: { url: string; direct: string; n: number; zoom: number }) {
+function Pdf({ url, direct, n, zoom, over }: { url: string; direct: string; n: number; zoom: number; over?: React.ReactNode }) {
   const box = useRef<HTMLDivElement>(null), canvas = useRef<HTMLCanvasElement>(null);
   const [state, set] = useState<'wait' | 'ok' | 'no'>('wait');
   useEffect(() => {
     let on = true, task: RenderTask | null = null;
     set('wait');
-    if (!docs.has(url)) { docs.clear(); const p = open(url); p.catch(() => docs.delete(url)); docs.set(url, p); }
-    docs.get(url)!.then(async (doc) => {
+    pdf(url).then(async (doc) => {
       const page = await doc.getPage(Math.min(n, doc.numPages));
       if (!on || !box.current || !canvas.current) return;
       const v1 = page.getViewport({ scale: 1 }), width = (box.current.clientWidth || 600) * zoom, ratio = Math.min(devicePixelRatio || 1, 2);
@@ -103,7 +121,7 @@ function Pdf({ url, direct, n, zoom }: { url: string; direct: string; n: number;
     <div ref={box}>
       {state === 'wait' && <p className="p-6 text-center text-sm text-ink-500">Loading the scan from the Euler Archive…</p>}
       {state === 'no' && <p className="p-6 text-center text-sm text-ink-600">The scan did not load. <a className="lien" href={direct} target="scan" rel="noreferrer">Open it directly</a></p>}
-      <canvas ref={canvas} hidden={state === 'no'} className="mx-auto bg-white shadow" />
+      <div className="relative mx-auto w-fit"><canvas ref={canvas} hidden={state === 'no'} className="bg-white shadow" />{state === 'ok' && over}</div>
     </div>
   );
 }

@@ -148,7 +148,7 @@ export function Reader({ work, page, english, onClose, onPage }: { work: Work; p
 
 /** Kept apart, so that a change of page does not write the text again and undo its formulas. */
 const NoteText = ({ h }: { h: string }) => <Html h={h} />;
-const Content = memo(function Content({ text, of }: { text: Text; of: string }) {
+export const Content = memo(function Content({ text, of }: { text: Text; of: string }) {
   const notes = useMemo(() => (text.notes.length ? `<hr style="margin:2em 0 1em"><p style="font:600 13px var(--font-sans)">Notes of the ${of} (${num(text.notes.length)})</p><ol class="notes">${text.notes.map((n) => `<li value="${n.k}">${n.h}</li>`).join('')}</ol>` : ''), [text, of]);
   const html = useMemo(() => ({ __html: text.html + notes }), [text, notes]);
   return <div dangerouslySetInnerHTML={html} />;

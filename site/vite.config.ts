@@ -4,6 +4,7 @@ import { resolve } from 'node:path';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig, type Plugin } from 'vite';
+import { desk } from './desk/plugin.ts';
 
 /**
  * The scans of the Euler Archive, through this origin while developing: its file server answers over http only and
@@ -31,6 +32,6 @@ const PAGES = ['', 'index', 'timeline', 'findings', 'print', 'figures', 'formula
 
 export default defineConfig({
   base: process.env.BASE_PATH ?? '/',
-  plugins: [react(), tailwindcss(), scans()],
+  plugins: [react(), tailwindcss(), desk(), scans()],
   build: { target: 'es2023', rollupOptions: { input: Object.fromEntries(PAGES.map((p) => [p || 'main', resolve(import.meta.dirname, p, 'index.html')])) } },
 });
