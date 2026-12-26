@@ -33,7 +33,7 @@ export default function Findings() {
   const gravest = (e: string) => Object.keys(KIND).find((k) => PROVED.some((x) => x[0] === e && x[2] === k));
   const wrong = [...new Set(PROVED.map((x) => x[0]))], count = (k: string) => LIST.filter(([e]) => key(k[0] as 'd' | 'p', e) === k).length;
   const bars: Row[] = works ? [
-    { title: 'Works with a proof file, by outcome', unit: 'works', parts: [...Object.entries(KIND).map(([k, v]) => ({ key: k, label: v.label, note: v.what, color: v.color, n: wrong.filter((e) => gravest(e) === k).length })), { key: 'right', label: 'Proved as the page has it', note: 'no error found in what was tested, letters and signs misprinted aside', color: '#1ba86f', n: right.length, href: '#right' }] },
+    { title: 'Works with a proof file, by outcome', unit: 'works', parts: [...Object.entries(KIND).map(([k, v]) => ({ key: k, label: v.label, note: v.what, color: v.color, n: wrong.filter((e) => gravest(e) === k).length })), { key: 'right', label: 'No error in the part proved', note: 'no error found in what was tested, letters and signs misprinted aside', color: '#1ba86f', n: right.length, href: '#right' }] },
     { title: 'Findings, by subject', unit: 'findings', parts: DOMAINS.map((d, i) => ({ key: `d${i}`, label: d.name, note: 'by the first subject the Euler Archive gives', color: d.color, n: count(`d${i}`) })) },
     { title: 'Findings, by when Euler wrote the work', unit: 'findings', parts: PERIODS.map((p, i) => ({ ...p, key: `p${i}`, n: count(`p${i}`) })) },
   ] : [];
@@ -66,7 +66,7 @@ export default function Findings() {
         })}
       </ul>
       {!l.length && <p className="text-sm text-ink-500">Nothing with these words.</p>}
-      {right.length > 0 && <section id="right" className="mt-12 scroll-mt-20"><h2 className="titre mb-2 text-[22px]">Proved as the page has it</h2><p className="mb-3 max-w-3xl text-[14.5px] text-ink-600">The other {right.length} works with a proof file, where no error was found in what was tested, a few misprinted letters and signs aside.</p>
+      {right.length > 0 && <section id="right" className="mt-12 scroll-mt-20"><h2 className="titre mb-2 text-[22px]">No error in the part proved</h2><p className="mb-3 max-w-3xl text-[14.5px] text-ink-600">The other {right.length} works with a proof file, where no error was found in what was tested, a few misprinted letters and signs aside. Some have a recomputed finding on another page.</p>
         <ul className="card divide-y divide-ink-100">{right.map((w) => <li key={w.e} className="flex gap-3 px-4 py-2 text-sm"><a className="lien tabular w-12" href={read(w.e)}>{short(w.e)}</a><span className="min-w-0 flex-1 truncate">{w.en ?? w.title}</span><a className="lien" href={`${PROOFS}/blob/main/${w.lean[0]}`}>Lean ↗</a></li>)}</ul></section>}
     </>
   );
