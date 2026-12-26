@@ -1,4 +1,4 @@
-% Euler's calculation tricks: twelve of them, read in the original papers and recomputed.
+% Euler's calculation tricks: eighteen of them, read in the original papers and recomputed.
 % Page numbers are those of the original printings.
 % pdfLaTeX. Compile: tectonic -X compile article.tex.
 \documentclass[11pt,a4paper]{amsart}
@@ -10,7 +10,7 @@
 
 \newcommand{\q}[1]{\guillemotleft\,#1\,\guillemotright}
 \newcommand{\la}[1]{\emph{#1}}
-\newcommand{\leancommit}{5ab0ef9}
+\newcommand{\leancommit}{cd982f1}
 \newcommand{\lean}[2]{\href{https://github.com/Commutator-IO/EulerArchivesProofs/blob/\leancommit/Euler/#1.lean}{#2}}
 \newcommand{\own}{\textsuperscript{(e)}}
 \newcommand{\E}[1]{\href{https://scholarlycommons.pacific.edu/euler-works/#1/}{E#1}}
@@ -18,27 +18,27 @@
 \DeclareMathOperator{\At}{arctan}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 
-\title[Euler's calculation tricks]{Twelve calculation tricks from Euler's papers}
+\title[Euler's calculation tricks]{Eighteen calculation tricks from Euler's papers}
 \author{Michel Hua}
 \address{Independent researcher, Paris, France}
 \thanks{ORCID 0009-0002-8304-0683. This text, the transcriptions it reads and the Lean proofs it cites were written by Claude (Anthropic) under the author's direction.}
 \date{26 December 2026}
 \subjclass[2020]{01A50; 11-03, 40-03, 65-03}
-\keywords{Euler, numerical computation, acceleration of series, Euler--Maclaurin formula, computation of pi, divergent series, primality, pentagonal numbers, Pell's equation}
+\keywords{Euler, numerical computation, acceleration of series, Euler--Maclaurin formula, computation of pi, divergent series, primality, pentagonal numbers, Pell's equation, continued fractions, logarithms}
 
 \raggedbottom
 \setlength{\emergencystretch}{2em}
 \begin{document}
 \begin{abstract}
-Euler computed by hand, and his papers are full of devices for doing less of it. We describe twelve, each with the page where he uses it and a number he obtained with it: six decimals of $\zeta(2)$ from about fourteen terms, sixteen figures of $\pi$ by divisions that are mostly shifts of the decimal point, a value for the divergent series $1-1+2-6+24-\cdots$, the factor $641$ of $2^{32}+1$ after at most five divisions, the factors of $1000009$ after nineteen subtractions. All the numbers quoted were recomputed. Most are right to the last figure or nearly so. The recomputation also turned up some slips. The most curious concerns $\zeta(2)$ in E47: the correction terms Euler prints give fifteen decimals, and the value he prints is right to twenty.
+Euler computed by hand, and his papers are full of devices for doing less of it. We describe eighteen, each with the page where he uses it and a number he obtained with it: six decimals of $\zeta(2)$ from about fourteen terms, sixteen figures of $\pi$ by divisions that are mostly shifts of the decimal point, a value for the divergent series $1-1+2-6+24-\cdots$, ten logarithms to $25$ decimals from four series, the factor $641$ of $2^{32}+1$ after at most five divisions, the factors of $1000009$ after nineteen subtractions, the remainder of $7^{160}$ by $641$ after eight multiplications. All the numbers quoted were recomputed. Most are right to the last figure or nearly so. The recomputation also turned up some slips. The most curious concerns $\zeta(2)$ in E47: the correction terms Euler prints give fifteen decimals, and the value he prints is right to twenty.
 \end{abstract}
 \maketitle
 
 \section{What is collected here}
 
-The methods below are known, and several carry Euler's name. What we add is the exact place in the original papers, the worked number, and a check of that number. We kept a device when Euler carries it through to a figure or says that it spares labour, and when it can be explained in a few lines. The choice is ours, and other readers would make another. The \la{Introductio} and the \la{Institutiones calculi differentialis}, where he taught several of these devices, were not read; one computation of the second is quoted from Pengelley \cite{pengelley}.
+The methods below are known, and several carry Euler's name. What we add is the exact place in the original papers, the worked number, and a check of that number. We kept a device when Euler carries it through to a figure or says that it spares labour, and when it can be explained in a few lines. The choice is ours, and other readers would make another. He taught several of these devices in his textbooks. Two passages come from the first volume of the \la{Introductio}; the \la{Institutiones calculi differentialis} is not used, except for one computation quoted from Pengelley \cite{pengelley}.
 
-Pages are those of the original printing, except for E175, read in the reprint of 1862. The symbol \own{} marks computations and remarks of our own; it does not mean that nobody made them before. Formulas are given in modern notation throughout, with sums, factorials, congruences and $i$ where Euler writes out terms, products and words; his own notation is in the pages cited. Table~\ref{t:all} lists the twelve.
+Pages are those of the original printing, except for E175, read in the reprint of 1862. The symbol \own{} marks computations and remarks of our own; it does not mean that nobody made them before. Formulas are given in modern notation throughout, with sums, factorials, congruences and $i$ where Euler writes out terms, products and words; his own notation is in the pages cited. Table~\ref{t:all} lists the eighteen.
 
 \begin{table}[ht]
 \small
@@ -54,16 +54,22 @@ Pages are those of the original printing, except for E175, read in the reprint o
 6 & Work out the coefficients once for all angles & E128 & $\sin 9^\circ$, 28 decimals\\
 7 & Treat a power series as a polynomial & E41 & $\zeta(2),\dots,\zeta(12)$\\
 8 & Go through complex numbers and come back & E246 & sums of sines and cosines\\
-9 & Restrict the possible divisors & E134, E283 & $641\mid 2^{32}+1$\\
-10 & Look for a second representation & E699, E718 & $1000009=293\cdot3413$\\
-11 & Find a recurrence with few terms & E175, E191 & divisor sums, partitions\\
-12 & Stop half-way, or start again closer & E323, E643 & $p^2-61q^2=1$, $\sqrt{10}$\\
+9 & Get logarithms from ratios close to $1$ & E101 & $\log2,\dots,\log10$, 25 decimals\\
+10 & Put a parameter in and integrate over it & E464 & $\int_0^1\frac{z-1}{\log z}\,dz=\log2$\\
+11 & Read the largest root off a recurrent series & E101 & $\sin70^\circ$, 7 decimals\\
+12 & Restrict the possible divisors & E134, E283 & $641\mid 2^{32}+1$\\
+13 & Look for a second representation & E699, E718 & $1000009=293\cdot3413$\\
+14 & Find a recurrence with few terms & E175, E191 & divisor sums, partitions\\
+15 & Stop half-way, or start again closer & E323, E643 & $p^2-61q^2=1$, $\sqrt{10}$\\
+16 & Square the remainder & E262 & $7^{160}\equiv-1\pmod{641}$\\
+17 & Prepare the multipliers once & E36 & the year from three cycles\\
+18 & Trade a ratio for a smaller one & E71 & $97$ leap years in $400$\\
 \bottomrule
 \end{tabularx}
-\medskip\caption{The twelve tricks.}\label{t:all}
+\medskip\caption{The eighteen tricks.}\label{t:all}
 \end{table}
 
-\section{Series}
+\section{Series, integrals and roots}
 
 \subsection*{1. Cut an integral in two}
 \src{\E{20}, \S22, pp.~104--105 (written 1731, published 1738).}
@@ -182,15 +188,65 @@ are known too, since $C+iS=F(e^{i\varphi})$ and $C-iS=F(e^{-i\varphi})$. Half th
 \]
 and the companion with sines and numerator $\sin\varphi$. He then sets $a=\pm1$, where the series no longer converge. The values he states are the limits as $a\to\pm1$\own.
 
+\subsection*{9. Get logarithms from ratios close to $1$}
+\src{\E{101}, \S123, pp.~90--91 (\la{Introductio in analysin infinitorum}, vol.~1, published 1748).}
+The series
+\[
+\log\frac{1+x}{1-x}=2\sum_{k\ge0}\frac{x^{2k+1}}{2k+1}
+\]
+is fast when $x$ is small, that is for numbers close to $1$. Applied to $2$ or $3$ directly it is slow. Euler applies it to three fractions instead, $\frac32$, $\frac43$ and $\frac54$, for which $x=\frac15,\frac17,\frac19$, and gets the whole numbers by addition:
+\[
+\log2=\log\tfrac32+\log\tfrac43,\qquad \log3=\log\tfrac32+\log2,\qquad \log5=\log\tfrac54+2\log2 .
+\]
+From these come $4$, $6$, $8$, $9$ and $10$. Only $7$ is missing, and for it he takes $x=\frac1{99}$. This gives $\log\frac{50}{49}$, where $50=2\cdot5^2$ is known and $49=7^2$. To have $25$ decimals the four series need $18$, $15$, $13$ and $6$ terms\own.
+
+He prints the ten logarithms to $25$ decimals. All are right to the last place, except\own{}
+\[
+\log7=1.9459101490553133051054639,
+\]
+whose last five figures should be $53527$. The slip is in $\log\frac{50}{49}$, which goes wrong in its last seven figures; the subtraction and the halving that follow are correct.
+
+\subsection*{10. Put a parameter in and integrate over it}
+\src{\E{464}, \S\S1--6 and 17--24, pp.~66--71 and 76--81 (published 1775).}
+Euler says that for a long time he could do nothing with integrals that have a logarithm in the denominator, such as
+\[
+\int_0^1\frac{z-1}{\log z}\,dz .
+\]
+He first finds its value, $\log2$, by a passage through infinitely small quantities, and then looks for a plain method. It is to start from an integral that everyone knows and that contains a parameter, $\int_0^1z^u\,dz=\frac1{u+1}$, and to integrate both sides with respect to $u$. Since $\int z^u\,du=\frac{z^u}{\log z}$, the logarithm appears in the denominator by itself, and between $u=n$ and $u=m$ one has
+\[
+\int_0^1\frac{z^m-z^n}{\log z}\,dz=\log\frac{m+1}{n+1}.
+\]
+With $m=1$ and $n=0$ this is the integral above. Without the two limits the constant of integration would be infinite, as he remarks. The operation can be repeated, and then gives for instance
+\[
+\int_0^1\Bigl(\frac{z-1}{\log z}\Bigr)^2dz=3\log3-4\log2=\log\frac{27}{16}.
+\]
+Differentiating with respect to $u$ instead gives the integrals of $z^u(\log z)^k$. Either way, one calculation yields a family of integrals.
+
+\subsection*{11. Read the largest root off a recurrent series}
+\src{\E{101}, \S\S332--342, pp.~276--284.}
+Euler takes this one from Daniel Bernoulli and says so. To solve $x^2=3x+1$, write any two numbers and continue by the rule $a_{n+2}=3a_{n+1}+a_n$:
+\[
+1,\ 2,\ 7,\ 23,\ 76,\ 251,\ 829,\ 2738,\ \dots
+\]
+The term $a_n$ is $Ap^n+Bq^n$, where $p$ and $q$ are the roots, and the larger power soon outweighs the other. So the quotient of two neighbours tends to the root that is greatest in absolute value. Here $\frac{2738}{829}=3.3027744$, and the root is $\frac{3+\sqrt{13}}2=3.3027756$. No root has been extracted, and an error made on the way does no lasting harm, since the first terms are arbitrary\own.
+
+The method is slow when two roots are nearly equal in size, and Euler's remedy is a trick of its own. The numbers $\sin10^\circ$, $\sin50^\circ$ and $-\sin70^\circ$ are the roots of $8x^3-6x+1=0$. For the last of them eleven terms of the series give $-0.957$, which is useless. He puts $x=y-1$, so that $1-\sin70^\circ$ becomes the smallest root, and much smaller than the others. With $y=\frac z2$ the equation is $z^3-6z^2+9z-1=0$, the series for $\frac1z$ is
+\[
+1,\ 1,\ 1,\ 4,\ 31,\ 256,\ 2122,\ 17593,\ 145861,\ \dots,
+\]
+and $\frac{17593}{145861}$ gives $\sin70^\circ=0.9396926$, right to the seven figures of the tables.
+
+When the two largest roots are equal and of opposite sign the quotients do not settle at all. For $x^3-x^2-5x+5=0$, whose roots are $\pm\sqrt5$ and $1$, he compares every second term, which gives $5$, the square of the root.
+
 \section{Whole numbers}
 
-\subsection*{9. Restrict the possible divisors}
+\subsection*{12. Restrict the possible divisors}
 \src{\E{26}, pp.~104--105 (published 1738); \E{134}, \S\S29--32, pp.~32--33 (written 1747, published 1750); \E{283}, pp.~104--121 (written 1760, published 1764).}
 In E26 Euler announces that $641$ divides $2^{32}+1=4294967297$, against Fermat's belief that all numbers $2^{2^m}+1$ are prime, and does not say how he found it. E134 explains. Every prime divisor of $a^{2^m}+b^{2^m}$, for $a$ and $b$ without common factor, is $2$ or satisfies $p\equiv1\pmod{2^{m+1}}$. For $2^{32}+1$ only the primes $p\equiv1\pmod{64}$ need be tried, and these begin $193$, $257$, $449$, $577$, $641$. The fifth one works. Trying every prime in order would have meant $116$ divisions\own.
 
 In E283 he turns the idea into a sieve for the numbers $a^2+1$. Their odd prime divisors are all $\equiv1\pmod4$. Instead of dividing each $a^2+1$, he finds for each such prime $p$ the solutions $\pm r$ of $r^2\equiv-1\pmod p$ ($\pm2$ for $p=5$, for instance), and writes $p$ beside every $a\equiv\pm r\pmod p$ in a list. An $a$ with nothing beside it gives a prime. With $a$ up to $2000$ the list reaches four millions, so that primes above a million can be read from it, and the numbers marked only with $2$ or only with $5$ give primes $\frac{a^2+1}2$ and $\frac{a^2+1}5$ as well. He printed the list up to $1500$. His extract from it misses the prime $1080^2+1$ and has $1234^2+1=421\cdot3617$ among the primes.
 
-\subsection*{10. Look for a second representation}
+\subsection*{13. Look for a second representation}
 \src{\E{699}, \S\S1--14, pp.~63--73 (presented 1778, published 1797); \E{718}, pp.~3--10 (presented 1778, published 1805).}
 A number $N\equiv1\pmod4$ that is a sum of two squares in one way only ($0$ counting as a square), the two being coprime, is prime. If there is a second way, the two together give the factors. Now $1000009=1000^2+3^2$. Is there another? Looking at the last digit, Euler sees that one of the squares must be divisible by $25$. Writing the other as $(25a+3)^2$ and sorting $a$ by its remainders, he is left with a few expressions such as
 \[
@@ -208,7 +264,7 @@ a^2-x^2=\tfrac12\,z(29z\pm1)
 \]
 for some $z\geq1$. He factors the right-hand side for $z=1,2,3,\dots$, reads off the values of $a$ to be excluded, and keeps the others. No division of a large number occurs. For $a<300$ he lists $135$ primes, the largest above twenty millions. Eleven are in fact composite, because an exclusion was missed or not carried over: $a=29$, $57$, $117$, $165$, $181$, $192$, $196$, $215$, $273$, $279$ and $297$\own. The other $124$ are prime, and none is lacking\own. The list in Bell's translation \cite{bell} already has these $124$ only, and the summary in the Euler Archive gives the same count.
 
-\subsection*{11. Find a recurrence with few terms}
+\subsection*{14. Find a recurrence with few terms}
 \src{\E{175}, \S\S5--7, pp.~78--80 of the reprint (written 1747, published 1751); \E{191}, \S\S33--41, pp.~149--156 (published 1753).}
 Let $\sigma(n)$ be the sum of the divisors of $n$. To know it one would seem to need the factors of $n$. Euler found that
 \[
@@ -222,7 +278,7 @@ p(30)=4565+3718-1958-1255+385+176-22-5=5604 .
 \]
 When the parts may not exceed $m$, he builds the table by additions alone. The ways to write $n$ with parts up to $m$ are those with parts up to $m-1$, together with the ways to write $n-m$ with parts up to $m$. So he finds that $60$ can be written in $791131$ ways with parts up to $20$, which is right\own.
 
-\subsection*{12. Stop half-way, or start again closer}
+\subsection*{15. Stop half-way, or start again closer}
 \src{\E{323}, \S\S10 and 37--39, pp.~34--35 and 59--61 (published 1767); \E{643}, \S8, pp.~18--19 (presented 1776, published 1790).}
 To solve $p^2-Dq^2=1$ Euler expands $\sqrt D$ in a continued fraction, with whole numbers only at each step. For $D=61$ the partial quotients are
 \[
@@ -240,13 +296,44 @@ In E643 the economy is in the starting point. From $\sqrt{b^2+c}=b+\frac c{2b}-\
 \]
 whose square exceeds $10$ by $\frac1{228^2}$. Repeated, this is what we call Newton's method\own.
 
+\subsection*{16. Square the remainder}
+\src{\E{262}, \S\S9--11, pp.~52--53 (written 1755, published 1761).}
+What remains when $7^{160}$ is divided by $641$? The number has $136$ digits\own. But if $a^\mu$ leaves $r$, then $a^{2\mu}$ leaves the same remainder as $r^2$, so each squaring doubles the exponent and one never handles more than six figures. Modulo $641$,
+\[
+\begin{array}{c|cccccccc}
+\mu & 1 & 2 & 4 & 8 & 16 & 32 & 64 & 128\\\hline
+7^\mu & 7 & 49 & -163 & 288 & 255 & 284 & -110 & -79
+\end{array}
+\]
+and since $160=128+32$ one last product, $-79\cdot284$, gives $7^{160}\equiv-1$. Seven squarings and one multiplication have replaced $159$ multiplications. Taking negative remainders where they are smaller, $-110$ for $531$ and $-79$ for $562$, spares some more. He concludes at once that $7^{320}$ leaves $1$. This is how powers are still computed in tests of primality.
+
+\subsection*{17. Prepare the multipliers once}
+\src{\E{36}, \S\S28--29, pp.~65--66 (published 1740).}
+A number is to be found from its remainders by several divisors without common factor. One can treat the divisors two at a time, but that is long. The shorter way is to compute once, for each divisor, a number that leaves $1$ by that divisor and $0$ by all the others. The answer to every question with the same divisors is then a sum of products.
+
+Euler's example is the problem of the chronologists: find the year from its place $p$ in the solar cycle of $28$ years, $q$ in the lunar cycle of $19$ and $r$ in the indiction of $15$. These are the remainders of the year increased by $9$, $1$ and $3$. The rule is to divide
+\[
+4845\,p+4200\,q+6916\,r+3267
+\]
+by $28\cdot19\cdot15=7980$ and to keep the remainder. The year $1735$, for instance\own, has $p=8$, $q=7$, $r=13$; the sum is $161335=20\cdot7980+1735$. Without the number $3267$, which accounts for $9$, $1$ and $3$, the rule gives the year of the Julian period, and in that form it was well known, as he says.
+
+\subsection*{18. Trade a ratio for a smaller one}
+\src{\E{71}, \S\S14--17, pp.~111--115 (written 1737, published 1744).}
+A ratio of large numbers is to be replaced by one of small numbers that is as close as possible. Wallis had solved the problem with much labour, Euler says; for him it is the algorithm for the greatest common divisor. He takes a year of $365$ days $5$ hours $49'\,8''$. There should then be $5237$ leap years in $21600$. Four divisions give
+\[
+\frac{21600}{5237}=4+\cfrac1{8+\cfrac1{31+\cfrac1{21}}},
+\]
+and by stopping earlier one has $\frac41$, which is the Julian calendar, then $\frac{33}8$ and $\frac{1027}{249}$. For a period divisible by four he looks among the fractions between the last two, and finds $\frac{400}{97}$, the Gregorian calendar. It has one leap year too many in $21600$ years, so that dropping a single one in that time would make the agreement complete.
+
+He adds that no shorter period could give a closer correction. That is not so\own. Eight leap years in $33$, his own second fraction, are nearer: the error is $0.0000295$ of a day a year, against $0.0000463$ for the Gregorian rule. The period $132$, with $32$ leap years, has the same error and is divisible by four. The remark is true only of the fractions that err on the same side as $\frac{97}{400}$. In fact no rule with a period of at most $400$ years does better than $8$ in $33$\own.
+
 \section{How far the numbers can be trusted}
 
-Of the results above, those which recomputation does not confirm are few\own, apart from a last figure here and there: the last figures of $\zeta(4)$ in E47, a wrong difference in E247, the count of $96$ terms in E74, and eleven of the $135$ primes of E718. The first three do no harm to what is described here. The list of primes is different, since a missed exclusion there makes a false statement about a number, and nothing in the method gives a warning.
+Of the results above, those which recomputation does not confirm are few\own, apart from a last figure here and there: the last figures of $\zeta(4)$ in E47, a wrong difference in E247, the count of $96$ terms in E74, the end of $\log7$ in the \la{Introductio}, the remark on shorter periods in E71, and eleven of the $135$ primes of E718. (In E101, p.~281, a value found for $\sin10^\circ$ is also said to be too great when it is too small, because $\frac{311}{1791}$ was wrongly turned into a decimal\own.) Most of these do no harm to what is described here. The list of primes is different, since a missed exclusion there makes a false statement about a number, and nothing in the method gives a warning.
 
 Euler knew the danger, and several of the tricks carry their own check. The coefficients of E128 are tried on $90^\circ$ before they are used. The value of the divergent series is reached by four roads. The law for divisor sums is tested on $101$ and $301$, where the answer is known. And the factorisation of $1000009$ is itself the correction of a table he had published.
 
-Many of these devices would no longer save anyone time. Three have lasted as methods: the Euler--Maclaurin formula, the transformation by differences, and the sieving of the values of a polynomial by the residues of its roots.
+Many of these devices would no longer save anyone time. Several have lasted as methods, among them the Euler--Maclaurin formula, the transformation by differences, integration over a parameter, repeated squaring, and the sieving of the values of a polynomial by the residues of its roots.
 
 \subsection*{Lean}
 Part of what precedes is proved in Lean, in the repository \cite{lean}, with Mathlib \cite{mathlib}. Each file quotes the statement with its page and says what it leaves out. Table~\ref{t:lean} gives the list, with links at a fixed commit.
@@ -262,18 +349,24 @@ Trick & File & What is proved\\
 4 & \lean{Analysis/E705}{E705} & The transformed series, for every real $t$; the ratios $\frac1{10}$, $\frac2{100}$, $\frac{144}{100000}$; the formula $\pi=20\At\frac17+8\At\frac3{79}$; the decimal that stops at the $26$th place.\\
 7 & \lean{Analysis/E041}{E41} & The product for the sine and the values $\zeta(2),\dots,\zeta(12)$, from Mathlib and not by Euler's comparison of coefficients.\\
 8 & \lean{Analysis/E246}{E246} & The two sums, for $|a|<1$.\\
-9 & \lean{NumberTheory/E134}{E134}, \lean{NumberTheory/E026}{E26} & The rule $p\equiv1\pmod{2^{m+1}}$; that $193$, $257$, $449$, $577$, $641$ are the first primes to try, and only the last divides $2^{32}+1$.\\
-9 & \lean{NumberTheory/E283}{E283} & The rule for the roots $\pm r$, the sieve, the table of primes below $2000$ with eight rows put right, and the $a\le1500$ for which $a^2+1$ or $\frac{a^2+1}2$ is prime.\\
-10 & \lean{NumberTheory/E699}{E699} & Two representations make a number composite; those of $1000009$ and its factors; $1000081$ has one only, and is prime.\\
-10 & \lean{NumberTheory/E718}{E718} & Which of the numbers $232a^2+1$ with $a<300$ are prime: the $124$, and not the eleven.\\
-11 & \lean{NumberTheory/E866}{E866} & The expansion of $\prod(1-x^n)$, from Mathlib; the recurrence for $\sigma(n)$, for every $n$.\\
-12 & \lean{NumberTheory/E323}{E323} & The step from $x^2-Dy^2=-1$ to $p^2-Dq^2=1$, and the numbers for $D=61$.\\
+9 & \lean{Analysis/E101}{E101} & The sums of logarithms; the ten values to one unit of the $25$th decimal, with $\log7$ put right.\\
+10 & \lean{Analysis/E464}{E464} & The integral for all real $m,n\ge0$, by the exchange of the two integrations, and the values $\log2$ and $\log\frac{27}{16}$.\\
+11 & \lean{Analysis/E101}{E101} & The limit of the quotients, for any number of real roots; the example $x^2=3x+1$; the absence of a limit when the roots are $\pm\sqrt5$.\\
+12 & \lean{NumberTheory/E134}{E134}, \lean{NumberTheory/E026}{E26} & The rule $p\equiv1\pmod{2^{m+1}}$; that $193$, $257$, $449$, $577$, $641$ are the first primes to try, and only the last divides $2^{32}+1$.\\
+12 & \lean{NumberTheory/E283}{E283} & The rule for the roots $\pm r$, the sieve, the table of primes below $2000$ with eight rows put right, and the $a\le1500$ for which $a^2+1$ or $\frac{a^2+1}2$ is prime.\\
+13 & \lean{NumberTheory/E699}{E699} & Two representations make a number composite; those of $1000009$ and its factors; $1000081$ has one only, and is prime.\\
+13 & \lean{NumberTheory/E718}{E718} & Which of the numbers $232a^2+1$ with $a<300$ are prime: the $124$, and not the eleven.\\
+14 & \lean{NumberTheory/E866}{E866} & The expansion of $\prod(1-x^n)$, from Mathlib; the recurrence for $\sigma(n)$, for every $n$.\\
+15 & \lean{NumberTheory/E323}{E323} & The step from $x^2-Dy^2=-1$ to $p^2-Dq^2=1$, and the numbers for $D=61$.\\
+16 & \lean{NumberTheory/E262}{E262} & The rule for the square, every line of the table, and the remainder of $7^{160n}$ for every $n$.\\
+17 & \lean{NumberTheory/E036}{E36} & The rule for any number of divisors, and the rule for the year.\\
+18 & \lean{NumberTheory/E071}{E71} & The continued fraction; the one leap year too many; that $8$ in $33$ is nearer than $97$ in $400$, and is the best up to $400$ years.\\
 \bottomrule
 \end{tabularx}
 \medskip\caption{What is proved in Lean.}\label{t:lean}
 \end{table}
 
-Tricks 2, 5 and 6 are not formalised, nor are the converse criterion at the head of trick~10, the computation of $\sigma(301)$, the partitions of E191 and the square roots of E643. Of the decimals quoted, only those of $\zeta(2)$ in E41 are certified in Lean; the others rest on the recomputation described below. The proofs are not always Euler's. For E718, for example, each number was tested, where he excludes families.
+Tricks 2, 5 and 6 are not formalised, nor are the converse criterion at the head of trick~13, the computation of $\sigma(301)$, the partitions of E191, the square roots of E643 and the value of $\sin70^\circ$ in E101. Of the decimals quoted, only those of $\zeta(2)$ in E41 and of the logarithms in E101 are certified in Lean; the others rest on the recomputation described below. The proofs are not always Euler's. For E718, for example, each number was tested, where he excludes families.
 
 \subsection*{Use of language models}
 The transcriptions, the choice of passages, the computations, the Lean files and the text are the work of Claude (Anthropic), directed by the author. The transcriptions are machine readings that have not been checked in full against the scans by a human reader, so a passage should be compared with the scan before it is quoted. The numbers were recomputed in Python and PARI/GP, with exact fractions or at least sixty decimals.
@@ -285,17 +378,22 @@ The transcriptions, the choice of passages, the computations, the Lean files and
 \bibitem{bell} L. Euler, An easy method for finding many very large prime numbers, translation of E718 by J. Bell, \href{https://arxiv.org/abs/math/0507401}{arXiv:math/0507401} (2005).
 \bibitem{e20} L. Euler, De summatione innumerabilium progressionum (E20), \emph{Comm. acad. sci. Petrop.} \textbf{5} (1738), 91--105.
 \bibitem{e26} L. Euler, Observationes de theoremate quodam Fermatiano aliisque ad numeros primos spectantibus (E26), \emph{Comm. acad. sci. Petrop.} \textbf{6} (1738), 103--107.
+\bibitem{e36} L. Euler, Solutio problematis arithmetici de inveniendo numero, qui per datos numeros divisus relinquat data residua (E36), \emph{Comm. acad. sci. Petrop.} \textbf{7} (1740), 46--66.
 \bibitem{e41} L. Euler, De summis serierum reciprocarum (E41), \emph{Comm. acad. sci. Petrop.} \textbf{7} (1740), 123--134.
 \bibitem{e47} L. Euler, Inventio summae cuiusque seriei ex dato termino generali (E47), \emph{Comm. acad. sci. Petrop.} \textbf{8} (1741), 9--22.
+\bibitem{e71} L. Euler, De fractionibus continuis dissertatio (E71), \emph{Comm. acad. sci. Petrop.} \textbf{9} (1744), 98--137.
 \bibitem{e74} L. Euler, De variis modis circuli quadraturam numeris proxime exprimendi (E74), \emph{Comm. acad. sci. Petrop.} \textbf{9} (1744), 222--236.
+\bibitem{e101} L. Euler, \emph{Introductio in analysin infinitorum}, vol.~1 (E101), Bousquet, Lausanne, 1748.
 \bibitem{e128} L. Euler, Methodus facilis computandi angulorum sinus ac tangentes tam naturales quam artificiales (E128), \emph{Comm. acad. sci. Petrop.} \textbf{11} (1750), 194--230.
 \bibitem{e134} L. Euler, Theoremata circa divisores numerorum (E134), \emph{Novi Comm. acad. sci. Petrop.} \textbf{1} (1750), 20--48.
 \bibitem{e175} L. Euler, D\'ecouverte d'une loi tout extraordinaire des nombres, par rapport \`a la somme de leurs diviseurs (E175), \emph{Biblioth\`eque impartiale} \textbf{3} (1751), 10--31; read in \emph{Opera postuma} \textbf{1} (1862), 76--84.
 \bibitem{e191} L. Euler, De partitione numerorum (E191), \emph{Novi Comm. acad. sci. Petrop.} \textbf{3} (1753), 125--169.
 \bibitem{e246} L. Euler, Subsidium calculi sinuum (E246), \emph{Novi Comm. acad. sci. Petrop.} \textbf{5} (1760), 164--204.
 \bibitem{e247} L. Euler, De seriebus divergentibus (E247), \emph{Novi Comm. acad. sci. Petrop.} \textbf{5} (1760), 205--237.
+\bibitem{e262} L. Euler, Theoremata circa residua ex divisione potestatum relicta (E262), \emph{Novi Comm. acad. sci. Petrop.} \textbf{7} (1761), 49--82.
 \bibitem{e283} L. Euler, De numeris primis valde magnis (E283), \emph{Novi Comm. acad. sci. Petrop.} \textbf{9} (1764), 99--153.
 \bibitem{e323} L. Euler, De usu novi algorithmi in problemate Pelliano solvendo (E323), \emph{Novi Comm. acad. sci. Petrop.} \textbf{11} (1767), 28--66.
+\bibitem{e464} L. Euler, Nova methodus quantitates integrales determinandi (E464), \emph{Novi Comm. acad. sci. Petrop.} \textbf{19} (1775), 66--102.
 \bibitem{e467} L. Euler, De tabula numerorum primorum usque ad millionem et ultra continuanda (E467), \emph{Novi Comm. acad. sci. Petrop.} \textbf{19} (1775), 132--183.
 \bibitem{e643} L. Euler, Methodus generalis investigandi radices omnium aequationum per approximationem (E643), \emph{Nova acta acad. sci. Petrop.} \textbf{6} (1790), 16--24.
 \bibitem{e699} L. Euler, Utrum hic numerus: 1000009 sit primus, nec ne, inquiritur (E699), \emph{Nova acta acad. sci. Petrop.} \textbf{10} (1797), 63--73.
