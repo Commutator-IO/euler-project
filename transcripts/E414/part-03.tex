@@ -1,0 +1,825 @@
+% Transcription — Leonhard Euler, E414, « Investigatio perturbationum quibus planetarum motus ob actionem eorum mutuam
+% afficiuntur », Recueil des pièces qui ont remporté les prix de l'académie royale des sciences 8 (1771), prize of 1756;
+% part 03: pp. 78–113 (Sectio VII, §. CIII, to Sectio IX, §. CXXX; Pars altera, §§. 1–22).
+% From the scan of the original printing: archives/E414-ia.pdf, 57 images of two printed pages each (image n = pp. 2n-2
+% and 2n-1; checked on the running heads of images 40 to 57, no page missing or double). The title of the volume and its
+% year are taken from the project's list, not from a title page in these images.
+% INCOMPLETE AT THE END: the transcription covers pp. 1–113, as far as the scan goes; Eneström gives 138 pages and a plate.
+% Text is certainly missing after p. 113. It bears the signature P, the first page of a gathering of eight pages (pp. 113–120).
+% The Pars altera announces the perturbations of the Earth by each of the other planets (§§. 3, 8, with the masses, mean motions
+% and nodes of Saturn, Jupiter, Mars, Venus and Mercury in §§. 4, 5, 8), and only I (Saturn, p. 104) and II (Jupiter, p. 109) are
+% there: Mars, Venus, Mercury and any conclusion are wanting. Section II itself ends on p. 113, with an ornament.
+% Pass: Claude, 2026-12-26 — first pass, unchecked against the scan by a human.
+% Normalised: long s; words broken across lines and pages joined; the old forms of beta and delta set as the usual ones; the
+% root sign printed small and italic set as a plain root, without vinculum as in the print. The mean anomaly is printed as
+% the Greek ligature ou, kept. A small upright letter like v stands for (cc-bb)/ff, set upright v; in s^3 on p. 102 the print
+% has the italic nu for it. In the first brace on p. 95 a stray closing parenthesis after sin. eta is dropped. Dashes under the
+% numbers of the tables are not kept. Signatures and catchwords are not transcribed.
+% Scan: 200 dpi, black and white, the outer upper corner of the right-hand pages grey; the small fractions are often blurred.
+% Checked by calculation: A to H, alpha to epsilon, B', C', D' to G' of §§. CVIII–CXXIII (sympy, from the values of p, q and phi - nu
+% on pp. 72 and 75; all agree but the misprints noted), the integration of §§. LXXXVII, LXXXVIII in §§. CXXVI, CXXVII, and every
+% number of §§. 5–22, with the coefficients g, h … recomputed as Fourier coefficients.
+% Slip that seems Euler's own: p. 104, §. 9, log b^3/f^3 = 7,055293 for 7,053291 (b^3/f^3 = 0,00114 for 0,00113). It passes into
+% §. 12 (p. 106): Saturn moves the aphelion of the Earth by 0,377'' a year, 38'' a century, not 0,370'' and 37''; that motion is
+% then equal to the motion of the node, as Euler finds for Jupiter (§. 21). Also Q = 1,5746 for 1,5738 (p. 105), and last figures.
+% To part 02: p. 76, §. CI, the brace after nib^3/(4f^3k) should have 2f^3 (as on p. 75 and in alpha to epsilon, p. 83, and as the
+% numbers on p. 106 are computed); p. 72, in q, +g' cos(eta+nu)/2(2i-m) and g' - 3g''' are required by the values on pp. 81–82.
+% Misprints kept with sic, with a note: pp. 78, 79, 80, 81, 83, 85, 88, 89, 90, 91, 92, 93, 95, 97, 102, 103, 104, 105, 108, 109, 110, 111, 112.
+% Second reading: every page 78–113 was compared with its image after typing. Pp. 102–109 were typed from an earlier reading of the
+% images, without the image open at that moment, and were compared line by line afterwards.
+% Not checked: the astronomical data of §§. 3–5 and 8 against the tables of the time; the Opera Omnia text; the metadata.
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\enestrom{414}
+\worktitle{Investigatio perturbationum quibus planetarum motus ob actionem eorum mutuam afficiuntur}
+\source{Recueil des pièces qui ont remporté les prix de l'académie royale des sciences 8 (1771), part 03}
+\pages{78}{113}
+\newcommand{\cs}{\mathop{\mathit{cos}.}\nolimits}
+\newcommand{\sn}{\mathop{\mathit{sin}.}\nolimits}
+\newcommand{\sno}{\mathop{\mathit{sin}}\nolimits}
+\newcommand{\tang}{\mathop{\mathit{tang}.}\nolimits}
+\newcommand{\Cst}{\mathit{Const}.}
+\newcommand{\ou}{{\text{\eulersymbols ȣ}}} % the letter of the mean anomaly, the Greek ligature ou
+\newcommand{\vv}{\mathrm{v}} % the small upright letter for (cc-bb)/ff, distinct in the print from the italic nu of the anomaly
+\newcommand{\cbr}{\sqrt[3]{}}
+\newcommand{\two}[2]{\Bigl\{\begin{matrix}\text{\footnotesize #1}\\[-3pt]\text{\footnotesize #2}\end{matrix}\Bigr\}}
+\newcommand{\sect}[2]{\begin{center}{\Large SECTIO #1.}\\[4pt]{\large\itshape #2}\end{center}}
+\raggedbottom\vfuzz=1pt
+\allowdisplaybreaks
+\emergencystretch=2.5em
+\begin{document}
+\page[40]{78}\sect{VII}{Investigatio Anomaliæ veræ quatenus ea ad quodvis tempus ab actione Planetarum mutua perturbatur.}
+
+§. CIII. IN superiori sectione formulas eruimus; quibus ad quodvis tempus veri valores cum parametri \& excentricitatis orbitæ,
+tum etiam vera longitudo aphelii definiuntur; in has autem formulas præter angulum $\eta$ potissimum ingreditur angulus $\nu$ qui
+planetæ anomaliam veram designat. Præcipuum opus igitur adhuc perficiendum in hoc consistit, ut methodum tradamus ad quodvis tempus
+anomaliam veram inveniendi; quæ cum, si nullæ adsint perturbationes ex anomalia media colligi soleat; hic quoque anomaliam planetæ
+mediam in computum introduci conveniet, quæ quoniam uniformiter cum tempore crescit, ad quodvis tempus \sic{tempore crescit, ad
+quodvis tempus}\note{Set twice by the printer: the words «tempore crescit, ad quodvis tempus» should stand once.} expedite assignatur;
+sive quod eodem redit anomalia media reperitur, si à planetæ longitudine media, aphelii locus medius subtrahatur. Quæstio ergo hac
+sectione enodanda determinationem anomaliæ veræ $\nu$ ex data anomalia media postulat.
+
+§. CIV. Si nullæ adessent vires turbantes, foret $d\varphi=d\nu$, atque anomalia vera $\nu$ ex hac æquatione
+\[ d\varphi=d\nu=\frac{ad\omega\surd ap}{xx},\ \text{seu}\ d\omega=\frac{p\surd p}{a\surd a}\cdot\frac{d\nu}{(1-q\cs\nu)^2} \]
+definiri deberet; essent enim $p$ \& $q$ quantitates constantes, \& $d\omega$ incremento anomaliæ mediæ proportionale. In nostro
+autem casu neque quantitates $p$ \& $q$ sunt con\page[40]{79}stantes, neque $d\varphi=d\nu$, unde manifestum est relationem inter
+anomalias mediam \& veram quoque ab actione planetarum mutua perturbari. Interim tamen hæc relatio erit petenda ex æquatione
+$d\varphi=\dfrac{ad\omega\surd ap}{xx}$, seu hæc $d\omega=\dfrac{p\surd p}{a\surd a}\cdot\dfrac{d\varphi}{(1-q\cs\nu)^2}$ substituendo
+pro $d\varphi$ valorem, qui ipsi ex æquatione differentiali motus aphelii convenit; hæcque æquatio in §. LXXXV habetur evoluta vi cujus
+cum non sit $d\varphi-d\nu=0$; ponamus brevitatis gratia loco hujus æquationis differentialis $d\varphi-d\nu=nVd\omega$, eritque
+\[ d\omega=\frac{p\surd p}{a\surd a}\cdot\frac{d\nu}{(1-q\cs\nu)^2}+\frac{p\surd p}{a\surd a}\cdot\frac{nVd\omega}{(1-q\cs\nu)^2}. \]
+
+§. CV. Cum jam $p$ \& $q$ non sint quantitates constantes, eorumque valores in superiori sectione sint definiti, ponamus quoque
+brevitatis gratia
+\[ p=b(1+nP),\ \text{\&}\ q=k+nQ; \]
+ita ut $nP$, $nQ$, \& $nV$ sint effectus perturbationis, eritque ob numerum $n$ minimum
+$p\surd p=b^{\frac32}(1+\tfrac32nP)$, \& quia posuimus $\frac{a\surd a}{b\surd b}=i$ habebimus
+\[ \frac{p\surd p}{a\surd a}=\tfrac1i(1+\tfrac32nP). \]
+Deinde fractio $\frac{1}{(1-q\cs\nu)^2}$ in seriem conversa dat proxime
+\[ (1-qq)^{-\text{\uncertain{$\frac32$}}}(1+2q\cs\nu+\tfrac32qq\cs2\nu+q^3\cs3\nu\ \text{\&c.}) \]
+quæ\note{The upper figure of the exponent is blurred and could be a 1; the calculation, and the same formula two lines below, require
+$\frac32$.} ponendo $k+nQ$ loco $q$, \& negligendo terminos per $nn$ \& $nkk$ affectos abit in hanc:
+\begin{multline*}
+(1-kk)^{-\frac32}(1+2k\cs\nu+\tfrac32kk\cs2\nu+k^3\cs3\nu)\\
++2nQ\cs\nu+3nkQ\cs2\nu+3nkQ.
+\end{multline*}
+\sic{Hinque}\note{Read «Hincque».} erit
+\[ \frac{p\surd p}{a\surd a}\cdot\frac{d\nu}{(1-q\cs\nu)^2}=\frac{d\nu(1+2k\cs\nu+\frac32kk\cs2\nu+k^3\cs3\nu)}{i(1-kk)\surd(1-kk)} \]
+
+\noindent\page[41]{80}$+\frac{nd\nu}{i}(2Q\cs\nu+\tfrac32P+3kP\cs\nu+3kQ+3kQ\cs2\nu)$.
+
+§. CVI. In parte altera autem formulæ integrandæ tam $p$ quam $q$ pro constantibus haberi possunt, eritque ergo ea
+\sic{pari}\note{Read «pars».}
+\[ \tfrac nid\omega(V+2kV\cs\nu), \]
+\& quia in his particulis minimis est $d\nu=id\omega(1-2k\cs\nu)$ obtinebimus æquationem sequentem:
+\begin{align*}
+d\omega={}&\frac{d\nu(1+2k\cs\nu+\frac32kk\cs2\nu+k^3\cs3\nu)}{i(1-kk)\surd(1-kk)};\\
+&+nd\omega(2Q\cs\nu+kQ+kQ\cs2\nu+\tfrac32P)\\
+&\quad+\tfrac{nd\omega}{i}(V+2kV\cs\nu);
+\end{align*}
+cujus pars principalis integrata deducet ad hanc æquationem integralem:
+\begin{align*}
+\omega={}&\frac{\nu+2k\sn\nu+\frac34kk\sn2\nu+\frac13k^3\sn3\nu}{i(1-kk)\surd(1-kk)};\\
+&+n\int d\omega\bigl(\tfrac32P+2Q\cs\nu+kQ+kQ\cs2\nu\\
+&\quad+\tfrac1iV+\tfrac2ikV\cs\nu\bigr);
+\end{align*}
+cujus postremæ partis non amplius erit difficile integrale eruere.
+
+§. CVII. Pro integratione hujus postremæ formulæ notandum est partem $n\int Vd\omega$ exprimere motum aphelii, cujus ergo integrale
+jam supra §. CI est inventum. Reliquas partes tantisper indicemus signo summatorio, ac pro anomalia vera quæsita sequentem
+nanciscemur æquationem:
+\begin{align*}
+\nu={}&i(1-kk)^{\frac32}\omega-2k\sn\nu-\tfrac34kk\sn2\nu-\tfrac13k^3\sn3\nu-n\int Vd\omega;\\
+&-in\int d\omega(\tfrac32P+2Q\cs\nu+\tfrac2ikV\cs\nu);
+\end{align*}
+in hac enim ultima parte perspicuum est terminos $kQ$ \& $kQ\cs\text{\sic{$\nu$}}$\note{Read $kQ\cs2\nu$, as in §. CVI.} præ $P$ \& $Q$
+posse rejici, at vero $kV\cs\nu$ \page[41]{81}iisdem esse quasi homogeneum unde tantum opus est valores supra pro $P$, $Q$, \& $V$
+inventos substituere. Hic autem primo observo terminum $i(1-kk)^{\text{\sic{$\frac12$}}}\omega$\note{Read $(1-kk)^{\frac32}$, as in
+§§. CVII and CX and as the calculation requires.} cum partibus formæ $\alpha d\omega$,
+quas posteriora membra integralia forte continent, designare anomaliam mediam, quæ ad quodvis tempus facile colligitur. Si ergo
+anomaliam mediam ponamus $=\ou$, habemus hic æquationem inter $\ou$ \& $\nu$, per cujus resolutionem non difficulter pro quavis
+anomalia media ejus respondens anomalia vera elicietur.
+
+§. CVIII. Statuamus ad abbreviandum:
+\begin{align*}
+\tfrac32P+2Q\cs\nu={}&A+B\cs2\nu&&+C\cs\eta\\
+{}+\tfrac2ikV\cs\nu\quad&+D\cs2\eta&&+E\cs(\eta-2\nu)\\
+&+F\cs(\eta+2\nu)&&+G\cs(2\eta-2\nu)\\
+&&&+H\cs(2\eta+2\nu)
+\end{align*}
+atque horum coëfficientium valores ex superioribus formulis colliguntur:
+\[ A=\frac{bbc}{f^3}\cdot g'-\frac{2b^3}{f^3}g;\quad B=\frac{bbc}{f^3}\cdot g'-\frac{2b^3}{f^3}g; \]
+\[ C=\left\{\begin{aligned}
+&-\frac{ibb}{cc}\Bigl(\frac{3}{i-m}+\frac{3}{2m}-\frac{1}{2(2i-m)}+\frac1i\Bigr)-\frac{ib^3}{2f^3}\Bigl(\frac{2g'}{i}+\frac{g'}{m}
++\frac{g'}{2i-m}\Bigr)\\
+&+\frac{ibbc}{4f^3}\Bigl(\frac{6(2g-g'')}{i-m}+\frac{(6g-g'')}{m}+\frac{(6g-g'')}{i}\\
+&\qquad-\frac{(2g-3g'')}{2i-m}-\frac{(2g-3g'')}{i}\Bigr)
+\end{aligned}\right\} \]
+\[ D=\left\{\begin{aligned}
+&-\frac{ib^3}{2f^3}\Bigl(\frac{-g''}{i-2m}+\frac{2g''}{i}+\frac{g''}{3i-2m}\Bigr)\\
+&+\frac{ibbc}{4f^3}\Bigl(\frac{3(g'-g''')}{i-m}-\frac{(3g'-g''')}{i-2m}+\frac{(3g'-g''')}{i}\\
+&\qquad-\frac{(g'-3g''')}{3i-2m}-\frac{(g'-3g''')}{i}\Bigr)
+\end{aligned}\right\} \]
+
+\noindent\page[42]{82}\vspace{-1.5\baselineskip}
+\begin{align*}
+E={}&\frac{-ibb}{2cc}\Bigl(\frac3m+\frac3i\Bigr)-\frac{ib^3}{2f^3}\Bigl(\frac{g'}m+\frac{g'}i\Bigr)
++\frac{ibbc}{4f^3}\Bigl(\frac{6g-g''}{m}+\frac{6g-g''}{i}\Bigr)\\
+F={}&\frac{-ibb}{2cc}\Bigl(-\frac{1}{2i-m}-\frac1i\Bigr)-\frac{ib^3}{2f^3}\Bigl(\frac{g'}{2i-m}+\frac{g'}i\Bigr)\\
+&+\frac{ibbc}{4f^3}\Bigl(-\frac{(2g-3g'')}{2i-m}-\frac{(2g-3g'')}{i}\Bigr)\\
+G={}&\frac{-ib^3}{2f^3}\Bigl(-\frac{g''}{i-2m}+\frac{g''}i\Bigr)+\frac{ibbc}{4f^3}\Bigl(-\frac{(3g'-g''')}{i-2m}
++\frac{(3g'-g''')}{i}\Bigr)\\
+H={}&\frac{-ib^3}{2f^3}\Bigl(\frac{+g''}{3i-2m}+\frac{g''}i\Bigr)+\frac{ibbc}{4f^3}\Bigl(-\frac{(g'-3g''')}{3i-2m}
+-\frac{(g'-3g''')}{i}\Bigr)
+\end{align*}
+
+§. CIX. Valoribus autem horum coëfficientum definitis facile erit singulorum terminorum integralia exhibere, quia ultra ordinem
+primum ea deducere non est opus: Erit itaque
+\begin{align*}
+\int d\omega(\tfrac32&P+2Q\cs\nu+\tfrac2ikV\cs\nu)=A\omega\\
+&+\frac{B}{2i}\sn2\nu+\frac{C}{i-m}\sn\eta+\frac{D}{2(i-m)}\sn2\eta\\
+&-\frac{E}{i+m}\sn(\eta-2\nu)+\frac{F}{3i-m}\sn(\eta+2\nu)\\
+&-\frac{G}{2m}\sn(2\eta-2\nu)+\frac{H}{2(2i-m)}\sn(2\eta+2\nu).
+\end{align*}
+Deinde si ponamus simili modo ad abbreviandum
+\begin{multline*}
+\int Vd\omega=\Delta\omega+\frac\alpha k\sn\nu+\frac\beta k\sn(\eta-\nu)\\
++\frac\gamma k\sn(\eta+\nu)+\frac\delta k\sn(2\eta-\nu)+\frac\varepsilon k\sn(2\eta+\nu);
+\end{multline*}
+erunt hi coëfficientes ex §. CI.
+
+\noindent\page[42]{83}\vspace{-1.5\baselineskip}
+\begin{align*}
+\Delta&=\frac{ibbc}{4f^3}(2g'+h')-\frac{ib^3}{2f^3}(3g+h);\\
+\alpha&=\frac{bbc}{2f^3}\cdot g'-\frac{b^3}{f^3}\cdot g;\\
+\beta&=\frac{bb}{cc}\cdot\frac{3i}{2m}+\frac{b^3}{2f^3}\cdot\frac{ig'}m-\frac{bbc}{4f^3}\cdot\frac{(6g-g'')i}{m};\\
+\gamma&=\frac{bb}{2cc}\cdot\frac{i}{2i-m}-\frac{b^3}{2f^3}\cdot\frac{ig'}{2i-m}-\frac{bbc}{4f^3}\cdot\frac{(2g-3g'')i}{2i-m};\\
+\delta&=-\frac{b^3}{2f^3}\cdot\frac{ig''}{i-2m}+\frac{bbc}{4f^3}\cdot\frac{(3g'-g''')i}{i-2m};\\
+\varepsilon&=-\frac{b^3}{2f^3}\cdot\frac{ig''}{3i-2m}-\frac{bbc}{4f^3}\cdot\frac{(\text{\sic{$g$}}-3g''')i}{3i-2m}.
+\end{align*}
+
+§. CX. Si jam hos valores determinaverimus,\note{In $\varepsilon$, read $g'-3g'''$, as in §. CI (p.~76) and as the values of $D$ and
+$H$ require.} habebimus primo anomaliam mediam:
+\[ \ou=i(1-kk)^{\frac32}\omega-n\Delta\omega-inA\omega; \]
+qua cognita anomalia vera $\nu$ ita debet definiri ut sit:
+\begin{align*}
+\nu={}&\ou-2k\sn\nu-\tfrac34kk\sn2\nu-\tfrac13k^3\sn3\nu;\\
+&-\frac nk\bigl(\alpha\sn\nu+\beta\sn(\eta-\nu)+\gamma\sn(\eta+\nu)\\
+&\qquad+\delta\sn(2\eta-\nu)+\varepsilon\sn(2\eta+\nu)\bigr);\\
+&-n\left\{\begin{aligned}
+&\tfrac12B\sn2\nu+\frac{Ci}{i-m}\sn\eta+\frac{Di}{2(i-m)}\sn2\eta\\
+&-\frac{Ei}{i+m}\sno(\eta-2\nu)+\frac{Fi}{3i-m}\sn(\eta+2\nu)\\
+&-\frac{Gi}{2m}\sn(2\eta-2\nu)+\frac{Hi}{2(2i-m)}\sn(2\eta+2\nu)
+\end{aligned}\right\}
+\end{align*}
+Si esset $n=0$, nota est operatio, qua ex data anomalia media $\ou$ elicitur vera $\nu$; cum igitur sit $n$ fractio valde parva, per
+eandem operationem, omittendis primum terminis per $n$ affectis quæratur anomalia vera $\nu$ mediæ \page[43]{84}$\ou$ conveniens, eaque
+deinceps per terminos fractione $n$ affectos corrigatur. Tum si eam accuratius definire velimus, valorem pro $\nu$ modo inventum in
+expressione illa pro $\nu$ reperta substituamus, ex eoque denuo $\nu$ determinemus.
+
+§. CXI. Facilius autem per consuetas tabulas anomaliarum totum hoc negotium expediri potest. Cum enim perturbationes sunt minimæ,
+sufficiet pro iis anomaliam veram $\nu$ proxime saltem nosse, ejusque ergo loco anomalia media ipsa $\ou$ uti licebit, namque errores,
+qui hoc modo committentur, ad sequentem terminorum, quos negligimus, ordinem pertinerent. Tum valor horum terminorum minimorum ad
+anomaliam mediam $\ou$ referatur, seu ex data anomalia media $\ou$ quæratur anomalia media correcta $\ou'$ ut sit
+\begin{multline*}
+\ou'=\ou-\tfrac nk\bigl(\alpha\sn\ou+\beta\sn(\eta-\ou)+\gamma\sn(\eta+\ou)\\
++\delta\sn(2\eta-\ou)+\varepsilon\sn(2\eta+\ou)\bigr);
+\end{multline*}
+ubi quidem partem posteriorem, utpote præ hac valde parvam omitto, atque jam pro data excentricitate $k$ ex tabulis consuetis quæratur
+anomalia vera quæ huic anomaliæ mediæ correctæ respondeat; hocque modo obtinebitur ipsa illa anomalia vera $\nu$, qua pro evolutione
+omnium formularum hactenus inventarum indigemus, erit scilicet
+\[ \nu=\ou'-2k\sn\nu-\tfrac34kk\sn2\nu-\tfrac13k^3\sn3\nu. \]
+
+§. CXII. In Tabulis autem Astronomicis pro data quavis anomalia media non tam ei respondens anomalia vera; quam differentia, quæ
+prostaphæresis seu æquatio centri vocatur, exhiberi solet, neque etiam pro nostro scopo quicquam in hoc instituto immutari est opus.
+Ad manus igitur sit tabula more solito adornata, quæ pro excentricitate $k$ cuique anomaliæ mediæ respondentem æquationem centri
+exhibeat. Ante\page[43]{85}quam autem hac tabula utamur, anomalia media planetæ $\ou$ ad datum tempus collecta, per inæqualitates supra
+expositas \& tam ab ea ipsa quam ab angulo $\eta$, cujus valorem quoque ex motu medio utriusque planetæ collegisse sufficit, pendentes
+corrigatur, ut obtineatur anomalia media correcta $\ou'$. Tum in dicta Tabula quæratur æquatio isti anomaliæ mediæ $\ou'$ conveniens,
+quæ sit $=\pm\text{\textit{Æ}}$, qua inventa statim habebitur anomalia vera quæsita $\nu=\ou'\pm\text{\textit{Æ}}$, qua in determinatione
+\& evolutione omnium formularum supra inventarum uti opportebit. Simul vero hæc æquatio $\pm\text{\textit{Æ}}$ ex tabula desumta verum
+valorem formulæ $-2k\sn\nu-\tfrac34kk\sn2\nu-\tfrac13k^3\sn3\nu$ exhibebit, id quod pro sequenti calculo probe notasse conducet.
+
+§. CXIII. Ad Anomaliam mediam autem pro dato tempore colligendam motum aphelii medium duntaxat nosse opportet, qui membro primo
+formulæ §. CI erutæ continetur, ex quo habemus:
+\[ \text{Long. aphelii \sic{mediam}}=\Cst+\frac{nibbc}{4f^3}(2g'+h')\omega-\frac{nib^3}{2f^3}(3g+h)\omega, \]
+seu abbreviationem ante \sic{introductum}\note{Read «introductam»; and «media» in the formula above, as in the one below.} adhibendo erit:
+\[ \text{Long. aphelii media}=\Cst+n\Delta\omega. \]
+Quoniam autem omnes planetæ ad motum medium aphelii aliquid conferunt, singulorum effectus exquiri debet, ut inde ad quodvis tempus
+propositum longitudo aphelii media rite obtineatur. Vel cum ex collatione recentiorum observationum cum antiquis motus medius aphelii
+cujusque planetæ satis accurate jam sit exploratus, eo potius uti conveniet. Quare cum hinc ad tempus propositum longitudo media
+aphelii sit definita, ea à longitudine media ipsius planetæ subtracta præbebit ejus anomaliam mediam $\ou$ pro eodem tempore proposito,
+quæ etiam in nonnullis tabulis immediate exprimi solet.
+
+\page[44]{86}§. CXIV. Deinde si perturbationes, quæ ab actione certi cujusdam planetæ proficiscuntur, indagare velimus, primum ex collatione
+semi parametri ejus orbitæ $c$, cum semi parametro $b$ planetæ examinandi ope formularum §. LXXII \& LXXVIII datarum computentur
+valores litterarum $g$, $g'$, $g''$, \&c. ex hisque porro per rationem mediorum motuum $i$ \& $m$ valores litterarum $\alpha$,
+$\beta$, $\gamma$, $\delta$, $\varepsilon$, itemque $A$, $B$, $C$, $D$, $E$, $F$, $G$, $H$, qui omnes in meris numeris expressi
+prodibunt. Tum etiam massa Planetæ per massam Solis divisa dabit fractionem $n$. Quibus inventis ad tempus propositum colligatur
+longitudo media planetæ perturbati \& perturbantis, quia posteriori à priori ablata remanebit angulus, quo loco $\eta$ uti licebit in
+indagatione correctionum anomaliæ mediæ (§. CXI). Vel quod expediet, utriusque planetæ longitudo per tabulas ordinarias definiatur, ac
+differentia pro angulo $\eta$ assumatur, quandoquidem hic valor à vero nonnisi in minutiis discrepabit.
+
+\page[44]{87}\sect{VIII}{Expositio Universi Calculi quo verus Planetæ locus in orbita ob actionem reliquorum planetarum perturbatus assignatur.}
+
+§. CXV. PRIMA operatio in hoc consistet, ut pro quolibet planeta, à cujus actione motus planetæ propositi perturbatur, ope
+formularum §. LXXII \& LXXVIII expositarum primo valores litterarum $g$, $g'$, $g''$, \&c. (litteris enim reliquis $h$, $h'$ $l$, $l'$,
+\&c. ibidem adhibitis carere possumus), tum vero ex his porro valores litterarum $A$, $B$, $C$, $D$, \&c. ex §. CVIII, \& litterarum
+quoque $\Delta$, $\alpha$, $\beta$, $\gamma$, $\delta$, \&c. ex §. CIX per calculum evolvantur: pro quo calculo recordari debemus,
+fractionem $n$ obtineri, si massa planetæ perturbantis per massam solis dividatur: deinde si motus diurnus medius solis unitate
+exponatur, exprimet littera $i$ motum diurnum medium planetæ perturbati, \& $m$ planetæ perturbantis. Calculus quidem pro valoribus
+illarum litterarum instituendus admodum est molestus, verumtamen per subsidia indicata satis exacte absolvi poterit.
+
+§. CXVI. Statim autem ex valore $\Delta$ cognoscetur, quantum aphelium ab actione cujusdam planetæ promoveatur; si enim pro angulo
+$\omega$ ponamus $360°$ terminus $n\Delta\omega$ dabit motum aphelii annuum, ac si hunc valorem ab actione cujuslibet planetæ
+deducamus, omnes conjunctim ostendent verum motum annuum planetæ respectu stellarum fixarum, qui vix quicquam ab eo,
+\page[45]{88}quem per observationes cognovimus, discrepare deprehendetur. Cognito autem tam aphelii quam ipsius, planetæ motu medio ad
+quodvis tempus propositum tam hujus planetæ longitudo media quam anomalia media facile assignabitur. Statuamus ergo ejus longitudinem
+mediam $=\zeta$ \& anomaliam mediam $=\ou$; tum vero excentricitas media sit $=k$.
+
+§. CXVII. Deinde hæc anomalia media $\ou$ ex tabulis mediorum motuum desumta corrigi debet per formulam §. CXI allatam, ut obtineatur
+anomalia media correcta $\ou'$. Vel si tabulæ mediorum motuum loco anomaliæ mediæ exhibeant locum aphelii medium, eædem correctiones
+signis versis ad aphelium applicari debebunt: hoc autem modo reperietur ipsa longitudo aphelii vera, unde hæc correctio magis est
+naturalis priori anomaliæ illata. Quare ex longitudine aphelii media quæratur longitudo ejus vera per hanc formulam
+\begin{align*}
+&\text{Longitudo Aphelii vera}=\text{Longitudini Aphelii mediæ}\\
+&{}+\tfrac nk\bigl(\alpha\sn\ou+\beta\sn(\eta-\ou)+\gamma\sn\supplied{(}\eta+\ou)\\
+&{}+\delta\sn(2\eta-\ou)+\varepsilon\sn(2\eta+\ou)\bigr);
+\end{align*}
+quæ correctio, quia per excentricitatem $k$ est divisa satis notabilis esse potest. Tum ista Longitudo aphelii vera subtrahatur à
+longitudine planetæ media $\zeta$, ut obtineatur anomalia media ejus correcta $\ou'$.
+
+§. \sic{CVXIII}.\note{Read «CXVIII».} Tertio in promtu esto tabula æquationum centri more solito ad excentricitatem $k$ computata, ex
+qua pro anomalia media $\ou'$ excerpatur æquatio centri respondens quæ sit $\pm\text{\textit{Æ}}$, atque hinc reperietur Anomalia vera
+$=\ou'\pm\text{\textit{Æ}}$ quæ ob duplicem causam ab anomalia vera, quæ more solito ex tabulis æquationum colligitur nullo respectu ad
+perturbationes habito; discrepat, primo enim etsi ex eadem tabula desumta est, tamen alii anomaliæ mediæ ac vulgo respondet,
+ideo\page[45]{89}que tantumdem discrepat; deinde quia alii anomaliæ mediæ respondet, etiam æquatio $\pm\text{\textit{Æ}}$ erit diversa.
+Manifestum autem est hoc posterius discrimen multo fore minus priore; cum hoc adeo eo majus evadat, quo minor fuerit excentricitas
+$k$, tum vero æquatio $\pm\text{\textit{Æ}}$ diminuatur. Etsi ergo in calculo perturbationum non adeo accurate nosse opus est anomaliam
+veram $\nu$, tamen correctio anomaliæ mediæ seu loci aphelii neutiquam negligi potest.
+
+§. CXIX. Definita hoc modo anomalia vera $\nu$ statim locum planetæ in orbita assignare poterimus, ita ut non opus habeamus ante
+variationem parametri \& excentricitatis exquirere: quantum enim hæ variationes ad locum planetæ in orbita perturbandum conferunt, id
+jam sumus complexi in expressione pro loco aphelii vero supra §. CI inventa. Nam quia jam valorem ipsius $\nu$ exacte expressum
+habemus, erit longitudo vera
+\[ \varphi=\nu+n\int Vd\omega+\Cst \]
+Si ergo pro $\int Vd\omega$ valorem §. CIX positum \& pro $\nu$ valorem §. CX assignatum substituamus, consequemur
+\begin{align*}
+\varphi={}&\Cst+i(1-kk)^{\text{\sic{$\frac12$}}}\omega-inA\omega-2k\sn\nu\\
+&-\tfrac34kk\sn2\nu-\tfrac13k^3\sn3\nu-\frac{nB}2\sn2\nu\\
+&-\frac{nCi}{i-m}\sn\eta-\frac{nDi}{2(i-m)}\sn2\eta+\frac{nEi}{i+m}\sn(\eta-2\nu)\\
+&-\frac{nFi}{3i-m}\sn(\eta+2\nu)+\frac{nGi}{2m}\sn(2\eta-2\nu)-\frac{nHi}{2(2i-m)}\sn(2\eta+2\nu)
+\end{align*}
+neque\note{In this formula and at the beginning of §. CXX read $(1-kk)^{\frac32}$, as in §. CX and on the next page.} igitur hic amplius
+inæqualitates illæ majores in forma $n\int Vd\omega$ contenta aliter ingrediuntur, nisi quatenus illis ipsa anomalia vera $\nu$ jam est
+immutata.
+
+§. CXX. Prima portio hujus expressionis $i\omega((1-kk)^{\text{\sic{$\frac12$}}}-nA)$ motum medium hujus planetæ
+ex\page[46]{90}ponit, quem ergo etiam ab actione planetarum aliquantillum perturbari manifestum est; hinc si longitudo planetæ media
+ponatur $=\zeta$, erit $\zeta=\Cst+i(1-kk)^{\frac32}\omega-inA\omega$. Deinde vidimus portionem
+$-2k\sn\nu-\tfrac34kk\sn2\nu-\tfrac13k^3\sn3\nu$ designare æquationem centri $\pm\text{\textit{Æ}}$ quæ in tabulis ordinariis anomaliæ
+mediæ correctæ $\ou'$ respondet, dummodo hæ tabulæ excentricitati $k$ sint justo calculo superstructæ. Cum igitur tam longitudo media
+$\zeta$ quam ista æquatio $\pm\text{\textit{Æ}}$ constet, habebitur longitudo vera planetæ in sua orbita:
+\begin{align*}
+\varphi={}&\zeta\pm\text{\textit{Æ}}-\frac{nB}2\sn2\nu-\frac{nCi}{i-m}\sn\eta-\frac{nDi}{2(i-m)}\sn2\eta\\
+&+\frac{nEi}{i+m}\sn(\eta-2\nu)-\frac{nFi}{3i-m}\sn(\eta+2\nu)\\
+&+\frac{nGi}{2m}\sn(2\eta-2\nu)-\frac{nHi}{2(2i-m)}\sn(2\eta+2\nu)
+\end{align*}
+ubi portio $\zeta\pm\text{\textit{Æ}}$ exhibet longitudinem modo ordinario inventam, nisi quatenus anomalia media hic est correcta, tum
+vero reliqui termini continent ceteras inæqualitates ab actione planetæ perturbantis profectas, quarum quidem portio quædam jam in ipsa
+æquatione centri $\pm\text{\textit{Æ}}$ ob anomaliam mediam correctam comprehenditur.
+
+§. CXXI. \sic{Actionum}\note{Read «Actionem», and below «prior» for «priori».} ergo planetæ perturbantis ad duplicem effectum perduximus, dum altero longitudo aphelii seu anomalia media, altero
+vero ipsa longitudo perturbatur. Quia vero \& \sic{priori} effectus valde est parvus, uterque commode ad unum revocari poterit. Cum enim
+anomalia vera tantumdem immutetur quantum anomalia media, si $\nu$ denotet eam ipsam anomaliam veram, quæ anomaliæ mediæ non correctæ
+seu naturali $\ou$ respondet, in expressione pro vero planetæ loco inventa, loco $\nu$ scribi opportet
+$\nu-\tfrac nk\bigl(\alpha\sn\nu+\beta\sn$ \page[46]{91}$(\eta-\nu)+\gamma\sn(\eta+\nu)+\delta\sn(2\eta-\nu)
++\varepsilon\sn(2\eta+\nu)\bigr)$ quæ mutatio quidem in terminis minimis nullam variationem sensibilem gignit. At si jam
+$\pm\text{\textit{Æ}}$ denotet æquationem centri ipsi anomaliæ mediæ $\ou$ convenientem, quia est
+$\pm\text{\textit{Æ}}=-2k\sn\nu-\tfrac34kk\sn2\nu-\tfrac13k^3\sn3\nu$, in primo termino mutatio sensibilis orietur, ideoque loco
+$\pm\text{\textit{Æ}}$ scribi debebit
+\begin{align*}
+&\pm\text{\textit{Æ}}+n\bigl(\text{\sic{$a$}}\sno2\nu+(\beta+\gamma)\sn\eta+(\delta+\varepsilon)\sn2\eta\\
+&{}+\beta\sn(\eta-2\nu)+\gamma\sn(\eta+2\nu)+\delta\sn(2\eta-2\nu)\\
+&{}+\varepsilon\sn(2\eta+2\nu)\bigr);
+\end{align*}
+sicque\note{In the formula read $\alpha$ for the Latin $a$.} jam $\pm\text{\textit{Æ}}$ denotabit æquationem centri anomaliæ mediæ
+naturali $\ou$ respondentem, \& anomalia vera $\nu$ erit etiam ea quæ more solito sumitur scilicet $\nu=\ou\pm\text{\textit{Æ}}$.
+
+§. CXXII. Hinc igitur faciliorem modum adipiscimur effectum perturbationis in loco planetæ determinandi. More scilicet solito ad datum
+tempus colligatur anomalia media $\ou$, eique ex tabula ordinaria capiatur respondens æquatio centri $\pm\text{\textit{Æ}}$, indeque
+formetur anomalia vera $\nu=\ou\pm\text{\textit{Æ}}$. Qua stabilita, si longitudo planetæ media fuerit $=\zeta$ \& $\eta$ designet
+angulum, qui relinquitur si à longitudine planetæ perturbati longitudo planetæ perturbantis subtrahatur, habebitur longitudo planetæ
+perturbati vera.
+\begin{align*}
+\varphi=\zeta\pm\text{\textit{Æ}}+n\Bigl\{&\Bigl(\alpha-\frac B2\Bigr)\sn2\nu+\Bigl(\beta+\gamma-\frac{Ci}{i-m}\Bigr)\sn\eta\\
+&+\Bigl(\delta+\varepsilon-\frac{Di}{2(i-m)}\Bigr)\sn2\eta\\
+&+\Bigl(\beta+\frac{Ei}{i+m}\Bigr)\sn(\eta-2\nu)+\Bigl(\gamma-\frac{Fi}{3i-m}\Bigr)\sn(\eta+2\nu)\\
+&+\Bigl(\delta+\frac{Gi}{2m}\Bigr)\sn(2\eta-2\nu)+\Bigl(\varepsilon-\frac{Hi}{2(2i-m)}\Bigr)\sn(2\eta+2\nu)\Bigr\}
+\end{align*}
+\page[47]{92}ubi $\zeta\mathbin{\text{\sic{$+$}}}\text{\textit{Æ}}$\note{Read $\pm$; of the lower bar only a dot is seen.} exprimit longitudinem planetæ, quam tabulæ ordinariæ præbent, totaque perturbatio jam in
+terminis annexis continetur.
+
+§. CXXIII. Hic statim observo fieri $\alpha-\frac B2=0$, unde si ad reliquos terminos contrahendos ponatur:
+\begin{align*}
+\varphi={}&\zeta\pm\text{\textit{Æ}}+nB'\sn\eta+nC'\sn2\eta+nD'\sn(\eta-2\nu)\\
+&+nE'\sn(\eta+2\nu)+nF'\sn(2\eta-2\nu)\\
+&+nG'\sn(2\eta+2\nu)+\text{\&c.}
+\end{align*}
+per valores supra exhibitos reperiemus
+\begin{align*}
+B'&=\left\{\begin{aligned}
+&\phantom{-}\frac{bb}{cc}\Bigl(\frac{3i^3}{m(i-m)^2}-\frac{ii}{(i-m)(2i-m)}\Bigr)+\frac{b^3}{f^3}\cdot\frac{2i^3g'}{m(i-m)(2i-m)}\\
+&-\frac{bbc}{2f^3}\Bigl(\frac{3(2g-g'')ii}{(i-m)^2}+\frac{(6g-g'')ii}{m(i-m)}-\frac{(2g-3g'')ii}{(i-m)(2i-m)}\Bigr)
+\end{aligned}\right\}\\
+C'&=\left\{\begin{aligned}
+&-\frac{b^3}{f^3}\cdot\frac{i^3g''}{(i-m)(i-2m)(3i-2m)}\\
+&-\frac{bbc}{4f^3}\Bigl(\frac{3(g'-g''')ii}{2(i-m)^2}-\frac{(3g'-g''')ii}{(i-m)(i-2m)}-\frac{(g'-3g''')ii}{(i-m)(3i-2m)}\Bigr)
+\end{aligned}\right\}\\
+D'&=0;\ E'=0;\ F'=0;\ \text{\&}\ G'=0.
+\end{align*}
+Hanc ob rem tota correctio ita contrahitur, ut tantum duobus terminis constet; sitque
+$\varphi=\zeta\pm\text{\textit{Æ}}+nB'\sn\eta+nC'\sn2\eta$; siquidem in perturbationibus excentricitatem $k$ rejicimus.
+
+§. CXXIV. Distantia vera planetæ à sole $x$ nunc quoque facile definiri poterit; cum enim sit $x=\dfrac{p}{1-q\cs\nu}$ si ponamus ut
+supra $p=b(1+nP)$ \& $q=k+nQ$, erit ob $nP$ \& $nQ$ minima:
+\[ x=\frac{b}{1-k\cs\nu}+nb(P+Q\cs\nu). \]
+Supra autem jam valores quantitatum $P$ \& $Q$ assignavimus, hic vero pro $\nu$ capi debet ea anomalia vera, quæ
+\page[47]{93}anomaliæ mediæ \sic{cerrectæ}\note{Read «correctæ».} $\ou'$ respondet: sin autem anomalia vera tabulari uti velimus, eamque littera $\nu$ indicemus, pro
+$\nu$ in ista formula scribere debemus
+\begin{multline*}
+\nu-\tfrac nk\bigl(\alpha\sn\nu+\beta\sn(\eta-\nu)+\gamma\sn(\eta+\nu)\\
++\delta\sn(2\eta-\nu)+\varepsilon\sn(2\eta+\nu)\bigr);
+\end{multline*}
+ideoque pro $k\cs\nu$ scribi opportebit:
+\begin{align*}
+&k\cs\nu+\tfrac n2\bigl(\alpha-\alpha\cs2\nu-(\beta-\gamma)\cs\eta+\beta\cs(\eta-2\nu)\\
+&{}\mathbin{\text{\sic{$+$}}}\gamma\cs(\eta+2\nu)-(\delta-\varepsilon)\cs2\eta+\delta\cs(2\eta-2\nu)-\varepsilon\cs(2\eta+2\nu)\bigr).
+\end{align*}
+Hinc\note{The term with $\gamma$ should have the sign $-$, as the last one with $\varepsilon$: $2\sin\nu\sin(\eta+\nu)=\cos\eta-\cos(\eta+2\nu)$.}
+si ponamus $k\cs\nu=k\cs\nu+nR$, erit $x=\dfrac{b}{1-k\cs\nu}+nb(P+Q\cs\nu+R)$, ubi $\dfrac{b}{1-k\cs\nu}$ distantiam ex tabulis more
+solito erutam exprimit; neque vero plerumque operæ est pretium pro distantia hanc correctionem adhibere.
+
+\page[48]{94}\sect{IX}{Evolutio Inæqualitatum quibus cum linea nodorum tum inclinatio ab actione Planetarum afficitur.}
+
+§. CXXV. SUPRA in §. LXXXVII \& LXXXVIII formulas exhibuimus differentiales, quibus mutatio momentanea tam in situ lineæ nodorum quam
+in inclinatione orbitæ planetæ perturbati ad orbitam perturbantis, quam tanquam fixam considero exprimitur. Productæ autem sunt istæ
+formulæ usque ad terminos excentricitate simplici $k$ affectos, omissis iis, qui vel per quadratum altioremve potestatem ejusdem
+excentricitatis $k$, vel per excentricitatem orbitæ planetæ perturbantis $e$ sunt multiplicati, quos autem si quis laborem suscipere
+velit eidem methodo insistendo non esset difficile insuper adjicere: neque etiam tum istarum formularum integratio majori premeretur
+difficultate. Verum quia actio planetarum est minima, hic adeo terminos excentricitatem $k$ involventes rejicere licebit, sicque
+expressiones integrales \& facilius invenientur, \& multo fient simpliciores.
+
+§. CXXVI. Quod igitur primum ad longitudinem nodi attinet, quam respectu stellarum fixarum littera $\pi$ indicavimus, in ejus
+differentiale ingreditur angulus $\sigma$, qui denotat argumentum latitudinis $\varphi-\pi$. Cum ergo hoc calculo negligamus, \&
+differentiale ipsius $d\pi$ præ $d\varphi$ sit minimum, tuto assumere licet $d\sigma=d\varphi=id\omega$, \& quia porro est
+$d\eta=(i-m)d\omega$, \page[48]{95}integrando obtinebimus pro longitudine lineæ nodorum:
+\begin{align*}
+\pi={}&\Cst-\frac{nbbc}{4f^3}\cdot g'i\omega+\frac{nibb}{cc}\Bigl(\frac{\sn\eta}{2(i-m)}+\frac{\sn(\eta-2\sigma)}{2(i+m)}\Bigr)\\
+&-\frac{nibbc}{4f^3}\left\{\begin{aligned}
+&\frac{(2g+g'')\sn\eta}{i-m}+\frac{(g'+g''')\sn2\eta}{2(i-m)}+\frac{2g\sn(\eta-2\sigma)}{i+m}\\
+&-\frac{g'\sn2\sigma}{2i}+\frac{g'\sn(2\eta-2\sigma)}{2m}-\frac{g''\sn(\eta+2\sigma)}{3i-m}
+\end{aligned}\right\}
+\end{align*}
+Hinc ergo erit longitudo media nodi $=\Cst-\dfrac{nbbc}{4f^3}\cdot g'i\omega$, \& quia $g'$ semper est quantitas positiva, patet lineam
+nodorum semper regredi, \& quidem singulis annis per angulum $=\dfrac{90°\,nbbc}{f^3}\cdot ig'$ graduum, ponendo
+$\supplied{\omega}=360°$.
+
+§. CXXVII. Formulam pro differentiali $\dfrac{d.\tang G}{\tang G}$ inventam, quia etiam est valde parva, loco $\tang G$ poterimus per
+tangentem inclinationis mediæ multiplicare, sit igitur inclinatio media $=\lambda$, denotante $G$ inclinationem veram, atque integrando
+obtinebimus
+\begin{align*}
+\frac{\tang G}{\tang\lambda}={}&1+\frac{nibb}{2cc}\Bigl(\frac{\cs\eta}{i-m}-\frac{\cs(\eta-2\sigma)}{\text{\sic{2}}+m}\Bigr)\\
+&\mathbin{\text{\uncertain{$-$}}}\frac{nibbc}{4f^3}\left\{\begin{aligned}
+&\frac{(2g-g'')\cs\eta}{i-m}+\frac{(g'-g''')\cs2\eta}{2(i-m)}-\frac{2g\cs(\eta-2\sigma)}{i+m}\\
+&\mathbin{\text{\sic{$+$}}}\frac{g'\cs2\sigma}{2i}-\frac{g'\cs(2\eta-2\sigma)}{2m}-\frac{g''\cs(\eta+2\sigma)}{3i-m}
+\end{aligned}\right\}
+\end{align*}
+Cum\note{Read $i+m$ for $2+m$, and $-\frac{g'\cs2\sigma}{2i}$ for $+$, as in the next formula, on p.~96, and as the integration of
+§. LXXXVIII requires. The sign before $\frac{nibbc}{4f^3}$ is spoiled by a blot and looks like $-$ and $+$ at once; $-$ is right.} igitur
+inclinatio vera $G$ minime discrepet à media $\lambda$, ponamus $G=\lambda+d\lambda$, eritque
+$\tang G=\tang\lambda+\dfrac{d\lambda}{\cs\lambda^2}$, \& $\dfrac{\tang G}{\tang\lambda}=1+\dfrac{d\lambda}{\sn\lambda\cs\lambda}
+=1+\dfrac{2d\lambda}{\sno2\lambda}$; qua formula cum illa expressione collata eliciemus valorem ipsius $d\lambda$, quo substituto
+reperietur
+
+\noindent\page[49]{96}\vspace{-1.5\baselineskip}
+\begin{align*}
+G={}&\lambda+\frac{nibb\sn2\lambda}{4cc}\Bigl(\frac{\cs\eta}{i-m}-\frac{\cs(\eta-2\sigma)}{i+m}\Bigr)\\
+&-\frac{nibbc\sn2\lambda}{8f^3}\left\{\begin{aligned}
+&{}+\frac{(2g-g'')\cs\eta}{i-m}-\frac{2g\cs(\eta-2\sigma)}{i+m}-\frac{g'\cs(2\eta-2\sigma)}{2m}\\
+&{}+\frac{(g'-g''')\cs2\eta}{2(i-m)}-\frac{g'\cs2\sigma}{2i}-\frac{g''\cs(\eta+2\sigma)}{3i-m}
+\end{aligned}\right\}
+\end{align*}
+
+§. CXXVIII. Inæqualitates igitur istæ non solum ob fractionem minimam $n$ sed etiam ob $\sn2\lambda$ erunt tam exiguæ, ut nullo modo
+observari queant: atque etiam inæqualitates periodicæ in linea nodorum vix unquam in sensus occurrant, unde in usu astronomico tuto
+negligi poterunt. Tantum ergo notasse sufficiet motum lineæ nodorum medium, qui continetur hac formula;
+\[ \pi=\Cst-\frac{nbbc}{4f^3}g'i\omega; \]
+unde constat lineam nodorum motu uniformi contra signorum seriem recedere. Etsi enim hic motus singulis annis sit tardissimus ut
+percipi nequeat, tamen successione plurium annorum, quia continuo accumulatur, maxime sensibilis evadere potest. Effectus autem qui
+inde in phænomena Astronomica redundat, in hoc potissimum cernetur, quod si pro planeta perturbato terra accipiatur, latitudo stellarum
+fixarum aliquantillum immutetur, qui effectus propterea imprimis meretur, ut accuratius evolvatur.
+
+§. CXXIX. Ista autem latitudinis mutatio pendebit à longitudine cujusque stellæ fixæ ratione nodorum: Posita enim longitudine nodi
+ascendentis terræ super orbita planetæ perturbantis $=\pi$, quæ convenit cum longitudine nodi descendentis ejusdem planetæ super
+ecliptica, si longitudo cujuspiam stellæ fixæ fuerit $=\pi$, ejus latitudo si fuerit borealis post tempus, quo sol arcum $\omega$
+absolvit, diminuetur particula \page[49]{97}$=\dfrac{nbbc}{4f^3}g'i\omega\sn\lambda$, sin autem latitudo fuerit australis tantumdem
+augebitur. Contrarium eveniet si longitudo stellæ fuerit $180°+\pi$, tum enim eodem tempore, cui solis motus $\omega$ respondet, ejus
+latitudo si fuerit borealis augebitur particula $\dfrac{nbbc}{4f^3}g'\cdot i\omega\sn\lambda$, sin autem sit australis tantumdem
+diminuetur. At si longitudo stellæ $90°$ distet à nodis tum ejus latitudo nullam patietur mutationem. In genere autem si longitudo
+stellæ fixæ fuerit $=\xi$, eodem tempore ejus latitudo si fuerit borealis diminuetur particula
+$=\dfrac{nbbc}{4f^3}g'i\omega\sn\lambda\cs(\xi-\pi)$ sin \sic{autrem}\note{Read «autem».} latitudo sit australis tantumdem augebitur.
+
+§. CXXX. Maxime igitur notabiles effectus, qui ab actione planetarum in terram exercentur, sunt primo ista exigua mutatio in latitudine
+stellarum fixarum, quæ autem cum observationibus vetustis circa latitudinem stellarum fixarum institutis minus fidere liceat, utrum
+veritati sit conformis? non tam facile explorari potest. Interim tamen studiosa collatio veterum observationum cum recentioribus vix
+dubitare sinit, quin in quibus stellis fixis latitudo parumper sit immutata, quod phænomenum sine dubio actioni planetarum est
+tribuendum. Deinde maxime conspicuus effectus cernitur in motu aphelii, cujus consensus cum veritate facillime explorari potest,
+quandoquidem ex observationibus certum est, aphelium terræ quotannis per spatiolum $11''$ circiter promoveri; similique modo motus
+apheliorum in reliquis planetis ab eorum actione mutua oriundus cum observationibus comparari poterit. Reliqui effectus in plerisque
+planetis minus perceptibiles consistunt \page[50]{98}in mutatione excentricitatis, in inæqualitatibus periodicis loci apheliorum, unde
+anomalia media afficitur ac denique in variatione parametri orbitarum; quibus cognitis, loca planetarum per præcepta vulgaria
+Astronomica facile assignari poterunt.
+
+\page[50]{99}\begin{center}{\LARGE PARS ALTERA}\\[4pt]{\large\itshape Continens Applicationem Theoriæ ad motum Terræ ejusque
+perturbationes ab actione reliquorum Planetarum oriundas.}\end{center}
+
+1. IN parte superiori Theoriam actionis planetarum mutuæ ita in genere constitui, ut ex ea inæqualitates cujusque planetæ, quæ ejus
+motui ab actione reliquorum planetarum inducuntur, definiri atque assignari queant. Quas inæqualitates ita ad commodum calculi
+astronomici traduxi, ut pateat, quantum primo latus rectum seu parameter orbitæ, tum vero excentricitas, tertio locus aphelii, \& quarto
+positio plani, quod orbita in cœlo occupat, quovis tempore immutetur. Cognitis enim his variationibus, manifesto apparebit, quantum
+motus planetæ quovis tempore à regulis Kepplerianis recedere, \& quales correctiones Tabulis consuetis adhiberi debeant, ut ad quodvis
+tempus verus planetæ locus in cœlo assignari queat.
+
+2. Labor autem foret nimis operosus, limitesque huic dissertationi præfixos longe excederet, si hanc Theoriam ad singulos planetas
+accommodare vellem. Ipsa quoque Illustrissima Academia Regia tam prolixum opus non requirit, dum postquam Theoria perturbationum solide
+fuerit stabilita ejus applicationem tantum ad motum Terræ exigit: cujus præcepto morem gesturus \page[51]{100}cunctas perturbationes,
+quibus terra in motu suo ob actionem reliquorum planetarum est obnoxia, data opera determinabo. Ex hac autem applicatione facile
+perspicietur, quomodo per eandem Theoriam \& reliquorum planetarum omnium perturbationes, quas sibi mutuo induunt, definiri oporteat.
+
+3. Ad motum autem terræ perturbandum reliqui planetæ omnes concurrunt, singulorumque effectus secundum præcepta superiora seorsim
+investigari conveniet, quod opus pro singulis simili calculo absolvetur. Quoniam igitur terram in locum planetæ perturbati constituimus,
+littera $i$ perpetuo unitatem denotabit: atque ex tabulis solaribus pro ejus excentricitate media assumemus $k=0,0168$. Quanquam enim
+cunctis inæqualitatibus rite determinatis demum verum valorem excentricitatis mediæ $k$ definire licet, tamen in ipsa harum
+inæqualitatum investigatione valore ipsius $k$ proxime vero tuto uti poterimus, quandoquidem hic minimas aberrationes merito
+negligimus. Interim valor $k=0,0168$ tam prope ad veritatem accedere videtur, ut error nullius certe sit momenti. Habebimus igitur
+constanter $i=1$ \& $k=0,0168$, neque quicquam præterea ex terræ theoria repeti est necesse, propterea quod non tam quantitas absoluta
+ejus parametri quam ejus ratio ad parametrum cujusque alterius planetæ in computum ingreditur.
+
+4. Quicunque planetarum pro perturbante assumitur, ejus primum vim absolutam, seu rationem ejus massæ ad massam Solis nosse opportet,
+quam rationem littera $n$ indicavimus. Ex phænomenis quidem Satellitum Newtonus conclusit, si Saturnus sit planeta perturbans fore
+$n=\frac{1}{3021}$, sin autem sit Jupiter esse $n=\frac{1}{1067}$; pro reliquis autem planetis, quoniam Satellitibus destituuntur, valor
+fractionis $n$ ex phænomenis determinari ne\page[51]{101}quit. Etsi autem Mars \& Venus ratione voluminis terræ sunt minores, fortasse
+ob majorem densitatem ratione massæ non multum discrepant, foretque ergo pro illis $n=\frac{1}{170000}$, pro Marte tamen hanc fractionem
+ob celeb. Monnierii observationes notabiliter imminuere vellem, ut esset quasi $n=\frac{1}{2000000}$, nullumque est dubium, quin pro
+Mercurio hæc fractio multo minor sit accipienda forsitan $n=\frac{1}{10000000}$. Verum ex ipsa quantitate effectuum forte hæc
+accuratius definire licebit.
+
+5. Porro pro quovis planeta nosse oportet motum medium seu rationem anguli, dato tempore circa solem descripti ad motum medium solis pro
+eodem tempore. Hanc rationem littera $m$ indicavimus, unde tabulas astronomicas consulentes reperiemus
+\begin{align*}
+&\text{pro Saturno}&&m=\tfrac{2}{59}=0,0339\\
+&\text{pro Jove}&&m=\tfrac{7}{83}=0,0843\\
+&\text{pro Marte}&&m=\tfrac{42}{79}=0,5316\\
+&\text{pro Venere}&&m=\tfrac{13}{8}=1,6250\\
+&\text{pro Mercurio}&&m=\tfrac{137}{33}=4,1515
+\end{align*}
+Excentricitate horum planetarum littera $e$ indicata non erit opus, siquidem vidimus perturbationes inde pendentes tam prodire exiguas,
+ut præ reliquis facile rejici queant. Saltem in hac applicatione ejus rationem non habebimus, etiamsi in Theoria non sit neglecta;
+propterea quod ad motum apogei medium nihil plane confert.
+
+6. Cum igitur sit $m\supplied{=}\dfrac{a\surd a}{c\surd c}=\dfrac{b\surd b}{c\surd c}$ ob $a=b$, hinc reliquas expressiones, quæ in
+calculum ingrediuntur, determinare poterimus.
+\[ \text{Sic erit }\frac{bb}{cc}=\cbr m^4;\ \frac{bb}{ff}=\frac{\cbr m^4}{1+\cbr m^4};\
+\frac{cc}{ff}=\frac{1}{1+\cbr m^4}; \]
+
+\noindent\page[52]{102}hincque $\dfrac{b^3}{f^3}=\dfrac{mm}{(1+\cbr m^4)^{\text{\sic{$\frac12$}}}}$;
+$\dfrac{bbc}{f^3}=\dfrac{\cbr m^4}{(1+\cbr m^4)^{\text{\sic{$\frac12$}}}}$.\note{Both exponents should be $\frac32$, and the numbers of
+§§. 9 and 17 are computed with $\frac32$.} Tum etiam hinc elicientur valores numerorum $\mu$ \& $\vv$ supra (§. LXXVII) introductorum,
+eritque:
+\[ \mu=\frac{2bc}{ff}=\frac{2\cbr mm}{1+\cbr m^4};\ \text{\&}\quad \vv=\frac{cc-bb}{ff}=\frac{1-\cbr m^4}{1+\cbr m^4}. \]
+Ex his autem neglecta excentricitate $e$ habemus:
+\begin{align*}
+&\tfrac1{r^3}=\tfrac1{f^3}(1-\tfrac32(1-\vv)k\cs\nu)=\tfrac1{f^3}\Bigl(1-\frac{3\cbr m^4}{1+\cbr m^4}k\cs\nu\Bigr)\\
+&s=\mu(1+\vv k\cs\nu);\ ss=\mu^2(1+2\vv k\cs\nu);\\
+&s^3=\mu^3(1+3\vv k\cs\nu)\ \text{\&c.}
+\end{align*}
+atque $1-ss=\vv\vv-2\mu\mu\vv k\cs\nu$, \&
+\[ \frac{1}{1-ss}=\frac{1}{\vv^2}+\frac{2\mu\mu k\cs\nu}{\vv^3}. \]
+
+7. Jam præcipuus labor in computo litterarum $g$, $h$, $g'$, $h'$, \&c. consistet, pro quibus primum ex §. LXXII valores expressionum
+\[ P(1-ss);\ \tfrac12Q(1-ss);\ \tfrac12R(1-ss);\ \tfrac12S(1-ss)\ \text{\&c.} \]
+hincque ipsæ hæ litteræ $P$, $Q$, $R$, $S$, \&c. colligi debent. Quæ singulæ cum habituræ sint formam $A+Bk\cs\nu$, erit porro
+\begin{align*}
+g+h\,k\cs\nu&=P\,(1-\tfrac32(1-\vv)k\cs\nu)\\
+g'+h'\,k\cs\nu&=Qs(1-\tfrac32(1-\vv)k\cs\nu)\\
+g''+h''k\cs\nu&=Rs^2(1-\tfrac32(1-\vv)k\cs\nu)\\
+g'''+h'''k\cs\nu&=Ss^3(1-\tfrac32(1-\vv)k\cs\nu)\\
+&\ \text{\&c.}
+\end{align*}
+\page[52]{103}quoniam excentricitatem $e$, ac proinde numeros inde pendentes $l$, $l'$, $l''$, \&c. negligimus. Negligimus vero etiam
+terminos quadratum $k^2$ ejusque altiores potestates involventes, unde calculus in numeris satis expedite absolvi poterit. Atque hoc
+modo omnia elementa, quæ ad perturbationes motus in orbita inveniendas spectant, erunt cognita.
+
+8. Denique vero quod ad variationem plani orbitæ attinet id pro quovis planeta perturbante ad planum ejus orbitæ, quæ saltem ad tempus
+ut fixa spectatur, est relatum. Ex tabulis autem Astronomicis colligimus pro An. 1750.
+
+\begin{center}\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|l|r@{,\ }r@{,\ }r@{,\ }r@{,}|r@{,\ }r@{,\ }r|}
+\multicolumn{1}{|c|}{\small Si orbita terræ referatur ad}&\multicolumn{4}{c|}{\small Esse longitudinem nodi}&
+\multicolumn{3}{c|}{\small Inclinationem}\\
+\multicolumn{1}{|c|}{}&\multicolumn{4}{c|}{\small ascendentis}&\multicolumn{3}{c|}{\small orbitæ}\\[3pt]
+Orbitam Saturni&$9^s$&$21°$&$20'$&\multicolumn{1}{r|}{$6''$}&$2°$&$30'$&$10''$\\
+Orbitam Jovis&9&8&15&50&1&19&10\\
+Orbitam Martis&7&17&56&22&1&51&0\\
+Orbitam Veneris&8&14&23&43&3&23&20\\
+Orbitam Mercurii&7&18&29&0&6&59&20
+\end{tabular}
+\end{center}
+
+\noindent His igitur notatis perturbationes, quas quilibet planeta in motu \sic{terra}\note{Read «terræ».} producit, per calculum
+numericum investigemus, unde quantum Theoria cum veritate consentiat, facile erit judicare.
+
+\page[53]{104}\begin{center}{\Large I.}\\[4pt]{\large\itshape Investigatio inæqualitatum motus Terræ ab actione Saturni
+oriundarum.}\end{center}
+
+9. PRIMUM igitur Saturnus locum teneat planetæ perturbantis, atque ut vidimus pro eo habemus
+\[ n=\tfrac{1}{3021}\ \text{\&}\ m=0,0339, \]
+\& quantitates hinc derivatas cum suis logarithmis:
+\begin{align*}
+&\tfrac{bb}{cc}=0,01097&&l\tfrac{bb}{cc}=8,040266\\
+&\tfrac{b^3}{f^3}=\text{\sic{$0,00114$}}&&l\tfrac{b^3}{f^3}=\text{\sic{$7,055293$}}\\
+&\tfrac{bbc}{f^3}=0,01079&&l\tfrac{bbc}{f^3}=8,033159
+\end{align*}
+\begin{align*}
+&\mu=0,2072;&&l\mu=9,316425;&&\mu\vv=0,2027\\
+&\mu^2=0,0429;&&l\mu^2=8,632850;&&\mu^2\vv=0,0420\\
+&\mu^3=0,0089;&&l\mu^3=7,949275;&&\mu^3\vv=0,0087\\
+&\mu^4=0,0018;&&l\mu^4=7,265700;&&\mu^4\vv=0,0018\\
+&\vv=0,9783;&&l\vv=9,990465;&&1-\vv=0,0217\\
+&\tfrac{1}{\vv\vv}=1,0449;&&l\tfrac{1}{\vv\vv}=0,019070;&&\tfrac{\mu\mu}{\vv^3}=0,0459
+\end{align*}
+
+10. Ex\note{The logarithm of $\frac{b^3}{f^3}$ should be $7,053291$, and the number $0,00113$: it is one and a half times that of
+$\frac{bb}{ff}$, which is $8,035527$. The slip, Euler's own, passes into §. 12, where the yearly advance of the aphelion should be
+$0,377''$ and not $0,370''$.} his valoribus formabimus sequentes
+\begin{align*}
+\tfrac{f^3}{r^3}&=1-\tfrac32(1-\vv)k\cs\nu=1-0,0326\,k\cs\nu\\
+s&=0,2072+0,2027\,k\cs\nu\\
+s^2&=0,0429+0,0840\,k\cs\nu\\
+s^3&=0,0089+0,0261\,k\cs\nu\\
+s^4&=0,0018+0,0071\,k\cs\nu\\
+s^5&=0,0003+0,0017\,k\cs\nu\\
+s^6&=0,0001+0,0003\,k\cs\nu
+\end{align*}
+\page[53]{105}Tum\note{More exactly $s^4=0,0018+0,0072$, $s^5=0,0004+0,0019$, $s^6=0,0001+0,0005$ (with $k\cs\nu$ in the second terms).}
+vero $\frac{1}{1-ss}=1,0449+0,0918\,k\cs\nu$, unde valores $P(1-ss)$; $\frac12Q(1-ss)$; $\frac12R(1-ss)$, \&c. colliguntur
+\begin{align*}
+P(1-ss)&=0,99729-0,00535\,k\cs\nu\\
+\tfrac12Q(1-ss)&=0,75307+0,00609\,k\cs\nu\\
+\tfrac12R(1-ss)&=0,47518+0,01283\,k\cs\nu\\
+\tfrac12S(1-ss)&=0,28004+0,01326\,k\cs\nu
+\end{align*}
+
+11. Ex his deducitur:
+\begin{align*}
+&P=1,0421+0,0859\,k\cs\nu;&&\text{hinc}\\
+&Q=\text{\sic{$1,5746$}}+0,1512\,k\cs\nu;&&Qs=0,3257+0,3500\,k\cs\nu\\
+&R=0,9930+0,1140\,k\cs\nu;&&Rs^2=0,0425+0,0877\,k\cs\nu\\
+&S=0,5852+0,0790\,k\cs\nu;&&Ss^3=0,0052+0,0161\,k\cs\nu
+\end{align*}
+multiplicentur\note{$2\cdot0,75307\cdot1,0449$ gives $Q=1,5738$, not $1,5746$; the exact values are $Q=1,5737$,
+$Qs=0,3261+0,3503\,k\cs\nu$, $Rs^2=0,0426+0,0883\,k\cs\nu$, whence $g'=0,3261$, $h'=0,3397$, $h''=0,0869$ below.} jam hæ formulæ per
+$1-0,0326\,k\cs\nu$, indeque pro litteris $g$, $h$, $g'$, $h'$, $g''$, $h''$, \&c. sequentes obtinebuntur valores:
+\begin{align*}
+&g=1,0421;&&h=0,0519\\
+&g'=0,3257;&&h'=0,3394\\
+&g''=0,0425;&&h''=0,0863\\
+&g'''=0,0052;&&h'''=0,0159\\
+&\qquad\text{\&c.}
+\end{align*}
+qui per se tantopere decrescunt, ut circa convergentiam seriei in quam supra terminum $\frac{1}{z^3}$ transformavimus nullum dubium
+superesse possit.
+
+12. His valoribus inventis inquiramus primo in motum aphelii terræ, quatenus ab actione Saturni afficitur, \& quoniam per (101) tempore
+quo Sol motu medio conficit angulum $\omega$, aphelium terræ respectu stellarum fixarum promovetur per spatiolum
+$\dfrac{nbbc}{4f^3}(2g'+h')\omega-\dfrac{nb^3}{2f^3}(3g+h)\omega$, ob
+
+\noindent\page[54]{106}\vspace{-.8\baselineskip}
+\begin{align*}
+&\frac{bbc}{4f^3}=0,002698;\quad 2g'+h'=0,9908,\ \text{erit}\\
+&\frac{bbc}{4f^3}(2g'+h')=0,002673;\\
+&\frac{b^3}{2f^3}=0,000570;\quad 3g+h=3,1782,\ \text{erit}\\
+&\frac{b^3}{2f^3}(3g+h)=0,001811.
+\end{align*}
+Hinc isto tempore aphelium proferetur per spatium
+\[ 0,000862\,n\omega=\frac{0,000862\,\omega}{3021},\ \text{ob}\ n=\frac{1}{3021}. \]
+Tempore ergo unius anni, quo $\omega=360°=1296000''$, aphelium terræ à Saturno propellitur per spatium $=0,370''=22'''$, ideoque tempore
+100 annorum per spatium $=37''$, si ergo terra tantum à Saturno perturbaretur, aphelium respectu stellarum fixarum promoveretur:
+\begin{align*}
+&\text{Tempore unius anni per spatium}&&22''',\\
+&\text{Tempore 100 annorum per spatium}&&37''.
+\end{align*}
+
+13. Hinc ad quodvis tempus longitudo media aphelii terræ innotescit, quæ autem porro per inæqualitates periodicas corrigi debet. Pendent
+autem eæ à duobus angulis $\eta$ \& $\nu$, quorum ille $\eta$ habetur si longitudo Saturni $\theta$ à longitudine terræ $\varphi$
+subtrahatur, hic vero $\nu$ denotat anomaliam terræ veram. Cum igitur sit $\frac{bb}{2cc}=0,005485$; \& $m=0,0339$, hinc
+$2i-m=1,9661$; $i-2m=0,9322$, \& $3i-2m=2,9322$, ob $n=\frac{1}{3021}$ \& $k\supplied{=}0,0168$, formula pro motu aphelii (§. CI) inventa
+ad angulos reducta dabit:
+\begin{align*}
+&\text{Longitudo Aphelii vera}=\text{Longitudini aphelii mediæ}\\
+&\qquad{}+1973''\sn(\eta-\nu)+11''\sn(\eta+\nu)\\
+&{}-5''\sn\nu+22\sn(\eta-\nu)-\tfrac12\sn(\eta+\nu)
+\end{align*}
+
+\noindent\page[54]{107}\vspace{-1.5\baselineskip}
+\begin{align*}
+&{}+7\sn\nu-2010\sn(\eta-\nu)-11\sn(\eta+\nu)\\
+&\qquad{}+12''\sn(2\eta-\nu)-1''\sn(2\eta+\nu);
+\end{align*}
+unde patet has inæqualitates tantum non se mutuo destruere dum eæ reducuntur ad
+\[ {}+2''\sn\nu-15''\sn(\eta-\nu)+12''\sn(2\eta-\nu) \]
+quare dum nunquam ad dimidium minutum assurgunt, tuto negligi possunt; ita ut sufficiat effectum in motu aphelii medio notasse.
+
+14. Variationes, quæ ab actione Saturni excentricitati \& parametro inducuntur, tam sunt exiguæ ut omnino sentiri nequeant. Neque vero
+etiam has inæqualitates evolvisse est opus, cum quoniam sunt minimæ, supra (§. CXXIII) effectum inde in locum terræ redundantem
+expresserimus, sumta scilicet æquatione, quæ secundum tabulas ordinarias anomaliæ mediæ convenit, quæ sit $=\pm\text{\textit{Æ}}$, \&
+posita longitudine terræ media $=\zeta$, vidimus fore longitudinem ejus veram
+\[ \varphi=\zeta\pm\text{\textit{Æ}}+nB'\sn\eta+nC'\sn2\eta. \]
+Ibidem autem valores litterarum $B'$ \& $C'$ dedimus, ex quibus hos coëfficientes in minutis secundis colligimus:
+\[ nB'=-\tfrac12'',\ \text{\&}\ nC'=0; \]
+unde patet longitudinem terræ regulis ordinariis computatam nullam sensibilem alterationem ab actione Saturni pati, cum ea vix dimidio
+minuto secundo mutari possit. Pro orbita igitur terræ nil aliud relinquitur, nisi exigua illa aphelii terræ promotio, cujus effectus
+post integrum seculum demum ad $37''$ exsurgit.
+
+15. Tantum ergo superest, ut in mutationem plani, in quo orbita terræ versatur, inquiramus; à Saturno autem linea nodorum, seu
+intersectio orbitarum terræ \& Saturni contra signorum ordinem removebitur tem\page[55]{108}pore quo sol motu medio angulum $\omega$
+absolvit per spatiolum $=\dfrac{nbbc}{4f^3}\cdot g'\omega=\dfrac{\omega}{3438000}$. Hinc ergo singulis annis linea nodorum super orbita
+Saturni regredietur per $0,377''$, seu $22'''$, sæculo autem elapso hic motus erit quasi $38''$. Inæqualitates periodicas, quibus locus
+nodi afficitur, quia nullius plane sunt momenti, hic non evolvo, multoque minus eas, quibus in genere inclinatio turbari est inventa:
+illæ enim nunquam ad minutum secundum, hæ vero ne ad tertium quidem assurgere reperientur. Si ergo terra à solo Saturno
+\sic{perturbantur},\note{Read «perturbaretur», as in §. 12.} linea nodorum terræ super orbita Saturni retromoveretur
+\begin{align*}
+&\text{Tempore unius anni per spatium}&&22''',\\
+&\text{Tempore unius seculi per spatium}&&38'',
+\end{align*}
+qui ergo motus motui aphelii proxime est æqualis.\note{With exact coefficients the two are equal, both $0,37749''$ a year; the
+difference in the text comes from the slip in $\frac{b^3}{f^3}$, §. 9.}
+
+16. Phænomena, quæ hinc in latitudinem stellarum fixarum fluunt, ita se habebunt. Cum sit inclinatio orbitæ terræ ad orbitam Saturni
+$\lambda=2°, 30', 10''$, erit pro tempore unius anni $\frac{nbbc}{4f^3}g'\cdot\omega\sn\lambda=0,0164''$: Hinc stellarum fixarum, quarum
+longitudo est $9^s, 21°$, vel $3^s, 21°$, latitudo tempore unius anni mutabitur fere uno minuto tertio. Seculo autem elapso, mutatio
+latitudinis ita se habebit:
+\begin{align*}
+&\qquad\text{Si longitudo stellæ sit }9^s, 21°\text{ circiter}\\
+&\text{ejus latitudo }\two{decrescit}{crescit}\ 1'', 38'''\text{ si latitudo fuerit }\two{borealis}{australis}\\
+&\qquad\text{At si longitudo stellæ sit }3^s, 21°\text{ circiter}\\
+&\text{ejus latitudo }\two{crescit}{decrescit}\ 1'', 38'''\text{ si latitudo fuerit }\two{borealis}{australis}
+\end{align*}
+Hujusmodi ergo stellarum fixarum latitudo intervallo decem seculorum mutari potuit $16'', 24'''$, idque ob solam actionem Saturni.
+
+\page[55]{109}\begin{center}{\Large II.}\\[4pt]{\large\itshape Investigatio inæqualitatum Terræ ab actione Jovis oriundarum.}\end{center}
+
+17. COLLOCATO jam Jove in locum planetæ perturbantis habebimus
+\[ n=\tfrac{1}{1067},\ \text{\&}\ m=0,0843; \]
+indeque quantitates derivatas cum logarithmis subscriptis
+\[ \begin{array}{rrr}
+\frac{bb}{cc}=0,036964;&\frac{b^3}{f^3}=0,006730;&\frac{bbc}{f^3}=0,035004\\[2pt]
+8,567770;&7,828010;&8,544124\phantom{;}
+\end{array} \]
+Porro erit $\mu=0,37081$ \& $\vv=\text{\sic{$0,97871$}}$,\note{Read $0,92871$, the value with which $s$, $s^2$, \&c. are computed.} hincque
+\[ \begin{array}{r@{}r@{}l}
+s={}&0,37081&{}+0,34437\,k\cs\nu;\\
+&9,569151&\phantom{{}+{}}9,537029\\
+s^2={}&0,13750&{}+0,25539\,k\cs\nu;\\
+&\text{\sic{$6$}},138302&\phantom{{}+{}}9,407210\\
+s^3={}&0,05099&{}+0,14206\,k\cs\nu;\\
+&8,707453&\phantom{{}+{}}9,152452\\
+s^4={}&0,01891&{}+0,07023\,k\cs\nu;\\
+&8,276604&\phantom{{}+{}}8,846542\\
+s^5={}&0,00701&{}+0,03255\,k\cs\nu;\\
+&7,845755&\phantom{{}+{}}8,512603\\
+s^6={}&0,00260&{}+0,01449\,k\cs\nu;\\
+&7,414906&\phantom{{}+{}}8,160935\\
+s^7={}&0,00096&{}+0,00627\,k\cs\nu;\\
+&6,98\text{\sic{$5$}}057&\phantom{{}+{}}7,797033
+\end{array} \]
+
+\noindent\page[56]{110}\vspace{-1.5\baselineskip}
+\[ \begin{array}{r@{}r@{}l}
+s^8={}&0,00036&{}+0,00266\,k\cs\nu;\\
+&6,553208&\phantom{{}+{}}7,424176\\
+s^9={}&0,00013&{}+0,00111\,k\cs\nu;\\
+&6,122359&\phantom{{}+{}}7,044479\\
+s^{10}={}&0,00005&{}+0,00046\,k\cs\nu;\\
+&5,691510&\phantom{{}+{}}6,659388\\
+\tfrac{1}{1-ss}={}&1,15943&{}+0,34332\,k\cs\nu;\\
+&0,064244&\phantom{{}+{}}9,535698\\
+\tfrac{f^3}{r^3}={}&1&{}-0,10694\,k\cs\nu;\\
+&&\phantom{{}-{}}9,029140
+\end{array} \]
+
+18. Ex\note{On p.~109 the logarithm under $s^2$ should be $9,138302$, twice $9,569151$, and that under $s^7$ $6,984057$, seven times it.}
+his jam calculo secundum (§. LXXII) subducto invenitur
+\[ \begin{array}{r@{}r@{}l}
+P\ \,(1-ss)={}&0,991111&{}-0,017094\,k\cs\nu;\\
+&9,996122&\phantom{{}-{}}8,232844\\
+Qs(1-ss)={}&0,563774&{}+0,538394\,k\cs\nu;\\
+&9,751105&\phantom{{}+{}}9,731100\\
+Rs^2(1-ss)={}&0,134856&{}+0,262368\,k\cs\nu;\\
+&9,129870&\phantom{{}+{}}9,418910\\
+Ss^3(1-ss)={}&0,030176&{}+0,088736\,k\cs\nu;\\
+&8,479\text{\sic{518}}&\phantom{{}+{}}8,948100
+\end{array} \]
+hasque\note{The logarithm of $0,030176$ is $8,479662$; the $5$ of the last group is damaged in the scan.} formulas primum per
+$\frac{1}{1-ss}$ deinde per $\frac{f^3}{r^3}$ multiplicari oportet, hoc est conjunctim per
+\[ \begin{array}{rl}
+1,15943&{}+0,21933\,k\cs\nu;\\
+0,064244&\phantom{{}+{}}9,341098
+\end{array} \]
+unde prodeant formæ $g+h\,k\cs\nu$. Facta igitur multiplicatione reperietur:
+\begin{align*}
+&g=1,14912;&&h=0,19756;\\
+&g'=0,65366;&&h'=0,74788;\\
+&g''=0,15636;&&h''=0,33378;\\
+&g'''=0,03498;&&h'''=0,10950;
+\end{align*}
+
+\page[56]{111}19. Hinc pro motu aphelii terræ medio erit
+\begin{align*}
+&2g'+h'=2,05520;\quad 3g+h=3,64492\\
+&\tfrac{bbc}{4f^3}(2g'+h')=0,017985;\quad \tfrac{b^3}{2f^3}(3g+h)=0,012265;
+\end{align*}
+unde tempore, quo sol motu medio angulum $\omega$ conficit, aphelium terræ promovetur per spatium
+\[ 0,005720\,n\omega=\frac{\omega}{186538},\ \text{ob}\ n=\frac{1}{1067}. \]
+Ponamus jam $\omega=360°=1296000''$, ut obtineamus aphelii motum annuum, qui prodibit $=6'',95=6'', 57'''$; \& motus
+\sic{seculalaris}\note{Read «secularis».} $=695''=11', 35''$. Quare si terra tantum à Jove perturbaretur, aphelium ejus respectu
+stellarum fixarum promoveretur
+\begin{align*}
+&\text{Tempore unius anni per spatium}&&6'', 57''',\\
+&\text{Tempore centum annorum per spatium}&&11', 35'',
+\end{align*}
+Saturnus igitur \& Jupiter conjunctim imprimunt aphelio terræ motum annuum $7'', 19'''$. Revera autem quotannis promoveri observatur per
+spatium $11''$ circiter.
+
+20. Omissis mutationibus, quæ excentricitatem \& parametrum afficiunt, quæramus statim correctionem, quam locus terræ in orbita exigit,
+ac pro coëfficientibus $B'$ \& $C'$ (§. CXXIII) obtinemus valores sequentes:
+\[ B'=-0,03650;\ C'=+0,01381. \]
+Quare si $\eta$ jam denotet angulum, qui oritur, si longitudo Jovis à longitudine terræ subtrahatur, longitudo terræ per tabulas solito
+more \sic{computatas}\note{Read «computata».} sequentem correctionem recipere debet:
+\[ -7'',06\sn\eta+2'',67\sn2\eta; \]
+quæ ergo nunquam ad decem minuta secunda exsurgere potest. Verumtamen hæ correctiones maximi sunt momenti, quandoquidem Theoria motus
+solis jam ad tantam perfectionem est perducta, ut in calculo vix unum minutum secundum negligere fas sit. Deinde cum Luna
+\page[57]{112}\sic{fore}\note{Read «fere».} tantumdem motum terræ perturbare sit inventa, neuter effectus per observationes rite comprobari
+potest, nisi utriusque vera quantitas per Theoriam sit explorata.
+
+21. Motus lineæ nodorum motui aphelii tam exacte æqualis deprehenditur, ut differentia vix ad partes millionesimas ascendat, discrimen
+autem in hoc versatur, quod aphelium secundum signorum ordinem progreditur, dum nodi motum retrogradum tenent. Motus igitur hujus lineæ
+nodorum ita est comparatus ut retrogrediatur
+\begin{align*}
+&\text{Tempore unius anni per spatium}&&6'', 57''',\\
+&\text{Tempore 100 annorum per spatium}&&11', 35''.
+\end{align*}
+Vicissim ergo linea nodorum orbitæ Jovis ad eclipticam relatæ tanto motu retrogredietur, quatenus ipsa terra actioni Jovis est subjecta:
+qui effectus probe distingui debet ab eo, quem reliqui planetæ actione sua immediate in Jovem exerunt, unde peculiaris lineæ nodorum
+Jovis motus oritur non pendens à mobilitate plani eclipticæ. Ex quo intelligitur motum observatum nodorum cujusque planetæ esse effectum
+mixtum partim ex mobilitate ejus propriæ orbitæ partim vero ex mobilitate ipsius eclipticæ oriundum, qui propterea modo magis rationalis
+definietur, si orbitæ planetarum non cum plano eclipticæ, utpote mobili, verum cum plano respectu stellarum fixo, veluti forsitan cum
+plano æquatoris solis comparentur.
+
+22. Seorsim autem hæc mobilitas orbitæ terræ ab actione Jovis profecta sentiri debet in latitudine stellarum fixarum, quæ inde
+variabilis reddetur. Maximam vero mutationem subibunt eæ stellæ fixæ, quarum longitudo in nodos orbitæ Jovis incidit, \& quæ est vel
+$9^s, 8°$, vel $3^s, 8°$; hæcque maxima mutatio ob inclinationem orbitæ Jovis $=1°, 19'\ 10''$ singulis annis valebit
+\page[57]{113}$0'',16=9'''$, singulisque seculis $16''$; quæ propterea elapso quovis seculo ita se habebit:
+\begin{align*}
+&\qquad\text{Si longitudo stellæ sit }9^s, 8°\\
+&\text{ejus latitudo }\two{decrescit}{crescit}\ 16''\text{ si latitudo fuerit }\two{borealis}{australis}\\
+&\qquad\text{At si longitudo stellæ sit }3^s, 8°\\
+&\text{ejus latitudo }\two{crescit}{decrescit}\ 16''\text{ si latitudo fuerit }\two{borealis}{australis}
+\end{align*}
+pro reliquis stellis fixis hæc mutatio secularis in latitudine diminui debet in ratione sinus totius ad cosinum differentiæ longitudinis
+stellæ ab his duobus limitibus.\note{Here the scan ends, though the text does not: p.~113 is the first page of the gathering P, the
+influence of Mars, Venus and Mercury announced in §§. 3–5 and 8 has yet to come, and Eneström gives the work 138 pages with a plate. See the
+header.}
+
+\end{document}
