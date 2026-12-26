@@ -87,7 +87,7 @@
 | [89](transcripts/E089/E089.tex) | De relaxatione motus planetarum | Opuscula varii argumenti 1 (1746) | 245–276 | Claude, 2026-12-24 | 18 | 3 |
 | [90](transcripts/E090/E090.tex) | Enodatio quaestionis utrum materiae facultas cogitandi tribui possit necne | Opuscula varii argumenti 1 (1746) | 277–286 | Claude, 2026-12-22 | 0 | 1 |
 | [91](transcripts/E091/E091.tex) | Recherches physiques sur la nature des moindres parties de la matière | Opuscula varii argumenti 1 (1746) | 287–300 | Claude, 2026-12-22 | 5 | 9 |
-| [92](transcripts/E092/E092.tex) | Défense de la révélation contre les objections des esprits-forts (French translation of: Rettung der Göttlichen Offenbahrung gegen die Einwürfe der Freygeister) | French translation, Paris, Le Clere, 1805 (German original: Berlin 1747) | 1–38 | Claude, 2026-12-26 | 2 | 3 |
+| [92](transcripts/E092/E092-de.tex) | Rettung der Göttlichen Offenbahrung gegen die Einwürfe der Freygeister ([French translation of 1805](transcripts/E092/E092.tex)) | Berlin: Haude und Spener (1747) | 1–46 | Claude, 2026-12-26 | 7 | 0 |
 | [93](transcripts/E093/E093.tex) | Disquisitio de bilancibus | Comm. Acad. Petrop. 10 (1747) | 3–18 | Claude, 2026-12-22 | 7 | 0 |
 | [94](transcripts/E094/E094.tex) | De motu cymbarum remis propulsarum in fluviis | Commentarii academiae scientiarum Petropolitanae 10 (1747) | 22–39 | Claude (API), 2026-12-22 | 9 | 1 |
 | [95](transcripts/E095/E095.tex) | De aequationibus differentialibus, quae certis tantum casibus integrationem admittunt | Comm. Acad. Petrop. 10 (1747) | 40–55 | Opus 5.6, 2026-12-22 | 15 | 3 |
@@ -464,6 +464,7 @@
 | [470](transcripts/E470/E470.tex) | Explicatio motus oscillatorii mirabilis in libra maiore observati | Novi Comm. Acad. Petrop. 19 (1775) | 325–339 | Claude (API), 2026-12-22 | 8 | 13 |
 | [471](transcripts/E471/E471.tex) | De motu turbinatorio chordarum musicarum; ubi simul universa theoria tam aequilibrii quam motus corporum flexibilium simulque etiam elasticorum breviter explicatur | Novi Comm. Acad. Petrop. 19 (1775) | 340–370 | Claude, 2026-12-24 | 22 | 21 |
 | [472](transcripts/E472/E472.tex) | Commentatio hypothetica de periculo, a nimia cometae appropinquatione metuendo | Novi Comm. Acad. Petrop. 19 (1775) | 499–548 | Claude, 2026-12-24 | 70 | 21 |
+| [473](transcripts/E473/E473.tex) | Éclaircissemens sur les établissemens publics en faveur tant des veuves que des morts (calculated by N. Fuss) | St. Petersburg: Imprimerie de l'Académie Impériale des Sciences (1776) | 1–72 | Claude, 2026-12-26 | 45 | 1 |
 | [474](transcripts/E474/E474.tex) | Solutio quorundam problematum Diophanteorum | Novi Comm. Acad. Petrop. 20 (1776) | 48–58 | Claude (API), 2026-12-22 | 16 | 9 |
 | [475](transcripts/E475/E475.tex) | Speculationes analyticae |  | 59–79 | Claude (API), 2026-12-22 | 20 | 19 |
 | [476](transcripts/E476/E476.tex) | Observationes circa novum et singulare progressionum genus | Novi commentarii academiae scientiarum Petropolitanae 20 (1776) | 123–139 | Claude (API), 2026-12-22 | 8 | 3 |
