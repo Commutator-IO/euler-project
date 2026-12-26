@@ -6,7 +6,7 @@ import { PROOFS, num, read, short } from '../lib/data.ts';
 import { treemap } from '../lib/treemap.ts';
 
 type File = { path: string; dir: string; e: string | null; title: string; lines: number; proves: string | null; decls: [string, string][] };
-type Article = { e: string[]; title: string; what: string; hexagon: string };
+type Article = { e: string[]; title: string; what: string; hexagon?: string; draft?: string };
 const FILES = (lean.files as unknown as File[]).filter((f) => f.path !== 'Euler/Attr.lean');
 const KINDS = [{ t: 'Theorems and lemmas', c: '#257de0', of: ['theorem', 'lemma'] }, { t: 'Definitions', c: '#f47230', of: ['def', 'abbrev'] }, { t: 'Structures, classes, instances', c: '#00b894', of: ['structure', 'inductive', 'class', 'instance'] }];
 const kind = (k: string) => KINDS.findIndex((x) => x.of.includes(k));
@@ -72,9 +72,10 @@ function Group({ title, l }: { title: string; l: Article[] }) {
   return (
     <section className="mb-12"><h2 className="titre mb-3 text-[24px]">{title}</h2>
       <ul className="grid gap-4 md:grid-cols-2">{l.map((a) => (
-        <li key={a.hexagon} className="card flex flex-col p-5">
+        <li key={a.title} className="card flex flex-col p-5">
           <p className="titre text-[18px] leading-snug">{a.title}</p><p className="mt-2 flex-1 text-[14.5px] leading-relaxed text-ink-600">{a.what}</p>
-          <p className="mt-3 flex flex-wrap gap-2 text-[13px]"><a className="rounded-full border border-brand-200 bg-brand-50 px-3 py-0.5 font-medium text-brand-700 hover:border-brand-400" href={`https://hexagonmath.org/${a.hexagon}`}>Hexagon {a.hexagon} ↗</a>
+          <p className="mt-3 flex flex-wrap gap-2 text-[13px]">{a.hexagon ? <a className="rounded-full border border-brand-200 bg-brand-50 px-3 py-0.5 font-medium text-brand-700 hover:border-brand-400" href={`https://hexagonmath.org/${a.hexagon}`}>Hexagon {a.hexagon} ↗</a>
+              : <a className="rounded-full border border-dashed border-ink-300 px-3 py-0.5 font-medium text-ink-700 hover:border-brand-400" href={`https://github.com/Commutator-IO/euler-project/blob/main/${a.draft}`}>Draft, not submitted ↗</a>}
             {a.e.map((e) => <a key={e} className="rounded-full border border-ink-200 px-3 py-0.5 font-medium text-ink-700 hover:border-brand-400" href={read(e)}>Read {short(e)}</a>)}
             {a.e.map((e) => FILES.find((f) => f.e === e)).filter((f) => !!f).map((f) => <a key={f.path} className="rounded-full border border-relu-200 bg-relu-50 px-3 py-0.5 font-medium text-relu-700" href={`${PROOFS}/blob/main/${f.path}`}>Lean ↗</a>)}</p>
         </li>))}</ul>

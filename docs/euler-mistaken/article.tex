@@ -1,0 +1,112 @@
+% When Euler is wrong: a classification of the errors met in the transcriptions, with Lean proofs.
+% pdfLaTeX. Compile: tectonic -X compile article.tex.
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amssymb,mathtools,booktabs,tabularx,array}
+\usepackage[margin=2.7cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\q}[1]{\guillemotleft\,#1\,\guillemotright}
+\newcommand{\la}[1]{\emph{#1}}
+\newcommand{\leancommit}{b43788d}
+\newcommand{\lean}[2]{\href{https://github.com/Commutator-IO/EulerArchivesProofs/blob/\leancommit/Euler/#1.lean}{#2}}
+\newcommand{\E}[1]{\href{https://scholarlycommons.pacific.edu/euler-works/#1/}{E#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+
+\title[When Euler is wrong]{When Euler is wrong: a classification of errors, with proofs}
+\author{Michel Hua}
+\address{Independent researcher, Paris, France}
+\thanks{ORCID 0009-0002-8304-0683. This text, the transcriptions it reads and the Lean proofs it cites were written by Claude (Anthropic) under the author's direction.}
+\date{26 December 2026}
+\subjclass[2020]{01A50; 03B35, 00A35}
+\keywords{Euler, history of mathematics, errors, counterexamples, formal proof, Lean}
+
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{abstract}
+While some eight hundred works of Euler were transcribed from the original printings, statements and numbers that looked doubtful were tested. The list now has 376 entries in 243 works: 172 statements that are false as printed, 30 where a case or a term is missing, and 174 slips. For 104 of them a proof in Lean 4 establishes that the page does not hold; the others were recomputed only. We use the proved ones to ask how Euler goes wrong when he does. Seven kinds of error cover most of the false statements: a rule drawn from too few cases, a small case forgotten, a converse taken for granted, a hypothesis not said, a series or fraction used where it does not converge, a solution lost, and a least value taken for a greatest or for the only one. Most of the examples are not at the centre of the papers they come from, and several were known before.
+\end{abstract}
+\maketitle
+
+\section{The list and what it is worth}
+
+Euler wrote so much, and so fast, that errors are to be expected, and many are known. Sandifer gave them a column \cite{sandifer}. Zubkov reviewed Euler's combinatorial problems \cite{zubkov}. Rivin ran an automatic system over a large set of papers and reports errors in seven translated works of Euler, with the remark that a complete analysis of the corpus would warrant a separate study \cite{rivin}. What follows is a step in that direction, with one difference of method: the examples used in the argument have been proved.
+
+The material comes from the notes made during the transcription of the works \cite{project}. Whenever a formula, a number or a statement looked wrong it was tested, and what remained went into a public list. Three things must be said about it.
+
+\begin{enumerate}
+\item It is no sample. Doubtful places were looked for, and sound ones were not counted. No rate of error can be drawn from it.
+\item A page that is wrong is not always Euler wrong. A slip may be the printer's or an assistant's. In what follows a statement is called Euler's when he argues from it, repeats it, or uses it further.
+\item The transcriptions have not been checked by a human reader in full. The proofs concern the statement written in the Lean file; that this is what the page says is a matter of reading, for which the page is given.
+\end{enumerate}
+
+The proofs are in a public library \cite{lean} built on mathlib \cite{mathlib}. Each link below leads to the file that contains the counterexample. For the 272 entries without a proof, the recomputation was done by the program that found them, and we did a second computation for some forty, which all came out.
+
+\section{Seven ways of being wrong}
+
+\subsection{A rule drawn from too few cases}
+Euler taught that observation has a use in pure mathematics, and warned of its danger in the same paper (\E{256}, 1761). The danger is real. In a letter to Lagrange (\E{822}, p.~573) he states that if a prime $\alpha$ is of the form $mxx+nyy$, so are all the primes $\alpha\pm4mnp$. For $xx+11yy$ the prime $47=6^2+11$ is of the form, and $179=47+3\cdot44$ is not (\lean{NumberTheory/E822}{\texttt{E822}}). In \E{279} (p.~39) a criterion for the primes $bb-\alpha aa$ fails for $101$ when $\alpha=79$ (\lean{NumberTheory/E279}{\texttt{E279}}). In \E{427} a rule is to exclude ratios for which a problem has no solution; it excludes some, like $4:3$, for which there is one (\lean{NumberTheory/E427}{\texttt{E427}}).
+
+The best known example is of this kind. From the orders $2$ and $6$ Euler concluded that no square of officers exists for $6$, $10$, $14$ and so on (\E{530}, p.~226), saying that he had no proof. Bose, Shrikhande and Parker refuted it for every order above $6$ \cite{bsp}; a square of order ten is in \lean{Combinatorics/E530}{\texttt{E530}}. Likewise a closed knight's tour on a board of three by ten, said not to exist (\E{309}, p.~336), does \cite{zubkov} (\lean{Combinatorics/E309}{\texttt{E309}}).
+
+In this kind Euler often says that the proof is wanting. The error is then a conjecture that failed, and it would be unfair to count it with the others.
+
+\subsection{A small case forgotten}
+Here the proof is right in general and has a hole at the edge. The theorem of \E{445} (p.~64) on three squares prime to a prime $N$ is true from $N=7$ on, and false for $2$, $3$ and $5$ (\lean{NumberTheory/E445}{\texttt{E445}}). The divisors of $pp+3qq$ in \E{449} (p.~122) are described correctly if odd; the even $14$ is an exception (\lean{NumberTheory/E449}{\texttt{E449}}). In \E{98} (p.~144) a deduction overlooks that a number can be zero (\lean{NumberTheory/E098}{\texttt{E98}}).
+
+The recomputed part of the list has many like it: the prime $2$, equal numbers, $n=9$, two numbers with a common factor, a parameter that makes a divisor vanish. They cost a word in the statement and change nothing in the result.
+
+\subsection{A converse taken for granted}
+In \E{285} (p.~181) two converses of a true statement are asserted, and $V=xx$, $V=yy$ refute them (\lean{Analysis/E285}{\texttt{E285}}). In \E{792} (p.~551) a condition for $7$ to be the residue of a cube is necessary and is taken as sufficient, and fails for $13$ (\lean{NumberTheory/E792}{\texttt{E792}}). In \E{819} (p.~504) the same happens with a condition for the three roots of a cubic to be rational (\lean{NumberTheory/E819}{\texttt{E819}}).
+
+\subsection{A hypothesis not said}
+In the \la{Scientia navalis} (\E{110}, p.~121) a floating body that is stable about two horizontal axes at right angles is said to be stable about all. The axes must be the principal ones, as Euler himself adds later in the book (\lean{Analysis/E110}{\texttt{E110}}). In \E{346} (p.~33) it is said to be plain that in every closed curve the arcs of amplitude $360^\circ$ have the same length; a curve that turns twice does not obey (\lean{Geometry/E346}{\texttt{E346}}). In \E{228} (p.~20) a sum of two squares that has a divisor which is not such a sum is said to be divisible by the square of that divisor. For a prime divisor this is true, but $45$ is divisible by $15$ and not by $225$ (\lean{NumberTheory/E228}{\texttt{E228}}).
+
+\subsection{Convergence}
+Euler's freedom with divergent series is often mentioned as his weak point. It gives few of the entries, and we have left out the formal sums that he presents as such. What remains is a small group on continued fractions. In \E{522} one that should give an integral converges to something else when $\beta>\alpha$ (\lean{Analysis/E522}{\texttt{E522}}); in \E{553} two that are called equal have in general different values (\lean{Analysis/E553}{\texttt{E553}}); in \E{594} a fraction whose terms are all positive receives a negative value (\lean{Analysis/E594}{\texttt{E594}}). In \E{450} (p.~167) the region where an approximation to a logarithm is good is given too large (\lean{Analysis/E450}{\texttt{E450}}).
+
+\subsection{A solution lost}
+A division, a root taken with one sign, or a choice that looks harmless makes solutions disappear. The sounds of a rectangular drum lack the lowest one, because only even multiples were taken (\E{302}, p.~247; \lean{Analysis/E302}{\texttt{E302}}). Newton's ruler can lie against the curve in a fourth position (\E{814}, p.~391; \lean{Analysis/E814}{\texttt{E814}}). Some algebraic curves that cut ellipses at right angles escape the solution (\E{609}, p.~32; \lean{Geometry/E609}{\texttt{E609}}). The pair $1184$, $1210$ is missing from the amicable numbers (\E{152}, p.~83; \lean{NumberTheory/E152}{\texttt{E152}}).
+
+The opposite also occurs. In \E{604} three solutions are presented as different, and each contains the others (\lean{Analysis/E604}{\texttt{E604}}).
+
+\subsection{Least, greatest, or neither}
+A condition of the first order gives the candidates, and a second look is needed to say what they are. Between two equal centres of attraction the point of equilibrium is said to be a minimum; along the line of the centres it is a maximum (\E{146}, p.~207; \lean{Analysis/E146}{\texttt{E146}}). In \E{735} (p.~25) two parabolas are said to make an integral least, and only the lower one does (\lean{Analysis/E735}{\texttt{E735}}). In \E{99} (p.~172) the curves found for negative $m$ are said to give a greatest value; below $-1$ they give a least one, among curves with the same end tangents (\lean{Analysis/E099}{\texttt{E99}}). The extension to resisting media of the theorem of the \la{Mechanica} on the curve of quickest descent (\E{16}, p.~365) is false, as Euler says in \E{759}; the repair that he proposes there is false as well (\lean{Analysis/E016}{\texttt{E016}}).
+
+The general rule behind some of these errors is printed in the \la{Institutiones calculi differentialis} (\E{212}, p.~646): for a function of two variables it is enough that the second derivatives in $x$ and in $y$ have the same sign. The mixed derivative is left out. For $xx+4xy+yy$ both are positive, and on the line $y=-x$ the function is $-2xx$. A page later an example has a minimum that is not one. This entry is recomputed and not yet proved in Lean.
+
+\section{Slips}
+
+The 174 slips are of a more ordinary kind: a sign, an exponent, a factor $2$, a figure copied wrongly. Two features are worth noting.
+
+A slip early in a calculation can decide a conclusion. In the theory of Saturn an error of sign makes a coefficient $+12.63$ that is $-12.63$ (\E{120}, p.~69; \lean{Analysis/E120}{\texttt{E120}}). Later in the same work (p.~107) Euler meets an inequality with the wrong sign, suspects his calculation, repeats it, does not find the error, and doubts Newton's law.
+
+And a slip can hide a discovery. In \E{613} (p.~104) an area is given as $0.577190$. The right value is $0.577216$, Euler's own constant, and he does not remark it (\lean{Analysis/E613}{\texttt{E613}}).
+
+\section{What stands}
+
+In most entries the main result of the paper survives, sometimes with a word added. The exceptions are the papers whose subject is a conjecture, like that on the officers, and a few where the error is in the last formula, the one the paper was written for.
+
+It is also useful to know what was found right. The library has many files in which a statement was proved as Euler has it, and the lists of numbers that he meant to be complete are nearly so: in \E{598} (p.~311) one value of twenty-four is wrong, and $564$ of the $577$ entries of the table of sums of divisors in \E{798} are right (\lean{NumberTheory/E598}{\texttt{E598}}, \lean{NumberTheory/E798}{\texttt{E798}}).
+
+The formal proofs changed the list as well. A counterexample found by computation is often enough. But for a claim such as \q{gives the least value}, or \q{no other solution}, what is false and what remains true became clear only when the statement had to be written with all its hypotheses.
+
+\subsection*{Limits}
+Whether an error had been noticed before was searched for a few cases only. The reader should assume that others may have been, in the notes of the \la{Opera Omnia} among other places, which we did not consult; nor could we consult Lecat's collection of errors of mathematicians \cite{lecat}. The seven kinds are ours, and some entries could stand under two of them.
+
+\begin{thebibliography}{99}
+\bibitem{bsp} R. C. Bose, S. S. Shrikhande and E. T. Parker, Further results on the construction of mutually orthogonal Latin squares and the falsity of Euler's conjecture, \emph{Canad. J. Math.} \textbf{12} (1960), 189--203, \href{https://doi.org/10.4153/CJM-1960-016-5}{doi:10.4153/CJM-1960-016-5}.
+\bibitem{lean} M. Hua, \emph{EulerArchivesProofs}, Lean 4 library, \url{https://github.com/Commutator-IO/EulerArchivesProofs}.
+\bibitem{lecat} M. Lecat, \emph{Erreurs de math\'ematiciens des origines \`a nos jours}, Castaigne, Brussels, 1935; not consulted.
+\bibitem{mathlib} The mathlib Community, The Lean mathematical library, in \emph{Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)}, 367--381, \href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}.
+\bibitem{project} M. Hua, \emph{euler-project}, transcriptions of Euler's works from the original printings, with the list of findings, \url{https://github.com/Commutator-IO/euler-project}.
+\bibitem{rivin} I. Rivin, From Euler to today: universal mathematical fallibility. A large-scale computational analysis of errors in ArXiv papers, \href{https://arxiv.org/abs/2511.10543}{arXiv:2511.10543} (2025).
+\bibitem{sandifer} C. E. Sandifer, Fallible Euler (February 2008), in \emph{How Euler Did Even More}, MAA, 2014, 215--222, \href{https://doi.org/10.5948/9781614445197.033}{doi:10.5948/9781614445197.033}; only the opening consulted.
+\bibitem{zubkov} A. M. Zubkov, Euler and combinatorial calculus, \emph{Proc. Steklov Inst. Math.} \textbf{274} (2011), 162--168, \href{https://doi.org/10.1134/S0081543811070030}{doi:10.1134/S0081543811070030}; cited from references to it, not consulted.
+\end{thebibliography}
+
+\noindent{\small The works of Euler are cited by their Enestr\"om numbers, which link to the Euler Archive, with the pages of the original printing.}
+\end{document}

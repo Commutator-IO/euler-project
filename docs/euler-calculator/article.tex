@@ -1,0 +1,185 @@
+% How accurate were Euler's calculations? Numbers read in the original printings and recomputed.
+% pdfLaTeX. Compile: tectonic -X compile article.tex.
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amssymb,mathtools,booktabs,tabularx,array}
+\usepackage[margin=2.7cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\q}[1]{\guillemotleft\,#1\,\guillemotright}
+\newcommand{\la}[1]{\emph{#1}}
+\newcommand{\leancommit}{b43788d}
+\newcommand{\lean}[2]{\href{https://github.com/Commutator-IO/EulerArchivesProofs/blob/\leancommit/Euler/#1.lean}{#2}}
+\newcommand{\E}[1]{\href{https://scholarlycommons.pacific.edu/euler-works/#1/}{E#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\title[Euler as a calculator]{How accurate were Euler's calculations?}
+\author{Michel Hua}
+\address{Independent researcher, Paris, France}
+\thanks{ORCID 0009-0002-8304-0683. This text, the transcriptions it reads and the Lean proofs it cites were written by Claude (Anthropic) under the author's direction.}
+\date{26 December 2026}
+\subjclass[2020]{01A50; 11-03, 65-03}
+\keywords{Euler, history of numerical computation, decimals, Euler's constant, logarithms, tables of primes, error propagation}
+
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{abstract}
+Euler's long decimals have a high reputation. We recomputed numbers from twenty-three of his works, read in the original printings: values carried to between six and twenty-eight decimals, and tables of up to $1500$ rows. The reputation is deserved for the long computations. In nine works his constants, sums and logarithms are right to within nine units of the last figure, and most to within one, and the coefficients of the sine and cosine series, given to twenty-eight decimals, are all too small, by less than nine units of the last place, as repeated truncation would make them. But gross errors also occur, and they sit near the front of the number: $90.74$ for $\pi^4$, $2.058$ for $2.890$, $40.11$ for $38.48$. In five cases later figures in the same work are computed from the wrong one. We also follow one figure across his career: Euler's constant, printed correctly to sixteen decimals in 1741, has a wrong last figure from 1755 on, in five works.
+\end{abstract}
+\maketitle
+
+\section{The question}
+
+Sandifer opens his column \q{Fallible Euler} with what a reader of his earlier columns might have come to believe: that Euler was always right, \q{except for occasional computational errors beyond the 15th decimal place} \cite{sandifer}. He then turns to errors of other kinds. We take the exception literally here and ask how often, and where in the number, Euler's calculations go wrong.
+
+The numbers come from machine transcriptions of the original printings \cite{project}, made page by page from the scans. We took values that Euler gives to at least six figures or lists that he presents as complete, and computed each again, with $50$ to $80$ digits or in exact integers. Three rules were kept.
+
+\begin{enumerate}
+\item A wrong figure was looked at again on the page image. No human reader has checked the transcriptions in full, so a figure quoted here should be compared with the scan before it is used elsewhere.
+\item A wrong figure is called Euler's, and not the printer's, only when a later number of the same work was computed from it, or when it returns unchanged in several places. Otherwise the question is left open.
+\item The sample is ours. It contains the long computations we know of in the transcribed works and the wrong numbers met while transcribing. The proportion of wrong numbers in it is not an estimate of the proportion in his work.
+\end{enumerate}
+
+Where a statement about a table or a value is proved in Lean 4 with mathlib \cite{mathlib}, the name of the file is given with a link \cite{lean}. Decimals are written with a point; Euler uses a comma. We found no earlier study with this question. Lagarias \cite{lagarias} follows the decimals of Euler's constant through the papers, and Rivin \cite{rivin} reports errors found by an automatic system in seven translated papers of Euler, none of them about decimals in the two cases he describes.
+
+\section{The long decimals}
+
+Table~\ref{t:long} gives the long values that are right, or nearly so. The last column is the difference between the printed number and the true one, in units of the last printed place; a value cut short correctly gives a difference between $-1$ and $0$, and a value rounded correctly one between $-\frac12$ and $\frac12$.
+
+\begin{table}[ht]
+\small
+\begin{tabularx}{\textwidth}{@{}lYrr@{}}
+\toprule
+Work, page & Number & Decimals & Difference\\
+\midrule
+\E{47}, p.~19 & $\sum_{n\le10^6}1/n=14.3927267228657236$ & 16 & $-0.3$\\
+\E{47}, p.~19 & Euler's constant, $0.5772156649015329$ & 16 & $0.4$\\
+\E{47}, p.~21 & $\zeta(2)=1.64493406684822643647$ & 20 & $-0.2$\\
+\E{74}, p.~223 & $\pi$, copied, to $127$ places & 127 & one wrong figure\\
+\E{101}, p.~90 & $e=2.71828182845904523536028$ & 23 & $-0.7$\\
+\E{101}, p.~91 & $\log2,\dots,\log10$ without $\log7$ & 25 & at most $0.6$\\
+\E{101}, p.~92 & $1/\log10$ & 25 & $-0.2$\\
+\E{101}, p.~99 & coefficients of $\sin\frac{m\pi}{2n}$, $14$ values & 28 & $-0.4$ to $-8.5$\\
+\E{212}, p.~393 & the arc of $10''$, $0.000048481368110953599$ & 21 & $-0.4$\\
+\E{247}, p.~216 & $1-1+2-6+\cdots=0.5963473621$ & 10 & $-2.2$\\
+\E{393}, p.~163 & $\frac12\log2\pi=0.91893853320467274178$ & 20 & $-0.03$\\
+\E{596}, p.~255 & $\log\pi=1.14472\,98858\ldots05865$ & 35 & $-0.1$\\
+\E{705}, p.~143 & $\pi=3.14159265358979315$ & 17 & $-8.8$\\
+\E{809}, p.~295 & $\pi=3.1415926535897932384625$ & 22 & $-1.4$\\
+\bottomrule
+\end{tabularx}
+\medskip\caption{Long decimals and their error in units of the last place.}\label{t:long}
+\end{table}
+
+The value of $\pi$ in E74 was not computed by Euler. It is the one published by Lagny in 1719, and its 113th decimal is $7$ for $8$, an error found by Vega in 1789 \cite{wikivega}.
+
+\subsection*{Truncation leaves a trace}
+In the \la{Introductio} and in \E{128} the series for the sine and the cosine of $\frac mn\cdot90^\circ$ are given with coefficients $(\pi/2)^k/k!$ to twenty-eight decimals. The first nine sine coefficients in the \la{Introductio} differ from the true ones by
+\[
+-0.4,\ -3.0,\ -6.9,\ -7.3,\ -3.7,\ -5.4,\ -6.5,\ -8.5,\ -6.7
+\]
+units of the last place. All fourteen are too small, and so are the sixteen in E128 and the eight cosine coefficients we recomputed there. Rounding to the nearest figure would give errors of both signs. If each coefficient was found from an earlier one by multiplying by $\pi^2/4$ and dividing by two whole numbers, and what follows the last place was dropped at each step, the errors would all have this sign and would not grow, since the divisions reduce the error received. Euler does not say how he worked. The two lists are not copies of each other: they differ by one unit in five places.
+
+In E128 Euler tests his coefficients by putting $m=n$, where the sum must be $1$. He finds five units of error in the last place, and says that so many additions and subtractions made this unavoidable (p.~208). He adds the example, he writes, \q{vt appareat in computo harum formularum errorem a me non esse commissum}, so that it may appear that no error was made in the computation of these formulas. The test does find errors in the sine and the cosine. It was not made for the tangent, where the coefficient of $m^9/n^9$ is wrong from the eleventh decimal: $0.0000216977245$ for $0.0000216977373$, in both papers.
+
+\section{One wrong figure, five works}
+
+Euler's constant $\gamma=0.57721566490153286\ldots$ is right to sixteen decimals in E47, published in 1741: $0.5772156649015329$. In 1755, in the \la{Institutiones calculi differentialis} (\E{212}, p.~444), he prints
+\[
+0.5772156649015325 .
+\]
+The same value stands in \E{368} (p.~12, published 1769), \E{393} (p.~154, published 1770), \E{583} (p.~46, published 1785) and \E{629} (p.~3, published 1789). In E583 he says that sixteen decimals are certain, so that it would be superfluous to do the work again, and in E629 that he found the value formerly by approximation (\q{per approximationem olim inveni}). Lagarias marks the last figure of 1755 as wrong and counts fifteen correct places \cite[\S2.2]{lagarias}. In the part of his text that we could read, he does not mention that the paper of 1741 has the right one.
+
+A new computation in E583 itself (p.~57) gives $0.5772156649017913$, twelve decimals, because three terms of the series used are wrong from the twelfth to the fourteenth place. With the right terms the same series gives all sixteen decimals, and would have shown that the last figure was $9$. The value from the \la{Institutiones} was kept.
+
+\section{Gross errors, and what was built on them}
+
+Table~\ref{t:gross} lists the errors that are not in the last places. The third column says at which significant figure the number goes wrong.
+
+\begin{table}[ht]
+\small
+\begin{tabularx}{\textwidth}{@{}lYrY@{}}
+\toprule
+Work, page & Printed, and true value & Figure & Used later\\
+\midrule
+\E{125}, p.~122 & $\pi^4=90.740909$; $97.409091$ & 1st & yes: $4\pi^4\approx363$ in the next formula\\
+\E{540}, p.~40 & $\varepsilon+\sqrt\varepsilon=2.0581710$; $2.8900536$ & 1st & yes: its logarithm, squared, in the final series\\
+\E{443}, p.~463 & sound of a bar, $40.1107$; $38.4843$ & 1st & yes: pp.~475 and 482\\
+\E{368}, p.~27 & $1/r=0.9669949$; $0.8569736$ & 1st & no: $r$ beside it is right\\
+\E{55}, p.~149 & $2423279$; $1974015$, from $B_{18}$ & 1st & yes: pp.~150 and 151\\
+\E{101}, p.~102 & $0.0000216977245$; \dots$7373$ & 7th & repeated in E128, pp.~213 and 227\\
+\E{575}, p.~77 & $4/\pi=1.273230$; $1.273240$ & 6th & yes: pp.~78 and 88\\
+\E{583}, p.~57 & $\gamma=0.5772156649017913$ & 13th & no\\
+\E{212}, p.~376 & first $19$ figures of $2^{2^{24}}$ & 16th & no\\
+\E{212}, p.~446 & $\sum_{n\le1000}1/n=7.4849708605503$; $7.4854708605503$ & 4th & the sum to $10^6$ has the same slip\\
+\E{101}, p.~91 & $\log7=1.9459101490553133051054639$ & 23rd & no\\
+\bottomrule
+\end{tabularx}
+\medskip\caption{Errors before the last places.}\label{t:gross}
+\end{table}
+
+\subsection*{Copying one's own figures}
+The printed $90.740909$ consists of the figures of $97.40909$ with a $0$ inserted and the point moved, so the fourth power was probably computed rightly and written down wrongly. The next formula has $363$, which is four times $90.74$ and not four times $97.41$. It is a correction term for the tail of a divergent series, and nothing that Euler proves depends on it.
+
+In E540 the number sought is $e^\theta=\varepsilon+\sqrt\varepsilon$ with $\varepsilon=\frac{1+\sqrt5}2$. The two parts, $1.618$ and $1.272$, add up to $2.890$. We do not see where $2.0581710$ comes from. Its logarithm is then taken correctly and gives $\theta^2=0.5210210$ where $1.1263048$ is needed, and the partial fractions at the end of the paper are false in their numbers and right in their form.
+
+\subsection*{The bar}
+The frequencies of a bar clamped at one end are proportional to $\Phi^2/\pi$, where $\cos\Phi\cosh\Phi=-1$. For the fourth sound Euler has $\Phi=10.99553$, right to a unit or two of the last figure. He takes the time of vibration $\pi/\Phi^2$ as $0.02493$ for $0.02598$, and its inverse, $40.1107$, as the sound. That the fourth sound lies between $38.48$ and $38.49$ is proved in \lean{Analysis/E443}{\texttt{E443}}. The sounds of the table are $1.12$, $7.0$, $19.64$, $40.11$, $63.54$, and from the second on they should be nearly as the squares of $3$, $5$, $7$, $9$: the third would suggest $19.64\cdot\frac{49}{25}=38.49$. The wrong number returns twice for other ways of holding the bar, and on p.~475 he compares it with new sounds.
+
+\subsection*{Three errors in the last step}
+The wrong $\log7$ is the only one of the nine logarithms not obtained from the three main series. Euler computes $\log\frac{50}{49}$ from $x=\frac1{99}$ and subtracts it from $\log50$. The subtraction and the halving are right, and the fault is in the last seven figures of $\log\frac{50}{49}$, which should be $4080453$ and are printed $4078230$. The table is checked to one unit of the last place, $\log7$ excepted, in \lean{Analysis/E101}{\texttt{E101}}. In E212 he announces the leading figures of $2^{2^{24}}$, a number of $5\,050\,446$ figures, as $1818585298569737997$, all certain except perhaps the last. The true ones are $1818585298569738007$: the last four are wrong, although the number is only eleven units too small in the last of nineteen places. In the same book the sums of the harmonic series to a thousand and to a million terms are computed from $\gamma$. In both the term $\frac1{2x}$ is written in the column and left out of the addition. The sum to a million had been right in E47.
+
+\subsection*{A letter}
+In August 1750 Euler wrote to Goldbach that the sum of $1-x+x^4-x^9+\cdots$ is $0.4999492$ for $x=\frac9{10}$, unless he had made a mistake in the calculation, although it ought to be greater than $\frac12$ (\E{788}, p.~529). His next letter opens with the mistake (p.~530). He had done the sum again, and gives six values. The one for $\frac7{10}$ is two units of the seventh decimal too small. The one for $\frac9{10}$ is $0.5000000005$, where the true excess is $3.7$ and not $5$ units of the tenth decimal. In an earlier letter to Goldbach (p.~207) he had listed $\zeta(2),\dots,\zeta(16)$ to eighteen decimals. Ten of the fifteen are right to within a few units of the last place, and the other five go wrong between the eleventh and the fifteenth decimal, two of them by a single figure altered or dropped.
+
+\section{Tables}
+
+Long tables of integers can be checked completely (Table~\ref{t:tables}).
+
+\begin{table}[ht]
+\small
+\begin{tabularx}{\textwidth}{@{}lYYl@{}}
+\toprule
+Work & Table & Wrong & Lean\\
+\midrule
+\E{798}, pp.~95--100 & $577$ sums of divisors of prime powers & $13$, perhaps the printer's & \lean{NumberTheory/E798}{\texttt{E798}}\\
+\E{283}, pp.~123--125 & the $161$ primes $a^2+1$, $a\le1500$ & one composite given, one prime omitted & \lean{NumberTheory/E283}{\texttt{E283}}\\
+\E{467}, after p.~180 & $800$ least divisors & $29$ & --\\
+\E{467}, pp.~182--183 & $161$ primes above $10^6$ & $10$ composite, $1$ omitted & \lean{NumberTheory/E467}{\texttt{E467}}\\
+\E{718}, p.~10 & $135$ values of $a<300$ with $232a^2+1$ prime & $11$ composite, none omitted & \lean{NumberTheory/E718}{\texttt{E718}}\\
+\bottomrule
+\end{tabularx}
+\medskip\caption{Tables of integers.}\label{t:tables}
+\end{table}
+
+In E283 the errors of the lists can be traced to the great table of divisors behind them. The divisor $421$ was missed in the row of $1234$, and so $1234^2+1=421\cdot3617$ stands among the primes. The divisor $773$ was entered at $1080$ instead of $1090$, and so the prime $1080^2+1$ was left out. In E467 at least eleven of the $29$ faults come from wrong numbers in an auxiliary table. E718 was presented in 1778, when Euler was blind and assistants wrote for him; its method is sound, and every number that it was meant to find is in the list, together with eleven that a missed trial should have excluded.
+
+\section{What the errors have in common}
+
+Four things seem to us worth keeping.
+
+First, position. A long computation by a convergent series is made of many small steps under one pattern, and there Euler is nearly always right. Single operations between two such computations (a power, a sum of two numbers, an inverse) are where the first figures go wrong.
+
+Second, checks. The wrong numbers of Table~\ref{t:gross} could all have been caught by a comparison that costs little, and Euler does make such comparisons elsewhere: the sine at $90^\circ$, the sum repeated for Goldbach. In E443 the neighbours in the table would have been enough.
+
+Third, consequences. No theorem of these papers depends on a wrong number. What suffers is the example, and whatever is computed from it. This is also why such errors can stay in print: the reader follows the argument and does not recompute the number.
+
+Fourth, reuse. A value once found is taken as settled. The case of $\gamma$ shows it on one figure, over thirty-four years.
+
+\subsection*{Limits}
+The comparison covers twenty-three works out of more than eight hundred, chosen because they contain long numbers or because an error had been noticed. We did not consult the \la{Opera Omnia}, whose editors may have corrected several of these figures already, nor the manuscripts, which could tell the author's errors from the printer's. The full text of \cite{sandifer} was not available to us, only its opening.
+
+\begin{thebibliography}{99}
+\bibitem{lagarias} J. C. Lagarias, Euler's constant: Euler's work and modern developments, \emph{Bull. Amer. Math. Soc.} \textbf{50} (2013), 527--628, \href{https://arxiv.org/abs/1303.1856}{arXiv:1303.1856}; read in part.
+\bibitem{lean} M. Hua, \emph{EulerArchivesProofs}, Lean 4 library, \url{https://github.com/Commutator-IO/EulerArchivesProofs}.
+\bibitem{mathlib} The mathlib Community, The Lean mathematical library, in \emph{Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)}, 367--381, \href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}.
+\bibitem{project} M. Hua, \emph{euler-project}, transcriptions of Euler's works from the original printings, \url{https://github.com/Commutator-IO/euler-project}.
+\bibitem{rivin} I. Rivin, From Euler to today: universal mathematical fallibility. A large-scale computational analysis of errors in ArXiv papers, \href{https://arxiv.org/abs/2511.10543}{arXiv:2511.10543} (2025).
+\bibitem{sandifer} C. E. Sandifer, Fallible Euler (February 2008), in \emph{How Euler Did Even More}, MAA, 2014, 215--222, \href{https://doi.org/10.5948/9781614445197.033}{doi:10.5948/9781614445197.033}; only the opening consulted.
+\bibitem{wikivega} Jurij Vega, \emph{Wikipedia}, \url{https://en.wikipedia.org/wiki/Jurij_Vega}, read on 26 December 2026.
+\end{thebibliography}
+
+\noindent{\small The works of Euler are cited by their Enestr\"om numbers, which link to the Euler Archive, with the pages of the original printing.}
+\end{document}
