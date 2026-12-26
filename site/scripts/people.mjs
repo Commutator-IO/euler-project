@@ -1,0 +1,13 @@
+/** Who is named in the text, in the forms the Latin, French and German of the works give the names. */
+export const PEOPLE = [
+  ['Archimedes', /\bArchim[eè]d/g], ['Euclid', /\bE[uv]clid/g], ['Apollonius', /\bApollon/g], ['Diophantus', /\bDiophant/g], ['Pappus', /\bPapp(?:us|i|o|um)\b/g],
+  ['Ptolemy', /\bPtol[eoé]m/g], ['Hipparchus', /\bHipparch|\bHipparque/g], ['Pythagoras', /\bPythagor/g], ['Aristotle', /\bAristot/g],
+  ['Copernicus', /\b[CK]operni[ck]/g], ['Tycho Brahe', /\bTycho/g], ['Kepler', /\bKe[p]{1,2}ler/g], ['Galileo', /\bGalil[aæeé]/g], ['Cardano', /\bCardan/g], ['Bombelli', /\bBombell/g], ['Viète', /\bViet[aæ]|\bVi[eè]te/g],
+  ['Napier', /\bNeper|\bNapier/g], ['Briggs', /\bBrigg/g], ['Ludolph van Ceulen', /\bLudolph/g], ['Descartes', /\bDescartes|\bDes ?Cartes|\bCartesi(?!an)|\bCartes(?:ius|ii|io|ium)/g], ['Fermat', /\bFermat/g], ['Pascal', /\bPascal/g], ['Frenicle', /\bFr[eé]nicl/g], ['Mersenne', /\bMersenn/g],
+  ['Wallis', /\bWallis/g], ['Brouncker', /\bBrounc?[kc]?er/g], ['Torricelli', /\bTorr?icell/g], ['Mariotte', /\bMariott/g], ['Huygens', /\bHu[yij]?gh?[eè]n/g], ['Newton', /\bNe[wuv]+ton/g], ['Leibniz', /\bLeibni[tz]/g],
+  ['Tschirnhaus', /\bTschirnha[uv]s/g], ['L’Hospital', /\b[Hh]os?pital(?:ius|ii|io)|\bl[’']H[oô]s?pital/g], ['Roemer', /\bR(?:oe|œ|ö)mer/g], ['Cassini', /\bCassin/g], ['Flamsteed', /\bFlamste/g], ['Halley', /\bHall(?:ey|ei)/g], ['Bradley', /\bBradle/g],
+  ['the Bernoullis', /\bBernoull|\bBernoul?li/g], ['Varignon', /\bVarignon/g], ['Hermann', /\bHerman(?:n|us|ni|no)/g], ['Taylor', /\bTa[yi]lor/g], ['Maclaurin', /\bMac ?-?[Ll]aurin/g], ['Stirling', /\bStirling/g], ['de Moivre', /\bMoi[vu]r/g], ['Cotes', /\bCotes(?:ius|ii|io|ium)?\b/g],
+  ['Riccati', /\bRiccat/g], ['Fagnano', /\bFagnan/g], ['Goldbach', /\bGoldba/g], ['Wolff', /\bWolf(?:f|fi|fio|fius|ius|ii)\b/g], ['Segner', /\bSegner/g], ['Krafft', /\bKraff?t/g], ['Naudé', /\bNaud(?:é|e|ae|aeus|aeo|æ)/g],
+  ['Maupertuis', /\bMaupertu/g], ['Clairaut', /\bClaira[uv]/g], ['d’Alembert', /\bAlembert/g], ['Koenig', /\bK(?:oe|ö|œ)nig(?:ius|ii|io|s)?\b(?!sberg)/g], ['Bouguer', /\bBouguer/g], ['La Caille', /\b[Cc]aill[ei]/g], ['Le Monnier', /\bMonnier/g], ['Tobias Mayer', /\bMa[yij]+er(?:us|i|o|um|ianae?)?\b/g], ['Cramer', /\bCramer/g], ['Bézout', /\bB[eé]zout/g],
+  ['Lagrange', /\b[Ll]a ?[Gg]range|\bGrangi/g], ['Lambert', /\bLambert/g], ['Robins', /\bRobins/g], ['Dollond', /\bDollond/g], ['Klingenstierna', /\bKlingenstiern/g], ['Condorcet', /\bCondorc/g], ['Lexell', /\bLexell/g], ['Fuss', /\bFuss(?:ius|ii|io|e|s)?\b/g], ['Laplace', /\b[Ll]a ?[Pp]lace/g], ['Waring', /\bWaring/g], ['Beguelin', /\bB[eé]guelin/g], ['Franklin', /\bFranklin/g], ['Lomonosov', /\bLomonos/g],
+];

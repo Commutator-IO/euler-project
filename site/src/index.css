@@ -1,0 +1,125 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Ink blue: the colour of the pen, not of the paper. A complete ramp — a
+     shade used but never defined yields nothing, and the element would
+     inherit in silence. */
+  --color-brand-50: #f1f4fb;
+  --color-brand-100: #dfe6f6;
+  --color-brand-200: #c1cfee;
+  --color-brand-300: #97afe1;
+  --color-brand-400: #6b8ad0;
+  --color-brand-500: #4a6bbd;
+  --color-brand-600: #38539d;
+  --color-brand-700: #2e447f;
+  --color-brand-800: #283a68;
+  --color-brand-900: #223154;
+
+  /* The warm greys of archive paper, a little yellower than an exam's: the
+     scans are in colour, and the site frames them. */
+  --color-ink-50: #f8f7f3;
+  --color-ink-100: #f1efe8;
+  --color-ink-200: #e4e0d5;
+  --color-ink-300: #cbc5b5;
+  --color-ink-400: #9d9787;
+  --color-ink-500: #726d5f;
+  --color-ink-600: #575348;
+  --color-ink-700: #413e36;
+  --color-ink-800: #2a2823;
+  --color-ink-900: #131210;
+
+  /* The archivist's red pencil: what warns, never what decorates. 600 and
+     700 clear 4.5:1 on white as on alerte-50. */
+  --color-alerte-50: #fdf4f1;
+  --color-alerte-100: #fbe3db;
+  --color-alerte-200: #f5cabd;
+  --color-alerte-500: #d9532f;
+  --color-alerte-600: #b53d1d;
+  --color-alerte-700: #8e2f16;
+
+  /* Proofreading green: a batch compared with the facsimile, page by page. */
+  --color-relu-50: #eef9f3;
+  --color-relu-100: #d4f0e1;
+  --color-relu-200: #a7e0c3;
+  --color-relu-500: #1ba86f;
+  --color-relu-600: #128557;
+  --color-relu-700: #0e6744;
+
+  /* Work-in-progress amber: softer than the alert, so that an eye sweeping
+     the page does not mistake a batch in flight for a problem. */
+  --color-encours-50: #fdf8ec;
+  --color-encours-100: #f9eecc;
+  --color-encours-200: #f1dc9f;
+  --color-encours-500: #c9900c;
+  --color-encours-600: #9c6d06;
+  --color-encours-700: #77530a;
+
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* Headings stay serif: the fonds is a body of written documents, and this
+     site is its table of contents. A system stack, nothing to download. */
+  --font-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+  --font-mono: 'SF Mono', ui-monospace, Menlo, Consolas, monospace;
+
+  --radius-card: 0.875rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-ink-50 text-ink-900 font-sans antialiased;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-[var(--radius-card)] border border-ink-200 bg-white;
+    box-shadow: 0 1px 2px rgb(19 18 16 / 0.04), 0 8px 24px -14px rgb(19 18 16 / 0.14);
+  }
+  .titre { @apply font-serif font-semibold tracking-tight; }
+  .lien { @apply font-medium text-brand-700 underline decoration-brand-200 underline-offset-2 hover:decoration-brand-500; }
+  .champ { @apply max-w-full rounded-lg border border-ink-200 bg-white px-3 py-1.5 text-sm text-ink-800 outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-100; }
+  .bouton { @apply inline-flex items-center gap-1 rounded-lg border border-ink-200 bg-white px-3 py-1.5 text-sm font-medium text-ink-700 hover:border-brand-400 hover:text-brand-700 disabled:opacity-40; }
+}
+
+/* The transcription. The classes are those scripts/tex.mjs emits. */
+.texte { font-family: var(--font-serif); font-size: 17px; line-height: 1.62; color: var(--color-ink-800); overflow-wrap: break-word; }
+.texte p { margin: 0 0 0.85em; }
+.texte .center { text-align: center; margin: 1em 0; }
+.texte .right { text-align: right; }
+.texte h2, .texte h3, .texte h4 { font-weight: 600; text-align: center; margin: 1.3em 0 0.7em; }
+.texte .sc { font-variant-caps: small-caps; }
+.texte .up { font-style: normal; }
+.texte .ls { letter-spacing: 0.12em; }
+.texte .nb { white-space: nowrap; }
+.texte .s-s { font-size: 0.85em; } .texte .s-l { font-size: 1.15em; } .texte .s-xl { font-size: 1.32em; } .texte .s-xxl { font-size: 1.5em; }
+.texte .m.d { display: block; overflow-x: auto; overflow-y: hidden; margin: 0.8em 0; text-align: center; padding: 2px 0; }
+.texte .m:not(.on) { font-family: var(--font-mono); font-size: 0.75em; color: var(--color-ink-400); }
+.texte .katex { font-size: 1.08em; }
+.pg { display: inline-block; margin: 0 0.35em 0 0; padding: 0 0.45em; border-radius: 999px; background: var(--color-brand-50); border: 1px solid var(--color-brand-100);
+  font: 500 11px/1.6 var(--font-sans); color: var(--color-brand-700); vertical-align: 0.15em; cursor: pointer; text-decoration: none; scroll-margin-top: 1rem; }
+.pg::before { content: 'p. '; color: var(--color-brand-400); }
+.pg.ici { background: var(--color-brand-600); color: #fff; border-color: var(--color-brand-600); } .pg.ici::before { color: var(--color-brand-200); }
+.sic, .htmlsic { text-decoration: underline wavy var(--color-alerte-500) 1px; text-underline-offset: 3px; }
+.unc { background: var(--color-encours-100); border-radius: 2px; box-shadow: 0 0 0 1px var(--color-encours-200); }
+.sup { color: var(--color-relu-700); } .texte sup.call { color: var(--color-brand-600); font: 600 11px var(--font-sans); padding: 0 2px; cursor: pointer; }
+.ill { color: var(--color-alerte-600); background: var(--color-alerte-50); }
+.katex .sic { text-decoration: none; border-bottom: 1.5px dotted var(--color-alerte-500); }
+.texte .fig, .fig { margin: 1em 0; padding: 0.7em 1em; border: 1px dashed var(--color-ink-300); border-radius: 8px; background: var(--color-ink-50); font: 13.5px/1.5 var(--font-sans); color: var(--color-ink-600); }
+.texte .marg { float: right; clear: right; max-width: 38%; margin: 0 0 0.4em 0.9em; font-size: 0.8em; color: var(--color-ink-500); }
+.texte .tw { overflow-x: auto; margin: 1em 0; }
+.texte table { border-collapse: collapse; margin: 0 auto; font-size: 0.92em; }
+.texte td { padding: 0.12em 0.55em; vertical-align: top; } .texte td.c { text-align: center; } .texte td.r { text-align: right; }
+.texte tr.hl td { border-top: 1px solid var(--color-ink-300); }
+.texte ul, .texte ol { margin: 0 0 1em 1.6em; list-style: revert; }
+.texte ol.notes { font: 13.5px/1.55 var(--font-sans); color: var(--color-ink-600); }
+.bulle { position: fixed; z-index: 80; max-width: 22rem; padding: 0.55rem 0.75rem; border-radius: 9px; background: #fff; border: 1px solid var(--color-ink-200); box-shadow: 0 10px 30px rgb(19 18 16 / 0.18);
+  font: 13px/1.5 var(--font-sans); color: var(--color-ink-700); pointer-events: none; }
+
+main li { min-width: 0; }
