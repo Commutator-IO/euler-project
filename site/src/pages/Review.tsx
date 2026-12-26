@@ -3,9 +3,10 @@ import review from '../../data/review.json';
 import { Stat, Title } from '../components/Frame.tsx';
 import { PROOFS, REPO, type Work, read, short, useData } from '../lib/data.ts';
 
-type Item = { e: string; p: string; sec: string; for: string; look: string };
+/** `done`: the day a person found the passage to be as on the scan. */
+type Item = { e: string; p: string; sec: string; for: string; look: string; done?: string };
 type Answer = { v?: 'same' | 'differs'; note?: string };
-const LIST = review as Item[];
+const LIST = (review as Item[]).filter((x) => !x.done), DONE = (review as Item[]).filter((x) => x.done);
 const GROUPS = [
   { id: 'open-problems', title: 'For the article on the open problems', what: 'What Euler asks or believes. The article says of these statements that they are false, or that something is missing.' },
   { id: 'calculation-tricks', title: 'For the article on the calculation tricks', what: 'Numbers and rules as they are printed, the slips among them.' },
@@ -27,9 +28,12 @@ export default function Review() {
     .map((x) => { const a = answers[id(x)]; return `- ${short(x.e)}, p. ${x.p}, ${x.sec}: ${a.v ? WORD[a.v] : 'not decided'}${a.note ? `. ${a.note}` : ''}`; }).join('\n');
   return (
     <>
-      <Title title="To compare with the scan first"><p>No person has checked the transcriptions in full. These are the passages on which most depends: a statement called false, a number called wrong. Open each beside its scan and say whether the reading is right.</p></Title>
+      {LIST.length ? <Title title="To compare with the scan first"><p>No person has checked the transcriptions in full. These are the passages on which most depends: a statement called false, a number called wrong. Open each beside its scan and say whether the reading is right.</p></Title>
+        : <Title title="Compared with the scan"><p>No person has checked the transcriptions in full. The {DONE.length} passages on which most depends, a statement called false, a number called wrong, have been compared with the scan by a person: they are as printed.</p></Title>}
+      {!!LIST.length && <>
       <div className="mb-6 flex flex-wrap items-center gap-x-9 gap-y-3">
-        <Stat n={`${done.length} / ${LIST.length}`}>compared</Stat>
+        <Stat n={`${done.length} / ${LIST.length}`}>compared here</Stat>
+        <Stat n={String(DONE.length)}>already checked</Stat>
         <Stat n={String(done.filter((x) => answers[id(x)].v === 'differs').length)}>that differ</Stat>
         <label className="flex items-center gap-2 text-sm text-ink-600"><input type="checkbox" checked={left} onChange={(e) => setLeft(e.target.checked)} />Only those left</label>
       </div>
@@ -38,6 +42,7 @@ export default function Review() {
         <button type="button" className="bouton" disabled={!text} onClick={() => navigator.clipboard.writeText(text).then(() => setCopied(true), () => undefined)}>{copied ? 'Copied' : 'Copy the answers'}</button>
         {text && <a className="bouton" target="_blank" rel="noreferrer" href={`${REPO}/issues/new?title=${encodeURIComponent('Passages compared with the scan')}&body=${encodeURIComponent(text)}`}>Send them as an issue ↗</a>}
       </div>
+      </>}
       {GROUPS.map((g) => {
         const l = LIST.filter((x) => x.for === g.id && !(left && answers[id(x)]?.v));
         if (!l.length) return null;
@@ -66,7 +71,13 @@ export default function Review() {
           </section>
         );
       })}
-      {left && done.length === LIST.length && <p className="text-sm text-ink-600">All of them have been compared.</p>}
+      {left && !!LIST.length && done.length === LIST.length && <p className="text-sm text-ink-600">All of them have been compared.</p>}
+      {!!DONE.length && (
+        <section>{!!LIST.length && <><h2 className="titre mb-1 text-[22px]">Already checked</h2>
+          <p className="mb-4 max-w-3xl text-[14.5px] text-ink-600">A person has compared these passages with the scan, and these only. They are as printed.</p></>}
+          <ul className="card divide-y divide-ink-100">{DONE.map((x) => <li key={id(x)} className="grid gap-x-4 gap-y-1 px-4 py-3 text-sm sm:grid-cols-[8rem_1fr_auto]"><a className="lien justify-self-start" href={read(x.e, x.p)}>{short(x.e)}, p. {x.p}</a><span className="text-ink-700">{x.look}</span><span className="tabular text-relu-700">✓ {x.done}</span></li>)}</ul>
+        </section>
+      )}
     </>
   );
 }
