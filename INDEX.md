@@ -392,6 +392,7 @@
 | [401](transcripts/E401/E401.tex) | Nouvelle manière de comparer les observations de la lune avec la théorie | Mém. Acad. Berlin 19 (1770) | 221–Pl. VIII | Claude (API), 2026-12-22 | 6 | 1 |
 | [402](transcripts/E402/E402.tex) | Du mouvement des absides des satellites de Jupiter | Mém. Acad. Berlin 19 (1770) | 311–338 | Claude, 2026-12-24 | 29 | 9 |
 | [403](transcripts/E403/E403.tex) | Des Herrn Leonhard Eulers nothige Berechnung zur Einrichtung einer Witwencasse | Neues Hamburgisches Magazin 43 (1770) | 3–13 | Claude (API), 2026-12-22 | 5 | 4 |
+| [404](transcripts/E404/) | Dioptricae pars tertia, continens librum tertium, de constructione microscopiorum tam simplicium, quam compositorum | Petropoli, Impensis Academiae Imperialis Scientiarum (1771) | 1–440 | Claude, 2026-12-26 | 252 | 18 |
 | [405](transcripts/E405/E405.tex) | Solutio problematis, quo duo quaeruntur numeri, quorum productum tam summa quam differentia eorum sive auctum sive minutum fiat quadratum | Novi Comm. Acad. Petrop. 15 (1771) | 29–50 | Opus 5.5, 2026-12-06 | 18 | 9 |
 | [406](transcripts/E406/E406.tex) | Observationes circa radices aequationum | Novi commentarii academiae scientiarum Petropolitanae 15 (1771) | 51–74 | Claude (API), 2026-12-22 | 14 | 2 |
 | [407](transcripts/E407/E407.tex) | Problema algebraicum ob affectiones prorsus singulares memorabile | Novi Comm. Acad. Petrop. 15 (1771) | 75–106 | Claude, 2026-12-24 | 26 | 0 |
