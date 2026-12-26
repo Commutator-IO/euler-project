@@ -23,6 +23,7 @@ Pacific). Each work is cited by its Eneström number (E26).
   value Euler takes from integrals that satisfy the recurrence but are the wrong solution; not submitted.
 - `docs/e683/article.tex`: a draft note on E683 (1777), Euler's continued-fraction method and the
   equation 2^n = x^2 + 7, set beside the Ramanujan–Nagell theorem.
+- `formulas/`: a pilot collection of Euler's series and definite integrals, evaluated and compared between works.
 - `scripts/fetch.sh <n>`: fetches the scan of E<n> into `archives/`, which is ignored: the scans
   are read for transcription and never committed.
 - `scripts/transcribe_api.py`: transcribes the remaining works with the Claude API, in batches, under
