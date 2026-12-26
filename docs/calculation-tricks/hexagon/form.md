@@ -6,7 +6,7 @@
 - Tags: Euler, numerical computation, acceleration of series, Euler-Maclaurin formula, computation of pi, divergent series, primality, pentagonal numbers, Pell's equation
 - Affiliation: Independent researcher; license: CC BY 4.0
 - Tools: Claude Opus 5.6; Lean 4; Other: PARI/GP 2.15.4
-- Version of 26 December 2026, with the Lean table (files at commit 6635832); the version submitted on 24 December does not have it
+- Version of 26 December 2026, with the Lean table (files at commit 5ab0ef9); the version submitted on 24 December does not have it
 - Declarations and confirmations: the author answers them at submission time
 
 ## Abstract
