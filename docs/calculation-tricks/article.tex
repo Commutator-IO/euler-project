@@ -10,6 +10,8 @@
 
 \newcommand{\q}[1]{\guillemotleft\,#1\,\guillemotright}
 \newcommand{\la}[1]{\emph{#1}}
+\newcommand{\leancommit}{665ad6d}
+\newcommand{\lean}[2]{\href{https://github.com/Commutator-IO/EulerArchivesProofs/blob/\leancommit/Euler/#1.lean}{#2}}
 \newcommand{\own}{\textsuperscript{(e)}}
 \newcommand{\E}[1]{\href{https://scholarlycommons.pacific.edu/euler-works/#1/}{E#1}}
 \newcommand{\src}[1]{\noindent{\small\textsc{Source.} #1}\par\smallskip}
@@ -19,8 +21,8 @@
 \title[Euler's calculation tricks]{Twelve calculation tricks from Euler's papers}
 \author{Michel Hua}
 \address{Independent researcher, Paris, France}
-\thanks{ORCID 0009-0002-8304-0683. This text and the transcriptions it reads were written by Claude (Anthropic) under the author's direction.}
-\date{24 December 2026}
+\thanks{ORCID 0009-0002-8304-0683. This text, the transcriptions it reads and the Lean proofs it cites were written by Claude (Anthropic) under the author's direction.}
+\date{26 December 2026}
 \subjclass[2020]{01A50; 11-03, 40-03, 65-03}
 \keywords{Euler, numerical computation, acceleration of series, Euler--Maclaurin formula, computation of pi, divergent series, primality, pentagonal numbers, Pell's equation}
 
@@ -246,8 +248,34 @@ Euler knew the danger, and several of the tricks carry their own check. The coef
 
 Many of these devices would no longer save anyone time. Three have lasted as methods: the Euler--Maclaurin formula, the transformation by differences, and the sieving of the values of a polynomial by the residues of its roots.
 
+\subsection*{Lean}
+Part of what precedes is proved in Lean, in the repository \cite{lean}, with Mathlib \cite{mathlib}. Each file quotes the statement with its page and says what it leaves out. Table~\ref{t:lean} gives the list, with links at a fixed commit.
+
+\begin{table}[ht]
+\small
+\begin{tabularx}{\textwidth}{@{}rlY@{}}
+\toprule
+Trick & File & What is proved\\
+\midrule
+1 & \lean{Analysis/E020}{E20} & The formula for $\zeta(2)$ with $y$ and $z$, and the case $y=z=\frac12$.\\
+3 & \lean{Analysis/E705}{E74, E705} & The three sums of arcs equal to $\frac\pi4$, and the rule for splitting $\At\frac1p$.\\
+4 & \lean{Analysis/E705}{E705} & The transformed series, for every real $t$; the ratios $\frac1{10}$, $\frac2{100}$, $\frac{144}{100000}$; the formula $\pi=20\At\frac17+8\At\frac3{79}$; the decimal that stops at the $26$th place.\\
+7 & \lean{Analysis/E041}{E41} & The product for the sine and the values $\zeta(2),\dots,\zeta(12)$, from Mathlib and not by Euler's comparison of coefficients.\\
+8 & \lean{Analysis/E246}{E246} & The two sums, for $|a|<1$.\\
+9 & \lean{NumberTheory/E134}{E134}, \lean{NumberTheory/E026}{E26} & The rule $p\equiv1\pmod{2^{m+1}}$; that $193$, $257$, $449$, $577$, $641$ are the first primes to try, and only the last divides $2^{32}+1$.\\
+10 & \lean{NumberTheory/E699}{E699} & Two representations make a number composite; those of $1000009$ and its factors; $1000081$ has one only, and is prime.\\
+10 & \lean{NumberTheory/E718}{E718} & Which of the numbers $232a^2+1$ with $a<300$ are prime: the $124$, and not the eleven.\\
+11 & \lean{NumberTheory/E866}{E866} & The expansion of $\prod(1-x^n)$, from Mathlib; the recurrence for $\sigma(n)$ for $n\le100$ only, by computation.\\
+12 & \lean{NumberTheory/E323}{E323} & The step from $x^2-Dy^2=-1$ to $p^2-Dq^2=1$, and the numbers for $D=61$.\\
+\bottomrule
+\end{tabularx}
+\medskip\caption{What is proved in Lean.}\label{t:lean}
+\end{table}
+
+Tricks 2, 5 and 6 are not formalised, nor are the sieve of E283, the converse criterion at the head of trick~10, the value $\sigma(301)$ and the square roots of E643. Of the decimals quoted, only those of $\zeta(2)$ in E41 are certified in Lean; the others rest on the recomputation described below. The proofs are not always Euler's. For E718, for example, each number was tested, where he excludes families.
+
 \subsection*{Use of language models}
-The transcriptions, the choice of passages, the computations and the text are the work of Claude (Anthropic), directed by the author. The transcriptions are machine readings that have not been checked in full against the scans by a human reader, so a passage should be compared with the scan before it is quoted. The numbers were recomputed in Python and PARI/GP, with exact fractions or at least sixty decimals.
+The transcriptions, the choice of passages, the computations, the Lean files and the text are the work of Claude (Anthropic), directed by the author. The transcriptions are machine readings that have not been checked in full against the scans by a human reader, so a passage should be compared with the scan before it is quoted. The numbers were recomputed in Python and PARI/GP, with exact fractions or at least sixty decimals.
 
 \begin{thebibliography}{99}\small
 \bibitem{andrews} G. E. Andrews, Euler's pentagonal number theorem, \emph{Math. Mag.} \textbf{56} (1983), 279--284, \href{https://doi.org/10.1080/0025570X.1983.11977058}{doi:10.1080/0025570X.1983.11977058}.
@@ -272,6 +300,8 @@ The transcriptions, the choice of passages, the computations and the text are th
 \bibitem{e699} L. Euler, Utrum hic numerus: 1000009 sit primus, nec ne, inquiritur (E699), \emph{Nova acta acad. sci. Petrop.} \textbf{10} (1797), 63--73.
 \bibitem{e705} L. Euler, Investigatio quarundam serierum, quae ad rationem peripheriae circuli ad diametrum vero proxime definiendam maxime sunt accommodatae (E705), \emph{Nova acta acad. sci. Petrop.} \textbf{11} (1798), 133--149.
 \bibitem{e718} L. Euler, Facillima methodus plurimos numeros primos praemagnos inveniendi (E718), \emph{Nova acta acad. sci. Petrop.} \textbf{14} (1805), 3--10.
+\bibitem{lean} M. Hua, \emph{EulerArchivesProofs}, Lean 4 library, \url{https://github.com/Commutator-IO/EulerArchivesProofs}.
+\bibitem{mathlib} The mathlib Community, The Lean mathematical library, in \emph{Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)}, 367--381, \href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}.
 \bibitem{pengelley} D. J. Pengelley, Dances between continuous and discrete: Euler's summation formula, in \emph{Euler at 300: An Appreciation}, MAA, 2007, 169--190, \href{https://doi.org/10.1090/spec/054/13}{doi:10.1090/spec/054/13}; page numbers from \href{https://arxiv.org/abs/1912.03527}{arXiv:1912.03527}.
 \bibitem{sandifer} C. E. Sandifer, Estimating $\pi$, \emph{How Euler Did It}, MAA Online, February 2009.
 \end{thebibliography}

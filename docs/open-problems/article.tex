@@ -4,7 +4,7 @@
 \documentclass[11pt,a4paper]{amsart}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{lmodern,microtype,amssymb,mathtools,booktabs,tabularx,array}
+\usepackage{lmodern,microtype,amssymb,mathtools,booktabs,tabularx,longtable,array}
 \usepackage[margin=2.7cm]{geometry}
 \usepackage[hidelinks]{hyperref}
 
@@ -16,13 +16,15 @@
 \newcommand{\own}{\textsuperscript{(e)}}
 \newcommand{\E}[1]{\href{https://scholarlycommons.pacific.edu/euler-works/#1/}{E#1}}
 \newcommand{\sq}{\square}
+\newcommand{\leancommit}{665ad6d}
+\newcommand{\lean}[2]{\href{https://github.com/Commutator-IO/EulerArchivesProofs/blob/\leancommit/Euler/#1.lean}{#2}}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 
 \title[Euler's open problems]{The open problems and conjectures in Euler's works,\\ and what became of them}
 \author{Michel Hua}
 \address{Independent researcher, Paris, France}
 \thanks{ORCID 0009-0002-8304-0683. This text, the transcriptions it reads and the Lean proofs it cites were written by Claude (Anthropic) under the author's direction.}
-\date{24 December 2026}
+\date{26 December 2026}
 \subjclass[2020]{01A50; 11-03, 11D25, 11P05, 51-03}
 \keywords{Euler, open problems, conjectures, idoneal numbers, figurate numbers, concordant forms, sums of powers, zeta function}
 
@@ -30,29 +32,29 @@
 \setlength{\emergencystretch}{2em}
 \begin{document}
 \begin{abstract}
-Euler often says in print that he cannot prove something, that a method is wanting, or that he leaves a question to others. We searched the transcriptions of 834 of his works for such places and list thirty-five of them, with the page where each is asked and what has become of it. Most are settled, a good many by Euler himself or by Gauss. Nine of the statements he believed were wrong in whole or in part, among them the solution of equations by radicals, the impossibility of three biquadrates with a biquadrate for sum, the general case of the thirty-six officers, and four less familiar ones: a criterion for primes of the form $bb-\alpha aa$ (E279), a rule of B\'eguelin's for sums of figurate numbers which Euler says he had noted thirty years earlier (E558), a remark on knight's tours (E309), and a conjecture in his notebooks that every odd prime or its double is what is now called a congruent number (E806), which fails first at $73$. Twelve questions are still open in whole or in part, and three more, among them the completeness of the list of $65$ idoneal numbers, hang on machine-checked proofs announced at the end of 2026. One of the open ones, that five tetrahedral numbers suffice for every number, is contained in the rule of E558 and is usually credited to Pollock, around 1850. We also compare with modern results two tables Euler gives for problems he could not solve. His list of the $N\le100$ for which $A^2+B^2$ and $A^2+NB^2$ are both squares (E702) omits 47, 83 and 93 and wrongly includes 64 and 81.
+Euler often says in print that he cannot prove something, that a method is wanting, or that he leaves a question to others. We searched the transcriptions of 846 of his works for such places and list thirty-seven of them, with the page where each is asked and what has become of it. Most are settled, a good many by Euler himself or by Gauss. Ten of the statements he believed were wrong in whole or in part, among them the solution of equations by radicals, the impossibility of three biquadrates with a biquadrate for sum, the general case of the thirty-six officers, and four less familiar ones: a criterion for primes of the form $bb-\alpha aa$ (E279), a rule of B\'eguelin's for sums of figurate numbers which Euler says he had noted thirty years earlier (E558), a remark on knight's tours (E309), and a conjecture in his notebooks that every odd prime or its double is what is now called a congruent number (E806), which fails first at $73$. Thirteen questions are still open in whole or in part, and three more, among them the completeness of the list of $65$ idoneal numbers, hang on machine-checked proofs announced at the end of 2026. One of the open ones, that five tetrahedral numbers suffice for every number, is contained in the rule of E558 and is usually credited to Pollock, around 1850. We also compare with modern results two tables Euler gives for problems he could not solve. His list of the $N\le100$ for which $A^2+B^2$ and $A^2+NB^2$ are both squares (E702) omits 47, 83 and 93 and wrongly includes 64 and 81. For twenty of the problems something is proved in Lean, most often a counterexample or a finite part.
 \end{abstract}
 \maketitle
 
 \section{The works and the method}
 
-The Euler Archive gives scans of the original printings under their Enestr\"om numbers, the E of the references below. We worked from transcriptions of 834 of these works (one of them, the first volume of the \emph{Lettres \`a une princesse d'Allemagne}, E343, only in part), and searched them for the words with which Euler marks a gap: \la{demonstratio adhuc desideratur}, \la{demonstrare non licuit}, \la{suspicor}, \la{coniectura}, \la{methodus certa}, \la{vires Analyseos superare}, \la{etiamnunc}, and their French and German equivalents. The passages found were read in context. We kept those where he states a mathematical claim without a proof, asks a question he does not answer, or sets a problem for others, and dropped routine omissions, questions of physics and astronomy, and steps he fills later in the same paper. Pages are those of the original printing.
+The Euler Archive gives scans of the original printings under their Enestr\"om numbers, the E of the references below. We worked from transcriptions of 846 of these works, and searched them for the words with which Euler marks a gap: \la{demonstratio adhuc desideratur}, \la{demonstrare non licuit}, \la{suspicor}, \la{coniectura}, \la{methodus certa}, \la{vires Analyseos superare}, \la{etiamnunc}, and their French and German equivalents. The passages found were read in context. We kept those where he states a mathematical claim without a proof, asks a question he does not answer, or sets a problem for others, and dropped routine omissions, questions of physics and astronomy, and steps he fills later in the same paper. Pages are those of the original printing.
 
-The method has three limits. The transcriptions are machine readings that no one has checked in full against the scans, so a passage quoted here should be compared with the scan before it is used. A search by words misses a gap that Euler does not announce in these terms. And some works are not transcribed, among them the two volumes of the \emph{Algebra} (E387, E388). Of the correspondence we had only the letters with an Enestr\"om number of their own, such as those to Lagrange (E822) and to Johann~I Bernoulli (E863). The exchange with Goldbach is not among them, so his conjecture does not appear below.
+The method has three limits. The transcriptions are machine readings that no one has checked in full against the scans, so a passage quoted here should be compared with the scan before it is used. A search by words misses a gap that Euler does not announce in these terms. And a few works are not transcribed, for want of a complete scan. Of the correspondence we had the letters with an Enestr\"om number of their own: those to and from Goldbach (E788), to Lagrange (E822) and to Johann~I Bernoulli (E863).
 
-Three of the sources were printed long after Euler's death: the unfinished treatise on numbers (E792, 1849), the letters to Lagrange, and the fragments that his editors took from his notebooks (E806, 1862). What stands there he did not himself publish, and the notebook entries were often written down by an assistant whom the editors name, so the wording may not be his.
+Four of the sources were printed long after Euler's death: the letters to Goldbach (E788, 1843), the unfinished treatise on numbers (E792, 1849), the letters to Lagrange, and the fragments that his editors took from his notebooks (E806, 1862). What stands there he did not himself publish. Some of the letters' slips may be the copyist's, and the notebook entries were often written down by an assistant whom the editors name, so the wording may not be his.
 
-Each problem gives the place, how Euler frames the question, and its status with the references we checked. Arguments and computations of our own are marked \own; they are elementary, and none has been refereed. The mark says that we made them and found no earlier source, not that none exists.
+Each problem gives the place, how Euler frames the question, and its status with the references we checked. Arguments and computations of our own are marked \own; they are elementary, and none has been refereed. Some are also proved in Lean; the last column of the table at the end says which. The mark says that we made them and found no earlier source, not that none exists.
 
 \section{Primes and quadratic forms}
 
 \begin{problem}[\E{164}, pp.~151--169; \E{449}, p.~132; \E{552}, \S\S38--39, pp.~82--84; \E{557}, pp.~259, 275--276; \E{792}, pp.~544--545; \E{806}, pp.~178, 220]\label{p:rec}
 Which primes divide the numbers $a^2\pm Nb^2$? For a given $N$ the answer depends only on the residue of the prime modulo $4N$, by rules that Euler lists.
 \end{problem}
-E164 gives fifty-nine theorems on the divisors of $paa\pm qbb$, for particular coefficients, followed by general rules, without proof. In E552 he reduces the matter to four theorems \q{quorum demonstratio adhuc desideratur}, whose proof is still wanting. E449 asks for proofs of tables of the same kind, and E557 for a proof that a prime $2p+1$ of the form $8n\mp1$ divides $2^p-1$. E557 adds a statement he has \q{ex sola inductione}: if $4n+1$ is prime, every prime factor of the numbers $n-qq-q$ is the residue of a square modulo $4n+1$. He sent it to Lagrange too, with its companion for primes $4n-1$ (\E{822}, pp.~583--584). The unfinished treatise E792 looks for the same proofs without reaching them. The notebooks (E806) have the rule that a residue $\pm r$ of $d$ is also one of every prime $4nr+d$, and a \q{theorema numericum profundissimae indaginis} that he derives from such rules: for positive integers $m,n,z$ the number $4mnz-m-n$ is never a square. He had printed this last one in E164 (p.~167), as a corollary of his rules.
+E164 gives fifty-nine theorems on the divisors of $paa\pm qbb$, for particular coefficients, followed by general rules, without proof. In E552 he reduces the matter to four theorems \q{quorum demonstratio adhuc desideratur}, whose proof is still wanting. E449 asks for proofs of tables of the same kind, and E557 for a proof that a prime $2p+1$ of the form $8n\mp1$ divides $2^p-1$. E557 adds a statement he has \q{ex sola inductione}: if $4n+1$ is prime, every prime factor of the numbers $n-qq-q$ is the residue of a square modulo $4n+1$. He sent it to Lagrange too, with its companion for primes $4n-1$ (\E{822}, pp.~583--584). The unfinished treatise E792 looks for the same proofs without reaching them. The notebooks (E806) have the rule that a residue $\pm r$ of $d$ is also one of every prime $4nr+d$, and a \q{theorema numericum profundissimae indaginis} that he derives from such rules: for positive integers $m,n,z$ the number $4mnz-m-n$ is never a square. He had printed this last one in E164 (p.~167), as a corollary of his rules, and sent it to Goldbach in 1743, as the statement that $4kmn-m-n$ is never a square (\E{788}, p.~260).
 
 \begin{status}
-Settled: the theorem that closes E552 is equivalent to the law of quadratic reciprocity, as Smith noted in 1859 \cite[Art.~16]{smith}, and Gauss proved the law in 1801 \cite{gauss}; on Euler's part in it see also \cite{edwards}. The statement of E557 follows from the law\own, because $4(n-qq-q)=(4n+1)-(2q+1)^2$. So does the theorem on $4mnz-m-n$. If this were $y^2$, then $(4mz-1)(4nz-1)=4zy^2+1$, so $-z$ would be a square modulo $M=4mz-1$; but the Jacobi symbol $\bigl(\frac{-z}{M}\bigr)$ is $-1$, because $M\equiv-1$ modulo $4z$.
+Settled: the theorem that closes E552 is equivalent to the law of quadratic reciprocity, as Smith noted in 1859 \cite[Art.~16]{smith}, and Gauss proved the law in 1801 \cite{gauss}; on Euler's part in it see also \cite{edwards}. The statement of E557 follows from the law\own, because $4(n-qq-q)=(4n+1)-(2q+1)^2$. So does the theorem on $4mnz-m-n$. If this were $y^2$, then $(4mz-1)(4nz-1)=4zy^2+1$, so $-z$ would be a square modulo $M=4mz-1$; but the Jacobi symbol $\bigl(\frac{-z}{M}\bigr)$ is $-1$, because $M\equiv-1$ modulo $4z$. Both arguments are carried out in Lean (\lean{NumberTheory/E557}{E557}, \lean{NumberTheory/E164}{E164}).
 \end{status}
 
 \begin{problem}[\E{256}, \S56, pp.~220--223; \E{272}, \S39, p.~128]\label{p:forms}
@@ -71,6 +73,8 @@ The question is \q{altioris indaginis}, of deeper research, but \q{affirmanda vi
 
 \begin{status}
 False, as Lagrange showed in his additions to Euler's \emph{Algebra} \cite{lagrangeadd}: for $\alpha=79$ the prime $101=316\cdot(-4)+38^2-79$ is of the form $4\alpha n+rr-\alpha$, but $yy-79xx=101$ has no solution in integers. If fractions are allowed the rule is true, and equivalent to Gauss's principal genus theorem \cite{lemmermeyer}. There is a smaller case\own: for $\alpha=37$ the prime $3=148\cdot(-3)+22^2-37$ is of the same form, but $yy-37xx=3$ has no solution in integers. The forms of discriminant $148$ fall into three classes and a single genus, and the congruences see only the genus. Euler's own example, $\alpha=13$, is a case where they suffice. (Allowing negative primes, as he does, $\alpha=34$ fails already: $-47=136\cdot(-2)+15^2$.) In January 1770 Euler sent Lagrange a wider theorem, \q{de la plus grande importance}, whose proof was wanting: if $mxx+nyy$ takes a prime value $\alpha$, then every prime $\alpha qq\pm4mnp$ is of the form $mxx+nyy$ (\E{822}, p.~573). He had printed a counterexample himself in 1761, as a warning against induction (\E{256}, pp.~222--223): $67=5\cdot3^2+22$, but the prime $947=67+2\cdot440$ is not of the form $5aa+22bb$. The wider theorem opens the fragments from his notebooks (E806, p.~157), with the remark that the proof is still wanting. A later page of the same notebook (p.~186) has it in a corrected form: if $4mnk+maa+nbb$ is a prime $P$, then $mxx+nyy=P$ has a solution, in whole numbers or in fractions. His example is $233=7xx+2yy$, impossible in whole numbers and solved by $x=\frac53$, $y=\frac{31}3$. In this form it is true, at least when $P$ does not divide $mn$\own: the congruence settles the question at every prime but $P$, and the product formula for Hilbert's symbol settles it at $P$.
+
+The letters to Goldbach go through the same correction earlier, for one sign and $m=1$. In 1743 Euler states that if $aa+4n$ is a prime and $d$ divides $n$, the prime is of the form $dxx+yy$ (\E{788}, p.~264). In 1753 he has seen that this fails in whole numbers, as $89=1+4\cdot22$ is not $11xx+yy$, but holds in fractions, with $89=11(\frac52)^2+(\frac92)^2$ (pp.~605--606). That form is true, by the argument just given.
 \end{status}
 
 \begin{problem}[\E{708}, \S48, p.~46; \E{719}, pp.~50--51; \E{725}]\label{p:idoneal}
@@ -149,6 +153,24 @@ This time a yes would give Fermat's three triangular numbers. Euler checks up to
 Open as far as we know. P\'olya discusses the conjecture as an example of plausible reasoning \cite{polya}, and Mazur, who returns to it, calls it neither proven nor disproven \cite{mazur}. Vantieghem searched the numbers $8n+3$ with $n\le10^9$ and reports no exception \cite{puzzles}; up to $2\cdot10^7$ only $3=1+2\cdot1$ needs the unit\own.
 \end{status}
 
+\begin{problem}[\E{788}, p.~135]\label{p:goldbach}
+Is every even number a sum of two primes?
+\end{problem}
+Goldbach had written on 7 June 1742 that every number greater than $1$ seems to be a sum of three primes (p.~127, note), counting $1$ as a prime. Euler answers with the statement for two primes, which he says Goldbach had once communicated to him, and shows that the other follows. He holds it for \q{ein ganz gewisses theorema}, a quite certain theorem, although he cannot prove it.
+
+\begin{status}
+Open. It has been verified up to $4\cdot10^{18}$ \cite{oliveira}.
+\end{status}
+
+\begin{problem}[\E{788}, pp.~450, 594--597]\label{p:stern}
+Is every odd number $2aa+p$, with $p$ a prime? Is every number $8n+7$ of the form $(8m+3)(2q+1)^2+4(2p+1)^2$, with $8m+3$ a prime?
+\end{problem}
+The first is Goldbach's, of 1752. Euler verifies it below $1000$, notices that even large numbers may have a single decomposition, and believes it \q{ungeacht ich nicht darauf schw\"oren wollte}, though he would not swear to it. The second is Euler's own guess of 1748; it would give the theorem of four squares.
+
+\begin{status}
+Both false. Stern and his students found in 1856 that $5777$ and $5993$ are not of the form $2aa+p$; no other exception is known \cite{hodges}. The second fails for $191$: $191-4=11\cdot17$, $191-36=5\cdot31$ and $191-100=7\cdot13$. It is the only exception below $2\cdot10^7$\own. In his answer of December 1752 Euler gives $959$ as an odd composite number that is not $2^\alpha+p$; he had overlooked $905$\own.
+\end{status}
+
 \begin{problem}[\E{272}, \S39, p.~127; \E{716}, \S2, p.~46; \E{806}, p.~242]\label{p:fermat}
 Prove that $a^n+b^n=c^n$ is impossible for every $n>2$.
 \end{problem}
@@ -166,7 +188,7 @@ E716 reports it as the view of many eminent geometers; for biquadrates it is \q{
 \begin{status}
 False for $n=5$, by $27^5+84^5+110^5+133^5=144^5$ \cite{lander}, and for $n=4$, by Elkies \cite{elkies}; the smallest solution, found by Frye \cite{frye}, is
 \[95800^4+217519^4+414560^4=422481^4.\]
-No counterexample is known for $n\ge6$, where the question is open. The four biquadrates exist: $30^4+120^4+272^4+315^4=353^4$  (Norrie, 1911, after \cite[p.~xvii]{dickson}). The identities for biquadrates are checked in Lean \cite{lean}.
+No counterexample is known for $n\ge6$, where the question is open. The four biquadrates exist: $30^4+120^4+272^4+315^4=353^4$  (Norrie, 1911, after \cite[p.~xvii]{dickson}). The identities for biquadrates are checked in Lean (\lean{NumberTheory/E776}{E776}).
 \end{status}
 
 \section{Diophantine equations}
@@ -398,37 +420,40 @@ True for $n=6$, by Tarry's enumeration \cite{tarry}; a short proof is in \cite{s
 
 \section{Questions he answered himself}
 
-Several gaps announced in one paper are filled in another. Fermat's little theorem is stated without proof in \E{26}, where Euler has no proof but is \q{certissimus} of its truth, and proved in \E{54}; the other theorems of E26 follow from it and from later work, and all are proved in Lean \cite{lean}. In \E{242} (\S100, p.~58) he proves that every number is a sum of four squares, fractions allowed, and has nowhere found a proof that whole squares then suffice; Lagrange proved the theorem for whole numbers, and Euler simplified the proof in \E{445}. The theorem that primes $4n+1$ are sums of two squares is missing from \E{228} and proved in \E{241}. A converse on power residues, wanting in \E{134} (\S69, p.~46), is proved in \E{262}. In 1754 the \la{Nova acta eruditorum} carried a problem and a theorem on elliptic arcs to which \q{the geometers are invited} (\E{211}); nobody answered, and Euler published the solutions in \E{264}. In \E{407} (p.~76) he says of nine numbers in a square that the six conditions of orthogonality for the columns imply those for the rows, a theorem he thinks very hard to prove unless the problem is solved first. It is now a line of linear algebra: if ${}^tMM=1$, then $M{}^tM=1$. In \E{53} he states that a walk over the bridges exists when at most two regions have an odd number of them, and leaves the existence without proof; Hierholzer supplied one in 1873 \cite{hierholzer}.
+Several gaps announced in one paper are filled in another. Fermat's little theorem is stated without proof in \E{26}, where Euler has no proof but is \q{certissimus} of its truth, and proved in \E{54}; the other theorems of E26 follow from it and from later work, and all are proved in Lean (\lean{NumberTheory/E054}{E54}, \lean{NumberTheory/E026}{E26}). In \E{242} (\S100, p.~58) he proves that every number is a sum of four squares, fractions allowed, and has nowhere found a proof that whole squares then suffice; Lagrange proved the theorem for whole numbers, and Euler simplified the proof in \E{445}. The theorem that primes $4n+1$ are sums of two squares is missing from \E{228} and proved in \E{241}. A converse on power residues, wanting in \E{134} (\S69, p.~46), is proved in \E{262}. In 1754 the \la{Nova acta eruditorum} carried a problem and a theorem on elliptic arcs to which \q{the geometers are invited} (\E{211}); nobody answered, and Euler published the solutions in \E{264}. In \E{407} (p.~76) he says of nine numbers in a square that the six conditions of orthogonality for the columns imply those for the rows, a theorem he thinks very hard to prove unless the problem is solved first. It is now a line of linear algebra: if ${}^tMM=1$, then $M{}^tM=1$. In \E{53} he states that a walk over the bridges exists when at most two regions have an odd number of them, and leaves the existence without proof; Hierholzer supplied one in 1873 \cite{hierholzer}.
 
 \section{Summary}
 
-In the table, \q{true} and \q{false} refer to what Euler believed or was inclined to believe. The last column says what is proved in the Lean files of the public repository \cite{lean}.
+In the table, \q{true} and \q{false} refer to what Euler believed or was inclined to believe. The last column says what is proved in Lean in the public repository \cite{lean}, with a link to the file, at a fixed commit. It covers no more than its words say: a table or a counterexample is not a proof of the theorem that settled the question. Where Mathlib \cite{mathlib} has the theorem (four squares, the product of Problem~\ref{p:penta}) the file only applies it.
 
-\begin{center}\small
-\begin{tabular}{@{}r>{\raggedright\arraybackslash}p{4.9cm}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{2.6cm}@{}}
+{\small
+\begin{longtable}{@{}r>{\raggedright\arraybackslash}p{4.5cm}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{3.7cm}>{\raggedright\arraybackslash}p{3.4cm}@{}}
 \toprule
 & Question & Source & Today & In Lean\\
 \midrule
-\ref{p:rec} & Prime divisors of $a^2\pm Nb^2$ & E164, E552, E557 & true, Gauss 1801 & --\\
+\endhead
+\ref{p:rec} & Prime divisors of $a^2\pm Nb^2$ & E164, E552, E557 & true, Gauss 1801 & \lean{NumberTheory/E557}{E557}, \lean{NumberTheory/E164}{E164}: both corollaries\\
 \ref{p:forms} & Primes $20n+1$, $20n+9$ are $pp+5qq$ & E256, E272 & true & --\\
-\ref{p:pell} & Primes of the form $bb-\alpha aa$ & E279, E822 & false, Lagrange & --\\
+\ref{p:pell} & Primes of the form $bb-\alpha aa$ & E279, E822 & false, Lagrange & \lean{NumberTheory/E279}{E279}: $37$, $79$, $34$; \lean{NumberTheory/E256}{E256}: $947$; \lean{NumberTheory/E788}{E788}: $89$\\
 \ref{p:idoneal} & Exactly $65$ idoneal numbers & E708, E719 & true, if the 2026 proof of GRH stands & --\\
-\ref{p:prime} & Find a prime above a bound & E26, E369 & \textbf{open} in polynomial time & $641\mid2^{32}+1$\\
+\ref{p:prime} & Find a prime above a bound & E26, E369 & \textbf{open} in polynomial time & \lean{NumberTheory/E026}{E26}: $641\mid2^{32}+1$\\
 \ref{p:root} & A rule for primitive roots & E449, E554 & \textbf{open} & --\\
-\ref{p:cubic} & Residues of cubes and biquadrates & E792 & true for the residue $2$ & --\\
-\ref{p:poly} & Fermat's polygonal numbers & E394, E586 & true, Gauss, Cauchy & four squares\\
-\ref{p:figurate} & Figurate numbers, $\Theta=a+2n-2$ & E558 & false; \textbf{open} for tetrahedral numbers & --\\
-\ref{p:gold} & $4n+2$ as two primes $4n+1$ & E566 & \textbf{open} & --\\
-\ref{p:eight} & $8n+3$ as $s^2+2p$ & E566 & \textbf{open} & --\\
+\ref{p:cubic} & Residues of cubes and biquadrates & E792 & true for the residue $2$ & \lean{NumberTheory/E792}{E792}: rule for $2$, primes below $500$; $13$\\
+\ref{p:poly} & Fermat's polygonal numbers & E394, E586 & true, Gauss, Cauchy & \lean{NumberTheory/E558}{E558}: four squares\\
+\ref{p:figurate} & Figurate numbers, $\Theta=a+2n-2$ & E558 & false; \textbf{open} for tetrahedral numbers & \lean{NumberTheory/E558}{E558}: $35$ and $64$\\
+\ref{p:gold} & $4n+2$ as two primes $4n+1$ & E566 & \textbf{open} & \lean{NumberTheory/E566}{E566}: Euler's table\\
+\ref{p:eight} & $8n+3$ as $s^2+2p$ & E566 & \textbf{open} & \lean{NumberTheory/E566}{E566}: Euler's table\\
+\ref{p:goldbach} & Goldbach's conjecture & E788 & \textbf{open} & --\\
+\ref{p:stern} & $2aa+p$; $8n+7$ & E788 & false, $5777$; $191$ & \lean{NumberTheory/E788}{E788}: $5777$, $5993$, $191$\\
 \ref{p:fermat} & Fermat's last theorem & E272, E716 & true, Wiles 1995 & --\\
-\ref{p:powers} & Sums of like powers & E716 & false for $n=4,5$; \textbf{open} for $n\ge6$ & the counterexample for $n=4$\\
-\ref{p:nagell} & $xx+7=2^\lambda$ & E683 & solved, Nagell & exponents below $256$\\
-\ref{p:quartic} & $x^4+kx^2y^2+y^4=\sq$ & E696, E755 & a method exists, if the 2026 proof of weak BSD stands & --\\
-\ref{p:conc} & $A^2+B^2$, $A^2+NB^2$ both $\sq$ & E702 & a method exists, if the 2026 proof of weak BSD stands & --\\
+\ref{p:powers} & Sums of like powers & E716 & false for $n=4,5$; \textbf{open} for $n\ge6$ & \lean{NumberTheory/E776}{E776}: counterexample for $n=4$; four biquadrates\\
+\ref{p:nagell} & $xx+7=2^\lambda$ & E683 & solved, Nagell & \lean{NumberTheory/E683}{E683}: exponents below $256$\\
+\ref{p:quartic} & $x^4+kx^2y^2+y^4=\sq$ & E696, E755 & a method exists, if the 2026 proof of weak BSD stands & \lean{NumberTheory/E696}{E696}: $60$, $85$, $99$, $-15$, $-80$, $-143$\\
+\ref{p:conc} & $A^2+B^2$, $A^2+NB^2$ both $\sq$ & E702 & a method exists, if the 2026 proof of weak BSD stands & \lean{NumberTheory/E702}{E702}: $47$, $83$, $93$\\
 \ref{p:congruent} & Every prime $p>2$, or $2p$, congruent & E806 & false, $73$ & --\\
-\ref{p:odd} & Odd perfect numbers & E798 & \textbf{open} & even case\\
-\ref{p:amicable} & Infinitely many amicable pairs; coprime pairs & E100, E152 & \textbf{open} & some of the pairs\\
-\ref{p:penta} & Pentagonal numbers, divisor sums & E158, E175 & true, Euler & recurrence for $n\le100$\\
+\ref{p:odd} & Odd perfect numbers & E798 & \textbf{open} & \lean{NumberTheory/E798}{E798}: even case\\
+\ref{p:amicable} & Infinitely many amicable pairs; coprime pairs & E100, E152 & \textbf{open} & \lean{NumberTheory/E152}{E152}: $1184$, $1210$; \lean{NumberTheory/E798}{E798}: some pairs\\
+\ref{p:penta} & Pentagonal numbers, divisor sums & E158, E175 & true, Euler & \lean{NumberTheory/E866}{E866}: the product; recurrence for $n\le100$\\
 \ref{p:func} & Functional equation of zeta & E352, E432 & true, Riemann 1859 & --\\
 \ref{p:odd-zeta} & Sums $1+2^{-n}+\cdots$, $n$ odd & E352 & \textbf{open} & --\\
 \ref{p:double} & Double sums $S(m,n)$ & E477 & true for $m+n$ odd; \textbf{open} for $m+n$ even & --\\
@@ -438,17 +463,19 @@ In the table, \q{true} and \q{false} refer to what Euler believed or was incline
 \ref{p:quadrature} & Quadrature of the circle & E102 & impossible, Lindemann 1882 & --\\
 \ref{p:radicals} & Solution by radicals & E30, E282 & false from degree $5$ & --\\
 \ref{p:fta} & Imaginary quantities are $a+b\sqrt{-1}$ & E590 & true for polynomials & --\\
-\ref{p:circle} & Curves with circular arcs & E590 & false, Euler (E783) & --\\
-\ref{p:log} & Curves with logarithmic arcs & E590 & false, All\'egret 1873 & --\\
+\ref{p:circle} & Curves with circular arcs & E590 & false, Euler (E783) & \lean{Analysis/E783}{E783}: a sextic\\
+\ref{p:log} & Curves with logarithmic arcs & E590 & false, All\'egret 1873 & \lean{Analysis/E590}{E590}: a sextic\\
 \ref{p:poly3} & $S+H=A+2$ & E230 & true for convex solids & --\\
 \ref{p:lunes} & Squarable lunes & E423 & solved: five & --\\
-\ref{p:knight} & Knight's tours of width $3$ & E309 & false, $3\times10$ & --\\
-\ref{p:officers} & Thirty-six officers, $n=4k+2$ & E530 & true for $n=6$, false from $n=10$ & --\\
+\ref{p:knight} & Knight's tours of width $3$ & E309 & false, $3\times10$ & \lean{Combinatorics/E309}{E309}: the tour\\
+\ref{p:officers} & Thirty-six officers, $n=4k+2$ & E530 & true for $n=6$, false from $n=10$ & \lean{Combinatorics/E530}{E530}: a square for $n=10$\\
 \bottomrule
-\end{tabular}
-\end{center}
+\end{longtable}}
 
-Twelve entries are open in whole or in part: the search for primes, a rule for primitive roots, tetrahedral numbers, the two conjectures of E566, sums of like powers from the sixth on, odd perfect numbers, amicable pairs, the double sums of E477, and the nature of the values of zeta at odd integers, of $C$ and of the constant of E565. The idoneal numbers and the two families of quartics would have been on this list a few months ago. What he believed and could not prove about residues, sums of squares and divisor sums was right; what he inferred from a few low degrees or small cases was often wrong. His caution was uneven. He would not trust his observation on $8n+3$, for which no exception is known, yet he did not hesitate over the officers, called complete a table that lacks at least $29$ values, accepted B\'eguelin's rule, which fails at $35$, and sent Lagrange a theorem to which he had printed a counterexample nine years before. The notebooks show that he put this last one right.
+Thirteen entries are open in whole or in part: the search for primes, a rule for primitive roots, tetrahedral numbers, the two conjectures of E566, Goldbach's conjecture, sums of like powers from the sixth on, odd perfect numbers, amicable pairs, the double sums of E477, and the nature of the values of zeta at odd integers, of $C$ and of the constant of E565. The idoneal numbers and the two families of quartics would have been on this list a few months ago. What he believed and could not prove about residues, sums of squares and divisor sums was right; what he inferred from a few low degrees or small cases was often wrong. His caution was uneven. He would not trust his observation on $8n+3$, for which no exception is known, yet he did not hesitate over the officers, called complete a table that lacks at least $29$ values, accepted B\'eguelin's rule, which fails at $35$, and sent Lagrange a theorem to which he had printed a counterexample nine years before. The notebooks show that he put this last one right.
+
+\subsection*{Lean}
+The files are built with Lean v4.36.0 and Mathlib. None uses \texttt{sorry}, \texttt{native\_decide} or an axiom beyond the three standard ones, and continuous integration checks this. A proof there shows that the formal statement holds. That it renders Euler's sentence is a matter of reading, and each file quotes the sentence, with its page, and says what it leaves out. Not proved in Lean, among what this article claims: that $64$ and $81$ do not belong to the list of Problem~\ref{p:conc}, that $73$ and $146$ are not congruent, the ranks and searches, and every status taken from the literature.
 
 \subsection*{Use of language models}
 The transcriptions, the search, the computations and the text are the work of Claude (Anthropic), directed by the author. The author compared $17$ of the passages quoted with the scans of the original printings; the assistant compared nearly all the others, and no human has checked those. The references were looked up one by one in publishers' or library records. Many of the older ones, and several recent papers behind a paywall, were seen only through their records, reviews or abstracts; where that matters the text says so. The computations were done with PARI/GP through its Python interface and with short programs. The ranks for Problems~\ref{p:quartic} and~\ref{p:conc} come from PARI's \texttt{ellrank}, whose upper and lower bounds agreed in every case, and each displayed solution was checked in exact arithmetic. The search in Problem~\ref{p:double} used PARI's \texttt{lindep}; it suggests that no relation exists and proves nothing.
@@ -485,6 +512,7 @@ The transcriptions, the search, the computations and the text are the work of Cl
 \bibitem{girstmair} K. Girstmair, Hippocrates' lunes and transcendence, \emph{Expo. Math.} \textbf{21} (2003), 179--183, \href{https://doi.org/10.1016/S0723-0869(03)80018-X}{doi:10.1016/S0723-0869(03)80018-X}.
 \bibitem{hagis} P. Hagis, On relatively prime odd amicable numbers, \emph{Math. Comp.} \textbf{23} (1969), 539--543, \href{https://doi.org/10.1090/S0025-5718-1969-0246816-7}{doi:10.1090/S0025-5718-1969-0246816-7}.
 \bibitem{hierholzer} C. Hierholzer, Ueber die M\"oglichkeit, einen Linienzug ohne Wiederholung und ohne Unterbrechung zu umfahren, \emph{Math. Ann.} \textbf{6} (1873), 30--32, \href{https://doi.org/10.1007/BF01442866}{doi:10.1007/BF01442866}.
+\bibitem{hodges} L. Hodges, A lesser-known Goldbach conjecture, \emph{Math. Mag.} \textbf{66} (1993), 45--47, \href{https://doi.org/10.2307/2690477}{doi:10.2307/2690477}.
 \bibitem{jelliss} G. P. Jelliss, \emph{Knight's Tour Notes}, bibliography, \url{https://www.mayhematics.com/t/1i.htm}, read December 2026; it dates Bergholt's manuscript 22 June 1917 and its publication to letters in \emph{The British Chess Magazine}, 1918, which we have not seen.
 \bibitem{kani} E. Kani, Idoneal numbers and some generalizations, \emph{Ann. Sci. Math. Qu\'ebec} \textbf{35} (2011), 197--227.
 \bibitem{knuth} D. E. Knuth, Knight's tours in Olin Hall, web page, \url{https://cs.stanford.edu/~knuth/knights.html}, read December 2026.
@@ -495,6 +523,7 @@ The transcriptions, the search, the computations and the text are the work of Cl
 \bibitem{lemmermeyer} F. Lemmermeyer, The development of the principal genus theorem, in \emph{The Shaping of Arithmetic after C. F. Gauss's Disquisitiones Arithmeticae}, Springer, 2007, 529--561, arXiv:math/0207306, \href{https://doi.org/10.1007/978-3-540-34720-0_20}{doi:10.1007/978-3-540-34720-0\_20}; read in the arXiv version.
 \bibitem{lindemann} F. Lindemann, Ueber die Zahl $\pi$, \emph{Math. Ann.} \textbf{20} (1882), 213--225, \href{https://doi.org/10.1007/BF01446522}{doi:10.1007/BF01446522}.
 \bibitem{martin} K. Martin, Refined Goldbach conjectures with primes in progressions, \emph{Exp. Math.} \textbf{31}, 226--232 (online 2019), arXiv:1806.00946, \href{https://doi.org/10.1080/10586458.2019.1596849}{doi:10.1080/10586458.2019.1596849}.
+\bibitem{mathlib} The mathlib Community, The Lean mathematical library, in \emph{Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)}, 367--381, \href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}.
 \bibitem{mazur} B. Mazur, Is it plausible?, \emph{Math. Intelligencer} \textbf{36} (2014), no.~1, 24--33, \href{https://doi.org/10.1007/s00283-013-9398-0}{doi:10.1007/s00283-013-9398-0}; read in the author's notes of January 2012.
 \bibitem{mckay} B. D. McKay, I. M. Wanless, On the number of Latin squares, \emph{Ann. Comb.} \textbf{9} (2005), 335--344, \href{https://doi.org/10.1007/s00026-005-0261-7}{doi:10.1007/s00026-005-0261-7}.
 \bibitem{monsky} P. Monsky, Mock Heegner points and congruent numbers, \emph{Math. Z.} \textbf{204} (1990), 45--67, \href{https://doi.org/10.1007/BF02570859}{doi:10.1007/BF02570859}.
@@ -505,6 +534,7 @@ The transcriptions, the search, the computations and the text are the work of Cl
 \bibitem{nathanson} M. B. Nathanson, A short proof of Cauchy's polygonal number theorem, \emph{Proc. Amer. Math. Soc.} \textbf{99} (1987), 22--24, \href{https://doi.org/10.1090/S0002-9939-1987-0866422-3}{doi:10.1090/S0002-9939-1987-0866422-3}.
 \bibitem{ochem} P. Ochem, M. Rao, Odd perfect numbers are greater than $10^{1500}$, \emph{Math. Comp.} \textbf{81} (2012), 1869--1877, \href{https://doi.org/10.1090/S0025-5718-2012-02563-4}{doi:10.1090/S0025-5718-2012-02563-4}.
 \bibitem{oeis} OEIS Foundation, \emph{The On-Line Encyclopedia of Integer Sequences}, \url{https://oeis.org}, read December 2026.
+\bibitem{oliveira} T. Oliveira e Silva, S. Herzog, S. Pardi, Empirical verification of the even Goldbach conjecture and computation of prime gaps up to $4\cdot10^{18}$, \emph{Math. Comp.} \textbf{83} (2014), 2033--2060, \href{https://doi.org/10.1090/S0025-5718-2013-02787-1}{doi:10.1090/S0025-5718-2013-02787-1}.
 \bibitem{ono} K. Ono, Euler's concordant forms, \emph{Acta Arith.} \textbf{78} (1996), 101--123, \href{https://doi.org/10.4064/aa-78-2-101-123}{doi:10.4064/aa-78-2-101-123}.
 \bibitem{pollock} F. Pollock, On the extension of the principle of Fermat's theorem of the polygonal numbers to the higher orders of series whose ultimate differences are constant, \emph{Abstracts of the Papers Communicated to the Royal Society} \textbf{5} (1851), 922--924, \href{https://doi.org/10.1098/rspl.1843.0223}{doi:10.1098/rspl.1843.0223}.
 \bibitem{polya} G. P\'olya, \emph{Mathematics and Plausible Reasoning}, vol.~II, \emph{Patterns of Plausible Inference}, Princeton University Press, 1954, p.~3, \href{https://doi.org/10.1515/9781400823727}{doi:10.1515/9781400823727}; not consulted, cited after \cite{mazur}.

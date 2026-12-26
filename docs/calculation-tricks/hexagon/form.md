@@ -5,7 +5,8 @@
 - MSC: 01A50, 11-03, 40-03, 65-03
 - Tags: Euler, numerical computation, acceleration of series, Euler-Maclaurin formula, computation of pi, divergent series, primality, pentagonal numbers, Pell's equation
 - Affiliation: Independent researcher; license: CC BY 4.0
-- Tools: Claude Opus 5.6; Other: PARI/GP 2.15.4
+- Tools: Claude Opus 5.6; Lean 4; Other: PARI/GP 2.15.4
+- Version of 26 December 2026, with the Lean table (files at commit 665ad6d); the version submitted on 24 December does not have it
 - Declarations and confirmations: the author answers them at submission time
 
 ## Abstract
@@ -14,4 +15,4 @@ Euler computed by hand, and his papers are full of devices for doing less of it.
 
 ## Provenance statement
 
-The text of this article and the transcriptions it reads were written by Claude (Anthropic), mainly Claude Opus 5.6 used through Claude Code, under the author's direction. The author chose the subject and directed the work; the assistant chose the twelve devices and the passages. The author has read and understood the whole article. The transcriptions are machine readings of the original printings and have not been checked in full against the scans by a human reader. The numbers in the article were recomputed by the assistant with short Python programs and PARI/GP, using exact fractions or at least sixty decimals; nothing has been refereed and nothing is formalised in Lean. The assistant looked for earlier commentary on the slips it reports and credits what it found; the mark (e) means our own computation, not a claim of priority. The bibliography was checked by the assistant against publishers' records and the papers themselves where these are open; the work marked as not consulted was not read.
+The text of this article and the transcriptions it reads were written by Claude (Anthropic), mainly Claude Opus 5.6 used through Claude Code, under the author's direction. The author chose the subject and directed the work; the assistant chose the twelve devices and the passages. The author has read and understood the whole article. The transcriptions are machine readings of the original printings and have not been checked in full against the scans by a human reader. The numbers in the article were recomputed by the assistant with short Python programs and PARI/GP, using exact fractions or at least sixty decimals; nothing has been refereed. Part of nine of the twelve devices is proved in Lean, in the public repository EulerArchivesProofs, built on Mathlib; a table in the article says what, and what is not. The Lean files were written by the assistant. The assistant looked for earlier commentary on the slips it reports and credits what it found; the mark (e) means our own computation, not a claim of priority. The bibliography was checked by the assistant against publishers' records and the papers themselves where these are open; the work marked as not consulted was not read.
