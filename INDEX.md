@@ -403,6 +403,7 @@
 | [413](transcripts/E413/E413.tex) | De promotione navium sine vi venti | Pièces qui ont remporté les prix de l'Acad. roy. des sciences 8 (1771) | 1–47 | Claude, 2026-12-24 | 77 | 2 |
 | [415](transcripts/E415/E415.tex) | Examen des efforts qu'ont à soutenir toutes les parties d'un vaisseau dans le roulis et dans le tangage | Pièces qui ont remporté les prix de l'Acad. roy. des sciences 8 (1771) | 1–47 | Claude, 2026-12-24 | 37 | 1 |
 | [416](transcripts/E416/E416.tex) | Meditationes in quæstionem utrum motus medius planetarum semper maneat æque velox, an successu temporis quampiam mutationem patiatur? & quæ sit ejus causa? | Pièces qui ont remporté les prix de l'Acad. roy. des sciences 8 (1771) | 1–44 | Claude, 2026-12-24 | 71 | 0 |
+| [417](transcripts/E417/) | Lettres à une princesse d’Allemagne sur divers sujets de physique & de philosophie, tome III | Tome troisieme, A Saint Petersbourg, de l’Imprimerie de l’Academie Impériale des Sciences (1772) | 1–404 | Claude, 2026-12-26 | 361 | 3 |
 | [418](transcripts/E418/) | Theoria motuum lunae, nova methodo pertractata | Petropoli, typis Academiae Imperialis Scientiarum, 1772 | 1–775 | Claude, 2026-12-24 | 380 | 4 |
 | [419](transcripts/E419/E419.tex) | De solidis quorum superficiem in planum explicare licet | Novi Comm. Acad. Petrop. 16 (1772) | 3–34 | Claude, 2026-12-24 | 9 | 1 |
 | [420](transcripts/E420/E420.tex) | Methodus nova et facilis calculum variationum tractandi | Novi Comm. Acad. Petrop. 16 (1772) | 35–70 | Claude, 2026-12-24 | 27 | 2 |
