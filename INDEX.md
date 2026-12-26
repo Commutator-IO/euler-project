@@ -87,6 +87,7 @@
 | [89](transcripts/E089/E089.tex) | De relaxatione motus planetarum | Opuscula varii argumenti 1 (1746) | 245–276 | Claude, 2026-12-24 | 18 | 3 |
 | [90](transcripts/E090/E090.tex) | Enodatio quaestionis utrum materiae facultas cogitandi tribui possit necne | Opuscula varii argumenti 1 (1746) | 277–286 | Claude, 2026-12-22 | 0 | 1 |
 | [91](transcripts/E091/E091.tex) | Recherches physiques sur la nature des moindres parties de la matière | Opuscula varii argumenti 1 (1746) | 287–300 | Claude, 2026-12-22 | 5 | 9 |
+| [92](transcripts/E092/E092.tex) | Défense de la révélation contre les objections des esprits-forts (French translation of: Rettung der Göttlichen Offenbahrung gegen die Einwürfe der Freygeister) | French translation, Paris, Le Clere, 1805 (German original: Berlin 1747) | 1–38 | Claude, 2026-12-26 | 2 | 3 |
 | [93](transcripts/E093/E093.tex) | Disquisitio de bilancibus | Comm. Acad. Petrop. 10 (1747) | 3–18 | Claude, 2026-12-22 | 7 | 0 |
 | [94](transcripts/E094/E094.tex) | De motu cymbarum remis propulsarum in fluviis | Commentarii academiae scientiarum Petropolitanae 10 (1747) | 22–39 | Claude (API), 2026-12-22 | 9 | 1 |
 | [95](transcripts/E095/E095.tex) | De aequationibus differentialibus, quae certis tantum casibus integrationem admittunt | Comm. Acad. Petrop. 10 (1747) | 40–55 | Opus 5.6, 2026-12-22 | 15 | 3 |
