@@ -843,6 +843,7 @@
 | [857](transcripts/E857/E857.tex) | Auszüge aus Briefen von L. Euler an Johann I. Bernoulli 1729-1737 | Bihang till svenska vetenskaps-akademiens handlingar 5 (1880) | 1–24 | Claude (API), 2026-12-22 | 9 | 9 |
 | [858](transcripts/E858/E858.tex) | Lettres inédites d'Euler à d'Alembert | Bullett. di bibliogr. d. sc. matem. 19 (1886) | 136–148 | Claude (API), 2026-12-22 | 15 | 5 |
 | [859](transcripts/E859/E859.tex) | Several lines of a letter from Euler to Johann I Bernoulli, dated 27 August 1737 | Bibliotheca Mathematica, new series 4 (1890) | 23 | Claude, 2026-12-24 | 0 | 0 |
+| [860](transcripts/E860/E860.tex) | Euler à Maupertuis (quatorze lettres, 1752–1759) | Le Sueur, Maupertuis et ses correspondants (1896) | 144–179 | Claude, 2026-12-26 | 16 | 0 |
 | [861](transcripts/E861/E861.tex) | Extracts of letters to Johann I Bernoulli, 1739–1740 | Bibliotheca Mathematica 1897 | 43–48 | Claude, 2026-12-22 | 0 | 0 |
 | [862](transcripts/E862/E862.tex) | Extracts of letters to Johann I Bernoulli, 1728–1729 | Bibliotheca Mathematica 1899 | 20, 23–24, 46 | Claude, 2026-12-22 | 0 | 0 |
 | [863](transcripts/E863/) | Der Briefwechsel zwischen Leonhard Euler und Johann I Bernoulli | Bibliotheca Mathematica, 3. Folge, 4–6 (1903–1905), ed. G. Eneström | 4: 344–388; 5: 248–291; 6: 16–87 | Claude, 2026-12-24 | 70 | 9 |
