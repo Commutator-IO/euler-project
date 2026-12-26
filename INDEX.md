@@ -36,6 +36,7 @@
 | [32](transcripts/E032/E032.tex) | Von der Gestalt der Erden | Anmerckungen über die Zeitungen, St. Petersburg (1738) | 105–128, 409–416 | Claude, 2026-12-26 | 19 | 1 |
 | [33](transcripts/E033/) | Tentamen novae theoriae musicae ex certissimis harmoniae principiis dilucide expositae | Petropoli, ex typographia Academiae scientiarum (1739) | 1–263 | Claude, 2026-12-24 | 137 | 6 |
 | [34](transcripts/E034/E034.tex) | Dissertatio de igne, in qua eius natura et proprietates explicantur | Recueil des pièces qui ont remporté les prix, t. IV (reprint) | 5–21 | Opus 5.5, 2026-12-13 | 0 | 2 |
+| [35](transcripts/E035/) | Einleitung zur Rechen-Kunst zum Gebrauch des Gymnasii bey der Kayserlichen Academie der Wissenschafften in St. Petersburg, zweyter Theil | St. Petersburg, Gedruckt in der Academischen Buchdruckerey (1740); page images of the Deutsches Textarchiv | 3–29, 1–228 | Claude Opus 5.6, 2026-12-26 | 83 | 12 |
 | [36](transcripts/E036/E036.tex) | Solutio problematis arithmetici de inveniendo numero, qui per datos numeros divisus relinquat data residua | Comm. Acad. Petrop. 7 (1740) | 46–66 | Opus 5.5, 2026-12-06 | 4 | 2 |
 | [37](transcripts/E037/E037.tex) | De motu planetarum et orbitarum determinatione | Comm. Acad. Petrop. 7 (1740) | 67–85 | Opus 5.6, 2026-12-22 | 20 | 1 |
 | [38](transcripts/E038/E038.tex) | Orbitae solaris determinatio | Comm. Acad. Petrop. 7 (1740) | 86–96 | Opus 5.6, 2026-12-22 | 19 | 0 |
