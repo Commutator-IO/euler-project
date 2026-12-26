@@ -26,7 +26,8 @@ To run it (Python with mpmath and sympy):
   (3/4) log 2. The next would be too tedious, he says, and is quite likely a fraction times log 2. It
   is (41/64) log 2 − 1/128. This follows from the classical expansion of the elliptic integral, and the
   series summed directly agrees to 20 digits. The later sums have a rational part too, as far as
-  computed (two more). We found no earlier remark on this in one web search, which is not a survey of
+  computed (two more). The three sums are proved in Lean, and so is that the last one is not a
+  fraction times log 2 ([E503Columns.lean](https://github.com/Commutator-IO/EulerArchivesProofs/blob/main/Euler/Analysis/E503Columns.lean)). We found no earlier remark on this in one web search, which is not a survey of
   the literature.
 - **E475, p. 64, Theorem 3.** The value ½ arctan 2p/(1 − pp + qq) holds only when pp − qq < 1. The line
   before it, ½ arctan(p+q) + ½ arctan(p−q), is always right.
