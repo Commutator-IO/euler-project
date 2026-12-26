@@ -772,6 +772,7 @@
 | [784](transcripts/E784/E784.tex) | Solutio problematis analytici difficillimi | Mém. Acad. St.-Pétersb. 11 (1830) | 125–130 | Claude, 2026-12-22 | 12 | 0 |
 | [785](transcripts/E785/E785.tex) | Intégration d'une espèce remarquable d'équation différentielle dans l'analyse des fonctions à deux variables | Mém. Acad. Sci. St.-Pétersbourg 11 (1830) | 131–137 | Claude, 2026-12-22 | 6 | 0 |
 | [787](transcripts/E787/E787.tex) | Solutio problematis in Actis Lipsiensibus A. 1745 propositi | Corresp. math. phys. (Fuss) 1 (1843) | 341–354 | Claude, 2026-12-23 | 7 | 0 |
+| [788](transcripts/E788/) | Correspondance mathématique et physique de quelques célèbres géomètres du XVIIIème siècle, tome I (lettres d’Euler et de Goldbach) | St.-Pétersbourg (1843) | 1–673 | Claude, 2026-12-26 | 178 | 4 |
 | [789](transcripts/E789/E789.tex) | Einige Zeilen aus einem Brief an Albrecht von Haller vom 4. Juli 1744 | Mitth. naturf. Ges. Bern 1843 | 27–28 | Claude, 2026-12-22 | 1 | 0 |
 | [790](transcripts/E790/E790.tex) | Commentatio de matheseos sublimioris utilitate | Journal für die reine und angewandte Mathematik 35 (1847) | 106–116 | Claude (API), 2026-12-22 | 7 | 0 |
 | [792](transcripts/E792/E792.tex) | Tractatus de numerorum doctrina capita XVI, quae supersunt | Comm. arith. coll. 2 (1849) | 503–575 | Claude, 2026-12-24 | 29 | 0 |
