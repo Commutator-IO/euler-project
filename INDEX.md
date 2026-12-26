@@ -252,7 +252,7 @@
 | [252](transcripts/E252/E252.tex) | Observationes de comparatione arcuum curvarum irrectificabilium | Novi Comm. Acad. Petrop. 6 (1761) | 58–84 | Claude, 2026-12-24 | 20 | 1 |
 | [253](transcripts/E253/E253.tex) | De problematibus indeterminatis quae videntur plus quam determinata | Novi Comm. Acad. Petrop. 6 (1761) | 85–114 | Claude, 2026-12-24 | 12 | 2 |
 | [254](transcripts/E254/E254.tex) | De expressione integralium per factores | Novi Comm. Acad. Petrop. 6 (1761) | 115–154 | Claude, 2026-12-24 | 46 | 10 |
-| [255](transcripts/E255/E255.tex) | Solutio generalis quorundam problematum Diophantaeorum quae vulgo nonnisi solutiones speciales admittere videntur | Novi Comm. Acad. Petrop. 6 (1761) | 155–184 | Claude, 2026-12-24 | 36 | 7 |
+| [255](transcripts/E255/E255.tex) | Solutio generalis quorundam problematum Diophantaeorum quae vulgo nonnisi solutiones speciales admittere videntur | Novi Comm. Acad. Petrop. 6 (1761) | 155–184 | Claude, 2026-12-24 | 36 | 5 |
 | [256](transcripts/E256/E256.tex) | Specimen de usu observationum in mathesi pura | Novi Comm. Acad. Petrop. 6 (1761) | 185–230 | Claude, 2026-12-24 | 28 | 1 |
 | [257](transcripts/E257/E257.tex) | De frictione corporum rotantium | Novi Comm. Acad. Petrop. 6 (1761) | 233–270 | Claude, 2026-12-24 | 21 | 0 |
 | [258](transcripts/E258/E258.tex) | Principia motus fluidorum | Novi Comm. Acad. Petrop. 6 (1761) | 271–311 | Claude, 2026-12-24 | 35 | 0 |
@@ -305,10 +305,10 @@
 | [306](transcripts/E306/E306.tex) | Supplément aux recherches sur la propagation du son | Mém. Acad. Berlin 15 (1766) | 210–240 | Claude, 2026-12-24 | 24 | 0 |
 | [307](transcripts/E307/E307.tex) | Continuation des recherches sur la propatation du son | Mém. Acad. Sci. Berlin 15 (1766) | 241–Pl. 8 | Claude (API), 2026-12-22 | 13 | 8 |
 | [308](transcripts/E308/E308.tex) | Recherches sur le mouvement de rotation des corps célestes | Mém. Acad. Sci. Berlin 15 (1766) | 265–309 | Claude, 2026-12-24 | 51 | 1 |
-| [309](transcripts/E309/E309.tex) | Solution d'une question curieuse qui ne paroit soumise à aucune analyse | Mém. Acad. Berlin 15 (1766) | 310–337 | Claude, 2026-12-24 | 17 | 20 |
+| [309](transcripts/E309/E309.tex) | Solution d'une question curieuse qui ne paroit soumise à aucune analyse | Mém. Acad. Berlin 15 (1766) | 310–337 | Claude, 2026-12-24 | 17 | 15 |
 | [310](transcripts/E310/E310.tex) | Nouvelle méthode d'éliminer les quantités inconnues des équations | Mémoires de l'académie des sciences de Berlin [20], (1764), 1766 | 91–104 | Claude (API), 2026-12-22 | 12 | 9 |
 | [311](transcripts/E311/E311.tex) | Recherches sur les microscopes simples et les moyens de les perfectionner | Mémoires de l'académie des sciences de Berlin 20 (1766) | 105–116 | Claude (API), 2026-12-22 | 2 | 3 |
-| [312](transcripts/E312/E312.tex) | Recherches sur les microscopes à trois verres et les moyens de les perfectionner | Mém. Acad. Berlin 20 (1766) | 117–143 | Claude, 2026-12-24 | 17 | 26 |
+| [312](transcripts/E312/E312.tex) | Recherches sur les microscopes à trois verres et les moyens de les perfectionner | Mém. Acad. Berlin 20 (1766) | 117–143 | Claude, 2026-12-24 | 17 | 21 |
 | [313](transcripts/E313/E313.tex) | Sur l'avantage du banquier au jeu de Pharaon | Mémoires de l'académie des sciences de Berlin 20 (1766) | 144–164 | Claude (API), 2026-12-22 | 8 | 7 |
 | [314](transcripts/E314/E314.tex) | Conjecture sur la raison de quelques dissonances généralement reçues dans la musique | Mém. Acad. Berlin 20 (1766) | 165–173 | Claude, 2026-12-22 | 8 | 0 |
 | [315](transcripts/E315/E315.tex) | Du véritable caractère de la musique moderne | Mémoires de l'académie des sciences de Berlin [20] (1766) | 174–199 | Claude (API), 2026-12-22 | 15 | 2 |
@@ -345,8 +345,8 @@
 | [346](transcripts/E346/E346.tex) | De arcubus curvarum aeque amplis eorumque comparatione | Novi Comm. Acad. Petrop. 12 (1768) | 17–41 | Claude, 2026-12-23 | 5 | 3 |
 | [347](transcripts/E347/E347.tex) | Evolutio generalior formularum comparationi curvarum inservientium | Novi Comm. Acad. Petrop. 12 (1768) | 42–86 | Claude, 2026-12-24 | 20 | 4 |
 | [348](transcripts/E348/E348.tex) | Methodus facilis motus corporum coelestium utcunque perturbatos ad rationem calculi astronomici revocandi | Novi Comm. Acad. Petrop. 12 (1768) | 129–165 | Claude, 2026-12-24 | 17 | 2 |
-| [349](transcripts/E349/E349.tex) | Disquisitio de vera lege refractionis radiorum diversicolorum | Novi Comm. Acad. Petrop. 12 (1768) | 166–194 | Claude, 2026-12-24 | 16 | 20 |
-| [350](transcripts/E350/E350.tex) | De novo microscopiorum genere ex sex lentibus composito | Novi Comm. Acad. Petrop. 12 (1768) | 195–223 | Claude, 2026-12-24 | 15 | 207 |
+| [349](transcripts/E349/E349.tex) | Disquisitio de vera lege refractionis radiorum diversicolorum | Novi Comm. Acad. Petrop. 12 (1768) | 166–194 | Claude, 2026-12-24 | 16 | 13 |
+| [350](transcripts/E350/E350.tex) | De novo microscopiorum genere ex sex lentibus composito | Novi Comm. Acad. Petrop. 12 (1768) | 195–223 | Claude, 2026-12-24 | 15 | 186 |
 | [351](transcripts/E351/E351.tex) | De telescopiis quatuor lentibus instructis eorumque perfectione | Novi Comm. Acad. Petrop. 12 (1768) | 224–271 | Claude, 2026-12-24 | 49 | 20 |
 | [352](transcripts/E352/E352.tex) | Remarques sur un beau rapport entre les séries des puissances tant directes que réciproques | Mémoires de l'académie des sciences de Berlin 17 (1768) | 83–106 | Claude (API), 2026-12-22 | 14 | 5 |
 | [353](transcripts/E353/E353.tex) | Recherches sur la confusion des verres dioptriques causée par leur ouverture | Mém. Acad. Berlin 17 (1768) | 107–146 | Claude, 2026-12-24 | 47 | 1 |
@@ -440,7 +440,7 @@
 | [442](transcripts/E442/E442.tex) | De motu vibratorio chordarum crassitie utcunque variabili praeditarum | Novi Comm. Acad. Petrop. 17 (1773) | 432–448 | Claude (API), 2026-12-22 | 15 | 2 |
 | [443](transcripts/E443/E443.tex) | De motu vibratorio laminarum elasticarum, ubi plures novae vibrationum species hactenus non pertractatae evolvuntur | Novi Comm. Acad. Petrop. 17 (1773) | 449–487 | Claude, 2026-12-24 | 49 | 2 |
 | [444](transcripts/E444/E444.tex) | De motu gravium citissimo super curvis specie datis | Novi Comm. Acad. Petrop. 17 (1773) | 488–504 | Claude (API), 2026-12-22 | 9 | 4 |
-| [445](transcripts/E445/E445.tex) | Novae demonstrationes circa resolutionem numerorum in quadrata | Acta Acad. Petrop. 1777: II (1780) | 48–69 | Claude (API), 2026-12-22 | 9 | 29 |
+| [445](transcripts/E445/E445.tex) | Novae demonstrationes circa resolutionem numerorum in quadrata | Acta Acad. Petrop. 1777: II (1780) | 48–69 | Claude (API), 2026-12-22 | 9 | 24 |
 | [446](transcripts/E446/E446.tex) | Instruction détaillée pour porter les lunettes de toutes les différentes especes au plus haut degré de perfection | St. Petersburg, Acad. Imp. Sci. (1774) | 1–83 | Claude, 2026-12-24 | 23 | 1 |
 | [447](transcripts/E447/E447.tex) | Summatio progressionum sin(φ<sup>λ</sup>) + sin(2φ<sup>λ</sup>) + sin(3φ<sup>λ</sup>) + ... + sin(nφ<sup>λ</sup>); cos(φ<sup>λ</sup>) + cos(2φ<sup>λ</sup>) + cos(3φ<sup>λ</sup>) + ... + cos(nφ<sup>λ</sup>) | Novi Comm. Acad. Petrop. 18 (1774) | 24–36 | Claude (API), 2026-12-22 | 11 | 1 |
 | [448](transcripts/E448/E448.tex) | Nova series infinita maxime convergens perimetrum ellipsis exprimens | Novi Comm. Acad. Petrop. 18 (1774) | 71–84 | Claude (API), 2026-12-22 | 8 | 9 |
@@ -449,15 +449,15 @@
 | [451](transcripts/E451/E451.tex) | Solutio problematis de inveniendo triangulo, in quo rectae ex singulis angulis latera opposita bisecantes sint rationales | Novi Comm. Acad. Petrop. 18 (1774) | 171–184 | Claude, 2026-12-23 | 47 | 0 |
 | [452](transcripts/E452/E452.tex) | Resolutio aequationis Ax<sup>2</sup> + 2Bxy + Cy<sup>2</sup> + 2Dx + 2Ey + F = 0 per numeros tam rationales quam integros | Novi Comm. Acad. Petrop. 18 (1774) | 185–197 | Claude (API), 2026-12-22 | 24 | 2 |
 | [453](transcripts/E453/E453.tex) | Insignes proprietates serierum sub hoc termino generali contentarum x = ½(a+b/√k)(p+q√k)^n + ½(a−b/√k)(p−q√k)^n | Novi Comm. Acad. Petrop. 18 (1774) | 198–217 | Opus 5.5, 2026-12-06 | 11 | 9 |
-| [454](transcripts/E454/E454.tex) | De resolutione irrationalium per fractiones continuas, ubi simul nova quaedam et singularis species minimi exponitur | Novi Comm. Acad. Petrop. 18 (1774) | 218–244 | Claude, 2026-12-24 | 19 | 72 |
+| [454](transcripts/E454/E454.tex) | De resolutione irrationalium per fractiones continuas, ubi simul nova quaedam et singularis species minimi exponitur | Novi Comm. Acad. Petrop. 18 (1774) | 218–244 | Claude, 2026-12-24 | 19 | 57 |
 | [455](transcripts/E455/E455.tex) | Determinatio motus oscillatorii in praecedente dissertatione pertracti, ex primus mechanicae principiis petita | Novi Commentarii Acad. Petrop. 18 (1774) | 268–288 | Claude (API), 2026-12-22 | 15 | 9 |
-| [456](transcripts/E456/E456.tex) | De pressione ponderis in planum cui incumbit | Novi Comm. Acad. Petrop. 18 (1774) | 289–329 | Claude, 2026-12-24 | 23 | 10 |
+| [456](transcripts/E456/E456.tex) | De pressione ponderis in planum cui incumbit | Novi Comm. Acad. Petrop. 18 (1774) | 289–329 | Claude, 2026-12-24 | 23 | 8 |
 | [457](transcripts/E457/E457.tex) | De harmoniae veris principiis per speculum musicum repraesentatis | Novi Comm. Acad. Petrop. 18 (1774) | 330–353 | Claude (API), 2026-12-22 | 3 | 6 |
 | [458](transcripts/E458/E458.tex) | Nova methodus motus planetarum principalium ad tabulas astronomicas reducendi | Novi Comment. Acad. Petrop. 18 (1774) | 354–376 | Claude (API), 2026-12-22 | 18 | 14 |
 | [459](transcripts/E459/E459.tex) | Disquisitio de lentibus obiectivis triplicatis, quae vel nullam confusionem pariant vel etiam datam confusionem a reliquis lentibus ortam destruere valeant | Novi Comm. Acad. Petrop. 18 (1774) | 377–414 | Claude, 2026-12-24 | 43 | 4 |
 | [460](transcripts/E460/E460.tex) | De applicatione lentium obiectivarum compositarum ad omnis generis telescopia | Novi Comm. Acad. Petrop. 18 (1774) | 415–500 | Claude, 2026-12-24 | 94 | 0 |
 | [461](transcripts/E461/E461.tex) | Extrait d'une lettre de M. Euler le Pere à M. Bernoulli, concernant le Mémoire imprimé parmi ceux de 1771. p. 318 | Nouv. Mém. Acad. Berlin 1772 (1774) | 35–36 | Claude, 2026-12-22 | 2 | 0 |
-| [462](transcripts/E462/E462.tex) | De valore formulae integralis ∫ (z^(m−1) ± z^(n−m−1))/(1 ± z^n) dz casu quo post integrationem ponitur z = 1 | Novi Comm. Acad. Petrop. 19 (1775) | 3–29 | Claude, 2026-12-24 | 23 | 18 |
+| [462](transcripts/E462/E462.tex) | De valore formulae integralis ∫ (z^(m−1) ± z^(n−m−1))/(1 ± z^n) dz casu quo post integrationem ponitur z = 1 | Novi Comm. Acad. Petrop. 19 (1775) | 3–29 | Claude, 2026-12-24 | 23 | 12 |
 | [463](transcripts/E463/E463.tex) | De valore formulae integralis ∫ (z^(λ−ω) ± z^(λ+ω))/(1 ± z^(2λ)) dz/z (lz)^μ casu quo post integrationem ponitur z = 1 | Novi Comm. Acad. Petrop. 19 (1775) | 30–65 | Claude, 2026-12-24 | 53 | 6 |
 | [464](transcripts/E464/E464.tex) | Nova methodus quantitates integrales determinandi | Novi Comm. Acad. Petrop. 19 (1775) | 66–102 | Claude, 2026-12-24 | 49 | 6 |
 | [465](transcripts/E465/E465.tex) | Demonstratio theorematis Neutoniani de evolutione potestatum binomii pro casibus, quibus exponentes non sunt numeri integri | Novi Comm. Acad. Petrop. 19 (1775) | 103–111 | Claude, 2026-12-22 | 2 | 2 |
@@ -532,7 +532,7 @@
 | [535](transcripts/E535/E535.tex) | Determinatio omnium motuum, quos chorda tensa et uniformiter crassa recipere potest | Acta Acad. Petrop. 1779: II (1783) | 116–125 | Claude (API), 2026-12-22 | 1 | 2 |
 | [536](transcripts/E536/E536.tex) | De proprietatibus triangulorum mechanicis | Acta Acad. Petrop. 1779: II (1783) | 126–155 | Claude, 2026-12-24 | 25 | 7 |
 | [537](transcripts/E537/E537.tex) | De figura curvae elasticae contra obiectiones quasdam Illustris d'Alembert | Acta Acad. Petrop. 1779: II (1783) | 188–192 | Claude, 2026-12-22 | 5 | 0 |
-| [538](transcripts/E538/E538.tex) | Cautiones necessariae in determinatione motus planetarum observandae | Acta Acad. Petrop. 1779: II (1783) | 295–334 | Claude, 2026-12-24 | 36 | 18 |
+| [538](transcripts/E538/E538.tex) | Cautiones necessariae in determinatione motus planetarum observandae | Acta Acad. Petrop. 1779: II (1783) | 295–334 | Claude, 2026-12-24 | 36 | 14 |
 | [539](transcripts/E539/E539.tex) | Supplementum calculi integralis pro integratione formularum irrationalium | Acta Acad. Petrop. 1780: I (1783) | 3–31 | Claude, 2026-12-24 | 26 | 1 |
 | [540](transcripts/E540/E540.tex) | Nova methodus fractiones quascumque rationales in fractiones simplices resolvendi | Acta Acad. Petrop. 1780: I (1783) | 32–46 | Opus 5.5, 2026-12-06 | 7 | 5 |
 | [541](transcripts/E541/E541.tex) | Evolutio producti infiniti (1−x)(1−xx)(1−x³)(1−x⁴)(1−x⁵)(1−x⁶) etc. in seriem simplicem | Acta Acad. Petrop. 1780: I (1783) | 47–55 | Claude, 2026-12-22 | 2 | 3 |
@@ -685,7 +685,7 @@
 | [689](transcripts/E689/E689.tex) | Integratio formulae differentialis maxime irrationalis, quam tamen per logarithmos et arcus circulares expedire licet | Nova Acta Acad. Petrop. 9 (1795) | 118–126 | Claude (API), 2026-12-22 | 6 | 0 |
 | [690](transcripts/E690/E690.tex) | Evolutio formulae integralis ∫∂z(3+zz)/((1+zz)∜(1+6zz+z⁴)) per logarithmos et arcus circulares | Nova Acta Acad. Petrop. 9 (1795) | 127–131 | Claude, 2026-12-22 | 4 | 0 |
 | [691](transcripts/E691/E691.tex) | Problema geometricum quo inter omnes ellipses quae per data quatuor puncta traduci possunt ea quaeritur quae habet aream minimam | Nova Acta Acad. Petrop. 9 (1795) | 132–145 | Claude (API), 2026-12-22 | 11 | 1 |
-| [692](transcripts/E692/E692.tex) | Solutio problematis maxime curiosi, quo inter omnes ellipses, quae circa datum triangulum circumscribi possunt, ea quaeritur, cuius area sit omnium minima | Nova Acta Acad. Petrop. 9 (1795) | 146–153 | Claude, 2026-12-22 | 1 | 8 |
+| [692](transcripts/E692/E692.tex) | Solutio problematis maxime curiosi, quo inter omnes ellipses, quae circa datum triangulum circumscribi possunt, ea quaeritur, cuius area sit omnium minima | Nova Acta Acad. Petrop. 9 (1795) | 146–153 | Claude, 2026-12-22 | 1 | 1 |
 | [693](transcripts/E693/E693.tex) | De centro similitudinis | Nova Acta Acad. Petrop. 9 (1795) | 154–165 | Claude, 2026-12-23 | 1 | 6 |
 | [694](transcripts/E694/E694.tex) | Ulterior disquitio de formulis integralibus imaginariis | Nova Acta Acad. Petrop. 10 (1797) | 3–19 | Claude (API), 2026-12-22 | 6 | 1 |
 | [695](transcripts/E695/E695.tex) | Integratio succincta formulae integralis maxime memorabilis ∫∂z/((3±zz)∛(1±3zz)) | Nova Acta Acad. Petrop. 10 (1797) | 20–26 | Claude, 2026-12-22 | 5 | 0 |
@@ -708,7 +708,7 @@
 | [712](transcripts/E712/E712.tex) | De corporibus cylindricis incurvatis | Nova Acta Acad. Petrop. 12 (1801) | 91–100 | Claude (API), 2026-12-22 | 5 | 2 |
 | [713](transcripts/E713/E713.tex) | Investigatio trianguli in quo distantiae angulorum ab eius centro gravitatis rationaliter exprimantur | Nova Acta Acad. Petrop. 12 (1801) | 101–113 | Claude (API), 2026-12-22 | 11 | 4 |
 | [714](transcripts/E714/E714.tex) | Exempla quarundam memorabilium aequationum differentialium, quas adeo algebraice integrare licet, etiamsi nulla via pateat variabiles a se invicem separandi | Nova Acta Acad. Petrop. 13 (1802) | 3–13 | Claude (API), 2026-12-22 | 13 | 8 |
-| [715](transcripts/E715/E715.tex) | De variis modis numeros praegrandes examinandi, utrum sint primi nec ne? | Nova Acta Acad. Petrop. 13 (1802) | 14–44 | Claude, 2026-12-24 | 17 | 22 |
+| [715](transcripts/E715/E715.tex) | De variis modis numeros praegrandes examinandi, utrum sint primi nec ne? | Nova Acta Acad. Petrop. 13 (1802) | 14–44 | Claude, 2026-12-24 | 17 | 16 |
 | [716](transcripts/E716/E716.tex) | Resolutio formulae diophanteae ab(maa+nbb)=cd(mcc+ndd) per numeros rationales | Nova Acta Acad. Petrop. 13 (1802) | 45–63 | Claude (API), 2026-12-22 | 22 | 9 |
 | [717](transcripts/E717/E717.tex) | Solutio problematis mechanici | Nova Acta Acad. Petrop. 13 (1802) | 64–69 | Claude, 2026-12-22 | 4 | 0 |
 | [718](transcripts/E718/E718.tex) | Facillima methodus plurimos numeros primos praemagnos inveniendi | Nova Acta Acad. Petrop. 14 (1805) | 3–10 | Claude, 2026-12-22 | 8 | 24 |
@@ -841,7 +841,7 @@
 | [848](transcripts/E848/E848.tex) | De la construction des Microscopes | Opera Postuma 2 (1862) | 755–780 | Claude (API), 2026-12-22 | 10 | 133 |
 | [849](transcripts/E849/E849.tex) | Réflexions sur la détermination de la déclinaison de la boussole | Opera postuma 2 (1862) | 783–789 | Claude, 2026-12-22 | 6 | 0 |
 | [850](transcripts/E850/E850.tex) | Recherches sur la découverte des courants de la mer | Opera postuma 2 (1862) | 790–792 | Claude, 2026-12-22 | 1 | 2 |
-| [851](transcripts/E851/E851.tex) | Recensio Dissertationis de Ventis | Opera postuma 2 (1862) | 793–797 | Claude, 2026-12-22 | 0 | 14 |
+| [851](transcripts/E851/E851.tex) | Recensio Dissertationis de Ventis | Opera postuma 2 (1862) | 793–797 | Claude, 2026-12-22 | 0 | 12 |
 | [852](transcripts/E852/E852.tex) | Meditatio de formatione vocum | Opera postuma 2 (1862) | 798–799 | Claude, 2026-12-22 | 0 | 0 |
 | [853](transcripts/E853/E853.tex) | Meditatio in Experimenta explosione tormentorum nuper instituta | Opera postuma 2 (1862) | 800–804 | Claude, 2026-12-22 | 1 | 1 |
 | [854](transcripts/E854/E854.tex) | Différentes pièces sur les Monades | Opera Postuma 2 (1862) | 805–813 | Claude (API), 2026-12-22 | 10 | 88 |
