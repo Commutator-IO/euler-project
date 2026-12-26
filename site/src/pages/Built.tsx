@@ -29,6 +29,10 @@ export default function Built() {
           <div><h2 className="titre mb-2 text-[24px]">Euler Archives Proofs</h2><p className="flex flex-wrap gap-x-5 gap-y-1 text-sm"><a className="lien" href={PROOFS}>Lean code ↗</a><a className="lien" href={`${PROOFS}/tree/${lean.commit}`}>The version drawn here ↗</a></p></div>
           <p className="text-[15px] leading-relaxed text-ink-700">{num(n)} declarations in {num(lines)} lines and {FILES.length} files, on {works} works. Each file says at its head what the page states, what is proved and where the two differ. No proof is left unfinished, and none uses an axiom beyond the usual three of Lean.</p>
         </div>
+        <a href="/built/map/index.html?layout=city&links=1" className="group mb-8 block overflow-hidden rounded-lg border border-ink-200 bg-white">
+          <img src="/built/city.webp" width={1600} height={800} className="h-auto w-full" alt="The declarations of Euler Archives Proofs as a city, with the modules of Lean Pool they use or gave in separate districts and a line for each link" />
+          <span className="block border-t border-ink-200 px-4 py-3 text-sm"><span className="lien">See the city in 3D →</span><span className="ml-3 text-ink-600">Each block is a declaration. The lines lead to the modules of Lean Pool that came from these proofs.</span></span>
+        </a>
         <div className="mb-2 flex flex-wrap gap-x-5 gap-y-1 text-[13px] text-ink-600">{KINDS.map((k) => <span key={k.t} className="flex items-center gap-1.5"><i className="size-3 rounded-[3px]" style={{ background: k.c }} />{k.t}</span>)}<span className="text-ink-500">One square for each declaration, one block for each file.</span></div>
         <Tips><svg viewBox={`0 0 ${W} ${H}`} className="w-full rounded-lg border border-ink-200 bg-white" role="group" aria-label="Map of the Lean files">
           {map.map((g) => (
