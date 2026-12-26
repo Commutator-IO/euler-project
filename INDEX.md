@@ -78,6 +78,7 @@
 | [75](transcripts/E075/E075.tex) | Solutio problematis in Novorum Actorum Eruditorum mense novembri A. 1743 propositi | Nova Acta Eruditorum (1744) | 315–336 | Opus 5.6, 2026-12-22 | 5 | 2 |
 | [78](transcripts/E078/E078.tex) | Dissertation sur la meilleure construction du cabestan | Pièces qui ont remporté le prix de l'Acad. roy. des sciences en 1741 (1745); p. 87 from the Seville copy | 29–87 | Claude, 2026-12-22 | 10 | 0 |
 | [79](transcripts/E079/E079.tex) | Problema geometricum propositum publice ab Anonymo Geometra | Nova Acta Eruditorum (1745) | 523 | Opus 5.6, 2026-12-22 | 0 | 0 |
+| [81](transcripts/E081/E081.tex) | Gedancken von den Elementen der Cörper, in welchen das Lehr-Gebäude von den einfachen Dingen und Monaden geprüfet, und das wahre Wesen der Cörper entdecket wird | Berlin: Haude und Spener (1746) | 1–20 | Claude, 2026-12-26 | 0 | 0 |
 | [82](transcripts/E082/E082.tex) | De la force de percussion et de sa véritable mesure | Mém. Acad. Sci. Berlin 1 (1746) | 21–53 | Opus 5.6, 2026-12-22 | 24 | 1 |
 | [83](transcripts/E083/E083.tex) | Sur quelques proprietés des sections coniques, qui conviennent à une infinité d'autres lignes courbes | Mém. Acad. Sci. Berlin 1 (1746) | 71–98 | Opus 5.6, 2026-12-22 | 54 | 1 |
 | [84](transcripts/E084/E084.tex) | Leonhardi Euleri animadversio ad libri praecedentis sec. 83 et seq. de curvis elasticis | Nova Acta Eruditorum (1746) | 92–95 | Opus 5.6, 2026-12-22 | 2 | 0 |
