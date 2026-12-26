@@ -82,6 +82,26 @@ the scan. Add the work to `INDEX.md` (E-number, title, source, pages, pass, doub
 `% Revised:` lines record later passes (a reader's check, a correction), after the `Pass` line,
 with the date and what changed; never a macro name inside a `% Revised` line.
 
+## Second reading
+
+Every new transcription gets a second, independent reading (method of Kokuno's Gauss edition,
+https://github.com/KokunoYumeto/modern-latex-manuscripts/blob/main/editions/METHOD.md):
+
+1. **A second reader of another kind** reads the same page images again without seeing the first
+   text: a subagent on a smaller model (`model: "sonnet"`), about four pages at a time, with the
+   rules above and the same macros. Its file stays in the scratchpad.
+2. **Only the differences are looked at**: `scripts/compare_readings.py FIRST.tex SECOND.tex` lists
+   them page by page. For each, look at an enlarged strip, then at the whole page, before changing
+   a sign, a letter or a digit; a speck is easily taken for a sign. Do not assume the first is right.
+3. **A difference that comes back** (a worn 0 read as 1) is checked at every place, not at a few.
+4. **What both readers miss**: signs that lost a stroke in the print (`=` and `-`, `+` and `-`,
+   primes, points over letters). Check the arithmetic and the sense of the formulas for these.
+5. **Tables**: recompute sums, differences and known values by script; look at each cell that fails.
+6. **Check the check** on a long work: plant a few errors in a copy and have a fresh reader find
+   them, to know how much it catches.
+
+Record it in a `% Revised:` line: second reader, number of differences, corrections made.
+
 ## Close
 
 Tell the user the work, the pages read, the misprints found and the doubtful readings.
