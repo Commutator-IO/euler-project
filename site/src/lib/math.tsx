@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react';
 
 const OPTIONS = { strict: false, trust: true, throwOnError: false, errorColor: '#726d5f' } as const;
 // Asked for at once: the browser keeps a formula blank until its fonts are there.
-for (const f of ['400 1em KaTeX_Main', 'italic 400 1em KaTeX_Math', '400 1em KaTeX_Size1', '400 1em KaTeX_Size2']) document.fonts.load(f).catch(() => undefined);
+for (const f of ['400 1em KaTeX_Main', 'italic 400 1em KaTeX_Math', '400 1em KaTeX_Size1', '400 1em KaTeX_Size2', '400 1em KaTeX_Script']) document.fonts.load(f).catch(() => undefined);
 
 export function set(el: HTMLElement) {
   if (el.classList.contains('on')) return;
