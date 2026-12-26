@@ -652,6 +652,7 @@
 | [657](transcripts/E657/E657.tex) | Supplementum ad dissertationem praecedentem circa integrationem vormulae ∫(z<sup>m-1</sup> ∂z)/(1–z<sup>n</sup>) casu quo ponitur z = v(cos(&straightphi;) + √(-1)∙sin(&straightphi;)) | Nova Acta Acad. Petrop. 7 (1793) | 134–148 | Claude (API), 2026-12-22 | 15 | 2 |
 | [658](transcripts/E658/E658.tex) | De momentis virium respectu axis cuiuscunque inveniendis; ubi plura insignia symptomata circa binas rectas, non in eodem plano sitas, explicantur | Nova Acta Acad. Petrop. 7 (1793) | 191–204 | Claude (API), 2026-12-22 | 8 | 0 |
 | [659](transcripts/E659/E659.tex) | Methodus facilis omnium virium momenta respectu axis cuiuscunque determinandi | Nova Acta Acad. Petrop. 7 (1793) | 205–214 | Claude (API), 2026-12-22 | 4 | 0 |
+| [660](transcripts/E660/) | Institutionum calculi integralis volumen quartum | Petropoli (1794), read in the later printings of 1845 and 1891 | 3–620, without E671–E681 | Claude, 2026-12-26 | 284 | 7 |
 | [661](transcripts/E661/E661.tex) | Variae considerationes circa series hypergeometricas | Nova Acta Acad. Petrop. 8 (1794) | 3–14 | Claude (API), 2026-12-22 | 6 | 2 |
 | [662](transcripts/E662/E662.tex) | De vero valore formulae integralis ∫∂x∙(log(1/x))<sup>n</sup> a termino x=0 usque ad terminum x=1 extensae | Nova Acta Acad. Petrop. 8 (1794) | 15–31 | Claude (API), 2026-12-22 | 14 | 3 |
 | [663](transcripts/E663/E663.tex) | Plenior expositio serierum illarum memorabilium, quae ex unciis potestatum binomii formantur | Nova Acta Acad. Petrop. 8 (1794) | 32–68 | Claude, 2026-12-24 | 22 | 0 |
