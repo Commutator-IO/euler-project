@@ -78,3 +78,6 @@ export function Tips({ children, className }: { children: React.ReactNode; class
     </div>
   );
 }
+
+/** The text of a docstring, its `code` set apart and its **labels** in bold. */
+export const Code = ({ s }: { s: string }) => <>{s.split(/(`[^`]+`|\*\*[^*]+\*\*)/).map((t, i) => (t[0] === '`' ? <code key={i} className="rounded bg-ink-100 px-1 font-mono text-[0.88em]">{t.slice(1, -1)}</code> : t.startsWith('**') ? <b key={i}>{t.slice(2, -2)}</b> : t))}</>;

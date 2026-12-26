@@ -1,16 +1,20 @@
 import { useEffect, useState } from 'react';
 
 export type Scan =
-  | { k: 'ea' }
+  | { k: 'ea'; at?: string }
   | { k: 'ia' | 'bsb'; id: string; off?: number; map?: number[]; printed?: number; max?: number }
   | { k: 'dta'; id: string }
   | { k: 'link'; url: string };
-export type Part = { id: string; first?: string; last?: string; f: string };
+export type Part = { id: string; first?: string; last?: string; f: string; tr?: boolean };
 export type Work = {
   e: string; n: number; title: string; en: string | null; source: string; year: number; written: number | null; lang: string | null; topics: string[]; oo: string | null;
-  scan: Scan; lean: string[]; parts: Part[]; pages: number; words: number; sic: number; unc: number; sup: number; ill: number; notes: number; displays: number; inline: number; figs: number; pass: string | null;
+  scan: Scan; lean: string[]; proofs: number; parts: Part[]; pages: number; words: number; sic: number; unc: number; sup: number; ill: number; notes: number; displays: number; inline: number; figs: number; pass: string | null;
 };
 export type Text = { html: string; notes: { k: number; h: string; page: number }[]; pages: [string, number | null][] };
+
+/** A declaration of EulerArchivesProofs that names a page: pages, name, docstring, theorem or definition, file, line. */
+export type Proof = { p: string; n: string; t: string; k: 't' | 'd'; f: string; l: number };
+export type Proofs = { commit: string; l: Proof[] };
 
 export const BASE = import.meta.env.BASE_URL;
 export const REPO = 'https://github.com/Commutator-IO/euler-project';

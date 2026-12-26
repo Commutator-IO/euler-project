@@ -4,7 +4,7 @@ import { Reader } from '../components/Reader.tsx';
 import { type Work, fold, num, short, useData } from '../lib/data.ts';
 import { DOMAINS, domainOf, language } from '../lib/domains.ts';
 
-const at = () => { const q = new URLSearchParams(location.search); const e = q.get('e')?.match(/^E?0*(\d+)$/i)?.[1]; return { n: e ? Number(e) : null, p: q.get('p') }; };
+const at = () => { const q = new URLSearchParams(location.search); const e = q.get('e')?.match(/^E?0*(\d+)$/i)?.[1]; return { n: e ? Number(e) : null, p: q.get('p'), en: q.get('v') === 'en' }; };
 
 export default function Corpus() {
   const works = useData<Work[]>('d/corpus.json');
@@ -16,16 +16,16 @@ export default function Corpus() {
   const list = useMemo(() => {
     const words = fold(q).split(/\s+/).filter(Boolean);
     const l = (works ?? []).filter((w) => words.every((x) => (/^e\d+$/.test(x) ? fold(short(w.e)) === x : keys.get(w.e)!.includes(x))) && (dom < 0 || domainOf(w) === dom) && (!lang || language(w) === lang)
-      && (!only || (only === 'lean' ? w.lean.length > 0 : only === 'scan' ? w.scan.k !== 'ea' && w.scan.k !== 'link' : w.parts.length > 1)));
+      && (!only || (only === 'lean' ? w.lean.length > 0 : only === 'en' ? w.parts.some((p) => p.tr) : only === 'scan' ? w.scan.k !== 'ea' && w.scan.k !== 'link' : w.parts.length > 1)));
     const by: Record<string, (a: Work, b: Work) => number> = { n: (a, b) => a.n - b.n, written: (a, b) => (a.written ?? 9999) - (b.written ?? 9999) || a.n - b.n, long: (a, b) => b.pages - a.pages, short: (a, b) => a.pages - b.pages };
     return l.sort(by[sort]);
   }, [works, keys, q, dom, lang, only, sort]);
   useEffect(() => setShown(60), [q, dom, lang, only, sort]);
 
   const work = works?.find((w) => w.n === open.n) ?? null;
-  const show = (e: React.MouseEvent, w: Work) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); history.pushState(null, '', `?e=${w.n}`); setOpen({ n: w.n, p: null }); };
-  const close = useCallback(() => { history.pushState(null, '', location.pathname); setOpen({ n: null, p: null }); }, []);
-  const turn = useCallback((p: string) => { if (open.n) history.replaceState(null, '', `?e=${open.n}&p=${encodeURIComponent(p)}`); }, [open.n]);
+  const show = (e: React.MouseEvent, w: Work) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); history.pushState(null, '', `?e=${w.n}`); setOpen({ n: w.n, p: null, en: only === 'en' }); };
+  const close = useCallback(() => { history.pushState(null, '', location.pathname); setOpen({ n: null, p: null, en: false }); }, []);
+  const turn = useCallback((p: string, en: boolean) => { if (open.n) history.replaceState(null, '', `?e=${open.n}&p=${encodeURIComponent(p)}${en ? '&v=en' : ''}`); }, [open.n]);
   useEffect(() => { if (!work) return; const t = document.title; document.title = `${short(work.e)} — ${work.title}`; return () => { document.title = t; }; }, [work]);
 
   const sum = (k: 'pages' | 'displays' | 'inline') => works?.reduce((n, w) => n + w[k], 0) ?? 0;
@@ -44,13 +44,14 @@ export default function Corpus() {
         <p className="mb-1.5 text-xs font-semibold uppercase tracking-widest text-encours-700">How the text was made</p>
         <p>The transcriptions were made in December 2026 by <b>Claude</b>, a language model, from images of the pages; the header of each file says which scan was read and what was checked. <b>Only a few pages have been compared with the scan by a person.</b> They are a way into the works and to their formulas. For a reference text use the <i>Opera Omnia</i>.</p>
         <p className="mt-2">Spelling and misprints are kept. <span className="sic">Underlined</span>: a misprint of the original. <span className="unc">On yellow</span>: a doubtful reading. <span className="sup">Green</span>: supplied. Numbers in blue call the notes.</p>
+        <p className="mt-2">Some works also have an <b>English version in modern notation</b>, translated by the same model from the transcription, page by page. Where a work is formalised, <b>Lean</b> lists what is proved of each page, with a link to the line of the proof.</p>
       </section>
 
       <div className="mb-4 flex flex-wrap items-center gap-2">
         <input className="champ min-w-60 flex-1" type="search" placeholder="E26, partitio numerorum, 1748, Berlin…" aria-label="Search the works" value={q} onChange={(e) => setQ(e.target.value)} />
         <select className="champ max-w-full" aria-label="Subject" value={dom} onChange={(e) => setDom(Number(e.target.value))}><option value={-1}>All subjects</option>{DOMAINS.map((d, i) => <option key={d.name} value={i}>{d.name}</option>)}</select>
         <select className="champ max-w-full" aria-label="Language" value={lang} onChange={(e) => setLang(e.target.value)}><option value="">All languages</option>{langs.map((l) => <option key={l}>{l}</option>)}</select>
-        <select className="champ max-w-full" aria-label="Only" value={only} onChange={(e) => setOnly(e.target.value)}><option value="">Everything</option><option value="lean">With Lean proofs</option><option value="book">Books, in parts</option><option value="scan">Scan of a library</option></select>
+        <select className="champ max-w-full" aria-label="Only" value={only} onChange={(e) => setOnly(e.target.value)}><option value="">Everything</option><option value="en">With an English version</option><option value="lean">With Lean proofs</option><option value="book">Books, in parts</option><option value="scan">Scan of a library</option></select>
         <select className="champ max-w-full" aria-label="Order" value={sort} onChange={(e) => setSort(e.target.value)}><option value="n">By Eneström number</option><option value="written">By date of writing</option><option value="long">Longest first</option><option value="short">Shortest first</option></select>
       </div>
       <p className="mb-2 text-sm text-ink-500">{works ? `${num(list.length)} ${list.length === 1 ? 'work' : 'works'}` : 'Loading…'}</p>
@@ -67,7 +68,8 @@ export default function Corpus() {
               <span className="col-start-2 flex flex-wrap items-center gap-x-2 text-[12.5px] text-ink-500 sm:col-start-3 sm:flex-col sm:items-end sm:gap-0.5">
                 <span className="tabular whitespace-nowrap">{w.written && w.written !== w.year ? `${w.written}, printed ${w.year}` : w.year} · {num(w.pages)} p.</span>
                 <span className="flex items-center gap-1.5 whitespace-nowrap"><i className="size-2 rounded-full" style={{ background: DOMAINS[domainOf(w)].color }} />{w.topics[0]}</span>
-                {w.lean.length > 0 && <span className="rounded-full border border-relu-200 bg-relu-50 px-2 text-[11.5px] font-medium text-relu-700">Lean</span>}
+                {w.lean.length > 0 && <span className="rounded-full border border-relu-200 bg-relu-50 px-2 text-[11.5px] font-medium text-relu-700">Lean{w.proofs > 0 && ` · ${w.proofs}`}</span>}
+                {w.parts.some((p) => p.tr) && <span className="rounded-full border border-brand-200 bg-brand-50 px-2 text-[11.5px] font-medium text-brand-700">English</span>}
               </span>
             </a>
           </li>
@@ -76,7 +78,7 @@ export default function Corpus() {
       </ul>
       <More shown={shown} total={list.length} more={() => setShown((n) => n + 120)} />
       {open.n != null && works && !work && <p className="mt-6 text-sm text-ink-600">E{open.n} is not transcribed.</p>}
-      {work && <Reader key={work.e} work={work} page={open.p} onClose={close} onPage={turn} />}
+      {work && <Reader key={work.e} work={work} page={open.p} english={open.en} onClose={close} onPage={turn} />}
     </>
   );
 }

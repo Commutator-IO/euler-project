@@ -1,13 +1,13 @@
 /**
  * Every formula of the transcriptions through KaTeX: how many it cannot set, and why.
- *   node scripts/check.mjs [E026 …]      WORKERS=4
+ *   node scripts/check.mjs [E026 …]      WORKERS=4      EN=1: the English versions
  */
 import { readdirSync, readFileSync } from 'node:fs';
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
 import katex from 'katex';
 import { read } from './tex.mjs';
 
-const T = new URL('../../transcripts/', import.meta.url).pathname;
+const T = new URL(process.env.EN ? '../../translations/' : '../../transcripts/', import.meta.url).pathname;
 if (isMainThread) {
   const only = process.argv.slice(2);
   const files = readdirSync(T).filter((d) => /^E\d/.test(d) && (!only.length || only.includes(d)))

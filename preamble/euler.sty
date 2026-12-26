@@ -31,6 +31,9 @@
 \newcommand{\worktitle}[1]{\gdef\eulerTitle{#1}}
 \newcommand{\source}[1]{\gdef\eulerSource{#1}}
 \newcommand{\pages}[2]{\gdef\eulerFirst{#1}\gdef\eulerLast{#2}}
+% An English version of the text (translations/): \translation in the preamble.
+\newif\ifeulertranslation
+\newcommand{\translation}{\eulertranslationtrue}
 \gdef\eulerE{?}\gdef\eulerTitle{}\gdef\eulerSource{}\gdef\eulerFirst{?}\gdef\eulerLast{?}
 
 % The page of the original printing that begins here: \page{103}. Its PDF page is the optional
@@ -54,9 +57,9 @@
 \newcommand{\figureplace}[1]{\par\smallskip{\centering\small\color{gray!60!black}[Figure: #1]\par}\smallskip}
 
 \AtBeginDocument{%
-  \selectlanguage{latin}%
+  \ifeulertranslation\selectlanguage{english}\else\selectlanguage{latin}\fi
   \begin{center}
     {\small\color{gray!60!black}Leonhard Euler, E\eulerE. \eulerSource, pp.~\eulerFirst--\eulerLast.\par
-    Transcription of the original printing; see the header of the source file.\par}
+    \ifeulertranslation English translation in modern notation\else Transcription of the original printing\fi; see the header of the source file.\par}
     \medskip
   \end{center}}

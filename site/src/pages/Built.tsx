@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import articles from '../../data/articles.json';
 import lean from '../../data/lean.json';
-import { Tips, Title } from '../components/Frame.tsx';
+import { Code, Tips, Title } from '../components/Frame.tsx';
 import { PROOFS, num, read, short } from '../lib/data.ts';
 import { treemap } from '../lib/treemap.ts';
 
@@ -63,7 +63,6 @@ function cells(f: File, x: number, y: number, w: number, h: number) {
   return cs.map((c, i) => ({ x: x + (i % per) * s, y: y + Math.floor(i / per) * s, s: Math.max(0.8, s - Math.min(1.2, s * 0.15)), c }));
 }
 /** Backquotes of the Lean headers as code. */
-const Code = ({ s }: { s: string }) => <>{s.split(/(`[^`]+`)/).map((t, i) => (t[0] === '`' ? <code key={i} className="rounded bg-ink-100 px-1 font-mono text-[0.88em]">{t.slice(1, -1)}</code> : t))}</>;
 
 function Group({ title, l }: { title: string; l: Article[] }) {
   return (

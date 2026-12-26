@@ -5,6 +5,8 @@ import { BASE, type Scan, type Work, catalogue } from '../lib/data.ts';
 /** Where the PDFs of the Euler Archive can be read from: this origin while developing, a relay once deployed. */
 const RELAY: string | null = import.meta.env.DEV ? '/scan/' : import.meta.env.VITE_RELAY ? `${String(import.meta.env.VITE_RELAY).replace(/\/$/, '')}/scan/` : null;
 const EA = (e: string) => `http://eulerarchive.maa.org/docs/originals/${e}.pdf`;
+/** Browsers turn http into https, where that server has nothing: a link has to go to the copy kept by the Wayback Machine. */
+const kept = (w: Work) => (w.scan.k === 'ea' && w.scan.at ? `https://web.archive.org/web/${w.scan.at}id_/${EA(w.e)}` : null);
 
 /** The address of a page's image at the library, or null where there is none. */
 function image(s: Scan, printed: string, n: number | null, w: number): string | null {
@@ -40,8 +42,8 @@ export function Facsimile({ work, printed, n }: { work: Work; printed: string; n
       </div>
       <div className="min-h-0 flex-1 overflow-auto p-3">
         {src ? <Leaf key={src} src={src} alt={`Scan of page ${printed}`} zoom={zoom} />
-          : work.scan.k === 'ea' && RELAY && n != null ? <Pdf url={`${RELAY}${work.e}.pdf`} direct={`${EA(work.e)}#page=${n}`} n={n} zoom={zoom} />
-          : <Elsewhere href={work.scan.k === 'ea' ? `${EA(work.e)}#page=${n ?? 1}` : from.href} exact={work.scan.k === 'ea' && n != null} printed={printed} />}
+          : work.scan.k === 'ea' && RELAY && n != null ? <Pdf url={`${RELAY}${work.e}.pdf`} direct={kept(work) ? `${kept(work)}#page=${n}` : catalogue(work.n)} n={n} zoom={zoom} />
+          : <Elsewhere href={kept(work) ? `${kept(work)}#page=${n ?? 1}` : from.href} other={kept(work) ? from.href : null} n={work.scan.k === 'ea' ? n : null} printed={printed} />}
       </div>
     </div>
   );
@@ -58,11 +60,13 @@ function Leaf({ src, alt, zoom }: { src: string; alt: string; zoom: number }) {
   );
 }
 
-function Elsewhere({ href, exact, printed }: { href: string; exact: boolean; printed: string }) {
+function Elsewhere({ href, other, n, printed }: { href: string; other: string | null; n: number | null; printed: string }) {
   return (
     <div className="mx-auto mt-10 max-w-sm text-center text-sm leading-relaxed text-ink-600">
       <p>This scan cannot be shown inside the page: its server does not allow it.</p>
-      <p className="mt-4"><a className="bouton" href={href} target="scan" rel="noreferrer">Open the scan{exact ? ` at p. ${printed}` : ''} ↗</a></p>
+      <p className="mt-4"><a className="bouton" href={href} target="scan" rel="noreferrer">{other ? `Open the scan at p. ${printed}` : n != null ? 'Open its page at the Euler Archive' : 'Open the scan'} ↗</a></p>
+      {other && <p className="mt-3 text-[13px] text-ink-500">The copy kept by the Wayback Machine, which is sometimes slow. The same PDF is at the <a className="lien" href={other} target="_blank" rel="noreferrer">Euler Archive</a>{n != null && `, where this is its page ${n}`}.</p>}
+      {!other && n != null && <p className="mt-3">Download the PDF there: p. {printed} is its page {n}.</p>}
       <p className="mt-3 text-[13px] text-ink-500">It opens in a window of its own, which can be kept beside this one.</p>
     </div>
   );
