@@ -27,7 +27,7 @@ function scans(): Plugin {
   return { name: 'euler-scans', configureServer: (s) => void s.middlewares.use(serve) };
 }
 
-const PAGES = ['', 'index', 'timeline', 'findings', 'print', 'figures', 'formulas', 'maps', 'built'];
+const PAGES = ['', 'index', 'timeline', 'findings', 'print', 'figures', 'formulas', 'maps', 'built', 'review'];
 
 export default defineConfig({
   base: process.env.BASE_PATH ?? '/',

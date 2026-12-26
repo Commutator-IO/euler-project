@@ -725,8 +725,8 @@ export class Reader {
           out += `\u0002<h3>${this.text(t)}</h3>\u0003`;
         } else {
           // a length set by hand: \parskip=3pt, \leftskip 1em plus 1fil
-          const g = /^\s*=?\s*-?[\d.]*\s*(?:\\[A-Za-z]+|pt|em|ex|cm|mm|in|sp)?(?:\s*(?:plus|minus)\s*-?[\d.]+\s*(?:fil+|pt|em|ex|mm|cm))*/.exec(s.slice(i, i + 60));
-          if (/skip$|indent$|sep$|stretch$|penalty$|tolerance$|width$|height$|space$|rulewidth$|badness$|fuzz$|surround$|hbadness|hangafter|looseness|count\d*|kern$|advance|catcode|lccode|numexpr|^dimen|dimexpr|pagegoal|pagetotal|maxdimen/.test(name)) i += g ? g[0].length : 0;
+          const g = /^\s*=?\s*-?[\d.]*\s*(?:\\(?!(?:page|note|sic)\b)[A-Za-z]+|pt|em|ex|cm|mm|in|sp)?(?:\s*(?:plus|minus)\s*-?[\d.]+\s*(?:fil+|pt|em|ex|mm|cm))*/.exec(s.slice(i, i + 60));
+          if (!QUIET.has(name) && /skip$|indent$|sep$|stretch$|penalty$|tolerance$|width$|height$|space$|rulewidth$|badness$|fuzz$|surround$|hbadness|hangafter|looseness|count\d*|kern$|advance|catcode|lccode|numexpr|^dimen|dimexpr|pagegoal|pagetotal|maxdimen/.test(name)) i += g ? g[0].length : 0;
           else if (!QUIET.has(name)) this.unknown.set(name, (this.unknown.get(name) ?? 0) + 1);
           if (s.startsWith('{}', i)) i += 2;
         }
