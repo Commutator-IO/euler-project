@@ -64,7 +64,7 @@
 | [60](transcripts/E060/E060.tex) | De inventione integralium, si post integrationem variabili quantitati determinatus valor tribuatur | Miscellanea Berolinensia 7 (1743) | 129–171 | Claude, 2026-12-24 | 33 | 1 |
 | [61](transcripts/E061/E061.tex) | De summis serierum reciprocarum ex potestatibus numerorum naturalium ortarum dissertatio altera, in qua eaedem summationes ex fonte maxime diverso derivantur | Miscellanea Berolinensia 7 (1743) | 172–192 | Claude, 2026-12-24 | 7 | 0 |
 | [62](transcripts/E062/E062.tex) | De integratione aequationum differentialium altiorum graduum | Miscellanea Berolinensia 7 (1743) | 193–242 | Claude, 2026-12-24 | 27 | 0 |
-| [63](transcripts/E063/E063.tex) | Démonstration de la somme de cette suite 1 + 1/4 + 1/9 + 1/16 + … | Journal littéraire d'Allemagne 2 (1743), read in Stäckel's reprint (Bibl. Math. 8, 1907) | 115–127 | Opus 5.5, 2026-12-06 | 5 | 2 |
+| [63](transcripts/E063/E063.tex) | Démonstration de la somme de cette suite 1 + 1/4 + 1/9 + 1/16 + … | Journal littéraire d'Allemagne 2 (1743) | 115–127 | Opus 5.5, 2026-12-06 | 5 | 2 |
 | [64](transcripts/E064/E064.tex) | Leonhardus Eulerus mathematicus acutissimus ad auctorem | Johannis Bernoulli Opera omnia 4 (1742) | 389 | Opus 5.6, 2026-12-22 | 0 | 0 |
 | [65](transcripts/E065/) | Methodus inveniendi lineas curvas maximi minimive proprietate gaudentes | Lausannæ & Genevæ, Bousquet (1744) | 1–322 | Claude, 2026-12-24 | 157 | 1 |
 | [66](transcripts/E066/) | Theoria motuum planetarum et cometarum | Berlin, Ambrosius Haude (1744) | 1–188 | Claude, 2026-12-24 | 133 | 16 |
