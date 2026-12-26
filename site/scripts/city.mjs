@@ -58,4 +58,7 @@ const here = (f) => new URL(f, import.meta.url), tpl = readFileSync(here('city.h
 if (tpl.split('/*DATA*/null').length !== 2) throw new Error('the template has no single place for the data');
 mkdirSync(here('../public/built/map/'), { recursive: true });
 writeFileSync(here('../public/built/map/index.html'), tpl.replace('/*DATA*/null', () => JSON.stringify(data).replaceAll('</', '<\\/')));
+// The figures the page Built gives beside the picture.
+const used = new Set(files.flatMap((f) => f.st));
+writeFileSync(here('../data/city.json'), `${JSON.stringify({ commit: data.commit, files: files.length, lines: files.reduce((n, f) => n + f.lines, 0), decls: files.reduce((n, f) => n + f.decls.length, 0), uses: used.size, given: GIVEN.flatMap((g) => g.mods).filter((m) => pool[m]).length, review: Object.keys(open).length })}\n`);
 console.log(commit.slice(0, 7), files.length, 'files', files.reduce((n, f) => n + f.decls.length, 0), 'declarations;', data.libs.map((l) => `${Object.keys(l.mods).length} ${l.name}`).join(', '));
