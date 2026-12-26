@@ -42,7 +42,7 @@ export default function Corpus() {
       )}
       <section className="mb-10 max-w-4xl rounded-[var(--radius-card)] border border-encours-200 bg-encours-50 px-6 py-5 text-[14.5px] leading-relaxed text-ink-700">
         <p className="mb-1.5 text-xs font-semibold uppercase tracking-widest text-encours-700">How the text was made</p>
-        <p>The transcriptions were made in December 2026 by <b>Claude</b>, a language model, from images of the pages; the header of each file says which scan was read and what was checked. <b>No person has compared them with the page.</b> They are a way into the works and to their formulas. For a reference text use the <i>Opera Omnia</i>.</p>
+        <p>The transcriptions were made in December 2026 by <b>Claude</b>, a language model, from images of the pages; the header of each file says which scan was read and what was checked. <b>Only a few pages have been compared with the scan by a person.</b> They are a way into the works and to their formulas. For a reference text use the <i>Opera Omnia</i>.</p>
         <p className="mt-2">Spelling and misprints are kept. <span className="sic">Underlined</span>: a misprint of the original. <span className="unc">On yellow</span>: a doubtful reading. <span className="sup">Green</span>: supplied. Numbers in blue call the notes.</p>
       </section>
 

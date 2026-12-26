@@ -378,6 +378,11 @@ export function math(x, ctx) {
   s = s.replace(/\\begin\{(?:gathered|aligned|alignedat|cases)\}\[[tcb]\]/g, (y) => y.replace(/\[.\]$/, ''));
   s = s.replace(/\\\\\s*\*/g, '\\\\').replace(/\n\s*\n/g, '\n');
   s = s.replace(/ȣ/g, '\\text{ȣ}');
+  // KaTeX has ℳ as a mathematical sign only, and no fraction inside a text unless it is put between dollars.
+  s = s.replace(/\\text\{\s*ℳ\s*\}/g, '\\mathscr{M}').replace(/ℳ/g, '$\\mathscr{M}$$');
+  s = nested(s, 'text', 1, ([a]) => `\\text{${a.includes('$') ? a : a.replace(/\{(\\frac\{[^{}]*\}\{[^{}]*\})\}/g, (_, f) => `$${f}$`)}}`);
+  // Small fractions in the rows of a sum: a little room, or they touch.
+  if (/\\begin\{array\}/.test(s) && /\\frac/.test(s) && !/arraystretch/.test(s)) s = `\\def\\arraystretch{1.3}${s}`;
   return s.trim();
 }
 
@@ -726,7 +731,7 @@ export class Reader {
         } else {
           // a length set by hand: \parskip=3pt, \leftskip 1em plus 1fil
           const g = /^\s*=?\s*-?[\d.]*\s*(?:\\[A-Za-z]+|pt|em|ex|cm|mm|in|sp)?(?:\s*(?:plus|minus)\s*-?[\d.]+\s*(?:fil+|pt|em|ex|mm|cm))*/.exec(s.slice(i, i + 60));
-          if (/skip$|indent$|sep$|stretch$|penalty$|tolerance$|width$|height$|space$|rulewidth$|badness$|fuzz$|surround$|hbadness|hangafter|looseness|count\d*|kern$|advance|catcode|lccode|numexpr|^dimen|dimexpr|pagegoal|pagetotal|maxdimen/.test(name)) i += g ? g[0].length : 0;
+          if (!QUIET.has(name) && /skip$|indent$|sep$|stretch$|penalty$|tolerance$|width$|height$|space$|rulewidth$|badness$|fuzz$|surround$|hbadness|hangafter|looseness|count\d*|kern$|advance|catcode|lccode|numexpr|^dimen|dimexpr|pagegoal|pagetotal|maxdimen/.test(name)) i += g ? g[0].length : 0;
           else if (!QUIET.has(name)) this.unknown.set(name, (this.unknown.get(name) ?? 0) + 1);
           if (s.startsWith('{}', i)) i += 2;
         }
