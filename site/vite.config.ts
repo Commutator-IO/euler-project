@@ -1,10 +1,11 @@
+import { existsSync } from 'node:fs';
 import { request } from 'node:http';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig, type Plugin } from 'vite';
-import { desk } from './desk/plugin.ts';
 
 /**
  * The scans of the Euler Archive, through this origin while developing: its file server answers over http only and
@@ -30,8 +31,12 @@ function scans(): Plugin {
 
 const PAGES = ['', 'index', 'timeline', 'findings', 'print', 'figures', 'formulas', 'maps', 'built', 'review'];
 
+// The server part of site/desk, a local page that is not in the repository.
+const own = resolve(import.meta.dirname, 'desk/plugin.ts');
+const local: Plugin | null = existsSync(own) ? (await import(pathToFileURL(own).href)).desk() : null;
+
 export default defineConfig({
   base: process.env.BASE_PATH ?? '/',
-  plugins: [react(), tailwindcss(), desk(), scans()],
+  plugins: [react(), tailwindcss(), local, scans()],
   build: { target: 'es2023', rollupOptions: { input: Object.fromEntries(PAGES.map((p) => [p || 'main', resolve(import.meta.dirname, p, 'index.html')])) } },
 });

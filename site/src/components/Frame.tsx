@@ -4,7 +4,7 @@ import { BASE, PROOFS, REPO } from '../lib/data.ts';
 const TABS = [
   { id: 'corpus', path: '', label: 'The works' }, { id: 'index', path: 'index/', label: 'Index' }, { id: 'timeline', path: 'timeline/', label: 'Timeline' },
   { id: 'findings', path: 'findings/', label: 'Findings' }, { id: 'built', path: 'built/', label: 'Built' }, { id: 'review', path: 'review/', label: 'Review' },
-  ...(import.meta.env.DEV ? [{ id: 'desk', path: 'desk/', label: 'Local review' }] : []),
+  ...(import.meta.env.DEV && Object.keys(import.meta.glob('../../desk/Desk.tsx')).length ? [{ id: 'desk', path: 'desk/', label: 'Local review' }] : []),
 ];
 const MORE = [
   { id: 'print', path: 'print/', label: 'The print' }, { id: 'figures', path: 'figures/', label: 'Figures' }, { id: 'formulas', path: 'formulas/', label: 'Formulas' }, { id: 'maps', path: 'maps/', label: 'Maps' },
