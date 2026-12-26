@@ -77,6 +77,7 @@
 | [73](transcripts/E073/E073.tex) | Solutio problematis geometrici circa lunulas a circulis formatas | Comm. Acad. Petrop. 9 (1744) | 207–221 | Opus 5.6, 2026-12-22 | 23 | 0 |
 | [74](transcripts/E074/E074.tex) | De variis modis circuli quadraturam numeris proxime exprimendi | Comm. Acad. Petrop. 9 (1744) | 222–236 | Opus 5.6, 2026-12-22 | 11 | 1 |
 | [75](transcripts/E075/E075.tex) | Solutio problematis in Novorum Actorum Eruditorum mense novembri A. 1743 propositi | Nova Acta Eruditorum (1744) | 315–336 | Opus 5.6, 2026-12-22 | 5 | 2 |
+| [77](transcripts/E077/) | Neue Grundsätze der Artillerie, from Benjamin Robins, with remarks by Euler | Berlin, bey A. Haude (1745) | in part: preface, 1–248, 321–374, 401–424, 481–704; missing: 249–320, 375–400, 425–480, 705–720 and the plates | Claude Opus 5.6, 2026-12-26 | 168 | 7 |
 | [78](transcripts/E078/E078.tex) | Dissertation sur la meilleure construction du cabestan | Pièces qui ont remporté le prix de l'Acad. roy. des sciences en 1741 (1745); p. 87 from the Seville copy | 29–87 | Claude, 2026-12-22 | 10 | 0 |
 | [79](transcripts/E079/E079.tex) | Problema geometricum propositum publice ab Anonymo Geometra | Nova Acta Eruditorum (1745) | 523 | Opus 5.6, 2026-12-22 | 0 | 0 |
 | [81](transcripts/E081/E081.tex) | Gedancken von den Elementen der Cörper, in welchen das Lehr-Gebäude von den einfachen Dingen und Monaden geprüfet, und das wahre Wesen der Cörper entdecket wird | Berlin: Haude und Spener (1746) | 1–20 | Claude, 2026-12-26 | 0 | 0 |
