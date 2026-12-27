@@ -1,0 +1,197 @@
+% Is every closed surface rigid? On a sentence in E819, with a counterexample proved in Lean. DRAFT.
+% pdfLaTeX. Compile: tectonic -X compile article.tex. Open points of literature: to-check.md.
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amssymb,mathtools,booktabs,tabularx,array,xcolor,tikz}
+\usepackage[margin=2.7cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\q}[1]{\guillemotleft\,#1\,\guillemotright}
+\newcommand{\la}[1]{\emph{#1}}
+\newcommand{\leancommit}{c94395a}
+\newcommand{\lean}[2]{\href{https://github.com/Commutator-IO/EulerArchivesProofs/blob/\leancommit/Euler/#1.lean}{\texttt{#2}}}
+\newcommand{\E}[1]{\href{https://scholarlycommons.pacific.edu/euler-works/#1/}{E#1}}
+% DRAFT MARK: a point of literature still to be checked, numbered as in to-check.md. Remove all before submission.
+\newcommand{\chk}[1]{\textcolor{red}{\textsuperscript{[check #1]}}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\title[Is every closed surface rigid?]{Is every closed surface rigid?\\A sentence in Euler's notebooks\\and a polyhedron that bends}
+\author{Michel Hua}
+\address{Independent researcher, Paris, France}
+\thanks{ORCID 0009-0002-8304-0683. This text, the transcriptions it reads and the Lean proofs it cites were written by Claude (Anthropic) under the author's direction.}
+\date{Draft of 27 December 2026}
+\subjclass[2020]{52C25; 01A50, 52B10, 68V20}
+\keywords{Euler, rigidity, flexible polyhedron, Steffen polyhedron, formal proof, Lean}
+
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{abstract}
+As soon as a solid figure is closed on all sides, it allows no change any more: this sentence, printed in 1862 from Euler's notebooks, is the source of what is now called Euler's rigidity conjecture. We give the passage in full, with the lines that follow it and the reservations that its origin calls for. For convex polyhedra the statement is Cauchy's theorem. Without convexity it is false, as Connelly showed in 1977. We describe a flexible polyhedron with nine corners and fourteen triangles, of the kind found by Steffen, whose corners at the start are whole numbers, and a proof in Lean~4 that it bends without cutting through itself.
+\end{abstract}
+\maketitle
+
+\section{The sentence}
+
+The fragments taken from Euler's mathematical notebooks and printed in 1862 in the \la{Opera postuma} include, under number 97, a problem on surfaces (\E{819}, pp.~494--496): to find two surfaces such that one can be changed into the other, corresponding points keeping the same distances between them. The solution gives families of such surfaces, made of straight lines. A remark then says that the method cannot give a sphere, because the surfaces that it finds extend to infinity, and goes on (p.~495):
+\begin{quote}
+\la{Quod autem ad figuras terminatas seu undique clausas attinet, judicium de iis aliter instituendum videtur. Statim enim atque figura solida undique est clausa, nullam amplius mutationem patitur; quemadmodum ex notis illis figuris corporeis, quae corpora regularia vocari solent, intelligere licet. Unde quatenus superficies sphaerica est integra, nullam mutationem admittit. Hinc patet, eatenus hujusmodi figuras mutari posse, quatenus non sunt integrae seu undique clausae. Interim patet hemisphaerii figuram certe esse mutabilem; cujusmodi autem mutationes recipere possit, problema videtur difficillimum.}
+\end{quote}
+In English: \q{As for figures that are bounded, or closed on all sides, it seems that they must be judged otherwise. For as soon as a solid figure is closed on all sides, it allows no change any more, as may be understood from those well-known bodies that are called regular. So a spherical surface, as long as it is whole, admits no change. Hence it is clear that such figures can be changed only in so far as they are not whole, or closed on all sides. Meanwhile it is clear that the figure of a hemisphere can certainly be changed; but what changes it can receive seems to be a very difficult problem.}
+
+The second sentence is well known. Connelly quotes it in English \cite{connelly79}, and Liberti and Lavor quote it in Latin, with the problem from which it comes \cite{liberti}\chk{1}. The lines on the sphere and the hemisphere are quoted less often, as far as we have seen\chk{2}.
+
+\section{What it claims, and who wrote it}
+
+Three things should be kept in mind.
+
+\emph{It is a remark.} No proof is given or announced. The word \la{enim} introduces the sentence as a known fact, and the regular bodies are offered as illustration.
+
+\emph{It is about surfaces.} It is usually read today as a conjecture on polyhedra. The problem that it closes is about curved surfaces, and so is the example of the sphere; only the regular bodies are polyhedra. For polyhedra a change is a motion in which the faces stay as they are and the angles between them vary. For smooth surfaces the question is a different one, and depends on how smooth the surface has to remain\chk{3}. This note deals with polyhedra. One closed figure that changes is enough against the sentence as it stands.
+
+\emph{The words may not be Euler's.} The heading of the fragment is the name of Golovin. Euler was by then nearly blind, and such names are those of the assistants who kept the notebook. The thought may be Euler's and the wording Golovin's. The editors give the source as the first volume of the notebooks, pp.~10--13. In the companion collection they say that this volume begins in 1766 (\E{806}), which agrees with the date 1766 found in the literature, though the fragment itself has none\chk{4}.
+
+\section{True for convex polyhedra}
+
+In 1813 Cauchy proved that two convex polyhedra put together in the same way from congruent faces are congruent \cite{cauchy}. A convex polyhedron therefore does not bend, and the regular bodies named in the fragment are covered. The proof, with later corrections, is the fourteenth chapter of \emph{Proofs from THE BOOK} \cite{book}. It rests on another result of Euler, the formula $V-E+F=2$. The authors remark that convexity cannot be dropped, and show two different polyhedra made of the same faces.
+
+That example does not bend: one has to pass from one form to the other by a jump. Between \q{not determined by its faces} and \q{can be changed without force} there is a step, and it took a long time. Bricard described octahedra that move, in 1897, but their faces cut through one another \cite{bricard}. Gluck proved that almost all closed triangulated surfaces of the type of the sphere are rigid \cite{gluck}. Connelly found the first flexible one that does not cut through itself in 1977 \cite{connelly77}, and in 1978 Steffen one with only nine corners, in a letter \cite{connelly79}.
+
+\section{A polyhedron that bends}
+
+The one used here is of Steffen's kind. The coordinates were found for this proof\chk{5}. At the start the corners are
+\begin{center}\small
+\begin{tabular}{@{}cl@{\qquad}cl@{\qquad}cl@{}}
+0 & $(0,0,-60)$ & 3 & $(-90,75,-15)$ & 6 & $(-32,5,-29)$\\
+1 & $(-90,-75,15)$ & 4 & $(90,0,0)$ & 7 & $(-32,-5,29)$\\
+2 & $(0,0,60)$ & 5 & $(-16,-35,83)$ & 8 & $(-16,35,-83)$
+\end{tabular}
+\end{center}
+and the fourteen faces are the triangles
+\begin{center}\small
+$013,\ 213,\quad 061,\ 064,\ 521,\ 524,\ 561,\ 564,\quad 083,\ 084,\ 723,\ 724,\ 783,\ 784.$
+\end{center}
+There are $21$ sides, each in two triangles, and $9-21+14=2$. The squares of the sides are $2010$ (four sides), $11700$ (six), $14400$ (two), $15750$ (four), $19350$ (four) and $23400$ (one). So a model can be built from the lengths alone.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.021cm,y=.021cm]
+\filldraw[fill=black!8,fill opacity=.72,line join=round] (0.00,-56.38)--(101.66,34.01)--(30.43,-30.59)--cycle;
+\filldraw[fill=black!27,fill opacity=.72,line join=round] (0.00,-56.38)--(-85.30,9.82)--(30.43,-30.59)--cycle;
+\filldraw[fill=black!34,fill opacity=.72,line join=round] (101.66,34.01)--(24.91,89.25)--(30.43,-30.59)--cycle;
+\filldraw[fill=black!18,fill opacity=.72,line join=round] (0.00,-56.38)--(-85.30,9.82)--(5.40,-89.08)--cycle;
+\filldraw[fill=black!34,fill opacity=.72,line join=round] (101.66,34.01)--(0.00,56.38)--(24.91,89.25)--cycle;
+\filldraw[fill=black!19,fill opacity=.72,line join=round] (-85.30,9.82)--(24.91,89.25)--(30.43,-30.59)--cycle;
+\filldraw[fill=black!15,fill opacity=.72,line join=round] (-85.30,9.82)--(33.04,27.69)--(5.40,-89.08)--cycle;
+\filldraw[fill=black!3,fill opacity=.72,line join=round] (0.00,56.38)--(-85.30,9.82)--(24.91,89.25)--cycle;
+\filldraw[fill=black!35,fill opacity=.72,line join=round] (0.00,56.38)--(-85.30,9.82)--(33.04,27.69)--cycle;
+\filldraw[fill=black!3,fill opacity=.72,line join=round] (0.00,-56.38)--(101.66,34.01)--(75.61,-44.70)--cycle;
+\filldraw[fill=black!20,fill opacity=.72,line join=round] (101.66,34.01)--(0.00,56.38)--(75.61,-44.70)--cycle;
+\filldraw[fill=black!7,fill opacity=.72,line join=round] (0.00,-56.38)--(75.61,-44.70)--(5.40,-89.08)--cycle;
+\filldraw[fill=black!11,fill opacity=.72,line join=round] (75.61,-44.70)--(33.04,27.69)--(5.40,-89.08)--cycle;
+\filldraw[fill=black!27,fill opacity=.72,line join=round] (0.00,56.38)--(75.61,-44.70)--(33.04,27.69)--cycle;
+\fill (0.00,-56.38) circle (1.6);
+\node[font=\scriptsize,fill=white,fill opacity=.8,text opacity=1,inner sep=.6pt] at (-3.80,-66.70) {0};
+\fill (101.66,34.01) circle (1.6);
+\node[font=\scriptsize,fill=white,fill opacity=.8,text opacity=1,inner sep=.6pt] at (111.78,38.31) {1};
+\fill (0.00,56.38) circle (1.6);
+\node[font=\scriptsize,fill=white,fill opacity=.8,text opacity=1,inner sep=.6pt] at (-3.76,66.72) {2};
+\fill (75.61,-44.70) circle (1.6);
+\node[font=\scriptsize,fill=white,fill opacity=.8,text opacity=1,inner sep=.6pt] at (84.17,-51.60) {3};
+\fill (-85.30,9.82) circle (1.6);
+\node[font=\scriptsize,fill=white,fill opacity=.8,text opacity=1,inner sep=.6pt] at (-96.25,10.87) {4};
+\fill (24.91,89.25) circle (1.6);
+\node[font=\scriptsize,fill=white,fill opacity=.8,text opacity=1,inner sep=.6pt] at (25.43,100.24) {5};
+\fill (30.43,-30.59) circle (1.6);
+\node[font=\scriptsize,fill=white,fill opacity=.8,text opacity=1,inner sep=.6pt] at (33.82,-41.05) {6};
+\fill (33.04,27.69) circle (1.6);
+\node[font=\scriptsize,fill=white,fill opacity=.8,text opacity=1,inner sep=.6pt] at (37.49,37.75) {7};
+\fill (5.40,-89.08) circle (1.6);
+\node[font=\scriptsize,fill=white,fill opacity=.8,text opacity=1,inner sep=.6pt] at (3.54,-99.92) {8};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=.021cm,y=.021cm]
+\filldraw[fill=black!7,fill opacity=.72,line join=round] (0.00,-56.38)--(101.66,34.01)--(31.28,-31.56)--cycle;
+\filldraw[fill=black!30,fill opacity=.72,line join=round] (101.66,34.01)--(18.60,87.63)--(31.28,-31.56)--cycle;
+\filldraw[fill=black!28,fill opacity=.72,line join=round] (101.66,34.01)--(0.00,56.38)--(18.60,87.63)--cycle;
+\filldraw[fill=black!36,fill opacity=.72,line join=round] (0.00,-56.38)--(-89.97,0.76)--(31.28,-31.56)--cycle;
+\filldraw[fill=black!20,fill opacity=.72,line join=round] (0.00,-56.38)--(-89.97,0.76)--(13.91,-91.59)--cycle;
+\filldraw[fill=black!20,fill opacity=.72,line join=round] (-89.97,0.76)--(18.60,87.63)--(31.28,-31.56)--cycle;
+\filldraw[fill=black!3,fill opacity=.72,line join=round] (0.00,-56.38)--(101.66,34.01)--(75.61,-44.70)--cycle;
+\filldraw[fill=black!21,fill opacity=.72,line join=round] (-89.97,0.76)--(32.15,26.81)--(13.91,-91.59)--cycle;
+\filldraw[fill=black!3,fill opacity=.72,line join=round] (0.00,56.38)--(-89.97,0.76)--(18.60,87.63)--cycle;
+\filldraw[fill=black!32,fill opacity=.72,line join=round] (0.00,56.38)--(-89.97,0.76)--(32.15,26.81)--cycle;
+\filldraw[fill=black!20,fill opacity=.72,line join=round] (101.66,34.01)--(0.00,56.38)--(75.61,-44.70)--cycle;
+\filldraw[fill=black!13,fill opacity=.72,line join=round] (0.00,-56.38)--(75.61,-44.70)--(13.91,-91.59)--cycle;
+\filldraw[fill=black!13,fill opacity=.72,line join=round] (75.61,-44.70)--(32.15,26.81)--(13.91,-91.59)--cycle;
+\filldraw[fill=black!28,fill opacity=.72,line join=round] (0.00,56.38)--(75.61,-44.70)--(32.15,26.81)--cycle;
+\fill (0.00,-56.38) circle (1.6);
+\node[font=\scriptsize,fill=white,fill opacity=.8,text opacity=1,inner sep=.6pt] at (-3.86,-66.68) {0};
+\fill (101.66,34.01) circle (1.6);
+\node[font=\scriptsize,fill=white,fill opacity=.8,text opacity=1,inner sep=.6pt] at (111.71,38.47) {1};
+\fill (0.00,56.38) circle (1.6);
+\node[font=\scriptsize,fill=white,fill opacity=.8,text opacity=1,inner sep=.6pt] at (-3.62,66.77) {2};
+\fill (75.61,-44.70) circle (1.6);
+\node[font=\scriptsize,fill=white,fill opacity=.8,text opacity=1,inner sep=.6pt] at (84.32,-51.42) {3};
+\fill (-89.97,0.76) circle (1.6);
+\node[font=\scriptsize,fill=white,fill opacity=.8,text opacity=1,inner sep=.6pt] at (-100.97,1.04) {4};
+\fill (18.60,87.63) circle (1.6);
+\node[font=\scriptsize,fill=white,fill opacity=.8,text opacity=1,inner sep=.6pt] at (18.39,98.63) {5};
+\fill (31.28,-31.56) circle (1.6);
+\node[font=\scriptsize,fill=white,fill opacity=.8,text opacity=1,inner sep=.6pt] at (35.10,-41.88) {6};
+\fill (32.15,26.81) circle (1.6);
+\node[font=\scriptsize,fill=white,fill opacity=.8,text opacity=1,inner sep=.6pt] at (36.31,37.00) {7};
+\fill (13.91,-91.59) circle (1.6);
+\node[font=\scriptsize,fill=white,fill opacity=.8,text opacity=1,inner sep=.6pt] at (13.12,-102.56) {8};
+\end{tikzpicture}
+
+\caption{The polyhedron when corner $4$ has turned by $-0.15$ (left) and $+0.15$ radian (right). The distance from $1$ to $4$, which is not a side, goes from $189.9$ to $200.2$. All sides are the same in the two figures. (Computed; the proof covers a smaller interval, which it does not measure.)}\label{f:two}
+\end{figure}
+
+\emph{How it moves.} The corners $0,1,2,3$ stay where they are, with the two triangles $013$ and $213$. Corner $4$ turns about the line $02$, which is not a side of the figure: after a turn through the angle $x$ it is at $(90\cos x,90\sin x,0)$. The six triangles of the second group form an octahedron of Bricard without two of its faces. A half-turn about a line through the middle of $14$ exchanges $1$ and $4$, $0$ and $5$, $2$ and $6$, so that the lengths at $5$ and $6$ repeat those at $0$ and $2$. One condition is left, that the side $06$ keep its length. It is a quadratic equation for the direction of the axis, and one of its roots gives the motion. The last six triangles are the same figure turned over, for the opposite angle.
+
+The distance between $1$ and $4$ shows that the figure really changes:
+\[
+|14|^2=(90+90\cos x)^2+(75+90\sin x)^2+15^2 ,
+\]
+which is $38250$ at the start and increases with $x$ near $0$.
+
+\section{The proof in Lean}
+
+The statement is the theorem \texttt{bends} of \lean{Geometry/E819Flexible}{E819Flexible}, in a library of proofs on Euler's works \cite{lean} built on mathlib \cite{mathlib}. There is an interval $(-\varepsilon,\varepsilon)$ and for each $x$ in it nine points of space such that
+\begin{enumerate}
+\item each point moves continuously;
+\item for every $x$ the fourteen triangles make a polyhedron: none is degenerate, and two of them meet only in the side or corner that they share, if any;
+\item every triangle keeps its sides;
+\item the distance between corners $1$ and $4$ never takes the same value twice.
+\end{enumerate}
+A second theorem, \texttt{closed}, says that the triangles close up as a sphere does: each side is in two of them, those around a corner form one ring, all hang together, and there are $21$ sides.
+
+The third point is algebra. The second is where a drawing or a cardboard model does not suffice, and it is reduced to whole numbers. For each of the $91$ pairs of faces a table gives a plane that contains what the two have in common and leaves the rest of one face on one side and the rest of the other on the other side. At the start all coordinates are integers, and Lean's kernel checks the $91$ planes. The planes are attached to the corners and move with them. Since the inequalities are strict, they still hold for a short time.
+
+That last argument is why the interval is not given. By a computation outside the proof, the table remains valid up to about $0.013$ radian. A direct test of the triangles, in steps of $0.005$, finds the first crossing near $0.16$.
+
+\subsection*{What is not proved}
+Cauchy's theorem is not in the file, and so the case of the regular bodies is not covered. The volume of the figure is the same, $270000$, at the angles where we computed it, as it must be: the volume of a flexible polyhedron is constant\chk{6}. That theorem is not proved here either. Nor is ours the first formal treatment of the subject, since a file on Steffen's polyhedron exists in another Lean collection\chk{7}.
+
+\section{Between the sentence and the theorem}
+
+The fragment has the right idea of what keeps a figure rigid, up to one word. It opposes the open and the closed; the opposition that decides the matter for polyhedra is that of convex and not convex. The examples it names, the regular bodies and the sphere, are all convex, and for such figures the sentence is true\chk{3}. It is a rule drawn from examples that share a property which goes unmentioned.
+
+As for the hemisphere, the fragment stops at a problem that it calls very difficult.\chk{2}
+
+\begin{thebibliography}{99}
+\bibitem{book} M. Aigner and G. M. Ziegler, \emph{Proofs from THE BOOK}, 6th ed., Springer, 2018.
+\bibitem{bricard} R. Bricard, M\'emoire sur la th\'eorie de l'octa\`edre articul\'e, \emph{J. Math. Pures Appl.} (5) \textbf{3} (1897), 113--148; cited from \cite{connelly79}, not consulted.
+\bibitem{cauchy} A.-L. Cauchy, Sur les polygones et les poly\`edres, \emph{J. \'Ecole Polytechnique} \textbf{9} (1813), cahier 16, 87--99; cited from \cite{liberti}, not consulted.
+\bibitem{connelly77} R. Connelly, A counterexample to the rigidity conjecture for polyhedra, \emph{Publ. Math. IH\'ES} \textbf{47} (1977), 333--338; not consulted.
+\bibitem{connelly79} R. Connelly, The rigidity of polyhedral surfaces, \emph{Math. Mag.} \textbf{52} (1979), no.~5, 275--283, \url{https://www.jstor.org/stable/2689778}.
+\bibitem{gluck} H. Gluck, Almost all simply connected closed surfaces are rigid, in \emph{Geometric Topology}, Lecture Notes in Math. \textbf{438}, Springer, 1975, 225--239; cited from \cite{connelly79}, not consulted.
+\bibitem{lean} M. Hua, \emph{EulerArchivesProofs}, Lean 4 library, \url{https://github.com/Commutator-IO/EulerArchivesProofs}.
+\bibitem{liberti} L. Liberti and C. Lavor, Six mathematical gems from the history of distance geometry, \href{https://arxiv.org/abs/1502.02816}{arXiv:1502.02816} (2015).
+\bibitem{mathlib} The mathlib Community, The Lean mathematical library, in \emph{Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)}, 367--381, \href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}.
+\bibitem{project} M. Hua, \emph{euler-project}, transcriptions of Euler's works from the original printings, \url{https://github.com/Commutator-IO/euler-project}.
+\end{thebibliography}
+
+\noindent{\small The works of Euler are cited by their Enestr\"om numbers, which link to the Euler Archive, with the pages of the original printing.}
+\end{document}
