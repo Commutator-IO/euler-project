@@ -1,0 +1,333 @@
+\documentclass[11pt]{article}
+\usepackage{iftex}
+\ifPDFTeX
+% pdfLaTeX (Hexagon compiles with it): Charter in Type 1, Latin Modern for the monospace.
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{XCharter}
+\usepackage[french,english]{babel}
+\else
+\usepackage{fontspec}
+% XCharter and DejaVu Sans Mono, loaded by their files from tectonic's distribution, so that the
+% PDF does not depend on the fonts of the machine.
+\setmainfont{XCharter}[Extension=.otf, UprightFont=*-Roman, BoldFont=*-Bold, ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic]
+\setmonofont{DejaVuSansMono}[Extension=.ttf, BoldFont=*-Bold, ItalicFont=*-Oblique, BoldItalicFont=*-BoldOblique, Scale=0.82]
+\usepackage{polyglossia}\setmainlanguage{english}\setotherlanguages{french}
+\fi
+\usepackage{microtype}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{setspace}\setstretch{1.1}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage[most]{tcolorbox}
+
+\newtcolorbox{statement}[1][]{enhanced, breakable, colback=white, colframe=black!55, boxrule=0.6pt, arc=0pt,
+  left=6pt, right=6pt, top=3pt, bottom=3pt, before skip=8pt, after skip=8pt,
+  title={#1}, coltitle=black, colbacktitle=black!6, fonttitle=\small\bfseries}
+
+% The Lean file is cited at the commit this note describes, not at main, which moves on.
+\newcommand{\leancommit}{15af823}
+\newcommand{\lean}[2]{\href{https://github.com/Commutator-IO/EulerArchivesProofs/blob/\leancommit/Euler/#1/#2.lean}{\texttt{Euler/#1/#2.lean}}}
+% A declaration name, breakable after its underscores.
+\makeatletter\g@addto@macro\UrlBreaks{\do\_}\makeatother
+\newcommand{\decl}[1]{\nolinkurl{#1}}
+\newcommand{\fr}[1]{\foreignlanguage{french}{#1}}
+\newcommand{\q}[1]{«\,\fr{#1}\,»}
+% Euler's upright letters (roman B, Q, R'' ...) against his italic ones.
+\newcommand{\rR}{\mathrm{R}}
+\newcommand{\rC}{\mathrm{C}}
+\newcommand{\rQ}{\mathrm{Q}}
+\newcommand{\rB}{\mathrm{B}}
+
+\title{The error of sign in Euler's theory of Saturn (E120, 1748):\\ where it comes from}
+\author{Michel Hua\\[2pt]\small Independent researcher, Paris, France\thanks{ORCID 0009-0002-8304-0683. This text, the transcription it reads and the Lean proofs it cites were written by Claude (Anthropic) under the author's direction.}}
+\date{27 December 2026}
+
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent In his prize essay of 1748 on Saturn and Jupiter (E120), Euler derived from the inverse-square
+law a term $-243''\sin(2\omega-p)$ in the longitude of Saturn, found that the observations wanted
+about $+297''$, looked for an error of sign without finding one, and took the disagreement as
+evidence against Newton's theory. C.~Wilson showed in 1985 that the calculation is wrong: a
+coefficient that should be $-12.63013$ is printed $+12.63013$, and the term should be about $+414''$.
+This note locates the slip. The coefficient is a quotient whose denominator, $(1-2m)^2-m^2 =
+(1-m)(1-3m)$, is negative because the ratio $m$ of the mean motions exceeds $1/3$. Euler's formulas are
+right, and they are checked in Lean; it is the arithmetic that fails. The printed $-243''$ does not
+follow from the printed coefficient either. A second, smaller slip, in a term in $e\cos p$ on p.~62,
+is also corrected. An independent first-order computation in the same model gives $+420''$ in Euler's
+variables and $+417''$ in mean angles, and reproduces his other terms.
+\par\medskip\noindent\textit{2020 Mathematics Subject Classification.} 01A50; 70F15, 85-03.\par
+\noindent\textit{Keywords.} Euler, E120, Saturn, Jupiter, planetary perturbations, small divisors,
+history of celestial mechanics, Lean.
+\end{abstract}
+
+\section{The essay and its conclusion}\label{sec:setting}
+
+The Paris Academy set as its subject for the prize of 1748 a theory of Saturn and Jupiter that would
+explain the inequalities the two planets seem to cause in each other's motion, chiefly near their
+conjunction. The prize went to Euler's essay \fr{\emph{Recherches sur la question des inégalités du
+mouvement de Saturne et de Jupiter}} (E120), printed in Paris in 1749~\cite{e120,archive}. Wilson
+describes it at length~\cite[pp.~78, 104--106, 221--226]{wilson}. We cite the pages of the 1749
+printing, as given in a transcription of it made for this study from the scan of the Internet
+Archive; that transcription has been read twice against the page images, but the scan was not
+reopened for this note. Opera omnia II.25~\cite{oo} was not consulted.
+
+Euler treats Jupiter as moving on a fixed Kepler ellipse and computes the perturbation of Saturn to
+the first order in Jupiter's mass, $n = 1/1067$, and in Jupiter's eccentricity, $e = 0.048219$. In the
+part that concerns us (§§~LXIII--LXXX, pp.~55--70) Saturn's own eccentricity is left aside. His
+variables are $\omega$, the elongation of Jupiter from Saturn as seen from the Sun; $p$, the eccentric
+anomaly of Jupiter, counted from the aphelion; and $m = 0.40253$, the ratio of the mean motion of
+Saturn to that of Jupiter. The longitude of Saturn is $\varphi = \eta + n x$, its distance
+$z = f(1 + n r)$, where $\eta$ is the mean longitude and $x$, $r$ are trigonometric series to be
+found.
+
+Among the terms of the longitude collected on p.~70 is $-243''\sin(2\omega - p)$. Euler then fits
+his tables to observations of Saturn at opposition. Adding an empirical $+540''\sin(2\omega
+-p)$ reduces the errors a good deal, so that the observations want $+297''$ in place of the
+theoretical $-243''$. The table of § CXXIV (p.~106) lists the remaining errors for twenty of them. In § CXXV (pp.~106--107) he concludes:
+
+\begin{statement}[E120, § CXXV, p.~107]
+\fr{Or, si la derniere équation $+540\sin(2\omega-p)$ est fondée comme la théorie avoit fourni
+celle-ci $-243\sin(2\omega-p)$, il faudra employer au lieu de celle-ci, presque sa négative
+$+297\sin(2\omega-p)$; ce qui m'a fait soupçonner d'abord que je m'étois trompé dans le signe: mais
+ayant réitéré le calcul, je n'y ai pourtant pas trouvé cette faute. De sorte que c'est une preuve
+évidente que la théorie Newtonienne n'est pas trop d'accord avec les observations.}
+\end{statement}
+
+\noindent Euler's suspicion was right. Wilson~\cite[p.~225]{wilson} states that the coefficient Euler
+writes $\rR''$ is printed $+12.63013$ for $-12.63013$ (p.~100 of Opera omnia II.25). With that
+corrected, the coefficient of $\sin(2\omega-p)$ comes out at $+414''$. He adds that Laplace's
+\emph{Mécanique céleste} gives $+417''$, and that the editor of Opera omnia II.25 did not note the
+error (his note~324). In the pages read, Wilson does not say how the sign was lost, and does not
+mention the slip of p.~62 discussed in Section~\ref{sec:mprime}. Our contribution is to locate the
+error, to check Euler's formulas and numbers, and to confirm the corrected value independently.
+Whether anyone between Euler and Wilson noticed the error is not settled here.
+
+\section{Euler's computation}\label{sec:computation}
+
+Euler integrates two linear equations for $r$ and $x$ (§ LXVII, pp.~59--60), with $p$ as independent
+variable and $d\omega = dp\,(1-m-(1+m)e\cos p)$. He warns at the start that the terms in $2\omega-p$
+will be large, \q{à cause du dénominateur $1-2m$, qui, dans l'évolution, affectera ces termes}
+(§ LXVIII, pp.~59--60). Wilson calls this remark the earliest mention in the literature of the problem
+of small divisors~\cite[p.~105]{wilson}. Euler writes
+\begin{align*}
+r ={}& M''e\cos p + B''\cos\omega + C''\cos 2\omega + Q''e\cos(\omega+p) + R''e\cos(2\omega+p)\\
+ &+ \rQ''e\cos(\omega-p) + \rR''e\cos(2\omega-p)
+\end{align*}
+(§ LXXIII, p.~63), and the roman letters $\rQ''$, $\rR''$ are distinct from the italic ones. Setting
+the coefficient of $e\cos(2\omega-p)$ to zero gives (§ LXXIV, p.~64)
+\begin{equation}\label{eq:R}
+\rR'' = \frac{2(3-4m)C'' - \frac{2m}{1-2m}\rQ' - R'}{(1-2m)^2 - m^2},
+\end{equation}
+where $\rQ'$ and $R'$ come from the Fourier coefficients of the perturbing force. The coefficient of
+$e\sin(2\omega-p)$ in $x$ is then (§ LXXVIII, p.~68)
+\begin{equation}\label{eq:x}
+-\frac{1}{1-2m}\Bigl(\rC'' + 2m\,\rR'' - \frac{1}{1-2m}\,\rQ'\Bigr).
+\end{equation}
+On p.~69 Euler gives the numbers: $C'' = 0.15431$, $\rC'' = 0.32430$, $\rQ' = -0.23341$, $R' = -0.17356$,
+and $\rR'' = 12.63013$. On p.~69 again he gives $r \ni +0.60901\cos(2\omega-p)$, which is
+$\rR''e$ with $\rR''$ positive, and $x \ni -1.25258\sin(2\omega-p)$. Multiplied by $n$ and converted
+into seconds, this becomes $-243''$ on p.~70.
+
+\section{Where the sign is lost}\label{sec:sign}
+
+The denominator of~\eqref{eq:R} factors as
+\[
+(1-2m)^2 - m^2 = (1-m)(1-3m),
+\]
+which is negative for $\tfrac13 < m < 1$. For Saturn and Jupiter, with $m = 0.40253$, it is
+$0.038002 - 0.162030 = -0.12403$. The numerator, from Euler's own values, is
+\[
+2(1.38988)(0.15431) + 4.12978 \times 0.23341 + 0.17356 = 1.56645,
+\]
+which is positive, so that $\rR'' = -12.630$. The size Euler prints is right and the sign is not: he
+must have divided by $|(1-2m)^2-m^2|$. That is easy to do in this column. In the neighbouring ones the
+denominators $(1-m)^2-m^2$, $4(1-m)^2-m^2$, $(2-m)^2-m^2$ and $(3-2m)^2-m^2$ are all positive. The only
+one that changes sign for $m$ between $\frac13$ and $\frac12$ is that of $\rR''$.
+
+Table~\ref{tab:numbers} compares the printed numbers with those recomputed from Euler's formulas
+and his values of $A,\dots,T$, $P^{\mathrm v},\dots,S^{\mathrm v}$, $\lambda = 1.83429$,
+$h = 16.72585$. Every intermediate letter of p.~69 agrees with the printed value to the last digit,
+except $M'$ (Section~\ref{sec:mprime}) and $\rR''$.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+& printed & recomputed & \\
+\midrule
+$\rB$, $\rQ$ (p.~69) & $0.08309$, $-0.27178$ & $0.08309$, $-0.27178$ & agree\\
+$\rQ'$, $R'$ & $-0.23341$, $-0.17356$ & $-0.23341$, $-0.17356$ & agree\\
+$C''$, $\rC''$ & $0.15431$, $0.32430$ & $0.15431$, $0.32430$ & agree\\
+$R''$ & $0.28038$ & $0.28038$ & agree\\
+$(1-2m)^2-m^2$ & --- & $-0.12403$ & \\
+$\rR''$ & $+12.63013$ & $-12.6298$ & sign\\
+coefficient of $\sin(2\omega-p)$ in $x$ & $-1.25258$ & $+2.1386$ & \\
+\quad the same with $\rR'' = +12.63013$ & --- & $-2.8915$ & \\
+in the longitude & $-243''$ & $+413.4''$ to $+414.2''$ & \\
+\bottomrule
+\end{tabular}
+\caption{The numbers of pp.~69--70 against Euler's formulas and data. The two values in seconds use
+$n = 1/1067$ and $n = 0.000939$. The second is the value his products by~$n$ actually answer to:
+$1.25258 \times 0.000939 = 0.0011762$, printed on p.~70.}\label{tab:numbers}
+\end{table}
+
+With the correct sign, \eqref{eq:x} gives
+\[
+-\frac{0.048219}{0.19494}\Bigl(0.32430 - 0.80506 \times 12.6298 + \frac{0.23341}{0.19494}\Bigr)
+= +2.1386,
+\]
+and $2.1386\,n$ rad is $+413.4''$ with $n = 1/1067$ and $+414.2''$ with $n = 0.000939$. This agrees
+with Wilson's $+414''$. The printed $-1.25258$ is not explained by the sign alone. With $\rR''=+12.63013$,
+formula~\eqref{eq:x} gives $-2.8915$, or about $-559''$. The figure $-243''$ therefore contains a
+second arithmetical slip that we have not been able to reconstruct. It is the corrected value that
+matters, and it does not depend on that second slip.
+
+\section{A smaller slip on p.~62}\label{sec:mprime}
+
+In § LXXI Euler defines, for the term in $e\cos p$ of the equation for~$r$,
+\[
+M' = \frac{\lambda A + \lambda P^{\mathrm v} - \tfrac12 Q^{\mathrm v}}{h} \qquad\text{(p.~62)}.
+\]
+The constant part $\frac{\lambda A}{h} - \frac{B}{2h}$ of the perturbing force had been absorbed into
+the mean motion in § LXVII (p.~59), before the equation was multiplied by $1 - e\cos p$. That
+multiplication brings back $+\bigl(\frac{\lambda A}{h} - \frac{B}{2h}\bigr)e\cos p$, which cancels
+$\lambda A$ and leaves $\frac12 B$. The numerator should read $\frac12 B + \lambda P^{\mathrm v} -
+\frac12 Q^{\mathrm v}$. Moreover, the printed $M' = 0.30991$ (p.~69) does not follow from the printed
+formula, which gives $0.07076$. The numerator has been taken $4.000$ too large. With $\frac12 B$ one
+finds $M' = -0.1415$ and $M'' = -M'/(1-m^2) = +0.1689$, where Euler prints $-0.36984$. In the
+longitude the term $+3''\sin p$ of p.~70 becomes about $-1.3''$; in $z/f$ the term
+$-0.0000168\cos p$ becomes $+0.0000076\cos p$. These terms are small and play no part in
+Euler's conclusion, but the slip is independent of the one in $\rR''$.
+
+\section{An independent check}\label{sec:check}
+
+Euler's algebra between § LXVII and § LXXVIII is long. To check it independently we computed the same
+perturbations directly, by a different route, in the same physical model. In units where the Sun's
+gravitational parameter, Jupiter's mean distance and Jupiter's mean motion are~$1$, Saturn moves on a
+circle of radius $f = m^{-2/3}$ with mean motion~$m$. Jupiter moves on a Kepler ellipse with
+$e = 0.048219$. The perturbing acceleration of Jupiter on Saturn, direct and indirect, with mass ratio
+$1/1067$, is resolved into radial and transverse components $R$ and $T$, evaluated on the unperturbed
+orbits. Writing the radius as $f(1+\rho)$ and the longitude as $mt + \psi$, the linearised equations
+are
+\[
+\ddot\rho - 3m^2\rho - 2m\dot\psi = R/f, \qquad \ddot\psi + 2m\dot\rho = T/f .
+\]
+$R$ and $T$ are computed on a $96 \times 96$ grid in the mean elongation and Jupiter's mean anomaly.
+Their first derivative in~$e$ is taken by central differences, and their Fourier coefficients by a
+discrete transform. The equations are then solved harmonic by harmonic. The two resonant harmonics
+in $\omega - p$, which give Euler's terms $T''ep\sin(\omega-p)$ and $\rQ''$, are left out. Refining
+the grid or changing the step in~$e$ changes the results by less than $10^{-5}{}''$. None of Euler's
+Fourier coefficients, letters or formulas enter this computation.
+
+The zero-order terms come out as Euler has them. In $z/f$ the coefficients of $\cos\omega$,
+$\cos 2\omega$ and $\cos 3\omega$ are $0.0008536$, $0.0001448$ and $0.0000335$, against Euler's
+$0.0008542$, $0.0001449$ and $0.0000335$ (p.~53). In the longitude the coefficients of $\sin\omega$,
+$\sin 2\omega$ and $\sin 3\omega$ are $+3.6''$, $-31.4''$ and $-6.5''$, against $+4''$, $-32''$, $-7''$
+(p.~70). Of the terms in~$e$, $\sin(2\omega+p)$ comes out at $-2.8''$, as against Euler's $-3''$, and
+$\sin p$ at $-1.26''$, as against the $-1.3''$ of the corrected $M'$ in Section~\ref{sec:mprime} and
+not Euler's $+3''$.
+
+For $\sin(2\omega-p)$ the computation gives $+417.2''$ when $\omega$ and $p$ are mean angles. In
+Euler's variables, where $\omega$ is the true elongation and $p$ the eccentric anomaly, it gives
+$+420.2''$. To the first order, the true elongation is the mean one minus $2e\sin p$, with the anomaly
+counted from the aphelion. The term $-31.4''\sin 2\omega$ therefore contributes
+$+2 \times 31.4'' \times e = +3.0''$ to $\sin(2\omega-p)$. The remaining gap with
+Section~\ref{sec:sign} comes from Euler's rounded Fourier coefficients. When his formulas are evaluated
+with the exact coefficients of $(1-g\cos\omega)^{-3/2}$ and $(1-g\cos\omega)^{-5/2}$, they give
+$\rR'' = -12.83$ and exactly $+420.2''$. So formulas~\eqref{eq:R} and~\eqref{eq:x} are confirmed,
+with their signs, by a computation that does not use them. Laplace's $+417''$, as reported by Wilson,
+is close to our value in mean angles. We have not consulted Laplace and do not compare his
+definitions with ours.
+
+The script is short and uses only Python with \texttt{mpmath}; it is available from the author. It
+checks Euler's algebra and arithmetic within his approximation, not the approximation itself. Like
+Euler, it neglects the perturbation of Jupiter by Saturn, the motion of Jupiter's aphelion, and every
+term of second order in the eccentricities.
+
+\section{What the Lean file proves}\label{sec:lean}
+
+The file \lean{Analysis}{E120} in
+\href{https://github.com/Commutator-IO/EulerArchivesProofs}{EulerArchivesProofs}, built on
+Mathlib~\cite{mathlib}, contains:
+\begin{itemize}
+\item \decl{first_order}: for every $m$ for which the denominators do not vanish, and for arbitrary
+values of the force coefficients $\rB$, $\rQ$, $C'$, $R'$, the series $r$ and $x$ restricted to the
+terms in $2\omega$, $2\omega+p$, $2\omega-p$, with the coefficients given by Euler's formulas
+(including~\eqref{eq:R} and~\eqref{eq:x}), satisfy his two equations of § LXVII. More precisely, the
+residuals are at most $M e^2$ for $|e| \le 1$, with $M$ independent of $e$ and~$p$, and
+$\omega = \omega_0 + (1-m)p - (1+m)e\sin p$ as in Euler;
+\item \decl{denominator_neg}: $(1-2m)^2-m^2 < 0$ for $\frac13 < m < 1$;
+\item \decl{page_69_right}: $C''$, $\rC''$, $\rQ'$, $R'$ follow from the printed data to within
+$10^{-5}$;
+\item \decl{romR''_value}: $|\rR'' + 12.630| < 0.001$ from the printed data;
+\item \decl{coefficient_value}, \decl{coefficient_bounds}: the coefficient of $\sin(2\omega-p)$ in $x$
+lies in $(2.1386, 2.1387)$;
+\item \decl{longitude_seconds}: with $n = 1/1067$, the term lies between $+413''$ and $+414''$;
+\item \decl{printed_coefficient}: with the printed $\rR'' = +12.63013$, formula~\eqref{eq:x} gives
+$-2.892$, not $-1.25258$;
+\item \decl{mean_term}: averaging over~$\omega$, the term in $e\cos p$ has the numerator
+$\frac12B + \lambda P^{\mathrm v} - \frac12Q^{\mathrm v}$, not $\lambda A + \dots$;
+\item \decl{M'_value}, \decl{M'_corrected}: $M' = 0.07076$ by the printed formula, and $M' = -0.1415$,
+$M'' = +0.1689$ with $\frac12 B$.
+\end{itemize}
+The links point to commit \texttt{\leancommit}. At that commit the repository's build, with every
+warning an error and an audit of axioms beyond \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}, passed.
+
+The limits should be stated plainly. \decl{first_order} starts from Euler's approximate equations of
+§ LXVII. It does not derive them from the motion of three bodies, and it takes the force coefficients
+as free parameters. It concerns only the family of terms in $2\omega$. The numbers $A,\dots,T$ and
+$P^{\mathrm v},\dots,S^{\mathrm v}$ are taken from the pages and are not recomputed in Lean. Nothing is
+proved about the observations or about Euler's fit. The Lean file establishes that, inside Euler's
+own scheme, his formulas are right and his number is wrong. The independent check of
+Section~\ref{sec:check} is numerical and is not formalised.
+
+\section{What follows}\label{sec:after}
+
+Corrected, Euler's theory puts the term at $+413''$ to $+420''$, depending on the rounding of his data
+and the exact meaning of $\omega$ and~$p$. The observations, through his fit, ask for $+297''$. The
+sign now agrees, and with it the reason Euler gave for doubting the inverse-square law in 1748
+disappears. The size still differs by more than $100''$. That difference is not a new difficulty for
+Newton's law. Wilson~\cite[p.~226]{wilson} explains why Euler's statistical adjustment could help so
+little: the theory lacked the large terms of second and higher order in the eccentricities, first
+brought in by Laplace, among them the great inequality of nearly~$49'$. A coefficient of a few hundred
+seconds fitted to a few tens of observations, with terms of that size left out, cannot test the theory to
+better than about a hundred seconds.
+
+The episode also shows something about Euler's method. His formulas were correct, and he named the
+denominator $1-2m$ as the source of large terms. The error lies one step further on, in a second
+denominator, $(1-m)(1-3m)$, whose sign depends on the numerical value of~$m$. The terms in
+$\omega-p$, with denominator $m^2-m^2$, led him to a term $T''ep\sin(\omega-p)$ growing with time (§ LXXIV, p.~65). The terms in
+$2\omega-p$ sit next to them, with a denominator that changes sign at $m=\frac13$; Saturn and Jupiter,
+at $m \approx 0.4025$, lie on the negative side. Euler checked his work by redoing the calculation, which can repeat
+the same slip. An independent route, or a formal check of the algebra kept apart from the arithmetic,
+is less likely to.
+
+{\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}\raggedright
+\bibitem{e120} L.~Euler, Recherches sur la question des inégalités du mouvement de Saturne et de
+Jupiter (E120), in \emph{Piece qui a remporté le prix de l'Académie royale des sciences en
+M.\,DCC.\,XLVIII}, Martin, Coignard, Guerin, Paris, 1749, pp.~1--123. Read on the scan of the Internet
+Archive, item \texttt{BUSA077-240-\_123}.
+\bibitem{archive} The Euler Archive, University of the Pacific, record of E120,
+\url{https://scholarlycommons.pacific.edu/euler-works/120/}.
+\bibitem{oo} L.~Euler, \emph{Opera omnia}, ser.~II, vol.~25, pp.~45--157 (not consulted).
+\bibitem{wilson} C.~Wilson, The great inequality of Jupiter and Saturn: from Kepler to Laplace,
+\emph{Archive for History of Exact Sciences} 33 (1985), 15--290,
+\href{https://doi.org/10.1007/BF00328048}{doi:10.1007/BF00328048}. Pages 78, 104--106 and 221--227
+read.
+\bibitem{mathlib} The mathlib Community, The Lean mathematical library, in \emph{Proceedings of the
+9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)}, 367--381,
+\href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}.
+\end{thebibliography}
+}
+
+\end{document}

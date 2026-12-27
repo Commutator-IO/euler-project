@@ -6,7 +6,7 @@ import { open } from '../components/Facsimile.tsx';
 import { BASE, PROOFS, num, read, short } from '../lib/data.ts';
 
 type File = { path: string; e: string | null };
-type Article = { e: string[]; title: string; what: string; hexagon?: string; draft?: string; stars?: number };
+type Article = { e: string[]; title: string; what: string; hexagon?: string; draft?: string; next?: string; stars?: number };
 const FILES = (lean.files as unknown as File[]).filter((f) => f.path !== 'Euler/Attr.lean');
 const MAP = '/built/map/index.html';
 
@@ -43,6 +43,7 @@ function Group({ title, l }: { title: string; l: Article[] }) {
           <p className="mt-3 flex flex-wrap gap-2 text-[13px]">{a.hexagon ? <a className="rounded-full border border-brand-200 bg-brand-50 px-3 py-0.5 font-medium text-brand-700 hover:border-brand-400" href={`https://hexagonmath.org/${a.hexagon}`}>Hexagon {a.hexagon} ↗</a>
               : <a className="rounded-full border border-dashed border-ink-300 px-3 py-0.5 font-medium text-ink-700 hover:border-brand-400" href={`https://github.com/Commutator-IO/euler-project/blob/main/${a.draft}`}>Draft, not submitted ↗</a>}
             {a.draft && <a className="rounded-full border border-ink-200 px-3 py-0.5 font-medium text-ink-700 hover:border-brand-400" href={paper(a.draft)} target="_blank" rel="noreferrer">PDF ↗</a>}
+            {a.next && <a className="rounded-full border border-dashed border-ink-300 px-3 py-0.5 font-medium text-ink-700 hover:border-brand-400" href={paper(a.next)} target="_blank" rel="noreferrer" title="Not yet submitted to Hexagon">Next version, PDF ↗</a>}
             {a.e.map((e) => <a key={e} className="rounded-full border border-ink-200 px-3 py-0.5 font-medium text-ink-700 hover:border-brand-400" href={read(e)}>Read {short(e)}</a>)}
             {a.e.map((e) => FILES.find((f) => f.e === e)).filter((f) => !!f).map((f) => <a key={f.path} className="rounded-full border border-relu-200 bg-relu-50 px-3 py-0.5 font-medium text-relu-700" href={`${PROOFS}/blob/main/${f.path}`}>Lean ↗</a>)}</p>
         </li>))}</ul>
