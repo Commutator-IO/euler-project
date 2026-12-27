@@ -312,6 +312,79 @@ function columns(spec) {
   return out || 'l';
 }
 
+/** Splits at a top-level separator: `&` or `\\`. */
+function cut(s, sep) {
+  const out = [];
+  let d = 0, from = 0;
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if (c === '\\') {
+      if (sep === '\\\\' && s[i + 1] === '\\' && !d) { out.push(s.slice(from, i)); from = i + 2; i++; continue; }
+      i++;
+      continue;
+    }
+    if (c === '{') d++;
+    else if (c === '}') d--;
+    else if (c === sep && !d) { out.push(s.slice(from, i)); from = i + 1; }
+  }
+  out.push(s.slice(from));
+  return out;
+}
+
+/** An array whose @{…} between columns prints something (= or +) gets that sign as a column of its own, in the rows where both sides are filled. */
+function separators(s) {
+  let at = 0;
+  for (;;) {
+    const i = s.indexOf('\\begin{array}{', at);
+    if (i < 0) return s;
+    const b = i + 13, e = closing(s, b), spec = s.slice(b + 1, e - 1);
+    const end = s.indexOf('\\end{array}', e), body = end < 0 ? '' : s.slice(e, end);
+    at = e;
+    if (end < 0 || !/@/.test(spec) || body.includes('\\begin{array}')) continue;
+    // columns, and after each the visible part of the @{…} that follows it
+    const cols = [], after = [];
+    for (let k = 0; k < spec.length; k++) {
+      const c = spec[k];
+      if (c === '@' || c === '!') {
+        const j = skipSpace(spec, k + 1);
+        if (spec[j] !== '{') continue;
+        const q = closing(spec, j), x = spec.slice(j + 1, q - 1);
+        k = q - 1;
+        const seen = x.replace(/\\(?:[;,:! ]|quad|qquad|enspace|thinspace)|\\hspace\*?\{[^{}]*\}|\\kern\s*-?[\d.]+\w*|\{\}|\s/g, '');
+        if (cols.length && seen && c === '@') after[cols.length - 1] = (after[cols.length - 1] ?? '') + x;
+      } else if ('lcr'.includes(c)) cols.push(c);
+      else if ('pmb'.includes(c)) { cols.push('l'); const j = skipSpace(spec, k + 1); if (spec[j] === '{') k = closing(spec, j) - 1; }
+      else if (c === '|') cols.push('|');
+    }
+    if (!after.some(Boolean)) continue;
+    let ns = '', n = 0;
+    for (const c of cols) {
+      ns += c;
+      if (c === '|') continue;
+      if (after[n]) ns += 'c';
+      n++;
+    }
+    const rows = cut(body, '\\\\').map((r) => {
+      if (!r.trim()) return r;
+      const cells = cut(r, '&');
+      const o = [];
+      let col = 0;
+      for (let k = 0; k < cells.length; k++) {
+        o.push(cells[k]);
+        if (after[col] !== undefined && after[col]) {
+          const filled = (x) => x !== undefined && x.replace(/\\hline|\\cline\{[^}]*\}|\s/g, '') !== '';
+          o.push(filled(cells[k]) && filled(cells[k + 1]) ? `{${after[col]}}` : '');
+        }
+        col++;
+      }
+      return o.join('&');
+    });
+    const t = `\\begin{array}{${ns}}${rows.join('\\\\')}`;
+    s = s.slice(0, i) + t + s.slice(end);
+    at = i + t.length;
+  }
+}
+
 const marked = (cls) => ([a]) => (/\$/.test(a) ? `\\htmlClass{${cls}}{\\text{${a}}}` : `\\htmlClass{${cls}}{${a}}`);
 
 /** A formula as KaTeX reads it. Pages and notes met inside go to `ctx`. */
@@ -362,6 +435,7 @@ export function math(x, ctx) {
   s = s.replace(/\\ensuremath/g, '');
   s = s.replace(/\\smallint(?![A-Za-z])/g, '\\int ').replace(/\\varPi(?![A-Za-z])/g, '\\varPi ');
   s = s.replace(/\\begin\{tabular\*?\}/g, '\\begin{array}').replace(/\\end\{tabular\*?\}/g, '\\end{array}');
+  s = separators(s);
   // column specifications KaTeX does not read
   s = s.replace(/\\begin\{array\}\s*(\[[tcb]\])?\s*(?=\{)/g, '\\begin{array}');
   let at = 0;
@@ -477,7 +551,7 @@ const DECL = {
 };
 /** Commands that say how paper is filled: name → [optional arguments, arguments] to drop. */
 const DROP = {
-  vspace: [0, 1], hspace: [0, 1], setlength: [0, 2], addtolength: [0, 2], setcounter: [0, 2], addtocounter: [0, 2], stepcounter: [0, 1], refstepcounter: [0, 1],
+  vspace: [0, 1], addvspace: [0, 1], addpenalty: [0, 1], hspace: [0, 1], setlength: [0, 2], addtolength: [0, 2], setcounter: [0, 2], addtocounter: [0, 2], stepcounter: [0, 1], refstepcounter: [0, 1],
   color: [1, 1], selectlanguage: [0, 1], label: [0, 1], thispagestyle: [0, 1], pagestyle: [0, 1], rule: [1, 2], fontsize: [0, 2], phantom: [0, 1], hphantom: [0, 1], vphantom: [0, 1],
   enlargethispage: [0, 1], pagebreak: [1, 0], nopagebreak: [1, 0], linebreak: [1, 0], nolinebreak: [1, 0], hypertarget: [0, 1], renewcommand: [0, 2], newlength: [0, 1], settowidth: [0, 2], needspace: [0, 1], Needspace: [0, 1],
   addcontentsline: [0, 3], markboth: [0, 2], markright: [0, 1], usepackage: [1, 1], cline: [0, 1], extracolsep: [0, 1], looseness: [0, 0], columnbreak: [0, 0], newgeometry: [0, 1], geometry: [0, 1], hyphenation: [0, 1], AtBeginDocument: [0, 1], discretionary: [0, 3], savebox: [2, 2], newsavebox: [0, 1], usebox: [0, 1], includegraphics: [1, 1],
