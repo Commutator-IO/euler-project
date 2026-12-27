@@ -1,5 +1,5 @@
 {
- "commit": "346980543998ff694d18fc60c58dfe950b9ad141",
+ "commit": "ca95b6312c4298cb06e5a2bd94559aeeb5f98fb6",
  "files": [
   {
    "path": "Euler/Analysis/ContFrac.lean",
@@ -3200,12 +3200,12 @@
    "dir": "Analysis",
    "e": "E188",
    "title": "Euler, E188: linear equations with a second member, the rule for a repeated factor (§§ 15–16, 22)",
-   "lines": 446,
+   "lines": 502,
    "proves": "Rule II omits a term. For `P = (z - α)² Q`, where `Q` has distinct real roots, all different from `α`: * `corrected`: `y` is a solution if and only if it is the sum of the parts of Rules I and II and of `-Q'(α)/Q(α)² · e^{αx} ∫ e^{-αx} X dx`, for some values of the constants of integration; * `euler_error`: the sum of Euler's parts gives, when put into the equation, `X + Q'(α)/Q(α)² · Q(d/dx)(X' - α X)`; * `euler_iff`: so his rule is right exactly when `Q'(α) = 0` or `Q(d/dx)(X' - α X) = 0`; * `example_euler`, `example_right`: for `y''' - 2y'' + y' = e^{2x}` his rules give `3/2 e^{2x}`, which is no solution; `1/2 e^{2x}` is one.",
    "wrong": null,
    "states": "For the equation `X = A y + B y' + C y'' + D y''' + …` with constant coefficients Euler forms `P = A + B z + C zz + D z³ + …` and gives one part of the integral for each factor of `P`; the sum of the parts is `y`. * Rule I (§ 22): a factor `z - k` gives `e^{kx}/K · ∫ e^{-kx} X dx`, with `K = B + 2Ck + 3Dkk + …`; * Rule II (§§ 15–16, 22): a factor `(z - k)²` gives `e^{kx}/K · ∫ dx ∫ e^{-kx} X dx`, with `K = C + 3Dk + 6Ekk + …`, that is `K = Q(k)` if `P = (z - k)² Q`.",
    "known": null,
-   "marks": 12,
+   "marks": 14,
    "decls": [
     [
      "def",
@@ -3382,6 +3382,18 @@
     [
      "theorem",
      "example_euler"
+    ],
+    [
+     "theorem",
+     "iteratedDeriv_exp"
+    ],
+    [
+     "theorem",
+     "rule_three_parts"
+    ],
+    [
+     "theorem",
+     "rule_three_example"
     ]
    ]
   },
@@ -14114,6 +14126,48 @@
    ]
   },
   {
+   "path": "Euler/NumberTheory/E100.lean",
+   "dir": "NumberTheory",
+   "e": "E100",
+   "title": "Euler, E100: the table of thirty pairs of amicable numbers (pp. 268–269)",
+   "lines": 149,
+   "proves": "Twenty-eight pairs are amicable as printed, and all their factors are prime (`twenty_eight`). Pair XIII, `2⁴·19·8563` and `2⁴·83·2039`, is not (`thirteen`, from `E152.page_68`, where Euler gives it again). Pair XXIV has `3³` in both numbers, and is not amicable; with `3²` it is (`twenty_four`).",
+   "wrong": null,
+   "states": "Thirty pairs of amicable numbers, each number given by its prime factors.",
+   "known": null,
+   "marks": 3,
+   "decls": [
+    [
+     "def",
+     "check"
+    ],
+    [
+     "theorem",
+     "amicable_of_check"
+    ],
+    [
+     "def",
+     "table"
+    ],
+    [
+     "theorem",
+     "length_table"
+    ],
+    [
+     "theorem",
+     "twenty_eight"
+    ],
+    [
+     "theorem",
+     "thirteen"
+    ],
+    [
+     "theorem",
+     "twenty_four"
+    ]
+   ]
+  },
+  {
    "path": "Euler/NumberTheory/E134.lean",
    "dir": "NumberTheory",
    "e": "E134",
@@ -15236,12 +15290,12 @@
    "dir": "NumberTheory",
    "e": "E428",
    "title": "Euler, E428: two sums of two fourth powers that are equal (§§ 7 and 8, p. 69)",
-   "lines": 57,
+   "lines": 166,
    "proves": "The first solution is right (`first`). The second is false (`second_false`): in `8·169² + 200·2447` the last product was added twice (`slip`). The method gives `12231⁴ + 2903⁴ = 10381⁴ + 10203⁴` (`second_corrected`). These are not the least either, for `133⁴ + 134⁴ = 59⁴ + 158⁴` (`smaller`).",
    "wrong": null,
    "states": "`2219449⁴ + 555617⁴ = 1584749⁴ + 2061283⁴`. A second solution is `477069`, `8497`, `310319`, `428397`, and these seem to be the least numbers that satisfy.",
-   "known": "Euler corrected himself in E776, where the numbers `59`, `158`, `133`, `134` appear.",
-   "marks": 5,
+   "known": "Euler corrected himself in E776, where the numbers `59`, `158`, `133`, `134` appear. They are the least: no number below `635318657 = 59⁴ + 158⁴` is a sum of two fourth powers in two ways (`least`), which is checked over all pairs.",
+   "marks": 6,
    "decls": [
     [
      "theorem",
@@ -15262,6 +15316,70 @@
     [
      "theorem",
      "smaller"
+    ],
+    [
+     "def",
+     "N"
+    ],
+    [
+     "def",
+     "pairs"
+    ],
+    [
+     "def",
+     "keys"
+    ],
+    [
+     "def",
+     "strictAsc"
+    ],
+    [
+     "theorem",
+     "nodup_of_strictAsc"
+    ],
+    [
+     "def",
+     "merge"
+    ],
+    [
+     "theorem",
+     "merge_perm"
+    ],
+    [
+     "def",
+     "mergePairs"
+    ],
+    [
+     "theorem",
+     "mergePairs_perm"
+    ],
+    [
+     "def",
+     "sortK"
+    ],
+    [
+     "theorem",
+     "sortK_perm"
+    ],
+    [
+     "theorem",
+     "sorted"
+    ],
+    [
+     "theorem",
+     "keys_nodup"
+    ],
+    [
+     "theorem",
+     "lt_159"
+    ],
+    [
+     "theorem",
+     "mem_pairs"
+    ],
+    [
+     "theorem",
+     "least"
     ]
    ]
   },
