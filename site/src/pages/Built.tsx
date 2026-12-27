@@ -1,7 +1,9 @@
 import articles from '../../data/articles.json';
 import city from '../../data/city.json';
 import lean from '../../data/lean.json';
-import { PROOFS, num, read, short } from '../lib/data.ts';
+import { useEffect, useRef, useState } from 'react';
+import { open } from '../components/Facsimile.tsx';
+import { BASE, PROOFS, num, read, short } from '../lib/data.ts';
 
 type File = { path: string; e: string | null };
 type Article = { e: string[]; title: string; what: string; hexagon?: string; draft?: string };
@@ -36,13 +38,47 @@ function Group({ title, l }: { title: string; l: Article[] }) {
     <section className="mb-12"><h2 className="titre mb-3 text-[24px]">{title}</h2>
       <ul className="grid gap-4 md:grid-cols-2">{l.map((a) => (
         <li key={a.title} className="card flex flex-col p-5">
-          <p className="titre text-[18px] leading-snug">{a.title}</p><p className="mt-2 flex-1 text-[14.5px] leading-relaxed text-ink-600">{a.what}</p>
+          <div className="flex flex-1 gap-4"><div className="min-w-0 flex-1"><p className="titre text-[18px] leading-snug">{a.title}</p><p className="mt-2 text-[14.5px] leading-relaxed text-ink-600">{a.what}</p></div>
+            {a.draft && <Preview url={paper(a.draft)} title={a.title} />}</div>
           <p className="mt-3 flex flex-wrap gap-2 text-[13px]">{a.hexagon ? <a className="rounded-full border border-brand-200 bg-brand-50 px-3 py-0.5 font-medium text-brand-700 hover:border-brand-400" href={`https://hexagonmath.org/${a.hexagon}`}>Hexagon {a.hexagon} ↗</a>
               : <a className="rounded-full border border-dashed border-ink-300 px-3 py-0.5 font-medium text-ink-700 hover:border-brand-400" href={`https://github.com/Commutator-IO/euler-project/blob/main/${a.draft}`}>Draft, not submitted ↗</a>}
+            {a.draft && <a className="rounded-full border border-ink-200 px-3 py-0.5 font-medium text-ink-700 hover:border-brand-400" href={paper(a.draft)} target="_blank" rel="noreferrer">PDF ↗</a>}
             {a.e.map((e) => <a key={e} className="rounded-full border border-ink-200 px-3 py-0.5 font-medium text-ink-700 hover:border-brand-400" href={read(e)}>Read {short(e)}</a>)}
             {a.e.map((e) => FILES.find((f) => f.e === e)).filter((f) => !!f).map((f) => <a key={f.path} className="rounded-full border border-relu-200 bg-relu-50 px-3 py-0.5 font-medium text-relu-700" href={`${PROOFS}/blob/main/${f.path}`}>Lean ↗</a>)}</p>
         </li>))}</ul>
       <p className="mt-2 text-[13px] text-ink-500">Written with a language model under the direction of Michel Hua, who is named as the author responsible; none has been reviewed by a journal.</p>
     </section>
+  );
+}
+
+/** The compiled draft, made by scripts/papers.mjs from docs/<folder>/article.tex. */
+const paper = (draft: string) => `${BASE}papers/${draft.split('/').at(-2)}.pdf`;
+
+/** The first page of a draft, drawn when the card comes into view; a click opens the PDF. */
+function Preview({ url, title }: { url: string; title: string }) {
+  const canvas = useRef<HTMLCanvasElement>(null), [state, set] = useState<'wait' | 'ok' | 'no'>('wait');
+  useEffect(() => {
+    const c = canvas.current;
+    if (!c) return;
+    let on = true;
+    const seen = new IntersectionObserver(async ([e]) => {
+      if (!e.isIntersecting) return;
+      seen.disconnect();
+      try {
+        const page = await (await open(url)).getPage(1), v = page.getViewport({ scale: 1 }), k = (2 * 112) / v.width, w = page.getViewport({ scale: k });
+        if (!on) return;
+        c.width = w.width; c.height = w.height;
+        await page.render({ canvas: c, viewport: w }).promise;
+        if (on) set('ok');
+      } catch { if (on) set('no'); }
+    }, { rootMargin: '200px' });
+    seen.observe(c);
+    return () => { on = false; seen.disconnect(); };
+  }, [url]);
+  if (state === 'no') return null;
+  return (
+    <a href={url} target="_blank" rel="noreferrer" className="hidden w-28 shrink-0 self-start sm:block" aria-label={`Open the PDF of ${title}`}>
+      <canvas ref={canvas} className={`aspect-[210/297] w-full rounded border border-ink-200 bg-white shadow-sm transition-shadow hover:shadow-md ${state === 'wait' ? 'animate-pulse bg-ink-50' : ''}`} />
+    </a>
   );
 }

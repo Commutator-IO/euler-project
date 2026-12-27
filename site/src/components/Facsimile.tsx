@@ -73,7 +73,7 @@ function Elsewhere({ href, other, n, printed }: { href: string; other: string | 
 }
 
 const docs = new Map<string, Promise<PDFDocumentProxy>>();
-async function open(url: string) {
+export async function open(url: string) {
   const pdfjs = await import('pdfjs-dist');
   pdfjs.GlobalWorkerOptions.workerSrc = (await import('pdfjs-dist/build/pdf.worker.min.mjs?url')).default;
   const dir = `${BASE}pdfjs/`;

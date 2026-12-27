@@ -3,7 +3,7 @@ name: Site
 on:
   push:
     branches: [main]
-    paths: [site/**, transcripts/**, translations/**, .github/workflows/site.yml]
+    paths: [site/**, transcripts/**, translations/**, docs/*/article.tex, .github/workflows/site.yml]
   workflow_dispatch:
 
 permissions:
@@ -33,6 +33,13 @@ jobs:
           cache-dependency-path: site/package-lock.json
       - run: npm ci
       - run: npm run render
+      - name: Install tectonic
+        run: |
+          mkdir -p ~/tectonic-bin
+          curl -sfL https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic%400.17.0/tectonic-0.17.0-x86_64-unknown-linux-gnu.tar.gz | tar -xz -C ~/tectonic-bin
+          echo ~/tectonic-bin >> "$GITHUB_PATH"
+      # The draft articles shown on the Built page, compiled into public/papers/.
+      - run: npm run papers
       - run: npm run build
         env:
           BASE_PATH: /   # served at the root of euler.commutator.io
