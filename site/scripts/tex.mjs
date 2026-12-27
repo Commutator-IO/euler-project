@@ -64,7 +64,7 @@ export const stripComments = (s) => s.replace(/(^|[^\\])((?:\\\\)*)%[^\n]*(?:\n[
 // The macros of preamble/euler.sty and of LaTeX that toHtml reads itself: a file's own
 // redefinition of them only changes how they look on paper.
 const OURS = new Set(
-  `page note sic uncertain supplied ill figureplace footnote footnotemark footnotetext arraystretch thefootnote
+  `page pagetab note sic uncertain supplied ill figureplace footnote footnotemark footnotetext arraystretch thefootnote
    tabcolsep arraycolsep baselinestretch enestrom worktitle source pages eulersign textsc tfrac frac dfrac sqrt
    S P Aries Libra Node thempfootnote marginpar marginparwidth headrulewidth footnoterule par large sum int`.split(/\s+/),
 );
@@ -317,7 +317,7 @@ const marked = (cls) => ([a]) => (/\$/.test(a) ? `\\htmlClass{${cls}}{\\text{${a
 /** A formula as KaTeX reads it. Pages and notes met inside go to `ctx`. */
 export function math(x, ctx) {
   let s = x;
-  s = command(s, 'page', 1, ([p], [n]) => (ctx.page(p, n), ''), 1);
+  s = command(s, 'page(?:tab)?', 1, ([p], [n]) => (ctx.page(p, n), ''), 1);
   s = command(s, '(?:note|footnote)', 1, ([t]) => `\\raisebox{0.4em}{\\htmlClass{call}{\\text{${ctx.note(t)}}}}`, 1);
   s = command(s, 'footnotemark', 0, (_, [n]) => `\\raisebox{0.4em}{\\htmlClass{call}{\\text{${n ?? '*'}}}}`, 1);
   s = command(s, 'figureplace', 1, ([t]) => (ctx.figure(t), ''));
@@ -607,7 +607,7 @@ export class Reader {
           [, i] = argument(s, i);
           continue;
         }
-        if (name === 'page') {
+        if (name === 'page' || name === 'pagetab') {
           let n, p;
           [n, i] = optional(s, i);
           [p, i] = argument(s, i);
