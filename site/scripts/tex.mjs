@@ -383,7 +383,23 @@ export function math(x, ctx) {
   s = nested(s, 'text', 1, ([a]) => `\\text{${a.includes('$') ? a : a.replace(/\{(\\frac\{[^{}]*\}\{[^{}]*\})\}/g, (_, f) => `$${f}$`)}}`);
   // Small fractions in the rows of a sum: a little room, or they touch.
   if (/\\begin\{array\}/.test(s) && /\\frac/.test(s) && !/arraystretch/.test(s)) s = `\\def\\arraystretch{1.3}${s}`;
-  return s.trim();
+  return arcs(s).trim();
+}
+
+/** Degrees, minutes and seconds typed as ° ′ ″ are not math signs to KaTeX: set them as ^\circ and primes, outside \text. */
+function arcs(s) {
+  if (!/[°′″‴]/.test(s)) return s;
+  const sign = { '°': '{}^{\\circ}', '′': '{}^{\\prime}', '″': '{}^{\\prime\\prime}', '‴': '{}^{\\prime\\prime\\prime}' };
+  let out = '';
+  let at = 0;
+  const re = /\\text(?:it|bf|rm|sf|tt|up)?\s*\{/g;
+  for (let m; (m = re.exec(s)); ) {
+    const b = m.index + m[0].length - 1;
+    const e = closing(s, b);
+    out += s.slice(at, m.index).replace(/[°′″‴]/g, (c) => sign[c]) + s.slice(m.index, e);
+    at = re.lastIndex = e;
+  }
+  return out + s.slice(at).replace(/[°′″‴]/g, (c) => sign[c]);
 }
 
 /** A display environment as one KaTeX formula. */
