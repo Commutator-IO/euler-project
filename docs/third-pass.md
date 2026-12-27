@@ -16,13 +16,13 @@ A mark was removed only where enough of the sign or word is visible and nothing 
 
 ## What is left
 
-2,925 marks are left in the transcriptions, those of earlier passes included. They are sorted in [review/doubtful-readings.json](../review/doubtful-readings.json), field `group`.
+2,915 marks are left in the transcriptions, those of earlier passes included. They are sorted in [review/doubtful-readings.json](../review/doubtful-readings.json), field `group`.
 
 | Group | Marks | Meaning |
 |---|---|---|
-| `one` | 1721 | the type is damaged, but the calculation or the sentence admits only the reading given |
-| `agree` | 595 | the blind readings found what the text has; nothing around it proves it |
-| `decide` | 159 | the readings, or the ink and the calculation, do not agree: listed below |
+| `one` | 1713 | the type is damaged, but the calculation or the sentence admits only the reading given |
+| `agree` | 594 | the blind readings found what the text has; nothing around it proves it |
+| `decide` | 158 | the readings, or the ink and the calculation, do not agree: listed below |
 | `lost` | 265 | nothing or almost nothing is left on the scan, or it is a point or comma; another copy would be needed |
 | `earlier` | 185 | on pages of the first trial, or changed since; not sorted |
 
@@ -74,7 +74,6 @@ The text was not changed at these places, or was changed and is still doubtful.
 | E221 p. 201 | 1 | `où` | `ou` | `où` | `ou` |
 | E237 p. 219 | 1 | `3` | `2` | — | — |
 | E268 p. 10 | 1 | `spère` | `spére` | `spére` | `sphère` |
-| E283 p. 114 | 1 | `\sic{144}` | `144` | `144` | `149` |
 | E284 p. 157 | 1 | `$ii-1)$` | `ii-i1)` | `ii-i1)` | `ii-i` |
 | E287 p. 283 | 1 | `23` | `28` | `28` | `13` |
 | E289 p. [XXXI] | 1 | `68` | `69` | — | — |

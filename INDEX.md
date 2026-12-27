@@ -21,12 +21,12 @@
 | [17](transcripts/E017/) | Einleitung zur Rechen-Kunst zum Gebrauch des Gymnasii bey der Kayserlichen Academie der Wissenschafften in St. Petersburg | St. Petersburg, Gedruckt in der Academischen Buchdruckerey (1738) | 1–277 | Claude, 2026-12-24 | 64 | 6 |
 | [18](transcripts/E018/E018.tex) | De Indorum anno solari astronomico | T. S. Bayer, Historia Regni Graecorum Bactriani (1738) | 201–213 | Opus 5.6, 2026-12-22 | 7 | 2 |
 | [19](transcripts/E019/E019.tex) | De progressionibus transcendentibus seu quarum termini generales algebraice dari nequeunt | Comm. Acad. Petrop. 5 (1738) | 36–57 | Opus 5.5, 2026-12-20 | 8 | 1 |
-| [20](transcripts/E020/E020.tex) | De summatione innumerabilium progressionum | Comm. Acad. Petrop. 5 (1738) | 91–105 | Opus 5.5, 2026-12-20 | 17 | 1 |
+| [20](transcripts/E020/E020.tex) | De summatione innumerabilium progressionum | Comm. Acad. Petrop. 5 (1738) | 91–105 | Opus 5.5, 2026-12-20 | 17 | 0 |
 | [21](transcripts/E021/E021.tex) | Quomodo data quacunque curva inveniri oporteat aliam quae cum data quodammodo iuncta ad tautochronismum producendum sit idonea | Comm. Acad. Petrop. 5 (1738) | 143–159 | Opus 5.5, 2026-12-13 | 7 | 1 |
 | [22](transcripts/E022/E022.tex) | De communicatione motus in collisione corporum | Comm. Acad. Petrop. 5 (1738) | 159–168 | Opus 5.5, 2026-12-13 | 1 | 0 |
 | [23](transcripts/E023/E023.tex) | De curvis rectificabilibus algebraicis atque traiectoriis reciprocis algebraicis | Comm. Acad. Petrop. 5 (1738) | 169–174 | Opus 5.5, 2026-12-13 | 4 | 0 |
 | [24](transcripts/E024/E024.tex) | Solutio singularis casus circa tautochronismum | Comm. Acad. Petrop. 6 (1738) | 28–36 | Opus 5.5, 2026-12-13 | 3 | 0 |
-| [25](transcripts/E025/E025.tex) | Methodus generalis summandi progressiones | Comm. Acad. Petrop. 6 (1738) | 68–97 | Opus 5.5, 2026-12-13 | 20 | 9 |
+| [25](transcripts/E025/E025.tex) | Methodus generalis summandi progressiones | Comm. Acad. Petrop. 6 (1738) | 68–97 | Opus 5.5, 2026-12-13 | 20 | 6 |
 | [26](transcripts/E026/E026.tex) | Observationes de theoremate quodam Fermatiano aliisque ad numeros primos spectantibus | Comm. Acad. Petrop. 6 (1738) | 103–107 | Opus 5.5, 2026-12-06 | 1 | 0 |
 | [27](transcripts/E027/E027.tex) | Problematis isoperimetrici in latissimo sensu accepti solutio generalis | Comm. Acad. Petrop. 6 (1738) | 123–155 | Opus 5.5, 2026-12-13 | 14 | 3 |
 | [28](transcripts/E028/E028.tex) | Specimen de constructione aequationum differentialium sine indeterminatarum separatione | Comm. Acad. Petrop. 6 (1738) | 168–174 | Opus 5.6, 2026-12-22 | 5 | 1 |
@@ -244,7 +244,7 @@
 | [244](transcripts/E244/E244.tex) | Demonstratio theorematis circa ordinem in summis divisorum observatum | Novi Comm. Acad. Petrop. 5 (1760) | 75–83 | Claude, 2026-12-22 | 10 | 2 |
 | [245](transcripts/E245/E245.tex) | De methodo Diophanteae analoga in analysi infinitorum | Novi Comm. Acad. Petrop. 5 (1760) | 84–144 | Claude, 2026-12-24 | 43 | 6 |
 | [246](transcripts/E246/E246.tex) | Subsidium calculi sinuum | Novi Comm. Acad. Petrop. 5 (1760) | 164–204 | Claude, 2026-12-24 | 35 | 1 |
-| [247](transcripts/E247/E247.tex) | De seriebus divergentibus | Novi Comm. Acad. Petrop. 5 (1760) | 205–237 | Claude, 2026-12-24 | 22 | 3 |
+| [247](transcripts/E247/E247.tex) | De seriebus divergentibus | Novi Comm. Acad. Petrop. 5 (1760) | 205–237 | Claude, 2026-12-24 | 22 | 2 |
 | [248](transcripts/E248/E248.tex) | De cochlea Archimedis | Novi Comm. Acad. Petrop. 5 (1760) | 259–298 | Claude, 2026-12-24 | 49 | 3 |
 | [249](transcripts/E249/E249.tex) | De aptissima figura rotarum dentibus tribuenda | Novi Comm. Acad. Petrop. 5 (1760) | 299–Tab. III | Claude (API), 2026-12-22 | 12 | 2 |
 | [250](transcripts/E250/E250.tex) | Methodus inveniendi infinitas curvas isoperimetras aliave communi proprietate praeditas | Novi Comm. Acad. Petrop. 6 (1761) | 3–36 | Claude, 2026-12-24 | 18 | 4 |
@@ -280,7 +280,7 @@
 | [280](transcripts/E280/E280.tex) | De progressionibus arcuum circularium, quorum tangentes secundum certam legem procedunt | Novi Comm. Acad. Petrop. 9 (1764) | 40–52 | Claude (API), 2026-12-22 | 7 | 9 |
 | [281](transcripts/E281/E281.tex) | Specimen algorithmi singularis | Novi commentarii academiae scientiarum Petropolitanae 9 (1764) | 53–69 | Claude (API), 2026-12-22 | 8 | 2 |
 | [282](transcripts/E282/E282.tex) | De resolutione aequationum cuiusvis gradus | Novi Comm. Acad. Petrop. 9 (1764) | 70–98 | Claude, 2026-12-24 | 31 | 2 |
-| [283](transcripts/E283/E283.tex) | De numeris primis valde magnis | Novi Comm. Acad. Petrop. 9 (1764) | 99–153 | Claude, 2026-12-24 | 33 | 2 |
+| [283](transcripts/E283/E283.tex) | De numeris primis valde magnis | Novi Comm. Acad. Petrop. 9 (1764) | 99–153 | Claude, 2026-12-24 | 33 | 1 |
 | [284](transcripts/E284/E284.tex) | De resolutione aequationis dy + ayy dx = bx<sup>m</sup> dx | Novi Comment. Acad. Sci. Petrop. 9 (1764) | 154–169 | Claude (API), 2026-12-22 | 12 | 8 |
 | [285](transcripts/E285/E285.tex) | Investigatio functionum ex data differentialium conditione | Novi Comm. Acad. Petrop. 9 (1764) | 170–212 | Claude, 2026-12-24 | 21 | 6 |
 | [286](transcripts/E286/E286.tex) | De motu vibratorio fili flexilis, corpusculis quotcunque onusti | Novi Comm. Acad. Petrop. 9 (1764) | 215–245 | Claude, 2026-12-24 | 40 | 3 |
@@ -390,7 +390,7 @@
 | [392](transcripts/E392/E392.tex) | Evolutio insignis paradoxi circa aequalitatem superficierum | Novi Comm. Acad. Petrop. 14 (1770) | 104–128 | Claude, 2026-12-24 | 15 | 3 |
 | [393](transcripts/E393/E393.tex) | De summis serierum numeros Bernoullianos involventium | Novi Comm. Acad. Petrop. 14 (1770) | 129–167 | Claude, 2026-12-24 | 23 | 0 |
 | [394](transcripts/E394/E394.tex) | De partitione numerorum in partes tam numero quam specie datas | Novi Comm. Acad. Petrop. 14 (1770) | 168–187 | Claude, 2026-12-23 | 6 | 2 |
-| [395](transcripts/E395/E395.tex) | De inventione quotcunque mediarum proportionalium citra radicum extractionem | Novi Comm. Acad. Petrop. 14 (1770) | 188–214 | Claude, 2026-12-24 | 11 | 2 |
+| [395](transcripts/E395/E395.tex) | De inventione quotcunque mediarum proportionalium citra radicum extractionem | Novi Comm. Acad. Petrop. 14 (1770) | 188–214 | Claude, 2026-12-24 | 11 | 1 |
 | [396](transcripts/E396/E396.tex) | Sectio secunda de principiis motus fluidorum | Novi Comm. Acad. Petrop. 14: I (1770) | 270–386 | Claude, 2026-12-24 | 50 | 2 |
 | [397](transcripts/E397/) | Expositio methodorum, cum pro determinanda parallaxi solis ex observato transitu Veneris per solem, tum pro inveniendis longitudinibus locorum super terra, ex observationibus eclipsium solis, una cum calculis et conclusionibus inde deductis | Novi Comm. Acad. Petrop. 14 (1770) | 322–554 | Claude, 2026-12-24 | 159 | 2 |
 | [398](transcripts/E398/E398.tex) | Nouvelle méthode de déterminer les dérangemens dans le mouvement des corps célestes, causés par leur action mutuelle | Mém. Acad. Berlin 19 (1770) | 141–179 | Claude, 2026-12-24 | 17 | 0 |
@@ -418,7 +418,7 @@
 | [420](transcripts/E420/E420.tex) | Methodus nova et facilis calculum variationum tractandi | Novi Comm. Acad. Petrop. 16 (1772) | 35–70 | Claude, 2026-12-24 | 27 | 1 |
 | [421](transcripts/E421/E421.tex) | Evolutio formulae integralis ∫ x^(f−1) dx (lx)^(m/n) integratione a valore x=0 ad x=1 extensa | Novi Comm. Acad. Petrop. 16 (1772) | 91–139 | Claude, 2026-12-24 | 13 | 3 |
 | [422](transcripts/E422/E422.tex) | Problematis cuiusdam geometrici prorsus singularis evolutio | Novi Comm. Acad. Petrop. 16 (1772) | 140–159 | Claude (API), 2026-12-22 | 3 | 1 |
-| [423](transcripts/E423/E423.tex) | Considerationes cyclometricae |  | 160–170 | Claude (API), 2026-12-22 | 2 | 5 |
+| [423](transcripts/E423/E423.tex) | Considerationes cyclometricae |  | 160–170 | Claude (API), 2026-12-22 | 2 | 3 |
 | [424](transcripts/E424/E424.tex) | Sectio quarta de motu aeris in tubis | Novi Comm. Acad. Petrop. 16 (1772) | 281–425 | Claude, 2026-12-24 | 52 | 5 |
 | [425](transcripts/E425/E425.tex) | De perturbatione motus terrae ab actione Veneris oriunda | Novi Comm. Acad. Petrop. 16 (1772) | 426–467 | Claude, 2026-12-24 | 23 | 3 |
 | [426](transcripts/E426/) | Théorie complette de la construction et de la manoeuvre des vaisseaux | St. Petersbourg, Imprimerie de l’Académie Impériale des Sciences (1773) | 1–354 | Claude, 2026-12-24 | 179 | 4 |
@@ -589,7 +589,7 @@
 | [593](transcripts/E593/E593.tex) | De transformatione serierum in fractiones continuas; ubi simul haec theoria non mediocriter amplificatur | Opuscula analytica 2 (1785) | 138–177 | Claude, 2026-12-24 | 14 | 8 |
 | [594](transcripts/E594/E594.tex) | Methodus inveniendi formulas integrales, quae certis casibus datam inter se teneant rationem, ubi simul methodus traditur fractiones continuas summandi | Opuscula analytica 2 (1785) | 178–216 | Claude, 2026-12-24 | 17 | 6 |
 | [595](transcripts/E595/E595.tex) | Summatio fractionis continuae cuius indices progressionem arithmeticam constituunt dum numeratores omnes sunt unitates ubi simul resolutio aequationis Riccatianae per huiusmodi fractiones docetur | Opuscula analytica 2 (1785) | 217–239 | Claude, 2026-12-23 | 22 | 4 |
-| [596](transcripts/E596/E596.tex) | De summa seriei ex numeris primis formatae 1/3 – 1/5 + 1/7 + 1/11 – 1/13 – 1/17 + 1/19 + 1/23 – 1/29 + 1/31 etc. ubi numeri primi formae 4n–1 habent signum positivum, formae autem 4n+1 signum negativum | Opuscula analytica 2 (1785) | 240–256 | Claude, 2026-12-23 | 10 | 13 |
+| [596](transcripts/E596/E596.tex) | De summa seriei ex numeris primis formatae 1/3 – 1/5 + 1/7 + 1/11 – 1/13 – 1/17 + 1/19 + 1/23 – 1/29 + 1/31 etc. ubi numeri primi formae 4n–1 habent signum positivum, formae autem 4n+1 signum negativum | Opuscula analytica 2 (1785) | 240–256 | Claude, 2026-12-23 | 10 | 11 |
 | [597](transcripts/E597/E597.tex) | De seriebus potestatum reciprocis methodo nova et facillima summandis | Opusc. Anal. 2 (1785) | 257–274 | Opus 5.5, 2026-12-06 | 6 | 2 |
 | [598](transcripts/E598/E598.tex) | De insigni promotione scientiae numerorum | Opuscula analytica 2 (1785) | 275–314 | Claude, 2026-12-24 | 29 | 7 |
 | [599](transcripts/E599/E599.tex) | Solutio quaestionis ad calculum probabilitatis pertinentis: Quantum duo coniuges persolvere debeant, ut suis haeredibus post utriusque mortem certa argenti summa persolvatur | Opuscula analytica 2 (1785) | 315–330 | Claude, 2026-12-23 | 14 | 1 |
@@ -636,7 +636,7 @@
 | [640](transcripts/E640/E640.tex) | Comparatio valorum formulae integralis ∫ x^(p−1)∂x/(1−x^n)^((n−q)/n) a termino x = 0 usque ad x = 1 extensae | Nova Acta Acad. Petrop. 5 (1789) | 86–129 | Claude, 2026-12-24 | 24 | 1 |
 | [641](transcripts/E641/E641.tex) | De motu quodam maxime memorabili, satis quidem simplici, at solutu difficillimo | Nova Acta Acad. Petrop. 5 (1789) | 149–175 | Claude, 2026-12-24 | 30 | 0 |
 | [642](transcripts/E642/E642.tex) | De singulari ratione differentiandi et integrandi, quae in summis serierum occurrit | Nova Acta Acad. Petrop. 6 (1790) | 3–15 | Opus 5.5, 2026-12-06 | 12 | 3 |
-| [643](transcripts/E643/E643.tex) | Methodus generalis investigandi radices omnium aequationum per approximationem | Nova Acta Acad. Petrop. 6 (1790) | 16–24 | Claude (API), 2026-12-22; compared again with the scan by Claude | 9 | 2 |
+| [643](transcripts/E643/E643.tex) | Methodus generalis investigandi radices omnium aequationum per approximationem | Nova Acta Acad. Petrop. 6 (1790) | 16–24 | Claude (API), 2026-12-22; compared again with the scan by Claude | 9 | 0 |
 | [644](transcripts/E644/E644.tex) | Innumerae aequationum formae ex omnibus ordinibus, quarum resolutio exhiberi potest | Nova Acta Acad. Petrop. 6 (1790) | 25–35 | Claude (API), 2026-12-22 | 18 | 0 |
 | [645](transcripts/E645/E645.tex) | De curvis algebraicis, quarum longitudo exprimitur hac formula integrali ∫ v^(m−1) ∂v / √(1 − v^(2n)) | Nova Acta Acad. Petrop. 6 (1790) | 36–62 | Claude, 2026-12-24 | 29 | 1 |
 | [646](transcripts/E646/E646.tex) | De duabus pluribusve curvis algebraicis in quibus si a terminis fixis aequales arcus abscindantur eorum amplitudines datam inter se teneant rationem | Nova Acta Acad. Petrop. 6 (1790) | 63–Tab. I | Claude (API), 2026-12-22 | 15 | 2 |
@@ -689,16 +689,16 @@
 | [693](transcripts/E693/E693.tex) | De centro similitudinis | Nova Acta Acad. Petrop. 9 (1795) | 154–165 | Claude, 2026-12-23 | 1 | 5 |
 | [694](transcripts/E694/E694.tex) | Ulterior disquitio de formulis integralibus imaginariis | Nova Acta Acad. Petrop. 10 (1797) | 3–19 | Claude (API), 2026-12-22 | 6 | 1 |
 | [695](transcripts/E695/E695.tex) | Integratio succincta formulae integralis maxime memorabilis ∫∂z/((3±zz)∛(1±3zz)) | Nova Acta Acad. Petrop. 10 (1797) | 20–26 | Claude, 2026-12-22 | 5 | 0 |
-| [696](transcripts/E696/E696.tex) | De casibus quibus hanc formulam x^4 + kxxyy + y^4 ad quadratum reducere licet | Nova Acta Acad. Petrop. 10 (1797) | 27–40 | Opus 5.5, 2026-12-06 | 7 | 6 |
+| [696](transcripts/E696/E696.tex) | De casibus quibus hanc formulam x^4 + kxxyy + y^4 ad quadratum reducere licet | Nova Acta Acad. Petrop. 10 (1797) | 27–40 | Opus 5.5, 2026-12-06 | 7 | 5 |
 | [697](transcripts/E697/E697.tex) | Investigatio superficierum quarum normales ad datum planum productae sint omnes inter se aequales | Nova Acta Acad. Petrop. 10 (1797) | 41–46 | Claude, 2026-12-22 | 0 | 0 |
 | [698](transcripts/E698/E698.tex) | Variae speculationes super area triangulorum sphaericorum | Nova Acta Acad. Petrop. 10 (1797) | 47–62 | Claude (API), 2026-12-22 | 5 | 2 |
-| [699](transcripts/E699/E699.tex) | Utrum hic numerus 100009 sit primus necne inquiritur | Nova Acta Acad. Petrop. 10 (1797) | 63–73 | Claude (API), 2026-12-22 | 15 | 3 |
+| [699](transcripts/E699/E699.tex) | Utrum hic numerus 100009 sit primus necne inquiritur | Nova Acta Acad. Petrop. 10 (1797) | 63–73 | Claude (API), 2026-12-22 | 15 | 1 |
 | [700](transcripts/E700/E700.tex) | De formulis differentialibus secundi gradus quae integrationem admittunt | Nova Acta Acad. Petrop. 11 (1798) | 3–26 | Claude (API), 2026-12-22 | 16 | 6 |
 | [701](transcripts/E701/E701.tex) | Formae generales differentialium, quae, etsi nulla substitutione rationales reddi possunt, tamen integrationem per logarithmos et arcus circulares admittunt | Nova Acta Acad. Petrop. 11 (1798) | 27–77 | Claude, 2026-12-24 | 58 | 1 |
-| [702](transcripts/E702/E702.tex) | De novo genere quaestionum arithmeticarum pro quibus solvendis certa methodus adhuc desideratur | Nova Acta Acad. Petrop. 11 (1798) | 78–93 | Claude (API), 2026-12-22 | 6 | 7 |
+| [702](transcripts/E702/E702.tex) | De novo genere quaestionum arithmeticarum pro quibus solvendis certa methodus adhuc desideratur | Nova Acta Acad. Petrop. 11 (1798) | 78–93 | Claude (API), 2026-12-22 | 6 | 0 |
 | [703](transcripts/E703/E703.tex) | Methodus facilis inveniendi series per sinus sosinusve angulorum multiplorum procedentes, quarum usus in universa theoria astronomiae est amplissimus | Nova Acta Acad. Petrop. 11 (1798) | 94–113 | Claude (API), 2026-12-22 | 12 | 3 |
 | [704](transcripts/E704/E704.tex) | Disquisitio ulterior super seriebus secundum multipla cuiusdam anguli progredientibus | Nova Acta Acad. Petrop. 11 (1798) | 114–132 | Claude (API), 2026-12-22 | 17 | 4 |
-| [705](transcripts/E705/E705.tex) | Investigatio quarundam serierum, quae ad rationem peripheriae circuli ad diametrum vero proxime definiendam maxime sunt accommodatae | Nova Acta Acad. Petrop. 11 (1798) | 133–149 | Opus 5.5, 2026-12-06 | 6 | 6 |
+| [705](transcripts/E705/E705.tex) | Investigatio quarundam serierum, quae ad rationem peripheriae circuli ad diametrum vero proxime definiendam maxime sunt accommodatae | Nova Acta Acad. Petrop. 11 (1798) | 133–149 | Opus 5.5, 2026-12-06 | 6 | 3 |
 | [706](transcripts/E706/E706.tex) | De novo genere serierum rationalium et valde convergentium, quibus ratio peripheriae ad diametrum exprimi potest | Nova Acta Acad. Petrop. 11 (1798) | 150–154 | Claude, 2026-12-22 | 3 | 0 |
 | [707](transcripts/E707/E707.tex) | De insigni usu calculi imaginariorum in calculo integrali | Nova Acta Acad. Petrop. 12 (1801) | 3–21 | Claude (API), 2026-12-22 | 20 | 17 |
 | [708](transcripts/E708/E708.tex) | De formulis speciei mxx + nyy ad numeros primos explorandos idoneis earumque mirabilibus proprietatibus | Nova Acta Acad. Petrop. 12 (1801) | 22–46 | Opus 5.5, 2026-12-06 | 5 | 3 |
@@ -711,8 +711,8 @@
 | [715](transcripts/E715/E715.tex) | De variis modis numeros praegrandes examinandi, utrum sint primi nec ne? | Nova Acta Acad. Petrop. 13 (1802) | 14–44 | Claude, 2026-12-24 | 17 | 15 |
 | [716](transcripts/E716/E716.tex) | Resolutio formulae diophanteae ab(maa+nbb)=cd(mcc+ndd) per numeros rationales | Nova Acta Acad. Petrop. 13 (1802) | 45–63 | Claude (API), 2026-12-22 | 22 | 8 |
 | [717](transcripts/E717/E717.tex) | Solutio problematis mechanici | Nova Acta Acad. Petrop. 13 (1802) | 64–69 | Claude, 2026-12-22 | 4 | 0 |
-| [718](transcripts/E718/E718.tex) | Facillima methodus plurimos numeros primos praemagnos inveniendi | Nova Acta Acad. Petrop. 14 (1805) | 3–10 | Claude, 2026-12-22 | 8 | 24 |
-| [719](transcripts/E719/E719.tex) | Methodus generalior numeros quosvis satis grandes perscrutandi utrum sint primi necne? | Nova Acta Acad. Petrop. 14 (1805) | 11–51 | Opus 5.5, 2026-12-06 | 16 | 8 |
+| [718](transcripts/E718/E718.tex) | Facillima methodus plurimos numeros primos praemagnos inveniendi | Nova Acta Acad. Petrop. 14 (1805) | 3–10 | Claude, 2026-12-22 | 8 | 21 |
+| [719](transcripts/E719/E719.tex) | Methodus generalior numeros quosvis satis grandes perscrutandi utrum sint primi necne? | Nova Acta Acad. Petrop. 14 (1805) | 11–51 | Opus 5.5, 2026-12-06 | 16 | 7 |
 | [720](transcripts/E720/E720.tex) | Observatio singularis circa aequationes differentiales lineares | Nova Acta Acad. Petrop. 14 (1805) | 52–61 | Claude (API), 2026-12-22 | 4 | 0 |
 | [721](transcripts/E721/E721.tex) | De integrationibus difficillimis, quarum integralia tamen aliunde exhiberi possunt | Nova Acta Acad. Petrop. 14 (1805) | 62–74 | Claude (API), 2026-12-22 | 5 | 4 |
 | [722](transcripts/E722/E722.tex) | Disquisitiones analyticae super evolutione potestatis trinomialis (1+x+xx)^n | Nova Acta Acad. Petrop. 14 (1805) | 75–110 | Claude, 2026-12-24 | 44 | 5 |
@@ -748,7 +748,7 @@
 | [752](transcripts/E752/E752.tex) | De integralibus quibusdam inventu difficillimis |  | 30–53 | Claude (API), 2026-12-22 | 10 | 3 |
 | [753](transcripts/E753/E753.tex) | Solutio succincta et elegans problematis, quo quaeruntur tres numeri tales, ut tam summae quam differentiae binorum sint quadrata | Mém. Acad. Pétersb. 6 (1818) | 54–65 | Opus 5.5, 2026-12-06 | 11 | 1 |
 | [754](transcripts/E754/E754.tex) | Problème de géométrie résolu par l'analyse de Diophante | Mém. Acad. Sci. St.-Pétersbourg 7 (1820) | 3–9 | Claude, 2026-12-22 | 6 | 0 |
-| [755](transcripts/E755/E755.tex) | De casibus, quibus formulam x<sup>4</sup>+mxxyy+y<sup>4</sup> ad quadratum reducere licet | Mémoires de l'académie des sciences de St.-Pétersbourg 7 (1820) | 10–22 | Claude (API), 2026-12-22 | 25 | 1 |
+| [755](transcripts/E755/E755.tex) | De casibus, quibus formulam x<sup>4</sup>+mxxyy+y<sup>4</sup> ad quadratum reducere licet | Mémoires de l'académie des sciences de St.-Pétersbourg 7 (1820) | 10–22 | Claude (API), 2026-12-22 | 25 | 0 |
 | [756](transcripts/E756/E756.tex) | Solutio problematis mechanici non parum curiosi | Mémoires de l'académie des sciences de St.-Pétersbourg 7 (1820) | 23–32 | Claude (API), 2026-12-22 | 6 | 2 |
 | [757](transcripts/E757/E757.tex) | De problemate traiectoriarum orthogonalium ad superficies translato | Mém. Acad. Sci. St.-Pétersbourg 7 (1820) | 33–60 | Claude, 2026-12-24 | 39 | 2 |
 | [758](transcripts/E758/E758.tex) | De binis formulis speciei xx+myy et xx+nyy inter se concordibus et discordibus | Mémoires de l’académie des sciences de St.-Pétersbourg 8 (1822) | 3–16 | Claude (API), 2026-12-22 | 13 | 4 |
@@ -789,7 +789,7 @@
 | [795](transcripts/E795/E795.tex) | De quadratis magicis | Opera postuma 1 (1862) | 140–151 | Claude (API), 2026-12-22 | 4 | 2 |
 | [796](transcripts/E796/E796.tex) | Recherches sur le probleme de trois nombres carres tels que la somme de deux quelconques moins le troisieme fasse un nombre carre | Opera postuma 1 (1862) | 105–118 | Claude (API), 2026-12-22 | 10 | 2 |
 | [797](transcripts/E797/E797.tex) | Recherches ulterueures et tres curieuses sur le probleme de quatre nombres positifs et un proportion arithmetique tels que la somme de deux quelconques soit toujours un nombre carre | Opera postuma 1 (1862) | 119–127 | Claude (API), 2026-12-22 | 7 | 3 |
-| [798](transcripts/E798/E798.tex) | De numeris amicabilibus | Opera postuma 1 (1862) | 85–100 | Opus 5.5, 2026-12-06 | 18 | 2 |
+| [798](transcripts/E798/E798.tex) | De numeris amicabilibus | Opera postuma 1 (1862) | 85–100 | Opus 5.5, 2026-12-06 | 18 | 1 |
 | [799](transcripts/E799/E799.tex) | Fragmenta commentationis cujusdam majoris, de invenienda relatione inter latera triangulorum, quorum area rationaliter exprimi possit | Opera postuma 1 (1862); first in Comm. arith. coll. 2 (1849) | 101–104 | Opus 5.5, 2026-12-06 | 0 | 0 |
 | [800](transcripts/E800/E800.tex) | Brief an Christoph Jezler vom 4. Mai 1765 | Mitth. naturf. Ges. Bern 1851 | 53–58 | Claude, 2026-12-22 | 3 | 0 |
 | [801](transcripts/E801/E801.tex) | Trois lettres à Frédéric le Grand, 1743 | Œuvres de Frédéric le Grand 20 (1852) | 199–203 | Claude, 2026-12-22 | 0 | 0 |
