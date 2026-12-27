@@ -6,7 +6,7 @@ import { open } from '../components/Facsimile.tsx';
 import { BASE, PROOFS, num, read, short } from '../lib/data.ts';
 
 type File = { path: string; e: string | null };
-type Article = { e: string[]; title: string; what: string; hexagon?: string; draft?: string };
+type Article = { e: string[]; title: string; what: string; hexagon?: string; draft?: string; stars?: number };
 const FILES = (lean.files as unknown as File[]).filter((f) => f.path !== 'Euler/Attr.lean');
 const MAP = '/built/map/index.html';
 
@@ -36,9 +36,9 @@ export default function Built() {
 function Group({ title, l }: { title: string; l: Article[] }) {
   return (
     <section className="mb-12"><h2 className="titre mb-3 text-[24px]">{title}</h2>
-      <ul className="grid gap-4 md:grid-cols-2">{l.map((a) => (
+      <ul className="grid gap-4 md:grid-cols-2">{l.toSorted((x, y) => (y.stars ?? 0) - (x.stars ?? 0)).map((a) => (
         <li key={a.title} className="card flex flex-col p-5">
-          <div className="flex flex-1 gap-4"><div className="min-w-0 flex-1"><p className="titre text-[18px] leading-snug">{a.title}</p><p className="mt-2 text-[14.5px] leading-relaxed text-ink-600">{a.what}</p></div>
+          <div className="flex flex-1 gap-4"><div className="min-w-0 flex-1"><p className="titre text-[18px] leading-snug">{a.title}</p>{a.stars && <p className="mt-1 text-[15px] tracking-wider text-encours-600" aria-label={`${a.stars} of 3 stars`} title="Our estimate of its interest">{'★'.repeat(a.stars)}<span className="text-ink-200">{'★'.repeat(3 - a.stars)}</span></p>}<p className="mt-2 text-[14.5px] leading-relaxed text-ink-600">{a.what}</p></div>
             {a.draft && <Preview url={paper(a.draft)} title={a.title} />}</div>
           <p className="mt-3 flex flex-wrap gap-2 text-[13px]">{a.hexagon ? <a className="rounded-full border border-brand-200 bg-brand-50 px-3 py-0.5 font-medium text-brand-700 hover:border-brand-400" href={`https://hexagonmath.org/${a.hexagon}`}>Hexagon {a.hexagon} ↗</a>
               : <a className="rounded-full border border-dashed border-ink-300 px-3 py-0.5 font-medium text-ink-700 hover:border-brand-400" href={`https://github.com/Commutator-IO/euler-project/blob/main/${a.draft}`}>Draft, not submitted ↗</a>}
@@ -46,7 +46,7 @@ function Group({ title, l }: { title: string; l: Article[] }) {
             {a.e.map((e) => <a key={e} className="rounded-full border border-ink-200 px-3 py-0.5 font-medium text-ink-700 hover:border-brand-400" href={read(e)}>Read {short(e)}</a>)}
             {a.e.map((e) => FILES.find((f) => f.e === e)).filter((f) => !!f).map((f) => <a key={f.path} className="rounded-full border border-relu-200 bg-relu-50 px-3 py-0.5 font-medium text-relu-700" href={`${PROOFS}/blob/main/${f.path}`}>Lean ↗</a>)}</p>
         </li>))}</ul>
-      <p className="mt-2 text-[13px] text-ink-500">Written with a language model under the direction of Michel Hua, who is named as the author responsible; none has been reviewed by a journal.</p>
+      <p className="mt-2 text-[13px] text-ink-500">Stars give our estimate of each article’s interest, from ★ to ★★★: what it adds that is new or solid, not how finished it is. Written with a language model under the direction of Michel Hua, who is named as the author responsible; none has been reviewed by a journal.</p>
     </section>
   );
 }

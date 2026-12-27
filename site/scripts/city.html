@@ -126,7 +126,7 @@ const libOf=new Map(DATA.libs.flatMap((l,i)=>Object.keys(l.mods).map(m=>[m,i])))
 const projects=[...new Set(files.map(f=>f.top))].sort();
 $('proj').innerHTML='<option value="ALL">All subjects</option>'+projects.map(p=>`<option>${p}</option>`).join('');
 
-$('only').innerHTML+=DATA.libs.map((l,i)=>`<option value="${i}">With ${l.name} (${(n=>`${fmt(n)} file${n>1?'s':''}`)(files.filter(f=>f.all.some(m=>libOf.get(m)===i)).length)})</option>`).join('');
+$('only').innerHTML+=DATA.libs.map((l,i)=>!Object.keys(l.mods).length?'':`<option value="${i}">With ${l.name} (${(n=>`${fmt(n)} file${n>1?'s':''}`)(files.filter(f=>f.all.some(m=>libOf.get(m)===i)).length)})</option>`).join('');
 
 $('hero').innerHTML=[['Lean files',files.length],['Declarations',files.reduce((a,f)=>a+f.decls.length,0)],['Lines of Lean',files.reduce((a,f)=>a+f.lines,0)]]
   .map(([l,n])=>`<div><b>${fmt(n)}</b><span>${l}</span></div>`).join('')+`<div><b>${DATA.commit}</b><span>commit</span></div>`;
@@ -331,7 +331,7 @@ function drawCity(){
   // far enough for the whole width to be seen in a narrow window
   const far=Math.max(1,1.45/three.cam.aspect),tx=state.links?S*.3:0,k=state.links?1.12*far:far;
   three.cam.position.set(tx-S*(state.links?.35:.5)*k,S*.8*k,S*1.0*k);three.ctl.target.set(tx,0,state.links?S*.02:0);three.ctl.update();
-  $('note').textContent=(state.links?`On the right, the modules of Lean Pool. In grey, those first proved here and now imported back from it (${fmt(nEdges)} links)${nVia?`, with the ${nVia} modules of Tau Ceti, another library, that these rest on`:''}. In pink, those given to Lean Pool and not imported back (${fmt(nGiven)} modules), some still under review. The modules are drawn at the scale of the city. A line leaves the middle of a file's block. `:'')+`${fmt(leaves.length)} declarations; footprint = size share, height = √(lines of the declaration). Drag to orbit, scroll to zoom, hover for details, click to open the code.`;
+  $('note').textContent=(state.links?`On the right, the modules of Lean Pool. In grey, those first proved here and now imported back from it (${fmt(nEdges)} links)${nVia?`, with the ${nVia} modules of Tau Ceti, another library, that these rest on`:''}. In pink, those given to Lean Pool and not imported back (${fmt(nGiven)} modules)${DATA.libs.some(l=>/under review/.test(l.name)&&Object.keys(l.mods).length)?', some still under review':''}. The modules are drawn at the scale of the city. A line leaves the middle of a file's block. `:'')+`${fmt(leaves.length)} declarations; footprint = size share, height = √(lines of the declaration). Drag to orbit, scroll to zoom, hover for details, click to open the code.`;
 }
 
 // ---- table
