@@ -1,0 +1,269 @@
+% Euler's triangle determination problem: section 31 of E325, the superfluous third condition, and the theorem of existence and
+% uniqueness, proved in Lean. DRAFT. Compile: tectonic -X compile article.tex. Open points of literature: to-check.md.
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amssymb,mathtools,booktabs,array,xcolor,tikz}
+\usepackage[margin=2.7cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\q}[1]{\guillemotleft\,#1\,\guillemotright}
+\newcommand{\la}[1]{\emph{#1}}
+\newcommand{\leancommit}{e41874e}
+\newcommand{\lean}[2]{\href{https://github.com/Commutator-IO/EulerArchivesProofs/blob/\leancommit/Euler/#1.lean}{\texttt{#2}}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\cj}[1]{\overline{#1}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\emergencystretch=2.5em
+\hypersetup{pdftitle={A triangle from three of its centres: the conditions of Euler's memoir E325},pdfauthor={Michel Hua}}
+
+\begin{document}
+\title[A triangle from three of its centres]{A triangle from three of its centres:\\ the conditions of Euler's memoir E325}
+\author{Michel Hua}
+\address{Independent researcher, Paris, France}
+\thanks{ORCID 0009-0002-8304-0683. Draft of 27 December 2026. This text, the transcription it reads and the Lean proofs it cites were
+written by Claude (Anthropic) under the author's direction.}
+\subjclass[2020]{Primary 51M04; Secondary 01A50, 68V20}
+\keywords{Euler, E325, triangle determination problem, circumcenter, orthocenter, incenter, orthocentroidal circle, Guinand's theorem, Lean}
+
+\begin{abstract}
+In E325 (1767) Euler finds a triangle from its orthocentre $H$, its incentre $I$ and its circumcentre $O$, and gives in \S~31 three
+conditions on the distances $HI$, $IO$, $HO$, without which there is no solution. The third is wrong, by one sign, as A.~Speiser noted
+in the \emph{Opera omnia}. We add that Euler's own numerical example, three sections later, breaks it, and that it would leave only about
+$18$ per cent of the region where $I$ can lie. His first two conditions are exact, as V.~Shakya states in a recent annotated translation. They say that $I$ is inside the circle on the
+diameter $GH$, $G$ being the centroid, and is not the nine-point centre, which is the theorem published by A.~P.~Guinand in 1984.
+We give a short proof, with complex numbers, that the two conditions suffice and that the triangle is unique. The results are proved in Lean.
+\end{abstract}
+\maketitle
+
+\section{The problem and the page}\label{sec:page}
+
+The memoir \la{Solutio facilis problematum quorundam geometricorum difficillimorum}~\cite{e325} is known for the line that carries
+the orthocentre, the centroid and the circumcentre of a triangle. The line is a by-product. Euler asks for the triangle when three of the
+four centres are given in position, and says in \S~2 that the three points evidently determine it, unless they coincide.
+In \S~30 he takes the orthocentre $H$, the incentre $I$ and the circumcentre $O$, with
+\[ e = HI, \qquad f = IO, \qquad k = HO . \]
+(These are our letters for the points; Euler has $E$, $G$, $H$ for them.) The sides are the roots of a cubic $z^3 - pz^2 + qz - r = 0$
+whose coefficients depend on $e$, $f$, $k$ alone. In particular $p$, the sum of the sides, is the square root of
+\begin{equation}\label{eq:P}
+P = \frac{4e^4 + 11f^4 + 3k^4 - 12e^2f^2 + 2f^2k^2 - 8e^2k^2}{2e^2 + 2f^2 - k^2} .
+\end{equation}
+Section~31 (p.~121) then says when the problem is possible. The three distances must be those of three points, and besides, since the sides are
+positive,
+\begin{align}
+2e^2 + f^2 &< k^2 < 2e^2 + 2f^2, \label{eq:two}\\
+3k^2 &> 4e^2 + f^2 + 2\sqrt{e^4 + 11e^2f^2 - 8f^4}. \label{eq:three}
+\end{align}
+The last condition is there to make $P$ positive. From it and the others Euler concludes
+\begin{equation}\label{eq:ratio}
+\tfrac{8}{19}\,e^2 < f^2 < \tfrac{11 + \sqrt{153}}{16}\,e^2 \quad\text{or}\quad f^2 < \tfrac{19}{13}\,e^2,
+\end{equation}
+\la{alioquin problema nullam admitteret solutionem}: otherwise the problem would have no solution.
+
+We read the first printing, on the scan of the Euler Archive, and have compared the formulas of pp.~121 and~123 with it.
+
+\section{The third condition}\label{sec:third}
+
+\begin{proposition}\label{prop:third}
+\textup{(i)} If $e$, $f$, $k$ are the distances of three points and satisfy~\eqref{eq:two}, then $P > 0$.
+\textup{(ii)} There are triangles for which \eqref{eq:three} or \eqref{eq:ratio} fails.
+\end{proposition}
+
+\begin{proof}
+(i) Since $k \leq e + f$, the first inequality gives $2e^2 + f^2 < (e+f)^2$, so $e < 2f$. Put $k^2 = 2e^2 + f^2 + w$, with
+$0 < w < f^2$. The numerator of~\eqref{eq:P} is
+\[ 4(4f^2 - e^2)(f^2 - w) + 24f^2w + 3w^2 > 0 . \]
+(ii) The triangle with sides $2$, $3$, $4$ has $e^2 = \frac{17}{5}$, $f^2 = \frac85$, $k^2 = \frac{47}{5}$. Then $3k^2 = 28.2$, while the right
+side of~\eqref{eq:three} is $29.47\ldots$ The triangle with sides $1$, $2$, $2$ has $e^2 = \frac1{15}$, $f^2 = \frac4{15}$, so
+that $f^2 = 4e^2$, against~\eqref{eq:ratio}.
+\end{proof}
+
+The numerator of~\eqref{eq:P} is a quadratic polynomial in $k^2$, and its larger root gives the condition that Euler was looking for,
+\begin{equation}\label{eq:speiser}
+3k^2 > 4e^2 - f^2 + 2\sqrt{e^4 + 7e^2f^2 - 8f^4} ,
+\end{equation}
+wherever the root is real. The printed formula~\eqref{eq:three} is what one gets with $-2f^2k^2$ in place of $+2f^2k^2$: the $+f^2$ and the $11$ both
+come from this one sign. The bounds~\eqref{eq:ratio} are correctly derived from the wrong formula, and fall with it. All that the
+conditions~\eqref{eq:two} and the distances imply for the ratio is $f^2 > \frac14e^2$.
+
+Andreas Speiser, the editor of the volume of the \emph{Opera omnia}~\cite{oo}, corrected the page. His note says that
+Euler's statements are faulty from~\eqref{eq:three} to the end of the section, shows that the numerator of $P$ is positive under~\eqref{eq:two} when
+$4f^2 > e^2$, and gives~\eqref{eq:speiser}. We know the note from A.~Aycock's German translation of the memoir~\cite{aycock}, which
+reproduces it. The annotated English translation of V.~Shakya~\cite{shakya} (notes~20 and~24) also rejects~\eqref{eq:three} and~\eqref{eq:ratio}, with the triangles $10, 11, 5$ and
+$10, 11, 18$, and states without proof that~\eqref{eq:two} is necessary and sufficient when $O$, $H$, $I$ are not on a line. Neither mentions the following.
+
+\subsection*{Euler's own example} Section~34 (p.~123) shows by an example that the cubic leads in general to the trisection of an angle. Euler takes
+\[ e^2 = 3, \qquad f^2 = 2, \qquad k^2 = 9 . \]
+The conditions~\eqref{eq:two} hold, since $8 < 9 < 10$. The third does not: $3k^2 = 27$, and
+$4e^2 + f^2 + 2\sqrt{e^4 + 11e^2f^2 - 8f^4} = 14 + 2\sqrt{43} = 27.11\ldots$ By \S~31 the example would have no
+solution. It has one, which Euler finds: the cubic is $z^3 - \sqrt{71}\,z^2 + 22z - 2\sqrt{71} = 0$, and its roots
+$3.8386$, $3.2272$, $1.3604$ are the sides of a triangle. The ratio $f^2/e^2 = \frac23$ is within the bounds~\eqref{eq:ratio}, so these give no warning.
+
+The same section has a numerical slip, corrected by Speiser and by Shakya (note~23). The angle to be trisected has the cosine $\sqrt{71/125}$, not $\sqrt{71/75}$, and
+is $41^\circ 5' 30''$, not $11^\circ 32' 13''$.
+
+\section{What the first two conditions say}\label{sec:two}
+
+Let $G$ be the centroid and $N$ the nine-point centre, which on the line $OH$ satisfy $OG = \frac13OH$ and $ON = \frac12OH$. With $O$ as origin and vectors for points, put
+\[ D = H - 2I = 2(N - I), \qquad\text{so that}\qquad \abs{D}^2 = 2e^2 + 2f^2 - k^2 . \]
+The conditions~\eqref{eq:two} are therefore the same as
+\begin{equation}\label{eq:D}
+0 < \abs{D} < \abs{I} , \qquad\text{that is,}\qquad I \neq N \ \text{ and }\ 2\,IN < IO .
+\end{equation}
+The points with $2\,IN < IO$ are the inside of a circle of Apollonius. It passes through $G$ and $H$, because $2\,GN = GO$ and $2\,HN = HO$, and its
+centre is on the line $OH$. So $GH$ is a diameter.
+
+\begin{theorem}\label{thm:main}
+Let $O \neq H$ and $I$ be points of a Euclidean plane, and $e = HI$, $f = IO$, $k = HO$. The following are equivalent:
+\begin{enumerate}
+\item there is a triangle with circumcentre $O$, orthocentre $H$ and incentre $I$;
+\item $2e^2 + f^2 < k^2 < 2e^2 + 2f^2$;
+\item $I$ is inside the circle on the diameter $GH$ and is not $N$.
+\end{enumerate}
+The triangle is then unique.
+\end{theorem}
+
+The circle is now called the orthocentroidal circle. That the incentre is inside it was published by Guinand~\cite{guinand}.
+Várilly~\cite{varilly} reports that Guinand's locus curves cover its interior, so that nothing else restricts the incentre, and himself gives
+a family of curves, one for each circumradius, that covers it once except for~$N$. Yiu~\cite{yiu} states the equivalence of (1) and~(3) as Guinand's theorem, with references to~\cite{guinand,scimemi,smith,stern}, and constructs the triangle with
+a circle and a rectangular hyperbola. He describes the cubic of E325 and does not mention \S~31. Shakya's note~24 has the equivalence of (1) and~(2), and does not mention Guinand. The equivalence of (2) and~(3) is the short computation above. It means that Euler had written the exact condition in
+1767, as a necessary one, and had spoilt it by adding a third.
+
+Figure~\ref{fig} shows how much he had taken away. With $O$ and $H$ fixed, the third condition leaves a band of the disc, about $18$ per cent of its area (computed numerically).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=3.6, every node/.style={font=\small}]
+\filldraw[fill=black!14, draw=black!45, very thin] (1.2426,0.0000) -- (1.2431,0.0300) -- (1.2444,0.0601) -- (1.2466,0.0901) -- (1.2496,0.1202) -- (1.2535,0.1502) -- (1.2581,0.1803) -- (1.2636,0.2103) --
+(1.2697,0.2404) -- (1.2766,0.2704) -- (1.2842,0.3005) -- (1.2924,0.3305) -- (1.3012,0.3605) -- (1.3105,0.3906) -- (1.3204,0.4206) -- (1.3307,0.4507) --
+(1.3414,0.4807) -- (1.3525,0.5108) -- (1.3639,0.5408) -- (1.3756,0.5709) -- (1.3876,0.6009) -- (1.3999,0.6309) -- (1.4123,0.6610) -- (1.4249,0.6910) --
+(1.4376,0.7211) -- (1.4504,0.7511) -- (1.4633,0.7812) -- (1.4763,0.8112) -- (1.4893,0.8413) -- (1.4990,0.8638) -- (1.4983,0.8650) -- (1.5083,0.8708) --
+(1.5184,0.8764) -- (1.5286,0.8819) -- (1.5388,0.8873) -- (1.5491,0.8926) -- (1.5594,0.8977) -- (1.5698,0.9027) -- (1.5803,0.9077) -- (1.5908,0.9124) --
+(1.6014,0.9171) -- (1.6120,0.9217) -- (1.6227,0.9261) -- (1.6334,0.9304) -- (1.6441,0.9345) -- (1.6550,0.9386) -- (1.6658,0.9425) -- (1.6767,0.9463) --
+(1.6877,0.9500) -- (1.6987,0.9535) -- (1.6993,0.9514) -- (1.6993,0.9514) -- (1.6957,0.9214) -- (1.6923,0.8913) -- (1.6889,0.8613) -- (1.6857,0.8312) --
+(1.6825,0.8012) -- (1.6795,0.7712) -- (1.6766,0.7411) -- (1.6738,0.7111) -- (1.6712,0.6810) -- (1.6686,0.6510) -- (1.6662,0.6209) -- (1.6638,0.5909) --
+(1.6616,0.5608) -- (1.6596,0.5308) -- (1.6576,0.5008) -- (1.6557,0.4707) -- (1.6540,0.4407) -- (1.6524,0.4106) -- (1.6508,0.3806) -- (1.6494,0.3505) --
+(1.6482,0.3205) -- (1.6470,0.2904) -- (1.6459,0.2604) -- (1.6450,0.2303) -- (1.6442,0.2003) -- (1.6435,0.1703) -- (1.6429,0.1402) -- (1.6424,0.1102) --
+(1.6420,0.0801) -- (1.6418,0.0501) -- (1.6417,0.0200) -- (1.6416,0.0000) -- (1.6416,-0.0000) -- (1.6417,-0.0200) -- (1.6418,-0.0501) -- (1.6420,-0.0801) --
+(1.6424,-0.1102) -- (1.6429,-0.1402) -- (1.6435,-0.1703) -- (1.6442,-0.2003) -- (1.6450,-0.2303) -- (1.6459,-0.2604) -- (1.6470,-0.2904) -- (1.6482,-0.3205) --
+(1.6494,-0.3505) -- (1.6508,-0.3806) -- (1.6524,-0.4106) -- (1.6540,-0.4407) -- (1.6557,-0.4707) -- (1.6576,-0.5008) -- (1.6596,-0.5308) -- (1.6616,-0.5608) --
+(1.6638,-0.5909) -- (1.6662,-0.6209) -- (1.6686,-0.6510) -- (1.6712,-0.6810) -- (1.6738,-0.7111) -- (1.6766,-0.7411) -- (1.6795,-0.7712) -- (1.6825,-0.8012) --
+(1.6857,-0.8312) -- (1.6889,-0.8613) -- (1.6923,-0.8913) -- (1.6957,-0.9214) -- (1.6993,-0.9514) -- (1.6993,-0.9514) -- (1.6987,-0.9535) -- (1.6877,-0.9500) --
+(1.6767,-0.9463) -- (1.6658,-0.9425) -- (1.6550,-0.9386) -- (1.6441,-0.9345) -- (1.6334,-0.9304) -- (1.6227,-0.9261) -- (1.6120,-0.9217) -- (1.6014,-0.9171) --
+(1.5908,-0.9124) -- (1.5803,-0.9077) -- (1.5698,-0.9027) -- (1.5594,-0.8977) -- (1.5491,-0.8926) -- (1.5388,-0.8873) -- (1.5286,-0.8819) -- (1.5184,-0.8764) --
+(1.5083,-0.8708) -- (1.4983,-0.8650) -- (1.4990,-0.8638) -- (1.4893,-0.8413) -- (1.4763,-0.8112) -- (1.4633,-0.7812) -- (1.4504,-0.7511) -- (1.4376,-0.7211) --
+(1.4249,-0.6910) -- (1.4123,-0.6610) -- (1.3999,-0.6309) -- (1.3876,-0.6009) -- (1.3756,-0.5709) -- (1.3639,-0.5408) -- (1.3525,-0.5108) -- (1.3414,-0.4807) --
+(1.3307,-0.4507) -- (1.3204,-0.4206) -- (1.3105,-0.3906) -- (1.3012,-0.3605) -- (1.2924,-0.3305) -- (1.2842,-0.3005) -- (1.2766,-0.2704) -- (1.2697,-0.2404) --
+(1.2636,-0.2103) -- (1.2581,-0.1803) -- (1.2535,-0.1502) -- (1.2496,-0.1202) -- (1.2466,-0.0901) -- (1.2444,-0.0601) -- (1.2431,-0.0300) -- (1.2426,-0.0000) -- cycle;
+\draw[thick] (2,0) circle (1);
+\draw[black!60] (-0.15,0) -- (3.2,0);
+\foreach \x/\n/\p in {0/O/below,1/G/below left,1.5/N/below,3/H/below right} {\fill (\x,0) circle (0.017); \node[\p] at (\x,0) {$\n$};}
+\draw[fill=white] (1.5,0) circle (0.022);
+\fill (1.3333,0.4714) circle (0.017) node[left=1pt] {$A$};
+\fill (1.2128,0.2472) circle (0.017) node[left=1pt] {$B$};
+\fill (2,0) circle (0.017) node[below] {$C$};
+\end{tikzpicture}
+\caption{For $O$ and $H$ fixed, the incentre may be any point of the open disc but $N$. The grey band is what Euler's third condition leaves. $A$ is his own example of \S~34, just
+outside the band; $B$ and $C$ are the incentres for triangles similar to $2, 3, 4$ and to $1, 2, 2$.}\label{fig}
+\end{figure}
+
+\section{Proof of the theorem}\label{sec:proof}
+
+Only the equivalence of (1) and~(2) and the uniqueness remain. We identify the plane with the complex plane, with $O = 0$. The idea is to take square roots of the vertices on
+the circumcircle, a standard device for the incentre.
+
+\begin{lemma}\label{lem:form}
+Every triangle with circumcentre $0$ and circumradius $R$ has vertices $Ra^2$, $Rb^2$, $Rc^2$, with $a$, $b$, $c$ of modulus one such that
+\[ I = -R(ab + bc + ca), \qquad H = R(a^2 + b^2 + c^2) . \]
+Changing the sign of one of $a$, $b$, $c$ in the first formula gives the centres of the three escribed circles.
+\end{lemma}
+
+\begin{proof}
+The formula for $H$ is the well-known one for a triangle inscribed in a circle of centre~$0$. Let the vertices be $Re^{2i\alpha}$, $Re^{2i\beta}$, $Re^{2i\gamma}$, with
+$\alpha < \beta < \gamma < \alpha + \pi$, and take $a = e^{i\alpha}$, $b = -e^{i\beta}$, $c = e^{i\gamma}$. Then $-Rab$, $-Rbc$ and $-Rca$ are the midpoints of the three arcs that do
+not contain the opposite vertex. The incentre is the orthocentre of the triangle of these midpoints, hence their sum. The incentre and an excentre are symmetric about such a midpoint, so that the
+excentres are obtained from the sum by changing two of its three signs.
+\end{proof}
+
+\begin{lemma}\label{lem:roots}
+If $\abs{\sigma} < 1$ and $\abs{w} = 1$, the equation $z^3 - \sigma z^2 + w\cj{\sigma}z - w = 0$ has three different roots, all of modulus one.
+\end{lemma}
+
+\begin{proof}
+It can be written $z^2(z - \sigma)/(1 - \cj{\sigma}z) = w$. On the left is a Blaschke product of degree three. On the unit circle it has modulus one and its argument
+increases by $6\pi$ in one turn, so it takes the value~$w$ at exactly three points of the circle.
+\end{proof}
+
+\begin{proof}[Necessity of \textup{(2)}]
+Let $a$, $b$, $c$ be as in Lemma~\ref{lem:form} and $\sigma = a + b + c$. Since $\cj{a} = 1/a$, and so on, $ab + bc + ca = abc\,\cj{\sigma}$. Hence
+\begin{equation}\label{eq:sys}
+D = H - 2I = R\sigma^2, \qquad I = -R\,abc\,\cj{\sigma}, \qquad \abs{I} = R\abs{\sigma}, \qquad \abs{I}^2 = R\abs{D} .
+\end{equation}
+The incentre is inside the circumcircle, so $\abs{\sigma} < 1$. If $\sigma$ were $0$, then $I = 0$ and $H = 0$, which is excluded. So $0 < \abs{D} = \abs{\sigma}\abs{I} < \abs{I}$, which is~\eqref{eq:D}.
+\end{proof}
+
+\begin{proof}[Sufficiency]
+Let $0 < \abs{D} < \abs{I}$. Put $R = \abs{I}^2/\abs{D}$, let $\sigma$ be a square root of $D/R$, and $w = -I/(R\cj{\sigma})$. Then
+$\abs{\sigma} = \abs{D}/\abs{I} < 1$ and $\abs{w} = 1$. Let $a$, $b$, $c$ be the roots given by Lemma~\ref{lem:roots}, so that
+\[ a + b + c = \sigma, \qquad ab + bc + ca = w\cj{\sigma}, \qquad abc = w . \]
+Their squares are different: $a = -b$ would give $c = \sigma$, of modulus less than one. So $Ra^2$, $Rb^2$, $Rc^2$ are the vertices of a triangle with circumcentre~$0$.
+Its orthocentre is $R(\sigma^2 - 2w\cj{\sigma}) = D + 2I = H$. The point $-R(ab + bc + ca) = -Rw\cj{\sigma} = I$ is, by Lemma~\ref{lem:form}, the incentre or an excentre. But an excentre is at a distance
+greater than~$R$ from the circumcentre, by Euler's relation $OI_a^2 = R^2 + 2Rr_a$, and $\abs{I} = R\abs{\sigma} < R$. So $I$ is the incentre.
+\end{proof}
+
+\begin{proof}[Uniqueness]
+By~\eqref{eq:sys} the three centres determine $R$, then $\sigma$ up to its sign, then $w = abc$. Changing the sign of $\sigma$ changes those of $w$, $a$, $b$, $c$, and not the vertices.
+\end{proof}
+
+\begin{remark}
+The relation $\abs{I}^2 = R\abs{D}$ is $IO^2 = 2R\cdot IN$. It is the combination of Euler's $IO^2 = R(R - 2r)$ and Feuerbach's $IN = \frac12R - r$ that Várilly attributes to Guinand and on which Yiu bases his construction of the circumcircle.
+When $H = O$, the triangle is equilateral and nothing gives its size, as Euler says in \S~2.
+\end{remark}
+
+The case $e = f$, which Euler solves completely in \S\S~32--33, is the one where a side is $R\sqrt3$, so that an angle is $60^\circ$. There, \eqref{eq:three} reads $k^2 > 3f^2$. This is the first condition of~\eqref{eq:two} again, and
+nothing in these sections could reveal the slip.
+
+\section{The Lean check}\label{sec:lean}
+
+The proofs are in \href{https://github.com/Commutator-IO/EulerArchivesProofs}{EulerArchivesProofs}, built on Mathlib~\cite{mathlib}, whose definitions of the circumcentre, the orthocentre and the incentre are used.
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.52\textwidth}>{\raggedright\arraybackslash}p{0.42\textwidth}@{}}
+\toprule
+Statement & Lean \\
+\midrule
+Proposition~\ref{prop:third}~(i) & \lean{Geometry/E325}{P\_pos} \\
+The triangles $2,3,4$ and $1,2,2$ & \lean{Geometry/E325}{triangle\_two\_three\_four}, \lean{Geometry/E325}{triangle\_one\_two\_two} \\
+Euler's example breaks~\eqref{eq:three} & \lean{Geometry/E325}{own\_example} \\
+The cosine of p.~123 & \lean{Geometry/E325}{page\_123}, \lean{Geometry/E325}{page\_123\_false} \\
+Theorem~\ref{thm:main}, (2) and (3) & \lean{Geometry/E325}{conditions\_iff} \\
+Theorem~\ref{thm:main}, (1) and (2), (1) and (3) & \lean{Geometry/E325Guinand}{exists\_triangle\_iff}, \lean{Geometry/E325Guinand}{exists\_triangle\_iff\_circle} \\
+Theorem~\ref{thm:main}, uniqueness & \lean{Geometry/E325Guinand}{triangle\_unique} \\
+Lemma~\ref{lem:roots} & \lean{Geometry/E325Guinand}{exists\_roots} \\
+\bottomrule
+\end{tabular}
+\end{center}
+The links point to commit \texttt{\leancommit}. The files contain no \texttt{sorry} and add no axiom. The formal proof follows Section~\ref{sec:proof}, except that it recognises the incentre by the signs of three sines and not by its distance from~$O$.
+In the first two examples Lean checks Euler's cubic and its roots; that the values of $e$, $f$, $k$ are those of the triangles was computed apart. The derivation of the cubic (\S\S~5--30), formula~\eqref{eq:speiser} and the share of $18$ per cent are not formalised.
+
+\begin{thebibliography}{99}
+\bibitem{e325} L.~Euler, Solutio facilis problematum quorundam geometricorum difficillimorum (E325), \emph{Novi commentarii academiae scientiarum Petropolitanae} \textbf{11} (1765, printed 1767), 103--123, \url{https://scholarlycommons.pacific.edu/euler-works/325/}.
+\bibitem{oo} L.~Euler, \emph{Commentationes geometricae}, vol.~1, ed.\ A.~Speiser, \emph{Opera omnia}, ser.~I, vol.~26; E325 at pp.~139--157. Not consulted; the editor's notes are quoted from~\cite{aycock}.
+\bibitem{aycock} L.~Euler, Leichte Lösung gewisser sehr schwieriger geometrischer Probleme, German translation of E325 by A.~Aycock, typeset by A.~Maurer, Johannes Gutenberg-Universität Mainz; notes at pp.~21 and~23.
+\bibitem{guinand} A.~P.~Guinand, Euler lines, tritangent centers, and their triangles, \emph{Amer.\ Math.\ Monthly} \textbf{91} (1984), 290--300. Not consulted.
+\bibitem{scimemi} B.~Scimemi, Paper-folding and Euler's theorem revisited, \emph{Forum Geom.}\ \textbf{2} (2002), 93--104. Not consulted.
+\bibitem{shakya} L.~Euler, An easy solution of certain very difficult geometrical problems, English translation of E325 with editorial notes by V.~Shakya, \emph{Open Math Heritage}, version~1.0, October 2026, \href{https://doi.org/10.5281/zenodo.23247437}{doi:10.5281/zenodo.23247437}.
+\bibitem{smith} G.~C.~Smith, Statics and the moduli space of triangles, \emph{Forum Geom.}\ \textbf{5} (2005), 181--190. Not consulted.
+\bibitem{stern} J.~Stern, Euler's triangle determination problem, \emph{Forum Geom.}\ \textbf{7} (2007), 1--9. Not consulted.
+\bibitem{varilly} A.~Várilly, Location of incenters and Fermat points in variable triangles, \emph{Math.\ Mag.}\ \textbf{74} (2001), 123--129, \href{https://arxiv.org/abs/math/0002004}{arXiv:math/0002004}.
+\bibitem{yiu} P.~Yiu, Conic solution of Euler's triangle determination problem, \emph{J.~Geom.\ Graph.}\ \textbf{12} (2008), 75--80.
+\bibitem{mathlib} The mathlib Community, The Lean mathematical library, in \emph{Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)}, 367--381, \href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}.
+\end{thebibliography}
+\end{document}
