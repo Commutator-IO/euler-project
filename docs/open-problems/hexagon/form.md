@@ -1,10 +1,6 @@
 # Hexagon form, open problems article
 
-<<<<<<< Updated upstream
-Version of 26 December 2026: 846 works searched, 37 problems; Lean files at commit 98a7944. The version submitted on Hexagon is the earlier one (834 works, 35 problems).
-=======
-Version of 27 December 2026 (v3): 846 works searched, 37 problems; Lean files at commit 5ab0ef9. The v2 on Hexagon has 834 works and 35 problems.
->>>>>>> Stashed changes
+Version of 27 December 2026 (v3): 846 works searched, 37 problems; Lean files at commit 98a7944. The v2 on Hexagon has 834 works and 35 problems.
 
 - Title: The open problems and conjectures in Euler's works, and what became of them
 - Primary subject: math.HO; cross-list: math.NT, math.CA
