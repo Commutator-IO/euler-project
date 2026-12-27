@@ -4,6 +4,7 @@ import { FindingsChart, type Row } from '../components/FindingsChart.tsx';
 import { Title } from '../components/Frame.tsx';
 import { BASE, PROOFS, type Work, fold, read, short, useData } from '../lib/data.ts';
 import { DOMAINS, domainOf } from '../lib/domains.ts';
+import { Lozenge, MAJOR, major } from '../lib/major.tsx';
 
 const KIND: Record<string, { label: string; what: string; color: string; style: string }> = {
   false: { label: 'False as stated', what: 'a statement that fails, with a counterexample', color: '#d9532f', style: 'border-alerte-200 bg-alerte-50 text-alerte-700' },
@@ -24,10 +25,11 @@ const periodOf = (w: Work) => { const y = w.written ?? (w.year <= 1783 ? w.year 
 
 export default function Findings() {
   const works = useData<Work[]>('d/corpus.json');
-  const [q, setQ] = useState(''), [kind, setKind] = useState(''), [how, setHow] = useState(''), [only, setOnly] = useState<string | null>(null);
+  const [q, setQ] = useState(''), [big, setBig] = useState(false), [kind, setKind] = useState(''), [how, setHow] = useState(''), [only, setOnly] = useState<string | null>(null);
   const by = useMemo(() => new Map(works?.map((w) => [w.e, w])), [works]);
   const key = (a: 'd' | 'p', e: string) => { const w = by.get(e); return w ? a + (a === 'd' ? domainOf(w) : periodOf(w)) : ''; };
-  const l = LIST.filter(([e, , k, t, c]) => (!kind || k === kind) && (!how || (how === 'lean') === !c) && (!only || only === key('d', e) || only === key('p', e)) && fold(`${short(e)} ${t} ${by.get(e)?.title ?? ''} ${by.get(e)?.en ?? ''}`).includes(fold(q)));
+  const l = LIST.filter(([e, p, k, t, c]) => (!big || !!major(e, p)) && (!kind || k === kind) && (!how || (how === 'lean') === !c) && (!only || only === key('d', e) || only === key('p', e)) && fold(`${short(e)} ${t} ${by.get(e)?.title ?? ''} ${by.get(e)?.en ?? ''}`).includes(fold(q)))
+    .map((x, i) => ({ x, i })).toSorted((a, b) => +!major(a.x[0], a.x[1]) - +!major(b.x[0], b.x[1]) || a.i - b.i).map(({ x }) => x);
   const right = (works ?? []).filter((w) => w.lean.length && !PROVED.some((x) => x[0] === w.e));
   // A work with several findings counts once in the first bar, under the gravest.
   const gravest = (e: string) => Object.keys(KIND).find((k) => PROVED.some((x) => x[0] === e && x[2] === k));
@@ -46,19 +48,21 @@ export default function Findings() {
         <p>A Lean proof is of the statement written in the file. That this is what the page says is a reading, which the link lets you check. The first bar counts the proved findings only, and a work with two of them once. Choose a segment to see its findings.</p>
       </div>
       <FindingsChart bars={bars} picked={only ?? (kind || null)} onPick={(p) => { if (p.key in KIND) { setOnly(null); setKind(kind === p.key ? '' : p.key); setHow(kind === p.key ? '' : 'lean'); } else { setKind(''); setHow(''); setOnly(only === p.key ? null : p.key); } }} />
+      <p className="mb-4 flex max-w-3xl items-start gap-2 text-[14.5px] leading-relaxed text-ink-600"><span className="mt-1"><Lozenge /></span><span>A red lozenge marks the {MAJOR.size} findings of the weight of an article, listed first: three are the subject of an <a className="lien" href={`${BASE}built/`}>article</a>; for the others, whether the error is already known is still being searched. <button type="button" className="lien" onClick={() => setBig(!big)}>{big ? 'Show all findings' : 'Show only these'}</button></span></p>
       <div className="mb-4 flex flex-wrap gap-2">
         <input className="champ min-w-56 flex-1" type="search" placeholder="primes, pendulum, E445…" aria-label="Search the findings" value={q} onChange={(e) => setQ(e.target.value)} />
         <select className="champ" aria-label="Kind" value={kind} onChange={(e) => setKind(e.target.value)}><option value="">All kinds</option>{Object.entries(KIND).map(([k, v]) => <option key={k} value={k}>{v.label}: {v.what}</option>)}</select>
         <select className="champ" aria-label="How it was checked" value={how} onChange={(e) => setHow(e.target.value)}><option value="">Proved or recomputed</option><option value="lean">Proved in Lean</option><option value="checked">Recomputed only</option></select>
       </div>
-      <p className="mb-4 text-sm text-ink-500" aria-live="polite">{l.length} of {LIST.length} findings{pickedName && <>, {pickedName}</>}{(only || kind || how || q) && <button type="button" className="lien ml-3" onClick={() => { setOnly(null); setKind(''); setHow(''); setQ(''); }}>Show all</button>}</p>
+      <p className="mb-4 text-sm text-ink-500" aria-live="polite">{l.length} of {LIST.length} findings{pickedName && <>, {pickedName}</>}{(only || kind || how || q || big) && <button type="button" className="lien ml-3" onClick={() => { setOnly(null); setKind(''); setHow(''); setQ(''); setBig(false); }}>Show all</button>}</p>
       <ul className="grid gap-4 md:grid-cols-2">
         {l.map(([e, p, k, t, c]) => {
-          const w = by.get(e);
+          const w = by.get(e), m = major(e, p);
           return (
-            <li key={e + p + t} className="card flex flex-col p-5">
-              <p className="mb-2 flex items-center gap-2 text-[12.5px] text-ink-500"><b className="text-sm text-brand-700">{short(e)}</b>{w && <span>{w.year} · {DOMAINS[domainOf(w)].name}</span>}<span className={`ml-auto whitespace-nowrap rounded-full border px-2 text-[11.5px] font-medium ${KIND[k].style}`}>{KIND[k].label}</span></p>
+            <li key={e + p + t} className={`card flex flex-col p-5 ${m ? 'ring-1 ring-alerte-200' : ''}`}>
+              <p className="mb-2 flex items-center gap-2 text-[12.5px] text-ink-500">{m && <span title={m.note}><Lozenge /></span>}<b className="text-sm text-brand-700">{short(e)}</b>{w && <span>{w.year} · {DOMAINS[domainOf(w)].name}</span>}<span className={`ml-auto whitespace-nowrap rounded-full border px-2 text-[11.5px] font-medium ${KIND[k].style}`}>{KIND[k].label}</span></p>
               <p className="flex-1 text-[15px] leading-relaxed">{t}</p>
+              {m && <p className="mt-2 text-[13px] text-alerte-700">{m.hexagon ? <a className="lien" href={`https://hexagonmath.org/${m.hexagon}`}>Article: {m.note} ↗</a> : <>Candidate for an article: {m.note}</>}</p>}
               <p className="mt-2 truncate font-serif text-[13.5px] italic text-ink-500" title={w?.title}>{w?.title}</p>
               <p className="mt-2 flex gap-4 text-sm"><a className="lien" href={read(e, p)}>{p ? `Read p. ${p}` : 'Read the work'}</a>{c ? <span className="text-ink-500">Recomputed, no proof yet</span> : w?.lean.map((f) => <a key={f} className="lien" href={`${PROOFS}/blob/main/${f}`}>Lean proof ↗</a>)}</p>
             </li>

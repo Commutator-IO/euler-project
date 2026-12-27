@@ -3,6 +3,7 @@ import { Tips, Title } from '../components/Frame.tsx';
 import { BASE, type Work, num, read, short, useData } from '../lib/data.ts';
 import { DOMAINS, domainOf } from '../lib/domains.ts';
 import { treemap } from '../lib/treemap.ts';
+import { LOZENGE, MAJOR_WORKS } from '../lib/major.tsx';
 
 const W = 1100, H = 640;
 const RAMP = ['#cce3fd', '#9dc8f7', '#6aabf1', '#338ced', '#2370cd', '#1757ac', '#0e3d7e'];
@@ -34,14 +35,15 @@ export default function Maps() {
   return (
     <>
       <Title title="Maps of the corpus"><p>Three ways to see the works at once: by subject and size, by subject and decade, and by the people they name.</p></Title>
-      <section className="mb-12"><h2 className="titre mb-1 text-[22px]">Every work, by its number of pages</h2><p className="mb-3 text-sm text-ink-500">Each rectangle is a work, and its area the printed pages transcribed. Choose one to read it.</p>
+      <section className="mb-12"><h2 className="titre mb-1 text-[22px]">Every work, by its number of pages</h2><p className="mb-3 text-sm text-ink-500">Each rectangle is a work, and its area the printed pages transcribed. A red lozenge marks a work with a finding of the weight of an article (see the <a className="lien" href={`${BASE}findings/`}>findings</a>). Choose one to read it.</p>
         <Tips><svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="Treemap of the works by subject">
           {map.map((g) => (
             <g key={g.d}>
               <text x={g.x + 4} y={g.y + 15} fontSize="12" fontWeight="600" fill="#2a2823">{fit(DOMAINS[g.d].name, g.w)}</text>
               {g.in.map((r) => (
-                <a key={r.d.e} href={read(r.d.e)} data-tip={`${short(r.d.e)}, ${r.d.year}\n${r.d.title}\n${num(r.d.pages)} pages, ${r.d.topics[0]}`} aria-label={`${short(r.d.e)} ${r.d.title}`}>
+                <a key={r.d.e} href={read(r.d.e)} data-tip={`${short(r.d.e)}, ${r.d.year}\n${r.d.title}\n${num(r.d.pages)} pages, ${r.d.topics[0]}${MAJOR_WORKS.has(r.d.e) ? `\n◆ ${MAJOR_WORKS.get(r.d.e)!.note}` : ''}`} aria-label={`${short(r.d.e)} ${r.d.title}`}>
                   <rect x={r.x + 0.5} y={r.y + 0.5} width={Math.max(0.5, r.w - 1)} height={Math.max(0.5, r.h - 1)} rx={Math.min(2, r.w / 4)} fill={DOMAINS[g.d].color} className="hover:opacity-70" />
+                  {MAJOR_WORKS.has(r.d.e) && <path d={`M${r.x + r.w - 9} ${r.y + 3}l6 6-6 6-6-6z`} fill={LOZENGE} stroke="#fff" strokeWidth="1" pointerEvents="none" />}
                   {r.w > 44 && r.h > 26 && <text x={r.x + 5} y={r.y + 16} fontSize="11.5" fontWeight="600" fill="#131210" pointerEvents="none">{short(r.d.e)}</text>}
                 </a>
               ))}
