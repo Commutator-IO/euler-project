@@ -118,4 +118,39 @@ o += [r'\fill (%.4f,%.4f) circle (.045);' % p for p in ten]
 o += [r'\node[pointlabel,%s] at (%.4f,%.4f) {$%s$};' % (a, *p, n) for n, p, a in (('A', (0, 0), 'below left'), ('B', (1, 0), 'below right'))]
 o += [r'\fill[found] (.5,0) circle (.045);', r'\node[pointlabel,found,above] at (.5,0) {$M$};', r'\end{tikzpicture}}']
 out.append('\n'.join(o) + '\n')
+
+# The appendix: the operations of the proof of the Mohr-Mascheroni theorem
+Z = (0., 0.); one = (1., 0.)
+def axis(x0, x1): return r'\draw[black!30] (%.2f,0)--(%.2f,0);' % (x0, x1)
+ps = []
+e, c, d = (0., 0.), (1.6, 0.), (-.2, .5)
+p1, p2 = upper(through(e, c), through(c, e)), lower(through(e, c), through(c, e))
+f_ = other(through(p1, d), through(p2, d), d); assert close(f_, (1.8, .5)) and abs(math.dist(c, f_) - math.dist(e, d)) < 1e-9
+seg = r'\draw[black!55,dashed] (%.4f,%.4f)--(%.4f,%.4f) (%.4f,%.4f)--(%.4f,%.4f);' % (*e, *d, *c, *f_)
+ps.append(panel((-2.0, 3.6, -3.0, 3.0), .5, [through(e, c), through(c, e)], [through(p1, d), through(p2, d)],
+    {'e': (e, 'below left'), 'c': (c, 'below right'), 'd': (d, 'left'), 'p': (p1, 'above right'), "p'": (p2, 'below right'), 'f': (f_, 'right')},
+    {'f'}, r'\textbf{(a)} Carrying a distance: $cf=ed$.', seg))
+z = (.6, .8); zb = other(through(Z, z), through(one, z), z); assert close(zb, (.6, -.8))
+ps.append(panel((-1.25, 2.0, -1.45, 1.45), 1.05, [], [through(Z, z), through(one, z)],
+    {'0': (Z, 'below left'), '1': (one, 'below right'), 'z': (z, 'above'), r'\bar z': (zb, 'below')}, {r'\bar z'},
+    r'\textbf{(b)} The conjugate.', axis(-1.25, 2.0)))
+z, w = (1., .3), (.3, 1.); s_ = (1.3, 1.3)
+assert s_ in [tuple(round(t, 9) for t in p) for p in meet((z, math.hypot(*w)), (w, math.hypot(*z)))]
+ps.append(panel((-.6, 2.5, -.75, 2.55), .95, [], [(z, math.hypot(*w)), (w, math.hypot(*z))],
+    {'0': (Z, 'below left'), 'z': (z, 'below right'), 'w': (w, 'above left'), 'z+w': (s_, 'above right')}, {'z+w'},
+    r'\textbf{(c)} The sum: radii $|w|$ and $|z|$.', r'\draw[black!55,dashed] (0,0)--(1,.3)--(1.3,1.3)--(.3,1)--cycle;'))
+z = (1.2, .3); wz, wbz = upper(through(Z, z), through(z, Z)), lower(through(Z, z), through(z, Z))
+ps.append(panel((-1.4, 2.6, -1.6, 1.6), .95, [], [through(Z, z), through(z, Z)],
+    {'0': (Z, 'left'), 'z': (z, 'right'), r'\omega z': (wz, 'above'), r'\bar\omega z': (wbz, 'below')}, {r'\omega z', r'\bar\omega z'},
+    r'\textbf{(d)} Rotations by $\pm60^\circ$.'))
+z = (.55, .25); c0 = through(z, Z); u, v = upper(c0, (Z, 1.)), lower(c0, (Z, 1.))
+iz = other(through(u, Z), through(v, Z), Z); n2 = z[0] ** 2 + z[1] ** 2; assert close(iz, (z[0] / n2, z[1] / n2))
+ps.append(panel((-1.3, 2.4, -1.75, 1.85), .95, [c0], [through(u, Z), through(v, Z)],
+    {'0': (Z, 'below left'), 'z': (z, 'below right'), 'u': (u, 'above left'), 'v': (v, 'below right'), r'1/\bar z': (iz, 'right')}, {r'1/\bar z'},
+    r'\textbf{(e)} The inverse in the unit circle.', axis(-1.3, 2.4), (Z, 1.)))
+x = 3.; m = (x - 1, 0.); q = upper(((0., 0.), (x + 1) / 2), (m, (x + 1) / 2)); assert close(q, ((x - 1) / 2, math.sqrt(x)))
+ps.append(panel((-2.3, 4.3, -2.3, 2.75), .58, [], [(Z, (x + 1) / 2), (m, (x + 1) / 2)],
+    {'0': (Z, 'below left'), 'x-1': (m, 'below right'), r'\tfrac{x-1}2+i\sqrt x': (q, 'above right')}, {r'\tfrac{x-1}2+i\sqrt x'},
+    r'\textbf{(f)} A square root: radii $\tfrac{x+1}2$ (here $x=3$).', axis(-2.3, 4.3)))
+out.append(figure('figmm', 3, ps))
 open('figures.tex', 'w').write('\n'.join(out))
