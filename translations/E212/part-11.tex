@@ -1,0 +1,1548 @@
+% Leonhard Euler, E212, « Institutiones calculi differentialis cum eius usu in analysi finitorum ac doctrina serierum », Petropoli,
+% Impensis Academiae Imperialis Scientiarum, 1755: part 11, pp. 801–880, the end of the book (second part, end of chap. XVI,
+% §§ 384–388; chap. XVII, §§ 389–402; chap. XVIII, §§ 403–422).
+% English translation in modern notation from transcripts/E212/part-11.tex, Claude Opus 5.5 (claude-opus-5-5), 2026-12-28,
+% not checked by a person.
+% Changes of notation, as in parts 01–06 (translations/E212/part-01.tex, part-06.tex, part-07.tex):
+%  - aa → a^2, xx → x^2, ff, gg → f^2, g^2, ωω → ω^2 and the like (the macro \tri, the trinomial factor, is redefined); \surd → \sqrt;
+%    decimal comma → point; « &c. » → \cdots, and the macro \etc is redefined as \cdots; dQ:dx → dQ/dx.
+%  - ddX → d^2X; dx^2, dx^3 are kept as printed; dx is set off from the letter before it. The point after the sign of the
+%    differential (d.lX, dd.lX, d.(P/S), dd.(P/S), d.[X' + X'' + …]) is dropped or becomes a parenthesis or bracket, as in part 01.
+%  - l x, the hyperbolic logarithm, → \ln x (l2 → \ln 2, lA → \ln A, lp → \ln p). sin, cos, sin. → \sin, \cos; cos ω^2, sin ω^2
+%    → \cos^2ω, \sin^2ω. π stays.
+%  - √−1 is kept as \sqrt{-1}, as in part 01.
+%  - The successive terms which the print marks with strokes (X', X'', X''', X'''', Z', …, Σ', Σ'', T', …) are set with the Roman
+%    marks I, II, III, IV, as the print itself does for Z^IV and Σ^IV (§ 394) and as in parts 01 and 07, to avoid confusion with
+%    derivatives.
+%  - The letters which the italic statements of the examples set upright are in the italics of the formulas. The indices which the
+%    print sets above the terms of a series are kept (\overset). The Fraktur letters 𝔄, 𝔅, ℭ, …, 𝔓, 𝔔, 𝔭, 𝔮, 𝔑 are kept.
+% Terms: as in parts 01–09; also « functio inexplicabilis » inexplicable function; « interpolatio » interpolation; « index » index;
+% « terminus summatorius » summatory term; « numeri Bernoulliani » Bernoulli numbers; « fractio simplex » simple fraction;
+% « factor trinomialis » trinomial factor; « pars integra » integral part; « Introductio » the Introduction.
+% The misprints marked in the transcription are put right silently where obvious (p. 817 2a+2b; p. 819 Σ for Z, 1/16 for 1/25, the
+% index 5/2 and π^2 in the table; p. 827 the denominator 12; p. 829 −lZ' and DF; p. 830 a+2c+cω; p. 851 Q = (f+gx)^3 S; p. 852
+% 2ℭg^2dx^2 and P/Q; p. 855 cos nφ; p. 861 sin(m+n−1)φ and 2fgx; p. 862 cx^{2n}; p. 863 cos(2n−m−1)φ; p. 866 +g^2x^2, « n » for
+% « m » odd, nf^{n−m−1}; p. 868 the sign of the fourth term; p. 870 dx; p. 871 sin nφ = 0; p. 873 f^{3n}; p. 874 and p. 880 4π for
+% 4x; p. 878 sin^2 ω), with a note where not (p. 823 the section number 395 for 396).
+% Euler's own slips are kept with a note: p. 828 the « &c. » after 1/4; pp. 866–867 and 880 the limit from which integral parts are to
+% be added; pp. 871, 872, 874 the sign of the fraction from the factor f+gx (n even), in the formula and in the rule; p. 874 the sign
+% + of the first terms of the three numerators; p. 879 the sign before f sin in the second form of the general fraction.
+% The notes on the spelling and on the state of the scan are dropped.
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\enestrom{212}
+\worktitle{Foundations of the differential calculus, with its use in the analysis of finite quantities and in the doctrine of series}
+\source{Petropoli, Impensis Academiae Imperialis Scientiarum (1755), part 11}
+\pages{801}{880}
+\newcommand{\chap}[2]{\begin{center}{\Large #1}\\[4pt]{\large\textit{#2}}\end{center}}
+\newcommand{\etc}{\cdots}
+\newcommand{\exemplum}[2]{\begin{center}\textsc{Example #1.}\\[2pt]\textit{#2}\end{center}}
+\newcommand{\fA}{\mathfrak{A}}
+\newcommand{\fB}{\mathfrak{B}}
+\newcommand{\fC}{\mathfrak{C}}
+\newcommand{\fD}{\mathfrak{D}}
+\newcommand{\fE}{\mathfrak{E}}
+\newcommand{\fP}{\mathfrak{P}}
+\newcommand{\fQ}{\mathfrak{Q}}
+\newcommand{\fR}{\mathfrak{R}}
+\newcommand{\fS}{\mathfrak{S}}
+\newcommand{\fa}{\mathfrak{a}}
+\newcommand{\fb}{\mathfrak{b}}
+\newcommand{\fp}{\mathfrak{p}}
+\newcommand{\fq}{\mathfrak{q}}
+\newcommand{\fs}{\mathfrak{s}}
+% the trinomial factor f^2-2fgx cos phi+g^2x^2
+\newcommand{\tri}[1]{f^2-2fgx\cos #1+g^2x^2}
+\raggedbottom\vfuzz=1pt
+\allowdisplaybreaks
+\emergencystretch=3em
+\translation
+\begin{document}
+\page[829]{801}For we shall have:
+\begin{align*}
+\frac{dS}{S}={}&-dx\cdot 0.5772156649015325\\
+&+x\,dx\Bigl(1+\frac1{2^2}+\frac1{3^2}+\frac1{4^2}+\frac1{5^2}+\etc\Bigr)\\
+&-x^2dx\Bigl(1+\frac1{2^3}+\frac1{3^3}+\frac1{4^3}+\frac1{5^3}+\etc\Bigr)\\
+&+x^3dx\Bigl(1+\frac1{2^4}+\frac1{3^4}+\frac1{4^4}+\frac1{5^4}+\etc\Bigr)\\
+&\qquad\etc
+\end{align*}
+But if these series are gathered into one, we shall have:
+\begin{align*}
+\frac{dS}{S}={}&-dx\cdot 0.5772156649015325\\
+&+\frac{x\,dx}{1(1+x)}+\frac{x\,dx}{2(2+x)}+\frac{x\,dx}{3(3+x)}+\frac{x\,dx}{4(4+x)}+\etc
+\end{align*}
+Therefore, if $x=0$, we get:
+\[\frac{dS}{S}=-dx\cdot 0.5772156649015325\]
+But from the former expression we shall have in this case:
+\begin{align*}
+\frac{dS}{S}={}&-\tfrac12dx\Bigl(1+\frac1{2^2}+\frac1{3^2}+\frac1{4^2}+\etc\Bigr)\\
+&+\tfrac13dx\Bigl(1+\frac1{2^3}+\frac1{3^3}+\frac1{4^3}+\etc\Bigr)\\
+&-\tfrac14dx\Bigl(1+\frac1{2^4}+\frac1{3^4}+\frac1{4^4}+\etc\Bigr)\\
+&+\tfrac15dx\Bigl(1+\frac1{2^5}+\frac1{3^5}+\frac1{4^5}+\etc\Bigr)\\
+&\qquad\etc
+\end{align*}
+
+\page[830]{802}385. Hence, therefore, the differentials of inexplicable functions of this kind can also be exhibited in any special
+case, because here we have found the complete differentials. Therefore, if such functions enter into expressions which seem
+indeterminate, of the kind we treated in the preceding chapter, their values can be determined by the same method, as will be
+understood from the examples added.
+
+\exemplum{I}{To determine the value of this expression:}
+\[\frac{1+\dfrac12+\dfrac13+\cdots+\dfrac1{x}}{x(x-1)}-\frac1{(x-1)(2x-1)}\]
+\begin{center}\textit{in the case where one puts} $x=1$.\end{center}
+
+Let us put $1+\dfrac12+\dfrac13+\cdots+\dfrac1x=S$; then by §.~372:
+\begin{align*}
+S={}&x\Bigl(1+\frac1{2^2}+\frac1{3^2}+\frac1{4^2}+\etc\Bigr)\\
+&-x^2\Bigl(1+\frac1{2^3}+\frac1{3^3}+\frac1{4^3}+\etc\Bigr)\\
+&+x^3\Bigl(1+\frac1{2^4}+\frac1{3^4}+\frac1{4^4}+\etc\Bigr)\\
+&\qquad\etc
+\end{align*}
+or, since we also have
+\begin{align*}
+S={}&+1+\frac12+\frac13+\frac14+\frac15+\etc\\
+&-\frac1{1+x}-\frac1{2+x}-\frac1{3+x}-\frac1{4+x}-\frac1{5+x}-\etc
+\end{align*}
+\page[831]{803}if each term of the upper series is combined with the preceding one of the lower, there will result:
+\[S=1+\frac{x-1}{2(1+x)}+\frac{x-1}{3(2+x)}+\frac{x-1}{4(3+x)}+\etc\]
+which expression is the more convenient, since $x=1$ must be put. Let therefore $x=1+\omega$, and we shall get
+\[S=1+\frac{\omega}{2(2+\omega)}+\frac{\omega}{3(3+\omega)}+\frac{\omega}{4(4+\omega)}+\etc\]
+or
+\begin{alignat*}{2}
+S=1&+\omega\Bigl(\frac1{2^2}+\frac1{3^2}+\frac1{4^2}+\frac1{5^2}+\etc\Bigr)&{}={}&1+\fB\omega\\
+&-\omega^2\Bigl(\frac1{2^3}+\frac1{3^3}+\frac1{4^3}+\frac1{5^3}+\etc\Bigr)&&\phantom{1}-\fC\omega^2\\
+&+\omega^3\Bigl(\frac1{2^4}+\frac1{3^4}+\frac1{4^4}+\frac1{5^4}+\etc\Bigr)&&\phantom{1}+\fD\omega^3\\
+&\qquad\etc&&\qquad\etc
+\end{alignat*}
+The whole expression, then, on putting $x=1+\omega$, will turn into this:
+\[\frac{1+\fB\omega-\fC\omega^2+\fD\omega^3-\etc}{\omega(1+\omega)}-\frac1{\omega(1+2\omega)}\ \text{or}\]
+\[\frac{\omega+\fB\omega+2\fB\omega^2-\fC\omega^2}{\omega(1+\omega)(1+2\omega)}=\frac{1+\fB+2\fB\omega-\fC\omega-\etc}
+{(1+\omega)(1+2\omega)}\]
+Now let $\omega=0$ be put, and the value of the proposed expression in the case $x=1$ will be:
+\[=1+\fB=1+\frac1{2^2}+\frac1{3^2}+\frac1{4^2}+\etc\]
+and since this series is $=\frac16\pi^2$, it follows that the value sought is $=\frac16\pi^2$.
+
+\page[832]{804}\exemplum{II}{To find the value of this expression:}
+\[\frac{2x-x^2}{(x-1)^2}+\frac{\pi^2x}{6(x-1)}
+-\frac{(2x-1)\bigl(1+\frac12+\frac13+\cdots+\frac1{x}\bigr)}{x(x-1)^2}\]
+\begin{center}\textit{in the case where one puts} $x=1$.\end{center}
+
+Let $1+\dfrac12+\dfrac13+\cdots+\dfrac1x=S$ be put, and let $x=1+\omega$ be set; then, as we found in the preceding example,
+$S=1+\fB\omega-\fC\omega^2+\fD\omega^3-\etc$, where
+\begin{align*}
+\fB&=\frac1{2^2}+\frac1{3^2}+\frac1{4^2}+\frac1{5^2}+\etc=\tfrac16\pi^2-1\\
+\fC&=\frac1{2^3}+\frac1{3^3}+\frac1{4^3}+\frac1{5^3}+\etc\\
+\fD&=\frac1{2^4}+\frac1{3^4}+\frac1{4^4}+\frac1{5^4}+\etc\\
+&\qquad\etc
+\end{align*}
+On putting $x=1+\omega$, therefore, the proposed expression will take this form:
+\[\frac{1-\omega^2}{\omega^2}+\frac{(1+\fB)(1+\omega)}{\omega}
+-\frac{(1+2\omega)(1+\fB\omega-\fC\omega^2+\fD\omega^3-\etc)}{(1+\omega)\omega^2}\]
+which, brought to the same denominator $\omega^2(1+\omega)$, becomes:
+\[\frac{\begin{aligned}&1+\omega-\omega^2-\omega^3+\omega+2\omega^2+\omega^3+\fB\omega(1+2\omega+\omega^2)\\
+&\quad-1-\fB\omega+\fC\omega^2-\fD\omega^3-2\omega-2\fB\omega^2+2\fC\omega^3\ \etc\end{aligned}}{\omega^2(1+\omega)}\]
+which is reduced to this form:
+\[\frac{\omega^2+\fC\omega^2+\fB\omega^3+2\fC\omega^3-\fD\omega^3\ \etc}{\omega^2(1+\omega)}\]
+\page[833]{805}Now let $\omega=0$, and there will result $1+\fC$. Consequently the value of the proposed expression in the case $x=1$
+will be $=1+\fC$, and so it will be expressed by this series:
+\[1+\frac1{2^3}+\frac1{3^3}+\frac1{4^3}+\frac1{5^3}+\etc\]
+and since its sum can be exhibited neither by logarithms nor by the periphery of the circle $\pi$, the value sought cannot so far be
+assigned in finite terms in any other way. From these two examples, therefore, the use which the differentiation of inexplicable
+functions can have in the doctrine of series is seen clearly enough.
+
+386. In the method given here for differentiating inexplicable functions we have assumed that the infinitesimal terms of the series
+$A$, $B$, $C$, $D$, $E$, $\cdots$ either are $=0$ or have differences that at length vanish; if neither of these happens, it will not
+be permitted to use this method. For this reason I shall set out another method, not bound to this condition, which the general
+summation of series drawn from the general term, explained more fully above, supplies. Let then the letters $\fA$, $\fB$, $\fC$,
+$\fD$, $\fE$, $\cdots$ denote the Bernoulli numbers exhibited in §.~122, and let the proposed inexplicable function be this:
+\[S=\overset1A+\overset2B+\overset3C+\overset4D+\cdots+\overset xX\]
+and since we showed above (130) that
+\[S=\int X\,dx+\tfrac12X+\frac{\fA\,dX}{1\cdot2\,dx}-\frac{\fB\,d^3X}{1\cdot2\cdot3\cdot4\,dx^3}
++\frac{\fC\,d^5X}{1\cdot2\cdot3\cdot4\cdot5\cdot6\,dx^5}-\etc\]
+\page[834]{806}it will be easy hence to exhibit the differential of this function $S$, for it will be:
+\[dS=X\,dx+\tfrac12dX+\frac{\fA\,d^2X}{1\cdot2\,dx}-\frac{\fB\,d^4X}{1\cdot2\cdot3\cdot4\,dx^3}
++\frac{\fC\,d^6X}{1\cdot2\cdot3\cdot4\cdot5\cdot6\,dx^5}-\etc\]
+
+387. But if the proposed progression is joined with a geometric one, in which case its infinitesimal terms are never reduced to
+constant differences, and therefore the former method finds no place, then the method given in §.~174 will bring the remedy. For if
+this function is proposed:
+\[S=Ap+Bp^2+Cp^3+Dp^4+\cdots+Xp^x,\]
+let the values of the letters $\alpha$, $\beta$, $\gamma$, $\delta$, $\cdots$ be sought such that
+\[\frac{p-1}{p-e^u}=1+\alpha u+\beta u^2+\gamma u^3+\delta u^4+\epsilon u^5+\etc\]
+and when these have been found, as we exhibited them in §.~170, we shall have:
+\[S=\frac p{p-1}\cdot p^x\Bigl(X-\frac{\alpha\,dX}{dx}+\frac{\beta\,d^2X}{dx^2}-\frac{\gamma\,d^3X}{dx^3}+\frac{\delta\,d^4X}{dx^4}
+-\etc\Bigr)\]
+$\pm$ a constant which makes the sum $=0$ if one puts $x=0$, or which satisfies any other case. On taking the differential,
+therefore, this constant will go out of the calculation, and we shall have:
+\begin{align*}
+dS={}&\frac p{p-1}\cdot p^x\,dx\ln p\Bigl(X-\frac{\alpha\,dX}{dx}+\frac{\beta\,d^2X}{dx^2}-\frac{\gamma\,d^3X}{dx^3}+\etc\Bigr)\\
+&+\frac p{p-1}\cdot p^x\Bigl(dX-\frac{\alpha\,d^2X}{dx}+\frac{\beta\,d^3X}{dx^2}-\frac{\gamma\,d^4X}{dx^3}+\etc\Bigr)
+\end{align*}
+or
+\[dS=\frac{p^{x+1}}{p-1}\Bigl(X\,dx\ln p-(\alpha\ln p-1)dX+(\beta\ln p-\alpha)\frac{d^2X}{dx}-(\gamma\ln p-\beta)\frac{d^3X}{dx^2}
++\etc\Bigr)\]
+which is the differential sought of the proposed function $S$.
+
+\page[835]{807}388. But if the proposed inexplicable function consists of factors, and their infinitesimal logarithms have constant
+differences or not, then by this method too the differential of the function can always be exhibited. For let
+\[S=\overset1A\cdot\overset2B\cdot\overset3C\cdot\overset4D\cdots\overset xX.\]
+Since hence we get
+\[\ln S=\ln A+\ln B+\ln C+\ln D+\cdots+\ln X\]
+by the method above, calling the Bernoulli numbers to our help, we shall have:
+\[\ln S=\int dx\ln X+\tfrac12\ln X+\frac{\fA\,d\ln X}{1\cdot2\,dx}-\frac{\fB\,d^3\ln X}{1\cdot2\cdot3\cdot4\,dx^3}+\etc\]
+and on differentiating this expression we get:
+\begin{multline*}
+\frac{dS}S=dx\ln X+\tfrac12d\ln X+\frac{\fA\,d^2\ln X}{1\cdot2\,dx}-\frac{\fB\,d^4\ln X}{1\cdot2\cdot3\cdot4\,dx^3}\\
++\frac{\fC\,d^6\ln X}{1\cdot2\cdot3\cdot4\cdot5\cdot6\cdot dx^5}-\frac{\fD\,d^8\ln X}{1\cdot2\cdot3\cdots8\,dx^7}+\etc
+\end{multline*}
+Hence, if $X=x$, so that
+\[S=1\cdot2\cdot3\cdot4\cdots x\]
+we shall get, on making the application,
+\[\frac{dS}S=dx\ln x+\frac{dx}{2x}-\frac{\fA\,dx}{2x^2}+\frac{\fB\,dx}{4x^4}-\frac{\fC\,dx}{6x^6}+\etc\]
+which form, if $x$ is a very great number, is more conveniently used than those which we found before.
+
+\page[836]{808}\chap{CHAPTER XVII.}{ON THE INTERPOLATION OF SERIES.}
+
+\begin{center}389.\end{center}
+
+\noindent A series is said to be interpolated when those of its terms are assigned which correspond to fractional or even surd
+indices. If, therefore, the general term of the series is known, interpolation has no difficulty, since, whatever number is
+substituted in place of the index $x$, that expression gives the corresponding term. But if the series is so constituted that its
+general term can in no way be exhibited, then the interpolation of such series is for the most part extremely difficult, and for
+the greatest part the terms corresponding to indices that are not whole numbers cannot be determined except by infinite series.
+Since, then, in the preceding chapter we determined the values, corresponding to any indices whatever, of expressions of this
+kind, which cannot be expressed in finite terms in the usual way, that treatment will bring the greatest use for carrying out
+interpolations. For this reason we shall here pursue more carefully the use which flows from the preceding chapter into this
+business.
+
+390. Let, then, any series whatever be proposed
+\[\overset1A+\overset2B+\overset3C+\overset4D+\cdots\overset xX\]
+whose general term $X$ is known, but whose summatory term $S$ is hidden. From it let another series be formed, whose general
+\page[837]{809}term is equal to the summatory term of that series; this new series will be:
+\[\overset1A;\ \overset2{(A+B)};\ \overset3{(A+B+C)};\ \overset4{(A+B+C+D)};\ \overset5{(A+B+C+D+E)};\ \etc\]
+and its general term, or the one corresponding to the indefinite index $x$, will be $=A+B+C+D+\cdots+X=S$; and since this is not
+known explicitly, the interpolation of this new series will be subject to the same difficulties which we mentioned before. To
+interpolate this series, therefore, one must investigate the values of $S$ which it takes if any numbers that are not whole are
+substituted in place of $x$. For if $x$ were a whole number, the corresponding value of $S$ would be found without difficulty,
+namely by adding as many terms of the series $A+B+C+D+\etc$ as $x$ contains units.
+
+391. So that, then, what was set out in the preceding chapter may be brought into use, let us put $x$ to be a whole number, so that
+the value corresponding to it, $S=A+B+C+\cdots+X$, is known, and let us seek the value $\Sigma$ into which $S$ is changed if
+$x+\omega$ is written in place of $x$, $\omega$ being any fraction whatever; and $\Sigma$ will be the term of the proposed series to
+be interpolated which corresponds to the index $x+\omega$; when this has been found, therefore, the interpolation of this series
+will be ready to hand. Let $Z$ be the term of the series $A$, $B$, $C$, $D$, $E$, $\cdots$ which corresponds to the index $x+\omega$,
+and let $Z^{\mathrm{I}}$, $Z^{\mathrm{II}}$, $Z^{\mathrm{III}}$, $\cdots$ be its following terms, having the indices $x+\omega+1$; $x+\omega+2$; $x+\omega+3$; $\cdots$
+\page[838]{810}And first, indeed, let us put that the infinitesimal terms of the series $A$, $B$, $C$, $D$, $\cdots$ vanish. This being
+put, the series
+\[\overset1A;\ \overset2{(A+B)};\ \overset3{(A+B+C)};\ \overset4{(A+B+C+D)};\ \etc\]
+whose term corresponding to the index $x$ is
+\[S=A+B+C+\cdots+X\]
+will be interpolated by seeking its term $\Sigma$ which corresponds to the fractional index $x+\omega$; and, as we found, this will be:
+\[\Sigma=S\ \begin{aligned}&+X^{\mathrm{I}}+X^{\mathrm{II}}+X^{\mathrm{III}}+X^{\mathrm{IV}}+\etc\\&-Z^{\mathrm{I}}-Z^{\mathrm{II}}-Z^{\mathrm{III}}-Z^{\mathrm{IV}}-\etc\end{aligned}\]
+and so one will have an infinite series equal to this term $\Sigma$ sought; and because
+\[Z=X+\frac{\omega\,dX}{dx}+\frac{\omega^2d^2X}{1\cdot2\,dx^2}+\frac{\omega^3d^3X}{1\cdot2\cdot3\,dx^3}+\etc\]
+it is changed into this form, so that:
+\begin{align*}
+\Sigma=S&-\frac{\omega}{dx}\,d[X^{\mathrm{I}}+X^{\mathrm{II}}+X^{\mathrm{III}}+X^{\mathrm{IV}}+\etc]\\
+&-\frac{\omega^2}{2\,dx^2}\,d^2[X^{\mathrm{I}}+X^{\mathrm{II}}+X^{\mathrm{III}}+X^{\mathrm{IV}}+\etc]\\
+&-\frac{\omega^3}{6\,dx^3}\,d^3[X^{\mathrm{I}}+X^{\mathrm{II}}+X^{\mathrm{III}}+X^{\mathrm{IV}}+\etc]\\
+&\qquad\etc
+\end{align*}
+of which formulas the one that seems the more convenient in any case may be used.
+
+392. Let us take for $A$, $B$, $C$, $D$, $\cdots$ any harmonic series $\dfrac1a+\dfrac1{a+b}+\dfrac1{a+2b}+\dfrac1{a+3b}+\etc$,
+\page[839]{811}whose general term, or the one corresponding to the index $x$, is $=\dfrac1{a+(x-1)b}=X$. From it let this series be
+formed:
+\[\overset1{\frac1a};\ \overset2{\Bigl(\frac1a+\frac1{a+b}\Bigr)};\ \overset3{\Bigl(\frac1a+\frac1{a+b}+\frac1{a+2b}\Bigr)};\
+\overset4{\Bigl(\frac1a+\frac1{a+b}+\frac1{a+2b}+\frac1{a+3b}\Bigr)}\ \etc\]
+whose term corresponding to the index $x$ will therefore be:
+\[S=\frac1a+\frac1{a+b}+\frac1{a+2b}+\frac1{a+3b}+\cdots+\frac1{a+(x-1)b}.\]
+If now $\Sigma$ denotes the term of this series corresponding to the index $x+\omega$, then, since $Z=\dfrac1{a+(x+\omega-1)b}$, we
+shall have
+\begin{alignat*}{2}
+X^{\mathrm{I}}&=\frac1{a+bx};&\quad Z^{\mathrm{I}}&=\frac1{a+bx+b\omega}\\
+X^{\mathrm{II}}&=\frac1{a+b+bx};&\quad Z^{\mathrm{II}}&=\frac1{a+b+bx+b\omega}\\
+X^{\mathrm{III}}&=\frac1{a+2b+bx};&\quad Z^{\mathrm{III}}&=\frac1{a+2b+bx+b\omega}\\
+&\quad\etc&&\quad\etc
+\end{alignat*}
+and hence there will arise:
+\begin{align*}
+\Sigma=S&+\frac1{a+bx}+\frac1{a+b+bx}+\frac1{a+2b+bx}+\etc\\
+&-\frac1{a+bx+b\omega}-\frac1{a+b+bx+b\omega}-\frac1{a+2b+bx+b\omega}-\etc
+\end{align*}
+\page[840]{812}and the other expression will be of this kind:
+\begin{align*}
+\Sigma=S&+b\omega\Bigl(\frac1{(a+bx)^2}+\frac1{(a+b+bx)^2}+\frac1{(a+2b+bx)^2}+\etc\Bigr)\\
+&-b^2\omega^2\Bigl(\frac1{(a+bx)^3}+\frac1{(a+b+bx)^3}+\frac1{(a+2b+bx)^3}+\etc\Bigr)\\
+&+b^3\omega^3\Bigl(\frac1{(a+bx)^4}+\frac1{(a+b+bx)^4}+\frac1{(a+2b+bx)^4}+\etc\Bigr)\\
+&\qquad\etc
+\end{align*}
+
+\exemplum{I}{Let this series be proposed:}
+\[\overset11;\ \overset2{(1+\tfrac12)};\ \overset3{(1+\tfrac12+\tfrac13)};\ \overset4{(1+\tfrac12+\tfrac13+\tfrac14)};\ \etc\]
+\begin{center}\textit{whose terms corresponding to fractional indices are to be found.}\end{center}
+
+We shall therefore have $a=1$ and $b=1$; whence, if the term corresponding to the whole index $x$ is put
+\[S=1+\frac12+\frac13+\cdots+\frac1x,\]
+and the term corresponding to the fractional index $x+\omega$ is called $=\Sigma$, we shall have:
+\begin{align*}
+\Sigma=S&+\frac1{1+x}+\frac1{2+x}+\frac1{3+x}+\frac1{4+x}+\frac1{5+x}+\etc\\
+&-\frac1{1+x+\omega}-\frac1{2+x+\omega}-\frac1{3+x+\omega}-\frac1{4+x+\omega}-\frac1{5+x+\omega}-\etc
+\end{align*}
+It is to be noted, however, that if the term corresponding to the fractional index $\omega$ has been found, which we may put $=T$,
+from it the term \page[841]{813}of the index $x+\omega$ can easily be found; for if $T^{\mathrm{I}}$, $T^{\mathrm{II}}$, $T^{\mathrm{III}}$, $\cdots$ denote the terms
+corresponding to the indices $1+\omega$, $2+\omega$, $3+\omega$, $\cdots$, we shall have:
+\begin{align*}
+T^{\mathrm{I}}&=T+\frac1{1+\omega}\\
+T^{\mathrm{II}}&=T+\frac1{1+\omega}+\frac1{2+\omega}\\
+T^{\mathrm{III}}&=T+\frac1{1+\omega}+\frac1{2+\omega}+\frac1{3+\omega}\quad\etc
+\end{align*}
+whence it is enough to have investigated only those terms which correspond to indices smaller than unity. To this end let us put
+$x=0$; then also $S=0$, and the term $T$ of the series corresponding to the fractional index $\omega$ will be expressed thus:
+\begin{align*}
+T={}&\frac11+\frac12+\frac13+\frac14+\etc\\
+&-\frac1{1+\omega}-\frac1{2+\omega}-\frac1{3+\omega}-\frac1{4+\omega}-\etc
+\end{align*}
+or, these fractions being converted into infinite series, there will result another expression:
+\begin{align*}
+T={}&+\omega\Bigl(1+\frac1{2^2}+\frac1{3^2}+\frac1{4^2}+\frac1{5^2}+\etc\Bigr)\\
+&-\omega^2\Bigl(1+\frac1{2^3}+\frac1{3^3}+\frac1{4^3}+\frac1{5^3}+\etc\Bigr)\\
+&+\omega^3\Bigl(1+\frac1{2^4}+\frac1{3^4}+\frac1{4^4}+\frac1{5^4}+\etc\Bigr)\\
+&-\omega^4\Bigl(1+\frac1{2^5}+\frac1{3^5}+\frac1{4^5}+\frac1{5^5}+\etc\Bigr)\\
+&\qquad\etc
+\end{align*}
+\page[842]{814}which is very well suited for finding the value of $T$ approximately.
+
+Let then the term of the proposed series corresponding to the index $\frac12$ be sought; if it is put $=T$, we shall have:
+\[T=1-\tfrac23+\tfrac12-\tfrac25+\tfrac13-\tfrac27+\tfrac14-\tfrac29+\etc\]
+or $T=2\,(\frac12-\frac13+\frac14-\frac15+\frac16-\etc)$, the value of which series is $=2-2\ln 2$; and so the term of the index
+$=\frac12$ can be expressed in finite terms. The following terms, then, whose indices are $\frac12$, $\frac32$, $\frac52$,
+$\frac72$, $\cdots$, will be expressed thus:
+\[\begin{array}{lcccc}
+\text{Ind.}&\frac12&\frac32&\frac52&\frac72\\[2pt]
+\text{Term.}&2-2\ln 2;&2+\frac23-2\ln 2;&2+\frac23+\frac25-2\ln 2;&2+\frac23+\frac25+\frac27-2\ln 2;\ \etc
+\end{array}\]
+
+\exemplum{II}{Let this series be proposed:}
+\[\overset11;\ \overset2{(1+\tfrac13)};\ \overset3{(1+\tfrac13+\tfrac15)};\ \overset4{(1+\tfrac13+\tfrac15+\tfrac17)};\ \etc\]
+\begin{center}\textit{whose terms corresponding to fractional indices are to be expressed.}\end{center}
+
+We shall therefore have $a=1$, $b=2$; whence, if the term corresponding to the whole index $x$ is put
+\[S=1+\frac13+\frac15+\cdots+\frac1{2x-1}\]
+and the term of the fractional index $x+\omega$ is called $=\Sigma$, we shall have
+\begin{align*}
+\Sigma=S&+\frac1{1+2x}+\frac1{3+2x}+\frac1{5+2x}+\frac1{7+2x}+\etc\\
+&-\frac1{1+2(x+\omega)}-\frac1{3+2(x+\omega)}-\frac1{5+2(x+\omega)}-\frac1{7+2(x+\omega)}-\etc
+\end{align*}
+\page[843]{815}Since, then, it is enough to have assigned the terms for indices smaller than unity, let $x=0$ and $S=0$; consequently,
+if the term belonging to the index $\omega$ is put $=T$, we shall have:
+\begin{align*}
+T={}&1+\frac13+\frac15+\frac17+\frac19+\etc\\
+&-\frac1{1+2\omega}-\frac1{3+2\omega}-\frac1{5+2\omega}-\frac1{7+2\omega}-\frac1{9+2\omega}-\etc
+\end{align*}
+and if $\omega$ is taken to denote any number whatever, then, since $T$ is the term corresponding to the index $\omega$, $T$ will be
+the general term of the proposed series, which will also be expressed in this way:
+\[T=\frac{2\omega}{1(1+2\omega)}+\frac{2\omega}{3(3+2\omega)}+\frac{2\omega}{5(5+2\omega)}+\frac{2\omega}{7(7+2\omega)}+\etc\]
+or thus:
+\begin{align*}
+T={}&2\omega\Bigl(1+\frac1{3^2}+\frac1{5^2}+\frac1{7^2}+\frac1{9^2}+\etc\Bigr)\\
+&-4\omega^2\Bigl(1+\frac1{3^3}+\frac1{5^3}+\frac1{7^3}+\frac1{9^3}+\etc\Bigr)\\
+&+8\omega^3\Bigl(1+\frac1{3^4}+\frac1{5^4}+\frac1{7^4}+\frac1{9^4}+\etc\Bigr)\\
+&-16\omega^4\Bigl(1+\frac1{3^5}+\frac1{5^5}+\frac1{7^5}+\frac1{9^5}+\etc\Bigr)\\
+&\qquad\etc
+\end{align*}
+
+\page[844]{816}Let us put $\omega=\frac12$; the term corresponding to this index will be $T=1-\frac12+\frac13-\frac14+\frac15-\etc=\ln 2$,
+and we shall have
+\[\begin{array}{lcccc}
+\text{Ind.}&\frac12&\frac32&\frac52&\frac72\\[2pt]
+\text{Term.}&\ln 2;&\frac12+\ln 2;&\frac12+\frac14+\ln 2;&\frac12+\frac14+\frac16+\ln 2;\ \etc
+\end{array}\]
+If $\omega=\frac14$, we shall have
+\begin{align*}
+T={}&+1+\tfrac13+\tfrac15+\tfrac17+\etc\quad\text{or}\\
+&-\tfrac23-\tfrac27-\tfrac2{11}-\tfrac2{15}-\etc\\
+T={}&1-\tfrac13+\tfrac15-\tfrac17+\etc-\tfrac12\ln 2=\tfrac\pi4-\tfrac12\ln 2.
+\end{align*}
+
+393. If, then, in this general series:
+\[\frac1a;\ \Bigl(\frac1a+\frac1{a+b}\Bigr);\ \Bigl(\frac1a+\frac1{a+b}+\frac1{a+2b}\Bigr);\ \etc\]
+the term corresponding to the index $=\frac12$ is sought, let $x=0$ and $\omega=\frac12$ be put in the expressions of the preceding
+section; we shall get $S=0$, and the term sought, corresponding to the index $\frac12$, will be
+\[\Sigma=\frac1a-\frac2{2a+b}+\frac1{a+b}-\frac2{2a+3b}+\frac1{a+2b}-\frac2{2a+5b}+\etc\]
+or, the terms being brought to greater uniformity, we shall have
+\[\tfrac12\Sigma=\frac1{2a}-\frac1{2a+b}+\frac1{2a+2b}-\frac1{2a+3b}+\frac1{2a+4b}-\etc\]
+and since in this series the signs $+$ and $-$ alternate, by taking the continued differences according to the method set out above,
+the value of $\frac12\Sigma$ will be expressed by a more convergent series.
+\page[845]{817}The series of the differences will be:
+\begin{gather*}
+\frac b{2a(2a+b)};\ \frac b{(2a+b)(2a+2b)};\ \frac b{(2a+2b)(2a+3b)};\ \etc\\
+\frac{2b^2}{2a(2a+b)(2a+2b)};\ \frac{2b^2}{(2a+b)(2a+2b)(2a+3b)};\ \etc\\
+\frac{6b^3}{2a(2a+b)(2a+2b)(2a+3b)};\ \etc\\
+\etc
+\end{gather*}
+From which it is concluded that:
+\begin{align*}
+\tfrac12\Sigma={}&\frac1{4a}+\frac{1b}{8a(2a+b)}+\frac{1\cdot2b^2}{16a(2a+b)(2a+2b)}\\
+&+\frac{1\cdot2\cdot3\,b^3}{32a(2a+b)(2a+2b)(2a+3b)}+\etc
+\end{align*}
+Hence, therefore, we shall have:
+\begin{align*}
+\Sigma={}&\frac1{2a}+\frac{\frac12\cdot b}{2a(2a+b)}+\frac{\frac12\cdot\frac22\,b^2}{2a(2a+b)(2a+2b)}\\
+&+\frac{\frac12\cdot\frac22\cdot\frac32\,b^3}{2a(2a+b)(2a+2b)(2a+3b)}+\etc
+\end{align*}
+which series converges very strongly, and gives the value of the term $\Sigma$ approximately with little labour.
+
+394. But if in general the infinitesimal terms of the series $A$, $B$, $C$, $D$, $E$, $\cdots$ vanish, and the term corresponding to
+the index $\omega$ is $=Z$, and its following ones, which correspond to the indices $\omega+1$, $\omega+2$, $\omega+3$, $\cdots$, are
+$Z^{\mathrm{I}}$, $Z^{\mathrm{II}}$, $Z^{\mathrm{III}}$, $Z^{\mathrm{IV}}$, $\cdots$: if in the formulas above (391) one puts \page[846]{818}$x=0$, so that $S=0$ and
+$X^{\mathrm{I}}=A$, $X^{\mathrm{II}}=B$, $X^{\mathrm{III}}=C$, $\cdots$, it will follow that, if a series of this kind is formed:
+\[\overset1A,\ \overset2{(A+B)},\ \overset3{(A+B+C)},\ \overset4{(A+B+C+D)},\ \etc\]
+and its term corresponding to the index $\omega$ is put $=\Sigma$, then
+\[\Sigma=(A-Z^{\mathrm{I}})+(B-Z^{\mathrm{II}})+(C-Z^{\mathrm{III}})+(D-Z^{\mathrm{IV}})+\etc\]
+from which expression any intermediate terms whatever can be determined. It will be enough, however, for carrying out the
+interpolation, to have investigated those terms which correspond to indices $\omega$ smaller than unity. For if the term $\Sigma$
+corresponding to any such index $\omega$ whatever has been found, and those which belong to the indices $\omega+1$, $\omega+2$,
+$\omega+3$, $\cdots$ are put $\Sigma^{\mathrm{I}}$, $\Sigma^{\mathrm{II}}$, $\Sigma^{\mathrm{III}}$, $\Sigma^{\mathrm{IV}}$, $\cdots$, we shall have
+\begin{align*}
+\Sigma^{\mathrm{I}}&=\Sigma+Z^{\mathrm{I}}\\
+\Sigma^{\mathrm{II}}&=\Sigma+Z^{\mathrm{I}}+Z^{\mathrm{II}}\\
+\Sigma^{\mathrm{III}}&=\Sigma+Z^{\mathrm{I}}+Z^{\mathrm{II}}+Z^{\mathrm{III}}\\
+&\quad\etc
+\end{align*}
+
+\exemplum{I}{To interpolate this series:}
+\[\overset11;\ \overset2{(1+\tfrac14)};\ \overset3{(1+\tfrac14+\tfrac19)};\ \overset4{(1+\tfrac14+\tfrac19+\tfrac1{16})};\ \etc\]
+
+Let $\Sigma$ be the term of this series corresponding to the index $\omega$; and since this series is formed from the summation of
+this one:
+\[1+\tfrac14+\tfrac19+\tfrac1{16}+\tfrac1{25}+\etc\]
+whose term corresponding to the index $\omega$ is $=\dfrac1{\omega^2}$, we shall have
+\page[847]{819}
+\begin{align*}
+\Sigma={}&+1+\frac14+\frac19+\frac1{16}+\etc\\
+&-\frac1{(1+\omega)^2}-\frac1{(2+\omega)^2}-\frac1{(3+\omega)^2}-\frac1{(4+\omega)^2}-\etc
+\end{align*}
+If, then, the term of the proposed series corresponding to the index $\frac12$ is sought, one must put $\omega=\frac12$, and we
+shall get:
+\[\Sigma=1-\tfrac49+\tfrac14-\tfrac4{25}+\tfrac19-\tfrac4{49}+\etc\ \text{or}\]
+\[\Sigma=4(\tfrac14-\tfrac19+\tfrac1{16}-\tfrac1{25}+\tfrac1{36}-\tfrac1{49}+\etc)\]
+Since, then, $1-\frac14+\frac19-\frac1{16}+\etc=\dfrac{\pi^2}{12}$, we shall have $\Sigma=4\Bigl(1-\dfrac{\pi^2}{12}\Bigr)=4-\frac13\pi^2$,
+which is the term corresponding to the index $\frac12$. Hence, therefore, there will correspond
+\[\begin{array}{lcccc}
+\text{to the indices}&\frac12&\frac32&\frac52&\etc\\[2pt]
+\text{the terms}&4-\frac13\pi^2;&\frac41+\frac49-\frac13\pi^2;&\frac41+\frac49+\frac4{25}-\frac13\pi^2;&\etc
+\end{array}\]
+
+\exemplum{II}{To interpolate this series:}
+\[\overset11;\ \overset2{(1+\tfrac19)};\ \overset3{(1+\tfrac19+\tfrac1{25})};\ \overset4{(1+\tfrac19+\tfrac1{25}+\tfrac1{49})}\ \etc\]
+
+Let $\Sigma$ be the term corresponding to any index $\omega$ whatever; and since this series is formed from the summation of this one:
+\[1+\tfrac19+\tfrac1{25}+\tfrac1{49}+\tfrac1{81}+\etc\]
+from which the term corresponding to the index $\omega$ is $Z=\dfrac1{(2\omega-1)^2}$, we shall have
+\[Z^{\mathrm{I}}=\frac1{(2\omega+1)^2};\ Z^{\mathrm{II}}=\frac1{(2\omega+3)^2};\ Z^{\mathrm{III}}=\frac1{(2\omega+5)^2}\ \etc\]
+\page[848]{820}Therefore we shall have:
+\begin{align*}
+\Sigma={}&1+\frac19+\frac1{25}+\frac1{49}+\etc\\
+&-\frac1{(1+2\omega)^2}-\frac1{(3+2\omega)^2}-\frac1{(5+2\omega)^2}-\frac1{(7+2\omega)^2}-\etc
+\end{align*}
+Let us put $\omega=\frac12$, so as to find the term of the proposed series corresponding to the index $=\frac12$, which will be:
+\[\Sigma=1-\frac14+\frac19-\frac1{16}+\frac1{25}-\frac1{36}+\etc=\frac{\pi^2}{12},\]
+from which the terms lying midway between any two given ones will be expressed in the following way. There will correspond
+\[\begin{array}{lccccc}
+\text{Ind.}&\frac12;&\frac32;&\frac52;&\frac72;&\etc\\[2pt]
+\text{Term.}&\dfrac{\pi^2}{12};&\dfrac14+\dfrac{\pi^2}{12};&\dfrac14+\dfrac1{16}+\dfrac{\pi^2}{12};&
+\dfrac14+\dfrac1{16}+\dfrac1{36}+\dfrac{\pi^2}{12};&\etc
+\end{array}\]
+
+\exemplum{III}{To interpolate this series:}
+\[\overset11;\ \overset2{\Bigl(1+\frac1{2^n}\Bigr)};\ \overset3{\Bigl(1+\frac1{2^n}+\frac1{3^n}\Bigr)};\
+\overset4{\Bigl(1+\frac1{2^n}+\frac1{3^n}+\frac1{4^n}\Bigr)};\ \etc\]
+
+Let, as before, $\Sigma$ be the term corresponding to the index $\omega$; we shall have
+\[Z=\frac1{\omega^n};\ \text{and}\ Z^{\mathrm{I}}=\frac1{(1+\omega)^n};\ Z^{\mathrm{II}}=\frac1{(2+\omega)^n};\ Z^{\mathrm{III}}=\frac1{(3+\omega)^n}\ \etc\]
+and hence we shall have:
+\begin{align*}
+\Sigma={}&1+\frac1{2^n}+\frac1{3^n}+\frac1{4^n}+\etc\\
+&-\frac1{(1+\omega)^n}-\frac1{(2+\omega)^n}-\frac1{(3+\omega)^n}-\frac1{(4+\omega)^n}-\etc
+\end{align*}
+\page[849]{821}If, therefore, the term corresponding to the index $\frac12$ is desired, it will be
+\[=1-\frac{2^n}{3^n}+\frac1{2^n}-\frac{2^n}{5^n}+\frac1{3^n}-\frac{2^n}{7^n}+\etc\]
+\[\text{or}=2^n\Bigl(\frac1{2^n}-\frac1{3^n}+\frac1{4^n}-\frac1{5^n}+\frac1{6^n}-\frac1{7^n}+\etc\Bigr)\]
+Therefore, if one puts:
+\[\mathfrak N=1-\frac1{2^n}+\frac1{3^n}-\frac1{4^n}+\frac1{5^n}-\frac1{6^n}+\etc\]
+the term of the proposed series which corresponds to the index $\frac12$ will be $=2^n(1-\mathfrak N)$; and hence there will
+correspond
+\[\begin{array}{lccc}
+\text{Ind.}&\frac12;&\frac32;&\frac52\\[2pt]
+\text{Term.}&2^n-2^n\mathfrak N;&2^n+\dfrac{2^n}{3^n}-2^n\mathfrak N;&2^n+\dfrac{2^n}{3^n}+\dfrac{2^n}{5^n}-2^n\mathfrak N;\ \etc
+\end{array}\]
+
+\exemplum{IV}{To interpolate this series:}
+\[\overset11;\ \overset2{\Bigl(1+\frac1{3^n}\Bigr)};\ \overset3{\Bigl(1+\frac1{3^n}+\frac1{5^n}\Bigr)};\
+\overset4{\Bigl(1+\frac1{3^n}+\frac1{5^n}+\frac1{7^n}\Bigr)};\ \etc\]
+
+Let $\Sigma$ be the term which corresponds to any index $\omega$ whatever; and since $Z=\dfrac1{(2\omega-1)^n}$, we shall have:
+\[Z^{\mathrm{I}}=\frac1{(2\omega+1)^n};\ Z^{\mathrm{II}}=\frac1{(2\omega+3)^n};\ Z^{\mathrm{III}}=\frac1{(2\omega+5)^n};\ \etc\]
+and
+\begin{align*}
+\Sigma={}&1+\frac1{3^n}+\frac1{5^n}+\frac1{7^n}+\etc\\
+&-\frac1{(1+2\omega)^n}-\frac1{(3+2\omega)^n}-\frac1{(5+2\omega)^n}-\frac1{(7+2\omega)^n}-\etc
+\end{align*}
+\page[850]{822}Let $\omega=\frac12$ be put, and there will result the term corresponding to the index $\frac12$
+\[=1-\frac1{2^n}+\frac1{3^n}-\frac1{4^n}+\frac1{5^n}-\frac1{6^n}+\etc=\mathfrak N,\]
+from which, further, the remaining terms midway between two given ones will be
+\[\begin{array}{lcccc}
+\text{Indices:}&\frac12;&\frac32;&\frac52;&\etc\\[2pt]
+\text{Terms:}&\mathfrak N;&\dfrac1{2^n}+\mathfrak N;&\dfrac1{2^n}+\dfrac1{4^n}+\mathfrak N;&\etc
+\end{array}\]
+
+395. Let us now put that the infinitesimal terms of the series $A$, $B$, $C$, $D$, $E$, $\cdots$, from whose summation the series to be
+interpolated is formed, do not vanish, but are so constituted that their differences vanish; and let $X$ be the term of this series
+corresponding to the index $x$, and $Z$ the term corresponding to the exponent $x+\omega$; and further let $X^{\mathrm{I}}$, $X^{\mathrm{II}}$, $X^{\mathrm{III}}$,
+$X^{\mathrm{IV}}$, $\cdots$ be the terms following $X$, and $Z^{\mathrm{I}}$, $Z^{\mathrm{II}}$, $Z^{\mathrm{III}}$, $\cdots$ the terms following $Z$. This being put, let this series to
+be interpolated be proposed:
+\[\overset1A;\ \overset2{(A+B)};\ \overset3{(A+B+C)};\ \overset4{(A+B+C+D)};\ \etc\]
+whose term corresponding to the index $x$ is $=S$, but whose term corresponding to the index $x+\omega$ is $=\Sigma$; then, from what
+was set out in the preceding chapter, we shall have:
+\begin{align*}
+\Sigma=S&+X^{\mathrm{I}}+X^{\mathrm{II}}+X^{\mathrm{III}}+\etc\\
+&-Z^{\mathrm{I}}-Z^{\mathrm{II}}-Z^{\mathrm{III}}-\etc\\
+&+\omega X^{\mathrm{I}}+\omega\left\{\begin{aligned}&X^{\mathrm{II}}+X^{\mathrm{III}}+X^{\mathrm{IV}}+\etc\\-&X^{\mathrm{I}}-X^{\mathrm{II}}-X^{\mathrm{III}}-\etc\end{aligned}\right\}
+\end{align*}
+\page[851]{823}But since, as before, it is enough to have investigated the terms corresponding to indices smaller than unity, let us
+put $x=0$, so that $S=0$, $X^{\mathrm{I}}=A$, $X^{\mathrm{II}}=B$, $\cdots$, and the term corresponding to the index $\omega$ will be:
+\begin{align*}
+\Sigma={}&(A-Z^{\mathrm{I}})+(B-Z^{\mathrm{II}})+(C-Z^{\mathrm{III}})+(D-Z^{\mathrm{IV}})\ \etc\\
+&+\omega A+\omega[(B-A)+(C-B)+(D-C)+(E-D)+\etc]
+\end{align*}
+Or, if we wish to express these differences in the way adopted above, by which $\Delta A=B-A$; $\Delta B=C-B$; $\cdots$, we shall have:
+\begin{align*}
+\Sigma={}&(A-Z^{\mathrm{I}})+(B-Z^{\mathrm{II}})+(C-Z^{\mathrm{III}})+(D-Z^{\mathrm{IV}})+\etc\\
+&+\omega(A+\Delta A+\Delta B+\Delta C+\Delta D+\etc)
+\end{align*}
+
+396.\note{The print numbers this section 395 again; the next is 397.} But if the infinitesimal terms of the series $A$, $B$, $C$, $D$,
+$E$, $\cdots$, from whose summation the series to be interpolated is formed, neither vanish themselves nor have vanishing first
+differences, then more series will have to be added to express the value of $\Sigma$, namely until one arrives at vanishing
+differences of the infinitesimal terms. For let, as before, the term of the series $A$, $B$, $C$, $D$, $E$, $\cdots$ corresponding to
+the index $x$ be $=X$, and the terms following it $X^{\mathrm{I}}$, $X^{\mathrm{II}}$, $X^{\mathrm{III}}$, $\cdots$; and to the index $x+\omega$ let the term $Z$
+correspond, followed by $Z^{\mathrm{I}}$, $Z^{\mathrm{II}}$, $\cdots$; and let this series be proposed:
+\[\overset1A;\ \overset2{(A+B)};\ \overset3{(A+B+C)};\ \overset4{(A+B+C+D)};\ \etc\]
+whose term corresponding to the index $x$ is
+\[S=A+B+C+D+\cdots+X\]
+\page[852]{824}while to the index $x+\omega$ the term $\Sigma$ corresponds; so that
+\[\begin{array}{c|l}
+\text{to the indices}&\text{there correspond the terms}\\
+x+\omega+1&\Sigma^{\mathrm{I}}=\Sigma+Z^{\mathrm{I}}\\
+x+\omega+2&\Sigma^{\mathrm{II}}=\Sigma+Z^{\mathrm{I}}+Z^{\mathrm{II}}\\
+x+\omega+3&\Sigma^{\mathrm{III}}=\Sigma+Z^{\mathrm{I}}+Z^{\mathrm{II}}+Z^{\mathrm{III}}\\
+\etc&\qquad\etc
+\end{array}\]
+If now the differences of the terms are expressed so that
+\begin{align*}
+&\Delta X^{\mathrm{I}}=X^{\mathrm{II}}-X^{\mathrm{I}};\ \Delta X^{\mathrm{II}}=X^{\mathrm{III}}-X^{\mathrm{II}};\ \Delta X^{\mathrm{III}}=X^{\mathrm{IV}}-X^{\mathrm{III}};\ \etc\\
+&\Delta^2X^{\mathrm{I}}=\Delta X^{\mathrm{II}}-\Delta X^{\mathrm{I}};\ \Delta^2X^{\mathrm{II}}=\Delta X^{\mathrm{III}}-\Delta X^{\mathrm{II}};\ \Delta^2X^{\mathrm{III}}=\Delta X^{\mathrm{IV}}-\Delta X^{\mathrm{III}};\ \etc\\
+&\Delta^3X^{\mathrm{I}}=\Delta^2X^{\mathrm{II}}-\Delta^2X^{\mathrm{I}};\ \Delta^3X^{\mathrm{II}}=\Delta^2X^{\mathrm{III}}-\Delta^2X^{\mathrm{II}};\ \etc
+\end{align*}
+then by §.~377 the term $\Sigma$ will be expressed in the following way:
+\begin{align*}
+\Sigma=S&+X^{\mathrm{I}}+X^{\mathrm{II}}+X^{\mathrm{III}}+X^{\mathrm{IV}}+\etc\\
+&-Z^{\mathrm{I}}-Z^{\mathrm{II}}-Z^{\mathrm{III}}-Z^{\mathrm{IV}}-\etc\\
+&+\omega[X^{\mathrm{I}}+\Delta X^{\mathrm{I}}+\Delta X^{\mathrm{II}}+\Delta X^{\mathrm{III}}+\Delta X^{\mathrm{IV}}+\etc]\\
+&+\frac{\omega(\omega-1)}{1\cdot2}[\Delta X^{\mathrm{I}}+\Delta^2X^{\mathrm{I}}+\Delta^2X^{\mathrm{II}}+\Delta^2X^{\mathrm{III}}+\Delta^2X^{\mathrm{IV}}+\etc]\\
+&+\frac{\omega(\omega-1)(\omega-2)}{1\cdot2\cdot3}[\Delta^2X^{\mathrm{I}}+\Delta^3X^{\mathrm{I}}+\Delta^3X^{\mathrm{II}}+\Delta^3X^{\mathrm{III}}+\Delta^3X^{\mathrm{IV}}+\etc]\\
+&\qquad\etc
+\end{align*}
+
+397. It is enough, as we have already noted, to have added as many series of this kind as are needed to arrive at vanishing
+differences of the infinitesimal terms; for if we wish to continue these series too without end, or at least until the differences
+of the finite terms vanish, then because
+\page[853]{825}
+\[Z^{\mathrm{I}}=X^{\mathrm{I}}+\omega\Delta X^{\mathrm{I}}+\frac{\omega(\omega-1)}{1\cdot2}\Delta^2X^{\mathrm{I}}+\frac{\omega(\omega-1)(\omega-2)}{1\cdot2\cdot3}\Delta^3X^{\mathrm{I}}+\etc\]
+the whole expression found will be contracted into this:
+\[\Sigma=S+\omega X^{\mathrm{I}}+\frac{\omega(\omega-1)}{1\cdot2}\Delta X^{\mathrm{I}}+\frac{\omega(\omega-1)(\omega-2)}{1\cdot2\cdot3}\Delta^2X^{\mathrm{I}}+\etc\]
+which involves the summatory term of the series $A+B+C+D+\etc$; but if this were known, interpolation would have no difficulty.
+Meanwhile, however, this formula too may be used, since, whenever it breaks off, it exhibits any term to be interpolated expressed
+finitely and algebraically; but if it goes on without end, it is generally better to use the former formula, in which account is
+taken of the infinitesimal terms. This one, however, if one puts $x=0$, so that $\Sigma$ denotes the term corresponding to the index
+$\omega$, takes this form, because $S=0$:
+\begin{align*}
+\Sigma={}&+A+B+C+D+\etc\\
+&-Z^{\mathrm{I}}-Z^{\mathrm{II}}-Z^{\mathrm{III}}-Z^{\mathrm{IV}}-\etc\\
+&+\omega[A+\Delta A+\Delta B+\Delta C+\Delta D+\etc]\\
+&+\frac{\omega(\omega-1)}{1\cdot2}[\Delta A+\Delta^2A+\Delta^2B+\Delta^2C+\Delta^2D+\etc]\\
+&+\frac{\omega(\omega-1)(\omega-2)}{1\cdot2\cdot3}[\Delta^2A+\Delta^3A+\Delta^3B+\Delta^3C+\Delta^3D+\etc]\\
+&\qquad\etc
+\end{align*}
+\page[854]{826}Or, if for brevity's sake one puts:
+\[\omega=\alpha;\ \frac{\omega(\omega-1)}{1\cdot2}=\beta;\ \frac{\omega(\omega-1)(\omega-2)}{1\cdot2\cdot3}=\gamma;\ \etc\]
+we shall have:
+\begin{align*}
+\Sigma={}&\alpha A+\beta\Delta A+\gamma\Delta^2A+\delta\Delta^3A+\etc\\
+&+A+\alpha\Delta A+\beta\Delta^2A+\gamma\Delta^3A+\etc-Z^{\mathrm{I}}\\
+&+B+\alpha\Delta B+\beta\Delta^2B+\gamma\Delta^3B+\etc-Z^{\mathrm{II}}\\
+&+C+\alpha\Delta C+\beta\Delta^2C+\gamma\Delta^3C+\etc-Z^{\mathrm{III}}\\
+&\qquad\etc
+\end{align*}
+the number of which horizontal series goes on without end, but each of them consists of a finite number of terms.
+
+\begin{center}\textsc{Example.}\\[2pt]\textit{To interpolate this series:}\end{center}
+\[\overset1{\tfrac12};\ \overset2{\tfrac12+\tfrac23};\ \overset3{\tfrac12+\tfrac23+\tfrac34};\
+\overset4{\tfrac12+\tfrac23+\tfrac34+\tfrac45};\ \etc\]
+
+Let the term of this series corresponding to the index $\omega$ be $=\Sigma$; and since it arises from the summation of this series:
+\[\frac12,\ \frac23,\ \frac34,\ \frac45\ \etc,\ \text{we shall have}\ Z=\frac\omega{\omega+1};\]
+and since the infinitesimal terms already have vanishing first differences, only the first differences are to be taken, which will
+be:
+\[\text{because}\ A=\frac12;\ B=\frac23;\ C=\frac34;\ D=\frac45;\ \etc\]
+\[\Delta A=\frac1{2\cdot3};\ \Delta B=\frac1{3\cdot4};\ \Delta C=\frac1{4\cdot5};\ \etc\]
+\page[855]{827}Hence, therefore, we shall have:
+\begin{align*}
+\Sigma={}&\frac\omega2+\frac12+\frac23+\frac34+\frac45+\etc\\
+&+\frac\omega{2\cdot3}+\frac\omega{3\cdot4}+\frac\omega{4\cdot5}+\frac\omega{5\cdot6}+\etc\\
+&-\frac{(\omega+1)}{\omega+2}-\frac{(\omega+2)}{\omega+3}-\frac{(\omega+3)}{\omega+4}-\frac{(\omega+4)}{\omega+5}-\etc
+\end{align*}
+or, because $\dfrac\omega2+\dfrac\omega{2\cdot3}+\dfrac\omega{3\cdot4}+\dfrac\omega{4\cdot5}+\etc=\omega$, we shall have
+\begin{align*}
+\Sigma={}&\omega+\frac12+\frac23+\frac34+\frac45+\etc\\
+&-\frac{(\omega+1)}{\omega+2}-\frac{(\omega+2)}{\omega+3}-\frac{(\omega+3)}{\omega+4}-\frac{(\omega+4)}{\omega+5}-\etc
+\end{align*}
+If, then, the term corresponding to the index $\frac12$ is sought, it will be
+\begin{align*}
+\Sigma&=\frac12+\frac12-\frac35+\frac23-\frac57+\frac34-\frac79+\frac45-\frac9{11}+\etc\\
+\text{or}\ \Sigma&=\frac12-\frac1{2\cdot5}-\frac1{3\cdot7}-\frac1{4\cdot9}-\frac1{5\cdot11}-\frac1{6\cdot13}-\etc\\
+\text{and so}\ \tfrac12\Sigma&=\frac14-\frac1{4\cdot5}-\frac1{6\cdot7}-\frac1{8\cdot9}-\frac1{10\cdot11}-\frac1{12\cdot13}-\etc\\
+\text{or}\ \tfrac12\Sigma&=\frac14-\frac14-\frac16-\frac18-\frac1{10}-\frac1{12}-\etc\\
+&\qquad+\frac15+\frac17+\frac19+\frac1{11}+\frac1{13}+\etc
+\end{align*}
+\page[856]{828}Therefore, since $1-\dfrac12+\dfrac13-\dfrac14+\dfrac15-\dfrac16+\etc=\ln 2$, we shall have
+$\frac12\Sigma=\ln 2-1+\dfrac12-\dfrac13+\dfrac14-\etc=\ln 2-\dfrac7{12}$,\note{The ``$\cdots$'' after $\frac14$ is out of place: the
+four terms alone make $-\frac7{12}$, and the result is right.} and so $\Sigma=2\ln 2-\dfrac76$.
+
+398. Let us now go on to the interpolation of series whose terms are made up of factors, and let this most general series be proposed:
+\[\overset1A;\ \overset2{AB};\ \overset3{ABC};\ \overset4{ABCD};\ \overset5{ABCDE};\ \etc\]
+whose term corresponding to the index $\omega$ is $=\Sigma$. Then $\ln\Sigma$ will be the term corresponding to the index $\omega$ in
+this series:
+\[\overset1{\ln A};\ \overset2{(\ln A+\ln B)};\ \overset3{(\ln A+\ln B+\ln C)};\ \overset4{(\ln A+\ln B+\ln C+\ln D)}\ \etc\]
+If, then, we put that the infinitesimal terms of this series vanish, and that the term of the series $A$, $B$, $C$, $D$, $E$, $\cdots$\
+corresponding to the index $\omega$ is $Z$, and its following ones, corresponding to the indices $\omega+1$, $\omega+2$,
+$\omega+3$, $\cdots$, are $Z^{\mathrm{I}}$, $Z^{\mathrm{II}}$, $Z^{\mathrm{III}}$, $Z^{\mathrm{IV}}$, $\cdots$, we shall have, from what was demonstrated above:
+\[\ln\Sigma=\begin{aligned}&+\ln A+\ln B+\ln C+\ln D+\etc\\&-\ln Z^{\mathrm{I}}-\ln Z^{\mathrm{II}}-\ln Z^{\mathrm{III}}-\ln Z^{\mathrm{IV}}-\etc\end{aligned}\]
+Hence, then, passing to the numbers, we shall have:
+\[\Sigma=\frac A{Z^{\mathrm{I}}}\cdot\frac B{Z^{\mathrm{II}}}\cdot\frac C{Z^{\mathrm{III}}}\cdot\frac D{Z^{\mathrm{IV}}}\cdot\etc\]
+\page[857]{829}399. But if the logarithms of the infinitesimal terms of the series $A$, $B$, $C$, $D$, $\cdots$ do not vanish, but have
+vanishing differences, we shall have, as we saw:
+\begin{align*}
+\ln\Sigma={}&+\ln A+\ln B+\ln C+\etc\\
+&-\ln Z^{\mathrm{I}}-\ln Z^{\mathrm{II}}-\ln Z^{\mathrm{III}}-\etc\\
+&+\omega\ln A+\omega\Bigl(\ln\frac BA+\ln\frac CB+\ln\frac DC+\etc\Bigr)
+\end{align*}
+and hence, passing from the logarithms to the numbers, we shall get
+\[\Sigma=A^\omega\cdot\frac{A^{1-\omega}B^\omega}{Z^{\mathrm{I}}}\cdot\frac{B^{1-\omega}C^\omega}{Z^{\mathrm{II}}}\cdot\frac{C^{1-\omega}D^\omega}{Z^{\mathrm{III}}}
+\cdot\frac{D^{1-\omega}E^\omega}{Z^{\mathrm{IV}}}\cdot\etc\]
+But if only the second differences of those infinitesimal logarithms vanish, we shall have:
+\begin{align*}
+\ln\Sigma={}&\ln A+\ln B+\ln C+\ln D+\etc\\
+&-\ln Z^{\mathrm{I}}-\ln Z^{\mathrm{II}}-\ln Z^{\mathrm{III}}-\ln Z^{\mathrm{IV}}-\etc\\
+&+\omega\Bigl(\ln A+\ln\frac BA+\ln\frac CB+\ln\frac DC+\ln\frac ED+\etc\Bigr)\\
+&+\frac{\omega(\omega-1)}{1\cdot2}\Bigl(\ln\frac BA+\ln\frac{AC}{B^2}+\ln\frac{BD}{C^2}+\ln\frac{CE}{D^2}+
+\ln\frac{DF}{E^2}+\etc\Bigr)
+\end{align*}
+From these, therefore, one will obtain:
+\[\Sigma=A^{\frac{\omega(3-\omega)}2}\cdot B^{\frac{\omega(\omega-1)}{1\cdot2}}\cdot\]
+\[\frac{A^{\frac{(\omega-1)(\omega-2)}{1\cdot2}}B^{\omega(2-\omega)}C^{\frac{\omega(\omega-1)}{1\cdot2}}}{Z^{\mathrm{I}}}\cdot
+\frac{B^{\frac{(\omega-1)(\omega-2)}{1\cdot2}}C^{\omega(2-\omega)}D^{\frac{\omega(\omega-1)}{1\cdot2}}}{Z^{\mathrm{II}}}\ \etc\]
+\page[858]{830}which, if $\omega<1$, will be expressed more conveniently thus:
+\[\Sigma=\frac{A^{\frac{\omega(3-\omega)}{1\cdot2}}}{B^{\frac{\omega(1-\omega)}{1\cdot2}}}\cdot
+\frac{A^{\frac{(1-\omega)(2-\omega)}{1\cdot2}}B^{\omega(2-\omega)}}{C^{\frac{\omega(1-\omega)}{1\cdot2}}Z^{\mathrm{I}}}\cdot
+\frac{B^{\frac{(1-\omega)(2-\omega)}{1\cdot2}}C^{\omega(2-\omega)}}{D^{\frac{\omega(1-\omega)}{1\cdot2}}Z^{\mathrm{II}}}\cdot\etc\]
+
+400. Let us apply this interpolation to this series:
+\[\overset1{\frac ab};\ \overset2{\frac{a(a+c)}{b(b+c)}};\ \overset3{\frac{a(a+c)(a+2c)}{b(b+c)(b+2c)}};\
+\overset4{\frac{a(a+c)(a+2c)(a+3c)}{b(b+c)(b+2c)(b+3c)}};\ \etc\]
+whose factors are taken from this series:
+\[\overset1{\frac ab};\ \overset2{\frac{a+c}{b+c}};\ \overset3{\frac{a+2c}{b+2c}};\ \overset4{\frac{a+3c}{b+3c}};\ \etc\]
+the logarithms of whose infinitesimal terms are $=0$. We shall therefore have
+\[Z=\frac{a-c+c\omega}{b-c+c\omega};\ Z^{\mathrm{I}}=\frac{a+c\omega}{b+c\omega};\ \etc\]
+Hence, if the term of that series corresponding to the index $\omega$ is put $=\Sigma$, we shall have, by §.~398:
+\[\Sigma=\frac{a(b+c\omega)}{b(a+c\omega)}\cdot\frac{(a+c)(b+c+c\omega)}{(b+c)(a+c+c\omega)}\cdot
+\frac{(a+2c)(b+2c+c\omega)}{(b+2c)(a+2c+c\omega)}\cdot\etc\]
+Therefore, if the term corresponding to the index $\frac12$ is desired, on making $\omega=\frac12$ we shall have:
+\[\Sigma=\frac{a(2b+c)}{b(2a+c)}\cdot\frac{(a+c)(2b+3c)}{(b+c)(2a+3c)}\cdot\frac{(a+2c)(2b+5c)}{(b+2c)(2a+5c)}\cdot\etc\]
+
+\page[859]{831}\begin{center}\textsc{Example.}\\[2pt]\textit{To interpolate this series:}\end{center}
+\[\overset1{\frac12};\ \overset2{\frac{1\cdot3}{2\cdot4}};\ \overset3{\frac{1\cdot3\cdot5}{2\cdot4\cdot6}};\
+\overset4{\frac{1\cdot3\cdot5\cdot7}{2\cdot4\cdot6\cdot8}};\
+\overset5{\frac{1\cdot3\cdot5\cdot7\cdot9}{2\cdot4\cdot6\cdot8\cdot10}};\ \etc\]
+
+Since here $a=1$, $b=2$ and $c=2$, if the term corresponding to any index $\omega$ whatever is $=\Sigma$, we shall have
+\[\Sigma=\frac{1(2+2\omega)}{2(1+2\omega)}\cdot\frac{3(4+2\omega)}{4(3+2\omega)}\cdot\frac{5(6+2\omega)}{6(5+2\omega)}\cdot
+\frac{7(8+2\omega)}{8(7+2\omega)}\cdot\etc\]
+Hence, if the terms which correspond to the indices $\omega+1$, $\omega+2$, $\omega+3$, $\cdots$ are put $\Sigma^{\mathrm{I}}$, $\Sigma^{\mathrm{II}}$,
+$\Sigma^{\mathrm{III}}$, $\cdots$, we shall have:
+\begin{align*}
+\Sigma^{\mathrm{I}}&=\frac{1+2\omega}{2+2\omega}\cdot\Sigma\\
+\Sigma^{\mathrm{II}}&=\frac{1+2\omega}{2+2\omega}\cdot\frac{3+2\omega}{4+2\omega}\cdot\Sigma\\
+\Sigma^{\mathrm{III}}&=\frac{1+2\omega}{2+2\omega}\cdot\frac{3+2\omega}{4+2\omega}\cdot\frac{5+2\omega}{6+2\omega}\cdot\Sigma\\
+&\quad\etc
+\end{align*}
+If, therefore, the term corresponding to the index $\frac12$ is desired, on making $\omega=\frac12$ we shall have:
+\[\Sigma=\frac{1\cdot3}{2\cdot2}\cdot\frac{3\cdot5}{4\cdot4}\cdot\frac{5\cdot7}{6\cdot6}\cdot\frac{7\cdot9}{8\cdot8}\cdot
+\frac{9\cdot11}{10\cdot10}\cdot\etc\]
+But, putting $\pi=$ the half-circumference of the circle whose radius is $=1$, we have shown above that:
+\[\pi=2\cdot\frac{2\cdot2}{1\cdot3}\cdot\frac{4\cdot4}{3\cdot5}\cdot\frac{6\cdot6}{5\cdot7}\cdot\frac{8\cdot8}{7\cdot9}\cdot\etc\]
+\page[860]{832}For this reason the intermediate terms for the indices $\frac12$, $\frac32$, $\frac52$, $\cdots$ can be expressed by
+the periphery of the circle, in this way:
+\[\begin{array}{lcccc}
+\text{Indices:}&\frac12&\frac32&\frac52&\frac72\\[2pt]
+\text{Terms:}&\dfrac2\pi;&\dfrac23\cdot\dfrac2\pi;&\dfrac{2\cdot4}{3\cdot5}\cdot\dfrac2\pi;&
+\dfrac{2\cdot4\cdot6}{3\cdot5\cdot7}\cdot\dfrac2\pi\ \etc
+\end{array}\]
+This same interpolation \textit{Wallis} found in his Arithmetic of Infinites.
+
+401. Let us now consider this series:
+\[\overset1a;\ \overset2{a(a+b)};\ \overset3{a(a+b)(a+2b)};\ \overset4{a(a+b)(a+2b)(a+3b)};\ \etc\]
+whose factors make up this arithmetic progression: $a$, $(a+b)$, $(a+2b)$, $(a+3b)$, $(a+4b)$, $\cdots$; and its infinitesimal terms
+are so constituted that the differences of their logarithms vanish. Since, then, $Z=a-b+b\omega$, and
+\[Z^{\mathrm{I}}=a+b\omega;\ Z^{\mathrm{II}}=a+b+b\omega;\ Z^{\mathrm{III}}=a+2b+b\omega;\ \etc\]
+if $\Sigma$ denotes the term of the proposed series whose index is $=\omega$, we shall have:
+\[\Sigma=a^\omega\cdot\frac{a^{1-\omega}(a+b)^\omega}{a+b\omega}\cdot\frac{(a+b)^{1-\omega}(a+2b)^\omega}{a+b+b\omega}\cdot
+\frac{(a+2b)^{1-\omega}(a+3b)^\omega}{a+2b+b\omega}\cdot\etc\]
+And when this value has been found, if $\omega$ denotes any fractional number smaller than unity, the following terms, corresponding
+to the indices $1+\omega$, $2+\omega$, $3+\omega$, $\cdots$, will be determined so that
+\page[861]{833}
+\begin{align*}
+\Sigma^{\mathrm{I}}&=(a+b\omega)\,\Sigma\\
+\Sigma^{\mathrm{II}}&=(a+b\omega)(a+b+b\omega)\,\Sigma\\
+\Sigma^{\mathrm{III}}&=(a+b\omega)(a+b+b\omega)(a+2b+b\omega)\,\Sigma\\
+&\quad\etc
+\end{align*}
+Therefore, if the term corresponding to the index $\frac12$ is desired, on making $\omega=\frac12$ we shall have:
+\[\Sigma=a^{\frac12}\cdot\frac{a^{\frac12}(a+b)^{\frac12}}{a+\frac12b}\cdot\frac{(a+b)^{\frac12}(a+2b)^{\frac12}}{a+\frac32b}\cdot
+\frac{(a+2b)^{\frac12}(a+3b)^{\frac12}}{a+\frac52b}\cdot\etc\]
+and so, taking the squares:
+\[\Sigma^2=a\cdot\frac{a(a+b)}{(a+\frac12b)(a+\frac12b)}\cdot\frac{(a+b)(a+2b)}{(a+\frac32b)(a+\frac32b)}\cdot
+\frac{(a+2b)(a+3b)}{(a+\frac52b)(a+\frac52b)}\cdot\etc\]
+
+402. In the series which we treated above:
+\[\overset1{\frac fg};\ \overset2{\frac{f(f+h)}{g(g+h)}};\ \overset3{\frac{f(f+h)(f+2h)}{g(g+h)(g+2h)}};\
+\overset4{\frac{f(f+h)(f+2h)(f+3h)}{g(g+h)(g+2h)(g+3h)}};\ \etc\]
+let the term corresponding to the index $\frac12$ be put $=\Theta$; we shall have:
+\[\Theta=\frac{f(g+\frac12h)}{g(f+\frac12h)}\cdot\frac{(f+h)(g+\frac32h)}{(g+h)(f+\frac32h)}\cdot
+\frac{(f+2h)(g+\frac52h)}{(g+2h)(f+\frac52h)}\cdot\etc\]
+let us now set $f=a$; $g=a+\frac12b$; and $h=b$; we shall have:
+\[\Theta=\frac{a(a+b)}{(a+\frac12b)(a+\frac12b)}\cdot\frac{(a+b)(a+2b)}{(a+\frac32b)(a+\frac32b)}\cdot\etc\]
+and so we get $\Sigma^2=a\Theta$, and $\Sigma=\sqrt{a\Theta}$. Consequently, if of this series:
+\[\overset1a;\ \overset2{a(a+b)};\ \overset3{a(a+b)(a+2b)};\ \overset4{a(a+b)(a+2b)(a+3b)};\ \etc\]
+\page[862]{834}the term corresponding to the index $\frac12$ is set $=\Sigma$, and of this series:
+\[\overset1{\frac a{a+\frac12b}};\ \overset2{\frac{a(a+b)}{(a+\frac12b)(a+\frac32b)}};\
+\overset3{\frac{a(a+b)(a+2b)}{(a+\frac12b)(a+\frac32b)(a+\frac52b)}};\ \etc\]
+the term corresponding to the index $\frac12$ is put $=\Theta$, then $\Sigma=\sqrt{a\Theta}$.
+
+Since, then, here the term corresponding to the index $\frac12$ of the series of the numerators alone is $=\Sigma$, if in the series
+of the denominators the term corresponding to the index $\frac12$ is put $=\Lambda$, we shall have $\Theta=\dfrac\Sigma\Lambda$; but
+$\Theta=\dfrac{\Sigma^2}a$, whence we get $\Sigma=\dfrac a\Lambda$, or $\Sigma\Lambda=a$; and by these theorems the interpolation of
+series of this kind is illustrated in no small degree.
+
+\exemplum{I}{Let this series be proposed for interpolation:}
+\[1,\ 1\cdot2,\ 1\cdot2\cdot3,\ 1\cdot2\cdot3\cdot4,\ \etc\]
+
+Since here $a=1$ and $b=1$, if the term corresponding to the index $\omega$ is put $=\Sigma$, we shall have:
+\[\Sigma=\frac{1^{1-\omega}\cdot2^\omega}{1+\omega}\cdot\frac{2^{1-\omega}\cdot3^\omega}{2+\omega}\cdot
+\frac{3^{1-\omega}\cdot4^\omega}{3+\omega}\cdot\frac{4^{1-\omega}\cdot5^\omega}{4+\omega}\ \etc\]
+Here a fraction smaller than unity can always be taken for $\omega$; for nevertheless the interpolation will be extended through the
+whole series. For if the terms corresponding to the indices $1+\omega$, $2+\omega$, $3+\omega$, $\cdots$ are put $\Sigma^{\mathrm{I}}$, $\Sigma^{\mathrm{II}}$,
+$\Sigma^{\mathrm{III}}$, $\cdots$, \page[863]{835}we shall have:
+\begin{align*}
+\Sigma^{\mathrm{I}}&=(1+\omega)\,\Sigma\\
+\Sigma^{\mathrm{II}}&=(1+\omega)(2+\omega)\,\Sigma\\
+\Sigma^{\mathrm{III}}&=(1+\omega)(2+\omega)(3+\omega)\,\Sigma\\
+&\quad\etc
+\end{align*}
+The term of the proposed series corresponding to the index $\frac12$ will therefore be:
+\[\Sigma=\frac{1^{\frac12}\cdot2^{\frac12}}{\frac32}\cdot\frac{2^{\frac12}\cdot3^{\frac12}}{\frac52}\cdot
+\frac{3^{\frac12}\cdot4^{\frac12}}{\frac72}\cdot\etc\ \text{or}\]
+\[\Sigma^2=\frac{2\cdot4}{3\cdot3}\cdot\frac{4\cdot6}{5\cdot5}\cdot\frac{6\cdot8}{7\cdot7}\cdot\frac{8\cdot10}{9\cdot9}\cdot\etc\]
+Whence, since $\pi=2\cdot\dfrac{2\cdot2}{1\cdot3}\cdot\dfrac{4\cdot4}{3\cdot5}\cdot\dfrac{6\cdot6}{5\cdot7}\cdot\etc$, we shall have
+$\Sigma^2=\dfrac\pi4$ and $\Sigma=\dfrac{\sqrt\pi}2$; and hence there will correspond
+\[\begin{array}{lcccc}
+\text{to the indices:}&\frac12&\frac32&\frac52&\frac72\\[2pt]
+\text{the terms:}&\dfrac{\sqrt\pi}2;&\dfrac32\cdot\dfrac{\sqrt\pi}2;&\dfrac{3\cdot5}{2\cdot2}\cdot\dfrac{\sqrt\pi}2;&
+\dfrac{3\cdot5\cdot7}{2\cdot2\cdot2}\cdot\dfrac{\sqrt\pi}2;\ \etc
+\end{array}\]
+
+\exemplum{II}{Let this series be proposed for interpolation:}
+\[\overset11;\ \overset2{1\cdot3};\ \overset3{1\cdot3\cdot5};\ \overset4{1\cdot3\cdot5\cdot7};\ \etc\]
+
+Since here $a=1$; $b=2$; if the term corresponding to the index $\omega$ is put $=\Sigma$, we shall have:
+\[\Sigma=\frac{1^{1-\omega}\cdot3^\omega}{1+2\omega}\cdot\frac{3^{1-\omega}\cdot5^\omega}{3+2\omega}\cdot
+\frac{5^{1-\omega}\cdot7^\omega}{5+2\omega}\cdot\etc\]
+\page[864]{836}and the terms following in order will be constituted thus:
+\begin{align*}
+\Sigma^{\mathrm{I}}&=(1+2\omega)\,\Sigma\\
+\Sigma^{\mathrm{II}}&=(1+2\omega)(3+2\omega)\,\Sigma\\
+\Sigma^{\mathrm{III}}&=(1+2\omega)(3+2\omega)(5+2\omega)\,\Sigma\\
+&\quad\etc
+\end{align*}
+If, therefore, the term of the proposed series corresponding to the index $\frac12$ is desired, and it is called $=\Sigma$, we shall
+have:
+\[\Sigma=\frac{\sqrt{1\cdot3}}2\cdot\frac{\sqrt{3\cdot5}}4\cdot\frac{\sqrt{5\cdot7}}6\cdot\frac{\sqrt{7\cdot9}}8\cdot\etc\quad\text{therefore}\]
+\[\Sigma^2=\frac{1\cdot3}{2\cdot2}\cdot\frac{3\cdot5}{4\cdot4}\cdot\frac{5\cdot7}{6\cdot6}\cdot\frac{7\cdot9}{8\cdot8}\cdot\etc
+=\frac2\pi,\]
+and so we shall have $\Sigma=\sqrt{\dfrac2\pi}$. And there will correspond
+\[\begin{array}{lccccc}
+\text{to the indices:}&\frac12&\frac32&\frac52&\frac72&\etc\\[2pt]
+\text{the terms:}&\sqrt{\dfrac2\pi};&2\cdot\sqrt{\dfrac2\pi};&2\cdot4\sqrt{\dfrac2\pi};&2\cdot4\cdot6\sqrt{\dfrac2\pi};&\etc
+\end{array}\]
+If, then, the former series and this one are multiplied together, so as to have this series:
+\[\overset1{1^2};\ \overset2{1^2\cdot2\cdot3};\ \overset3{1^2\cdot2\cdot3^2\cdot5};\
+\overset4{1^2\cdot2\cdot3^2\cdot4\cdot5\cdot7};\ \overset5{1^2\cdot2\cdot3^2\cdot4\cdot5^2\cdot7\cdot9};\ \etc\]
+its term corresponding to the index $\frac12$ will be $=\dfrac{\sqrt\pi}2\cdot\sqrt{\dfrac2\pi}=\dfrac1{\sqrt2}$; which is easily
+seen if this form is given to the series:
+\[\overset1{\frac{1\cdot2}2};\ \overset2{\frac{1\cdot2\cdot3\cdot4}{2^2}};\
+\overset3{\frac{1\cdot2\cdot3\cdot4\cdot5\cdot6}{2^3}};\ \overset4{\frac{1\cdot2\cdot3\cdot4\cdot5\cdot6\cdot7\cdot8}{2^4}};\ \etc\]
+whose term corresponding to the index $\frac12$ is manifestly $=\dfrac1{\sqrt2}$.
+
+\page[865]{837}\exemplum{III}{Let this series be proposed for interpolation:}
+\[\overset1{\frac n1};\ \overset2{\frac{n(n-1)}{1\cdot2}};\ \overset3{\frac{n(n-1)(n-2)}{1\cdot2\cdot3}};\
+\overset4{\frac{n(n-1)(n-2)(n-3)}{1\cdot2\cdot3\cdot4}};\ \etc\]
+
+Let the numerators and the denominators of this series be considered separately; and since the numerators are:
+\[\overset1n;\ \overset2{n(n-1)};\ \overset3{n(n-1)(n-2)};\ \overset4{n(n-1)(n-2)(n-3)};\ \etc\]
+we get, on making the application, $a=n$ and $b=-1$, whence the term of this series corresponding to the index $\omega$ will be $=$
+\[n^\omega\cdot\frac{n^{1-\omega}(n-1)^\omega}{n-\omega}\cdot\frac{(n-1)^{1-\omega}(n-2)^\omega}{n-1-\omega}\cdot
+\frac{(n-2)^{1-\omega}(n-3)^\omega}{n-2-\omega}\cdot\etc\]
+but this expression, because of the factors which become negative, shows nothing certain. Let then the proposed series, putting for
+brevity's sake $1\cdot2\cdot3\cdots n=N$, be transformed into this:
+\[N\Bigl(\overset1{\frac1{1\cdot1\cdot2\cdot3\cdots(n-1)}};\ \overset2{\frac1{1\cdot2\cdot1\cdot2\cdot3\cdots(n-2)}};\
+\overset3{\frac1{1\cdot2\cdot3\cdot1\cdot2\cdot3\cdots(n-3)}};\ \etc\Bigr)\]
+and since its denominators consist of two factors, one set of them will make up this series:
+\[\overset1{1\cdot2\cdot3\cdots(n-1)};\ \overset2{1\cdot2\cdot3\cdots(n-2)};\ \overset3{1\cdot2\cdot3\cdots(n-3)};\ \etc\]
+whose term corresponding to the index $\omega$ agrees with the term of this series:
+\page[866]{838}
+\[\overset11;\ \overset2{1\cdot2};\ \overset3{1\cdot2\cdot3};\ \overset4{1\cdot2\cdot3\cdot4};\
+\overset5{1\cdot2\cdot3\cdot4\cdot5};\ \etc\]
+corresponding to the index $n-\omega$, which is
+\[\frac{1^{1-n+\omega}\cdot2^{n-\omega}}{1+n-\omega}\cdot\frac{2^{1-n+\omega}\cdot3^{n-\omega}}{2+n-\omega}\cdot
+\frac{3^{1-n+\omega}\cdot4^{n-\omega}}{3+n-\omega}\cdot\etc\]
+Now let the term of this series corresponding to the index $1-\omega$ be $=\Theta$; we shall have:
+\[\Theta=\frac{1^\omega\cdot2^{1-\omega}}{2-\omega}\cdot\frac{2^\omega\cdot3^{1-\omega}}{3-\omega}\cdot
+\frac{3^\omega\cdot4^{1-\omega}}{4-\omega}\cdot\etc\]
+and since there correspond:
+\[\begin{array}{lccc}
+\text{to the indices:}&1-\omega;&2-\omega;&3-\omega\\
+\text{the terms:}&\Theta;&(2-\omega)\Theta;&(2-\omega)(3-\omega)\Theta;\ \etc
+\end{array}\]
+to the index $n-\omega$ this term will correspond:
+\[(2-\omega)(3-\omega)(4-\omega)\cdots(n-\omega)\Theta.\]
+Next, the other factors of those denominators will make up this series:
+\[\overset11;\ \overset2{1\cdot2};\ \overset3{1\cdot2\cdot3};\ \overset4{1\cdot2\cdot3\cdot4};\
+\overset5{1\cdot2\cdot3\cdot4\cdot5};\ \etc\]
+if the term corresponding to the index $\omega$ is put $=\Lambda$, we shall have:
+\[\Lambda=\frac{1^{1-\omega}\cdot2^\omega}{1+\omega}\cdot\frac{2^{1-\omega}\cdot3^\omega}{2+\omega}\cdot
+\frac{3^{1-\omega}\cdot4^\omega}{3+\omega}\cdot\etc\]
+These having been found, if of the proposed series itself:
+\[\overset1{\frac n1};\ \overset2{\frac{n(n-1)}{1\cdot2}};\ \overset3{\frac{n(n-1)(n-2)}{1\cdot2\cdot3}};\
+\overset4{\frac{n(n-1)(n-2)(n-3)}{1\cdot2\cdot3\cdot4}};\ \etc\]
+\page[867]{839}the term corresponding to the index $\omega$ is put $\Sigma$, we shall have:
+\[\Sigma=\frac N{\Lambda\cdot(2-\omega)(3-\omega)(4-\omega)\cdots(n-\omega)\Theta}.\]
+But we have:
+\[\frac N{(2-\omega)(3-\omega)(4-\omega)\cdots(n-\omega)}=
+\frac2{2-\omega}\cdot\frac3{3-\omega}\cdot\frac4{4-\omega}\cdots\frac n{n-\omega},\]
+and
+\[\Lambda\Theta=\frac{1\cdot2}{(1+\omega)(2-\omega)}\cdot\frac{2\cdot3}{(2+\omega)(3-\omega)}\cdot
+\frac{3\cdot4}{(3+\omega)(4-\omega)}\cdot\etc\]
+From these the term sought, corresponding to the index $\omega$, will be:
+\begin{align*}
+\Sigma={}&\frac2{2-\omega}\cdot\frac3{3-\omega}\cdot\frac4{4-\omega}\cdot\frac5{5-\omega}\cdots\frac n{n-\omega}\cdot\\
+&\frac{(1+\omega)(2-\omega)}{1\cdot2}\cdot\frac{(2+\omega)(3-\omega)}{2\cdot3}\cdot\frac{(3+\omega)(4-\omega)}{3\cdot4}\cdot\etc\
+\text{without end.}
+\end{align*}
+To the index $\frac12$, therefore, this term will correspond:
+\begin{align*}
+&\frac43\cdot\frac65\cdot\frac87\cdot\frac{10}9\cdot\frac{12}{11}\cdots\frac{2n}{2n-1}\cdot\\
+&\frac{3\cdot3}{2\cdot4}\cdot\frac{5\cdot5}{4\cdot6}\cdot\frac{7\cdot7}{6\cdot8}\cdot\frac{9\cdot9}{8\cdot10}\cdot\etc
+\end{align*}
+which is reduced to $\dfrac{4\cdot6\cdot8\cdot10\cdots2n}{3\cdot5\cdot7\cdot9\cdots(2n-1)}\cdot\dfrac4\pi$, or
+\[\text{it will be}=\frac2\pi\cdot\frac{2\cdot4\cdot6\cdot8\cdot10\cdots2n}{1\cdot3\cdot5\cdot7\cdot9\cdots(2n-1)}.\]
+\page[868]{840}If $n=2$, this series to be interpolated will result:
+\[\begin{array}{cccccccc}
+0,&1,&2,&3,&4,&5,&6,&\etc\\
+1,&2,&1,&0,&0,&0,&0,&\etc
+\end{array}\]
+whose term corresponding to the index $\frac12$ is therefore $=\dfrac{16}{3\pi}$.
+
+\begin{center}\textsc{Example IV.}\\[2pt]\textit{Let the term corresponding to the index} $=\frac12$ \textit{be sought in this
+series:}\end{center}
+\[\overset01+\overset1{\frac12}-\overset2{\frac{1\cdot1}{2\cdot4}}+\overset3{\frac{1\cdot1\cdot3}{2\cdot4\cdot6}}
+-\overset4{\frac{1\cdot1\cdot3\cdot5}{2\cdot4\cdot6\cdot8}}+\etc\]
+
+This series arises from the preceding one if one puts $n=\frac12$, and therefore the term sought, which is $=\Sigma$, will be:
+\[\Sigma=\frac2\pi\cdot\frac{2\cdot4\cdot6\cdot8\cdots2n}{1\cdot3\cdot5\cdot7\cdots(2n-1)}\ \text{putting}\ n=\tfrac12.\]
+Let $\dfrac{2\cdot4\cdot6\cdot8\cdots2n}{1\cdot3\cdot5\cdot7\cdots(2n-1)}=\Theta$ be put, if $n=\frac12$; then $\Theta$ will be the term
+corresponding to the index $\frac12$ in this series:
+\[\frac21;\ \frac{2\cdot4}{1\cdot3};\ \frac{2\cdot4\cdot6}{1\cdot3\cdot5};\ \frac{2\cdot4\cdot6\cdot8}{1\cdot3\cdot5\cdot7};\ \etc\]
+which from the above comes out $=\dfrac\pi2$. Consequently the term sought of the proposed series, corresponding to the index
+$\frac12$, will be $=1$. But since in this series, if the term corresponding to any index $\omega$ whatever is put $=\Sigma$, the one
+following it will be \page[869]{841}$\Sigma^{\mathrm{I}}=\dfrac{1-2\omega}{2+2\omega}\,\Sigma$, the proposed series will be interpolated, by
+inserting middle terms, thus:
+\[\begin{array}{lcccccccc}
+\text{Indices:}&0&\frac12&1&\frac32&2&\frac52&3&\frac72\\[2pt]
+\text{Terms:}&1;&1;&\dfrac12;&0;&\dfrac{-1\cdot1}{2\cdot4};&0;&\dfrac{1\cdot1\cdot3}{2\cdot4\cdot6};&0;\ \etc
+\end{array}\]
+
+\begin{center}\textsc{Example V.}\\[2pt]\textit{If $n$ is any fractional number whatever, to find the term corresponding to the
+index $\omega$ in the series:}\end{center}
+\[\overset01;\ \overset1{\frac n1};\ \overset2{\frac{n(n-1)}{1\cdot2}};\ \overset3{\frac{n(n-1)(n-2)}{1\cdot2\cdot3}};\
+\overset4{\frac{n(n-1)(n-2)(n-3)}{1\cdot2\cdot3\cdot4}}\ \etc\]
+
+If we compare the expression $\dfrac2{2-\omega}\cdot\dfrac3{3-\omega}\cdot\dfrac4{4-\omega}\cdots\dfrac n{n-\omega}$ with §.~400,
+let $a=1$, $c=1$, $b=1-\omega$, and, $n$ being put there in place of $\omega$, we shall have:
+\[\frac1{1-\omega}\cdot\frac2{2-\omega}\cdot\frac3{3-\omega}\cdots\frac n{n-\omega}=
+\frac{1(1-\omega+n)}{(1-\omega)(1+n)}\cdot\frac{2(2-\omega+n)}{(2-\omega)(2+n)}\cdot\etc\]
+whence, if the term sought, corresponding to the index $\omega$, is put $=\Sigma$, we shall have:
+\[\Sigma=\frac{(1-\omega+n)\cdot2}{(1+n)(2-\omega)}\cdot\frac{(2-\omega+n)3}{(2+n)(3-\omega)}\cdot\etc\,
+\frac{(1+\omega)(2-\omega)}{1\cdot2}\cdot\frac{(2+\omega)(3-\omega)}{2\cdot3}\cdot\etc\]
+and so
+\[\Sigma=\frac{(1+\omega)(1+n-\omega)}{1(1+n)}\cdot\frac{(2+\omega)(2+n-\omega)}{2(2+n)}\cdot
+\frac{(3+\omega)(3+n-\omega)}{3(3+n)}\cdot\etc\]
+\page[870]{842}so that, whenever $n-\omega$ is a whole number, the value of $\Sigma$ can be expressed rationally.
+\[\begin{array}{ll}
+\text{Thus, if}\ n=\omega&\text{then}\ \Sigma=1\\
+\text{if}\ n=1+\omega&\text{then}\ \Sigma=n\\[2pt]
+\text{if}\ n=2+\omega&\text{then}\ \Sigma=\dfrac{n(n-1)}{1\cdot2}\\[8pt]
+\text{if}\ n=3+\omega&\text{then}\ \Sigma=\dfrac{n(n-1)(n-2)}{1\cdot2\cdot3}\\
+&\qquad\etc
+\end{array}\]
+But if $\omega-n$ is a positive whole number, we shall always have $\Sigma=0$.
+
+\page[871]{843}\chap{CHAPTER XVIII.}{ON THE USE OF THE DIFFERENTIAL CALCULUS IN THE RESOLUTION OF FRACTIONS.}
+
+\begin{center}403.\end{center}
+
+\noindent The method of resolving any proposed fraction into simple fractions, which we set out in the Introduction, although it is
+easy enough in itself, can nevertheless be so perfected by means of the differential calculus that it can often be brought into use
+with much less trouble. Especially, if the denominator of the fraction to be resolved is of indefinite degree, the method set out
+before is generally hindered in no small degree, since in place of the unknown quantity the value which it takes from some factor
+must be substituted. Above all, in these cases the division of the denominator by a factor already found becomes too troublesome.
+This operation, if the differential calculus is called to our help, can be avoided, so that it is not necessary to know the other
+factor of the denominator, which arises if the denominator is divided by the factor already known. This use is furnished by the
+method of determining the value of a fraction whose numerator and denominator both vanish in a certain case; and in this chapter we
+shall teach how, by its help, the resolution of fractions given above can be made more convenient and more manageable, and at the
+same time we shall put an end to this book, in which we have set out the use of the differential calculus in Analysis.
+
+\page[872]{844}404. If, then, any fraction whatever $\dfrac PQ$ is proposed, whose numerator and denominator are rational integral
+functions of the variable quantity $x$, we must first see whether $x$ has as many dimensions in the numerator $P$ as in the
+denominator $Q$, or more. If this happens, the fraction $\dfrac PQ$ will contain in itself an integral part of this form
+$A+Bx+Cx^2+\etc$, which can be drawn out of it by means of division; the remaining part will be a fraction having the same
+denominator $Q$, but whose numerator will be a function, say $R$, containing fewer dimensions of $x$ than the denominator $Q$, so that
+the further resolution is to be carried out on the fraction $\dfrac RQ$. Meanwhile, however, it is not necessary to know this new
+numerator $R$; the same simple fractions which the fraction $\dfrac RQ$ would supply can be drawn immediately from the proposed
+fraction $\dfrac PQ$, as we have already noted above.
+
+405. Besides the integral part, then, if the fraction $\dfrac PQ$ contains one, the simple fractions must be drawn out, whose
+denominators are either binomials of this form $f+gx$, or trinomials of this kind $f+2x\cos\varphi\cdot\sqrt{fg}+gx^2$, or squares,
+cubes or higher powers of formulas of this kind. And all these denominators will be factors of the denominator $Q$, so that each
+factor of the denominator $Q$ gives a simple fraction. Namely, if the denominator \page[873]{845}$Q$ has the factor $f+gx$, from it
+there will arise a simple fraction of this kind, $\dfrac{\fA}{f+gx}$; but if the factor is $(f+gx)^2$, two fractions
+$\dfrac{\fA}{(f+gx)^2}+\dfrac{\fB}{f+gx}$. And from a cubic factor $(f+gx)^3$ of the denominator $Q$ three simple fractions of this
+form will arise: $\dfrac{\fA}{(f+gx)^3}+\dfrac{\fB}{(f+gx)^2}+\dfrac{\fC}{f+gx}$; and so on. But if the denominator $Q$ has a
+trinomial factor of this kind, $\tri\varphi$, from it there will arise a simple fraction of such a form,
+$\dfrac{\fA+\fa x}{\tri\varphi}$; and if two factors of this kind are equal, as $(\tri\varphi)^2$, from this there will result two
+fractions $\dfrac{\fA+\fa x}{(\tri\varphi)^2}+\dfrac{\fB+\fb x}{\tri\varphi}$. And a cubic factor of this kind, $(\tri\varphi)^3$,
+will give three simple fractions, a biquadratic one four, and so on.
+
+406. The resolution of any fraction $\dfrac PQ$, then, is to be carried out thus. First let all the factors of the denominator $Q$
+be sought, both the simple or binomial ones and the trinomial ones, and, if any of them are equal to one another, let them be duly
+noted and treated as one. Then from each of these factors of the denominator let the simple fractions be drawn, either in the way
+already shown above, or in that which we are \page[874]{846}about to give here, and which may be substituted at pleasure in place of
+the former. This done, the aggregate of all these simple fractions, together with the integral part, if the proposed fraction
+$\dfrac PQ$ contains one, will exhaust its value. The finding of the factors of the denominator $Q$ we here assume as known, since it
+depends on the resolution of the equation $Q=0$; and we shall here give a method, by means of the differential calculus, of
+determining, for any given factor of the denominator, the simple fraction arising from it. Since the denominators of these simple
+fractions are already had, this will be accomplished if we teach how to investigate the numerator of each fraction.
+
+407. Let us put, then, that the denominator $Q$ of the fraction $\dfrac PQ$ has the factor $f+gx$, so that $Q=(f+gx)S$, and that this
+other factor $S$ does not besides contain the same factor $f+gx$. Let the simple fraction arising from this factor be
+$=\dfrac{\fA}{f+gx}$; the complement will have a form of this kind, $\dfrac VS$, so that $\dfrac{\fA}{f+gx}+\dfrac VS=\dfrac PQ$. We
+shall therefore have $\dfrac VS=\dfrac PQ-\dfrac{\fA}{f+gx}=\dfrac{P-\fA S}{(f+gx)S}$, and so $V=\dfrac{P-\fA S}{f+gx}$. Since, then,
+$V$ is an integral function of $x$, it is necessary that $P-\fA S$ be divisible by $f+gx$; and therefore, if one puts $f+gx=0$, or
+$x=\dfrac{-f}g$, the expression \page[875]{847}$P-\fA S$ will vanish. Let then $x=\dfrac{-f}g$, and since $P-\fA S=0$, we shall have
+$\fA=\dfrac PS$, as we already found above. But since $S=\dfrac Q{f+gx}$, we get $\fA=\dfrac{(f+gx)P}Q$, if $f+gx=0$, or
+$x=\dfrac{-f}g$, is put throughout. But since in this case both the numerator $(f+gx)P$ and the denominator $Q$ vanish, by what we have
+set out on investigating the value of fractions of this kind we shall have $\fA=\dfrac{(f+gx)\,dP+Pg\,dx}{dQ}$, if indeed one puts
+$x=\dfrac{-f}g$. But in this case, because $(f+gx)\,dP=0$, we shall have $\fA=\dfrac{gP\,dx}{dQ}$; and so by differentiation the value
+of the numerator $\fA$ is readily found.
+
+408. If, then, the denominator $Q$ of the proposed fraction $\dfrac PQ$ has the simple factor $f+gx$, from it there will arise the
+simple fraction $\dfrac{\fA}{f+gx}$, where $\fA=\dfrac{gP\,dx}{dQ}$, after the value $\dfrac{-f}g$ arising from the equation
+$f+gx=0$ has been substituted here everywhere in place of $x$. In this way, then, it is not necessary first to seek the other factor
+$S$ of the denominator $Q$, which arises if $Q$ is divided by $f+gx$. Hence, if $Q$ is not expressed in factors, we can omit this
+division, which is often not a little troublesome, especially if $x$ has indefinite exponents in the denominator \page[876]{848}$Q$,
+since the value of $\fA$ is obtained from the formula $\dfrac{gP\,dx}{dQ}$. But if the denominator $Q$ is already expressed in
+factors, so that the value of $S$ is evident of itself, then the other expression is to be preferred, by which we found
+$\fA=\dfrac PS$, likewise putting $x=\dfrac{-f}g$ everywhere. And so, for finding the value of $\fA$, in any case that formula may be
+used which seems the more convenient and the readier. The use of the new formula we shall illustrate by some examples.
+
+\begin{center}\textsc{Example I.}\\[2pt]\textit{Let this fraction $\dfrac{x^9}{1+x^{17}}$ be proposed, whose simple fraction arising
+from the factor $1+x$ of the denominator is to be determined.}\end{center}
+
+Since here $Q=1+x^{17}$, although the factor $1+x$ of it is known, yet if we wished to divide by it, as the first method requires,
+there would result $S=1-x+x^2-x^3+\cdots+x^{16}$. We shall therefore more conveniently use the new formula $\fA=\dfrac{gP\,dx}{dQ}$;
+since, then, $f=1$, $g=1$, and $P=x^9$, because $dQ=17x^{16}dx$ we get $\fA=\dfrac{x^9}{17x^{16}}=\dfrac1{17x^7}$, putting $x=-1$;
+whence we get $\fA=-\dfrac1{17}$, and the simple fraction arising from the factor $1+x$ of the denominator will be
+$\dfrac{-1}{17(1+x)}$.
+
+\page[877]{849}\begin{center}\textsc{Example II.}\\[2pt]\textit{The fraction $\dfrac{x^m}{1-x^{2n}}$ being proposed, to investigate
+the simple fraction arising from the factor $1-x$ of the denominator.}\end{center}
+
+Because of the proposed factor $1-x$ we shall have $f=1$ and $g=-1$. Then the denominator $Q=1-x^{2n}$ gives $dQ=-2nx^{2n-1}dx$;
+whence, because $P=x^m$, one will obtain $\fA=\dfrac{-x^m}{-2nx^{2n-1}}$. And putting, from the equation $1-x=0$, $x=1$, we get
+$\fA=\dfrac1{2n}$; so that the simple fraction will be this, $\dfrac1{2n(1-x)}$.
+
+\begin{center}\textsc{Example III.}\\[2pt]\textit{The fraction $\dfrac{x^m}{1-4x^k+3x^n}$ being proposed, to determine its simple
+fraction arising from the factor $1-x$ of the denominator.}\end{center}
+
+Here, then, we get $f=1$; $g=-1$; $P=x^m$; $Q=1-4x^k+3x^n$ and $\dfrac{dQ}{dx}=-4kx^{k-1}+3nx^{n-1}$; whence we get
+$\fA=\dfrac{-x^m}{-4kx^{k-1}+3nx^{n-1}}$, and putting $x=1$ we shall have $\fA=\dfrac1{4k-3n}$. The simple fraction arising from this
+simple factor $1-x$ of the denominator will therefore be $=\dfrac1{(4k-3n)(1-x)}$.
+
+\page[878]{850}409. Let us now put that the denominator $Q$ of the fraction $\dfrac PQ$ has the square factor $(f+gx)^2$, and that the
+simple fractions arising from it are $=\dfrac{\fA}{(f+gx)^2}+\dfrac{\fB}{f+gx}$. Let $Q=(f+gx)^2S$ and the complement $=\dfrac VS$;
+so that $\dfrac VS=\dfrac PQ-\dfrac{\fA}{(f+gx)^2}-\dfrac{\fB}{f+gx}$, and $V=\dfrac{P-\fA S-\fB(f+gx)S}{(f+gx)^2}$. Since now $V$ is an
+integral function, it is necessary that $P-\fA S-\fB S(f+gx)$ be divisible by $(f+gx)^2$; and since $S$ no longer contains the factor
+$f+gx$, this expression $\dfrac PS-\fA-\fB(f+gx)$ too will be divisible by $(f+gx)^2$; and so, on making $f+gx=0$, or
+$x=\dfrac{-f}g$, not only it itself, but also its differential $d\Bigl(\dfrac PS\Bigr)-\fB g\,dx$ will vanish. Let then
+$x=\dfrac{-f}g$, and from the former equation we shall have $\fA=\dfrac PS$; but from the latter $\fB=\dfrac1{g\,dx}d\Bigl(\dfrac
+PS\Bigr)$; and when these values have been found, one will have the fractions sought: $\dfrac{\fA}{(f+gx)^2}+\dfrac{\fB}{f+gx}$.
+
+\page[879]{851}\begin{center}\textsc{Example.}\\[2pt]\textit{The fraction $\dfrac{x^m}{1-4x^3+3x^4}$ being proposed, whose
+denominator has the factor $(1-x)^2$, to find the simple fractions arising from it.}\end{center}
+
+Since here $f=1$, $g=-1$, $P=x^m$ and $Q=1-4x^3+3x^4$, we shall have $S=1+2x+3x^2$; $\dfrac PS=\dfrac{x^m}{1+2x+3x^2}$, and
+\[d\Bigl(\frac PS\Bigr)=\frac{mx^{m-1}dx+2(m-1)x^mdx+3(m-2)x^{m+1}dx}{(1+2x+3x^2)^2}.\]
+Hence, putting $x=1$, we shall have:
+\[\fA=\frac16\ \text{and}\ \fB=-1\cdot\frac{6m-8}{36}=\frac{4-3m}{18};\]
+whence the fractions sought will be: $\dfrac1{6(1-x)^2}+\dfrac{4-3m}{18(1-x)}$.
+
+410. Let the denominator $Q$ of the fraction $\dfrac PQ$ have three equal simple factors, or let $Q=(f+gx)^3S$, and let the simple
+fractions arising from this cubic factor $(f+gx)^3$ be these: $\dfrac{\fA}{(f+gx)^3}+\dfrac{\fB}{(f+gx)^2}+\dfrac{\fC}{f+gx}$; and
+let the complement of these fractions, needed to make up the proposed fraction $\dfrac PQ$, be $\dfrac VS$; we shall have
+$V=\dfrac{P-\fA S-\fB S(f+gx)-\fC S(f+gx)^2}{(f+gx)^3}$. Therefore this expression $\dfrac PS-\fA-\fB(f+gx)-\fC(f+gx)^2$
+\page[880]{852}will be divisible by $(f+gx)^3$; whence, putting $f+gx=0$, or $x=\dfrac{-f}g$, not only this expression itself, but
+also its first and second differentials will become $=0$. That is, putting $x=\dfrac{-f}g$, we shall have:
+\begin{align*}
+\frac PS-\fA-\fB(f+gx)-\fC(f+gx)^2&=0\\
+d\Bigl(\frac PS\Bigr)-\fB g\,dx-2\fC g\,dx(f+gx)&=0\\
+d^2\Bigl(\frac PS\Bigr)-2\fC g^2dx^2&=0.
+\end{align*}
+\[\begin{array}{ll}
+\text{From the first equation, then, we shall have}&\fA=\dfrac PS\\[8pt]
+\text{From the second}&\fB=\dfrac1{g\,dx}\,d\Bigl(\dfrac PS\Bigr)\\[8pt]
+\text{From the third, finally, is determined}&\fC=\dfrac1{2g^2dx^2}\,d^2\Bigl(\dfrac PS\Bigr).
+\end{array}\]
+
+411. In general, then, if the denominator $Q$ of the fraction $\dfrac PQ$ has the factor $(f+gx)^n$, so that $Q=(f+gx)^nS$, and the
+simple fractions arising from this factor $(f+gx)^n$ are put to be these:
+\[\frac{\fA}{(f+gx)^n}+\frac{\fB}{(f+gx)^{n-1}}+\frac{\fC}{(f+gx)^{n-2}}+\frac{\fD}{(f+gx)^{n-3}}+\frac{\fE}{(f+gx)^{n-4}}+\etc\]
+until one arrives at the last, whose denominator is $f+gx$, then, if the reasoning is carried out as before, it will be found that
+this expression:
+\[\frac PS-\fA-\fB(f+gx)-\fC(f+gx)^2-\fD(f+gx)^3-\fE(f+gx)^4-\etc\]
+\page[881]{853}must be divisible by $(f+gx)^n$; hence both it itself and each of its differentials up to the degree $n-1$ must
+vanish in the case $x=\dfrac{-f}g$. From these equations it will be concluded that, putting $x=\dfrac{-f}g$ everywhere:
+\begin{align*}
+\fA&=\frac PS\\
+\fB&=\frac1{1g\,dx}\,d\Bigl(\frac PS\Bigr)\\
+\fC&=\frac1{1\cdot2g^2dx^2}\,d^2\Bigl(\frac PS\Bigr)\\
+\fD&=\frac1{1\cdot2\cdot3g^3dx^3}\,d^3\Bigl(\frac PS\Bigr)\\
+\fE&=\frac1{1\cdot2\cdot3\cdot4g^4dx^4}\,d^4\Bigl(\frac PS\Bigr)\quad\etc
+\end{align*}
+Here, indeed, it is to be noted that these differentials of $\dfrac PS$ must be taken before $\dfrac{-f}g$ is put in place of $x$; for
+otherwise the variability of $x$ would be removed.
+
+412. These numerators $\fA$, $\fB$, $\fC$, $\fD$, $\cdots$, then, are expressed more easily in this way than in the way which was given in
+the Introduction, and often their values are also found more readily by this new procedure. So that this comparison may be made the
+more easily, let us determine the values of the letters $\fA$, $\fB$, $\fC$, $\fD$, $\cdots$ in the former way:
+\page[882]{854}
+\[\begin{array}{c|c}
+\text{Putting}\ x=\dfrac{-f}g&\text{Let there be set, $x$ being left variable,}\\[8pt]
+\fA=\dfrac PS&\dfrac{P-\fA S}{f+gx}=\fP\ \text{will be}\\[8pt]
+\fB=\dfrac{\fP}S&\dfrac{\fP-\fB S}{f+gx}=\fQ\ \text{will be}\\[8pt]
+\fC=\dfrac{\fQ}S&\dfrac{\fQ-\fC S}{f+gx}=\fR\ \text{will be}\\[8pt]
+\fD=\dfrac{\fR}S&\dfrac{\fR-\fD S}{f+gx}=\fS\ \text{will be}\\[8pt]
+\fE=\dfrac{\fS}S&\text{and so on.}
+\end{array}\]
+
+413. But if the denominator $Q$ of the fraction $\dfrac PQ$ does not have all its simple factors real, then the imaginary ones are
+to be taken two together, and their product will be real. Let then a factor of the denominator $Q$ be $\tri\varphi$, which, put $=0$,
+gives this double imaginary value:
+\[x=\frac fg\cos\varphi\pm\frac f{g\sqrt{-1}}\sin\varphi;\ \text{from which we shall have}\]
+\[x^n=\frac{f^n}{g^n}\,\cos n\varphi\pm\frac{f^n}{g^n\sqrt{-1}}\sin n\varphi.\]
+Let us put $Q=(\tri\varphi)S$, and $S$ besides not to be divisible by $\tri\varphi$. Let the fraction arising from this factor of
+the denominator be:
+\[\frac{\fA+\fa x}{\tri\varphi}\]
+\page[883]{855}and let the complement to the proposed $\dfrac PQ$ be $=\dfrac VS$; then $V=\dfrac{P-(\fA+\fa x)S}{\tri\varphi}$; whence
+$P-(\fA+\fa x)S$, and therefore also $\dfrac PS-\fA-\fa x$, will be divisible by $\tri\varphi$. Therefore $\dfrac PS-\fA-\fa x$ will
+vanish if one puts $\tri\varphi=0$, that is, if one puts
+\begin{align*}
+\text{either}\quad x&=\frac fg\cos\varphi+\frac f{g\sqrt{-1}}\sin\varphi\\
+\text{or}\quad x&=\frac fg\cos\varphi-\frac f{g\sqrt{-1}}\sin\varphi.
+\end{align*}
+
+414. Since $P$ and $S$ are integral functions of $x$, let each substitution be made in each of them separately; and since for any
+power of $x$, say $x^n$, this binomial $x^n=\dfrac{f^n}{g^n}\cos n\varphi\pm\dfrac{f^n}{g^n\sqrt{-1}}\sin n\varphi$ must be
+substituted, let us first put everywhere $\dfrac{f^n}{g^n}\cos n\varphi$ for $x^n$, and when this has been done, let $P$ go over into
+$\fP$, and $S$ into $\fS$. Next let $\dfrac{f^n}{g^n}\sin n\varphi$ be put everywhere for $x^n$, and when this has been done, let $P$
+go over into $\fp$ and $S$ into $\fs$; where it is to be noted that before these substitutions both functions $P$ and $S$ must be
+fully expanded, so that, if perhaps they are wrapped up in factors, these are removed by actual multiplication. These values $\fP$,
+$\fp$, $\fS$, $\fs$ having been found, it will be manifest that, if one puts:
+\[x=\frac fg\cos\varphi\pm\frac f{g\sqrt{-1}}\sin\varphi\]
+\page[884]{856}the function $P$ will go over into $\fP\pm\dfrac{\fp}{\sqrt{-1}}$, and the function $S$ will go over into
+$\fS\pm\dfrac{\fs}{\sqrt{-1}}$. Hence, since $\dfrac PS-\fA-\fa x$, or $P-(\fA+\fa x)S$, must vanish in either case, we shall have:
+\[\fP\pm\frac{\fp}{\sqrt{-1}}=\Bigl(\fA+\frac{\fa f}g\cos\varphi\pm\frac{\fa f}{g\sqrt{-1}}\sin\varphi\Bigr)
+\Bigl(\fS\pm\frac{\fs}{\sqrt{-1}}\Bigr)\]
+whence, because of the ambiguous signs, these two equations will arise:
+\begin{align*}
+\fP&=\fA\fS+\frac{\fa f\fS}g\cos\varphi-\frac{\fa f\fs}g\sin\varphi\\
+\fp&=\fA\fs+\frac{\fa f\fs}g\cos\varphi+\frac{\fa f\fS}g\sin\varphi
+\end{align*}
+from which, eliminating $\fA$, there is drawn:
+\[\fS\fp-\fs\fP=\frac{\fa f(\fS^2+\fs^2)}g\sin\varphi;\ \text{and so we shall have}\]
+\[\fa=\frac{g(\fS\fp-\fs\fP)}{f(\fS^2+\fs^2)\sin\varphi}.\]
+Next, eliminating $\sin\varphi$, we shall have:
+\[\fS\fP+\fs\fp=(\fS^2+\fs^2)\Bigl(\fA+\frac{\fa f}g\cos\varphi\Bigr).\ \text{Therefore}\]
+\[\fA=\frac{\fS\fP+\fs\fp}{\fS^2+\fs^2}-\frac{(\fS\fp-\fs\fP)\cos\varphi}{(\fS^2+\fs^2)\sin\varphi}.\]
+
+415. Now since $S=\dfrac Q{\tri\varphi}$, and since, on putting $\tri\varphi=0$, both the numerator and the denominator will vanish,
+we shall have in this case:
+\[S=\frac{dQ/dx}{2g^2x-2fg\cos\varphi}.\]
+\page[885]{857}Let us now put that, if $x^n=\dfrac{f^n}{g^n}\cos n\varphi$ is substituted everywhere, the function $\dfrac{dQ}{dx}$
+goes over into $\fQ$; but if $x^n=\dfrac{f^n}{g^n}\sin n\varphi$ is set, it goes over into $\fq$; and it is manifest that, if one puts
+$x=\dfrac fg\cos\varphi\pm\dfrac f{g\sqrt{-1}}\sin\varphi$, the function $\dfrac{dQ}{dx}$ goes over into $\fQ\pm\dfrac{\fq}{\sqrt{-1}}$.
+From this the function $S$ will go over into $\dfrac{\fQ\pm\fq/\sqrt{-1}}{\pm2fg\sin\varphi/\sqrt{-1}}$. Since, then,
+$S=\fS\pm\dfrac{\fs}{\sqrt{-1}}$ for the same value put for $x$, one will have:
+\[\fQ\pm\frac{\fq}{\sqrt{-1}}=\pm\frac{2fg\fS}{\sqrt{-1}}\sin\varphi-2fg\fs\sin\varphi.\]
+We shall therefore have $\fs=\dfrac{-\fQ}{2fg\sin\varphi}$ and $\fS=\dfrac{\fq}{2fg\sin\varphi}$. And when these values are
+substituted, we get $\fa=\dfrac{2g^2(\fp\fq+\fP\fQ)}{\fQ^2+\fq^2}$ and
+$\fA=\dfrac{2fg(\fP\fq-\fp\fQ)\sin\varphi}{\fQ^2+\fq^2}-\dfrac{2fg(\fp\fq+\fP\fQ)\cos\varphi}{\fQ^2+\fq^2}$.
+
+416. Hence, then, a suitable procedure is obtained for forming the simple fraction from any factor of the second power; and here,
+since the denominator itself of the proposed fraction is retained in the calculation, we avoid the division by which the value of the
+letter $S$ would have to be determined, and which is often not a little troublesome. \page[886]{858}If, then, the denominator $Q$ of the
+fraction $\dfrac PQ$ has such a factor $\tri\varphi$, the simple fraction arising from this factor, which we may suppose
+$=\dfrac{\fA+\fa x}{\tri\varphi}$, will be determined in the following way. Let $x=\dfrac fg\cos\varphi$ be put, and for any power
+$x^n$ of $x$ let $\dfrac{f^n}{g^n}\cos n\varphi$ be written; when this is done, let $P$ go over into $\fP$, and the function
+$\dfrac{dQ}{dx}$ into $\fQ$. Next, in the same place, let $x=\dfrac fg\sin\varphi$ be put, and any power of it
+$x^n=\dfrac{f^n}{g^n}\sin n\varphi$; and let $P$ go over into $\fp$, and $\dfrac{dQ}{dx}$ into $\fq$. The values of the letters $\fP$,
+$\fQ$, $\fp$ and $\fq$ having been found in this way, the quantities $\fA$ and $\fa$ will be determined so that
+\begin{align*}
+\fA&=\frac{2fg(\fP\fq-\fp\fQ)\sin\varphi}{\fQ^2+\fq^2}-\frac{2fg(\fP\fQ+\fp\fq)\cos\varphi}{\fQ^2+\fq^2}\\
+\fa&=\frac{2g^2(\fP\fQ+\fp\fq)}{\fQ^2+\fq^2}.
+\end{align*}
+The fraction arising from the factor $\tri\varphi$ of the denominator $Q$ will therefore be:
+\[\frac{2fg(\fP\fq-\fp\fQ)\sin\varphi+2g(\fP\fQ+\fp\fq)(gx-f\cos\varphi)}{(\fQ^2+\fq^2)(\tri\varphi)}.\]
+
+\page[887]{859}\begin{center}\textsc{Example I.}\\[2pt]\textit{If this fraction $\dfrac{x^m}{a+bx^n}$ is proposed, whose denominator
+$a+bx^n$ has this factor: $f^2-2fgx\cos\varphi+g^2x^2$, to find the simple fraction belonging to this factor.}\end{center}
+
+Since here $P=x^m$ and $Q=a+bx^n$, we shall have $\dfrac{dQ}{dx}=nbx^{n-1}$, whence we get:
+\begin{alignat*}{2}
+\fP&=\frac{f^m}{g^m}\cos m\varphi;&\quad\fp&=\frac{f^m}{g^m}\sin m\varphi\\
+\fQ&=\frac{nbf^{n-1}}{g^{n-1}}\cos(n-1)\varphi;&\quad\fq&=\frac{nbf^{n-1}}{g^{n-1}}\sin(n-1)\varphi.
+\end{alignat*}
+From these we shall have:
+\[\fQ^2+\fq^2=\frac{n^2b^2f^{2(n-1)}}{g^{2(n-1)}};\]
+\[\fP\fq-\fp\fQ=\frac{nbf^{m+n-1}}{g^{m+n-1}}\sin(n-m-1)\varphi;\]
+\[\text{and}\ \fP\fQ+\fp\fq=\frac{nbf^{m+n-1}}{g^{m+n-1}}\cos(n-m-1)\varphi.\]
+Therefore the simple fraction sought will be:
+\[\frac{2g^{n-m}[f\sin\varphi\cdot\sin(n-m-1)\varphi+gx\cos(n-m-1)\varphi-f\cos\varphi\cdot\cos(n-m-1)\varphi]}
+{nbf^{n-m-1}(\tri\varphi)}\]
+or
+\[\frac{2g^{n-m}[gx\cos(n-m-1)\varphi-f\cos(n-m)\varphi]}{nbf^{n-m-1}(\tri\varphi)}.\]
+
+\page[888]{860}\begin{center}\textsc{Example II.}\\[2pt]\textit{Let this fraction $\dfrac1{x^m(a+bx^n)}$ be proposed, whose
+denominator has the factor $f^2-2fgx\cos\varphi+g^2x^2$; to find the simple fraction arising from it.}\end{center}
+
+Since $P=1$ and $Q=ax^m+bx^{m+n}$, we shall have $\dfrac{dQ}{dx}=max^{m-1}+(m+n)bx^{m+n-1}$, and so, putting
+$x^n=\dfrac{f^n}{g^n}\cos n\varphi$, because $P=x^0$ and $\fP=1$,
+\[\fQ=\frac{maf^{m-1}}{g^{m-1}}\cos(m-1)\varphi+\frac{(m+n)bf^{m+n-1}}{g^{m+n-1}}\cos(m+n-1)\varphi\]
+and $\fp=0$; and
+\[\fq=\frac{maf^{m-1}}{g^{m-1}}\sin(m-1)\varphi+\frac{(m+n)bf^{m+n-1}}{g^{m+n-1}}\sin(m+n-1)\varphi\]
+Therefore
+\begin{align*}
+\fQ^2+\fq^2={}&\frac{m^2a^2f^{2(m-1)}}{g^{2(m-1)}}+\frac{2m(m+n)abf^{2m+n-2}}{g^{2m+n-2}}\cos n\varphi\\
+&+\frac{(m+n)^2b^2f^{2(m+n-1)}}{g^{2(m+n-1)}}.
+\end{align*}
+But if $\tri\varphi$ is a divisor of $a+bx^n$, we shall have $a+\dfrac{bf^n}{g^n}\cos n\varphi=0$ and
+$\dfrac{bf^n}{g^n}\sin n\varphi=0$, whence $a^2=\dfrac{b^2f^{2n}}{g^{2n}}$.
+\page[889]{861}We shall therefore have:
+\begin{align*}
+\fQ^2+\fq^2&=\frac{(m+n)^2b^2f^{2(m+n-1)}}{g^{2(m+n-1)}}-\frac{m(2n+m)a^2f^{2(m-1)}}{g^{2(m-1)}}\\
+&=\frac{n^2a^2f^{2(m-1)}}{g^{2(m-1)}}=\frac{n^2b^2f^{2(m+n-1)}}{g^{2(m+n-1)}}.
+\end{align*}
+Next we shall have:
+\begin{align*}
+\fP\fq-\fp\fQ&=\frac{maf^{m-1}}{g^{m-1}}\sin(m-1)\varphi+\frac{(m+n)bf^{m+n-1}}{g^{m+n-1}}\sin(m+n-1)\varphi\\
+&=\frac{bf^{m+n-1}}{g^{m+n-1}}[(m+n)\sin(m+n-1)\varphi-m\cos n\varphi\cdot\sin(m-1)\varphi]\\
+&=\frac{bf^{m+n-1}}{g^{m+n-1}}[n\cos n\varphi\sin(m-1)\varphi+(m+n)\sin n\varphi\cos(m-1)\varphi]
+\end{align*}
+and $\fP\fQ+\fp\fq=$
+\[=\frac{bf^{m+n-1}}{g^{m+n-1}}[(m+n)\cos(m+n-1)\varphi-m\cos n\varphi\cdot\cos(m-1)\varphi]\]
+Or, since $f^2-2fgx\cos\varphi+g^2x^2$ is also a divisor of $ax^{m-1}+bx^{m+n-1}$, we shall have:
+\[\frac{af^{m-1}}{g^{m-1}}\cos(m-1)\varphi+\frac{bf^{m+n-1}}{g^{m+n-1}}\cos(m+n-1)\varphi=0\]
+\[\text{and}\quad\frac{af^{m-1}}{g^{m-1}}\sin(m-1)\varphi+\frac{bf^{m+n-1}}{g^{m+n-1}}\sin(m+n-1)\varphi=0,\]
+whence we shall have:
+\[\fQ=\frac{nbf^{m+n-1}}{g^{m+n-1}}\cos(m+n-1)\varphi\ \text{and}\ \fq=\frac{nbf^{m+n-1}}{g^{m+n-1}}\sin(m+n-1)\varphi\]
+or
+\[\fQ=\frac{-naf^{m-1}}{g^{m-1}}\cos(m-1)\varphi\ \text{and}\ \fq=\frac{-naf^{m-1}}{g^{m-1}}\sin(m-1)\varphi.\]
+\page[890]{862}From these the fraction sought will result:
+\[+\frac{2g^m[f\cos m\varphi-gx\cos(m-1)\varphi]}{naf^{m-1}(\tri\varphi)}.\]
+This formula follows from the former example if $m$ is put negative, so that it would not have been necessary to set up this
+particular case.
+
+\begin{center}\textsc{Example III.}\\[2pt]\textit{If the denominator of this fraction $\dfrac{x^m}{a+bx^n+cx^{2n}}$ has the factor
+$f^2-2fgx\cos\varphi+g^2x^2$, to investigate the simple fraction arising from this factor.}\end{center}
+
+If $\tri\varphi$ is a factor of the denominator $a+bx^n+cx^{2n}$, we shall have, as we showed above:
+\[a+\frac{bf^n}{g^n}\cos n\varphi+\frac{cf^{2n}}{g^{2n}}\cos2n\varphi=0\]
+\[\text{and}\quad\frac{bf^n}{g^n}\sin n\varphi+\frac{cf^{2n}}{g^{2n}}\sin2n\varphi=0.\]
+Since, then, $P=x^m$ and $Q=a+bx^n+cx^{2n}$, we shall have $\dfrac{dQ}{dx}=nbx^{n-1}+2ncx^{2n-1}$; whence it comes out:
+\[\fP=\frac{f^m}{g^m}\cos m\varphi\quad\text{and}\quad\fp=\frac{f^m}{g^m}\sin m\varphi:\]
+\begin{align*}
+\fQ&=\frac{nbf^{n-1}}{g^{n-1}}\cos(n-1)\varphi+\frac{2ncf^{2n-1}}{g^{2n-1}}\cos(2n-1)\varphi\\
+\fq&=\frac{nbf^{n-1}}{g^{n-1}}\sin(n-1)\varphi+\frac{2ncf^{2n-1}}{g^{2n-1}}\sin(2n-1)\varphi.
+\end{align*}
+\page[891]{863}Therefore we shall have:
+\[\fQ^2+\fq^2=\frac{n^2f^{2(n-1)}}{g^{2(n-1)}}\Bigl(b^2+\frac{4bcf^n}{g^n}\cos n\varphi+\frac{4c^2f^{2n}}{g^{2n}}\Bigr).\]
+But from the two former equations we have:
+\[\frac{f^{2n}}{g^{2n}}\Bigl(b^2+\frac{2bcf^n}{g^n}\cos n\varphi+\frac{c^2f^{2n}}{g^{2n}}\Bigr)=a^2;\]
+and so
+\[\frac{4bcf^n}{g^n}\cos n\varphi=\frac{2g^{2n}a^2}{f^{2n}}-2b^2-\frac{2c^2f^{2n}}{g^{2n}}\]
+and when this value is substituted there, we shall have:
+\[\fQ^2+\fq^2=\frac{n^2f^{2n-2}}{g^{2n-2}}\Bigl(\frac{2a^2g^{2n}}{f^{2n}}-b^2+\frac{2c^2f^{2n}}{g^{2n}}\Bigr)\]
+or
+\[\fQ^2+\fq^2=\frac{n^2(2a^2g^{4n}-b^2f^{2n}g^{2n}+2c^2f^{4n})}{f^2g^{4n-2}}.\]
+Next we shall have: $\fP\fq-\fp\fQ=$
+\[\frac{nbf^{m+n-1}}{g^{m+n-1}}\sin(n-m-1)\varphi+\frac{2ncf^{m+2n-1}}{g^{m+2n-1}}\sin(2n-m-1)\varphi\]
+$\fP\fQ+\fp\fq=$
+\[\frac{nbf^{m+n-1}}{g^{m+n-1}}\cos(n-m-1)\varphi+\frac{2ncf^{m+2n-1}}{g^{m+2n-1}}\cos(2n-m-1)\varphi.\]
+These values having been found, the simple fraction sought will be:
+\[\frac{2fg(\fP\fq-\fp\fQ)\sin\varphi+2g(\fP\fQ+\fp\fq)(gx-f\cos\varphi)}{(\fQ^2+\fq^2)(\tri\varphi)}.\]
+
+\page[892]{864}417. These fractions, however, will be expressed more easily if we determine the factors of the denominators
+themselves. Let then the denominator of the proposed fraction be:
+\[a+bx^n\]
+whose trinomial factor, if it is put:
+\[\tri\varphi\]
+we shall have, as we showed in the Introduction:
+\[a+\frac{bf^n}{g^n}\cos n\varphi=0\ \text{and}\ \frac{bf^n}{g^n}\sin n\varphi=0,\]
+and since, then, $\sin n\varphi=0$, we shall have either $n\varphi=(2k-1)\pi$ or $n\varphi=2k\pi$; in the former case
+$\cos n\varphi=-1$, in the latter $\cos n\varphi=+1$. If, then, $a$ and $b$ are positive quantities, the former case alone will have
+place, in which $a=\dfrac{bf^n}{g^n}$; and therefore:
+\[f=a^{\frac1n}\ \text{and}\ g=b^{\frac1n}\]
+but let us keep, in place of these irrational quantities, the letters $f$ and $g$, or rather let us put $a=f^n$ and $b=g^n$, so that
+the factors to be investigated are those of this function:
+\[f^n+g^nx^n\]
+Since, then, $\varphi=\dfrac{(2k-1)\pi}n$, where $k$ may designate any positive whole number whatever, but greater numbers are not to
+be taken for $k$ than those which make $\dfrac{2k-1}n$ smaller than unity, the factors of the proposed fraction $f^n+g^nx^n$ will
+hence be the following:
+\page[893]{865}
+\begin{gather*}
+f^2-2fgx\cos\frac\pi n+g^2x^2\\
+f^2-2fgx\cos\frac{3\pi}n+g^2x^2\\
+f^2-2fgx\cos\frac{5\pi}n+g^2x^2\\
+\etc
+\end{gather*}
+where it is to be noted that, if $n$ is an odd number, one has one binomial factor, this:
+\[f+gx\]
+but if $n$ is an even number, there will be no binomial factor.
+
+\begin{center}\textsc{Example I.}\\[2pt]\textit{To resolve this fraction $\dfrac{x^m}{f^n+g^nx^n}$ into its simple fractions.}\end{center}
+
+Since every trinomial factor of the denominator is contained in this form:
+\[f^2-2fgx\cos\frac{(2k-1)\pi}n+g^2x^2\]
+we shall have in Example 1 of the preceding section $a=f^n$, $b=g^n$, and $\varphi=\dfrac{(2k-1)\pi}n$, whence we shall have:
+\[\sin(n-m-1)\varphi=\sin(m+1)\varphi=\sin\frac{(m+1)(2k-1)\pi}n\ \text{and}\]
+\[\cos(n-m-1)\varphi=-\cos(m+1)\varphi=-\cos\frac{(m+1)(2k-1)\pi}n.\]
+\page[894]{866}Hence from this factor there arises this simple fraction:
+\[\frac{2f\sin\dfrac{(2k-1)\pi}n\sin\dfrac{(m+1)(2k-1)\pi}n-2\cos\dfrac{(m+1)(2k-1)\pi}n
+\Bigl(gx-f\cos\dfrac{(2k-1)}n\pi\Bigr)}{nf^{n-m-1}g^m\Bigl(f^2-2fgx\cos\dfrac{(2k-1)}n\pi+g^2x^2\Bigr)}.\]
+Therefore the proposed fraction will be resolved into these simple ones:
+\begin{gather*}
+\frac{2f\sin\dfrac\pi n\cdot\sin\dfrac{(m+1)\pi}n-2\cos\dfrac{(m+1)\pi}n\Bigl(gx-f\cos\dfrac\pi n\Bigr)}
+{nf^{n-m-1}g^m\Bigl(f^2-2fgx\cos\dfrac\pi n+g^2x^2\Bigr)}\\[4pt]
+\frac{2f\sin\dfrac{3\pi}n\cdot\sin\dfrac{3(m+1)\pi}n-2\cos\dfrac{3(m+1)\pi}n\Bigl(gx-f\cos\dfrac{3\pi}n\Bigr)}
+{nf^{n-m-1}g^m\Bigl(f^2-2fgx\cos\dfrac{3\pi}n+g^2x^2\Bigr)}\\[4pt]
+\frac{2f\sin\dfrac{5\pi}n\cdot\sin\dfrac{5(m+1)\pi}n-2\cos\dfrac{5(m+1)\pi}n\Bigl(gx-f\cos\dfrac{5\pi}n\Bigr)}
+{nf^{n-m-1}g^m\Bigl(f^2-2fgx\cos\dfrac{5\pi}n+g^2x^2\Bigr)}\\
+\etc
+\end{gather*}
+If, then, $n$ is an even number, all the simple fractions arise in this way; but if $n$ is an odd number, then, because of the
+binomial factor $f+gx$, this one must be added besides to the fractions resulting in this way:
+\[\frac{\pm1}{nf^{n-m-1}g^m(f+gx)}\]
+where the sign $+$ holds if $m$ is an even number, otherwise the sign $-$. If $m$ is a number greater than $n$, then to
+\page[895]{867}these fractions there will come besides integral parts of this kind
+\[Ax^{m-n}+Bx^{m-2n}+Cx^{m-3n}+Dx^{m-4n}+\etc\]
+as long as the exponents remain positive,\note{If $m$ is $n$ or a multiple of $n$, the constant term, with exponent $0$, must be
+taken too; on p.~872 Euler rightly says ``not less than $n$'' and ``not negative''.} and we shall have:
+\[\begin{array}{rcl}
+Ag^n=1;&\text{Therefore}&A=\dfrac1{g^n}\\[8pt]
+Af^n+Bg^n=0&\cdots&B=-\dfrac{f^n}{g^{2n}}\\[8pt]
+Bf^n+Cg^n=0&\cdots&C=+\dfrac{f^{2n}}{g^{3n}}\\[8pt]
+Cf^n+Dg^n=0&\cdots&D=-\dfrac{f^{3n}}{g^{4n}}\\
+\etc\quad&&\quad\etc
+\end{array}\]
+
+\begin{center}\textsc{Example II.}\\[2pt]\textit{To resolve this fraction $\dfrac1{x^m(f^n+g^nx^n)}$ into its simple
+fractions.}\end{center}
+
+As regards the factors of $f^n+g^nx^n$, from them arise the same fractions which we drew out in the preceding example, provided that
+$m$ is taken negative there; it remains, then, only to determine the simple fractions from the other factor $x^m$ of the denominator,
+which is most conveniently done in this way: let the proposed fraction be set $=\dfrac{\fA}{x^m}+\dfrac{\mathfrak Nx^{n-m}}{f^n+g^nx^n}$,
+and we shall have
+\[\begin{array}{rcl}
+\fA f^n=1;&\text{Therefore}&\fA=\dfrac1{f^n}\\[8pt]
+\fA g^n+\mathfrak N=0&\cdots&\mathfrak N=-\dfrac{g^n}{f^n}.
+\end{array}\]
+\page[896]{868}If $n-m$ is still a negative number, one must proceed in a similar way, so that, if $m$ is a number however great,
+there result simple fractions of this kind
+\[\frac{\fA}{x^m}+\frac{\fB}{x^{m-n}}+\frac{\fC}{x^{m-2n}}+\frac{\fD}{x^{m-3n}}+\etc\]
+of which series as many terms are to be taken as there are positive exponents of $x$ in the denominator. And we shall have
+\[\begin{array}{rcl}
+\fA f^n=1;&\text{Therefore}&\fA=\dfrac1{f^n}\\[8pt]
+\fA g^n+\fB f^n=0&\cdots&\fB=-\dfrac{g^n}{f^{2n}}\\[8pt]
+\fB g^n+\fC f^n=0&\cdots&\fC=+\dfrac{g^{2n}}{f^{3n}}\\[8pt]
+\fC g^n+\fD f^n=0&\cdots&\fD=-\dfrac{g^{3n}}{f^{4n}}\\
+\etc\quad&&\quad\etc
+\end{array}\]
+The proposed fraction, therefore, will be resolved altogether into these simple fractions:
+\[\frac1{f^nx^m}-\frac{g^n}{f^{2n}x^{m-n}}+\frac{g^{2n}}{f^{3n}x^{m-2n}}-\frac{g^{3n}}{f^{4n}x^{m-3n}}+\etc\]
+\begin{gather*}
+\frac{-2fg^m\sin\dfrac\pi n\cdot\sin\dfrac{(m-1)\pi}n-2g^m\cos\dfrac{(m-1)\pi}n\Bigl(gx-f\cos\dfrac\pi n\Bigr)}
+{nf^{n+m-1}\Bigl(f^2-2fgx\cos\dfrac\pi n+g^2x^2\Bigr)}\\[4pt]
+\frac{-2fg^m\sin\dfrac{3\pi}n\cdot\sin\dfrac{3(m-1)\pi}n-2g^m\cos\dfrac{3(m-1)\pi}n\Bigl(gx-f\cos\dfrac{3\pi}n\Bigr)}
+{nf^{n+m-1}\Bigl(f^2-2fgx\cos\dfrac{3\pi}n+g^2x^2\Bigr)}
+\end{gather*}
+\page[897]{869}
+\begin{gather*}
+\frac{-2fg^m\sin\dfrac{5\pi}n\cdot\sin\dfrac{5(m-1)\pi}n-2g^m\cos\dfrac{5(m-1)\pi}n\Bigl(gx-f\cos\dfrac{5\pi}n\Bigr)}
+{nf^{n+m-1}\Bigl(f^2-2fgx\cos\dfrac{5\pi}n+g^2x^2\Bigr)}\\
+\etc
+\end{gather*}
+To these formulas, if $n$ is an odd number, because of the factor $f+gx$ of the denominator, there must be added besides:
+\[\frac{\pm g^m}{nf^{n+m-1}(f+gx)}\]
+where of the ambiguous signs $\pm$ the upper holds if $m$ is an even number, but the lower if $m$ is odd.
+
+418. Let us now also consider the formula $a+bx^n$ if $b$ is a negative number, and let this function be proposed:
+\[f^n-g^nx^n\]
+of which, first, $f-gx$ will always be a factor; and if $n$ is an even number, $f+gx$ too will be a factor of it. The rest will be
+trinomial, and if their general form is put
+\[\tri\varphi\]
+we shall have $f^n-f^n\cos n\varphi=0$ and $f^n\sin n\varphi=0$, or $\sin n\varphi=0$ and $\cos n\varphi=1$. To satisfy these, it
+must be that $n\varphi=2k\pi$, $k$ being any whole number whatever, and therefore we shall have $\varphi=\dfrac{2k\pi}n$. The general
+factor will therefore be:
+\[f^2-2fgx\cos\frac{2k\pi}n+g^2x^2\]
+and so, taking for $2k$ all the even numbers smaller than the exponent $n$, all the trinomial factors will result:
+\page[898]{870}
+\begin{gather*}
+f^2-2fgx\cos\frac{2\pi}n+g^2x^2\\
+f^2-2fgx\cos\frac{4\pi}n+g^2x^2\\
+f^2-2fgx\cos\frac{6\pi}n+g^2x^2\\
+\etc
+\end{gather*}
+
+\begin{center}\textsc{Example I.}\\[2pt]\textit{To resolve this fraction $\dfrac{x^m}{f^n-g^nx^n}$ into its simple fractions.}\end{center}
+
+Since $f-gx$ is a factor of the denominator, from it there will arise a fraction of this kind, $\dfrac{\fA}{f-gx}$; to find its
+numerator, let $x^m=P$ and $f^n-g^nx^n=Q$ be put; we shall have $dQ=-ng^nx^{n-1}dx$, and we get
+$\fA=\dfrac{-gx^m}{-ng^nx^{n-1}}=\dfrac{x^m}{ng^{n-1}x^{n-1}}$, putting $x=\dfrac fg$. Therefore we shall have
+$\fA=\dfrac1{nf^{n-m-1}g^m}$, and hence the simple fraction arising from the factor $f-gx$ will be:
+\[\frac1{nf^{n-m-1}g^m(f-gx)}\]
+If $n$ is an even number, since then $f+gx$ too is a factor of the denominator, let the simple fraction arising from it be put
+$=\dfrac{\fA}{f+gx}$; we shall have $\fA=\dfrac{-gx^m}{ng^nx^{n-1}}=\dfrac{-x^m}{ng^{n-1}x^{n-1}}$, putting \page[899]{871}$x=\dfrac{-f}g$.
+We shall therefore get, because $n-1$ is an odd number, $g^{n-1}x^{n-1}=-f^{n-1}$; and $x^m=\dfrac{\pm f^m}{g^m}$, where the upper
+sign holds if $m$ is an even number, the lower if $m$ is an odd number. Therefore, since $\fA=\dfrac{\mp1}{nf^{n-m-1}g^m}$,\note{A slip
+of Euler's: the minus signs of $\fA=-x^m/ng^{n-1}x^{n-1}$ and of $g^{n-1}x^{n-1}=-f^{n-1}$ destroy each other, so that
+$\fA=\dfrac{\pm1}{nf^{n-m-1}g^m}$, with $+$ for $m$ even. Thus $\dfrac1{1-x^2}=\dfrac1{2(1-x)}+\dfrac1{2(1+x)}$, where the rule of
+the text would give $\dfrac1{2(1-x)}-\dfrac1{2(1+x)}=\dfrac x{1-x^2}$. The wrong sign is repeated just below and on pp.~872 and
+874.} the simple fraction arising from the factor $f+gx$ will be this:
+\[\frac{\mp1}{nf^{n-m-1}g^m(f+gx)}.\]
+Next, since the general form of the trinomial factors is:
+\[f^2-2fgx\cos\frac{2k\pi}n+g^2x^2,\]
+if the comparison is made with Example 1 of §.~416, we shall have $a=f^n$, $b=-g^n$ and $\varphi=\dfrac{2k\pi}n$; whence
+$\sin n\varphi=0$ and $\cos n\varphi=1$; and $\sin(n-m-1)\varphi=-\sin(m+1)\varphi=-\sin\dfrac{2k(m+1)\pi}n$, and
+$\cos(n-m-1)\varphi=\cos(m+1)\varphi=\cos\dfrac{2k(m+1)\pi}n$. From these the simple fraction arising from it will be:
+\[\frac{2f\sin\dfrac{2k\pi}n\cdot\sin\dfrac{2k(m+1)\pi}n-2\cos\dfrac{2k(m+1)\pi}n\Bigl(gx-f\cos\dfrac{2k\pi}n\Bigr)}
+{nf^{n-m-1}g^m\Bigl(f^2-2fgx\cos\dfrac{2k\pi}n+g^2x^2\Bigr)}\]
+For this reason the simple fractions sought will be:
+\[\frac1{nf^{n-m-1}g^m(f-gx)}\]
+\page[900]{872}
+\begin{gather*}
+\frac{+2f\sin\dfrac{2\pi}n\cdot\sin\dfrac{2(m+1)\pi}n-2\cos\dfrac{2(m+1)\pi}n\Bigl(gx-f\cos\dfrac{2\pi}n\Bigr)}
+{nf^{n-m-1}g^m\Bigl(f^2-2fgx\cos\dfrac{2\pi}n+g^2x^2\Bigr)}\\[4pt]
+\frac{+2f\sin\dfrac{4\pi}n\cdot\sin\dfrac{4(m+1)\pi}n-2\cos\dfrac{4(m+1)\pi}n\Bigl(gx-f\cos\dfrac{4\pi}n\Bigr)}
+{nf^{n-m-1}g^m\Bigl(f^2-2fgx\cos\dfrac{4\pi}n+g^2x^2\Bigr)}\\[4pt]
+\frac{+2f\sin\dfrac{6\pi}n\cdot\sin\dfrac{6(m+1)\pi}n-2\cos\dfrac{6(m+1)\pi}n\Bigl(gx-f\cos\dfrac{6\pi}n\Bigr)}
+{nf^{n-m-1}g^m\Bigl(f^2-2fgx\cos\dfrac{6\pi}n+g^2x^2\Bigr)}\ \etc
+\end{gather*}
+to which, if $n$ is an even number, this fraction must be added besides:
+\[\frac{\mp1}{nf^{n-m-1}g^m(f+gx)}\]
+whose upper sign $-$ is to be taken if $m$ is an even number, the lower if odd.\note{The other way about: $+$ if $m$ is even, $-$ if
+odd; see the note on p.~871.} Besides, if $m$ is a number not less than $n$, integral parts are to be added:
+\[Ax^{m-n}+Bx^{m-2n}+Cx^{m-3n}+Dx^{m-4n}+\etc\]
+as long as the exponents are not negative, and we shall have:
+\[\begin{array}{rcl}
+-Ag^n=1&\text{or}&A=-\dfrac1{g^n}\\[8pt]
+Af^n-Bg^n=0&\cdots&B=-\dfrac{f^n}{g^{2n}}\\[8pt]
+Bf^n-Cg^n=0&\cdots&C=-\dfrac{f^{2n}}{g^{3n}}\\[8pt]
+Cf^n-Dg^n=0&\cdots&D=-\dfrac{f^{3n}}{g^{4n}}\\
+\etc\quad&&\quad\etc
+\end{array}\]
+
+\page[901]{873}\begin{center}\textsc{Example II.}\\[2pt]\textit{To resolve this fraction $\dfrac1{x^m(f^n-g^nx^n)}$ into its
+simple fractions.}\end{center}
+
+The fractions which arise from the factor $f^n-g^nx^n$ of the denominator will be the same as before, provided that in those formulas
+$m$ is taken negative. We must therefore attend to the other factor $x^m$, from which, if we put that these fractions result:
+\[\frac{\fA}{x^m}+\frac{\fB}{x^{m-n}}+\frac{\fC}{x^{m-2n}}+\frac{\fD}{x^{m-3n}}+\etc\]
+this series is to be continued until the exponents of $x$ become negative. And we shall have
+\[\begin{array}{rcl}
+\fA f^n=1;&\text{Therefore}&\fA=\dfrac1{f^n}\\[8pt]
+\fB f^n-\fA g^n=0&\cdots&\fB=\dfrac{g^n}{f^{2n}}\\[8pt]
+\fC f^n-\fB g^n=0&\cdots&\fC=\dfrac{g^{2n}}{f^{3n}}\\[8pt]
+\fD f^n-\fC g^n=0&\cdots&\fD=\dfrac{g^{3n}}{f^{4n}}\\
+\etc\quad&&\quad\etc
+\end{array}\]
+The proposed fraction will therefore be resolved into these simple fractions:
+\[\frac1{f^nx^m}+\frac{g^n}{f^{2n}x^{m-n}}+\frac{g^{2n}}{f^{3n}x^{m-2n}}+\frac{g^{3n}}{f^{4n}x^{m-3n}}+\etc\]
+\[+\frac{g^m}{nf^{n+m-1}(f-gx)}\]
+\page[902]{874}
+\begin{gather*}
+\frac{+\,2fg^m\sin\dfrac{2\pi}n\sin\dfrac{2(m-1)\pi}n-2g^m\cos\dfrac{2(m-1)\pi}n\Bigl(gx-f\cos\dfrac{2\pi}n\Bigr)}
+{nf^{n+m-1}\Bigl(f^2-2fgx\cos\dfrac{2\pi}n+g^2x^2\Bigr)}\\[4pt]
+\frac{+\,2fg^m\sin\dfrac{4\pi}n\sin\dfrac{4(m-1)\pi}n-2g^m\cos\dfrac{4(m-1)\pi}n\Bigl(gx-f\cos\dfrac{4\pi}n\Bigr)}
+{nf^{n+m-1}\Bigl(f^2-2fgx\cos\dfrac{4\pi}n+g^2x^2\Bigr)}\\[4pt]
+\frac{+\,2fg^m\sin\dfrac{6\pi}n\sin\dfrac{6(m-1)\pi}n-2g^m\cos\dfrac{6(m-1)\pi}n\Bigl(gx-f\cos\dfrac{6\pi}n\Bigr)}
+{nf^{n+m-1}\Bigl(f^2-2fgx\cos\dfrac{6\pi}n+g^2x^2\Bigr)}\\
+\etc
+\end{gather*}
+to which,\note{A slip of Euler's: the first terms of these three numerators must have the sign $-$, as on pp.~868--869, since with
+$m$ negative $\sin\frac{2(m+1)\pi}n$ becomes $-\sin\frac{2(m-1)\pi}n$.} if $n$ is an even number, this fraction must be added
+besides:
+\[\frac{\mp g^m}{nf^{n+m-1}(f+gx)}\]
+which, however, is left out if $n$ is an odd number. Of the ambiguous signs, the upper $-$ holds if $m$ is an even number, but the
+lower $+$ if $m$ is an odd number.\note{The other way about, as on p.~872: $+$ if $m$ is even, $-$ if odd.}
+
+419. In this way, then, all fractions whose denominator consists of two members of this kind, $a+bx^n$, are resolved into simple
+fractions. But if the denominator consists of three members of this kind, $a+bx^n+cx^{2n}$, then we must first see whether it can be
+resolved into two real factors of the former form. For if this happens, the resolution into simple fractions can be carried out in
+the way set out before. For if a fraction of this kind is proposed
+\[\frac{x^m}{(f^n+g^nx^n)(f^n+h^nx^n)}.\]
+\page[903]{875}it will first be transformed into two fractions of this kind:
+\[\frac{\alpha x^m}{f^n+g^nx^n}+\frac{\beta x^m}{f^n+h^nx^n}\]
+and we shall have $\alpha f^n+\beta f^n=1$ and $\alpha h^n+\beta g^n=0$, whence we get
+\[\alpha=\frac1{f^n}-\beta=-\frac{\beta g^n}{h^n};\ \text{and so one will have}\]
+\[\beta=\frac{h^n}{f^n(h^n-g^n)}\ \text{and}\ \alpha=\frac{g^n}{f^n(g^n-h^n)}.\]
+If the exponent $m$ is greater than $n$, the transformation into the following fractions will be more convenient:
+\[\frac{\alpha x^{m-n}}{f^n+g^nx^n}+\frac{\beta x^{m-n}}{f^n+h^nx^n}\]
+by which we get $\alpha+\beta=0$ and $\alpha h^n+\beta g^n=1$, and so $\alpha=\dfrac1{h^n-g^n}$ and $\beta=\dfrac1{g^n-h^n}$. Whichever
+transformation is used, each fraction arising in this way will be resolved by the method set out before into its simple fractions,
+which, taken together, will be equal to the proposed fraction.
+
+420. In a similar way the method given so far will suffice if the denominator consists of more members of this kind,
+$a+bx^n+cx^{2n}+dx^{3n}+ex^{4n}+\etc$, provided that it can be resolved into factors of the form $f^n\pm g^nx^n$. For let us put that
+this fraction occurs, to be resolved into its simple fractions:
+\[\frac{x^m}{(a-x^n)(b-x^n)(c-x^n)(d-x^n)}.\]
+\page[904]{876}This will first be resolved into these:
+\[\frac{Ax^m}{a-x^n}+\frac{Bx^m}{b-x^n}+\frac{Cx^m}{c-x^n}+\frac{Dx^m}{d-x^n}+\etc\]
+whose numerators will be determined in the following way, so that
+\begin{align*}
+A&=\frac1{(b-a)(c-a)(d-a)}\\
+B&=\frac1{(a-b)(c-b)(d-b)}\\
+C&=\frac1{(a-c)(b-c)(d-c)}\quad\etc
+\end{align*}
+This preparation having been made, each of these fractions will be resolved by the method set out before into its simple fractions;
+and all of these are to be gathered into one sum.
+
+421. But if a denominator of this kind, $a+bx^n+cx^{2n}+dx^{3n}+\etc$, does not have all its factors of the form $f^n+g^nx^n$ real,
+the imaginary ones are to be joined two together. Let us put, then, that the product of two such factors is:
+\[f^{2n}-2f^ng^nx^n\cos\omega+g^{2n}x^{2n}\]
+and since this expression has no real simple factors, let us put that its trinomial factors are contained in this general form:
+\[\tri\varphi\]
+whose number will be $=n$. Putting, then, $x^n=\dfrac{f^n}{g^n}\cos n\varphi$, there will arise this equation:
+\[1-2\cos\omega\cdot\cos n\varphi+\cos2n\varphi=0.\]
+\page[905]{877}Next, putting $x^n=\dfrac{f^n}{g^n}\sin n\varphi$, we shall also have:
+\[-2\cos\omega\cdot\sin n\varphi+\sin2n\varphi=0\]
+which, divided by $\sin n\varphi$, gives $\cos n\varphi=\cos\omega$, and so the former equation is satisfied at the same time. We
+shall therefore have $n\varphi=2k\pi\pm\omega$, $k$ denoting any whole number, and so $\varphi=\dfrac{2k\pi\pm\omega}n$, and all the
+factors will be contained in this form: $f^2-2fgx\cos\dfrac{2k\pi\pm\omega}n+g^2x^2$, whence one will have the following factors:
+\begin{gather*}
+f^2-2fgx\cos\frac\omega n+g^2x^2\\
+f^2-2fgx\cos\frac{2\pi-\omega}n+g^2x^2\\
+f^2-2fgx\cos\frac{2\pi+\omega}n+g^2x^2\\
+f^2-2fgx\cos\frac{4\pi-\omega}n+g^2x^2\\
+f^2-2fgx\cos\frac{4\pi+\omega}n+g^2x^2\ \etc
+\end{gather*}
+of which so many are to be taken until their number becomes $=n$.
+
+422. If, then, this fraction is proposed, to be resolved into its simple fractions:
+\[\frac{x^{m-1}}{f^{2n}-2f^ng^nx^n\cos\omega+g^{2n}x^{2n}}\]
+since any trinomial factor of the denominator is contained in this form, $\tri\varphi$,
+\page[906]{878}where $\varphi=\dfrac{2k\pi\pm\omega}n$, let this fraction be considered:
+\[\frac{x^m}{f^{2n}x-2f^ng^nx^{n+1}\cos\omega+g^{2n}x^{2n+1}}\]
+which is equal to that one, and let the numerator $x^m=P$ and the denominator $f^{2n}x-2f^ng^nx^{n+1}\cos\omega+g^{2n}x^{2n+1}=Q$
+be put; we shall have
+\[\frac{dQ}{dx}=f^{2n}-2(n+1)f^ng^nx^n\cos\omega+(2n+1)g^{2n}x^{2n}.\]
+Hence, putting $x^n=\dfrac{f^n}{g^n}\cos n\varphi$, we shall have:
+\[\fP=\frac{f^m}{g^m}\cos m\varphi\ \text{or}\ \fP=\frac{f^m}{g^m}\cos\frac{m(2k\pi\pm\omega)}n\ \text{and}\]
+\[\fQ=f^{2n}[1-2(n+1)\cos\omega\cos n\varphi+(2n+1)\cos2n\varphi].\]
+But since $\cos n\varphi=\cos\omega$, we shall have $\cos2n\varphi=2\cos^2\omega-1$; and so
+$\fQ=f^{2n}(-2n+2n\cos^2\omega)=-2nf^{2n}\sin^2\omega$. Next, putting $x^n=\dfrac{f^n}{g^n}\sin n\varphi$, we get:
+\[\fp=\frac{f^m}{g^m}\sin m\varphi=\frac{f^m}{g^m}\sin\frac{m(2k\pi\pm\omega)}n\ \text{and}\]
+\[\fq=-f^{2n}[2(n+1)\cos\omega\sin n\varphi-(2n+1)\sin2n\varphi]\]
+because $\sin2n\varphi=2\sin n\varphi\cos n\varphi=2\cos\omega\sin n\varphi$, we shall have $\fq=2nf^{2n}\cos\omega\sin n\varphi$. But
+since $n\varphi=2k\pi\pm\omega$, we shall have $\sin n\varphi=\pm\sin\omega$ and $\fq=\pm2nf^{2n}\sin\omega\cdot\cos\omega$. These
+having been found, we shall have:
+\[\fQ^2+\fq^2=4n^2f^{4n}\sin^2\omega\]
+\[\fP\fq-\fp\fQ=\frac{2nf^{m+2n}}{g^m}(\pm\cos m\varphi\cdot\sin\omega\cdot\cos\omega+\sin m\varphi\cdot\sin^2\omega)\]
+\[\text{or}\ \fP\fq-\fp\fQ=\pm\frac{2nf^{m+2n}}{g^m}\sin\omega\cdot\cos(m\varphi\mp\omega)\ \text{or}\]
+\page[907]{879}
+\begin{align*}
+\fP\fq-\fp\fQ&=\pm\frac{2nf^{m+2n}}{g^m}\sin\omega\cdot\cos\frac{2km\pi\pm(m-n)\omega}n\\
+\fP\fQ+\fp\fq&=\frac{2nf^{m+2n}}{g^m}(-\cos m\varphi\sin^2\omega\pm\sin m\varphi\cdot\sin\omega\cos\omega)\\
+\fP\fQ+\fp\fq&=\pm\frac{2nf^{m+2n}}{g^m}\sin\omega\cdot\sin(m\varphi\mp\omega)\ \text{or}\\
+\fP\fQ+\fp\fq&=\pm\frac{2nf^{m+2n}}{g^m}\sin\omega\cdot\sin\frac{2km\pi\pm(m-n)\omega}n.
+\end{align*}
+Hence from the factor of the denominator $f^2-2fgx\cos\dfrac{2k\pi\pm\omega}n+g^2x^2$ there arises this simple fraction:
+\[\frac{\pm f\sin\dfrac{2k\pi\pm\omega}n\cos\dfrac{2km\pi\pm(m-n)\omega}n\pm\sin\dfrac{2km\pi\pm(m-n)\omega}n
+\Bigl(gx-f\cos\dfrac{2k\pi\pm\omega}n\Bigr)}{nf^{2n-m}g^{m-1}\sin\omega\Bigl(f^2-2fgx\cos\dfrac{2k\pi\pm\omega}n+g^2x^2\Bigr)}\]
+or
+\[\frac{\pm gx\sin\dfrac{2km\pi\pm(m-n)\omega}n\pm f\sin\dfrac{2k(m-1)\pi\pm(m-n-1)\omega}n}
+{nf^{2n-m}g^{m-1}\sin\omega\Bigl(f^2-2fgx\cos\dfrac{2k\pi\pm\omega}n+g^2x^2\Bigr)}.\note{A slip of Euler's: the sign before
+$f\sin$ must be $\mp$, for $\sin a\cos b-\cos a\sin b=-\sin(b-a)$. The first form is right, and is the one used in the example.}\]
+
+\begin{center}\textsc{Example.}\\[2pt]\textit{To resolve this fraction $\dfrac{x^{m-1}}{f^{2n}-2f^ng^nx^n\cos\omega+g^{2n}x^{2n}}$
+into its simple fractions.}\end{center}
+
+The simple fractions sought, then, will be:
+\[\frac{+f\sin\dfrac\omega n\cos\dfrac{(m-n)\omega}n+\sin\dfrac{(m-n)\omega}n\Bigl(gx-f\cos\dfrac\omega n\Bigr)}
+{nf^{2n-m}g^{m-1}\sin\omega\Bigl(f^2-2fgx\cos\dfrac\omega n+g^2x^2\Bigr)}\]
+\page[908]{880}
+\begin{gather*}
+\frac{-f\sin\dfrac{2\pi-\omega}n\cos\dfrac{2m\pi-(m-n)\omega}n-\sin\dfrac{2m\pi-(m-n)\omega}n
+\Bigl(gx-f\cos\dfrac{2\pi-\omega}n\Bigr)}{nf^{2n-m}g^{m-1}\sin\omega\Bigl(f^2-2fgx\cos\dfrac{2\pi-\omega}n+g^2x^2\Bigr)}\\[4pt]
+\frac{+f\sin\dfrac{2\pi+\omega}n\cos\dfrac{2m\pi+(m-n)\omega}n+\sin\dfrac{2m\pi+(m-n)\omega}n
+\Bigl(gx-f\cos\dfrac{2\pi+\omega}n\Bigr)}{nf^{2n-m}g^{m-1}\sin\omega\Bigl(f^2-2fgx\cos\dfrac{2\pi+\omega}n+g^2x^2\Bigr)}\\[4pt]
+\frac{-f\sin\dfrac{4\pi-\omega}n\cos\dfrac{4m\pi-(m-n)\omega}n-\sin\dfrac{4m\pi-(m-n)\omega}n
+\Bigl(gx-f\cos\dfrac{4\pi-\omega}n\Bigr)}{nf^{2n-m}g^{m-1}\sin\omega\Bigl(f^2-2fgx\cos\dfrac{4\pi-\omega}n+g^2x^2\Bigr)}\\[4pt]
+\frac{+f\sin\dfrac{4\pi+\omega}n\cos\dfrac{4m\pi+(m-n)\omega}n+\sin\dfrac{4m\pi+(m-n)\omega}n
+\Bigl(gx-f\cos\dfrac{4\pi+\omega}n\Bigr)}{nf^{2n-m}g^{m-1}\sin\omega\Bigl(f^2-2fgx\cos\dfrac{4\pi+\omega}n+g^2x^2\Bigr)}\\
+\etc
+\end{gather*}
+and so one must go on until the number of these fractions is $n$. If $m$ is either a number greater than $2n-1$ or a negative number,
+in the former case integral parts,\note{Since the numerator is $x^{m-1}$, integral parts arise only if $m$ is greater than $2n$; for
+$m=2n$ the fractions suffice.} in the latter fractions, are to be added besides, which are easily found in the way set out before.
+
+\begin{center}\rule{4cm}{0.4pt}\\[4pt]\textit{BERLIN,}\\ PRINTED BY MICHAELIS.\end{center}
+\end{document}

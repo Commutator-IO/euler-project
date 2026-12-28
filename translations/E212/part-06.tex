@@ -1,0 +1,1680 @@
+% Leonhard Euler, E212, « Institutiones calculi differentialis cum eius usu in analysi finitorum ac doctrina serierum », Petropoli,
+% Impensis Academiae Imperialis Scientiarum, 1755: part 06, pp. 401–480 (second part, end of chap. IV, §§ 101–102; chap. V,
+% §§ 103–139; chap. VI, §§ 140–166; beginning of chap. VII, §§ 167–169, cut).
+% English translation in modern notation from transcripts/E212/part-06.tex, Claude Opus 5.5 (claude-opus-5-5), 2026-12-28,
+% not checked by a person.
+% Changes of notation, as in parts 01–05 (translations/E212/part-01.tex, part-03.tex, part-04.tex, part-05.tex):
+%  - aa → a^2, xx → x^2, ββ → β^2 and the like; \surd → \sqrt (macro \rt redefined); decimal comma → point; « &c. » → \cdots, and
+%    the macro \etc is redefined as \cdots.
+%  - ddz → d^2z (macro \ddz redefined); dx^2, dx^3 are kept as printed; dx is set off from the letter before it.
+%  - Euler's summatory term « S.X », « S X » of a power or product → S(X), as in part 05 (S(x^n), S(yp^x)); before a single letter or a
+%    fraction, S z, S dz/dx, as printed. The Bernoullian numbers in Fraktur (macro \A) are kept.
+%  - l x → \ln x where the logarithm is hyperbolic; where it is the common one of the tables (§§ 156, 159, 162), → \log, with a note
+%    at § 156. sin, cos, tang, cot, cs → \sin, \cos, \tan, \cot (macros \tang, \cotang redefined); sin u^2 → \sin^2 u; A tang,
+%    A cot → \arctan, arccot. e and π stay; in § 126 Euler uses π also for the fifteenth number of §§ 121 (noted).
+%  - In § 162 the root signs of the print, √n π (1 + …), are written as covering n π and the parenthesis, as the example shows (noted).
+% Terms: as in parts 01–05; also « terminus generalis/summatorius » general/summatory term; « numeri Bernoulliani » Bernoullian
+% numbers; « series recurrens » recurrent series; « vncia » coefficient (noted at § 160); « lex continuitatis » law of continuity.
+% The numbers 142 and 145 are each given to two articles, as in the print.
+% The misprints marked in the transcription are put right silently where obvious (words; letters, exponents and denominators, as on
+% pp. 405, 407, 408, 413, 414, 421, 422, 424, 428, 430, 436, 438, 440, 443, 456 [4^{2n}], 460, 462 [n^2 + 9], 470, 471 [2^{13}], 472,
+% 473, 476, 480), with a note where not (p. 419 two numbers of the table; p. 445 « ∞ to x »; p. 456 four sums of odd powers; p. 461 the
+% term −1/(2n^2) left out; p. 462 the sign before 𝔊 and 4π for π; the table on p. 436 is put right silently, its value of D being right).
+% Euler's own slips are kept with a note: p. 446 (§ 144, both examples) the term 1/(2x) written down but left out of the sum
+% (7.4849708605503 for 7.4854708605503; 14.3927262228657 for 14.3927267228657); p. 471 (§ 162) the numerator 104969 for 107489, the term
+% A^4 = 1/256 left out. Small errors of the last places: pp. 444, 458, 459, noted where they stand.
+% The notes on the spelling and on the state of the scan are dropped.
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\enestrom{212}
+\worktitle{Foundations of the differential calculus, with its use in the analysis of finite quantities and in the doctrine of series}
+\source{Petropoli, Impensis Academiae Imperialis Scientiarum (1755), part 06}
+\pages{401}{480}
+\newcommand{\caput}[2]{\begin{center}{\Large #1}\\[4pt]{\large\itshape #2}\end{center}}
+\newcommand{\ith}[1]{\begin{center}\textit{#1}\end{center}}
+\newcommand{\etc}{\cdots}
+\newcommand{\rt}[1]{\sqrt{#1}}
+\newcommand{\Su}{\mathrm{S}}
+\newcommand{\Co}{\text{const.}}
+\newcommand{\dz}[1][z]{\frac{d#1}{dx}}
+\newcommand{\ddz}[1][z]{\frac{d^2#1}{dx^2}}
+\newcommand{\dn}[2][z]{\frac{d^{#2}#1}{dx^{#2}}}
+\newcommand{\A}[1]{\mathfrak{#1}}
+\newcommand{\tang}{\tan}
+\newcommand{\cotang}{\cot}
+\newcommand{\p}[1]{\par\medskip #1. }
+\newcommand{\cl}[1]{\par{\centering #1\par}\noindent}
+\raggedbottom\vfuzz=1pt
+\allowdisplaybreaks
+\emergencystretch=3em
+\translation
+\begin{document}
+\page[429]{401}
+\[y=e^x\sin nx;\quad\text{and let}\quad z=e^{x+\omega}\sin n(x+\omega);\]
+\cl{because}
+\begin{align*}
+\dz[y]&=e^x(\sin nx+n\cos nx)\\
+\ddz[y]&=e^x((1-n^2)\sin nx+2n\cos nx)\\
+\dn[y]3&=e^x((1-3n^2)\sin nx+n(3-n^2)\cos nx)\\
+\dn[y]4&=e^x((1-6n^2+n^4)\sin nx+n(4-4n^2)\cos nx)\\
+\dn[y]5&=e^x((1-10n^2+5n^4)\sin nx+n(5-10n^2+n^4)\cos nx),
+\end{align*}
+when these are substituted and division by $e^x$ is carried out, we shall have:
+\begin{align*}
+e^\omega\sin n(x+\omega)&=\sin nx+\omega\sin nx+\frac{(1-n^2)}2\omega^2\sin nx\\
+&\qquad+n\omega\cos nx+\frac{2n\omega^2}2\cos nx\\
+&\quad+\frac{(1-3n^2)}6\omega^3\sin nx+\frac{(1-6n^2+n^4)}{24}\omega^4\sin nx+\cdots\\
+&\quad+\frac{n(3-n^2)}6\omega^3\cos nx+\frac{n(4-4n^2)}{24}\omega^4\cos nx+\cdots
+\end{align*}
+
+\p{102} Very many excellent corollaries can be deduced from here; but let it suffice us to have noted these.
+\cl{If $x=0$, we shall have:}
+\[e^\omega\sin n\omega=n\omega+\frac{2n\omega^2}2+\frac{n(3-n^2)}6\omega^3+\frac{n(4-4n^2)}{24}\omega^4+\frac{n(5-10n^2+n^4)}{120}\omega^5
++\cdots\]
+\page[430]{402}\cl{If $\omega=-x$, then, because $\sin n(x+\omega)=0$, we shall have:}
+\[\tan nx=\frac{nx-\dfrac{2n}2x^2+\dfrac{n(3-n^2)}6x^3-\dfrac{n(4-4n^2)}{24}x^4+\dfrac{n(5-10n^2+n^4)}{120}x^5}
+{1-x+\dfrac{(1-n^2)}2x^2-\dfrac{(1-3n^2)}6x^3+\dfrac{(1-6n^2+n^4)}{24}x^4-\cdots}\]
+\cl{But generally, if $n=1$, there will be had:}
+\begin{align*}
+e^\omega\sin(x+\omega)&=\sin x\,(1+\omega-\tfrac13\omega^3-\tfrac16\omega^4-\tfrac1{30}\omega^5+\tfrac1{630}\omega^7+\cdots)\\
+&\quad+\omega\cos x\,(1+\omega+\tfrac13\omega^2-\tfrac1{30}\omega^4-\tfrac1{90}\omega^5-\tfrac1{630}\omega^6+\cdots)
+\end{align*}
+But if $n=0$, then, because $\sin n(x+\omega)=n(x+\omega)$, and $\sin nx=nx$, and $\cos nx=1$, if everything is divided by $n$, there will
+come out:
+\begin{align*}
+e^\omega(x+\omega)=x&+\omega x+\tfrac12\omega^2x+\tfrac16\omega^3x+\tfrac1{24}\omega^4x+\cdots\\
+&+\omega+\omega^2+\tfrac12\omega^3+\tfrac16\omega^4+\tfrac1{24}\omega^5+\cdots
+\end{align*}
+the reason of which series is manifest.
+
+\page[431]{403}\caput{CHAPTER V.}{INVESTIGATION OF THE SUM OF SERIES\\ FROM THE GENERAL TERM.}
+
+\begin{center}103.\end{center}
+
+\noindent Let the general term of any series be $=y$, corresponding to the index $x$, so that $y$ is any function whatever of $x$. Let
+further $\Su y$ be the sum or summatory term of the series, expressing the aggregate of all the terms from the first, or from another
+fixed term, up to $y$ inclusive. We shall, however, compute the sums of series from the first term; hence, if $x=1$, $y$ will give the
+first term, and $\Su y$ will exhibit this first term $y$; but if $x=0$ is put, the summatory term $\Su y$ must go into nothing, because
+no terms to be summed are present. Wherefore the summatory term $\Su y$ will be a function of $x$ of such a kind as vanishes on putting
+$x=0$.
+
+\p{104} If the general term $y$ consists of several parts, so that $y=p+q+r+\cdots$, then the series itself can be considered as made up
+of several other series, whose general terms are $p$, $q$, $r$, $\cdots$. Hence, if the sums of each of these series are known, the sum
+of the proposed series can at the same time be assigned; for it will be the aggregate of the sums of the single series. On this account,
+if $y=p+q+r+\cdots$, we shall have $\Su y=\Su p+\Su q+\Su r+\cdots$. Since, therefore, we have exhibited above \page[432]{404}the sums
+of series whose general terms are any powers of $x$ having positive integer exponents, from here the summatory term of any series whose
+general term is $ax^\alpha+bx^\beta+cx^\gamma+\cdots$, where $\alpha$, $\beta$, $\gamma$, $\cdots$ denote positive integers, that is,
+whose general term is a rational integral function of $x$, can be found.
+
+\p{105} In the series whose general term, that is, the term corresponding to the exponent $x$, is $=y$, let the term preceding this, that
+is, the one corresponding to the exponent $x-1$, be $=v$; since $v$ arises from $y$ if $x-1$ is written in place of $x$, we shall have:
+\[v=y-\frac{dy}{dx}+\frac{d^2y}{2dx^2}-\frac{d^3y}{6dx^3}+\frac{d^4y}{24dx^4}-\frac{d^5y}{120dx^5}+\cdots\]
+\cl{If, therefore, $y$ is the general term of this series}
+\[\begin{array}{ccccccccccc}
+1&&2&&3&&4&&\cdots\cdots&x-1&x\\
+a&+&b&+&c&+&d&+&\cdots\cdots&+v&+\,y
+\end{array}\]
+and the term of this series corresponding to the index $0$ is $=\mathrm A$, then $v$, in so far as it is a function of $x$, will be the
+general term of this series:
+\[\begin{array}{cccccccccccc}
+1&&2&&3&&4&&5&&\cdots\cdots&x\\
+\mathrm A&+&a&+&b&+&c&+&d&+&\cdots\cdots&+\,v
+\end{array}\]
+from which, if $\Su v$ denotes the sum of this series, we shall have $\Su v=\Su y-y+\mathrm A$. And so, on putting $x=0$, because we get
+$\Su y=0$ and $y=\mathrm A$, $\Su v$ will also vanish.
+
+\p{106} Since, therefore, $v=y-\dfrac{dy}{dx}+\dfrac{d^2y}{2dx^2}-\dfrac{d^3y}{6dx^3}+\cdots$, we shall have, by what was shown before:
+\page[433]{405}
+\[\Su v=\Su y-\Su\frac{dy}{dx}+\Su\frac{d^2y}{2dx^2}-\Su\frac{d^3y}{6dx^3}+\Su\frac{d^4y}{24dx^4}-\cdots\]
+\cl{and, because $\Su v=\Su y-y+\mathrm A$, we shall have:}
+\[y-\mathrm A=\Su\frac{dy}{dx}-\Su\frac{d^2y}{2dx^2}+\Su\frac{d^3y}{6dx^3}-\Su\frac{d^4y}{24dx^4}+\cdots\]
+\cl{and so there will be had:}
+\[\Su\frac{dy}{dx}=y-\mathrm A+\Su\frac{d^2y}{2dx^2}-\Su\frac{d^3y}{6dx^3}+\Su\frac{d^4y}{24dx^4}-\cdots\]
+If, therefore, the summatory terms of the series whose general terms are $\ddz[y]$, $\dn[y]3$, $\dn[y]4$, $\cdots$ are had, from them
+the summatory term of the series whose general term is $\dfrac{dy}{dx}$ will be obtained. But the constant quantity $\mathrm A$ must be so
+constituted that, on making $x=0$, the summatory term $\Su\dfrac{dy}{dx}$ vanishes; and by this condition it is determined more easily
+than if we said that it is the term corresponding to the index $0$ in the series whose general term is $=y$.
+
+\p{107} From this source the sums of the powers of the natural numbers are usually investigated. For let $y=x^{n+1}$; since we get
+\begin{gather*}
+\frac{dy}{dx}=(n+1)x^n;\quad\frac{d^2y}{2dx^2}=\frac{(n+1)n}{1\cdot2}x^{n-1};\\
+\frac{d^3y}{6dx^3}=\frac{(n+1)n(n-1)}{1\cdot2\cdot3}x^{n-2};\quad\frac{d^4y}{24dx^4}=\frac{(n+1)n(n-1)(n-2)}{1\cdot2\cdot3\cdot4}x^{n-3}\\
+\cdots,
+\end{gather*}
+\page[434]{406}\cl{we shall have, when these values are substituted:}
+\[(n+1)\Su(x^n)=x^{n+1}-\mathrm A+\frac{(n+1)n}{1\cdot2}\Su(x^{n-1})-\frac{(n+1)n(n-1)}{1\cdot2\cdot3}\Su(x^{n-2})+\cdots\]
+\cl{and if it is divided on both sides by $n+1$, we shall have:}
+\begin{multline*}
+\Su(x^n)=\frac1{n+1}x^{n+1}+\frac n2\Su(x^{n-1})-\frac{n(n-1)}{2\cdot3}\Su(x^{n-2})+\frac{n(n-1)(n-2)}{2\cdot3\cdot4}\Su(x^{n-3})+\cdots\\
+-\Co
+\end{multline*}
+which constant must be so taken that, on putting $x=0$, the whole summatory term vanishes. By help of this formula, therefore, from the
+already known sums of the lower powers, whose general terms are $x^{n-1}$, $x^{n-2}$, $\cdots$, the sum of the higher powers, expressed by
+the general term $x^n$, can be found.
+
+\p{108} If in this expression $n$ denotes a positive integer, the number of terms will be finite. And so from here the sum of the lowest
+powers, if $n=0$, will be known absolutely; for we shall have $\Su(x^0)=x$. And when this is known, it will be permitted to advance to the
+higher ones; for on putting $n=1$ we shall get:
+\[\Su(x^1)=\tfrac12x^2+\tfrac12\Su(x^0)=\tfrac12x^2+\tfrac12x\]
+\cl{if further $n=2$ is put, there will come out:}
+\begin{align*}
+\Su(x^2)&=\tfrac13x^3+\Su(x)-\tfrac13\Su(x^0)=\tfrac13x^3+\tfrac12x^2+\tfrac16x;\ \text{then}\\
+\Su(x^3)&=\tfrac14x^4+\tfrac32\Su(x^2)-\Su(x)+\tfrac14\Su(x^0)=\tfrac14x^4+\tfrac12x^3+\tfrac14x^2\\
+\Su(x^4)&=\tfrac15x^5+\tfrac42\Su(x^3)-\tfrac42\Su(x^2)+\Su(x)-\tfrac15\Su(x^0)\quad\text{or}\\
+\Su(x^4)&=\tfrac15x^5+\tfrac12x^4+\tfrac13x^3-\tfrac1{30}x.
+\end{align*}
+\page[435]{407}And so further the sums of any higher powers will be collected successively from the lower ones; but this will be done
+more easily by the following ways.
+
+\p{109} Since we found above that
+\[\Su\dz[y]=y+\tfrac12\Su\ddz[y]-\tfrac16\Su\dn[y]3+\tfrac1{24}\Su\dn[y]4-\tfrac1{120}\Su\dn[y]5+\cdots,\]
+if we put $\dfrac{dy}{dx}=z$, we shall get $\dfrac{d^2y}{dx^2}=\dfrac{dz}{dx}$; $\dfrac{d^3y}{dx^3}=\dfrac{d^2z}{dx^2}$, $\cdots$; and
+then, because $dy=z\,dx$, $y$ will be the quantity whose differential is $=z\,dx$, which we indicate in this way, so that $y=\int z\,dx$.
+And although this finding of $y$ from the given $z$ depends on the integral calculus, yet we shall here already be able to use this form
+$\int z\,dx$, provided that we do not substitute for $z$ other functions of $x$ except those of such a kind that the function whose
+differential is $=z\,dx$ can be exhibited from what precedes. These values being substituted, therefore, we shall have:
+\[\Su z=\int z\,dx+\tfrac12\Su\dz-\tfrac16\Su\ddz+\tfrac1{24}\Su\dn3-\cdots,\]
+adding a constant of such a kind that, on putting $x=0$, the sum $\Su z$ itself vanishes.
+
+\p{110} But substituting in the above expression the letter $z$ in place of $y$, or, what comes to the same, differentiating this
+equation, we shall have:
+\[\Su\dz=z+\tfrac12\Su\ddz-\tfrac16\Su\dn3+\tfrac1{24}\Su\dn4-\cdots;\]
+\page[436]{408}but if $\dfrac{dz}{dx}$ is put in place of $y$, we shall have:
+\[\Su\ddz=\dz+\tfrac12\Su\dn3-\tfrac16\Su\dn4+\tfrac1{24}\Su\dn5-\cdots\]
+And in a similar way, if for $y$ the values $\dfrac{d^2z}{dx^2}$; $\dfrac{d^3z}{dx^3}$; $\cdots$ are put successively, there will be
+found:
+\begin{align*}
+\Su\dn3&=\ddz+\tfrac12\Su\dn4-\tfrac16\Su\dn5+\tfrac1{24}\Su\dn6-\cdots\\
+\Su\dn4&=\dn3+\tfrac12\Su\dn5-\tfrac16\Su\dn6+\tfrac1{24}\Su\dn7-\cdots
+\end{align*}
+and so on to infinity.
+
+\p{111} If now these values for $\Su\dfrac{dz}{dx}$; $\Su\dfrac{d^2z}{dx^2}$; $\Su\dfrac{d^3z}{dx^3}$; $\cdots$ are substituted
+successively in the expression:
+\[\Su z=\int z\,dx+\tfrac12\Su\dz-\tfrac16\Su\ddz+\tfrac1{24}\Su\dn3-\cdots,\]
+an expression for $\Su z$ will be found which will consist of these terms: $\int z\,dx$; $z$; $\dfrac{dz}{dx}$; $\dfrac{d^2z}{dx^2}$;
+$\dfrac{d^3z}{dx^3}$; $\cdots$; whose coefficients will be investigated more easily in the following way.
+\cl{Let there be put}
+\[\Su z=\int z\,dx+\alpha z+\frac{\beta\,dz}{dx}+\frac{\gamma\,d^2z}{dx^2}+\frac{\delta\,d^3z}{dx^3}+\frac{\varepsilon\,d^4z}{dx^4}+\cdots\]
+and for these terms let their values be substituted which they obtain from the preceding series, from which we have:
+\page[437]{409}
+{\small\[\begin{array}{r@{\;=\;}r@{}l@{}l@{}l@{}l@{}l}
+\int z\,dx&\Su z&{}-\dfrac12\Su\dfrac{dz}{dx}&{}+\dfrac16\Su\dfrac{d^2z}{dx^2}&{}-\dfrac1{24}\Su\dfrac{d^3z}{dx^3}&{}+\dfrac1{120}\Su\dfrac{d^4z}{dx^4}&{}-\cdots\\[9pt]
+\alpha z&&{}+\alpha\Su\dfrac{dz}{dx}&{}-\dfrac\alpha2\Su\dfrac{d^2z}{dx^2}&{}+\dfrac\alpha6\Su\dfrac{d^3z}{dx^3}&{}-\dfrac\alpha{24}\Su\dfrac{d^4z}{dx^4}&{}+\cdots\\[9pt]
+\dfrac{\beta\,dz}{dx}&&&\phantom{{}+{}}\beta\Su\dfrac{d^2z}{dx^2}&{}-\dfrac\beta2\Su\dfrac{d^3z}{dx^3}&{}+\dfrac\beta6\Su\dfrac{d^4z}{dx^4}&{}-\cdots\\[9pt]
+\dfrac{\gamma\,d^2z}{dx^2}&&&&\phantom{{}+{}}\gamma\Su\dfrac{d^3z}{dx^3}&{}-\dfrac\gamma2\Su\dfrac{d^4z}{dx^4}&{}+\cdots\\[9pt]
+\dfrac{\delta\,d^3z}{dx^3}&&&&&\phantom{{}+{}}\delta\Su\dfrac{d^4z}{dx^4}&{}-\cdots
+\end{array}\]}%
+and since these values, added, must produce $\Su z$, the coefficients $\alpha$, $\beta$, $\gamma$, $\delta$, $\cdots$ will be defined from
+the following equations:
+\begin{gather*}
+\alpha-\frac12=0\\
+\beta-\frac\alpha2+\frac16=0\\
+\gamma-\frac\beta2+\frac\alpha6-\frac1{24}=0\\
+\delta-\frac\gamma2+\frac\beta6-\frac\alpha{24}+\frac1{120}=0\\
+\varepsilon-\frac\delta2+\frac\gamma6-\frac\beta{24}+\frac\alpha{120}-\frac1{720}=0\\
+\zeta-\frac\varepsilon2+\frac\delta6-\frac\gamma{24}+\frac\beta{120}-\frac\alpha{720}+\frac1{5040}=0\\
+\cdots
+\end{gather*}
+
+\page[438]{410}\p{112} From these equations, therefore, the values of all the letters $\alpha$, $\beta$, $\gamma$, $\delta$, $\cdots$ can
+be defined successively; and there will be found:
+\begin{align*}
+\alpha&=\frac12\\
+\beta&=\frac\alpha2-\frac16=\frac1{12}\\
+\gamma&=\frac\beta2-\frac\alpha6+\frac1{24}=0\\
+\delta&=\frac\gamma2-\frac\beta6+\frac\alpha{24}-\frac1{120}=-\frac1{720}\\
+\varepsilon&=\frac\delta2-\frac\gamma6+\frac\beta{24}-\frac\alpha{120}+\frac1{720}=0\\
+&\qquad\cdots
+\end{align*}
+and so, advancing further, the alternate terms will continually be found vanishing. The letters third, fifth, seventh, $\cdots$ in order,
+and all the odd ones, will therefore be $=0$, except the first, by which very thing this series of values seems to offend against the law
+of continuity. On this account it is all the more necessary that it be rigorously demonstrated that all the odd terms except the first
+necessarily vanish.
+
+\p{113} Since the single letters are determined from the preceding ones according to a constant law, they will constitute among themselves
+a recurrent series. To explain this, let this series be conceived:
+\[1+\alpha u+\beta u^2+\gamma u^3+\delta u^4+\varepsilon u^5+\zeta u^6+\cdots\]
+\page[439]{411}whose value is $=\mathrm V$; and it is manifest that this recurrent series arises from the expansion of this fraction:
+\[\mathrm V=\frac1{1-\frac12u+\frac16u^2-\frac1{24}u^3+\frac1{120}u^4-\cdots}\]
+and if this fraction can be resolved in another way into an infinite series proceeding according to the powers of $u$, it is necessary
+that always the same series
+\[\mathrm V=1+\alpha u+\beta u^2+\gamma u^3+\delta u^4+\varepsilon u^5+\cdots\]
+result: and in this way another law will be elicited by which these same values $\alpha$, $\beta$, $\gamma$, $\delta$, $\cdots$ are
+determined.
+
+\p{114} Since, if $e$ denotes the number whose hyperbolic logarithm is equal to unity, we have:
+\begin{align*}
+e^{-u}&=1-u+\tfrac12u^2-\tfrac16u^3+\tfrac1{24}u^4-\tfrac1{120}u^5+\cdots,\\
+\text{we shall have:}\quad\frac{1-e^{-u}}u&=1-\tfrac12u+\tfrac16u^2-\tfrac1{24}u^3+\tfrac1{120}u^4-\cdots
+\end{align*}
+and so $\mathrm V=\dfrac u{1-e^{-u}}$. Now let the second term $\alpha u=\tfrac12u$ be extinguished from the series, so that:
+\begin{align*}
+\mathrm V-\tfrac12u&=1+\beta u^2+\gamma u^3+\delta u^4+\varepsilon u^5+\zeta u^6+\cdots,\\
+\text{we shall have:}\quad\mathrm V-\tfrac12u&=\frac{\frac12u(1+e^{-u})}{1-e^{-u}}.
+\end{align*}
+Let the numerator and the denominator be multiplied by $e^{\frac12u}$, and we shall have
+\[\mathrm V-\tfrac12u=\frac{u\bigl(e^{\frac12u}+e^{-\frac12u}\bigr)}{2\bigl(e^{\frac12u}-e^{-\frac12u}\bigr)},\]
+and, the quantities $e^{\frac12u}$ and $e^{-\frac12u}$ being converted into series, we shall get:
+\page[440]{412}
+\begin{gather*}
+\mathrm V-\tfrac12u=\frac{1+\dfrac{u^2}{2\cdot4}+\dfrac{u^4}{2\cdot4\cdot6\cdot8}+\dfrac{u^6}{2\cdot4\cdot6\cdot8\cdot10\cdot12}+\cdots}
+{2\Bigl(\dfrac12+\dfrac{u^2}{2\cdot4\cdot6}+\dfrac{u^4}{2\cdot4\cdot6\cdot8\cdot10}+\cdots\Bigr)}\\
+\text{or}\\
+\mathrm V-\tfrac12u=\frac{1+\dfrac{u^2}{2\cdot4}+\dfrac{u^4}{2\cdot4\cdot6\cdot8}+\dfrac{u^6}{2\cdot4\cdots12}+\dfrac{u^8}{2\cdot4\cdots16}+\cdots}
+{1+\dfrac{u^2}{4\cdot6}+\dfrac{u^4}{4\cdot6\cdot8\cdot10}+\dfrac{u^6}{4\cdot6\cdots14}+\dfrac{u^8}{4\cdot6\cdots18}+\cdots}
+\end{gather*}
+
+\p{115} Since, therefore, the odd powers are entirely lacking in this fraction, no odd powers at all will enter into its expansion either;
+wherefore, since $\mathrm V-\frac12u$ is equal to this series:
+\[1+\beta u^2+\gamma u^3+\delta u^4+\varepsilon u^5+\zeta u^6+\cdots,\]
+the coefficients of the odd powers, $\gamma$, $\varepsilon$, $\eta$, $\iota$, $\cdots$, will all vanish. And so the reason is manifest why
+in the series
+\[1+\alpha u+\beta u^2+\gamma u^3+\delta u^4+\cdots\]
+all the terms even in order except the second are $=0$, and yet the law of continuity suffers no violence. We shall therefore have
+\[\mathrm V=1+\tfrac12u+\beta u^2+\delta u^4+\zeta u^6+\theta u^8+\varkappa u^{10}+\cdots,\]
+and, the letters $\beta$, $\delta$, $\zeta$, $\theta$, $\varkappa$, $\cdots$ being determined by the expansion of the above fraction, we
+shall obtain the summatory term $\Su z$ of the series whose general term, corresponding to the index $x$, is $=z$, expressed in this way:
+\[\Su z=\int z\,dx+\tfrac12z+\frac{\beta\,dz}{dx}+\frac{\delta\,d^3z}{dx^3}+\frac{\zeta\,d^5z}{dx^5}+\frac{\theta\,d^7z}{dx^7}+\cdots\]
+
+\page[441]{413}\p{116} Because the series $1+\beta u^2+\delta u^4+\zeta u^6+\theta u^8+\cdots$ arises from the expansion of this fraction:
+\[\frac{1+\dfrac{u^2}{2\cdot4}+\dfrac{u^4}{2\cdot4\cdot6\cdot8}+\dfrac{u^6}{2\cdot4\cdot6\cdot8\cdot10\cdot12}+\cdots}
+{1+\dfrac{u^2}{4\cdot6}+\dfrac{u^4}{4\cdot6\cdot8\cdot10}+\dfrac{u^6}{4\cdot6\cdot8\cdot10\cdot12\cdot14}+\cdots}\]
+the letters $\beta$, $\delta$, $\zeta$, $\theta$, $\cdots$ will keep this law, that:
+\begin{align*}
+\beta&=\frac1{2\cdot4}-\frac1{4\cdot6}\\
+\delta&=\frac1{2\cdot4\cdot6\cdot8}-\frac\beta{4\cdot6}-\frac1{4\cdot6\cdot8\cdot10}\\
+\zeta&=\frac1{2\cdot4\cdots12}-\frac\delta{4\cdot6}-\frac\beta{4\cdot6\cdot8\cdot10}
+-\frac1{4\cdot6\cdots14}\\
+\theta&=\frac1{2\cdot4\cdots16}-\frac\zeta{4\cdot6}-\frac\delta{4\cdot6\cdot8\cdot10}-\frac\beta{4\cdot6\cdots14}-\frac1{4\cdot6\cdots18}.
+\end{align*}
+And these values become alternately positive and negative.
+
+\p{117} If, therefore, alternate ones of these letters are taken negatively, so that
+\[\Su z=\int z\,dx+\tfrac12z-\frac{\beta\,dz}{dx}+\frac{\delta\,d^3z}{dx^3}-\frac{\zeta\,d^5z}{dx^5}+\frac{\theta\,d^7z}{dx^7}-\cdots,\]
+the letters $\beta$, $\delta$, $\zeta$, $\theta$, $\cdots$ will be defined from this fraction:
+\[\frac{1-\dfrac{u^2}{2\cdot4}+\dfrac{u^4}{2\cdot4\cdot6\cdot8}-\dfrac{u^6}{2\cdot4\cdots12}+\dfrac{u^8}{2\cdot4\cdots16}-\cdots}
+{1-\dfrac{u^2}{4\cdot6}+\dfrac{u^4}{4\cdot6\cdot8\cdot10}-\dfrac{u^6}{4\cdot6\cdots14}+\dfrac{u^8}{4\cdot6\cdots18}-\cdots}\]
+\page[442]{414}\cl{by expanding it into the series:}
+\[1+\beta u^2+\delta u^4+\zeta u^6+\theta u^8+\cdots;\]
+\cl{wherefore we shall have:}
+\begin{align*}
+\beta&=\frac1{4\cdot6}-\frac1{2\cdot4}\\
+\delta&=\frac\beta{4\cdot6}-\frac1{4\cdot6\cdot8\cdot10}+\frac1{2\cdot4\cdot6\cdot8}\\
+\zeta&=\frac\delta{4\cdot6}-\frac\beta{4\cdot6\cdot8\cdot10}+\frac1{4\cdot6\cdots14}-\frac1{2\cdot4\cdots12}\\
+&\qquad\cdots
+\end{align*}
+but now all the terms will become negative.
+
+\p{118} Let us therefore put $\beta=-\mathrm A$; $\delta=-\mathrm B$; $\zeta=-\mathrm C$; $\cdots$, so that
+\[\Su z=\int z\,dx+\tfrac12z+\frac{\mathrm A\,dz}{dx}-\frac{\mathrm B\,d^3z}{dx^3}+\frac{\mathrm C\,d^5z}{dx^5}-\frac{\mathrm D\,d^7z}{dx^7}+\cdots,\]
+and to define the letters $\mathrm A$, $\mathrm B$, $\mathrm C$, $\mathrm D$, $\cdots$ let this series be considered:
+\[1-\mathrm Au^2-\mathrm Bu^4-\mathrm Cu^6-\mathrm Du^8-\mathrm Eu^{10}-\cdots,\]
+which arises from the expansion of this fraction:
+\[\frac{1-\dfrac{u^2}{2\cdot4}+\dfrac{u^4}{2\cdot4\cdot6\cdot8}-\dfrac{u^6}{2\cdot4\cdots12}+\dfrac{u^8}{2\cdot4\cdots16}-\cdots}
+{1-\dfrac{u^2}{4\cdot6}+\dfrac{u^4}{4\cdot6\cdot8\cdot10}-\dfrac{u^6}{4\cdot6\cdots14}+\dfrac{u^8}{4\cdot6\cdots18}-\cdots}\]
+\cl{or let this series be considered:}
+\[\frac1u-\mathrm Au-\mathrm Bu^3-\mathrm Cu^5-\mathrm Du^7-\mathrm Eu^9-\cdots=s,\]
+which arises from the expansion of this fraction:
+\page[443]{415}
+\[s=\frac{1-\dfrac{u^2}{2\cdot4}+\dfrac{u^4}{2\cdot4\cdot6\cdot8}-\dfrac{u^6}{2\cdot4\cdots12}+\cdots}
+{u-\dfrac{u^3}{4\cdot6}+\dfrac{u^5}{4\cdot6\cdot8\cdot10}-\dfrac{u^7}{4\cdot6\cdots14}+\cdots}\]
+\cl{But since}
+\begin{gather*}
+\cos\tfrac12u=1-\frac{u^2}{2\cdot4}+\frac{u^4}{2\cdot4\cdot6\cdot8}-\frac{u^6}{2\cdot4\cdots12}+\cdots\\
+\sin\tfrac12u=\frac u2-\frac{u^3}{2\cdot4\cdot6}+\frac{u^5}{2\cdot4\cdot6\cdot8\cdot10}-\frac{u^7}{2\cdot4\cdots14}+\cdots\\
+\text{it follows that:}\quad s=\frac{\cos\frac12u}{2\sin\frac12u}=\tfrac12\cot\tfrac12u.
+\end{gather*}
+Wherefore, if the cotangent of the arc $\frac12u$ is converted into a series whose terms proceed according to the powers of $u$, from it
+the values of the letters $\mathrm A$, $\mathrm B$, $\mathrm C$, $\mathrm D$, $\mathrm E$, $\cdots$ will be known.
+
+\p{119} Since, therefore, $s=\frac12\cot\frac12u$, we shall have $\frac12u=\operatorname{arccot}2s$, and, differentiating, we shall have
+$\frac12du=\dfrac{-2ds}{1+4s^2}$, or $4ds+du+4s^2du=0$, or $\dfrac{4ds}{du}+1+4s^2=0$. But because
+$s=\dfrac1u-\mathrm Au-\mathrm Bu^3-\mathrm Cu^5-\cdots$, we shall have:
+\[\begin{array}{r@{}l@{}l@{}l@{}l@{}l}
+\dfrac{4ds}{du}=-\dfrac4{u^2}&{}-4\mathrm A&{}-3\cdot4\mathrm Bu^2&{}-5\cdot4\mathrm Cu^4&{}-7\cdot4\mathrm Du^6&{}-\cdots\\
+1=\phantom{-\dfrac4{u^2}}&\phantom{{}-{}}1\\
+4s^2=\phantom{-}\dfrac4{u^2}&{}-8\mathrm A&{}-8\mathrm Bu^2&{}-8\mathrm Cu^4&{}-8\mathrm Du^6&{}-\cdots\\
+&&{}+4\mathrm A^2u^2&{}+8\mathrm{AB}u^4&{}+8\mathrm{AC}u^6&{}+\cdots\\
+&&&&{}+4\mathrm{B^2}u^6&{}+\cdots
+\end{array}\]
+\page[444]{416}when these homogeneous terms are brought to zero, we shall get:
+\begin{align*}
+\mathrm A&=\frac1{12}\\
+\mathrm B&=\frac{\mathrm A^2}5\\
+\mathrm C&=\frac{2\mathrm{AB}}7\\
+\mathrm D&=\frac{2\mathrm{AC}+\mathrm{B^2}}9\\
+\mathrm E&=\frac{2\mathrm{AD}+2\mathrm{BC}}{11}\\
+\mathrm F&=\frac{2\mathrm{AE}+2\mathrm{BD}+\mathrm{C^2}}{13}\\
+\mathrm G&=\frac{2\mathrm{AF}+2\mathrm{BE}+2\mathrm{CD}}{15}\\
+\mathrm H&=\frac{2\mathrm{AG}+2\mathrm{BF}+2\mathrm{CE}+\mathrm{D^2}}{17}\\
+&\qquad\cdots
+\end{align*}
+From which formulas it is now plainly evident that each of these values is positive.
+
+\p{120} But since the denominators of these values become very great and hinder the calculation not a little, in place of the letters
+$\mathrm A$, $\mathrm B$, $\mathrm C$, $\mathrm D$, $\cdots$ \page[445]{417}let us introduce these new ones:
+\begin{align*}
+\mathrm A&=\frac\alpha{1\cdot2\cdot3}\\
+\mathrm B&=\frac\beta{1\cdot2\cdot3\cdot4\cdot5}\\
+\mathrm C&=\frac\gamma{1\cdot2\cdot3\cdots7}\\
+\mathrm D&=\frac\delta{1\cdot2\cdot3\cdots9}\\
+\mathrm E&=\frac\varepsilon{1\cdot2\cdot3\cdots11}\quad\cdots
+\end{align*}
+\cl{And it will be found that:}
+\begin{align*}
+\alpha&=\frac12\\
+\beta&=\frac23\alpha^2\\
+\gamma&=2\cdot\frac33\alpha\beta\\
+\delta&=2\cdot\frac43\alpha\gamma+\frac{8\cdot7}{4\cdot5}\beta^2\\
+\varepsilon&=2\cdot\frac53\alpha\delta+2\cdot\frac{10\cdot9\cdot8}{1\cdots5}\beta\gamma\\
+\zeta&=2\cdot\frac{12}{1\cdot2\cdot3}\alpha\varepsilon+2\cdot\frac{12\cdot11\cdot10}{1\cdots5}\beta\delta
++\frac{12\cdot11\cdot10\cdot9\cdot8}{1\cdots7}\gamma^2\\
+\eta&=2\cdot\frac{14}{1\cdot2\cdot3}\alpha\zeta+2\cdot\frac{14\cdot13\cdot12}{1\cdots5}\beta\varepsilon
++2\cdot\frac{14\cdot13\cdot12\cdot11\cdot10}{1\cdots7}\gamma\delta\\
+&\qquad\cdots
+\end{align*}
+
+\page[446]{418}\p{121} But we shall more conveniently use these formulas:
+\begin{align*}
+\alpha&=\frac12\\
+\beta&=\frac43\cdot\frac{\alpha^2}2\\
+\gamma&=\frac63\cdot\alpha\beta\\
+\delta&=\frac83\cdot\alpha\gamma+\frac{8\cdot7\cdot6}{3\cdot4\cdot5}\cdot\frac{\beta^2}2\\
+\varepsilon&=\frac{10}3\cdot\alpha\delta+\frac{10\cdot9\cdot8}{3\cdot4\cdot5}\cdot\beta\gamma\\
+\zeta&=\frac{12}3\cdot\alpha\varepsilon+\frac{12\cdot11\cdot10}{3\cdot4\cdot5}\cdot\beta\delta
++\frac{12\cdot11\cdot10\cdot9\cdot8}{3\cdot4\cdot5\cdot6\cdot7}\cdot\frac{\gamma^2}2\\
+\eta&=\frac{14}3\cdot\alpha\zeta+\frac{14\cdot13\cdot12}{3\cdot4\cdot5}\cdot\beta\varepsilon
++\frac{14\cdot13\cdot12\cdot11\cdot10}{3\cdot4\cdot5\cdot6\cdot7}\cdot\gamma\delta\\
+\theta&=\frac{16}3\alpha\eta+\frac{16\cdot15\cdot14}{3\cdot4\cdot5}\cdot\beta\zeta+\frac{16\cdot15\cdots12}{3\cdot4\cdots7}\cdot
+\gamma\varepsilon+\frac{16\cdot15\cdots10}{3\cdot4\cdots9}\cdot\frac{\delta^2}2\\
+&\qquad\cdots
+\end{align*}
+By this law, therefore, according to which the calculation is carried out without difficulty, if the values of the letters $\alpha$,
+$\beta$, $\gamma$, $\delta$, $\cdots$ have been found, then the summatory term of any series whatever, whose general term, that is, the
+one belonging to the index $x$, is $=z$, will be expressed so that:
+\begin{multline*}
+\Su z=\int z\,dx+\tfrac12z+\frac{\alpha\,dz}{1\cdot2\cdot3\cdot dx}-\frac{\beta\,d^3z}{1\cdot2\cdot3\cdot4\cdot5\,dx^3}
++\frac{\gamma\,d^5z}{1\cdot2\cdots7\,dx^5}\\
+-\frac{\delta\,d^7z}{1\cdot2\cdots9\,dx^7}+\frac{\varepsilon\,d^9z}{1\cdot2\cdots11\,dx^9}-\frac{\zeta\,d^{11}z}{1\cdot2\cdots13\,dx^{11}}+\cdots
+\end{multline*}
+and these letters $\alpha$, $\beta$, $\gamma$, $\delta$, $\cdots$ have been found to have the following values:
+\page[447]{419}
+\[\renewcommand{\arraystretch}{1.9}\begin{array}{r@{\;=\;}cr@{\;}r@{\;=\;}l}
+\alpha&\dfrac12&1\cdot2&\alpha&1\\
+\beta&\dfrac16&1\cdot2\cdot3&\beta&1\\
+\gamma&\dfrac16&1\cdot2\cdot3\cdot4&\gamma&4\\
+\delta&\dfrac3{10}&1\cdot2\cdot3\cdot4\cdot5&\delta&36\\
+\varepsilon&\dfrac56&1\cdot2\cdot3\cdots6&\varepsilon&600\\
+\zeta&\dfrac{691}{210}&1\cdot2\cdot3\cdots7&\zeta&24\cdot691\\
+\eta&\dfrac{35}2&1\cdot2\cdot3\cdots8&\eta&20160\cdot35\\
+\theta&\dfrac{3617}{30}&1\cdot2\cdot3\cdots9&\theta&12096\cdot3617\\
+\iota&\dfrac{43867}{42}&1\cdot2\cdot3\cdots10&\iota&86400\cdot43867\\
+\varkappa&\dfrac{1222277}{110}&1\cdot2\cdot3\cdots11&\varkappa&362880\cdot1222277\\
+\lambda&\dfrac{854513}6&1\cdot2\cdot3\cdots12&\lambda&79833600\cdot854513\\
+\mu&\dfrac{1181820455}{546}&1\cdot2\cdot3\cdots13&\mu&11404800\cdot1181820455\\
+\nu&\dfrac{76977927}2&1\cdot2\cdot3\cdots14&\nu&43589145600\cdot76977927\\
+\xi&\dfrac{23749461029}{30}&1\cdot2\cdot3\cdots15&\xi&43589145600\cdot23749461029\\
+\pi&\dfrac{8615841276005}{462}&1\cdot2\cdot3\cdots16&\pi&45287424000\cdot8615841276005\\
+\multicolumn{5}{c}{\cdots}
+\end{array}\]
+
+\page[448]{420}\p{122} These\note{In the table on p.~419 the print has $109109145600$ for the factor of $76977927$ ($1\cdot2\cdot3\cdots14:2
+=43589145600$), and $3615841276005$ for the numerator of $\pi$.} numbers have a most ample use throughout the whole doctrine of series.
+For first, from these numbers can be formed the last terms in the sums of even powers, which, as we noted above, cannot be found from the
+sums of the preceding ones in the same way as the remaining terms. For in the even powers the last terms of the sums are $x$ multiplied by
+certain numbers; which numbers for the powers II; IV; VI; VIII; $\cdots$ are $\dfrac16$, $\dfrac1{30}$, $\dfrac1{42}$, $\dfrac1{30}$,
+$\cdots$, affected with alternating signs. And these numbers arise if the values of the letters $\alpha$, $\beta$, $\gamma$, $\delta$,
+$\cdots$ found above are divided respectively by the odd numbers $3$, $5$, $7$, $\cdots$; from which these numbers, which are usually
+called Bernoullian after their Inventor \textit{Jacob Bernoulli}, will be:
+\[\renewcommand{\arraystretch}{1.9}\begin{array}{c@{\;=\;}c@{\;=\;}l}
+\dfrac\alpha3&\dfrac16&\A A\\
+\dfrac\beta5&\dfrac1{30}&\A B\\
+\dfrac\gamma7&\dfrac1{42}&\A C\\
+\dfrac\delta9&\dfrac1{30}&\A D\\
+\dfrac\varepsilon{11}&\dfrac5{66}&\A E\\
+\dfrac\zeta{13}&\dfrac{691}{2730}&\A F\\
+\dfrac\eta{15}&\dfrac76&\A G
+\end{array}\]
+\page[449]{421}
+\[\renewcommand{\arraystretch}{1.9}\begin{array}{c@{\;=\;}c@{\;=\;}l@{\;}l}
+\dfrac\theta{17}&\dfrac{3617}{510}&\A H\\
+\dfrac\iota{19}&\dfrac{43867}{798}&\A I\\
+\dfrac\varkappa{21}&\dfrac{174611}{330}&\A K&=\dfrac{283\cdot617}{330}\\
+\dfrac\lambda{23}&\dfrac{854513}{138}&\A L&=\dfrac{11\cdot131\cdot593}{2\cdot3\cdot23}\\
+\dfrac\mu{25}&\dfrac{236364091}{2730}&\A M&=\\
+\dfrac\nu{27}&\dfrac{8553103}6&\A N&=\dfrac{13\cdot657931}6\\
+\dfrac\xi{29}&\dfrac{23749461029}{870}&\A O\\
+\dfrac\pi{31}&\dfrac{8615841276005}{14322}&\A P\\
+\multicolumn{4}{c}{\cdots}
+\end{array}\]
+
+\p{123} These\note{In the table the place after $\A M=$ is left empty in the print.} Bernoullian numbers $\A A$, $\A B$, $\A C$, $\cdots$
+can therefore be found immediately from the following equations:
+\begin{align*}
+\A A&=\frac16\\
+\A B&=\frac{4\cdot3}{1\cdot2}\cdot\frac15\A A^2\\
+\A C&=\frac{6\cdot5}{1\cdot2}\cdot\frac27\A{AB}\\
+\A D&=\frac{8\cdot7}{1\cdot2}\cdot\frac29\A{AC}+\frac{8\cdot7\cdot6\cdot5}{1\cdot2\cdot3\cdot4}\cdot\frac19\A B^2\\
+\A E&=\frac{10\cdot9}{1\cdot2}\cdot\frac2{11}\A{AD}+\frac{10\cdot9\cdot8\cdot7}{1\cdot2\cdot3\cdot4}\cdot\frac2{11}\A{BC}
+\end{align*}
+\page[450]{422}
+\begin{align*}
+\A F&=\frac{12\cdot11}{1\cdot2}\cdot\frac2{13}\A{AE}+\frac{12\cdot11\cdot10\cdot9}{1\cdot2\cdot3\cdot4}\cdot\frac2{13}\A{BD}
++\frac{12\cdot11\cdot10\cdot9\cdot8\cdot7}{1\cdot2\cdot3\cdot4\cdot5\cdot6}\cdot\frac1{13}\A C^2\\
+\A G&=\frac{14\cdot13}{1\cdot2}\cdot\frac2{15}\A{AF}+\frac{14\cdot13\cdot12\cdot11}{1\cdot2\cdot3\cdot4}\cdot\frac2{15}\A{BE}
++\frac{14\cdot13\cdot12\cdot11\cdot10\cdot9}{1\cdot2\cdot3\cdot4\cdot5\cdot6}\cdot\frac2{15}\A{CD}\\
+&\qquad\cdots
+\end{align*}
+the law of which equations is manifest by itself, if only it is noted that where the square of some letter occurs, its coefficient is
+half as great as it would seem it ought to be according to the rule. In fact, however, the terms which contain products of unlike letters
+are to be considered as occurring twice; for we shall have, for example:
+\begin{align*}
+13\A F&=\frac{12\cdot11}{1\cdot2}\A{AE}+\frac{12\cdot11\cdot10\cdot9}{1\cdot2\cdot3\cdot4}\A{BD}
++\frac{12\cdot11\cdot10\cdot9\cdot8\cdot7}{1\cdot2\cdot3\cdot4\cdot5\cdot6}\A{C^2}+\\
+&\quad\frac{12\cdot11\cdot10\cdots5}{1\cdot2\cdot3\cdots8}\A{DB}+\dfrac{12\cdot11\cdot10\cdots3}{1\cdot2\cdot3\cdots10}\A{EA}
+\end{align*}
+
+\p{124} Then, moreover, the same numbers $\alpha$, $\beta$, $\gamma$, $\delta$, $\cdots$ also enter into the expressions of the sums of the
+series of fractions contained in this general form:
+\[1+\frac1{2^n}+\frac1{3^n}+\frac1{4^n}+\frac1{5^n}+\frac1{6^n}+\cdots,\]
+whenever $n$ is a positive even number. For we gave these sums in the Introduction expressed by the powers of the semicircumference of
+the circle $\pi$, the radius being $=1$, and these very numbers $\alpha$, $\beta$, $\gamma$, $\delta$, $\cdots$ are detected entering
+into the coefficients of these powers. But in order that this agreement may be understood not to happen by chance, but to take place
+necessarily, let us investigate these same sums \page[451]{423}in a singular way, by which the law of those sums will be evident more
+easily. Since we found above that
+\[\frac\pi n\cot\frac mn\pi=\frac1m-\frac1{n-m}+\frac1{n+m}-\frac1{2n-m}+\frac1{2n+m}-\frac1{3n-m}+\cdots,\]
+\cl{by joining the terms in pairs we shall have:}
+\[\frac\pi n\cot\frac mn\pi=\frac1m-\frac{2m}{n^2-m^2}-\frac{2m}{4n^2-m^2}-\frac{2m}{9n^2-m^2}-\frac{2m}{16n^2-m^2}-\cdots,\]
+\cl{from which we gather that:}
+\[\frac1{n^2-m^2}+\frac1{4n^2-m^2}+\frac1{9n^2-m^2}+\frac1{16n^2-m^2}+\cdots=\frac1{2m^2}-\frac\pi{2mn}\cot\frac mn\pi.\]
+Let us now set $n=1$, and put $u$ for $m$, so that:
+\[\frac1{1-u^2}+\frac1{4-u^2}+\frac1{9-u^2}+\frac1{16-u^2}+\cdots=\frac1{2u^2}-\frac\pi{2u}\cot\pi u.\]
+\cl{Let each of these fractions be resolved into series:}
+\begin{align*}
+\frac1{1-u^2}&=1+u^2+u^4+u^6+u^8+\cdots\\
+\frac1{4-u^2}&=\frac1{2^2}+\frac{u^2}{2^4}+\frac{u^4}{2^6}+\frac{u^6}{2^8}+\frac{u^8}{2^{10}}+\cdots\\
+\frac1{9-u^2}&=\frac1{3^2}+\frac{u^2}{3^4}+\frac{u^4}{3^6}+\frac{u^6}{3^8}+\frac{u^8}{3^{10}}+\cdots\\
+\frac1{16-u^2}&=\frac1{4^2}+\frac{u^2}{4^4}+\frac{u^4}{4^6}+\frac{u^6}{4^8}+\frac{u^8}{4^{10}}+\cdots\\
+&\qquad\cdots
+\end{align*}
+
+\p{125} If, therefore, there is put:
+\begin{align*}
+&1+\frac1{2^2}+\frac1{3^2}+\frac1{4^2}+\cdots=\A a\\
+&1+\frac1{2^4}+\frac1{3^4}+\frac1{4^4}+\cdots=\A b
+\end{align*}
+\page[452]{424}
+\begin{align*}
+&1+\frac1{2^6}+\frac1{3^6}+\frac1{4^6}+\cdots=\A c\\
+&1+\frac1{2^8}+\frac1{3^8}+\frac1{4^8}+\cdots=\A d\\
+&1+\frac1{2^{10}}+\frac1{3^{10}}+\frac1{4^{10}}+\cdots=\A e\\
+&\qquad\cdots
+\end{align*}
+\cl{the above series will be transmuted into this:}
+\[\A a+\A bu^2+\A cu^4+\A du^6+\A eu^8+\A fu^{10}+\cdots=\frac1{2u^2}-\frac\pi{2u}\cot\pi u.\]
+Since, therefore, in §~118 the letters $\mathrm A$, $\mathrm B$, $\mathrm C$, $\mathrm D$, $\cdots$ have been found so constituted that,
+on putting
+\[s=\frac1u-\mathrm Au-\mathrm Bu^3-\mathrm Cu^5-\mathrm Du^7-\mathrm Eu^9-\cdots,\]
+$s=\frac12\cot\frac12u$, we shall have, putting $\pi u$ in place of $\frac12u$, that is, $2\pi u$ in place of $u$,
+\[\tfrac12\cot\pi u=\frac1{2\pi u}-2\mathrm A\pi u-2^3\mathrm B\pi^3u^3-2^5\mathrm C\pi^5u^5-2^7\mathrm D\pi^7u^7-\cdots;\]
+\cl{from which, by multiplying by $\dfrac\pi u$, we shall have:}
+\[\frac\pi{2u}\cot\pi u=\frac1{2u^2}-2\mathrm A\pi^2-2^3\mathrm B\pi^4u^2-2^5\mathrm C\pi^6u^4-\cdots,\]
+\cl{and hence it follows that:}
+\[\frac1{2u^2}-\frac\pi{2u}\cot\pi u=2\mathrm A\pi^2+2^3\mathrm B\pi^4u^2+2^5\mathrm C\pi^6u^4+2^7\mathrm D\pi^8u^6+\cdots\]
+\cl{Since, therefore, we have just found that}
+\[\frac1{2u^2}-\frac\pi{2u}\cot\pi u=\A a+\A bu^2+\A cu^4+\A du^6+\cdots,\]
+\cl{it is necessary that:}
+\page[453]{425}
+\begin{align*}
+\A a&=2\mathrm A\pi^2=\frac{2\alpha}{1\cdot2\cdot3}\cdot\pi^2=\frac{2\A A}{1\cdot2}\cdot\pi^2\\
+\A b&=2^3\mathrm B\pi^4=\frac{2^3\beta}{1\cdot2\cdot3\cdot4\cdot5}\cdot\pi^4=\frac{2^3\A B}{1\cdot2\cdot3\cdot4}\cdot\pi^4\\
+\A c&=2^5\mathrm C\pi^6=\frac{2^5\gamma}{1\cdot2\cdot3\cdots7}\pi^6=\frac{2^5\A C}{1\cdot2\cdots6}\pi^6\\
+\A d&=2^7\mathrm D\pi^8=\frac{2^7\delta}{1\cdot2\cdot3\cdots9}\pi^8=\frac{2^7\A D}{1\cdot2\cdots8}\pi^8\\
+\A e&=2^9\mathrm E\pi^{10}=\frac{2^9\varepsilon}{1\cdot2\cdot3\cdots11}\pi^{10}=\frac{2^9\A E}{1\cdot2\cdots10}\pi^{10}\\
+\A f&=2^{11}\mathrm F\pi^{12}=\frac{2^{11}\zeta}{1\cdot2\cdot3\cdots13}\pi^{12}=\frac{2^{11}\A F}{1\cdot2\cdots12}\pi^{12}\\
+&\qquad\cdots
+\end{align*}
+
+\p{126} From this so easy reasoning, therefore, not only are all the series of reciprocal powers which we exhibited in the preceding §
+summed expeditiously, but at the same time it is also seen how these sums are formed from the known values of the letters $\alpha$,
+$\beta$, $\gamma$, $\delta$, $\varepsilon$, $\cdots$, or also from the Bernoullian numbers $\A A$, $\A B$, $\A C$, $\A D$, $\cdots$.
+Wherefore, since we have defined fifteen of these numbers in §~122, from them the sums of all the even powers up to the sum of this series
+inclusive can be assigned:
+\[1+\frac1{2^{30}}+\frac1{3^{30}}+\frac1{4^{30}}+\frac1{5^{30}}+\cdots;\]
+for the sum of this series will be $=\dfrac{2^{29}\pi}{1\cdot2\cdot3\cdots31}\pi^{30}=\dfrac{2^{29}\A P}{1\cdot2\cdots30}\pi^{30}$.\note{The
+first $\pi$, in the numerator, is the fifteenth number of the table in §~121, the second the semicircumference.}
+\page[454]{426}And if anyone wishes to determine these sums further, it will be done most easily by continuing the numbers $\alpha$,
+$\beta$, $\gamma$, $\cdots$, or these, $\A A$, $\A B$, $\A C$, $\cdots$.
+
+\p{127} The origin of these numbers $\alpha$, $\beta$, $\gamma$, $\delta$, $\cdots$, or of those formed from them, $\A A$, $\A B$, $\A C$,
+$\A D$, $\cdots$, is therefore owed chiefly to the expansion of the cotangent of any angle into an infinite series. For since
+\[\tfrac12\cot\tfrac12u=\frac1u-\mathrm Au-\mathrm Bu^3-\mathrm Cu^5-\mathrm Du^7-\mathrm Eu^9-\cdots,\]
+\cl{we shall have:}
+\[\mathrm Au^2+\mathrm Bu^4+\mathrm Cu^6+\mathrm Du^8+\cdots=1-\frac u2\cot\tfrac12u;\]
+if, then, in place of the coefficients $\mathrm A$, $\mathrm B$, $\mathrm C$, $\mathrm D$, $\cdots$ their values are substituted, there
+will be found:
+\[\frac{\alpha u^2}{1\cdot2\cdot3}+\frac{\beta u^4}{1\cdot2\cdots5}+\frac{\gamma u^6}{1\cdot2\cdots7}+\frac{\delta u^8}{1\cdot2\cdots9}
++\cdots=1-\frac u2\cot\tfrac12u,\]
+\cl{and, using the Bernoullian numbers, we shall have:}
+\[\frac{\A Au^2}{1\cdot2}+\frac{\A Bu^4}{1\cdot2\cdot3\cdot4}+\frac{\A Cu^6}{1\cdot2\cdots6}+\frac{\A Du^8}{1\cdot2\cdots8}+\cdots
+=1-\frac u2\cot\tfrac12u;\]
+from which series innumerable others can be deduced by differentiation, and so infinitely many series summed, into which these numbers,
+so very worthy of note, enter.
+
+\p{128} Let us take the former equation and multiply it by $u$, so that:
+\[\frac{\alpha u^3}{1\cdot2\cdot3}+\frac{\beta u^5}{1\cdot2\cdots5}+\frac{\gamma u^7}{1\cdot2\cdots7}+\frac{\delta u^9}{1\cdot2\cdots9}
++\cdots=u-\frac{u^2}2\cot\tfrac12u;\]
+\page[455]{427}\cl{this, differentiated and divided by $du$, gives:}
+\[\frac{\alpha u^2}{1\cdot2}+\frac{\beta u^4}{1\cdot2\cdot3\cdot4}+\frac{\gamma u^6}{1\cdot2\cdots6}+\frac{\delta u^8}{1\cdot2\cdots8}
++\cdots=1-u\cot\tfrac12u+\frac{u^2}{4(\sin\frac12u)^2}\]
+\cl{and, if it is differentiated again, we shall have:}
+\[\frac{\alpha u}1+\frac{\beta u^3}{1\cdot2\cdot3}+\frac{\gamma u^5}{1\cdot2\cdot3\cdot4\cdot5}+\cdots=-\cot\tfrac12u
++\frac u{(\sin\frac12u)^2}-\frac{u^2\cos\frac12u}{4(\sin\frac12u)^3}\]
+\cl{But if the other equation is differentiated, we shall have:}
+\[\frac{\A Au}1+\frac{\A Bu^3}{1\cdot2\cdot3}+\frac{\A Cu^5}{1\cdot2\cdots5}+\frac{\A Du^7}{1\cdot2\cdots7}=-\tfrac12\cot\tfrac12u
++\frac u{4(\sin\frac12u)^2}\]
+From these, therefore, if $u=\pi$ is put, because $\cot\frac12\pi=0$ and $\sin\frac12u=1$, these summations follow:
+\begin{align*}
+1&=\frac{\alpha\pi^2}{1\cdot2\cdot3}+\frac{\beta\pi^4}{1\cdot2\cdot3\cdot4\cdot5}+\frac{\gamma\pi^6}{1\cdot2\cdot3\cdots7}
++\frac{\delta\pi^8}{1\cdot2\cdot3\cdots9}+\cdots\\
+1+\frac{\pi^2}4&=\frac{\alpha\pi^2}{1\cdot2}+\frac{\beta\pi^4}{1\cdot2\cdot3\cdot4}+\frac{\gamma\pi^6}{1\cdot2\cdot3\cdots6}
++\frac{\delta\pi^8}{1\cdot2\cdot3\cdots8}+\cdots\\
+\pi&=\frac{\alpha\pi}1+\frac{\beta\pi^3}{1\cdot2\cdot3}+\frac{\gamma\pi^5}{1\cdot2\cdot3\cdot4\cdot5}
++\frac{\delta\pi^7}{1\cdot2\cdot3\cdots7}\quad\cdots\\
+\text{or}\quad1&=\alpha+\frac{\beta\pi^2}{1\cdot2\cdot3}+\frac{\gamma\pi^4}{1\cdot2\cdot3\cdot4\cdot5}
++\frac{\delta\pi^6}{1\cdot2\cdot3\cdots7}+\cdots;
+\end{align*}
+\cl{if the first is subtracted from this, there will remain:}
+\[\alpha=\frac{(\alpha-\beta)\pi^2}{1\cdot2\cdot3}+\frac{(\beta-\gamma)\pi^4}{1\cdot2\cdot3\cdot4\cdot5}
++\frac{(\gamma-\delta)\pi^6}{1\cdot2\cdot3\cdots7}+\cdots\]
+\page[456]{428}\cl{And then we shall have:}
+\begin{align*}
+1&=\frac{\A A\pi^2}{1\cdot2}+\frac{\A B\pi^4}{1\cdot2\cdot3\cdot4}+\frac{\A C\pi^6}{1\cdot2\cdot3\cdots6}
++\frac{\A D\pi^8}{1\cdot2\cdot3\cdots8}+\cdots\\
+\frac\pi4&=\frac{\A A\pi}1+\frac{\A B\pi^3}{1\cdot2\cdot3}+\frac{\A C\pi^5}{1\cdot2\cdot3\cdot4\cdot5}
++\frac{\A D\pi^7}{1\cdot2\cdot3\cdots7}+\cdots\\
+\text{or}\quad\tfrac14&=\frac{\A A}1+\frac{\A B\pi^2}{1\cdot2\cdot3}+\frac{\A C\pi^4}{1\cdot2\cdot3\cdot4\cdot5}
++\frac{\A D\pi^6}{1\cdot2\cdot3\cdots7}+\cdots
+\end{align*}
+
+\p{129} From the table of the values of the numbers $\alpha$, $\beta$, $\gamma$, $\delta$, $\cdots$, which we exhibited above in §~121, it
+is evident that they first decrease, but then increase again, and indeed to infinity. It will therefore be worth the trouble to investigate
+in what ratio these numbers, after they have already been continued very far, go on to proceed further. Let then $\varphi$ be any number
+of this series of numbers $\alpha$, $\beta$, $\gamma$, $\delta$, $\cdots$, very far removed from the beginning, and let $\psi$ be the
+number following. Since the sums of reciprocal powers are defined by these numbers, let $2n$ be the exponent of the power into whose sum
+the number $\varphi$ enters; then $2n+2$ will be the exponent of the power corresponding to the number $\psi$, and the number $n$ will
+already be very great. Hence from §~125 there will be had:
+\begin{align*}
+&1+\frac1{2^{2n}}+\frac1{3^{2n}}+\frac1{4^{2n}}+\cdots=\frac{2^{2n-1}\varphi}{1\cdot2\cdot3\cdots(2n+1)}\pi^{2n}\\
+&1+\frac1{2^{2n+2}}+\frac1{3^{2n+2}}+\frac1{4^{2n+2}}+\cdots=\frac{2^{2n+1}\psi}{1\cdot2\cdot3\cdots(2n+3)}\pi^{2n+2}
+\end{align*}
+\page[457]{429}\cl{If, therefore, the latter is divided by the former, we shall have:}
+\[\frac{1+\dfrac1{2^{2n+2}}+\dfrac1{3^{2n+2}}+\cdots}{1+\dfrac1{2^{2n}}+\dfrac1{3^{2n}}+\cdots}=\frac{4\psi}{(2n+2)(2n+3)}\,\frac{\pi^2}\varphi\]
+But because $n$ is a very great number, since each series is nearly $=1$, we shall have:
+\[\frac\psi\varphi=\frac{(2n+2)(2n+3)}{4\pi^2}=\frac{n^2}{\pi^2}.\]
+Since, therefore, $n$ designates the place of the number $\varphi$ counted from the first, $\alpha$, this number $\varphi$ will be to its
+following $\psi$ as $\pi^2$ to $n^2$, which ratio, if $n$ is an infinite number, becomes entirely agreeable to the truth. Since
+$\pi^2=10$ nearly, if $n=100$ is put, the hundredth term will be about a thousand times smaller than its following. The numbers $\alpha$,
+$\beta$, $\gamma$, $\delta$, $\cdots$, therefore, like the Bernoullian ones $\A A$, $\A B$, $\A C$, $\A D$, $\cdots$, constitute a most
+divergent series, which increases even more than any geometric series proceeding with increasing terms.
+
+\p{130} These values of the numbers $\alpha$, $\beta$, $\gamma$, $\delta$, $\cdots$, or $\A A$, $\A B$, $\A C$, $\A D$, $\cdots$, being
+found, therefore, if a series is proposed whose general term $z$ is any function whatever of the index $x$, the summatory term $\Su z$ of
+this series will be expressed in the following way, so that:
+\page[458]{430}
+\begin{align*}
+\Su z=\int z\,dx+\tfrac12z&+\frac16\cdot\frac{dz}{1\cdot2\,dx}-\frac1{30}\cdot\frac{d^3z}{1\cdot2\cdot3\cdot4\,dx^3}\\
+&+\frac1{42}\cdot\frac{d^5z}{1\cdot2\cdot3\cdots6\,dx^5}
+-\frac1{30}\cdot\frac{d^7z}{1\cdot2\cdot3\cdots8\,dx^7}\\
+&+\frac5{66}\cdot\frac{d^9z}{1\cdot2\cdot3\cdots10\,dx^9}-\frac{691}{2730}\cdot\frac{d^{11}z}{1\cdot2\cdot3\cdots12\,dx^{11}}\\
+&+\frac76\cdot\frac{d^{13}z}{1\cdot2\cdot3\cdots14\,dx^{13}}-\frac{3617}{510}\cdot\frac{d^{15}z}{1\cdot2\cdot3\cdots16\,dx^{15}}\\
+&+\frac{43867}{798}\cdot\frac{d^{17}z}{1\cdot2\cdot3\cdots18\,dx^{17}}-\frac{174611}{330}\cdot\frac{d^{19}z}{1\cdot2\cdot3\cdots20\,dx^{19}}\\
+&+\frac{854513}{138}\cdot\frac{d^{21}z}{1\cdot2\cdot3\cdots22\,dx^{21}}
+-\frac{236364091}{2730}\cdot\frac{d^{23}z}{1\cdot2\cdot3\cdots24\,dx^{23}}\\
+&+\frac{8553103}6\cdot\frac{d^{25}z}{1\cdot2\cdot3\cdots26\,dx^{25}}
+-\frac{23749461029}{870}\cdot\frac{d^{27}z}{1\cdot2\cdot3\cdots28\,dx^{27}}\\
+&+\frac{8615841276005}{14322}\cdot\frac{d^{29}z}{1\cdot2\cdot3\cdots30\,dx^{29}}-\cdots
+\end{align*}
+If, therefore, the integral $\int z\,dx$, that is, the quantity whose differential is $=z\,dx$, is known, the summatory term will be found
+by help of continued differentiation. But it is always to be noted that to this expression there must always be added a constant of such
+a kind that the sum becomes $=0$ if the index $x$ is put to go into nothing.
+
+\p{131} If, therefore, $z$ is a rational integral function of $x$, then, because its differentials finally vanish, the summatory term will
+be expressed by a finite expression; which we shall illustrate by the following examples.
+
+\page[459]{431}\begin{center}EXAMPLE I.\\ \textit{Let the summatory term of this series be sought:}\end{center}
+\[\begin{array}{ccccccccccc}
+1&&2&&3&&4&&5&&x\\
+1&+&9&+&25&+&49&+&81&+\;\cdots\cdots&+(2x-1)^2
+\end{array}\]
+\cl{Because here $z=(2x-1)^2=4x^2-4x+1$,}
+\cl{we shall have $\int z\,dx=\frac43x^3-2x^2+x$;}
+for from the differentiation of this there arises:
+\[4x^2dx-4x\,dx+dx=z\,dx.\]
+But then by differentiation we shall have:
+\begin{align*}
+\dz&=8x-4\\
+\ddz&=8\\
+\dn3&=0\qquad\cdots
+\end{align*}
+\cl{Hence the sought summatory term will be}
+\[=\tfrac43x^3-2x^2+x+2x^2-2x+\tfrac12+\tfrac23x-\tfrac13\pm\Co,\]
+by which constant the terms $\frac12-\frac13$ must be removed; from which we shall have:
+\[\Su(2x-1)^2=\tfrac43x^3-\tfrac13x=\frac x3(2x-1)(2x+1).\]
+Thus, on putting $x=4$, the sum of the $4$ first terms will be
+\[1+9+25+49=\frac43\cdot7\cdot9=84.\]
+\begin{center}EXAMPLE II.\\ \textit{Let the summatory term of this series be sought:}\end{center}
+\[\begin{array}{cccccccc@{\;\cdots\cdots\;}c}
+1&&2&&3&&4&\multicolumn{1}{c}{}&x\\
+1&+&27&+&125&+&343&+&(2x-1)^3
+\end{array}\]
+\page[460]{432}Because $z=(2x-1)^3=8x^3-12x^2+6x-1$, we shall have: $\int z\,dx=2x^4-4x^3+3x^2-x$; $\dfrac{dz}{dx}=24x^2-24x+6$;
+$\dfrac{d^2z}{dx^2}=48x-24$; $\dfrac{d^3z}{dx^3}=48$; the following ones vanish.
+\begin{align*}
+\text{Wherefore we shall have}\quad\Su(2x-1)^3=2x^4&-4x^3+3x^2-x\\
+&+4x^3-6x^2+3x-\tfrac12\\
+&\phantom{{}+4x^3}+2x^2-2x+\tfrac12\\
+&\phantom{{}+4x^3+2x^2-2x}-\tfrac1{15},
+\end{align*}
+that is, $\Su(2x-1)^3=2x^4-x^2=x^2(2x^2-1)$. Thus, on putting $x=4$, we shall have $1+27+125+343=16\cdot31=496$.
+
+\p{132} From this general expression found for the summatory term there follows of its own accord that summatory term which we gave in
+the former part for the powers of the natural numbers, and whose demonstration it had not been possible to deliver there. For if we put
+$z=x^n$, we shall certainly have $\int z\,dx=\dfrac1{n+1}x^{n+1}$; and the differentials will be as follows:
+\begin{align*}
+\dz&=nx^{n-1}\\
+\ddz&=n(n-1)x^{n-2}\\
+\dn3&=n(n-1)(n-2)x^{n-3}\\
+\dn5&=n(n-1)(n-2)(n-3)(n-4)x^{n-5}\\
+\dn7&=n(n-1)\cdots\cdots(n-6)x^{n-7}\quad\cdots
+\end{align*}
+\page[461]{433}From these, therefore, the following summatory term, corresponding to the general term $x^n$, will be deduced; namely
+\begin{gather*}
+\Su(x^n)=\frac1{n+1}x^{n+1}+\frac12x^n+\frac16\cdot\frac n2x^{n-1}\\
+-\frac1{30}\cdot\frac{n(n-1)(n-2)}{2\cdot3\cdot4}x^{n-3}\\
++\frac1{42}\cdot\frac{n(n-1)(n-2)(n-3)(n-4)}{2\cdot3\cdot4\cdot5\cdot6}x^{n-5}\\
+-\frac1{30}\cdot\frac{n(n-1)\cdots\cdots(n-6)}{2\cdot3\cdots\cdots8}x^{n-7}\\
++\frac5{66}\cdot\frac{n(n-1)\cdots\cdots(n-8)}{2\cdot3\cdots\cdots10}x^{n-9}\\
+-\frac{691}{2730}\cdot\frac{n(n-1)\cdots\cdots(n-10)}{2\cdot3\cdots\cdots12}x^{n-11}\\
++\frac76\cdot\frac{n(n-1)\cdots\cdots(n-12)}{2\cdot3\cdots\cdots14}x^{n-13}\\
+-\frac{3617}{510}\cdot\frac{n(n-1)\cdots\cdots(n-14)}{2\cdot3\cdots\cdots16}x^{n-15}\\
++\frac{43867}{798}\cdot\frac{n(n-1)\cdots\cdots(n-16)}{2\cdot3\cdots\cdots18}x^{n-17}\\
+-\frac{174611}{330}\cdot\frac{n(n-1)\cdots\cdots(n-18)}{2\cdot3\cdots\cdots20}x^{n-19}\\
++\frac{854513}{138}\cdot\frac{n(n-1)\cdots\cdots(n-20)}{2\cdot3\cdots\cdots22}x^{n-21}\\
+-\frac{236364091}{2730}\cdot\frac{n(n-1)\cdots\cdots(n-22)}{2\cdot3\cdots\cdots24}x^{n-23}\\
++\frac{8553103}6\cdot\frac{n(n-1)\cdots\cdots(n-24)}{2\cdot3\cdots\cdots26}x^{n-25}
+\end{gather*}
+\page[462]{434}
+\begin{gather*}
+-\frac{23749461029}{870}\cdot\frac{n(n-1)\cdots\cdots(n-26)}{2\cdot3\cdots\cdots28}x^{n-27}\\
++\frac{8615841276005}{14322}\cdot\frac{n(n-1)\cdots\cdots(n-28)}{2\cdot3\cdots\cdots30}x^{n-29}\ \cdots
+\end{gather*}
+which expression does not differ from the one we gave above, except that here we have introduced the Bernoullian numbers $\A A$, $\A B$,
+$\A C$, $\cdots$, whereas above we had used the numbers $\alpha$, $\beta$, $\gamma$, $\delta$, $\cdots$; meanwhile, however, the agreement
+shines out of its own accord. From here, therefore, it has been possible to exhibit the summatory terms of all the powers up to the
+thirtieth power inclusive; which investigation, had it been undertaken by another way, could not have been completed without very long
+and most tedious calculations.
+
+\p{133} Already above, in §~59, we gave a nearly similar expression for defining the summatory term from the general term. For it likewise
+proceeded according to the differentials of the general term; but it differed from this one chiefly in this, that it did not require the
+integral $\int z\,dx$, but had the single differentials of the general term multiplied by certain functions of $x$. Let us therefore
+elicit the same expression anew in the following way, better accommodated to the nature of series, from which at the same time the law
+according to which those coefficients of the differentials proceed will be evident more clearly. Let then the general term of the series
+be $z$, any function whatever of the index $x$, and let the sought summatory term be $s$: since this, as we have seen, will be a function
+of $x$ of such a kind as vanishes on putting $x=0$, we shall have, by what we demonstrated above on the nature of functions of this kind:
+\page[463]{435}
+\[s-\frac{x\,ds}{1\,dx}+\frac{x^2d^2s}{1\cdot2\,dx^2}-\frac{x^3d^3s}{1\cdot2\cdot3\,dx^3}+\frac{x^4d^4s}{1\cdot2\cdot3\cdot4\,dx^4}-\cdots=0.\]
+
+\p{134} Because $s$ denotes the sum of all the terms of the series from the first up to the last, $z$, it is clear that if $x-1$ is put in
+place of $x$ in $s$, then the former sum is diminished by the last term $z$: we shall have, namely,
+\begin{align*}
+s-z&=s-\frac{ds}{dx}+\frac{d^2s}{2dx^2}-\frac{d^3s}{6dx^3}+\frac{d^4s}{24dx^4}-\cdots\\
+\text{and so}\quad z&=\frac{ds}{dx}-\frac{d^2s}{2dx^2}+\frac{d^3s}{6dx^3}-\frac{d^4s}{24dx^4}+\cdots,
+\end{align*}
+which equation supplies the way of defining the general term from the given summatory term $s$, which indeed is by itself very easy. But
+from a suitable combination of this equation with the one which we found in the preceding §, the value of $s$ can be determined by $x$ and
+$z$. To this end let us put
+\[s-\mathrm Az+\frac{\mathrm B\,dz}{dx}-\frac{\mathrm C\,d^2z}{dx^2}+\frac{\mathrm D\,d^3z}{dx^3}-\frac{\mathrm E\,d^4z}{dx^4}+\cdots=0,\]
+where $\mathrm A$, $\mathrm B$, $\mathrm C$, $\mathrm D$, $\cdots$ denote the necessary coefficients, whether constant or variable: for
+since
+\[z=\frac{ds}{dx}-\frac{d^2s}{2dx^2}+\frac{d^3s}{6dx^3}-\frac{d^4s}{24dx^4}+\frac{d^5s}{120dx^5}-\cdots,\]
+if from here the values for $z$, $\dfrac{dz}{dx}$, $\dfrac{d^2z}{dx^2}$, $\dfrac{d^3z}{dx^3}$, $\cdots$ are substituted in the above
+equation, there will come out:
+\page[464]{436}
+\[\renewcommand{\arraystretch}{2.2}\begin{array}{r@{\;=\;}l@{}l@{}l@{}l@{}l@{}l}
+s&s\\
+-\mathrm Az&{}-\dfrac{\mathrm A\,ds}{dx}&{}+\dfrac{\mathrm A\,d^2s}{2dx^2}&{}-\dfrac{\mathrm A\,d^3s}{6dx^3}&{}+\dfrac{\mathrm A\,d^4s}{24dx^4}
+&{}-\dfrac{\mathrm A\,d^5s}{120dx^5}&{}+\cdots\\
++\dfrac{\mathrm B\,dz}{dx}&&{}+\dfrac{\mathrm B\,d^2s}{dx^2}&{}-\dfrac{\mathrm B\,d^3s}{2dx^3}&{}+\dfrac{\mathrm B\,d^4s}{6dx^4}
+&{}-\dfrac{\mathrm B\,d^5s}{24dx^5}&{}+\cdots\\
+-\dfrac{\mathrm C\,d^2z}{dx^2}&&&{}-\dfrac{\mathrm C\,d^3s}{dx^3}&{}+\dfrac{\mathrm C\,d^4s}{2dx^4}
+&{}-\dfrac{\mathrm C\,d^5s}{6dx^5}&{}+\cdots\\
++\dfrac{\mathrm D\,d^3z}{dx^3}&&&&{}+\dfrac{\mathrm D\,d^4s}{dx^4}&{}-\dfrac{\mathrm D\,d^5s}{2dx^5}&{}+\cdots\\
+-\dfrac{\mathrm E\,d^4z}{dx^4}&&&&&{}-\dfrac{\mathrm E\,d^5s}{dx^5}&{}+\cdots\\
+\multicolumn{7}{c}{\cdots}
+\end{array}\]
+which series, therefore, taken together, will be equal to nothing.
+
+\p{135} Since, therefore, we found before that
+\[0=s-\frac{x\,ds}{dx}+\frac{x^2d^2s}{2dx^2}-\frac{x^3d^3s}{6dx^3}+\frac{x^4d^4s}{24dx^4}-\frac{x^5d^5s}{120dx^5}+\cdots,\]
+if the above equation is set equal to this, the following determinations of the letters $\mathrm A$, $\mathrm B$, $\mathrm C$,
+$\mathrm D$, $\cdots$ will come out:
+\begin{align*}
+\mathrm A&=x\\
+\mathrm B&=\frac{x^2}2-\frac{\mathrm A}2\\
+\mathrm C&=\frac{x^3}6-\frac{\mathrm B}2-\frac{\mathrm A}6\\
+\mathrm D&=\frac{x^4}{24}-\frac{\mathrm C}2-\frac{\mathrm B}6-\frac{\mathrm A}{24}\\
+\mathrm E&=\frac{x^5}{120}-\frac{\mathrm D}2-\frac{\mathrm C}6-\frac{\mathrm B}{24}-\frac{\mathrm A}{120}\quad\cdots
+\end{align*}
+\page[465]{437}These values of the letters $\mathrm A$, $\mathrm B$, $\mathrm C$, $\mathrm D$, $\cdots$ being found, therefore, the
+summatory term $s=\Su z$ will be determined from the general term $z$ so that
+\[\Su z=\mathrm Az-\frac{\mathrm B\,dz}{dx}+\frac{\mathrm C\,d^2z}{dx^2}-\frac{\mathrm D\,d^3z}{dx^3}+\frac{\mathrm E\,d^4z}{dx^4}
+-\frac{\mathrm F\,d^5z}{dx^5}+\cdots\]
+
+\p{136} But since we get
+\begin{align*}
+\mathrm A&=x\\
+\mathrm B&=\tfrac12x^2-\tfrac12x\\
+\mathrm C&=\tfrac16x^3-\tfrac14x^2+\tfrac1{12}x\\
+\mathrm D&=\tfrac1{24}x^4-\tfrac1{12}x^3+\tfrac1{24}x^2\quad\cdots,
+\end{align*}
+it is evident that these coefficients are the same as we had above in §~59, from which this expression of the summatory term is the same
+as the one we found there; and therefore we shall have:
+\begin{align*}
+\mathrm A&=\Su(x^0)=\Su(1)\\
+\mathrm B&=\tfrac11\Su(x^1)-\tfrac11x\\
+\mathrm C&=\tfrac12\Su(x^2)-\tfrac12x^2\\
+\mathrm D&=\tfrac16\Su(x^3)-\tfrac16x^3\\
+\mathrm E&=\tfrac1{24}\Su(x^4)-\tfrac1{24}x^4\quad\cdots
+\end{align*}
+\cl{Hence, therefore, we shall have:}
+\begin{align*}
+\Su z=xz&-\frac{dz}{dx}\Su(x)+\frac{d^2z}{2dx^2}\Su(x^2)-\frac{d^3z}{6dx^3}\Su(x^3)+\frac{d^4z}{24dx^4}\Su(x^4)-\cdots\\
+&+\frac{x\,dz}{dx}-\frac{x^2d^2z}{2dx^2}+\frac{x^3d^3z}{6dx^3}-\frac{x^4d^4z}{24dx^4}+\cdots
+\end{align*}
+But if in the general term $z$ we put $x=0$, there will come out the term corresponding to the index $=0$; if this is put $=a$,
+\page[466]{438}we shall have:
+\[a=z-\frac{x\,dz}{dx}+\frac{x^2d^2z}{2dx^2}-\frac{x^3d^3z}{6dx^3}+\cdots,\]
+and so
+\[\frac{x\,dz}{dx}-\frac{x^2d^2z}{2dx^2}+\frac{x^3d^3z}{6dx^3}-\frac{x^4d^4z}{24dx^4}+\cdots=z-a;\]
+\cl{this value being substituted, there will be had:}
+\[\Su z=(x+1)z-a-\frac{dz}{dx}\Su(x)+\frac{d^2z}{2dx^2}\Su(x^2)-\frac{d^3z}{6dx^3}\Su(x^3)+\frac{d^4z}{24dx^4}\Su(x^4)-\cdots\]
+The sums of the powers being known, therefore, from here the summatory term agreeing with any general term whatever can be exhibited.
+
+\p{137} Since, therefore, we have found a twofold expression of the summatory term $\Su z$ for the general term $z$, and one of them
+contains the integral formula $\int z\,dx$, if these two expressions are put equal to each other, the value of $\int z\,dx$ expressed by
+a series will be obtained. For since
+\begin{gather*}
+\int z\,dx+\tfrac12z+\frac{\A A\,dz}{1\cdot2\,dx}-\frac{\A B\,d^3z}{1\cdot2\cdot3\cdot4\,dx^3}+\frac{\A C\,d^5z}{1\cdot2\cdots6\,dx^5}-\cdots\\
+=(x+1)z-a-\frac{dz}{1\,dx}\Su(x)+\frac{d^2z}{1\cdot2\,dx^2}\Su(x^2)-\frac{d^3z}{1\cdot2\cdot3\,dx^3}\Su(x^3)+\cdots,\\
+\text{we shall have:}\\
+\int z\,dx=(x+\tfrac12)z-a-\frac{dz}{dx}(\Su(x)+\tfrac12\A A)+\frac{d^2z}{2dx^2}\Su(x^2)-\frac{d^3z}{6dx^3}(\Su(x^3)-\tfrac14\A B)\\
++\frac{d^4z}{24dx^4}\Su(x^4)-\frac{d^5z}{120dx^5}(\Su(x^5)+\tfrac16\A C)+\frac{d^6z}{720dx^6}\Su(x^6)\\
+-\frac{d^7z}{5040dx^7}(\Su(x^7)-\tfrac18\A D)+\cdots,
+\end{gather*}
+where $\A A$, $\A B$, $\A C$, $\A D$, $\cdots$ denote the Bernoullian numbers exhibited above in §~122.
+
+\page[467]{439}Let, for example, $z=x^2$; we shall get $a=0$; $\dfrac{dz}{dx}=2x$; and $\dfrac{d^2z}{2dx^2}=1$; hence we shall have:
+\[\int x^2dx=(x+\tfrac12)\,x^2-2x(\tfrac12x^2+\tfrac12x+\tfrac1{12})+1\,(\tfrac13x^3+\tfrac12x^2+\tfrac16x)\]
+or $\int x^2dx=\frac13x^3$; and $\frac13x^3$ differentiated certainly gives $x^2dx$.
+
+\p{138} From here, therefore, a new way lies open for finding the summatory terms of series of powers; for since these summatory terms are
+very easily formed from the coefficients $\mathrm A$, $\mathrm B$, $\mathrm C$, $\mathrm D$, $\cdots$ assumed before, and any one of these
+coefficients is made up from the preceding ones, if in the formulas given in §~135 the values delivered in §~136 are substituted in place
+of these letters, we shall have:
+\begin{align*}
+\Su(x^1)-x&=\tfrac12x^2-\tfrac12x\\
+\Su(x^2)-x^2&=\tfrac13x^3-\tfrac13x-\tfrac22(\Su(x)-x)\\
+\Su(x^3)-x^3&=\tfrac14x^4-\tfrac14x-\tfrac32(\Su(x^2)-x^2)-\frac{3\cdot2}{2\cdot3}(\Su(x^1)-x^1)\\
+\Su(x^4)-x^4&=\tfrac15x^5-\tfrac15x-\tfrac42(\Su(x^3)-x^3)-\frac{4\cdot3}{2\cdot3}(\Su(x^2)-x^2)-\frac{4\cdot3\cdot2}{2\cdot3\cdot4}(\Su(x)-x)\\
+&\qquad\cdots
+\end{align*}
+Hence, therefore, the sums of the higher powers can be formed from the sums of the lower ones.
+
+\p{139} But if we look more attentively at the law by which the coefficients $\mathrm A$, $\mathrm B$, $\mathrm C$, $\mathrm D$,
+$\cdots$ were found above, in §~135, to proceed, we shall detect that they constitute a recurrent series. For if we expand this fraction
+\[\frac{x+\frac12x^2u+\frac16x^3u^2+\frac1{24}x^4u^3+\frac1{120}x^5u^4+\cdots}{1+\frac12u+\frac16u^2+\frac1{24}u^3+\frac1{120}u^4+\cdots}\]
+according to the powers of $u$, and take this series to result:
+\page[468]{440}
+\[\mathrm A+\mathrm Bu+\mathrm Cu^2+\mathrm Du^3+\mathrm Eu^4+\cdots,\]
+we shall have, as we found before, $\mathrm A=x$; $\mathrm B=\frac12x^2-\frac12\mathrm A$; $\cdots$; and so, this series being found, the
+summatory terms of the series of powers will be obtained. But that fraction, from whose expansion this series arises, passes into this
+form: $\dfrac{e^{xu}-1}{e^u-1}$, which, if $x$ is a positive integer, goes into $1+e^u+e^{2u}+e^{3u}+\cdots+e^{(x-1)u}$; since, therefore,
+\begin{align*}
+1&=1\\
+e^u&=1+\frac u1+\frac{u^2}{1\cdot2}+\frac{u^3}{1\cdot2\cdot3}+\frac{u^4}{1\cdot2\cdot3\cdot4}+\cdots\\
+e^{2u}&=1+\frac{2u}1+\frac{4u^2}{1\cdot2}+\frac{8u^3}{1\cdot2\cdot3}+\frac{16u^4}{1\cdot2\cdot3\cdot4}+\cdots\\
+e^{3u}&=1+\frac{3u}1+\frac{9u^2}{1\cdot2}+\frac{27u^3}{1\cdot2\cdot3}+\frac{81u^4}{1\cdot2\cdot3\cdot4}+\cdots\\
+e^{(x-1)u}&=1+\frac{(x-1)u}1+\frac{(x-1)^2u^2}{1\cdot2}+\frac{(x-1)^3u^3}{1\cdot2\cdot3}+\frac{(x-1)^4u^4}{1\cdot2\cdot3\cdot4}+\cdots,
+\end{align*}
+we shall therefore have:
+\begin{align*}
+\mathrm A&=x\\
+\mathrm B&=\Su(x-1)=\Su(x)-x\\
+\mathrm C&=\tfrac12\Su(x-1)^2=\tfrac12\Su(x^2)-\tfrac12x^2\\
+\mathrm D&=\tfrac16\Su(x-1)^3=\tfrac16\Su(x^3)-\tfrac16x^3\quad\cdots
+\end{align*}
+From which the connection of these coefficients with the sums of powers, already observed before, is fully confirmed and demonstrated.
+
+\page[469]{441}\caput{CHAPTER VI.}{ON THE SUMMATION OF PROGRESSIONS\\ BY INFINITE SERIES.}
+
+\begin{center}140.\end{center}
+
+\noindent The general expression which we found in the preceding Chapter for the summatory term of any series whose general term, that is,
+the one corresponding to the index $x$, is $=z$:
+\[\Su z=\int z\,dx+\tfrac12z+\frac{\A A\,dz}{1\cdot2\,dx}-\frac{\A B\,d^3z}{1\cdot2\cdot3\cdot4\,dx^3}+\frac{\A C\,d^5z}{1\cdot2\cdots6\,dx^5}-\cdots\]
+properly serves for summing series whose general terms are any rational integral functions of the index $x$, since in these cases one
+arrives at last at vanishing differentials. But if $z$ is not a function of $x$ of this kind, then its differentials proceed to infinity,
+and so there results an infinite series expressing the sum of the proposed series, and indeed up to the given term whose index is $=x$.
+Wherefore the sum of the proposed progression continued to infinity will come out if $x=\infty$ is put; and in this way another infinite
+series equal to the former is found.
+
+\p{141} But if $x=0$ is put, then the expression exhibiting the sum must vanish, as we have already noted; and unless this happens, a
+constant quantity must be added to the sum or taken away from it, of such a kind that this condition is satisfied. \page[470]{442}When
+this is done, if $x=1$ is put, the sum found will furnish the first term of the series; if $x=2$, the aggregate of the first and second;
+if $x=3$, there will arise the aggregate of the three initial terms of the series, and so on. In these cases, therefore, because the sum of
+one, or two, or three, $\cdots$ terms is known, the value of the infinite series by which this sum is expressed will become known; and from
+this source innumerable series can be summed.
+
+\p{142} Since, if a constant of such a kind has been added to the sum that it vanishes on putting $x=0$, the sum then satisfies all the
+remaining cases, whatever numbers are substituted for $x$, it is manifest that, provided only a constant quantity of such a kind is added
+to the sum found that in some one case the true sum is indicated, then in all the remaining cases the true sum must come out. Wherefore
+if, on putting $x=0$, it is not evident what value the expression of the sum takes, and therefore the constant to be added cannot be found
+from here, then any other number whatever can be set for $x$, and by adding a constant it can be brought about that the due sum is
+indicated: how this must be done will become more evident from what follows.
+
+% the number 142 is printed a second time here
+\p{142} Let us consider first this harmonic progression:
+\[1+\frac12+\frac13+\frac14+\cdots+\frac1x=s;\]
+since its general term is $=\dfrac1x$, we shall get $z=\dfrac1x$, and \page[471]{443}the summatory term $s$ will be found thus. First we
+shall have $\int z\,dx=\int\dfrac{dx}x=\ln x$; then the differentials will be as follows:
+\begin{gather*}
+\frac{dz}{dx}=-\frac1{x^2};\quad\frac{d^2z}{2dx^2}=\frac1{x^3};\quad\frac{d^3z}{6dx^3}=-\frac1{x^4};\\
+\frac{d^4z}{24dx^4}=\frac1{x^5};\quad\dfrac{d^5z}{120dx^5}=-\frac1{x^6}\ \cdots
+\end{gather*}
+Hence, therefore, we shall have:
+\begin{align*}
+s=\ln x&+\frac1{2x}-\frac{\A A}{2x^2}+\frac{\A B}{4x^4}-\frac{\A C}{6x^6}+\frac{\A D}{8x^8}-\cdots\\
+&+\text{Constant.}
+\end{align*}
+The constant to be added here, therefore, cannot be defined from the case $x=0$. Let then $x=1$ be put; because then $s=1$, we shall have
+\[1=\frac12-\frac{\A A}2+\frac{\A B}4-\frac{\A C}6+\frac{\A D}8+\Co,\]
+from which this constant becomes $=\dfrac12+\dfrac{\A A}2-\dfrac{\A B}4+\dfrac{\A C}6-\dfrac{\A D}8+\cdots$, and therefore the sought
+summatory term will be:
+\begin{align*}
+s=\ln x&+\frac1{2x}-\frac{\A A}{2x^2}+\frac{\A B}{4x^4}-\frac{\A C}{6x^6}+\frac{\A D}{8x^8}-\cdots\\
+&+\frac12+\frac{\A A}2-\frac{\A B}4+\frac{\A C}6-\frac{\A D}8+\cdots
+\end{align*}
+
+\p{143} Since the Bernoullian numbers $\A A$, $\A B$, $\A C$, $\A D$, $\cdots$ constitute a divergent series, this value of the constant
+cannot be known. But if a greater number is substituted in place of $x$, and the sum of as many terms is actually sought, the value of the
+constant will be conveniently investigated. To this end let \page[472]{444}$x=10$ be put, and by collecting the ten first terms their sum
+will be found $=$
+\[2.928968253968253968,\]
+to which the expression of the sum must be equal if $x=10$ is put in it, which becomes:
+\[\ln 10+\frac1{20}-\frac{\A A}{200}+\frac{\A B}{40000}-\frac{\A C}{6000000}+\frac{\A D}{800000000}-\cdots+\mathrm C.\]
+Taking, therefore, for $\ln 10$ the hyperbolic logarithm of ten, and substituting in place of $\A A$, $\A B$, $\A C$, $\cdots$ the values
+found above, that constant will be found:
+\[\mathrm C=0.5772156649015325\note{Right to fifteen places: the number is $0.57721566490153286\ldots$}\]
+which number, therefore, expresses the sum of the series:
+\[\frac12+\frac{\A A}2-\frac{\A B}4+\frac{\A C}6-\frac{\A D}8+\frac{\A E}{10}-\cdots\]
+
+\p{144} If numbers not too great are substituted for $x$, then, because the sum of the series is easily found actually, the sum of this
+series will be obtained:
+\[\frac1{2x}-\frac{\A A}{2x^2}+\frac{\A B}{4x^4}-\frac{\A C}{6x^6}+\frac{\A D}{8x^8}-\cdots=s-\ln x-\mathrm C.\]
+But if $x$ signifies a very great number, then, because the value of this expression running out to infinity is easily assigned in decimal
+fractions, the sum of the series will in turn be defined. And first, indeed, it is established that, if the series is continued to
+infinity, its sum will be infinitely great; for on making $x=\infty$, $\ln x$ also becomes \page[473]{445}infinite, although $\infty$ holds
+an infinitely small ratio to $x$.\note{So printed; the sense asks for “$\ln x$ to $x$”.} But in order that the sum of any number of terms
+of the series may be assigned more conveniently, let us express the values of the letters $\A A$, $\A B$, $\A C$, $\cdots$ in decimal
+fractions:
+\begin{align*}
+\A A&=0.1666666666666\\
+\A B&=0.0333333333333\\
+\A C&=0.0238095238095\\
+\A D&=0.0333333333333\\
+\A E&=0.0757575757575\\
+\A F&=0.2531135531135\\
+\A G&=1.1666666666666\\
+\A H&=7.0921568627451\quad\cdots
+\intertext{\centering from which, therefore, we shall have:}
+\frac{\A A}2&=0.0833333333333\\
+\frac{\A B}4&=0.0083333333333\\
+\frac{\A C}6&=0.0039682539682\\
+\frac{\A D}8&=0.0041666666666\\
+\frac{\A E}{10}&=0.0075757575757\\
+\frac{\A F}{12}&=0.0210927960928\\
+\frac{\A G}{14}&=0.0833333333333\\
+\frac{\A H}{16}&=0.4432598039216\quad\cdots
+\end{align*}
+\page[474]{446}\begin{center}EXAMPLE I.\\ \textit{To find the sum of a thousand terms of the series}\end{center}
+\[1+\frac12+\frac13+\frac14+\frac15+\frac16+\cdots\]
+\cl{Let then $x=1000$ be put; and since}
+\[\begin{array}{r@{\;}c@{\;=\;}l@{\qquad}l}
+&\ln 10&2.3025850929940456840,&\text{we shall have}\\\cline{2-3}
+&\ln x&6.9077552789821\\
+&\Co&0.5772156649015\\
+&\dfrac1{2x}&0.0005000000000\\\cline{3-3}
+\multicolumn{1}{r}{}&\multicolumn{1}{c}{}&7.4849709438836\\
+\text{subtr.}&\dfrac{\A A}{2x^2}&0.0000000833333\\\cline{3-3}
+\multicolumn{1}{r}{}&\multicolumn{1}{c}{}&7.4849708605503\\
+\text{add}&\dfrac{\A B}{4x^4}&0.0000000000000\\\cline{3-3}
+\multicolumn{1}{r}{}&\multicolumn{1}{r}{\text{Therefore}\ }&7.4849708605503
+\end{array}\]
+is\note{Euler's slip: the first sum leaves out the third line, $\frac1{2x}=0.0005$, and is $\ln x+\text{const.}$ only. It should be
+$7.4854709438836$, and the sum of a thousand terms $7.4854708605503$. The remark that follows remains true.} the sought sum of a thousand
+terms, which do not make up even seven and a half units.
+
+\begin{center}EXAMPLE II.\\ \textit{To find the sum of a thousand times a thousand terms of the series}\end{center}
+\[1+\frac12+\frac13+\frac14+\cdots\]
+\cl{Because $x=1000000$, we shall have $\ln x=6\cdot\ln 10$; therefore}
+\[\begin{array}{c@{\;=\;}r@{\;}l}
+\ln x&13.8155105579642\\
+\Co&0.5772156649015\\
+\dfrac1{2x}&0.0000005000000\\\cline{2-2}
+\multicolumn{1}{c}{}&14.3927262228657&=\text{the sought sum.}
+\end{array}\]
+
+\page[475]{447}\p{145} If,\note{Here too $\frac1{2x}$ is written down but not added: the sum should be $14.3927267228657$.} therefore,
+a very great number is set for $x$, the sum is found exactly enough from the first term $\ln x$ alone, increased by the constant
+$\mathrm C$: from which excellent corollaries can be deduced. Thus, if $x$ is a very great number, and there is put:
+\begin{gather*}
+1+\frac12+\frac13+\frac14+\frac15+\cdots\ \frac1x=s\\
+\text{and}\quad1+\frac12+\frac13+\frac14\cdots+\frac1x+\cdots\ \frac1{x+y}=t,
+\end{gather*}
+then, because nearly $s=\ln x+\mathrm C$ and $t=\ln(x+y)+\mathrm C$, we shall have $t-s=\ln(x+y)-\ln x=\ln\dfrac{x+y}x$, and so this
+logarithm will be expressed approximately by a harmonic series consisting of a finite number of terms, in this way:
+\[\ln\frac{x+y}x=\frac1{x+1}+\frac1{x+2}+\frac1{x+3}+\cdots\cdots+\frac1{x+y}.\]
+But this logarithm will be exhibited more accurately if the above sums $s$ and $t$ are taken more exactly. Thus, since
+\begin{gather*}
+s=\ln x+\mathrm C+\frac1{2x}-\frac1{12x^2},\quad\text{and}\\
+t=\ln(x+y)+\mathrm C+\frac1{2(x+y)}-\frac1{12(x+y)^2},\quad\text{we shall have}\\
+t-s=\ln\frac{x+y}x-\frac1{2x}+\frac1{2(x+y)}+\frac1{12x^2}-\frac1{12(x+y)^2},\\
+\text{and so}\\
+\ln\frac{x+y}x=\frac1{x+1}+\frac1{x+2}+\frac1{x+3}+\cdots+\frac1{x+y}+\frac1{2x}-\frac1{2(x+y)}-\frac1{12x^2}+\frac1{12(x+y)^2}
+\end{gather*}
+\page[476]{448}But if the number is so great that the two last terms can be rejected, we shall have approximately:
+\[\ln\frac{x+y}x=\frac1{x+1}+\frac1{x+2}+\frac1{x+3}+\cdots+\frac1{x+y}+\frac12\Bigl(\frac1x-\frac1{x+y}\Bigr).\]
+
+% the number 145 is printed a second time here
+\p{145} From this harmonic series we shall also be able to derive the sum of this series, in which only the odd numbers occur:
+\[\frac11+\frac13+\frac15+\frac17+\frac19\cdots+\frac1{2x+1}.\]
+For since, all the terms being taken,
+\begin{gather*}
+1+\frac12+\frac13+\frac14\cdots\cdots+\frac1{2x}+\frac1{2x+1}=\\
+\ln(2x+1)+\mathrm C+\frac1{2(2x+1)}-\frac{\A A}{2(2x+1)^2}+\frac{\A B}{4(2x+1)^4}-\frac{\A C}{6(2x+1)^6}+\cdots,
+\end{gather*}
+while the sum of the terms even in order,
+\[\frac12+\frac14+\frac16+\cdots\cdots+\frac1{2x},\]
+is half of the above one, namely:
+\[\tfrac12\mathrm C+\tfrac12\ln x+\frac1{4x}-\frac{\A A}{4x^2}+\frac{\A B}{8x^4}-\frac{\A C}{12x^6}+\frac{\A D}{16x^8}-\cdots,\]
+we shall have, this series being taken away from that one:
+\begin{align*}
+1+\frac13+\frac15+\frac17&+\cdots\cdots+\frac1{2x+1}=\\
+\tfrac12\mathrm C+\ln\frac{2x+1}{\sqrt x}&+\frac1{2(2x+1)}-\frac{\A A}{2(2x+1)^2}+\frac{\A B}{4(2x+1)^4}-\cdots\\
+&-\frac1{4x}+\frac{\A A}{4x^2}-\frac{\A B}{8x^4}+\cdots
+\end{align*}
+
+\page[477]{449}\p{146} But the sum of any harmonic series can also be found by the same general expression; for let
+\[\frac1{m+n}+\frac1{2m+n}+\frac1{3m+n}+\frac1{4m+n}+\cdots+\frac1{mx+n}=s;\]
+because the general term is $z=\dfrac1{mx+n}$, we shall have:
+\begin{gather*}
+\int z\,dx=\frac1m\ln(mx+n);\quad\frac{dz}{dx}=-\frac m{(mx+n)^2}\\
+\frac{d^2z}{2dx^2}=\frac{m^2}{(mx+n)^3};\quad\frac{d^3z}{6dx^3}=-\frac{m^3}{(mx+n)^4}\\
+\frac{d^4z}{24dx^4}=\frac{m^4}{(mx+n)^5};\quad\frac{d^5z}{120dx^5}=-\frac{m^5}{(mx+n)^6}\ \cdots
+\end{gather*}
+\cl{From these, therefore, there is found:}
+\begin{align*}
+s=\mathrm D+\frac1m\ln(mx+n)&+\frac1{2(mx+n)}-\frac{\A Am}{2(mx+n)^2}+\frac{\A Bm^3}{4(mx+n)^4}\\
+&-\frac{\A Cm^5}{6(mx+n)^6}+\frac{\A Dm^7}{8(mx+n)^8}-\cdots
+\end{align*}
+On putting $x=0$, therefore, that constant to be added will become:
+\[\mathrm D=-\frac1m\ln n-\frac1{2n}+\frac{\A Am}{2n^2}-\frac{\A Bm^3}{4n^4}+\frac{\A Cm^5}{6n^6}-\cdots\]
+
+\p{147} But if $n=0$, since the sum of the series
+\[\frac1m+\frac1{2m}+\frac1{3m}+\frac1{4m}+\cdots\cdots+\frac1{mx}\]
+is
+\[=\frac1m\mathrm C+\frac1m\ln x+\frac1{2mx}-\frac{\A A}{2mx^2}+\frac{\A B}{4mx^4}-\cdots,\]
+\page[478]{450}while the sum of this series
+\[1+\frac12+\frac13+\frac14+\frac15+\cdots\cdots+\frac1{mx}\]
+is
+\[=\mathrm C+\ln mx+\frac1{2mx}-\frac{\A A}{2m^2x^2}+\frac{\A B}{4m^4x^4}-\cdots,\]
+if from this series that one, taken $m$ times, is subtracted, so that this series comes out:
+\[\begin{array}{c@{}c@{}c@{}c@{}c@{}c@{}c@{}c}
+1+\tfrac12+\cdots&{}+\dfrac1m&{}+\cdots&{}+\dfrac1{2m}&{}+\cdots&{}+\dfrac1{3m}&{}+\cdots&{}+\dfrac1{mx}\\[9pt]
+&{}-\dfrac mm&&{}-\dfrac m{2m}&&{}-\dfrac m{3m}&&{}-\dfrac m{mx}
+\end{array}\]
+its sum will be
+\begin{align*}
+=\ln m&+\frac1{2mx}-\frac{\A A}{2m^2x^2}+\frac{\A B}{4m^4x^4}-\cdots\\
+&-\frac1{2x}+\frac{\A A}{2x^2}-\frac{\A B}{4x^4}+\cdots,
+\end{align*}
+and if $x=\infty$ is set, the sum will be $=\ln m$. Hence, putting the numbers 2, 3, 4, $\cdots$ for $m$, we shall have:
+\begin{align*}
+\ln 2&=1-\tfrac12+\tfrac13-\tfrac14+\tfrac15-\tfrac16+\tfrac17-\tfrac18+\cdots\\
+\ln 3&=1+\tfrac12-\tfrac23+\tfrac14+\tfrac15-\tfrac26+\tfrac17+\tfrac18-\tfrac29\ \cdots\\
+\ln 4&=1+\tfrac12+\tfrac13-\tfrac34+\tfrac15+\tfrac16+\tfrac17-\tfrac38+\cdots\\
+\ln 5&=1+\tfrac12+\tfrac13+\tfrac14-\tfrac45+\tfrac16+\tfrac17+\tfrac18+\tfrac19-\tfrac4{10}\ \cdots\\
+&\qquad\cdots
+\end{align*}
+
+\p{148} Leaving the harmonic series, let us advance to the reciprocal series of the squares, and let
+\[s=1+\frac14+\frac19+\frac1{16}+\cdots\cdots+\frac1{x^2};\]
+\page[479]{451}since in it the general term is $z=\dfrac1{x^2}$, we shall have $\int z\,dx=-\dfrac1x$, and the differentials of $z$ will be
+as follows:
+\[\frac{dz}{2dx}=-\frac1{x^3};\quad\frac{d^2z}{2\cdot3dx^2}=\frac1{x^4};\quad\frac{d^3z}{2\cdot3\cdot4dx^3}=-\frac1{x^5};\quad\cdots,\]
+\cl{from which the sum will be}
+\[s=\mathrm C-\frac1x+\frac1{2x^2}-\frac{\A A}{x^3}+\frac{\A B}{x^5}-\frac{\A C}{x^7}+\frac{\A D}{x^9}-\frac{\A E}{x^{11}}+\cdots,\]
+in which the constant to be added, $\mathrm C$, is to be defined from one case in which the sum is established. Let us therefore put $x=1$;
+because $s=1$, it must be:
+\[\mathrm C=1+1-\tfrac12+\A A-\A B+\A C-\A D+\A E-\cdots,\]
+which series, however, since it is most divergent, does not show the value of the constant $\mathrm C$. But because we demonstrated above
+that the sum of this series continued to infinity is $=\dfrac{\pi^2}6$, on making $x=\infty$, if $s=\dfrac{\pi^2}6$ is put, we shall get
+$\mathrm C=\dfrac{\pi^2}6$, because all the remaining terms vanish. We shall therefore have
+\[1+1-\tfrac12+\A A-\A B+\A C-\A D+\A E-\cdots=\frac{\pi^2}6.\]
+
+\p{149} But if the sum of this series had not been known, the value of that constant $\mathrm C$ would have to be determined from some
+other case in which the sum has actually been found. To this end let us put $x=10$, and by actually adding the ten terms there will be
+found:
+\page[480]{452}
+\[\begin{array}{r@{\;}c@{\;}l@{}l}
+&s&=1.549767731166540690&\qquad\text{then}\\
+\text{add}&\dfrac1x&=0.1\\[7pt]
+\text{subtr.}&\dfrac1{2x^2}&=0.005\\\cline{3-3}
+&&\phantom{{}={}}1.644767731166540690\\
+\text{add}&\dfrac{\A A}{x^3}&=0.000166666666666666\\\cline{3-3}
+&&\phantom{{}={}}1.644934397833207356\\
+\text{subtr.}&\dfrac{\A B}{x^5}&=0.000000333333333333\\\cline{3-3}
+&&\phantom{{}={}}1.644934064499874023\\
+\text{add}&\dfrac{\A C}{x^7}&=0.000000002380952381\\\cline{3-3}
+&&\phantom{{}={}}1.644934066880826404\\
+\text{subtr.}&\dfrac{\A D}{x^9}&=0.000000000033333333\\\cline{3-3}
+&&\phantom{{}={}}1.644934066847493071\\
+\text{add}&\dfrac{\A E}{x^{11}}&=0.000000000000757575\\\cline{3-3}
+&&\phantom{{}={}}1.644934066848250646\\
+\text{subtr.}&\dfrac{\A F}{x^{13}}&=0.000000000000025311\\\cline{3-3}
+&&\phantom{{}={}}1.644934066848225335\\
+\text{add}&\dfrac{\A G}{x^{15}}&=0.000000000000001166\\
+\text{subtr.}&\dfrac{\A H}{x^{17}}&=\phantom{0.0000000000000000}71\\\cline{3-3}
+&&\phantom{{}={}}1.644934066848226430&\;=\mathrm C.
+\end{array}\]
+And this number is at the same time the value of the expression $\dfrac{\pi^2}6$, as will be evident to one carrying out the calculation
+from the known value of $\pi$. From which it is at the same time understood that, even though the series $\A A$, $\A B$, $\A C$, $\cdots$
+diverges, yet in this way the true sum comes out.
+
+\page[481]{453}\p{150} Let now $z=\dfrac1{x^3}$, and
+\[s=1+\frac1{2^3}+\frac1{3^3}+\frac1{4^3}+\cdots\cdots+\frac1{x^3};\]
+\cl{because}
+\begin{gather*}
+\int z\,dx=-\frac1{2x^2};\quad\frac{dz}{1\cdot2\cdot3\,dx}=-\frac1{2x^4};\quad\frac{d^2z}{1\cdot2\cdot3\cdot4\,dx^2}=\frac1{2x^5}\\
+\frac{d^3z}{1\cdot2\cdots5\,dx^3}=-\frac1{2x^6};\quad\frac{d^5z}{1\cdot2\cdots7\,dx^5}=-\frac1{2x^8};\quad\cdots,\\
+\text{we shall have}\\
+s=\mathrm C-\frac1{2x^2}+\frac1{2x^3}-\frac{3\A A}{2x^4}+\frac{5\A B}{2x^6}-\frac{7\A C}{2x^8}+\cdots,
+\end{gather*}
+and hence, on putting $x=1$, because $s=1$, we shall get:
+\[\mathrm C=1+\tfrac12-\tfrac12+\tfrac32\A A-\tfrac52\A B+\tfrac72\A C-\tfrac92\A D+\cdots,\]
+and this value of $\mathrm C$ will at the same time show the sum of the proposed series continued to infinity. But since the sums of the
+odd powers are not established in the same way as those of the even ones, this value of $\mathrm C$ must be defined from the known sum of
+some terms. Let then $x=10$; we shall have:
+\[\mathrm C=s+\frac1{2x^2}-\frac1{2x^3}+\frac{3\A A}{2x^4}-\frac{5\A B}{2x^6}+\frac{7\A C}{2x^8}-\cdots\]
+\page[482]{454}\cl{But for carrying out the computation more easily:}
+\begin{align*}
+\frac{3\A A}2&=0.2500000000000\\
+\frac{5\A B}2&=0.0833333333333\\
+\frac{7\A C}2&=0.0833333333333\\
+\frac{9\A D}2&=0.1500000000000\\
+\frac{11\A E}2&=0.4166666666666\\
+\frac{13\A F}2&=1.6452380952380\\
+\frac{15\A G}2&=8.7500000000000\\
+\frac{17\A H}2&=60.2833333333333\quad\cdots
+\end{align*}
+\cl{Hence, therefore, the terms to be added to $s$ will be:}
+\[\renewcommand{\arraystretch}{1.9}\begin{array}{c@{\;=\;}l}
+\dfrac1{2x^2}&0.005000000000000000\\
+\dfrac{3\A A}{2x^4}&0.000025000000000000\\
+\dfrac{7\A C}{2x^8}&0.000000000833333333\\
+\dfrac{11\A E}{2x^{12}}&0.000000000000416666\\
+\dfrac{15\A G}{2x^{16}}&0.000000000000000875\\\cline{2-2}
+\multicolumn{1}{c}{}&0.005025000833750875
+\end{array}\]
+\page[483]{455}\cl{and the terms to be subtracted are:}
+\[\renewcommand{\arraystretch}{1.9}\begin{array}{c@{\;=\;}l}
+\dfrac1{2x^3}&0.000500000000000000\\
+\dfrac{5\A B}{2x^6}&0.000000083333333333\\
+\dfrac{9\A D}{2x^{10}}&0.000000000015000000\\
+\dfrac{13\A F}{2x^{14}}&0.000000000000016452\\
+\dfrac{17\A H}{2x^{18}}&0.000000000000000060\\\cline{2-2}
+\multicolumn{1}{c}{}&0.000500083348349845\\
+\multicolumn{1}{r}{\text{from:}\;}&0.005025000833750875\\\cline{2-2}
+\multicolumn{1}{c}{}&0.004524917485401030\\
+s&1.197531985674193251\\\cline{2-2}
+\mathrm C&1.202056903159594281.
+\end{array}\]
+
+\p{151} If we advance further in this way, we shall find the sums of all the series of reciprocal powers expressed in decimal fractions:
+\page[484]{456}
+\begin{align*}
+&1+\frac1{2^{2}}+\frac1{3^{2}}+\frac1{4^{2}}+\cdots=1.6449340668482264=\frac{2\A A}{1\cdot2}\pi^{2}\\
+&1+\frac1{2^{3}}+\frac1{3^{3}}+\frac1{4^{3}}+\cdots=1.2020569031595942\\
+&1+\frac1{2^{4}}+\frac1{3^{4}}+\frac1{4^{4}}+\cdots=1.0823232337111381=\frac{2^{3}\A B}{1\cdot2\cdot3\cdot4}\pi^{4}\\
+&1+\frac1{2^{5}}+\frac1{3^{5}}+\frac1{4^{5}}+\cdots=1.0369277551068632\\
+&1+\frac1{2^{6}}+\frac1{3^{6}}+\frac1{4^{6}}+\cdots=1.0173430619844491=\frac{2^{5}\A C}{1\cdot2\cdots6}\pi^{6}\\
+&1+\frac1{2^{7}}+\frac1{3^{7}}+\frac1{4^{7}}+\cdots=1.0083492773866018\\
+&1+\frac1{2^{8}}+\frac1{3^{8}}+\frac1{4^{8}}+\cdots=1.0040773561979443=\frac{2^{7}\A D}{1\cdot2\cdots8}\pi^{8}\\
+&1+\frac1{2^{9}}+\frac1{3^{9}}+\frac1{4^{9}}+\cdots=1.0020083928260822\\
+&1+\frac1{2^{10}}+\frac1{3^{10}}+\frac1{4^{10}}+\cdots=1.0009945751278180=\frac{2^{9}\A E}{1\cdot2\cdots10}\pi^{10}\\
+&1+\frac1{2^{11}}+\frac1{3^{11}}+\frac1{4^{11}}+\cdots=1.0004941886041094\\
+&1+\frac1{2^{12}}+\frac1{3^{12}}+\frac1{4^{12}}+\cdots=1.0002460865533080=\frac{2^{11}\A F}{1\cdot2\cdots12}\pi^{12}\\
+&1+\frac1{2^{13}}+\frac1{3^{13}}+\frac1{4^{13}}+\cdots=1.0001227233475857\\
+&1+\frac1{2^{14}}+\frac1{3^{14}}+\frac1{4^{14}}+\cdots=1.0000612481350587=\frac{2^{13}\A G}{1\cdot2\cdots14}\pi^{14}\\
+&1+\frac1{2^{15}}+\frac1{3^{15}}+\frac1{4^{15}}+\cdots=1.0000305882363070\\
+&1+\frac1{2^{16}}+\frac1{3^{16}}+\frac1{4^{16}}+\cdots=1.0000152822594086=\frac{2^{15}\A H}{1\cdot2\cdots16}\pi^{16}\\
+&\qquad\cdots
+\end{align*}
+
+\page[485]{457}\p{152} From\note{In the table on p.~456 four of the seven sums of odd powers are wrong: for the fifth powers read
+$1.0369277551433699$, for the seventh $1.0083492773819228$, for the eleventh $1.0004941886041194$, for the thirteenth
+$1.0001227133475784$. All the others are right to the last figure or within a unit of it.} these, therefore, the sums of those infinite
+series consisting of the Bernoullian numbers can in turn be exhibited. For we shall have:
+\begin{align*}
+&1+0-\tfrac12+\frac{\A A}2-\frac{\A B}4+\frac{\A C}6-\frac{\A D}8+\cdots=0.57721\cdots\\
+&1+1-\tfrac12+\A A-\A B+\A C-\A D+\cdots=\frac{2\A A}{1\cdot2}\pi^2\\
+&1+\tfrac12-\tfrac12+\frac{3\A A}2-\frac{5\A B}2+\frac{7\A C}2-\frac{9\A D}2+\cdots=1.2020\cdots\\
+&1+\tfrac13-\tfrac12+\frac{3\cdot4\A A}{2\cdot3}-\frac{5\cdot6\A B}{2\cdot3}+\frac{7\cdot8\A C}{2\cdot3}-\frac{9\cdot10\A D}{2\cdot3}
++\cdots=\frac{2^3\A B}{1\cdot2\cdot3\cdot4}\pi^4\\
+&1+\tfrac14-\tfrac12+\frac{3\cdot4\cdot5\A A}{2\cdot3\cdot4}-\frac{5\cdot6\cdot7\A B}{2\cdot3\cdot4}
++\frac{7\cdot8\cdot9\A C}{2\cdot3\cdot4}-\frac{9\cdot10\cdot11\A D}{2\cdot3\cdot4}+\cdots=1.0369\cdots\\
+&1+\tfrac15-\tfrac12+\frac{3\cdot4\cdot5\cdot6\A A}{2\cdot3\cdot4\cdot5}-\frac{5\cdot6\cdot7\cdot8\A B}{2\cdot3\cdot4\cdot5}
++\frac{7\cdot8\cdot9\cdot10\A C}{2\cdot3\cdot4\cdot5}-\cdots=\frac{2^5\A C}{1\cdot2\cdots6}\pi^6\\
+&\qquad\cdots
+\end{align*}
+Alternate ones of these series, therefore, can be summed by help of the quadrature of the circle; but on what transcendental quantity the
+rest depend is not yet established: for they cannot be reduced to powers of $\pi$ having odd exponents in such a way that the
+coefficients would be rational numbers. But in order that it may appear, at least approximately, what kind of coefficients of the powers
+of $\pi$ there will be for odd exponents, we have added the following little table:
+\page[486]{458}
+\begin{align*}
+&1+\frac12+\frac13+\frac14+\cdots\text{ to infinity}&&=\frac\pi{0.0000}=\infty\\
+&1+\frac1{2^2}+\frac1{3^2}+\frac1{4^2}+\cdots&&=\frac{\pi^2}{6.0000}\quad\text{exactly}\\
+&1+\frac1{2^3}+\frac1{3^3}+\frac1{4^3}+\cdots&&=\frac{\pi^3}{25.79436}\quad\text{approx.}\\
+&1+\frac1{2^4}+\frac1{3^4}+\frac1{4^4}+\cdots&&=\frac{\pi^4}{90.00000}\quad\text{exactly}\\
+&1+\frac1{2^5}+\frac1{3^5}+\frac1{4^5}+\cdots&&=\frac{\pi^5}{295.1215}\quad\text{approx.}\\
+&1+\frac1{2^6}+\frac1{3^6}+\frac1{4^6}+\cdots&&=\frac{\pi^6}{945.000}\quad\text{exactly}\\
+&1+\frac1{2^7}+\frac1{3^7}+\frac1{4^7}+\cdots&&=\frac{\pi^7}{2995.286}\quad\text{approx.}\\
+&1+\frac1{2^8}+\frac1{3^8}+\frac1{4^8}+\cdots&&=\frac{\pi^8}{9450.000}\quad\text{exactly}\\
+&1+\frac1{2^9}+\frac1{3^9}+\frac1{4^9}+\cdots&&=\frac{\pi^9}{29749.35}\quad\text{approx.}\\
+&\qquad\cdots
+\end{align*}
+
+\p{153} From\note{In the table the divisor of $\pi^7$ is more nearly $2995.2848$, that of $\pi^3$ $25.79435$; the others are right to the
+last figure.} this source the series of Bernoullian numbers
+\[\begin{array}{cccccccccc}
+1&2&3&4&5&6&7&8&9\\
+\A A,&\A B,&\A C,&\A D,&\A E,&\A F,&\A G,&\A H,&\A I,&\cdots
+\end{array}\]
+however irregular it may seem, can be interpolated, that is, the terms set in the middle between any two can be assigned: for if the
+term lying in the middle between the first, $\A A$, and the second, $\A B$, that is, the one corresponding to the index $1\frac12$, is
+$=p$, we shall certainly have:
+\page[487]{459}
+\[1+\frac1{2^3}+\frac1{3^3}+\cdots=\frac{2^2p}{1\cdot2\cdot3}\pi^3\]
+and so
+\[p=\frac3{2\pi^3}\Bigl(1+\frac1{2^3}+\frac1{3^3}+\cdots\Bigr)=0.05815227.\]
+In a similar way, if the term lying in the middle between $\A B$ and $\A C$, that is, having the index $2\frac12$, is put $=q$, then,
+because we shall have
+\[1+\frac1{2^5}+\frac1{3^5}+\cdots=\frac{2^4q}{1\cdot2\cdot3\cdot4\cdot5}\pi^5,\]
+we shall get
+\[q=\frac{15}{2\pi^5}\Bigl(1+\frac1{2^5}+\frac1{3^5}+\cdots\Bigr)=0.02541327.\]
+If,\note{More nearly $q=0.02541326$.} therefore, the sums of those series in which the exponents of the powers are odd numbers could be
+exhibited, then the series of Bernoullian numbers could also be interpolated.
+
+\p{154} Let us now put $z=\dfrac1{n^2+x^2}$, and let the sum of this series be sought:
+\[s=\frac1{n^2+1}+\frac1{n^2+4}+\frac1{n^2+9}+\cdots+\frac1{n^2+x^2}.\]
+Because $\int z\,dx=\int\dfrac{dx}{n^2+x^2}$, we shall have $\int z\,dx=\dfrac1n\arctan\dfrac xn$. Let $\operatorname{arccot}\dfrac xn=u$
+be put; then $\int z\,dx=\dfrac1n\Bigl(\dfrac\pi2-u\Bigr)$, and $\dfrac xn=\cot u=\dfrac{\cos u}{\sin u}$, and
+$\dfrac{n^2+x^2}{n^2}=\dfrac1{\sin^2u}$, and $z=\dfrac{\sin^2u}{n^2}$, and $\dfrac{dx}n=-\dfrac{du}{\sin^2u}$, from which we get
+$du=-\dfrac{dx\sin^2u}n$.
+\page[488]{460}\cl{Hence the differentials of $z$ will be found in this way:}
+\begin{gather*}
+dz=\frac{2du\sin u\cdot\cos u}{n^2}=-\frac{dx\sin^2u\cdot\sin2u}{n^3}\\
+\text{and}\quad\frac{dz}{dx}=-\frac{\sin^2u\cdot\sin2u}{n^3}\\
+\frac{d^2z}{2dx}=-\frac{du(\sin u\cos u\sin2u+\sin^2u\cdot\cos2u)}{n^3}=\frac{dx\sin^3u\cdot\sin3u}{n^4}\\
+\text{and}\quad\frac{d^2z}{2dx^2}=\frac{\sin^3u\cdot\sin3u}{n^4}.
+\end{gather*}
+In a similar way we shall have, as we already found above for the same case:
+\[\frac{d^3z}{2\cdot3\,dx^3}=-\frac{\sin^4u\cdot\sin4u}{n^5};\quad\frac{d^4z}{2\cdot3\cdot4\,dx^4}=\frac{\sin^5u\cdot\sin5u}{n^6}\ \cdots,\]
+from which the sought sum will be formed:
+\begin{align*}
+s=\frac\pi{2n}-\frac un&+\frac{\sin u\cdot\sin u}{2n^2}-\frac{\A A}2\cdot\frac{\sin^2u\cdot\sin2u}{n^3}
++\frac{\A B}4\cdot\frac{\sin^4u\cdot\sin4u}{n^5}\\
+&-\frac{\A C}6\cdot\frac{\sin^6u\cdot\sin6u}{n^7}+\frac{\A D}8\cdot\frac{\sin^8u\cdot\sin8u}{n^9}-\cdots\\
+&+\Co
+\end{align*}
+If here, to determine the constant, $x=0$ is put, by which $s=0$ results, we shall have $\cot u=0$, and so $u$ the angle $90^\circ$, and
+therefore $\sin u=1$, $\sin2u=0$, $\sin4u=0$, $\sin6u=0$, $\cdots$; it seems, therefore, that we shall have
+$0=\dfrac\pi{2n}-\dfrac\pi{2n}+\dfrac1{2n^2}+\mathrm C$, and hence $\mathrm C=-\dfrac1{2n^2}$: but it is to be noted that, even though the
+remaining terms vanish, yet, because the coefficients $\A A$, $\A B$, $\A C$, $\cdots$ \page[489]{461}at length grow to infinity, their sum
+can be finite.
+
+\p{155} To determine this constant rightly, therefore, let us put $x=\infty$; for the sum of this series running out to infinity we have
+already defined above in the Introduction, and shown it to be $=-\dfrac1{2n^2}+\dfrac\pi{2n}+\dfrac\pi{n(e^{2n\pi}-1)}$. But on putting
+$x=\infty$ we shall get $u=0$, and so $\sin u=0$, and at the same time the sines of all the multiple arcs will vanish. But since in this
+series the powers of $\sin u$ increase, the divergence of the series cannot prevent the value of the series from vanishing in this case.
+We shall therefore get $s=\dfrac\pi{2n}+\mathrm C$; from which we shall have
+\[\frac\pi{2n}+\mathrm C=-\frac1{2n^2}+\frac\pi{2n}+\frac\pi{n(e^{2n\pi}-1)},\ \text{and}\quad
+\mathrm C=-\frac1{2n^2}+\frac\pi{n(e^{2n\pi}-1)}.\]
+Wherefore the sought sum of the series will be
+\begin{multline*}
+s=\frac\pi{2n}-\frac un-\frac1{2n^2}+\frac{\sin^2u}{2n^2}
+-\frac{\A A}2\cdot\frac{\sin^2u\cdot\sin2u}{n^3}+\\
+\frac{\A B}4\cdot\frac{\sin^4u\cdot\sin4u}{n^5}-\frac{\A C}6\cdot\frac{\sin^6u\cdot\sin6u}{n^7}+\cdots+\frac\pi{n(e^{2n\pi}-1)}.
+\end{multline*}
+Where\note{The print has only $-\frac{\sin^2u}{2n^2}$ in place of $-\frac1{2n^2}+\frac{\sin^2u}{2n^2}$, which the value of
+$\mathrm C$ just found requires; §~156, where $u=45^\circ$ gives $-\frac1{2n^2}+\frac1{4n^2}$, has it so.} it is to be noted that, if $n$
+is a moderately great number, the last term $\dfrac\pi{n(e^{2n\pi}-1)}$ becomes so very small that it can be neglected.
+
+\page[490]{462}\p{156} Let us put $x=n$, so that there is denoted:
+\[s=\frac1{n^2+1}+\frac1{n^2+4}+\frac1{n^2+9}+\cdots\cdots+\frac1{n^2+n^2}.\]
+But then we shall have $\cot u=1$, and $u=45^\circ=\dfrac\pi4$. On this account there will be had $\sin u=\dfrac1{\sqrt2}$; $\sin2u=1$;
+$\sin4u=0$; $\sin6u=-1$; $\sin8u=0$; $\sin10u=1$; $\cdots$.
+\cl{On this account we shall have:}
+\begin{multline*}
+s=\frac\pi{4n}-\frac1{2n^2}+\frac1{4n^2}-\frac{\A A}{2\cdot2n^3}+\frac{\A C}{6\cdot8n^7}-\frac{\A E}{10\cdot2^5n^{11}}\\
++\frac{\A G}{14\cdot2^7n^{15}}-\cdots+\frac\pi{n(e^{2n\pi}-1)},
+\end{multline*}
+in which expression only alternate ones of the Bernoullian numbers occur. If, therefore, the value of $s$ has already been found by a
+computation actually carried out, from here the quantity $\pi$ can be defined; for we shall have:
+\begin{multline*}
+\pi=4ns+\frac1n+\frac{\A A}{1\cdot n^2}-\frac{\A C}{3\cdot2^2n^6}+\frac{\A E}{5\cdot2^4n^{10}}\\
+-\dfrac{\A G}{7\cdot2^6\cdot n^{14}}+\cdots-\dfrac{4\pi}{e^{2n\pi}-1}.
+\end{multline*}
+For\note{The print lacks the sign $-$ before the term with $\A G$, and has $\pi$ for $4\pi$ in the last term; pp.~463 and 464 have it
+right.} even though $\pi$ is present in the last term, yet, because it is so very small, it suffices to know the value of $\pi$
+approximately.
+
+EXAMPLE: \quad Let $n=5$; we shall have:
+\[s=\frac1{26}+\frac1{29}+\frac1{34}+\frac1{41}+\frac1{50},\]
+\page[491]{463}which terms, actually added, will give:
+\[s=0.146746305690549494,\]
+from which those terms will be:
+\[\renewcommand{\arraystretch}{1.6}\begin{array}{c@{\;=\;}l}
+4ns&2.93492611381098988\\
+\dfrac1n&0.2\\
+\dfrac{\A A}{n^2}&0.00666666666666666\\\cline{2-2}
+\multicolumn{1}{c}{}&3.14159278047765654\\
+\dfrac{\A C}{3\cdot2^2\cdot n^6}&0.00000012698412698\\\cline{2-2}
+\multicolumn{1}{c}{}&3.14159265349352956\\
+\dfrac{\A E}{5\cdot2^4\cdot n^{10}}&0.00000000009696969\\\cline{2-2}
+\multicolumn{1}{c}{}&3.14159265359049925\\
+\dfrac{\A G}{7\cdot2^6\cdot n^{14}}&0.00000000000042666\\\cline{2-2}
+\multicolumn{1}{c}{}&3.14159265359007259\\
+\dfrac{\A I}{9\cdot2^8\cdot n^{18}}&\phantom{0.00000000000000}625\\\cline{2-2}
+\multicolumn{1}{c}{}&3.14159265359007884
+\end{array}\]
+This value already comes so near to the truth that it is to be wondered at that one can get so far by so light a calculation. But this
+expression is a very little greater than it should be; for there must still be subtracted from it $\dfrac{4\pi}{e^{2n\pi}-1}$, whose value,
+provided only $\pi$ is known approximately, can be exhibited; which will be done by logarithms\note{Common logarithms of the tables,
+written $\log$.} thus:
+\begin{align*}
+\text{Because}\quad\pi\log e&=1.3643763538,\\
+\text{we shall have}\quad\log e^{2n\pi}=10\pi\log e&=13.6437635.
+\end{align*}
+\page[492]{464}Since now $\dfrac{4\pi}{e^{2n\pi}-1}=\dfrac{4\pi}{e^{2n\pi}}+\dfrac{4\pi}{e^{4n\pi}}+\cdots$, it is easily understood that
+for our calculation it suffices to have taken the first of the terms. Let us therefore increase the characteristic by the number 17,
+because we have as many decimal figures; we shall have:
+\[\begin{array}{r@{\quad}r@{\;}r@{\quad}l}
+&\log\pi=&17.4971498\\
+&\log 4=&0.6020600\\\cline{3-3}
+&&18.0992098\\
+\text{subtr.}&\log e^{2n\pi}=&13.6437635\\\cline{3-3}
+&&4.4554463\\
+\text{Therefore}&\dfrac{4\pi}{e^{2n\pi}}=&28539&\text{let it be subtracted}\\[7pt]
+\text{from}&&3.14159265359007884,&\text{we shall have}\\\cline{3-3}
+&\pi=&3.14159265358979345,
+\end{array}\]
+which expression departs from the truth only in the last figure but one; which is not to be wondered at, since we ought still to have
+subtracted the term $\dfrac{\A L}{11\cdot2^{10}\cdot n^{22}}$, which gives $22$, and so not even the last figure would have strayed. For
+the rest, it is understood that, if we had taken a greater number for $n$, such as 10, then the periphery $\pi$ could have been found with
+easy labour to 25 and more figures.
+
+\p{157} Let us now also put transcendental functions of $x$ for $z$, and let $z=\ln x$, taking hyperbolic logarithms, since the common
+ones are easily reduced to them; \page[493]{465}and let $s=\ln 1+\ln 2+\ln 3+\ln 4+\cdots+\ln x$. Since, then, $z=\ln x$, we shall have
+$\int z\,dx=x\ln x-x$, for the differential of this gives $dx\ln x$. Then
+\[\frac{dz}{dx}=\frac1x;\quad\frac{d^2z}{dx^2}=-\frac1{x^2};\quad\frac{d^3z}{1\cdot2\,dx^3}=\frac1{x^3};\quad
+\frac{d^5z}{1\cdot2\cdot3\cdot4\,dx^5}=\frac1{x^5};\quad\cdots\]
+\cl{Hence, therefore, it is concluded that:}
+\begin{align*}
+s=x\ln x-x+\tfrac12\ln x&+\frac{\A A}{1\cdot2x}-\frac{\A B}{3\cdot4x^3}+\frac{\A C}{5\cdot6x^5}-\frac{\A D}{7\cdot8x^7}+\cdots\\
+&+\Co
+\end{align*}
+But this constant, by putting $x=1$, because then $s=\ln 1=0$, will be defined so that
+\[\mathrm C=1-\frac{\A A}{1\cdot2}+\frac{\A B}{3\cdot4}-\frac{\A C}{5\cdot6}+\frac{\A D}{7\cdot8}-\cdots,\]
+which series, because of its excessive divergence, is unfit for eliciting the value of $\mathrm C$ even approximately.
+
+\p{158} But we shall find not only the approximate but even the true value of $\mathrm C$ itself if we consider the expression of Wallis
+found for the value of $\pi$ and demonstrated in the Introduction, which was:
+\[\frac\pi2=\frac{2\cdot2\cdot4\cdot4\cdot6\cdot6\cdot8\cdot8\cdot10\cdot10\cdot12\cdots}
+{1\cdot3\cdot3\cdot5\cdot5\cdot7\cdot7\cdot9\cdot9\cdot11\cdot11\cdots};\]
+for from here, by taking logarithms, we shall have:
+\begin{align*}
+\ln\pi-\ln 2&=2\ln 2+2\ln 4+2\ln 6+2\ln 8+2\ln 10+\cdots\\
+&\quad-\ln 1-2\ln 3-2\ln 5-2\ln 7-2\ln 9-2\ln 11-\cdots
+\end{align*}
+\page[494]{466}Let us therefore put $x=\infty$ in the series assumed, and since
+\begin{align*}
+&&\ln 1+\ln 2+\ln 3+\ln 4+\cdots+\ln x&=\mathrm C+(x+\tfrac12)\ln x-x\\
+\text{we shall have}&&\ln 1+\ln 2+\ln 3+\ln 4+\cdots+\ln 2x&=\mathrm C+(2x+\tfrac12)\ln 2x-2x\\
+\text{and}&&\ln 2+\ln 4+\ln 6+\ln 8+\cdots+\ln 2x&=\mathrm C+(x+\tfrac12)\ln x+x\ln 2-x\\
+\text{hence}&&\ln 1+\ln 3+\ln 5+\ln 7+\cdots+\ln(2x-1)&=x\ln x+(x+\tfrac12)\ln 2-x
+\end{align*}
+\cl{Since, therefore,}
+\begin{align*}
+\ln\frac\pi2&=2\ln 2+2\ln 4+2\ln 6+\cdots+2\ln 2x-\ln 2x\\
+&\quad-2\ln 1-2\ln 3-2\ln 5-\cdots-2\ln(2x-1),
+\end{align*}
+\cl{on putting $x=\infty$ we shall have:}
+\begin{align*}
+\ln\frac\pi2&=2\mathrm C+(2x+1)\ln x+2x\ln 2-2x-\ln 2-\ln x\\
+&\quad-2x\ln x-(2x+1)\ln 2+2x,
+\end{align*}
+and so $\ln\dfrac\pi2=2\mathrm C-2\ln 2$; therefore $2\mathrm C=\ln 2\pi$, and $\mathrm C=\frac12\ln 2\pi$, from which there is found in
+decimal fractions:
+\[\mathrm C=0.9189385332046727417803297,\]
+and at the same time the following series is summed:
+\[1-\frac{\A A}{1\cdot2}+\frac{\A B}{3\cdot4}-\frac{\A C}{5\cdot6}+\frac{\A D}{7\cdot8}-\frac{\A E}{9\cdot10}+\cdots=\tfrac12\ln 2\pi.\]
+
+\p{159} This constant $\mathrm C=\frac12\ln 2\pi$ being now known, the sum of any number of logarithms from this series
+$\ln 1+\ln 2+\ln 3+\cdots$ can be exhibited. For if there is put
+\begin{align*}
+s&=\ln 1+\ln 2+\ln 3+\ln 4+\cdots+\ln x,\ \text{we shall have}\\
+s&=\tfrac12\ln 2\pi+(x+\tfrac12)\ln x-x+\frac{\A A}{1\cdot2x}-\frac{\A B}{3\cdot4x^3}+\frac{\A C}{5\cdot6x^5}-\frac{\A D}{7\cdot8x^7}+\cdots,
+\end{align*}
+\page[495]{467}if indeed the proposed logarithms are hyperbolic; but if common logarithms are proposed, then in the terms
+$\frac12\log 2\pi+(x+\frac12)\log x$ common logarithms must be taken for $\log 2\pi$ and $\log x$, while the remaining terms of the series,
+$-x+\dfrac{\A A}{1\cdot2x}-\dfrac{\A B}{3\cdot4x^3}+\cdots$, must be multiplied by $0.434294481903251827=n$.
+\cl{In this case, therefore, we shall have for common logarithms:}
+\[\begin{array}{r@{\;=\;}l}
+\log\pi&0.497149872694133854351268\\
+\log 2&0.301029995663981195213738\\\cline{2-2}
+\log 2\pi&0.798179868358115049565006\\
+\tfrac12\log 2\pi&0.399089934179057524782503
+\end{array}\]
+\begin{center}EXAMPLE.\\ \textit{Let the aggregate of a thousand tabular logarithms be sought}\end{center}
+\[s=\log 1+\log 2+\log 3+\cdots\cdots+\log 1000.\]
+\[\begin{array}{r@{\quad}r@{\;=\;}r}
+\text{We shall have, then, }x=1000,\ \text{and}&\log x&3.0000000000000\\
+\text{from which we get}&x\log x&3000.0000000000000\\
+&\tfrac12\log x&1.5000000000000\\
+&\tfrac12\log 2\pi&0.3990899341790\\\cline{3-3}
+&\multicolumn{1}{r}{}&3001.8990899341790\\
+\text{subtr.}&nx&434.2944819032518\\\cline{3-3}
+&\multicolumn{1}{r}{}&2567.6046080309272\\
+\text{Then}&\dfrac{n\A A}{1\cdot2x}&0.0000361912068\\[7pt]
+\text{subtr.}&\dfrac{n\A B}{3\cdot4x^3}&0.0000000000012\\\cline{3-3}
+&\multicolumn{1}{r}{}&0.0000361912056\\
+\text{let there be added}&\multicolumn{1}{r}{}&2567.6046080309272\\\cline{3-3}
+\text{the sought sum}&s&2567.6046442221328.
+\end{array}\]
+\page[496]{468}Since, therefore, $s$ is the logarithm of the product of the numbers
+\[1\cdot2\cdot3\cdot4\cdot5\cdot6\cdots\cdots1000,\]
+it is evident that this product, if it is actually multiplied out, consists of 2568 figures, and that the initial figures on the left will
+be 4023872, which 2561 figures will follow besides.
+
+\p{160} By help of this summation of logarithms, therefore, the products of any number of factors which proceed according to the natural
+numbers can be assigned approximately. Here above all can be referred the problem in which the middle or greatest coefficient\note{Latin
+\emph{uncia}, the coefficient of a term of the expanded power.} in any power of the binomial $(a+b)^m$ is sought; where indeed it is to be
+noted that, if $m$ is an odd number, there are two middle ones, equal to each other, which, taken together, furnish the middle coefficient
+in the following even power. Wherefore, since the greatest coefficient in any even power is twice as great as the middle coefficient in the
+preceding odd power, it will suffice to have determined the middle, greatest, coefficient for the even powers. Let then $m=2n$, and the
+middle coefficient will be expressed so that it is:
+\[\frac{2n(2n-1)(2n-2)(2n-3)\cdots\cdots(n+1)}{1\cdot2\cdot3\cdot4\cdots\cdots n}.\]
+Let this middle coefficient which is sought be called $=u$, and it can be represented in this way, so that:
+\[u=\frac{1\cdot2\cdot3\cdot4\cdot5\cdots\cdots2n}{(1\cdot2\cdot3\cdot4\cdots n)^2},\]
+and, logarithms being taken, we shall have:
+\begin{align*}
+\ln u&=\ln 1+\ln 2+\ln 3+\ln 4+\ln 5+\cdots+\ln 2n\\
+&\quad-2\ln 1-2\ln 2-2\ln 3-2\ln 4-2\ln 5\cdots-2\ln n.
+\end{align*}
+\page[497]{469}
+\p{161} Now, taking these logarithms hyperbolic, we shall have:
+\begin{align*}
+\ln 1+\ln 2+\ln 3+\ln 4+\cdots\cdots+\ln 2n&=\\
+=\tfrac12\ln 2\pi+(2n+\tfrac12)\ln n+(2n+\tfrac12)\ln 2-2n&\\
++\frac{\A A}{1\cdot2\cdot2n}-\frac{\A B}{3\cdot4\cdot2^3n^3}+\frac{\A C}{5\cdot6\cdot2^5n^5}-\cdots&
+\end{align*}
+\begin{multline*}
+\text{and}\quad2\ln 1+2\ln 2+2\ln 3+2\ln 4+\cdots+2\ln n=\\
+\ln 2\pi+(2n+1)\ln n-2n+\frac{2\A A}{1\cdot2n}-\frac{2\A B}{3\cdot4n^3}+\frac{2\A C}{5\cdot6n^5}-\cdots;
+\end{multline*}
+this expression being taken away from that one, there will remain:
+\begin{align*}
+\ln u=-\tfrac12\ln\pi-\tfrac12\ln n+2n\ln 2&+\frac{\A A}{1\cdot2\cdot2n}-\frac{\A B}{3\cdot4\cdot2^3n^3}+\frac{\A C}{5\cdot6\cdot2^5n^5}-\cdots\\
+&-\frac{2\A A}{1\cdot2n}+\frac{2\A B}{3\cdot4n^3}-\frac{2\A C}{5\cdot6n^5}+\cdots;
+\end{align*}
+and, these two lines of terms being collected, we shall have:
+\[\ln u=\ln\frac{2^{2n}}{\sqrt{n\pi}}-\frac{3\A A}{1\cdot2\cdot2n}+\frac{15\A B}{3\cdot4\cdot2^3n^3}-\frac{63\A C}{5\cdot6\cdot2^5n^5}
++\frac{255\A D}{7\cdot8\cdot2^7n^7}-\cdots\]
+\begin{align*}
+\text{Let}\quad&\frac{3\A A}{1\cdot2\cdot2^2n^2}-\frac{15\A B}{3\cdot4\cdot2^4n^4}+\frac{63\A C}{5\cdot6\cdot2^6n^6}
+-\frac{255\A D}{7\cdot8\cdot2^8n^8}+\cdots\\
+&=\ln\Bigl(1+\frac{\mathrm A}{2^2n^2}+\frac{\mathrm B}{2^4n^4}+\frac{\mathrm C}{2^6n^6}+\frac{\mathrm D}{2^8n^8}+\cdots\Bigr);\ \text{then}\\
+\ln u&=\ln\frac{2^{2n}}{\sqrt{n\pi}}-2n\ln\Bigl(1+\frac{\mathrm A}{2^2n^2}+\frac{\mathrm B}{2^4n^4}+\frac{\mathrm C}{2^6n^6}+\cdots\Bigr);
+\end{align*}
+\[\text{and so}\quad u=\frac{2^{2n}}{\Bigl(1+\dfrac{\mathrm A}{2^2n^2}+\dfrac{\mathrm B}{2^4n^4}+\dfrac{\mathrm C}{2^6n^6}+\cdots\Bigr)^{2n}\sqrt{n\pi}}.\]
+\page[498]{470}
+\cl{But, putting $2n=m$, we shall have}
+\begin{align*}
+&\ln\Bigl(1+\frac{\mathrm A}{2^2n^2}+\frac{\mathrm B}{2^4n^4}+\frac{\mathrm C}{2^6n^6}+\frac{\mathrm D}{2^8n^8}+\cdots\Bigr)=\\
+&\begin{array}{@{}r@{\,}r@{\,}r@{\,}r@{\,}r@{\,}l}
+\dfrac{\mathrm A}{m^2}&{}+\dfrac{\mathrm B}{m^4}&{}+\dfrac{\mathrm C}{m^6}&{}+\dfrac{\mathrm D}{m^8}&{}+\dfrac{\mathrm E}{m^{10}}&{}+\cdots\\[9pt]
+&{}-\dfrac{\mathrm A^2}{2m^4}&{}-\dfrac{\mathrm{AB}}{m^6}&{}-\dfrac{\mathrm{AC}}{m^8}&{}-\dfrac{\mathrm{AD}}{m^{10}}&{}-\cdots\\[9pt]
+&&&{}-\dfrac{\mathrm{B^2}}{2m^8}&{}-\dfrac{\mathrm{BC}}{m^{10}}&{}-\cdots\\[9pt]
+&&{}+\dfrac{\mathrm A^3}{3m^6}&{}+\dfrac{\mathrm A^2\mathrm B}{m^8}&{}+\dfrac{\mathrm A^2\mathrm C}{m^{10}}&{}+\cdots\\[9pt]
+&&&&{}+\dfrac{\mathrm{AB}^2}{m^{10}}&{}+\cdots\\[9pt]
+&&&{}-\dfrac{\mathrm A^4}{4m^8}&{}-\dfrac{\mathrm A^3\mathrm B}{m^{10}}&{}-\cdots\\[9pt]
+&&&&{}+\dfrac{\mathrm A^5}{5m^{10}}&{}+\cdots
+\end{array}
+\end{align*}
+and since this expression must be equal to this one:
+\[\frac{3\A A}{1\cdot2m^2}-\frac{15\A B}{3\cdot4m^4}+\frac{63\A C}{5\cdot6m^6}-\frac{255\A D}{7\cdot8m^8}+\cdots,\]
+\cl{we shall get:}
+\begin{align*}
+\mathrm A&=\frac{3\A A}{1\cdot2}\\
+\mathrm B&=\frac{\mathrm A^2}2-\frac{15\A B}{3\cdot4}\\
+\mathrm C&=\mathrm{AB}-\tfrac13\mathrm A^3+\frac{63\A C}{5\cdot6}
+\end{align*}
+\page[499]{471}
+\begin{align*}
+\mathrm D&=\mathrm{AC}+\tfrac12\mathrm B^2-\mathrm A^2\mathrm B+\tfrac14\mathrm A^4-\frac{255\A D}{7\cdot8}\\
+\mathrm E&=\mathrm{AD}+\mathrm{BC}-\mathrm A^2\mathrm C-\mathrm{AB}^2+\mathrm A^3\mathrm B-\tfrac15\mathrm A^5+\frac{1023\A E}{9\cdot10}\\
+&\qquad\qquad\cdots
+\end{align*}
+
+\p{162} Since now $\A A=\dfrac16$; $\A B=\dfrac1{30}$; $\A C=\dfrac1{42}$; $\A D=\dfrac1{30}$; $\A E=\dfrac5{66}$, we shall have:
+\begin{align*}
+\mathrm A&=\frac14\\
+\mathrm B&=-\frac1{96}\\
+\mathrm C&=\frac{27}{640}\\
+\mathrm D&=-\frac{90031}{2^{11}\cdot3^2\cdot5\cdot7}\qquad\cdots
+\end{align*}
+\cl{Hence it is brought about that}
+\begin{align*}
+u&=\frac{2^{2n}}{\Bigl(1+\dfrac1{2^4n^2}-\dfrac1{2^9\cdot3n^4}+\dfrac{27}{2^{13}\cdot5n^6}-\dfrac{90031}{2^{19}\cdot3^2\cdot5\cdot7n^8}+\cdots\Bigr)^{2n}\sqrt{n\pi}}\\[4pt]
+\text{or }u&=\frac{2^{2n}\Bigl(1-\dfrac1{2^4n^2}+\dfrac7{2^9\cdot3n^4}-\dfrac{121}{2^{13}\cdot3\cdot5n^6}
++\dfrac{104969}{2^{19}\cdot3^2\cdot5\cdot7n^8}-\cdots\Bigr)^{2n}}{\sqrt{n\pi}},
+\end{align*}%
+\note{Euler's slip: the numerator $104969$ should be $107489$. The coefficient of the reciprocal series is
+$-\mathrm D+2\mathrm{AC}+\mathrm B^2-3\mathrm A^2\mathrm B+\mathrm A^4=\frac{107489}{2^{11}\cdot3^2\cdot5\cdot7}$; without the term
+$\mathrm A^4=\frac1{256}$ it is exactly $\frac{104969}{2^{11}\cdot3^2\cdot5\cdot7}$.}%
+or, if this raising of the series to the power is actually carried out, we shall have approximately:
+\[u=\frac{2^{2n}}{\sqrt{n\pi\Bigl(1+\dfrac1{4n}+\dfrac1{32n^2}-\dfrac1{128n^3}-\dfrac5{16\cdot128n^4}\ \cdots\Bigr)}};\]%
+\note{In this formula and in the two ratios that follow the root sign of the print covers the parenthesis too, as the example on p.~472
+shows; it is so written here.}%
+\page[500]{472}hence the middle term in $(1+1)^{2n}$ will be to the sum of all the terms, $2^{2n}$,
+\[\text{as $1$ to}\ \sqrt{n\pi\Bigl(1+\frac1{4n}+\frac1{32n^2}-\frac1{128n^3}-\frac5{16\cdot128n^4}-\cdots\Bigr)},\]
+or, putting for brevity's sake $4n=\nu$, this ratio will be:
+\[\text{as $1$ to}\ \sqrt{n\pi\Bigl(1+\frac1\nu+\frac1{2\nu^2}-\frac1{2\nu^3}-\frac5{8\nu^4}+\frac{23}{8\nu^5}+\frac{53}{16\nu^6}-\cdots\Bigr)}\]
+\begin{center}EXAMPLE I.\\ \textit{Let the middle coefficient be sought in the expanded binomial} $(\mathrm a+\mathrm b)^{10}$\textit{,}\\
+\textit{which is established to be} $=\dfrac{10\cdot9\cdot8\cdot7\cdot6}{1\cdot2\cdot3\cdot4\cdot5}=252$.\end{center}
+Using the last formula found for $u$, we shall have $n=5$
+\[\renewcommand{\arraystretch}{1.5}\begin{array}{r@{\quad}r@{\;=\;}r}
+&\dfrac1{4n}&0.0500000\\[7pt]
+&\dfrac1{32n^2}&0.0012500\\\cline{3-3}
+&\multicolumn{1}{r}{}&0.0512500\\
+\text{subtr.}&\dfrac1{128n^3}&625\\\cline{3-3}
+&\multicolumn{1}{r}{}&0.0511875\\
+\text{subtr.}&\dfrac5{16\cdot128n^4}&39\\\cline{3-3}
+\text{Therefore}&1+\dfrac1{4n}+\cdots&1.0511836\\\cline{3-3}
+&\text{its log.}&0.0216784\\
+&\log n&0.6989700\\
+&\log\pi&0.4971498\\\cline{3-3}
+&\multicolumn{1}{r}{}&1.2177982
+\end{array}\]
+\page[501]{473}
+\[\begin{array}{r@{\quad}r@{\;=\;}l}
+&\log\sqrt{n\pi(1+\cdots)}&0.6088991\\
+\text{from}&\log 2^{2n}&3.0102999\\\cline{3-3}
+&\log u&2.4014008\\
+\text{from which we get}&u&252.
+\end{array}\]
+\begin{center}EXAMPLE II.\\ \textit{Let the ratio be investigated which, in the hundredth power of the binomial}\\ $1+1$\textit{, the
+middle term holds to the sum of all,} $2^{100}$.\end{center}
+Let us use for this the formula first found:
+\[\ln u=\ln\frac{2^{2n}}{\sqrt{n\pi}}-\frac{3\A A}{1\cdot2\cdot2n}+\frac{15\A B}{3\cdot4\cdot2^3n^3}-\frac{63\A C}{5\cdot6\cdot2^5n^5}+\cdots,\]
+in which, putting $2n=m$, so that this power $(1+1)^m$ is had, and substituting the values in place of $\A A$, $\A B$, $\A C$, $\A D$,
+we shall get:
+\[\ln u=\ln\frac{2^m}{\sqrt{\frac12m\pi}}-\frac1{4m}+\frac1{24m^3}-\frac1{20m^5}+\frac{17}{112m^7}-\frac{31}{36m^9}+\frac{691}{88m^{11}}-\cdots;\]
+since these logarithms are hyperbolic, let them be multiplied by $k=0.434294481903251$, so that they are transmuted into tabular ones,
+and we shall have
+\[\log u=\log\frac{2^m}{\sqrt{\frac12m\pi}}-\frac k{4m}+\frac k{24m^3}-\frac k{20m^5}+\frac{17k}{112m^7}-\frac{31k}{36m^9}+\cdots,\]
+from which, since the middle coefficient is $u$, $2^m:u$ will be the sought ratio, and so
+\[\log\frac{2^m}u=\log\sqrt{\tfrac12m\pi}+\frac k{4m}-\frac k{24m^3}+\frac k{20m^5}-\frac{17k}{112m^7}+\frac{31k}{36m^9}-\frac{691k}{88m^{11}}+\cdots\]
+\page[502]{474}Wherefore, since, because of the exponent $m=100$,
+\[\frac km=0.0043429448;\quad\frac k{m^3}=0.0000004343;\quad\frac k{m^5}=0.0000000000,\]
+\cl{we shall have:}
+\[\renewcommand{\arraystretch}{1.5}\begin{array}{r@{\quad}r@{\;=\;}l}
+&\dfrac k{4m}&0.0010857362\\[7pt]
+&\dfrac k{24m^3}&0.0000000181\\\cline{3-3}
+&\multicolumn{1}{r}{}&0.0010857181\\\cline{3-3}
+\text{Then}&\log\pi&0.4971498726\\
+&\log\tfrac12m&1.6989700043\\\cline{3-3}
+&\log\tfrac12m\pi&2.1961198769\\\cline{3-3}
+&\log\sqrt{\tfrac12m\pi}&1.0980599384\\
+&\dfrac k{4m}-\dfrac k{24m^3}+\cdots&0.0010857181\\\cline{3-3}
+&\multicolumn{1}{r}{}&1.0991456565=\log\dfrac{2^{100}}u.
+\end{array}\]
+We shall therefore have $\dfrac{2^{100}}u=12.56451$, and so, in the expanded power $(1+1)^{100}$, the middle term will be to the sum of
+all, $2^{100}$, as $1$ to $12.56451$.
+
+\p{163} Let now the general term $z$ denote the exponential function $a^x$, so that this geometric series has to be summed:
+\[s=a+a^2+a^3+a^4+\cdots\cdots+a^x;\]
+\page[503]{475}since it is geometric, its sum is already established; for we shall have $s=\dfrac{(a^x-1)a}{a-1}$. But let us investigate
+this sum by the way set out here. Because $z=a^x$, we shall have $\int z\,dx=\dfrac{a^x}{\ln a}$, for the differential of this is
+$a^xdx$; and then we shall have:
+\[\frac{dz}{dx}=a^x\ln a;\quad\frac{d^2z}{dx^2}=a^x(\ln a)^2;\quad\frac{d^3z}{dx^3}=a^x(\ln a)^3;\quad\cdots,\]
+\cl{from which it follows that:}
+\begin{multline*}
+s=a^x\Bigl(\frac1{\ln a}+\frac12+\frac{\A A}{1\cdot2}\ln a-\frac{\A B}{1\cdot2\cdot3\cdot4}(\ln a)^3+\frac{\A C}{1\cdot2\cdot3\cdots6}(\ln a)^5-\cdots\Bigr)\\
++\mathrm C.
+\end{multline*}
+To define the constant $\mathrm C$ let $x=0$ be put; and because $s=0$,
+\[\text{we shall have}\quad\mathrm C=-\frac1{\ln a}-\frac12-\frac{\A A}{1\cdot2}\ln a+\frac{\A B}{1\cdot2\cdot3\cdot4}(\ln a)^3-\cdots,\]
+\cl{and so we shall get:}
+\[s=(a^x-1)\Bigl(\frac1{\ln a}+\frac12+\frac{\A A}{1\cdot2}\ln a-\frac{\A B}{1\cdot2\cdot3\cdot4}(\ln a)^3+\frac{\A C}{1\cdot2\cdot3\cdots6}(\ln a)^5-\cdots\Bigr)\]
+Since, therefore, the sum is $\dfrac{(a^x-1)a}{a-1}$, we shall have:
+\[\frac a{a-1}=\frac1{\ln a}+\frac12+\frac{\A A}{1\cdot2}\ln a-\frac{\A B}{1\cdot2\cdot3\cdot4}(\ln a)^3+\frac{\A C(\ln a)^5}{1\cdot2\cdots6}-\cdots,\]
+where $\ln a$ denotes the hyperbolic logarithm of $a$; hence
+\[\text{we get}\quad\frac{(a+1)\ln a}{2(a-1)}=1+\frac{\A A(\ln a)^2}{1\cdot2}-\frac{\A B(\ln a)^4}{1\cdot2\cdot3\cdot4}+\frac{\A C(\ln a)^6}{1\cdot2\cdots6}-\cdots,\]
+and so the sum of this series can be exhibited.
+
+\page[504]{476}
+\p{164} Let the general term be $z=\sin ax$, and
+\[s=\sin a+\sin2a+\sin3a+\cdots\cdots+\sin ax;\]
+since this series is recurrent, it can also be summed; for we shall have
+\[s=\frac{\sin a+\sin ax-\sin(ax+a)}{1-2\cos a+1}=\frac{\sin a+(1-\cos a)\sin ax-\sin a\cos ax}{2(1-\cos a)}.\]
+But we shall have $\int z\,dx=\int dx\sin ax=-\dfrac1a\cos ax$, and $\dfrac{dz}{dx}=a\cos ax$;
+\[\frac{d^2z}{dx^2}=-a^2\sin ax;\quad\frac{d^3z}{dx^3}=-a^3\cos ax;\quad\frac{d^5z}{dx^5}=a^5\cos ax\ \cdots\]
+\begin{multline*}
+s=\mathrm C-\frac1a\cos ax+\tfrac12\sin ax+\frac{\A Aa\cos ax}{1\cdot2}+\frac{\A Ba^3\cos ax}{1\cdot2\cdot3\cdot4}\\
++\frac{\A Ca^5\cos ax}{1\cdot2\cdot3\cdot4\cdot5\cdot6}+\frac{\A Da^7\cos ax}{1\cdot2\cdots\cdots8}+\cdots
+\end{multline*}
+Let $x=0$ be put, so that $s=0$ results; and we shall have:
+\[\mathrm C=\frac1a-\frac{\A Aa}{1\cdot2}-\frac{\A Ba^3}{1\cdot2\cdot3\cdot4}-\frac{\A Ca^5}{1\cdot2\cdots6}-\cdots;\quad\text{therefore}\]
+\[s=\tfrac12\sin ax+(1-\cos ax)\Bigl(\frac1a-\frac{\A Aa}{1\cdot2}-\frac{\A Ba^3}{1\cdot2\cdot3\cdot4}-\frac{\A Ca^5}{1\cdot2\cdots6}-\cdots\Bigr)\]
+\[\text{But since}\quad s=\tfrac12\sin ax+\frac{(1-\cos ax)\sin a}{2(1-\cos a)},\quad\text{we shall get:}\]
+\[\frac{\sin a}{2(1-\cos a)}=\tfrac12\cot\tfrac12a=\frac1a-\frac{\A Aa}{1\cdot2}-\frac{\A Ba^3}{1\cdot2\cdot3\cdot4}
+-\frac{\A Ca^5}{1\cdot2\cdots6}-\cdots,\]
+which same series we already had above in §~127.
+
+\p{165} Let now $z=\cos ax$, and the series to be summed:
+\[s=\cos a+\cos2a+\cos3a+\cdots\cdots+\cos ax;\]
+\page[505]{477}since this series is recurrent, its sum will be:
+\[s=\frac{\cos a-1+\cos ax-\cos(ax+a)}{1-2\cos a+1}=-\tfrac12+\tfrac12\cos ax+\tfrac12\cot\tfrac12a\cdot\sin ax.\]
+But to express the sum by our method, we shall have:
+\[\int z\,dx=\int dx\cos ax=\frac1a\sin ax,\quad\text{and}\quad\frac{dz}{dx}=-a\sin ax;\]
+\[\frac{d^3z}{dx^3}=a^3\sin ax;\quad\frac{d^5z}{dx^5}=-a^5\sin ax;\quad\cdots\quad\text{Therefore}\]
+\[s=\mathrm C+\frac1a\sin ax+\tfrac12\cos ax-\frac{\A Aa\sin ax}{1\cdot2}-\frac{\A Ba^3\sin ax}{1\cdot2\cdot3\cdot4}-\cdots\]
+Let $x=0$; then $s=0$, and $\mathrm C=-\frac12$, and hence we shall have:
+\[s=-\tfrac12+\tfrac12\cos ax+\frac1a\sin ax-\frac{\A Aa\sin ax}{1\cdot2}-\frac{\A Ba^3\sin ax}{1\cdot2\cdot3\cdot4}-\cdots\]
+Wherefore, since $s=-\frac12+\frac12\cos ax+\frac12\cot\frac12a\cdot\sin ax$, we shall have, as we have just found:
+\[\tfrac12\cot\tfrac12a=\frac1a-\frac{\A Aa}{1\cdot2}-\frac{\A Ba^3}{1\cdot2\cdot3\cdot4}-\frac{\A Ca^5}{1\cdot2\cdot3\cdot4\cdot5\cdot6}-\cdots\]
+
+\p{166} Since we found above that, if $a$ denotes any arc whatever,
+\[\frac\pi2=\frac a2+\sin a+\tfrac12\sin2a+\tfrac13\sin3a+\tfrac14\sin4a+\cdots,\]
+let us consider this series, and let $z=\dfrac1x\sin ax$, so that
+\[s=\sin a+\tfrac12\sin2a+\tfrac13\sin3a+\cdots+\frac1x\sin ax.\]
+But in this case we get $\int z\,dx=\int\dfrac{dx}x\sin ax$, which integral cannot be exhibited.
+\page[506]{478}
+\begin{align*}
+\text{But we shall have}\quad\frac{dz}{dx}&=\frac ax\cos ax-\frac1{x^2}\sin ax;\\
+\frac{d^2z}{dx^2}&=-\frac{a^2}x\sin ax-\frac{2a}{x^2}\cos ax+\frac2{x^3}\sin ax;\\
+\frac{d^3z}{dx^3}&=-\frac{a^3}x\cos ax+\frac{3a^2}{x^2}\sin ax+\frac{6a}{x^3}\cos ax-\frac6{x^4}\sin ax;\\
+\frac{d^4z}{dx^4}&=\frac{a^4}x\sin ax+\frac{4a^3}{x^2}\cos ax-\frac{12a^2}{x^3}\sin ax-\frac{24a}{x^4}\cos ax+\frac{24}{x^5}\sin ax.
+\end{align*}
+Since, therefore, it is permitted neither to exhibit the integral formula $\int z\,dx$ nor to express these differentials conveniently
+enough, we cannot define the sum of this series by this method so that anything could be concluded from it. The same inconvenience occurs
+in many other series, whenever the general term is not simple enough for its differentials to be expressed according to a convenient law.
+On this account in the following Chapter we shall elicit other general expressions for the sums of series whose general terms are either
+too composite or cannot be given at all; which can be called into use with happier success. Above all, however, the insufficiency of the
+method delivered here shines out if the signs of the terms of the proposed series alternate; for then, however simple the general terms
+may be, the summatory terms cannot conveniently be exhibited by this method.
+
+\page[507]{479}\caput{CHAPTER VII.}{THE ABOVE METHOD OF SUMMING\\ CARRIED FURTHER.}
+
+\begin{center}167.\end{center}
+
+In order that we may supply the defect of the method of summing delivered before, in this Chapter we shall consider series of such a kind
+that their general terms are more complex. Since, therefore, the expression found before does not furnish, in geometric progressions,
+the true sum contained in a finite formula, even though they can be summed most easily by other methods, we shall here first contemplate
+series of such a kind that their terms are products of the terms of a geometric series and of any other. Let then this series be
+proposed:
+\[s=\overset1{ap}+\overset2{bp^2}+\overset3{cp^3}+\overset4{dp^4}+\cdots+\overset x{yp^x},\]
+which is composed of the geometric series $p$, $p^2$, $p^3$, $\cdots$ and of any other series $a+b+c+d+\cdots$ whose general term, that is,
+the one corresponding to the index $x$, is $=y$, and let us investigate a general expression for the value of its sum $s=\Su(yp^x)$.
+
+\p{168} Let us conduct the reasoning in the same way as we used above, and let $v$ be the term preceding $y$ in the series
+$a+b+c+d+\cdots$, and $\mathrm A$ the one preceding $a$, that is, the one which corresponds to the index $0$; then $vp^{x-1}$ will be the
+general term of this series:
+\page[508]{480}
+\[\overset1{\mathrm A}+\overset2{ap}+\overset3{bp^2}+\overset4{cp^3}+\cdots\cdots+\overset x{vp^{x-1}},\]
+whose sum, if it is indicated by $\Su(vp^{x-1})$, will be:
+\[\Su(vp^{x-1})=\frac1p\Su(vp^x)=\Su(yp^x)-yp^x+\mathrm A.\]
+\cl{But since}
+\[v=y-\frac{dy}{dx}+\frac{d^2y}{2dx^2}-\frac{d^3y}{6dx^3}+\frac{d^4y}{24dx^4}-\frac{d^5y}{120dx^5}+\cdots,\]
+\cl{we shall have:}
+\begin{multline*}
+\Su(yp^x)-yp^x+\mathrm A=\frac1p\Su(yp^x)-\frac1p\Su\Bigl(\frac{dy}{dx}p^x\Bigr)+\frac1{2p}\Su\Bigl(\frac{d^2y}{dx^2}p^x\Bigr)\\
+-\frac1{6p}\Su\Bigl(\frac{d^3y}{dx^3}p^x\Bigr)+\frac1{24p}\Su\Bigl(\frac{d^4y}{dx^4}p^x\Bigr)-\cdots
+\end{multline*}
+\cl{From which we get:}
+\[\Su(yp^x)=\frac1{p-1}\Bigl(yp^{x+1}-\mathrm Ap-\Su\Bigl(\frac{dy}{dx}p^x\Bigr)+\Su\Bigl(\frac{d^2y}{2dx^2}p^x\Bigr)
+-\Su\Bigl(\frac{d^3y}{6dx^3}p^x\Bigr)+\cdots\Bigr)\]
+If, therefore, the summatory terms of the series whose general terms are $\dfrac{dy}{dx}p^x$; $\dfrac{d^2y}{dx^2}p^x$;
+$\dfrac{d^3y}{dx^3}p^x$; $\cdots$ are had, from them the summatory term $\Su(yp^x)$ can be defined.
+
+\p{169} From here now the sums of series whose general terms are contained in this form, $x^np^x$, can be found. For let $y=x^n$; then
+$\mathrm A=0$, unless $n=0$, in which case $\mathrm A=1$ would be; and because
+\[\frac{dy}{dx}=nx^{n-1};\quad\frac{d^2y}{2dx^2}=\frac{n(n-1)}{1\cdot2}x^{n-2};\quad
+\frac{d^3y}{6dx^3}=\frac{n(n-1)(n-2)}{1\cdot2\cdot3}x^{n-3};\]
+\cl{$\cdots$}
+\end{document}

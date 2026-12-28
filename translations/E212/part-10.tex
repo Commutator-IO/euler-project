@@ -1,0 +1,1287 @@
+% Leonhard Euler, E212, « Institutiones calculi differentialis cum eius usu in analysi finitorum ac doctrina serierum », Petropoli,
+% Impensis Academiae Imperialis Scientiarum, 1755: part 10, pp. 721–800 (second part, end of chap. XIV, §§ 347–354; chap. XV,
+% §§ 355–366; chap. XVI, §§ 367–384, continued in part 11).
+% English translation in modern notation from transcripts/E212/part-10.tex, Claude Opus 5.5 (claude-opus-5-5), 2026-12-28,
+% not checked by a person.
+% Changes of notation, as in parts 01–06 and 09 (translations/E212/part-01.tex, part-03.tex, part-06.tex, part-09.tex):
+%  - aa → a^2, xx → x^2, ff → f^2 and the like; \surd → \sqrt; the root sign with an index over it (macro \rd, redefined) → \sqrt[m]{};
+%    the colon used for a division → a fraction or a slash; m:n as an exponent → m/n; decimal comma → point; « &c. » → \cdots, and the
+%    macro \etc is redefined as \cdots; « 1. 2. 3 » in products → 1\cdot2\cdot3; « in » for a product is dropped.
+%  - ddy → d^2y, ddP → d^2P; dx^2, dx^3 are kept as printed; dx is set off from the letter before it. The point after d before a
+%    bracket or a logarithm (d.[X'+X''+…], d.lX, dd.lX) is dropped: d[…], d\ln X, d^2\ln X. In § 354, as in chap. XIV in part 09,
+%    « d.y », « dd.y » for the complete differentials keep their point (d.\,y, d^2.\,y).
+%  - l x, the hyperbolic logarithm, → \ln x (l i, l ω, l dx → \ln i, \ln\omega, \ln dx). tang, cot, sin, cos, cs → \tan, \cot, \sin, \cos
+%    (macros \tang, \cs redefined); (sin x)^2 → \sin^2 x. e and π stay.
+%  - Euler's letter i in § 351 is an infinitely great number, not √−1, and is kept, with a note; no √−1 occurs in this part.
+%  - The next values y', y'', y''' (§§ 350, 354) and the terms X', X'', X''', X'''' (or X^IV), X^V, …, Z', S', Σ', … of chap. XVI are set
+%    with Roman indices, y^I, y^II, X^I, …, X^IV, X^V, as in part 01, to avoid confusion with derivatives; Euler's X^{|∞|}, X^{|∞+1|},
+%    X^{|n|} (macros \nf, \nfp) are kept. In § 381 Euler's X^{II ω} (the term X'' raised to the power ω) → (X^II)^ω.
+%  - Where the print sets a minus sign before a fraction bar that belongs only to the first term of the numerator (pp. 735, 744, 751,
+%    753, 755), the sign is put in the numerator, with a note at the first place.
+%  - Euler's « ∫. X » (§ 374), the sum of the infinite series whose general term is X, is kept as \int X, with a note. The letter S of
+%    chap. XVI is a function, S = A + B + … + X, not the summatory sign S(X) of part 01. The indices written over the terms (macro \ix)
+%    and the Fraktur letters 𝔄, 𝔅, ℭ, … are kept. The product 1 \cdot 2 \cdot 3 \cdots x, the subject of chap. XVI, is left written out.
+% Terms: as in parts 01–06 and 09; also « differentiale completum » complete differential; « maximum/minimum secundae speciei » maximum or
+% minimum of the second kind; « cyphra » zero; « functio inexplicabilis » inexplicable function; « terminus infinitesimus » infinitesimal
+% (infinitely remote) term; « interpolari » to interpolate; « Const. » const.
+% The misprints marked in the transcription are put right silently where obvious (words; p. 722 the factor 2 of dy; p. 737 the
+% repeated −3·2^n; p. 741 x = a + t; p. 743 2ax − a^2 and the comma; p. 744 √(2a^2 − 2ax); p. 749 (2n + 3); p. 750 (n + 1)^3,
+% 2n^2 + 2n − 1, n^3/3; p. 757 « ante » and « ambo », sin; p. 759 the first fraction; p. 762 2π^2x^2; p. 763 the term 1 of cos;
+% p. 767 4x; p. 768 2(2n − 1); p. 772 the order S^{|∞|}, S^{|∞+1|}, S^{|∞+2|}; p. 774 (x + 4)^2; p. 777, p. 779 the numerators 1;
+% p. 787, p. 791 6dx^3; p. 794 (2x + 2n − 1)^4; p. 795 § 384 and (2x − 1)^2), with a note where not (p. 723 the numerator of dy;
+% p. 736 the term p dx supplied).
+% Euler's own slip is kept with a note: p. 800 (§ 384) the constant 0.5772156649015325, whose last figure is wrong.
+% The notes on the spelling, on the page misnumbered 741 and on the state of the scan are dropped.
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\enestrom{212}
+\worktitle{Foundations of the differential calculus, with its use in the analysis of finite quantities and in the doctrine of series}
+\source{Petropoli, Impensis Academiae Imperialis Scientiarum (1755), part 10}
+\pages{721}{800}
+\newcommand{\chap}[2]{\begin{center}{\Large #1}\\[4pt]{\large\textit{#2}}\end{center}}
+\newcommand{\etc}{\cdots}
+\newcommand{\exq}[2]{\begin{center}#1\\[3pt]\textit{#2}\end{center}}
+% the root with an index, set with the modern sign
+\newcommand{\rd}[2]{\sqrt[#1]{#2}}
+\newcommand{\tang}{\tan}
+\newcommand{\cs}{\cos}
+\newcommand{\ix}[2]{\overset{#2}{#1}}
+\newcommand{\nf}{|\infty|}
+\newcommand{\nfp}[1]{|\infty+#1|}
+\raggedbottom\vfuzz=1pt
+\allowdisplaybreaks
+\emergencystretch=3em
+\translation
+\begin{document}
+\page[749]{721}But if both numbers $m$ and $n$ are odd, the differential $dy$ will pass into its negative when $dx$ is put negative;
+and so in this case the function $y$ will be neither a maximum nor a minimum if one puts $x=a$.
+
+348. If the function $y$ consists of several terms of this kind, each of which is divisible by $x-a$, so that
+$y=(x-a)^mP+(x-a)^nQ+C$, then its differential in the case $x=a$ will be $dy=P\,dx^m+Q\,dx^n$; and in this expression, if $n>m$, the
+second term vanishes in comparison with the first, so that only $dy=P\,dx^m$ comes out. But if $n$ is a fraction having an even
+denominator, then, even though $Q\,dx^n$ vanishes in comparison with $P\,dx^m$, yet it cannot be neglected altogether. For from it it
+appears that if $dx$ is taken negatively, the value of $dy$ becomes imaginary, which is not apparent from the first term $P\,dx^m$
+alone. Since, then, if $n$ is a fraction having an even denominator, $dx$ cannot be taken negatively, while if it is taken positively
+the term $Q\,dx^n$ gives a double value, the function $y=(x-a)^mP+(x-a)^nQ+C$, which in the case $x=a$ becomes $=C$, will be, if one
+puts $x=a+dx$, $y=C+P\,dx^m\pm Q\,dx^n$; and since each of these values is either greater or less than $C$, according as $P$ is a
+positive or a negative quantity, the function $y$ will be, in the case $x=a$, either a minimum or a maximum of the second kind.
+
+349. In these cases, therefore, the true differentials of functions cannot be found by the usual rules of differentiation, since these
+hold only as long as the differential \page[750]{722}of the function is homogeneous with $dx$. But if in some singular case the
+differential of the function is expressed by a power $dx^n$ of it, then the rule gives $0$ for this differential if $n$ is a number
+greater than unity; but it exhibits the differential infinitely great if $n$ is an exponent less than unity. Thus, if the differential of
+$y=\sqrt{a-x}$ is sought in the case $x=a$, because $dy=-\dfrac{dx}{2\sqrt{a-x}}$, on making $x=a$ there comes out $dy=-\dfrac{dx}{0}$.
+And if we wished to call the following differentials to our help, all of them likewise grow without limit because of the denominators
+$=0$, so that nothing can be concluded from them. But in this case we have seen that $dy=\sqrt{-dx}$, and so imaginary. But if $x-dx$
+is put in place of $x$, we shall have $dy=\sqrt{dx}$, and so it will be infinitely greater than $dx$, so that $dx$ vanishes in comparison
+with $dy$. Therefore the usual rule does not lead into error in this case either, since it exhibits the value of $dy$ infinite.
+
+350. One must depart from the usual rule of differentiation, therefore, whenever, in the series $p\,dx+\frac12q\,dx^2+\frac16r\,dx^3+\etc$
+by which the complete differential of the function $y$ is expressed, the first term $p$ either becomes $=0$ or grows without limit; and
+in that case the differential must be derived from first principles. Whenever, therefore, the differential of the function $y$ is sought
+corresponding to a given value of $x$ by which the letter $p$ becomes either infinitely small or infinitely great, so often one must go
+back to the very first principles of differentiation. But in all \page[751]{723}the other cases, in which neither $p=0$ nor $p=\infty$,
+the usual rule will give the true values of the differential. Meanwhile, however, the case mentioned before (348) is not to be neglected,
+if the function $y$ contains a member of this kind, $(x-a)^nQ$, with $n$ a fraction having an even denominator; for even if lower
+differentials than $Q\,dx^n$ are present, in comparison with which it vanishes, yet since $Q\,dx^n$ becomes imaginary if $dx$ is
+negative, this member $Q\,dx^n$ also turns all the rest, in comparison with which it vanishes, into imaginary ones: and account of this
+circumstance will have to be taken above all in curved lines. Particular cases of this kind, therefore, in which the true differential is
+not indicated by the common rule, I shall explain in the examples added.
+
+\exq{EXAMPLE I.}{Let the differential of the function\\ $y=a+x-\sqrt{x^2+ax-x\sqrt{2ax-x^2}}$\\ be sought in the case where one puts $x=a$.}
+
+That the differential of this function in the case $x=a$ is not found by the received rule is plain from the differentiation; for we get:
+\[dy=dx-\frac{x\,dx+\frac12a\,dx-\frac12dx\sqrt{2ax-x^2}-\dfrac{ax\,dx-x^2\,dx}{2\sqrt{2ax-x^2}}}{\sqrt{x^2+ax-x\sqrt{2ax-x^2}}}\]
+for on putting $x=a$ we shall have $dy=dx-\dfrac{a\,dx}{a}=0$.\note{The print has three wrong signs in this numerator and lacks the
+factor $2$ of the last denominator; it is put right here. For $x=a$ the printed numerator also gives $a\,dx$, so that the conclusion
+stands.} Let us therefore begin from the principles of differentiation, and first, on putting $x+dx$ in place of $x$, we shall get:
+\[y^{\mathrm I}=a+x+dx-\sqrt{x^2+2x\,dx+dx^2+ax+a\,dx-(x+dx)\sqrt{2ax-x^2+2a\,dx-2x\,dx-dx^2}}\]
+\page[752]{724}\begin{center}But on putting $x=a$ we shall have:\end{center}
+\[y^{\mathrm I}=2a+dx-\sqrt{2a^2+3a\,dx+dx^2-(a+dx)\sqrt{a^2-dx^2}}\]
+Now since $\sqrt{a^2-dx^2}=a-\dfrac{dx^2}{2a}$ (for the following terms can safely be neglected, because not all those which are
+infinitely greater will be destroyed, as will soon be plain), we shall have $y^{\mathrm I}=2a+dx-\sqrt{a^2+2a\,dx+\frac32dx^2}$, and
+further, by extracting the root, we get $y^{\mathrm I}=2a+dx-\Bigl(a+dx+\dfrac{dx^2}{4a}\Bigr)=a-\dfrac{dx^2}{4a}$.\note{Here and below
+$y^{\mathrm I}$, $y^{\mathrm{II}}$, $y^{\mathrm{III}}$ stand for the values of $y$ that follow next, at $x+dx$, $x+2dx$, $x+3dx$; Euler
+writes $y'$, $y''$, $y'''$.} But in the case $x=a$ we shall have $y=a$; whence, since $y^{\mathrm I}=y+dy$, we shall obtain
+$dy=-\dfrac{dx^2}{4a}$: from which it is seen at the same time that the proposed function $y$ becomes a maximum if one puts $x=a$.
+
+\exq{EXAMPLE II.}{To find the differential of this function:\\ $y=2ax-x^2+a\sqrt{a^2-x^2}$\\ in the case where one puts $x=a$.}
+
+When the differentiation is done in the usual manner, we get $dy=2a\,dx-2x\,dx-\dfrac{ax\,dx}{\sqrt{a^2-x^2}}$, which on putting $x=a$
+goes off to infinity, and so is not indicated in this way. And the differentials of the following orders will likewise all become
+infinite, so that from them, not even from the series $p\,dx+\frac12q\,dx^2+\frac16r\,dx^3+\etc$, can the true value of the differential
+be found. Let us therefore put $x+dx$ in place of $x$, and we shall have
+\[y^{\mathrm I}=2ax-x^2+2a\,dx-2x\,dx-dx^2+a\sqrt{a^2-x^2-2x\,dx-dx^2}\]
+\page[753]{725}\begin{center}and on putting $x=a$ we shall have:\end{center}
+\[y^{\mathrm I}=a^2-dx^2+a\sqrt{-2a\,dx-dx^2}\]
+But in the same case we get $y=a^2$; whence we shall have $dy=-dx^2+a\sqrt{-2a\,dx}$; and since $dx^2$ vanishes in comparison with
+$\sqrt{-2a\,dx}$, we shall have $dy=a\sqrt{-2a\,dx}$. Therefore, if the differential $dx$ is taken positively, $dy$ will be imaginary;
+but if $x-dx$ is written for $x$, we shall have $dy=a\sqrt{2a\,dx}$; and since this has a double value, one positive, the other negative,
+the function $y$ in the case $x=a$ will become neither a maximum nor a minimum.
+
+\exq{EXAMPLE III.}{To find the differential of the function:\\ $y=3a^2x-3ax^2+x^3+(a-x)^2\rd3{a^3-x^3}$\\ in the case where one puts
+$x=a$.}
+
+Since this function is transformed into this form, $y=a^3-(a-x)^3+(a-x)^{7/3}\rd3{a^2+ax+x^2}$, on putting $x=a+dx$ we get
+$y^{\mathrm I}=a^3+dx^3-dx^{7/3}\rd3{3a^2}$, and in the same case $y=a^3$. We shall have, therefore, $dy=dx^3-dx^{7/3}\rd3{3a^2}$; and
+since $dx^3$ vanishes in comparison with $dx^{7/3}$, we shall have $dy=-dx^{7/3}\rd3{3a^2}$. In the case $x=a$, therefore, the function
+$y$ becomes neither a maximum nor a minimum.
+
+\exq{EXAMPLE IV.}{To find the differential of the function:\\ $y=\sqrt x+\rd4{x^3}=(1+\rd4x)\sqrt x$\\ in the case $x=0$.}
+
+Since the case $x=0$ is proposed, and in it $y=0$, let only $dx$ be written in place of $x$, \page[754]{726}and we shall have
+$dy=dx^{1/2}+dx^{3/4}$, or $dy=(1+\rd4{dx})\sqrt{dx}$; whence it is plain first that $dx$ cannot be taken negatively. And then, even
+though otherwise $\sqrt{dx}$ carries a double value, one positive, the other negative, yet in this case, because its root $\rd4{dx}$
+occurs, it can only be taken positively. But $\rd4{dx}$ receives both meanings, and we shall have $dy=\sqrt{dx}\pm\rd4{dx^3}$ and
+$y^{\mathrm I}=0+\sqrt{dx}\pm\rd4{dx^3}$, because $y=0$. Since, then, each value of $y^{\mathrm I}$ is greater than that of $y$, it
+follows that in the case $x=0$ $y$ becomes a minimum. But that the function $y=\sqrt x+\rd4{x^3}$ does not comprehend this one,
+$y=-\sqrt x+\rd4{x^3}$, will be plain on bringing both to rationality. For the former, put into this form, $y-\sqrt x=\rd4{x^3}$, and
+squared, gives $y^2-2y\sqrt x+x=x\sqrt x$, or $y^2+x=(x+2y)\sqrt x$, which, squared again, gives $y^4-2y^2x-4x^2y+x^2-x^3=0$. But the
+other, $y+\sqrt x=\rd4{x^3}$, will give $y^2+x=(x-2y)\sqrt x$, and further $y^4-2y^2x+4x^2y+x^2-x^3=0$, which is different from the
+former. But the other member, $\rd4{x^3}$, keeps the ambiguity of sign. Wherefore this circumstance is to be well noted: that although
+commonly the roots of even powers include both signs $+$ and $-$, yet this ambiguity ceases if in the same expression further roots of
+even po\page[755]{727}wers of the same roots occur; for these would become imaginary if the former roots were taken negatively. And from
+this source maxima and minima of the second kind follow, when such things do not seem to have place.
+
+\exq{EXAMPLE V.}{To find the differential of the function:\\ $y=a+\sqrt{x-f}+(x-f)\rd4{x-f}+(x-f)^2\rd8{x-f}$\\ in the case where one
+puts $x=f$.}
+
+Let us put $x-f=t$; and since $y=a+\sqrt t+t\rd4t+t^2\rd8t$, its differential is sought in the case $t=0$, in which $y=a$. Putting,
+then, $t+dt$, or $0+dt$, in place of $t$, we shall get $y^{\mathrm I}=y+dy=a+\sqrt{dt}+dt\rd4{dt}+dt^2\rd8{dt}$, and so we shall have
+$dy=\sqrt{dt}+dt\rd4{dt}+dt^2\rd8{dt}$. Here first it is plain that the differential $dt$ cannot be taken negatively without $dy$
+becoming imaginary. And then not only $\sqrt{dt}$ but not even $\rd4{dt}$ can be taken negatively; for $\rd8{dt}$ would become
+imaginary: whence the differential $dy$ has only a double value, $dy=\sqrt{dt}+dt\rd4{dt}\pm dt^2\rd8{dt}$; and since each of these is
+greater than nothing, it follows that the function $y$ becomes a minimum of the second kind on putting $t=0$, or $x=f$. Although,
+therefore, in these cases the terms $dt\rd4{dt}$ and $dt^2\rd8{dt}$ vanish in comparison with the first, $\sqrt{dt}$, yet account must be
+taken of them if the multiplicity of values is considered, so that imaginary ones are avoided.
+
+\page[756]{728}\exq{EXAMPLE VI.}{To find the differential of the function:\\ $y=ax+bx^2+(x-f)^n+(x-f)^{m+\frac12n}$\\ in the case $x=f$.}
+
+If one puts $x=f$, we get $y=af+bf^2$; and if in place of $x$ one puts $x+dx$, or $f+dx$, the next value will come out,
+$y^{\mathrm I}=af+bf^2+a\,dx+2bf\,dx+b\,dx^2+dx^n+dx^{m+\frac12n}$, so that $dy=a\,dx+2bf\,dx+b\,dx^2+dx^n+dx^m\sqrt{dx^n}$. Unless,
+therefore, $n$ is an even number, the differential $dx$ cannot be taken negatively. But the last term, $dx^m\sqrt{dx^n}$, has an
+ambiguous sign; whence the value of $y^{\mathrm I}$ will be double, each greater than that of $y$, provided $a+2bf$ is a positive quantity
+and the exponents $n$ and $m+\frac12n$ are greater than unity. The value of the function $y$ in the case $x=f$ will therefore become a
+minimum: and this happens whether $n$ is an integer or a fraction, provided the numerator in the latter case, and the number itself in
+the former, is not even.
+
+351. But above all, this method of deducing differentials from the principles themselves is of use in transcendental functions, since in
+certain cases the differential found in the usual manner either vanishes or seems to grow without limit. And there occur here kinds of
+infinite and infinitely small quantities which are never found in algebraic ones. For since, if $i$ denotes an infinite
+number,\note{Euler's letter $i$ is here an infinitely great number, as in the Introductio, and not $\sqrt{-1}$; it is kept.} $\ln i$ is
+also indeed infinite, but yet holds an infinitely small ratio to the number $i$ itself, and even to any power $i^n$ of it, however small
+the exponent $n$ is set, \page[757]{729}the fraction $\dfrac{\ln i}{i^n}$ will be infinitely small, and cannot become finite before the
+exponent $n$ becomes infinitely small. Therefore $\ln i$ will be homogeneous with $i^n$ if the exponent $n$ is infinitely small. Let us
+now put $i=\dfrac1\omega$, with $\omega$ an infinitely small quantity; then $-\ln\omega$ will be homogeneous with $\dfrac1{\omega^n}$ if
+the exponent $n$ is infinitely small, and so $-\dfrac1{\ln\omega}$ will be homogeneous with $\omega^n$; and hence $-\dfrac1{\ln dx}$
+will be an infinitely small quantity comparable with $dx^n$, $n$ being an infinitely small fraction. Thus, if $y=-\dfrac1{\ln x}$, the
+differential of $y$ in the case $x=0$ will be $=-\dfrac1{\ln dx}=dx^n$, and so $dy$ will hold an infinite ratio to $dx$ and to any power
+of $dx$; and in comparison with $-\dfrac1{\ln dx}$ absolutely all powers of $dx$ vanish, however small their exponents may be.
+
+352. Next, we have also seen that if $a$ is a number greater than unity and $i$ infinite, then $a^i$ will be an infinite of so lofty a
+degree that in comparison with it not only $i$ but also any power of $i$ vanishes; and $i^n$ will not become homogeneous with $a^i$
+before the exponent $n$ has been increased to infinity. Now let $i=\dfrac1\omega$, so that $\omega$ denotes an infinitely
+small \page[758]{730}quantity; then $a^{1/\omega}$ will be homogeneous with $\dfrac1{\omega^n}$, $n$ being an infinitely great number;
+and so $a^{-1/\omega}$, or $\dfrac1{a^{1/\omega}}$, will be an infinitely small quantity comparable with $\omega^n$. Hence
+$\dfrac1{a^{1/dx}}$ will be an infinitely small quantity which, however, vanishes in comparison with all powers of $dx$, since it is
+homogeneous with the power $dx^n$, $n$ being an infinitely great number. Therefore, if the differential of $y=\dfrac1{a^{1/x}}$ is sought
+in the case $x=0$, since we get $y=0$, we shall have $dy=\dfrac1{a^{1/dx}}$, and so it is infinitely less than any power of $dx$, however
+high.
+
+353. But if $a$ is a number less than unity, then, because $\dfrac1a$ becomes greater than unity, the question is reduced to the
+preceding case. Namely, if the expression $a^{1/\omega}$ is had, by putting $a=1/b$ it will be transformed into $b^{-1/\omega}$, or
+$\dfrac1{b^{1/\omega}}$, which, because $b>1$, will be homogeneous with $\omega^n$, $n$ being an infinitely great number. These things
+being premised, then, we shall be able to solve the following examples.
+
+\page[759]{731}\exq{EXAMPLE I.}{To find the differential of the function $y=x^2-\dfrac1{\ln x}$,\\ in the case $x=0$.}
+
+Since on putting $x=0$ we get $y=0$, if we put $x+dx$, or $0+dx$, in place of $x$, we shall get $y^{\mathrm I}=dy=dx^2-\dfrac1{\ln dx}$.
+But since $-\dfrac1{\ln dx}$ is homogeneous with $dx^n$, $n$ denoting an infinitely small number, $dx^2$ will vanish in comparison with
+it, and we shall have $dy=-\dfrac1{\ln dx}=dx^n$. But because the logarithms of negative numbers are imaginary, $dx$ cannot be taken
+negatively; and so in the case $x=0$ the function $y$ will be a minimum, but one belonging neither to the first nor to the second kind.
+It does not belong to the first kind, namely, because $y$ has no nearest preceding values, but is only less than the following values,
+if $x$ is set greater than nothing. And it does not belong to the second kind, because the following values with which it is compared are
+not double: and so in this way there comes out a third kind of maxima or minima, which has place only in logarithmic and transcendental
+functions, but never occurs in algebraic ones; of which more will be said in the following part, on curved lines.
+
+\page[760]{732}\exq{EXAMPLE II.}{To find the differential of the function $y=(a-x)^n-x^n(\ln a-\ln x)^n$\\ in the case where $x=a$.}
+
+If $n$ is an integer, this differential can be found from the general formula $dy=p\,dx+\frac12q\,dx^2+\frac16r\,dx^3+\etc$; for we
+shall have:
+\[p\,dx=-n(a-x)^{n-1}dx-nx^{n-1}dx(\ln a-\ln x)^n+nx^{n-1}(\ln a-\ln x)^{n-1}dx\]
+and this value certainly vanishes on putting $x=a$: for even if $n=1$, we shall have $p\,dx=-dx+dx=0$. If, then, we go further, we shall
+have:
+\begin{align*}\tfrac12q\,dx^2=\ &\frac{n(n-1)}{1\cdot2}(a-x)^{n-2}dx^2-\frac{n(n-1)}{1\cdot2}x^{n-2}dx^2(\ln a-\ln x)^n
++\frac{n^2}2x^{n-2}dx^2(\ln a-\ln x)^{n-1}\\
+&+\frac{n(n-1)}{1\cdot2}x^{n-2}dx^2(\ln a-\ln x)^{n-1}-\frac{n(n-1)}{1\cdot2}x^{n-2}dx^2(\ln a-\ln x)^{n-2}\end{align*}
+Hence, therefore, if $n=1$, we shall have $\frac12q\,dx^2=\dfrac{dx^2}{2a}$ on putting $x=a$.
+
+In the same way, if $n=2$, one would have to go on to the third term, $\frac16r\,dx^3$, and so on. We shall therefore more easily use
+the principles of differentiation themselves; and since on putting $x=a$ we get $y=0$, if we put $x+dx$, or $a+dx$, in place of $x$, we
+shall have $y^{\mathrm I}=(-dx)^n-(a+dx)^n[\ln a-\ln(a+dx)]^n=y+dy=dy$, because $y=0$. But
+$\ln(a+dx)=\ln a+\dfrac{dx}a-\dfrac{dx^2}{2a^2}+\dfrac{dx^3}{3a^3}-\etc$, whence we get
+\begin{multline*}dy=(-dx)^n-\Bigl(a^n+na^{n-1}dx+\frac{n(n-1)}{1\cdot2}a^{n-2}dx^2\Bigr)
+\Bigl(-\frac{dx}a+\frac{dx^2}{2a^2}-\frac{dx^3}{3a^3}\Bigr)^n\\
+=\frac n{2a}(-dx)^{n+1}\end{multline*}
+\page[761]{733}In the case $x=a$, therefore, the differential $dy$ sought of the proposed formula will be as follows:
+\[\begin{array}{c|l}
+\text{if }\ n=1&dy=\phantom{-}\dfrac{dx^2}{2a}\ \text{ as we found before}\\[8pt]
+\text{if }\ n=2&dy=-\dfrac{2dx^3}{2a}\\[8pt]
+\text{if }\ n=3&dy=\phantom{-}\dfrac{3dx^4}{2a}\\[8pt]
+\text{if }\ n=4&dy=-\dfrac{4dx^5}{2a}\\
+\etc&\qquad\quad\etc\end{array}\]
+If, therefore, $n$ is an odd number, the function $y$ in the case $x=a$ becomes a minimum; but if $n$ is an even number, neither a
+maximum nor a minimum: and the same holds if $n$ is a fraction having an odd denominator. But if $n$ is a fraction having an even
+denominator, then $dx$ must be taken negatively, lest we fall into imaginary quantities; and because of the ambiguity of meaning the
+function will also turn out neither a maximum nor a minimum.
+
+\exq{EXAMPLE III.}{To find the differential of the function $y=x^x$ in the case $x=\dfrac1e$,\\ $e$ denoting the number whose hyperbolic
+logarithm is $=1$.}
+
+Since in general we get $dy=x^x\,dx(\ln x+1)$, this differential vanishes in the case $x=\dfrac1e$, or $\ln x=-1$. Let,
+\page[762]{734}then, this differential be compared with the general form $p\,dx+\frac12q\,dx^2+\etc$; we shall have $p=x^x(\ln x+1)$ and
+$q=x^x(\ln x+1)^2+x^{x-1}$; and on putting $\ln x=-1$, or $x=\dfrac1e$, we shall have
+$q=\Bigl(\dfrac1e\Bigr)^{\frac{1-e}e}=e^{\frac{e-1}e}$. Therefore the differential sought will be $dy=\frac12e^{(e-1)/e}dx^2$, and so
+the function $y=x^x$ becomes a minimum in the case $x=\dfrac1e$.
+
+\exq{EXAMPLE IV.}{To find the differential of this function: $y=x^n+e^{-1/x}$\\ in the case where $x=0$.}
+
+Since on making $x=0$ we get $y=0$, if one puts $x=0+dx$, we shall have $y^{\mathrm I}=dy=dx^n+\dfrac1{e^{1/dx}}$. But we have seen that
+$\dfrac1{e^{1/dx}}$ is homogeneous with an infinite power of $dx$, or with $dx^\infty$, and so it will vanish in comparison with $dx^n$;
+so that $dy=dx^n$.
+
+354. What happens in certain cases in first differentials, that they do not come out by the usual rule of differentiation, the same
+happens also in differentials of the second, third and higher orders, in those cases in which, in the complete differential form
+\[d.\,y=p\,dx+\tfrac12q\,dx^2+\tfrac16r\,dx^3+\tfrac1{24}s\,dx^4+\etc,\]
+some of the quantities $q$, $r$, $s$, $\etc$ either vanish or go off to infinity. Namely, since
+\[d^2.\,y=q\,dx^2+r\,dx^3+\tfrac7{12}s\,dx^4+\etc,\]
+\page[763]{735}if in some case $q=0$, then we shall have $d^2y=r\,dx^3$; but if in the same case $r$ also vanishes, then we shall have
+$d^2y=\frac7{12}s\,dx^4$, and so on. But if either $q$ or $r$ or $s$, $\etc$, becomes infinite, then the second differential cannot be
+found at all from this series, but one must take refuge in the principles of differentials: namely, by putting $x+dx$ in place of $x$, let
+the value $y^{\mathrm I}$ be sought, and by putting $x+2dx$ in place of $x$, the value of $y^{\mathrm{II}}$; when this is done, the true
+value of the second differential will be $d^2y=dy^{\mathrm I}-dy=y^{\mathrm{II}}-2y^{\mathrm I}+y$. In the same way, if the question
+concerns the third differential, then in addition let $x+3dx$ be written in $y$ in place of $x$, and when the value $y^{\mathrm{III}}$
+has been found, we shall have $d^3y=y^{\mathrm{III}}-3y^{\mathrm{II}}+3y^{\mathrm I}-y$, and so on. We shall illustrate these cases by
+the following examples.
+
+\exq{EXAMPLE I.}{To find the second differential of the function $y=\dfrac{a^2-x^2}{a^2+x^2}$\\ in the case where one puts
+$x=\dfrac a{\sqrt3}$.}
+
+On seeking the complete differential of $y$, from the form $dy=p\,dx+\frac12q\,dx^2+\frac16r\,dx^3+\frac1{24}s\,dx^4+\etc$ there will
+come out for $p$, $q$, $r$, $s$, $\etc$ the following values:
+\begin{gather*}p=-\frac{4a^2x}{(a^2+x^2)^2};\quad q=\frac{-4a^4+12a^2x^2}{(a^2+x^2)^3};\quad\text{and}\\
+r=\frac{48a^4x-48a^2x^3}{(a^2+x^2)^4}.\end{gather*}
+Now since\note{The print sets the minus sign of $q$ before the fraction bar, though it is the sign of the first term of the numerator
+only, as often in this book; it is put in the numerator here and wherever it so occurs below. So written, $q$ vanishes for
+$x=a/\sqrt3$, as is said below.} $d^2y=q\,dx^2+r\,dx^3+\frac7{12}s\,dx^4+\etc$, \page[764]{736}because $q=0$ in the case
+$x=\dfrac a{\sqrt3}$, and in the same case $r=\dfrac{27\sqrt3}{8a^3}$, the second differential sought will be
+$d^2y=\dfrac{27dx^3\sqrt3}{8a^3}$.
+
+\exq{EXAMPLE II.}{To find the third differential of the function $y=\dfrac{a^2-x^2}{a^2+x^2}$\\ in the case $x=a$.}
+
+Seeking, as before, the complete differential
+\[dy=p\,dx+\tfrac12q\,dx^2+\tfrac16r\,dx^3+\tfrac1{24}s\,dx^4+\etc,\]
+since\note{The print leaves out the first term $p\,dx$; it does not vanish here ($p=-1/a$), but it does not enter into $d^3y$.} the
+third differential is $d^3y=r\,dx^3+\frac32s\,dx^4$, because $r=\dfrac{48a^4x-48a^2x^3}{(a^2+x^2)^4}$, we get $r=0$ in the case $x=a$;
+therefore one must go on to the value of $s$, which will be:
+\[s=\frac{48a^4-144a^2x^2}{(a^2+x^2)^4}-\frac{8x(48a^4x-48a^2x^3)}{(a^2+x^2)^5}\]
+on making $x=a$, therefore, we shall have $s=-\dfrac{96a^4}{2^4a^8}=-\dfrac6{a^4}$; whence in this case we shall have
+$d^3y=-\dfrac{9dx^4}{a^4}$.
+
+\exq{EXAMPLE III.}{To find the differentials of every degree of the function\\ $y=ax^m+bx^n$ in the case $x=0$.}
+
+By putting successively $x+dx$, $x+2dx$, $x+3dx$, $\etc$ in place of $x$, the following values of the function $y$ will be:
+\begin{align*}y^{\mathrm I}&=a(x+\phantom{2}dx)^m+b(x+\phantom{2}dx)^n\\ y^{\mathrm{II}}&=a(x+2dx)^m+b(x+2dx)^n\\
+y^{\mathrm{III}}&=a(x+3dx)^m+b(x+3dx)^n\quad\etc\end{align*}
+\page[765]{737}On putting $x=0$, therefore, we shall have $y=0$, and its differentials will be:
+\begin{align*}dy&=a\,dx^m+b\,dx^n\\ d^2y&=(2^m-2)a\,dx^m+(2^n-2)b\,dx^n\\
+d^3y&=(3^m-3\cdot2^m+3)a\,dx^m+(3^n-3\cdot2^n+3)b\,dx^n\\
+d^4y&=(4^m-4\cdot3^m+6\cdot2^m-4)a\,dx^m+(4^n-4\cdot3^n+6\cdot2^n-4)b\,dx^n\\ &\qquad\etc\end{align*}
+If, then, the exponent $n$ is greater than $m$, the second terms in these expressions vanish in comparison with the first. Meanwhile,
+however, account will have to be taken of them if $n$ is a fractional number, so that the cases in which these differentials become
+either imaginary or ambiguous can be decided. But it is fitting to reserve the further working out of these cases for the doctrine of
+curved lines.
+
+\begin{center}\rule{.5\linewidth}{.4pt}\end{center}
+
+\page[766]{738}\chap{CHAPTER XV.}{ON THE VALUES OF FUNCTIONS\\ WHICH IN CERTAIN CASES SEEM INDETERMINATE.}
+
+\begin{center}355.\end{center}
+
+\noindent If any function $y$ of $x$ is a fraction $\dfrac PQ$ whose numerator and denominator vanish together when a certain value is
+put in place of $x$, then in this case the fraction $\dfrac PQ$ expressing the value of the function $y$ will turn out $=\dfrac00$; and
+since this expression can be equal to any quantity, whether finite or infinite or infinitely small, the value of $y$ in this case can by
+no means be gathered from it, and so it seems indeterminate. Meanwhile, however, it is easily seen that, since apart from this case the
+function $y$ always receives a determinate value, whatever is substituted for $x$, the value of $y$ cannot be indeterminate in this case
+either. This will become manifest even from this example: if $y=\dfrac{a^2-x^2}{a-x}$, then on making $x=a$ we certainly get
+$y=\dfrac00$. But since, on dividing the numerator by the denominator, we get $y=a+x$, it is evident that if one puts $x=a$ we shall have
+$y=2a$, so that in this case that fraction $\dfrac00$ is equivalent to the quantity $2a$.
+
+356. Since, therefore, we have shown above that any ratio whatever can obtain between zeros, in examples of this \page[767]{739}kind the
+determinate ratio which the numerator holds to the denominator must be investigated. But since in absolute zeros this diversity cannot be
+seen, infinitely small quantities must be introduced in their place; and although these do not differ from zero in their meaning, yet
+from the different functions of them which make up the numerator and the denominator, the value of the fraction appears of itself. Thus,
+if this fraction $\dfrac{a\,dx}{b\,dx}$ is had, even though in reality numerator and denominator are $=0$, yet it is plain that the value
+of this fraction is determinate, namely $=\dfrac ab$. But if this fraction $\dfrac{a\,dx^2}{b\,dx}$ is had, its value will be nothing,
+just as the value of this one, $\dfrac{a\,dx}{b\,dx^2}$, is infinitely great. If, then, in place of the nothings which often enter into
+the calculation we introduce infinitely small quantities, we shall gain this fruit from it, that we soon know the ratio which those
+nothings hold to each other, and no doubt any longer remains about the meaning of expressions of this kind.
+
+357. To make these things plainer, let us suppose that both the numerator and the denominator of the fraction $y=\dfrac PQ$ vanish if
+one sets $x=a$. But to avoid these nothings, which cannot be compared with each other, let us put $x=a+dx$, which position in reality
+falls back into the former, $x=a$, because $dx=0$. But since, if $x+dx$ is put in place of $x$, the functions $P$ and $Q$ pass into
+$P+dP$ and $Q+dQ$, the position \page[768]{740}$x=a+dx$ will be satisfied if in these values one sets $x=a$ everywhere, in which case
+indeed $P$ and $Q$ are assumed to vanish. Hence, if in place of $x$ one puts $a+dx$, the fraction $\dfrac PQ$ will be transformed into
+this, $\dfrac{dP}{dQ}$, which therefore expresses the value of the function $y=\dfrac PQ$ in the case $x=a$. And this expression can no
+longer be indeterminate, provided the true differentials of the functions $P$ and $Q$ are taken, as we taught in the preceding chapter.
+For in this way the differentials $dP$ and $dQ$ never pass into absolute nothing, but, unless they are expressed by the differential $dx$
+itself, they will at least be exhibited by its powers. If, therefore, it is found that $dP=R\,dx^m$ and $dQ=S\,dx^n$, the value of the
+function $y=\dfrac PQ$ in the case $x=a$ will be $=\dfrac{R\,dx^m}{S\,dx^n}$, which will therefore be finite and $=\dfrac RS$ if $m=n$;
+but if $m>n$, then the value of the proposed fraction will in reality be $=0$: and if $m<n$, this value grows without limit.
+
+358. Whenever, therefore, a fraction $\dfrac PQ$ of this kind occurs, whose numerator and denominator vanish together in a certain case,
+say $x=a$, the value of this fraction in this case $x=a$ will be found by the following rule:
+
+\textit{Let the differentials of the quantities $P$ and $Q$ be sought in the case $x=a$, and let them be substituted in place of $P$ and
+$Q$ themselves; when this is done,} \page[769]{741}\textit{the fraction $\dfrac{dP}{dQ}$ will exhibit the value sought of the fraction
+$\dfrac PQ$.}
+
+If the differentials $dP$ and $dQ$ found by the usual method neither become infinite nor vanish in the case $x=a$, then they can be kept;
+but if both become either $=0$ or $=\infty$, then these complete differentials must be investigated in the case $x=a$ in the way set out
+in the preceding chapter. Mostly, too, the calculation is wonderfully shortened if one first puts $x-a=t$, or $x=a+t$, so that the
+fraction $\dfrac PQ$ comes out with numerator and denominator vanishing in the case $t=0$; for then the differentials $dP$ and $dQ$ will
+be had if $dt$ is substituted everywhere in place of $t$.
+
+\exq{EXAMPLE I.}{Let the value of this fraction $\dfrac{b-\sqrt{b^2-t^2}}{t^2}$ be sought\\ in the case $t=0$.}
+
+Since in this case $t=0$ both numerator and denominator vanish, let only $dt$ be written in place of $t$, and the value sought will be
+expressed by this fraction, $\dfrac{b-\sqrt{b^2-dt^2}}{dt^2}$. But since $\sqrt{b^2-dt^2}=b-\dfrac{dt^2}{2b}$, this fraction passes into
+this, $\dfrac{dt^2}{2b\,dt^2}=\dfrac1{2b}$. Hence the proposed fraction $\dfrac{b-\sqrt{b^2-t^2}}{t^2}$ receives in the case $t=0$ this
+value, $\dfrac1{2b}$.
+
+\page[770]{742}\exq{EXAMPLE II.}{Let the value of this fraction be sought:\\[3pt]
+$\dfrac{\sqrt{a^2+ax+x^2}-\sqrt{a^2-ax+x^2}}{\sqrt{a+x}-\sqrt{a-x}}$\\[3pt] in the case $x=0$.}
+
+Here again $dx$ can at once be substituted in place of $x$; and when this is done, since:
+\begin{align*}\sqrt{a^2+a\,dx+dx^2}&=a+\tfrac12dx+\frac{3dx^2}{8a}\\ \sqrt{a^2-a\,dx+dx^2}&=a-\tfrac12dx+\frac{3dx^2}{8a}\\
+\text{and}\qquad\sqrt{a+dx}&=\sqrt a+\frac{dx}{2\sqrt a}\\ \sqrt{a-dx}&=\sqrt a-\frac{dx}{2\sqrt a}\end{align*}
+the numerator will become $=dx$ and the denominator $=\dfrac{dx}{\sqrt a}$, from which the value sought of the proposed fraction will be
+$=\sqrt a$.
+
+\exq{EXAMPLE III.}{Let the value of this fraction be sought:\\[3pt]
+$\dfrac{x^3-4ax^2+7a^2x-2a^3-2a^2\sqrt{2ax-a^2}}{x^2-2ax-a^2+2a\sqrt{2ax-x^2}}$\\[3pt] in the case $x=a$.}
+
+If the differentials are taken in the usual manner and substituted in the places of the numerator and denominator, we shall have:
+$\dfrac{3x^2-8ax+7a^2-2a^3/\sqrt{2ax-a^2}}{2x-2a+2a(a-x)/\sqrt{2ax-x^2}}$, and the numerator and denominator of this fraction
+\page[771]{743}again vanish if one puts $x=a$. Therefore, for the same reason, let their differentials again be substituted in their
+place, and there will come out: $\dfrac{6x-8a+2a^4/(2ax-a^2)^{3/2}}{2-2a^3/(2ax-x^2)^{3/2}}$, whose numerator and denominator again vanish
+in the case $x=a$. Let us go on, therefore, to substitute their differentials in their place:
+\[\frac{6-6a^5/(2ax-a^2)^{5/2}}{6a^3(a-x)/(2ax-x^2)^{5/2}}
+=\frac{1-a^5/(2ax-a^2)^{5/2}}{a^3(a-x)/(2ax-x^2)^{5/2}}\]
+But here too, on putting $x=a$, both numerator and denominator again vanish. Their differentials, therefore, being further substituted in
+their place, there will arise:
+\[\frac{5a^6/(2ax-a^2)^{7/2}}{-(5a^5-8a^4x+4a^3x^2)/(2ax-x^2)^{7/2}}.\]
+Now at last let $a$ be put in place of $x$, and there will come out this determinate fraction, $\dfrac{5/a}{-1/a^2}=-5a$, which is the
+value sought of the proposed fraction.
+
+But if, before this investigation is undertaken, one puts $x=a+t$, the proposed fraction will be transformed into this:
+\[\frac{2a^3+2a^2t-at^2+t^3-2a^2\sqrt{a^2+2at}}{-2a^2+t^2+2a\sqrt{a^2-t^2}}\]
+and since this takes the form $\dfrac00$ if one puts $t=0$, let $dt$ be put in place of $t$, and we shall have:
+\page[772]{744}
+\[\frac{2a^3+2a^2dt-a\,dt^2+dt^3-2a^2\sqrt{a^2+2a\,dt}}{-2a^2+dt^2+2a\sqrt{a^2-dt^2}}\]
+Let the irrational formulas now be converted into series, which are to be continued until the terms are no longer destroyed by the
+rational member:
+\begin{align*}\sqrt{a^2+2a\,dt}&=a+dt-\frac{dt^2}{2a}+\frac{dt^3}{2a^2}-\frac{5dt^4}{8a^3}\\
+\sqrt{a^2-dt^2}&=a-\frac{dt^2}{2a}-\frac{dt^4}{8a^3}.\end{align*}
+When these values are substituted, this fraction will come out:
+\[\frac{5dt^4/4a}{-dt^4/4a^2}=-5a,\]
+which is the value of the proposed fraction already found before.
+
+\exq{EXAMPLE IV.}{To find the value of this fraction:\\[3pt]
+$\dfrac{a+\sqrt{2a^2-2ax}-\sqrt{2ax-x^2}}{a-x+\sqrt{a^2-x^2}}$\\[3pt] in the case $x=a$.}
+
+When their differentials are substituted in the places of the numerator and denominator, this fraction will come out, which in the case
+$x=a$ will be equal to the proposed one itself:
+\[\frac{-a/\sqrt{2a^2-2ax}-(a-x)/\sqrt{2ax-x^2}}{-1-x/\sqrt{a^2-x^2}}\]
+whose numerator and denominator become infinite in the case $x=a$. But if each is multiplied by $-\sqrt{a-x}$, we shall have
+\page[773]{745}
+\[\frac{a/\sqrt{2a}+(a-x)^{3/2}/\sqrt{2ax-x^2}}{\sqrt{a-x}+x/\sqrt{a+x}}\]
+which, on putting $x=a$, will give this determinate value, $\dfrac{a/\sqrt{2a}}{a/\sqrt{2a}}=1$, which is therefore equal to the proposed
+fraction in the case $x=a$.
+
+359. If, therefore, a fraction $\dfrac PQ$ is had whose numerator and denominator vanish in the case $x=a$, its value can be assigned by
+the usual rules of differentiating, and there will be no need to go back to the differentials which we treated in the preceding chapter.
+For when the differentials are taken, the proposed fraction $\dfrac PQ$ will be equal, in the case $x=a$, to the fraction
+$\dfrac{dP}{dQ}$; and if its numerator and denominator take finite values on putting $x=a$, the value of the proposed fraction will be
+known; but if one of them becomes $=0$ while the other remains finite, then the fraction will be either $=0$ or $=\infty$, according as
+either the numerator or the denominator vanishes. But if either or both become $=\infty$, which happens if they are divided by quantities
+vanishing in the case $x=a$, then by multiplying both by these divisors that inconvenience will be removed, as happened in the last
+example. But if both numerator and denominator again vanish in the case $x=a$, then, as was done at the beginning, the differentials will
+again have to be taken, so that this fraction $\dfrac{d^2P}{d^2Q}$ comes out, which in the case $x=a$ will still be equal to the proposed
+one; and if the same again happens in this fraction, \page[774]{746}that it becomes $=\dfrac00$, then in its place let this one,
+$\dfrac{d^3P}{d^3Q}$, be substituted, and so on, until one arrives at a fraction which exhibits a determinate value, whether finite or
+infinitely great or infinitely small. Thus in the third example it was necessary to go on to the fraction $\dfrac{d^4P}{d^4Q}$ before the
+value of the proposed fraction $\dfrac PQ$ could be assigned.
+
+360. The use of this investigation is apparent in determining the sums of the series which we found above in chap.~II, §~22, if one puts
+$x=1$. For from what was delivered there it follows that:
+\begin{align*}
+x+x^2+x^3+\cdots+x^n&=\frac{x-x^{n+1}}{1-x}\\
+x+x^3+x^5+\cdots+x^{2n-1}&=\frac{x-x^{2n+1}}{1-x^2}\\
+x+2x^2+3x^3+\cdots+nx^n&=\frac{x-(n+1)x^{n+1}+nx^{n+2}}{(1-x)^2}\\
+x+3x^3+5x^5+\cdots+(2n-1)x^{2n-1}&=\frac{x+x^3-(2n+1)x^{2n+1}+(2n-1)x^{2n+3}}{(1-x^2)^2}\\
+x+4x^2+9x^3+\cdots+n^2x^n&=\frac{x+x^2-(n+1)^2x^{n+1}+(2n^2+2n-1)x^{n+2}-n^2x^{n+3}}{(1-x)^3}\\
+&\quad\etc\end{align*}
+If now the sums of these series are desired in the case \page[775]{747}where $x=1$, both numerator and denominator vanish in these
+expressions. The values of these sums in the case $x=1$ can therefore be determined by the method set out here. But since the same sums
+are known from elsewhere, the truth of this method will appear the more from the agreement.
+
+\exq{EXAMPLE I.}{To determine the value of this fraction $\dfrac{x-x^{n+1}}{1-x}$ in the case $x=1$,\\ which will exhibit the sum of the
+series $1+1+1+\cdots+1$\\ consisting of $n$ terms, which will therefore be $=n$.}
+
+Since in the case $x=1$ the numerator and denominator vanish, let the differentials be substituted in their place, and we shall have
+$\dfrac{1-(n+1)x^n}{-1}$, which on putting $x=1$ gives $n$ for the sum of the series sought.
+
+\exq{EXAMPLE II.}{To determine the value of the fraction $\dfrac{x-x^{2n+1}}{1-x^2}$ in the case $x=1$, which\\ will exhibit the sum of
+the series $1+1+1+\cdots+1$\\ consisting of $n$ terms, which will therefore be $=n$.}
+
+When the differentials are taken, the proposed fraction is transformed into this, $\dfrac{1-(2n+1)x^{2n}}{-2x}$, whose value on putting
+$x=1$ will be $=n$.
+
+\page[776]{748}\exq{EXAMPLE III.}{To find the value of this fraction: $\dfrac{x-(n+1)x^{n+1}+nx^{n+2}}{(1-x)^2}$\\ in the case $x=1$,
+which will express the sum of the series $1+2+3+\cdots+n$,\\ which is known to be $=\dfrac{n^2+n}2$.}
+
+When the differentials are taken, one arrives at this fraction, $\dfrac{1-(n+1)^2x^n+n(n+2)x^{n+1}}{-2(1-x)}$, whose numerator and
+denominator both still vanish in the case $x=1$. Hence let the differentials be taken again, so that this fraction comes out:
+$\dfrac{-n(n+1)^2x^{n-1}+n(n+1)(n+2)x^n}2$, which on putting $x=1$ passes into $\dfrac{n(n+1)}2=\dfrac{n^2+n}2$, the sum of the proposed
+series.
+
+\exq{EXAMPLE IV.}{To find the value of this fraction:\\[3pt]
+$\dfrac{x+x^3-(2n+1)x^{2n+1}+(2n-1)x^{2n+3}}{(1-x^2)^2}$\\[3pt] in the case $x=1$, which will express the sum of the series\\
+$1+3+5+\cdots+(2n-1)$\\ which is known to be $=n^2$.}
+
+When the differentials are substituted in the places of the numerator and denominator, this fraction results:
+\[\frac{1+3x^2-(2n+1)^2x^{2n}+(2n-1)(2n+3)x^{2n+2}}{-4x(1-x^2)}\]
+\page[777]{749}and since this still has the same inconvenience, that on putting $x=1$ it passes into $\dfrac00$, let the differentials
+be taken again:
+\[\frac{6x-2n(2n+1)^2x^{2n-1}+(2n-1)(2n+2)(2n+3)x^{2n+1}}{-4+12x^2}\]
+which on putting $x=1$ passes into:
+\[\frac{6-2n(2n+1)^2+(2n-1)(2n+2)(2n+3)}8=n^2.\]
+
+\exq{EXAMPLE V.}{To find the value of this fraction:\\[3pt]
+$\dfrac{x+x^2-(n+1)^2x^{n+1}+(2n^2+2n-1)x^{n+2}-n^2x^{n+3}}{(1-x)^3}$\\[3pt] in the case $x=1$, which will give the sum of the series\\
+$1+4+9+\cdots+n^2$, which is known\\ to be $=\frac13n^3+\frac12n^2+\frac16n$.}
+
+When the differentials of the numerator and denominator are taken, we shall get
+\[\frac{1+2x-(n+1)^3x^n+(n+2)(2n^2+2n-1)x^{n+1}-n^2(n+3)x^{n+2}}{-3(1-x)^2}\]
+in which, since the numerator and denominator again vanish on putting $x=1$, let the second differentials be taken:
+\[\frac{2-n(n+1)^3x^{n-1}+(n+1)(n+2)(2n^2+2n-1)x^n-n^2(n+2)(n+3)x^{n+1}}{6(1-x)}\]
+But since the same inconvenience still remains, let one proceed to the third differentials, so that this fraction comes out:
+\[\frac{-n(n-1)(n+1)^3x^{n-2}+n(n+1)(n+2)(2n^2+2n-1)x^{n-1}-n^2(n+1)(n+2)(n+3)x^n}{-6}\]
+\page[778]{750}which at last, on putting $x=1$, passes into this determinate form:
+\[\frac{-n(n-1)(n+1)^3+n(n+1)(n+2)(n^2-n-1)}{-6}=\frac{n(n+1)(2n+1)}6=\tfrac13n^3+\tfrac12n^2+\tfrac16n;\]
+which is the very value by which we found the said series to be expressed.
+
+\exq{EXAMPLE VI.}{Let this fraction $\dfrac{x^m-x^{m+n}}{1-x^{2p}}$ be proposed, whose value\\ it is required to assign in the case $x=1$.}
+
+Since this fraction is the product of these two, $\dfrac{x^m}{1+x^p}\cdot\dfrac{1-x^n}{1-x^p}$, and the value of the former factor in the
+case $x=1$ is $=\frac12$, it is only needed that the value of the other factor, $\dfrac{1-x^n}{1-x^p}$, be sought in the same case; and
+when the differentials are taken it will be $=\dfrac{nx^{n-1}}{px^{p-1}}=\dfrac np$: whence the value of the proposed fraction in the case
+$x=1$ will be $=\dfrac n{2p}$. The same value comes out if the differentials are taken immediately in the proposed fraction: for we get
+$\dfrac{mx^{m-1}-(m+n)x^{m+n-1}}{-2px^{2p-1}}$, whose value on putting $x=1$ will be $=\dfrac{-n}{-2p}=\dfrac n{2p}$, as before.
+
+361. The same method will have to be used if in the proposed fraction $\dfrac PQ$ either the numerator or the denominator or
+\page[779]{751}both are transcendental quantities. That these operations may be explained more clearly, it has seemed good to add the
+following examples.
+
+\exq{EXAMPLE I.}{Let this fraction $\dfrac{a^n-x^n}{\ln a-\ln x}$ be proposed, whose value is sought\\ in the case $x=a$.}
+
+When the differentials are taken, one at once arrives at this fraction, $\dfrac{-nx^{n-1}}{-1/x}=nx^n$, whose value on putting $x=a$ will
+be $na^n$.
+
+\exq{EXAMPLE II.}{Let this fraction $\dfrac{\ln x}{\sqrt{1-x}}$ be proposed, whose value is sought\\ in the case $x=1$.}
+
+When the differentials of the numerator and denominator are taken, there comes out $\dfrac{1/x}{-1/2\sqrt{1-x}}=\dfrac{-2\sqrt{1-x}}x$;
+and since its value on putting $x=1$ is $=0$, it follows that the fraction $\dfrac{\ln x}{\sqrt{1-x}}$ vanishes in the case $x=1$.
+
+\exq{EXAMPLE III.}{Let this fraction $\dfrac{a-x-a\ln a+a\ln x}{a-\sqrt{2ax-x^2}}$ be proposed, whose\\ value is sought on putting $x=a$,
+in which case the numerator\\ and denominator vanish.}
+
+When the numerator and denominator have been differentiated according to the rule, \page[780]{752}we shall have
+$\dfrac{-1+a/x}{-(a-x)/\sqrt{2ax-x^2}}=\dfrac{(a-x)\sqrt{2ax-x^2}}{-x(a-x)}$: where, although the numerator and denominator still vanish in
+the case $x=a$, yet because each is divisible by $a-x$, we shall have the fraction in this way, $-\sqrt{\dfrac{2a-x}x}$, whose value in
+the case $x=a$ is determinate and $=-1$; and so the proposed fraction passes into $-1$ if one puts $x=a$.
+
+\exq{EXAMPLE IV.}{Let this fraction $\dfrac{e^x-e^{-x}}{\ln(1+x)}$ be proposed, whose value is sought\\ on putting $x=0$.}
+
+When the differentials are taken, this function will be had, $\dfrac{e^x+e^{-x}}{1/(1+x)}$, which on putting $x=0$ gives $2$ for the
+value sought.
+
+\exq{EXAMPLE V.}{To find the value of this fraction $\dfrac{e^x-1-\ln(1+x)}{x^2}$ in the case\\ where one puts $x=0$.}
+
+If in place of the numerator and denominator their differentials are substituted, this fraction will arise,
+$\dfrac{e^x-1/(1+x)}{2x}$; and since this still passes into $\dfrac00$ if one puts $x=0$, let the differentials be taken again, so that
+we have $\dfrac{e^x+1/(1+x)^2}2$, which on putting $x=0$ gives $\dfrac{1+1}2=1$. The same is plain if
+\page[781]{753}$0+dx$ is at once substituted in place of $x$: for since $e^{dx}=1+dx+\frac12dx^2+\etc$ and
+$\ln(1+dx)=dx-\frac12dx^2+\etc$, we get $\dfrac{e^{dx}-1-\ln(1+dx)}{dx^2}=\dfrac{dx^2}{dx^2}=1$.
+
+\exq{EXAMPLE VI.}{Let the value of the fraction $\dfrac{x^n}{\ln x}$ be sought in the case where one puts $x=\infty$.}
+
+In order that this fraction be reduced to a form which in this case passes into $\dfrac00$, let it be represented thus,
+$\dfrac{1/\ln x}{1/x^n}$: for so in the case $x=\infty$ both numerator and denominator will vanish. But further, let $x=\dfrac1y$ be put,
+so that in the case $x=\infty$ we get $y=0$; and this fraction will be proposed, $\dfrac{-1/\ln y}{y^n}$, whose value in the case $y=0$
+must be investigated. When the differentials are taken, we shall have $\dfrac{1/y(\ln y)^2}{ny^{n-1}}=\dfrac{1/(\ln y)^2}{ny^n}$; and
+since this passes into $\dfrac00$ on putting $y=0$, let the differentials be taken again, and we shall have
+$\dfrac{-2/(\ln y)^3}{n^2y^n}$; where, because the same inconvenience is present, if the differentials are taken further, there will come
+out $\dfrac{6/(\ln y)^4}{n^3y^n}$; and so, however far we proceed, the same inconvenience will always occur. Wherefore, in order to find
+the value sought notwithstanding this, let $s$ be the value of the fraction $\dfrac{-1/\ln y}{y^n}$ in the case where
+\page[782]{754}one puts $y=0$; and since in the same case also $s=\dfrac{1/(\ln y)^2}{ny^n}$, we shall have from the former equation
+$s^2=\dfrac{1/(\ln y)^2}{y^{2n}}$, which, divided by the latter, will give $s=\dfrac{ny^n}{y^{2n}}=\dfrac n{y^n}$, from which it is seen
+that in the case $y=0$ $s$ becomes infinite. The value of the fraction $\dfrac{-1/\ln y}{y^n}$ in the case $y=0$ is therefore infinite;
+and so, on putting $y=dx$, $\dfrac1{\ln dx}$ will have an infinite ratio to $dx^n$, as we have already hinted above.
+
+\exq{EXAMPLE VII.}{Let the value of the fraction $\dfrac{x^n}{e^{-1/x}}$ be sought in the case $x=0$, in which both\\ numerator and
+denominator vanish.}
+
+Let $\dfrac{x^n}{e^{-1/x}}=s$ in this case; then, when the differentials are taken, we shall also have
+$s=\dfrac{nx^{n-1}}{e^{-1/x}/x^2}=\dfrac{nx^{n+1}}{e^{-1/x}}$; and because the same inconvenience occurs here, and keeps recurring however
+far the differentiations are continued, let us use the remedy applied before. The former equation gives $x^n=e^{-1/x}s$, and
+$x^{n(n+1)}=e^{-(n+1)/x}s^{n+1}$; the latter equation gives $x^{n+1}=e^{-1/x}s/n$, whence we get $x^{n(n+1)}=e^{-n/x}s^n/n^n$; and this
+value, set equal to the former, will give $e^{-1/x}sn^n=1$, and so $s=\dfrac1{n^ne^{-1/x}}=\infty$ if $x=0$. Therefore, on putting $x$
+infinitely small, $dx^n$ will have to $e^{-1/dx}$ an infinitely \page[783]{755}great ratio, whatever finite number is set for $n$: whence
+it follows that $e^{-1/dx}$ is an infinitely small quantity homogeneous with $dx^m$ if $m$ is an infinitely great number.
+
+\exq{EXAMPLE VIII.}{Let the value of the fraction $\dfrac{1-\sin x+\cos x}{\sin x+\cos x-1}$ be sought in the case where\\ one puts
+$x=\dfrac\pi2$, or the arc of $90$ degrees.}
+
+When the differentials are taken, this fraction will be obtained, $\dfrac{-\cos x-\sin x}{\cos x-\sin x}$, which on putting
+$x=\dfrac\pi2$, because $\sin x=1$ and $\cos x=0$, passes into $1$: so that unity is the value sought of the proposed fraction. The same
+is plain without differentiation: for since $\cos x=\sqrt{(1+\sin x)(1-\sin x)}$, the proposed fraction passes into this,
+$\dfrac{\sqrt{1-\sin x}+\sqrt{1+\sin x}}{\sqrt{1+\sin x}-\sqrt{1-\sin x}}$, which evidently becomes $=1$ if $\sin x=1$.
+
+\exq{EXAMPLE IX.}{To find the value of this expression $\dfrac{x^x-x}{1-x+\ln x}$ in the case\\ where one puts $x=1$.}
+
+When their differentials are substituted in place of the numerator and denominator, this fraction will come out:
+$\dfrac{x^x(1+\ln x)-1}{-1+1/x}$; and since this too still becomes $=\dfrac00$ on putting $x=1$, let \page[784]{756}the differentials
+be taken again, so that there comes out $\dfrac{x^x(1+\ln x)^2+x^x/x}{-1/x^2}$, which on putting $x=1$ passes into $-2$, which is the
+value of the proposed fraction in the case $x=1$.
+
+362. Since we have resolved to treat here all expressions which in certain cases seem to receive indeterminate values, there belong here
+not only those fractions $\dfrac PQ$ whose numerator and denominator vanish in a certain case, but also fractions of the kind whose
+numerator and denominator become infinite in a certain case are to be referred here, because their values seem equally indeterminate.
+Namely, if $P$ and $Q$ are functions of $x$ of such a kind that in some case $x=a$ both become infinite, and the fraction $\dfrac PQ$
+takes this form, $\dfrac\infty\infty$, then, since infinites, just like zeros, can hold any ratio whatever to each other, the true value
+can by no means be known from this. This case, indeed, can be brought back to the preceding one by transforming the fraction $\dfrac PQ$
+into this form, $\dfrac{1/Q}{1/P}$, the numerator and denominator of which fraction now vanish in the case $x=a$; and so its value can be
+found in the way delivered just before. But the value will also be found without this transformation if in place of $x$ one substitutes
+not $a$ but $a+dx$; when this is done, absolute infinites $\infty$ of this kind will not result, but they will be expressed
+thus: \page[785]{757}$\dfrac1{dx}$ or $\dfrac A{dx^n}$; and although these expressions are just as infinite as $\infty$, yet, on making a
+comparison between $dx$ or its powers, the value sought will easily be gathered.
+
+363. To the same class there belong also products consisting of two factors, one of which vanishes in a certain case $x=a$, while the
+other goes off to infinity: for since any quantity whatever can be represented by a product of this kind, $0\cdot\infty$, its value
+seems indefinite. Let $PQ$ be a product of this kind, in which, if one puts $x=a$, we get $P=0$ and $Q=\infty$; its value will be found
+by the precepts delivered before if one puts $Q=\dfrac1R$; for then the product $PQ$ will be transformed into the fraction $\dfrac PR$,
+whose numerator and denominator both vanish in the case $x=a$, and so its value can be investigated by the method set out before. Thus, if
+the value of this product $(1-x)\tang\dfrac{\pi x}2$ is sought in the case $x=1$, in which $1-x=0$ and $\tang\dfrac{\pi x}2=\infty$, let
+it be converted into this fraction, $\dfrac{1-x}{\cot\frac12\pi x}$, whose numerator and denominator vanish in the case $x=1$. Since,
+then, the differential of the numerator $(1-x)$ is $=-dx$, and the differential of the denominator $\cot\dfrac{\pi x}2$ is
+$=-\dfrac{\pi\,dx/2}{\sin^2\frac12\pi x}$, in the case $x=1$ \page[786]{758}the value of the proposed fraction will be
+$=\dfrac2\pi\sin\dfrac{\pi x}2\cdot\sin\dfrac{\pi x}2=\dfrac2\pi$, because $\sin\dfrac\pi2=1$.
+
+364. But above all, expressions are to be referred here which, when a certain value is given to $x$, pass into a form of this kind,
+$\infty-\infty$: for since two infinites can differ from each other by any finite quantity whatever, it is manifest that in this case the
+value of the expression is not determined unless the difference between those two infinites can be assigned. This case, then, occurs if a
+function of this kind, $P-Q$, is proposed, in which, on putting $x=a$, both $P=\infty$ and $Q=\infty$; in which case the value sought
+cannot so easily be assigned by means of the rule delivered before. For although, supposing that in this case $P-Q=f$, one sets
+$e^{P-Q}=e^f$, so that $e^f=\dfrac{e^{-Q}}{e^{-P}}$, where in the case $x=a$ both the numerator $e^{-Q}$ and the denominator $e^{-P}$
+vanish, yet if the rule delivered before is carried over to this, we shall get $e^f=\dfrac{e^{-Q}dQ}{e^{-P}dP}$; whence, because
+$e^f=\dfrac{e^{-Q}}{e^{-P}}$, we should get $1=\dfrac{dQ}{dP}$, and so the value sought of $f$ does not become known from this. Whenever,
+indeed, $P$ and $Q$ are algebraic quantities, since these cannot become infinite unless they are fractions whose denominators vanish, then
+$P-Q$ can be gathered into a single fraction, whose denominator \page[787]{759}will likewise vanish. When this is done, if the numerator
+also vanishes, the value will be determined in the way explained above; but if the numerator does not vanish, then its value will in
+reality be infinite. Thus, if the value of this expression $\dfrac1{1-x}-\dfrac2{1-x^2}$ is desired in the case $x=1$, since it passes
+into $\dfrac{-1+x}{1-x^2}=\dfrac{-1}{1+x}$, it is plain that the value sought is $=-\frac12$.
+
+365. But if the functions $P$ and $Q$ are transcendental, then mostly this transformation would lead to a very troublesome calculation. It
+will therefore be expedient in these cases to use the direct method, and in place of $x=a$, by which both quantities $P$ and $Q$ go off to
+infinity, to put $x=a+\omega$, $\omega$ being an infinitely small quantity, for which $dx$ can be taken. When this is done, if we get
+$P=\dfrac A\omega+B$ and $Q=\dfrac A\omega+C$, it is manifest that the function $P-Q$ will pass into $B-C$, which will be a finite
+value. We shall therefore illustrate by the following examples the way of investigating the values of functions of this kind.
+
+\exq{EXAMPLE I.}{Let the value of this expression $\dfrac x{x-1}-\dfrac1{\ln x}$ be sought in the case\\ where one puts $x=1$.}
+
+Since both $\dfrac x{x-1}$ and $\dfrac1{\ln x}$ become infinite on putting $x=1$, let $x=1+\omega$ be set, and the proposed expression
+will be transformed into $\dfrac{1+\omega}\omega-\dfrac1{\ln(1+\omega)}$. Since, then,
+\page[788]{760}
+\[\ln(1+\omega)=\omega-\tfrac12\omega^2+\tfrac13\omega^3-\etc=\omega(1-\tfrac12\omega+\tfrac13\omega^2-\etc),\]
+we shall have
+\begin{multline*}\frac{(1+\omega)(1-\frac12\omega+\frac13\omega^2-\etc)-1}{\omega(1-\frac12\omega+\frac13\omega^2-\etc)}
+=\frac{\frac12\omega-\frac16\omega^2+\etc}{\omega(1-\frac12\omega+\frac13\omega^2-\etc)}\\
+=\frac{\frac12-\frac16\omega+\etc}{1-\frac12\omega+\frac13\omega^2-\etc}\end{multline*}
+Now, putting $\omega$ infinitely small, or $\omega=0$, it is manifest that the value sought is $=\frac12$.
+
+\exq{EXAMPLE II.}{With $e$ denoting the number whose hyperbolic logarithm\\ is $=1$, and $\pi$ the half circumference of the circle whose
+radius\\ is $=1$, to investigate the value of this expression:\\[3pt] $\dfrac{\pi x-1}{2x^2}+\dfrac\pi{x(e^{2\pi x}-1)}$, in the case
+$x=0$.}
+
+This proposed expression exhibits the sum of this series:
+\[\frac1{1+x^2}+\frac1{4+x^2}+\frac1{9+x^2}+\frac1{16+x^2}+\frac1{25+x^2}+\etc\]
+whence, if one puts $x=0$, there must come out the sum of this series, $\frac11+\frac14+\frac19+\frac1{16}+\etc$, which is known to be
+$=\dfrac{\pi^2}6$. But on making $x=0$, the value of the proposed expression $\dfrac{\pi x-1}{2x^2}+\dfrac\pi{x(e^{2\pi x}-1)}$ seems
+in the highest degree indeterminate, because all the terms are infinite. Let, then, $x=\omega$ be put, $\omega$ being an infinitely small
+quantity, and the former member $\dfrac{\pi x-1}{2x^2}$ passes into $-\dfrac1{2\omega^2}+\dfrac\pi{2\omega}$. Then, since
+\page[789]{761}$e^{2\pi\omega}-1=2\pi\omega+2\pi^2\omega^2+\frac43\pi^3\omega^3+\etc$, the other member $\dfrac\pi{x(e^{2\pi x}-1)}$
+passes into
+\[\frac\pi{\omega(2\pi\omega+2\pi^2\omega^2+\frac43\pi^3\omega^3+\etc)}=\frac1{2\omega^2(1+\pi\omega+\frac23\pi^2\omega^2+\etc)}\]
+But $\dfrac1{1+\pi\omega+\frac23\pi^2\omega^2+\etc}=1-\pi\omega+\frac13\pi^2\omega^2-\etc$, whence the latter member becomes
+$=\dfrac1{2\omega^2}-\dfrac\pi{2\omega}+\frac16\pi^2-\etc$; and if the former is added to this, there comes out $\frac16\pi^2$, which is
+the value sought of the proposed expression in the case $x=0$.
+
+The same can also be done by the method of fractions whose numerator and denominator vanish in a certain case: for the proposed
+expression is transformed into this fraction:
+\[\frac{\pi xe^{2\pi x}-e^{2\pi x}+\pi x+1}{2x^2e^{2\pi x}-2x^2},\]
+whose numerator and denominator vanish in the case $x=0$. When the differentials are taken, therefore, there arises:
+\[\frac{\pi e^{2\pi x}+2\pi^2xe^{2\pi x}-2\pi e^{2\pi x}+\pi}{4xe^{2\pi x}+4\pi x^2e^{2\pi x}-4x}\]
+or this:
+\[\frac{\pi-\pi e^{2\pi x}+2\pi^2xe^{2\pi x}}{4xe^{2\pi x}+4\pi x^2e^{2\pi x}-4x}\]
+whose numerator and denominator still vanish if one puts $x=0$. Therefore, when the differentials are taken again, we shall have:
+\[\frac{-2\pi^2e^{2\pi x}+2\pi^2e^{2\pi x}+4\pi^3xe^{2\pi x}}{4e^{2\pi x}+8\pi xe^{2\pi x}+8\pi xe^{2\pi x}
++8\pi^2x^2e^{2\pi x}-4}\]
+\page[790]{762}
+\[\text{or}\qquad\frac{\pi^3xe^{2\pi x}}{e^{2\pi x}+4\pi xe^{2\pi x}+2\pi^2x^2e^{2\pi x}-1}\]
+\[\text{or}\qquad\frac{\pi^3x}{1+4\pi x+2\pi^2x^2-e^{-2\pi x}}\]
+whose numerator and denominator still vanish in the case $x=0$. Wherefore let the differentials be taken again:
+\[\frac{\pi^3}{4\pi+4\pi^2x+2\pi e^{-2\pi x}}\]
+and this fraction on putting $x=0$ passes into $\dfrac{\pi^2}6$, as before.
+
+\exq{EXAMPLE III.}{With $e$ and $\pi$ keeping the same values, let the value\\ of this expression be sought in the case $x=0$:\\[3pt]
+$\dfrac\pi{4x}-\dfrac\pi{2x(e^{\pi x}+1)}$.}
+
+This expression is transformed into this: $\dfrac{\pi e^{\pi x}-\pi}{4xe^{\pi x}+4x}$, whose numerator and denominator vanish in the case
+$x=0$. Let, then, $x=\omega$ be put; and since
+\[e^{\pi\omega}=1+\pi\omega+\tfrac12\pi^2\omega^2+\tfrac16\pi^3\omega^3+\etc,\]
+the proposed formula is transformed into this:
+\[\frac{\pi^2\omega+\frac12\pi^3\omega^2+\frac16\pi^4\omega^3+\etc}{8\omega+4\pi\omega^2+2\pi^2\omega^3+\etc}\]
+which, on putting $\omega$ infinitely small, at once gives $\frac18\pi^2$, which is the value sought of the proposed expression in the case
+$x=0$. And the proposed expression $\dfrac\pi{4x}-\dfrac\pi{2x(e^{\pi x}+1)}$ exhibits the sum \page[791]{763}of this series,
+$\dfrac1{1+x^2}+\dfrac1{9+x^2}+\dfrac1{25+x^2}+\dfrac1{49+x^2}+\etc$, whose sum on putting $x=0$ certainly becomes $=\frac18\pi^2$.
+
+\exq{EXAMPLE IV.}{Let the value of this expression $\dfrac1{2x^2}-\dfrac\pi{2x\tang\pi x}$ be sought\\ in the case $x=0$.}
+
+This proposed formula, $\dfrac1{2x^2}-\dfrac\pi{2x\tang\pi x}$, expresses the sum of this infinite series
+\[\frac1{1-x^2}+\frac1{4-x^2}+\frac1{9-x^2}+\frac1{16-x^2}+\etc\]
+If, then, one puts $x=0$, the sum of the series $1+\frac14+\frac19+\frac1{16}+\etc$ must come out, which is $=\frac16\pi^2$. Since
+$\tang\pi x=\dfrac{\sin\pi x}{\cos\pi x}$, the proposed expression will take this form:
+$\dfrac1{2x^2}-\dfrac{\pi\cos\pi x}{2x\sin\pi x}=\dfrac{\sin\pi x-\pi x\cs\pi x}{2x^2\sin\pi x}$, whose numerator and denominator vanish
+on putting $x=0$. Let, then, $x=\omega$ be put; and since
+\begin{align*}\sin\pi x&=\pi\omega-\tfrac16\pi^3\omega^3+\etc\\ \cos\pi x&=1-\tfrac12\pi^2\omega^2+\etc,\end{align*}
+the proposed expression will become:
+\[\frac{\pi\omega-\frac16\pi^3\omega^3+\etc-\pi\omega+\frac12\pi^3\omega^3-\etc}{2\pi\omega^3-\frac13\pi^3\omega^5+\etc}
+=\frac{\frac13\pi^3\omega^3-\etc}{2\pi\omega^3-\etc}\]
+which, because $\omega$ is infinitely small, gives $\frac16\pi^2$.
+
+\page[792]{764}\exq{EXAMPLE V.}{Since the sum of this infinite series is\\[3pt]
+$\dfrac1{1-x^2}+\dfrac1{9-x^2}+\dfrac1{25-x^2}+\dfrac1{49-x^2}+\etc=\dfrac{\pi\sin\frac12\pi x}{4x\cs\frac12\pi x}$,\\[3pt]
+to find its sum if $x=0$.}
+
+Since $\sin\frac12\pi x=\frac12\pi x-\frac1{48}\pi^3x^3+\etc$ and $\cos\frac12\pi x=1-\frac18\pi^2x^2+\etc$, the proposed expression will
+be
+\[=\frac{\frac12\pi^2x-\frac1{48}\pi^4x^3+\etc}{4x-\frac12\pi^2x^3+\etc}=\frac{\frac12\pi^2-\frac1{48}\pi^4x^2+\etc}{4-\frac12\pi^2x^2
++\etc}\]
+in which, if one makes $x=0$, the value will manifestly be $=\frac18\pi^2$, which has been demonstrated above in several ways to be the sum
+of the series $1+\frac19+\frac1{25}+\frac1{49}+\etc$ But if for $x$ any even number whatever is taken, the sum of the proposed series is
+always $=0$.
+
+366. In these series which we have treated in the last two examples, and in others containing the variable letter $x$, values can be given
+to $x$ of such a kind that some terms grow without limit, in which cases indeed the sum of the whole series will become infinite. Thus in
+the series:
+\[\frac1{1-x^2}+\frac1{4-x^2}+\frac1{9-x^2}+\frac1{16-x^2}+\etc,\]
+if any integer is put for $x$, one term always becomes infinite because its denominator vanishes; and for this reason the sum of the
+series itself will turn out infinite. But if this infinite term is taken out of the series, \page[793]{765}then the remaining sum will
+without doubt be finite, and it will be expressed by the former infinite sum diminished by this infinite term, in this way:
+$\infty-\infty$. What determinate value it will have, then, can be found in the way set out here; which will be seen more clearly from the
+examples added.
+
+\exq{EXAMPLE I.}{To find the sum of the series\\[3pt] $\dfrac1{1-x^2}+\dfrac1{4-x^2}+\dfrac1{9-x^2}+\dfrac1{16-x^2}+\etc$\\[3pt] in the
+case $x=1$, with the first term taken away, which\\ in this case is increased to infinity.}
+
+Since in general the sum is $=\dfrac1{2x^2}-\dfrac\pi{2x\tang\pi x}$, the sum sought will be
+$=\dfrac1{2x^2}-\dfrac\pi{2x\tang\pi x}-\dfrac1{1-x^2}$ on putting $x=1$. Let $x=1+\omega$, and we shall have for the sum sought
+$\dfrac1{2(1+2\omega+\omega^2)}-\dfrac\pi{2(1+\omega)\tang(\pi+\omega\pi)}+\dfrac1{2\omega+\omega^2}$. But
+$\tang(\pi+\omega\pi)=\tang\omega\pi=\pi\omega+\frac13\pi^3\omega^3+\etc$ Whence, since the first term $\dfrac1{2x^2}$ has the determinate
+value $\frac12$ on putting $x=1$, only the two remaining terms are to be considered, which will be
+\[\frac1{\omega(2+\omega)}-\frac\pi{2\omega(1+\omega)(\pi+\frac13\pi^3\omega^2)}
+=\frac1{\omega(2+\omega)}-\frac1{\omega(2+2\omega)(1+\frac13\pi^2\omega^2)}\]
+provided $\omega$ is infinitely small, in which case the term \page[794]{766}$\frac13\pi^2\omega^2$ can also be neglected. And there
+will result $\dfrac\omega{\omega(2+\omega)(2+2\omega)}=\frac14$ on putting $\omega=0$; and so $\frac12+\frac14=\frac34$ is the sum of the
+series $\frac13+\frac18+\frac1{15}+\frac1{24}+\etc$, as is known from elsewhere.
+
+\exq{EXAMPLE II.}{To find the sum of the series\\[3pt] $\dfrac1{1-x^2}+\dfrac1{4-x^2}+\dfrac1{9-x^2}+\dfrac1{16-x^2}+\etc$\\[3pt] in the
+case where any integer $n$ is put for $x$,\\ and that term $\dfrac1{n^2-x^2}$, which becomes infinite,\\ is taken out of the series.}
+
+This sum, then, which is sought, will be expressed thus, $\dfrac1{2x^2}-\dfrac\pi{2x\tang\pi x}-\dfrac1{n^2-x^2}$, if one sets $x=n$; in
+which case the first term $\dfrac1{2x^2}$ passes into $\dfrac1{2n^2}$, while the two remaining both become infinite. Let, then,
+$x=n+\omega$ be put; and since $\tang(\pi n+\pi\omega)=\tang\pi\omega=\pi\omega$, $\omega$ being put infinitely small, we shall have for
+the sum sought:
+\[\frac1{2n^2}-\frac\pi{2(n+\omega)\pi\omega}+\frac1{2n\omega+\omega^2}\qquad\text{or}\]
+\[\frac1{2n^2}-\frac1{\omega(2n+2\omega)}+\frac1{\omega(2n+\omega)}=\frac1{2n^2}+\frac1{(2n+2\omega)(2n+\omega)}\]
+whence, if one makes $\omega=0$, the sum sought will come out $=\dfrac1{2n^2}+\dfrac1{4n^2}=\dfrac3{4n^2}$. Consequently we shall have
+$\dfrac3{4n^2}=$
+\page[795]{767}
+\begin{multline*}\frac1{1-n^2}+\frac1{4-n^2}+\frac1{9-n^2}+\cdots+\frac1{(n-1)^2-n^2}\\
++\frac1{(n+1)^2-n^2}+\frac1{(n+2)^2-n^2}+\etc\end{multline*}
+without end; or the sum of this infinite series will be:
+\begin{multline*}\frac1{(n+1)^2-n^2}+\frac1{(n+2)^2-n^2}+\frac1{(n+3)^2-n^2}+\etc\\
+=\frac3{4n^2}+\frac1{n^2-1}+\frac1{n^2-4}+\frac1{n^2-9}+\cdots+\frac1{n^2-(n-1)^2}.\end{multline*}
+
+\exq{EXAMPLE III.}{To find the sum of this series\\[3pt] $\dfrac1{1-x^2}+\dfrac1{9-x^2}+\dfrac1{25-x^2}+\dfrac1{49-x^2}+\etc$\\[3pt]
+if one puts $x=1$ and the first term $\dfrac1{1-x^2}$,\\ which in this case becomes infinite, is taken away.}
+
+Since the sum of this series is in general $=\dfrac{\pi\sin\frac12\pi x}{4x\cos\frac12\pi x}$, the sum sought will be
+$=\dfrac{\pi\sin\frac12\pi x}{4x\cos\frac12\pi x}-\dfrac1{1-x^2}$ if one puts $x=1$. But since each term becomes infinite, let
+$x=1-\omega$ be put; and since $\sin(\frac12\pi-\frac12\pi\omega)=\cos\frac12\pi\omega=1-\frac18\pi^2\omega^2$ and
+$\cos(\frac12\pi-\frac12\pi\omega)=\sin\frac12\pi\omega=\frac12\pi\omega$, because $\omega$ is infinitely small, we shall have this
+expression:
+\[\frac{\pi(1-\frac18\pi^2\omega^2)}{4(1-\omega)\frac12\pi\omega}-\frac1{2\omega-\omega^2}
+=\frac1{\omega(2-2\omega)}-\frac1{\omega(2-\omega)}\]
+which becomes $=\frac14$ on putting $\omega=0$; and therefore
+\[\frac14=\frac18+\frac1{24}+\frac1{48}+\frac1{80}+\frac1{120}+\etc\]
+
+\page[796]{768}\exq{EXAMPLE IV.}{To find the sum of this series:\\[3pt]
+$\dfrac1{1-x^2}+\dfrac1{9-x^2}+\dfrac1{25-x^2}+\dfrac1{49-x^2}+\etc$\\[3pt] if for $x$ any odd integer $2n-1$ is put,\\
+and that term $\dfrac1{(2n-1)^2-x^2}$, which in this case\\ becomes infinite, is removed.}
+
+The sum which is sought will therefore be $=\dfrac{\pi\sin\frac12\pi x}{4x\cos\frac12\pi x}-\dfrac1{(2n-1)^2-x^2}$, putting $x=2n-1$. Let
+us set, then, $x=2n-1-\omega$, $\omega$ being infinitely small, and we shall get
+$\sin\frac12\pi x=\sin\Bigl(\dfrac{2n-1}2\pi-\frac12\pi\omega\Bigr)=\pm\cos\frac12\pi\omega$, where the upper sign holds if $n$ is an odd
+number, the lower if it is even. In the same way we shall have
+$\cos\frac12\pi x=\cos\Bigl(\dfrac{2n-1}2\pi-\frac12\pi\omega\Bigr)=\pm\sin\frac12\pi\omega$; and so, whether $n$ is even or odd, we shall
+have $\dfrac{\sin\frac12\pi x}{\cos\frac12\pi x}=\dfrac1{\tang\frac12\pi\omega}=\dfrac1{\frac12\pi\omega}$. Hence the sum sought will be
+expressed thus:
+\[\frac1{2\omega(2n-1-\omega)}-\frac1{\omega[2(2n-1)-\omega]},\]
+and it will therefore be $=\dfrac1{4(2n-1)^2}$. Thus, if $n=2$, we shall have
+\[\frac1{36}=-\frac18+\frac1{16}+\frac1{40}+\frac1{72}+\frac1{112}+\etc,\]
+the truth of which summation is known from elsewhere.
+\page[797]{769}\chap{CHAPTER XVI.}{ON THE DIFFERENTIATION OF INEXPLICABLE FUNCTIONS.}
+
+\begin{center}367.\end{center}
+
+\noindent I here call inexplicable functions those which can be explained neither by determinate expressions nor by the roots of
+equations; so that not only are they not algebraic, but also it is mostly uncertain to what kind of transcendental quantities they
+belong. An inexplicable function of this kind is $1+\frac12+\frac13+\cdots+\dfrac1x$, which certainly depends on $x$, but unless $x$ is an
+integer can in no way be explained. In the same way this expression, $1\cdot2\cdot3\cdot4\cdots x$, will be an inexplicable function of
+$x$, since, if $x$ is any number whatever, its value can be expressed not only not algebraically, but not even by any definite kind of
+transcendental quantities. In general, therefore, the notion of such inexplicable functions can be derived from series. For let any series
+be proposed,
+\[\ix A1+\ix B2+\ix C3+\ix D4+\cdots+\ix Xx\]
+whose sum, if it cannot be expressed by a finite formula, will give an inexplicable function of $x$, namely
+\[S=A+B+C+D+\cdots+X.\]
+
+\page[798]{770}Similarly, continued products of the terms of series, such as
+\[P=A\,B\,C\,D\cdots X,\]
+will exhibit inexplicable functions of $x$; but these can be brought back to the former form by means of logarithms, for we shall have:
+\[\ln P=\ln A+\ln B+\ln C+\ln D+\cdots+\ln X\]
+
+368. In this chapter, then, I have resolved to explain a method of investigating the differentials of inexplicable functions of this kind.
+Although this argument seems to belong to the first part of this work, where the precepts of the differential calculus were delivered,
+yet, since it requires a fuller knowledge of the doctrine of series, which it has been possible to reach in this second part, we are
+forced to leave the natural order and touch on it in this place. But since this investigation is entirely new and has not yet been
+treated by anyone, we are so far from being able to complete this part of the differential calculus that we shall rather try only to
+sketch its first elements. Besides, I shall propose some questions whose solution requires the differentiation of inexplicable functions
+of this kind, so that at the same time the use of this treatment, which however will without doubt be much fuller in the future, may be
+seen more clearly.
+
+369. To differentiate inexplicable functions of this kind, it is necessary before all else that we investigate their values which they
+take if $x+\omega$ is put for $x$.
+
+\page[799]{771}\begin{center}Let, then,\end{center}
+\[S=\ix A1+\ix B2+\ix C3+\ix D4+\cdots+\ix Xx\]
+and let $\Sigma$ be put for the value of $S$ which it receives if $x+\omega$ is put for $x$; and let $Z$ be the term of the series
+corresponding to the index $x+\omega$. Now, then, let the terms which correspond to the indices $x+1$, $x+2$, $x+3$, $\etc$ be denoted by
+$X^{\mathrm I}$, $X^{\mathrm{II}}$, $X^{\mathrm{III}}$, $X^{\mathrm{IV}}$, $\etc$,\note{Euler writes $X'$, $X''$, $X'''$, $X''''$ or
+$X^{\mathrm{IV}}$, and so for $Z$, $S$, $\Sigma$; the Roman indices are used here, as in part~01.} and that which belongs to the infinite
+index $x+\infty$ by $X^{\nf}$. And in the same way let the terms belonging to the indices $x+\omega+1$, $x+\omega+2$, $x+\omega+3$,
+$\etc$ be denoted by $Z^{\mathrm I}$, $Z^{\mathrm{II}}$, $Z^{\mathrm{III}}$, $\etc$, and let $Z^{\nf}$ be the term corresponding to the
+index $x+\omega+\infty$. These things being supposed, we shall have
+\begin{align*}S^{\mathrm I}&=S+X^{\mathrm I}\\ S^{\mathrm{II}}&=S+X^{\mathrm I}+X^{\mathrm{II}}\\
+S^{\mathrm{III}}&=S+X^{\mathrm I}+X^{\mathrm{II}}+X^{\mathrm{III}}\\ &\qquad\etc\\
+S^{\nf}&=S+X^{\mathrm I}+X^{\mathrm{II}}+X^{\mathrm{III}}+\cdots+X^{\nf}\end{align*}
+In the same way, since $\Sigma$ too is increased successively by the terms $Z^{\mathrm I}$, $Z^{\mathrm{II}}$, $\etc$, we shall have
+\begin{align*}\Sigma^{\mathrm I}&=\Sigma+Z^{\mathrm I}\\ \Sigma^{\mathrm{II}}&=\Sigma+Z^{\mathrm I}+Z^{\mathrm{II}}\\
+\Sigma^{\mathrm{III}}&=\Sigma+Z^{\mathrm I}+Z^{\mathrm{II}}+Z^{\mathrm{III}}\\ &\qquad\etc\\
+\Sigma^{\nf}&=\Sigma+Z^{\mathrm I}+Z^{\mathrm{II}}+Z^{\mathrm{III}}+\cdots+Z^{\nf}\end{align*}
+
+370. Now the nature of the series $S$, $S^{\mathrm I}$, $S^{\mathrm{II}}$, $S^{\mathrm{III}}$, $\etc$ must be weighed, what it will be
+like if it is continued without end:
+\page[800]{772}if at infinity it merges with an arithmetic progression, which happens if the terms of the series $X$, $X^{\mathrm I}$,
+$X^{\mathrm{II}}$, $X^{\mathrm{III}}$, $\etc$ converge at infinity to equality, so that the differences of the series $S$,
+$S^{\mathrm I}$, $S^{\mathrm{II}}$, $\etc$ at last become equal, then in this case the quantities $S^{\nf}$, $S^{\nfp1}$, $S^{\nfp2}$,
+$\etc$ will be in arithmetic progression; and since $\Sigma^{\nf}=S^{\nfp\omega}$, because
+$S^{\nfp\omega}=S^{\nf}+\omega(S^{\nfp1}-S^{\nf})=\omega S^{\nfp1}+(1-\omega)S^{\nf}$, we shall have
+$\Sigma^{\nf}=\omega S^{\nfp1}+(1-\omega)S^{\nf}$. But $S^{\nfp1}=S^{\nf}+X^{\nfp1}$, whence we get
+$\Sigma^{\nf}=S^{\nf}+\omega X^{\nfp1}$, from which this equation will be obtained:
+\begin{gather*}\Sigma+Z^{\mathrm I}+Z^{\mathrm{II}}+Z^{\mathrm{III}}+\cdots+Z^{\nf}=\\
+S+X^{\mathrm I}+X^{\mathrm{II}}+X^{\mathrm{III}}+\cdots+X^{\nf}+\omega X^{\nfp1}\end{gather*}
+from which the value sought, $\Sigma$, is determined, which the function $S$ takes when $x+\omega$ is substituted in it in place of $x$;
+and we shall have
+\begin{align*}\Sigma=S+\omega X^{\nfp1}&+X^{\mathrm I}+X^{\mathrm{II}}+X^{\mathrm{III}}+\etc\text{ without end}\\
+&-Z^{\mathrm I}-Z^{\mathrm{II}}-Z^{\mathrm{III}}-\etc\text{ without end}\end{align*}
+Therefore, if the infinitesimal terms of the series $A$, $B$, $C$, $D$, $\etc$ vanish, the term $\omega X^{\nfp1}$ vanishes and can be
+left out.
+
+371. The value of $\Sigma$, therefore, is expressed by a new infinite series, which can be exhibited if the general term of the series
+$A+B+C+\etc$ is had, from which the values of the terms $Z^{\mathrm I}$, $Z^{\mathrm{II}}$, $Z^{\mathrm{III}}$, $\etc$ can be
+determined. Putting, then, $\omega$ infinitely small, since $\Sigma-S$ is the differential of the function $S$, this differential $dS$
+will be expressed by an infinite series. And if not even the higher powers of \page[801]{773}$\omega$ are neglected, the complete
+differential of this inexplicable function $S$ will be had; and in order that its nature may be put more clearly before the eyes, we shall
+illustrate this business by the following examples.
+
+\exq{EXAMPLE I.}{To find the differential of this inexplicable function\\[3pt] $S=1+\frac12+\frac13+\frac14+\cdots+\dfrac1x$.}
+
+Since the general term $X$ of this series is $=\dfrac1x$, and therefore
+\[\begin{array}{c|c}
+X^{\mathrm I}=\dfrac1{x+1}\quad&\quad Z^{\mathrm I}=\dfrac1{x+1+\omega}\\[10pt]
+X^{\mathrm{II}}=\dfrac1{x+2}\quad&\quad Z^{\mathrm{II}}=\dfrac1{x+2+\omega}\\[10pt]
+X^{\mathrm{III}}=\dfrac1{x+3}\quad&\quad Z^{\mathrm{III}}=\dfrac1{x+3+\omega}\\[6pt]
+\etc&\etc\end{array}\]
+because $X^{\nfp1}=\dfrac1{x+\infty+1}=0$, if in place of $x$ one puts $x+\omega$, the function $S$ will pass into $\Sigma$, so that
+\begin{align*}\Sigma=S&+\frac1{x+1}+\frac1{x+2}+\frac1{x+3}+\etc\\ &-\frac1{x+1+\omega}-\frac1{x+2+\omega}-\frac1{x+3+\omega}-\etc
+\end{align*}
+or, gathering these terms two by two into one, we shall have
+\[\Sigma=S+\frac\omega{(x+1)(x+1+\omega)}+\frac\omega{(x+2)(x+2+\omega)}+\frac\omega{(x+3)(x+3+\omega)}+\etc\]
+\page[802]{774}\begin{center}or, since\end{center}
+\begin{align*}\frac1{x+1+\omega}&=\frac1{x+1}-\frac\omega{(x+1)^2}+\frac{\omega^2}{(x+1)^3}-\frac{\omega^3}{(x+1)^4}+\etc\\
+\frac1{x+2+\omega}&=\frac1{x+2}-\frac\omega{(x+2)^2}+\frac{\omega^2}{(x+2)^3}-\frac{\omega^3}{(x+2)^4}+\etc\\ &\qquad\etc\end{align*}
+we shall have, the series being arranged according to the powers of $\omega$,
+\begin{align*}\Sigma=S&+\omega\,\Bigl(\frac1{(x+1)^2}+\frac1{(x+2)^2}+\frac1{(x+3)^2}+\frac1{(x+4)^2}+\etc\Bigr)\\
+&-\omega^2\Bigl(\frac1{(x+1)^3}+\frac1{(x+2)^3}+\frac1{(x+3)^3}+\frac1{(x+4)^3}+\etc\Bigr)\\
+&+\omega^3\Bigl(\frac1{(x+1)^4}+\frac1{(x+2)^4}+\frac1{(x+3)^4}+\frac1{(x+4)^4}+\etc\Bigr)\\
+&-\omega^4\Bigl(\frac1{(x+1)^5}+\frac1{(x+2)^5}+\frac1{(x+3)^5}+\frac1{(x+4)^5}+\etc\Bigr)\\ &\qquad\etc\end{align*}
+Putting, then, $dx$ for $\omega$, we shall obtain the complete differential of the proposed function $S$:
+\begin{align*}dS=\ &dx\,\Bigl(\frac1{(x+1)^2}+\frac1{(x+2)^2}+\frac1{(x+3)^2}+\frac1{(x+4)^2}+\etc\Bigr)\\
+-\,&dx^2\Bigl(\frac1{(x+1)^3}+\frac1{(x+2)^3}+\frac1{(x+3)^3}+\frac1{(x+4)^3}+\etc\Bigr)\\
++\,&dx^3\Bigl(\frac1{(x+1)^4}+\frac1{(x+2)^4}+\frac1{(x+3)^4}+\frac1{(x+4)^4}+\etc\Bigr)\\
+-\,&dx^4\Bigl(\frac1{(x+1)^5}+\frac1{(x+2)^5}+\frac1{(x+3)^5}+\frac1{(x+4)^5}+\etc\Bigr)\\ &\qquad\etc\end{align*}
+
+\page[803]{775}\exq{EXAMPLE II.}{To find the differential of this inexplicable function $S$:\\[3pt]
+$S=1+\dfrac13+\dfrac15+\dfrac17+\cdots+\dfrac1{2x-1}$.}
+
+Since the general term of this series is $X=\dfrac1{2x-1}$, we shall have:
+\[\begin{array}{c|c}
+X^{\mathrm I}=\dfrac1{2x+1}\quad&\quad Z^{\mathrm I}=\dfrac1{2x+1+2\omega}\\[10pt]
+X^{\mathrm{II}}=\dfrac1{2x+3}\quad&\quad Z^{\mathrm{II}}=\dfrac1{2x+3+2\omega}\\[10pt]
+X^{\mathrm{III}}=\dfrac1{2x+5}\quad&\quad Z^{\mathrm{III}}=\dfrac1{2x+5+2\omega}\\[6pt]
+\etc&\etc\end{array}\]
+because the infinitesimal terms of this series vanish and are equal, the value of $S$ will come out, if in place of $x$ one puts
+$x+\omega$,
+\begin{align*}\Sigma=S&+\frac1{2x+1}+\frac1{2x+3}+\frac1{2x+5}+\etc\\ &-\frac1{2x+1+2\omega}-\frac1{2x+3+2\omega}-\frac1{2x+5+2\omega}
+-\etc\end{align*}
+\begin{center}or\end{center}
+\[\Sigma=S+\frac{2\omega}{(2x+1)(2x+1+2\omega)}+\frac{2\omega}{(2x+3)(2x+3+2\omega)}+\etc\]
+But if the single terms are resolved into series according to the dimensions of $\omega$, we shall have:
+\page[804]{776}
+\begin{align*}\Sigma=S&+2\omega\,\Bigl(\frac1{(2x+1)^2}+\frac1{(2x+3)^2}+\frac1{(2x+5)^2}+\etc\Bigr)\\
+&-4\omega^2\Bigl(\frac1{(2x+1)^3}+\frac1{(2x+3)^3}+\frac1{(2x+5)^3}+\etc\Bigr)\\
+&+8\omega^3\Bigl(\frac1{(2x+1)^4}+\frac1{(2x+3)^4}+\frac1{(2x+5)^4}+\etc\Bigr)\\
+&-16\omega^4\Bigl(\frac1{(2x+1)^5}+\frac1{(2x+3)^5}+\frac1{(2x+5)^5}+\etc\Bigr)\\ &\qquad\etc\end{align*}
+Let $dx$ now be put for $\omega$, and the complete differential of the proposed inexplicable function $S$ will come out:
+\begin{align*}dS=\ &2dx\,\Bigl(\frac1{(2x+1)^2}+\frac1{(2x+3)^2}+\frac1{(2x+5)^2}+\etc\Bigr)\\
+-\,&4dx^2\Bigl(\frac1{(2x+1)^3}+\frac1{(2x+3)^3}+\frac1{(2x+5)^3}+\etc\Bigr)\\
++\,&8dx^3\Bigl(\frac1{(2x+1)^4}+\frac1{(2x+3)^4}+\frac1{(2x+5)^4}+\etc\Bigr)\\
+-\,&16dx^4\Bigl(\frac1{(2x+1)^5}+\frac1{(2x+3)^5}+\frac1{(2x+5)^5}+\etc\Bigr)\\ &\qquad\etc\end{align*}
+
+\page[805]{777}\exq{EXAMPLE III.}{To find the complete differential of this inexplicable function $S$:\\[3pt]
+$S=1+\dfrac1{2^n}+\dfrac1{3^n}+\dfrac1{4^n}+\cdots+\dfrac1{x^n}$.}
+
+Since the general term of this series is $=\dfrac1{x^n}$, the infinitesimal terms will be vanishing and equal to one another. And hence,
+because
+\[\begin{array}{c|c}
+X^{\mathrm I}=\dfrac1{(x+1)^n}\quad&\quad Z^{\mathrm I}=\dfrac1{(x+1+\omega)^n}\\[10pt]
+X^{\mathrm{II}}=\dfrac1{(x+2)^n}\quad&\quad Z^{\mathrm{II}}=\dfrac1{(x+2+\omega)^n}\\[10pt]
+X^{\mathrm{III}}=\dfrac1{(x+3)^n}\quad&\quad Z^{\mathrm{III}}=\dfrac1{(x+3+\omega)^n}\\[6pt]
+\etc&\etc\end{array}\]
+\begin{center}we shall have:\end{center}
+\begin{align*}X^{\mathrm I}-Z^{\mathrm I}&=\frac{n\omega}{(x+1)^{n+1}}-\frac{n(n+1)\omega^2}{2(x+1)^{n+2}}
++\frac{n(n+1)(n+2)\omega^3}{6(x+1)^{n+3}}-\etc\\
+X^{\mathrm{II}}-Z^{\mathrm{II}}&=\frac{n\omega}{(x+2)^{n+1}}-\frac{n(n+1)\omega^2}{2(x+2)^{n+2}}
++\frac{n(n+1)(n+2)\omega^3}{6(x+2)^{n+3}}-\etc\\ &\qquad\etc\end{align*}
+\begin{center}from which is found:\end{center}
+\begin{align*}\Sigma-S=\quad&n\omega\,\Bigl(\frac1{(x+1)^{n+1}}+\frac1{(x+2)^{n+1}}+\frac1{(x+3)^{n+1}}+\etc\Bigr)\\
+-\,&\frac{n(n+1)}{1\cdot2}\omega^2\Bigl(\frac1{(x+1)^{n+2}}+\frac1{(x+2)^{n+2}}+\frac1{(x+3)^{n+2}}+\etc\Bigr)\\
++\,&\frac{n(n+1)(n+2)}{1\cdot2\cdot3}\omega^3\Bigl(\frac1{(x+1)^{n+3}}+\frac1{(x+2)^{n+3}}+\frac1{(x+3)^{n+3}}+\etc\Bigr)\\
+&\qquad\etc\end{align*}
+\page[806]{778}Therefore, putting $\omega=dx$, the complete differential sought of the function $S$ will come out:
+\begin{align*}dS=+\,&n\,dx\,\Bigl(\frac1{(x+1)^{n+1}}+\frac1{(x+2)^{n+1}}+\frac1{(x+3)^{n+1}}+\etc\Bigr)\\
+-\,&\frac{n(n+1)}{1\cdot2}dx^2\Bigl(\frac1{(x+1)^{n+2}}+\frac1{(x+2)^{n+2}}+\frac1{(x+3)^{n+2}}+\etc\Bigr)\\
++\,&\frac{n(n+1)(n+2)}{1\cdot2\cdot3}dx^3\Bigl(\frac1{(x+1)^{n+3}}+\frac1{(x+2)^{n+3}}+\frac1{(x+3)^{n+3}}+\etc\Bigr)\\
+&\qquad\etc\end{align*}
+
+372. From these things the sums of these series can also be interpolated, or the values of the summatory terms exhibited, when the number
+of terms is not an integer. For if one puts $x=0$, we shall also have $S=0$, and $\Sigma$ will express the sum of as many terms as the
+number $\omega$ contains units, even though this number $\omega$ is not an integer. Thus in the first example, if one puts
+\[\Sigma=1+\frac12+\frac13+\cdots+\frac1\omega\]
+\begin{center}we shall have:\end{center}
+\[\Sigma=\frac\omega{1(1+\omega)}+\frac\omega{2(2+\omega)}+\frac\omega{3(3+\omega)}+\frac\omega{4(4+\omega)}+\etc\]
+\begin{center}or\end{center}
+\begin{align*}\Sigma=\ &\omega\,\Bigl(1+\frac14+\frac19+\frac1{16}+\frac1{25}+\etc\Bigr)\\
+-\,&\omega^2\Bigl(1+\frac1{2^3}+\frac1{3^3}+\frac1{4^3}+\frac1{5^3}+\etc\Bigr)\\
++\,&\omega^3\Bigl(1+\frac1{2^4}+\frac1{3^4}+\frac1{4^4}+\frac1{5^4}+\etc\Bigr)\\ &\qquad\etc\end{align*}
+\page[807]{779}\begin{center}But in the third example we shall have:\end{center}
+\[\Sigma=1+\frac1{2^n}+\frac1{3^n}+\frac1{4^n}+\cdots+\frac1{\omega^n}.\]
+And the value of $\Sigma$, whether $\omega$ is an integer or a fraction, will be expressed by series in the following way:
+\begin{align*}\Sigma=\quad&n\omega\,\Bigl(1+\frac1{2^{n+1}}+\frac1{3^{n+1}}+\frac1{4^{n+1}}+\etc\Bigr)\\
+-\,&\frac{n(n+1)}{1\cdot2}\omega^2\Bigl(1+\frac1{2^{n+2}}+\frac1{3^{n+2}}+\frac1{4^{n+2}}+\etc\Bigr)\\
++\,&\frac{n(n+1)(n+2)}{1\cdot2\cdot3}\omega^3\Bigl(1+\frac1{2^{n+3}}+\frac1{3^{n+3}}+\frac1{4^{n+3}}+\etc\Bigr)\\
+&\qquad\etc\end{align*}
+
+373. These same things can also be adapted to the general series; for since
+\[S=\ix A1+\ix B2+\ix C3+\ix D4+\cdots+\ix Xx\]
+and, on putting $x+\omega$ in place of $x$, $X$ passes into $Z$ and $S$ into $\Sigma$, we shall have:
+\[Z=X+\frac{\omega\,dX}{dx}+\frac{\omega^2d^2X}{1\cdot2dx^2}+\frac{\omega^3d^3X}{1\cdot2\cdot3dx^3}+\etc\]
+and because in the same way $Z^{\mathrm I}$, $Z^{\mathrm{II}}$, $Z^{\mathrm{III}}$, $\etc$ are expressed by $X^{\mathrm I}$,
+$X^{\mathrm{II}}$, $X^{\mathrm{III}}$, $\etc$, we shall have:
+\begin{align*}\Sigma=S+\omega X^{\nfp1}&-\frac\omega{dx}\,d\,[X^{\mathrm I}+X^{\mathrm{II}}+X^{\mathrm{III}}+X^{\mathrm{IV}}+\etc]\\
+&-\frac{\omega^2}{1\cdot2dx^2}\,d^2[X^{\mathrm I}+X^{\mathrm{II}}+X^{\mathrm{III}}+X^{\mathrm{IV}}+\etc]\\
+&-\frac{\omega^3}{1\cdot2\cdot3dx^3}\,d^3[X^{\mathrm I}+X^{\mathrm{II}}+X^{\mathrm{III}}+X^{\mathrm{IV}}+\etc]\\ &\qquad\etc\end{align*}
+\page[808]{780}and unless $X^{\nfp1}$ is $=0$, it can be expressed in this way, so that the consideration of the infinite is removed:
+\[X^{\nfp1}=X^{\mathrm I}+(X^{\mathrm{II}}-X^{\mathrm I})+(X^{\mathrm{III}}-X^{\mathrm{II}})+(X^{\mathrm{IV}}-X^{\mathrm{III}})+\etc\]
+\begin{center}and therefore we shall have:\end{center}
+\begin{align*}\Sigma=S+\omega X^{\mathrm I}&+\omega[(X^{\mathrm{II}}-X^{\mathrm I})+(X^{\mathrm{III}}-X^{\mathrm{II}})
++(X^{\mathrm{IV}}-X^{\mathrm{III}})+\etc]\\
+&-\frac\omega{dx}\,d\,[X^{\mathrm I}+X^{\mathrm{II}}+X^{\mathrm{III}}+X^{\mathrm{IV}}+X^{\mathrm V}+\etc]\\
+&-\frac{\omega^2}{2dx^2}\,d^2[X^{\mathrm I}+X^{\mathrm{II}}+X^{\mathrm{III}}+X^{\mathrm{IV}}+\etc]\\
+&-\frac{\omega^3}{6dx^3}\,d^3[X^{\mathrm I}+X^{\mathrm{II}}+X^{\mathrm{III}}+X^{\mathrm{IV}}+\etc]\\ &\qquad\etc\end{align*}
+If, then, one puts $\omega=dx$, the complete differential of $S=A+B+C+\cdots+X$ will arise, expressed thus:
+\begin{align*}dS=X^{\mathrm I}dx&+dx\,[(X^{\mathrm{II}}-X^{\mathrm I})+(X^{\mathrm{III}}-X^{\mathrm{II}})
++(X^{\mathrm{IV}}-X^{\mathrm{III}})+\etc]\\
+&-d\,[X^{\mathrm I}+X^{\mathrm{II}}+X^{\mathrm{III}}+X^{\mathrm{IV}}+\etc]\\
+&-\tfrac12d^2[X^{\mathrm I}+X^{\mathrm{II}}+X^{\mathrm{III}}+X^{\mathrm{IV}}+\etc]\\
+&-\tfrac16d^3[X^{\mathrm I}+X^{\mathrm{II}}+X^{\mathrm{III}}+X^{\mathrm{IV}}+\etc]\\ &\qquad\etc\end{align*}
+
+374. Let us suppose $x=0$; we shall get $X^{\mathrm I}=A$, $X^{\mathrm{II}}=B$, $\etc$, and so $X^{\mathrm I}+X^{\mathrm{II}}
++X^{\mathrm{III}}+\etc$ will be the infinite series whose general term is $=X$. Next, let series be formed from these general terms:
+\[\frac{dX}{dx};\quad\frac{d^2X}{2dx^2};\quad\frac{d^3X}{6dx^3};\quad\frac{d^4X}{24dx^4};\quad\etc\]
+\page[809]{781}and let the sums of these series, continued without end, be:\note{Euler's sign $\int.\,X$ here denotes the sum of the
+infinite series whose general term is $X$; it is kept as $\int X$.}
+\begin{align*}\textstyle\int X&=\mathfrak A\\ \textstyle\int\dfrac{dX}{dx}&=\mathfrak B\\
+\textstyle\int\dfrac{d^2X}{2dx^2}&=\mathfrak C\\ \textstyle\int\dfrac{d^3X}{6dx^3}&=\mathfrak D\quad\etc\end{align*}
+and because, on putting $x=0$, we also get $S=0$, $\Sigma$ will be the sum of the series $A+B+C+D+\cdots+Z$ containing $\omega$ terms;
+for $Z$ is the term of index $\omega$, whether $\omega$ is an integer or a fraction. Therefore we shall have
+\begin{align*}\Sigma=\ &\omega A+\omega[(B-A)+(C-B)+(D-C)+\etc]\\
+&-\omega\mathfrak B-\omega^2\mathfrak C-\omega^3\mathfrak D-\omega^4\mathfrak E-\etc\end{align*}
+where the first series can be passed over if the terms of the proposed series at last vanish.
+
+375. Let us now write $x$ in place of $\omega$, and $\Sigma$ will pass into $S$, so that
+\[S=\ix A1+\ix B2+\ix C3+\ix D4+\cdots+\ix Xx\]
+and the same value of $S$ will now be expressed by an infinite series in this way:
+\begin{align*}S=\ &Ax+x[(B-A)+(C-B)+(D-C)+\etc]\\
+&-\mathfrak Bx-\mathfrak Cx^2-\mathfrak Dx^3-\mathfrak Ex^4-\mathfrak Fx^5-\etc\end{align*}
+and since its value is expressed equally distinctly whether $x$ is an integer or a fraction, the differentials of $S$ of every order can
+easily be exhibited from it:
+\page[810]{782}
+\begin{align*}\frac{dS}{dx}=\ &A+(B-A)+(C-B)+(D-C)+\etc\\ &-\mathfrak B-2\mathfrak Cx-3\mathfrak Dx^2-4\mathfrak Ex^3-\etc\\
+\frac{d^2S}{2dx^2}=\ &-\mathfrak C-3\mathfrak Dx-6\mathfrak Ex^2-10\mathfrak Fx^3-\etc\\
+\frac{d^3S}{6dx^3}=\ &-\mathfrak D-4\mathfrak Ex-10\mathfrak Fx^2-20\mathfrak Gx^3-\etc\\
+\frac{d^4S}{24dx^4}=\ &-\mathfrak E-5\mathfrak Fx-15\mathfrak Gx^2-\etc\end{align*}
+Therefore, since the complete differential is
+\[=dS+\tfrac12d^2S+\tfrac16d^3S+\tfrac1{24}d^4S+\etc,\]
+the complete differential of the proposed function $S$ will be:
+\begin{align*}dS=\ &A\,dx+(B-A)dx+(C-B)dx+(D-C)dx+\etc\\
+&-\mathfrak B\,dx-\mathfrak C(2x\,dx+dx^2)-\mathfrak D(3x^2dx+3x\,dx^2+dx^3)\\
+&-\mathfrak E(4x^3dx+6x^2dx^2+4x\,dx^3+dx^4)-\etc\end{align*}
+
+376. In this way, therefore, the differential of any inexplicable function $S$ can be assigned, if the infinitesimal terms of the series
+$A+B+C+D+\etc$ either vanish or are equal to one another. For if its infinitesimal terms are not $=0$, then the sum of the series
+$\mathfrak B$, which is formed from the general term $\dfrac{dX}{dx}$, will become infinite; but joined with the series
+$A+(B-A)+(C-B)+(D-C)+\etc$ it will make up a finite sum. But it can happen that the terms of the series $A+B+C+D+\etc$ increase to infinity
+in such a way that not only the sum of the series $\mathfrak B$ but also that of the series $\mathfrak C$ becomes infinitely great; in
+which case it is not enough to have added \page[811]{783}the series $A+(B-A)+(C-B)+\etc$: but since in this case the infinitesimal values
+considered in § 370, namely $S^{\nf}$, $S^{\nfp1}$, $S^{\nfp2}$, are no longer in arithmetic progression, as we had assumed, account will
+have to be taken of the ratio of this progression. As, therefore, we assumed the first differences of these terms to be equal, so we shall
+extend the method further if we set the second, or the third, or further differences of these values at last constant.
+
+377. Keeping, then, the same reasoning which we used in § 369, let us suppose that the second differences of the said values are at last
+constant:
+\[\begin{array}{ll}&S^{\nf},\quad S^{\nfp1},\quad S^{\nfp2};\\[3pt]
+\text{\textsc{diff. i.}}&\quad X^{\nfp1},\quad X^{\nfp2}\\[3pt]
+\text{\textsc{diff. ii.}}&\qquad X^{\nfp2}-X^{\nfp1}\end{array}\]
+Hence we shall have
+\begin{multline*}\Sigma^{\nf}=S^{\nfp\omega}=S^{\nf}+\omega X^{\nfp1}+\frac{\omega(\omega-1)}{1\cdot2}(X^{\nfp2}-X^{\nfp1})\\
+=S^{\nf}-\frac{\omega(\omega-3)}{1\cdot2}X^{\nfp1}+\frac{\omega(\omega-1)}{1\cdot2}X^{\nfp2}.\end{multline*}
+Wherefore we shall have this equation:
+\begin{gather*}\Sigma+Z^{\mathrm I}+Z^{\mathrm{II}}+Z^{\mathrm{III}}+\cdots+Z^{\nf}=\\
+S+X^{\mathrm I}+X^{\mathrm{II}}+X^{\mathrm{III}}+\cdots+X^{\nf}-\\
+\frac{\omega(\omega-3)}{1\cdot2}X^{\nfp1}+\frac{\omega(\omega-1)}{1\cdot2}X^{\nfp2},\end{gather*}
+\page[812]{784}\begin{center}from which is drawn:\end{center}
+\begin{align*}\Sigma=S&+X^{\mathrm I}+X^{\mathrm{II}}+X^{\mathrm{III}}+X^{\mathrm{IV}}+\etc\text{ without end}\\
+&-Z^{\mathrm I}-Z^{\mathrm{II}}-Z^{\mathrm{III}}-Z^{\mathrm{IV}}-\etc\text{ without end}\\
+&+\omega X^{\nfp1}+\frac{\omega(\omega-1)}{1\cdot2}(X^{\nfp2}-X^{\nfp1}).\end{align*}
+But these infinitesimal terms can be represented in such a way that
+\begin{align*}\Sigma=S&+X^{\mathrm I}+X^{\mathrm{II}}+X^{\mathrm{III}}+X^{\mathrm{IV}}+\etc\\
+&-Z^{\mathrm I}-Z^{\mathrm{II}}-Z^{\mathrm{III}}-Z^{\mathrm{IV}}-\etc\\
+&+\omega X^{\mathrm I}+\omega\left\{\begin{array}{l}+X^{\mathrm{II}}+X^{\mathrm{III}}+X^{\mathrm{IV}}+X^{\mathrm V}+\etc\\
+-X^{\mathrm I}-X^{\mathrm{II}}-X^{\mathrm{III}}-X^{\mathrm{IV}}-\etc\end{array}\right\}\\[4pt]
+&\begin{aligned}&+\frac{\omega(\omega-1)}{1\cdot2}X^{\mathrm{II}}\\ &-\frac{\omega(\omega-1)}{1\cdot2}X^{\mathrm I}\end{aligned}\
++\frac{\omega(\omega-1)}{1\cdot2}\left\{\begin{array}{l}+X^{\mathrm{III}}+X^{\mathrm{IV}}+X^{\mathrm V}+\etc\\
+-2X^{\mathrm{II}}-2X^{\mathrm{III}}-2X^{\mathrm{IV}}-\etc\\+X^{\mathrm I}+X^{\mathrm{II}}+X^{\mathrm{III}}+\etc
+\end{array}\right\}\end{align*}
+whence at the same time the law is plain by which this expression will be constituted if the third or fourth or further differences are
+at last constant.
+
+378. Since, then, as we demonstrated above,
+\[Z=X+\frac{\omega\,dX}{1dx}+\frac{\omega^2d^2X}{1\cdot2dx^2}+\frac{\omega^3d^3X}{1\cdot2\cdot3dx^3}+\etc,\]
+if in place of $Z^{\mathrm I}$, $Z^{\mathrm{II}}$, $Z^{\mathrm{III}}$, $\etc$ we substitute the values arising from this, the value of
+$S$, if $x+\omega$ is written in place of $x$, will be as follows:
+\page[813]{785}
+\begin{align*}\Sigma=S&+\omega X^{\mathrm I}+\omega\left\{\begin{array}{l}+X^{\mathrm{II}}+X^{\mathrm{III}}+X^{\mathrm{IV}}
++X^{\mathrm V}+\etc\\-X^{\mathrm I}-X^{\mathrm{II}}-X^{\mathrm{III}}-X^{\mathrm{IV}}-\etc\end{array}\right\}\\[4pt]
+&\begin{aligned}&+\frac{\omega(\omega-1)}{1\cdot2}X^{\mathrm{II}}\\ &-\frac{\omega(\omega-1)}{1\cdot2}X^{\mathrm I}\end{aligned}\
++\frac{\omega(\omega-1)}{1\cdot2}\left\{\begin{array}{l}+X^{\mathrm{III}}+X^{\mathrm{IV}}+X^{\mathrm V}+X^{\mathrm{VI}}+\etc\\
+-2X^{\mathrm{II}}-2X^{\mathrm{III}}-2X^{\mathrm{IV}}-2X^{\mathrm V}-\etc\\
++X^{\mathrm I}+X^{\mathrm{II}}+X^{\mathrm{III}}+X^{\mathrm{IV}}+\etc\end{array}\right\}\\
+&-\frac\omega{dx}\,d\,[X^{\mathrm I}+X^{\mathrm{II}}+X^{\mathrm{III}}+X^{\mathrm{IV}}+\etc]\\
+&-\frac{\omega^2}{2dx^2}\,d^2[X^{\mathrm I}+X^{\mathrm{II}}+X^{\mathrm{III}}+X^{\mathrm{IV}}+\etc]\\
+&-\frac{\omega^3}{6dx^3}\,d^3[X^{\mathrm I}+X^{\mathrm{II}}+X^{\mathrm{III}}+X^{\mathrm{IV}}+\etc]\\ &\qquad\etc\end{align*}
+If, then, $dx$ is put in place of $\omega$, the complete differential of the proposed inexplicable function $S$ will come out; namely
+\begin{align*}dS=\ &X^{\mathrm I}dx+dx\left\{\begin{array}{l}+X^{\mathrm{II}}+X^{\mathrm{III}}+X^{\mathrm{IV}}+X^{\mathrm V}+\etc\\
+-X^{\mathrm I}-X^{\mathrm{II}}-X^{\mathrm{III}}-X^{\mathrm{IV}}-\etc\end{array}\right\}\\[4pt]
+&\begin{aligned}&-X^{\mathrm{II}}\,\frac{dx(1-dx)}{1\cdot2}\\ &+X^{\mathrm I}\,\frac{dx(1-dx)}{1\cdot2}\end{aligned}\
+-\frac{dx(1-dx)}{1\cdot2}\left\{\begin{array}{l}+X^{\mathrm{III}}+X^{\mathrm{IV}}+X^{\mathrm V}+X^{\mathrm{VI}}+\etc\\
+-2X^{\mathrm{II}}-2X^{\mathrm{III}}-2X^{\mathrm{IV}}-2X^{\mathrm V}-\etc\\
++X^{\mathrm I}+X^{\mathrm{II}}+X^{\mathrm{III}}+X^{\mathrm{IV}}+\etc\end{array}\right\}\\[4pt]
+&\begin{aligned}&+X^{\mathrm{III}}\,\frac{dx(1-dx)(2-dx)}{1\cdot2\cdot3}\\ &-2X^{\mathrm{II}}\,\frac{dx(1-dx)(2-dx)}{1\cdot2\cdot3}\\
+&+X^{\mathrm I}\,\frac{dx(1-dx)(2-dx)}{1\cdot2\cdot3}\end{aligned}\
++\frac{dx(1-dx)(2-dx)}{1\cdot2\cdot3}\left\{\begin{array}{l}+X^{\mathrm{IV}}+X^{\mathrm V}+\etc\\-3X^{\mathrm{III}}-3X^{\mathrm{IV}}-\etc\\
++3X^{\mathrm{II}}+3X^{\mathrm{III}}+\etc\\-X^{\mathrm I}-X^{\mathrm{II}}-\etc\end{array}\right\}\\ &\qquad\etc\end{align*}
+\page[814]{786}
+\begin{align*}&-d\,[X^{\mathrm I}+X^{\mathrm{II}}+X^{\mathrm{III}}+X^{\mathrm{IV}}+X^{\mathrm V}+\etc]\\
+&-\tfrac12d^2[X^{\mathrm I}+X^{\mathrm{II}}+X^{\mathrm{III}}+X^{\mathrm{IV}}+X^{\mathrm V}+\etc]\\
+&-\tfrac16d^3[X^{\mathrm I}+X^{\mathrm{II}}+X^{\mathrm{III}}+X^{\mathrm{IV}}+X^{\mathrm V}+\etc]\\
+&-\tfrac1{24}d^4[X^{\mathrm I}+X^{\mathrm{II}}+X^{\mathrm{III}}+X^{\mathrm{IV}}+X^{\mathrm V}+\etc]\\ &\qquad\etc\end{align*}
+and this expression extends very widely, and exhibits the differential sought however many differences are at last constant. For this
+formula is fitted to constant differences, and at the same time the law is plain, if perhaps it is necessary to go further.
+
+379. But if the series $A+B+C+D+\etc$, from which the inexplicable function
+\[S=\ix A1+\ix B2+\ix C3+\ix D4+\cdots+\ix Xx\]
+is formed, is so constituted that its infinitesimal terms vanish, then, as we have already noted, we shall have:
+\begin{align*}dS=&-d\,[X^{\mathrm I}+X^{\mathrm{II}}+X^{\mathrm{III}}+X^{\mathrm{IV}}+\etc]\\
+&-\tfrac12d^2[X^{\mathrm I}+X^{\mathrm{II}}+X^{\mathrm{III}}+X^{\mathrm{IV}}+\etc]\\
+&-\tfrac16d^3[X^{\mathrm I}+X^{\mathrm{II}}+X^{\mathrm{III}}+X^{\mathrm{IV}}+\etc]\\
+&-\tfrac1{24}d^4[X^{\mathrm I}+X^{\mathrm{II}}+X^{\mathrm{III}}+X^{\mathrm{IV}}+\etc]\\ &\qquad\etc\end{align*}
+But if the infinitesimal terms of that series are not $=0$, but yet have vanishing differences, then there must be added to this
+expression in addition
+\[dx\left\{X^{\mathrm I}\begin{array}{l}+X^{\mathrm{II}}+X^{\mathrm{III}}+X^{\mathrm{IV}}+X^{\mathrm V}+\etc\\
+-X^{\mathrm I}-X^{\mathrm{II}}-X^{\mathrm{III}}-X^{\mathrm{IV}}-\etc\end{array}\right\}\]
+\page[815]{787}But if the second differences of the infinitesimal terms of this series $A+B+C+D+\etc$ at last vanish, then it is necessary
+to add besides:
+\[\frac{dx(dx-1)}{1\cdot2}\left\{\begin{array}{l}+X^{\mathrm{II}}\\-X^{\mathrm I}\end{array}
+\begin{array}{l}+X^{\mathrm{III}}+X^{\mathrm{IV}}+X^{\mathrm V}+\etc\\-2X^{\mathrm{II}}-2X^{\mathrm{III}}-2X^{\mathrm{IV}}-\etc\\
++X^{\mathrm I}+X^{\mathrm{II}}+X^{\mathrm{III}}+\etc\end{array}\right\}\]
+And if the third differences of the said infinitesimal terms at last vanish, then, besides these expressions already exhibited, there must
+in addition be added
+\[\frac{dx(dx-1)(dx-2)}{1\cdot2\cdot3}\left\{\begin{array}{r}X^{\mathrm{III}}\\-2X^{\mathrm{II}}\\+X^{\mathrm I}\end{array}
+\begin{array}{l}+X^{\mathrm{IV}}+X^{\mathrm V}+X^{\mathrm{VI}}+\etc\\-3X^{\mathrm{III}}-3X^{\mathrm{IV}}-3X^{\mathrm V}-\etc\\
++3X^{\mathrm{II}}+3X^{\mathrm{III}}+3X^{\mathrm{IV}}+\etc\\-X^{\mathrm I}-X^{\mathrm{II}}-X^{\mathrm{III}}-\etc\end{array}\right\}\]
+And so further the expressions to be added in addition will be constituted, if further differences of the infinitesimal terms of the
+series $A+B+C+D+\etc$ at last vanish. And hence, whatever series is taken, provided its infinitesimal terms are at last brought to
+vanishing differences, the differential of the inexplicable function formed from it can be determined.
+
+380. If one puts $x=0$, we shall get $X^{\mathrm I}=A$, $X^{\mathrm{II}}=B$, $X^{\mathrm{III}}=C$, $\etc$ Therefore, as $A+B+C+D+\etc$
+is the series whose general term is $X$, if from the general terms $\dfrac{dX}{dx}$; $\dfrac{d^2X}{2dx^2}$; $\dfrac{d^3X}{6dx^3}$;
+$\dfrac{d^4X}{24dx^4}$; $\etc$ infinite series are formed in the same way, and their sums are denoted by the letters $\mathfrak B$;
+$\mathfrak C$; $\mathfrak D$; $\mathfrak E$; $\etc$ respectively, the sum \page[816]{788}of $\omega$ terms of the series $A+B+C+D+\etc$
+will be expressed in such a way that it is all the same whether $\omega$ is an integer or not. Let us therefore write $x$ for $\omega$, so
+that
+\[S=\ix A1+\ix B2+\ix C3+\ix D4+\cdots+\ix Xx\]
+and if the infinitesimal terms of this series vanish, we shall have
+\[S=-\mathfrak Bx-\mathfrak Cx^2-\mathfrak Dx^3-\mathfrak Ex^4-\etc\]
+But if the infinitesimal terms have at least their first differences constant, then there must be added to this value in addition this:
+\[x\left\{A\begin{array}{l}+B+C+D+E+\etc\\-A-B-C-D-\etc\end{array}\right\}\]
+but if the second differences of those infinitesimal terms at last vanish, then there must be added besides:
+\[\frac{x(x-1)}{1\cdot2}\left\{\begin{array}{l}+B\\-A\end{array}
+\begin{array}{l}+C+D+E+F+\etc\\-2B-2C-2D-2E-\etc\\+A+B+C+D+\etc\end{array}\right\}\]
+If the third differences at last vanish, then this infinite series must in addition be added:
+\[\frac{x(x-1)(x-2)}{1\cdot2\cdot3}\left\{\begin{array}{r}+C\\-2B\\+A\end{array}
+\begin{array}{l}+D+E+F+G+\etc\\-3C-3D-3E-3F-\etc\\+3B+3C+3D+3E+\etc\\-A-B-C-D-\etc\end{array}\right\}\]
+\begin{center}$\etc$\end{center}
+
+\page[817]{789}381. Let us adapt these things also to the other kind of inexplicable functions, which consist of the continued product of
+some terms of the proposed series $A+B+C+D+\etc$; and let
+\[S=\ix A1\cdot\ix B2\cdot\ix C3\cdot\ix D4\cdots\ix Xx\]
+and let there be sought first the value $\Sigma$ into which $S$ is transformed if $x+\omega$ is written in place of $x$; and let us
+suppose, as before, that $Z$ is the term of the series $A+B+C+D+\etc$ whose index is $=x+\omega$, as $X$ corresponds to the index $x$. In
+order, then, to reduce this case to the preceding one, let us take logarithms; and we shall have
+\[\ln S=\ln A+\ln B+\ln C+\ln D+\cdots+\ln X\]
+If now the infinitesimal terms of this series vanish, we shall have, applying the same method which we used before,
+\begin{align*}\ln\Sigma=\ln S&+\ln X^{\mathrm I}+\ln X^{\mathrm{II}}+\ln X^{\mathrm{III}}+\etc\\
+&-\ln Z^{\mathrm I}-\ln Z^{\mathrm{II}}-\ln Z^{\mathrm{III}}-\etc\end{align*}
+and hence, returning to numbers, we shall have
+\[\Sigma=S\cdot\frac{X^{\mathrm I}}{Z^{\mathrm I}}\cdot\frac{X^{\mathrm{II}}}{Z^{\mathrm{II}}}\cdot\frac{X^{\mathrm{III}}}{Z^{\mathrm{III}}}
+\cdot\frac{X^{\mathrm{IV}}}{Z^{\mathrm{IV}}}\cdots\]
+which expression therefore holds if the infinitesimal terms of the series $A$, $B$, $C$, $D$, $\etc$ are equal to unity. But if the
+logarithms of the infinitesimal terms of this series do not vanish, but yet have vanishing differences, then to the series which we found
+for $\ln\Sigma$ there must in addition be added this series
+\[\omega\ln X^{\mathrm I}+\omega\Bigl(\ln\frac{X^{\mathrm{II}}}{X^{\mathrm I}}+\ln\frac{X^{\mathrm{III}}}{X^{\mathrm{II}}}
++\ln\frac{X^{\mathrm{IV}}}{X^{\mathrm{III}}}+\etc\Bigr)\]
+\page[818]{790}and so, on taking numbers, we shall have
+\[\Sigma=S\,(X^{\mathrm I})^{\omega}\cdot\frac{(X^{\mathrm{II}})^{\omega}(X^{\mathrm I})^{1-\omega}}{Z^{\mathrm I}}\cdot
+\frac{(X^{\mathrm{III}})^{\omega}(X^{\mathrm{II}})^{1-\omega}}{Z^{\mathrm{II}}}\cdot
+\frac{(X^{\mathrm{IV}})^{\omega}(X^{\mathrm{III}})^{1-\omega}}{Z^{\mathrm{III}}}\cdots\]
+
+382. If, then, we put $x=0$, in which case we get $S=1$ and $X^{\mathrm I}=A$, $X^{\mathrm{II}}=B$, $X^{\mathrm{III}}=C$, $\etc$,
+$\Sigma$ will denote the product of $\omega$ terms of this series $A$, $B$, $C$, $D$, $\etc$ If, then, we write $x$ for $\omega$, so that
+$\Sigma$ obtains the value which we had before given to $S$, so that
+\[S=\ix A1\cdot\ix B2\cdot\ix C3\cdot\ix D4\cdots\ix Xx\]
+then, since now $Z^{\mathrm I}$, $Z^{\mathrm{II}}$, $Z^{\mathrm{III}}$, $\etc$ pass into $X^{\mathrm I}$, $X^{\mathrm{II}}$,
+$X^{\mathrm{III}}$, $\etc$, if the logarithms of the infinitesimal terms of this series $A$, $B$, $C$, $D$, $E$, $\etc$ vanish, $S$ will be
+expressed in this way:
+\[S=\frac A{X^{\mathrm I}}\cdot\frac B{X^{\mathrm{II}}}\cdot\frac C{X^{\mathrm{III}}}\cdot\frac D{X^{\mathrm{IV}}}\cdot
+\frac E{X^{\mathrm V}}\cdots\]
+But if the differences of the logarithms of the infinitesimal terms of the series $A$, $B$, $C$, $D$, $\etc$ at last vanish, then this
+function $S$ will be expressed in the following way, so that:
+\[S=A^x\cdot\frac{B^xA^{1-x}}{X^{\mathrm I}}\cdot\frac{C^xB^{1-x}}{X^{\mathrm{II}}}\cdot\frac{D^xC^{1-x}}{X^{\mathrm{III}}}\cdot
+\frac{E^xD^{1-x}}{X^{\mathrm{IV}}}\cdots\]
+if the second differences of those logarithms at last vanish, it is easily gathered from what precedes what factors must in addition be
+added; but since this case hardly ever occurs, let us pass it over here. For the rest, \page[819]{791}I shall show the use of these
+expressions in the business of interpolation in the following chapter.
+
+383. Since, then, the differentiation of inexplicable functions of this kind is chiefly proposed here, let us investigate the differential
+of this function
+\[S=A\cdot B\cdot C\cdot D\cdots X\]
+For this, let us take up again the equation found before,
+\begin{align*}\ln\Sigma=\ln S&+\ln X^{\mathrm I}+\ln X^{\mathrm{II}}+\ln X^{\mathrm{III}}+\etc\\
+&-\ln Z^{\mathrm I}-\ln Z^{\mathrm{II}}-\ln Z^{\mathrm{III}}-\etc\end{align*}
+and since $\ln Z$ arises from $\ln X$ if $x+\omega$ is put in place of $x$, we shall have
+\[\ln Z=\ln X+\frac\omega{dx}\,d\ln X+\frac{\omega^2}{2dx^2}\,d^2\ln X+\frac{\omega^3}{6dx^3}\,d^3\ln X+\etc\]
+and when these values are substituted for $\ln Z^{\mathrm I}$, $\ln Z^{\mathrm{II}}$, $\ln Z^{\mathrm{III}}$, $\etc$, we shall have
+\begin{align*}\ln\Sigma=\ln S&-\frac\omega{dx}\,d\,[\ln X^{\mathrm I}+\ln X^{\mathrm{II}}+\ln X^{\mathrm{III}}+\ln X^{\mathrm{IV}}+\etc]\\
+&-\frac{\omega^2}{2dx^2}\,d^2[\ln X^{\mathrm I}+\ln X^{\mathrm{II}}+\ln X^{\mathrm{III}}+\ln X^{\mathrm{IV}}+\etc]\\
+&-\frac{\omega^3}{6dx^3}\,d^3[\ln X^{\mathrm I}+\ln X^{\mathrm{II}}+\ln X^{\mathrm{III}}+\ln X^{\mathrm{IV}}+\etc]\\ &\qquad\etc\end{align*}
+Let now $\omega=dx$ be put, and we shall get $\ln\Sigma=\ln S+d\ln S$, and so we shall have
+\begin{align*}\frac{dS}S=&-d\,[\ln X^{\mathrm I}+\ln X^{\mathrm{II}}+\ln X^{\mathrm{III}}+\ln X^{\mathrm{IV}}+\etc]\\
+&-\tfrac12d^2[\ln X^{\mathrm I}+\ln X^{\mathrm{II}}+\ln X^{\mathrm{III}}+\ln X^{\mathrm{IV}}+\etc]\\
+&-\tfrac16d^3[\ln X^{\mathrm I}+\ln X^{\mathrm{II}}+\ln X^{\mathrm{III}}+\ln X^{\mathrm{IV}}+\etc]\\ &\qquad\etc\end{align*}
+\page[820]{792}and this formula holds if the logarithms of the infinitesimal terms of the series $A$, $B$, $C$, $D$, $\etc$ vanish; but if
+they themselves do not vanish, yet have vanishing differences, then to the preceding expression of the complete differential this series
+must in addition be added:
+\[dx\ln X^{\mathrm I}+dx\,\Bigl(\ln\frac{X^{\mathrm{II}}}{X^{\mathrm I}}+\ln\frac{X^{\mathrm{III}}}{X^{\mathrm{II}}}
++\ln\frac{X^{\mathrm{IV}}}{X^{\mathrm{III}}}+\etc\Bigr)\]
+so that the complete differential is obtained.
+
+384. The same can also be done in another way. Let $x=0$ be put, in which case $\ln S$ passes into $0$. Then let series be formed whose
+general terms are:
+\[\ln X;\quad\frac{d\ln X}{dx};\quad\frac{d^2\ln X}{2dx^2};\quad\frac{d^3\ln X}{6dx^3};\quad\etc\]
+and let the sums of these infinite series be respectively $\mathfrak A$, $\mathfrak B$, $\mathfrak C$, $\mathfrak D$, $\etc$ Let $x$ be
+written for $\omega$, so that $\Sigma=S$, and we shall have
+\[\ln S=-\mathfrak Bx-\mathfrak Cx^2-\mathfrak Dx^3-\mathfrak Ex^4-\etc\]
+provided the logarithms of the infinitesimal terms of the series $A$, $B$, $C$, $D$, $\etc$, whose general term is $X$, vanish: but if
+the differences of these logarithms at last vanish, we shall have:
+\begin{align*}\ln S=\ &x\ln A+x\,\Bigl(\ln\frac BA+\ln\frac CB+\ln\frac DC+\ln\frac ED+\etc\Bigr)\\
+&-\mathfrak Bx-\mathfrak Cx^2-\mathfrak Dx^3-\mathfrak Ex^4-\etc\end{align*}
+And hence the differential of $\ln S$ will be:
+\begin{align*}\frac{dS}S=\ &dx\ln A+dx\,\Bigl(\ln\frac BA+\ln\frac CB+\ln\frac DC+\ln\frac ED+\etc\Bigr)\\
+&-\mathfrak B\,dx-2\mathfrak Cx\,dx-3\mathfrak Dx^2dx-4\mathfrak Ex^3dx-\etc\end{align*}
+\page[821]{793}But if the complete differential is desired, it will be:
+\begin{align*}\frac{dS}S=\ &dx\ln A+dx\,\Bigl(\ln\frac BA+\ln\frac CB+\ln\frac DC+\ln\frac ED+\etc\Bigr)\\
+&-\mathfrak B\,dx-\mathfrak C(2x\,dx+dx^2)-\mathfrak D(3x^2dx+3x\,dx^2+dx^3)\\ &-\etc\end{align*}
+To show the use of these formulas we add the following examples, which we shall solve in both ways.
+
+\exq{EXAMPLE I.}{To find the differential of this inexplicable function:\\[3pt]
+$S=\dfrac12\cdot\dfrac34\cdot\dfrac56\cdot\dfrac78\cdots\dfrac{2x-1}{2x}$.}
+
+Here before all else it is to be noted that the infinitesimal terms of these factors pass into unities, and so their logarithms vanish.
+Since, then, $X=\dfrac{2x-1}{2x}$, we shall have
+\[X^{\mathrm I}=\frac{2x+1}{2x+2};\quad X^{\mathrm{II}}=\frac{2x+3}{2x+4};\quad X^{\mathrm{III}}=\frac{2x+5}{2x+6};\quad\etc\]
+and in general $X^{|n|}=\dfrac{2x+2n-1}{2x+2n}$; \page[822]{794}whence we shall have:
+\begin{align*}\ln X^{|n|}&=\ln(2x+2n-1)-\ln(2x+2n)\\
+d\ln X^{|n|}&=\frac{2dx}{2x+2n-1}-\frac{2dx}{2x+2n}\\
+d^2\ln X^{|n|}&=-\frac{4dx^2}{(2x+2n-1)^2}+\frac{4dx^2}{(2x+2n)^2}\\
+d^3\ln X^{|n|}&=+\frac{2\cdot2\cdot4dx^3}{(2x+2n-1)^3}-\frac{2\cdot2\cdot4dx^3}{(2x+2n)^3}\\
+d^4\ln X^{|n|}&=-\frac{2\cdot2\cdot4\cdot6dx^4}{(2x+2n-1)^4}+\frac{2\cdot2\cdot4\cdot6dx^4}{(2x+2n)^4}\\ &\qquad\etc\end{align*}
+\begin{center}whence the complete differential will be:\end{center}
+\begin{align*}\frac{dS}S=&-2dx\left\{\begin{array}{l}\phantom{+}\dfrac1{2x+1}+\dfrac1{2x+3}+\dfrac1{2x+5}+\etc\\[10pt]
+-\dfrac1{2x+2}-\dfrac1{2x+4}-\dfrac1{2x+6}-\etc\end{array}\right\}\\[4pt]
+&+\tfrac42dx^2\left\{\begin{array}{l}\phantom{+}\dfrac1{(2x+1)^2}+\dfrac1{(2x+3)^2}+\dfrac1{(2x+5)^2}+\etc\\[10pt]
+-\dfrac1{(2x+2)^2}-\dfrac1{(2x+4)^2}-\dfrac1{(2x+6)^2}-\etc\end{array}\right\}\\[4pt]
+&-\tfrac83dx^3\left\{\begin{array}{l}\phantom{+}\dfrac1{(2x+1)^3}+\dfrac1{(2x+3)^3}+\dfrac1{(2x+5)^3}+\etc\\[10pt]
+-\dfrac1{(2x+2)^3}-\dfrac1{(2x+4)^3}-\dfrac1{(2x+6)^3}-\etc\end{array}\right\}\\ &\qquad\etc\end{align*}
+\page[823]{795}But if only the first differential is sought, it will be:
+\[\frac{dS}S=-2dx\Bigl(\frac1{(2x+1)(2x+2)}+\frac1{(2x+3)(2x+4)}+\frac1{(2x+5)(2x+6)}+\etc\Bigr)\]
+and the same is investigated thus by the other method delivered in § 384. Since $\ln X=\ln\dfrac{2x-1}{2x}$, we shall have
+$\dfrac{d\ln X}{dx}=\dfrac2{2x-1}-\dfrac1x$;
+\[\frac{d^2\ln X}{2dx^2}=-\frac2{(2x-1)^2}+\frac1{2x^2};\quad\frac{d^3\ln X}{6dx^3}=+\frac8{3(2x-1)^3}-\frac1{3x^3}\quad\etc\]
+\begin{center}And so we shall get\end{center}
+\begin{align*}\mathfrak A&=\ln\frac12+\ln\frac34+\ln\frac56+\ln\frac78+\etc\\
+\mathfrak B&=\left\{\begin{array}{l}+\dfrac21+\dfrac23+\dfrac25+\dfrac27+\dfrac29+\etc\\[10pt]
+-\dfrac22-\dfrac24-\dfrac26-\dfrac28-\dfrac2{10}-\etc\end{array}\right\}=2\ln2\\[4pt]
+\mathfrak C&=-\frac42\left\{\begin{array}{l}\phantom{+}\dfrac11+\dfrac1{3^2}+\dfrac1{5^2}+\dfrac1{7^2}+\etc\\[10pt]
+-\dfrac1{2^2}-\dfrac1{4^2}-\dfrac1{6^2}-\dfrac1{8^2}-\etc\end{array}\right\}\\[4pt]
+\mathfrak D&=\frac83\left\{\begin{array}{l}\phantom{+}\dfrac11+\dfrac1{3^3}+\dfrac1{5^3}+\dfrac1{7^3}+\etc\\[10pt]
+-\dfrac1{2^3}-\dfrac1{4^3}-\dfrac1{6^3}-\dfrac1{8^3}-\etc\end{array}\right\}\\ &\qquad\etc\end{align*}
+\page[824]{796}\begin{center}or we shall have:\end{center}
+\begin{align*}\mathfrak B&=+\frac21\Bigl(1-\frac12+\frac13-\frac14+\frac15-\etc\Bigr)\\
+\mathfrak C&=-\frac42\Bigl(1-\frac1{2^2}+\frac1{3^2}-\frac1{4^2}+\frac1{5^2}-\etc\Bigr)\\
+\mathfrak D&=+\frac83\Bigl(1-\frac1{2^3}+\frac1{3^3}-\frac1{4^3}+\frac1{5^3}-\etc\Bigr)\\
+\mathfrak E&=-\frac{16}4\Bigl(1-\frac1{2^4}+\frac1{3^4}-\frac1{4^4}+\frac1{5^4}-\etc\Bigr)\\ &\qquad\etc\end{align*}
+When these values found are substituted, we shall have:
+\begin{align*}\frac{dS}S=&-2\,dx\,\Bigl(1-\frac12+\frac13-\frac14+\frac15-\etc\Bigr)\\
+&+4x\,dx\,\Bigl(1-\frac1{2^2}+\frac1{3^2}-\frac1{4^2}+\frac1{5^2}-\etc\Bigr)\\
+&-8x^2dx\,\Bigl(1-\frac1{2^3}+\frac1{3^3}-\frac1{4^3}+\frac1{5^3}-\etc\Bigr)\\
+&+16x^3dx\,\Bigl(1-\frac1{2^4}+\frac1{3^4}-\frac1{4^4}+\frac1{5^4}-\etc\Bigr)\\ &\qquad\etc\end{align*}
+If, then, $x=0$, in which case $\ln S=0$ and $S=1$, we shall have $dS=-2dx\ln2$.
+
+\page[825]{797}\exq{EXAMPLE II.}{To find the differential of this inexplicable function:\\[3pt]
+$S=1\cdot2\cdot3\cdot4\cdots x$}
+
+The terms of this series $1$, $2$, $3$, $4$, $\etc$ increase to infinity in such a way that the differences of the logarithms vanish: for
+$\ln(\infty+1)-\ln\infty=\ln\Bigl(1+\dfrac1\infty\Bigr)=\dfrac1\infty=0$. Since, then, $X=x$, we shall have $X^{\mathrm I}=x+1$,
+$X^{\mathrm{II}}=x+2$, $X^{\mathrm{III}}=x+3$, $\etc$; further, because $\ln X=\ln x$, we get $d\ln X=\dfrac{dx}x$;
+$d^2\ln X=-\dfrac{dx^2}{x^2}$; $d^3\ln X=\dfrac{2dx^3}{x^3}$; $d^4\ln X=-\dfrac{2\cdot3dx^4}{x^4}$; $\etc$; whence, if the last
+logarithms vanished, we should have
+\begin{align*}\frac{dS}S=&-dx\,\Bigl(\frac1{x+1}+\frac1{x+2}+\frac1{x+3}+\frac1{x+4}+\etc\Bigr)\\
+&+\frac{dx^2}2\Bigl(\frac1{(x+1)^2}+\frac1{(x+2)^2}+\frac1{(x+3)^2}+\frac1{(x+4)^2}+\etc\Bigr)\\
+&-\frac{dx^3}3\Bigl(\frac1{(x+1)^3}+\frac1{(x+2)^3}+\frac1{(x+3)^3}+\frac1{(x+4)^3}+\etc\Bigr)\\ &\qquad\etc\end{align*}
+But since the differences of the logarithms at last vanish, this expression must in addition be added:
+\[dx\ln(x+1)+dx\,\Bigl(\ln\frac{x+2}{x+1}+\ln\frac{x+3}{x+2}+\ln\frac{x+4}{x+3}+\ln\frac{x+5}{x+4}+\etc\Bigr)\]
+\page[826]{798}\begin{center}But since:\end{center}
+\begin{align*}\ln\frac{x+2}{x+1}&=\frac1{x+1}-\frac1{2(x+1)^2}+\frac1{3(x+1)^3}-\frac1{4(x+1)^4}+\etc\\
+\ln\frac{x+3}{x+2}&=\frac1{x+2}-\frac1{2(x+2)^2}+\frac1{3(x+2)^3}-\frac1{4(x+2)^4}+\etc\\ &\qquad\etc\end{align*}
+the true complete differential will be:
+\begin{align*}\frac{dS}S=\ &dx\ln(x+1)\\
+&-\tfrac12(dx-dx^2)\Bigl(\frac1{(x+1)^2}+\frac1{(x+2)^2}+\frac1{(x+3)^2}+\etc\Bigr)\\
+&+\tfrac13(dx-dx^3)\Bigl(\frac1{(x+1)^3}+\frac1{(x+2)^3}+\frac1{(x+3)^3}+\etc\Bigr)\\
+&-\tfrac14(dx-dx^4)\Bigl(\frac1{(x+1)^4}+\frac1{(x+2)^4}+\frac1{(x+3)^4}+\etc\Bigr)\\
+&+\tfrac15(dx-dx^5)\Bigl(\frac1{(x+1)^5}+\frac1{(x+2)^5}+\frac1{(x+3)^5}+\etc\Bigr)\\ &\qquad\etc\end{align*}
+But if we wish to express this differential in the other way, since
+\begin{gather*}\ln X=\ln x;\quad\frac{d\ln X}{dx}=\frac1x;\quad\frac{d^2\ln X}{2dx^2}=-\frac1{2x^2};\\
+\frac{d^3\ln X}{6dx^3}=\frac1{3x^3};\quad\frac{d^4\ln X}{24dx^4}=-\frac1{4x^4};\quad\etc,\end{gather*}
+\page[827]{799}\begin{center}the following series will be had:\end{center}
+\begin{align*}\mathfrak A&=\ln1+\ln2+\ln3+\ln4+\ln5+\etc\\
+\mathfrak B&=1\Bigl(1+\frac12+\frac13+\frac14+\frac15+\etc\Bigr)\\
+\mathfrak C&=-\tfrac12\Bigl(1+\frac1{2^2}+\frac1{3^2}+\frac1{4^2}+\frac1{5^2}+\etc\Bigr)\\
+\mathfrak D&=\tfrac13\Bigl(1+\frac1{2^3}+\frac1{3^3}+\frac1{4^3}+\frac1{5^3}+\etc\Bigr)\\
+\mathfrak E&=-\tfrac14\Bigl(1+\frac1{2^4}+\frac1{3^4}+\frac1{4^4}+\frac1{5^4}+\etc\Bigr)\\ &\qquad\etc\end{align*}
+Hence, because $\ln A=\ln1=0$, we shall get by § 384:
+\begin{align*}\ln S=\ &x\,\Bigl(\ln\frac21+\ln\frac32+\ln\frac43+\ln\frac54+\etc\Bigr)\\
+&-x\,\Bigl(1+\frac12+\frac13+\frac14+\etc\Bigr)\\
+&+\tfrac12x^2\Bigl(1+\frac1{2^2}+\frac1{3^2}+\frac1{4^2}+\etc\Bigr)\\
+&-\tfrac13x^3\Bigl(1+\frac1{2^3}+\frac1{3^3}+\frac1{4^3}+\etc\Bigr)\\
+&+\tfrac14x^4\Bigl(1+\frac1{2^4}+\frac1{3^4}+\frac1{4^4}+\etc\Bigr)\\ &\qquad\etc\end{align*}
+\page[828]{800}But the first two series, by which $x$ is multiplied, though each has an infinite sum, yet both together have a finite sum.
+For if $n$ terms of each are taken, there will come out:
+\[\ln(n+1)-1-\frac12-\frac13-\frac14-\cdots-\frac1n.\]
+\begin{center}But above, in § 142, we found that\end{center}
+\begin{multline*}1+\frac12+\frac13+\frac14+\cdots+\frac1n=\text{const.}+\ln n\\
++\frac1{2n}-\frac{\mathfrak A}{2n^2}+\frac{\mathfrak B}{4n^4}-\etc\end{multline*}
+and this constant comes out $=0.5772156649015325$.\note{Euler's slip: the last figure is wrong, here and in the next formula; the number
+is $0.57721566490153286\ldots$} If, therefore, one puts $n=\infty$, we shall have:
+\[1+\frac12+\frac13+\frac14+\cdots+\frac1\infty=\text{const.}+\ln\infty,\]
+whence the value of those two series continued without end will be $=\ln(\infty+1)-\text{const.}-\ln\infty=-\text{const.}$ From which we
+shall have:
+\begin{align*}\ln S=&-x\cdot0.5772156649015325\\
+&+\tfrac12x^2\Bigl(1+\frac1{2^2}+\frac1{3^2}+\frac1{4^2}+\frac1{5^2}+\etc\Bigr)\\
+&-\tfrac13x^3\Bigl(1+\frac1{2^3}+\frac1{3^3}+\frac1{4^3}+\frac1{5^3}+\etc\Bigr)\\
+&+\tfrac14x^4\Bigl(1+\frac1{2^4}+\frac1{3^4}+\frac1{4^4}+\frac1{5^4}+\etc\Bigr)\\ &\qquad\etc\end{align*}
+whence the differentials of every order are easily found.
+\end{document}

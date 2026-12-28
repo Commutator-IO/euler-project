@@ -1,0 +1,1990 @@
+% Leonhard Euler, E101, « Introductio in analysin infinitorum », tomus I, Lausannæ, apud Marcum-Michaelem Bousquet & Socios,
+% 1748: part 03, pp. 161–240 (end of chap. XI; chap. XII, §§ 199–210; chap. XIII, §§ 211–233; chap. XIV, §§ 234–263;
+% beginning of chap. XV, §§ 264–284).
+% English translation in modern notation from transcripts/E101/part-03.tex, Claude Opus 5.5 (claude-opus-5-5), 2026-12-28,
+% not checked by a person.
+% Changes of notation: zz → z^2, pp → p^2 and the like; √−1 kept as \sqrt{-1}, not i (as in parts 01 and 02: Euler uses i for an infinitely great number); \surd → \sqrt; sin., cos., tang., cot., sec., cosec. →
+% \sin, \cos, \tan, \cot, \sec, \csc (through the macros of the transcription, redefined); l → \ln (the logarithms of this part are hyperbolic ones); &c. → \cdots; a ratio
+% (a):b written as a numerator → a fraction; decimal comma → point. The roman and small capital letters of the coefficients
+% are kept. The misprints marked in the transcription are put right, with a note where the change is not obvious. The slips
+% that seem to be Euler's own (the sign in the numerators of the coefficients of §§ 204–209; the factor α in Y, p. 193; the
+% denominators of the product for cos nz and the value for cos 5z, p. 208; the sign in the sum of cosines, p. 219; 1/45^n and two
+% sums of the table, p. 237) are translated as printed, with a note.
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\enestrom{101}
+\worktitle{Introduction to the analysis of the infinite}
+\source{Introductio in analysin infinitorum, tomus I, Lausannæ, apud Marcum-Michaelem Bousquet \& Socios, 1748, part 03}
+\pages{161}{240}
+% roman capital, small capital used as a letter, dot of multiplication, ellipsis, functions
+\newcommand{\R}[1]{\mathrm{#1}}
+\newcommand{\s}[1]{\text{\textsc{#1}}}
+\newcommand{\D}{\cdot}
+\newcommand{\etc}{\cdots}
+\newcommand{\sn}{\sin}
+\newcommand{\cs}{\cos}
+\newcommand{\tg}{\tan}
+\newcommand{\ct}{\cot}
+\newcommand{\caput}[2]{\par\bigskip{\centering{\Large CHAPTER #1.}\\[4pt]{\large\itshape #2}\par}\nopagebreak\medskip}
+\newcommand{\head}[1]{\par\medskip{\centering\textsc{#1}\par}\nopagebreak\smallskip}
+\newcommand{\tri}{p^2-2pqz\cos\phi+q^2z^2}
+\newcommand{\trI}{p^2-2pqz\cos\phi+q^2z^2}
+\newcommand{\trn}{1-2pz\cos\phi+p^2z^2}
+\newcommand{\den}{1-\alpha z+\beta z^2-\gamma z^3+\delta z^4}
+\renewcommand{\csc}{\mathop{\mathrm{csc}}\nolimits}
+\renewcommand{\sec}{\mathop{\mathrm{sec}}\nolimits}
+% \sm{a}{n}: sin(a/n - z), \spp{a}{n}: sin(a/n + z); \Sm, \Sp the same with pi after the fraction; c, x, y, t, k: cos, sec,
+% csc, tan, cot.
+\makeatletter
+\def\@fam#1#2#3{%
+  \expandafter\newcommand\csname #1m\endcsname[2]{#3\Bigl(\frac{##1}{##2}-z\Bigr)}%
+  \expandafter\newcommand\csname #1p#2\endcsname[2]{#3\Bigl(\frac{##1}{##2}+z\Bigr)}}
+\def\@Fam#1#2{%
+  \expandafter\newcommand\csname #1m\endcsname[2]{#2\Bigl(\frac{##1}{##2}\pi-z\Bigr)}%
+  \expandafter\newcommand\csname #1p\endcsname[2]{#2\Bigl(\frac{##1}{##2}\pi+z\Bigr)}}
+\@fam{s}{p}{\sn}\@fam{c}{}{\cs}\@fam{x}{}{\sec}\@fam{y}{}{\csc}\@fam{t}{}{\tg}\@fam{k}{}{\ct}
+\@Fam{S}{\sn}\@Fam{C}{\cs}\@Fam{X}{\sec}\@Fam{Y}{\csc}\@Fam{T}{\tg}\@Fam{K}{\ct}
+\makeatother
+\newcommand{\f}[1]{\frac{1}{#1}}
+\newcommand{\p}[1]{\Bigl(1+\frac{1}{#1}\Bigr)}
+\newcommand{\m}[1]{\Bigl(1-\frac{1}{#1}\Bigr)}
+\raggedbottom\vfuzz=1pt
+\allowdisplaybreaks
+\emergencystretch=2.5em
+\translation
+\begin{document}
+\page[189]{161}
+\begin{align*}
+\ct\frac{m}{2n}\pi&=\frac nm\D\frac2\pi-\frac{4mn}{4n^2-m^2}\D\frac1\pi-\frac mn\D\frac4\pi\Bigl(\alpha-\frac1{2^2}\Bigr)\\
+&\qquad-\frac{m^3}{n^3}\D\frac4\pi\Bigl(\beta-\frac1{2^4}\Bigr)-\frac{m^5}{n^5}\D\frac4\pi\Bigl(\gamma-\frac1{2^6}\Bigr)-\etc;
+\end{align*}
+\noindent and from these formulas arose the expressions which we gave above (§~135) for the tangent and cotangent; and at the same
+time we showed (§~137) how from the tangents and cotangents found, the secants and cosecants are obtained by addition and
+subtraction alone. With the help of these rules, therefore, the whole canon of sines, tangents and secants, and of their logarithms,
+could be computed much more easily than was in fact done by its first makers.
+
+\caput{XII}{On the real expansion of fractional functions.}
+
+199. Above, in the second chapter, a method was given of resolving any fractional function into as many parts as its denominator
+has simple factors; for these provide the denominators of those partial fractions. From this it is clear that if the denominator has
+some imaginary simple factors, the fractions arising from them will also be imaginary; in these cases, then, it will be of little
+help to have resolved a real fraction into imaginary ones. Since, however, I have shown that every integral function, such as the
+denominator of any fraction is, can always be resolved into real double factors, that is, of the second dimension, however full it
+may be of imaginary simple factors, in this way imaginary quantities can be avoided in the resolution of fractions, if for the
+denominators of the partial fractions we take, not the simple factors of the principal denominator, but its real double factors.
+
+\page[190]{162}200. Let then this fractional function $\frac MN$ be proposed, from which, by the method set out above, as many simple
+fractions are drawn as the denominator $N$ has real simple factors. But, in place of the imaginary ones, let this expression
+$\trI$ be a factor of $N$; and, since in this business the numerator and denominator have to be looked at in expanded form, let the
+proposed fraction be
+\[\frac{A+Bz+Cz^2+Dz^3+Ez^4+\etc}{(\tri)(\alpha+\beta z+\gamma z^2+\delta z^3+\etc)},\]
+and let the partial fraction arising from the factor $\tri$ of the denominator be put as $\dfrac{\R A+\s a z}{\tri}$; for since the
+variable $z$ has two dimensions in the denominator, it can have one in the numerator, but not more; otherwise an integral function
+would be contained in it, which has to be drawn out separately.
+
+201. For brevity let the numerator $A+Bz+Cz^2+\etc=M$, and the other factor of the denominator $\alpha+\beta z+\gamma z^2+\etc=Z$;
+let the other part, arising from the factor $Z$ of the denominator, be put $=\frac YZ$; then $Y=\dfrac{M-\R AZ-\s aZz}{\tri}$, and
+this expression must be an integral function of $z$; it is therefore necessary that $M-\R AZ-\s azZ$ be divisible by $\tri$. Hence
+$M-\R AZ-\s azZ$ will vanish if we put $p^2-2pqz\cos\phi+q^2z^2=0$, that is, if we put both
+$z=\frac pq(\cs\phi+\sqrt{-1}\D\sn\phi)$ and $z=\frac pq(\cs\phi-\sqrt{-1}\D\sn\phi)$; let $\frac pq=f$; then $z^n=f^n(\cs n\phi\pm\sqrt{-1}\D\sn n\phi)$. This double value substituted for $z$ will
+therefore give a double equation, from which the two unknown constants $\R A$ and $\s a$ can be determined.
+
+202. When this substitution is made, then, the equation $M=\R AZ+\s aZz$, expanded, will give this double equation
+\page[191]{163}
+\begin{align*}
+&\left.\begin{aligned}
+&A+Bf\D\cs\phi+Cf^2\D\cs2\phi+Df^3\D\cs3\phi+\etc\\
+&\quad\pm(Bf\D\sn\phi+Cf^2\D\sn2\phi+Df^3\D\sn3\phi+\etc)\sqrt{-1}
+\end{aligned}\right\}=\\
+&\left\{\begin{aligned}
+&\R A(\alpha+\beta f\D\cs\phi+\gamma f^2\D\cs2\phi+\delta f^3\D\cs3\phi+\etc)\\
+&\pm\R A(\beta f\D\sn\phi+\gamma f^2\D\sn2\phi+\delta f^3\D\sn3\phi+\etc)\sqrt{-1}\\
+&+\s a(\alpha f\D\cs\phi+\beta f^2\D\cs2\phi+\gamma f^3\D\cs3\phi+\etc)\\
+&\pm\s a(\alpha f\D\sn\phi+\beta f^2\D\sn2\phi+\gamma f^3\D\sn3\phi+\etc)\sqrt{-1}
+\end{aligned}\right.
+\end{align*}
+\[\text{To shorten the calculation, let}\]
+\begin{align*}
+A+Bf\D\cs\phi+Cf^2\D\cs2\phi+Df^3\D\cs3\phi+\etc&=\R P\\
+Bf\D\sn\phi+Cf^2\D\sn2\phi+Df^3\D\sn3\phi+\etc&=\s p\\
+\alpha+\beta f\D\cs\phi+\gamma f^2\D\cs2\phi+\delta f^3\D\cs3\phi+\etc&=\R Q\\
+\beta f\D\sn\phi+\gamma f^2\D\sn2\phi+\delta f^3\D\sn3\phi+\etc&=\s q\\
+\alpha f\D\cs\phi+\beta f^2\D\cs2\phi+\gamma f^3\D\cs3\phi+\etc&=\R R\\
+\alpha f\D\sn\phi+\beta f^2\D\sn2\phi+\gamma f^3\D\sn3\phi+\etc&=\s r
+\end{align*}
+\[\text{and, with these positions, we shall have}\]
+\[\R P\pm\s p\sqrt{-1}=\R{AQ}\pm\R A\s q\sqrt{-1}+\s a\R R\pm\s a\s r\sqrt{-1}.\]
+
+203. Because of the ambiguity of the signs, these two equations arise,
+\begin{align*}
+\R P&=\R{AQ}+\s a\R R\\
+\s p&=\R A\s q+\s a\s r
+\end{align*}
+from which the unknowns $\R A$ and $\s a$ are determined, so that
+\[\R A=\frac{\R P\s r-\s p\R R}{\R Q\s r-\s q\R R}\ \text{and}\ \s a=\frac{\R P\s q-\s p\R Q}{\s q\R R-\R Q\s r}.\]
+Given, then, the fraction $\dfrac{M}{(\tri)Z}$, the partial fraction arising from it,
+$\dfrac{\R A+\s az}{\tri}$, will be determined by the following rule. Putting $f=\frac pq$, and expanding the single terms, proceed
+as follows:
+\page[192]{164}
+\begin{align*}
+\text{putting }z^n&=f^n\D\cs n\phi,\ \text{let}\quad M=\R P\\
+\cdots\cdots\ z^n&=f^n\D\sn n\phi,\ \text{let}\quad M=\s p\\
+\cdots\cdots\ z^n&=f^n\D\cs n\phi,\ \text{let}\quad\ Z=\R Q\\
+\cdots\cdots\ z^n&=f^n\D\sn n\phi,\ \text{let}\quad\ Z=\s q\\
+\cdots\cdots\ z^n&=f^n\D\cs n\phi,\ \text{let}\quad zZ=\R R\\
+\cdots\cdots\ z^n&=f^n\D\sn n\phi,\ \text{let}\quad zZ=\s r
+\end{align*}
+When the values $\R P$, $\R Q$, $\R R$, $\s p$, $\s q$, $\s r$ have been found in this way, we shall have
+\[\R A=\frac{\R P\s r-\s p\R R}{\R Q\s r-\s q\R R},\ \text{and}\ \s a=\frac{\s p\R Q-\R P\s q}{\R Q\s r-\s q\R R}.\]
+
+\head{Example I.}
+
+Suppose this fractional function is proposed, $\dfrac{z^2}{(1-z+z^2)(1+z^4)}$, from which the part arising from the factor
+$1-z+z^2$ of the denominator is to be determined; let it be $\dfrac{\R A+\s az}{1-z+z^2}$. First, this factor, compared with the
+general form $\tri$, gives $p=1$, $q=1$ and $\cs\phi=\frac12$, whence $\phi=60^\circ=\frac\pi3$. Since then $M=z^2$, $Z=1+z^4$ and
+$f=1$, we shall have
+\begin{align*}
+\R P&=\cs\frac23\pi=-\frac12;&\s p&=\frac{\sqrt3}2\\
+\R Q&=1+\cs\frac43\pi=\frac12;&\s q&=-\frac{\sqrt3}2\\
+\R R&=\cs\frac\pi3+\cs\frac{5\pi}3=1;&\s r&=0.
+\end{align*}
+From these we find $\R A=-1$ and $\s a=0$; the fraction sought is therefore $\dfrac{-1}{1-z+z^2}$, and its complement will be
+\page[193]{165}$\dfrac{1+z+z^2}{1+z^4}$; since its denominator $1+z^4$ has the factors $1+z\sqrt2+z^2$ and $1-z\sqrt2+z^2$, the
+resolution can be undertaken again; here $\phi=\frac\pi4$, and in the first case $f=-1$, in the second $f=+1$.
+
+\head{Example II.}
+
+Let then this fraction be proposed for resolution,
+\[\frac{1+z+z^2}{(1+z\sqrt2+z^2)(1-z\sqrt2+z^2)}\]
+and we shall have $M=1+z+z^2$; for the first factor we shall have $f=-1$, $\phi=\frac\pi4$ and $Z=1-z\sqrt2+z^2$, whence
+\begin{align*}
+\R P&=1-\cs\frac\pi4+\cs\frac{2\pi}4=\frac{\sqrt2-1}{\sqrt2}\\
+\s p&=\hphantom{1}-\sn\frac\pi4+\sn\frac{2\pi}4=\frac{\sqrt2-1}{\sqrt2}\\
+\R Q&=1+\sqrt2\D\cs\frac\pi4+\cs\frac{2\pi}4=2\\
+\s q&=\hphantom{1}+\sqrt2\D\sn\frac\pi4+\sn\frac{2\pi}4=2\\
+\R R&=-\cs\frac\pi4-\sqrt2\D\cs\frac{2\pi}4-\cs\frac{3\pi}4=0\\
+\s r&=-\sn\frac\pi4-\sqrt2\D\sn\frac{2\pi}4-\sn\frac{3\pi}4=-2\sqrt2
+\end{align*}
+From these we find $\R Q\s r-\s q\R R=-4\sqrt2$, and $\R A=\dfrac{\sqrt2-1}{2\sqrt2}$ and $\s a=0$; hence from the factor
+$1+z\sqrt2+z^2$ of the denominator this partial fraction will arise, $\dfrac{\frac{\sqrt2-1}{2\sqrt2}}{1+z\sqrt2+z^2}$, and the other
+factor will give in a similar way this one, $\dfrac{\frac{\sqrt2+1}{2\sqrt2}}{1-z\sqrt2+z^2}$. Hence the function first proposed,
+$\dfrac{z^2}{(1-z+z^2)(1+z^4)}$, is resolved
+\page[194]{166}into these: $\dfrac{-1}{1-z+z^2}+\dfrac{\frac{\sqrt2-1}{2\sqrt2}}{1+z\sqrt2+z^2}
++\dfrac{\frac{\sqrt2+1}{2\sqrt2}}{1-z\sqrt2+z^2}$.
+
+\head{Example III.}
+
+Let this fraction be proposed for resolution,
+\[\frac{1+2z+z^2}{(1-\frac85z+z^2)(1+2z+3z^2)}\]
+For the factor $1-\frac85z+z^2$ of the denominator let this fraction arise, $\dfrac{\R A+\s az}{1-\frac85z+z^2}$; we shall have
+$p=1$, $q=1$, $\cs\phi=\frac45$, whence $f=1$; $M=1+2z+z^2$; $Z=1+2z+3z^2$. But since here the ratio of the angle $\phi$ to a right
+angle is not known, the sines and cosines of its multiples must be found separately. Since
+\begin{align*}
+\cs\phi&=\frac45,&\text{we have }\sn\phi&=\frac35\\
+\cs2\phi&=\frac7{25},&\sn2\phi&=\frac{24}{25}\\
+\cs3\phi&=\frac{-44}{125},&\sn3\phi&=\frac{117}{125};
+\end{align*}
+\[\text{hence}\]
+\begin{align*}
+\R P&=1+2\D\frac45+\frac7{25}=\frac{72}{25}\\
+\s p&=\hphantom{1+{}}2\D\frac35+\frac{24}{25}=\frac{54}{25}\\
+\R Q&=1+2\D\frac45+3\D\frac7{25}=\frac{86}{25}\\
+\s q&=\hphantom{1+{}}2\D\frac35+3\D\frac{24}{25}=\frac{102}{25}\\
+\R R&=\frac45+2\D\frac7{25}-3\D\frac{44}{125}=\frac{38}{125}\\
+\s r&=\frac35+2\D\frac{24}{25}+3\D\frac{117}{125}=\frac{666}{125}
+\end{align*}
+and so $\R Q\s r-\s q\R R=\dfrac{53400}{25\D125}=\dfrac{2136}{125}$. Therefore
+\page[195]{167}
+\[\R A=\frac{1836}{2136}=\frac{153}{178};\ \s a=-\frac{540}{2136}=-\frac{45}{178}.\]
+Hence the fraction arising from the factor $1-\frac85z+z^2$ will be
+\[\frac{\frac{9(17-5z)}{178}}{1-\frac85z+z^2}.\]
+Let us seek in a similar way the fraction corresponding to the other factor; we shall have $p=1$, $q=-\sqrt3$ and
+$\cs\phi=\frac1{\sqrt3}$, therefore $f=-\frac1{\sqrt3}$, $M=1+2z+z^2$ and $Z=1-\frac85z+z^2$. Since
+\begin{align*}
+\cs\phi&=\frac1{\sqrt3},&\sn\phi&=\frac{\sqrt2}{\sqrt3}\\
+\cs2\phi&=-\frac13,&\sn2\phi&=\frac{2\sqrt2}3\\
+\cs3\phi&=-\frac5{3\sqrt3},&\sn3\phi&=\frac{\sqrt2}{3\sqrt3}
+\end{align*}
+\[\text{we shall consequently have}\]
+\begin{align*}
+\R P&=1-\frac2{\sqrt3}\D\frac1{\sqrt3}+\frac13\D\Bigl(-\frac13\Bigr)=\frac29\\
+\s p&=\hphantom{1}-\frac2{\sqrt3}\D\frac{\sqrt2}{\sqrt3}+\frac13\D\frac{2\sqrt2}3=-\frac{4\sqrt2}9\\
+\R Q&=1+\frac8{5\sqrt3}\D\frac1{\sqrt3}+\frac13\D\Bigl(-\frac13\Bigr)=\frac{64}{45}\\
+\s q&=\hphantom{1}+\frac8{5\sqrt3}\D\frac{\sqrt2}{\sqrt3}+\frac13\D\frac{2\sqrt2}3=\frac{34\sqrt2}{45}\\
+\R R&=-\frac1{\sqrt3}\D\frac1{\sqrt3}-\frac8{5\D3}\D\Bigl(-\frac13\Bigr)-\frac1{3\sqrt3}\D\Bigl(-\frac5{3\sqrt3}\Bigr)=\frac4{135}\\
+\s r&=-\frac1{\sqrt3}\D\frac{\sqrt2}{\sqrt3}-\frac8{5\D3}\D\frac{2\sqrt2}3-\frac1{3\sqrt3}\D\frac{\sqrt2}{3\sqrt3}
+=-\frac{98\sqrt2}{135}
+\end{align*}
+and so $\R Q\s r-\s q\R R=-\dfrac{712\sqrt2}{675}$; therefore we shall have
+\[\R A=\frac{100}{712}=\frac{25}{178};\ \s a=\frac{540}{712}=\frac{135}{178}.\]
+
+\page[196]{168}\noindent The proposed fraction $\dfrac{1+2z+z^2}{(1-\frac85z+z^2)(1+2z+3z^2)}$ is therefore resolved into
+\[\frac{\frac{9(17-5z)}{178}}{1-\frac85z+z^2}+\frac{\frac{5(5+27z)}{178}}{1+2z+3z^2}.\]
+
+204. The values of the letters $\R R$ and $\s r$ can, moreover, be determined from the letters $\R Q$ and $\s q$; for since
+\begin{align*}
+\R Q&=\alpha+\beta f\D\cs\phi+\gamma f^2\D\cs2\phi+\delta f^3\D\cs3\phi+\etc\\
+\s q&=\hphantom{\alpha+{}}\beta f\D\sn\phi+\gamma f^2\D\sn2\phi+\delta f^3\D\sn3\phi+\etc
+\end{align*}
+\[\text{we shall have}\]
+\[\R Q\D\cs\phi-\s q\D\sn\phi=\alpha\D\cs\phi+\beta f\D\cs2\phi+\gamma f^2\D\cs3\phi+\etc\]
+\[\text{and so }\R R=f(\R Q\D\cs\phi-\s q\D\sn\phi)\]
+\[\text{then we shall have}\]
+\[\R Q\D\sn\phi+\s q\D\cs\phi=\alpha\D\sn\phi+\beta f\D\sn2\phi+\gamma f^2\D\sn3\phi+\etc\]
+\[\text{therefore }\s r=f(\R Q\D\sn\phi+\s q\D\cs\phi)\]
+\[\text{From these, further,}\]
+\begin{gather*}
+\R Q\s r-\s q\R R=(\R Q^2+\s q^2)f\D\sn\phi\\
+\R P\s r-\s p\R R=(\R{PQ}+\s{pq})f\D\sn\phi+(\R P\s q-\s p\R Q)f\D\cs\phi
+\end{gather*}
+\[\text{and consequently we shall have}\]
+\begin{align*}
+\R A&=\frac{\R{PQ}+\s{pq}}{\R Q^2+\s q^2}+\frac{\R P\s q-\s p\R Q}{\R Q^2+\s q^2}\D\frac{\cs\phi}{\sn\phi}\\
+\s a&=-\frac{\R P\s q+\s p\R Q}{(\R Q^2+\s q^2)f\D\sn\phi}.
+\end{align*}
+Therefore\note{So printed. By §~203 the numerator of $\s a$ should be $\R P\s q-\s p\R Q$, as the fraction that follows has it.
+The same sign returns in §§~207--209.} from the factor $\tri$ of the denominator arises this partial fraction
+\[\frac{(\R{PQ}+\s{pq})f\D\sn\phi+(\R P\s q-\s p\R Q)(f\D\cs\phi-z)}{(\tri)(\R Q^2+\s q^2)f\D\sn\phi}\]
+\[\text{or, since }f=\frac pq,\text{ this one}\]
+\[\frac{(\R{PQ}+\s{pq})p\D\sn\phi+(\R P\s q-\s p\R Q)(p\D\cs\phi-qz)}{(\tri)(\R Q^2+\s q^2)p\D\sn\phi}.\]
+
+205. This partial fraction therefore arises from the factor $\tri$ of the denominator of the proposed function
+$\dfrac M{(\tri)Z}$, and the letters $\R P$, $\s p$, $\R Q$ and $\s q$ are found from the functions $M$ and $Z$ in the following way:
+\page[197]{169}
+\begin{align*}
+\text{putting }z^n&=\frac{p^n}{q^n}\D\cs n\phi,\ M\text{ becomes }\R P,\\
+&\hphantom{{}=\frac{p^n}{q^n}\D\cs n\phi,\ }\text{and }Z\text{ becomes }\R Q;\\
+\text{and putting }z^n&=\frac{p^n}{q^n}\D\sn n\phi,\ M\text{ becomes }\s p,\\
+&\hphantom{{}=\frac{p^n}{q^n}\D\cs n\phi,\ }\text{and }Z\text{ becomes }\s q:
+\end{align*}
+where it is to be noted that the functions $M$ and $Z$ must be fully expanded before this substitution is made, so that they have
+forms of this kind
+\begin{align*}
+M&=A+Bz+Cz^2+Dz^3+Ez^4+\etc,\\
+\text{and }Z&=\alpha+\beta z+\gamma z^2+\delta z^3+\varepsilon z^4+\etc;
+\end{align*}
+\[\text{and therefore we shall have}\]
+\begin{align*}
+\R P&=A+B\frac pq\D\cs\phi+C\frac{p^2}{q^2}\D\cs2\phi+D\frac{p^3}{q^3}\D\cs3\phi+\etc\\
+\s p&=\hphantom{A+{}}B\frac pq\D\sn\phi+C\frac{p^2}{q^2}\D\sn2\phi+D\frac{p^3}{q^3}\D\sn3\phi+\etc\\
+\R Q&=\alpha+\beta\frac pq\D\cs\phi+\gamma\frac{p^2}{q^2}\D\cs2\phi+\delta\frac{p^3}{q^3}\D\cs3\phi+\etc\\
+\s q&=\hphantom{\alpha+{}}\beta\frac pq\sn\phi+\gamma\frac{p^2}{q^2}\D\sn2\phi+\delta\frac{p^3}{q^3}\D\sn3\phi+\etc.
+\end{align*}
+
+206. From what precedes, however, it is understood that this resolution cannot take place if the function $Z$ still contains in
+itself the same factor $\tri$; for in this case, in the equation $M=\R AZ+\s aZz$, once the substitution
+$z^n=f^n(\cs n\phi\pm\sqrt{-1}\D\sn n\phi)$ is made, the quantity $Z$ itself would vanish, and so nothing could be concluded. Therefore, if
+the denominator of the fractional function $\frac MN$ has the factor $(\tri)^2$ or a higher power, a special resolution will be
+needed. Let then $N=(\tri)^2Z$; and from the factor $(\tri)^2$ of the denominator two partial fractions of this kind will arise,
+\page[198]{170}
+\[\frac{\R A+\s az}{(\tri)^2}+\frac{\R B+\s bz}{\tri},\]
+where the constant letters $\R A$, $\s a$, $\R B$, $\s b$ have to be determined.
+
+207. With these positions, this expression
+\[\frac{M-(\R A+\s az)Z-(\R B+\s bz)Z(\tri)}{(\tri)^2}\]
+will have to be an integral function, and for this reason the numerator will be divisible by the denominator. First, then, this
+expression $M-\R AZ-\s azZ$ must be divisible by $\tri$; since this is the preceding case, the letters $\R A$ and $\s a$ will also be
+determined in the same way.
+\begin{align*}
+\text{Therefore, putting }z^n&=\frac{p^n}{q^n}\D\cs n\phi,\ \text{let }M=\R P,\\
+&\hphantom{{}=\frac{p^n}{q^n}\D\cs n\phi,\ }\text{and }Z=\R N:\\
+\text{and, putting }z^n&=\frac{p^n}{q^n}\D\sn n\phi,\ \text{let }M=\s p,\\
+&\hphantom{{}=\frac{p^n}{q^n}\D\cs n\phi,\ }\text{and }Z=\s n.
+\end{align*}
+When this has been done, by the rule given above we shall have
+\begin{align*}
+\R A&=\frac{\R{PN}+\s{pn}}{\R N^2+\s n^2}+\frac{\R P\s n-\s p\R N}{\R N^2+\s n^2}\D\frac{\cs\phi}{\sn\phi}\\
+\s a&=-\frac{\R P\s n+\s p\R N}{\R N^2+\s n^2}\D\frac q{p\sn\phi}.
+\end{align*}
+
+208. When\note{So printed; the numerator of $\s a$ should again be $\R P\s n-\s p\R N$; see §~204.} $\R A$ and $\s a$ have been
+found in this way, $\dfrac{M-(\R A+\s az)Z}{\tri}$ will be an integral function; let it be $=P$; and it remains that
+$P-\R BZ-\s bzZ$ become divisible by $\tri$. Since this expression is like the preceding one, if
+\begin{align*}
+\text{putting }z^n&=\frac{p^n}{q^n}\D\cs n\phi,\ \text{we call }P=\R R,\\
+\text{and, putting }z^n&=\frac{p^n}{q^n}\D\sn n\phi,\ \text{we call }P=\s r,\ \text{we shall have}
+\end{align*}
+\page[199]{171}
+\begin{align*}
+\R B&=\frac{\R{RN}+\s{rn}}{\R N^2+\s n^2}+\frac{\R R\s n-\s r\R N}{\R N^2+\s n^2}\D\frac{\cs\phi}{\sn\phi}\\
+\s b&=-\frac{\R R\s n+\s r\R N}{\R N^2+\s n^2}\D\frac q{p\sn\phi}.
+\end{align*}
+
+209. From\note{So printed; the numerator of $\s b$ should be $\R R\s n-\s r\R N$, and the same change of sign is needed in $\s a$,
+$\s b$, $\s c$ and $\s d$ below (pp.~171, 172). The example of p.~173 uses the right sign: there $\R M=0$, $\s m=2$, $\R N=2$,
+$\s n=0$, and $\s a=+1$, where the formula as printed would give $-1$.} this we may now conclude in general how the resolution
+ought to be carried out if the denominator of the proposed function $\frac MN$ has the factor $(\tri)^k$: for let $N=(\tri)^kZ$,
+so that this fractional function is to be resolved,
+\[\frac M{(\tri)^kZ}.\]
+Let then the factor $(\tri)^k$ of the denominator give these parts:
+\begin{gather*}
+\frac{\R A+\s az}{(\tri)^k}+\frac{\R B+\s bz}{(\tri)^{k-1}}+{}\\
+\frac{\R C+\s cz}{(\tri)^{k-2}}+\frac{\R D+\s dz}{(\tri)^{k-3}}+\etc
+\end{gather*}
+\begin{align*}
+\text{Now, putting }z^n&=\frac{p^n}{q^n}\D\cs n\phi,\ \text{let }M=\R M,\\
+&\hphantom{{}=\frac{p^n}{q^n}\D\cs n\phi,\ }\text{and }Z=\R N;\\
+\text{and, putting }z^n&=\frac{p^n}{q^n}\D\sn n\phi,\ \text{let }M=\s m;\\
+&\hphantom{{}=\frac{p^n}{q^n}\D\cs n\phi,\ }\text{and }Z=\s n;
+\end{align*}
+\[\text{we shall have}\]
+\begin{align*}
+\R A&=\frac{\R{MN}+\s{mn}}{\R N^2+\s n^2}+\frac{\R M\s n-\s m\R N}{\R N^2+\s n^2}\D\frac{\cs\phi}{\sn\phi}\\
+\s a&=-\frac{\R M\s n+\s m\R N}{\R N^2+\s n^2}\D\frac q{p\sn\phi}.
+\end{align*}
+Next let $\dfrac{M-(\R A+\s az)Z}{\tri}=P$ be named; and,
+\page[200]{172}
+\begin{align*}
+\text{putting }z^n&=\frac{p^n}{q^n}\D\cs n\phi,\ \text{let }P=\R P,\\
+\text{and, putting }z^n&=\frac{p^n}{q^n}\D\sn n\phi,\ \text{let }P=\s p;
+\end{align*}
+\[\text{we shall have}\]
+\begin{align*}
+\R B&=\frac{\R{PN}+\s{pn}}{\R N^2+\s n^2}+\frac{\R P\s n-\s p\R N}{\R N^2+\s n^2}\D\frac{\cs\phi}{\sn\phi}\\
+\s b&=-\frac{\R P\s n+\s p\R N}{\R N^2+\s n^2}\D\frac q{p\sn\phi}.
+\end{align*}
+Then let $\dfrac{P-(\R B+\s bz)Z}{\tri}=Q$ be named, and
+\begin{align*}
+\text{putting }z^n&=\frac{p^n}{q^n}\D\cs n\phi,\ \text{let }Q=\R Q,\\
+\text{and, putting }z^n&=\frac{p^n}{q^n}\D\sn n\phi,\ \text{let }Q=\s q;
+\end{align*}
+\[\text{we shall have}\]
+\begin{align*}
+\R C&=\frac{\R{QN}+\s{qn}}{\R N^2+\s n^2}+\frac{\R Q\s n-\s q\R N}{\R N^2+\s n^2}\D\frac{\cs\phi}{\sn\phi}\\
+\s c&=-\frac{\R Q\s n+\s q\R N}{\R N^2+\s n^2}\D\frac q{p\sn\phi}.
+\end{align*}
+Further let $\dfrac{Q-(\R C+\s cz)Z}{\tri}=R$ be named, and
+\begin{align*}
+\text{putting }z^n&=\frac{p^n}{q^n}\D\cs n\phi,\ \text{let }R=\R R,\\
+\text{and, putting }z^n&=\frac{p^n}{q^n}\D\sn n\phi,\ \text{let }R=\s r;
+\end{align*}
+\[\text{we shall have}\]
+\begin{align*}
+\R D&=\frac{\R{RN}+\s{rn}}{\R N^2+\s n^2}+\frac{\R R\s n-\s r\R N}{\R N^2+\s n^2}\D\frac{\cs\phi}{\sn\phi}\\
+\s d&=-\frac{\R R\s n+\s r\R N}{\R N^2+\s n^2}\D\frac q{p\sn\phi}.
+\end{align*}
+\page[201]{173}and one must proceed in this way until the numerator of the last fraction, whose denominator is $\tri$, has been
+determined.
+
+\head{Example.}
+
+Let this fractional function be proposed,
+\[\frac{z-z^3}{(1+z^2)^4(1+z^4)}\]
+from the factor $(1+z^2)^4$ of whose denominator let these partial fractions arise,
+\[\frac{\R A+\s az}{(1+z^2)^4}+\frac{\R B+\s bz}{(1+z^2)^3}+\frac{\R C+\s cz}{(1+z^2)^2}+\frac{\R D+\s dz}{1+z^2}.\]
+Making the comparison, then, we shall have $p=1$, $q=1$, $\cs\phi=0$, and so $\phi=\frac12\pi$; further $M=z-z^3$ and $Z=1+z^4$.
+Hence $\R M=0$, $\s m=2$, $\R N=2$, $\s n=0$, and $\sn\phi=1$.
+\[\text{Hence, then, we find}\]
+\[\R A=-\frac44\D0=0,\ \text{and}\ \s a=1.\]
+Therefore $\R A+\s az=z$; and hence $P=\dfrac{z-z^3-z-z^5}{1+z^2}=-z^3$,
+\[\text{and }\R P=0,\ \s p=1:\ \text{whence we find}\]
+\[\R B=0,\ \text{and}\ \s b=\frac12.\]
+Therefore $\R B+\s bz=\frac12z$, and $Q=\dfrac{-z^3-\frac12z-\frac12z^5}{1+z^2}=-\dfrac12z-\dfrac12z^3$;
+\begin{align*}
+\text{whence }\R Q&=0\ \text{and}\ \s q=0,\ \text{therefore}\\
+\R C&=0\ \text{and}\ \s c=0,\ \text{and hence }R=-\frac{\frac12z-\frac12z^3}{1+z^2}=-\frac12z,
+\end{align*}
+\[\text{therefore }\R R=0;\ \s r=-\frac12;\ \text{whence}\]
+\[\R D=0\ \text{and}\ \s d=-\frac14.\]
+
+\page[202]{174}\noindent Therefore the fractions sought are these:
+\[\frac z{(1+z^2)^4}+\frac z{2(1+z^2)^3}-\frac z{4(1+z^2)}.\]
+And the numerator of the remaining fraction is $=S=\dfrac{R-(\R D+\s dz)Z}{1+z^2}=-\dfrac14z+\dfrac14z^3$, which will therefore be
+$=\dfrac{-z+z^3}{4(1+z^4)}$.
+
+210. By this method, then, the complementary fraction also becomes known, which joined with those found produces the proposed
+fraction itself. That is, if for the fraction
+\[\frac M{(\tri)^kZ}\]
+all the partial fractions arising from the factor $(\tri)^k$ have been found, for which the values of the functions $P$, $Q$, $R$,
+$S$, $T$ were formed, then, if the series of these letters is continued further, the one which follows the last needed for finding
+the numerators will be the numerator of the remaining fraction having the denominator $Z$; namely, if $k=1$, the remaining fraction
+will be $\frac PZ$; if $k=2$, the remaining fraction will be $\frac QZ$; if $k=3$, it will be $\frac RZ$, and so on. And once this
+remaining fraction with the denominator $Z$ has been found, it can be further resolved by these rules.
+
+\page[203]{175}
+\caput{XIII}{On recurrent series.}
+
+211. To this kind of series, which \textsc{De Moivre} is accustomed to call \textit{recurrent}, I here refer all the series which
+arise from the expansion of any fractional function carried out by actual division. For we have already shown above that these
+series are so constituted that any term is determined from some of the preceding ones according to a certain constant law, which law
+depends on the denominator of the fractional function. Now since I have taught how to resolve any fractional function into other
+simpler ones, a recurrent series too will hence be resolved into other simpler ones. In this chapter, therefore, it is proposed to
+set out the resolution of recurrent series of any degree into simpler ones.
+
+212. Let this proper fractional function be proposed,
+\[\frac{a+bz+cz^2+dz^3+\etc}{1-\alpha z-\beta z^2-\gamma z^3-\delta z^4-\etc}\]
+which is expanded by division into this recurrent series,
+\[A+Bz+Cz^2+Dz^3+Ez^4+Fz^5+\etc,\]
+and how its coefficients proceed has been shown above. If now that fractional function is resolved into its simple fractions, and
+each of them is expanded into a recurrent series, it is clear that the sum of all these series arising from the partial fractions
+must be equal to the recurrent series
+\[A+Bz+Cz^2+Dz^3+Ez^4+Fz^5+\etc\]
+The partial fractions, then, which we taught above how to find, will give
+\page[204]{176}partial series, whose character is easily seen because of their simplicity; and all the partial series taken together
+will produce the proposed recurrent series; whence its nature too will be known more deeply.
+
+213. Let the recurrent series arising from the single partial fractions be these:
+\begin{align*}
+&\R a+\R bz+\R cz^2+\R dz^3+\R ez^4+\etc\\
+&\R a'+\R b'z+\R c'z^2+\R d'z^3+\R e'z^4+\etc\\
+&\R a''+\R b''z+\R c''z^2+\R d''z^3+\R e''z^4+\etc\\
+&\R a'''+\R b'''z+\R c'''z^2+\R d'''z^3+\R e'''z^4+\etc\\
+&\qquad\qquad\etc
+\end{align*}
+Since these series taken together must be equal to this one,
+\[A+Bz+Cz^2+Dz^3+Ez^4+\etc,\]
+it is necessary that
+\begin{align*}
+A&=\R a+\R a'+\R a''+\R a'''+\etc\\
+B&=\R b+\R b'+\R b''+\R b'''+\etc\\
+C&=\R c+\R c'+\R c''+\R c'''+\etc\\
+D&=\R d+\R d'+\R d''+\R d'''+\etc\\
+&\qquad\etc
+\end{align*}
+Hence, if the coefficients of the power $z^n$ in the single series arising from the partial fractions can be determined, their sum
+will give the coefficient of the power $z^n$ in the recurrent series $A+Bz+Cz^2+Dz^3+\etc$
+
+214. A doubt might arise here whether, if two series of this kind are equal to each other,
+\[A+Bz+Cz^2+Dz^3+\etc=\R A+\R Bz+\R Cz^2+\R Dz^3+\etc,\]
+it necessarily follows that the coefficients of like powers of $z$ are equal to each other; that is, whether $A=\R A$, $B=\R B$,
+\page[205]{177}$C=\R C$, $D=\R D$, and so on. But this doubt is easily removed if we consider that this equality must hold whatever
+value the variable $z$ takes. Let then $z=0$, and it is clear that $A=\R A$. Taking away these equal terms on both sides, and
+dividing the remaining equation by $z$, we shall have
+\[B+Cz+Dz^2+\etc=\R B+\R Cz+\R Dz^2+\etc;\]
+whence it follows that $B=\R B$; and in a similar way it will be shown that $C=\R C$, $D=\R D$, and so on to infinity.
+
+215. Let us then consider the series which arise from the partial fractions into which some proposed fraction is resolved. First,
+it is evident that the fraction $\dfrac{\R A}{1-pz}$ gives the series $\R A+\R Apz+\R Ap^2z^2+\R Ap^3z^3+\etc$, whose general term is
+$\R Ap^nz^n$; for this expression is usually called the \textit{general term}, since from it, by substituting all numbers in turn
+for $n$, all the terms of the series arise. Next, from the fraction $\dfrac{\R A}{(1-pz)^2}$ arises the series
+$\R A+2\R Apz+3\R Ap^2z^2+4\R Ap^3z^3+\etc$, whose general term is $(n+1)\R Ap^nz^n$. Then from the fraction
+$\dfrac{\R A}{(1-pz)^3}$ arises the series $\R A+3\R Apz+6\R Ap^2z^2+10\R Ap^3z^3+\etc$, whose general term is
+$\dfrac{(n+1)(n+2)}{1\D2}\R Ap^nz^n$. And in general the fraction $\dfrac{\R A}{(1-pz)^k}$ provides this series,
+$\R A+k\R Apz+\dfrac{k(k+1)}{1\D2}\R Ap^2z^2+\dfrac{k(k+1)(k+2)}{1\D2\D3}\R Ap^3z^3+\etc$, whose general term is
+$\dfrac{(n+1)(n+2)(n+3)\cdots(n+k-1)}{(k-1)!}\R Ap^nz^n$. But from the progression of the series itself this same term is gathered
+to be $=\dfrac{k(k+1)(k+2)\cdots(k+n-1)}{n!}\R Ap^nz^n$; and this
+\page[206]{178}expression is equal to the former, as will be clear by cross-multiplying; for we get
+\[n!\,(n+1)\cdots(n+k-1)=(k-1)!\,k\cdots(k+n-1),\]
+which is an identical equation.
+
+216. Whenever, then, in the resolution of fractional functions one arrives at partial fractions of this kind,
+$\dfrac{\R A}{(1-pz)^k}$, the general term of the recurrent series $A+Bz+Cz^2+Dz^3+\etc$ arising from that fractional function can be
+assigned, since it will be the sum of the general terms of the series which arise from the partial fractions.
+
+\head{Example I.}
+
+\textit{To find the general term of the recurrent series which arises from this fraction, $\dfrac{1-z}{1-z-2z^2}$.}
+
+The series arising from it is $1+0z+2z^2+2z^3+6z^4+10z^5+22z^6+42z^7+86z^8+\etc$. To find the coefficient of the general power
+$z^n$, let the fraction $\dfrac{1-z}{1-z-2z^2}$ be resolved into $\dfrac{\frac23}{1+z}+\dfrac{\frac13}{1-2z}$, whence the general term
+sought arises, $\Bigl(\dfrac23(-1)^n+\dfrac13\D2^n\Bigr)z^n=\dfrac{2^n\pm2}3z^n$, where the sign $+$ holds if $n$ is an even number,
+the sign $-$ if $n$ is odd.
+
+\head{Example II.}
+
+\textit{To find the general term of the recurrent series which arises from the fraction $\dfrac{1-z}{1-5z+6z^2}$, that is, of this
+series} $1+4z+14z^2+46z^3+146z^4+454z^5+\etc$
+
+\page[207]{179}Since the denominator is $=(1-2z)(1-3z)$, the fraction is resolved into these, $\dfrac{-1}{1-2z}+\dfrac2{1-3z}$, from
+which the general term becomes $2\D3^nz^n-2^nz^n=(2\D3^n-2^n)z^n$.
+
+\head{Example III.}
+
+\textit{To find the general term of this series,} $1+3z+4z^2+7z^3+11z^4+18z^5+29z^6+47z^7+\etc$, \textit{which arises from the
+expansion of the fraction} $\dfrac{1+2z}{1-z-z^2}$.
+
+Because of the factors of the denominator $1-\Bigl(\dfrac{1+\sqrt5}2\Bigr)z$ and $1-\Bigl(\dfrac{1-\sqrt5}2\Bigr)z$, the resolution
+produces
+\[\frac{\dfrac{\sqrt5+1}2}{1-\Bigl(\dfrac{1+\sqrt5}2\Bigr)z}+\frac{\dfrac{1-\sqrt5}2}{1-\Bigl(\dfrac{1-\sqrt5}2\Bigr)z},\]
+whence the general term will be $=\Bigl(\dfrac{1+\sqrt5}2\Bigr)^{n+1}z^n+\Bigl(\dfrac{1-\sqrt5}2\Bigr)^{n+1}z^n$.
+
+\head{Example IV.}
+
+\textit{To find the general term of this series}
+\[a+(\alpha a+b)z+(\alpha^2a+\alpha b+\beta a)z^2+(\alpha^3a+\alpha^2b+2\alpha\beta a+\beta b)z^3+\etc,\]
+\textit{which arises from the expansion of the fraction} $\dfrac{a+bz}{1-\alpha z-\beta z^2}$.
+
+By the resolution these two fractions arise:
+\page[208]{180}
+\begin{gather*}
+\frac{\dfrac{a\bigl(\alpha+\sqrt{\alpha^2+4\beta}\bigr)+2b}{2\sqrt{\alpha^2+4\beta}}}
+{1-\Bigl(\dfrac{\alpha+\sqrt{\alpha^2+4\beta}}2\Bigr)z}+{}\\
+\frac{\dfrac{a\bigl(\sqrt{\alpha^2+4\beta}-\alpha\bigr)-2b}{2\sqrt{\alpha^2+4\beta}}}
+{1-\Bigl(\dfrac{\alpha-\sqrt{\alpha^2+4\beta}}2\Bigr)z},
+\end{gather*}
+hence the general term will be
+\begin{gather*}
+\frac{a\bigl(\sqrt{\alpha^2+4\beta}+\alpha\bigr)+2b}{2\sqrt{\alpha^2+4\beta}}
+\Bigl(\frac{\alpha+\sqrt{\alpha^2+4\beta}}2\Bigr)^nz^n+{}\\
+\frac{a\bigl(\sqrt{\alpha^2+4\beta}-\alpha\bigr)-2b}{2\sqrt{\alpha^2+4\beta}}
+\Bigl(\frac{\alpha-\sqrt{\alpha^2+4\beta}}2\Bigr)^nz^n;
+\end{gather*}
+from which the general terms of all recurrent series in which each term is determined by the two preceding ones can be readily
+determined.
+
+\head{Example V.}
+
+\textit{To find the general term of this series,} $1+z+2z^2+2z^3+3z^4+3z^5+4z^6+4z^7+\etc$, \textit{which arises from the fraction}
+$\dfrac1{1-z-z^2+z^3}=\dfrac1{(1-z)^2(1+z)}$.
+
+Although the law of progression is at first sight so evident that it needs no explanation, still the fractions arising by the
+resolution, $\dfrac{\frac12}{(1-z)^2}+\dfrac{\frac14}{1-z}+\dfrac{\frac14}{1+z}$, give this general term,
+$\dfrac12(n+1)z^n+\dfrac14z^n+\dfrac14(-1)^nz^n=\dfrac{2n+3\pm1}4z^n$, where the upper sign holds if $n$ is an even number, the lower
+if $n$ is odd.
+
+217. In this way the general terms of all recurrent series can be exhibited, since all fractions can be resolved into simple
+partial fractions of this kind. But if we wish to avoid imaginary expressions, we shall often arrive at partial fractions of this
+kind,
+\page[209]{181}$\dfrac{\R A+\R Bpz}{\trn}$, $\dfrac{\R A+\R Bpz}{(\trn)^2}$ and $\dfrac{\R A+\R Bpz}{(\trn)^k}$, and we must see what
+kind of series arise from their expansion. First, since $\cs n\phi=2\cs\phi\D\cs(n-1)\phi-\cs(n-2)\phi$, the fraction
+$\dfrac{\R A}{\trn}$ expanded will give
+\begin{align*}
+\R A+2\R Apz\D\cs\phi+2\R Ap^2z^2\D\cs2\phi&+2\R Ap^3z^3\D\cs3\phi+2\R Ap^4z^4\D\cs4\phi\\
+{}+\R Ap^2z^2,\hphantom{{}\D\cs2\phi}&+2\R Ap^3z^3\D\cs\phi\hphantom{1}+2\R Ap^4z^4\D\cs2\phi\\
+&\hphantom{{}+2\R Ap^3z^3\D\cs3\phi}+\R Ap^4z^4\qquad\etc
+\end{align*}
+and the general term of this series is not so readily seen.
+
+218. To reach our goal, then, let us consider these two series
+\begin{gather*}
+Ppz\D\sn\phi+Pp^2z^2\D\sn2\phi+Pp^3z^3\D\sn3\phi+Pp^4z^4\D\sn4\phi+\etc\\
+Q+Qpz\D\cs\phi+Qp^2z^2\D\cs2\phi+Qp^3z^3\D\cs3\phi+Qp^4z^4\D\cs4\phi+\etc
+\end{gather*}
+both of which certainly arise from the expansion of a fraction whose denominator is $\trn$. The first arises from this fraction,
+$\dfrac{Ppz\D\sn\phi}{\trn}$, and the second from this one, $\dfrac{Q-Qpz\D\cs\phi}{\trn}$. Let these two fractions be added, and the
+sum $\dfrac{Q+Ppz\D\sn\phi-Qpz\D\cs\phi}{\trn}$ will give a series whose general term will be $=(P\sn n\phi+Q\cs n\phi)p^nz^n$. Now let
+this fraction be made equal to the proposed one, $\dfrac{\R A+\R Bpz}{\trn}$; we shall have $Q=\R A$ and $P=\R A\ct\phi+\R B\csc\phi$.
+The general term of the series arising from this fraction $\dfrac{\R A+\R Bpz}{\trn}$ will therefore be
+$=\dfrac{\R A\cs\phi\D\sn n\phi+\R B\sn n\phi+\R A\sn\phi\D\cs n\phi}{\sn\phi}p^nz^n=\dfrac{\R A\sn(n+1)\phi+\R B\sn n\phi}{\sn\phi}p^nz^n$.
+
+\page[210]{182}219. To find the general term when the denominator of the fraction is a power, such as $(\trn)^k$, it will be
+convenient to resolve this fraction into two, although imaginary ones,
+\[\frac a{(1-(\cs\phi+\sqrt{-1}\D\sn\phi)pz)^k}+\frac b{(1-(\cs\phi-\sqrt{-1}\D\sn\phi)pz)^k},\]
+and the general term of the series arising from the two together will be
+\begin{gather*}
+\frac{(n+1)(n+2)(n+3)\cdots(n+k-1)}{(k-1)!}(\cs n\phi+\sqrt{-1}\D\sn n\phi)ap^nz^n+{}\\
+\frac{(n+1)(n+2)(n+3)\cdots(n+k-1)}{(k-1)!}(\cs n\phi-\sqrt{-1}\D\sn n\phi)bp^nz^n.
+\end{gather*}
+Let $a+b=f$, $a-b=\dfrac g{\sqrt{-1}}$, so that $a=\dfrac{f\sqrt{-1}+g}{2\sqrt{-1}}$ and $b=\dfrac{f\sqrt{-1}-g}{2\sqrt{-1}}$; then this expression
+\[\frac{(n+1)(n+2)(n+3)\cdots(n+k-1)}{(k-1)!}(f\D\cs n\phi+g\D\sn n\phi)p^nz^n\]
+will be the general term of the series which arises from these fractions,
+\[\frac{\dfrac12f+\dfrac1{2\sqrt{-1}}g}{(1-(\cs\phi+\sqrt{-1}\D\sn\phi)pz)^k}
++\frac{\dfrac12f-\dfrac1{2\sqrt{-1}}g}{(1-(\cs\phi-\sqrt{-1}\D\sn\phi)pz)^k},\]
+that is, which arises from this single fraction
+\[\frac{\left.\begin{aligned}
+f&-kfpz\D\cs\phi+\tfrac{k(k-1)}{1\D2}fp^2z^2\D\cs2\phi-\tfrac{k(k-1)(k-2)}{1\D2\D3}fp^3z^3\D\cs3\phi\\
+&+kgpz\D\sn\phi-\tfrac{k(k-1)}{1\D2}gp^2z^2\D\sn2\phi+\tfrac{k(k-1)(k-2)}{1\D2\D3}gp^3z^3\D\sn3\phi
+\end{aligned}\right.\ \etc}{(\trn)^k}\]
+
+220. Putting then $k=2$, the general term of the series arising from this fraction
+\[\frac{f-2pz\D(f\D\cs\phi-g\D\sn\phi)+p^2z^2\D(f\D\cs2\phi-g\D\sn2\phi)}{(\trn)^2}\]
+will be $=(n+1)(f\D\cs n\phi+g\D\sn n\phi)p^nz^n$. But the general term of the series arising from this fraction $\dfrac a{\trn}$,
+that is, from this one,
+\page[211]{183}$\dfrac{a-2apz\D\cs\phi+ap^2z^2}{(\trn)^2}$, is $=\dfrac{a\sn(n+1)\phi}{\sn\phi}p^nz^n$. Let these fractions be added
+together, and put $a+f=\R A$, $2a\D\cs\phi+2f\D\cs\phi-2g\D\sn\phi=-\R B$ and $a+f\D\cs2\phi-g\D\sn2\phi=0$; hence we shall have
+$g=\dfrac{\R B+2\R A\cs\phi}{2\sn\phi}$, $a=\dfrac{\R A+\R B\cs\phi}{1-\cs2\phi}=\dfrac{\R A+\R B\cs\phi}{2\sin^2\phi}$ and
+$f=-\dfrac{\R A\cs2\phi+\R B\cs\phi}{2\sin^2\phi}$,\note{Printed with $-\R B\cs\phi$; $a+f=\R A$ requires $+$, and what follows has
+the right sign.} and $g=\dfrac{\R B\sn\phi+\R A\sn2\phi}{2\sin^2\phi}$. For this reason the general term of the series arising from
+this fraction $\dfrac{\R A+\R Bpz}{(\trn)^2}$ is
+\begin{gather*}
+\frac{\R A+\R B\cs\phi}{2\sin^3\phi}\sn(n+1)\phi\D p^nz^n\\
+{}+(n+1)\frac{(\R B\sn\phi\D\sn n\phi+\R A\sn2\phi\D\sn n\phi-\R B\cs\phi\D\cs n\phi-\R A\cs2\phi\D\cs n\phi)}{2\sin^2\phi}p^nz^n={}\\
+-\frac{(n+1)(\R A\cs(n+2)\phi+\R B\cs(n+1)\phi)}{2\sin^2\phi}p^nz^n+\frac{(\R A+\R B\cs\phi)\sn(n+1)\phi}{2\sin^3\phi}p^nz^n={}\\
+\frac{(\frac12(n+3)\sn(n+1)\phi-\frac12(n+1)\sn(n+3)\phi)}{2\sin^3\phi}\R Ap^nz^n+{}\\
+\frac{(\frac12(n+2)\sn n\phi-\frac12n\sn(n+2)\phi)}{2\sin^3\phi}\R Bp^nz^n.
+\end{gather*}
+This general term, then, is the one sought,
+\[\frac{(n+3)\sn(n+1)\phi-(n+1)\sn(n+3)\phi}{4\sin^3\phi}\R Ap^nz^n+\frac{(n+2)\sn n\phi-n\D\sn(n+2)\phi}{4\sin^3\phi}\R Bp^nz^n,\]
+of the series which arises from the fraction $\dfrac{\R A+\R Bpz}{(\trn)^2}$.
+
+221. Let $k=3$; the general term of the series arising from this fraction
+\[\frac{f-3pz\D(f\D\cs\phi-g\D\sn\phi)+3p^2z^2(f\D\cs2\phi-g\D\sn2\phi)-p^3z^3(f\D\cs3\phi-g\D\sn3\phi)}{(\trn)^3}\]
+will be $=\dfrac{(n+1)(n+2)}{1\D2}(f\D\cs n\phi+g\D\sn n\phi)p^nz^n$.
+
+\page[212]{184}\noindent Next, the general term of the series arising from the fraction $\dfrac{a+bpz}{(\trn)^2}$, that is, from
+this one,
+\[\frac{\begin{aligned}a-2apz\D\cs\phi&+ap^2z^2\\
+{}+bpz\hphantom{{}\D\cs\phi}&-2bp^2z^2\D\cs\phi+bp^3z^3\end{aligned}}{(\trn)^3}\]
+is
+\[\frac{(n+3)\sn(n+1)\phi-(n+1)\sn(n+3)\phi}{4\sin^3\phi}ap^nz^n+\frac{(n+2)\sn n\phi-n\D\sn(n+2)\phi}{4\sin^3\phi}bp^nz^n.\]
+Let these fractions be added and the numerator be put $=\R A$; we shall have $a+f=\R A$, $3f\D\cs\phi-3g\D\sn\phi+2a\D\cs\phi-b=0$,
+$3f\D\cs2\phi-3g\D\sn2\phi+a-2b\D\cs\phi=0$, and $b=f\D\cs3\phi-g\D\sn3\phi$; hence we shall have
+$a=\dfrac{f\D\cs3\phi-g\D\sn3\phi-3f\D\cs\phi+3g\D\sn\phi}{2\cs\phi}=2g\D\sin^2\phi\tg\phi-f-2f\D\sin^2\phi$. Next we find
+$\dfrac fg=\dfrac{\sn5\phi-2\sn3\phi+\sn\phi}{\cs5\phi-2\cs3\phi+\cs\phi}$ and $a+f=\R A=2g\D\sin^2\phi\tg\phi-2f\sin^2\phi$; therefore
+$\dfrac{\R A}{2\sin^2\phi}=\dfrac{g\sn\phi-f\D\cs\phi}{\cs\phi}$; from which finally arises
+$f=\dfrac{\R A(\sn\phi-2\sn3\phi+\sn5\phi)}{16\sin^5\phi}$, $g=\dfrac{\R A(\cs\phi-2\cs3\phi+\cs5\phi)}{16\sin^5\phi}$; since
+$16\sin^5\phi=\sn5\phi-5\sn3\phi+10\sn\phi$, we shall have $a=\dfrac{\R A(9\sn\phi-3\sn3\phi)}{16\sin^5\phi}$ and
+$b=\dfrac{\R A(-\sn2\phi+\sn2\phi)}{16\sin^5\phi}=0$. But $3\sn\phi-\sn3\phi=4\sin^3\phi$; therefore $a=\dfrac{3\R A}{4\sin^2\phi}$.
+Hence the general term will be
+\begin{gather*}
+\frac{(n+1)(n+2)}{1\D2}p^nz^n\R A\frac{(\sn(n+1)\phi-2\sn(n+3)\phi+\sn(n+5)\phi)}{16\sin^5\phi}+{}\\
+3\R Ap^nz^n\D\frac{((n+3)\sn(n+1)\phi-(n+1)\sn(n+3)\phi)}{16\sin^5\phi}={}\\
+\frac{\R Ap^nz^n}{16\sin^5\phi}\Bigl(\frac{(n+4)(n+5)}{1\D2}\sn(n+1)\phi-\frac{2(n+1)(n+5)}{1\D2}\sn(n+3)\phi\\
+{}+\frac{(n+1)(n+2)}{1\D2}\sn(n+5)\phi\Bigr).
+\end{gather*}
+
+\page[213]{185}222. The general term of the series which arises from this fraction
+\[\frac{\R A+\R Bpz}{(\trn)^3}\]
+will therefore be this:
+\begin{align*}
+&\frac{\R Ap^nz^n}{16\sin^5\phi}\Bigl(\frac{(n+5)(n+4)}{1\D2}\sn(n+1)\phi-\frac{2(n+1)(n+5)}{1\D2}\times\\
+&\qquad\sn(n+3)\phi+\frac{(n+1)(n+2)}{1\D2}\sn(n+5)\phi\Bigr)\\
+{}+{}&\frac{\R Bp^nz^n}{16\sin^5\phi}\Bigl(\frac{(n+4)(n+3)}{1\D2}\sn n\phi-\frac{2n(n+4)}{1\D2}\sn(n+2)\phi+{}\\
+&\qquad\frac{n(n+1)}{1\D2}\sn(n+4)\phi\Bigr).
+\end{align*}
+And, going further, the general term of the series which arises from this fraction
+\[\frac{\R A+\R Bpz}{(\trn)^4}\]
+will be this:
+\begin{align*}
+{}+{}&\frac{\R Ap^nz^n}{64\sin^7\phi}\Bigl(\frac{(n+7)(n+6)(n+5)}{1\D2\D3}\sn(n+1)\phi-{}\\
+&\frac{3(n+1)(n+7)(n+6)}{1\D2\D3}\sn(n+3)\phi+\frac{3(n+1)(n+2)(n+7)}{1\D2\D3}\times\\
+&\sn(n+5)\phi-\frac{(n+1)(n+2)(n+3)}{1\D2\D3}\sn(n+7)\phi\Bigr)\\
+{}+{}&\frac{\R Bp^nz^n}{64\sin^7\phi}\Bigl(\frac{(n+6)(n+5)(n+4)}{1\D2\D3}\sn n\phi-{}\\
+&\frac{3n(n+6)(n+5)}{1\D2\D3}\sn(n+2)\phi+\frac{3n(n+1)(n+6)}{1\D2\D3}\\
+&\sn(n+4)\phi-\frac{n(n+1)(n+2)}{1\D2\D3}\sn(n+6)\phi\Bigr).
+\end{align*}
+From these expressions it is easily understood how the forms of the general terms proceed for higher powers. To look more deeply
+into the nature of these expressions, it is worth noting that
+\page[214]{186}
+\begin{align*}
+\sn\phi&=\sn\phi\\
+4\sin^3\phi&=3\sn\phi-\sn3\phi\\
+16\sin^5\phi&=10\sn\phi-5\sn3\phi+\sn5\phi\\
+64\sin^7\phi&=35\sn\phi-21\sn3\phi+7\sn5\phi-\sn7\phi\\
+256\sin^9\phi&=126\sn\phi-84\sn3\phi+36\sn5\phi-9\sn7\phi+\sn9\phi\\
+&\qquad\etc
+\end{align*}
+
+223. Since in this way all fractional functions can be resolved into real partial fractions, the general terms of all recurrent
+series can at the same time be exhibited by real expressions. To make this appear more clearly, the following examples are added.
+
+\head{Example I.}
+
+From the fraction $\dfrac1{(1-z)(1-z^2)(1-z^3)}=\dfrac1{1-z-z^2+z^4+z^5-z^6}$ arises this recurrent series,
+$1+z+2z^2+3z^3+4z^4+5z^5+7z^6+8z^7+10z^8+12z^9+\etc$, whose general term is wanted. The proposed fraction, arranged according to its
+factors, becomes $=\dfrac1{(1-z)^3(1+z)(1+z+z^2)}$, which is resolved into these fractions:
+$\dfrac1{6(1-z)^3}+\dfrac1{4(1-z)^2}+\dfrac{17}{72(1-z)}+\dfrac1{8(1+z)}+\dfrac{(2+z)}{9(1+z+z^2)}$. The first of these,
+$\dfrac1{6(1-z)^3}$, gives the general term $\dfrac{(n+1)(n+2)}{1\D2}\D\dfrac16z^n=\dfrac{n^2+3n+2}{12}z^n$; the second,
+$\dfrac1{4(1-z)^2}$, gives $\dfrac{n+1}4z^n$; the third, $\dfrac{17}{72(1-z)}$, gives $\dfrac{17}{72}z^n$; the fourth,
+$\dfrac1{8(1+z)}$, gives $\dfrac18(-1)^nz^n$. \page[215]{187}And the fifth, $\dfrac{2+z}{9(1+z+z^2)}$, compared with the form
+$\dfrac{\R A+\R Bpz}{\trn}$ (§~218), gives $p=-1$, $\phi=\dfrac\pi3=60^\circ$, $\R A=+\dfrac29$ and $\R B=-\dfrac19$, whence arises the
+general term
+\begin{align*}
+{}+\frac{2\sn(n+1)\phi-\sn n\phi}{9\sn\phi}(-1)^nz^n&=+\frac{4\sn(n+1)\phi-2\sn n\phi}{9\sqrt3}(-1)^nz^n\\
+&=+\frac{4\sn(n+1)\dfrac\pi3-2\sn n\dfrac\pi3}{9\sqrt3}(-1)^nz^n.
+\end{align*}
+Let all these expressions be gathered into one sum, and the general term sought of the proposed series will come out
+\[=\Bigl(\frac{n^2}{12}+\frac n2+\frac{47}{72}\Bigr)z^n\pm\frac18z^n\pm\frac{4\sn(n+1)\dfrac\pi3-2\sn n\dfrac\pi3}{9\sqrt3}z^n,\]
+where the upper signs hold if $n$ is an even number, the lower if it is odd. Here it is to be noted that if $n$ is a number of the
+form $3m$,
+\[\frac{4\sn\dfrac13(n+1)\pi-2\sn\dfrac13n\pi}{9\sqrt3}=\pm\frac29;\]
+if $n=3m+1$, this expression will be $=\mp\dfrac19$; and if $n=3m+2$, this expression will be $=\mp\dfrac19$, according as $n$ is an
+even or an odd number. From this the nature of the series can be explained thus:
+\page[216]{188}
+\[\begin{array}{c|c}
+\text{if}&\text{the general term will be}\\[4pt]
+n=6m+0&\Bigl(\dfrac{n^2}{12}+\dfrac n2+1\Bigr)z^n\\[8pt]
+n=6m+1&\Bigl(\dfrac{n^2}{12}+\dfrac n2+\dfrac5{12}\Bigr)z^n\\[8pt]
+n=6m+2&\Bigl(\dfrac{n^2}{12}+\dfrac n2+\dfrac23\Bigr)z^n\\[8pt]
+n=6m+3&\Bigl(\dfrac{n^2}{12}+\dfrac n2+\dfrac34\Bigr)z^n\\[8pt]
+n=6m+4&\Bigl(\dfrac{n^2}{12}+\dfrac n2+\dfrac23\Bigr)z^n\\[8pt]
+n=6m+5&\Bigl(\dfrac{n^2}{12}+\dfrac n2+\dfrac5{12}\Bigr)z^n
+\end{array}\]
+Thus, if $n=50$, the form $n=6m+2$ holds, and the term of the series will be $=234z^{50}$.
+
+\head{Example II.}
+
+From the fraction $\dfrac{1+z+z^2}{1-z-z^4+z^5}$ arises this recurrent series, $1+2z+3z^2+3z^3+4z^4+5z^5+6z^6+6z^7+7z^8+\etc$, whose
+general term is to be found. The proposed fraction is reduced to this form, $\dfrac{1+z+z^2}{(1-z)^2(1+z)(1+z^2)}$, which is therefore
+resolved into these partial fractions:
+\[\frac3{4(1-z)^2}+\frac3{8(1-z)}+\frac1{8(1+z)}-\frac{1-z}{4(1+z^2)}.\]
+The\note{The numerator of the last fraction is printed $1+z$, here and a few lines below; $\R B=+\frac14$ and the general term found
+from it belong to $1-z$.} first of these, $\dfrac3{4(1-z)^2}$, gives the general term $\dfrac{3(n+1)}4z^n$; the second,
+$\dfrac3{8(1-z)}$, gives $\dfrac38z^n$; the third gives $\dfrac18(-1)^nz^n$; and the fourth, $-\dfrac{1-z}{4(1+z^2)}$, compared with
+the form $\dfrac{\R A+\R Bpz}{\trn}$, gives $p=1$, $\cs\phi=0$ and $\phi=\dfrac12\pi$, $\R A=-\dfrac14$,
+\page[217]{189}$\R B=+\dfrac14$, whence the general term becomes $=\Bigl(-\dfrac14\sn\dfrac12(n+1)\pi+\dfrac14\sn\dfrac12n\pi\Bigr)z^n$.
+Therefore, gathering, the general term sought will be
+$=\Bigl(\dfrac34n+\dfrac98\Bigr)z^n\pm\dfrac18z^n-\dfrac14\Bigl(\sn\dfrac12(n+1)\pi-\sn\dfrac12n\pi\Bigr)z^n$. Hence
+\[\begin{array}{c|c}
+\text{if}&\text{the general term will be}\\[4pt]
+n=4m+0&\Bigl(\dfrac34n+1\Bigr)z^n\\[8pt]
+n=4m+1&\Bigl(\dfrac34n+\dfrac54\Bigr)z^n\\[8pt]
+n=4m+2&\Bigl(\dfrac34n+\dfrac32\Bigr)z^n\\[8pt]
+n=4m+3&\Bigl(\dfrac34n+\dfrac34\Bigr)z^n
+\end{array}\]
+Thus, if $n=50$, $n=4m+2$ will hold, and the term will be $=39z^{50}$.
+
+224. Given, then, a recurrent series, since the fraction from which it arises is easily known, its general term will be found
+according to the precepts given. Now from the law of the recurrent series, by which each term is determined from the preceding ones,
+the denominator of the fraction becomes known at once, and its factors will provide the form of the general term, for by the
+numerator only the coefficients are determined. Let there be proposed, namely, this recurrent series,
+\[A+Bz+Cz^2+Dz^3+Ez^4+Fz^5+\etc,\]
+whose law of progression, by which each term is determined from some of the preceding ones, provides this denominator of the fraction,
+$1-\alpha z-\beta z^2-\gamma z^3$, so that $D=\alpha C+\beta B+\gamma A$, $E=\alpha D+\beta C+\gamma B$,
+$F=\alpha E+\beta D+\gamma C$, \page[218]{190}and so on; these multipliers $\alpha$, $+\beta$, $+\gamma$ are said by \textsc{De Moivre} to
+constitute the \textit{scale of relation}. The law of progression, then, lies in the scale of relation, and the scale of relation at
+once provides the denominator of the fraction from whose resolution the proposed recurrent series arises.
+
+225. To find the general term, then, that is, the coefficient of the indefinite power $z^n$, one must seek the factors of the
+denominator $1-\alpha z-\beta z^2-\gamma z^3$, either simple, or double if we wish to avoid imaginary ones. Let first the simple factors,
+all unequal to one another and real, be these, $(1-pz)(1-qz)(1-rz)$; then the fraction generating the proposed series will be
+resolved into $\dfrac{\R A}{1-pz}+\dfrac{\R B}{1-qz}+\dfrac{\R C}{1-rz}$; whence the general term of the series will be
+$(\R Ap^n+\R Bq^n+\R Cr^n)z^n$. If two factors are equal, namely $q=p$, then the general term will be of this kind,
+$((\R An+\R B)p^n+\R Cr^n)z^n$; and if moreover $r=q=p$, the general term will be $(\R An^2+\R Bn+\R C)p^nz^n$. But if the denominator
+$1-\alpha z-\beta z^2-\gamma z^3$ has a double factor, so that it is $=(1-pz)(1-2qz\D\cs\phi+q^2z^2)$, then the general term will be
+$=\Bigl(\R Ap^n+\dfrac{\R B\sn(n+1)\phi+\R C\sn n\phi}{\sn\phi}q^n\Bigr)z^n$. Since, then, on putting the numbers $0$, $1$, $2$ in turn
+for $n$, the terms $A$, $Bz$, $Cz^2$ must come out, the values of the letters $\R A$, $\R B$, $\R C$ will be determined from this.
+
+226. Let the scale of relation have two members, that is, let each term be determined by the two preceding ones, so that
+\[C=\alpha B-\beta A;\ D=\alpha C-\beta B;\ E=\alpha D-\beta C,\ \etc;\]
+it is then clear that this recurrent series, which may be
+\[A+Bz+Cz^2+Dz^3+Ez^4+\cdots+Pz^n+Qz^{n+1}+\etc,\]
+arises from a fraction whose denominator is $1-\alpha z+\beta z^2$. Let the factors of this denominator be $(1-pz)(1-qz)$; then
+$p+{}$\page[219]{191}$q=\alpha$ and $pq=\beta$, and the general term of the series will be $(\R Ap^n+\R Bq^n)z^n$. Hence, making
+$n=0$, we shall have $A=\R A+\R B$; and making $n=1$, we shall have $B=\R Ap+\R Bq$; whence $Aq-B=\R A(q-p)$ and
+$\R A=\dfrac{Aq-B}{q-p}$, and $\R B=\dfrac{Ap-B}{p-q}$. Once the values of $\R A$ and $\R B$ are found, we shall have
+$P=\R Ap^n+\R Bq^n$ and $Q=\R Ap^{n+1}+\R Bq^{n+1}$. And then $\R{AB}=\dfrac{B^2-\alpha AB+\beta A^2}{4\beta-\alpha^2}$.
+
+227. From this a way can be deduced of forming any term from the single one preceding it, although by the law of progression two
+are needed for this. For since
+\[P=\R Ap^n+\R Bq^n\ \text{and}\ Q=\R Ap\D p^n+\R Bq\D q^n\]
+\[\text{we shall have}\]
+\[Pq-Q=\R A(q-p)p^n\ \text{and}\ Pp-Q=\R B(p-q)q^n:\]
+let these expressions be multiplied together; we shall have
+\[P^2pq-(p+q)PQ+Q^2+\R{AB}(p-q)^2p^nq^n=0.\]
+\[\text{But}\note{Printed with $-\R{AB}(p-q)^2p^nq^n$; since $(q-p)(p-q)=-(p-q)^2$ the sign is $+$, and the equation that follows
+agrees with it.}\]
+$p+q=\alpha$, $pq=\beta$, $(p-q)^2=(p+q)^2-4pq=\alpha^2-4\beta$, and $p^nq^n=\beta^n$. When these are substituted we shall have
+$\beta P^2-\alpha PQ+Q^2=(\beta A^2-\alpha AB+B^2)\beta^n$, or $\dfrac{Q^2-\alpha PQ+\beta P^2}{B^2-\alpha AB+\beta A^2}=\beta^n$; this
+is a remarkable property of recurrent series in which each term is determined by the two preceding ones. And when any term $P$ is
+known, the following one will be $Q=\dfrac12\alpha P+\sqrt{\Bigl(\dfrac14\alpha^2-\beta\Bigr)P^2+(B^2-\alpha AB+\beta A^2)\beta^n}$;
+this expression, although it bears \page[220]{192}the appearance of irrationality, is nevertheless always rational, because
+irrational terms do not occur in the series.
+
+228. Further, from any two given contiguous terms $Pz^n$ and $Qz^{n+1}$ a term much more remote, $Xz^{2n}$, can conveniently be
+assigned. For put $X=fP^2+gPQ-h\R{AB}\beta^n$. Since $P=\R Ap^n+\R Bq^n$ and $Q=\R Ap\D p^n+\R Bq\D q^n$ and
+$X=\R Ap^{2n}+\R Bq^{2n}$, we shall have as follows:
+\[\begin{array}{r@{}l}
+fP^2={}&f\R A^2p^{2n}+f\R B^2q^{2n}+2f\R{AB}\beta^n\\
+gPQ={}&g\R A^2p\D p^{2n}+g\R B^2q\D q^{2n}+g\R{AB}\alpha\beta^n\\
+-h\R{AB}\beta^n={}&\hphantom{g\R A^2p\D p^{2n}+g\R B^2q\D q^{2n}}-h\R{AB}\beta^n\\[2pt]\hline
+X={}&\R Ap^{2n}+\R Bq^{2n}\rule{0pt}{14pt}
+\end{array}\]
+We shall therefore have $f+gp=\dfrac1{\R A}$, $f+gq=\dfrac1{\R B}$ and $h=2f+g\alpha$, whence $g=\dfrac{\R B-\R A}{\R{AB}(p-q)}$ and
+$f=\dfrac{\R Ap-\R Bq}{\R{AB}(p-q)}$. But $\R B-\R A=\dfrac{\alpha A-2B}{p-q}$ and $\R Ap-\R Bq=\dfrac{\alpha B-2A\beta}{p-q}$.
+Therefore $f=\dfrac{\alpha B-2A\beta}{\R{AB}(\alpha^2-4\beta)}$ and $g=\dfrac{\alpha A-2B}{\R{AB}(\alpha^2-4\beta)}$, or
+$f=\dfrac{2A\beta-\alpha B}{B^2-\alpha AB+\beta A^2}$ and $g=\dfrac{2B-\alpha A}{B^2-\alpha AB+\beta A^2}$; and so
+$h=\dfrac{(4\beta-\alpha^2)A}{B^2-\alpha AB+\beta A^2}$.
+\[\text{We shall therefore have}\]
+\[X=\frac{(2A\beta-\alpha B)P^2+(2B-\alpha A)PQ}{B^2-\alpha AB+\beta A^2}-A\beta^n.\]
+\[\text{And in a similar way we find}\]
+\[X=\frac{(\alpha\beta A-(\alpha^2-2\beta)B)P^2+(2B-\alpha A)Q^2}{\alpha(B^2-\alpha AB+\beta A^2)}-\frac{2B\beta^n}\alpha.\]
+Joining these, by eliminating the term $\beta^n$, we find
+\[X=\frac{(\beta A-\alpha B)P^2+2BPQ-AQ^2}{B^2-\alpha AB+\beta A^2}.\]
+
+\page[221]{193}229. In a similar way, if the following terms are set down,
+\begin{gather*}
+A+Bz+Cz^2+\cdots+Pz^n+Qz^{n+1}+Rz^{n+2}+\cdots+{}\\
+Xz^{2n}+Yz^{2n+1}+Zz^{2n+2},
+\end{gather*}
+\[\text{we shall have}\]
+\[Z=\frac{(\beta A-\alpha B)Q^2+2BQR-AR^2}{B^2-\alpha AB+\beta A^2},\text{ and, since }R=\alpha Q-\beta P,\]
+\[\text{we shall have}\]
+\[Z=\frac{-\beta^2AP^2+2\beta(\alpha A-B)PQ+(\alpha B-(\alpha^2-\beta)A)Q^2}{B^2-\alpha AB+\beta A^2}\]
+\[\text{But}\]
+$Z=\alpha Y-\beta X$, therefore $Y=\dfrac{Z+\beta X}\alpha$; whence
+$Y=\dfrac{-\beta BP^2+2\beta APQ+\alpha(B-\alpha A)Q^2}{B^2-\alpha AB+\beta A^2}$.\note{So printed. The factor $\alpha$ before
+$(B-\alpha A)$ should not stand: the division by $\alpha$, made in the other two terms, was forgotten in this one. With $\alpha=5$,
+$\beta=2$, $A=3$, $B=7$ and $n=1$ the series is $3$, $7$, $29$, $131$, $\ldots$, and the formula without the factor gives the term
+$Y=131$; as printed it does not. In the example $\alpha=1$, and the slip has no effect.} Thus, then, from $X$ and $Y$ the coefficients
+of the powers $z^{4n}$ and $z^{4n+1}$ can be determined further in a similar way; and from these those of $z^{8n}$, $z^{8n+1}$, and so on.
+
+\head{Example.}
+
+Let this recurrent series be proposed,
+\[1+3z+4z^2+7z^3+11z^4+18z^5+\cdots+Pz^n+Qz^{n+1}+\etc,\]
+in which, since each coefficient is the sum of the two preceding ones, the denominator of the fraction producing this series will be
+$1-z-z^2$; and so $\alpha=1$, $\beta=-1$, and $A=1$, $B=3$; whence $B^2-\alpha AB+\beta A^2=5$, from which first arises
+$Q=\dfrac{P+\sqrt{5P^2+20(-1)^n}}2=\dfrac{P+\sqrt{5P^2\pm20}}2$, where the upper sign holds if $n$ is an even number, the lower if
+odd. Thus, if $n=4$, since $P=11$, we shall have \page[222]{194}$Q=\dfrac{11+\sqrt{5\D121+20}}2=\dfrac{11+25}2=18$. If further the
+coefficient of the term $z^{2n}$ is $X$, we shall have $X=\dfrac{-4P^2+6PQ-Q^2}5$; the coefficient of the power $z^8$ will therefore be
+$=\dfrac{-4\D121+6\D198-324}5=76$. But since $Q=\dfrac{P+\sqrt{5P^2\pm20}}2$, we shall have
+$Q^2=\dfrac{3P^2\pm10+P\sqrt{5P^2\pm20}}2$; and so $X=\dfrac{-P^2\mp2+P\sqrt{5P^2\pm20}}2$. From any term $Pz^n$ of the series,
+then, we obtain these: $\dfrac{P+\sqrt{5P^2\pm20}}2z^{n+1}$ and $\dfrac{-P^2\mp2+P\sqrt{5P^2\pm20}}2z^{2n}$.
+
+230. In a similar way, in recurrent series in which each term is determined from the three preceding ones, any term can be
+determined from the two preceding ones. For let there be a recurrent series of this kind,
+\[A+Bz+Cz^2+Dz^3+\cdots+Pz^n+Qz^{n+1}+Rz^{n+2}+\etc,\]
+whose scale of relation is $\alpha$, $-\beta$, $+\gamma$, that is, which arises from a fraction whose denominator is
+$=1-\alpha z+\beta z^2-\gamma z^3$. If now the terms $P$, $Q$, $R$ are expressed in the same way through the factors of this
+denominator, which may be $(1-pz)(1-qz)(1-rz)$, so that $P=\R Ap^n+\R Bq^n+\R Cr^n$, $Q=\R Ap\D p^n+\R Bq\D q^n+\R Cr\D r^n$ and
+$R=\R Ap^2\D p^n+\R Bq^2\D q^n+\R Cr^2\D r^n$, then, since $p+q+r=\alpha$, $pq+pr+qr=\beta$ and $pqr=\gamma$, this proportion will be
+found:
+\[\left.R^3\ \begin{array}{r}-2\alpha Q\\{}+\beta P\end{array}\right\}
+\left.R^2\ \begin{array}{r}{}+(\alpha^2+\beta)Q^2\\{}-(\alpha\beta+3\gamma)PQ\\{}+\alpha\gamma\quad P^2\end{array}\right\}
+R\ \begin{array}{r}{}-(\alpha\beta-\gamma)Q^3\\{}+(\alpha\gamma+\beta^2)PQ^2\\{}-2\beta\gamma\ P^2Q\\{}+\gamma^2\ P^3\end{array}
+:\gamma^n=\]
+\page[223]{195}
+\[\left.C^3\ \begin{array}{r}-2\alpha B\\{}+\beta A\end{array}\right\}
+\left.C^2\ \begin{array}{r}{}+(\alpha^2+\beta)B^2\\{}-(\alpha\beta+3\gamma)AB\\{}+\alpha\gamma\quad A^2\end{array}\right\}
+C\ \begin{array}{r}{}-(\alpha\beta-\gamma)B^3\\{}+(\alpha\gamma+\beta^2)AB^2\\{}-2\beta\gamma\ A^2B\\{}+\gamma^2\ A^3\end{array}
+:1.\]
+The\note{The first ratio is printed with $c^n$ for $\gamma^n$. The brace and the coefficients set one above the other mean that all of
+them multiply the power of $R$, or of $C$, before them.} finding of the term $R$ from the two preceding ones $P$ and $Q$ therefore
+depends on the resolution of a cubic equation.
+
+231. These things having been noted about the general terms of recurrent series, it remains for us to investigate the sums of the
+same series. First, it is clear that the sum of a recurrent series continued to infinity is equal to the fraction from which it
+arises; since the denominator of this fraction is evident from the law of progression itself, it remains for us to determine the
+numerator. Let then this series be proposed,
+\[A+Bz+Cz^2+Dz^3+Ez^4+Fz^5+Gz^6+\etc,\]
+whose law of progression provides this denominator, $1-\alpha z+\beta z^2-\gamma z^3+\delta z^4$. Let us take the fraction equal to the
+sum of the series to infinity to be $=\dfrac{a+bz+cz^2+dz^3}{1-\alpha z+\beta z^2-\gamma z^3+\delta z^4}$; since the proposed series
+must arise from it, we shall have by comparison
+\begin{align*}
+a&=A\\
+b&=B-\alpha A\\
+c&=C-\alpha B+\beta A\\
+d&=D-\alpha C+\beta B-\gamma A:
+\end{align*}
+Hence the sum sought will be
+\begin{gather*}
+\frac{A+(B-\alpha A)z+(C-\alpha B+\beta A)z^2+{}}{\den}\\
+\frac{(D-\alpha C+\beta B-\gamma A)z^3.}{\den}
+\end{gather*}
+
+232. From this it is easily understood how the sum of a recurrent series up to a given term ought to be found.
+\page[224]{196}Let\note{Above and below, a fraction too long for the line is printed in pieces, each over the whole denominator, with
+the sign that joins the pieces at the end of each.} the sum of the series just taken be sought, namely, up to the term $Pz^n$, and
+put
+\[s=A+Bz+Cz^2+Dz^3+Ez^4+\cdots+Pz^n;\]
+since the sum of this series to infinity is known, let the sum of the terms following the last, $Pz^n$, to infinity be sought; let
+them be
+\[t=Qz^{n+1}+Rz^{n+2}+Sz^{n+3}+Tz^{n+4}+\etc,\]
+this series divided by $z^{n+1}$ gives a recurrent series equal to the proposed one, whose sum will therefore be $t=$
+\begin{gather*}
+\frac{Qz^{n+1}+(R-\alpha Q)z^{n+2}+(S-\alpha R+\beta Q)z^{n+3}+{}}{\den}\\
+\frac{(T-\alpha S+\beta R-\gamma Q)z^{n+4}.}{\den}
+\end{gather*}
+From this will arise the sum sought, $s=$
+\begin{gather*}
+\frac{{}+A+(B-\alpha A)z+(C-\alpha B+\beta A)z^2+{}}{\den}\\
+\frac{(D-\alpha C+\beta B-\gamma A)z^3-Qz^{n+1}-{}}{\den}\\
+\frac{(R-\alpha Q)z^{n+2}-(S-\alpha R+\beta Q)z^{n+3}-{}}{\den}\\
+\frac{(T-\alpha S+\beta R-\gamma Q)z^{n+4}}{\den}
+\end{gather*}
+
+233. If, then, the scale of relation has two members, \page[225]{197}$\alpha$, $-\beta$, the sum of the series
+$A+Bz+Cz^2+Dz^3+\cdots+Pz^n$, which arises from the fraction $\dfrac{A+(B-\alpha A)z}{1-\alpha z+\beta z^2}$, will be
+\[\frac{A+(B-\alpha A)z-Qz^{n+1}-(R-\alpha Q)z^{n+2}}{1-\alpha z+\beta z^2}\]
+But, from the nature of the series, $R=\alpha Q-\beta P$, whence the sum will come out
+\[\frac{A+(B-\alpha A)z-Qz^{n+1}+\beta Pz^{n+2}}{1-\alpha z+\beta z^2}\]
+
+\head{Example.}
+
+Let the series $1+3z+4z^2+7z^3+\cdots+Pz^n$ be proposed, where $\alpha=1$, $\beta=-1$, $A=1$, $B=3$; its sum will be
+$\dfrac{1+2z-Qz^{n+1}-Pz^{n+2}}{1-z-z^2}$. And putting $z=1$, the sum of the series $1+3+4+7+11+\cdots+P$ will be $P+Q-3$. The sum of
+the last term and the next therefore exceeds the sum of the series by three. And since $Q=\dfrac{P+\sqrt{5P^2\pm20}}2$, the sum of the
+series $1+3+4+7+11+\cdots+P$ will be $=\dfrac{3P-6+\sqrt{5P^2\pm20}}2$. From the last term alone, then, the sum can be exhibited.
+
+\page[226]{198}
+\caput{XIV}{On the multiplication and division of angles.}
+
+234. Let any angle, or arc, in a circle whose radius is $=1$, be $=z$; its sine $=x$, its cosine $=y$, and its tangent $=t$; then
+$x^2+y^2=1$ and $t=\dfrac xy$. Since, then, as we saw above, both the sines and the cosines of the angles $z$, $2z$, $3z$, $4z$, $5z$,
+etc., form a recurrent series whose scale of relation is $2y$, $-1$, first the sines of these arcs will be as follows:
+\begin{align*}
+\sn0z&=0\\
+\sn1z&=x\\
+\sn2z&=2xy\\
+\sn3z&=4xy^2-x\\
+\sn4z&=8xy^3-4xy\\
+\sn5z&=16xy^4-12xy^2+x\\
+\sn6z&=32xy^5-32xy^3+6xy\\
+\sn7z&=64xy^6-80xy^4+24xy^2-x\\
+\sn8z&=128xy^7-192xy^5+80xy^3-8xy
+\end{align*}
+\[\text{hence it is concluded that}\]
+\begin{gather*}
+\sn nz=x\Bigl(2^{n-1}y^{n-1}-(n-2)2^{n-3}y^{n-3}+{}\\
+\frac{(n-3)(n-4)}{1\D2}2^{n-5}y^{n-5}-\frac{(n-4)(n-5)(n-6)}{1\D2\D3}2^{n-7}y^{n-7}+{}\\
+\frac{(n-5)(n-6)(n-7)(n-8)}{1\D2\D3\D4}2^{n-9}y^{n-9}-\etc\Bigr)
+\end{gather*}
+
+235. If we put the arc $nz=s$, then $\sn nz=\sn s=\sn(\pi-s)=\sn(2\pi+s)=\sn(3\pi-s)$, etc., for
+\page[227]{199}all these sines are equal to one another. Hence we obtain several values for $x$, which will be
+\[\sn\frac sn;\ \sn\frac{\pi-s}n;\ \sn\frac{2\pi+s}n;\ \sn\frac{3\pi-s}n;\ \sn\frac{4\pi+s}n;\ \etc,\]
+all of which therefore fit the equation found equally well. And as many different values of $x$ will come out as the number $n$
+contains units, and they will therefore be the roots of the equation found. Care must therefore be taken that equal values are not
+counted as different, which will happen if only alternate expressions are taken. When the roots of the equation are thus known a
+posteriori, their comparison with the terms of the equation will provide properties worth noting. But since for this an equation is
+required in which only $x$ is present as unknown, its value $\sqrt{1-x^2}$ must be substituted for $y$; whence a double operation
+will have to be carried out, according as $n$ is an even or an odd number.
+
+236. Let $n$ be an odd number. Since the difference of the arcs $-z$, $+z$, $+3z$, $+5z$, etc., is $2z$, and its cosine is
+$=1-2x^2$, the scale of relation of the progression of the sines will be this, $2-4x^2$, $-1$. Hence we shall have
+\begin{align*}
+\sin(-z)&=-x\\
+\sn z&=x\\
+\sn3z&=3x-4x^3\\
+\sn5z&=5x-20x^3+16x^5\\
+\sn7z&=7x-56x^3+112x^5-64x^7\\
+\sn9z&=9x-120x^3+432x^5-576x^7+256x^9
+\end{align*}
+\[\text{therefore}\]
+\begin{gather*}
+\sn nz=nx-\frac{n(n^2-1)}{1\D2\D3}x^3+\frac{n(n^2-1)(n^2-9)}{1\D2\D3\D4\D5}x^5-{}\\
+\frac{n(n^2-1)(n^2-9)(n^2-25)}{1\D2\D3\D4\D5\D6\D7}x^7+\etc,
+\end{gather*}
+provided $n$ is an odd number. And the roots of this equation
+\page[228]{200}are $\sn z$, $\sn\Bigl(\dfrac{2\pi}n+z\Bigr)$, $\sn\Bigl(\dfrac{4\pi}n+z\Bigr)$, $\sn\Bigl(\dfrac{6\pi}n+z\Bigr)$,
+$\sn\Bigl(\dfrac{8\pi}n+z\Bigr)$, etc., and their number is $n$.
+
+237. Of this equation, then,
+\[0=1-\frac{nx}{\sn nz}+\frac{n(n^2-1)x^3}{1\D2\D3\sn nz}-\frac{n(n^2-1)(n^2-9)x^5}{1\D2\D3\D4\D5\sn nz}\cdots
+\pm\frac{2^{n-1}x^n}{\sn nz},\]
+(where the upper sign holds if $n$ falls short of a multiple of four by one, otherwise the lower,) the factors are
+$\Bigl(1-\dfrac x{\sn z}\Bigr)\Bigl(1-\dfrac x{\sn(\frac{2\pi}n+z)}\Bigr)\Bigl(1-\dfrac x{\sn(\frac{4\pi}n+z)}\Bigr)$, etc., from
+which it is concluded that
+\[\frac n{\sn nz}=\frac1{\sn z}+\frac1{\sn(\frac{2\pi}n+z)}+\frac1{\sn(\frac{4\pi}n+z)}+\frac1{\sn(\frac{6\pi}n+z)}+\etc,\]
+until $n$ terms are had. And then the product of all will be
+\[\mp\frac{2^{n-1}}{\sn nz}=\frac1{\sn z\D\sn(\frac{2\pi}n+z)\D\sn(\frac{4\pi}n+z)\D\sn(\frac{6\pi}n+z)\etc}\]
+or $\sn nz=\mp2^{n-1}\sn z\D\sn\Bigl(\dfrac{2\pi}n+z\Bigr)\D\sn\Bigl(\dfrac{4\pi}n+z\Bigr)\times\sn\Bigl(\dfrac{6\pi}n+z\Bigr)$, etc.
+And since the last term but one is missing, we shall have
+\[0=\sn z+\sn\Bigl(\frac{2\pi}n+z\Bigr)+\sn\Bigl(\frac{4\pi}n+z\Bigr)+\sn\Bigl(\frac{6\pi}n+z\Bigr)\etc\]
+
+\head{Example I.}
+
+If, then, $n=3$, these equalities will come out:
+\[0=\sn z+\sin(120^\circ+z)+\sin(240^\circ+z)=\sn z+\sin(60^\circ-z)-\sin(60^\circ+z).\]
+\page[229]{201}
+\begin{gather*}
+\frac3{\sn3z}=\frac1{\sn z}+\frac1{\sin(120^\circ+z)}+\frac1{\sin(240^\circ+z)}=\frac1{\sn z}+{}\\
+\frac1{\sin(60^\circ-z)}-\frac1{\sin(60^\circ+z)}\\
+\sn3z=-4\sn z\D\sin(120^\circ+z)\sin(240^\circ+z)={}\\
+4\sn z\D\sin(60^\circ-z)\D\sin(60^\circ+z).\\
+\text{We shall therefore have, as we already noted above,}\\
+\sin(60^\circ+z)=\sn z+\sin(60^\circ-z),\ \text{and}\\
+3\csc3z=\csc z+\csc(60^\circ-z)-\csc(60^\circ+z).
+\end{gather*}
+
+\head{Example II.}
+
+Let us put $n=5$, and these equations will come out:
+\begin{align*}
+0&=\sn z+\Sp{2}5+\Sp45+{}\\
+&\quad\ \Sp65+\Sp85\\
+\text{or }0&=\sn z+\Sp25+\Sm15-{}\\
+&\quad\ \Sp15-\Sm25\\
+\text{or }0&=\sn z+\Sm15-\Sp15+{}\\
+&\quad\ \Sp25-\Sm25
+\end{align*}
+\[\text{then we shall have}\]
+\begin{gather*}
+\frac5{\sn5z}=\frac1{\sn z}+\frac1{\sn(\frac15\pi-z)}-\frac1{\sn(\frac15\pi+z)}-{}\\
+\frac1{\sn(\frac25\pi-z)}+\frac1{\sn(\frac25\pi+z)}\\
+\sn5z=16\sn z\D\Sm15\D\Sp15\times{}\\
+\Sm25\D\Sp25
+\end{gather*}
+
+\page[230]{202}
+\head{Example III.}
+
+In this way, if we put $n=2m+1$, we shall have
+\begin{gather*}
+0=\sn z+\sm{\pi}n-\spp{\pi}n-\sm{2\pi}n+{}\\
+\spp{2\pi}n+\sm{3\pi}n-\spp{3\pi}n-\cdots\pm{}\\
+\Sm mn\mp\Sp mn
+\end{gather*}
+where the upper signs hold if $m$ is an odd number, the lower if it is even. The second equation will be this:
+\begin{gather*}
+\frac n{\sn nz}=\frac1{\sn z}+\frac1{\sm{\pi}n}-\frac1{\spp{\pi}n}-{}\\
+\frac1{\sm{2\pi}n}+\frac1{\spp{2\pi}n}+\frac1{\sm{3\pi}n}-{}\\
+\frac1{\spp{3\pi}n}-\cdots\pm\frac1{\sm{m\pi}n}\mp\frac1{\spp{m\pi}n}
+\end{gather*}
+which is conveniently carried over to cosecants. Third, we have this product:
+\begin{gather*}
+\sn nz=2^{2m}\sn z\D\sm{\pi}n\D\spp{\pi}n\D\sm{2\pi}n\times{}\\
+\spp{2\pi}n\D\sm{3\pi}n\D\spp{3\pi}n\cdots\times{}\\
+\sm{m\pi}n\D\spp{m\pi}n.
+\end{gather*}
+
+238. Now let $n$ be an even number; and since $y=\sqrt{1-x^2}$ and $\cs2z=1-2x^2$, so that the scale of relation of the series of
+sines is, as before, $2-4x^2$, $-1$, we shall have
+\page[231]{203}
+\begin{align*}
+\sn0z&=0\\
+\sn2z&=2x\sqrt{1-x^2}\\
+\sn4z&=(4x-8x^3)\sqrt{1-x^2}\\
+\sn6z&=(6x-32x^3+32x^5)\sqrt{1-x^2}\\
+\sn8z&=(8x-80x^3+192x^5-128x^7)\sqrt{1-x^2}
+\end{align*}
+\[\text{and in general}\]
+\begin{gather*}
+\sn nz=\Bigl(nx-\frac{n(n^2-4)}{1\D2\D3}x^3+\frac{n(n^2-4)(n^2-16)}{1\D2\D3\D4\D5}x^5-{}\\
+\frac{n(n^2-4)(n^2-16)(n^2-36)}{1\D2\D3\D4\D5\D6\D7}x^7+\cdots\pm2^{n-1}x^{n-1}\Bigr)\sqrt{1-x^2}
+\end{gather*}
+where $n$ denotes any even number.
+
+239. To make this equation rational, let the squares be taken on both sides, and an equation of this kind will come out,
+\[\sin^2nz=n^2x^2+Px^4+Qx^6+\cdots-2^{2n-2}x^{2n}\]
+\[\text{or }x^{2n}\cdots-\frac{n^2}{2^{2n-2}}x^2+\frac1{2^{2n-2}}\sin^2nz=0,\]
+whose roots will be both positive and negative; namely $\pm\sn z$, $\pm\sm{\pi}n$, $\pm\spp{2\pi}n$, $\pm\sm{3\pi}n$,
+$\pm\spp{4\pi}n$, etc., taking in all $n$ expressions of this kind. Since, then, the last term is the product of all these roots,
+extracting the square root on both sides we shall have
+\[\sn nz=\pm2^{n-1}\sn z\D\sm{\pi}n\D\spp{2\pi}n\times\sm{3\pi}n\cdots;\]
+where in which cases either sign holds will have to be made out from particular cases.
+
+\head{Example.}
+
+Substituting for $n$ the numbers $2$, $4$, $6$, etc. in turn, and choosing $n$ different sines, we shall have
+\page[232]{204}
+\begin{align*}
+\sn2z&=2\sn z\D\sm{\pi}2\\
+\sn4z&=8\sn z\D\sm{\pi}4\D\spp{\pi}4\D\sm{\pi}2\\
+\sn6z&=32\sn z\D\sm{\pi}6\D\spp{\pi}6\D\sm{2\pi}6\times{}\\
+&\qquad\spp{2\pi}6\D\sm{3\pi}6\\
+\sn8z&=128\sn z\D\sm{\pi}8\D\spp{\pi}8\D\sm{2\pi}8\times{}\\
+&\quad\ \spp{2\pi}8\D\sm{3\pi}8\D\spp{3\pi}8\D\sm{4\pi}8
+\end{align*}
+
+240. It is therefore evident that in general
+\begin{gather*}
+\sn nz=2^{n-1}\sn z\D\sm{\pi}n\D\spp{\pi}n\D\sm{2\pi}n\times{}\\
+\spp{2\pi}n\D\sm{3\pi}n\D\spp{3\pi}n\cdots\Sm12
+\end{gather*}
+if $n$ is an even number. But if this is compared with the former, where $n$ was an odd number, so great a likeness is found that
+both can be brought into one. Whether $n$ is even or odd, then, we shall have
+\begin{gather*}
+\sn nz=2^{n-1}\sn z\D\sm{\pi}n\D\spp{\pi}n\D\sm{2\pi}n\times{}\\
+\spp{2\pi}n\D\sm{3\pi}n\D\spp{3\pi}n\ \etc
+\end{gather*}
+until as many factors are had as the number $n$ contains units.
+
+241. These expressions, by which the sines of multiple angles are set out through factors, can be of no small use for finding the
+logarithms of the sines of multiple angles, and likewise for finding several expressions of sines through factors, such as we gave
+above (§~184). We shall have
+\page[233]{205}
+\begin{align*}
+\sn z&=1\sn z\\
+\sn2z&=2\sn z\D\sm{\pi}2\\
+\sn3z&=4\sn z\D\sm{\pi}3\D\spp{\pi}3\\
+\sn4z&=8\sn z\D\sm{\pi}4\D\spp{\pi}4\D\sm{2\pi}4\\
+\sn5z&=16\sn z\D\sm{\pi}5\D\spp{\pi}5\D\sm{2\pi}5\times{}\\
+&\qquad\spp{2\pi}5\\
+\sn6z&=32\sn z\D\sm{\pi}6\D\spp{\pi}6\D\sm{2\pi}6\times{}\\
+&\qquad\spp{2\pi}6\D\sm{3\pi}6\\
+&\qquad\qquad\etc
+\end{align*}
+
+242. Since, further, $\dfrac{\sn2nz}{\sn nz}=2\cs nz$, the cosines of multiple angles will be expressed through factors in a similar
+way:
+\begin{align*}
+\cs z&=1\sm{\pi}2\\
+\cs2z&=2\sm{\pi}4\D\spp{\pi}4\\
+\cs3z&=4\sm{\pi}6\D\spp{\pi}6\D\sm{3\pi}6\\
+\cs4z&=8\sm{\pi}8\D\spp{\pi}8\D\sm{3\pi}8\times{}\\
+&\quad\ \spp{3\pi}8\\
+\cs5z&=16\sm{\pi}{10}\D\spp{\pi}{10}\D\sm{3\pi}{10}\times{}\\
+&\quad\ \spp{3\pi}{10}\D\sm{5\pi}{10}
+\end{align*}
+\[\text{and in general}\]
+\page[234]{206}
+\begin{align*}
+\cs nz&=2^{n-1}\sm{\pi}{2n}\D\spp{\pi}{2n}\D\sm{3\pi}{2n}\times{}\\
+&\quad\ \spp{3\pi}{2n}\D\sm{5\pi}{2n}\ \etc,
+\end{align*}
+until as many factors are had as the number $n$ contains units.
+
+243. The same expressions will come out from considering the cosines of multiple arcs; for if $\cs z=y$, we shall have as follows:
+\begin{align*}
+\cs0z&=1\\
+\cs1z&=y\\
+\cs2z&=2y^2-1\\
+\cs3z&=4y^3-3y\\
+\cs4z&=8y^4-8y^2+1\\
+\cs5z&=16y^5-20y^3+5y\\
+\cs6z&=32y^6-48y^4+18y^2-1\\
+\cs7z&=64y^7-112y^5+56y^3-7y
+\end{align*}
+\[\text{and in general}\]
+\begin{gather*}
+\cs nz=2^{n-1}y^n-\frac n12^{n-3}y^{n-2}+\frac{n(n-3)}{1\D2}2^{n-5}y^{n-4}-{}\\
+\frac{n(n-4)(n-5)}{1\D2\D3}2^{n-7}y^{n-6}+\frac{n(n-5)(n-6)(n-7)}{1\D2\D3\D4}2^{n-9}y^{n-8}-\etc;
+\end{gather*}
+of this equation, since $\cs nz=\cs(2\pi-nz)=\cs(2\pi+nz)=\cs(4\pi\pm nz)=\cs(6\pi\pm nz)$, etc., the roots in $y$ will be these:
+$\cs z$, $\cs\Bigl(\dfrac{2\pi}n\pm z\Bigr)$, $\cs\Bigl(\dfrac{4\pi}n\pm z\Bigr)$, $\cs\Bigl(\dfrac{6\pi}n\pm z\Bigr)$, etc.; as many
+different ones of these formulas are to be chosen for $y$ as there are; and there are as many as $n$ contains units.
+
+\page[235]{207}244. First, then, it is evident that, since the second term is missing, except in the case $n=1$, the sum of all these
+roots will be $=0$. We shall therefore have
+\begin{gather*}
+0=\cs z+\cm{2\pi}n+\cp{2\pi}n+\cm{4\pi}n+{}\\
+\cp{4\pi}n+\etc,
+\end{gather*}
+taking as many terms as $n$ contains units. This equality, however, offers itself of its own accord if $n$ is an even number, since
+each term is destroyed by another which is its negative. Let us then consider the odd numbers, excluding one; since
+$\cs v=-\cs(\pi-v)$, we shall have
+\begin{align*}
+0&=\cs z-\cm{\pi}3-\cp{\pi}3\\
+0&=\cs z-\cm{\pi}5-\cp{\pi}5+\cm{2\pi}5+{}\\
+&\quad\ \cp{2\pi}5\\
+0&=\cs z-\cm{\pi}7-\cp{\pi}7+\cm{2\pi}7+{}\\
+&\quad\ \cp{2\pi}7-\cm{3\pi}7-\cp{3\pi}7
+\end{align*}
+and in general, if $n$ is any odd number, we shall have
+\begin{align*}
+0&=\cs z-\cm{\pi}n-\cp{\pi}n+\cm{2\pi}n+{}\\
+&\quad\ \cp{2\pi}n-\cm{3\pi}n-\cp{3\pi}n+{}\\
+&\quad\ \cm{4\pi}n+\cp{4\pi}n-\etc,
+\end{align*}
+taking as many terms as the number $n$ contains units; but $n$ must be an odd number greater than one, as we have already said.
+
+\page[236]{208}245. As for the product of all of them, various expressions come out according as $n$ is an odd number, or oddly even,
+or evenly even; but all are contained in the general expression found (§~242), if the single sines are changed into cosines. That is,
+we shall have
+\begin{align*}
+\cs z&=1\cs z\\
+\cs2z&=2\cp{\pi}4\D\cm{\pi}4\\
+\cs3z&=4\cp{2\pi}6\D\cm{2\pi}6\D\cs z\\
+\cs4z&=8\cp{3\pi}8\D\cm{3\pi}8\D\cp{\pi}8\times{}\\
+&\quad\ \cm{\pi}8\\
+\cs5z&=16\cp{4\pi}{8}\D\cm{4\pi}{8}\D\cp{2\pi}{8}\times{}\\
+&\quad\ \cm{2\pi}{8}\cs z
+\end{align*}
+\[\text{and in general\note{So printed. In $\cs5z$ the four denominators should be 10; compare §~242.}}\]
+\begin{align*}
+\cs nz&=2^{n-1}\cs\Bigl(\frac{n-1}{n}\pi+z\Bigr)\D\cs\Bigl(\frac{n-1}{n}\pi-z\Bigr)\times{}\\
+&\hphantom{{}=2^{n-1}}\cs\Bigl(\frac{n-3}{n}\pi+z\Bigr)\D\cs\Bigl(\frac{n-3}{n}\pi-z\Bigr)\times{}\\
+&\hphantom{{}=2^{n-1}}\cs\Bigl(\frac{n-5}{n}\pi+z\Bigr)\D\cs\Bigl(\frac{n-5}{n}\pi-z\Bigr)\times{}\\
+&\hphantom{{}=2^{n-1}}\cs\Bigl(\frac{n-7}{n}\pi+z\Bigr)\ \etc,
+\end{align*}
+taking as many factors as the number $n$ contains units.\note{So printed. The seven denominators should be $2n$: as printed the
+formula gives for $n=2$ the value $\cs2z=2\cs(\frac12\pi+z)\D\cs(\frac12\pi-z)=-2\sin^2z$, which is false; with $2n$ it holds (checked
+numerically from $n=2$ to $n=9$), and it then agrees with the particular cases above.}
+
+246. Let $n$ be an odd number, and let the equation begin with unity; we shall have $0=1\mp\dfrac{ny}{\cs nz}+\etc$, where the upper
+sign holds if $n$ is an odd number of the form $4m+1$, the lower if $n=4m-1$. Hence we shall have
+\page[237]{209}
+\begin{align*}
+{}+\frac1{\cs z}&=\frac1{\cs z}\\
+{}-\frac3{\cs3z}&=\frac1{\cs z}-\frac1{\cm{\pi}3}-\frac1{\cp{\pi}3}\\
+{}+\frac5{\cs5z}&=\frac1{\cs z}-\frac1{\cm{\pi}5}-\frac1{\cp{\pi}5}+{}\\
+&\quad\ \frac1{\cm{2\pi}5}+\frac1{\cp{2\pi}5}
+\end{align*}
+\[\text{and in general, putting $n=2m+1$, we shall have}\]
+\begin{gather*}
+\frac n{\cs nz}=\frac{2m+1}{\cs(2m+1)z}=\frac1{\cs(\frac mn\pi+z)}+\frac1{\cs(\frac mn\pi-z)}-{}\\
+\frac1{\cs(\frac{m-1}n\pi+z)}-\frac1{\cs(\frac{m-1}n\pi-z)}+{}\\
+\frac1{\cs(\frac{m-2}n\pi+z)}+\frac1{\cs(\frac{m-2}n\pi-z)}-{}\\
+\frac1{\cs(\frac{m-3}n\pi+z)}-\etc,
+\end{gather*}
+taking as many terms as $n$ contains units.
+
+247. Since, then, $\dfrac1{\cs v}=\sec v$, remarkable properties of secants are deduced from this; namely, we shall have
+\begin{align*}
+\sec z&=\sec z.\\
+3\sec3z&=\xp{\pi}3+\xm{\pi}3-\xp{0\pi}3\\
+5\sec5z&=\xp{2\pi}5+\xm{2\pi}5-\xp{\pi}5-{}\\
+&\quad\ \xm{\pi}5+\xp{0\pi}5
+\end{align*}
+\page[238]{210}
+\begin{align*}
+7\sec7z&=\xp{3\pi}7+\xm{3\pi}7-\xp{2\pi}7-{}\\
+&\quad\ \xm{2\pi}7+\xp{\pi}7+\xm{\pi}7-{}\\
+&\quad\ \xp{0\pi}7
+\end{align*}
+\[\text{and in general, putting $n=2m+1$, we shall have}\]
+\begin{align*}
+n\D\sec nz&=\Xp mn+\Xm mn-{}\\
+&\quad\ \Xp{m-1}n-\Xm{m-1}n+{}\\
+&\quad\ \Xp{m-2}n+\Xm{m-2}n-{}\\
+&\quad\ \Xp{m-3}n-\Xm{m-3}n+{}\\
+&\quad\ \Xp{m-4}n+\cdots\pm\sec z.
+\end{align*}
+
+248. And for the cosecants we shall have, from §~237,
+\begin{align*}
+\csc z&=\csc z\\
+3\csc3z&=\csc z+\ym{\pi}3-\yp{\pi}3\\
+5\csc5z&=\csc z+\ym{\pi}5-\yp{\pi}5-{}\\
+&\quad\ \ym{2\pi}5+\yp{2\pi}5\\
+7\csc7z&=\csc z+\ym{\pi}7-\yp{\pi}7-{}\\
+&\quad\ \ym{2\pi}7+\yp{2\pi}7+{}\\
+&\quad\ \ym{3\pi}7-\yp{3\pi}7
+\end{align*}
+\[\text{and in general, putting $n=2m+1$, we shall have}\]
+\page[239]{211}
+\begin{align*}
+n\D\csc nz&=\csc z+\ym{\pi}n-\yp{\pi}n-{}\\
+&\quad\ \ym{2\pi}n+\yp{2\pi}n+{}\\
+&\quad\ \ym{3\pi}n-\yp{3\pi}n-{}\\
+&\quad\ \cdots\mp\ym{m\pi}n\pm\yp{m\pi}n
+\end{align*}
+where the upper signs hold if $m$ is an even number, the lower if $m$ is odd.
+
+249. Since, as we saw above, $\cs nz\pm\sqrt{-1}\D\sn nz=(\cs z\pm\sqrt{-1}\D\sn z)^n$, we shall have
+\begin{gather*}
+\cs nz=\frac{(\cs z+\sqrt{-1}\D\sn z)^n+(\cs z-\sqrt{-1}\D\sn z)^n}2\quad\text{and}\\
+\sn nz=\frac{(\cs z+\sqrt{-1}\D\sn z)^n-(\cs z-\sqrt{-1}\D\sn z)^n}{2\sqrt{-1}};
+\end{gather*}
+hence
+\[\tg nz=\frac{(\cs z+\sqrt{-1}\D\sn z)^n-(\cs z-\sqrt{-1}\D\sn z)^n}
+{(\cs z+\sqrt{-1}\D\sn z)^n\sqrt{-1}+(\cs z-\sqrt{-1}\D\sn z)^n\sqrt{-1}}.\]
+Let us put $\tg z=\dfrac{\sn z}{\cs z}=t$; then
+\[\tg nz=\frac{(1+t\sqrt{-1})^n-(1-t\sqrt{-1})^n}{(1+t\sqrt{-1})^n\sqrt{-1}+(1-t\sqrt{-1})^n\sqrt{-1}},\]
+whence arise the following tangents of multiple angles:
+\begin{align*}
+\tg z&=t\\
+\tg2z&=\frac{2t}{1-t^2}\\
+\tg3z&=\frac{3t-t^3}{1-3t^2}\\
+\tg4z&=\frac{4t-4t^3}{1-6t^2+t^4}\\
+\tg5z&=\frac{5t-10t^3+t^5}{1-10t^2+5t^4}
+\end{align*}
+\page[240]{212}
+\[\text{and in general}\]
+\[\tg nz=\frac{nt-\dfrac{n(n-1)(n-2)}{1\D2\D3}t^3+\dfrac{n(n-1)(n-2)(n-3)(n-4)}{1\D2\D3\D4\D5}t^5-\etc}
+{1-\dfrac{n(n-1)}{1\D2}t^2+\dfrac{n(n-1)(n-2)(n-3)}{1\D2\D3\D4}t^4-\etc}.\]
+Now since $\tg nz=\tg(\pi+nz)=\tg(2\pi+nz)=\tg(3\pi+nz)$, etc., the values of $t$, that is, the roots of the equation, will be these:
+$\tg z$, $\tp{\pi}n$, $\tp{2\pi}n$, $\tp{3\pi}n$, etc., and their number is $n$.
+
+250. If the equation begins with unity, we shall have
+\[0=1-\frac{nt}{\tg nz}-\frac{n(n-1)t^2}{1\D2}+\frac{n(n-1)(n-2)t^3}{1\D2\D3\tg nz}+\etc.\]
+From the comparison of the coefficients with the roots, then, we shall have
+\begin{align*}
+n\D\ct nz&=\ct z+\kp{\pi}n+\kp{2\pi}n+\kp{3\pi}n+{}\\
+&\quad\ \kp{4\pi}n+\cdots+\Kp{n-1}n;
+\end{align*}
+next, the sum of the squares of all these cotangents will be $=\dfrac{n^2}{\sin^2nz}-n$, and in a similar way the higher powers can be
+determined. Putting definite numbers in place of $n$, we shall have
+\begin{align*}
+\ct z&=\ct z\\
+2\ct2z&=\ct z+\kp{\pi}2\\
+3\ct3z&=\ct z+\kp{\pi}3+\kp{2\pi}3\\
+4\ct4z&=\ct z+\kp{\pi}4+\kp{2\pi}4+{}\\
+&\quad\ \kp{3\pi}4
+\end{align*}
+\page[241]{213}
+\begin{align*}
+5\ct5z&=\ct z+\kp{\pi}5+\kp{2\pi}5+{}\\
+&\quad\ \kp{3\pi}5+\kp{4\pi}5.
+\end{align*}
+
+251. But since $\ct v=-\ct(\pi-v)$, we shall have
+\begin{align*}
+\ct z&=\ct z\\
+2\ct2z&=\ct z-\km{\pi}2\\
+3\ct3z&=\ct z-\km{\pi}3+\kp{\pi}3\\
+4\ct4z&=\ct z-\km{\pi}4+\kp{\pi}4-{}\\
+&\quad\ \km{2\pi}4\\
+5\ct5z&=\ct z-\km{\pi}5+\kp{\pi}5-{}\\
+&\quad\ \km{2\pi}5+\kp{2\pi}5
+\end{align*}
+\[\text{and in general}\]
+\begin{align*}
+n\D\ct nz&=\ct z-\km{\pi}n+\kp{\pi}n-{}\\
+&\quad\ \km{2\pi}n+\kp{2\pi}n-{}\\
+&\quad\ \km{3\pi}n+\kp{3\pi}n-{}\\
+&\qquad\etc
+\end{align*}
+until as many terms are had as the number $n$ contains units.
+
+252. Let us begin the equation found from the highest power; here the cases in which $n$ is an even or an odd number must first be
+distinguished. Let $n$ be an odd number, $n=2m+1$; we shall have
+\page[242]{214}
+\begin{align*}
+&t-\tg z=0\\
+&t^3-3t^2\D\tg3z-3t+\tg3z=0\\
+&t^5-5t^4\D\tg5z-10t^3+10t^2\D\tg5z+5t-\tg5z=0
+\end{align*}
+\[\text{and in general}\]
+\[t^n-nt^{n-1}\tg nz-\cdots\mp\tg nz=0\]
+where the upper sign $-$ holds if $m$ is an even number, the lower $+$ if $m$ is an odd number. From the coefficient of the second term,
+then, we shall have
+\begin{align*}
+\tg z&=\tg z\\
+3\tg3z&=\tg z+\tp{\pi}3+\tp{2\pi}3\\
+5\tg5z&=\tg z+\tp{\pi}5+\tp{2\pi}5+{}\\
+&\quad\ \tp{3\pi}5+\tp{4\pi}5.\\
+&\qquad\etc
+\end{align*}
+
+253. Since, then, $\tg v=-\tg(\pi-v)$, angles greater than a right angle are reduced to angles less than a right angle, and we shall
+have
+\begin{align*}
+\tg z&=\tg z\\
+3\tg3z&=\tg z-\tm{\pi}3+\tp{\pi}3\\
+5\tg5z&=\tg z-\tm{\pi}5+\tp{\pi}5-{}\\
+&\quad\ \tm{2\pi}5+\tp{2\pi}5\\
+7\tg7z&=\tg z-\tm{\pi}7+\tp{\pi}7-{}\\
+&\quad\ \tm{2\pi}7+\tp{2\pi}7-{}\\
+&\quad\ \tm{3\pi}7+\tp{3\pi}7
+\end{align*}
+\page[243]{215}
+\[\text{and in general, if $n=2m+1$, we shall have}\]
+\begin{align*}
+n\D\tg nz&=\tg z-\tm{\pi}n+\tp{\pi}n-{}\\
+&\quad\ \tm{2\pi}n+\tp{2\pi}n-{}\\
+&\quad\ \tm{3\pi}n+\cdots-{}\\
+&\quad\ \tm{m\pi}n+\tp{m\pi}n.
+\end{align*}
+
+254. And then the product of all these tangents will be $=\tg nz$, because, through the number of negative signs being alternately
+even and odd, the former ambiguity of the signs is removed. Thus we shall have
+\begin{align*}
+\tg z&=\tg z\\
+\tg3z&=\tg z\D\tm{\pi}3\D\tp{\pi}3\\
+\tg5z&=\tg z\D\tm{\pi}5\D\tp{\pi}5\D\tm{2\pi}5\times{}\\
+&\quad\ \tp{2\pi}5
+\end{align*}
+\[\text{and in general, if $n=2m+1$, we shall have}\]
+\begin{align*}
+\tg nz&=\tg z\D\tm{\pi}n\D\tp{\pi}n\D\tm{2\pi}n\times{}\\
+&\quad\ \tp{2\pi}n\D\tm{3\pi}n\cdots\times{}\\
+&\quad\ \tm{m\pi}n\D\tp{m\pi}n.
+\end{align*}
+
+255. Now let $n$ be an even number; beginning from the highest power, we shall have
+\begin{align*}
+&t^2+2t\D\ct2z-1=0\\
+&t^4+4t^3\D\ct4z-6t^2-4t\D\ct4z+1=0
+\end{align*}
+\page[244]{216}
+\[\text{and in general, if $n=2m$, we shall have}\]
+\[t^n+nt^{n-1}\ct nz-\cdots\mp1=0\]
+where the upper sign $-$ holds if $m$ is an odd number, the lower $+$ if $m$ is even. Comparing, then, the roots with the coefficient
+of the second term, we shall have
+\begin{align*}
+-2\ct2z&=\tg z+\tp{\pi}2\\
+-4\ct4z&=\tg z+\tp{\pi}4+\tp{2\pi}4+{}\\
+&\quad\ \tp{3\pi}4\\
+-6\ct6z&=\tg z+\tp{\pi}6+\tp{2\pi}6+{}\\
+&\quad\ \tp{3\pi}6+\tp{4\pi}6+{}\\
+&\quad\ \tp{5\pi}6.\\
+&\qquad\etc
+\end{align*}
+
+256. Since $\tg v=-\tg(\pi-v)$, the following equations will be formed:
+\begin{align*}
+2\ct2z&=-\tg z+\tm{\pi}2\\
+4\ct4z&=-\tg z+\tm{\pi}4-\tp{\pi}4+{}\\
+&\quad\ \tm{2\pi}4\\
+6\ct6z&=-\tg z+\tm{\pi}6-\tp{\pi}6+{}\\
+&\quad\ \tm{2\pi}6-\tp{2\pi}6+{}\\
+&\quad\ \tm{3\pi}6
+\end{align*}
+\page[245]{217}
+\[\text{and in general, if $n=2m$, we shall have}\]
+\begin{align*}
+n\D\ct nz&=-\tg z+\tm{\pi}n-\tp{\pi}n+{}\\
+&\quad\ \tm{2\pi}n-\tp{2\pi}n+{}\\
+&\quad\ \tm{3\pi}n-\tp{3\pi}n+{}\\
+&\quad\ \cdots+\tm{m\pi}n.
+\end{align*}
+
+257. Through these forms the ambiguity of the product of all the roots is again destroyed; and therefore we shall have
+\begin{align*}
+1&=\tg z\D\tm{\pi}2\\
+1&=\tg z\D\tm{\pi}4\D\tp{\pi}4\D\tm{2\pi}4\\
+1&=\tg z\D\tm{\pi}6\D\tp{\pi}6\D\tm{2\pi}6\times{}\\
+&\quad\ \tp{2\pi}6\D\tm{3\pi}6.\\
+&\qquad\etc
+\end{align*}
+The reason for these equations strikes the eye at once of its own accord, since pairs of angles are always found of which one is the
+complement of the other to a right angle. The tangents of two such angles give the product $=1$; and so the product of all must be
+equal to unity.
+
+258. Since the sines and cosines of angles forming an arithmetic progression provide a recurrent series, by the preceding chapter the
+sum of any number of such sines and cosines can be exhibited. Let the angles in arithmetic progression be
+\[a,\ a+b,\ a+2b,\ a+3b,\ a+4b,\ a+5b,\ \etc\]
+and let the sum of the sines of these angles, going on to infinity, be sought first; let then
+\page[246]{218}
+\[s=\sn a+\sn(a+b)+\sn(a+2b)+\sn(a+3b)+\etc\]
+and since this series is recurrent, with the scale of relation $2\cs b$, $-1$, this series will arise from the expansion of a fraction
+whose denominator is $1-2z\D\cs b+z^2$, putting $z=1$. And the fraction itself will be
+$=\dfrac{\sn a+z(\sn(a+b)-2\sn a\D\cs b)}{1-2z\D\cs b+z^2}$; therefore, making $z=1$, we shall have
+$s=\dfrac{\sn a+\sn(a+b)-2\sn a\D\cs b}{2-2\cs b}=\dfrac{\sn a-\sn(a-b)}{2(1-\cs b)}$, since
+$2\sn a\D\cs b=\sn(a+b)+\sn(a-b)$. But since $\sn f-\sn g=2\cs\dfrac{f+g}2\D\sn\dfrac{f-g}2$, we shall have
+$\sn a-\sn(a-b)=2\cs\Bigl(a-\dfrac12b\Bigr)\D\sn\dfrac12b$; and $1-\cs b=2\sin^2\dfrac12b$; whence
+$s=\dfrac{\cs(a-\frac12b)}{2\sn\frac12b}$.
+
+259. From this, then, the sum of any number of sines whose arcs proceed in arithmetic progression can be assigned; namely, let the
+sum of this progression be sought,
+\[\sn a+\sn(a+b)+\sn(a+2b)+\sn(a+3b)+\cdots+\sn(a+nb).\]
+Since the sum of this progression continued to infinity is $\dfrac{\cs(a-\frac12b)}{2\sn\frac12b}$, consider the terms following the
+last, to infinity,
+\[\sn(a+(n+1)b)+\sn(a+(n+2)b)+\sn(a+(n+3)b)+\etc;\]
+since the sum of these sines is $=\dfrac{\cs(a+(n+\frac12)b)}{2\sn\frac12b}$, if this is subtracted from the former, the sum sought
+will remain. That is, if
+\[s=\sn a+\sn(a+b)+\sn(a+2b)+\cdots+\sn(a+nb),\]
+we shall have $s=\dfrac{\cs(a-\frac12b)-\cs(a+(n+\frac12)b)}{2\sn\frac12b}=\dfrac{\sn(a+\frac12nb)\sn\frac12(n+1)b}{\sn\frac12b}$.
+
+\page[247]{219}260. In the same way, if the sum of the cosines is considered, and we put
+\[s=\cs a+\cs(a+b)+\cs(a+2b)+\cs(a+3b)+\etc\]
+to infinity, we shall have $s=\dfrac{\cs a+z(\cs(a+b)-2\cs a\D\cs b)}{1-2z\D\cs b+z^2}$, putting $z=1$. Therefore, since
+$2\cs a\D\cs b=\cs(a-b)+\cs(a+b)$, we get $s=\dfrac{\cs a-\cs(a-b)}{2(1-\cs b)}$. But
+$\cs f-\cs g=2\sn\dfrac{f+g}2\times\sn\dfrac{g-f}2$; whence $\cs a-\cs(a-b)=-2\sn\Bigl(a-\dfrac12b\Bigr)\times\sn\dfrac12b$, and since
+$1-\cs b=2\sin^2\dfrac12b$, we shall have $s=-\dfrac{\sn(a-\frac12b)}{2\sn\frac12b}$. Therefore, since in a similar way the sum of
+this series
+\[\cs(a+(n+1)b)+\cs(a+(n+2)b)+\cs(a+(n+3)b)+\etc\]
+is $=-\dfrac{\sn(a+(n+\frac12)b)}{2\sn\frac12b}$, if this is subtracted from the former, there will remain the sum of this series,
+\[s=\cs a+\cs(a+b)+\cs(a+2b)+\cs(a+3b)+\cdots+\cs(a+nb):\]
+and we shall have
+$s=-\dfrac{\sn(a-\frac12b)+\sn(a+(n+\frac12)b)}{2\sn\frac12b}$\note{So printed. The sign $-$ before the whole fraction belongs to the
+first sine only; written as here, the second sign should be $-$. The second form of the sum is right.}
+$=\dfrac{\cs(a+\frac12nb)\D\sn\frac12(n+1)b}{\sn\frac12b}$.
+
+261. A great many other questions about sines and tangents could be resolved from the principles brought forward; of this kind are
+those in which squares or higher powers of sines or tangents were to be summed; but since these are derived in a similar way from the
+remaining coefficients of the equations above, I do not dwell on them here any longer. As regards these last summations, however, it
+is to be noted that any power of sines and cosines can be expressed through single sines or cosines; to see this more clearly, let us
+set it out briefly.
+
+\page[248]{220}262. To carry this out, it will help to have drawn these lemmas from what precedes:
+\begin{align*}
+2\sn a\D\sn z&=\cs(a-z)-\cs(a+z)\\
+2\cs a\D\sn z&=\sn(a+z)-\sn(a-z)\\
+2\sn a\D\cs z&=\sn(a+z)+\sn(a-z)\\
+2\cs a\D\cs z&=\cs(a-z)+\cs(a+z)
+\end{align*}
+From these, then, the powers of the sines are found first:
+\begin{align*}
+\sn z&=\sn z\\
+2\sin^2z&=1-\cs2z\\
+4\sin^3z&=3\sn z-\sn3z\\
+8\sin^4z&=3-4\cs2z+\cs4z\\
+16\sin^5z&=10\sn z-5\sn3z+\sn5z\\
+32\sin^6z&=10-15\cs2z+6\cs4z-\cs6z\\
+64\sin^7z&=35\sn z-21\sn3z+7\sn5z-\sn7z\\
+128\sin^8z&=35-56\cs2z+28\cs4z-8\cs6z+\cs8z\\
+256\sin^9z&=126\sn z-84\sn3z+36\sn5z-9\sn7z+\sn9z\\
+&\qquad\etc
+\end{align*}
+The law by which these coefficients proceed is understood from the coefficients of the raised binomial, except that the absolute
+number in the even powers is only half of that which the coefficients give.
+
+263. In the same way the powers of the cosines will be determined:
+\begin{align*}
+\cs z&=\cs z\\
+2\cos^2z&=1+\cs2z\\
+4\cos^3z&=3\cs z+\cs3z\\
+8\cos^4z&=3+4\cs2z+\cs4z\\
+16\cos^5z&=10\cs z+5\cs3z+\cs5z\\
+32\cos^6z&=10+15\cs2z+6\cs4z+\cs6z\\
+64\cos^7z&=35\cs z+21\cs3z+7\cs5z+\cs7z\\
+&\qquad\etc
+\end{align*}
+Here, as regards the law of progression, the same things are to be pointed out as we noted about the sines.
+
+\page[249]{221}
+\caput{XV}{On series arising from the expansion of factors.}
+
+264. Let there be proposed a product consisting of factors, finite or infinite in number, of this kind,
+\[(1+\alpha z)(1+\beta z)(1+\gamma z)(1+\delta z)(1+\varepsilon z)(1+\xi z)\ \etc,\]
+which, if expanded by actual multiplication, gives
+\[1+Az+Bz^2+Cz^3+Dz^4+Ez^5+Fz^6+\etc;\]
+it is clear that the coefficients $A$, $B$, $C$, $D$, $E$, etc., are formed from the numbers $\alpha$, $\beta$, $\gamma$, $\delta$,
+$\varepsilon$, $\xi$, etc., so that
+\begin{align*}
+A&=\alpha+\beta+\gamma+\delta+\varepsilon+\xi+\etc=\text{the sum of the single ones}\\
+B&=\text{the sum of the products of two different ones}\\
+C&=\text{the sum of the products of three different ones}\\
+D&=\text{the sum of the products of four different ones}\\
+E&=\text{the sum of the products of five different ones}\\
+&\qquad\qquad\etc
+\end{align*}
+until the product of all is reached.
+
+265. If, then, we put $z=1$, this product
+\[(1+\alpha)(1+\beta)(1+\gamma)(1+\delta)(1+\varepsilon)\ \etc\]
+will be equal to unity together with the series of all the numbers which arise from these, $\alpha$, $\beta$, $\gamma$, $\delta$,
+$\varepsilon$, etc., either by taking them singly, or by multiplying two or more different ones together. And if the same number can
+result in two or more ways, it will also occur twice or more often in this series of numbers.
+
+266. If we put $z=-1$, this product
+\page[250]{222}
+\[(1-\alpha)(1-\beta)(1-\gamma)(1-\delta)(1-\varepsilon)\ \etc\]
+will be equal to unity together with the series of all the numbers which arise from these, $\alpha$, $\beta$, $\gamma$, $\delta$,
+$\varepsilon$, $\xi$, etc., either by taking them singly, or by multiplying two or more different ones together, as before indeed,
+but with this difference, that those numbers which arise either from single ones, or from three, or from five, or from an odd number
+of them, are negative, while those which result either from two, or four, or six, or an even number, are positive.
+
+267. Let all the prime numbers $2$, $3$, $5$, $7$, $11$, $13$, etc., be written for $\alpha$, $\beta$, $\gamma$, $\delta$, etc.; then
+this product
+\[(1+2)(1+3)(1+5)(1+7)(1+11)(1+13)\ \etc=P\]
+will be equal to unity together with the series of all the numbers that are either primes themselves or arise by multiplication from
+different primes. We shall therefore have
+\[P=1+2+3+5+6+7+10+11+13+14+15+17+\etc,\]
+in which series all the natural numbers occur except powers and those which are divisible by some power. That is, the numbers $4$,
+$8$, $9$, $12$, $16$, $18$, etc., are missing, since they are either powers, as $4$, $8$, $9$, $16$, etc., or divisible by powers, as
+$12$, $18$, etc.
+
+268. The matter will be similar if any powers of the prime numbers are substituted for $\alpha$, $\beta$, $\gamma$, $\delta$, etc.
+That is, if we put
+\[P=\p{2^n}\p{3^n}\p{5^n}\p{7^n}\p{11^n}\ \etc,\]
+then, carrying out the multiplication, we shall have
+\begin{gather*}
+P=1+\f{2^n}+\f{3^n}+\f{5^n}+\f{6^n}+\f{7^n}+\f{10^n}+\f{11^n}+{}\\
+\etc
+\end{gather*}
+\page[251]{223}in which fractions all numbers occur except those which either are powers themselves or are divisible by some power.
+For since all whole numbers are either prime or composed of primes by multiplication, only those numbers are excluded here into whose
+formation the same prime number enters twice or more.
+
+269. If the numbers $\alpha$, $\beta$, $\gamma$, $\delta$, etc., are taken negatively, as we did before (§~266), and we put
+\begin{gather*}
+P=\m{2^n}\m{3^n}\m{5^n}\m{7^n}\m{11^n}\\
+\etc,\text{ we shall have}\\
+P=1-\f{2^n}-\f{3^n}-\f{5^n}+\f{6^n}-\f{7^n}+\f{10^n}-\f{11^n}-{}\\
+\f{13^n}+\f{15^n}-\etc,
+\end{gather*}
+where\note{The term $+\frac1{14^n}$ is left out of the series, though the law gives it; it stands in the series of p.~229.} again, as
+before, all numbers occur except powers and those divisible by powers. But the prime numbers themselves, and those consisting of
+three, five, or an odd number of them, have the sign $-$ prefixed, while those formed from two, or four, or six, or an even number,
+have the sign $+$. Thus in this series the term $\dfrac1{30^n}$ will occur, since $30=2\D3\D5$ and so contains no power; but this term
+$\dfrac1{30^n}$ will have the sign $-$, because $30$ is the product of three prime numbers.
+
+270. Let us now consider this expression,
+\[\frac1{(1-\alpha z)(1-\beta z)(1-\gamma z)(1-\delta z)(1-\varepsilon z)\ \etc}\]
+which, expanded by actual division, gives this series:
+\page[252]{224}
+\[1+Az+Bz^2+Cz^3+Dz^4+Ez^5+Fz^6+\etc\]
+and it is clear that the coefficients $A$, $B$, $C$, $D$, $E$, etc., are composed from the numbers $\alpha$, $\beta$, $\gamma$,
+$\delta$, $\varepsilon$, etc., in the following way, so that
+\[\begin{array}{l@{}l}
+A={}&\text{the sum of the single ones}\\
+\left.\kern-\nulldelimiterspace\begin{array}{@{}l@{}}
+B=\text{the sum of the products of two}\\
+C=\text{the sum of the products of three}\\
+D=\text{the sum of the products of four}\\
+\qquad\qquad\etc
+\end{array}\right\}\hidewidth&\hphantom{\text{the sum of the products of four }}\quad\ \text{equal factors not excluded.}
+\end{array}\]
+
+271. Putting then $z=1$, this expression
+\[\frac1{(1-\alpha)(1-\beta)(1-\gamma)(1-\delta)(1-\varepsilon)\ \etc}\]
+will be equal to unity together with the series of all the numbers which arise from these, $\alpha$, $\beta$, $\gamma$, $\delta$,
+$\varepsilon$, $\xi$, etc., either by taking them singly, or by multiplying two or more of them together, equal ones not excluded.
+This series of numbers therefore differs from the one which came out in §~265 in this, that there only different factors were to be
+taken, whereas here the same factor can occur twice or more often. Here, namely, all the numbers occur which can come by
+multiplication from these, $\alpha$, $\beta$, $\gamma$, $\delta$, etc.
+
+272. For this reason the series always consists of an infinite number of terms, whether the number of factors is infinite or finite.
+Thus we shall have
+\[\frac1{1-\dfrac12}=1+\f2+\f4+\f8+\f{16}+\f{32}+\etc,\]
+where all the numbers are present which arise by multiplication from the number two alone, that is, all the powers of two. Next we
+shall have
+\begin{gather*}
+\frac1{\Bigl(1-\dfrac12\Bigr)\Bigl(1-\dfrac13\Bigr)}=1+\f2+\f3+\f4+\f6+{}\\
+\f8+\f9+\f{12}+\f{16}+\f{18}+\etc,
+\end{gather*}
+\page[253]{225}where no other numbers occur than those which take their origin by multiplication from these two, $2$ and $3$; that is,
+which have no divisors other than $2$ and $3$.
+
+273. If, then, for $\alpha$, $\beta$, $\gamma$, $\delta$, etc., unity divided by each of all the prime numbers is written, and we put
+\[P=\frac1{\m2\m3\m5\m7\m{11}\m{13}\ \etc},\]
+\[\text{we shall get}\]
+\begin{gather*}
+P=1+\f2+\f3+\f4+\f5+\f6+\f7+\f8+{}\\
+\f9+\etc,
+\end{gather*}
+where all numbers occur, both the primes and those which arise from primes by multiplication. But since all numbers are either prime
+themselves or arise from primes by multiplication, it is clear that here absolutely all whole numbers must be present in the
+denominators.
+
+274. The same happens if any powers of the prime numbers are taken: for if we put
+\[P=\frac1{\m{2^n}\m{3^n}\m{5^n}\m{7^n}\m{11^n}\etc},\]
+\[\text{we shall get}\]
+\begin{gather*}
+P=1+\f{2^n}+\f{3^n}+\f{4^n}+\f{5^n}+\f{6^n}+\f{7^n}+\f{8^n}+{}\\
+\etc,
+\end{gather*}
+where all the natural numbers occur, none excepted. But if the sign $+$ is set everywhere in the factors, so that
+\[P=\frac1{\p{2^n}\p{3^n}\p{5^n}\p{7^n}\p{11^n}\ \etc},\]
+\[\text{we shall have}\]
+\page[254]{226}
+\begin{gather*}
+P=1-\f{2^n}-\f{3^n}+\f{4^n}-\f{5^n}+\f{6^n}-\f{7^n}-\f{8^n}+{}\\
+\f{9^n}+\f{10^n}-\etc,
+\end{gather*}
+where the prime numbers have the sign $-$; those which are products of two primes, whether the same or different, have the sign $+$;
+and in general, those numbers whose number of prime factors is even have the sign $+$, while those consisting of an odd number of prime
+factors have the sign $-$. Thus the term $\dfrac1{240^n}$, since $240=2\D2\D2\D2\D3\D5$, will have the sign $+$; the reason for this
+law is seen from §~270, if we put $z=-1$.
+
+275. If these are compared with the former, pairs of series arise whose product is equal to unity. For let
+\begin{gather*}
+P=\frac1{\m{2^n}\m{3^n}\m{5^n}\m{7^n}\m{11^n}\ \etc},\\
+\text{and}\\
+Q=\m{2^n}\m{3^n}\m{5^n}\m{7^n}\m{11^n}\ \etc;\\
+\text{we shall have}\\
+P=1+\f{2^n}+\f{3^n}+\f{4^n}+\f{5^n}+\f{6^n}+\f{7^n}+\f{8^n}+{}\\
+\etc,\\
+Q=1-\f{2^n}-\f{3^n}-\f{5^n}+\f{6^n}-\f{7^n}+\f{10^n}-\f{11^n}\ \etc
+\end{gather*}
+(§~269), and it is clear that $PQ=1$.
+
+276. But if we put
+\begin{gather*}
+P=\frac1{\p{2^n}\p{3^n}\p{5^n}\p{7^n}\p{11^n}\ \etc}\\
+\text{and}
+\end{gather*}
+\page[255]{227}
+\begin{gather*}
+Q=\p{2^n}\p{3^n}\p{5^n}\p{7^n}\p{11^n}\ \etc,\\
+\text{we shall have}\\
+P=1-\f{2^n}-\f{3^n}+\f{4^n}-\f{5^n}+\f{6^n}-\f{7^n}-\f{8^n}+{}\\
+\f{9^n}+\etc\\
+Q=1+\f{2^n}+\f{3^n}+\f{5^n}+\f{6^n}+\f{7^n}+\f{10^n}+\f{11^n}+{}\\
+\etc
+\end{gather*}
+and in a similar way we shall have $PQ=1$. When the sum of one series is known, then, that of the other will become known at the
+same time.
+
+277. Conversely, further, from the known sums of these series the values of the infinite factors can be assigned. Namely, let
+\begin{align*}
+M&=1+\f{2^n}+\f{3^n}+\f{4^n}+\f{5^n}+\f{6^n}+\f{7^n}+\etc\\
+N&=1+\f{2^{2n}}+\f{3^{2n}}+\f{4^{2n}}+\f{5^{2n}}+\f{6^{2n}}+\f{7^{2n}}+\etc;
+\end{align*}
+\[\text{we shall have}\]
+\begin{align*}
+M&=\frac1{\m{2^n}\m{3^n}\m{5^n}\m{7^n}\m{11^n}\ \etc}\\
+N&=\frac1{\m{2^{2n}}\m{3^{2n}}\m{5^{2n}}\m{7^{2n}}\m{11^{2n}}\ \etc}
+\end{align*}
+\[\text{Hence by division there arises}\]
+\[\frac MN=\p{2^n}\p{3^n}\p{5^n}\p{7^n}\p{11^n}\ \etc\]
+\page[256]{228}
+\[\text{and finally we shall have}\]
+\[\frac{M^2}N=\frac{2^n+1}{2^n-1}\D\frac{3^n+1}{3^n-1}\D\frac{5^n+1}{5^n-1}\D\frac{7^n+1}{7^n-1}\D\frac{11^n+1}{11^n-1}\D\etc\]
+From $M$ and $N$ known, then, besides the values of these products, the sums of these series will be had:
+\begin{align*}
+\frac1M&=1-\f{2^n}-\f{3^n}-\f{5^n}+\f{6^n}-\f{7^n}+\f{10^n}-\f{11^n}-{}\\
+&\qquad\qquad\etc\\
+\frac1N&=1-\f{2^{2n}}-\f{3^{2n}}-\f{5^{2n}}+\f{6^{2n}}-\f{7^{2n}}+\f{10^{2n}}-{}\\
+&\qquad\f{11^{2n}}-\etc\\
+\frac MN&=1+\f{2^n}+\f{3^n}+\f{5^n}+\f{6^n}+\f{7^n}+\f{10^n}+\f{11^n}+{}\\
+&\qquad\qquad\etc\\
+\frac NM&=1-\f{2^n}-\f{3^n}+\f{4^n}-\f{5^n}+\f{6^n}-\f{7^n}-\f{8^n}+{}\\
+&\qquad\f{9^n}+\f{10^n}-\etc,
+\end{align*}
+from whose combination many others can be deduced.
+
+\head{Example I.}
+
+Let $n=1$; and since we showed above that
+$\ln\dfrac1{1-x}=x+\dfrac{x^2}2+\dfrac{x^3}3+\dfrac{x^4}4+\dfrac{x^5}5+\dfrac{x^6}6+\etc$, we shall have, putting $x=1$,
+$\ln\dfrac1{1-1}=\ln\infty=1+\dfrac12+\dfrac13+\dfrac14+\dfrac15+\etc$ But the logarithm of an infinitely great number $\infty$ is
+itself infinitely great, from which we shall have
+\page[257]{229}
+\[M=1+\f2+\f3+\f4+\f5+\f6+\f7+\etc=\infty.\]
+Hence, since $\dfrac1M=\dfrac1\infty=0$, we get
+\begin{gather*}
+0=1-\f2-\f3-\f5+\f6-\f7+\f{10}-\f{11}-\f{13}+{}\\
+\f{14}+\f{15}\ \etc.
+\end{gather*}
+And then in products we shall have
+\begin{gather*}
+M=\infty=\frac1{\m2\m3\m5\m7\m{11}\etc},\\
+\text{whence}\\
+\infty=\frac21\D\frac32\D\frac54\D\frac76\D\frac{11}{10}\D\frac{13}{12}\D\frac{17}{16}\D\frac{19}{18}\D\etc,\\
+\text{and}\\
+0=\frac12\D\frac23\D\frac45\D\frac67\D\frac{10}{11}\D\frac{12}{13}\D\frac{16}{17}\D\frac{18}{19}\D\etc.
+\end{gather*}
+Next, by the summation of series given above, we shall have
+\[N=1+\f{2^2}+\f{3^2}+\f{4^2}+\f{5^2}+\f{6^2}+\f{7^2}+\etc=\frac{\pi^2}6;\]
+hence these sums of series are obtained:
+\begin{align*}
+\frac6{\pi^2}&=1-\f{2^2}-\f{3^2}-\f{5^2}+\f{6^2}-\f{7^2}+\f{10^2}-\f{11^2}-{}\\
+&\qquad\qquad\etc\\
+\infty&=1+\f2+\f3+\f5+\f6+\f7+\f{10}+\f{11}+{}\\
+&\qquad\qquad\etc\\
+0&=1-\f2-\f3+\f4-\f5+\f6-\f7-\f8+{}\\
+&\qquad\f9+\f{10}-\f{11}\ \etc
+\end{align*}
+Finally, for the factors there will arise
+\page[258]{230}
+\begin{gather*}
+\frac{\pi^2}6=\frac{2^2}{2^2-1}\D\frac{3^2}{3^2-1}\D\frac{5^2}{5^2-1}\D\frac{7^2}{7^2-1}\D\frac{11^2}{11^2-1}\D\etc,\\
+\text{or}\\
+\frac{\pi^2}6=\frac43\D\frac98\D\frac{25}{24}\D\frac{49}{48}\D\frac{121}{120}\D\frac{169}{168}\D\etc
+\end{gather*}
+and, since $\dfrac MN=\infty$, that is, $\dfrac NM=0$, we shall have
+\begin{gather*}
+\infty=\frac32\D\frac43\D\frac65\D\frac87\D\frac{12}{11}\D\frac{14}{13}\D\frac{18}{17}\D\frac{20}{19}\D\etc,\\
+\text{or}\\
+0=\frac23\D\frac34\D\frac56\D\frac78\D\frac{11}{12}\D\frac{13}{14}\D\frac{17}{18}\D\frac{19}{20}\D\etc,\\
+\text{and}\\
+\infty=\frac31\D\frac42\D\frac64\D\frac86\D\frac{12}{10}\D\frac{14}{12}\D\frac{18}{16}\D\frac{20}{18}\D\etc,\\
+\text{or}\\
+0=\frac13\D\frac12\D\frac23\D\frac34\D\frac56\D\frac67\D\frac89\D\frac9{10}\D\etc,
+\end{gather*}
+in which fractions (the first excepted) the numerators fall short of the denominators by one, while the sums of the numerator and
+denominator of each fraction constantly give the prime numbers $3$, $5$, $7$, $11$, $13$, $17$, $19$, etc.
+
+\head{Example II.}
+
+Let $n=2$; from what precedes we shall have
+\begin{align*}
+M&=1+\f{2^2}+\f{3^2}+\f{4^2}+\f{5^2}+\f{6^2}+\f{7^2}+\etc=\frac{\pi^2}6\\
+N&=1+\f{2^4}+\f{3^4}+\f{4^4}+\f{5^4}+\f{6^4}+\f{7^4}+\etc=\frac{\pi^4}{90}
+\end{align*}
+Hence, first, these series are summed:
+\page[259]{231}
+\begin{align*}
+\frac6{\pi^2}&=1-\f{2^2}-\f{3^2}-\f{5^2}+\f{6^2}-\f{7^2}+\f{10^2}-\f{11^2}-{}\\
+&\qquad\qquad\etc\\
+\frac{90}{\pi^4}&=1-\f{2^4}-\f{3^4}-\f{5^4}+\f{6^4}-\f{7^4}+\f{10^4}-\f{11^4}-{}\\
+&\qquad\qquad\etc\\
+\frac{15}{\pi^2}&=1+\f{2^2}+\f{3^2}+\f{5^2}+\f{6^2}+\f{7^2}+\f{10^2}+\f{11^2}+{}\\
+&\qquad\qquad\etc\\
+\frac{\pi^2}{15}&=1-\f{2^2}-\f{3^2}+\f{4^2}-\f{5^2}+\f{6^2}-\f{7^2}-\f{8^2}+{}\\
+&\qquad\f{9^2}+\f{10^2}\ \etc,
+\end{align*}
+Next, the values of the following products become known:
+\begin{gather*}
+\frac{\pi^2}6=\frac{2^2}{2^2-1}\D\frac{3^2}{3^2-1}\D\frac{5^2}{5^2-1}\D\frac{7^2}{7^2-1}\D\frac{11^2}{11^2-1}\D\etc\\
+\frac{\pi^4}{90}=\frac{2^4}{2^4-1}\D\frac{3^4}{3^4-1}\D\frac{5^4}{5^4-1}\D\frac{7^4}{7^4-1}\D\frac{11^4}{11^4-1}\D\etc\\
+\frac{15}{\pi^2}=\frac{2^2+1}{2^2}\D\frac{3^2+1}{3^2}\D\frac{5^2+1}{5^2}\D\frac{7^2+1}{7^2}\D\frac{11^2+1}{11^2}\D\etc,\\
+\text{or}\\
+\frac{\pi^2}{15}=\frac45\D\frac9{10}\D\frac{25}{26}\D\frac{49}{50}\D\frac{121}{122}\D\frac{169}{170}\D\etc,\\
+\text{and}\\
+\frac52=\frac{2^2+1}{2^2-1}\D\frac{3^2+1}{3^2-1}\D\frac{5^2+1}{5^2-1}\D\frac{7^2+1}{7^2-1}\D\frac{11^2+1}{11^2-1}\D\etc,\\
+\text{or}\\
+\frac52=\frac53\D\frac54\D\frac{13}{12}\D\frac{25}{24}\D\frac{61}{60}\D\frac{85}{84}\D\etc,\\
+\text{or}\\
+\frac32=\frac54\D\frac{13}{12}\D\frac{25}{24}\D\frac{61}{60}\D\frac{85}{84}\D\etc.
+\end{gather*}
+In these fractions the numerators exceed the denominators by one, while taken together they give the squares of the prime numbers
+$3^2$, $5^2$, $7^2$, $11^2$, etc.
+
+\page[260]{232}
+\head{Example III.}
+
+Since from what precedes the values of $M$ can be assigned only if $n$ is an even number, let us put $n=4$; we shall have
+\begin{align*}
+M&=1+\f{2^4}+\f{3^4}+\f{4^4}+\f{5^4}+\f{6^4}+\etc=\frac{\pi^4}{90}\\
+N&=1+\f{2^8}+\f{3^8}+\f{4^8}+\f{5^8}+\f{6^8}+\etc=\frac{\pi^8}{9450}
+\end{align*}
+Hence the following first series are summed:
+\begin{align*}
+\frac{90}{\pi^4}&=1-\f{2^4}-\f{3^4}-\f{5^4}+\f{6^4}-\f{7^4}+\f{10^4}-\f{11^4}\\
+&\qquad\qquad\etc\\
+\frac{9450}{\pi^8}&=1-\f{2^8}-\f{3^8}-\f{5^8}+\f{6^8}-\f{7^8}+\f{10^8}-\f{11^8}\\
+&\qquad\qquad\etc\\
+\frac{105}{\pi^4}&=1+\f{2^4}+\f{3^4}+\f{5^4}+\f{6^4}+\f{7^4}+\f{10^4}+\f{11^4}\\
+&\qquad\qquad\etc\\
+\frac{\pi^4}{105}&=1-\f{2^4}-\f{3^4}+\f{4^4}-\f{5^4}+\f{6^4}-\f{7^4}-\f{8^4}+{}\\
+&\qquad\f{9^4}\ \etc.
+\end{align*}
+Next the values of the following products are also obtained:
+\begin{gather*}
+\frac{\pi^4}{90}=\frac{2^4}{2^4-1}\D\frac{3^4}{3^4-1}\D\frac{5^4}{5^4-1}\D\frac{7^4}{7^4-1}\D\frac{11^4}{11^4-1}\D\etc\\
+\frac{\pi^8}{9450}=\frac{2^8}{2^8-1}\D\frac{3^8}{3^8-1}\D\frac{5^8}{5^8-1}\D\frac{7^8}{7^8-1}\D\frac{11^8}{11^8-1}\D\etc\\
+\frac{105}{\pi^4}=\frac{2^4+1}{2^4}\D\frac{3^4+1}{3^4}\D\frac{5^4+1}{5^4}\D\frac{7^4+1}{7^4}\D\frac{11^4+1}{11^4}\D\etc\\
+\text{and}\\
+\frac76=\frac{2^4+1}{2^4-1}\D\frac{3^4+1}{3^4-1}\D\frac{5^4+1}{5^4-1}\D\frac{7^4+1}{7^4-1}\D\frac{11^4+1}{11^4-1}\D\etc\\
+\text{or}\\
+\frac{35}{34}=\frac{41}{40}\D\frac{313}{312}\D\frac{1201}{1200}\D\frac{7321}{7320}\D\etc,
+\end{gather*}
+\page[261]{233}in these factors the numerators exceed the denominators by one, while taken together they give the fourth powers of the
+odd prime numbers $3$, $5$, $7$, $11$, etc.
+
+278. Since here we have reduced the sum of the series
+\[M=1+\f{2^n}+\f{3^n}+\f{4^n}+\f{5^n}+\f{6^n}+\etc\]
+to factors, we may conveniently proceed to logarithms. For since
+\begin{gather*}
+M=\frac1{\m{2^n}\m{3^n}\m{5^n}\m{7^n}\m{11^n}\ \etc},\\
+\text{we shall have}\\
+\ln M=-\ln\m{2^n}-\ln\m{3^n}-\ln\m{5^n}-{}\\
+\ln\m{7^n}-\etc.
+\end{gather*}
+Hence, taking hyperbolic logarithms, we shall have
+\begin{align*}
+\ln M={}&{+}\,1\Bigl(\f{2^n}+\f{3^n}+\f{5^n}+\f{7^n}+\f{11^n}+\etc\Bigr)\\
+&{+}\,\f2\Bigl(\f{2^{2n}}+\f{3^{2n}}+\f{5^{2n}}+\f{7^{2n}}+\f{11^{2n}}+\etc\Bigr)\\
+&{+}\,\f3\Bigl(\f{2^{3n}}+\f{3^{3n}}+\f{5^{3n}}+\f{7^{3n}}+\f{11^{3n}}+\etc\Bigr)\\
+&{+}\,\f4\Bigl(\f{2^{4n}}+\f{3^{4n}}+\f{5^{4n}}+\f{7^{4n}}+\f{11^{4n}}+\etc\Bigr)\\
+&\qquad\qquad\etc
+\end{align*}
+If moreover we put
+\page[262]{234}
+\begin{gather*}
+N=1+\f{2^{2n}}+\f{3^{2n}}+\f{4^{2n}}+\f{5^{2n}}+\f{6^{2n}}+\etc,\\
+\text{so that}\\
+N=\frac1{\m{2^{2n}}\m{3^{2n}}\m{5^{2n}}\m{7^{2n}}\m{11^{2n}}\ \etc},
+\end{gather*}
+then, taking hyperbolic logarithms, we get
+\begin{align*}
+\ln N={}&{+}\,1\Bigl(\f{2^{2n}}+\f{3^{2n}}+\f{5^{2n}}+\f{7^{2n}}+\f{11^{2n}}+\etc\Bigr)\\
+&{+}\,\f2\Bigl(\f{2^{4n}}+\f{3^{4n}}+\f{5^{4n}}+\f{7^{4n}}+\f{11^{4n}}+\etc\Bigr)\\
+&{+}\,\f3\Bigl(\f{2^{6n}}+\f{3^{6n}}+\f{5^{6n}}+\f{7^{6n}}+\f{11^{6n}}+\etc\Bigr)\\
+&{+}\,\f4\Bigl(\f{2^{8n}}+\f{3^{8n}}+\f{5^{8n}}+\f{7^{8n}}+\f{11^{8n}}+\etc\Bigr)\\
+&\qquad\qquad\etc
+\end{align*}
+From these joined together we get $\ln M-\dfrac12\ln N=$
+\begin{align*}
+&{+}\,1\Bigl(\f{2^n}+\f{3^n}+\f{5^n}+\f{7^n}+\f{11^n}+\etc\Bigr)\\
+&{+}\,\f3\Bigl(\f{2^{3n}}+\f{3^{3n}}+\f{5^{3n}}+\f{7^{3n}}+\f{11^{3n}}+\etc\Bigr)\\
+&{+}\,\f5\Bigl(\f{2^{5n}}+\f{3^{5n}}+\f{5^{5n}}+\f{7^{5n}}+\f{11^{5n}}+\etc\Bigr)\\
+&{+}\,\f7\Bigl(\f{2^{7n}}+\f{3^{7n}}+\f{5^{7n}}+\f{7^{7n}}+\f{11^{7n}}+\etc\Bigr)\\
+&\qquad\qquad\etc
+\end{align*}
+
+\page[263]{235}279. If $n=1$, we shall have $M=1+\dfrac12+\dfrac13+\dfrac14+\etc=\ln\infty$, and $N=\dfrac{\pi^2}6$; and hence
+$\ln\ln\infty-\dfrac12\ln\dfrac{\pi^2}6=$
+\begin{align*}
+&{+}\,1\Bigl(\f2+\f3+\f5+\f7+\f{11}+\etc\Bigr)\\
+&{+}\,\f3\Bigl(\f{2^3}+\f{3^3}+\f{5^3}+\f{7^3}+\f{11^3}+\etc\Bigr)\\
+&{+}\,\f5\Bigl(\f{2^5}+\f{3^5}+\f{5^5}+\f{7^5}+\f{11^5}+\etc\Bigr)\\
+&{+}\,\f7\Bigl(\f{2^7}+\f{3^7}+\f{5^7}+\f{7^7}+\f{11^7}+\etc\Bigr)\\
+&\qquad\qquad\etc
+\end{align*}
+But these series, except the first, not only have finite sums, but all taken together also make a finite sum, and a fairly small
+one; whence it is necessary that the sum of the first series, $\dfrac12+\dfrac13+\dfrac15+\dfrac17+\dfrac1{11}+\etc$, be infinitely
+great; it will namely fall short, by a fairly small quantity, of the hyperbolic logarithm of the series
+$1+\dfrac12+\dfrac13+\dfrac14+\dfrac15+\dfrac16+\etc$
+
+280. Let $n=2$; we shall have $M=\dfrac{\pi^2}6$ and $N=\dfrac{\pi^4}{90}$; whence
+\begin{align*}
+2\ln\pi-\ln6={}&1\Bigl(\f{2^2}+\f{3^2}+\f{5^2}+\f{7^2}+\f{11^2}+\etc\Bigr)\\
+&{+}\,\f2\Bigl(\f{2^4}+\f{3^4}+\f{5^4}+\f{7^4}+\f{11^4}+\etc\Bigr)\\
+&{+}\,\f3\Bigl(\f{2^6}+\f{3^6}+\f{5^6}+\f{7^6}+\f{11^6}+\etc\Bigr)\\
+&\qquad\qquad\etc
+\end{align*}
+\page[264]{236}
+\begin{align*}
+4\ln\pi-\ln90={}&{+}\,1\Bigl(\f{2^4}+\f{3^4}+\f{5^4}+\f{7^4}+\f{11^4}+\etc\Bigr)\\
+&{+}\,\f2\Bigl(\f{2^8}+\f{3^8}+\f{5^8}+\f{7^8}+\f{11^8}+\etc\Bigr)\\
+&{+}\,\f3\Bigl(\f{2^{12}}+\f{3^{12}}+\f{5^{12}}+\f{7^{12}}+\f{11^{12}}+\etc\Bigr)\\
+&\qquad\qquad\etc\\[1ex]
+\frac12\ln\frac52={}&1\Bigl(\f{2^2}+\f{3^2}+\f{5^2}+\f{7^2}+\f{11^2}+\etc\Bigr)\\
+&{+}\,\f3\Bigl(\f{2^6}+\f{3^6}+\f{5^6}+\f{7^6}+\f{11^6}+\etc\Bigr)\\
+&{+}\,\f5\Bigl(\f{2^{10}}+\f{3^{10}}+\f{5^{10}}+\f{7^{10}}+\f{11^{10}}+\etc\Bigr)\\
+&\qquad\qquad\etc
+\end{align*}
+
+281.\note{In the third row of the series for $2\ln\pi-\ln6$ (p.~235) the print has the factor $\frac12$; it is $\frac13$, as in the
+general formula of §~278.} Although the law by which the prime numbers proceed is not known, the sums of these series of higher powers
+can nevertheless be assigned approximately without difficulty. For let this series be
+\begin{gather*}
+M=1+\f{2^n}+\f{3^n}+\f{4^n}+\f{5^n}+\f{6^n}+\f{7^n}+\etc,\\
+\text{and}\\
+S=\f{2^n}+\f{3^n}+\f{5^n}+\f{7^n}+\f{11^n}+\f{13^n}+\etc;\\
+\text{we shall have}\\
+S=M-1-\f{4^n}-\f{6^n}-\f{8^n}-\f{9^n}-\f{10^n}-\etc,\\
+\text{and since}\\
+\frac M{2^n}=\f{2^n}+\f{4^n}+\f{6^n}+\f{8^n}+\f{10^n}+\f{12^n}+\etc,\\
+\text{we shall have}\\
+S=M-\frac M{2^n}-1+\f{2^n}-\f{9^n}-\f{15^n}-\f{21^n}-\etc;\\
+\text{or}
+\end{gather*}
+\page[265]{237}
+\begin{gather*}
+S=(M-1)\m{2^n}-\f{9^n}-\f{15^n}-\f{21^n}-\f{25^n}-{}\\
+\f{27^n}-\etc,\\
+\text{and since}\\
+M\m{2^n}\f{3^n}=\f{3^n}+\f{9^n}+\f{15^n}+\f{21^n}+\etc,\\
+\text{we shall have}\\
+S=(M-1)\m{2^n}\m{3^n}+\f{6^n}-\f{25^n}-{}\\
+\f{35^n}-\f{45^n}-\etc.
+\end{gather*}
+Hence,\note{So printed. In the last series $\frac1{49^n}$ is meant, not $\frac1{45^n}$: the multiples of $3$ are already taken away,
+and the odd composite numbers prime to $3$ are $25$, $35$, $49$, $55$, etc.} since the sum $M$ is given, the value of $S$ is
+conveniently found, provided $n$ is a moderately large number.
+
+282. Once the sums of the higher powers have been found, the sums of the lower powers can also be exhibited from the formulas found.
+And by this method the following sums of the series
+\[\f{2^n}+\f{3^n}+\f{5^n}+\f{7^n}+\f{11^n}+\f{13^n}+\f{17^n}+\etc\]
+came out:
+\[\begin{array}{r@{\qquad}l}
+\text{if}\quad&\text{the sum of the series will be}\\[1ex]
+n=\phantom02;&0.452247420041222\\
+n=\phantom04;&0.076993139764252\\
+n=\phantom06;&0.017070086850639\\
+n=\phantom08;&0.004061405366515\\
+n=10;&0.000993603573633\\
+n=12;&0.000246026470033\\
+n=14;&0.000061244396725\\
+n=16;&0.000015282026219\\
+n=18;&0.000003817278702
+\end{array}\]
+\page[266]{238}
+\[\begin{array}{r@{\qquad}l}
+n=20;&0.000000953961123\\
+n=22;&0.000000238450446\\
+n=24;&0.000000059608184\\
+n=26;&0.000000014901555\\
+n=28;&0.000000003725333\\
+n=30;&0.000000000931323\\
+n=32;&0.000000000232830\\
+n=34;&0.000000000058207\\
+n=36;&0.000000000014551
+\end{array}\]
+the\note{Computed anew to 30 digits, the sum is $0.452247420041065$ for $n=2$ and $0.000993603574437$ for $n=10$. The other values
+agree with the exact ones within six units of the fifteenth decimal place.} remaining sums of the even powers decrease in a fourfold
+ratio.
+
+283. This conversion of the series $1+\dfrac1{2^n}+\dfrac1{3^n}+\dfrac1{4^n}+\etc$ into an infinite product can also be carried out
+directly in this way: let
+\begin{gather*}
+A=1+\f{2^n}+\f{3^n}+\f{4^n}+\f{5^n}+\f{6^n}+\f{7^n}+\f{8^n}+{}\\
+\etc;\text{ subtract}\\
+\f{2^n}A=\f{2^n}+\f{4^n}+\f{6^n}+\f{8^n}+\etc;\\
+\text{we shall have}\\
+\m{2^n}A=1+\f{3^n}+\f{5^n}+\f{7^n}+\f{9^n}+\f{11^n}+\etc=B:
+\end{gather*}
+thus all the terms divisible by $2$ have been taken away;
+\begin{gather*}
+\text{subtract }\f{3^n}B=\f{3^n}+\f{9^n}+\f{15^n}+\f{21^n}+\etc;\\
+\text{we shall have}\\
+\m{3^n}B=1+\f{5^n}+\f{7^n}+\f{11^n}+\f{13^n}+\etc=C:
+\end{gather*}
+thus in addition all the terms divisible by $3$ have been taken away;
+\page[267]{239}
+\begin{gather*}
+\text{subtract }\f{5^n}C=\f{5^n}+\f{25^n}+\f{35^n}+\f{55^n}+\etc;\\
+\text{we shall have}\\
+\m{5^n}C=1+\f{7^n}+\f{11^n}+\f{13^n}+\f{17^n}+\etc,
+\end{gather*}
+thus all the terms divisible by $5$ have also been taken away. In the same way the terms divisible by $7$, $11$ and the remaining
+prime numbers are removed; and it is clear that, when all the terms divisible by prime numbers have been taken away, unity alone is
+left. Therefore, when the values for $B$, $C$, $D$, $E$, etc., are put back, there will finally arise
+\[A\m{2^n}\m{3^n}\m{5^n}\m{7^n}\m{11^n}\ \etc=1,\]
+whence the sum of the proposed series will be $=$
+\begin{gather*}
+A=\frac1{\m{2^n}\m{3^n}\m{5^n}\m{7^n}\m{11^n}\etc},\\
+\text{or}\\
+A=\frac{2^n}{2^n-1}\D\frac{3^n}{3^n-1}\D\frac{5^n}{5^n-1}\D\frac{7^n}{7^n-1}\D\frac{11^n}{11^n-1}\D\etc
+\end{gather*}
+
+284. This method can now conveniently be applied to converting into infinite products other series whose sums we found above. We
+found above (§~175) the sums of these series,
+\[1-\f{3^n}+\f{5^n}-\f{7^n}+\f{9^n}-\f{11^n}+\f{13^n}-\etc,\]
+if $n$ is an odd number; for the sum is $=N\pi^n$, and we gave the values of $N$ in the place cited. It is to be noted, however,
+\page[268]{240}that since only odd numbers occur here, those of the form $4m+1$ have the sign $+$, the rest, of the form $4m-1$, the
+sign $-$. Let then
+\begin{gather*}
+A=1-\f{3^n}+\f{5^n}-\f{7^n}+\f{9^n}-\f{11^n}+\f{13^n}-\f{15^n}+{}\\
+\etc\\
+\f{3^n}A=\f{3^n}-\f{9^n}+\f{15^n}-\f{21^n}+\f{27^n}-\etc;\text{ let it be added;}\\
+\text{we shall have}\\
+\p{3^n}A=1+\f{5^n}-\f{7^n}-\f{11^n}+\f{13^n}+\f{17^n}\ \etc,\\
+=B\\
+\f{5^n}B=\f{5^n}+\f{25^n}-\f{35^n}-\f{55^n}\ \etc;\text{ let it be subtracted;}\\
+\text{we shall have}\\
+\m{5^n}B=1-\f{7^n}-\f{11^n}+\f{13^n}+\f{17^n}-\etc=C,
+\end{gather*}
+where now the numbers divisible by $3$ and $5$ are missing;
+\begin{gather*}
+\f{7^n}C=\f{7^n}-\f{49^n}-\f{77^n}+\etc;\text{ let it be added;}\\
+\text{we shall have}\\
+\p{7^n}C=1-\f{11^n}+\f{13^n}+\f{17^n}-\etc=D,
+\end{gather*}
+thus the numbers divisible by $7$ have also been taken away;
+\begin{gather*}
+\f{11^n}D=\f{11^n}-\f{121^n}+\etc;\text{ let it be added;}\\
+\text{we shall have}\\
+\p{11^n}D=1+\f{13^n}+\f{17^n}-\etc=E;
+\end{gather*}
+thus the numbers divisible by $11$ have also been taken away. By taking away
+\end{document}

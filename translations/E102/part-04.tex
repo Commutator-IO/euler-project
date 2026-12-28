@@ -1,0 +1,1871 @@
+% Leonhard Euler, E102, « Introductio in analysin infinitorum », tomus secundus, Lausanne, Marc-Michel Bousquet & Socii, 1748:
+% part 04, pp. 241–320 (from the middle of § 444, chap. XVIII, to § 540, the end of chap. XXII and of Book II).
+% English translation in modern notation from transcripts/E102/part-04.tex, Claude Opus 5.5 (claude-opus-5-5), 2026-12-28,
+% not checked by a person.
+% Terms as in parts 01–03 (ordinate, abscissa, origin of the abscissas, single-valued, two-valued, many-valued function, positive,
+% asymptote, diameter, parameter, subtangent, affine curves); further: Directrix → directrix, Curva transcendens, interscendens →
+% transcendental, interscendent curve, Logarithmica → logarithmic, Linea Sinuum, Tangentium, Secantium → line of sines, of tangents, of
+% secants, Cyclois ordinaria, curtata, elongata → ordinary, curtate, elongate cycloid, Spiralis → spiral, regula falsi → rule of false
+% position, regula aurea → rule of three.
+% Changes of notation: aa → a^2, yy → y^2, AA → A^2 and the like; \surd, the macro \rt → \sqrt; √−1 kept as \sqrt{-1}, as in parts 01–03
+% (the letter i of § 515 is Euler's name for an imaginary logarithm); x^{u:b}, e^{x:b} → x^{u/b}, e^{x/b}; sin., cos., tang., sec., cot.
+% → \sin, \cos, \tan, \sec, \cot (the macros \sn, \cs, \tg, \se are kept and redefined), and the point of multiplication before them is
+% dropped; A. sin. x, A. cos. x, A. tang. x, A. sec. x → \arcsin x, \arccos x, \arctan x, arcsec x, and cos. A. v (the cosine of the arc
+% v) → \cos v; l, l., log. → \ln for the hyperbolic and the general logarithms, but → \log for the common logarithms of the tables
+% (§§ 510, 529–538, where the logarithms of the sines, cosines, tangents and of the arcs have the characteristic increased by 10, as
+% Euler says in § 530); &c. → \cdots; decimal comma → point; degrees, minutes, seconds without the commas between them. The capital letters
+% of points in italic math, the roman capitals of functions and coefficients, the Roman numbers of the equations and the label compl. of
+% the tables are kept; \caput prints « CHAPTER », \probl « Problem ».
+% The misprints marked in the transcription are put right: silently where obvious (§§ 454, 457, 465, 472, 485 obtinebitur, 531 the
+% minute sign), with a note where not (§ 462 nulla for ulla, § 482 S for s, § 485 two letters, § 490 B for B², § 491 BB+4AC and CM, § 495
+% 4BE, § 501 a sign, § 524 xx−yy, § 526 y for z, § 529 two figures of ln π, § 531 2140', § 532 CF, § 536 (45°−½)s, § 537 minores,
+% § 538 BE = 50° and 0.9999001). § 481 and § 482 keep the numbers of the print, which § 482 changes over.
+% Euler's own slips stay, with a note: §§ 493–494 (4fh(b+g) for 8fh(b+g), carried into a and 2ah; and f²−2hk), § 495 (the signs of
+% the terms in q), § 510 (two logarithms and the ordinates computed from them), § 524 (cos z/2a for sin z/2a), and the numbers of
+% §§ 511, 518, 529, 530, 531, 532, 533, 534, 538, 539 that are wrong in the last places; § 503 (a term of eleven dimensions).
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\enestrom{102}
+\worktitle{Introduction to the analysis of the infinite. Volume two}
+\source{Lausannæ, apud Marcum-Michaelem Bousquet \& Socios, 1748, part 04}
+\pages{241}{320}
+\newcommand{\marg}[2]{\note{In the margin: Tab.~#1, Fig.~#2.}}
+\newcommand{\sn}{\sin}
+\newcommand{\cs}{\cos}
+\newcommand{\tg}{\tan}
+\newcommand{\se}{\sec}
+% kept from the transcription; the arcs are written \arcsin, \arccos, \arctan, \operatorname{arcsec}
+\newcommand{\Ar}{}
+\newcommand{\rt}[1]{\sqrt{#1}}
+\newcommand{\RP}{\mathrm P}
+\newcommand{\RQ}{\mathrm Q}
+\newcommand{\RR}{\mathrm R}
+\newcommand{\RS}{\mathrm S}
+\newcommand{\RT}{\mathrm T}
+\newcommand{\RV}{\mathrm V}
+% two equations, numbered I., II. on a line of their own as in the print: \duae{I.}{…}{II.}{…}
+\newcommand{\duae}[4]{\begin{gather*}\text{#1}\\#2\\\text{#3}\\#4\end{gather*}}
+\newcommand{\una}[2]{\begin{gather*}\text{#1}\\#2\end{gather*}}
+\newcommand{\caput}[2]{\bigskip\begin{center}{\large CHAPTER #1.}\\[4pt]{\large\textit{#2}}\end{center}}
+\newcommand{\probl}[2]{\begin{center}\textsc{Problem #1}\end{center}\noindent\hspace*{1.5em}\textit{#2}}
+\newcommand{\solu}[1]{\begin{center}\textsc{#1}\end{center}}
+\raggedbottom\vfuzz=1pt
+\allowdisplaybreaks
+\emergencystretch=2.5em
+\translation
+\begin{document}
+% The part begins in the middle of a sentence of § 444, whose beginning is in part 03.
+\noindent\page[253]{241}which the affinity may be referred. For the rest, it must be noted that, just as all similar curves are referred to
+the same order, and so to the same genus of lines, so also affine curves are always comprised in the same order and the same genus of
+lines. That these things may be perceived more clearly, it will be fitting to illustrate similarity and affinity by some examples of
+better-known curves.
+
+445. Let, then, the given curve be the circle referred to its diameter, whose nature is expressed by the equation $y^2=2cx-x^2$. Put
+$x=\dfrac Xn$ and $y=\dfrac Yn$, and the resulting equation between $X$ and $Y$ will comprise all similar curves; it will be
+$\dfrac{Y^2}{n^2}=\dfrac{2cX}{n}-\dfrac{X^2}{n^2}$, or $Y^2=2ncX-X^2$; from which it is plain that all curves similar to the circle are
+also circles, whose diameters $2nc$ differ in any way. But to find the curves affine to the circle, put $x=\dfrac Xm$ and
+$y=\dfrac Yn$, and there will come out $\dfrac{Y^2}{n^2}=\dfrac{2cX}{m}-\dfrac{X^2}{m^2}$, or $m^2Y^2=2mn^2cX-n^2X^2$, which is the
+general equation for the ellipse referred to one of its principal axes; whence it is understood that all ellipses are curved lines
+affine to the circle. Therefore all ellipses are also curves affine to one another. In a similar way it will be understood that all
+hyperbolas are curves affine to one another. But ellipses, and hyperbolas too, in which the same ratio holds between the two principal
+axes, will be curves similar to one another.
+
+446. As regards the parabola expressed by the equation $y^2=cx$, it is indeed evident that all curves similar to it are also
+parabolas, and so that all parabolas are curves similar to one another. But if we look to the curves affine to the parabola, on
+putting $y=\dfrac Yn$ and $x=\dfrac Xm$ the equation $Y^2=\dfrac{n^2c}{m}X$ will come out, which, since it too is for parabolas, makes
+it manifest that \page[254]{242}the curves which are affine to the parabola are at the same time similar to the parabola; so that in
+this case similarity extends as widely as affinity. The same also happens in all curves whose nature is expressed by an equation
+consisting of two terms only, such as $y^3=c^2x$, $y^3=cx^2$, $y^2x=c^3$, $\cdots$; to these curves, namely, parabolic as well as
+hyperbolic, the other curves that are affine are the same that are also similar; an agreement which has no place in curves of another
+kind, as we have already noted of the circle and the ellipse.
+
+447. Just as from a given equation between $x$ and $y$, into which any number of constant quantities $a$, $b$, $c$, $\cdots$ enter,
+a single determinate curved line arises if determinate values are given to each of the constants; so, if one of the constants, say
+$a$, is taken as variable, and one value after another is given to it successively, then, since a particular curve is born from each
+value, altogether infinitely many curves will arise, which will be similar if besides $a$ no other constant lines enter the equation,
+but otherwise dissimilar. If, however, besides $a$, another constant $b$ is also made variable, then, because of the variability of
+$b$, infinitely many curved lines will emerge from each value of $a$, and so from the variability of the two constants $a$ and $b$
+altogether infinitely-infinitely many different curved lines will come forth. If moreover a third constant $c$ is taken as variable,
+infinitely more curved lines still will result; and so, the greater the number of constants made variable, the higher the power of the
+infinite by which the number of the resulting curves will be expressed.
+
+448. Let us, however, consider somewhat more carefully those infinitely many curved lines which come from one equation while only one
+of the constant lines is taken as variable. Such an equation, if the same axis and the same origin of the abscissas are kept, not only
+shows those infinitely many curved lines, but also indicates their position, so that by these infinitely many curves some space is
+filled, in which no point can be assigned through which one of the infinitely many curves does not pass. \page[255]{243}According,
+then, as the equation is formed, those infinitely many curves will be either dissimilar or similar, as may be judged from what precedes;
+indeed it may even happen that all the curves are to one another not only similar but also equal, differing only in situation. Thus the
+equation $y=a+\sqrt{2cx-x^2}$, with $a$ put variable, will show infinitely many equal circles of radius $=c$, whose centres lie on a
+straight line normal to the axis.
+
+449. Hence also, conversely, if one and the same curve is described on a plane in infinitely many different situations according to a
+certain law, an equation can be given by which, through the variability of one constant, all these infinitely many curves equal to one
+another are shown at once. Let the curve shown in infinitely many various situations be a circle\marg{XXII}{90} whose radius is $=c$,
+which is described infinitely many times in such a way that the vertices $A$, $a$ make up the given curve $AaL$, which is called the
+\textit{directrix}; and the diameters $ab$ remain always parallel to the axis $AB$. To find the equation for these infinitely many
+circles, then, take any point $a$ of the directrix, from which let the perpendicular $aK$ be let fall onto the principal axis. Put
+$AK=a$; and, since the directrix is given, $Ka$ will be given by $a$: let, then, $Ka=\mathrm A$, and $\mathrm A$ will be some given
+function of $a$. Then from $a$ draw $ab$ parallel to the principal axis, which will be the diameter of the circle having its vertex at
+the point $a$ of the directrix; from any point $m$ of it draw the ordinate $mP=y$, corresponding to the abscissa $AP=x$; we shall then
+have $ap=x-a$ and $pm=y-\mathrm A$. Now, putting $ap=t$ and $pm=u$, we shall have from the nature of the circle $u^2=2ct-t^2$; now,
+since $t=x-a$ and $u=y-\mathrm A$, we shall have $(y-\mathrm A)^2=2c(x-a)-(x-a)^2$, which will be the general equation comprising all
+the circles disposed along the directrix $AaL$ in the manner described. All these circles, namely, will come out of the equation found
+if the line $a$, on which $\mathrm A$ also depends, is taken as variable.
+
+\figureplace{Tab.~XXII, Fig.~90: a circle on the axis $AB$ with centre $C$, a second equal circle $amb$ whose vertex $a$ lies on the dotted directrix $AaL$, the perpendicular $aK$ and the ordinate $mpP$}
+450. In a similar way, if in place of the circle any other curved line $amb$ is moved along the course of the directrix $AaL$ in such
+a way that its vertex, or origin of the abscissas, $a$ stays on the directrix, and its axis $ab$ always remains parallel to itself, the
+same curved line \page[256]{244}will be had described infinitely many times, and an equation can be found by which the nature of all
+these curved lines is comprised at once. Let the nature of this moved curve be given by an equation between the coordinates $ap=t$ and
+$pm=u$; and for the principal axis, to which all the curves considered together are referred, take the straight line $AB$ parallel to
+the axes $ab$, which is at the same time the axis of the directrix $AaL$. Putting now, as before, $AK=a$ and $Ka=\mathrm A$, so that
+$\mathrm A$ is some function of $a$, let the abscissa $AP$ be called $x$ and the ordinate $Pm$ $y$; we shall have $t=x-a$ and
+$u=y-\mathrm A$. If, then, these values are substituted for $t$ and $u$ in the equation given between $t$ and $u$, the general equation
+will be obtained comprising all the curves $amb$ together. For whatever determinate value is given to $a$, there will come out one
+particular curve $amb$ out of the infinitely many described by this motion. Thus, if the curve $amb$ is the parabola expressed by the
+equation $u^2=ct$, then infinitely many equal parabolas, whose vertices are disposed along the directrix $AaL$ and whose axes are
+parallel to the straight line $AB$, will be contained in this equation $(y-\mathrm A)^2=c(x-a)$.
+
+451. Just as we have here supposed the vertex $A$ of the curve to be moved along the given curve, the directrix, in such a way that its
+axis always remains parallel to itself, so also, while the vertex is carried along the given curve, the position of the axis $ab$ of the
+curve can be varied in any way; and so a much more general equation will be obtained for the same curve described infinitely many times
+in a given plane according to any law. To set this out the more clearly, let us suppose first\marg{XXII}{91} that the vertex $A$ of the
+curve proceeds along the circumference $Aa$ in such a way that the axis $ab$ of the curve is always directed to the centre $O$ of the
+circle. The rotatory motion of the curve $AMB$ with the axis $BAO$ about the point $O$ will then show all those infinitely many
+different situations of the same curve $AMB$, all of which must be comprised in one equation into which some constant, put variable,
+enters.
+
+\figureplace{Tab.~XXII, Fig.~91: the curve $AMB$ on the axis $OAB$ and the same curve $amb$ turned about $O$, with $mP$, $mps$ and $Ps$ parallel to $Ob$}
+452. Let the invariable radius be $AO=aO=c$, and let the angle $AOa=\alpha$, which is taken as variable; from any point $m$ of the
+curve $amb$ described in any \page[257]{245}situation, let the ordinate $mP$ be let fall onto the straight line $OAB$ taken for the
+principal axis, and let $OP=x$ and $Pm=y$. Then from $m$ let the perpendicular $mp$ also be let fall onto the curve's own axis $ab$;
+and, calling $ap=t$ and $pm=u$, an invariable equation between $t$ and $u$ will be given, by which the nature of the curve $amb$ is
+expressed. From $P$ draw $Ps$ parallel to $Ob$, which the ordinate $mp$, produced, meets in $s$; we shall have $ps=x\sin\alpha$ and
+$Op-Ps=x\cos\alpha$; and, since the angle $Pms=AOa=\alpha$, we shall have $Ps=y\sin\alpha$ and $ms=y\cos\alpha$. Hence
+$Op=c+t=x\cos\alpha+y\sin\alpha$ and $mp=u=y\cos\alpha-x\sin\alpha$. In the equation given between $t$ and $u$, then, substitute
+$t=x\cos\alpha+y\sin\alpha-c$ and $u=y\cos\alpha-x\sin\alpha$; and there will come out a general equation between the coordinates $x$
+and $y$ which, the angle $\alpha$ being taken as variable, will comprise in itself all the curves $amb$.
+
+453. Now let the vertex of the curve $AMB$ be moved along\marg{XXII}{92} any directrix $AaL$, while meanwhile the position of the
+axis $ab$ is continually changed in such a way that the angle $AOa$ depends in any manner on the point $a$. Namely, the vertex being at
+$a$, let $AK=a$ and $Ka=\mathrm A$, and the angle $AOa=\alpha$; here, since the directrix is given, $\mathrm A$ will be some known
+function of $a$; and the sine or cosine of the angle $\alpha$ is likewise some function of $a$. This being supposed, we shall have
+$KO=\dfrac{\mathrm A}{\tan\alpha}$ and $Oa=\dfrac{\mathrm A}{\sin\alpha}$. From any point $m$ of the curve $amb$ let the perpendicular
+$mP$ be let fall first onto the principal axis $AO$, and then also $mp$ onto its own axis, and let $AP=x$, $Pm=y$, and $ap=t$, $pm=u$;
+an invariable equation between the coordinates $t$ and $u$ will be given, from which the variable equation between $x$ and $y$,
+comprising all the curves $amb$, must be determined.
+
+\figureplace{Tab.~XXII, Fig.~92: the curve $AMB$ and the same curve $amb$ with its vertex $a$ on the dotted directrix $AaL$ and its axis meeting the principal axis in $O$; the lines $aK$, $mP$, $mps$, $Ps$}
+454. To accomplish this, from $P$ draw the normal $Ps$ to $mp$ produced, which will be parallel to the axis $abO$ of the curve; and,
+since the angle $Pms=AOa=\alpha$, we shall have $Ps=y\sin\alpha$ and $ms={}$\page[258]{246}$y\cos\alpha$. Next, since
+$OP=a+\dfrac{\mathrm A}{\tan\alpha}-x$, we shall have $ps=a\sin\alpha+\mathrm A\cos\alpha-x\sin\alpha$, and
+$Op-Ps=a\cos\alpha+\dfrac{\mathrm A\cos\alpha}{\tan\alpha}-x\cos\alpha$. Hence
+$Op=a\cos\alpha+\dfrac{\mathrm A\cos\alpha}{\tan\alpha}-x\cos\alpha+y\sin\alpha=\dfrac{\mathrm A}{\sin\alpha}-t$;
+and therefore $t=\mathrm A\sin\alpha-a\cos\alpha+x\cos\alpha-y\sin\alpha$, and
+$u=-a\sin\alpha-\mathrm A\cos\alpha+x\sin\alpha+y\cos\alpha$. For this reason, if in the equation given between $t$ and $u$ there are
+substituted
+\begin{gather*}
+t=(x-a)\cos\alpha-(y-\mathrm A)\sin\alpha\\
+\text{and}\\
+u=(x-a)\sin\alpha+(y-\mathrm A)\cos\alpha,
+\end{gather*}
+the required equation between $x$ and $y$ will arise. By whatever law, then, the same curve $amb$ is described infinitely many times in
+the plane, in this way the general equation will be found containing all those curves in itself at once.
+
+455. In this way, then, the same curves, infinite in number and differing from one another only in situation, are included in an
+equation, provided the equation given between $t$ and $u$ is invariable and does not contain the variable constant $a$ in itself. But if
+one or more of the constants which are in the equation between $t$ and $u$ are at the same time supposed to depend on $a$, then
+infinitely many different curves, either similar or dissimilar, will be obtained, likewise contained in the same equation: all the curves
+will be similar, namely, if the equation between $t$ and $u$ is so formed that $u$ is equal to any homogeneous function of one
+dimension of $t$ and $f$, where $f$ is a quantity depending in any way on $a$; if it falls out otherwise, the curves will be dissimilar.
+
+456. To illustrate this argument by an example of different curves,\marg{XXII}{93} let us suppose that infinitely many circles $AB$,
+$\alpha B$, $amB$ are described passing through the given point $B$, all of which have their centres lying on the straight line $AE$;
+by such circles the meridians are usually represented in geographical maps. From $B$ let \page[259]{247}the perpendicular be let fall
+onto the straight line $AC$, and let $BC=c$, which interval is invariable. Then consider any circle $amB$ of the infinitely many
+described; from it, having let fall the ordinate $mP$, let $CP=x$ and $Pm=y$; further, let the radius of this circle, which, although it
+is constant with respect to the same circle, is yet variable with respect to them all, be put $aE=BE=a$; we shall have
+$CE=\sqrt{a^2-c^2}$ and $PE=x+\sqrt{a^2-c^2}$. Since, then, $PE^2+Pm^2=a^2$, we shall have $y^2+x^2+2x\sqrt{a^2-c^2}+a^2-c^2=a^2$, or
+$y^2=c^2-2x\sqrt{a^2-c^2}-x^2$; but if the interval $CE$ is introduced into the equation in place of the variable constant, and we put
+$CE=a$, there will be had this somewhat simpler equation, $y^2=c^2-2ax-x^2$, which, because of the variability of $a$, will show
+absolutely all the circles drawn through $B$ and having their centres on the straight line $AE$. In a similar way, infinitely many curves
+of any kind, disposed according to some definite law, will be brought back to one equation, provided the distinction between the
+variable and the invariable constants is duly observed.
+
+\figureplace{Tab.~XXII, Fig.~93: four circular arcs from the line $AE$ to the point $B$, with $BC$, $mP$ and the radii $BE$, $mE$}
+\caput{XIX}{On the intersection of curves.}
+
+457. How curved lines are intersected by straight ones we have already seen several times in the preceding chapters, where we showed
+that lines of the second order cannot be cut by straight lines in more than two points, and that lines of the third order do not admit
+more than three intersections, those of the fourth order not more than four, and so on. Since, then, I have resolved in this chapter to
+determine the intersections which any two curves make with each other, it will be proper to begin this treatment with straight lines,
+and to search out those very points in which some given straight line passes through a given curve. For in this way the road will be
+prepared to determining the mutual intersections of curved lines, \page[260]{248}an argument which is usually of the greatest use in
+constructing equations of higher degrees, a matter which I shall treat more fully in the following chapter.
+
+458. Let there be proposed, then, any curve $AMm$,\marg{XXIII}{94} whose nature is given by an equation between the orthogonal
+coordinates $AP=x$, $PM=y$. Now let any straight line $BMm$ be drawn, and let it be required to determine in how many points, and in
+which, it will cut the curve $AMm$. For this, seek the equation for the straight line, likewise between the orthogonal coordinates $x$
+and $y$, referred to the same axis $AP$ and the same origin of the abscissas $A$. The equation for the straight line, then, will be of
+this kind, $\alpha x+\beta y=\gamma$; by which it is indicated that on putting $x=0$ we shall have $y=AD=\dfrac\gamma\beta$, and on
+putting $y=0$, $x=-AB=\dfrac\gamma\alpha$; whence the meeting point $B$ of this straight line with the axis becomes known, and likewise
+the angle at $B$, whose tangent is $=\dfrac{AD}{AB}=\dfrac{-\alpha}{\beta}$. Thus, then, both the proposed curve and the straight line
+are expressed by equations between the common coordinates $x$ and $y$.
+
+\figureplace{Tab.~XXIII, Fig.~94: a curve $AMm$ cut in $M$ and $m$ by the straight line $BDMm$, with the ordinates $MP$, $mp$}
+459. If in both equations we always take the abscissas $x$ equal, the ordinates $y$, if they are different, will show how far the points
+of the curve and of the straight line corresponding to the same abscissa are distant from each other. If, then, an equal value of the
+ordinate $y$ comes out of both equations, then the curve and the straight line will have a point in common there, and so there will be
+an intersection in that place. To find the intersections, then, besides the abscissas $x$, the ordinates $y$ must also be made equal in
+both equations; and so there will be had two equations involving two unknown quantities $x$ and $y$, from whose resolution either the
+abscissas $x$ to which the intersections correspond, or the ordinates $y$, will be found. Namely, if the unknown $y$ is eliminated from
+these two equations, an equation will be born comprising the unknown $x$ alone, whose values will show the abscissas $AP$, $Ap$, from
+which the ordinates $PM$, $pm$, drawn up, will pass through the points of intersection $M$ and $m$.
+
+460. \page[261]{249}Since the equation for the straight line $BMm$ is $\alpha x+\beta y=\gamma$, from it we get
+$y=\dfrac{\gamma-\alpha x}{\beta}$; if this value is substituted for $y$ in the equation for the curve, an equation will arise containing
+only $x$, whose real roots will give all the abscissas to which intersections correspond; and so the number of intersections will be
+gathered from the number of real roots of $x$ which the equation found supplies. But since in the value $y=\dfrac{\gamma-\alpha x}{\beta}$
+the unknown $x$ has a single dimension, after the substitution an equation will emerge in which $x$ will not have more dimensions than
+$x$ and $y$ together had before in the equation for the curve. So $x$ will have either as many dimensions, or fewer, if indeed the
+highest powers of $x$ are removed by the substitution.
+
+461. The abscissas $AP$, $Ap$ corresponding to the intersections having been found in this way, the very points of intersection $M$ and
+$m$ will easily be determined from them. For since the ordinates erected at the points $P$ and $p$ pass through the intersections, only
+those points need be noted where these ordinates cut the straight line $BMm$. One could also note the points in which these ordinates
+meet the curve $AMm$; but since often one ordinate meets the curve in several points, it would be uncertain which point of the curve
+would at the same time give the intersection. This inconvenience, however, does not occur if the intersections are judged from the
+straight line $BMm$, by which, of course, each ordinate can be cut in only one point. But if it happens that two values of $x$ become
+equal to each other, then the two points of intersection $M$ and $m$ will coalesce into one; in this case, then, the straight line $BM$
+will either touch the curve or cut it in a double point.
+
+462. If, the unknown $y$ having been eliminated, the resulting equation by which $x$ is determined has no real root, this will be a sign
+that the curve is nowhere cut or touched by the straight line $BMm$; but the real roots of that equation (however many there are) will
+show as many intersections, because to each real abscissa there corresponds one real ordinate of the straight line $BMm$; and since the
+ordinate \page[262]{250}of the curve is equal to it, it cannot be that some intersection does not exist there. These things are to be
+well noted at this place for this reason, that in the intersection of curved lines the single roots do not always indicate as many
+intersections; the reason for which will soon become manifest, when we contemplate two curved lines and investigate their intersections.
+
+463. Let, then, any two curves $MEm$,\marg{XXIII}{95} $MFm$ be described, which intersect each other; to determine their intersections,
+let the nature of each be expressed by an equation between orthogonal coordinates $x$ and $y$ referred to the same common axis $AB$ and
+the same origin of the abscissas $A$. Taking, then, equal abscissas $x$ for both curves, where there are intersections, there the
+ordinates $y$ will agree. Therefore, if from the two proposed equations of the curves, by eliminating $y$, a new equation is formed
+involving $x$ alone as unknown, all the intersections $M$, $m$, $m$, however many there are, will be indicated by the real roots of this
+equation; namely, the abscissas $AP$, $Ap$, $Ap$, $\cdots$ which correspond to the intersections $M$, $m$, $m$, $\cdots$ will be the values
+of $x$ satisfying that equation.
+
+\figureplace{Tab.~XXIII, Fig.~95: two ovals $MEm$, $MFm$ which cut each other in four points, with the ordinates to the axis $AB$}
+464. But once these abscissas $AP$, $Ap$, $\cdots$ belonging to the intersections have been found, it will not be so easy to determine
+the very points of intersection. For if to the same abscissa $AP$ several ordinates correspond for each curve, which happens if for each
+curve $y$ is a many-valued function of $x$, then out of this double multitude of ordinates those must be picked which are equal to each
+other; and this search will be the more troublesome, the more values the ordinate $y$ has in each curve. This difficulty, however, is
+easily met if, while the ordinate $y$ is eliminated from the two proposed equations, that equation is called to aid by which $y$ is
+determined through $x$; for from this equation, for any value of $x$ found, the magnitude of the ordinate reaching from the point $P$ up
+to the intersection will be known; nor will it be necessary for this to have weighed the nature of either curve, or even of both.
+
+465. \page[263]{251}Let one curve be a parabola, whose nature is expressed by this equation, $y^2-2xy+x^2-2ax=0$; and let the other be
+a circle, expressed by the equation $y^2+x^2-c^2=0$. To eliminate $y$, first subtract the former equation from the latter, and there will
+remain
+\[2xy+2ax-c^2=0,\text{ whence }y=\frac{c^2-2ax}{2x};\]
+from which it is already plain that, whatever values result for $x$, real values of $y$ will always be found for them. Substitute, then,
+this value found for $y$ in the other equation, and there will come out
+\[c^4-4ac^2x+4(a^2-c^2)x^2+4x^4=0,\]
+so that each real root of this equation will give true intersections. Let us suppose $c=2a$, and so
+\[4a^4-4a^3x-3a^2x^2+x^4=0,\]
+one root of which equation is $x=2a$; when it is taken out, this equation will remain,
+\[x^3+2ax^2+a^2x-2a^3=0,\]
+which gives one more real root; and for each the corresponding ordinate is found from this equation, $y=\dfrac{2a^2-ax}{x}$; to the
+first, namely $x=2a$, there will correspond $y=0$, so that the intersection takes place on the axis itself.
+
+466. Hence it is understood that whenever the two equations between $x$ and $y$ are so formed that in the business of eliminating $y$
+a rational function of $x$ is found which is equal to $y$, then each real root of $x$ which the last equation (after $y$ has been
+entirely eliminated) gives will show a true intersection. But if in the course of eliminating no rational function of $x$ is found that
+is equal to $y$, then it may happen that not all the real roots drawn out of the last \page[264]{252}equation give true intersections.
+For at times there can come out a value of $x$ to which no real ordinate corresponds in either curve; and yet in this case the
+calculation is not to be charged with error. For since to such abscissas an imaginary ordinate corresponds for each curve, and equality
+and inequality have place in imaginary quantities just as in real ones, nothing prevents those imaginary ordinates from being equal to
+each other, and so feigning an intersection.
+
+467. To show this more clearly, let there be described on the same\marg{XXIII}{96} axis $BAE$ a parabola $EM$ of parameter $=2a$, and
+outside it a circle $AmB$ of radius $=c$, the interval $AE$ being $=b$; so that it is certain that there is no intersection at all.
+Take $A$ for the origin of the abscissas, which are made positive towards $E$ and negative backwards towards $B$; and for the parabola
+we shall have this equation, $y^2=2ax-2ab$, and for the circle this one, $y^2=-2cx-x^2$. If now, as though we wished to search out the
+intersection, we eliminate $y$, we shall at once have $x^2+2(a+c)x-2ab=0$, from which two real values are found for $x$, namely
+\[x=-a-c\pm\sqrt{(a+c)^2+2ab},\]
+one positive, the other negative; and yet no intersection exists. For these two abscissas, namely, both the parabola and the circle will
+show imaginary ordinates, which, imaginary as they are, will yet be equal to each other: for on substituting this value of $x$ we get
+\[y=\sqrt{-2a^2-2ac-2ab\pm2a\sqrt{a^2+2ac+c^2+2ab}},\]
+an expression which is in any case imaginary.
+
+\figureplace{Tab.~XXIII, Fig.~96: a parabola with vertex $E$ and, outside it on the same axis, a circle with centre $C$}
+468. From this example it is understood that there are also imaginary intersections of curves, which, although they are none, are yet
+indicated by the calculation just as the real ones are. And for this reason the number of intersections will not always be rightly
+concluded from the number of real roots of $x$ which the last equation contains; for it can happen that more real roots are present than
+intersections, \page[265]{253}and even that there is no intersection at all, while two or more real roots of $x$ result. Meanwhile,
+however, any intersection will always bring one real root of $x$ into the last equation; and for this reason there will always be at
+least as many real roots of $x$ as there are intersections, even if at times more real roots are present. But whether a real
+intersection corresponds to each real root of $x$ will easily be seen if the corresponding value of $y$ is sought: if it comes out real,
+the intersection will be real; if it is imaginary, the intersection will also be imaginary, that is, none.
+
+469. This exception, then, or difference between the number of real roots of $x$ and the number of intersections, has place only if
+either in each equation the ordinate $y$ has everywhere only even dimensions, so that the principal axis is at the same time a diameter
+of both curves; or if both equations are so formed that, while $y^2$ is eliminated, $y$ at the same time goes out of the calculation, so
+that $y$ cannot be expressed by a rational function of $x$. Thus, if one equation is $y^2-xy=a^2$ and the other $y^4-2xy^3+x^3y=b^2x^2$:
+since from the former $(y^2-xy)^2=a^4$, or $y^4-2xy^3=a^4-x^2y^2$, substitute this value in the other, and we shall have
+$a^4-x^2y^2+x^3y=b^2x^2$, or $y^2-xy=\dfrac{a^4-b^2x^2}{x^2}=a^2$; whence $x^2=\dfrac{a^4}{a^2+b^2}$ and so
+$x=\dfrac{\pm a^2}{\sqrt{a^2+b^2}}$. There seems, then, to be a double intersection; but whether each is real must be gathered from the
+value of $y$ which this equation $y^2-xy=a^2$ supplies. We shall have, then, $y^2=\dfrac{\pm a^2y}{\sqrt{a^2+b^2}}+a^2$, and since all its
+roots are real, it is plain that there are four intersections, so that to each abscissa $x=\dfrac{\pm a^2}{\sqrt{a^2+b^2}}$ two real
+intersections correspond.
+
+470. But when the axis is not a diameter of both curves, nor does that case have place in which, while the higher powers of $y$ are
+eliminated, $y$ is at the same time entirely eliminated, then, \page[266]{254}because one will arrive at a rational function of $x$ equal
+to $y$, the single real roots of the last equation will indicate as many true intersections, so that in these cases no caution is
+needed. This happens if one of the curves goes over into a straight line, as we saw before, or if its ordinate is expressed by a
+single-valued function of $x$; for then no imaginary ordinate will correspond to any abscissa, and so the single roots of $x$ will show
+true intersections. Mostly, however, even if $y$ has several dimensions in each equation, yet in the course of eliminating $y$ one
+usually arrives at an equation by which the value of $y$ is expressed by a rational, and so single-valued, function of $x$.
+
+471. Whenever, however, it happens that some intersections which the calculation shows are imaginary, this does not occur only in those
+cases when neither curve has a real ordinate corresponding to the abscissa found, as indeed took place in the above example of the
+circle and the parabola. Cases can also be shown in which one curve gives real ordinates for all abscissas, and yet intersections do not
+correspond to the single real roots of $x$. An example of this kind is given by the line of the third order expressed by this equation,
+\[y^3-3ay^2+2a^2y-6ax^2=0,\]
+which gives real ordinates for all abscissas, and indeed three if $x$ is less than $\dfrac a3\sqrt[4]{\dfrac13}$. Let there be combined
+with this curve the parabola contained in the equation $y^2-2ax=0$, which has no real ordinate if $x$ is negative, so that no
+intersection can belong to negative abscissas $x$.
+
+472. Now let $y$ be eliminated; and, since from the latter equation $y^2=2ax$, the former equation will go over into this one,
+\[2axy-6a^2x+2a^2y-6ax^2=0,\text{ whence}\]
+\page[267]{255}$y=\dfrac{6a^2x+6ax^2}{2a^2+2ax}=3x$. But since that equation is divisible by $y-3x$, if it is divided there will arise
+this equation free of $y$, $2a^2+2ax=0$, whence $x=-a$ arises. There ought, then, to be an intersection of the curves corresponding to the
+abscissa $x=-a$, to which no real ordinate corresponds in the parabola; but in the other line, of the third order, on putting $x=-a$, we
+get $y^3-3ay^2+2a^2y-6a^3=0$, from which one real ordinate is born, $y=3a$, while the two remaining values of $y$, contained in the
+equation $y^2+2a^2=0$, are imaginary; at this place, namely, these imaginary ordinates become equal to the imaginary ordinates of the
+parabola at the same place; and so two imaginary intersections will be had. But two real intersections will also be had, arising from
+the factor $y-3x=0$ of the above equation; from it we get $9x^2-2ax=0$. First, then, there is an intersection at the very origin of the
+abscissas, where $x=0$ and at the same time $y=0$; the other corresponds to the abscissa $x=\dfrac{2a}{9}$, where $y=3x=\dfrac{2a}{3}$.
+
+473. In this case, then, we have arrived at imaginary intersections, even though in the business of eliminating $y$ there came out the
+equation $2axy-6a^2x+2a^2y-6ax^2=0$, in which $y$ has only a single dimension, so that from it $y$ seems to be expressible by a rational
+function of $x$, which we noted before as the criterion of there being no imaginary intersections. And indeed, if this equation had no
+divisors, no place would be left for imaginary intersections; but since in this case, by division, an equation is drawn out which no
+longer involves the ordinate $y$, it is just as if $y$ could not be expressed by a rational function of $x$. Whenever, namely, an equation
+of this kind can be resolved into factors, judgement must be passed on each factor separately; whence it comes about that, while one
+factor entirely rejects imaginary intersections, the other admits them.
+
+474. These things having been weighed, let us show somewhat more distinctly how, \page[268]{256}any two curves being proposed, their
+intersections must be determined; and, since this investigation depends on the elimination of one coordinate $y$, regard must be had
+only to the dimensions which it has in each equation. For the elimination will be carried out in the same way, however the other
+coordinate $x$ affects each equation. Let, then, $\RP$, $\RQ$, $\RR$, $\RS$, $\RT$, $\cdots$, and likewise $p$, $q$, $r$, $s$, $t$,
+$\cdots$, be any rational functions of $x$; and first let us suppose the two curves whose intersections are required to be expressed by
+these equations,
+\duae{I.}{\RP+\RQ y=0}{II.}{p+qy=0}
+multiply the former equation by $p$, the latter by $\RP$; and these equations, subtracted from each other, will leave this equation,
+entirely free of $y$:
+\[p\RQ-\RP q=0.\]
+All the real roots of $x$ of this equation, then, in which the unknown $x$ alone is present besides the constants, will give the points
+on the axis over which the intersections stand. For any value of $x$ found, a real value of $y$ will be had from either equation,
+$y=\dfrac{-\RP}{\RQ}=\dfrac{-p}{q}$, which will indicate the intersection; whence, if the ordinate $y$ of each curve is expressed by a
+rational or single-valued function of $x$, no imaginary intersections find place.
+
+475. Now let the ordinate $y$ of one curve be expressed by a single-valued function of $x$ as before, and that of the other by a
+two-valued function, so that
+\page[269]{257}\duae{I.}{\RP+\RQ y=0}{II.}{p+qy+ry^2=0;}
+multiply the former equation by $p$, the latter by $\RP$, and subtract them from each other; after division by $y$ we shall have
+\begin{gather*}
+\text{III.}\\
+p\RQ-\RP q-\RP ry=0,\\
+\text{or}\\
+(\RP q-p\RQ)+\RP ry=0.
+\end{gather*}
+Now multiply the first by $\RP r$ and the third by $\RQ$; and after the subtraction this equation, free of $y$, will emerge:
+\[\RP^2 r-\RP\RQ q+p\RQ^2=0.\]
+The single roots of this equation, then, will give the abscissas corresponding to the intersections; and since real ordinates
+$y=\dfrac{-\RP}{\RQ}=\dfrac{p\RQ-\RP q}{\RP r}$ belong to them, the intersections will be real.
+
+476. Let, as before, the ordinate of one curve be equal to a single-valued function of $x$, and let the ordinate of the other curve be
+expressed by a cubic equation, that is, be a three-valued function of $x$, so that the two proposed equations are of this kind:
+\duae{I.}{\RP+\RQ y=0}{II.}{p+qy+ry^2+sy^3=0.}
+Multiply the former by $p$ and the latter by $\RP$; subtracting the one from the other and dividing by $y$, we shall have
+\una{III.}{(\RP q-p\RQ)+\RP ry+\RP sy^2=0;}
+\page[270]{258}if in it the value $y=\dfrac{-\RP}{\RQ}$ from the first is substituted for $y$, and it is freed of fractions, this equation
+will come forth,
+\begin{gather*}
+\RP\RQ^2 q-p\RQ^3-\RP^2\RQ r+\RP^3s=0,\\
+\text{or}\\
+\RQ^3p-\RP\RQ^2q+\RP^2\RQ r-\RP^3s=0,
+\end{gather*}
+which same equation comes out at once if in the second equation the value $\dfrac{-\RP}{\RQ}$ of $y$ from the first is substituted for
+$y$. All the real roots of $x$ of this last equation, then, since to each of them real ordinates correspond through the first equation
+$y=\dfrac{-\RP}{\RQ}$, will show as many true intersections.
+
+477. In a similar way, if the ordinate $y$ of one curve is expressed by an equation of four or more dimensions, while the ordinate of the
+other remains a single-valued or rational function of $x$, the unknown $y$ is easily eliminated. For let the two proposed equations be
+\duae{I.}{\RP+\RQ y=0}{II.}{p+qy+ry^2+sy^3+ty^4=0;}
+and since from the former $y=\dfrac{-\RP}{\RQ}$, this value substituted in the other will give this equation between $x$ and known
+quantities only:
+\[\RQ^4p-\RP\RQ^3q+\RP^2\RQ^2r-\RP^3\RQ s+\RP^4t=0.\]
+The single real roots of $x$ of this equation, then, will supply as many true intersections; because to each abscissa $x$ one real
+ordinate $y$ can be assigned from the first equation, namely $y=\dfrac{-\RP}{\RQ}$.
+
+478. Now let the ordinate $y$ of each curve be expressed by a quadratic \page[271]{259}equation, and first a pure one, so that the two
+equations are of this kind:
+\duae{I.}{\RP+\RR y^2=0}{II.}{p+ry^2=0}
+from which, by eliminating $y^2$, this equation is obtained at once,
+\[\RP r-\RR p=0,\]
+whose single real roots show true intersections only if the values of $x$ found are so formed that $\dfrac{-\RP}{\RR}$ or
+$\dfrac{-p}{r}$ becomes a positive quantity; for then, since $y^2=\dfrac{-\RP}{\RR}=\dfrac{-p}{r}$, the ordinate $y$ will obtain a
+double real value, one positive, the other negative; and so to each value of the abscissa $x$ found from the equation $\RP r-\RR p=0$
+two intersections will correspond, equally distant from the axis on either side, which, since the axis is a diameter of both curves,
+cannot happen otherwise. But if some value of $x$ found from the equation $\RP r-\RR p=0$ brings a negative value into the expressions
+$\dfrac{-\RP}{\RR}=\dfrac{-p}{r}$, then, since $y$ is imaginary, the intersections will also be imaginary.
+
+479. Now let there be present in each proposed quadratic equation the second term too, containing $y$, and let the two proposed
+equations be these:
+\duae{I.}{\RP+\RQ y+\RR y^2=0}{II.}{p+qy+ry^2=0}
+To eliminate the unknown $y$ from these equations, first multiply the former equation by $p$ and the latter by $\RP$; after subtraction
+and division by $y$ we shall have
+
+\page[272]{260}\una{III.}{(\RP q-\RQ p)+(\RP r-\RR p)y=0.}
+Next multiply the former equation by $r$ and the latter by $\RR$, and subtracting the one from the other we shall have
+\una{IV.}{(\RP r-\RR p)+(\RQ r-\RR q)y=0.}
+Since, then, from these two equations
+\begin{gather*}
+y=\frac{\RQ p-\RP q}{\RP r-\RR p}=\frac{\RR p-\RP r}{\RQ r-\RR q},\\
+\text{we shall have}\\
+(\RQ p-\RP q)(\RQ r-\RR q)+(\RP r-\RR p)^2=0,\\
+\text{or}\\
+\RP^2r^2-2\RP\RR pr+\RR^2p^2+\RQ^2pr-\RP\RQ qr-\RQ\RR pq+\RP\RR q^2=0.
+\end{gather*}
+The single real roots of this equation will show as many true intersections, provided a real value of $y$ belongs to each value of $x$
+from equation III or IV. Meanwhile, however, it can happen that the intersections are imaginary; this happens if the equations III and
+IV have factors, so that from them, by division, an equation free of $y$ can already be drawn out. For then this equation must be put
+in place of the last, and for the values of $x$ drawn from it the corresponding values of $y$ must be sought from the first equations;
+if these are imaginary, it will be a sign that the intersections are imaginary.
+
+480. Further, let the ordinate $y$ be a two-valued function of $x$ in one curve and a three-valued one in the other; that is, let the
+two proposed equations of the curves be these:
+\duae{I.}{\RP+\RQ y+\RR y^2=0}{II.}{p+qy+ry^2+sy^3=0.}
+Multiply the former by $p$, the latter by $\RP$, and, subtracting the one from the other, there will remain
+
+\page[273]{261}\una{III.}{(\RP q-\RQ p)+(\RP r-\RR p)y+\RP sy^2=0,}
+which, joined with the first, shows the case treated in the preceding paragraph; so that what were $p$, $q$, $r$ there are here
+$\RP q-\RQ p$, $\RP r-\RR p$ and $\RP s$; and so here we shall find
+\begin{gather*}
+y=\frac{\RP\RQ q-\RQ^2 p-\RP^2 r+\RP\RR p}{\RP^2 s-\RP\RR q+\RQ\RR p},\\
+\text{and}\\
+y=\frac{\RP\RR q-\RQ\RR p-\RP^2 s}{\RP\RQ s-\RP\RR r+\RR^2 p};\\
+\text{whence}\\
+0=(\RP\RR q-\RQ\RR p-\RP^2 s)^2+(\RP\RQ s-\RP\RR r+\RR^2 p)\\
+(\RP\RQ q-\RQ^2p-\RP^2r+\RP\RR p),\\
+\text{which equation, expanded, gives}\\
+\begin{array}{@{}l@{\;}r@{\;}r@{\;}r@{\;}r@{\;}l@{}}
+&&+\,3\RP^2\RQ\RR ps&&&\\[-1pt]
+&-\,2\RP^3\RR qs&+\,\RP^2\RR^2q^2&-\,\RP\RQ\RR^2pq&&\\[-1pt]
+&&&-\,\RP\RQ^3ps&+\,\RQ^2\RR^2p^2&\\[-1pt]
+\RP^4s^2&-\,\RP^3\RQ rs&+\,\RP^2\RQ^2qs&&&=0\\[-1pt]
+&&&+\,\RP\RQ^2\RR pr&-\,\RQ^2\RR^2p^2&\\[-1pt]
+&+\,\RP^3\RR r^2&-\,\RP^2\RQ\RR qr&+\,\RP\RR^3p^2&&\\[-1pt]
+&&-\,2\RP^2\RR^2pr&&&
+\end{array}
+\end{gather*}
+which, because the last term vanishes, is divisible by $\RP$, and so this equation will come out:
+\[\left.\begin{aligned}
+&+\RP^3s^2-2\RP^2\RR qs-\RP^2\RQ rs+3\RP\RQ\RR ps+\RP\RQ^2qs-\RQ^3ps+\RR^3p^2\\
+&+\RP^2\RR r^2-\RP\RQ\RR qr-2\RP\RR^2pr+\RQ^2\RR pr+\RP\RR^2q^2-\RQ\RR^2pq
+\end{aligned}\right\}=0.\]
+From the real roots of this equation the intersections will be known, provided real values of $y$ are found to correspond to them.
+
+481. Now let each ordinate be expressed by a cubic equation, and let the two proposed equations be these:
+\duae{I.}{\RP+\RQ y+\RR y^2+\RS y^3=0}{II.}{p+qy+ry^2+sy^3=0.}
+\page[274]{262}Multiply the former by $p$, the latter by $\RP$, and, subtracting the one from the other, there will remain
+\una{III.}{(\RP q-\RQ p)+(\RP r-\RR p)y+(\RP s-\RS p)y^2=0.}
+Next multiply the former by $s$ and the latter by $\RS$, and after the subtraction there will remain
+\una{IV.}{(\RS p-\RP s)+(\RS q-\RQ s)y+(\RS r-\RR s)y^2=0.}
+If these equations III and IV are compared with the two equations treated in § 479, it will go as follows:
+\[\begin{array}{l|l}
+\RP=\RP q-\RQ p&p=\RS p-\RP s\\
+\RQ=\RP r-\RR p&q=\RS q-\RQ s\\
+\RR=\RP s-\RS p&r=\RS r-\RR s
+\end{array}\]
+When these are substituted in the final equation, there will emerge
+\begin{align*}
+&+(\RP q-\RQ p)^2(\RS r-\RR s)^2-2(\RP q-\RQ p)(\RP s-\RS p)(\RS p-\RP s)(\RS r-\RR s)\\
+&+(\RP s-\RS p)^2(\RS p-\RP s)^2+(\RP r-\RR p)^2(\RS p-\RP s)(\RS r-\RR s)-{}\\
+&\quad(\RP q-\RQ p)(\RP r-\RR p)(\RS q-\RQ s)(\RS r-\RR s)-(\RP r-\RR p)(\RP s-\RS p)\\
+&\quad(\RS p-\RP s)(\RS q-\RQ s)+(\RP q-\RQ p)(\RP s-\RS p)(\RS q-\RQ s)^2=0.
+\end{align*}
+In this equation there are seven terms, all of which are divisible by $\RS p-\RP s$ except the first and the fifth; but these, if they
+are joined, will have two factors, one $(\RP q-\RQ p)(\RS r-\RR s)$, the other
+$(\RP q-\RQ p)(\RS r-\RR s)-(\RP r-\RR p)(\RS q-\RQ s)$; the latter, worked out, becomes
+$=\RP\RQ rs+\RR\RS pq-\RP\RR qs-\RQ\RS pr$, and so $=(\RS p-\RP s)(\RR q-\RQ r)$; whence the terms I and V will coalesce into this form,
+$(\RP q-\RQ p)(\RS r-\RR s)(\RS p-\RP s)(\RR q-\RQ r)$, also divisible by $\RS p-\RP s$. Therefore this equation will arise:
+
+\page[275]{263}\begin{align*}
+0={}&(\RP q-\RQ p)(\RS r-\RR s)(\RR q-\RQ r)+2(\RP q-\RQ p)(\RS p-\RP s)\\
+&(\RS r-\RR s)+(\RS p-\RP s)^3+(\RP r-\RR p)^2(\RS r-\RR s)+(\RP r-\RR p)\\
+&(\RS p-\RP s)(\RS q-\RQ s)-(\RP q-\RQ p)(\RS q-\RQ s)^2
+\end{align*}
+\begin{center}which, expanded, will give\end{center}
+\begin{align*}
+&+\RS^3p^3-3\RP\RS^2p^2s+\RP^2\RS r^3+2\RP\RR^2prs-\RP^2\RR r^2s+\RP^2\RQ rs^2+\RP\RR\RS q^2r\\
+&-\RP^3s^3+3\RP^2\RS ps^2-\RR^3p^2s-2\RP\RR\RS pr^2+\RR^2\RS p^2r-\RR\RS^2 p^2q-\RQ^2\RR prs\\
+&-\RP\RR^2q^2s-\RP\RQ\RS qr^2+\RP\RQ\RR qrs+3\RP\RS^2 pqr-3\RP^2\RS qrs+\RP\RQ\RS prs\\
+&+\RQ^2\RS pr^2+\RQ\RR^2 pqs-\RQ\RR\RS pqr-3\RP\RQ\RR ps^2+3\RQ\RR\RS p^2s-\RP\RR\RS pqs\\
+&+2\RP^2\RR qs^2+2\RP\RQ\RS q^2s-\RP\RS^2 q^3-\RP\RQ^2qs^2-{}\\
+&2\RQ\RS^2p^2r-2\RQ^2\RS pqs+\RQ^3ps^2+\RQ\RS^2pq^2=0.
+\end{align*}
+
+482. That this method of eliminating $y$ from two equations of higher degrees may be perceived more clearly, let us suppose each proposed
+equation to be of the fourth order,
+\duae{I.}{\RP+\RQ y+\RR y^2+\RS y^3+\RT y^4=0}{II.}{p+qy+ry^2+sy^3+ty^4=0;}
+multiply the former equation by $p$, the latter by $\RP$, and after subtraction there will be left
+\una{III.}{(\RP q-\RQ p)+(\RP r-\RR p)y+(\RP s-\RS p)y^2+(\RP t-\RT p)y^3=0.}
+Next multiply equation I by $t$ and the latter, II, by $\RT$, and after the subtraction there will remain
+\una{IV.}{(\RP t-\RT p)+(\RQ t-\RT q)y+(\RR t-\RT r)y^2+(\RS t-\RT s)y^3=0.}
+\begin{center}Now put, for brevity,\end{center}
+\[\begin{array}{l|l|l}
+\RP q-\RQ p=\mathrm A&\RP t-\RT p=a&\RS q-\RQ s=\alpha\\
+\RP r-\RR p=\mathrm B&\RQ t-\RT q=b&\RR q-\RQ r=\beta\\
+\RP s-\RS p=\mathrm C&\RR t-\RT r=c\\
+\RP t-\RT p=\mathrm D&\RS t-\RT s=d
+\end{array}\]
+where it is to be noted that not only is $a=\mathrm D$, but also
+
+\page[276]{264}\begin{align*}
+\mathrm Ad-\mathrm Cb&=(\RP t-\RT p)(\RS q-\RQ s)=\mathrm D\alpha\\
+\mathrm Ac-\mathrm Bb&=(\RP t-\RT p)(\RR q-\RQ r)=\mathrm D\beta.
+\end{align*}
+By these substitutions, then, the equations III and IV will put on these forms:
+\duae{III.}{\mathrm A+\mathrm By+\mathrm Cy^2+\mathrm Dy^3=0}{IV.}{a+by+cy^2+dy^3=0.}
+Now further let these equations be multiplied by $d$ and $\mathrm D$ respectively and subtracted from each other, and there will come
+out
+\una{V.}{(\mathrm Ad-\mathrm Da)+(\mathrm Bd-\mathrm Db)y+(\mathrm Cd-\mathrm Dc)y^2=0.}
+Then let those same equations be multiplied by $a$ and $\mathrm A$, and after subtraction there will be left
+\una{VI.}{(\mathrm Ab-\mathrm Ba)+(\mathrm Ac-\mathrm Ca)y+(\mathrm Ad-\mathrm Da)y^2=0.}
+Now put again, for brevity,
+\[\begin{array}{l|l|l}
+\mathrm Ab-\mathrm Ba=\mathrm E&\mathrm Ad-\mathrm Da=e\\
+\mathrm Ac-\mathrm Ca=\mathrm F&\mathrm Bd-\mathrm Db=f&\mathrm Cb-\mathrm Bc=\zeta\\
+\mathrm Ad-\mathrm Da=\mathrm G&\mathrm Cd-\mathrm Dc=g
+\end{array}\]
+and we shall have $\mathrm G=e$, and $\mathrm Eg-\mathrm Ff=\mathrm G\zeta$; so that $\mathrm Eg-\mathrm Ff$ too is divisible by
+$\mathrm G$. Hence we shall have the following equations:\note{The numbers V and VI are exchanged here against those given to the same
+equations just above.}
+\duae{V.}{\mathrm E+\mathrm Fy+\mathrm Gy^2=0}{VI.}{e+fy+gy^2=0.}
+From these, by a similar operation, these are drawn out:
+\duae{VII.}{(\mathrm Ef-\mathrm Fe)+(\mathrm Eg-\mathrm Ge)y=0}{VIII.}{(\mathrm Eg-\mathrm Ge)+(\mathrm Fg-\mathrm Gf)y=0.}
+\page[277]{265}Finally put again, for brevity,
+\[\begin{array}{l|l}
+\mathrm Ef-\mathrm Fe=\mathrm H&\mathrm Eg-\mathrm Ge=h\\
+\mathrm Eg-\mathrm Ge=\mathrm I&\mathrm Fg-\mathrm Gf=i
+\end{array}\]
+so that $\mathrm I=h$, and we shall have
+\duae{VII.}{\mathrm H+\mathrm Iy=0}{VIII.}{h+iy=0,}
+from which at last this equation, free of $y$, is gathered:
+\[\mathrm Hi-\mathrm Ih=0.\]
+If in it the preceding values are restored one after another, an equation will be obtained into which only the functions $\RP$, $\RQ$,
+$\RR$, $\cdots$, $p$, $q$, $r$, $\cdots$ of the first equations will enter. The equation between $\mathrm E$, $\mathrm F$, $\mathrm G$,
+$e$, $f$, $g$, however, will be divisible by $\mathrm G=e$; and if one proceeds to the letters $\mathrm A$, $\mathrm B$, $\mathrm C$,
+$\mathrm D$, $a$, $b$, $c$, $d$, the resulting equation will admit division by $\mathrm D^2=a^2$, so that in the last equation each term
+will comprise only eight letters, four capitals and as many small ones. In this way, then, in general, however many dimensions of $y$
+each proposed equation contains, the unknown $y$ can always be eliminated and an equation found which involves the unknown $x$ alone.
+
+483. Although the use of this method of eliminating one unknown from two equations extends very widely, I shall nevertheless add yet
+another method, which does not need so many repeated substitutions. Let there be proposed, then, two equations of any number of
+dimensions,
+\duae{I.}{\RP y^m+\RQ y^{m-1}+\RR y^{m-2}+\RS y^{m-3}+\cdots=0}{II.}{py^n+qy^{n-1}+ry^{n-2}+sy^{n-3}+\cdots=0,}
+\page[278]{266}from which one equation must be compounded in which $y$ is no longer present. For this, multiply the latter equation by
+this quantity,
+\[\RP y^{k-n}+\mathrm Ay^{k-n-1}+\mathrm By^{k-n-2}+\mathrm Cy^{k-n-3}+\cdots,\]
+which contains $k-n$ arbitrary letters $\mathrm A$, $\mathrm B$, $\mathrm C$, $\cdots$. And multiply the former equation by this quantity,
+\[py^{k-m}+ay^{k-m-1}+by^{k-m-2}+cy^{k-m-3}+\cdots,\]
+in which there are $k-m$ arbitrary letters $a$, $b$, $c$, $\cdots$. Then let the two products be put equal to each other in such a way
+that all the terms containing powers of $y$ destroy one another, and the last terms, lacking $y$, show the required equation. The highest
+powers already destroy each other of themselves, for in each product the highest term will be $\RP py^k$; there remain, then, $k-1$ terms
+still which must be destroyed, for which as many arbitrary letters must be determined. But the number of arbitrary letters introduced in
+this way is $2k-m-n$; since it must be equal to $k-1$, we get $k=m+n-1$.
+
+484. For this reason multiply the first equation by this indeterminate quantity,
+\[py^{n-1}+ay^{n-2}+by^{n-3}+cy^{n-4}+\cdots,\]
+and the second equation by this one,
+\[\RP y^{m-1}+\mathrm Ay^{m-2}+\mathrm By^{m-3}+\mathrm Cy^{m-4}+\cdots.\]
+When the single terms in which like powers of $y$ occur are made equal to each other, the following equations will be born:
+\begin{gather*}
+\RP p=\RP p\\
+\RP a+\RQ p=p\mathrm A+q\RP\\
+\RP b+\RQ a+\RR p=p\mathrm B+q\mathrm A+r\RP\\
+\RP c+\RQ b+\RR a+\RS p=p\mathrm C+q\mathrm B+r\mathrm A+s\RP\\
+\cdots
+\end{gather*}
+\page[279]{267}Equations of this kind, then, counting the first, $\RP p=\RP p$, as well, will be had to the number $m+n$; if the arbitrary
+letters $\mathrm A$, $\mathrm B$, $\mathrm C$, $\cdots$, $a$, $b$, $c$, $\cdots$ are determined from them, the last equation will contain
+only the given letters $\RP$, $\RQ$, $\RR$, $\cdots$, $p$, $q$, $r$, $\cdots$, and so will satisfy what is required.
+
+485. This determination of the arbitrary letters, however, will be carried out more easily if the members of each equation are put equal
+to new indeterminate quantities $\alpha$, $\beta$, $\gamma$, $\cdots$; which will appear more clearly from the following example.
+
+Let these two equations be proposed:
+\duae{I.}{\RP y^2+\RQ y+\RR=0}{II.}{py^3+qy^2+ry+s=0;}
+multiply, then, the first by $py^2+ay+b$, and the other by $\RP y+\mathrm A$; and these equalities will come out:
+\begin{gather*}
+\RP p=\RP p\\
+\RP a+\RQ p=p\mathrm A+q\RP=\alpha\\
+\RP b+\RQ a+\RR p=q\mathrm A+r\RP=\beta\\
+\RQ b+\RR a=r\mathrm A+s\RP\\
+\RR b=s\mathrm A
+\end{gather*}
+The first, identical, equation being left out, from the second we get
+\begin{gather*}
+a=\frac{\alpha-\RQ p}{\RP}\\
+\mathrm A=\frac{\alpha-q\RP}{p}.\\
+\text{And from the third we shall obtain}\\
+b=\frac{\beta}{\RP}-\frac{\RQ a}{\RP}-\frac{\RR p}{\RP}=\frac{\beta}{\RP}-\frac{\alpha\RQ}{\RP^2}+\frac{\RQ^2p}{\RP^2}-\frac{\RR p}{\RP}\\
+\text{and}\\
+\beta=\frac{\alpha q}{p}-\frac{q^2\RP}{p}+r\RP,
+\end{gather*}
+\page[280]{268}
+\begin{gather*}
+\text{and when this value of $\beta$ is substituted we shall have}\\
+b=\frac{\alpha q}{\RP p}-\frac{q^2}{p}+r-\frac{\alpha\RQ}{\RP^2}+\frac{\RQ^2p}{\RP^2}-\frac{\RR p}{\RP},\\
+\text{or}\\
+b=\frac{\alpha(\RP q-\RQ p)}{\RP^2p}+\frac{(\RQ^2p^2-\RP^2q^2)}{\RP^2p}+\frac{(\RP r-\RR p)}{\RP};\\
+\text{this value, substituted in the fourth equation, will give}\\
+\frac{\alpha\RQ(\RP q-\RQ p)}{\RP^2p}-\frac{\RQ(\RP q-\RQ p)(\RQ p+\RP q)}{\RP^2p}+\frac{\RQ(\RP r-\RR p)}{\RP}+{}\\
+\frac{\alpha\RR}{\RP}-\frac{\RR\RQ p}{\RP}=\frac{\alpha r}{p}-\frac{\RP rq}{p}+\RP s,\\
+\text{or, multiplying by $\RP^2p$,}\\
+\alpha\RQ(\RP q-\RQ p)+\alpha\RP(\RR p-\RP r)-\RQ(\RP q-\RQ p)(\RP q+\RQ p)+{}\\
+\RP\RQ p(\RP r-2\RR p)+\RP^3qr-\RP^3ps=0.\\
+\text{Therefore we get}\\
+\alpha=\frac{\RP^2\RQ q^2-\RQ^3p^2-\RP^2\RQ pr+2\RP\RQ\RR p^2-\RP^3qr+\RP^3ps}{\RP\RQ q-\RQ^2p+\RP\RR p-\RP^2r}.\\
+\text{And the last equation will give}\\
+\frac{\alpha\RR(\RP q-\RQ p)}{\RP^2p}-\frac{\RR(\RP^2q^2-\RQ^2p^2)}{\RP^2p}+\frac{\RR(\RP r-\RR p)}{\RP}=\\
+\frac{\alpha s}{p}-\frac{\RP qs}{p},\\
+\text{from which there is also drawn out}\\
+\alpha=\frac{\RP^2\RR q^2-\RQ^2\RR p^2-\RP^2\RR pr+\RP\RR^2p^2-\RP^3qs}{\RP\RR q-\RQ\RR p-\RP^2s},
+\end{gather*}
+and these\note{Two letters are misprinted in the last two formulas: $\frac{\alpha\mathrm S}{p}$ for $\frac{\alpha s}{p}$, and
+$\RQ^2\RR\RP^2$ for $\RQ^2\RR p^2$; they are put right here. With these the two values of $\alpha$ agree with the equations of
+§~485.} twin values of $\alpha$ will give the required equation, which will at last be reduced to the same form that we found above,
+§~480, for the same case.
+
+\page[281]{269}\caput{XX}{On the construction of equations.}
+
+486. What has been set out in the preceding chapter on the intersection of curves is usually carried over chiefly to the constructions
+of equations of higher degrees. For since, two curves being proposed, we have found an equation whose roots show the places of the
+intersections, so conversely the intersections of two curves can serve to indicate the roots of equations. And this way brings the
+greatest usefulness if the roots of some equation must be expressed by lines; for when each curve, fitted to this end, has been
+described, the intersections will easily be marked, and if from them ordinates are let fall to the axis, the abscissas will give the
+true roots of the equation. But if the inconvenience mentioned above has place, then indeed all the abscissas so found will give roots,
+but it may happen that the proposed equation comprises more roots than are found by such a construction.
+
+487. When, then, an algebraic equation involving the unknown $x$ has been proposed, whose roots must be assigned, two curved lines must
+be sought, that is, two equations between two variables $x$ and $y$, so formed that, if the ordinate $y$ is eliminated from them, the
+proposed equation itself results. This done, these two curves are described on a common axis and with the same origin of the abscissas,
+and the points in which they will intersect each other are marked. Then from these points of intersection normal ordinates are let fall
+to the axis, which will show on the axis abscissas equal to the single roots of the proposed equation. In this way, then, the true
+values of the single roots sought will be assigned, unless perhaps it happens that the equation contains more roots than intersections
+are found to be present.
+
+488. \page[282]{270}But before I hand down the way in which those two curves serving the construction of a given equation can be found,
+let us weigh, a posteriori, the equations whose resolution is accomplished by two given curves. And first\marg{XXIII}{97} let both the
+resolving lines be straight lines $EM$, $FM$, intersecting each other at the point $M$. Take the straight line $EF$ for the axis, and on
+it the point $A$ for the origin of the abscissas, from which the normal $ABC$, drawn out, cuts the former straight line in $B$ and the
+latter in $C$. Let $AE=a$, $AF=b$, $AB=c$, $AC=d$; and then put the abscissa $AP=x$ and the ordinate $PM=y$; we shall have for the
+former straight line $EM$ $a:c=a+x:y$, or $ay=c(a+x)$; and for the other $b:d=b-x:y$, or $by=d(b-x)$. If $y$ is eliminated from these
+equations, there will come out $bc(a+x)=ad(b-x)$, or $x=\dfrac{abd-abc}{bc+ad}=\dfrac{ab(d-c)}{bc+ad}$. By the intersection of two
+straight lines, then, the simple equation $x=\dfrac{ab(d-c)}{bc+ad}$ can be constructed; and to this form absolutely all simple
+equations can be brought back.
+
+\figureplace{Tab.~XXIII, Fig.~97: two straight lines $EM$, $FM$ crossing in $M$, with the perpendicular $ABC$ and the ordinate $MP$}
+489. Next to straight lines, in respect of ease of description, comes\marg{XXIII}{98} the circle; and for this reason let us see what
+kind of equations can be constructed by the intersection of a straight line and a circle. Taking, then, $AP$ for the axis and $A$ for
+the origin of the abscissas, let the straight line $EM$ be described; and, putting $AE=a$, $AB=b$, and the coordinates $AP=x$, $PM=y$, we
+shall have $a:b=a+x:y$, and so $ay=b(a+x)$, which is the equation for the straight line. Next let the radius of the circle be $CM=c$, and,
+having let fall the perpendicular $CD$ from its centre $C$ to the axis, call $AD=f$, $CD=g$; we shall have $DP=x-f$ and $PM-CD=y-g$. Now,
+since from the nature of the circle $CM^2=DP^2+(PM-CD)^2$, the equation for the circle will be
+$c^2=x^2-2fx+f^2+y^2-2gy+g^2=(x-f)^2+(y-g)^2$. But the equation for the straight line gives $y=\dfrac{ab+bx}{a}$, whence
+$y-g=\dfrac{a(b-g)+bx}{a}=b-g+\dfrac{bx}{a}$; \page[283]{271}when this value of $y$ is substituted in the other equation, there will
+emerge
+\begin{gather*}
+c^2=x^2-2fx+f^2+(b-g)^2+\frac{2b(b-g)x}{a}+\frac{b^2x^2}{a^2},\\
+\text{or}\\
+\begin{array}{@{}r@{\;}l@{\;}r@{\;}l@{\;}r@{\;}l@{}}
++\,a^2&\smash{\raisebox{-1.4ex}{$x^2$}}&+\,2ab(b-g)&\smash{\raisebox{-1.4ex}{$x$}}&+\,a^2(b-g)^2&\\
++\,b^2&&-\,2a^2f&&+\,a^2f^2&\smash{\raisebox{1.4ex}{${}=0,$}}\\
+&&&&-\,a^2c^2&
+\end{array}
+\end{gather*}
+the roots of which equation, then, will be found by the intersections of the straight line and the circle, so that, perpendiculars
+$MP$, $mp$ being let fall from the intersections $M$ and $m$ to the axis, the values of $x$ will be $AP$ and $Ap$.
+
+\figureplace{Tab.~XXIII, Fig.~98: a circle with centre $C$ cut in $M$ and $m$ by the straight line $EBmM$, with the perpendiculars $CD$, $MP$, $mp$, $BA$}
+490. Since in this equation all quadratic equations are contained, a general construction of quadratic equations can be prepared from
+it. Let, namely, this quadratic equation be proposed,
+\[\mathrm Ax^2+\mathrm Bx+\mathrm C=0,\]
+which is first reduced to the above form so that the first terms agree, by multiplying by $\dfrac{a^2+b^2}{\mathrm A}$:
+\[(a^2+b^2)x^2+\frac{\mathrm B(a^2+b^2)x}{\mathrm A}+\frac{\mathrm C(a^2+b^2)}{\mathrm A}=0.\]
+\begin{gather*}
+\text{Now equating the remaining terms will give}\\
+2\mathrm Aab(b-g)-2\mathrm Aa^2f=\mathrm B(a^2+b^2),\\
+\text{and so we get}\\
+af=b(b-g)-\frac{\mathrm B(a^2+b^2)}{2\mathrm Aa}.\\
+\text{Hence, since}\\
+a^2(b-g)^2+a^2f^2-a^2c^2=\frac{\mathrm C(a^2+b^2)}{\mathrm A},\\
+\text{we shall have}\\
+(a^2+b^2)(b-g)^2-\frac{\mathrm Bb(b-g)(a^2+b^2)}{\mathrm Aa}+\frac{\mathrm B^2(a^2+b^2)^2}{4\mathrm A^2a^2}-{}\\
+a^2c^2=\frac{\mathrm C(a^2+b^2)}{\mathrm A}\\
+\text{and so}
+\end{gather*}
+\page[284]{272}\begin{gather*}
+(b-g)^2=\frac{\mathrm Bb(b-g)}{\mathrm Aa}-\frac{\mathrm B^2(a^2+b^2)}{4\mathrm A^2a^2}+\frac{a^2c^2}{a^2+b^2}+\frac{\mathrm C}{\mathrm A};\\
+\text{therefore}\\
+b-g=\frac{\mathrm Bb}{2\mathrm Aa}\pm\sqrt{\frac{a^2c^2}{a^2+b^2}+\frac{\mathrm C}{\mathrm A}-\frac{\mathrm B^2}{4\mathrm A^2}}.
+\end{gather*}
+There remain, then, three quantities $a$, $b$ and $c$ still undetermined; but they must be taken such that
+$\dfrac{a^2c^2}{a^2+b^2}+\dfrac{\mathrm C}{\mathrm A}-\dfrac{\mathrm B^2}{4\mathrm A^2}$ becomes a positive quantity, because otherwise
+$b-g=AB-CD$, and hence $CD$, would become an imaginary quantity.
+
+491. Nothing, then, prevents us from putting $b=0$; we shall then have
+$g=\sqrt{c^2-\frac{\mathrm B^2-4\mathrm{AC}}{4\mathrm A^2}}$\note{Printed $\mathrm{BB}+4\mathrm{AC}$ here and again below; the values of $c$
+and $g$ which follow are right.} and $f=\dfrac{-\mathrm B}{2\mathrm A}$. Next, since the proposed equation $\mathrm Ax^2+\mathrm Bx+\mathrm C=0$
+has no real roots unless $\mathrm B^2$ is greater than $4\mathrm{AC}$, in this case $\dfrac{\mathrm B^2-4\mathrm{AC}}{4\mathrm A^2}$ will be
+a positive quantity; if $c^2$ is put equal to it, so that $c=\dfrac{\sqrt{\mathrm B^2-4\mathrm{AC}}}{2\mathrm A}$, we shall also get $g=0$,
+and $a$ goes out of the calculation altogether. The straight line $EM$, then, will fall on the axis $AP$ itself, and the centre of the
+circle $C$ will have to be placed at the point $D$, where $AD=\dfrac{-\mathrm B}{2\mathrm A}$; if from this centre a circle is described
+with the radius $c=\dfrac{\sqrt{\mathrm B^2-4\mathrm{AC}}}{2\mathrm A}$, its intersections with the axis itself will show the roots of
+the proposed equation. But so that for this no construction of an irrational formula is needed, put $g=c-\dfrac{k}{2\mathrm A}$, so that
+$c^2-\dfrac{2ck}{2\mathrm A}+\dfrac{k^2}{4\mathrm A^2}=c^2-\dfrac{\mathrm B^2-4\mathrm{AC}}{4\mathrm A^2}$; we shall have
+$c=\dfrac{k^2+\mathrm B^2-4\mathrm{AC}}{4k\mathrm A}$ and $g=\dfrac{\mathrm B^2-4\mathrm{AC}-k^2}{4k\mathrm A}$. The determination of the
+quantity $k$, then, is left to our choice; however it is taken, since the straight line $EM$\note{Printed $CM$, which is the radius of the
+circle.} falls on the axis itself, the circle must be described in the following way. Having taken $AD={}$\page[285]{273}$\dfrac{-\mathrm B}{2\mathrm A}$,
+take the perpendicular $CD=\dfrac{\mathrm B^2-4\mathrm{AC}-k^2}{4\mathrm Ak}$, and with centre $C$ describe a circle whose radius is
+$=\dfrac{\mathrm B^2-4\mathrm{AC}+k^2}{4\mathrm Ak}$; and its intersections with the axis will show the roots of the proposed equation. If,
+then, we make $k=-\mathrm B$, having taken $AD=\dfrac{-\mathrm B}{2\mathrm A}$, take $CD=\dfrac{\mathrm C}{\mathrm B}$, and the radius of
+the circle to be described with centre $C$ will be
+$=\dfrac{-\mathrm B^2+2\mathrm{AC}}{2\mathrm{AB}}=\dfrac{-\mathrm B}{2\mathrm A}+\dfrac{\mathrm C}{\mathrm B}$, so that the radius of the
+circle will be $=AD+CD$; and this construction seems the most convenient for practice.
+
+492. Let us now consider two circles intersecting each other; and for the first\marg{XXIV}{99} let $AD=a$, $CD=b$, and its radius
+$CM=c$; then, putting $AP=x$ and $PM=y$, we shall have $DP=a-x$, $CD-PM=b-y$; and so from the nature of the circle we shall have
+\[x^2-2ax+a^2+y^2-2by+b^2=c^2.\]
+In a similar way for the other circle let $Ad=f$, $dc=g$, and its radius $cM=h$, and we shall have
+\[x^2-2fx+f^2+y^2+2gy+g^2=h^2;\]
+when these equations are subtracted from each other, there will remain
+\begin{gather*}
+2(f-a)x+a^2-f^2-2(b+g)y+b^2-g^2=c^2-h^2,\\
+\text{therefore}\\
+y=\frac{a^2+b^2-f^2-g^2-c^2+h^2-2(a-f)x}{2(b+g)};\\
+\text{and hence}\\
+b-y=\frac{b^2+2bg-a^2+f^2+g^2+c^2-h^2+2(a-f)x}{2(b+g)},\\
+\text{and}\\
+a-x=\frac{2a(b+g)-2(b+g)x}{2(b+g)}.
+\end{gather*}
+Since, then, $(a-x)^2+(b-y)^2=c^2$, we shall have, after substitution,
+
+\page[286]{274}\[\begin{array}{@{}r@{\;}l@{\;}r@{\;}l@{\;}r@{\;}l@{}}
+&&-\,4(a+f)(b+g)^2&&+\,(b+g)^4&\\
++\,4(a-f)^2&&&&+\,2(a^2-c^2)(b+g)^2&\\[-1pt]
+&x^2&-\,4(a-f)(a^2-f^2)&x&&=0.\\[-1pt]
++\,4(b+g)^2&&&&+\,2(f^2-h^2)(b+g)^2&\\
+&&+\,4(a-f)(c^2-h^2)&&+\,(a^2-c^2-f^2+h^2)^2&
+\end{array}\]
+By means of this equation, then, the equation $\mathrm Ax^2+\mathrm Bx+\mathrm C=0$ can be constructed in infinitely many ways; but at the
+same time it is understood that an equation higher than the quadratic cannot be constructed by the intersection of two circles, because
+two circles cannot intersect each other in more than two points. Since, then, the same quadratic equation can be constructed by the
+intersection of a straight line and a circle, this construction is rightly preferred to the one which requires two circles, unless perhaps
+in certain particular cases an easy determination of the lines $a$, $b$, $f$, $g$, $c$ and $h$ offers itself of its own accord.
+
+\figureplace{Tab.~XXIV, Fig.~99: two circles with centres $C$ and $c$ on either side of the axis $AD$, cutting each other in $M$ and $m$}
+493. Now let a circle be intersected by a parabola: namely,\marg{XXIV}{100} having let fall the perpendicular $CD$ from the centre $C$
+of the circle onto the axis $AP$, let $AD=a$, $CD=b$, and the radius of the circle $CM=c$; between the orthogonal coordinates $AP=x$,
+$PM=y$ the equation for the circle will be $(x-a)^2+(y-b)^2=c^2$. And let the axis $FB$ of the parabola be set normal to the axis $AP$
+taken here; and let $AE=f$, $EF=g$, and the parameter of the parabola $=2h$; from the nature of the parabola we shall have
+$EP^2=2h(EF+PM)$, or in symbols $(x-f)^2=2h(g+y)$, whence $y=\dfrac{(x-f)^2}{2h}-g$ and $y-b=\dfrac{(x-f)^2}{2h}-(b+g)$. If this value is
+substituted in the former equation, $y$ will be eliminated, and we shall have
+\begin{gather*}
+\frac{(x-f)^4}{4h^2}-\frac{(b+g)(x-f)^2}{h}+(b+g)^2+(x-a)^2=c^2\\
+\text{or}\\
+\begin{array}{@{}l@{\;}r@{\;}l@{\;}r@{\;}l@{\;}r@{\;}l@{}}
+&&&&&+\,f^4&\\
+&+\,6f^2&&-\,4f^3&&-\,4f^2h(b+g)&\\
+x^4-4fx^3&-\,4h(b+g)&x^2&+\,4fh(b+g)&x&+\,4h^2(b+g)^2&=0;\\
+&+\,4h^2&&-\,8ah^2&&+\,4a^2h^2&\\
+&&&&&-\,4c^2h^2&
+\end{array}
+\end{gather*}
+\page[287]{275}the roots of this\note{In the coefficient of $x$ the expansion of the line above gives $+8fh(b+g)$, not $+4fh(b+g)$. The
+slip runs through § 494 down to the value of $2ah$ on p.~276, and so is Euler's own; it is kept.} equation will be the abscissas $AP$,
+$Ap$, $Ap$, $Ap$, from which the ordinates pass through the points of intersection $M$, $m$, $m$, $m$.
+
+\figureplace{Tab.~XXIV, Fig.~100: a circle with centre $C$ and a parabola $GFH$ with axis $FB$ normal to $AP$, cutting each other in four points}
+494. In this equation there are six constants $a$, $b$, $c$, $f$, $g$ and $h$; but two of them, $b+g$, are to be reckoned as one, so that
+only five are to be regarded as present, by putting $b+g=k$. Namely, having put $CD+EF=b+g=k$, we shall have the following equation:
+\[\begin{array}{@{}l@{\;}r@{\;}l@{\;}r@{\;}l@{\;}r@{\;}l@{}}
+&&&&&+\,f^4&\\
+&+\,6f^2&&-\,4f^3&&-\,4f^2hk&\\
+x^4-4fx^3&-\,4hk&x^2&+\,4fhk&x&+\,4h^2k^2&=0.\\
+&+\,4h^2&&-\,8ah^2&&+\,4a^2h^2&\\
+&&&&&-\,4c^2h^2&
+\end{array}\]
+To this form every biquadratic equation can be brought back; for let this equation be proposed,
+\begin{gather*}
+x^4-\mathrm Ax^3+\mathrm Bx^2-\mathrm Cx+\mathrm D=0;\\
+\text{making the comparison, we shall have}\\
+4f=\mathrm A\text{ or }f=\tfrac14\mathrm A,\\
+6f^2-4hk+4h^2=\mathrm B\text{ or }\tfrac38\mathrm A^2-4hk+4h^2=\mathrm B,\\
+\text{whence}\\
+k=\frac{3\mathrm A^2}{32h}+h-\frac{\mathrm B}{4h},\\
+4f^3-4fhk+8ah^2=\mathrm C\\
+\text{or}\\
+\tfrac1{16}\mathrm A^3-\tfrac3{32}\mathrm A^3-\mathrm Ah^2+\tfrac14\mathrm{AB}+8ah^2=\mathrm C;\\
+\text{therefore}\\
+a=\frac{\mathrm A^3}{256h^2}+\frac{\mathrm A}{8}-\frac{\mathrm{AB}}{32h^2}+\frac{\mathrm C}{8h^2}.\\
+\text{Finally}\\
+(f^2-2hk)^2+4a^2h^2-4c^2h^2=\mathrm D.\\
+\text{But}
+\end{gather*}
+\page[288]{276}\begin{gather*}
+f^2-2hk=\frac{\mathrm B}{2}-2h^2-\frac{\mathrm A^2}{16},\\
+\text{and}\\
+2ah=\frac{\mathrm A^3}{128h}+\frac{\mathrm Ah}{4}-\frac{\mathrm{AB}}{16h}+\frac{\mathrm C}{4h};
+\end{gather*}
+when these\note{With $8fhk$ for $4fhk$: $a=\dfrac{\mathrm A^3}{64h^2}+\dfrac{\mathrm A}{4}-\dfrac{\mathrm{AB}}{16h^2}+\dfrac{\mathrm C}{8h^2}$
+and $2ah=\dfrac{\mathrm A^3}{32h}+\dfrac{\mathrm Ah}{2}-\dfrac{\mathrm{AB}}{8h}+\dfrac{\mathrm C}{4h}$. Independently of this, the values of
+$f$ and $k$ above give $f^2-2hk=\dfrac{\mathrm B}{2}-2h^2-\dfrac{\mathrm A^2}{8}$, not $\dfrac{\mathrm A^2}{16}$. Test: for
+$x^4-10x^3+35x^2-50x+24=0$, with roots 1, 2, 3, 4, and $h=2$, the values so corrected ($a=\frac52$, $c^2=\frac{85}{16}$) satisfy the
+equation of the circle at the four roots; the printed ones do not. In § 495, where $f=0$, the slips have no effect.} values are
+substituted, an equation will emerge involving $c$ and $h$, which therefore must be determined from it most conveniently, namely so that
+each obtains a real value.
+
+495. But since in every biquadratic equation the second term can easily be removed, let us suppose it already removed, so that this
+equation is to be constructed:
+\[x^4\mathbin{*}{}+\mathrm Bx^2-\mathrm Cx+\mathrm D=0.\]
+We shall have, then, first, $f=0$; secondly $k=h-\dfrac{\mathrm B}{4h}$; thirdly $a=\dfrac{\mathrm C}{8h^2}$; and, since
+$2hk-f^2=2h^2-\dfrac{\mathrm B}{2}$ and $2ah=\dfrac{\mathrm C}{4h}$, fourthly
+$4h^4-2\mathrm Bh^2+\dfrac14\mathrm B^2+\dfrac{\mathrm C^2}{16h^2}-4c^2h^2=\mathrm D$, whence
+$64c^2h^4=\mathrm C^2+4\mathrm B^2h^2-32\mathrm Bh^4+64h^6-16\mathrm Dh^2$; and so
+$8ch^2=\sqrt{4h^2(\mathrm B-4h^2)^2+\mathrm C^2-16\mathrm Dh^2}$. But since this above all must be brought about, that both $c$ and $h$
+obtain real values, put $c=h-\dfrac{\mathrm B+q}{4h}$, and we shall have
+\[\mathrm C^2-16\mathrm Dh^2+8\mathrm Bh^2q-32h^4q-4h^2q^2=0.\]
+To\note{With $c=h-\frac{\mathrm B+q}{4h}$ the two terms in $q$ have the opposite signs, $-8\mathrm Bh^2q+32h^4q$; as printed the
+equation belongs to $c=h-\frac{\mathrm B-q}{4h}$. Only $q=0$ is used in what follows.} satisfy what is required, then, two cases must be
+distinguished, one in which $\mathrm D$ is a negative quantity, the other in which $\mathrm D$ is a positive quantity. Let, then,
+\begin{center}I.\end{center}
+\noindent$\mathrm D$ be a positive quantity $=+\mathrm E^2$, so that this equation must be constructed:
+\[x^4\mathbin{*}{}+\mathrm Bx^2-\mathrm Cx+\mathrm E^2=0;\]
+for this put $q=0$, so that $c=\dfrac{4h^2-\mathrm B}{4h}$, and we shall get $h^2={}$\page[289]{277}$\dfrac{\mathrm C^2}{16\mathrm E^2}$ and
+$h=\dfrac{\mathrm C}{4\mathrm E}$; whence $c=\dfrac{\mathrm C^2-4\mathrm{BE}^2}{4\mathrm{CE}}$, and further
+$k=c=\dfrac{\mathrm C^2-4\mathrm{BE}^2}{4\mathrm{CE}}$,\note{Printed both times $\mathrm{CC}-4\mathrm{BE}$; $h-\frac{\mathrm B}{4h}$ with
+$h=\frac{\mathrm C}{4\mathrm E}$ gives $\mathrm C^2-4\mathrm{BE}^2$, and the dimensions require it too.} $a=\dfrac{2\mathrm E^2}{\mathrm C}$
+and $f=0$.
+\begin{center}II.\end{center}
+\noindent But let $\mathrm D$ be a negative quantity, say $\mathrm D=-\mathrm E^2$, so that this equation must be constructed:
+\[x^4\mathbin{*}{}+\mathrm Bx^2-\mathrm Cx-\mathrm E^2=0;\]
+we shall get $64c^2h^4=\mathrm C^2+4h^2(4h^2-\mathrm B)^2+16\mathrm E^2h^2$, an equation which gives a real value for $c$, whatever is
+taken for $h$: for we shall get $c=\dfrac{\sqrt{\mathrm C^2+4h^2(4h^2-\mathrm B)^2+16\mathrm E^2h^2}}{8h^2}$, and $h$ can be taken at
+pleasure; in any case, then, let it be taken so that the easiest construction of $c$ follows from it. This done, we shall have, as before,
+$AE=f=0$, $CD+EF=k=\dfrac{4h^2-\mathrm B}{4h}$ and $AD=a=\dfrac{\mathrm C}{8h^2}$. If we put $\mathrm E=0$, there will arise the
+construction of the cubic equation
+\[x^3\mathbin{*}{}+\mathrm Bx-\mathrm C=0.\]
+And on this construction rests the rule of \textsc{Baker}, commonly well enough known.
+
+496. Let any two lines of the second order, that is conic sections, be taken, whose equations, referred to a common axis and the same
+origin of the abscissas, are
+\begin{gather*}
+ay^2+byx+cx^2+dy+ex+f=0\\
+\text{and}\\
+\alpha y^2+\beta yx+\gamma x^2+\delta y+\varepsilon x+\zeta=0.
+\end{gather*}
+If $y$ is eliminated from them by the method handed down above, which will be done by comparing these equations with those treated in
+§ 479, namely
+
+\page[290]{278}\begin{gather*}
+\RP+\RQ y+\RR y^2=0\\
+\text{and}\\
+p+qy+ry^2=0,
+\end{gather*}
+$\RP$ and $p$ will become functions of the second order of $x$, $\RQ$ and $q$ functions of the first order, and $\RR$ and $r$ will be
+constants; whence it is gathered that the resulting equation will be biquadratic. And so by the intersections of any two conic sections
+no equations of higher degree than biquadratics can be constructed; and these, we have seen, can be constructed by the circle and the
+parabola. The same thing may also be understood from the nature of lines of the second order, which can be cut by a straight line in two
+points; whence two straight lines will be able to form four intersections; but two straight lines considered together make up a species
+of lines of the second order; whence it is plain that two lines of the second order can intersect each other in four points.
+
+497. Let two lines be used to produce the intersections, one of the second order, the other of the third, expressed by these equations:
+\begin{gather*}
+\RP+\RQ y+\RR y^2=0\\
+\text{and}\\
+p+qy+ry^2+sy^3=0.
+\end{gather*}
+$\RP$, then, will be a function of two dimensions of $x$, $\RQ$ a function of one dimension, and $\RR$ a constant; and $p$ a function of
+three dimensions, $q$ of two, $r$ of one dimension, and $s$ a constant. If account is taken of these in the equation arising after the
+elimination of $y$ (§ 480), it will be plain that it will be of the sixth order; therefore by the intersections of a line of the third
+order with a conic section no equations higher than of the sixth power can be constructed. The same is plain from the nature of each
+order: for since lines of the third order are intersected by a straight line in three points, they will be intersected in six points by
+two straight lines, which, taken together, make up a species of lines of the second order.
+
+498. \page[291]{279}If we carry over to higher orders both the eliminations set out above and this reasoning drawn from the intersection
+of straight lines, it will be plain that by the intersections of two lines of the third order equations of the ninth power can be
+constructed, and by the intersections of two lines of the fourth order equations not exceeding the sixteenth power. And in general, by
+the intersections of two curved lines, one of the order $m$, the other of the order $n$, all equations not exceeding the power $mn$ can
+be constructed. Thus, to construct an equation of the hundredth power there will be need either of two lines of the tenth order, or of
+two of which one is of the fifth order and the other of the twentieth, and so on, by resolving the number 100 into two factors. But if
+the highest power of the equation to be constructed is expressed by a prime number, or by another not admitting convenient factors, then
+in its place another, greater number, having suitable factors, is substituted; for by whatever two curves equations of a greater power
+can be constructed, by the same also equations of any lower degree will be constructed. Thus for an equation of the thirty-ninth degree
+two curves can be used, one of the sixth order, the other of the seventh; because by two curves of this kind an equation of the
+forty-second degree can be constructed, and this construction is to be reckoned simpler than if one curve of the third order and the
+other of the thirteenth were taken.
+
+499. From these things, then, it is evident that each equation can be constructed in several, indeed innumerable, ways by the
+intersections of two curves, so that its real roots are assigned. Of these infinitely many ways it will be fitting to choose chiefly the
+one which is accomplished by curved lines both the simplest and the easiest to describe; but above all one must strive that all the real
+roots are shown by the intersections, which is obtained if curves are taken of such a kind as are free of imaginary intersections. Now we
+saw above that no place is left for such imaginary intersections if in the equation for one of the curves the ordinate $y$ is equal to a
+single-valued function of \page[292]{280}$x$; for then, since this curve has no imaginary ordinates, it cannot happen that imaginary
+intersections arise, however many imaginary ordinates the other curve may be stained with. In this business of construction, then, let us
+always take one curve such that its equation is contained in this form, $\RP+\RQ y=0$, where $\RP$ and $\RQ$ denote functions of $x$.
+
+500. Any equation being proposed, then, let some one suitable curve be chosen in the equation $\RP+\RQ y=0$. And since the equation for
+the other curve must be so formed that, if the value $\dfrac{-\RP}{\RQ}$ is substituted in it for $y$, the proposed equation itself
+results, the equation for the other curve can conversely be formed from the proposed one itself, by introducing $y$ in place of
+$\dfrac{-\RP}{\RQ}$. As, if this equation has been proposed, $x^4+\mathrm Ax^3+\mathrm Bx^2+\mathrm Cx+\mathrm D=0$, take for one curve
+the parabola contained in the equation $ay=x^2+bx$; from which, since $x^2=ay-bx$, substitute this value in the proposed equation as often
+as one pleases; we shall have
+\[\begin{array}{@{}l@{\;}r@{\;}l@{\;}l@{}}
+x^4&=a^2y^2&-\,2abxy&+\,b^2x^2\\
+\mathrm Ax^3&=\phantom{a^2y^2}&+\,\mathrm Aaxy&-\,\mathrm Abx^2
+\end{array}\]
+and so an equation of the second order of this kind will be obtained,
+\[a^2y^2+a(\mathrm A-2b)xy+(\mathrm B-\mathrm Ab+b^2)x^2+\mathrm Cx+\mathrm D=0,\]
+whose intersections with the curve $ay=x^2+bx$ will therefore indicate the roots of the proposed equation.
+
+501. Just as both these curves can be varied in infinitely many ways by determining the constants $a$ and $b$ at will, so a much greater
+variety still can be brought in. For since from the former equation $x^2-ay+bx=0$, we shall also have $acx^2-a^2cy+abcx=0$; if this is
+added to the latter equation, there will arise a much more widely extending equation for a line of the second order, whose intersections
+with the former will indicate the roots of the proposed equation equally. Both the curves serving the construction, namely, will be
+
+\page[293]{281}\duae{I.}{ay=x^2+bx}{II.}{a^2y^2+a(\mathrm A-2b)xy+(\mathrm B-\mathrm Ab+b^2+ac)x^2-a^2cy+(\mathrm C+abc)x+\mathrm D=0,}
+and this latter equation can be so arranged as to comprise in itself any conic section whatever; attention must be paid, namely, to this
+quantity,
+\[\mathrm A^2-4\mathrm B-4ac;\]
+if it is positive, the curve will be a hyperbola; if it is $=0$, the curve will be a parabola; but if it is a negative quantity, the curve
+will be an ellipse. And this other curve will be a circle if $b=\dfrac12\mathrm A$ and $a^2=\mathrm B-\dfrac14\mathrm A^2+ac$, or
+$c=a+\dfrac{\mathrm A^2}{4a}-\dfrac{\mathrm B}{a}$; for then the equation for it will be
+\begin{gather*}
+a^2y^2+a^2x^2-\Bigl(a^3+\frac{\mathrm A^2a}{4}-\mathrm Ba\Bigr)y+\Bigl(\mathrm C+\frac{\mathrm Aa^2}{2}+\frac{\mathrm A^3}{8}-\frac{\mathrm{AB}}{2}\Bigr)x+\mathrm D=0,\\
+\text{or}\\
+\Bigl(y-\frac a2-\frac{\mathrm A^2}{8a}+\frac{\mathrm B}{2a}\Bigr)^2+\Bigl(x+\frac{\mathrm C}{2a^2}+\frac{\mathrm A}{4}+\frac{\mathrm A^3}{16a^2}-\frac{\mathrm{AB}}{4a^2}\Bigr)^2=\\
+\Bigl(\frac a2+\frac{\mathrm A^2}{8a}-\frac{\mathrm B}{2a}\Bigr)^2+\Bigl(\frac{\mathrm C}{2a^2}+\frac{\mathrm A}{4}+\frac{\mathrm A^3}{16a^2}-\frac{\mathrm{AB}}{4a^2}\Bigr)^2-\frac{\mathrm D}{a^2},
+\end{gather*}
+where\note{In the first square of the last line the print has $+\frac{\mathrm B}{2a}$; it is the square of the constant term of the first
+square above, so $-\frac{\mathrm B}{2a}$.} this member is the square of the radius of the circle.
+
+502. Thus, then, from the conic sections alone innumerable curves are had which, described together with the parabola $ay=x^2+bx$, will
+give by their intersections the roots of the proposed equation. Whichever of these curves is taken, then, the parabola will always be
+intersected in the same points; and so all those curves will cut one another in the same points. Therefore out of these infinitely many
+curves it will be allowed to take any two (leaving aside the parabola first taken), which, if they are described on a common axis, will
+always indicate by their intersections the roots of the proposed equation. And in this way, then, this equation can be constructed
+\page[294]{282}either by a circle and a parabola, as we have already seen above, or by two parabolas, or by a parabola and an ellipse or a
+hyperbola, or by two ellipses, or by two hyperbolas, or by an ellipse with a hyperbola. But the variety of constructions will be
+multiplied much more if curves of higher orders too are willingly used for this end.
+
+503. In a similar way equations of higher degrees can be constructed by taking for one curve a line of the parabolic kind contained in
+the equation $y=\RP$. Thus, if the equation to be constructed is proposed,
+\[x^{12}-f^{10}x^2+f^9gx-g^{12}=0,\]
+take\note{The term $f^9gx$ has only eleven dimensions, the others twelve; it is printed so in both formulas.} the parabolic equation of
+the fourth order $x^4=a^3y$; and since $x^{12}=a^9y^3$, when this term is substituted there will emerge an equation for a line of the third
+order,
+\[a^9y^3-f^{10}x^2+f^9gx-g^{12}=0;\]
+from which, if any multiple of the former equation $x^4-a^3y=0$ is added to it, innumerable lines of the fourth order will be formed, any
+two of which, joined, will construct the proposed equation.
+
+504. If it happens that from the equation proposed for construction no sufficiently suitable construction can be derived by the preceding
+method, then let the proposed equation be multiplied by $x$, or $x^2$, or $x^3$, or some higher power of $x$, so that some vanishing roots
+are added besides to its roots; these will be indicated by intersections made at the very origin of the abscissas, and so will easily be
+distinguished from the remaining, true roots of the proposed equation. In this way, then, the proposed equation becomes of a higher
+degree; yet notwithstanding this, a more convenient construction will often be obtained. Thus, if for example the cubic equation
+\[x^3+\mathrm Ax^2+\mathrm Bx+\mathrm C=0\]
+has been proposed: on putting $x^2=ay$, so that one constructing curve \page[295]{283}is a parabola, the other will always be a hyperbola;
+for, $ay$ being substituted in place of $x^2$, there will come out this equation,
+\[axy+\mathrm Aay+\mathrm Bx+\mathrm C=0;\]
+or, when the former equation $cx^2-acy=0$ is added, this more widely extending one will be born,
+\[axy+cx^2+a(\mathrm A-c)y+\mathrm Bx+\mathrm C=0,\]
+which too is always for a hyperbola. If, then, it seems more convenient to use a circle, or an ellipse, or a parabola, let the proposed
+equation be multiplied by $x$, so that this equation is had,
+\[x^4+\mathrm Ax^3+\mathrm Bx^2+\mathrm Cx=0,\]
+which, if it is compared with the biquadratic equation constructed above, will have $\mathrm D=0$; and this equation can always be
+constructed by a circle and a parabola.
+
+505. Since, then, every equation of any degree can be constructed by the intersections of two algebraic curves, and that in infinitely
+many ways, any line whatever may be substituted in place of one of the curves; and hence the question was born how a given equation can
+be constructed by means of a given curve. Here, however, it must first be noted that the given curve must be of such a kind that its
+ordinate is expressed by a single-valued function of $x$, lest imaginary intersections disturb the construction. Nor would it suffice that
+the proposed curve, or only a portion of the curve, has abscissas equal to one root of the equation, a condition which is usually added
+when only one root of the proposed equation is desired; for it could happen that this arc of the curve suffers no intersection, even if
+the abscissa corresponding to some point of it is a true root, since this root could be indicated either by an imaginary intersection or
+by the intersection of another branch corresponding to the same abscissa. \page[296]{284}For this reason I do not dwell on this question,
+more curious than useful, since I have shown fully enough the true foundations of all constructions of this kind.
+
+\caput{XXI}{On transcendental curved lines.}
+
+506. So far we have dealt with algebraic curved lines, which are so formed that, the abscissas being taken on any axis, the corresponding
+ordinates are expressed by algebraic functions of the abscissas; or, what comes to the same, in which the relation between the abscissas
+and the ordinates can be expressed by an algebraic equation. Hence, then, it follows of itself that if the value of the ordinate cannot be
+set out by an algebraic function of the abscissa, the curved line cannot be numbered among the algebraic ones. Such curved lines, which are
+not algebraic, are usually called \textit{transcendental}. A transcendental line, then, is so defined that it is said to be a curve of such
+a kind that in it the relation between the abscissas and the ordinates cannot be expressed by an algebraic equation. Whenever, then, the
+ordinate $y$ is equal to a transcendental function of the abscissa $x$, the curved line must be referred to the genus of transcendental
+ones.
+
+507. In the preceding Section we developed chiefly two species of transcendental quantities, one of which comprised logarithms, the other
+circular arcs or angles. If, then, the ordinate $y$ is equal either to the logarithm of the abscissa $x$, or to an arc of a circle whose
+sine, or cosine, or tangent is expressed by the abscissa $x$, so that $y=\ln x$, or $y=\arcsin x$, or $y=\arccos x$, or $y=\arctan x$; or
+if values of this kind merely enter the equation between $x$ and $y$, then the curve will be transcendental. These curves, however, are
+only species of transcendental ones: for besides these there are innumerable other transcendental \page[297]{285}expressions, whose origin
+will be set out more fully in the analysis of the infinite, so that the number of transcendental curves far surpasses the number of
+algebraic curves.
+
+508. Any function that is not algebraic is transcendental, and so it makes the curve into whose equation it enters transcendental. Now an
+algebraic equation is either rational, containing no exponents besides whole numbers, or irrational, comprising fractional exponents; but
+in this latter case it can always be brought back to rationality. Any curve, then, whose equation expressing the relation between the
+coordinates $x$ and $y$ is so formed that it is neither rational nor can be brought to rationality, is always transcendental. If, then,
+powers occur in the equation whose exponents are neither whole numbers nor fractions, it can in no way be brought to rationality; and so
+the curves contained in such equations will be transcendental. Hence is born the first and, as it were, simplest species of
+transcendental curves, in whose equations irrational exponents are present; and since these involve neither logarithms nor circular arcs,
+but are born from the mere notion of irrational numbers, they seem in some way to belong more to common geometry, and for this reason
+they have been called \textit{interscendent} by \textsc{Leibniz}, as though they held the middle between algebraic and transcendental
+ones.
+
+509. Such an interscendent curve, then, will be the one contained in the equation $y=x^{\sqrt2}$; for in whatever way this equation is
+raised by taking powers, it will never be brought to rationality. Such an equation, moreover, can be constructed by no geometrical way.
+For geometrically no other powers can be shown than those whose exponents are rational numbers, and for this reason curves of this kind
+differ very greatly from algebraic ones. For if we wish to show the exponent $\sqrt2$ only very nearly, putting in its place one of these
+fractions, \page[298]{286}$\dfrac32$, $\dfrac75$, $\dfrac{17}{12}$, $\dfrac{41}{29}$, $\dfrac{99}{70}$, which express the value of
+$\sqrt2$ very nearly, algebraic curves will indeed come out coming very near to the one sought, but they will be of the third order, or
+the seventh, or the seventeenth, or the forty-first, $\cdots$. Therefore, since $\sqrt2$ cannot be expressed rationally except by a
+fraction whose numerator and denominator are infinitely great numbers, this curve must be reckoned to the infinitieth order of lines, and
+so it cannot be held for an algebraic one. To this is added that $\sqrt2$ involves a double value, one positive and the other negative,
+from which $y$ will always obtain a double value, and so a twin curve will result.
+
+510. Next, if we wish to construct this curve exactly, we cannot accomplish it without the help of logarithms. For since $y=x^{\sqrt2}$,
+on taking logarithms we shall have $\log y=\sqrt2\cdot\log x$; the logarithm of any abscissa, then, multiplied by $\sqrt2$, will give the
+logarithm of the ordinate; whence for any abscissa $x$ the corresponding ordinate will be assigned from the table of logarithms. Thus, if
+$x=0$, we shall have $y=0$; if $x=1$, $y=1$; these values flow most easily from the equation; but if $x=2$, we shall have
+$\log y=\sqrt2\cdot\log 2=\sqrt2\cdot0.3010300$, and, since $\sqrt2=1.41421356$, $\log y=0.4257274$, and so very nearly $y=2.665186$; and if
+$x=10$, $\log y=1.4142356$, and hence $y=25.955870$.\note{Here $\log$ is the common logarithm of the tables. The two logarithms should be
+0.4257207 and 1.4142136 (the latter is $\sqrt2$ itself, given rightly just before), and the ordinates 2.665144 and 25.954554. The printed
+ordinates belong to the printed logarithms, so that the slips were made before the calculation and are not the printer's.} In this way,
+then, the ordinates can be computed for the single abscissas, and so the curve constructed, if positive values are given to the abscissa
+$x$. But if the abscissa $x$ obtains negative values, then it is difficult to say whether the values of $y$ will be real or imaginary: for
+let $x=-1$, and what $(-1)^{\sqrt2}$ is cannot be defined, since approximations to the value of $\sqrt2$ bring no help.
+
+511. Much less will it be doubted that equations in which even imaginary exponents are found must be referred to the genus of
+transcendental ones. It can, however, very well happen that \page[299]{287}an expression containing imaginary exponents shows a real and
+determinate value. Examples of this have already occurred above; so let it suffice here to have brought forward one example, this,
+\[2y=x^{+\sqrt{-1}}+x^{-\sqrt{-1}},\]
+in which, even though each member $x^{+\sqrt{-1}}$ and $x^{-\sqrt{-1}}$ is an imaginary quantity, yet the sum of both has a real value.
+For let $\ln x=v$; taking $e$ for the number whose hyperbolic logarithm is $=1$, we shall have $x=e^v$; when this value is substituted for
+$x$, we shall have $2y=e^{+v\sqrt{-1}}+e^{-v\sqrt{-1}}$. But we saw in the preceding Section, § 138, that
+\[\frac{e^{+v\sqrt{-1}}+e^{-v\sqrt{-1}}}{2}=\cos v,\]
+whence we get $y=\cos v=\cos\ln x$. Namely, any value of $x$ being proposed in numbers, take its hyperbolic logarithm; then in a circle
+whose radius is $=1$ cut off an arc equal to this logarithm, and the cosine of this arc will give the value of the ordinate $y$. Thus, if
+$x=2$ is taken, so that $2y=2^{+\sqrt{-1}}+2^{-\sqrt{-1}}$, we shall have $y=\cos\ln2=\cos0.6931471805599$. This arc equal to $\ln2$, since
+the arc $=3.1415926535\ldots$ contains $180°$, will be found by the rule of three to be $39°\,42'\,51''\,52'''\,9''''$, whose cosine is
+$0.76923890135408$;\note{The angle is $39°\,42'\,51''\,52'''\,8''''$ and the cosine 0.76923890136397; the printed cosine is right in ten
+decimals.} and this number gives the value of the ordinate $y$ corresponding to the abscissa $x=2$. Since, then, expressions of this kind
+involve both logarithms and circular arcs, they are rightly referred to the transcendental ones.
+
+512. Among transcendental curves, then, the first place is held by those whose equations, besides algebraic quantities,
+\page[300]{288}involve logarithms; and the simplest of these will be the one contained in this equation, $\ln\dfrac ya=\dfrac xb$, or
+$x=b\ln\dfrac ya$, where it does not matter what kind of logarithms are taken, because by the multiplication of the constant $b$ all
+systems of logarithms are brought back to the same. Let, then, the character $\ln$ denote hyperbolic logarithms; and the curve contained
+in the equation $x=b\ln\dfrac ya$ is commonly known under the name of the \textsc{Logarithmic}. Let $e$ be the number whose logarithm is
+$=1$, so that $e=2.71828182845904523536028$, and we shall get $e^{x/b}=\dfrac ya$, or $y=ae^{x/b}$, from which equation the nature of the
+logarithmic curve is very easily known. For if values proceeding in arithmetic progression are substituted successively for $x$, the
+values of the ordinates $y$ will hold a geometric progression among themselves. That this may be fitted the more easily to construction,
+put $e=m^n$ and $b=nc$, and we shall have $y=am^{x/c}$, where $m$ can signify any positive number greater than unity. If, then,
+\begin{gather*}
+x=0,\;c,\;2c,\;3c,\;4c,\;5c,\;6c,\;\cdots,\\
+\text{we shall have}\\
+y=a,\;am,\;am^2,\;am^3,\;am^4,\;am^5,\;am^6,\;\cdots;
+\end{gather*}
+and, giving negative values to $x$, if we put
+\begin{gather*}
+x=-c,\;-2c,\;-3c,\;-4c,\;-5c,\;\cdots,\\
+\text{we shall have}\\
+y=\frac am,\;\frac a{m^2},\;\frac a{m^3},\;\frac a{m^4},\;\frac a{m^5},\;\cdots.
+\end{gather*}
+
+513. Hence it is plain that the ordinates $y$ everywhere have positive values,\marg{XXIV}{101} and indeed increasing to infinity as the
+abscissas $x$ are increased positively to infinity; but on the other side of the axis decreasing to infinity, \page[301]{289}so that on
+this side the axis $Ap$ is an asymptote of the curve. Namely, taking $A$ for the origin of the abscissas, the ordinate at this place will
+be $AB=a$; and, taking the abscissa $AP=x$, the ordinate will be $PM=y=am^{x/c}=ae^{x/b}$; and so $\ln\dfrac ya=\dfrac xb$. Hence the
+abscissa $AP$ divided by the constant $b$ expresses the logarithm of the ratio $\dfrac{PM}{AB}$. If the origin of the abscissas is set at
+any other point $a$ of the axis, the equation remains similar. For let $Aa=f$, and, putting $aP=t$, since $x=t-f$ we shall have
+$y=ae^{(t-f)/b}=ae^{t/b}/e^{f/b}$. Call the constant $a/e^{f/b}=g$; we shall have $y=ge^{t/b}$. Hence, since $ab=g$, it is understood that
+$\dfrac{aP}{b}=\ln\dfrac{PM}{ab}$; and so, if any two ordinates $PM$ and $pm$ are drawn, distant from each other by the interval $Pp$, we
+shall have $\dfrac{Pp}{b}=\ln\dfrac{PM}{pm}$, and the constant $b$, on which this relation depends, will be like the parameter of the
+logarithmic.
+
+514. The tangent of this logarithmic curve at any point $M$ can also easily be determined. For since, putting $AP=x$, $PM=ae^{x/b}$, draw
+any other ordinate $QN$, distant from the former by the interval $PQ=u$, and we shall have $QN=ae^{(x+u)/b}=ae^{x/b}\cdot e^{u/b}$; and,
+drawing $ML$ parallel to the axis, $LN=(QN-PM)=ae^{x/b}(e^{u/b}-1)$. Through the points $M$ and $N$ draw the straight line $NMT$ meeting
+the axis at the point $T$; we shall have $LN:ML=PM:PT$, and hence $PT=u/(e^{u/b}-1)$. But, as we showed in the preceding Section, by an
+infinite series $e^{u/b}=1+\dfrac ub+\dfrac{u^2}{2b^2}+\dfrac{u^3}{6b^3}+\cdots$; and so
+$PT={}$\page[302]{290}$\dfrac{1}{\dfrac1b+\dfrac{u}{2b^2}+\dfrac{u^2}{6b^3}+\cdots}$. Now let the interval $PQ=u$ vanish; and, since
+the points $M$ and $N$ coincide, the straight line $NMT$ will become the tangent of the curve, and then the subtangent will be $PT=b$, and
+so constant; which is the foremost property of the logarithmic curve. The parameter $b$ of the logarithmic, then, is at the same time its
+subtangent, of everywhere constant magnitude.
+
+\figureplace{Tab.~XXIV, Fig.~101: the logarithmic curve $mbBMN$, its axis drawn upright, with the ordinates $pm$, $ab$, $AB$, $PM$, $QN$ and the line $TMN$}
+515. The question arises here whether in this way the whole logarithmic curve has been described, and whether, besides this branch $MBm$
+running out to infinity on both sides, it has no other parts. For we saw above that there is no asymptote to which two branches do not
+converge. Some, then, have held that the logarithmic consists of two similar parts situated on either side of the axis, so that the
+asymptote would at the same time be a diameter. But the equation $y=ae^{x/b}$ by no means shows this property; for whenever $\dfrac xb$ is
+either a whole number or a fraction having an odd denominator, $y$ has a single real value, and that positive. But if the fraction
+$\dfrac xb$ has an even denominator, then the ordinate $y$ will put on a twin value, one positive, the other negative, and this will show a
+point of the curve on the other side of the asymptote; from which the logarithmic will have innumerable discrete points below the
+asymptote, which do not make up a continuous curve, although because of the infinitely small intervals they feign a continuous curve; a
+paradox which finds no place in algebraic lines. Hence another paradox also arises, much more to be wondered at. For since the logarithms
+of negative numbers are imaginary (which is both plain of itself and understood from the fact that $\ln(-1)$ has a finite ratio to
+$\sqrt{-1}$), $\ln(-n)$ will be an imaginary quantity; let it be $=i$; but since the logarithm of a square is equal to twice the logarithm
+of the root, we shall have $\ln(-n)^2=\ln n^2={}$\page[303]{291}$2i$. But $\ln n^2$ is a real quantity, $=2\ln n$; whence it follows that
+both the real quantity $\ln n$ and the imaginary $i$ are halves of the same real quantity $\ln n^2$. Hence, further, any number would have a
+double half, one real, the other imaginary; and similarly of each number there would be a threefold third, a fourfold quarter, and so on,
+of which parts, however, only one would be real; and how these could be reconciled with the usual notion of quantities is not clear.
+
+516. These assumptions being granted, then, it would follow that the half of the number $a$ is as much $\dfrac a2+\ln(-1)$ as $\dfrac a2$:
+for the double of the former is $a+2\ln(-1)=a+\ln(-1)^2=a+\ln1=a$; where it must be noted that $+\ln(-1)=-\ln(-1)$, even though
+$\ln(-1)$ is not $=0$: for since $-1=\dfrac{+1}{-1}$, we shall have $\ln(-1)=\ln(+1)-\ln(-1)=-\ln(-1)$. In a similar way, since $\sqrt[3]1$ is
+not only 1 but also $\dfrac{-1\pm\sqrt{-3}}{2}$, we shall have $3\ln\dfrac{-1\pm\sqrt{-3}}{2}=\ln1=0$, and so the thirds of the same quantity
+$a$ will be $\dfrac a3$, $\dfrac a3+\ln\dfrac{-1+\sqrt{-3}}{2}$ and $\dfrac a3+\ln\dfrac{-1-\sqrt{-3}}{2}$; for the triples of these single
+expressions produce the same quantity $a$. To resolve these doubts, which seem in no way admissible, another paradox must be laid down:
+namely, that of each number there are infinitely many logarithms, among which there is not more than one real. Thus, although the
+logarithm of unity is $=0$, yet besides there are innumerable other, imaginary, logarithms of unity: these are $2\ln(-1)$,
+$3\ln\dfrac{-1\pm\sqrt{-3}}{2}$, $4\ln(-1)$ and $4\ln(\pm\sqrt{-1})$, and innumerable others, which the extraction of roots shows. This
+opinion, however, is much more likely than the former: for, putting $x=\ln a$, we shall have $a=e^x$, and so
+$a=1+x+\dfrac{x^2}{2}+\dfrac{x^3}{6}+\dfrac{x^4}{24}+\cdots$; and since this is an equation \page[304]{292}of infinitely many dimensions, it
+is no wonder if $x$ has infinitely many roots. But although we have resolved the latter paradox in this way, the former nevertheless keeps
+its force, by which we have shown that innumerable discrete points below the axis belong to the logarithmic.
+
+517. Much more evidently, however, the existence of infinitely many discrete points of this kind can be shown by this equation,
+$y=(-1)^x$: for whenever $x$ is a number, either an even integer or a fraction having an even numerator, we shall have $y=1$; but if $x$ is
+a number, either an odd integer or a fraction whose numerator and denominator are both odd numbers, we shall have $y=-1$; in all the
+remaining cases, in which $x$ is either a fraction having an even denominator or even an irrational number, the value of $y$ will be
+imaginary. The equation $y=(-1)^x$, then, will show innumerable discrete points placed on either side of the axis at the interval $=1$,
+of which not even two are contiguous; this notwithstanding, any two placed on the same side of the axis will be so near to each other
+that the interval is less than any given assignable quantity. For between two values of the abscissa, however near, not only one but
+infinitely many fractions can be shown whose denominators are odd, and from each of these points are born belonging to the proposed
+equation: these points, then, will feign two straight lines parallel to the axis, distant from it on either side by the interval $=1$; for
+on these lines no interval can be shown in which not one, nay infinitely many, points contained in the equation $y=(-1)^x$ can be
+assigned. The same anomaly occurs in the equation $y=(-a)^x$ and others like it, where a negative quantity is raised to an indeterminate
+exponent. Paradoxes of this kind, then, which can have place only in transcendental curves, it was necessary to set out here.
+
+518. \page[305]{293}To this genus of curves depending on logarithms, then, belong all equations in which not only logarithms occur but
+also variable exponents, since these arise by going from logarithms to numbers; whence these curves are also usually called
+\textit{exponential}. Of this kind, then, will be the curve contained in this equation, $y=x^x$, or $\ln y=x\ln x$. Putting, then, $x=0$,
+we shall have $y=1$; if $x=1$, $y=1$; if $x=2$, $y=4$; if $x=3$, $y=27$, $\cdots$. Hence\marg{XXIV}{102} $BDM$ will express the form of
+this curve referred to the axis $AP$, so that, taking $AC=1$, $AB=CD=1$. But between $A$ and $C$ the ordinates will be less than unity;
+for if $x=\dfrac12$, we shall have $y=\dfrac1{\sqrt2}=0.7071068$; and the ordinate will be least if the abscissa is taken
+$x=\dfrac1e=0.36787944$, and then the ordinate will be $y=0.6922005$,\note{More exactly 0.69220063.} as will be taught in what follows. But
+to see how this curve is formed beyond $B$, the abscissa $x$ must be made negative, and we shall have $y=\dfrac1{(-x)^x}$; whence this
+part will consist of mere discrete points, converging to the axis as to an asymptote. These points, moreover, will fall on either side of
+the axis, according as $x$ is an even or an odd number. Indeed infinitely many points of this kind will also fall below the axis $AP$, if
+a fraction having an even denominator is taken for $x$; for on putting $x=\dfrac12$ we shall have both $y=+\dfrac1{\sqrt2}$ and
+$y=\dfrac{-1}{\sqrt2}$. The continuous curve $MDB$, then, ends suddenly at $B$, against the character of algebraic lines; but in place of a
+continuation it will have those discrete points; whence the reality of these points, conjugate as it were, is perceived the more clearly.
+For unless these are granted to be present, it would have to be laid down that the whole curve stops suddenly at the point $B$, which
+would be contrary to the law of continuity, and therefore absurd.
+
+\figureplace{Tab.~XXIV, Fig.~102: the curve $MDB$ of the equation $y=x^x$, which ends abruptly in $B$, with the ordinates $PM$, $CD$, $AB$}
+519. Among the infinitely many other curves of this genus whose construction \page[306]{294}can be effected by logarithms, there are some
+of such a kind that their construction is not so readily plain, yet it can be accomplished by means of a suitable substitution. Such is
+the curve contained in the equation $x^y=y^x$; from which it is indeed at once seen that the ordinate $y$ is always equal to the abscissa
+$x$, so that a straight line inclined to the axis at half a right angle satisfies the equation. Meanwhile, however, it is manifest that
+this equation extends more widely than the equation for the straight line $y=x$, and so that the latter does not exhaust the force of the
+equation $x^y=y^x$: for this equation can be satisfied even if $x$ is not $=y$, since, if $x=2$, $y$ can also be $=4$. Besides\marg{XXV}{103}
+the straight line $EAF$, then, the proposed equation will comprise other parts; to find them, and so to show the whole line contained in
+the equation, let us put $y=tx$, so that $x^{tx}=t^xx^x$; whence, extracting the root of the power $x$, we shall have $x^t=tx$ and
+$x^{t-1}=t$; and so we shall have $x=t^{\frac1{t-1}}$ and $y=t^{\frac t{t-1}}$. Or, putting $t-1=\dfrac1u$, we shall have
+$x=\Bigl(1+\dfrac1u\Bigr)^u$ and $y=\Bigl(1+\dfrac1u\Bigr)^{u+1}$. Hence the curve, besides the straight line $EAF$, will have a branch $RS$
+converging to the straight lines $AG$ and $AH$ as asymptotes, of which the straight line $AF$ will be a diameter. The curve will cut the
+straight line $AF$ at the point $C$ so that $AB=BC=e$, where $e$ denotes the number whose logarithm is unity. Moreover the equation
+supplies innumerable discrete points, which, with the straight line $EF$ and the curve $RCS$, exhaust the equation. Hence, then,
+innumerable pairs of two numbers $x$ and $y$ can be shown such that $x^y=y^x$; for such numbers among the rationals will be
+
+\page[307]{295}\[\begin{array}{l@{\qquad}l}
+x=2&y=4\\[3pt]
+x=\dfrac{3^2}{2^2}=\dfrac94&y=\dfrac{3^3}{2^3}=\dfrac{27}8\\[8pt]
+x=\dfrac{4^3}{3^3}=\dfrac{64}{27}&y=\dfrac{4^4}{3^4}=\dfrac{256}{81}\\[8pt]
+x=\dfrac{5^4}{4^4}=\dfrac{625}{256}&y=\dfrac{5^5}{4^5}=\dfrac{3125}{1024}\\[8pt]
+\phantom{x=\dfrac{5^4}{4^4}={}}\cdots&\phantom{y=\dfrac{5^5}{4^5}={}}\cdots
+\end{array}\]
+of these two numbers, namely, the one raised to the other produces the same quantity; thus
+\begin{gather*}
+2^4=4^2=16\\
+\Bigl(\frac94\Bigr)^{\frac{27}8}=\Bigl(\frac{27}8\Bigr)^{\frac94}=\Bigl(\frac32\Bigr)^{\frac{27}4}\\
+\Bigl(\frac{64}{27}\Bigr)^{\frac{256}{81}}=\Bigl(\frac{256}{81}\Bigr)^{\frac{64}{27}}=\Bigl(\frac43\Bigr)^{\frac{256}{27}}\\
+\cdots
+\end{gather*}
+
+\figureplace{Tab.~XXV, Fig.~103: the straight line $EAF$ and the curve $RCS$, which has the lines $AG$, $AH$ for asymptotes, with the ordinates $BC$ and $PM$}
+520. Although in these and other similar curves infinitely many points can be determined algebraically, yet they can by no means be
+numbered among algebraic curves, since there exist innumerable other points which can in no way be shown algebraically. Let us pass, then,
+to the other genus of transcendental curves, which requires circular arcs; here I shall always express by unity the radius of the circle
+whose arcs enter the construction, lest the calculation be disturbed by more characters. That the curves belonging to this genus are not
+algebraic can easily be shown, even though the impossibility of the quadrature of the circle has not yet been proved. For let us consider
+only the simplest equation of this genus, this one, $\dfrac ya=\arcsin\dfrac xc$, so that the ordinate $y$ is proportional to the arc of a
+circle whose sine is $\dfrac xc$. For since innumerable arcs belong to the same sine $\dfrac xc$, \page[308]{296}the ordinate $y$ will be an
+infinitely-many-valued function; and so both it and other straight lines will cut the curve in infinitely many points, a property which
+distinguishes this curve most clearly from algebraic ones. Let $s$ be the least arc belonging to the sine $\dfrac xc$, and let $\pi$ denote
+the semicircumference of the circle; the values of $\dfrac ya$ will be the following:
+\begin{align*}
+&s,\;\pi-s,\;2\pi+s,\;3\pi-s,\;4\pi+s,\;5\pi-s,\;\cdots\\
+&-\pi-s,\;-2\pi+s,\;-3\pi-s,\;-4\pi+s,\;-5\pi-s,\;\cdots
+\end{align*}
+Taking, then, the straight line $CAB$ for the axis and $A$ for the origin of the abscissas,\marg{XXV}{104} first, on putting $x=0$, the
+ordinates will be $AA^1=\pi a$, $AA^2=2\pi a$, $AA^3=3\pi a$, $\cdots$; and likewise on the other side $AA^{-1}=\pi a$, $AA^{-2}=2\pi a$,
+$AA^{-3}=3\pi a$, $\cdots$; and the curve will pass through each of these points. But if the abscissa $AP=x$ is taken, the ordinate will cut
+the curve in infinitely many points $M$, and we shall have $PM^1=as$, $PM^2=a(\pi-s)$, $PM^3=a(2\pi+s)$, $\cdots$. The whole curve, then,
+will be composed of infinitely many similar portions $AE^1A^1$, $A^1F^1A^2$, $A^2E^2A^3$, $A^3F^2A^4$, $\cdots$, so that the single straight
+lines parallel to the axis $BC$ which are drawn through the points $E$ and $F$ will be diameters of the curve. And we shall have $AC=AB=c$,
+and the intervals $E^1E^2$, $E^2E^3$, $E^1E^{-1}$, $E^{-1}E^{-2}$, and likewise $F^1F^2$, $F^1F^{-1}$, $F^{-1}F^{-2}$, will each be equal
+to $2a\pi$. This curve has been called by \textsc{Leibniz} the \textit{line of sines}, since by its means the sine of any arc is easily
+found. For since $\dfrac ya=\arcsin\dfrac xc$, conversely $\dfrac xc=\sin\dfrac ya$. If we put $\dfrac ya=\dfrac12\pi-\dfrac za$, we get
+$\dfrac xc=\cos\dfrac za$; and so we have at the same time the \textit{line of cosines}.
+
+\figureplace{Tab.~XXV, Fig.~104: the line of sines, winding about an upright line through $A$, with its points numbered $A$, $E$, $F$, $M$ above and below the axis $BAC$}
+521. In a similar way from this consideration arises the \textit{line of tangents}, whose equation will be $y=\arctan x$, putting for
+brevity $a=1$ and $c=1$; hence, then, by inverting, we get $x=\tan y=\dfrac{\sin y}{\cos y}$, and the figure of this curve is easily
+\page[309]{297}gathered from the nature of tangents. It will have infinitely many asymptotes parallel to one another. In the same way the
+\textit{line of secants} can be described from the equation $y=\operatorname{arcsec}x$, or $x=\sec y=\dfrac1{\cos y}$, which also has
+infinitely many branches running out to infinity. But of this genus of curves the best known has become the \textsc{Cycloid}, or
+\textit{Trochoid}, which is described by a point on the periphery of a circle advancing by rolling along a straight line, and whose
+equation between orthogonal coordinates is $y=\sqrt{1-x^2}+\arccos x$. This curve, both for the ease of its description and for the very
+many remarkable properties it enjoys, is most worthy of note. But since most of them cannot be explained without the analysis of the
+infinite, let us here weigh briefly only the chief ones, which flow immediately from the description.
+
+522. Let, then, the circle $ACB$ roll along the straight line $EA$; and,\marg{XXV}{105} that the investigation may extend more widely, let
+not the point $B$ of the periphery but any point $D$ of the diameter produced describe the curved line $Dd$. Let the radius of this circle
+be $CA=CB=a$, the distance $CD=b$, and in this situation let the point $D$ occupy the highest place. In the course of rolling let the circle
+have come into the situation $aQbR$; and, putting the space $AQ=z$, the arc $aQ$ will be $=z$, which, divided by the radius $a$, will give
+the angle $acQ=\dfrac za$; and the describing point will be at $d$, so that $cd=b$ and the angle $dcQ=\pi-\dfrac za$; and $d$ will be a
+point on the required curve. From $d$ draw first the normal $dp$ to the straight line $AQ$, then the normal $dn$ to the straight line $QR$;
+we shall have $dn=b\sin\dfrac za$ and $cn=-b\cos\dfrac za$; therefore $Qn=dp=a+b\cos\dfrac za$. Produce $dn$ until it meets the straight
+line $AD$ in $P$, and call the coordinates $DP=x$, $Pd=y$; we shall have $x=b+cn$, or $x=b-b\cos\dfrac za$, and
+$y=AQ+dn=z+b\sin\dfrac za$. Since, then, \page[310]{298}$b\cos\dfrac za=b-x$, we shall have $b\sin\dfrac za=\sqrt{2bx-x^2}$ and
+$z=a\arccos\Bigl(1-\dfrac xb\Bigr)=a\arcsin\dfrac{\sqrt{2bx-x^2}}{b}$; when these values are substituted, we shall have
+$y=\sqrt{2bx-x^2}+a\arcsin\dfrac{\sqrt{2bx-x^2}}{b}$. Or, if the abscissas on the axis $AD$ are reckoned from the centre and $b-x$ is
+called $t$, we shall have $\sqrt{2bx-x^2}=\sqrt{b^2-t^2}$, and between $t$ and $y$ this equation will be had:
+\[y=\sqrt{b^2-t^2}+a\arccos\frac tb,\]
+which equation gives the \textit{ordinary} cycloid if $b=a$; but if $b$ is either greater than $a$ or less than $a$, the curve is called
+the \textit{curtate} or the \textit{elongate} cycloid. But $y$ will always be an infinitely-many-valued function of $x$, or $t$; that is,
+any straight line parallel to the base $AQ$ will cut the curve in infinitely many points, unless its distance $x$ or $t$ is so great that
+$\sqrt{2bx-x^2}$ or $\sqrt{b^2-t^2}$ becomes an imaginary quantity.
+
+\figureplace{Tab.~XXV, Fig.~105: a circle $ACB$ and the same circle $aQbR$ rolled along the line $EAQ$, with the arc $Dd$ of the cycloid; the point $d$ of the text is engraved as a curled~d}
+523. Among the curves of this genus which are especially known\marg{XXVI}{106} must be reckoned the \textit{epicycloids} and
+\textit{hypocycloids}, which arise if the circle $ACB$ rolls on the periphery of another circle $OAQ$, while meanwhile some point $D$, taken
+either outside or inside the moving circle, describes the curve $Dd$. Let the radius of the fixed circle be put $OA=c$, the radius of the
+moving circle $CA=CB=a$, and the distance of the describing point $CD=b$; and take the straight line $OD$ for the axis of the required curve
+$Dd$. From this initial situation, in which the points $O$, $C$, $D$ lie in a straight line, let the moving circle have advanced into the
+situation $QcR$, the arc $AQ=z$ having been described, so that the angle $AOQ=\dfrac zc$. The arc $Qa$, then, will be $=AQ=z$; and hence the
+angle $acQ=\dfrac za=Rcd$; and, taking the straight line $cd=CD=b$, $d$ will be a point on the curve $Dd$. From it let the perpendicular
+$dP$ be let fall onto the axis, and likewise from $c$ \page[311]{299}the perpendicular $cm$, and $cn$ parallel to the axis $OD$. Therefore,
+since the angle $Rcn=AOQ=\dfrac zc$, the angle $dcn$ will be $=\dfrac zc+\dfrac za=\dfrac{(a+c)z}{ac}$. Hence is obtained
+$dn=b\sin\dfrac{(a+c)z}{ac}$ and $cn=b\cos\dfrac{(a+c)z}{ac}$. Next, since $OC=Oc=a+c$, we shall have $cm=(a+c)\sin\dfrac zc$ and
+$Om=(a+c)\cos\dfrac zc$. Calling, then, the coordinates $OP=x$ and $Pd=y$, we shall have
+$x=(a+c)\cos\dfrac zc+b\cos\dfrac{(a+c)z}{ac}$ and $y=(a+c)\sin\dfrac zc+b\sin\dfrac{(a+c)z}{ac}$. Hence it is plain that if
+$\dfrac{a+c}{a}$ is a rational number, then, because of the commensurability of the angles $\dfrac zc$ and $\dfrac{(a+c)z}{ac}$, the unknown
+$z$ itself can be eliminated, and so an algebraic equation between $x$ and $y$ can be found. In the remaining cases the curve described in
+this way will be transcendental.
+
+For the rest it must be noted here that if $a$ is taken negative, a hypocycloid will come out, the moving circle falling inside the fixed
+circle. Commonly, indeed, $b$ is made equal to the radius $a$, and so the epicycloids and hypocycloids properly so called result. The
+curves found here, then, extend more widely; and since the equations are no more difficult, it seemed good to add this condition. If the
+squares $x^2$ and $y^2$ are added, we shall have $x^2+y^2=(a+c)^2+b^2+2b(a+c)\cos\dfrac za$, by means of which equation the elimination of
+$z$ will be carried out the more easily, whenever the quantities $a$ and $c$ are commensurable.
+
+\figureplace{Tab.~XXVI, Fig.~106: a circle with centre $O$, on it the rolling circle in the positions $ACB$ and $QcR$, and the arc $Dd$ of the epicycloid}
+524. Besides the cases in which the radii $a$ and $c$ of the two circles are commensurable with each other, and the curves become
+algebraic, the case deserves to be noted in which $b=-a-c$, that is, in which the point $D$ of the curve falls on the centre $O$ of the
+fixed circle. Let, then, $b=-a-c$; we shall have
+$x^2+y^2=2(a+c)^2\Bigl(1-\cos\dfrac za\Bigr)$\page[312]{300}${}=4(a+c)^2\Bigl(\cos\dfrac z{2a}\Bigr)^2$;\note{Since
+$1-\cos\frac za=2\sin^2\frac z{2a}$, $\sin\frac z{2a}$ should stand here, and so for $\cos\frac z{2a}$ wherever it stands in this §, down to
+$\sqrt{x^2+y^2}=6a\cos\frac z{2a}$; the slip is Euler's own and is kept. The ratio $\frac xy$ is right. In the example, with
+$\sin\frac z{2a}=q$, one has $\cos\frac za=1-2q^2$ and $y=-(1-2q^2)\sqrt{x^2+y^2}$; only the sign changes, and the equation of the sixth
+order got by squaring is right.} whence we get $\cos\dfrac z{2a}=\dfrac{\sqrt{x^2+y^2}}{2(a+c)}$. Next, since
+$x=(a+c)\Bigl(\cos\dfrac zc-\cos\dfrac{(a+c)z}{ac}\Bigr)$ and $y=(a+c)\Bigl(\sin\dfrac zc-\sin\dfrac{(a+c)z}{ac}\Bigr)$, we shall have
+$\dfrac xy=-\tan\dfrac{(2a+c)z}{2ac}$ and $\sin\dfrac{(2a+c)z}{2ac}=\dfrac{x}{\sqrt{x^2+y^2}}$, and
+$\cos\dfrac{(2a+c)z}{2ac}=\dfrac{-y}{\sqrt{x^2+y^2}}$. Therefore, since $\sqrt{x^2+y^2}=2(a+c)\cos\dfrac z{2a}$, we get
+$x=2(a+c)\cos\dfrac z{2a}\cdot\sin\dfrac{(2a+c)z}{2ac}$ and $y=-2(a+c)\cos\dfrac z{2a}\cdot\cos\dfrac{(2a+c)z}{2ac}$. Let, for example,
+$c=2a$; we shall have $x=6a\cos\dfrac z{2a}\cdot\sin\dfrac za$ and $y=-6a\cos\dfrac z{2a}\cdot\cos\dfrac za$, and
+$\sqrt{x^2+y^2}=6a\cos\dfrac z{2a}$. Let us put $\cos\dfrac z{2a}=q$; we shall have $\sin\dfrac z{2a}=\sqrt{1-q^2}$ and
+$\sin\dfrac za=2q\sqrt{1-q^2}$, and $\cos\dfrac za=2q^2-1$; whence we get $q=\dfrac{\sqrt{x^2+y^2}}{6a}$, and
+$y=-6aq(2q^2-1)=(1-2q^2)\sqrt{x^2+y^2}=\Bigl(1-\dfrac{x^2+y^2}{18a^2}\Bigr)\sqrt{x^2+y^2}$,\note{Printed $x^2-y^2$ in the numerator; the next
+formula has $x^2+y^2$.} or $18a^2y=(18a^2-x^2-y^2)\sqrt{x^2+y^2}$. Put $18a^2=f^2$; and, taking squares, we shall have this equation of the
+sixth order, $(x^2+y^2)^3-2f^2(x^2+y^2)^2+f^4x^2=0$. But since our purpose here is to contemplate not algebraic curves but transcendental
+ones, leaving these let us go on to such curves as require for their construction both logarithms and circular arcs at once.
+
+525. Above, indeed, we have already come upon such a curve from\marg{XXVI}{107} the equation $2y=x^{+\sqrt{-1}}+x^{-\sqrt{-1}}$, which we
+transformed into this, $y=\cos\ln x$. This goes over further into $\arccos y=\ln x$, and $x=e^{\arccos y}$. Taking, then, the straight line
+$AP$ for the axis, and on it $A$ for the origin of the abscissas, it is plain first that beyond $A$, in the region \page[313]{301}of the
+negative abscissas, there is no continuous portion of the curve; but the axis $AP$ will be intersected by the curve in infinitely many
+points $D$, whose distances from $A$ will make up a geometric progression: namely, $AD=e^{\frac\pi2}$, $AD^1=e^{\frac{3\pi}2}$,
+$AD^2=e^{\frac{5\pi}2}$, $AD^3=e^{\frac{7\pi}2}$, $\cdots$; and then there will be infinitely many intersections coming nearer to $A$,
+$AD^{-1}=e^{\frac{-\pi}2}$, $AD^{-2}=e^{\frac{-3\pi}2}$, $AD^{-3}=e^{\frac{-5\pi}2}$, $\cdots$. Next, this curve will run out on either side
+of the axis to the distances $AB=AC=1$, and there it will touch the straight lines parallel to the axis in infinitely many points $E$ and
+$F$, whose distances from $B$ and $C$ will likewise make up a geometric progression. With infinitely many bends, then, the curve will
+approach the straight line $BC$, and at last will be entirely confounded with it. The singular property of this curve, then, consists in
+this, that not an infinite but a finite straight line $BC$ is an asymptote of the curve; by which very thing the character of this curve is
+most distinguished from algebraic ones.
+
+\figureplace{Tab.~XXVI, Fig.~107: the curve of the equation $y=\cos\ln x$, winding about the upright axis $AP$ through the points $D$ and coming close to the line $BAC$}
+526. To the transcendental curves whose construction requires angles,\marg{XXVI}{108} either alone or joined with logarithms, must also be
+referred the innumerable species of \textsc{Spirals}. Spirals have regard to some fixed point $C$ as centre, about which they are mostly
+led round in infinitely many spires. The nature of these curves is most conveniently explained by an equation between the distance $CM$ of
+each point $M$ of the curve from the centre $C$ and the angle $ACM$ which this straight line $CM$ makes with the straight line $CA$ given in
+position. Let, then, the angle $ACM=s$, that is, let $s$ be the arc of a circle described with radius $=1$ which is the measure of the angle
+$ACM$, and put the straight line $CM=z$. If now any equation between the variables $s$ and $z$ is given, a spiral curve will result. For
+since the angle $ACM$ can be expressed, besides $s$, in infinitely many ways, because the angles $2\pi+s$, $4\pi+s$, $6\pi+s$, $\cdots$,
+and likewise $-2\pi+s$, $-4\pi+s$, $\cdots$, show the same position of the straight line $CM$, then, when these values are substituted for
+$s$ \page[314]{302}in the equation, the distance $CM$ will obtain infinitely many different values, and so the straight line $CM$, produced,
+will cut the curve in infinitely many points, unless from these values the quantity $z$ becomes imaginary. Let us begin, then, from the
+simplest case, in which $z=as$; for the same position of the straight line $CM$ the values of $z$\note{Printed $y$ both times; the
+distance $CM$ is $z$ before and after, and at the end of the § the equation is $z=as$.} will be these: $a(2\pi+s)$, $a(4\pi+s)$,
+$a(6\pi+s)$, $\cdots$, and likewise $-a(2\pi-s)$, $-a(4\pi-s)$, $-a(6\pi-s)$, $\cdots$. Indeed, if $\pi+s$ is put for $s$, the same position
+of the straight line $CM$ will remain, except that the value of $z$ must be taken negatively; hence to the values of $z$ assigned there must
+be added these, $-a(\pi+s)$, $-a(3\pi+s)$, $-a(5\pi+s)$, $\cdots$, and besides these, $a(\pi-s)$, $a(3\pi-s)$, $a(5\pi-s)$, $\cdots$. The
+form of this curve,\marg{XXVII}{109} then, will be such as is represented in the figure referred to in the margin: it touches the straight
+line $AC$ at $C$, and from there it extends to infinity with two branches, which surround the centre $C$ on both sides with infinitely many
+turns and always cross each other on the straight line $BC$ normal to $AC$; and the straight line $BCB$ will be its diameter. This curve is
+usually called, after its inventor, the \textit{spiral of Archimedes}; and once it has been described exactly, it serves to cut any angle
+into any number of parts, as is plain of itself from its equation $z=as$.
+
+\figureplace{Tab.~XXVI, Fig.~108: a spiral arc $CMZ$ from the centre $C$, with the straight lines $CM$ and $CA$}
+\figureplace{Tab.~XXVII, Fig.~109: the spiral of Archimedes with its two branches, which cross on the line $BCB$; the points in which $AC$ and $CM$ meet it are numbered}
+527. Just as the equation $z=as$, which would be for a straight line if $z$ and $s$ were orthogonal coordinates, gave the spiral of
+Archimedes, so, if other algebraic equations between $z$ and $s$ are taken, infinitely many other spiral lines will come out, provided the
+equation is so formed that real values of $z$ correspond to the single values of $s$. Thus this equation, $z=\dfrac as$, which is similar
+to the equation for the hyperbola referred to its asymptotes, gives a spiral which has been called by the celebrated \textit{Johann}
+\textsc{Bernoulli} the hyperbolic spiral; and after it has gone out from the centre $C$ in infinitely many turns, it at last approaches,
+at an infinite distance, the straight line $AA$ as an asymptote. If the equation $z=a\sqrt s$ is proposed, no real distance $z$ will
+correspond to the angles $s$ taken negatively; but to the single positive values \page[315]{303}of $s$ twin values of $z$ will correspond,
+one positive, the other negative; yet infinitely many spires will be completed about $C$. But if the equation between $z$ and $s$ is of this
+kind, $z=a\sqrt{n^2-s^2}$, the variable $z$ will have no real value unless $s$ is contained within these limits, $+n$ and $-n$; and so in
+this case the curve will be finite. Namely, if to the axis $ACB$\marg{XXVII}{110} the straight lines $EF$, $EF$ are inclined through the
+centre $C$ on either side, making with the axis an angle $=n$, these will be the tangents of the curve crossing itself at $C$, and the
+curve itself will have the form of a lemniscate, $ACBCA$. In a similar way innumerable other forms of transcendental lines will be
+obtained, which it would be too long to unfold.
+
+\figureplace{Tab.~XXVII, Fig.~110: a curve $ACBCA$ in the shape of a figure eight, with the tangents $EF$, $EF$ in its double point $C$}
+528. This treatment could, further, be enlarged without measure if between $z$ and $s$ not algebraic but even transcendental equations
+were taken. Of this genus that curved line deserves to be noted before the rest which is expressed by this equation, $s=n\ln\dfrac za$; in
+which, namely, the angles $s$ are proportional to the logarithms of the distances $z$; for which reason this curve is called the
+\textit{logarithmic spiral}, and it is very well known for its very many remarkable properties. The primary property of this curve is
+that\note{In the margin: Tab.~XXVII, Fig.~111. The figure is on Tab.~XXVIII.} all straight lines drawn out from the centre $C$ intersect
+the curve at equal angles. To draw it out of the equation, let the angle $ACM=s$ and the straight line $CM=z$; we shall have $s=n\ln\dfrac
+za$ and $z=ae^{\frac sn}$; then take a greater angle $ACN=s+v$; the straight line will be $CN=ae^{\frac sn}e^{\frac vn}$, and so, having
+described with centre $C$ the arc $ML$, which will be $=zv$, we get
+$LN=ae^{\frac sn}\bigl(e^{\frac vn}-1\bigr)=ae^{\frac sn}\Bigl(\dfrac vn+\dfrac{v^2}{2n^2}+\dfrac{v^3}{6n^3}+\cdots\Bigr)$. Hence we shall
+have $\dfrac{ML}{LN}={}$\page[316]{304}$\dfrac{v}{\dfrac vn+\dfrac{v^2}{2n^2}+\dfrac{v^3}{6n^3}+\cdots}=
+\dfrac{n}{1+\dfrac v{2n}+\dfrac{v^2}{6n^2}+\cdots}$. But when the difference of the angles $MCN=v$ vanishes, $\dfrac{ML}{LN}$ will become
+the tangent of the angle which the radius $CM$ makes with the curve; whence, $v$ being made $=0$, the tangent of this angle $AMC$ will be
+$=n$, and so this angle is constant. If $n=1$, this angle will be half a right angle, and in this case the logarithmic spiral is called
+semi-rectangular.
+
+\figureplace{Tab.~XXVIII, Fig.~111: the logarithmic spiral about $C$ with the lines $CM$, $CN$ and the arc $ML$}
+\caput{XXII}{Solution of some problems belonging to the circle.}
+
+529. Having put the radius of the circle $=1$, we saw above that the semicircumference $\pi$, or the arc of 180 degrees, is
+$=3.14159265358979323846264338$, the decimal or common logarithm of which number is $0.497149872694133854351268288$; if this is
+multiplied by $2.30258\ldots$, there will come out the hyperbolic logarithm of the same number, which will be
+$=1.1447298858494001741434273$.\note{Printed \ldots 1434237, the 7 and the 3 exchanged.} Since, then, the length of the arc of 180 degrees
+is known, from it the length of any arc given in degrees can be assigned. Let an arc of $n$ degrees be proposed, whose length, which is
+sought, is $=z$; we shall have $180:n=\pi:z$, and so $z=\dfrac{\pi n}{180}$; hence the logarithm of $z$ is found if from the logarithm of
+the number $n$ this logarithm is subtracted, $1.758122632409172215452526413$. But if the proposed arc is given in minutes, so that it is
+$n'$, then from the logarithm of $n$ this logarithm must be subtracted, $3.536273882792815847961293211$. And if the proposed arc
+\page[317]{305}is given in seconds, so that it is $=n''$, then the logarithm of the length of this arc will be found if from the logarithm
+of the number $n$ this logarithm is subtracted, $5.314425133176459480470060009$; or if to the logarithm of the number $n$ there is added
+$4.685574866823540519529939990$,\note{The last figure should be 1, here and in § 530.} and 10 is subtracted from the characteristic of the
+sum.
+
+530. From these, then, conversely, the radius and any parts of it, such as the sines, tangents and secants, can be converted into arcs,
+and these arcs expressed in the usual way in degrees, minutes and seconds. Let $z$ be such a line, expressed by the radius 1 and its
+decimal parts; take its logarithm, and increase its characteristic by ten, as the logarithms of the sines, tangents and secants are usually
+represented in the tables; this done, either subtract from this logarithm $4.685574866823540519529939990$, or add to the same logarithm
+$5.314425133176459480470060009$; in either case there will come out a logarithm whose corresponding number will give the arc expressed in
+seconds. In the latter case, indeed, the characteristic must be diminished by ten. But if the arc equal to the radius itself is sought,
+it is found more easily here without logarithms by the rule of three, since $\pi$ is to $180°$ as 1 to the arc equal to the radius; hence
+this arc is found, expressed in degrees, $57.295779513082320876798°$; the same arc expressed in minutes will be
+$3437.74677078493925260788'$; and in seconds the same arc will be $=206264.8062470963551564728''$.\note{More exactly \ldots 564733: the
+number is 3600 times the value in degrees as given above, cut off after 21 decimals.} Expressed in the customary way, this arc will contain
+\[57°\;17'\;44''\;48'''\;22''''\;29'''''\;21''''''.\]
+By the series shown in the preceding Section there is found for this arc
+\begin{gather*}
+\text{sine }=0.84147098480514\\
+\text{and}\\
+\text{cosine }=0.54030230584341,
+\end{gather*}
+of which\note{The sine is 0.84147098480790 and the cosine 0.54030230586814; the printed values are right in eleven and in ten decimals.}
+numbers the former divided by the latter will give the tangent of the angle $57°\;17'\;44''\;48'''\;22''''\;29'''''\;21''''''\ldots$.
+
+531. \page[318]{306}These things having been set out first, by which circular arcs can be compared with sines and tangents, we shall be
+able to resolve very many questions regarding the nature of the circle. And first, it is plain that every arc is greater than its sine,
+unless it is vanishing; but the case of the cosines is otherwise, since the cosine of a vanishing angle is $=1$, and so greater than the
+arc, while the cosine of a right angle is $=0$, and so less than the arc: from which it is plain that within the limits $0°$ and $90°$
+there is an arc which is equal to its cosine; let us search it out in the following problem.
+
+\probl{I.}{To find the arc of a circle which is equal to its cosine.}
+
+\solu{Solution.}
+
+Let $s$ be the required arc; we shall have $s=\cos s$; from this equation the value of $s$ can hardly be found more conveniently than by
+the rule called \textit{of false position}. For this, however, one must already know the value of $s$ nearly, which may be reached by a
+slight conjecture; but if this is not plain, three or more values are substituted for $s$, and the cosine is likewise brought back to the
+same unit. Let us put $s=30°$, and bring this arc back to parts of the radius by the rule given above:\note{In these tables $\log$ is the
+common logarithm, the logarithms of the arcs and of the sines and cosines being increased by 10 in the characteristic, as in the tables.}
+\[\begin{array}{r@{\;}l}
+\log30&=1.4771213\\
+\text{subtract}&\phantom{{}={}}1.7581226\\\cline{2-2}
+\log\textit{arc}\,30°&\phantom{{}={}}9.7189987\\
+&\text{but}\\
+\log\cos30°&=9.9375306
+\end{array}\]
+whence it is plain that the cosine of $30°$ is much greater than the arc, and so that the required arc is greater than $30°$. Let us
+suppose, then,
+
+\page[319]{307}\[\begin{array}{r@{\;}l}
+s&=40°;\\
+&\text{we shall have}\\
+\log40&=1.6020600\\
+\text{subtract}&\phantom{{}={}}1.7581226\\\cline{2-2}
+\log\textit{arc}\,40°&=9.8439374\\
+&\text{but}\\
+\log\cos40°&=9.8842540
+\end{array}\]
+hence it is understood that the required arc is somewhat greater than $40°$, and for this reason let us suppose $s=45°$; we shall have
+\[\begin{array}{r@{\;}l}
+\log45&=1.6532125\\
+\text{subtract}&\phantom{{}={}}1.7581226\\\cline{2-2}
+\log\textit{arc}\,45°&=9.8950899\\
+&\text{but}\\
+\log\cos45°&=9.8494850
+\end{array}\]
+The required angle, then, is contained between $40°$ and $45°$; and so it can be determined nearly from this. For on putting $s=40°$,
+\[\begin{array}{r@{\;}r@{}l}
+\text{the error is}&{}=+\,403166&;\\
+\multicolumn{3}{c}{\text{but on putting }s=45°,}\\
+\text{the error is}&{}=-\,456049&,\\\cline{2-2}
+\text{and the difference}&{}=\phantom{+\,}859215&.
+\end{array}\]
+Let it be done, then: as 859215 to 403166, so the difference of the hypotheses, $5°$, to the excess of the required arc over $40°$; whence
+the required arc becomes greater than $42°$; for those limits are too far apart for us to be able to determine it more exactly. Let us take,
+then, nearer limits:
+
+\page[320]{308}\[\begin{array}{r@{\;}r|r|}
+&s=42°\phantom{000}&s=43°\phantom{00}\\
+\log s=&1.6232493&1.6334685\\
+\text{subtract}&1.7581226&1.7581226\\\hline
+\log s=&9.8651267&9.8753459\\
+&\text{and}\phantom{00}&\text{and}\phantom{00}\\
+\log\cos s=&9.8710735&9.8641275\\\hline
++&59468&-\,112184\\
+&112184&\multicolumn{1}{r}{}\\\cline{2-2}
+\multicolumn{1}{r}{}&\multicolumn{2}{l}{\phantom{1.}171652:59468=1°:20'\,47''.}
+\end{array}\]
+We have obtained, then, the narrowest limits, $42°\,20'$ and $42°\,21'$, within which the true value of $s$ is contained. Let us bring
+these angles back to minutes:
+\[\begin{array}{r@{\;}r|r|}
+&s=2540'&s=2541'\\
+\log s=&3.4048337&3.4050047\\
+\text{subtract}&3.5362739&3.5362739\\\hline
+\log s=&9.8685598&9.8687308\\
+\log\cos s=&9.8687851&9.8686700\\\hline
++&2253&-\phantom{0000}608\\
+&608&\multicolumn{1}{r}{}\\\cline{2-2}
+\multicolumn{1}{r}{}&\multicolumn{2}{l}{\phantom{1.68}2861:2253=1':47''\,14'''}
+\end{array}\]
+\note{Printed $2140'$; $2540'=42°\,20'$, to which the logarithm belongs.}Hence we conclude that the required arc, which is equal to its
+cosine, is $=42°\,20'\,47''\,14'''$, and its cosine, or the length itself, will be $=0.7390847$.\note{The root is 0.7390851, the angle
+$42°\,20'\,47''\,15'''$: the angle is as good as its logarithms allow, the number is wrong in the last figure.} Q.E.I.
+
+532. The sector of a circle $ACB$ is cut by the chord $AB$ into two parts,\marg{XXVIII}{112} the segment $AEB$ and the triangle $ACB$, of
+which the former is less than the latter if the angle $ACB$ is small, but greater if the angle $ACB$ is very obtuse. There will be a case,
+then, in which the sector $ACB$ is cut by the chord $AB$ into two equal parts; whence is born
+
+\figureplace{Tab.~XXVIII, Fig.~112: a sector $ACB$ with the chord $AB$ and the radius $CE$ which bisects it in $F$}
+\probl{II.}{To find the sector of a circle {\upshape ACB} which is cut by the chord {\upshape AB} into two equal parts, so that the
+triangle {\upshape ACB} is equal to the segment {\upshape AEB}.}
+
+\page[321]{309}\solu{Solution.}
+
+Having put the radius $AC=1$, let the required arc be $AEB=2s$, so that its half is $AE=BE=s$; drawing, then, the radius $CE$, we shall have
+$AF=\sin s$ and $CF=\cos s$; whence the triangle $ACB=\sin s\cos s=\dfrac12\sin2s$; and the sector $ACB$ itself is $=s$, which, since it must
+be equal to twice the triangle, gives $s=\sin2s$; and so an arc must be sought which is equal to the sine of the double arc. First, indeed,
+it is plain that the angle $ACB$ is greater than a right angle, and so $s$ exceeds $45°$; whence let us make the following hypotheses:
+\[\begin{array}{r@{\;}r|r||r}
+&s=50°\phantom{00}&s=55°\phantom{00}&s=54°\phantom{00}\\
+\log s=&1.6989700&1.7403627&1.7323938\\
+\text{subtract}&1.7581226&1.7581226&1.7581226\\\cline{2-4}
+&9.9408474&9.9822401&9.9742712\\
+\log\sin2s=&9.9933515&9.9729858&9.9782063\\\cline{2-4}
++&525041&-\phantom{00}92543&+\phantom{00}39351\\
+&92543&\multicolumn{2}{r}{}\\\cline{2-2}
+\multicolumn{1}{r}{}&\multicolumn{3}{l}{\phantom{1.}617584:525041=5°:4°\,15'}
+\end{array}\]
+We shall have, then, nearly $s=54°\,15'$; whence let us add to the hypotheses above $s=54°$, and from the errors it will be concluded that
+$s=54°\,17'\,54''$, a value which does not differ from the true one by a whole minute; let us make, then, the following positions,
+differing only by a minute:
+\[\begin{array}{r@{\;}r|r@{\;}r||r@{\;}r}
+s=&54°\,17'&s=&54°\,18'&s=&54°\,19'\\
+&\text{or}\phantom{00}&&\text{or}\phantom{00}&&\text{or}\phantom{00}\\
+s=&3257'&s=&3258'&s=&3259'\\
+&\text{and}\phantom{00}&&\text{and}\phantom{00}&&\text{and}\phantom{00}\\
+2s=&108°\,34'&2s=&108°\,36'&2s=&108°\,38'\\
+\textit{compl.}=&71°\,26'&\textit{compl.}=&71°\,24'&\textit{compl.}=&71°\,22'\\
+\log s=&3.5128178&&3.5129511&&3.5130844\\
+\text{subtract}&3.5362739&&3.5362739&&3.5362739\\\hline
+\log s=&9.9765439&&9.9766772&&9.9768105\\
+\log\sin2s=&9.9767872&&9.9767022&&9.9766171\\\hline
++&2433&+&250&-&1934\\
+\multicolumn{2}{r}{}&\multicolumn{1}{r}{}&\multicolumn{1}{r}{1934}&&\\\cline{4-4}
+\multicolumn{2}{r}{}&\multicolumn{1}{r}{}&\multicolumn{1}{r}{2184}&&
+\end{array}\]
+\begin{center}let it be done, then: $2184:250=1':6''\,52'''$\end{center}
+
+\page[322]{310}Hence we shall have $s=54°\,18'\,6''\,52'''$. If we wish to determine this angle more accurately, larger tables must be
+used; whence let us make the following hypotheses, differing by $10''$:
+\[\begin{array}{r@{\;}r|r@{\;}r}
+s=&54°\,18'\,0''&s=&54°\,18'\,10''\\
+&\text{or}\phantom{000}&&\text{or}\phantom{000}\\
+s=&195480''&s=&195490''\\
+2s=&108°\,36'\,0''&2s=&108°\,36'\,20''\\
+\textit{compl.}=&71°\,24'\,0''&\textit{compl.}=&71°\,23'\,40''\\
+\log s=&5.2911023304&&5.2911245466\\
+\text{subtract}&5.3144251332&&5.3144251332\\\hline
+&9.9766771972&&9.9766994134\\
+\log\sin2s=&9.9767022291&&9.9766880552\\\hline
++&250319&-&113582\\
+&\multicolumn{1}{r}{113582}&&\\\cline{2-2}
+\multicolumn{1}{r}{}&\multicolumn{3}{l}{\phantom{9.97}363901:250319=10'':6''\,52'''\,43''''\,33'''''.}
+\end{array}\]
+\begin{gather*}
+\text{We shall have, then, }s=54°\,18'\,6''\,52'''\,43''''\,33''''';\\
+\text{and so the angle }ACB=108°\,36'\,13''\,45'''\,27''''\,6''''',\\
+\text{and its complement }=71\;23\;46\;14\;32\;54,\\
+\text{the logarithm of whose sine, or}\\
+\log\sin2s=9.9766924791,\\
+\text{and the sine itself}\\
+=0.9477470.\\
+\text{Next we shall have}\\
+\sin s=AF=BF=0.8121029,\\
+\text{and so its double, or}\\
+\text{the chord }AB=1.6242058.\\
+\text{And besides we shall have}\\
+\text{the cosine }CF=0.5835143.
+\end{gather*}
+And thus\note{Printed $CF=0.5335143$, the 8 set as a 3. Also $\sin s=0.8121030$ and the chord $1.6242060$, so that these two are wrong in
+the last figure.} the required sector can be constructed very nearly. Q.E.I.
+
+533. In a similar way the sine can be determined by which the quadrant of a circle is cut into two equal parts.
+
+\probl{III.\marg{XXVIII}{113}}{In the quadrant of a circle {\upshape ACB} to apply a sine {\upshape DE} which bisects the area of the
+quadrant into two equal parts.}
+
+\figureplace{Tab.~XXVIII, Fig.~113: a quadrant $ACB$ with the sine $DE$}
+\page[323]{311}\solu{Solution.}
+
+Let the arc be $AE=s$; we shall have $BE=\dfrac\pi2-s$, since $AEB=\dfrac\pi2$; and the area of the quadrant is $=\dfrac14\pi$. Now the area
+of the sector $ACE$ is $=\dfrac12s$; the triangle $CDE=\dfrac12\sin s\cos s$, subtracted from it, will leave the space
+$ADE=\dfrac12s-\dfrac12\sin s\cos s$, whose double must give the quadrant: from which we shall have $\dfrac14\pi=s-\dfrac12\sin2s$;
+therefore $s-\dfrac14\pi=\dfrac12\sin2s$. Put the arc $s-\dfrac14\pi=s-45°=u$; we shall have $2s=90°+2u$; and so it must be that
+$u=\dfrac12\cos2u$, and $2u=\cos2u$. Since, then, an arc is required which is equal to its cosine, and we have found it in the first
+problem, we shall have $2u=42°\,20'\,47''\,14'''$ and $u=21°\,10'\,23''\,37'''$. Therefore the arc will be $AE=s=66°\,10'\,23''\,37'''$, and
+the arc $BE=23°\,49'\,36''\,23'''$. Hence the part of the radius will be $CD=0.4039718$, and $AD=0.5960281$, and the sine
+$DE=0.9147711$.\note{With the angle given, $CD=0.4039728$, $AD=0.5960272$ and $DE=0.9147710$.} In this way, then, by which the quadrant of
+the circle is bisected, the whole circle will be cut into 8 equal parts. Q.E.F.
+
+534. Just as every straight line drawn through the centre cuts the circle in two, so from any point of the periphery straight lines can
+be drawn out which cut the circle into three or more equal parts. Let us inquire into the quadrisection, and resolve it.
+
+\probl{IV.\marg{XXVIII}{114}}{A semicircle {\upshape AEDB} being proposed, to draw out from the point {\upshape A} a chord
+{\upshape AD} which cuts the area of the semicircle into two equal parts.}
+
+\figureplace{Tab.~XXVIII, Fig.~114: a semicircle on the diameter $AB$ with the chord $AD$, the radius $CD$ and the perpendicular $DE$}
+\solu{Solution.}
+
+Let the required arc be $AD=s$; drawing the radius $CD$, \page[324]{312}the area of the sector $ACD$ will be $=\dfrac12s$; from it take away
+the triangle $ACD=\dfrac12AC\cdot DE=\dfrac12\sin s$, and there will remain the segment $AD=\dfrac12s-\dfrac12\sin s$, which must be equal
+to the half of the semicircle $ADB$; but the area of the semicircle is $=\dfrac12\pi$; whence we shall have $s-\sin s=\dfrac12\pi=90°$, and
+so $s-90°=\sin s$. Put $s-90°=u$; we shall have $\sin s=\cos u$, and for this reason $u=\cos u$. By the first problem, then, we shall have
+$u=42°\,20'\,47''\,14'''$; and hence $s={}$the angle $ACD=132°\,20'\,47''\,14'''$, and the angle $BCD=47°\,39'\,12''\,46'''$. And the chord
+$AD$ itself will be $=1.8295422$.\note{More exactly 1.8295420.} Q.E.F.
+
+535. Thus, then, a segment is cut off in a circle whose area is the fourth part of the whole circle; and the segment equal to the half of
+the circle is the semicircle itself, and its chord the diameter. In a similar way a segment can be found which is a third of the whole
+circle; let us search it out in the following problem.
+
+\probl{V.\marg{XXIX}{115}}{From the point {\upshape A} of the periphery to draw out two chords {\upshape AB}, {\upshape AC}, by which
+the area of the circle is divided into three equal parts.}
+
+\figureplace{Tab.~XXIX, Fig.~115: a circle with two equal chords $AB$, $AC$}
+\solu{Solution.}
+
+Having put the radius of the circle $=1$, and the half periphery $=\pi$, let the arc $AB$ or $AC$ be $=s$; the area of the segment $AEB$ or
+$AFC$ will be $=\dfrac12s-\dfrac12\sin s$; but the area of the circle is $=\pi$; whence, since the area of the segment $AEB$ must be a
+third of the circle, we get $\dfrac12s-\dfrac12\sin s=\dfrac\pi3=60°$, or $s-\sin s=120°$, and so $s-120°=\sin s$. Let $s-120°=u$; we
+shall have $u=\sin(u+120°)=\sin(60°-u)$. \page[325]{313}An arc $u$, then, must be sought which is equal to the sine of the angle $60°-u$.
+$u$, then, will be less than $60°$; to find this arc let us make the following positions:
+\[\begin{array}{r@{\;}r|r@{\;}r|r@{\;}r}
+u=&20°\phantom{00}&u=&30°\phantom{00}&u=&40°\phantom{00}\\
+60-u=&40°\phantom{00}&60-u=&30°\phantom{00}&60-u=&20°\phantom{00}\\
+\log u=&1.3010300&&1.4771213&&1.6020600\\
+\text{subtract}&1.7581226&&1.7581226&&1.7581226\\\hline
+\log u=&9.5429074&&9.7189987&&9.8439374\\
+\log\sin(60-u)=&9.8080675&&9.6989700&&9.5340517\\\hline
++&2651601&-&200287&-&3098857
+\end{array}\]
+It is plain, then, that the angle $u$ is somewhat less than $30°$, and, after working out the calculation, it must be greater than $29°$;
+let, then, $u=29°$:
+\[\begin{array}{r@{\;}r@{}l}
+60-u=&31°\phantom{00}&\\
+\log u=&1.4623980&\\
+\text{subtract}&1.7581226&\\\cline{2-2}
+\log u=&9.7042754&\\
+\log\sin(60-u)=&9.7118393&\\\cline{2-2}
++&75639&\\
+-&200287&\\\cline{2-2}
+&275926&{}:75639=1°:16'\,26''.
+\end{array}\]
+The angle, then, would be $u=29°\,16'\,26''$; to find it more accurately, let us make these hypotheses, differing by only one minute:
+\[\begin{array}{r@{\;}r|r@{\;}r}
+u=&29°\,16'&u=&29°\,17'\\
+&\text{or}\phantom{00}&&\text{or}\phantom{00}\\
+u=&1756'&u=&1757'\\
+60-u=&30°\,44'&60-u=&30°\,43'\\
+\log u=&3.2445245&&3.2447718\\
+\text{subtract}&3.5362739&&3.5362739\\\hline
+\log u=&9.7082506&&9.7084979\\
+\log\sin(60-u)=&9.7084575&&9.7082450\\\hline
++&2069&-&2529\\
+&\multicolumn{1}{r}{2529}&&\\\cline{2-2}
+&\multicolumn{3}{l}{\phantom{9.70}4598:2069=1':27''\,0'''.}
+\end{array}\]
+\begin{center}We shall have, then, truly $u=29°\,16'\,27''\,0'''$,\\and hence\end{center}
+
+\page[326]{314}\begin{gather*}
+\text{the arc }s=AEB=149°\,16'\,27''\,0'''=AFC;\\
+\text{whence results}\\
+\text{the arc }BC=61°\,27'\,6''\,0''',\\
+\text{and}\\
+\text{the chord }AB=AC=1.9285340\text{ itself.\quad Q.E.F.}
+\end{gather*}
+
+536. To these problems, in which some arc is sought equal to a given sine or cosine, let us join the following, in which indeed the same
+business is proposed, but a greater difficulty occurs.
+
+\probl{VI.\marg{XXIX}{116}}{In the semicircle {\upshape AEB} to cut off the arc {\upshape AE} such that, its sine {\upshape ED} being
+drawn, the arc {\upshape AE} is equal to the sum of the straight lines {\upshape AD${}+{}$DE}.}
+
+\figureplace{Tab.~XXIX, Fig.~116: a semicircle on the diameter $AB$ with the sine $ED$}
+\solu{Solution.}
+
+Since it is at once plain that this arc is greater than a quadrant, let us seek its complement $BE$, and call the arc $BE=s$, so that the
+arc $AE=180°-s$; and since $AC=1$, $CD=\cos s$, $DE=\sin s$, we shall have $180°-s=1+\cos s+\sin s$. But $\sin s=2\sin\dfrac12s\cos\dfrac12s$
+and $1+\cos s=2\cos\dfrac12s\cos\dfrac12s$; whence we get $180°-s=2\cos\dfrac12s\Bigl(\sin\dfrac12s+\cos\dfrac12s\Bigr)$. But
+$\cos\Bigl(45°-\dfrac12s\Bigr)=\dfrac1{\sqrt2}\cos\dfrac12s+\dfrac1{\sqrt2}\sin\dfrac12s$; therefore
+$\sin\dfrac12s+\cos\dfrac12s=\sqrt2\cos\Bigl(45°-\dfrac12s\Bigr)$; whence we shall have
+$180°-s=2\sqrt2\cos\dfrac12s\cdot\cos\Bigl(45°-\dfrac12s\Bigr)$. This reduction made, let us make the following positions:
+
+\page[327]{315}\[\begin{array}{r@{\;}r|r@{\;}r}
+\frac12s=&20°\phantom{00}&\frac12s=&21°\phantom{00}\\
+45°-\frac12s=&25°\phantom{00}&45°-\frac12s=&24°\phantom{00}\\
+180-s=&140°\phantom{00}&180-s=&138°\phantom{00}\\
+\log(180-s)=&2.1461280&&2.1398791\\
+\text{subtract}&1.7581226&&1.7581226\\\hline
+\log(180-s)=&0.3880054&&0.3817565\\\hline
+\log\cos\frac12s=&9.9729858&&9.9701517\\
+\log\cos(45°-\frac12s)=&9.9572757&&9.9607302\\
+\log2\sqrt2=&0.4515450&&0.4515450\\\hline
+&0.3818065&&0.3824269\\\hline
+\text{error}\quad+&61989&-&6704\\
+&\multicolumn{1}{r}{6704}&&\\\cline{2-2}
+&\multicolumn{3}{l}{\phantom{0.3}68693:61989=1°:54'}
+\end{array}\]
+Hence $\dfrac12s$ is contained within the limits $20°\,54'$ and $20°\,55'$, and so let the following hypotheses be made:
+\[\begin{array}{r@{\;}r|r@{\;}r}
+\frac12s=&20°\,54'&\frac12s=&20°\,55'\\
+45°-\frac12s=&24°\,\phantom{0}6'&45-\frac12s=&24°\,\phantom{0}5'\\
+s=&41°\,48'&s=&41°\,50'\\
+180-s=&138°\,12'&180-s=&138°\,10'\\
+&\text{or}\phantom{00}&&\text{or}\phantom{00}\\
+180-s=&8292'&180-s=&8290'\\
+\log(180-s)=&3.9186593&&3.9185545\\
+\text{subtract}&3.5362739&&3.5362739\\\hline
+&0.3823854&&0.3822806\\\hline
+\log\cos\frac12s=&9.9704419&&9.9703937\\
+\log\cos(45-\frac12s)=&9.9603919&&9.9604484\\
+\log2\sqrt2=&0.4515450&&0.4515450\\\hline
+&0.3823788&&0.3823871\\\hline
+\text{error}\quad+&66&-&1065\\
+&\multicolumn{1}{r}{1065}&&\\\cline{2-2}
+&\multicolumn{3}{l}{\phantom{0.38}1131:66=1':3''\,30'''.}
+\end{array}\]
+
+\page[328]{316}\begin{gather*}
+\text{For this reason we shall have }\tfrac12s=20°\,54'\,3''\,30''',\\
+\text{thence}\\
+s=41°\,48'\,7''\,0'''=BE,\\
+\text{and so the required arc}\\
+AE=138°\,11'\,53''\,0'''.\\
+\text{And the line}\\
+DE=0.6665578\text{, and }AD=1.7454535.\quad\text{Q.E.F.}
+\end{gather*}
+
+537. Let us now compare arcs with their tangents; and since in the first quadrant the tangents are greater than the
+arcs,\note{Printed « minores », less; the tangent is greater than the arc, as § 539 says.} let us seek the arc which is equal to the half of
+its tangent; by which will be solved
+
+\probl{VII.\marg{XXIX}{117}}{To cut off the sector {\upshape ACD} which is the half of the triangle {\upshape ACE} comprised by the radius
+{\upshape AC}, the tangent {\upshape AE} and the secant {\upshape CE}.}
+
+\figureplace{Tab.~XXIX, Fig.~117: an arc $AD$ with centre $C$, its tangent $AE$ and the secant $CDE$}
+\solu{Solution.}
+
+Having put the arc $AD=s$, the sector $ACD$ will be $=\dfrac12s$, and the triangle $ACE=\dfrac12\tan s$; whence it must be that
+$\dfrac12\tan s=s$, or $2s=\tan s$. Let us make, then, these hypotheses:
+\[\begin{array}{r@{\;}r|r||r|r}
+&s=60°\phantom{00}&s=70°\phantom{00}&s=66°\phantom{00}&s=67°\phantom{00}\\
+\log2s=&2.0791812&2.1461280&2.1205739&2.1271048\\
+&1.7581226&1.7581226&1.7581226&1.7581226\\\cline{2-5}
+\log2s=&0.3210586&0.3880054&0.3624513&0.3689822\\
+\log\tan s=&0.2385606&0.4389341&0.3514169&0.3721481\\\cline{2-5}
+&+\,824980&-\,509287&+\,110344&-\,31659
+\end{array}\]
+Hence narrower limits of $s$ are found, $66°\,46'$ and $66°\,47'$; therefore let
+
+\page[329]{317}\[\begin{array}{r@{\;}r|r@{\;}r}
+s=&66°\,46'&s=&66°\,47'\\
+&\text{or}\phantom{00}&&\text{or}\phantom{00}\\
+s=&4006'&s=&4007'\\
+2s=&8012'&2s=&8014'\\
+\log2s=&3.9037409&&3.9038493\\
+&3.5362739&&3.5362739\\\hline
+\log2s=&0.3674670&&0.3675754\\
+\log\tan s=&0.3672499&&0.3675985\\\hline
+\text{error}\quad+&2171&-&231\\
+&\multicolumn{1}{r}{231}&&\\\cline{2-2}
+&\multicolumn{3}{l}{\phantom{0.36}2402:2171=1':54''\,14'''.}
+\end{array}\]
+\begin{gather*}
+\text{whence we shall have}\\
+\text{the arc }s=AD=66°\,46'\,54''\,14''',\\
+\text{and hence}\\
+\text{the tangent }AE=2.3311220.\quad\text{Q.E.F.}
+\end{gather*}
+
+538. Now let the following be proposed.
+
+\probl{VIII.\marg{XXIX}{118}}{The quadrant of a circle {\upshape ACB} being proposed, to find the arc {\upshape AE} which is equal to its
+chord {\upshape AE} produced up to the meeting point {\upshape F}.}
+
+\figureplace{Tab.~XXIX, Fig.~118: a quadrant $ACB$ with the chord $AE$ produced to $F$ on the radius $CB$ produced, and the perpendicular $ED$}
+\solu{Solution.}
+
+Let the arc be $AE=s$; its chord will be $AE=2\sin\dfrac12s$, and the versed sine $AD=1-\cos s=2\sin\dfrac12s\sin\dfrac12s$; whence the
+similar triangles $ADE$, $ACF$ will give $2\sin\dfrac12s\sin\dfrac12s:2\sin\dfrac12s=1:s$, and so we shall have $s\sin\dfrac12s=1$. Let the
+following positions be made, then:
+
+\page[330]{318}\[\begin{array}{r@{\;}r|r|r|r}
+&s=70°\phantom{00}&s=80°\phantom{00}&s=84°\phantom{00}&s=85°\phantom{00}\\
+\log s=&1.8450980&1.9030900&1.9242793&1.9294189\\
+\text{subtract}&1.7581226&1.7581226&1.7581226&1.7581226\\\cline{2-5}
+&0.0869754&0.1449674&0.1661567&0.1712963\\
+\log\sin\frac12s=&9.7585913&9.8080675&9.8255109&9.8296833\\\cline{2-5}
+&9.8455667&9.9530349&9.9916676&0.0009796\\
+\text{error}\;+&0.1544332&0.0469650&+\,83223&-\,9796
+\end{array}\]
+\begin{center}Whence $s$ is contained within the limits $84°\,53'$ and $84°\,54'$.\\Let, then,\end{center}
+\[\begin{array}{r@{\;}r|r@{\;}r}
+s=&84°\,53'&s=&84°\,54'\\
+&\text{or}\phantom{00}&&\text{or}\phantom{00}\\
+s=&5093'&s=&5094'\\
+\frac12s=&42°\,26\frac12'&\frac12s=&42°\,27'\\
+\log s=&3.7069737&&3.7070589\\
+\text{subtract}&3.5362739&&3.5362739\\\hline
+&0.1706998&&0.1707850\\
+\log\sin\frac12s=&9.8292003&&9.8292694\\\hline
+&9.9999001&&0.0000544\\
+\text{error}\quad+&998&-&544
+\end{array}\]
+\begin{gather*}
+\text{And hence arises}\\
+\text{the arc }s=AE=84°\,53'\,38''\,51''',\\
+\text{and}\\
+\text{the arc }BE=5°\,6'\,21''\,9'''.\quad\text{Q.E.I.}
+\end{gather*}
+\note{Printed $BE=50°\,6'\,21''\,9'''$; it is the complement of $AE$ to $90°$. In the second table the print has 0.9999001 for 9.9999001.
+For $84°$ the error should be 83324 ($=10-9.9916676$); the other errors of the first table are given one unit too small in the last place at
+$70°$ and $80°$, and that of $84°\,53'$ likewise (999).}
+
+539. Although in the first quadrant all arcs are less than their tangents, yet in the following quadrants there are arcs of such a kind as
+are equal to their tangents; let us search them out in the following problem by a method drawn from series.
+
+\probl{IX.}{To find all the arcs which are equal to their tangents.}
+
+\solu{Solution.}
+
+The first arc endowed with this property is infinitely small. \page[331]{319}Then in the second quadrant, because the tangents are negative
+here, there is no arc of this kind; but in the third quadrant there will be one, somewhat less than $270°$; further there will be arcs of
+this kind in the fifth, the seventh, $\cdots$. Let the fourth part of the periphery be put $=q$, and let the required arcs be contained in
+this form, $(2n+1)q-s$, so that $(2n+1)q-s=\cot s=\dfrac1{\tan s}$. Let $\tan s=x$; we shall have
+$s=x-\dfrac13x^3+\dfrac15x^5-\dfrac17x^7+\cdots$, and so $(2n+1)q=\dfrac1x+x-\dfrac13x^3+\dfrac15x^5-\dfrac17x^7+\cdots$. But it is plain
+that, since $s$ is an arc the smaller, the greater the number $n$, $x$ will be a very small quantity, and so very nearly
+$x=\dfrac1{(2n+1)q}$, or $\dfrac1x=(2n+1)q$; but more nearly there is found
+\begin{align*}
+\frac1x=(2n+1)q-s={}&(2n+1)q-\frac1{(2n+1)q}-\frac2{3(2n+1)^3q^3}-{}\\
+&\frac{13}{15(2n+1)^5q^5}-\frac{146}{105(2n+1)^7q^7}-\frac{2343}{945(2n+1)^9q^9}-\cdots.
+\end{align*}
+Since, then, $q=\dfrac\pi2=1.5707963267948$, the required arc will be
+\begin{multline*}
+=(2n+1)\,1.57079632679-\frac1{2n+1}\,0.63661977-{}\\
+\frac{0.17200817}{(2n+1)^3}-\frac{0.09062596}{(2n+1)^5}-\frac{0.05892834}{(2n+1)^7}-\frac{0.04258543}{(2n+1)^9}-\cdots.
+\end{multline*}
+Or,\note{From the fractions given above the last three coefficients are 0.09062598, 0.05892837 and 0.04258548 (and 0.17200818 the one
+before them).} if these terms, which are expressed in parts of the radius, are reduced to the measure of arcs, the required arc, considered
+in general, will be
+\[=(2n+1)90°-\frac{131313''}{2n+1}-\frac{35479''}{(2n+1)^3}-\frac{18692''}{(2n+1)^5}-\frac{12155''}{(2n+1)^7}-\frac{8784''}{(2n+1)^9}.\]
+The arcs,\note{The first number should be $131312''$ (131312.25), the third $18693''$ (18692.95).} then, satisfying the question are in
+order:
+
+\page[332]{320}\[\begin{array}{rr@{\;}r@{\;}r}
+\text{I.}&1\cdot90°&-&90°\phantom{\,32'\,48''}\\
+\text{II.}&3\cdot90°&-&12°\,32'\,48''\\
+\text{III.}&5\cdot90°&-&7\;22\;32\phantom{''}\\
+\text{IV.}&7\cdot90°&-&5\;14\;22\phantom{''}\\
+\text{V.}&9\cdot90°&-&4\;\phantom{0}3\;59\phantom{''}\\
+\text{VI.}&11\cdot90°&-&3\;19\;24\phantom{''}\\
+\text{VII.}&13\cdot90°&-&2\;48\;37\phantom{''}\\
+\text{VIII.}&15\cdot90°&-&2\;26\;\phantom{0}5\phantom{''}\\
+\text{IX.}&17\cdot90°&-&2\;\phantom{0}8\;51\phantom{''}\\
+\text{X.}&19\cdot90°&-&1\;55\;16\phantom{''}
+\end{array}\]
+\note{For the arc IV the calculation gives $5°\,14'\,23''$ (23.45 seconds); the other nine are right to the second.}
+
+540. I do not propose more questions of this kind, since the method of resolving them is clearly seen from these examples. For the rest,
+these problems have been devised chiefly to this end, that the nature of the circle, whose quadrature has so far been attempted in vain by
+all the methods in use, may be looked into more deeply. For if it had happened that in the solution of some problem either an arc
+commensurable with the whole circumference, or its sine or tangent constructible from the radius, had come out, then indeed some species of
+quadrature of the circle would be had. Namely,\marg{XXIX}{116} if in the solution of Problem VI the sine $DE$, which comes out
+$=0.6665578$, had been found $=0.6666666=\dfrac23$, an elegant property of the circle would certainly have become known, since the arc $AE$
+could be constructed equal to the straight line $AD+DE=1+\dfrac23+\sqrt{\dfrac59}$. But no reason is yet plain which proves such a
+quadrature of the circle to be impossible; and if one is given, no other way, besides this which we have opened in this chapter, seems more
+apt for searching it out.
+
+\begin{center}\textit{END OF THE SECOND BOOK.}\end{center}
+
+\end{document}

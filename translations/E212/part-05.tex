@@ -1,0 +1,1677 @@
+% Leonhard Euler, E212, « Institutiones calculi differentialis cum eius vsu in analysi finitorum ac doctrina serierum », Petropoli,
+% 1755: part 05, pp. 321–400 (second part, chap. II from the formulas closing § 33 to § 43; chap. III, §§ 44–69; chap. IV, §§ 70–101,
+% cut at the end of p. 400).
+% English translation in modern notation from transcripts/E212/part-05.tex, Claude Opus 5.5 (claude-opus-5-5), 2026-12-28,
+% not checked by a person.
+% Changes of notation, as in parts 01–04 (translations/E212/part-01.tex, part-03.tex, part-04.tex):
+%  - aa → a^2, xx → x^2 and the like; \surd → \sqrt (the macros \rt, \eS, \sqh are redefined); decimal comma → point; « &c. » →
+%    \cdots, and the macro \etc is redefined as \cdots.
+%  - ddy → d^2y (the macros \Tt, \Vt are redefined); dx^2, dx^3 are kept as printed; dx is set off from the letter before it.
+%  - Euler's summatory term « S. X » → S(X) (the macro \Sd is redefined as S without the point).
+%  - l x → \ln x where the logarithm is hyperbolic; where it is of any base or the common one of the tables (§§ 78–84, 94, 96, 99–100),
+%    → \log, with a note at § 78. sin, cos, tang, cot and the abbreviations sn, cs, tg → \sin, \cos, \tan, \cot (the macros \tang,
+%    \sn, \cs, \tg are redefined); sin u^2 (the square of sin u) → \sin^2 u; A sin, A cos, A tang, A cot → \arcsin, \arccos,
+%    \arctan, arccot. In § 100, « A. l sin x », the arc whose logarithm of the sine is x, is written A.\log\sin x. e and π stay.
+%  - The minutes, seconds &c. of the arcs, printed as small roman numerals, are kept as superscripts (macro \I).
+% Terms: as in parts 01–04; also « terminus summatorius » summatory term; « differentiae finitae » finite differences; « logarithmi
+% hyperbolici/tabulares/vulgares » hyperbolic/tabular/common logarithms; « characteristica », « mantissa » characteristic, mantissa;
+% « sinus totus » whole sine; « interpolatio » interpolation.
+% The misprints marked in the transcription are put right silently where obvious (words; letters and exponents in formulas, as on
+% pp. 323, 333, 336, 338, 340, 341, 344, 359, 366, 381, 389, 399, 400), with a note where not (p. 322 the sign of dq; p. 324 the
+% terms with q^4/p^5 and q^2; p. 338 the first and third lines of § 55; p. 349 x+1; p. 351 2n−2; pp. 371–373 the signs of the series
+% for log 11, a figure of the table and the sum log 101; p. 378 ω^2:cos^2 y; p. 379 the last sign; pp. 383–385 the signs of the series
+% for π/4 and the exponent 2^3; p. 387 cos^4 u; p. 390 « secund. »; pp. 394–397 the figure 2327 and ω cos x = 0.00011132; p. 397 1/6;
+% p. 399 2n cos x).
+% Euler's own slips, or those not to be told from the author's, are kept with a note: pp. 351–352 (§§ 64–65) the summatory term of an
+% even power determined only up to a constant; p. 376 (§ 82) the last four of the nineteen figures of 2^(2^24) (…737997 for
+% …738007), the product ω ln a ending in 398 for 401; p. 392 the sixth minutes 36 for 43; the last places of pp. 372–373 and of the
+% arc of p. 378.
+% The notes on the spelling and on the state of the scan are dropped.
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\enestrom{212}
+\worktitle{Foundations of the differential calculus, with its use in the analysis of finite quantities and in the doctrine of series}
+\source{Petropoli 1755, part 05}
+\pages{321}{400}
+\newcommand{\etc}{\cdots}
+\newcommand{\rt}[1]{\sqrt{#1}}
+\newcommand{\caput}[2]{\begin{center}{\Large #1}\\[4pt]{\large\itshape #2}\end{center}}
+\newcommand{\ith}[1]{\begin{center}\textit{#1}\end{center}}
+\newcommand{\tang}{\tan}
+\newcommand{\f}[2]{\dfrac{#1}{#2}}
+\newcommand{\eS}{e^{2\pi\sqrt x}}
+\newcommand{\exemp}[2]{\begin{center}\textsc{#1}\end{center}\textit{#2}\par}
+\newcommand{\w}{\omega}
+\newcommand{\I}[1]{^{\mathrm{#1}}}
+\newcommand{\T}[3]{\frac{#1\w^#2d^#2y}{#3dx^#2}}
+\newcommand{\Tt}[2]{\frac{#1\w^2d^2y}{#2dx^2}}
+\newcommand{\To}[1]{\frac{#1\w\,dy}{dx}}
+\newcommand{\Sd}{\mathrm S}
+\newcommand{\Sn}{\mathrm S}
+\newcommand{\h}{\tfrac12}
+\newcommand{\exx}[1]{\begin{center}\textsc{#1}\end{center}}
+\newcommand{\Dn}[1]{\ifcase#1\or1\or1\cdot2\or1\cdot2\cdot3\or1\cdot2\cdot3\cdot4\or1\cdot2\cdot3\cdot4\cdot5\fi}
+\newcommand{\V}[2]{\frac{#1d^#2y}{\Dn#2\,dx^#2}}
+\newcommand{\Vt}[1]{\frac{#1d^2y}{1\cdot2\,dx^2}}
+\newcommand{\Vo}[1]{\frac{#1dy}{1\,dx}}
+\newcommand{\Ra}{(a+2bx+cx^2)}
+\newcommand{\A}{\mathrm A}
+\newcommand{\m}{\mu}
+\newcommand{\n}{\nu}
+\newcommand{\ip}[1]{(1-x^2)^{\frac{#1}2}}
+\newcommand{\Lr}[2]{\frac{\w^#1(\ln a)^#1}{#2}}
+\newcommand{\q}[2]{\frac{1}{#1\cdot2^{#2}}}
+\newcommand{\qq}[3]{\frac{#1}{#2\cdot2^{#3}}}
+\newcommand{\sn}{\sin}
+\newcommand{\tg}{\tan}
+\newcommand{\cs}{\cos}
+\newcommand{\sqh}{\frac{\sqrt3}2}
+\newcommand{\s}{\tfrac16}
+\newcommand{\vq}{\tfrac1{24}}
+\newcommand{\dt}{\,\cdot\,}
+\raggedbottom\vfuzz=1pt
+\allowdisplaybreaks
+\emergencystretch=2.5em
+\translation
+\begin{document}
+\page[349]{321}
+\begin{gather*}
+\frac{\pi}{n\sin\frac mn\pi}=\\
+\frac1m+\frac1{n-m}-\frac1{n+m}-\frac1{2n-m}+\frac1{2n+m}+\frac1{3n-m}-\cdots\\
+\frac{\pi\cos\frac mn\pi}{n\sin\frac mn\pi}=\\
+\frac1m-\frac1{n-m}+\frac1{n+m}-\frac1{2n-m}+\frac1{2n+m}-\frac1{3n-m}+\cdots
+\end{gather*}
+Since, then, any numbers whatever may be taken for $m$ and $n$, let us set $n=1$ and $m=x$, so that we obtain series similar to the one
+we proposed in the preceding §; when this is done we shall have:
+\begin{gather*}
+\frac{\pi}{\sin\pi x}=\\
+\frac1x+\frac1{1-x}-\frac1{1+x}-\frac1{2-x}+\frac1{2+x}+\frac1{3-x}-\cdots\\
+\frac{\pi\cos\pi x}{\sin\pi x}=\\
+\frac1x-\frac1{1-x}+\frac1{1+x}-\frac1{2-x}+\frac1{2+x}-\frac1{3-x}+\cdots
+\end{gather*}
+By differentiations, therefore, the sums of any powers arising from these fractions can be exhibited.
+
+34. Let us consider the former series, and for brevity's sake let $\f{\pi}{\sin\pi x}=S$; let its higher differentials be taken, $dx$ being
+put constant; and we shall have \page[350]{322}
+\begin{align*}
+S&=\frac1x+\frac1{1-x}-\frac1{1+x}-\frac1{2-x}+\frac1{2+x}+\frac1{3-x}-\cdots\\
+\frac{-dS}{dx}&=\frac1{x^2}-\frac1{(1-x)^2}-\frac1{(1+x)^2}+\frac1{(2-x)^2}+\frac1{(2+x)^2}-\frac1{(3-x)^2}-\cdots\\
+\frac{d^2S}{2dx^2}&=\frac1{x^3}+\frac1{(1-x)^3}-\frac1{(1+x)^3}-\frac1{(2-x)^3}+\frac1{(2+x)^3}+\frac1{(3-x)^3}-\cdots\\
+\frac{-d^3S}{6dx^3}&=\frac1{x^4}-\frac1{(1-x)^4}-\frac1{(1+x)^4}+\frac1{(2-x)^4}+\frac1{(2+x)^4}-\frac1{(3-x)^4}-\cdots\\
+\frac{d^4S}{24dx^4}&=\frac1{x^5}+\frac1{(1-x)^5}-\frac1{(1+x)^5}-\frac1{(2-x)^5}+\frac1{(2+x)^5}+\frac1{(3-x)^5}-\cdots\\
+\frac{-d^5S}{120dx^5}&=\frac1{x^6}-\frac1{(1-x)^6}-\frac1{(1+x)^6}+\frac1{(2-x)^6}+\frac1{(2+x)^6}-\frac1{(3-x)^6}-\cdots\\
+&\qquad\cdots
+\end{align*}
+where it is to be noted that in the even powers the signs follow the same law, and likewise in the odd ones the same law of signs is
+observed. The sums of all these series, therefore, will be found from the differentials of the expression
+\[S=\frac{\pi}{\sin\pi x}.\]
+
+35. To express these differentials more simply, let us put $\sin\pi x=p$ and $\cos\pi x=q$; then $dp=\pi\,dx\cos\pi x=\pi q\,dx$, and
+$dq=-\pi p\,dx$.\note{The print has $dq=\pi p\,dx$; the sign is right in §~38, and the formulas that follow are right.} Since, then,
+\page[351]{323}
+\begin{align*}
+S&=\frac{\pi}p,\qquad\text{we shall have}\\
+\frac{-dS}{dx}&=\frac{\pi^2q}{p^2}\\
+\frac{d^2S}{dx^2}&=\frac{\pi^3(p^2+2q^2)}{p^3}=\frac{\pi^3(q^2+1)}{p^3}\quad\text{because}\quad p^2+q^2=1\\
+\frac{-d^3S}{dx^3}&=\pi^4\Bigl(\frac{5q}{p^2}+\frac{6q^3}{p^4}\Bigr)=\frac{\pi^4(q^3+5q)}{p^4}\\
+\frac{d^4S}{dx^4}&=\pi^5\Bigl(\frac{24q^4}{p^5}+\frac{28q^2}{p^3}+\frac5p\Bigr)\\
+&\qquad\text{or}=\frac{\pi^5(q^4+18q^2+5)}{p^5}\\
+\frac{-d^5S}{dx^5}&=\pi^6\Bigl(\frac{120q^5}{p^6}+\frac{180q^3}{p^4}+\frac{61q}{p^2}\Bigr)\\
+&\qquad\text{or}=\frac{\pi^6(q^5+58q^3+61q)}{p^6}\\
+\frac{d^6S}{dx^6}&=\pi^7\Bigl(\frac{720q^6}{p^7}+\frac{1320q^4}{p^5}+\frac{662q^2}{p^3}+\frac{61}p\Bigr)\\
+&\qquad\text{or}=\frac{\pi^7(q^6+179q^4+479q^2+61)}{p^7}\\
+\frac{-d^7S}{dx^7}&=\pi^8\Bigl(\frac{5040q^7}{p^8}+\frac{10920q^5}{p^6}+\frac{7266q^3}{p^4}+\frac{1385q}{p^2}\Bigr)\\
+&\qquad\text{or}=\frac{\pi^8}{p^8}(q^7+543q^5+3111q^3+1385q)\\
+\frac{d^8S}{dx^8}&=\pi^9\Bigl(\frac{40320q^8}{p^9}+\frac{100800q^6}{p^7}+\frac{83664q^4}{p^5}+\frac{24568q^2}{p^3}+\frac{1385}p\Bigr)\\
+&\qquad\cdots
+\end{align*}
+\page[352]{324}These expressions can easily be continued further, as far as one pleases; for if
+\[\pm\frac{d^nS}{dx^n}=\pi^{n+1}\Bigl(\frac{\alpha q^n}{p^{n+1}}+\frac{\beta q^{n-2}}{p^{n-1}}+\frac{\gamma q^{n-4}}{p^{n-3}}
++\frac{\delta q^{n-6}}{p^{n-5}}+\cdots\Bigr),\]
+the following differential, with the signs changed, will be:
+\begin{multline*}
+\mp\frac{d^{n+1}S}{dx^{n+1}}=\pi^{n+2}\Bigl(\frac{(n+1)\alpha q^{n+1}}{p^{n+2}}
+\begin{array}{@{}l@{}}{}+n\alpha\\{}+(n-1)\beta\end{array}\Bigr\}\frac{q^{n-1}}{p^n}\\
+\begin{array}{@{}l@{}}{}+(n-2)\beta\\{}+(n-3)\gamma\end{array}\Bigr\}\frac{q^{n-3}}{p^{n-2}}
+\begin{array}{@{}l@{}}{}+(n-4)\gamma\\{}+(n-5)\delta\end{array}\Bigr\}\frac{q^{n-5}}{p^{n-4}}\ \cdots\Bigr)
+\end{multline*}
+
+36. From these, therefore, the following sums of the series set out above in §~34 will be obtained:\note{In the term $83664q^4/p^5$ of
+the last line of p.~323 the print has $q^2$, and here $q$ without exponent; in the line before the last but one it has $p^6$ for $p^5$
+and $662q^4$ for $662q^2$. All are put right.}
+\begin{align*}
+S&=\pi\cdot\frac1p\\
+\frac{-dS}{dx}&=\frac{\pi^2}1\cdot\frac q{p^2}\\
+\frac{d^2S}{2dx^2}&=\frac{\pi^3}2\Bigl(\frac{2q^2}{p^3}+\frac1p\Bigr)\\
+\frac{-d^3S}{6dx^3}&=\frac{\pi^4}6\Bigl(\frac{6q^3}{p^4}+\frac{5q}{p^2}\Bigr)\\
+\frac{d^4S}{24dx^4}&=\frac{\pi^5}{24}\Bigl(\frac{24q^4}{p^5}+\frac{28q^2}{p^3}+\frac5p\Bigr)\\
+\frac{-d^5S}{120dx^5}&=\frac{\pi^6}{120}\Bigl(\frac{120q^5}{p^6}+\frac{180q^3}{p^4}+\frac{61q}{p^2}\Bigr)\\
+\frac{d^6S}{720dx^6}&=\frac{\pi^7}{720}\Bigl(\frac{720q^6}{p^7}+\frac{1320q^4}{p^5}+\frac{662q^2}{p^3}+\frac{61}p\Bigr)\\
+\frac{-d^7S}{5040dx^7}&=\frac{\pi^8}{5040}\Bigl(\frac{5040q^7}{p^8}+\frac{10920q^5}{p^6}+\frac{7266q^3}{p^4}+\frac{1385q}{p^2}\Bigr)\\
+\frac{d^8S}{40320dx^8}&=\frac{\pi^9}{40320}\Bigl(\frac{40320q^8}{p^9}+\frac{100800q^6}{p^7}+\frac{83664q^4}{p^5}+\frac{24568q^2}{p^3}
++\frac{1385}p\Bigr)\\
+&\qquad\cdots
+\end{align*}
+
+\page[353]{325}37. Let us treat in a similar way the other series found above:
+\[\frac{\pi\cos\pi x}{\sin\pi x}=\frac1x-\frac1{1-x}+\frac1{1+x}-\frac1{2-x}+\frac1{2+x}-\frac1{3-x}+\cdots\]
+and, putting for brevity's sake $\f{\pi\cos\pi x}{\sin\pi x}=T$, the following summations will arise:
+\begin{align*}
+T&=\frac1x-\frac1{1-x}+\frac1{1+x}-\frac1{2-x}+\frac1{2+x}-\cdots\\
+\frac{-dT}{dx}&=\frac1{x^2}+\frac1{(1-x)^2}+\frac1{(1+x)^2}+\frac1{(2-x)^2}+\frac1{(2+x)^2}+\cdots\\
+\frac{d^2T}{2dx^2}&=\frac1{x^3}-\frac1{(1-x)^3}+\frac1{(1+x)^3}-\frac1{(2-x)^3}+\frac1{(2+x)^3}-\cdots\\
+\frac{-d^3T}{6dx^3}&=\frac1{x^4}+\frac1{(1-x)^4}+\frac1{(1+x)^4}+\frac1{(2-x)^4}+\frac1{(2+x)^4}+\cdots\\
+\frac{d^4T}{24dx^4}&=\frac1{x^5}-\frac1{(1-x)^5}+\frac1{(1+x)^5}-\frac1{(2-x)^5}+\frac1{(2+x)^5}-\cdots\\
+\frac{-d^5T}{120dx^5}&=\frac1{x^6}+\frac1{(1-x)^6}+\frac1{(1+x)^6}+\frac1{(2-x)^6}+\frac1{(2+x)^6}+\cdots\\
+&\qquad\cdots
+\end{align*}
+where in the even powers all the terms are positive, but in the odd ones the signs $+$ and $-$ follow each other alternately.
+
+38. That the values of these differentials may become known, let us put as before $\sin\pi x=p$ and $\cos\pi x=q$, so that $p^2+q^2=1$;
+then $dp=\pi q\,dx$ and $dq=-\pi p\,dx$. \page[354]{326}Using these values we shall have:
+\begin{align*}
+T&=\pi\cdot\frac qp\\
+\frac{-dT}{dx}&=\pi^2\Bigl(\frac{q^2}{p^2}+1\Bigr)=\frac{\pi^2}{p^2}\\
+\frac{d^2T}{dx^2}&=\pi^3\Bigl(\frac{2q^3}{p^3}+\frac{2q}p\Bigr)=\frac{2\pi^3q}{p^3}\\
+\frac{-d^3T}{dx^3}&=\pi^4\Bigl(\frac{6q^4}{p^4}+\frac{8q^2}{p^2}+2\Bigr)=\pi^4\Bigl(\frac{6q^2}{p^4}+\frac2{p^2}\Bigr)\\
+\frac{d^4T}{dx^4}&=\pi^5\Bigl(\frac{24q^3}{p^5}+\frac{16q}{p^3}\Bigr)\\
+\frac{-d^5T}{dx^5}&=\pi^6\Bigl(\frac{120q^4}{p^6}+\frac{120q^2}{p^4}+\frac{16}{p^2}\Bigr)\\
+\frac{d^6T}{dx^6}&=\pi^7\Bigl(\frac{720q^5}{p^7}+\frac{960q^3}{p^5}+\frac{272q}{p^3}\Bigr)\\
+\frac{-d^7T}{dx^7}&=\pi^8\Bigl(\frac{5040q^6}{p^8}+\frac{8400q^4}{p^6}+\frac{3696q^2}{p^4}+\frac{272}{p^2}\Bigr)\\
+\frac{d^8T}{dx^8}&=\pi^9\Bigl(\frac{40320q^7}{p^9}+\frac{80640q^5}{p^7}+\frac{48384q^3}{p^5}+\frac{7936q}{p^3}\Bigr)\\
+&\qquad\cdots
+\end{align*}
+These formulas can easily be continued further, as far as one pleases. For if
+\[\pm\frac{d^nT}{dx^n}=\pi^{n+1}\Bigl(\frac{\alpha q^{n-1}}{p^{n+1}}+\frac{\beta q^{n-3}}{p^{n-1}}+\frac{\gamma q^{n-5}}{p^{n-3}}
++\frac{\delta q^{n-7}}{p^{n-5}}+\cdots\Bigr),\]
+the following expression will be:
+\[\mp\frac{d^{n+1}T}{dx^{n+1}}=\pi^{n+2}\Bigl(\frac{(n+1)\alpha q^n}{p^{n+2}}+\frac{(n-1)(\alpha+\beta)q^{n-2}}{p^n}
++\frac{(n-3)(\beta+\gamma)q^{n-4}}{p^{n-2}}+\cdots\Bigr)\]
+
+\page[355]{327}39. The series of powers given in §~37 will therefore have the following sums, $\sin\pi x=p$ and $\cos\pi x=q$ being put.
+\begin{align*}
+T&=\pi\cdot\frac qp\\
+\frac{-dT}{dx}&=\pi^2\,\frac1{p^2}\\
+\frac{d^2T}{2dx^2}&=\pi^3\cdot\frac q{p^3}\\
+\frac{-d^3T}{6dx^3}&=\pi^4\Bigl(\frac{q^2}{p^4}+\frac1{3p^2}\Bigr)\\
+\frac{d^4T}{24dx^4}&=\pi^5\Bigl(\frac{q^3}{p^5}+\frac{2q}{3p^3}\Bigr)\\
+\frac{-d^5T}{120dx^5}&=\pi^6\Bigl(\frac{q^4}{p^6}+\frac{3q^2}{3p^4}+\frac2{15p^2}\Bigr)\\
+\frac{d^6T}{720dx^6}&=\pi^7\Bigl(\frac{q^5}{p^7}+\frac{4q^3}{3p^5}+\frac{17q}{45p^3}\Bigr)\\
+\frac{-d^7T}{5040dx^7}&=\pi^8\Bigl(\frac{q^6}{p^8}+\frac{5q^4}{3p^6}+\frac{11q^2}{15p^4}+\frac{17}{315p^2}\Bigr)\\
+\frac{d^8T}{40320dx^8}&=\pi^9\Bigl(\frac{q^7}{p^9}+\frac{6q^5}{3p^7}+\frac{6q^3}{5p^5}+\frac{62q}{315p^3}\Bigr)\\
+&\qquad\cdots
+\end{align*}
+
+40. Besides these series we found in the introduction some others, from which new ones can be elicited by differentiations in a similar
+way. For we showed that:
+\begin{gather*}
+\frac1{2x}-\frac{\pi\sqrt x}{2x\tan\pi\sqrt x}=\\
+\frac1{1-x}+\frac1{4-x}+\frac1{9-x}+\frac1{16-x}+\frac1{25-x}+\cdots
+\end{gather*}
+\page[356]{328}Let us suppose the sum of this series to be $=S$, so that $S=\f1{2x}-\f{\pi}{2\sqrt x}\cdot\f{\cos\pi\sqrt x}{\sin\pi\sqrt x}$;
+we shall have
+\[\frac{dS}{dx}=-\frac1{2x^2}+\frac{\pi}{4x\sqrt x}\cdot\frac{\cos\pi\sqrt x}{\sin\pi\sqrt x}+\frac{\pi^2}{4x\sin^2\pi\sqrt x},\]
+which expression therefore furnishes the sum of this series:
+\[\frac1{(1-x)^2}+\frac1{(4-x)^2}+\frac1{(9-x)^2}+\frac1{(16-x)^2}+\frac1{(25-x)^2}+\cdots\]
+Then we also showed that:
+\begin{gather*}
+\frac{\pi}{2\sqrt x}\cdot\frac{\eS+1}{\eS-1}-\frac1{2x}=\\
+\frac1{1+x}+\frac1{4+x}+\frac1{9+x}+\frac1{16+x}+\cdots
+\end{gather*}
+If, then, this sum is put $=S$, we shall have:
+\[\frac{-dS}{dx}=\frac1{(1+x)^2}+\frac1{(4+x)^2}+\frac1{(9+x)^2}+\frac1{(16+x)^2}+\cdots\]
+But
+\[\frac{dS}{dx}=\frac{-\pi}{4x\sqrt x}\cdot\frac{\eS+1}{\eS-1}-\frac{\pi^2}x\cdot\frac{\eS}{(\eS-1)^2}+\frac1{2x^2}.\]
+Therefore the sum of this series will be:
+\[\frac{-dS}{dx}=\frac{\pi}{4x\sqrt x}\cdot\frac{\eS+1}{\eS-1}+\frac{\pi^2}x\cdot\frac{\eS}{(\eS-1)^2}-\frac1{2x^2}.\]
+And in a similar way, by further differentiations, the sums of the following powers will be found.
+
+41. If the value of some product composed of factors involving an indeterminate letter is known, \page[357]{329}innumerable summable
+series can be found from it by the same method. For let the value of this product
+\[(1+\alpha x)(1+\beta x)(1+\gamma x)(1+\delta x)(1+\varepsilon x)\ \cdots\]
+be $=S$, namely some function of $x$; then, taking logarithms, we shall have:
+\[\ln S=\ln(1+\alpha x)+\ln(1+\beta x)+\ln(1+\gamma x)+\ln(1+\delta x)+\cdots\]
+Let the differentials now be taken; when division by $dx$ has been made we shall have:
+\[\frac{dS}{S\,dx}=\frac{\alpha}{1+\alpha x}+\frac{\beta}{1+\beta x}+\frac{\gamma}{1+\gamma x}+\frac{\delta}{1+\delta x}+\cdots\]
+from whose further differentiation the sums of any powers of these fractions will be found, just as we have set out more fully in the
+preceding examples.
+
+42. Now we have exhibited in the introduction some expressions of this kind, to which let us accommodate this method. Namely, if $\pi$ is
+the arc of $180°$ of the circle whose radius is $=1$, we showed that:
+\begin{align*}
+\sin\frac{m\pi}{2n}&=\frac{m\pi}{2n}\cdot\frac{4n^2-m^2}{4n^2}\cdot\frac{16n^2-m^2}{16n^2}\cdot\frac{36n^2-m^2}{36n^2}\ \cdots\\
+\cos\frac{m\pi}{2n}&=\frac{n^2-m^2}{n^2}\cdot\frac{9n^2-m^2}{9n^2}\cdot\frac{25n^2-m^2}{25n^2}\cdot\frac{49n^2-m^2}{49n^2}\ \cdots
+\end{align*}
+Let us put $n=1$ and $m=2x$, so that
+\begin{align*}
+\sin\pi x&=\pi x\cdot\frac{1-x^2}1\cdot\frac{4-x^2}4\cdot\frac{9-x^2}9\cdot\frac{16-x^2}{16}\cdot\cdots\quad\text{or}\\
+\sin\pi x&=\pi x\cdot\frac{1-x}1\cdot\frac{1+x}1\cdot\frac{2-x}2\cdot\frac{2+x}2\cdot\frac{3-x}3\cdot\frac{3+x}3\cdot\frac{4-x}4\cdot\cdots
+\quad\text{and}
+\end{align*}
+\page[358]{330}
+\begin{align*}
+\cos\pi x&=\frac{1-4x^2}1\cdot\frac{9-4x^2}9\cdot\frac{25-4x^2}{25}\cdot\frac{49-4x^2}{49}\cdot\cdots\quad\text{or}\\
+\cos\pi x&=\frac{1-2x}1\cdot\frac{1+2x}1\cdot\frac{3-2x}3\cdot\frac{3+2x}3\cdot\frac{5-2x}5\cdot\frac{5+2x}5\cdot\cdots
+\end{align*}
+From these expressions, therefore, if logarithms are taken, we shall have:
+\begin{align*}
+\ln\sin\pi x&=\ln\pi x+\ln\frac{1-x}1+\ln\frac{1+x}1+\ln\frac{2-x}2+\ln\frac{2+x}2+\ln\frac{3-x}3+\cdots\\
+\ln\cos\pi x&=\ln\frac{1-2x}1+\ln\frac{1+2x}1+\ln\frac{3-2x}3+\ln\frac{3+2x}3+\ln\frac{5-2x}5+\cdots
+\end{align*}
+
+43. Let us now take the differentials of these logarithmic series, and, division by $dx$ being made everywhere, the former series will
+give:
+\[\frac{\pi\cos\pi x}{\sin\pi x}=\frac1x-\frac1{1-x}+\frac1{1+x}-\frac1{2-x}+\frac1{2+x}-\frac1{3-x}+\cdots\]
+which is the very series which we treated in §~37. But the other series will give:
+\[\frac{-\pi\sin\pi x}{\cos\pi x}=\frac{-2}{1-2x}+\frac2{1+2x}-\frac2{3-2x}+\frac2{3+2x}-\frac2{5-2x}+\cdots\]
+Let us put $2x=z$, so that $x=\f z2$, and let us divide by $-2$; we shall have:
+\[\frac{\pi\sin\frac12\pi z}{2\cos\frac12\pi z}=\frac1{1-z}-\frac1{1+z}+\frac1{3-z}-\frac1{3+z}+\frac1{5-z}-\cdots\]
+But since
+\[\sin\tfrac12\pi z=\sqrt{\frac{1-\cos\pi z}2}\quad\text{and}\quad\cos\tfrac12\pi z=\sqrt{\frac{1+\cos\pi z}2},\]
+we shall have:
+\[\frac{\pi\sqrt{1-\cos\pi z}}{\sqrt{1+\cos\pi z}}=\frac2{1-z}-\frac2{1+z}+\frac2{3-z}-\frac2{3+z}+\frac2{5-z}-\cdots\]
+\page[359]{331}or, writing $x$ in place of $z$, we shall have:
+\[\frac{\pi\sqrt{1-\cos\pi x}}{\sqrt{1+\cos\pi x}}=\frac2{1-x}-\frac2{1+x}+\frac2{3-x}-\frac2{3+x}+\frac2{5-x}-\cdots\]
+Let this series be added to the one first found:
+\[\frac{\pi\cos\pi x}{\sin\pi x}=\frac1x-\frac1{1-x}+\frac1{1+x}-\frac1{2-x}+\frac1{2+x}-\frac1{3-x}+\cdots\]
+And the sum of this series:
+\[\frac1x+\frac1{1-x}-\frac1{1+x}-\frac1{2-x}+\frac1{2+x}+\frac1{3-x}-\frac1{3+x}-\cdots\]
+will be found $=\f{\pi\sqrt{1-\cos\pi x}}{\sqrt{1+\cos\pi x}}+\f{\pi\cos\pi x}{\sin\pi x}$. But this fraction
+$\f{\sqrt{1-\cos\pi x}}{\sqrt{1+\cos\pi x}}$, if numerator and denominator are multiplied by $\sqrt{1-\cos\pi x}$, passes into
+$\f{1-\cos\pi x}{\sin\pi x}$. Wherefore the sum of the series will be $=\f{\pi}{\sin\pi x}$, which is the very one we had in §~34: hence
+we shall not pursue it further.
+
+\page[360]{332}\caput{CHAPTER III.}{ON THE FINDING OF FINITE DIFFERENCES.}
+
+\begin{center}44.\end{center}
+
+\noindent How the differentials of functions can easily be found from their finite differences, we set out more fully at the beginning,
+and indeed we derived the principle of differentials from this source. For if the differences, which had been assumed finite, vanish and
+go off into nothing, differentials arise; and because in this case several, and often innumerable, terms which make up the finite
+difference are rejected, differentials can be found much more easily, and expressed more conveniently and succinctly, than finite
+differences. Nor, therefore, does a way seem to lie open from here in the reverse direction, of ascending from differentials to finite
+differences. Nevertheless, in the way which we shall use here, all the finite differences of any function whatever can be defined from
+its differentials of all orders.
+
+45. Let $y$ be any function whatever of $x$; when $x+dx$ is put in place of $x$ it passes into $y+dy$; if $x+dx$ is again put in place of
+$x$, the value $y+dy$ will be increased by its differential $dy+d^2y$, and will become $=y+2dy+d^2y$; this value, therefore, will
+correspond to the value $x+2dx$ of $x$. In a similar way, if we suppose the quantity $x$ to be increased continually by its differential
+$dx$, so that it successively \page[361]{333}takes the values
+\[x+dx;\ x+2dx;\ x+3dx;\ x+4dx;\ \cdots,\]
+the corresponding values of $y$ will be those which this little table indicates:
+\[\begin{array}{r|l}
+\text{Values of}&\quad\text{Corresponding values of the function}\\
+x&y\\
+x+\phantom0dx&y+dy\\
+x+2dx&y+2dy+d^2y\\
+x+3dx&y+3dy+\phantom03d^2y+d^3y\\
+x+4dx&y+4dy+\phantom06d^2y+\phantom04d^3y+\phantom0d^4y\\
+x+5dx&y+5dy+10d^2y+10d^3y+\phantom05d^4y+d^5y\\
+x+6dx&y+6dy+15d^2y+20d^3y+15d^4y+6d^5y+d^6y\\
+\cdots\quad&\qquad\qquad\cdots
+\end{array}\]
+
+46. In general, therefore, if $x$ passes into $x+n\,dx$, the function $y$ will receive this form:
+\begin{multline*}
+y+\frac n1dy+\frac{n(n-1)}{1\cdot2}d^2y+\frac{n(n-1)(n-2)}{1\cdot2\cdot3}d^3y\\
++\frac{n(n-1)(n-2)(n-3)}{1\cdot2\cdot3\cdot4}d^4y+\cdots
+\end{multline*}
+in which expression, although any term is infinitely smaller than the preceding one, we have yet left out none, so that this formula
+might be made fit for the present business. For we shall set an infinitely great number for $n$, and since we have noted that it can
+happen that the product of an infinitely great quantity by an infinitely small one is equal to a finite quantity, the second term can
+certainly become \page[362]{334}homogeneous with the first, that is, $n\,dy$ can represent a finite quantity. And for the same reason the
+third term $\f{n(n-1)}{1\cdot2}d^2y$, although $d^2y$ is infinitely smaller than $dy$, yet, because the other factor $\f{n(n-1)}{1\cdot2}$ is
+infinitely greater than $n$, the third term too can express a finite quantity: and thus, $n$ being put an infinite number, it will be
+permitted to reject no term of that expression.
+
+47. But when $n$ is put an infinite number, if it is either increased or diminished by any finite number, the resulting number will have
+to $n$ a ratio of equality, and hence for the single factors $n-1$, $n-2$, $n-3$, $n-4$, $\cdots$, $n$ can be written everywhere. For since
+\[\frac{n(n-1)}{1\cdot2}d^2y=\tfrac12n^2\,d^2y-\tfrac12n\,d^2y,\]
+the former term $\frac12n^2\,d^2y$ will have to the latter $\frac12n\,d^2y$ the ratio of $n$ to $1$, and so the latter will vanish in
+respect of the former; in place of $\f{n(n-1)}{1\cdot2}$, therefore, $\frac12n^2$ can be written. In a similar way the coefficient of the
+fourth term, $\f{n(n-1)(n-2)}{1\cdot2\cdot3}$, can be contracted into $\f{n^3}6$, and likewise in the following ones the numbers by which $n$
+is diminished in the factors can be neglected. When this is done, the function $y$, if $x+n\,dx$ is put in place of $x$, the number $n$
+being infinite, will receive the following value: \page[363]{335}
+\[y+\frac{n\,dy}1+\frac{n^2\,d^2y}{1\cdot2}+\frac{n^3d^3y}{1\cdot2\cdot3}+\frac{n^4d^4y}{1\cdot2\cdot3\cdot4}
++\frac{n^5d^5y}{1\cdot2\cdot3\cdot4\cdot5}+\cdots\]
+
+48. Since, therefore, when $n$ is taken an infinitely great number, the product $n\,dx$ can express a finite quantity even if $dx$ is
+infinitely small, let us put $n\,dx=\omega$, so that $n=\f{\omega}{dx}$; then $n$ will certainly be an infinite number, since it is the
+quotient resulting from the division of the finite quantity $\omega$ by the infinitely small $dx$. And using this value in place of $n$,
+we shall recognize that if the variable quantity $x$ is increased by any finite quantity $\omega$, that is, if $x+\omega$ is put in place
+of $x$, then any function $y$ of it will pass into this form:
+\[y+\frac{\omega\,dy}{1\,dx}+\frac{\omega^2d^2y}{1\cdot2\,dx^2}+\frac{\omega^3d^3y}{1\cdot2\cdot3\,dx^3}
++\frac{\omega^4d^4y}{1\cdot2\cdot3\cdot4\,dx^4}+\cdots\]
+the single terms of which expression can be found by the continued differentiation of $y$. For since $y$ is a function of $x$, we have
+shown above that all these functions $\f{dy}{dx}$; $\f{d^2y}{dx^2}$; $\f{d^3y}{dx^3}$; $\cdots$ exhibit finite quantities.
+
+49. Since, therefore, while the variable quantity $x$ is assumed to be increased by the finite quantity $\omega$, any function $y$ of it is
+increased by its first difference, which we indicated above by $\Delta y$, $\omega$ being $=\Delta x$, the difference of $y$ can be found by
+continued differentiation; for we shall have: \page[364]{336}
+\[\Delta y=\frac{\omega\,dy}{dx}+\frac{\omega^2d^2y}{2dx^2}+\frac{\omega^3d^3y}{6dx^3}+\frac{\omega^4d^4y}{24dx^4}+\cdots\]
+or
+\[\Delta y=\frac{\Delta x}1\cdot\frac{dy}{dx}+\frac{\Delta x^2}2\cdot\frac{d^2y}{dx^2}+\frac{\Delta x^3}6\cdot\frac{d^3y}{dx^3}
++\frac{\Delta x^4}{24}\cdot\frac{d^4y}{dx^4}+\cdots\]
+And thus the finite difference $\Delta y$ is expressed by a progression whose single terms proceed according to the powers of $\Delta x$. And
+hence, conversely, it is clear that if the quantity $x$ is increased only by an infinitely small quantity, so that $\Delta x$ passes into its
+differential $dx$, all the terms vanish in comparison with the first, and $\Delta y=dy$; for when $\Delta x=dx$ is made, the difference
+$\Delta y$ passes by definition into the differential $dy$.
+
+50. Since, if $x+\omega$ is put in place of $x$, any function $y$ of it takes the following value:
+\[y+\frac{\omega\,dy}{dx}+\frac{\omega^2d^2y}{2dx^2}+\frac{\omega^3d^3y}{6dx^3}+\frac{\omega^4d^4y}{24dx^4}+\cdots,\]
+the truth of this expression can be confirmed by examples of such a kind that the higher differentials of $y$ at length vanish: for in
+these cases the number of terms of the above expression will become finite:
+
+\exemp{EXAMPLE I.}{Let the value of the expression $x^2-x$ be sought if $x+1$ is put in place of $x$.}
+
+Let $y=x^2-x$ be put; and since $x$ is set to pass into $x+1$, we get $\omega=1$; now, the differentials being taken, we shall have:
+\[\frac{dy}{dx}=2x-1;\quad\frac{d^2y}{dx^2}=2;\quad\frac{d^3y}{dx^3}=0;\quad\cdots\]
+
+\page[365]{337}Hence the function $y=x^2-x$, when $x+1$ is put in place of $x$, will pass into:
+\[x^2-x+1(2x-1)+\tfrac12\cdot2=x^2+x.\]
+But if in $x^2-x$ one actually puts $x+1$ in place of $x$,
+\[\begin{array}{rccc}
+&x^2&\text{passes into}&x^2+2x+1\\
+&x&\text{into}&x+1\\\cline{2-4}
+\text{Therefore}&x^2-x&\text{into}&x^2+x.
+\end{array}\]
+
+\exemp{EXAMPLE II.}{Let the value of the expression $x^3+x^2+x$ be sought if $x+2$ is put in place of $x$.}
+
+Let $y=x^3+x^2+x$ be put, and we get $\w=2$; now since
+\begin{align*}
+y&=x^3+x^2+x,\\
+\text{we shall have}\quad\frac{dy}{dx}&=3x^2+2x+1\\
+\frac{d^2y}{dx^2}&=6x+2\\
+\frac{d^3y}{dx^3}&=6\\
+\frac{d^4y}{dx^4}&=0.
+\end{align*}
+From these the value of the function $y=x^3+x^2+x$, if $x+2$ is set for $x$, will be the following:
+\[x^3+x^2+x+2(3x^2+2x+1)+\tfrac42(6x+2)+\tfrac86\cdot6=x^3+7x^2+17x+14,\]
+which also comes out if $x+2$ is actually substituted in place of $x$.
+
+\exemp{EXAMPLE III.}{Let the value of the expression $x^2+3x+1$ be sought if $x-3$ is put in place of $x$.}
+
+\page[366]{338}We shall therefore get $\w=-3$; and on putting
+\begin{align*}
+y&=x^2+3x+1,\quad\text{we shall have}\\
+\frac{dy}{dx}&=2x+3\\
+\frac{d^2y}{dx^2}&=2:
+\end{align*}
+from which, on putting $x-3$ in place of $x$, the function $x^2+3x+1$ will pass into $x^2+3x+1-\frac31(2x+3)+\frac92\cdot2=x^2-3x+1$.
+
+51. If a negative number is taken for $\w$, the value will be found which any function of $x$ takes when the quantity $x$ itself is
+diminished by the given quantity $\w$. Namely, if $x-\w$ is put in place of $x$, any function $y$ of $x$ will receive this value:
+\[y-\To{}+\Tt{}2-\T{}36+\T{}4{24}-\cdots\]
+from which all the variations which the function $y$ can undergo, while the quantity $x$ is varied in either direction, can be found. But
+if $y$ is a rational integral function of $x$, then, since at length one comes to its vanishing differentials, the varied value will be
+expressed by a finite expression; if, however, $y$ is not a function of this kind, the varied value will be expressed by an infinite
+series, whose sum can therefore be exhibited by a finite expression, since, if the substitution is actually made, the varied value is
+easily assigned.
+
+52. Just as the first difference has been found, so the following differences too can be exhibited by similar expressions.
+\page[367]{339}For let $x$ take successively the values $x+\w$, $x+2\w$, $x+3\w$, $x+4\w$, $\cdots$, and let the corresponding values of
+$y$ be indicated by $y\I I$, $y\I{II}$, $y\I{III}$, $y\I{IV}$, $\cdots$, as we put at the beginning of this book. Since then $y\I I$,
+$y\I{II}$, $y\I{III}$, $y\I{IV}$, $\cdots$ are the values which $y$ obtains if in place of $x$ there is written respectively
+\[x+\w,\quad x+2\w,\quad x+3\w,\quad x+4\w,\quad\cdots,\]
+by what has just been shown these values of $y$ will be expressed thus:
+\begin{align*}
+y\I I&=y+\To{}+\Tt{}2+\T{}36+\T{}4{24}+\cdots\\
+y\I{II}&=y+\To2+\Tt42+\T836+\T{16}4{24}+\cdots\\
+y\I{III}&=y+\To3+\Tt92+\T{27}36+\T{81}4{24}+\cdots\\
+y\I{IV}&=y+\To4+\Tt{16}2+\T{64}36+\T{256}4{24}+\cdots\\
+&\qquad\cdots
+\end{align*}
+
+53. Since, therefore, if $\Delta y$, $\Delta^2y$, $\Delta^3y$, $\Delta^4y$, $\cdots$ denote the first, second, third, fourth, $\cdots$
+differences,
+\begin{align*}
+\Delta y&=y\I I-y\\
+\Delta^2y&=y\I{II}-2y\I I+y\\
+\Delta^3y&=y\I{III}-3y\I{II}+3y\I I-y\\
+\Delta^4y&=y\I{IV}-4y\I{III}+6y\I{II}-4y\I I+y\\
+&\qquad\cdots,
+\end{align*}
+\page[368]{340}these differences will be expressed by differentials in this way:
+\begin{align*}
+\Delta y&=\To{}+\Tt{}2+\T{}36+\T{}4{24}+\cdots\\
+\Delta^2y&=\Tt{(2^2-2\cdot1)}2+\T{(2^3-2\cdot1)}36+\T{(2^4-2\cdot1)}4{24}+\cdots\\
+\Delta^3y&=\T{(3^3-3\cdot2^3+3\cdot1)}36+\T{(3^4-3\cdot2^4+3\cdot1)}4{24}+\cdots\\
+\Delta^4y&=\T{(4^4-4\cdot3^4+6\cdot2^4-4\cdot1)}4{24}+\T{(4^5-4\cdot3^5+6\cdot2^5-4\cdot1)}5{120}+\cdots\\
+&\qquad\cdots
+\end{align*}
+
+54. How great a usefulness these expressions of the differences bring in the doctrine of series and progressions is both evident of
+itself and will be set out more fully in what follows. Meanwhile, however, let us weigh in this chapter the use which flows from here
+immediately to the knowledge of series. Although the indices of the terms of any series are commonly assumed to make up an arithmetic
+progression whose difference is unity, yet, that the use may extend more widely and the application be made more easily, let us set the
+difference $=\w$, so that, if the general term, that is, the one which corresponds to the index $x$, is $y$, the following ones correspond to
+the indices $x+\w$, $x+2\w$, $x+3\w$, $\cdots$. If, then, the following terms of the series correspond to these indices:
+\[\begin{array}{cccccc}
+x,&x+\w,&x+2\w,&x+3\w,&x+4\w,&\cdots\\
+y,&P,&Q,&R,&S,&\cdots
+\end{array}\]
+\page[369]{341}the single ones will be defined from $y$ and its differentials in this way:
+\begin{align*}
+P&=y+\To{}+\Tt{}2+\T{}36+\T{}4{24}+\cdots\\
+Q&=y+\To2+\Tt42+\T836+\T{16}4{24}+\cdots\\
+R&=y+\To3+\Tt92+\T{27}36+\T{81}4{24}+\cdots\\
+S&=y+\To4+\Tt{16}2+\T{64}36+\T{256}4{24}+\cdots\\
+&\qquad\cdots
+\end{align*}
+
+55. If these expressions are subtracted from one another, $y$ will no longer enter into the differences, and we shall have
+\begin{align*}
+P-y&=\To{}+\Tt{}2+\T{}36+\T{}4{24}+\cdots\\
+Q-P&=\To{}+\Tt32+\T736+\T{15}4{24}+\cdots\\
+R-Q&=\To{}+\Tt52+\T{19}36+\T{65}4{24}+\cdots\\
+S-R&=\To{}+\Tt72+\T{37}36+\T{175}4{24}+\cdots\\
+T-S&=\To{}+\Tt92+\T{61}36+\T{369}4{24}+\cdots\\
+&\qquad\cdots
+\end{align*}
+If\note{The print has $\w^3d^3$ in the first line and $20dx^4$ for $24dx^4$ in the third.} these expressions are subtracted from one
+another again, the first differentials too will destroy one another; and we shall have \page[370]{342}
+\begin{align*}
+Q-2P+y&=\Tt22+\T636+\T{14}4{24}+\cdots\\
+R-2Q+P&=\Tt22+\T{12}36+\T{50}4{24}+\cdots\\
+S-2R+Q&=\Tt22+\T{18}36+\T{110}4{24}+\cdots\\
+T-2S+R&=\Tt22+\T{24}36+\T{194}4{24}+\cdots\\
+&\qquad\cdots
+\end{align*}
+And when these again are subtracted from one another, the second differentials too will go out of the reckoning:
+\begin{align*}
+R-3Q+3P-y&=\T636+\T{36}4{24}+\cdots\\
+S-3R+3Q-P&=\T636+\T{60}4{24}+\cdots\\
+T-3S+3R-Q&=\T636+\T{84}4{24}+\cdots
+\end{align*}
+and by continuing the subtraction further we shall get:
+\begin{align*}
+S-4R+6Q-4P+y&=\T{24}4{24}+\cdots\\
+T-4S+6R-4Q+P&=\T{24}4{24}+\cdots
+\end{align*}
+and
+\[T-5S+10R-10Q+5P-y=\T{120}5{120}+\cdots\]
+
+56. If, therefore, $y$ is a rational integral function of $x$, then, because its higher differentials at length vanish,
+\page[371]{343}by proceeding in this way one will at length arrive at vanishing expressions. Since, then, these expressions are the
+differences of $y$, let us weigh their forms and coefficients more carefully:
+\begin{align*}
+y&=y\\
+\Delta y&=\To{}+\Tt{}2+\T{}36+\T{}4{24}+\T{}5{120}+\cdots\\
+\Delta^2y&=\Tt{}{}+\T333+\T74{3\cdot4}+\T{15}5{3\cdot4\cdot5}+\T{31}6{3\cdot4\cdot5\cdot6}+\cdots\\
+\Delta^3y&=\T{}3{}+\T644+\T{25}5{4\cdot5}+\T{90}6{4\cdot5\cdot6}+\T{301}7{4\cdot5\cdot6\cdot7}+\cdots\\
+\Delta^4y&=\T{}4{}+\T{10}55+\T{65}6{5\cdot6}+\T{350}7{5\cdot6\cdot7}+\cdots\\
+\Delta^5y&=\T{}5{}+\T{15}66+\T{140}7{6\cdot7}+\T{1050}8{6\cdot7\cdot8}+\cdots\\
+\Delta^6y&=\T{}6{}+\T{21}77+\T{266}8{7\cdot8}+\T{2646}9{7\cdot8\cdot9}+\cdots\\
+&\qquad\cdots
+\end{align*}
+In these series it is clear how the denominators proceed; but the coefficients of the numerators are formed in such a way that any
+coefficient of a numerator is the sum of the one standing above and of the preceding one multiplied by the exponent of the difference.
+Thus in the series expressing the difference $\Delta^6y$ we have $2646=1050+6\cdot266$.
+
+57. Let us also consider the same series continued backwards at the same time, which contains the terms corresponding to the indices
+$x-\w$; $x-2\w$; $x-3\w$; $\cdots$: \page[372]{344}
+\[\begin{array}{@{}c@{\ }c@{\ }c@{\ }c@{\ }c@{\ }c@{\ }c@{\ }c@{\ }c@{\ }c@{}}
+x-4\w;&x-3\w;&x-2\w;&x-\w;&x;&x+\w;&x+2\w;&x+3\w;&x+4\w;&\cdots\\
+s,&r,&q,&p,&y,&P,&Q,&R,&S,&\cdots
+\end{array}\]
+Since, then,
+\begin{align*}
+p&=y-\To{}+\Tt{}2-\T{}36+\T{}4{24}-\cdots\\
+q&=y-\To2+\Tt42-\T836+\T{16}4{24}-\cdots\\
+r&=y-\To3+\Tt92-\T{27}36+\T{81}4{24}-\cdots\\
+s&=y-\To4+\Tt{16}2-\T{64}36+\T{256}4{24}-\cdots\\
+&\qquad\cdots,
+\end{align*}
+we shall have, by subtracting these values from the former ones, $P$, $Q$, $R$, $S$, $\cdots$:
+\begin{align*}
+\frac{P-p}2&=\To{}+\T{}36+\T{}5{120}+\cdots\\
+\frac{Q-q}2&=\To2+\T836+\T{32}5{120}+\cdots\\
+\frac{R-r}2&=\To3+\T{27}36+\T{243}5{120}+\cdots\\
+\frac{S-s}2&=\To4+\T{64}36+\T{1024}5{120}+\cdots\\
+&\qquad\cdots
+\end{align*}
+
+\page[373]{345}But if these terms are added to the former ones, then, just as here the differentials of even orders were wanting, the odd
+differentials will go out of the reckoning. For we shall have
+\begin{align*}
+\frac{P+p}2&=y+\Tt{}2+\T{}4{24}+\T{}6{720}+\cdots\\
+\frac{Q+q}2&=y+\Tt42+\T{16}4{24}+\T{64}6{720}+\cdots\\
+\frac{R+r}2&=y+\Tt92+\T{81}4{24}+\T{729}6{720}+\cdots\\
+\frac{S+s}2&=y+\Tt{16}2+\T{256}4{24}+\T{4096}6{720}+\cdots\\
+&\qquad\cdots
+\end{align*}
+
+58. Since all the preceding terms can be expressed, if they are collected into one sum, the summatory term of the proposed series will
+come out. Namely, let the first term correspond to the index $x-n\w$, and the first term itself will be $=$
+\[y-\To n+\Tt{n^2}2-\T{n^3}36+\T{n^4}4{24}-\cdots\]
+Since, then, the term corresponding to the index $x$ is $=y$, and the number of all the terms is $=n+1$, the sum of all of them taken from
+the first to the last, $y$, inclusive, that is, the summatory term, will be $=$ \page[374]{346}
+\begin{align*}
+(n+1)y&-\To{}(1+2+3+\cdots+n)\\
+&+\Tt{}2(1+2^2+3^2+\cdots+n^2)\\
+&-\T{}36(1+2^3+3^3+\cdots+n^3)\\
+&+\T{}4{24}(1+2^4+3^4+\cdots+n^4)\\
+&-\T{}5{120}(1+2^5+3^5+\cdots+n^5)\\
+&\qquad\cdots
+\end{align*}
+
+59. Now we have exhibited above the sums of each of these series, and if they are substituted here, the sum of our proposed series will
+be $=$
+\begin{align*}
+(n+1)y&-\To{}(\h n^2+\h n)\\
+&+\Tt{}2(\tfrac13n^3+\h n^2+\tfrac16n)\\
+&-\T{}36(\tfrac14n^4+\h n^3+\tfrac14n^2)\\
+&+\T{}4{24}(\tfrac15n^5+\h n^4+\tfrac13n^3-\tfrac1{30}n)\\
+&-\T{}5{120}(\tfrac16n^6+\h n^5+\tfrac5{12}n^4-\tfrac1{12}n^2)\\
+&\qquad\cdots
+\end{align*}
+where $n$ will be given from the index of the first term, from which the sum is reckoned. Thus if $\w=1$ is put, and the index of the
+\page[375]{347}first term is $=1$, of the second $=2$, and of the last $=x$, so that this series is proposed:
+\[\begin{array}{cccccc}
+1,&2,&3,&4,&\cdots&x\\
+a,&b,&c,&d,&\cdots&y
+\end{array}\]
+the sum of this series will be (because $x-n=1$ and $n=x-1$)
+\begin{align*}
+=xy&-\frac{dy}{dx}(\h x^2-\h x)\\
+&+\frac{d^2y}{2dx^2}(\tfrac13x^3-\h x^2+\tfrac16x)\\
+&-\frac{d^3y}{6dx^3}(\tfrac14x^4-\h x^3+\tfrac14x^2)\\
+&+\frac{d^4y}{24dx^4}(\tfrac15x^5-\h x^4+\tfrac13x^3-\tfrac1{30}x)\\
+&-\frac{d^5y}{120dx^5}(\tfrac16x^6-\h x^5+\tfrac5{12}x^4-\tfrac1{12}x^2)\\
+&+\frac{d^6y}{720dx^6}(\tfrac17x^7-\h x^6+\h x^5-\tfrac16x^3+\tfrac1{42}x)\\
+&\qquad\cdots
+\end{align*}
+
+60. From this expression of the sum, because the coefficients increase vehemently if $x$ is a large number, little usefulness flows to
+the doctrine of series; meanwhile, however, it will help to have mentioned some properties flowing from it. Let the general term be
+$y=x^n$, and let the summatory term be indicated by $\Sd(y)$ or $\Sd(x^n)$. Using this designation everywhere, we shall have:
+\begin{align*}
+\h x^2-\h x&=\Sd(x)-x\\
+\tfrac13x^3-\h x^2+\tfrac16x&=\Sd(x^2)-x^2\\
+\tfrac14x^4-\h x^3+\tfrac14x^2&=\Sd(x^3)-x^3\quad\cdots
+\end{align*}
+\page[376]{348}Wherefore from the above expression there will be obtained:
+\begin{align*}
+\Sd(x^n)=x^{n+1}&-nx^{n-1}\Sd(x)+nx^n\\
+&+\frac{n(n-1)}{1\cdot2}x^{n-2}\Sd(x^2)-\frac{n(n-1)}{1\cdot2}x^n\\
+&-\frac{n(n-1)(n-2)}{1\cdot2\cdot3}x^{n-3}\Sd(x^3)+\frac{n(n-1)(n-2)}{1\cdot2\cdot3}x^n\\
+&\qquad\cdots
+\end{align*}
+But since
+\[(1-1)^n=0=1-n+\frac{n(n-1)}{1\cdot2}-\frac{n(n-1)(n-2)}{1\cdot2\cdot3}+\cdots,\]
+we shall have
+\[n-\frac{n(n-1)}{1\cdot2}+\frac{n(n-1)(n-2)}{1\cdot2\cdot3}-\cdots=1,\]
+and so, the case $n=0$ excepted, in which this expression becomes $=0$,
+\begin{align*}
+\Sd(x^n)=x^{n+1}+x^n&-nx^{n-1}\Sd(x)\\
+&+\frac{n(n-1)}{1\cdot2}x^{n-2}\Sd(x^2)\\
+&-\frac{n(n-1)(n-2)}{1\cdot2\cdot3}x^{n-3}\Sd(x^3)\\
+&+\frac{n(n-1)(n-2)(n-3)}{1\cdot2\cdot3\cdot4}x^{n-4}\Sd(x^4)\\
+&\qquad\cdots
+\end{align*}
+
+61. That both the truth and the force of this formula may be perceived more clearly, let us work out the single cases; and first let
+$n=1$, and we shall have: $\Sd(x)=x^2+x-\Sd(x)$, and so $\Sd(x)=\f{x^2+x}2$, as is well enough known.
+
+\page[377]{349}Let us then put $n=2$; we shall have:
+\[\Sd(x^2)=x^3+x^2-2x\Sd(x)+\Sd(x^2),\]
+and this equation, since the terms $\Sd(x^2)$ on each side cancel, gives the same as the preceding, $\Sd(x)=\f{x^2+x}2$. If $n=3$, we shall
+have
+\[\Sd(x^3)=x^4+x^3-3x^2\Sd(x)+3x\Sd(x^2)-\Sd(x^3),\]
+and so
+\[\Sd(x^3)=\tfrac32x\Sd(x^2)-\tfrac32x^2\Sd(x)+\h x^3(x+1);\]
+if $n=4$ is put, there will come out:
+\[\Sd(x^4)=x^5+x^4-4x^3\Sd(x)+6x^2\Sd(x^2)-4x\Sd(x^3)+\Sd(x^4),\]
+from which, because $\Sd(x^4)$ is destroyed, we shall have:
+\[\Sd(x^3)=\tfrac32x\Sd(x^2)-x^2\Sd(x)+\tfrac14x^3(x+1);\]
+if twice the preceding is subtracted from three times this, there will remain:
+\[\Sd(x^3)=\tfrac32x\Sd(x^2)-\tfrac14x^3(x+1).\]
+If\note{The print has $(x-1)$, a misprint: with $x=1$ the sum must be $\frac32-\frac14\cdot2=1$.} $n=5$ is put, we shall get:
+\begin{multline*}
+\Sd(x^5)=x^6+x^5-5x^4\Sd(x)+10x^3\Sd(x^2)-10x^2\Sd(x^3)\\+5x\Sd(x^4)-\Sd(x^5)
+\end{multline*}
+or
+\begin{multline*}
+\Sd(x^5)=\tfrac52x\Sd(x^4)-5x^2\Sd(x^3)+5x^3\Sd(x^2)-\tfrac52x^4\Sd(x)\\+\h x^5(x+1),
+\end{multline*}
+and from $n=6$ there follows:
+\begin{multline*}
+\Sd(x^6)=x^7+x^6-6x^5\Sd(x)+15x^4\Sd(x^2)-20x^3\Sd(x^3)\\+15x^2\Sd(x^4)-6x\Sd(x^5)+\Sd(x^6)
+\end{multline*}
+or
+\begin{multline*}
+\Sd(x^5)=\tfrac52x\Sd(x^4)-\tfrac{10}3x^2\Sd(x^3)+\tfrac52x^3\Sd(x^2)-x^4\Sd(x)\\+\tfrac16x^5(x+1).
+\end{multline*}
+
+\page[378]{350}62. From these, therefore, we conclude in general that if $n=2m+1$:
+\begin{multline*}
+\Sd(x^{2m+1})=\frac{2m+1}2x\Sd(x^{2m})-\frac{(2m+1)2m}{2\cdot1\cdot2}x^2\Sd(x^{2m-1})\\
++\frac{(2m+1)2m(2m-1)}{2\cdot1\cdot2\cdot3}x^3\Sd(x^{2m-2})
+-\cdots-\frac{(2m+1)}2x^{2m}\Sd(x)+\h x^{2m+1}(x+1).
+\end{multline*}
+But if $n=2m+2$, then, because the terms $\Sd(x^{2m+2})$ destroy each other, there will be found:
+\begin{multline*}
+\Sd(x^{2m+1})=\frac{2m+1}2x\Sd(x^{2m})-\frac{(2m+1)2m}{2\cdot3}x^2\Sd(x^{2m-1})\\
++\frac{(2m+1)2m(2m-1)}{2\cdot3\cdot4}x^3\Sd(x^{2m-2})
+-\cdots-x^{2m}\Sd(x)+\frac1{2m+2}x^{2m+1}(x+1).
+\end{multline*}
+In two ways, therefore, the sums of odd powers can be determined from the sums of lower powers: and from various combinations of these two
+formulas infinitely many others can be formed.
+
+63. Much more easily, however, the sums of odd powers can be defined from the preceding ones: and for this indeed it suffices to have known
+only the sum of the preceding even power. For from the sums of powers exhibited above it is established that the number of terms making
+up the sums is increased only for the odd powers, so that the sum of an odd power consists of as many terms as the sum of the preceding
+even power. Thus if the sum of the even power $x^{2n}$ is:
+\[\Sd(x^{2n})=\alpha x^{2n+1}+\beta x^{2n}+\gamma x^{2n-1}-\delta x^{2n-3}+\varepsilon x^{2n-5}-\cdots\]
+\page[379]{351}(for we have seen that after the third term every other term is wanting, and at the same time the signs alternate), then the
+sum of the following power $x^{2n+1}$ will be found if the single terms of the former are multiplied respectively by these numbers:
+\[\frac{2n+1}{2n+2}x;\quad\frac{2n+1}{2n+1}x;\quad\frac{2n+1}{2n}x;\quad\frac{2n+1}{2n-1}x;\quad\frac{2n+1}{2n-2}x;\quad\cdots\]
+the missing terms not being omitted; and we shall therefore have
+\begin{multline*}
+\Sd(x^{2n+1})=\frac{2n+1}{2n+2}\alpha x^{2n+2}+\frac{2n+1}{2n+1}\beta x^{2n+1}+\frac{2n+1}{2n}\gamma x^{2n}\\
+-\frac{2n+1}{2n-2}\delta x^{2n-2}+\frac{2n+1}{2n-4}\varepsilon x^{2n-4}-\frac{2n+1}{2n-6}\zeta x^{2n-6}+\cdots
+\end{multline*}
+If,\note{The print has $2n-1$ in the denominator of the term with $\delta$; the multiplier with $2n-1$ belongs to the missing term in
+$x^{2n-1}$, and the term with $\delta$ takes $2n-2$.} therefore, the sum of the power $x^{2n}$ is known, the sum of the following power
+$x^{2n+1}$ can be formed from it expeditiously.
+
+64. This investigation of following sums extends also to even powers; but since their sums receive a new term, this is not found by this
+method; it can, however, always be elicited from the nature of the series itself, by which it is established that if $x=1$ is put, the
+sum too must become $=1$. Conversely, however, from the known sum of any power the sums of the preceding powers can always be found. For
+if
+\[\Sd(x^n)=\alpha x^{n+1}+\beta x^n+\gamma x^{n-1}-\delta x^{n-3}+\varepsilon x^{n-5}-\zeta x^{n-7}+\cdots,\]
+we shall have for the preceding power:
+\[\Sd(x^{n-1})=\frac{n+1}n\alpha x^n+\frac nn\beta x^{n-1}+\frac{(n-1)}n\gamma x^{n-2}-\frac{(n-3)}n\delta x^{n-4}+\cdots\]
+\page[380]{352}and from here it is permitted to go back further, as far as one pleases. It is to be noted, however, that always
+$\alpha=\f1{n+1}$ and $\beta=\frac12$, as appears from the formulas already given above.
+
+65. To one who attends it will at once be clear that the sum of the powers $x^{n-1}$ comes out if the sum of the powers $x^n$ is
+differentiated and its differential divided by $n\,dx$; and so we shall have
+\[d\Sd(x^n)=n\,dx\,\Sd(x^{n-1}),\quad\text{and since}\quad d(x^n)=nx^{n-1}dx,\]
+we shall have $d\Sd(x^n)=\Sd(nx^{n-1}dx)=\Sd(d(x^n))$;\note{True only up to a constant, which Euler does not mention here or in §~64: for
+even $n$ the differential of $\Sd(x^n)$ divided by $n\,dx$ has a constant term, which must be left out. Thus
+$\Sd(x^2)=\frac13x^3+\frac12x^2+\frac16x$ gives $\frac12x^2+\frac12x+\frac1{12}$, not $\Sd(x)=\frac12x^2+\frac12x$. The proof that follows
+takes the series without end backwards, where the sum has no first term.} from which it is understood that the differential of the sum is
+equal to the sum of the differential: so in general, if the general term of some series is $=y$, and $\Sd(y)$ its summatory term, we shall
+also have $\Sd(dy)=d\Sd(y)$: that is, the sum of the differentials of all the terms is equal to the differential of the sum of the terms
+themselves. And the reason of this equality is easily perceived from what we brought forward above on the differentiation of series. For
+since
+\[\Sd(x^n)=x^n+(x-1)^n+(x-2)^n+(x-3)^n+(x-4)^n+\cdots,\]
+we shall have
+\[\frac{d\Sd(x^n)}{n\,dx}=x^{n-1}+(x-1)^{n-1}+(x-2)^{n-1}+(x-3)^{n-1}+\cdots=\Sd(x^{n-1}),\]
+and this proof extends to all other series.
+
+66. But let us return to where we digressed from, to the differences of functions, about which some things are still to be noted. Since we
+have seen that if $y$ is any function whatever of $x$, and $x\pm\w$ is put everywhere in place of $x$, the function $y$ will obtain the
+following value:
+
+\page[381]{353}
+\[y\pm\Vo\w+\Vt{\w^2}\pm\V{\w^3}3+\V{\w^4}4\pm\V{\w^5}5+\cdots,\]
+this expression will have place whether any constant quantity whatever is taken for $\w$, or even a variable one, depending on $x$ itself.
+For when the values of the fractions $\f{dy}{dx}$; $\f{d^2y}{dx^2}$; $\f{d^3y}{dx^3}$; $\cdots$ have been found by differentiation, the
+variability is not regarded in the factors $\w$, $\w^2$, $\w^3$, $\cdots$, and hence it is all the same whether $\w$ denotes a constant
+quantity or a variable one depending on $x$.
+
+67. Let us therefore put $\w=x$, and let $x-x=0$ be written in place of $x$ in the function $y$. Wherefore if in any function $y$ of $x$ $0$
+is written everywhere in place of $x$, the value of the function will be this:
+\[y-\Vo x+\Vt{x^2}-\V{x^3}3+\V{x^4}4-\cdots\]
+This expression, therefore, always indicates the value which any function $y$ takes if $x=0$ is put in it; its truth the following examples
+will illustrate:
+
+\exx{EXAMPLE I.}
+
+Let $y=x^2+ax+ab$, and let its value be sought if $x=0$ is put, which, as is known, will be $=ab$. Since
+\begin{align*}
+y&=x^2+ax+ab,\\
+\text{we shall have}\quad\frac{dy}{1\,dx}&=2x+a\\
+\Vt{}&=1
+\end{align*}
+\page[382]{354}and so the sought value will come out
+\[=x^2+ax+ab-x(2x+a)+x^2\cdot1=ab.\]
+
+\exx{EXAMPLE II.}
+
+Let $y=x^3-2x+3$, and let its value be sought on putting $x=0$, which, as is known, will be $=3$. Since
+\begin{align*}
+y&=x^3-2x+3,\\
+\text{we shall have}\quad\frac{dy}{dx}&=3x^2-2\\
+\Vt{}&=3x\\
+\V{}3&=1
+\end{align*}
+the sought value will be obtained
+\[=x^3-2x+3-x(3x^2-2)+x^2\cdot3x-x^3\cdot1=3.\]
+
+\exx{EXAMPLE III.}
+
+Let $y=\f x{1-x}$, and let its value on putting $x=0$ be sought, which, as is known, will be $=0$. Since $y=\f x{1-x}$, we shall have
+\[\frac{dy}{dx}=\frac1{(1-x)^2};\quad\Vt{}=\frac1{(1-x)^3};\quad\V{}3=\frac1{(1-x)^4};\quad\cdots\]
+Hence the sought value will be
+\[=\frac x{1-x}-\frac x{(1-x)^2}+\frac{x^2}{(1-x)^3}-\frac{x^3}{(1-x)^4}+\frac{x^4}{(1-x)^5}-\cdots\]
+and the value of this series is therefore $=0$. \page[383]{355}This is also clear from the fact that this series, cut off at the first
+term, $\f x{(1-x)^2}-\f{x^2}{(1-x)^3}+\f{x^3}{(1-x)^4}-\cdots$, is a geometric series, and its sum $=\f x{(1-x)^2+x(1-x)}=\f x{1-x}$; from
+which the value found will be $=\f x{1-x}-\f x{1-x}=0$.
+
+\exx{EXAMPLE IV.}
+
+Let $y=e^x$, $e$ denoting the number whose hyperbolic logarithm is unity, and let the value of $y$ be sought if $x=0$ is put, which, as is
+known, will be $=1$. Since $y=e^x$, we shall have $\f{dy}{dx}=e^x$; $\f{d^2y}{dx^2}=e^x$; $\cdots$; and so the sought value will be
+\begin{align*}
+&=e^x-\frac{e^xx}1+\frac{e^xx^2}{1\cdot2}-\frac{e^xx^3}{1\cdot2\cdot3}+\frac{e^xx^4}{1\cdot2\cdot3\cdot4}-\cdots\\
+&=e^x\Bigl(1-\frac x1+\frac{x^2}{1\cdot2}-\frac{x^3}{1\cdot2\cdot3}+\frac{x^4}{1\cdot2\cdot3\cdot4}-\cdots\Bigr)
+\end{align*}
+But we have seen above that the series $1-\f x1+\f{x^2}{1\cdot2}-\f{x^3}{1\cdot2\cdot3}+\cdots$ expresses the value $e^{-x}$; the sought
+value will therefore certainly be $=e^x\cdot e^{-x}=\f{e^x}{e^x}=1$.
+
+\exx{EXAMPLE V.}
+
+Let $y=\sin x$; on putting $x=0$ it is manifest that $y=0$, which the general formula too will indicate. \page[384]{356}For since
+$y=\sin x$, we shall have
+\[\frac{dy}{dx}=\cos x;\quad\frac{d^2y}{dx^2}=-\sin x;\quad\frac{d^3y}{dx^3}=-\cos x;\quad\frac{d^4y}{dx^4}=\sin x;\quad\cdots;\]
+on putting $x=0$ the value of $y$ will be this:
+\[\sin x-\frac x1\cos x-\frac{x^2}{1\cdot2}\sin x+\frac{x^3}{1\cdot2\cdot3}\cos x+\frac{x^4}{1\cdot2\cdot3\cdot4}\sin x-\cdots\]
+which is
+\begin{align*}
+&=\sin x\Bigl(1-\frac{x^2}{1\cdot2}+\frac{x^4}{1\cdot2\cdot3\cdot4}-\frac{x^6}{1\cdot2\cdot3\cdots6}+\cdots\Bigr)\\
+&-\cos x\Bigl(\frac x1-\frac{x^3}{1\cdot2\cdot3}+\frac{x^5}{1\cdot2\cdot3\cdot4\cdot5}-\frac{x^7}{1\cdot2\cdot3\cdots7}
++\cdots\Bigr);
+\end{align*}
+of these series the upper one expresses $\cos x$, the lower $\sin x$, from which the sought value will be
+\[=\sin x\cdot\cos x-\cos x\cdot\sin x=0.\]
+
+68. Hence, therefore, we recognize conversely that if $y$ is a function of $x$ of such a kind that it itself vanishes when $x=0$ is put,
+then
+\[y-\Vo x+\Vt{x^2}-\V{x^3}3+\V{x^4}4-\cdots=0.\]
+Hence this is the general equation of absolutely all functions of $x$ which themselves vanish at the same time as $x=0$ is made. And on this
+account this equation is so constituted that whatever function of $x$ is substituted in place of $y$, provided that it vanishes when $x$
+vanishes, the equation is always satisfied. But if $y$ is a function of $x$ of such a kind \page[385]{357}as receives the given value $=A$
+when $x=0$ is put, then:
+\[y-\Vo x+\Vt{x^2}-\V{x^3}3+\V{x^4}4-\cdots=A,\]
+in which equation are contained all the functions of $x$ which, on putting $x=0$, pass into $A$.
+
+69. If $2x$, or $x+x$, is written in place of $x$, any function of $x$, designated by $y$, will take this value
+\[y+\Vo x+\Vt{x^2}+\V{x^3}3+\V{x^4}4+\cdots\]
+And if we write $nx$, that is, $x+(n-1)x$, in place of $x$, the function $y$ will receive the following value:
+\[y+\Vo{(n-1)x}+\Vt{(n-1)^2x^2}+\V{(n-1)^3x^3}3+\cdots\]
+But if in general we write $t$ for $x$, any function $y$ of $x$ will be transmuted, because $t=x+t-x$, into the following form:
+\[y+\Vo{(t-x)}+\Vt{(t-x)^2}+\V{(t-x)^3}3+\cdots\]
+If, therefore, $v$ is such a function of $t$ as $y$ is of $x$, then, because $v$ arises from $y$ by putting $t$ in place of $x$, we shall
+have:
+\[v=y+\Vo{(t-x)}+\Vt{(t-x)^2}+\V{(t-x)^3}3+\cdots\]
+the truth of which can be confirmed by any examples whatever.
+
+\page[386]{358}\exx{EXAMPLE.}
+
+For let $y=x^2-x$: it is manifest that on putting $t$ in place of $x$ we shall have $v=t^2-t$, which the expression found will also
+declare. For because
+\[y=x^2-x,\quad\text{we shall have}\quad\frac{dy}{dx}=2x-1;\quad\text{and}\quad\frac{d^2y}{2dx^2}=1;\]
+from which we shall get
+\begin{gather*}
+v=x^2-x+(t-x)(2x-1)+(t-x)^2=\\
+x^2-x+2tx-2x^2-t+x+t^2-2tx+x^2=t^2-t.
+\end{gather*}
+If, therefore, $y$ is a function of $x$ of such a kind as passes into $A$ when $x=a$ is put, then, because $t=a$ and $v=A$, we shall get
+\[A=y+\Vo{(a-x)}+\Vt{(a-x)^2}+\V{(a-x)^3}3+\cdots\]
+and this equation, therefore, is satisfied by all the functions of $x$ which pass into $A$ when $x=a$ is made.
+
+\page[387]{359}\caput{CHAPTER IV.}{ON THE CONVERSION OF FUNCTIONS INTO SERIES.}
+
+\begin{center}70.\end{center}
+
+\noindent In the preceding Chapter the use has already been shown in part which the general expressions found there for finite
+differences have in the investigation of series which exhibit the value of any function of $x$. For if $y$ is a given function of $x$,
+its value which it takes on putting $x=0$ will be known; and if this is put $=A$, we shall have, as we found:
+\[y-\frac{x\,dy}{dx}+\Vt{x^2}-\V{x^3}3+\V{x^4}4-\cdots=A.\]
+Hence, therefore, we not only have a series, for the most part running out to infinity, whose sum is equal to the constant quantity $A$,
+even though the variable quantity $x$ is present in the single terms, but we shall also be able to express the function $y$ itself by a
+series; for we shall have:
+\[y=A+\frac{x\,dy}{dx}-\Vt{x^2}+\V{x^3}3-\frac{x^4d^4y}{1\cdot2\cdot3\cdot4\,dx^4}+\cdots,\]
+of which some examples have already been brought forward.
+
+71. But that this investigation may extend more widely, let us suppose that the function $y$ passes into $z$ if $x+\w$ is written everywhere
+in place of $x$, so that $z$ is such a function of $x+\w$ as $y$ is of $x$; and we have shown that \page[388]{360}
+\[z=y+\To{}+\Vt{\w^2}+\V{\w^3}3+\V{\w^4}4+\cdots\]
+Since, therefore, the single terms of this series can be found by continued differentiation of $y$, $dx$ being put constant, and at the
+same time the value of $z$ can actually be exhibited by the substitution of $x+\w$ in place of $x$, in this way a series equal to the value
+of $z$ will always be obtained, which, if $\w$ is a very small quantity, converges greatly, and, by taking not very many terms, will give a
+value of $z$ approximately true. Hence this formula will be of the most abundant use in the business of approximations.
+
+72. That we may proceed in order in showing the notable use of this formula, let us first substitute algebraic functions of $x$ in place of
+$y$. And first, indeed, let $y=x^n$; then, if $x+\w$ is put in place of $x$, $z=(x+\w)^n$. Since then
+\begin{align*}
+\frac{dy}{dx}&=nx^{n-1};&\frac{d^2y}{dx^2}&=n(n-1)x^{n-2}\\
+\frac{d^3y}{dx^3}&=n(n-1)(n-2)x^{n-3};&\frac{d^4y}{dx^4}&=n(n-1)(n-2)(n-3)x^{n-4}\\
+&&\cdots&
+\end{align*}
+when these values are substituted we shall get:
+\[(x+\w)^n=x^n+\frac n1x^{n-1}\w+\frac{n(n-1)}{1\cdot2}x^{n-2}\w^2+\frac{n(n-1)(n-2)}{1\cdot2\cdot3}x^{n-3}\w^3+\cdots\]
+which is the very well known expression of Newton, by which the power of the binomial $(x+\w)^n$ is converted into a series. And
+
+\page[389]{361}the number of terms of this series is always finite if $n$ is a positive integer.
+
+73. From here we shall also be able to find a progression which expresses the value of a power of a binomial in such a way that it breaks
+off whenever the exponent of the power is a negative number. For let us set
+\[\w=\frac{-ux}{x+u};\quad\text{then}\quad z=(x+\w)^n=\Bigl(\frac{x^2}{x+u}\Bigr)^n\]
+and so we shall have:
+\[\frac{x^{2n}}{(x+u)^n}=x^n-\frac{nx^nu}{1(x+u)}+\frac{n(n-1)x^nu^2}{1\cdot2(x+u)^2}-\frac{n(n-1)(n-2)x^nu^3}{1\cdot2\cdot3(x+u)^3}+\cdots;\]
+let it be divided everywhere by $x^{2n}$, and we shall have
+\[(x+u)^{-n}=x^{-n}-\frac{nx^{-n}u}{1(x+u)}+\frac{n(n-1)x^{-n}u^2}{1\cdot2(x+u)^2}-\frac{n(n-1)(n-2)x^{-n}u^3}{1\cdot2\cdot3(x+u)^3}
++\cdots\]
+Now let $-n=m$ be put; and there will come out
+\[(x+u)^m=x^m+\frac{mx^mu}{1(x+u)}+\frac{m(m+1)x^mu^2}{1\cdot2(x+u)^2}+\frac{m(m+1)(m+2)x^mu^3}{1\cdot2\cdot3(x+u)^3}+\cdots,\]
+which series, whenever $m$ is a negative integer, will consist of a finite number of terms. This series, therefore, is equal to the one
+first found, if $u$ and $m$ are written for $\w$ and $n$; for from it we shall have
+\[(x+u)^m=x^m+\frac{mx^{m-1}u}1+\frac{m(m-1)x^{m-2}u^2}{1\cdot2}+\frac{m(m-1)(m-2)x^{m-3}u^3}{1\cdot2\cdot3}+\cdots\]
+
+74. This same series can also be deduced from the expression given at the beginning of §~70. For since, if $y$ passes into $\A$ when $x=0$
+is put, \page[390]{362}
+\[y-\frac{x\,dy}{dx}+\Vt{x^2}-\V{x^3}3+\V{x^4}4-\cdots=\A,\]
+let $y=(x+a)^n$ be put; then $\A=a^n$; and because
+\begin{gather*}
+\frac{dy}{dx}=n(x+a)^{n-1};\quad\frac{d^2y}{dx^2}=n(n-1)(x+a)^{n-2};\\
+\frac{d^3y}{dx^3}=n(n-1)(n-2)(x+a)^{n-3};\quad\cdots\quad\text{we shall get}\\
+(x+a)^n-\frac n1x(x+a)^{n-1}+\frac{n(n-1)}{1\cdot2}x^2(x+a)^{n-2}-\cdots=a^n;
+\end{gather*}
+let it be divided by $a^n(x+a)^n$, and there will come out:
+\[(x+a)^{-n}=a^{-n}-\frac{na^{-n}x}{1(x+a)}+\frac{n(n-1)a^{-n}x^2}{1\cdot2(x+a)^2}-\cdots,\]
+from which, on putting respectively $u$, $x$ and $-m$ for $x$, $a$ and $n$, the series found before will arise.
+
+75. If fractional numbers are set for $m$, both series will run out to infinity; meanwhile, however, if $u$ is a very small quantity in
+comparison with $x$, they will converge strongly to the true value. Let then $m=\f{\m}{\n}$ and $x=a^\n$; from the series first found we
+shall have:
+\[(a^\n+u)^{\frac\m\n}=a^\m\Bigl(1+\frac{\m u}{\n\cdot a^\n}+\frac{\m(\m-\n)}{\n\cdot2\n}\cdot\frac{u^2}{a^{2\n}}
++\frac{\m(\m-\n)(\m-2\n)}{\n\cdot2\n\cdot3\n}\cdot\frac{u^3}{a^{3\n}}+\cdots\Bigr)\]
+But the series found afterwards will give:
+\[(a^\n+u)^{\frac\m\n}=a^\m\Bigl(1+\frac{\m u}{\n(a^\n+u)}+\frac{\m(\m+\n)u^2}{\n\cdot2\n(a^\n+u)^2}
++\frac{\m(\m+\n)(\m+2\n)u^3}{\n\cdot2\n\cdot3\n(a^\n+u)^3}+\cdots\Bigr)\]
+\page[391]{363}This latter series converges more than the former; since its terms decrease even if $u>a^\n$, in which case, however,
+the former series diverges. If, then, $\m=1$, $\n=2$, we shall have
+\[\sqrt{a^2+u}=a\Bigl(1+\frac{1u}{2(a^2+u)}+\frac{1\cdot3\,u^2}{2\cdot4(a^2+u)^2}+\frac{1\cdot3\cdot5\,u^3}{2\cdot4\cdot6(a^2+u)^3}
++\cdots\Bigr)\]
+In a similar way, putting for $\n$ the numbers $3$, $4$, $5$, $\cdots$, while $\m=1$ remains, we shall have:
+\begin{align*}
+\sqrt[3]{a^3+u}&=a\Bigl(1+\frac{1u}{3(a^3+u)}+\frac{1\cdot4\,u^2}{3\cdot6(a^3+u)^2}+\frac{1\cdot4\cdot7\,u^3}{3\cdot6\cdot9(a^3+u)^3}
++\cdots\Bigr)\\
+\sqrt[4]{a^4+u}&=a\Bigl(1+\frac{1u}{4(a^4+u)}+\frac{1\cdot5\,u^2}{4\cdot8(a^4+u)^2}+\frac{1\cdot5\cdot9\,u^3}{4\cdot8\cdot12(a^4+u)^3}
++\cdots\Bigr)\\
+\sqrt[5]{a^5+u}&=a\Bigl(1+\frac{1u}{5(a^5+u)}+\frac{1\cdot6\,u^2}{5\cdot10(a^5+u)^2}+\frac{1\cdot6\cdot11\,u^3}{5\cdot10\cdot15(a^5+u)^3}
++\cdots\Bigr)\\
+&\qquad\cdots
+\end{align*}
+
+76. From these formulas, therefore, the root of any power of any proposed number can easily be found. For when the number $c$ is proposed,
+let the power nearest to it be sought, whether greater or less: in the former case $u$ will become a negative number, in the latter a
+positive one. But if the resulting series does not seem to converge enough, let the number $c$ be multiplied by some power, say by $f^\n$,
+if the root of the power $\n$ is to be extracted, and let the root of the number $f^\n c$ be sought, which, divided by $f$, will give the
+sought root of the number $c$. \page[392]{364}And the greater the number $f$ is taken, the more the series will converge; and this above all
+if some similar power $a^\n$ differs not much from $f^\n c$.
+
+\exemp{EXAMPLE I.}{Let the square root of the number $2$ be sought.}
+
+If without further preparation $a=1$ and $u=1$ are put, we shall get
+\[\sqrt2=1+\frac1{2\cdot2}+\frac{1\cdot3}{2\cdot4\cdot2^2}+\frac{1\cdot3\cdot5}{2\cdot4\cdot6\cdot2^3}+\cdots\]
+which, although it already converges well enough, yet it will be better first to multiply the number $2$ by some square such as $25$, so
+that the product $50$ differs very little from another square, $49$. On this account let the square root of $50$ be sought, which, divided
+by $5$, will give $\sqrt2$. Then we shall have $a=7$ and $u=1$, from which we shall get:
+\[\sqrt{50}=5\sqrt2=7\Bigl(1+\frac1{2\cdot50}+\frac{1\cdot3}{2\cdot4\cdot50^2}+\frac{1\cdot3\cdot5}{2\cdot4\cdot6\cdot50^3}+\cdots\Bigr)\]
+or
+\[\sqrt2=\tfrac75\Bigl(1+\frac1{100}+\frac{1\cdot3}{100\cdot200}+\frac{1\cdot3\cdot5}{100\cdot200\cdot300}+\cdots\Bigr)\]
+which is most fit for carrying out the computation in decimal fractions. \page[393]{365}For we shall have
+\[\begin{array}{r@{\ =\ }r}
+\frac75&1.4000000000000\\[2pt]
+\frac75\cdot\frac1{100}&140000000000\\[2pt]
+\frac75\cdot\frac1{100}\cdot\frac3{200}&2100000000\\[2pt]
+\frac75\cdot\frac1{100}\cdot\frac3{200}\cdot\frac5{300}&35000000\\[2pt]
+\text{prec.\ times }\frac7{400}&612500\\[2pt]
+\text{prec.\ times }\frac9{500}&11025\\[2pt]
+\text{prec.\ times }\frac{11}{600}&202\\[2pt]
+\multicolumn{1}{r@{\phantom{\ =\ }}}{}&3\\\hline
+\text{Therefore }\sqrt2&1.4142135623730
+\end{array}\]
+
+\exemp{EXAMPLE II.}{Let the cube root of $3$ be sought.}
+
+Let $3$ be multiplied by the cube $8$, and let the cube root of $24$ be sought; for $\sqrt[3]{24}=2\sqrt[3]{3}$. Let then $a=3$ and $u=-3$ be
+put, and we shall have
+\[\sqrt[3]{24}=3\Bigl(1-\frac{1\cdot3}{3\cdot24}+\frac{1\cdot4\cdot3^2}{3\cdot6\cdot24^2}-\frac{1\cdot4\cdot7\cdot3^3}{3\cdot6\cdot9\cdot24^3}
++\cdots\Bigr)\]
+and
+\[\sqrt[3]{3}=\tfrac32\Bigl(1-\frac1{3\cdot8}+\frac{1\cdot4}{3\cdot6\cdot8^2}-\frac{1\cdot4\cdot7}{3\cdot6\cdot9\cdot8^3}+\cdots\Bigr)\]
+or
+\[\sqrt[3]{3}=\tfrac32\Bigl(1-\frac1{24}+\frac1{24}\cdot\frac4{48}-\frac1{24}\cdot\frac4{48}\cdot\frac7{72}+\cdots\Bigr)\]
+\page[394]{366}which series already converges strongly, since any term is more than eight times smaller than the preceding. But if $3$ is
+multiplied by the cube $729$, we shall get $2187$, and $\sqrt[3]{2187}=\sqrt[3]{13^3-10}=9\sqrt[3]{3}$. We shall therefore have, because
+$a=13$ and $u=-10$,
+\[\sqrt[3]{3}=\tfrac{13}9\Bigl(1-\frac{1\cdot10}{3\cdot2187}+\frac{1\cdot4\cdot10^2}{3\cdot6\cdot2187^2}
+-\frac{1\cdot4\cdot7\cdot10^3}{3\cdot6\cdot9\cdot2187^3}+\cdots\Bigr)\]
+any term of which is more than two hundred times smaller than the preceding.
+
+77. The expansion of a power of a binomial extends so widely that all algebraic functions can be comprised in it. For if, for example, the
+value of this function $\sqrt\Ra$ expressed by a series is sought, this can be done by the preceding formulas, by considering two terms as
+one. But then this expansion can also be made by help of the expression first given: for if $\sqrt\Ra=y$ is put, then, because on putting
+$x=0$ we get $y=\sqrt a$, we shall have $\A=\sqrt a$; and since the differentials of $y$ are as follows:
+\begin{align*}
+\frac{dy}{dx}&=\frac{b+cx}{\sqrt\Ra}\\
+\frac{d^2y}{dx^2}&=\frac{ac-b^2}{\Ra^{\frac32}}\\
+\frac{d^3y}{dx^3}&=+\frac{3(b^2-ac)(b+cx)}{\Ra^{\frac52}}\\
+\frac{d^4y}{dx^4}&=\frac{3(b^2-ac)(ac-5b^2-8bcx-4c^2x^2)}{\Ra^{\frac72}}\\
+&\qquad\cdots
+\end{align*}
+\page[395]{367}from these, therefore, there will be obtained:
+\begin{multline*}
+\sqrt\Ra-\frac{(b+cx)x}{\sqrt\Ra}-\frac{(b^2-ac)x^2}{2\Ra^{\frac32}}-\frac{(b^2-ac)(b+cx)x^3}{2\Ra^{\frac52}}\\
+-\frac{(b^2-ac)(5b^2-ac+8bcx+4c^2x^2)x^4}{8\Ra^{\frac72}}-\cdots=\sqrt a.
+\end{multline*}
+If, then, it is multiplied everywhere by $\sqrt\Ra$, the series will become rational, and we shall have
+\begin{multline*}
+\sqrt a\sqrt\Ra=a+2bx+cx^2-(b+cx)x-\frac{(b^2-ac)x^2}{2\Ra}\\
+-\frac{(b^2-ac)(b+cx)x^3}{2\Ra^2}-\frac{(b^2-ac)(5b^2-ac+8bcx+4c^2x^2)x^4}{8\Ra^3}-\cdots
+\end{multline*}
+or
+\[\sqrt\Ra=\sqrt a+\frac{bx}{\sqrt a}-\frac{(b^2-ac)x^2}{2\Ra\sqrt a}-\frac{(b^2-ac)(b+cx)x^3}{2\Ra^2\sqrt a}-\cdots\]
+
+78. Let us pass, then, to transcendental functions, which we may substitute in place of $y$. Let then, first, $y=\log x$, and on putting
+$x+\w$ in place of $x$ we shall get $z=\log(x+\w)$. But let these logarithms be any whatever, which have to the hyperbolic ones the ratio
+$n:1$; and for hyperbolic logarithms we shall have $n=1$, and for those of the tables $n=0.4342944819032$.\note{Since the logarithms of §§~78--80 are of any base, Euler's l is written $\log$ there and wherever they are the common ones of the tables; where they are hyperbolic ($n=1$), $\ln$.}
+Hence the differentials of $y=\log x$ will be:
+\[\frac{dy}{dx}=\frac nx;\quad\frac{d^2y}{dx^2}=-\frac n{x^2};\quad\frac{d^3y}{dx^3}=\frac{2n}{x^3};\quad\cdots\]
+from which it is made up that:
+\[\log(x+\w)=\log x+\frac{n\w}x-\frac{n\w^2}{2x^2}+\frac{n\w^3}{3x^3}-\frac{n\w^4}{4x^4}+\cdots\]
+\page[396]{368}In a similar way, if $\w$ is set negative, we shall have:
+\[\log(x-\w)=\log x-\frac{n\w}x-\frac{n\w^2}{2x^2}-\frac{n\w^3}{3x^3}-\frac{n\w^4}{4x^4}-\cdots\]
+If, then, this series is subtracted from the former, we shall get
+\[\log\frac{x+\w}{x-\w}=2n\Bigl(\frac{\w}x+\frac{\w^3}{3x^3}+\frac{\w^5}{5x^5}+\frac{\w^7}{7x^7}+\cdots\Bigr)\]
+
+79. If in the series first found:
+\[\log(x+\w)=\log x+\frac{n\w}x-\frac{n\w^2}{2x^2}+\frac{n\w^3}{3x^3}-\frac{n\w^4}{4x^4}+\cdots\]
+$\w=\f{x^2}{u-x}$ is put, we shall have $x+\w=\f{ux}{u-x}$, and
+\[\log(x+\w)=\log u+\log x-\log(u-x)=\log x+\frac{nx}{u-x}-\frac{nx^2}{2(u-x)^2}+\cdots\]
+and
+\[\log(u-x)=\log u-\frac{nx}{u-x}+\frac{nx^2}{2(u-x)^2}-\frac{nx^3}{3(u-x)^3}+\cdots;\]
+and, $x$ being taken negative, we shall have:
+\[\log(u+x)=\log u+\frac{nx}{u+x}+\frac{nx^2}{2(u+x)^2}+\frac{nx^3}{3(u+x)^3}+\frac{nx^4}{4(u+x)^4}+\cdots\]
+By help of these series, therefore, logarithms can be found expeditiously, if indeed the series converge strongly. Of this kind will be the
+following, which are easily deduced from those found:
+\begin{align*}
+\log(x+1)&=\log x+n\Bigl(\frac1x-\frac1{2x^2}+\frac1{3x^3}-\frac1{4x^4}+\cdots\Bigr)\\
+\log(x-1)&=\log x-n\Bigl(\frac1x+\frac1{2x^2}+\frac1{3x^3}+\frac1{4x^4}+\cdots\Bigr)
+\end{align*}
+
+\page[397]{369}and these two series, since they differ from each other only in the signs, if they are brought to computation, the
+logarithms of both numbers $x+1$ and $x-1$ will be found by the same labour from the known logarithm of the number $x$. Then from the
+remaining series we shall have:
+\begin{align*}
+\log(x+1)&=\log(x-1)+2n\Bigl(\frac1x+\frac1{3x^3}+\frac1{5x^5}+\frac1{7x^7}+\cdots\Bigr)\\
+\log(x-1)&=\log x-n\Bigl(\frac1{x-1}-\frac1{2(x-1)^2}+\frac1{3(x-1)^3}-\frac1{4(x-1)^4}+\cdots\Bigr)\\
+\log(x+1)&=\log x+n\Bigl(\frac1{x+1}+\frac1{2(x+1)^2}+\frac1{3(x+1)^3}+\frac1{4(x+1)^4}+\cdots\Bigr)
+\end{align*}
+
+80. From the given logarithm of the number $x$, therefore, the logarithms of the contiguous numbers $x+1$ and $x-1$ can easily be found;
+nay, even from the logarithm of the number $x-1$ the logarithm of the number greater by two will be elicited, and conversely. Although this
+has been shown more abundantly in the Introduction, we shall nevertheless add some examples here.
+
+\exemp{EXAMPLE I.}{From the given hyperbolic logarithm of the number $10$, \textup{which is $2.3025850929940$,} to find the hyperbolic
+logarithms of the numbers $11$ and $9$.}
+
+Since this question concerns hyperbolic logarithms, we shall have $n=1$; and so these series will be had:
+\begin{align*}
+\ln 11&=\ln 10+\frac1{10}-\frac1{2\cdot10^2}+\frac1{3\cdot10^3}-\frac1{4\cdot10^4}+\frac1{5\cdot10^5}-\cdots\\
+\ln 9&=\ln 10-\frac1{10}-\frac1{2\cdot10^2}-\frac1{3\cdot10^3}-\frac1{4\cdot10^4}-\frac1{5\cdot10^5}-\cdots
+\end{align*}
+\page[398]{370}To find the sums of these series, let the even and odd terms be collected separately, and we shall have
+\[\begin{array}{r@{\,=\,}l|r@{\,=\,}l}
+\dfrac1{10}&0.1000000000000&\dfrac1{2\cdot10^2}&0.0050000000000\\[7pt]
+\dfrac1{3\cdot10^3}&0.0003333333333&\dfrac1{4\cdot10^4}&0.0000250000000\\[7pt]
+\dfrac1{5\cdot10^5}&0.0000020000000&\dfrac1{6\cdot10^6}&0.0000001666666\\[7pt]
+\dfrac1{7\cdot10^7}&0.0000000142857&\dfrac1{8\cdot10^8}&0.0000000012500\\[7pt]
+\dfrac1{9\cdot10^9}&0.0000000001111&\dfrac1{10\cdot10^{10}}&0.0000000000100\\[7pt]
+\dfrac1{11\cdot10^{11}}&0.0000000000009&\dfrac1{12\cdot10^{12}}&0.0000000000001\\[7pt]\hline
+\text{sum}&0.1003353477310&\text{sum}&0.0050251679267
+\end{array}\]
+\[\begin{array}{rr@{}l}
+\text{The sum of both will be}&\cdots\ &0.1053605156577\\
+\text{The difference of the two will be}&&0.0953101798043\\
+\text{Now}&\ln 10={}&2.3025850929940\\\cline{3-3}
+\text{Therefore we shall have}&\ln 11={}&2.3978952727983\\
+\text{and}&\ln 9={}&2.1972245773363\\\cline{3-3}
+\text{Hence further}&\ln 3={}&1.0986122886681\\
+\text{and}&\ln 99={}&4.5951198501346
+\end{array}\]
+
+\page[399]{371}\exemp{EXAMPLE II.}{From the hyperbolic logarithm of the number $99$ now found, to find the logarithm of the number $101$.}
+
+Let the series found above be used for this:
+\[\ln(x+1)=\ln(x-1)+\frac2x+\frac2{3x^3}+\frac2{5x^5}+\frac2{7x^7}+\cdots\]
+in which let $x=100$ be made; and we shall have:
+\[\ln 101=\ln 99+\frac2{100}+\frac2{3\cdot100^3}+\frac2{5\cdot100^5}+\frac2{7\cdot100^7}+\cdots\]
+the sum of which series is collected from these four terms $=0.0200006667066$, which, added to $\ln 99$, will give
+$\ln 101=4.6151205168412$.
+
+\exemp{EXAMPLE III.}{From the given tabular logarithm of the number $10$, \textup{which is $=1$,} to find the logarithms of the numbers
+$11$ and $9$.}
+
+Since here we seek the common tabular logarithms, we shall have $n=0.4342944819032$; putting then $x=10$, we shall have:
+\begin{align*}
+\log 11&=\log 10+\frac n{10}-\frac n{2\cdot10^2}+\frac n{3\cdot10^3}-\frac n{4\cdot10^4}+\cdots\\
+\log 9&=\log 10-\frac n{10}-\frac n{2\cdot10^2}-\frac n{3\cdot10^3}-\frac n{4\cdot10^4}-\cdots
+\end{align*}
+\page[400]{372}Let\note{In the series for $\log 11$ the print has the signs $+$, $+$, $-$, $+$; they should alternate, as in the first
+example, and the calculation that follows has them right.} the even and odd terms be collected separately:
+\[\begin{array}{r@{\,=\,}l|r@{\,=\,}l}
+\dfrac n{10}&0.0434294481903&\dfrac n{2\cdot10^2}&0.0021714724095\\[7pt]
+\dfrac n{3\cdot10^3}&0.0001447648273&\dfrac n{4\cdot10^4}&0.0000108573620\\[7pt]
+\dfrac n{5\cdot10^5}&0.0000008685889&\dfrac n{6\cdot10^6}&0.0000000723824\\[7pt]
+\dfrac n{7\cdot10^7}&0.0000000062042&\dfrac n{8\cdot10^8}&0.0000000005428\\[7pt]
+\dfrac n{9\cdot10^9}&0.0000000000482&\dfrac n{10\cdot10^{10}}&0.0000000000043\\[7pt]
+\dfrac n{11\cdot10^{11}}&0.0000000000004&\dfrac n{12\cdot10^{12}}&0.0000000000000\\[7pt]\hline
+\text{sum}&0.0435750878593&\text{sum}&0.0021824027010
+\end{array}\]
+\[\begin{array}{rr@{}l}
+\text{The sum of the two is}&={}&0.0457574905603\\
+\text{Their difference is}&={}&0.0413926851583\\
+\text{Since then}&\log 10={}&1.0000000000000\\\cline{3-3}
+\text{We shall have}&\log 11={}&1.0413926851583\\
+\text{and}&\log 9={}&0.9542425094396\\\cline{3-3}
+\text{Hence}&\log 3={}&0.4771212547198\\
+\text{and}&\log 99={}&1.9956351945979
+\end{array}\]
+
+\page[401]{373}\exemp{EXAMPLE IV.}{From\note{In the table above the print has $5$ for the last figure of $n:11\cdot10^{11}$; the sum is made
+with $4$. Moreover $1-0.0457574905603$ is $0.9542425094397$, not $\ldots396$ (the true logarithm of $9$ ends in $\ldots393$).} the tabular
+logarithm of the number $99$ found here, to find the tabular logarithm of the number $101$.}
+
+Using here the same series which we used in the second Example, we shall have:
+\[\log 101=\log 99+2n\Bigl(\frac1{100}+\frac1{3\cdot100^3}+\frac1{5\cdot100^5}+\cdots\Bigr)\]
+the sum of which series, the due value being put for $n$, will soon be found
+\[\begin{array}{r@{}ll}
+={}&0.0086861791849&\quad\text{which, added}\\
+\text{to}\quad\log 99={}&1.9956351945979&\quad\text{gives}\\\cline{2-2}
+\log 101={}&2.0043213737828
+\end{array}\]
+
+81. Let\note{The print has $2.0043213637829$; the two numbers added make $2.0043213737828$, and the true logarithm of $101$ is
+$2.0043213737826$.} us now give $y$ in our general expression an exponential value, and let $y=a^x$; on putting $x+\w$ in place of $x$ we
+shall have $z=a^{x+\w}$, whose value, because of the differentials
+\[\frac{dy}{dx}=a^x\ln a;\quad\frac{d^2y}{dx^2}=a^x(\ln a)^2;\quad\frac{d^3y}{dx^3}=a^x(\ln a)^3;\quad\cdots,\]
+will be
+\[a^{x+\w}=a^x\Bigl(1+\frac{\w\ln a}1+\Lr2{1\cdot2}+\Lr3{1\cdot2\cdot3}+\cdots\Bigr);\]
+if this is divided by $a^x$, there will come out the series expressing the values of an exponential quantity which we already elicited
+above in the Introduction: namely
+\[a^\w=1+\frac{\w\ln a}1+\Lr2{1\cdot2}+\Lr3{1\cdot2\cdot3}+\Lr4{1\cdot2\cdot3\cdot4}+\cdots\]
+\page[402]{374}In a similar way, $\w$ being taken negative, we shall have:
+\[a^{-\w}=1-\frac{\w\ln a}1+\Lr2{1\cdot2}-\Lr3{1\cdot2\cdot3}+\Lr4{1\cdot2\cdot3\cdot4}-\cdots\]
+from the combination of which there arises:
+\begin{align*}
+\frac{a^\w+a^{-\w}}2&=1+\Lr2{1\cdot2}+\Lr4{1\cdot2\cdot3\cdot4}+\Lr6{1\cdot2\cdots6}+\cdots\\
+\frac{a^\w-a^{-\w}}2&=\frac{\w\ln a}1+\Lr3{1\cdot2\cdot3}+\Lr5{1\cdot2\cdot3\cdot4\cdot5}+\cdots
+\end{align*}
+where it is to be noted that $\ln a$ denotes the hyperbolic logarithm of the number $a$.
+
+82. By help of this formula the number corresponding to any given logarithm can be found. For let any logarithm $u$ be proposed, belonging
+to the table in which the logarithm of the number $a$ is set $=1$. Let the logarithm $x$ coming nearest to $u$ be sought in the same table,
+and let $u=x+\w$; and let the number corresponding to the logarithm $x$ be $=y=a^x$; then the number corresponding to the logarithm
+$u=x+\w$ will be $=a^{x+\w}=z$; and we shall get
+\[z=y\Bigl(1+\frac{\w\ln a}1+\Lr2{1\cdot2}+\Lr3{1\cdot2\cdot3}+\Lr4{1\cdot2\cdot3\cdot4}+\cdots\Bigr)\]
+which series, because $\w$ is a very small number, will converge strongly; let us declare its use by the following example.
+
+\exemp{EXAMPLE.}{Let the number be sought equal \textup{to this power of two,} $2^{2^{24}}$.}
+
+Since $2^{24}=16777216$, we shall have $2^{2^{24}}=2^{16777216}$, \page[403]{375}and, taking common logarithms, the logarithm of this
+number will be $=16777216\log 2$. But since
+\[\log 2=0.30102999566398119521373889,\]
+the logarithm of the sought number will be:
+\[5050445.259733675932039063\]
+whose characteristic indicates that the sought number is expressed by $5050446$ figures; since these cannot all be exhibited, it will
+suffice to have assigned the initial figures, which must be investigated from the mantissa
+\[.259733675932039063=u.\]
+Now it is gathered from the tables that the number whose logarithm comes nearest to this will be $18\cdot101=1.818$;\note{That is, the
+figures $1818=18\cdot101$, with the decimal point set after the first.} let it be put $y$; its logarithm
+\[\begin{array}{r@{\,=\,}ll}
+x&0.259593878885948644,&\text{from which we shall have}\\
+\w&0.000139797046090419.&\text{Since now}\\
+a&10,\qquad\text{we shall have}\\
+\ln a&2.3025850929940456840179914&\text{and}\\\cline{1-2}
+\w\ln a&0.000321894594372398&\text{Then we shall have}
+\end{array}\]
+\[\begin{array}{r@{\,=\,}r}
+y&1.818000000000000000\\[4pt]
+\dfrac{\w\ln a}1y&585204372569020\\[7pt]
+\Lr2{1\cdot2}y&94187062064\\[7pt]
+\Lr3{1\cdot2\cdot3}y&10106100\\[7pt]
+\Lr4{1\cdot2\cdot3\cdot4}y&813\\[4pt]\hline
+\multicolumn{1}{r@{\phantom{\,=\,}}}{}&1818585298569737997
+\end{array}\]
+\page[404]{376}and these are the initial figures of the sought number, all of whose figures, except perhaps the last, are
+right.\note{Not quite: the number begins $1818585298569738007\,89\ldots$, so that the last four figures given are wrong, by $11$ units of
+the last place. The product $\w\ln a$ is $0.000321894594372401\ldots$, not $\ldots398$, and the three following products are short by $6$,
+$2$ and $2$ units; all the rest is right.}
+
+83. Let us consider the transcendental quantities depending on the circle, and let, as we always put it, the radius of the circle be $=1$,
+and let $y$ denote the arc of the circle whose sine is $=x$, that is, let $y=\arcsin x$. Let $x+\w$ be put in place of $x$, and we shall have
+$z=\arcsin(x+\w)$: to express this value let the differentials of $y$ be sought:
+\begin{align*}
+\frac{dy}{dx}&=\frac1{\sqrt{1-x^2}}\\
+\frac{d^2y}{dx^2}&=\frac{+x}{\ip3}\\
+\frac{d^3y}{dx^3}&=\frac{1+2x^2}{\ip5}\\
+\frac{d^4y}{dx^4}&=\frac{9x+6x^3}{\ip7}\\
+\frac{d^5y}{dx^5}&=\frac{9+72x^2+24x^4}{\ip9}\\
+\frac{d^6y}{dx^6}&=\frac{225x+600x^3+120x^5}{\ip{11}}\qquad\cdots
+\end{align*}
+From these, therefore, it is found that:
+\begin{multline*}
+\arcsin(x+\w)=\arcsin x+\frac{\w}{\sqrt{1-x^2}}+\frac{\w^2x}{2\ip3}+\frac{\w^3(1+2x^2)}{6\ip5}\\
++\frac{\w^4(9x+6x^3)}{24\ip7}+\frac{\w^5(9+72x^2+24x^4)}{120\ip9}+\cdots
+\end{multline*}
+
+
+\page[405]{377}84. If, therefore, the arc whose sine is $=x$ is known, by the benefit of this formula the arc whose sine is $x+\w$ can be
+found, if $\w$ is a very small quantity. And the series whose sum must be added will be expressed in parts of the radius, which are easily
+reduced to an arc: as will be understood from this example.
+
+\exemp{EXAMPLE.}{Let the arc of the circle be sought whose sine is $=\tfrac13=0.3333333333$.}
+
+Let the arc be sought from the tables of sines whose sine is next smaller than $\tfrac13$; it will be $19^\circ\,28\I{I}$, whose sine is
+$=0.3332584$. Let then $19^\circ\,28\I{I}=\arcsin x=y$ be set; we shall have $x=0.3332584$ and $\w=0.0000749$, and from the tables
+$\sqrt{1-x^2}=\cos y=0.9428356$. The sought arc $z$, whose sine is proposed $=\tfrac13$, will therefore be
+\[=19^\circ\,28\I{I}+\frac{\w}{\cos y}+\frac{\w^2\sin y}{2\cos^3y},\]
+which expression is already enough; carrying out the calculation by logarithms\note{Common logarithms of the tables, increased by $10$ in
+their characteristic; they are written $\log$.} we shall therefore have: \page[406]{378}
+\[\begin{array}{r@{\,=\,}l}
+\log\w&5.8744818\\
+\log\cos y&9.9744359\\\cline{2-2}\noalign{\vskip4pt}
+\log\dfrac{\w}{\cos y}&5.9000459\;;\quad\dfrac{\w}{\cos y}=0.0000794412\\[8pt]
+\log\dfrac{\w^2}{\cos^2y}&1.8000918\\[8pt]
+\log\dfrac{\sin y}{\cos y}&9.5483452\\[6pt]\cline{2-2}
+\multicolumn{1}{r@{\phantom{\,=\,}}}{}&1.3484370\\
+\log 2&0.3010300\\\cline{2-2}\noalign{\vskip4pt}
+\log\dfrac{\w^2\sin y}{2\cos^3y}&1.0474070\;;\quad\dfrac{\w^2\sin y}{2\cos^3y}=0.0000000011\\[8pt]
+\multicolumn{2}{r}{\text{Sum}=0.0000794423}
+\end{array}\]
+this\note{In the fourth line the print has $\w^2:\cos y$; the logarithm is that of $\w^2:\cos^2y$.} is the value of the arc to be added to
+$19^\circ\,28\I{I}$; to express it in seconds, let us take its logarithm
+\[\begin{array}{rr}
+\text{which is}&5.9000518\\
+\text{from which let there be subtracted}&4.6855749\\\cline{2-2}
+&1.2144769\\
+\text{to which log.\ corresponds the num.}={}&16.38615
+\end{array}\]
+which is the number of seconds; and, expressing the fraction in thirds and fourths, the sought arc will be
+\[=19^\circ,\;28\I{I},\;16\I{II},\;23\I{III},\;10\I{IV},\;8\I{V},\;24\I{VI}.\]
+
+\page[407]{379}85. In\note{The figures beyond the seconds are not to be trusted, the sine being taken with seven places only: the arc
+whose sine is $\tfrac13$ is $19^\circ\,28'\,16.394''$.} a similar way the expression for cosines will be elicited; for on putting
+$y=\arccos x$, because $dy=\f{-dx}{\sqrt{1-x^2}}$, the series found before will remain unchanged, provided only that its signs are
+interchanged. We shall therefore have
+\begin{multline*}
+\arccos(x+\w)=\arccos x-\frac{\w}{\sqrt{1-x^2}}-\frac{\w^2x}{2\ip3}-\frac{\w^3(1+2x^2)}{6\ip5}\\
+-\frac{\w^4(9x+6x^3)}{24\ip7}-\frac{\w^5(9+72x^2+24x^4)}{120\ip9}-\cdots
+\end{multline*}
+which\note{The print ends with $+\cdots$; all the terms have the sign $-$.} series, like the preceding one, will always converge strongly
+if the nearly true angles are taken from the tables of sines, so that for the most part the single first term $\f{\w}{\sqrt{1-x^2}}$
+suffices. Meanwhile, however, if $x$ is nearly equal to $1$, that is, to the whole sine, then, because of the very small denominators,
+that series loses its convergence. In these cases, therefore, in which $x$ falls not much short of $1$, since the differences then become
+very small, we shall more conveniently use the usual interpolation.
+
+86. Let us also put for $y$ the arc whose tangent is given, and let $y=\arctan x$ and $z=\arctan(x+\w)$, so that
+\[z=y+\frac{\w\,dy}{dx}+\frac{\w^2d^2y}{2dx^2}+\frac{\w^3d^3y}{6dx^3}+\cdots\]
+To investigate these terms let the single differentials of $y$ be sought: \page[408]{380}
+\begin{align*}
+\frac{dy}{dx}&=\frac1{1+x^2}\\
+\frac{d^2y}{dx^2}&=\frac{-2x}{(1+x^2)^2}\\
+\frac{d^3y}{dx^3}&=\frac{-2+6x^2}{(1+x^2)^3}\\
+\frac{d^4y}{dx^4}&=\frac{24x-24x^3}{(1+x^2)^4}\\
+\frac{d^5y}{dx^5}&=\frac{24-240x^2+120x^4}{(1+x^2)^5}\\
+\frac{d^6y}{dx^6}&=\frac{-720x+2400x^3-720x^5}{(1+x^2)^6}\\
+&\qquad\cdots
+\end{align*}
+from which it is gathered that:
+\begin{gather*}
+\arctan(x+\w)=\arctan x+\\
+\frac{\w}{1(1+x^2)}-\frac{\w^2x}{(1+x^2)^2}+\frac{\w^3}{(1+x^2)^3}(x^2-\tfrac13)-\frac{\w^4}{(1+x^2)^4}(x^3-x)+\\
+\frac{\w^5}{(1+x^2)^5}(x^4-2x^2+\tfrac15)-\frac{\w^6}{(1+x^2)^6}(x^5-\tfrac{10}3x^3+x)+\cdots
+\end{gather*}
+
+87. This series, whose law of progression is not so manifest, can be transmuted into another form, whose progression strikes the eyes at
+once. To this end let $\arctan x=90^\circ-u$ be put, so that $x=\cot u=\f{\cos u}{\sin u}$; then $1+x^2=\f1{\sin^2u}$, from which we get
+$\f{dy}{dx}=\f1{1+x^2}=\sin^2u$. \page[409]{381}Since then $dx=\f{-du}{\sin^2u}$, or $du=-dx\sin^2u$, we shall get, by taking the further
+differentials:
+\begin{align*}
+\frac{d^2y}{dx}&=2du\sin u\cos u=du\sin2u=-dx\sin^2u\,\sin2u\\
+\text{and so}\quad\frac{d^2y}{1\,dx^2}&=-\sin^2u\cdot\sin2u.\\
+\frac{d^3y}{2\,dx^2}&=-du\sin u\cdot\cos u\cdot\sin2u-du\sin^2u\cos2u=-du\sin u\cdot\sin3u\\
+&=dx\sin^3u\sin3u\\
+\text{and so}\quad\frac{d^3y}{1\cdot2\,dx^3}&=+\sin^3u\cdot\sin3u\\
+\frac{d^4y}{1\cdot2\cdot3\,dx^3}&=du\sin^2u\cdot(\cos u\cdot\sin3u+\sin u\cdot\cos3u)=du\sin^2u\cdot\sin4u\\
+&=-dx\sin^4u\cdot\sin4u\\
+\text{and so}\quad\frac{d^4y}{1\cdot2\cdot3\,dx^4}&=-\sin^4u\cdot\sin4u\\
+\frac{d^5y}{1\cdot2\cdot3\cdot4\,dx^4}&=-du\sin^3u(\cos u\sin4u+\sin u\cdot\cos4u)=-du\sin^3u\cdot\sin5u\\
+&=+dx\sin^5u\cdot\sin5u\\
+\text{and so}\quad\frac{d^5y}{1\cdot2\cdot3\cdot4\,dx^5}&=+\sin^5u\cdot\sin5u\\
+&\qquad\cdots
+\end{align*}
+From these it is gathered that:
+\begin{multline*}
+\arctan(x+\w)=\arctan x+\frac\w1\sin u\cdot\sin u-\frac{\w^2}2\sin^2u\cdot\sin2u+\frac{\w^3}3\sin^3u\cdot\sin3u\\
+-\frac{\w^4}4\sin^4u\sin4u+\frac{\w^5}5\sin^5u\cdot\sin5u-\frac{\w^6}6\sin^6u\sin6u+\cdots
+\end{multline*}
+where, since $\arctan x=y$ and $\arctan x=90^\circ-u$, we shall have $y=90^\circ-u$.
+
+\page[410]{382}88. If $\operatorname{arccot}x=y$ and $\operatorname{arccot}(x+\w)=z$ are put, we shall have
+\[z=y+\frac{\w\,dy}{dx}+\frac{\w^2d^2y}{1\cdot2\,dx^2}+\frac{\w^3d^3y}{1\cdot2\cdot3\,dx^3}+\frac{\w^4d^4y}{1\cdot2\cdot3\cdot4\,dx^4}+\cdots\]
+But since $dy=\f{-dx}{1+x^2}$, the terms of this series, except the first, will agree with those found before, the signs alone excepted.
+Wherefore if, as before, $\arctan x=90^\circ-u$ is put, that is, $\operatorname{arccot}x=u$, so that $u=y$, we shall have:
+\begin{multline*}
+\operatorname{arccot}(x+\w)=\operatorname{arccot}x-\frac\w1\sin u\cdot\sin u+\frac{\w^2}2\sin^2u\cdot\sin2u-\frac{\w^3}3\sin^3u\,\sin3u\\
++\frac{\w^4}4\sin^4u\cdot\sin4u-\frac{\w^5}5\sin^5u\cdot\sin5u+\cdots
+\end{multline*}
+which expression follows immediately from the preceding one: for since
+\[\operatorname{arccot}(x+\w)=90-\arctan(x+\w)\]
+\[\text{and}\quad\operatorname{arccot}x=90-\arctan x,\quad\text{we shall have}\]
+\[\operatorname{arccot}(x+\w)-\operatorname{arccot}x=-\arctan(x+\w)+\arctan x.\]
+
+89. From these expressions many excellent corollaries follow, according as given values are substituted in place of $x$ and $\w$. Let
+then, first, $x=0$; and since $u=90^\circ-\arctan x$, we shall get $u=90^\circ$, and $\sin u=1$; $\sin2u=0$; $\sin3u=-1$; $\sin4u=0$;
+$\sin5u=1$; $\sin6u=0$; $\sin7u=-1$; $\cdots$; from which we shall get
+\[\arctan\w=\frac\w1-\frac{\w^3}3+\frac{\w^5}5-\frac{\w^7}7+\frac{\w^9}9-\frac{\w^{11}}{11}+\cdots\]
+which is the very well known series expressing the arc whose tangent is $=\w$.
+
+\page[411]{383}Let $x=1$; then $\arctan x=45^\circ$, and so $u=45^\circ$; hence $\sin u=\f1{\sqrt2}$; $\sin2u=1$; $\sin3u=\f1{\sqrt2}$;
+$\sin4u=0$; $\sin5u=-\f1{\sqrt2}$; $\sin6u=-1$; $\sin7u=-\f1{\sqrt2}$; $\sin8u=0$; $\sin9u=\f1{\sqrt2}$, $\cdots$. From these we get:
+\begin{multline*}
+\arctan(1+\w)=45^\circ+\frac\w2-\frac{\w^2}{2\cdot2}+\frac{\w^3}{3\cdot4}-\frac{\w^5}{5\cdot8}+\frac{\w^6}{6\cdot8}
+-\frac{\w^7}{7\cdot16}\\
++\frac{\w^9}{9\cdot32}-\frac{\w^{10}}{10\cdot32}+\frac{\w^{11}}{11\cdot64}-\frac{\w^{13}}{13\cdot128}+\frac{\w^{14}}{14\cdot128}-\cdots
+\end{multline*}
+If then $\w=-1$, then, because $\arctan(1+\w)=0$ and $45^\circ=\f\pi4$, we shall get:
+\[\frac\pi4=\q1{}+\q2{}+\q32-\q53-\q63-\q74+\q95+\q{10}5+\q{11}6-\cdots\]
+and if this value is substituted in place of the arc $45^\circ$ in that expression, we shall have:
+\[\arctan(1+\w)=\]
+\[\qq{\w+1}1{}-\qq{\w^2-1}2{}+\qq{\w^3+1}32-\qq{\w^5+1}53+\qq{\w^6-1}63-\qq{\w^7+1}74+\cdots\]
+But\note{The print has $\w^2+1$, $\w^5-1$ and $\w^7-1$; with $\w=-1$ every term must vanish.} that series is most fit for finding the
+value of $\f\pi4$ approximately.
+
+90. Since
+\[\frac\pi4=\q1{}+\q2{}+\q32-\q53-\q63-\q74+\cdots,\]
+\page[412]{384}while the terms having $2$, $6$, $10$, $\cdots$ in the denominators, $\q2{}-\q63+\q{10}5-\q{14}7+\cdots$, express
+$\h\arctan\h$, we shall have:
+\[\frac\pi4=\h\arctan\h+\q1{}+\q32-\q53-\q74+\q95+\q{11}6\ \cdots\]
+But in the other formula, on putting $\w$ negative, since
+\[\arctan(1-\w)=\begin{array}{l}
++\q1{}+\q2{}+\q32-\q53-\q63-\q74+\cdots\\[8pt]
+-\qq\w1{}-\qq{\w^2}2{}-\qq{\w^3}32+\qq{\w^5}53+\qq{\w^6}63+\qq{\w^7}74-\cdots,
+\end{array}\]
+if $\w=\h$ is made, we shall have:
+\[\arctan\h=\begin{array}{l}
+\phantom{+}\q1{}+\q2{}+\q32-\q53-\q63-\q74+\cdots\\[8pt]
+-\q12-\q23-\q35+\q58+\q69+\q7{11}-\cdots
+\end{array}\]
+and, the terms divided by $2$, $6$, $10$, $\cdots$ being taken separately, we shall have:
+\[\begin{array}{r@{}l}
+\arctan\h=\h\arctan\h&{}+\q1{}+\q32-\q53-\q74+\q95+\cdots\\[8pt]
+-\h\arctan\tfrac18&{}-\q12-\q35+\q58+\q7{11}-\q9{14}-\cdots
+\end{array}\]
+and so
+\[\begin{array}{r@{}l}
+\h\arctan\h=\phantom{\h\arctan}&\phantom{{}+{}}\q1{}+\q32-\q53-\q74+\cdots\\[8pt]
+-\h\arctan\tfrac18&{}-\q12-\q35+\q58+\q7{11}-\cdots
+\end{array}\]
+
+\page[413]{385}and\note{On p.~384 the print has $+\tfrac1{5\cdot2^3}$ in the series for $\arctan\tfrac12$, and $+\tfrac1{7\cdot2^4}$ in the
+last formula: the signs go by pairs, as elsewhere on the page.} if this value is substituted in the series above, and $\arctan\tfrac18$
+itself is converted into a series, there will be found:
+\[\frac\pi4=\left\{\begin{array}{l}
+\phantom{-}1+\q31-\q52-\q73+\q94+\cdots\\[8pt]
+-\q12-\q35+\q58+\q7{11}-\q9{14}-\cdots\\[8pt]
+-\q14+\q3{10}-\q5{16}+\q7{22}-\q9{28}+\cdots
+\end{array}\right.\]
+
+% the number 90 is printed a second time here (first on p. 383)
+90. These and many other series follow from the position $x=1$: but if we put $x=\sqrt3$, so that $\arctan x=60^\circ$, we shall get $u=30$,
+and $\sin u=\h$; $\sin2u=\sqh$; $\sin3u=1$; $\sin4u=\sqh$; $\sin5u=\h$; $\sin6u=0$; $\sin7u=-\h$; $\cdots$; from which we shall have:
+\begin{multline*}
+\arctan(\sqrt3+\w)=60^\circ+\qq\w12-\frac{\w^2\sqrt3}{2\cdot2^3}+\qq{\w^3}33-\qq{\w^4\sqrt3}45\\
++\qq{\w^5}56-\qq{\w^7}78+\qq{\w^8\sqrt3}89-\qq{\w^9}99+\qq{\w^{10}\sqrt3}{10}{11}-\qq{\w^{11}}{11}{12}+\cdots
+\end{multline*}
+But\note{The print has $2\cdot2^2$ under $\w^2\sqrt3$.} if $x=\f1{\sqrt3}$ is put, so that $\arctan x=30^\circ$, we shall have
+$u=60^\circ$, and $\sin u=\sqh$; $\sin2u=\sqh$; $\sin3u=0$; $\sin4u=-\sqh$; $\sin5u=-\sqh$; $\sin6u=0$; $\sin7u=\sqh$; $\cdots$;
+\page[414]{386}these values being substituted, we shall have:
+\[\arctan\Bigl(\frac1{\sqrt3}+\w\Bigr)=30^\circ+\qq{3\w}12-\qq{3\w^2\sqrt3}23+\qq{3^2\w^4\sqrt3}45-\qq{3^3\w^5}56+\cdots\]
+if, then, $\w=-\f1{\sqrt3}$, because $30^\circ=\f\pi6$, we shall have:
+\[\frac\pi{6\sqrt3}=\q12+\q23-\q45-\q56+\q78+\q89-\cdots\]
+
+91. Let us take up again the general expression found:
+\[\arctan(x+\w)=\arctan x\]
+\[+\frac\w1\sin u\cdot\sin u-\frac{\w^2}2\sin^2u\cdot\sin2u+\frac{\w^3}3\sin^3u\cdot\sin3u-\cdots\]
+and let us put $\w=-x$, so that $\arctan(x+\w)=0$, and we shall have
+\[\arctan x=\]
+\[\frac x1\sin u\cdot\sin u+\frac{x^2}2\sin^2u\cdot\sin2u+\frac{x^3}3\sin^3u\cdot\sin3u+\cdots\]
+But since $\arctan x=90-u=\f\pi2-u$, we shall have $x=\cot u=\f{\cos u}{\sin u}$. Wherefore we shall have:
+\[\frac\pi2=u+\cos u\cdot\sin u+\h\cos^2u\cdot\sin2u+\tfrac13\cos^3u\cdot\sin3u+\tfrac14\cos^4u\cdot\sin4u+\cdots\]
+which series is all the more worthy of note because, whatever arc is taken in place of $u$, the value of the series always comes out the
+same, $=\f\pi2$. But if $\w=-2x$, then, because $\arctan(-x)=-\arctan x$, we shall get $2\arctan x=$
+\[\frac{2x}1\sin u\cdot\sin u+\frac{4x^2}2\sin^2u\cdot\sin2u+\frac{8x^3}3\sin^3u\cdot\sin3u+\cdots\]
+\page[415]{387}But since $\arctan x=\f\pi2-u$ and $x=\f{\cos u}{\sin u}$, we shall have:
+\[\pi=2u+\frac21\cos u\cdot\sin u+\frac{2^2}2\cos^2u\cdot\sin2u+\frac{2^3}3\cos^3u\cdot\sin3u+\cdots\]
+Let $u=45^\circ=\f\pi4$; then $\cos u=\f1{\sqrt2}$; $\sin u=\f1{\sqrt2}$; $\sin2u=1$; $\sin3u=\f1{\sqrt2}$; $\sin4u=0$;
+$\sin5u=\f{-1}{\sqrt2}$; $\sin6u=-1$; $\sin7u=\f{-1}{\sqrt2}$; $\sin8u=0$; $\sin9u=\f1{\sqrt2}$; and we shall have
+\[\frac\pi2=\frac11+\frac22+\frac23-\frac{2^2}5-\frac{2^3}6-\frac{2^3}7+\frac{2^4}9+\frac{2^5}{10}+\frac{2^5}{11}-\cdots\]
+which series, although it diverges, is yet worthy of note because of its simplicity.
+
+92. Let there be put in the general expression found:
+\[\w=-x-\frac1x=\frac{-1}{\sin u\cdot\cos u},\quad\text{because}\quad x=\frac{\cos u}{\sin u};\quad\text{we shall have:}\]
+\[\arctan(x+\w)=\arctan\Bigl(-\frac1x\Bigr)=-\arctan\frac1x=-\frac\pi2+\arctan x.\]
+Hence, therefore, the following expression will be obtained:
+\[\frac\pi2=\frac{\sin u}{1\cos u}+\frac{\sin2u}{2\cos^2u}+\frac{\sin3u}{3\cos^3u}+\frac{\sin4u}{4\cos^4u}
++\frac{\sin5u}{5\cos^5u}+\cdots\]
+which,\note{The print has $\cos^3u$ in the fourth term; p.~388 has it right.} on putting $u=45^\circ$, gives the same series which we found
+last. But if we put $\w=-\sqrt{1+x^2}$, because $x=\f{\cos u}{\sin u}$ we shall get $\w=-\f1{\sin u}$, and \page[416]{388}
+\begin{gather*}
+\arctan(x-\sqrt{1+x^2})=-\arctan(\sqrt{1+x^2}-x)\\
+=-\h\arctan\frac1x=-\h\Bigl(\frac\pi2-\arctan x\Bigr)=-\h u,
+\end{gather*}
+and $\arctan x=\f\pi2-u$. On this account we shall have:
+\[\frac\pi2=\h u+\tfrac11\sin u+\h\sin2u+\tfrac13\sin3u+\tfrac14\sin4u+\cdots\]
+If this equation is differentiated, we shall have:
+\[0=\h+\cos u+\cos2u+\cos3u+\cos4u+\cos5u+\cdots\]
+the reason of which is understood from the nature of recurrent series.
+
+93. If in a similar way the series found before are differentiated, new summable series will be found. And first, from the series
+\[\arctan(1+\w)=\frac\pi4+\frac\w2-\frac{\w^2}{2\cdot2}+\frac{\w^3}{3\cdot4}-\frac{\w^5}{5\cdot8}+\frac{\w^6}{6\cdot8}-\cdots\]
+it follows that
+\[\frac1{2+2\w+\w^2}=\h-\frac\w2+\frac{\w^2}4-\frac{\w^4}8+\frac{\w^5}8-\frac{\w^6}{16}+\frac{\w^8}{32}-\cdots,\]
+which arises from the expansion of the fraction $\f{2-2\w+\w^2}{4+\w^4}=\f1{2+2\w+\w^2}$. Then this series:
+\[\frac\pi2=u+\cos u\sin u+\h\cos^2u\cdot\sin2u+\tfrac13\cos^3u\sin3u+\tfrac14\cos^4u\sin4u+\cdots\]
+will give by differentiation:
+\[0=1+\cos2u+\cos u\cdot\cos3u+\cos^2u\cdot\cos4u+\cos^3u\cos5u+\cdots\]
+Finally the series $\f\pi2=\f{\sin u}{\cos u}+\f{\sin2u}{2\cos^2u}+\f{\sin3u}{3\cos^3u}+\f{\sin4u}{4\cos^4u}+\cdots$
+\page[417]{389}gives
+\[0=\frac1{\cos^2u}+\frac{\cos u}{\cos^3u}+\frac{\cos2u}{\cos^4u}+\frac{\cos3u}{\cos^5u}+\frac{\cos4u}{\cos^6u}+\cdots\]
+or
+\[0=1+\frac{\cos u}{\cos u}+\frac{\cos2u}{\cos^2u}+\frac{\cos3u}{\cos^3u}+\frac{\cos4u}{\cos^4u}+\frac{\cos5u}{\cos^5u}+\cdots\]
+
+94. Above all, however, the expression found:
+\[\arctan(x+\w)=\]
+\[\arctan x+\frac\w1\sin u\cdot\sin u-\frac{\w^2}2\sin^2u\cdot\sin2u+\frac{\w^3}3\sin^3u\cdot\sin3u-\cdots,\]
+where $x=\cot u$, or $u=\operatorname{arccot}x=90^\circ-\arctan x$, will serve for finding the angle or arc corresponding to any given
+tangent. For let the tangent $=t$ be proposed, and let the tangent coming nearest to it, $=x$, be sought in the tables, and let the arc $=y$
+correspond to it; then $u=90^\circ-y$. Then let $x+\w=t$ be put, that is, $\w=t-x$; and the sought arc will be:
+\[=y+\frac\w1\sin u\cdot\sin u-\frac{\w^2}2\sin^2u\cdot\sin2u+\cdots\]
+This rule is useful above all when the proposed tangent is very great, and therefore the sought arc differs little from $90^\circ$. For
+in these cases, because the tangents increase vehemently, the usual method of interpolation leads too far from the truth. Let then this
+example be proposed.
+
+\exemp{EXAMPLE.}{Let the arc be sought whose tangent is $=100$, the radius being put $=1$.}
+
+\page[418]{390}The arc nearly equal to the one sought is $89^\circ\,25\I{I}$, whose
+\[\begin{array}{lrl}
+\text{tangent is}&x={}&\phantom{1}98.217943\\
+\text{which is to be subtracted from}&t={}&100.00000\\\cline{3-3}
+\hfill\text{there will remain}&\w={}&\phantom{10}1.782057
+\end{array}\]
+Then,\note{The print adds \emph{secund.}\ after the tangent, which does not belong there.} since $y=89^\circ\,25\I{I}$, we shall have
+$u=0^\circ\,35\I{I}$, $2u=1^\circ\,10\I{I}$, $3u=1^\circ\,45\I{I}$, $\cdots$. Now let the single terms be investigated by
+logarithms.\note{Common logarithms of the tables, written $\log$; those of the sines are increased by $10$ in their characteristic.}
+\[\begin{array}{rr@{}rl}
+\text{To}&\log\w={}&0.2509215\\
+\text{add}&\log\sin u={}&8.0077867\\
+&\log\sin u={}&8.0077867\\\cline{3-3}
+&\log\w\sin u\cdot\sin u={}&6.2664949\\
+&&4.6855749\\\cline{3-3}
+&\text{subtr.}\quad={}&1.5809200\\
+\text{Therefore}&\w\sin u\cdot\sin u={}&38.09956&\text{seconds}\\
+\text{To}&\log\w\sin^2u={}&6.2664949\\
+\text{add}&\log\w={}&0.2509215\\
+&\log\sin2u={}&8.3087941\\\cline{3-3}
+&&4.8262105\\
+\text{subtr.}&\log 2={}&0.3010300\\\cline{3-3}
+&\log\h\w^2\sin^2u\cdot\sin2u={}&4.5251805\\
+&\text{subtr.}\quad{}&4.6855749\\\cline{3-3}
+&\text{There remains}\quad{}&9.8396056\\\cline{3-3}
+\text{Therefore}&\h\w^2\sin^2u\cdot\sin2u={}&0.69120&\text{seconds}\\\cline{3-3}
+\end{array}\]
+\page[419]{391}
+\[\begin{array}{rr@{}rl}
+\text{Further, to}&\log\w^3={}&0.7527645\\
+\text{add}&\log\sin^3u={}&4.0233601\\
+&\log\sin3u={}&8.4848479\\\cline{3-3}
+&&3.2609725\\
+\text{subtr.}&\log 3={}&0.4771213\\\cline{3-3}
+&&2.7838512\\
+\text{subtr.}&&4.6855749\\\cline{3-3}
+&&8.0982763\\\cline{3-3}
+\text{Therefore}&\tfrac13\w^3\sin^3u\sin3u={}&0.01254&\text{seconds}\\[4pt]
+\text{Finally, to}&\log\w^4={}&1.0036860\\
+\text{add}&\log\sin^4u={}&2.0311468\\
+&\log\sin4u={}&8.6097341\\\cline{3-3}
+&&1.6445669\\
+\text{subtr.}&\log 4={}&0.6020600\\\cline{3-3}
+&&1.0425069\\
+\text{subtr.}&&4.6855749\\\cline{3-3}
+&&6.3569320\\
+\text{Therefore}&\tfrac14\w^4\sin^4u\sin4u={}&0.00023&\text{seconds}
+\end{array}\]
+\page[420]{392}
+\[\text{Hence:}\]
+\[\begin{array}{rr|r}
+&\text{Terms to be added}&\text{Terms to be subtracted}\\
+&38.09956&0.69120\\
+&0.01254&0.00023\\\cline{2-3}
+&38.11210&0.69143\\
+\text{subtr.}&0.69143\\\cline{2-2}
+\end{array}\]
+\[37.42067=37\I{II},\;25\I{III},\;14\I{IV},\;24\I{V},\;36\I{VI}.\]
+Wherefore the arc whose tangent exceeds the radius a hundred times will be: $89^\circ$, $25\I{I}$, $37\I{II}$, $25\I{III}$, $14\I{IV}$,
+$24\I{V}$, $36\I{VI}$, and the error does not rise to the fourth minutes, but can be present only in the fifth minutes;\note{This is so: the
+arc is $89^\circ\,25\I{I}\,37\I{II}\,25\I{III}\,14\I{IV}\,28\I{V}\ldots$ In the number $37.42067$ itself the sixth minutes are $43$, not
+$36$.} from which we shall be able truly to pronounce this angle $=89^\circ$, $25\I{I}$, $37\I{II}$, $25\I{III}$, $14\I{IV}$. If a still
+greater tangent is proposed, then, even though $\w$ perhaps comes out greater, yet, because the angle $u$ is still smaller, the arc can be
+defined just as expeditiously.
+
+95. Since here we have substituted an arc of the circle for $y$, let us now put the reciprocal functions in the place of $y$, of which kind
+are $\sin x$, $\cos x$, $\tan x$, $\cot x$, $\cdots$. Let then $y=\sin x$, and on putting $x+\w$ in place of $x$ we shall get
+$z=\sin(x+\w)$, and the equation
+\[z=y+\frac{\w\,dy}{dx}+\frac{\w^2d^2y}{2dx^2}+\frac{\w^3d^3y}{6dx^3}+\frac{\w^4d^4y}{24dx^4}+\cdots,\]
+because $\f{dy}{dx}=\cos x$; $\f{d^2y}{dx^2}=-\sin x$; $\f{d^3y}{dx^3}=-\cos x$; $\cdots$, will give
+\[\sin(x+\w)=\sin x+\w\cos x-\h\w^2\sin x-\tfrac16\w^3\cos x+\tfrac1{24}\w^4\sin x+\cdots\]
+
+\page[421]{393}
+and, $\w$ being taken negative, we shall have:
+\[\sin(x-\w)=\sin x-\w\cos x-\h\w^2\sin x+\s\w^3\cos x+\vq\w^4\sin x-\cdots\]
+But if $y=\cos x$ is set, then, because $\f{dy}{dx}=-\sin x$; $\f{d^2y}{dx^2}=-\cos x$; $\f{d^3y}{dx^3}=\sin x$; $\f{d^4y}{dx^4}=\cos x$;
+$\cdots$, we shall have:
+\[\cos(x+\w)=\cos x-\w\sin x-\h\w^2\cos x+\s\w^3\sin x+\vq\w^4\cos x-\cdots\]
+and, $\w$ being made negative, we shall have:
+\[\cos(x-\w)=\cos x+\w\sin x-\h\w^2\cos x-\s\w^3\sin x+\vq\w^4\cos x+\cdots\]
+
+96. The use of these formulas is excellent both in constructing and in interpolating tables of sines and cosines. For if the sines and
+cosines of some arc $x$ are known, from them the sines and cosines of the angles $x+\w$ and $x-\w$ can be found with easy labour, if
+indeed the difference $\w$ is small enough: for in this case the series found converge strongly. For this, however, it is necessary that
+the arc $\w$ be expressed in parts of the radius; which will easily be done, since the arc of $180^\circ$ is:
+\[3.14159265358979323846;\]
+for, division by $180$ being carried out, we shall have
+\[\begin{array}{lr@{\,=\,}l}
+\text{arc}&1^\circ&0.017453292519943295769\\
+\text{arc}&1\I{I}&0.000290888208665721596\\
+\text{arc}&10\I{II}&0.000048481368110953599
+\end{array}\]
+
+\exemp{EXAMPLE I.}{To find the sines and cosines of the angles $45^\circ\,1\I{I}$ and $44^\circ\,59\I{I}$, from the given sine and cosine
+of the angle $45^\circ$, each of which is $=\f1{\sqrt2}=0.7071067811865$.}
+
+\page[422]{394}
+Since, then,
+\[\begin{array}{r@{\,=\,}l}
+\sin x=\cos x&0.7071067811865\\
+\text{and}\quad\w&0.0002908882086,
+\end{array}\]
+we shall have, for carrying out the multiplications more easily:
+\[\begin{array}{r@{\,=\,}l}
+2\w&0.0005817764173\\
+3\w&0.0008726646259\\
+4\w&0.0011635528346\\
+5\w&0.0014544410432\\
+6\w&0.0017453292519\\
+7\w&0.0020362174605\\
+8\w&0.0023271056692\\
+9\w&0.0026179938779
+\end{array}\]
+Therefore $\w\sin x$ and $\w\cos x$ will be found in this way:
+\[\begin{array}{r@{\dt}c@{}r}
+7&&0.00020362174605\\
+0&&\cdot\quad\cdot\quad\cdot\quad\cdot\\
+7&&0.0000020362174\\
+1&\cdot\quad&2908882\\
+0&\cdot\quad&\cdot\quad\cdot\\
+6&\cdot\quad&174532\\
+7&\cdot\quad&20362\\
+8&\cdot\quad&2327\\
+1&\cdot\quad&\cdot\qquad29\\
+1&\cdot\quad&\cdot\qquad2\\
+8&\cdot\quad&\cdot\qquad2\\
+6&\cdot\quad&\cdot\qquad0\\\hline
+\multicolumn{2}{r@{}}{\w\sin x=\w\cos x={}}&0.00020568902490\\\cline{3-3}
+\multicolumn{2}{r@{}}{\text{Therefore}\quad\h\w\cos x={}}&0.00010284451245\\\cline{3-3}
+\end{array}\]
+\page[423]{395}
+\[\begin{array}{r@{\dt}c@{}r}
+\text{by }\w\dt1&&0.00000002908882\\
+0&\cdot\quad&\cdot\quad\cdot\\
+2&\cdot\quad&58177\\
+8&\cdot\quad&23271\\
+4&\cdot\quad&1163\\
+4&\cdot\quad&116\\
+5&\cdot\quad&\cdot\qquad14\\\cline{3-3}
+\multicolumn{2}{r@{}}{\h\w^2\cos x={}}&0.00000002991625\\\cline{3-3}
+\multicolumn{2}{r@{}}{\s\w^2\cos x={}}&0.00000000997208\\\cline{3-3}
+\text{by }\w\dt9&&0.00000000000261\\
+9&\cdot\quad&\cdot\qquad26\\
+7&\cdot\quad&\cdot\qquad2\\\cline{3-3}
+\multicolumn{2}{r@{}}{\s\w^3\cos x={}}&0.00000000000290
+\end{array}\]
+Therefore,\note{In the multiplication on p.~394 the print has $2372$ for $2327$ ($8\w$ to four figures); the sum is made with $2327$. The
+third number there has lost a last figure: $0.00000203621746$.} to find $\sin45^\circ\,1\I{I}$:
+\[\begin{array}{lr@{}rl}
+\text{To}&\sin x={}&0.7071067811865\\
+\text{add}&\w\cos x={}&2056890249\\\cline{3-3}
+&&0.7073124702114\\
+\text{subtr.}&\h\w^2\sin x={}&299162\\\cline{3-3}
+&&0.7073124402952\\
+\text{subtr.}&\s\w^3\cos x={}&29\\\cline{3-3}
+&\sin45^\circ\,1\I{I}={}&0.7073124402923&=\cos44^\circ\,59\I{I}.\\\cline{3-3}
+\end{array}\]
+\page[424]{396}
+But to find $\cos45^\circ\,1\I{I}$:
+\[\begin{array}{lr@{}rl}
+\text{From}&\cos x={}&0.7071067811865\\
+\text{subtr.}&\w\sin x={}&2056890249\\\cline{3-3}
+&&0.7069010921616\\
+\text{subtr.}&\h\w^2\cos x={}&299162\\\cline{3-3}
+&&0.7069010622454\\
+\text{add}&\s\w^3\sin x={}&29\\\cline{3-3}
+&\cos45^\circ\,1\I{I}={}&0.7069010622483&=\sin44^\circ\,59\I{I}.
+\end{array}\]
+
+\exemp{EXAMPLE II.}{From the given sine and cosine of the arc $67^\circ\,30\I{I}$, to find the sines and cosines of the arcs
+$67^\circ\,31\I{I}$ and $67^\circ\,29\I{I}$.}
+
+Let us carry out this calculation in decimal fractions, to $7$ figures only, as the common tables are usually constructed, and so the
+business will easily be done by logarithms.\note{Common logarithms of the tables, written $\log$; those of the sines and cosines, and that of
+$\w$, are increased by $10$ in their characteristic.} Since $x=67^\circ\,30\I{I}$ and $\w=0.000290888$, we shall have
+$\log\w=6.4637259$ and
+\[\begin{array}{r@{}rcr@{}r}
+\log\sin x={}&9.9656153&;&\log\cos x={}&9.5828397\\
+\log\w={}&6.4637259&;&\log\w={}&6.4637259\\\cline{1-2}\cline{4-5}
+\log\w\sin x={}&6.4293412&;&\log\w\cos x={}&6.0465656\\
+\log\h\w={}&6.1626959&;&\log\h\w={}&6.1626959\\\cline{2-2}\cline{5-5}
+\log\h\w^2\sin x={}&2.5920371&;&\log\h\w^2\cos x={}&2.2092615
+\end{array}\]
+\page[425]{397}
+therefore:
+\[\begin{array}{r@{\,=\,}lcr@{\,=\,}l}
+\w\sin x&0.00026874&;&\w\cos x&0.00011132\\
+\h\w^2\sin x&0.00000004&;&\h\w^2\cos x&0.00000001
+\end{array}\]
+from which\note{The print has $\w\cos x=0.00011232$; $0.00011132$ agrees with the logarithm $6.0465656$ and is used in the sines that
+follow.} we get:
+\[\begin{array}{r@{\,=\,}lcr@{\,=\,}l}
+\sin67^\circ\,31\I{I}&0.9239908&;&\cos67^\circ\,31\I{I}&0.3824147\\
+\sin67^\circ\,29\I{I}&0.9237681&;&\cos67^\circ\,29\I{I}&0.3829522
+\end{array}\]
+where there was no need even of the terms $\h\w^2\sin x$ and $\h\w^2\cos x$.
+
+97. From the series which we found above:
+\begin{align*}
+\sin(x+\w)&=\sin x+\w\cos x-\h\w^2\sin x-\s\w^3\cos x+\vq\w^4\sin x+\cdots\\
+\cos(x+\w)&=\cos x-\w\sin x-\h\w^2\cos x+\s\w^3\sin x+\vq\w^4\cos x-\cdots\\
+\sin(x-\w)&=\sin x-\w\cos x-\h\w^2\sin x+\s\w^3\cos x+\vq\w^4\sin x-\cdots\\
+\cos(x-\w)&=\cos x+\w\sin x-\h\w^2\cos x-\s\w^3\sin x+\vq\w^4\cos x+\cdots
+\end{align*}
+it follows\note{In the third series the print has $\tfrac13\w^3$.} by combination that:
+\[\frac{\sin(x+\w)+\sin(x-\w)}2=\]
+\[\sin x-\h\w^2\sin x+\vq\w^4\sin x-\tfrac1{720}\w^6\sin x+\cdots=\sin x\cos\w\]
+and
+\[\frac{\sin(x+\w)-\sin(x-\w)}2=\]
+\[\w\cos x-\s\w^3\cos x+\tfrac1{120}\w^5\cos x-\cdots=\cos x\sin\w,\]
+from which there come out the series for sines and cosines already found above:
+\begin{align*}
+\cos\w&=1-\h\w^2+\vq\w^4-\tfrac1{720}\w^6+\cdots\\
+\sin\w&=\w-\s\w^3+\tfrac1{120}\w^5-\tfrac1{5040}\w^7+\cdots
+\end{align*}
+which same series follow from the first ones by putting $x=0$; for since $\cos x=1$ and $\sin x=0$, the first series will exhibit $\sin\w$,
+and the second $\cos\w$.
+
+\page[426]{398}98. Let us now also put $y=\tan x$, so that $z=\tan(x+\w)$; then, because
+\begin{gather*}
+y=\frac{\sin x}{\cos x};\quad\frac{dy}{dx}=\frac1{\cos^2x};\quad\frac{d^2y}{2dx^2}=\frac{\sin x}{\cos^3x};\\
+\frac{d^3y}{2dx^3}=\frac1{\cos^2x}+\frac{3\sin^2x}{\cos^4x}=\frac3{\cos^4x}-\frac2{\cos^2x};\\
+\frac{d^4y}{2\cdot4dx^4}=\frac{3\sin x}{\cos^5x}-\frac{\sin x}{\cos^3x};\\
+\frac{d^5y}{2\cdot4dx^5}=\frac{15}{\cos^6x}-\frac{15}{\cos^4x}+\frac2{\cos^2x};
+\end{gather*}
+it follows that:
+\begin{multline*}
+\tan(x+\w)=\tan x+\frac{\w}{\cos^2x}+\frac{\w^2\sin x}{\cos^3x}+\frac{\w^3}{\cos^4x}+\frac{\w^4\sin x}{\cos^5x}\\
+-\frac{2\w^3}{3\cos^2x}-\frac{\w^4\sin x}{3\cos^3x};
+\end{multline*}
+by help of this formula, from the given tangent of any angle, the tangents of the nearest angles can be found. But because the series
+above is geometric, when it is collected into one sum we shall have:
+\[\tan(x+\w)=\tan x+\frac{\w+\w^2\tan x}{\cos^2x-\w^2}-\frac{2\w^3}{3\cos^2x}-\frac{\w^4\sin x}{3\cos^3x}\ \cdots\]
+\[\text{or}\quad\tan(x+\w)=\frac{\sin x\cos x+\w}{\cos^2x-\w^2}-\frac{2\w^3}{3\cos^2x}-\frac{\w^4\sin x}{3\cos^3x}\ \cdots,\]
+which formula is more conveniently used for this purpose.
+
+99. Similar expressions can also be found for the logarithms of sines, cosines and tangents. For let $y=$ the logarithm of the sine of the
+angle $x$, which we may express \page[427]{399}thus: $y=\log\sin x$, and $z=\log\sin(x+\w)$; because $\f{dy}{dx}=\f{n\cos x}{\sin x}$,
+we shall have $\f{d^2y}{dx^2}=\f{-n}{\sin^2x}$; $\f{d^3y}{dx^3}=\f{+2n\cos x}{\sin^3x}$, $\cdots$; from which we shall get:
+\begin{multline*}
+z=\log\sin(x+\w)=\log\sin x\\
++\frac{n\w\cos x}{\sin x}-\frac{n\w^2}{2\sin^2x}+\frac{n\w^3\cos x}{3\sin^3x}\ \cdots
+\end{multline*}
+where\note{The print has $+n\cos x$ in the numerator of $d^3y/dx^3$; the series is right.} $n$ denotes the number by which the hyperbolic
+logarithms must be multiplied in order that the proposed logarithms come out. But if
+\[y=\log\tan x\quad\text{and}\quad z=\log\tan(x+\w),\]
+we shall get:
+\[\frac{dy}{dx}=\frac n{\sin x\cos x}=\frac{2n}{\sin2x};\quad\frac{d^2y}{2dx^2}=\frac{-2n\cos2x}{(\sin2x)^2};\]
+and so
+\[\log\tan(x+\w)=\log\tan x+\frac{2n\w}{\sin2x}-\frac{2n\w^2\cos2x}{(\sin2x)^2}\ \cdots,\]
+by help of which formulas the logarithms of sines and tangents can be interpolated.
+
+100. Let us suppose that $y$ denotes the arc whose logarithm of the sine is $=x$, or so that $y=\mathrm A.\log\sin x$, and that $z$ is the
+arc whose logarithm of the sine is $=x+\w$, or $z=\mathrm A.\log\sin(x+\w)$; then $x=\log\sin y$, and $\f{dx}{dy}=\f{n\cos y}{\sin y}$,
+from which $\f{dy}{dx}=\f{\sin y}{n\cos y}$; we shall have: \page[428]{400}
+\[\frac{d^2y}{dx}=\frac{dy}{n\cos^2y}=\frac{dx\sin y}{n^2\cos^3y};\quad\text{therefore}\quad\frac{d^2y}{dx^2}=\frac{\sin y}{n^2\cos^3y}:\]
+Consequently
+\[z=y+\frac{\w\sin y}{n\cos y}+\frac{\w^2\sin y}{2n^2\cos^3y}+\cdots\]
+In a similar way, if the logarithm of the cosine is given, the expression will be found. But if
+\[y=\mathrm A.\log\tan x\quad\text{and}\quad z=\mathrm A.\log\tan(x+\w),\]
+since $x=\log\tan y$, we shall get:
+\[\frac{dx}{dy}=\frac n{\sin y\cos y},\quad\text{and}\quad\frac{dy}{dx}=\frac{\sin y\cos y}n=\frac{\sin2y}{2n};\]
+wherefore
+\[\frac{d^2y}{dx}=\frac{2dy\cos2y}{2n}=\frac{dx\sin2y\cos2y}{2n^2}\]
+and
+\[\frac{d^2y}{dx^2}=\frac{\sin2y\cos2y}{2n^2}=\frac{\sin4y}{4n^2};\quad\frac{d^3y}{dx^3}=\frac{\sin2y\cdot\cos4y}{2n^3}\ \cdots\]
+hence
+\[z=y+\frac{\w\sin2y}{2n}+\frac{\w^2\sin2y\cos2y}{4n^2}+\frac{\w^3\sin2y\cdot\cos4y}{12n^3}+\cdots\]
+
+101. Since the use of these expressions in constructing tables of logarithms of sines and tangents can easily be seen from what precedes,
+we shall not dwell on them longer. Let us therefore consider further a value of this kind:
+
+\end{document}

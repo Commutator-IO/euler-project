@@ -1,0 +1,1592 @@
+% Leonhard Euler, E283, « De numeris primis valde magnis », Novi Commentarii academiae scientiarum
+% Petropolitanae 9 (written 1760, published 1764), pp. 99–153; Opera Omnia I.3, pp. 1–45.
+% English translation in modern notation from transcripts/E283/E283.tex, Claude Opus 5.5
+% (claude-opus-5-5), 2026-12-28, not checked by a person.
+% Changes of notation: aa → a^2, pp+qq → p^2+q^2 and the like; the point between factors → \cdot (also
+% in the table of divisors); log → \ln in the notes; decimal comma → point. The misprints marked in the
+% transcription are put right (the sums of squares and the values of a on pp. 112–117 and 122, the
+% prime 2056357 on p. 125, the divisors on pp. 129, 135, 139, 140, 143, 151–153), with a note giving
+% the printed reading. Euler's own slips (the ratio of primes to all numbers on p. 101, the root 1234
+% among the primes, the count 112, the root 553, the divisors under 1068, 1080, 1288, 1490 and those
+% left out) stay as printed, with a note. The shortened roots of pp. 147–153 are kept.
+\documentclass[11pt,a4paper]{article}
+\usepackage{../../preamble/euler}
+\enestrom{283}
+\worktitle{On very large prime numbers}
+\source{Novi Commentarii academiae scientiarum Petropolitanae 9 (1764)}
+\pages{99}{153}
+\newcommand{\head}[1]{\par\bigskip{\interlinepenalty10000\centering\large #1\par}\nopagebreak\medskip}
+% a heading at the top of a printed page
+\newcommand{\headp}[2]{\par\bigskip{\interlinepenalty10000\centering\large #1#2\par}\nopagebreak\medskip}
+% the lists of values, one line for each hundred; the table of the divisors of aa+1
+\newenvironment{lst}{\par\begingroup\raggedright\parindent0pt\everypar{\hangindent2em\hangafter1 }}{\par\endgroup}
+\newenvironment{fac}{\begin{center}\footnotesize$\begin{array}{r|l@{\hspace{3em}}r|l}}{\end{array}$\end{center}}
+% the tables stay whole and with the mark of their page
+\newcommand{\need}[1]{\par\dimen0=\pagegoal\advance\dimen0-\pagetotal\ifdim\dimen0<#1\ifdim\pagegoal<\maxdimen\newpage\fi\fi}
+\makeatletter\@beginparpenalty=10000 \makeatother
+\renewcommand{\arraystretch}{1.05}
+\raggedbottom\vfuzz=1pt
+\allowdisplaybreaks
+\emergencystretch=2.5em
+\translation
+\begin{document}
+\page[1]{99}\begin{center}
+ON\\[3pt]
+{\LARGE VERY LARGE}\\[3pt]
+{\large PRIME NUMBERS}\\[8pt]
+By\\[3pt]
+\textit{L. EULER.}
+\end{center}
+
+\noindent Hardly any geometer will be found who has not spent no little time to no purpose in investigating the order of
+the prime numbers: for the law by which the prime numbers proceed seems to be as abstruse a matter of inquiry in arithmetic as the
+quadrature of the circle is in geometry; and if the search for the latter is to be held desperate, there are reasons no less weighty
+which persuade us that knowledge of the order in which the prime numbers follow one another will also escape us for ever. Then, since
+the quadrature of the circle, even if it became known, is said to be likely to bring hardly any use, by the same right one may deny
+that any use would flow from an insight into the order of the prime numbers. Nevertheless no one will readily doubt that the method
+itself which would lead us either to the quadrature of the circle or to the law of progression of the prime numbers would be of
+outstanding use, since these things have been sought in vain for so long, because it would have happily overcome the greatest
+obstacles with which these investigations have so far been entangled; so that we could with every right promise ourselves from it the
+greatest aids throughout the whole of mathematics. I have thought it right to point \page[2]{100}this out so that no one should judge
+those who may have toiled in this study to be blamed, even if they have lost their labour. And indeed the nature of the prime numbers,
+since all numbers are composed of them in so admirable a way, seems most excellent in itself; and the further one has been able to
+penetrate into the properties with which they are endowed, the more this doctrine must be judged worthy of having more work given to
+its cultivation than is usually done now. In this kind of study the most acute \textit{Fermat} once especially excelled, to whom a
+great many remarkable properties of numbers are owed; and it is much to be regretted that his writings were so lost after his death
+that the proofs of very many theorems, which he asserted he had found, are still unknown to us. This most perspicacious man also worked
+not a little on the doctrine of prime numbers, and he once proposed to \textit{Wallis} a problem most worthy of himself, in which he
+asked for a way of assigning a prime number greater than any given number. \textit{Fermat} indeed believed that he had the solution
+of this problem in his power, when he affirmed that all numbers contained in the form $2^n+1$, provided the exponent $n$ is itself a
+power of two, are prime numbers. Yet he was so candid as to deny that he had a proof of this assertion, even though he did not doubt
+its truth in the least. It is clear, however, that if this form $2^n+1$, taking for $n$ any powers of two, always gave prime numbers,
+the proposed problem would be perfectly solved. For whatever number is proposed, not just one but innumerable powers
+\page[3]{101}of two could be assigned which, put in place of the exponent $n$, would give powers $2^n$ greater than that given
+number; and if unity were added to these, there would be as many prime numbers greater than that given number. But that this rule put
+forward by \textit{Fermat} does not agree with the truth, I noticed many years ago. For although it held for all the cases below one
+hundred thousand, which are
+\[ 2^1+1=3;\ 2^2+1=5;\ 2^4+1=17;\ 2^8+1=257;\ 2^{16}+1=65537, \]
+I at once found that the next case $2^{32}+1=4294967297$ is not prime, but divisible by the number $641$. Since, therefore, we are
+uncertain also about the following larger numbers arising from this formula, whether they are prime or not, we gain from it no help at
+all towards solving the problem mentioned. And first there is indeed no doubt that, however large a number is proposed, there exist
+infinitely many prime numbers greater than it, since Euclid has already proved that the multitude of all prime numbers is infinite;
+even though, as I have shown, this multitude of prime numbers is to the multitude of all numbers whatever as unity to infinity, or
+rather as the logarithm of an infinite number to this infinite number itself,\note{The number of primes below $N$ is to $N$ about as
+$1$ to $\ln N$, not as $\ln N$ to $N$: below $1000000$ there are $78498$ primes, while $\ln 1000000=13.8$; and $\frac{N}{\ln N}$ is
+indeed greater than any power of $\ln N$. So the comparison holds only if inverted: all numbers are to the primes as the logarithm to
+unity.} the latter infinity being greater than any power, however great, of the former infinity. We should indeed become masters of
+the solution of this problem if, in place of the formula $2^n+1$, we could discover another indefinite formula which contained nothing
+but prime numbers; but even if perhaps such a formula were found which sup\page[4]{102}plied as many as a hundred prime numbers, we
+could trust it just as little for the following ones, unless perhaps, which is hardly to be expected, a firm proof could be given.
+Certainly there is no algebraic progression all of whose terms, increasing to infinity, would be prime numbers. For whatever term is
+taken, among the following ones there can always be assigned infinitely many terms of the same series which can all be divided by it;
+I prove this theorem as follows.
+
+\head{Theorem.}
+
+There is no algebraic progression all of whose terms are prime numbers.
+
+\head{Proof.}
+
+Since the progression is algebraic, if its term corresponding to the index $x$ is put $=X$, we shall have
+\[ X=\alpha+\beta x+\gamma x^2+\delta x^3+\varepsilon x^4+\zeta x^5+\eta x^6+\cdots \]
+Putting therefore the term corresponding to the index $a$ equal to $A$, so that
+\[ A=\alpha+\beta a+\gamma a^2+\delta a^3+\varepsilon a^4+\zeta a^5+\eta a^6+\cdots, \]
+if one takes $x=nA+a$, the term $X$ corresponding to this index will certainly be divisible by $A$. Therefore all the terms of the
+proposed progression which correspond to indices contained in the form $nA+a$ will not be prime numbers, and so no such progression
+will contain prime numbers only. Q.E.D.\note{The proof takes $\alpha$, $\beta$, $\gamma$, \dots\ for whole numbers. With fractions the
+step fails as it stands: $X=\frac{x^2+x+2}{2}$ gives $A=2$ for $a=1$, but $X=7$ for $x=nA+a=3$; one must then take $x=nkA+a$, with
+$k$ the common denominator. It is also understood that $X$ is not constant and that a term $A$ greater than $1$ is chosen.}
+
+But even if not all the terms of such a progression are prime numbers, the problem could still be satisfied, provided there are
+infinitely many prime numbers among them whose indices could be recognised in some definite \page[5]{103}way; as if, for instance,
+there were a progression all of whose terms whose indices are prime numbers were themselves prime numbers. But in this way one would
+have to seek a function of $x$ which, whenever $x$ is a prime number, would itself also be a prime number; or, what comes to the same,
+a rule would be wanted by means of which a new prime number could be found from any proposed prime number. But that a rule of this
+kind is a matter of the deepest inquiry, anyone even slightly versed in such investigations will easily recognise, so that from here
+no hope at all shines out of ever arriving at the solution of the \textit{Fermatian} problem brought forward.
+
+It is certain, therefore, that nothing has yet been achieved in this problem, since the attempts of \textit{Fermat} himself have been
+without success. And indeed, since a table of prime numbers extended beyond one hundred thousand is not yet to be had, the problem
+would surely already be not a little difficult if only prime numbers greater than one hundred thousand were sought; or, since a table
+of prime numbers running up to $101000$ has recently appeared, if prime numbers beyond this limit were sought. For no other way seems
+to lie open for solving even this problem than that, in the usual manner, all composite numbers be struck out from the numbers marked
+beyond $101000$, that is, all those found divisible by any prime number less than the square root; for the numbers left when these are
+struck out will be prime numbers. But this operation would have to be carried out in exactly the same way as if we wished to continue
+the table of prime numbers itself to further limits; a work which would therefore be of \page[6]{104}immense labour. And if anyone
+should perhaps undertake this labour, certainly it would not be expected that it would be carried by anyone beyond a million; and once
+that was accomplished, it would seem altogether impossible to exhibit any prime number greater than a million.
+
+A peculiar method, however, has occurred to me, by which, through a calculation not very tedious, I have obtained many numbers, greater
+not only than one hundred thousand but even than a million, which I can assert with certainty to be prime. Since, therefore, in so
+arduous an investigation even slight successes are not to be despised, I hope it will not be useless if I set out this method of
+mine, especially as it is derived from properties of numbers not to be despised, which seem likely to have notable use in other
+investigations as well.
+
+I was led to this method by considering the square numbers increased by unity, that is, those contained in the formula $a^2+1$, among
+which, when $a$ is an even number, it is plain that many prime numbers occur; but if $a$ is an odd number, the half of that formula,
+$\frac12(a^2+1)$, also supplies a great many prime numbers. I therefore sought all the divisors of the numbers contained in the form
+$a^2+1$, a labour which was not so very tedious, since there was no need to try division by all the prime numbers less than the root
+$a$, because I have proved, and indeed after \textit{Fermat}, whose proof however must be held lost, that numbers $a^2+1$ of this kind
+admit no other divisors than such as \page[7]{105}are themselves sums of two squares. Therefore if a number contained in the form
+$a^2+1$ has divisors, I know for certain that these divisors are each contained in the form $p^2+q^2$. Then, since all prime numbers of
+the form $4n+1$ are sums of two squares, while no prime number of the form $4n-1$ is a sum of two squares, certainly no number of the
+form $4n-1$ will be a divisor of the form $a^2+1$; but if it has prime divisors, they must be contained in the form $4n+1$. I have
+therefore considered all prime numbers of the form $4n+1$, and first investigated those squares which, increased by unity, are
+divisible by each of these prime numbers; in this way I obtained all the numbers of the form $a^2+1$ which are not prime numbers, and
+so the rest must necessarily be prime. First, however, it is plain that the form $a^2+1$ is divisible by two, which is also a sum of two
+squares, whenever $a$ is an odd number. It remains, then, to find those values of $a$ which make the form $a^2+1$ divisible by any of
+these prime numbers $5$, $13$, $17$, $29$, $37$, $41$, \dots, which are themselves sums of two squares; to this end I first set out the
+following problem.
+
+\head{Problem 1.}
+
+Given a prime number of the form $4n+1$, to find all the squares which, increased by unity, are divisible by it.
+
+\head{Solution.}
+
+Since this prime number is a sum of two squares, let $4n+1=p^2+q^2$, and let the square \page[8]{106}increased by unity which is
+divisible by it be $a^2+1$. Now I have proved that when a sum of two squares, such as $a^2+b^2$, is divisible by a prime number
+$p^2+q^2$, there are always two numbers $r$ and $s$ such that $a=pr+qs$ and $b=ps-qr$. In our case, then, since $b^2=1$, we must have
+$ps-qr=\pm 1$: from which it is seen that the fractions $\frac{p}{q}$ and $\frac{r}{s}$ come very close to each other, so that their
+difference $\frac{ps-qr}{qs}$ cannot have a smaller numerator, it being equal to unity. Therefore, since the numbers $p$ and $q$ are
+known from the equation $4n+1=p^2+q^2$, form the fraction $\frac{p}{q}$, and seek in smaller numbers a fraction $\frac{r}{s}$ very
+nearly equal to it, such that, the terms being multiplied crosswise, the difference of the products $ps$ and $qr$ is $=1$; this is easily
+done by a method I have explained elsewhere. Then, having found this fraction $\frac{r}{s}$ to the fraction $\frac{p}{q}$, the root of
+one of the squares sought will be $a=pr+qs$, or also $a=-pr-qs$. And then if any multiple whatever of the divisor $4n+1$ is added, a
+suitable value for $a$ will also be had. In general, therefore, $a=m(4n+1)\pm(pr+qs)$, and in this form are contained the roots of all
+squares which, increased by unity, are divisible by the proposed prime number $4n+1$. Q.E.I.
+
+\head{Scholium.}
+
+How, given a fraction $\frac{p}{q}$, another fraction $\frac{r}{s}$ is to be found which differs so little from it that the products
+$ps$ and $qr$ formed crosswise differ only by unity, I have shown in another place. Namely, for the numbers $p$ and $q$ the same
+operation must be carried out which \page[9]{107}is usually carried out to find their greatest common divisor; then from the quotients
+written in order fractions are formed, such as arise from continued fractions, and the last of them will be the fraction $\frac{p}{q}$
+itself, while the last but one can be taken for $\frac{r}{s}$, and the difference between the products $ps$ and $qr$ will be equal to
+unity; because the numbers $p$ and $q$ will be prime to each other, since otherwise the number $4n+1=p^2+q^2$ would not be prime. Once
+the fraction $\frac{r}{s}$ is found, it is plain that in its place one can also take these fractions $\frac{p+r}{q+s}$,
+$\frac{2p+r}{2q+s}$ and in general $\frac{mp+r}{mq+s}$; for this fraction too, compared with the fraction $\frac{p}{q}$, gives
+crosswise products $mpq+qr$ and $mpq+ps$ differing by unity. And if to the fraction $\frac{p}{q}$ this one $\frac{mp+r}{mq+s}$ is
+joined, one obtains from them for the root of the square sought $a=mp^2+pr+mq^2+qs=m(4n+1)+pr+qs$, because $p^2+q^2=4n+1$. Or, since
+the numbers $r$ and $s$ can also be taken negative, $a=m(4n+1)\pm(pr+qs)$, which is the very general form found in the solution. But
+this operation will be taught most conveniently by examples.
+
+\head{Example 1.}
+
+\textit{To find all the squares which, increased by unity, are divisible by the prime number $29$.}
+
+Let $a$ be the square root of one of the squares sought; and since $29$ is a prime number of the form $4n+1$, it will certainly be a
+sum of two squares, which are $25$ and $4$, so that because $29=p^2+q^2=5^2+2^2$ we have $p=5$ and $q=2$, \page[10]{108}from which this
+fraction is formed: $\frac{p}{q}=\frac52$. Now between the numbers $5$ and $2$ let the operation for finding the greatest common
+divisor be carried out, which will go as follows:
+\[\begin{array}{r@{}r@{\,}l@{}}
+2)\ &5&(2\\ &\underline{4}\\ &1)&\,2\ (2\\ &&\,\underline{2}\\ &&\,0
+\end{array}\]
+The quotients are therefore $2$ and $2$, from which fractions are formed in the following manner:
+\[\begin{array}{ccc}2&2\\ \frac10,&\frac21,&\frac52\end{array}\]
+and the last but one will be $\frac21=\frac{r}{s}$; and from these two last fractions $\frac21$ and $\frac52$ a suitable value for $a$
+will be the product of the numerators $2\cdot 5=10$ increased by the product of the denominators $1\cdot 2=2$; hence $a=10+2=12$, and
+in general $a=29m\pm 12$; and the squares of all these numbers, increased by unity, will be divisible by $29$. Therefore all the values
+of $a$ will be contained in these two arithmetic progressions:
+\begin{gather*}
+12,41,70,\ 99,128,157,186,215,244,273,\ldots\\
+17,46,75,104,133,162,191,220,249,278,\ldots
+\end{gather*}
+
+\head{Example 2.}
+
+\textit{To find all the squares which, increased by unity, become divisible by the prime number $617$.}
+
+\page[11]{109}Since $617=16^2+19^2$, put $p=19$ and $q=16$, and let this operation be made between the numbers $16$ and $19$:
+\[\begin{array}{r@{}r@{}r@{}l}
+16)\ &19\ (1\\ &\underline{16}\ \ \ \,\\ &3)\ &16\ (5\\ &&\underline{15}\ \ \ \,\\ &&1)\ &3\ (3\\ &&&\underline3\\ &&&0
+\end{array}\]
+From the quotients $1$, $5$, $3$ let the following fractions be formed:
+\[\begin{array}{cccc}1&5&3\\ \frac10,&\frac11,&\frac65,&\frac{19}{16}\end{array}\]
+of which the last two give the product of the numerators $=114$
+
+\noindent\ .\quad.\quad.\quad.\quad.\quad and the product of the denominators $=80$
+
+\noindent whence a suitable value of $a$, and the least, will be $=194$, and in general $a=617m\pm 194$. All the values of $a$ are
+therefore comprised in the two following arithmetic progressions:
+\begin{gather*}
+194,\ \ 811,1428,2045,2662,3279,\ldots\\
+423,1040,1657,2274,2891,3508,\ldots
+\end{gather*}
+
+\head{Example 3.}
+
+\textit{To find all the squares which, increased by unity, are divisible by the prime number $1709$.}
+
+\page[12]{110}Since $1709=22^2+35^2$, let the following operation be made between the numbers $22$ and $35$:
+\[\begin{array}{r@{}r@{}r@{}r@{}r@{}l}
+22)\ &35\ (1\\ &\underline{22}\ \ \ \,\\ &13)\ &22\ (1\\ &&\underline{13}\ \ \ \,\\ &&9)\ &13\ (1\\ &&&\underline{9}\ \ \ \,\\
+&&&4)\ &9\ (2\\ &&&&\underline{8}\ \ \ \,\\ &&&&1)\ &4\ (4\\ &&&&&\underline4\\ &&&&&0
+\end{array}\]
+and from the quotients $1$, $1$, $1$, $2$, $4$ let the following fractions be formed:
+\[\begin{array}{cccccc}1&1&1&2&4\\ \frac10,&\frac11,&\frac21,&\frac32,&\frac85,&\frac{35}{22}\end{array}\]
+of which the last two give for one value of $a$:
+\[ a=8\cdot 35+5\cdot 22=390, \]
+so that all the values of $a$ which satisfy are:
+\[ a=1709m\pm 390. \]
+
+\head{Coroll. 1.}
+
+If the prime number $4n+1$ is itself a square increased by unity, as $4n+1=p^2+1$, then because $q=1$ the following operation is to be
+made:
+\[\begin{array}{r@{}l}1)\ &p\ (p\\ &\underline{p}\\ &0\end{array}\]
+
+\noindent\page[13]{111}so there is a single quotient $p$, from which arise the fractions
+\[\begin{array}{cc}p\\ \frac10,&\frac{p}{1}\end{array}\]
+whence $a=1\cdot p+0\cdot 1=p$, and in general $a=m(4n+1)\pm p$.
+
+\head{Coroll. 2.}
+
+If the roots of the two squares whose sum equals the prime number $4n+1$ differ by unity, so that $4n+1=p^2+(p-1)^2$, then because
+$q=p-1$ the following operation will be had:
+\[\begin{array}{r@{}l@{}l}
+p-1)\ &p&\ (1\\ &\underline{p-1}\\ &\hfill 1)\ &p-1\ (p-1\\ &&\underline{p-1}\\ &&\hphantom{p-1}\llap{0}
+\end{array}\]
+The quotients $1$ and $p-1$ will therefore give these fractions:
+\[\begin{array}{ccc}1&p-1\\ \frac10,&\frac11,&\frac{p}{p-1}\end{array}\]
+whence $a=1\cdot p+1\cdot(p-1)=2p-1$, and in general
+\[ a=(4n+1)m\pm(2p-1). \]
+
+\head{Coroll. 3.}
+
+If all the squares are sought which, increased by unity, are divisible by the prime number $2=1+1$, then although $2$ is not of the
+form $4n+1$, yet because $p=1$ and $q=1$ we shall first have $a=1$ by Coroll.~1, and hence in general $a=2m\pm 1$. From this follows,
+what is plain of itself, that all \page[14]{112}squares of odd numbers, if unity is added, will be divisible by $2$.
+
+\head{Scholium 2.}
+
+According to this rule, therefore, I have treated all prime numbers of the form $4n+1$; and after converting each into a sum of two
+squares, which can always be done, and indeed in one way only, I have written beside each the general form of $a$ in which are
+contained the roots of all the squares which, increased by unity, are divisible by that prime number; from which the following table
+has arisen:
+
+\need{270pt}\head{Table of all the numbers $a$\note{In the first row the print has $2=1^2+2^2$; read $1^2+1^2$.}}
+
+\begin{center}whose squares increased by unity, $a^2+1$, are divisible by any\\ prime number of the form $4n+1$.\end{center}
+
+\begin{center}\small$\begin{array}{r@{\;=\;}r@{\;+\;}r|r@{}r@{\;}c@{\;}r}
+\multicolumn{3}{c|}{\text{Prime numbers}}&\multicolumn{4}{c}{\text{Value of }a}\\ \hline
+2&1^2&1^2&a={}&2\,m&\pm&1\\
+5&1^2&2^2&a={}&5\,m&\pm&2\\
+13&2^2&3^2&a={}&13\,m&\pm&5\\
+17&1^2&4^2&a={}&17\,m&\pm&4\\
+29&2^2&5^2&a={}&29\,m&\pm&12\\
+37&1^2&6^2&a={}&37\,m&\pm&6\\
+41&4^2&5^2&a={}&41\,m&\pm&9\\
+53&2^2&7^2&a={}&53\,m&\pm&23\\
+61&5^2&6^2&a={}&61\,m&\pm&11\\
+73&3^2&8^2&a={}&73\,m&\pm&27\\
+89&5^2&8^2&a={}&89\,m&\pm&34\\
+97&4^2&9^2&a={}&97\,m&\pm&22\\
+\end{array}$\end{center}
+
+\need{400pt}\noindent\page[15]{113}\par\nobreak
+\begin{center}\small$\begin{array}{r@{\;=\;}r@{\;+\;}r|r@{}r@{\;}c@{\;}r}
+\multicolumn{3}{c|}{\text{Prime numbers}}&\multicolumn{4}{c}{\text{Value of }a}\\ \hline
+101&1^2&10^2&a={}&101\,m&\pm&10\\
+109&3^2&10^2&a={}&109\,m&\pm&33\\
+113&7^2&8^2&a={}&113\,m&\pm&15\\
+137&4^2&11^2&a={}&137\,m&\pm&37\\
+149&7^2&10^2&a={}&149\,m&\pm&44\\
+157&6^2&11^2&a={}&157\,m&\pm&28\\
+173&2^2&13^2&a={}&173\,m&\pm&80\\
+181&9^2&10^2&a={}&181\,m&\pm&19\\
+193&7^2&12^2&a={}&193\,m&\pm&81\\
+197&1^2&14^2&a={}&197\,m&\pm&14\\
+229&2^2&15^2&a={}&229\,m&\pm&107\\
+233&8^2&13^2&a={}&233\,m&\pm&89\\
+241&4^2&15^2&a={}&241\,m&\pm&64\\
+257&1^2&16^2&a={}&257\,m&\pm&16\\
+269&10^2&13^2&a={}&269\,m&\pm&82\\
+277&9^2&14^2&a={}&277\,m&\pm&60\\
+281&5^2&16^2&a={}&281\,m&\pm&53\\
+293&2^2&17^2&a={}&293\,m&\pm&138\\
+313&12^2&13^2&a={}&313\,m&\pm&25\\
+317&11^2&14^2&a={}&317\,m&\pm&114\\
+337&9^2&16^2&a={}&337\,m&\pm&148\\
+349&5^2&18^2&a={}&349\,m&\pm&136\\
+353&8^2&17^2&a={}&353\,m&\pm&42\\
+373&7^2&18^2&a={}&373\,m&\pm&104\\
+389&10^2&17^2&a={}&389\,m&\pm&115\\
+397&6^2&19^2&a={}&397\,m&\pm&63\\
+401&1^2&20^2&a={}&401\,m&\pm&20\\
+409&3^2&20^2&a={}&409\,m&\pm&143\\
+421&14^2&15^2&a={}&421\,m&\pm&29\\
+\end{array}$\end{center}
+
+\need{400pt}\noindent\page[16]{114}\note{The print has $+$ for $\pm$ in the row of $433$, and $159$ for $154$ in the row of $641$, $144$ for $149$ in that of $653$: $154^2+1=37\cdot 641$, $149^2+1=2\cdot 17\cdot 653$. In the great table below both primes stand in the right rows ($641$ under $795$, $1128$, $1436$; $653$ under $802$, $1157$, $1455$), so these are slips of the printer or of the copy only.}\par\nobreak
+\begin{center}\small$\begin{array}{r@{\;=\;}r@{\;+\;}r|r@{}r@{\;}c@{\;}r}
+\multicolumn{3}{c|}{\text{Prime numbers}}&\multicolumn{4}{c}{\text{Value of }a}\\ \hline
+433&12^2&17^2&a={}&433\,m&\pm&179\\
+449&7^2&20^2&a={}&449\,m&\pm&67\\
+457&4^2&21^2&a={}&457\,m&\pm&109\\
+461&10^2&19^2&a={}&461\,m&\pm&48\\
+509&5^2&22^2&a={}&509\,m&\pm&208\\
+521&11^2&20^2&a={}&521\,m&\pm&235\\
+541&10^2&21^2&a={}&541\,m&\pm&52\\
+557&14^2&19^2&a={}&557\,m&\pm&118\\
+569&13^2&20^2&a={}&569\,m&\pm&86\\
+577&1^2&24^2&a={}&577\,m&\pm&24\\
+593&8^2&23^2&a={}&593\,m&\pm&77\\
+601&5^2&24^2&a={}&601\,m&\pm&125\\
+613&17^2&18^2&a={}&613\,m&\pm&35\\
+617&16^2&19^2&a={}&617\,m&\pm&194\\
+641&4^2&25^2&a={}&641\,m&\pm&154\\
+653&13^2&22^2&a={}&653\,m&\pm&149\\
+661&6^2&25^2&a={}&661\,m&\pm&106\\
+673&12^2&23^2&a={}&673\,m&\pm&58\\
+677&1^2&26^2&a={}&677\,m&\pm&26\\
+701&5^2&26^2&a={}&701\,m&\pm&135\\
+709&15^2&22^2&a={}&709\,m&\pm&96\\
+733&2^2&27^2&a={}&733\,m&\pm&353\\
+757&9^2&26^2&a={}&757\,m&\pm&87\\
+761&19^2&20^2&a={}&761\,m&\pm&39\\
+769&12^2&25^2&a={}&769\,m&\pm&62\\
+773&17^2&22^2&a={}&773\,m&\pm&317\\
+797&11^2&26^2&a={}&797\,m&\pm&215\\
+809&5^2&28^2&a={}&809\,m&\pm&318\\
+821&14^2&25^2&a={}&821\,m&\pm&295\\
+\end{array}$\end{center}
+
+\need{400pt}\noindent\page[17]{115}\note{The print has $255$ for $374$ in the row of $1021$ ($374^2+1=137\cdot 1021$, while $255^2+1=2\cdot 13\cdot 41\cdot 61$); $1043$ and $1039$ for $1033$ and $1049$ in the first column; $1223$ for $1213$ in the last row.}\par\nobreak
+\begin{center}\small$\begin{array}{r@{\;=\;}r@{\;+\;}r|r@{}r@{\;}c@{\;}r}
+\multicolumn{3}{c|}{\text{Prime numbers}}&\multicolumn{4}{c}{\text{Value of }a}\\ \hline
+829&10^2&27^2&a={}&829\,m&\pm&246\\
+853&18^2&23^2&a={}&853\,m&\pm&333\\
+857&4^2&29^2&a={}&857\,m&\pm&207\\
+877&6^2&29^2&a={}&877\,m&\pm&151\\
+881&16^2&25^2&a={}&881\,m&\pm&387\\
+929&20^2&23^2&a={}&929\,m&\pm&324\\
+937&19^2&24^2&a={}&937\,m&\pm&196\\
+941&10^2&29^2&a={}&941\,m&\pm&97\\
+953&13^2&28^2&a={}&953\,m&\pm&442\\
+977&4^2&31^2&a={}&977\,m&\pm&252\\
+997&6^2&31^2&a={}&997\,m&\pm&161\\
+1009&15^2&28^2&a={}&1009\,m&\pm&469\\
+1013&22^2&23^2&a={}&1013\,m&\pm&45\\
+1021&11^2&30^2&a={}&1021\,m&\pm&374\\
+1033&3^2&32^2&a={}&1033\,m&\pm&347\\
+1049&5^2&32^2&a={}&1049\,m&\pm&426\\
+1061&10^2&31^2&a={}&1061\,m&\pm&103\\
+1069&13^2&30^2&a={}&1069\,m&\pm&249\\
+1093&2^2&33^2&a={}&1093\,m&\pm&530\\
+1097&16^2&29^2&a={}&1097\,m&\pm&341\\
+1109&22^2&25^2&a={}&1109\,m&\pm&354\\
+1117&21^2&26^2&a={}&1117\,m&\pm&214\\
+1129&20^2&27^2&a={}&1129\,m&\pm&168\\
+1153&8^2&33^2&a={}&1153\,m&\pm&140\\
+1181&5^2&34^2&a={}&1181\,m&\pm&243\\
+1193&13^2&32^2&a={}&1193\,m&\pm&186\\
+1201&24^2&25^2&a={}&1201\,m&\pm&49\\
+1213&22^2&27^2&a={}&1213\,m&\pm&495\\
+1217&16^2&31^2&a={}&1217\,m&\pm&78\\
+\end{array}$\end{center}
+
+\need{400pt}\noindent\page[18]{116}\note{The print has $33^2$ for $34^2$ ($15^2+34^2=1381$) and $1389\,m$ for $1489\,m$.}\par\nobreak
+\begin{center}\small$\begin{array}{r@{\;=\;}r@{\;+\;}r|r@{}r@{\;}c@{\;}r}
+\multicolumn{3}{c|}{\text{Prime numbers}}&\multicolumn{4}{c}{\text{Value of }a}\\ \hline
+1229&2^2&35^2&a={}&1229\,m&\pm&597\\
+1237&9^2&34^2&a={}&1237\,m&\pm&546\\
+1249&15^2&32^2&a={}&1249\,m&\pm&585\\
+1277&11^2&34^2&a={}&1277\,m&\pm&113\\
+1289&8^2&35^2&a={}&1289\,m&\pm&479\\
+1297&1^2&36^2&a={}&1297\,m&\pm&36\\
+1301&25^2&26^2&a={}&1301\,m&\pm&51\\
+1321&5^2&36^2&a={}&1321\,m&\pm&257\\
+1361&20^2&31^2&a={}&1361\,m&\pm&614\\
+1373&2^2&37^2&a={}&1373\,m&\pm&668\\
+1381&15^2&34^2&a={}&1381\,m&\pm&366\\
+1409&25^2&28^2&a={}&1409\,m&\pm&452\\
+1429&23^2&30^2&a={}&1429\,m&\pm&620\\
+1433&8^2&37^2&a={}&1433\,m&\pm&542\\
+1453&3^2&38^2&a={}&1453\,m&\pm&497\\
+1481&16^2&35^2&a={}&1481\,m&\pm&465\\
+1489&20^2&33^2&a={}&1489\,m&\pm&225\\
+1493&7^2&38^2&a={}&1493\,m&\pm&432\\
+1549&18^2&35^2&a={}&1549\,m&\pm&88\\
+1553&23^2&32^2&a={}&1553\,m&\pm&339\\
+1597&21^2&34^2&a={}&1597\,m&\pm&610\\
+1601&1^2&40^2&a={}&1601\,m&\pm&40\\
+1609&3^2&40^2&a={}&1609\,m&\pm&523\\
+1613&13^2&38^2&a={}&1613\,m&\pm&127\\
+1621&10^2&39^2&a={}&1621\,m&\pm&166\\
+1637&26^2&31^2&a={}&1637\,m&\pm&316\\
+1657&19^2&36^2&a={}&1657\,m&\pm&783\\
+1669&15^2&38^2&a={}&1669\,m&\pm&220\\
+1693&18^2&37^2&a={}&1693\,m&\pm&92\\
+\end{array}$\end{center}
+
+\need{400pt}\noindent\page[19]{117}\note{The print has $21^2$ for $31^2$: $30^2+31^2=1861$.}\par\nobreak
+\begin{center}\small$\begin{array}{r@{\;=\;}r@{\;+\;}r|r@{}r@{\;}c@{\;}r}
+\multicolumn{3}{c|}{\text{Prime numbers}}&\multicolumn{4}{c}{\text{Value of }a}\\ \hline
+1697&4^2&41^2&a={}&1697\,m&\pm&414\\
+1709&22^2&35^2&a={}&1709\,m&\pm&390\\
+1721&11^2&40^2&a={}&1721\,m&\pm&473\\
+1733&17^2&38^2&a={}&1733\,m&\pm&410\\
+1741&29^2&30^2&a={}&1741\,m&\pm&59\\
+1753&27^2&32^2&a={}&1753\,m&\pm&713\\
+1777&16^2&39^2&a={}&1777\,m&\pm&775\\
+1789&5^2&42^2&a={}&1789\,m&\pm&724\\
+1801&24^2&35^2&a={}&1801\,m&\pm&824\\
+1861&30^2&31^2&a={}&1861\,m&\pm&61\\
+1873&28^2&33^2&a={}&1873\,m&\pm&737\\
+1877&14^2&41^2&a={}&1877\,m&\pm&137\\
+1889&17^2&40^2&a={}&1889\,m&\pm&331\\
+1901&26^2&35^2&a={}&1901\,m&\pm&218\\
+1913&8^2&43^2&a={}&1913\,m&\pm&712\\
+1933&13^2&42^2&a={}&1933\,m&\pm&598\\
+1949&10^2&43^2&a={}&1949\,m&\pm&589\\
+1973&23^2&38^2&a={}&1973\,m&\pm&259\\
+1993&12^2&43^2&a={}&1993\,m&\pm&834\\
+1997&29^2&34^2&a={}&1997\,m&\pm&412\\
+\end{array}$\end{center}
+
+\noindent This table, therefore, contains in itself all the prime numbers of the form $4n+1$ below $2000$, and so by its help all the
+numbers can be found whose squares increased by unity are divisible by any of these prime numbers. By its aid, then, the following
+problem can be solved:
+
+\headp{\page[20]{118}}{Problem.}
+
+Of all the numbers which exceed square numbers by unity, to assign all the divisors less than their square roots.
+
+\head{Solution.}
+
+Let all the numbers from unity to $2000$ be written in order, since the preceding table has been carried to this limit, and let them
+be denoted by the letter $a$, so that for each number arising from them, $a^2+1$, the divisors are to be assigned. Now it is known that
+these numbers will have no other prime divisors than those of the form $4n+1$, and the preceding table exhibits all the numbers $a$
+whose squares increased by unity are divisible by each prime number of this form. But for each number $a^2+1$ it is enough to have
+noted the prime divisors less than the root $a$, since once these are known the divisors greater than the root $a$ also become known
+of themselves. Therefore to each of the numbers $a$ of the form $2m\pm 1$ let two be written beside, because their squares increased by
+unity are divisible by $2$; then to the numbers $a=5m\pm 2$ let $5$ be written, to the numbers $a=13m\pm 5$ let $13$ be written, to the
+numbers $a=17m\pm 4$ let $17$ be written, and so on; where the values of $a$ less than the proposed prime number itself are omitted,
+since only the divisors less than the number $a$ itself are asked for. If in this way, with the help of the preceding table, the
+appropriate divisors are written beside each number $a$, all the divisors of the number $a^2+1$ less than the root $a$ itself will be
+obtained. Q.E.I.
+
+\headp{\page[21]{119}}{Coroll. 1.}
+
+If, therefore, in this way numbers $a$ are left to which no divisor has been written, this will be a sign that the numbers $a^2+1$
+arising from them are prime, admitting no divisors besides unity and themselves. Of those numbers $a$, therefore, to which in the table
+so made no divisor has been written, we shall be able to affirm for certain that their squares increased by unity are prime numbers.
+
+\head{Coroll. 2.}
+
+Since, therefore, this table is easily extended to $2000$ for the numbers $a$, the numbers $a^2+1$ arising from them will rise to
+$4000000$; hence this table will exhibit all the prime numbers of the form $a^2+1$ which do not exceed $4$ millions, and thus prime
+numbers greater not only than one hundred thousand but even than one million can be drawn from it.
+
+\head{Coroll. 3.}
+
+To those numbers $a$, however, to which a single divisor $\alpha$ has been written, the numbers $a^2+1$ arising from them will have,
+besides unity, this single divisor $\alpha$ less than the root $a$; and so $\frac{a^2+1}{\alpha}$ will be a prime number. Thus from those
+numbers $a$ to which two alone has been written, we certainly obtain these prime numbers $\frac{a^2+1}{2}$; and indeed from this table
+all the prime numbers of the form $\frac{a^2+1}{2}$ not greater than the limit $2000000$ can be assigned.
+
+\headp{\page[22]{120}}{Coroll. 4.}
+
+In a similar way all the numbers $a$ to which five alone is written will give all the prime numbers of the form $\frac{a^2+1}{5}$
+contained below the limit $800000$. And all the numbers $a$ which have only the divisor $13$ written to them will give all the prime
+numbers of the form $\frac{a^2+1}{13}$ contained below the limit $307692$.
+
+\head{Coroll. 5.}
+
+Those numbers $a$, however, which have only two divisors $\alpha$ and $\beta$ written to them will indicate that the numbers
+$\frac{a^2+1}{\alpha\beta}$ are prime. Hence from those numbers $a$ to which only the two divisors $2$ and $5$ have been written, all the
+prime numbers of the form $\frac{a^2+1}{10}$ will be found, which indeed will not exceed the limit $400000$.
+
+\head{Scholium 1.}
+
+But for these conclusions to be certain, it must be carefully noted that among the numbers $a^2+1$ which are divisible by a prime number
+$4n+1$ there are also contained numbers which are divisible by the square $(4n+1)^2$, or even by the cube $(4n+1)^3$, or higher
+powers $(4n+1)^4$, $(4n+1)^5$, \dots. Whenever this happens, not only the divisor $4n+1$ but its highest power by which the number $a^2+1$
+is divisible must be written to the number $a$, so that in this way all the prime divisors of the numbers $a^2+1$ less than the root
+$a$ itself are obtained. If the divisor is $=2$, no \page[23]{121}higher power of it, such as $4$, $8$, $16$, \dots, can ever be a
+divisor of the number $a^2+1$, which is plain of itself, since when $a$ is an odd number the form $a^2+1$ is an oddly even number. But
+for the prime numbers of the form $4n+1$ there certainly are squares which, increased by unity, are divisible by any power of them, and
+it will therefore be fitting to investigate these.
+
+\head{Scholium 2.}
+
+Since $4n+1=p^2+q^2$, all the powers of $4n+1$ will also be sums of two squares, and indeed in several ways; of these, however, it will
+be fitting to take that pair of squares whose roots are prime to each other. Thus since in general $(p^2+q^2)(r^2+s^2)=(pr+qs)^2+(ps-qr)^2$,
+we shall have
+\begin{align*}
+(4n+1)^2&=(p^2+q^2)^2=4p^2q^2+(p^2-q^2)^2\\
+(4n+1)^3&=(p^2+q^2)^3=(p^3-3pq^2)^2+(3p^2q-q^3)^2\\
+(4n+1)^4&=(p^2+q^2)^4=(p^4-6p^2q^2+q^4)^2\\&\hspace{9em}+(4p^3q-4pq^3)^2
+\end{align*}
+If the values of $a$ are investigated in the same way as before, the following table will be made up for the powers of prime numbers
+which are contained below the limit $2000$:
+
+\need{500pt}\headp{\page[24]{122}\note{For $28^2+195^2$ the print has $28^2+95^2$: $28^2+195^2=38809=197^2$.}}{Table of all the numbers $a$}
+
+\begin{center}whose squares increased by unity, $a^2+1$, are divisible by powers\\ of the prime numbers $4n+1$.\end{center}
+
+\begin{center}\small$\begin{array}{r@{\;=\;}r@{\;+\;}r|r@{}r@{\;}c@{\;}r}
+\multicolumn{3}{c|}{\text{Powers of primes}}&\multicolumn{4}{c}{\text{Value of }a}\\ \hline
+5^2&3^2&4^2&a={}&25\,m&\pm&7\\
+5^3&2^2&11^2&a={}&125\,m&\pm&57\\
+5^4&7^2&24^2&a={}&625\,m&\pm&182\\
+5^5&38^2&41^2&a={}&3125\,m&\pm&1068\\
+13^2&5^2&12^2&a={}&169\,m&\pm&70\\
+13^3&9^2&46^2&a={}&2197\,m&\pm&239\\
+13^4&119^2&120^2&a={}&13^4\,m&\pm&239\\
+17^2&8^2&15^2&a={}&289\,m&\pm&38\\
+17^3&47^2&52^2&a={}&17^3\,m&\pm&1985\\
+29^2&20^2&21^2&a={}&841\,m&\pm&41\\
+37^2&12^2&35^2&a={}&1369\,m&\pm&117\\
+41^2&9^2&40^2&a={}&1681\,m&\pm&378\\
+53^2&28^2&45^2&a={}&53^2\,m&\pm&500\\
+61^2&11^2&60^2&a={}&61^2\,m&\pm&682\\
+73^2&48^2&55^2&a={}&73^2\,m&\pm&776\\
+89^2&39^2&80^2&a={}&89^2\,m&\pm&3861\\
+97^2&65^2&72^2&a={}&97^2\,m&\pm&4052\\
+101^2&20^2&99^2&a={}&101^2\,m&\pm&515\\
+109^2&60^2&91^2&a={}&109^2\,m&\pm&5744\\
+113^2&15^2&112^2&a={}&113^2\,m&\pm&1710\\
+137^2&88^2&105^2&a={}&137^2\,m&\pm&6613\\
+149^2&51^2&140^2&a={}&149^2\,m&\pm&1744\\
+197^2&28^2&195^2&a={}&197^2\,m&\pm&1393\\
+257^2&32^2&255^2&a={}&257^2\,m&\pm&2072\\
+\end{array}$\end{center}
+
+\page[25]{123}With these aids, then, I have constructed the table subjoined here, from which all the divisors of the form $a^2+1$ are
+had at once for each number $a$. I have not continued this table beyond $1500$ in the roots, but with the help of these formulas it
+will be easy to go on as far as $2000$.
+
+From this table many prime numbers of the form $a^2+1$ can already be taken which are greater not only than one hundred thousand but
+even than one million; and then also prime numbers of the forms $\frac{a^2+1}{2}$ and $\frac{a^2+1}{5}$, and likewise
+$\frac{a^2+1}{10}$, which I shall show in the following small tables.
+
+\head{\normalsize Prime numbers of the form $a^2+1$.}
+
+\begin{center}\small\arraycolsep=4pt$\begin{array}{r|r||r|r||r|r}
+\text{Roots }a&\text{Primes }a^2+1&
+\text{Roots }a&\text{Primes }a^2+1&
+\text{Roots }a&\text{Primes }a^2+1\\ \hline
+1&2&66&4357&156&24337\\
+2&5&74&5477&160&25601\\
+4&17&84&7057&170&28901\\
+6&37&90&8101&176&30977\\
+10&101&94&8837&180&32401\\
+14&197&110&12101&184&33857\\
+16&257&116&13457&204&41617\\
+20&401&120&14401&206&42437\\
+24&577&124&15377&210&44101\\
+26&677&126&15877&224&50177\\
+36&1297&130&16901&230&52901\\
+40&1601&134&17957&236&55697\\
+54&2917&146&21317&240&57601\\
+56&3137&150&22501&250&62501\\
+\end{array}$\end{center}
+
+\need{400pt}\noindent\page[26]{124}\note{After $1070$ the root $1080$ is wanting: $1080^2+1=1166401$ is a prime number. It fell out because the great table below puts the divisor $773$ under $1080$ instead of $1090$.}\par\nobreak
+\begin{center}\small\arraycolsep=4pt$\begin{array}{r|r||r|r||r|r}
+\text{Roots }a&\text{Primes }a^2+1&
+\text{Roots }a&\text{Primes }a^2+1&
+\text{Roots }a&\text{Primes }a^2+1\\ \hline
+256&65537&536&287297&826&682277\\
+260&67601&544&295937&860&739601\\
+264&69697&556&309137&864&746497\\
+270&72901&570&324901&890&792101\\
+280&78401&576&331777&906&820837\\
+284&80657&584&341057&910&828101\\
+300&90001&594&352837&920&846401\\
+306&93637&634&401957&930&864901\\
+314&98597&636&404497&936&876097\\
+326&106277&644&414737&946&894917\\
+340&115601&646&417317&950&902501\\
+350&122501&654&427717&960&921601\\
+384&147457&674&454277&966&933157\\
+386&148997&680&462401&986&972197\\
+396&156817&686&470597&1004&1008017\\
+400&160001&690&476101&1010&1020101\\
+406&164837&696&484417&1036&1073297\\
+420&176401&700&490001&1054&1110917\\
+430&184901&704&495617&1060&1123601\\
+436&190097&714&509797&1066&1136357\\
+440&193601&716&512657&1070&1144901\\
+444&197137&740&547601&1094&1196837\\
+464&215297&750&562501&1096&1201217\\
+466&217157&760&577601&1106&1223237\\
+470&220901&764&583697&1124&1263377\\
+474&224677&780&608401&1140&1299601\\
+490&240101&784&614657&1144&1308737\\
+496&246017&816&665857&1146&1313317\\
+\end{array}$\end{center}
+
+\need{400pt}\noindent\page[27]{125}\note{The number $1234^2+1=1522757=421\cdot 3617$ is not prime: $1234=3\cdot 421-29$, and the great table below misses the divisor $421$ in this row. The print has $2056351$ for $2056357=1434^2+1$.}\par\nobreak
+\begin{center}\small\arraycolsep=4pt$\begin{array}{r|r||r|r||r|r}
+\text{Roots }a&\text{Primes }a^2+1&
+\text{Roots }a&\text{Primes }a^2+1&
+\text{Roots }a&\text{Primes }a^2+1\\ \hline
+1150&1322501&1294&1674437&1394&1943237\\
+1156&1336337&1306&1705637&1406&1976837\\
+1174&1378277&1314&1726597&1410&1988101\\
+1176&1382977&1316&1731857&1416&2005057\\
+1184&1401857&1320&1742401&1420&2016401\\
+1210&1464101&1324&1752977&1430&2044901\\
+1234&1522757&1340&1795601&1434&2056357\\
+1244&1547537&1350&1822501&1440&2073601\\
+1246&1552517&1354&1833317&1456&2119937\\
+1274&1623077&1366&1865957&1460&2131601\\
+1276&1628177&1374&1887877&1494&2232037\\
+1290&1664101&1376&1893377&&\\
+\end{array}$\end{center}
+
+Here, then, are had $112$\note{The tables have $110$ of them, and $110$ is also the true number for roots to $1500$, since the prime
+$1080^2+1$ is wanting and the composite $1234^2+1$ stands instead. The $49$ above a million are counted rightly in the same sense.}
+prime numbers greater than $100000$ and $49$ prime numbers exceeding a million.
+
+Besides these, many prime numbers of the forms $\frac{a^2+1}{2}$, $\frac{a^2+1}{5}$, $\frac{a^2+1}{10}$ can be assigned which also
+exceed one hundred thousand, as can be seen from the following:
+
+\head{Values of the number $a$ for which the form $\frac{a^2+1}{2}$\\ becomes a prime number.}
+
+\begin{lst}
+1, 3, 5, 9, 11, 15, 19, 25, 29, 35, 39, 45, 49, 51, 59, 61, 65, 69, 71, 79, 85, 95\par
+101, 121, 131, 139, 141, 145, 159, 165, 169, 171, 175, 181, 195, 199\par
+201, 205, 209, 219, 221, 231, 245, 261, 271, 275, 279, 289, 299\par
+\page[28]{126}309, 315, 321, 325, 329, 335, 345, 349, 371, 375, 379, 391, 399\par
+405, 409, 415, 425, 435, 441, 445, 449, 451, 459, 461, 471\par
+519, 521, 529, 535, 545, 559, 569, 571, 575, 579, 581, 595\par
+609, 631, 639, 641, 649, 661, 669, 685, 689, 695, 699\par
+711, 715, 739, 745, 751, 779, 781, 791, 799\par
+815, 819, 821, 841, 855, 861, 869, 875, 881, 885\par
+901, 909, 921, 925, 929, 935, 949, 951, 955, 959, 979, 981, 985, 989, 991\par
+1001, 1011, 1025, 1029, 1031, 1039, 1051, 1055, 1069, 1081, 1091, 1095, 1099\par
+1111, 1125, 1129, 1151, 1155, 1161, 1171, 1179, 1181, 1185, 1199\par
+1205, 1219, 1225, 1241, 1251, 1255, 1265, 1281, 1285, 1299\par
+1311, 1315, 1329, 1345, 1349, 1359, 1361, 1389, 1391\par
+1405, 1411, 1419, 1421, 1439, 1459, 1465, 1469, 1489, 1495, 1499
+\end{lst}
+
+\head{Values of the number $a$ for which the form $\frac{a^2+1}{5}$\\ becomes a prime number.}
+
+\begin{lst}
+2, 8, 12, 22, 28, 42, 48, 52, 58, 62, 78, 88, 92\par
+102, 108, 152, 158, 178, 188, 198\par
+202, 222, 238, 248, 258, 262, 272, 292, 298\par
+308, 312, 328, 352, 358, 362, 388\par
+402, 422, 428, 458, 462, 478, 488, 492\par
+508, 522, 558, 572, 588\par
+\page[29]{127}602, 622, 628, 638, 652, 662, 692, 698\par
+702, 728, 738, 758, 792\par
+828, 838, 842, 848, 862, 872, 898\par
+908, 912, 942, 962, 972, 978, 988\par
+1008, 1062, 1072, 1078, 1088\par
+1108, 1112, 1138, 1192\par
+1208, 1238, 1272, 1278, 1298\par
+1312, 1342, 1358, 1372, 1378\par
+1402, 1442, 1452, 1472, 1488, 1498
+\end{lst}
+
+\head{Values of the number $a$ for which the form $\frac{a^2+1}{10}$\\ becomes a prime number.}
+
+\begin{lst}
+3, 7, 13, 17, 23, 27, 33, 37, 53, 63, 67, 77, 87, 97\par
+103, 113, 127, 137, 147, 153, 163, 167, 197\par
+223, 227, 247, 263, 267, 277, 283, 287, 297\par
+303, 323, 347, 363, 367, 373, 383, 397\par
+417, 427, 433, 453\par
+503, 513, 517, 527, 533, 537, 547, 553\note{$553^2+1=2\cdot 5\cdot 53\cdot 577$, so that $\frac{a^2+1}{10}=30581$ is not prime; the great table misses the divisor $53$. The first values, $1$, $2$ and $3$, of the three lists give the unit, not a prime number, and $3$, which gives $\frac{a^2+1}{5}=2$, is wanting in the second list. All other entries are right, and none is wanting.}, 573, 587\par
+617, 627, 637, 653, 673, 677, 683\par
+753, 763, 773, 777, 797\par
+817, 823, 833, 847, 867, 873, 877, 883\par
+913, 917, 923, 927, 933, 937, 947, 953, 963, 997\par
+1047, 1053, 1063, 1073\par
+1103, 1117, 1137, 1147, 1163, 1167, 1173, 1187, 1197\par
+1213, 1233, 1247, 1273\par
+1337, 1367, 1377, 1387, 1397\par
+1413, 1417, 1423, 1447, 1473, 1497
+\end{lst}
+
+Hence again $9$ prime numbers above $1000000$ are obtained, namely from the form $\frac{a^2+1}{2}$, when $a>1414$.
+
+\need{338pt}\noindent\page[30]{128}\par\nobreak
+\begin{fac}
+a&\text{Divisors of }a^2+1&a&\text{Divisors of }a^2+1\\
+1&2&30&17\cdot 53\\
+2&5&31&2\cdot 13\cdot 37\\
+3&2\cdot 5&32&5^{2}\cdot 41\\
+4&17&33&2\cdot 5\cdot 109\\
+5&2\cdot 13&34&13\cdot 89\\
+6&37&35&2\cdot 613\\
+7&2\cdot 5^{2}&36&1297\\
+8&5\cdot 13&37&2\cdot 5\cdot 137\\
+9&2\cdot 41&38&5\cdot 17^{2}\\
+10&101&39&2\cdot 761\\
+11&2\cdot 61&40&1601\\
+12&5\cdot 29&41&2\cdot 29^{2}\\
+13&2\cdot 5\cdot 17&42&5\cdot 353\\
+14&197&43&2\cdot 5^{2}\cdot 37\\
+15&2\cdot 113&44&13\cdot 149\\
+16&257&45&2\cdot 1013\\
+17&2\cdot 5\cdot 29&46&29\cdot 73\\
+18&5^{2}\cdot 13&47&2\cdot 5\cdot 13\cdot 17\\
+19&2\cdot 181&48&5\cdot 461\\
+20&401&49&2\cdot 1201\\
+21&2\cdot 13\cdot 17&50&41\cdot 61\\
+22&5\cdot 97&51&2\cdot 1301\\
+23&2\cdot 5\cdot 53&52&5\cdot 541\\
+24&577&53&2\cdot 5\cdot 281\\
+25&2\cdot 313&54&2917\\
+26&677&55&2\cdot 17\cdot 89\\
+27&2\cdot 5\cdot 73&56&3137\\
+28&5\cdot 157&57&2\cdot 5^{3}\cdot 13\\
+29&2\cdot 421&58&5\cdot 673\\
+\end{fac}
+
+\need{338pt}\noindent\page[31]{129}\note{The print sets $193$ under $82$ instead of $81$: $82^2+1=5^2\cdot 269$, $81^2+1=2\cdot 17\cdot 193$.}\par\nobreak
+\begin{fac}
+&\text{Divisors of }a^2+1&&\text{Divisors of }a^2+1\\
+59&2\cdot 1741&88&5\\
+60&13\cdot 277&89&2\cdot 17\cdot 233\\
+61&2\cdot 1861&90&\\
+62&5\cdot 769&91&2\cdot 41\cdot 101\\
+63&2\cdot 5\cdot 397&92&5\\
+64&17\cdot 241&93&2\cdot 5^{2}\cdot 173\\
+65&2\cdot 2113&94&\\
+66&4357&95&2\\
+67&2\cdot 5\cdot 449&96&13\cdot 709\\
+68&5^{3}\cdot 37&97&2\cdot 5\\
+69&2\cdot 2381&98&5\cdot 17\cdot 113\\
+70&13^{2}\cdot 29&99&2\cdot 13^{2}\cdot 29\\
+71&2\cdot 2521&100&73\cdot 137\\
+72&5\cdot 17\cdot 61&101&2\\
+73&2\cdot 5\cdot 13\cdot 41&102&5\\
+74&&103&2\cdot 5\\
+75&2\cdot 29\cdot 97&104&29\\
+76&53\cdot 109&105&2\cdot 37\\
+77&2\cdot 5\cdot 593&106&17\\
+78&5&107&2\cdot 5^{2}\\
+79&2&108&5\\
+80&37\cdot 173&109&2\cdot 13\\
+81&2\cdot 17\cdot 193&110&\\
+82&5^{2}\cdot 269&111&2\cdot 61\cdot 101\\
+83&2\cdot 5\cdot 13\cdot 53&112&5\cdot 13\\
+84&&113&2\cdot 5\\
+85&2&114&41\\
+86&13\cdot 569&115&2\cdot 17\\
+87&2\cdot 5&116&\\
+\end{fac}
+
+\need{338pt}\noindent\page[32]{130}\par\nobreak
+\begin{fac}
+&\text{Divisors of }a^2+1&&\text{Divisors of }a^2+1\\
+117&2\cdot 5\cdot 37^{2}&146&\\
+118&5^{2}&147&2\cdot 5\\
+119&2\cdot 73\cdot 97&148&5\cdot 13\\
+120&&149&2\cdot 17\\
+121&2&150&\\
+122&5\cdot 13&151&2\cdot 13\\
+123&2\cdot 5\cdot 17\cdot 89&152&5\\
+124&&153&2\cdot 5\\
+125&2\cdot 13&154&37\\
+126&&155&2\cdot 41\\
+127&2\cdot 5&156&\\
+128&5\cdot 29\cdot 113&157&2\cdot 5^{2}\cdot 17\cdot 29\\
+129&2\cdot 53&158&5\\
+130&&159&2\\
+131&2&160&\\
+132&5^{2}\cdot 17\cdot 41&161&2\cdot 13\\
+133&2\cdot 5\cdot 29\cdot 61&162&5\cdot 29\\
+134&&163&2\cdot 5\\
+135&2\cdot 13&164&13\\
+136&53&165&2\\
+137&2\cdot 5&166&17\\
+138&5\cdot 13&167&2\cdot 5\\
+139&2&168&5^{2}\\
+140&17&169&2\\
+141&2&170&\\
+142&5\cdot 37\cdot 109&171&2\\
+143&2\cdot 5^{2}&172&5\cdot 61\cdot 97\\
+144&89&173&2\cdot 5\cdot 41\cdot 73\\
+145&2&174&13\cdot 17\cdot 137\\
+\end{fac}
+
+\need{338pt}\noindent\page[33]{131}\par\nobreak
+\begin{fac}
+&\text{Divisors of }a^2+1&&\text{Divisors of }a^2+1\\
+175&2&203&2\cdot 5\cdot 13\\
+176&&204&\\
+177&2\cdot 5\cdot 13&205&2\\
+178&5&206&\\
+179&2\cdot 37&207&2\cdot 5^{2}\\
+180&&208&5\cdot 17\\
+181&2&209&2\\
+182&5^{4}\cdot 53&210&\\
+183&2\cdot 5\cdot 17&211&2\cdot 113\cdot 197\\
+184&&212&5\cdot 89\cdot 101\\
+185&2\cdot 109\cdot 157&213&2\cdot 5\cdot 13\\
+186&29&214&41\\
+187&2\cdot 5\cdot 13&215&2\cdot 29\\
+188&5&216&13\cdot 37\cdot 97\\
+189&2\cdot 53&217&2\cdot 5\cdot 17\\
+190&13&218&5^{2}\\
+191&2\cdot 17\cdot 29\cdot 37&219&2\\
+192&5\cdot 73\cdot 101&220&29\\
+193&2\cdot 5^{3}\cdot 149&221&2\\
+194&61&222&5\\
+195&2&223&2\cdot 5\\
+196&41&224&\\
+197&2\cdot 5&225&2\cdot 17\\
+198&5&226&13\\
+199&2&227&2\cdot 5\\
+200&13\cdot 17\cdot 181&228&5\cdot 37\\
+201&2&229&2\cdot 13\\
+202&5&230&\\
+&&231&2\\
+\end{fac}
+
+\need{338pt}\noindent\page[34]{132}\par\nobreak
+\begin{fac}
+&\text{Divisors of }a^2+1&&\text{Divisors of }a^2+1\\
+232&5^{2}&261&2\\
+233&2\cdot 5\cdot 61\cdot 89&262&5\\
+234&17&263&2\cdot 5\\
+235&2\cdot 53&264&\\
+236&&265&2\cdot 13\cdot 37\cdot 73\\
+237&2\cdot 5\cdot 41\cdot 137&266&173\\
+238&5&267&2\cdot 5\\
+239&2\cdot 13^{4}&268&5^{2}\cdot 13^{2}\cdot 17\\
+240&&269&2\cdot 97\\
+241&2\cdot 113&270&\\
+242&5\cdot 13\cdot 17\cdot 53&271&2\\
+243&2\cdot 5^{2}&272&5\\
+244&29&273&2\cdot 5\cdot 29\cdot 257\\
+245&2&274&193\\
+246&73&275&2\\
+247&2\cdot 5&276&17\\
+248&5&277&2\cdot 5\\
+249&2\cdot 29&278&5\cdot 13\cdot 29\cdot 41\\
+250&&279&2\\
+251&2\cdot 17^{2}\cdot 109&280&\\
+252&5\cdot 13&281&2\cdot 13\\
+253&2\cdot 5\cdot 37\cdot 173&282&5^{2}\\
+254&149&283&2\cdot 5\\
+255&2\cdot 13\cdot 41\cdot 61&284&\\
+256&&285&2\cdot 17\\
+257&2\cdot 5^{2}&286&157\\
+258&5&287&2\cdot 5\\
+259&2\cdot 17&288&5\cdot 53\\
+260&&289&2\\
+\end{fac}
+
+\need{338pt}\noindent\page[35]{133}\par\nobreak
+\begin{fac}
+&\text{Divisors of }a^2+1&&\text{Divisors of }a^2+1\\
+290&37&319&2\cdot 17\cdot 41\cdot 73\\
+291&2\cdot 13&320&13\\
+292&5&321&2\\
+293&2\cdot 5^{2}\cdot 17\cdot 101&322&5\cdot 89\cdot 233\\
+294&13\cdot 61\cdot 109&323&2\cdot 5\\
+295&2\cdot 53&324&113\\
+296&41&325&2\\
+297&2\cdot 5&326&\\
+298&5&327&2\cdot 5\cdot 17^{2}\cdot 37\\
+299&2&328&5\\
+300&&329&2\\
+301&2\cdot 89&330&13\\
+302&5\cdot 17\cdot 37\cdot 29&331&2\cdot 29\\
+303&2\cdot 5&332&5^{2}\\
+304&13&333&2\cdot 5\cdot 13\\
+305&2\cdot 193\cdot 241&334&281\\
+306&&335&2\\
+307&2\cdot 5^{3}\cdot 13\cdot 29&336&17\cdot 229\cdot 29\\
+308&5&337&2\cdot 5\cdot 41\cdot 277\\
+309&2&338&5\cdot 73\cdot 313\\
+310&17&339&2\cdot 37\\
+311&2\cdot 137&340&\\
+312&5&341&2\cdot 53\\
+313&2\cdot 5\cdot 97\cdot 101&342&5\cdot 149\cdot 157\\
+314&&343&2\cdot 5^{2}\cdot 13\cdot 181\\
+315&2&344&17\\
+316&61&345&2\\
+317&2\cdot 5\cdot 13&346&13\\
+318&5^{3}&347&2\cdot 5\\
+\end{fac}
+
+\need{338pt}\noindent\page[36]{134}\par\nobreak
+\begin{fac}
+&\text{Divisors of }a^2+1&&\text{Divisors of }a^2+1\\
+348&5\cdot 53&377&2\cdot 5\cdot 61\cdot 233\\
+349&2&378&5\cdot 17\cdot 41^{2}\\
+350&&379&2\\
+351&2\cdot 229\cdot 269&380&197\\
+352&5&381&2\cdot 181\\
+353&2\cdot 5\cdot 17&382&5^{2}\cdot 13\\
+354&113&383&2\cdot 5\\
+355&2\cdot 61&384&\\
+356&13&385&2\cdot 13\\
+357&2\cdot 5^{2}&386&\\
+358&5&387&2\cdot 5\cdot 17\\
+359&2\cdot 13&388&5\\
+360&41\cdot 109\cdot 29&389&2\cdot 29\\
+361&2\cdot 17&390&89\\
+362&5&391&2\\
+363&2\cdot 5&392&5\cdot 73\\
+364&37&393&2\cdot 5^{2}\\
+365&2\cdot 29&394&53\cdot 101\cdot 29\\
+366&97&395&2\cdot 13\cdot 17\cdot 353\\
+367&2\cdot 5&396&\\
+368&5^{2}&397&2\cdot 5\\
+369&2\cdot 13&398&5\cdot 13\\
+370&17&399&2\\
+371&2&400&\\
+372&5\cdot 13&401&2\cdot 37\cdot 41\cdot 53\\
+373&2\cdot 5&402&5\\
+374&137&403&2\cdot 5\cdot 109\cdot 149\\
+375&2&404&17\\
+376&37&405&2\\
+\end{fac}
+
+\need{338pt}\noindent\page[37]{135}\note{The print has $3$ for $2$ under $457$: $457^2+1=2\cdot 5^2\cdot 4177$.}\par\nobreak
+\begin{fac}
+&\text{Divisors of }a^2+1&&\text{Divisors of }a^2+1\\
+406&&435&2\\
+407&2\cdot 5^{2}&436&\\
+408&5\cdot 13^{2}\cdot 197&437&2\cdot 5\cdot 13^{2}\cdot 113\\
+409&2&438&5\cdot 17\cdot 37\cdot 61\\
+410&97&439&2\cdot 173\\
+411&2\cdot 13\cdot 73\cdot 89&440&\\
+412&5\cdot 17&441&2\\
+413&2\cdot 5\cdot 37&442&5\cdot 41\\
+414&101&443&2\cdot 5^{4}\cdot 157\\
+415&2&444&\\
+416&61&445&2\\
+417&2\cdot 5&446&17\\
+418&5^{2}\cdot 29\cdot 241&447&2\cdot 5\cdot 13\cdot 53\cdot 29\\
+419&2\cdot 41&448&5\cdot 137\cdot 293\\
+420&&449&2\\
+421&2\cdot 13\cdot 17\cdot 401&450&13\cdot 37\cdot 421\\
+422&5&451&2\\
+423&2\cdot 5\cdot 29&452&5\cdot 29\\
+424&13&453&2\cdot 5\\
+425&2&454&53\\
+426&173&455&2\cdot 17\\
+427&2\cdot 5&456&269\\
+428&5&457&2\cdot 5^{2}\\
+429&2\cdot 17&458&5\\
+430&&459&2\\
+431&2\cdot 293\cdot 317&460&13\cdot 41\cdot 397\\
+432&5^{3}&461&2\\
+433&2\cdot 5&462&5\\
+434&13&463&2\cdot 5\cdot 13\cdot 17\cdot 97\\
+\end{fac}
+
+\need{338pt}\noindent\page[38]{136}\note{Under $507$ the divisor $53$ is wanting: $507^2+1=2\cdot 5^2\cdot 53\cdot 97$. So also under $553$ and $560$ on the next page: $553^2+1=2\cdot 5\cdot 53\cdot 577$, $560^2+1=53\cdot 61\cdot 97$.}\par\nobreak
+\begin{fac}
+&\text{Divisors of }a^2+1&&\text{Divisors of }a^2+1\\
+464&&493&2\cdot 5^{2}\\
+465&2\cdot 73&494&277\\
+466&&495&2\cdot 101\\
+467&2\cdot 5\cdot 113\cdot 193&496&\\
+468&5^{2}&497&2\cdot 5\cdot 17\\
+469&2\cdot 109&498&5\cdot 193\cdot 257\\
+470&&499&2\cdot 13\cdot 61\cdot 157\\
+471&2&500&53^{2}\cdot 89\\
+472&5\cdot 17&501&2\cdot 41\\
+473&2\cdot 5\cdot 13&502&5\cdot 13\\
+474&&503&2\cdot 5\\
+475&2\cdot 37&504&389\\
+476&13\cdot 29&505&2\cdot 29\\
+477&2\cdot 5\cdot 61\cdot 373&506&17\\
+478&5&507&2\cdot 5^{2}\cdot 97\\
+479&2\cdot 89&508&5\\
+480&17&509&2\cdot 281\cdot 461\\
+481&2\cdot 29&510&29\\
+482&5^{2}&511&2\cdot 137\\
+483&2\cdot 5\cdot 41&512&5\cdot 13\cdot 37\cdot 109\\
+484&73&513&2\cdot 5\\
+485&2\cdot 337\cdot 349&514&17\\
+486&13&515&2\cdot 13\cdot 101^{2}\\
+487&2\cdot 5\cdot 37&516&449\\
+488&5&517&2\cdot 5\\
+489&2\cdot 13\cdot 17&518&5^{2}\\
+490&&519&2\\
+491&2\cdot 149&520&317\\
+492&5&521&2\\
+\end{fac}
+
+\need{338pt}\noindent\page[39]{137}\par\nobreak
+\begin{fac}
+&\text{Divisors of }a^2+1&&\text{Divisors of }a^2+1\\
+522&5&551&2\cdot 13\\
+523&2\cdot 5\cdot 17&552&5\cdot 149\cdot 409\\
+524&37\cdot 41\cdot 181&553&2\cdot 5\\
+525&2\cdot 13&554&13\\
+526&337&555&2\cdot 233\\
+527&2\cdot 5&556&\\
+528&5\cdot 13&557&2\cdot 5^{3}\cdot 17\cdot 73\\
+529&2&558&5\\
+530&257&559&2\\
+531&2\cdot 17&560&61\cdot 97\\
+532&5^{2}&561&2\cdot 37\\
+533&2\cdot 5&562&5\cdot 181\cdot 349\\
+534&29&563&2\cdot 5\cdot 29\\
+535&2&564&13\\
+536&&565&2\cdot 17\cdot 41\cdot 229\\
+537&2\cdot 5&566&457\\
+538&5\cdot 13\cdot 61\cdot 73&567&2\cdot 5\cdot 13\\
+539&2\cdot 29&568&5^{3}\cdot 89\cdot 29\\
+540&17^{2}&569&2\\
+541&2\cdot 13&570&\\
+542&5\cdot 41&571&2\\
+543&2\cdot 5^{2}&572&5\\
+544&&573&2\cdot 5\\
+545&2&574&17\\
+546&241&575&2\\
+547&2\cdot 5&576&\\
+548&5\cdot 17&577&2\cdot 5\cdot 13^{2}\cdot 197\\
+549&2\cdot 37&578&5\cdot 109\\
+550&113&579&2\\
+\end{fac}
+
+\need{338pt}\noindent\page[40]{138}\par\nobreak
+\begin{fac}
+&\text{Divisors of }a^2+1&&\text{Divisors of }a^2+1\\
+580&13\cdot 113\cdot 229&609&2\\
+581&2&610&233\\
+582&5^{2}\cdot 17&611&2\cdot 73\\
+583&2\cdot 5\cdot 41&612&5\cdot 173\cdot 433\\
+584&&613&2\cdot 5\cdot 53\\
+585&2\cdot 137&614&277\\
+586&37&615&2\cdot 281\\
+587&2\cdot 5&616&13\cdot 17^{2}\cdot 101\\
+588&5&617&2\cdot 5\\
+589&2\cdot 89&618&5^{2}\\
+590&13&619&2\cdot 13\\
+591&2\cdot 17&620&269\\
+592&5\cdot 29&621&2\cdot 61\cdot 109\cdot 29\\
+593&2\cdot 5^{2}\cdot 13\cdot 541&622&5\\
+594&&623&2\cdot 5\cdot 37\\
+595&2&624&41\\
+596&101&625&2\cdot 17\\
+597&2\cdot 5\cdot 29&626&29\\
+598&5\cdot 37&627&2\cdot 5\\
+599&2\cdot 17\cdot 61\cdot 173&628&5\\
+600&157&629&2\cdot 13\\
+601&2\cdot 313\cdot 577&630&73\\
+602&5&631&2\\
+603&2\cdot 5\cdot 13&632&5^{2}\cdot 13\\
+604&97&633&2\cdot 5\cdot 17\\
+605&2\cdot 197&634&\\
+606&13^{2}\cdot 41\cdot 53&635&2\cdot 37\\
+607&2\cdot 5^{2}&636&\\
+608&5\cdot 17&637&2\cdot 5\\
+\end{fac}
+
+\need{338pt}\noindent\page[41]{139}\note{The print has $12$ for $17$ under $693$: $693^2+1=2\cdot 5^3\cdot 17\cdot 113$.}\par\nobreak
+\begin{fac}
+&\text{Divisors of }a^2+1&&\text{Divisors of }a^2+1\\
+638&5&667&2\cdot 5\cdot 17\\
+639&2&668&5^{2}\cdot 13\\
+640&149&669&2\\
+641&2&670&593\\
+642&5\cdot 13\cdot 17\cdot 373&671&2\cdot 13\\
+643&2\cdot 5^{2}&672&5\cdot 37\\
+644&&673&2\cdot 5\\
+645&2\cdot 13&674&\\
+646&&675&2\cdot 409\cdot 557\\
+647&2\cdot 5\cdot 41&676&17\\
+648&5\cdot 137\cdot 613&677&2\cdot 5\\
+649&2&678&5\cdot 89\\
+650&17\cdot 29&679&2\cdot 29\\
+651&2\cdot 313&680&\\
+652&5&681&2\cdot 13\\
+653&2\cdot 5&682&5^{3}\cdot 61^{2}\\
+654&&683&2\cdot 5\\
+655&2\cdot 13\cdot 569\cdot 29&684&13\cdot 17\cdot 73\cdot 29\\
+656&157&685&2\\
+657&2\cdot 5^{2}\cdot 89\cdot 97&686&\\
+658&5\cdot 13&687&2\cdot 5\cdot 109\cdot 433\\
+659&2\cdot 17\cdot 53\cdot 241&688&5\cdot 41\\
+660&37\cdot 61\cdot 193&689&2\\
+661&2&690&\\
+662&5&691&2\cdot 193\\
+663&2\cdot 5\cdot 113\cdot 389&692&5\\
+664&353&693&2\cdot 5^{3}\cdot 17\cdot 113\\
+665&2\cdot 41&694&13\\
+666&53&695&2\\
+\end{fac}
+
+\need{338pt}\noindent\page[42]{140}\note{The print exchanges the last divisors of $733$ and $737$: $733^2+1=2\cdot 5\cdot 13\cdot 4133$ and $737^2+1=2\cdot 5\cdot 29\cdot 1873$.}\par\nobreak
+\begin{fac}
+&\text{Divisors of }a^2+1&&\text{Divisors of }a^2+1\\
+696&&725&2\cdot 269\\
+697&2\cdot 5\cdot 13\cdot 37\cdot 101&726&601\\
+698&5&727&2\cdot 5\cdot 17\\
+699&2&728&5\\
+700&&729&2\cdot 41\\
+701&2\cdot 17\cdot 97\cdot 149&730&109\\
+702&5&731&2\cdot 397\cdot 673\\
+703&2\cdot 5\cdot 73\cdot 677&732&5^{2}\\
+704&&733&2\cdot 5\cdot 13\\
+705&2\cdot 181&734&37\\
+706&41&735&2\cdot 17\\
+707&2\cdot 5^{2}\cdot 13&736&13\\
+708&5\cdot 29&737&2\cdot 5\cdot 29\\
+709&2\cdot 37&738&5\\
+710&13\cdot 17&739&2\\
+711&2&740&\\
+712&5\cdot 53&741&2\cdot 293\\
+713&2\cdot 5\cdot 29&742&5\cdot 29\\
+714&&743&2\cdot 5^{2}\cdot 61\cdot 181\\
+715&2&744&17\\
+716&&745&2\\
+717&2\cdot 5\cdot 101\cdot 509&746&13^{2}\cdot 37\cdot 89\\
+718&5^{2}\cdot 17&747&2\cdot 5\cdot 41\\
+719&2\cdot 53&748&5\cdot 317\cdot 353\\
+720&13&749&2\cdot 13\\
+721&2\cdot 61&750&\\
+722&5\cdot 137&751&2\\
+723&2\cdot 5\cdot 13&752&5\cdot 17\\
+724&293&753&2\cdot 5\\
+\end{fac}
+
+\need{338pt}\noindent\page[43]{141}\par\nobreak
+\begin{fac}
+&\text{Divisors of }a^2+1&&\text{Divisors of }a^2+1\\
+754&97&783&2\cdot 5\cdot 37\\
+755&2\cdot 257&784&\\
+756&521&785&2\cdot 13\cdot 137\cdot 173\\
+757&2\cdot 5^{2}\cdot 73\cdot 157&786&17\\
+758&5&787&2\cdot 5\cdot 241\cdot 257\\
+759&2\cdot 13&788&5\cdot 13\cdot 41\cdot 233\\
+760&&789&2\cdot 149\\
+761&2\cdot 17&790&281\\
+762&5\cdot 13&791&2\\
+763&2\cdot 5&792&5\\
+764&&793&2\cdot 5^{2}\\
+765&2\cdot 53&794&229\\
+766&29&795&2\cdot 17\cdot 29\cdot 641\\
+767&2\cdot 5\cdot 89\cdot 661&796&109\\
+768&5^{2}&797&2\cdot 5\\
+769&2\cdot 17&798&5\cdot 13\cdot 97\cdot 101\\
+770&41&799&2\\
+771&2\cdot 37\cdot 277\cdot 29&800&29^{2}\cdot 761\\
+772&5\cdot 13\cdot 53\cdot 173&801&2\cdot 13\\
+773&2\cdot 5&802&5\cdot 197\cdot 653\\
+774&197&803&2\cdot 5\cdot 17\\
+775&2\cdot 13^{2}&804&61\\
+776&73^{2}\cdot 113&805&2\cdot 457\cdot 709\\
+777&2\cdot 5&806&113\\
+778&5\cdot 17&807&2\cdot 5^{4}\cdot 521\\
+779&2&808&5\cdot 37\\
+780&&809&2\cdot 229\\
+781&2&810&509\\
+782&5^{2}\cdot 61\cdot 401&811&2\cdot 13\cdot 41\cdot 617\\
+\end{fac}
+
+\need{338pt}\noindent\page[44]{142}\par\nobreak
+\begin{fac}
+&\text{Divisors of }a^2+1&&\text{Divisors of }a^2+1\\
+812&5\cdot 17&841&2\\
+813&2\cdot 5\cdot 157\cdot 421&842&5\\
+814&13&843&2\cdot 5^{2}\cdot 61\cdot 233\\
+815&2&844&757\\
+816&&845&2\cdot 37\\
+817&2\cdot 5&846&17\\
+818&5^{3}\cdot 53\cdot 101&847&2\cdot 5\\
+819&2&848&5\\
+820&17\cdot 37&849&2\cdot 73\\
+821&2&850&13\cdot 149\cdot 373\\
+822&5\cdot 337\cdot 401&851&2\cdot 97\\
+823&2\cdot 5&852&5\cdot 41\\
+824&13\cdot 29&853&2\cdot 5\cdot 13\cdot 29\cdot 193\\
+825&2\cdot 53&854&17\\
+826&&855&2\\
+827&2\cdot 5\cdot 13&856&89\\
+828&5&857&2\cdot 5^{2}\cdot 37\cdot 397\\
+829&2\cdot 17^{2}\cdot 29\cdot 41&858&5\cdot 29\\
+830&73&859&2\cdot 137\\
+831&2\cdot 449\cdot 769&860&\\
+832&5^{2}&861&2\\
+833&2\cdot 5&862&5\\
+834&349&863&2\cdot 5\cdot 13\cdot 17\cdot 337\\
+835&2\cdot 89&864&\\
+836&701&865&2\cdot 61\\
+837&2\cdot 5\cdot 13\cdot 17\cdot 317&866&13\\
+838&5&867&2\cdot 5\\
+839&2\cdot 109&868&5^{2}\\
+840&13&869&2\\
+\end{fac}
+
+\need{338pt}\noindent\page[45]{143}\note{The print has $331$ for $313$ under $914$: $914^2+1=17\cdot 157\cdot 313$.}\par\nobreak
+\begin{fac}
+&\text{Divisors of }a^2+1&&\text{Divisors of }a^2+1\\
+870&41&899&2\cdot 101\\
+871&2\cdot 17\cdot 53\cdot 421&900&241\\
+872&5&901&2\\
+873&2\cdot 5&902&5\cdot 13\\
+874&461&903&2\cdot 5\cdot 73\\
+875&2&904&61\\
+876&13&905&2\cdot 13\cdot 17^{2}\cdot 109\\
+877&2\cdot 5&906&\\
+878&5\cdot 53&907&2\cdot 5^{2}\\
+879&2\cdot 13&908&5\\
+880&17&909&2\\
+881&2&910&\\
+882&5^{2}\cdot 29^{2}\cdot 37&911&2\cdot 41\cdot 349\cdot 29\\
+883&2\cdot 5&912&5\\
+884&193&913&2\cdot 5\\
+885&2&914&17\cdot 157\cdot 313\\
+886&181&915&2\cdot 13^{2}\\
+887&2\cdot 5\cdot 29&916&29\\
+888&5\cdot 17&917&2\cdot 5\\
+889&2\cdot 13\cdot 113\cdot 269&918&5^{2}\cdot 13\\
+890&&919&2\cdot 37\cdot 101\cdot 113\\
+891&2\cdot 277&920&\\
+892&5\cdot 13&921&2\\
+893&2\cdot 5^{2}\cdot 41\cdot 389&922&5\cdot 17\cdot 73\cdot 137\\
+894&37&923&2\cdot 5\\
+895&2\cdot 97&924&53\cdot 89\cdot 181\\
+896&281&925&2\\
+897&2\cdot 5\cdot 17&926&61\\
+898&5&927&2\cdot 5\\
+\end{fac}
+
+\need{338pt}\noindent\page[46]{144}\par\nobreak
+\begin{fac}
+&\text{Divisors of }a^2+1&&\text{Divisors of }a^2+1\\
+928&5\cdot 13&957&2\cdot 5^{2}\cdot 13\\
+929&2&958&5\cdot 173\\
+930&&959&2\\
+931&2\cdot 13\cdot 17\cdot 37\cdot 53&960&\\
+932&5^{3}&961&2\cdot 409\\
+933&2\cdot 5&962&5\\
+934&41&963&2\cdot 5\\
+935&2&964&313\\
+936&&965&2\cdot 17\cdot 61\cdot 449\\
+937&2\cdot 5&966&\\
+938&5\cdot 149&967&2\cdot 5\cdot 13\\
+939&2\cdot 17&968&5^{2}\cdot 37\\
+940&29&969&2\cdot 29\\
+941&2\cdot 13&970&13\cdot 157\cdot 461\\
+942&5&971&2\cdot 197\\
+943&2\cdot 5^{3}&972&5\\
+944&13^{2}&973&2\cdot 5\cdot 17\\
+945&2\cdot 89\cdot 173\cdot 29&974&29\\
+946&&975&2\cdot 41\\
+947&2\cdot 5&976&73\\
+948&5\cdot 17\cdot 97\cdot 109&977&2\cdot 5\cdot 53\\
+949&2&978&5\\
+950&&979&2\\
+951&2&980&13\\
+952&5\cdot 41&981&2\\
+953&2\cdot 5&982&5^{2}\cdot 17\\
+954&13&983&2\cdot 5\cdot 13\\
+955&2&984&53\\
+956&17\cdot 37&985&2\\
+\end{fac}
+
+\need{338pt}\noindent\page[47]{145}\par\nobreak
+\begin{fac}
+&\text{Divisors of }a^2+1&&\text{Divisors of }a^2+1\\
+986&&1015&2\cdot 373\\
+987&2\cdot 5\cdot 61&1016&17\cdot 41\\
+988&5&1017&2\cdot 5\cdot 293\cdot 353\\
+989&2&1018&5^{2}\\
+990&17&1019&2\cdot 13\\
+991&2&1020&101\\
+992&5\cdot 97&1021&2\cdot 233\\
+993&2\cdot 5^{2}\cdot 13\cdot 37\cdot 41&1022&5\cdot 13\\
+994&269&1023&2\cdot 5\cdot 229\cdot 457\\
+995&2\cdot 73&1024&17\\
+996&13\cdot 137\cdot 557&1025&2\\
+997&2\cdot 5&1026&61\\
+998&5\cdot 29&1027&2\cdot 5\cdot 29\\
+999&2\cdot 17\cdot 149\cdot 197&1028&5\cdot 241\cdot 877\\
+1000&101&1029&2\\
+1001&2&1030&37\cdot 53\cdot 541\\
+1002&5\cdot 113&1031&2\\
+1003&2\cdot 5\cdot 29&1032&5^{2}\cdot 13\cdot 29\cdot 113\\
+1004&&1033&2\cdot 5\cdot 17\\
+1005&2\cdot 37&1034&41\cdot 89\cdot 293\\
+1006&13&1035&2\cdot 13\\
+1007&2\cdot 5^{2}\cdot 17&1036&\\
+1008&5&1037&2\cdot 5\cdot 53\\
+1009&2\cdot 13&1038&5\cdot 229\cdot 941\\
+1010&&1039&2\\
+1011&2&1040&617\\
+1012&5\cdot 257\cdot 797&1041&2\cdot 17\\
+1013&2\cdot 5\cdot 89&1042&5\cdot 37\\
+1014&109&1043&2\cdot 5^{2}\\
+\end{fac}
+
+\need{338pt}\noindent\page[48]{146}\note{Under $1068$ read $5^6$: $1068^2+1=1140625=5^6\cdot 73$. Under $1080$ there should be no divisor, $1080^2+1=1166401$ being prime; $773$ belongs under $1090$: $1090^2+1=29\cdot 53\cdot 773$.}\par\nobreak
+\begin{fac}
+&\text{Divisors of }a^2+1&&\text{Divisors of }a^2+1\\
+1044&257&1073&2\cdot 5\\
+1045&2\cdot 13\cdot 97\cdot 433&1074&13\\
+1046&193&1075&2\cdot 17\cdot 41\cdot 829\\
+1047&2\cdot 5&1076&233\\
+1048&5\cdot 13\cdot 61\cdot 277&1077&2\cdot 5\cdot 193\cdot 601\\
+1049&2\cdot 73&1078&5\\
+1050&17&1079&2\cdot 37\\
+1051&2&1080&773\\
+1052&5\cdot 389\cdot 569&1081&2\\
+1053&2\cdot 5&1082&5^{2}\\
+1054&&1083&2\cdot 5\cdot 53\\
+1055&2&1084&13^{2}\cdot 17\cdot 409\\
+1056&29&1085&2\cdot 29\\
+1057&2\cdot 5^{3}\cdot 41\cdot 109&1086&733\\
+1058&5\cdot 13\cdot 17\cdot 1013&1087&2\cdot 5\cdot 13\cdot 61\cdot 149\\
+1059&2\cdot 137&1088&5\\
+1060&&1089&2\cdot 97\\
+1061&2\cdot 13\cdot 29&1090&29\cdot 53\\
+1062&5&1091&2\\
+1063&2\cdot 5&1092&5\cdot 17\\
+1064&857&1093&2\cdot 5^{2}\\
+1065&2\cdot 317&1094&\\
+1066&&1095&2\\
+1067&2\cdot 5\cdot 17\cdot 37\cdot 181&1096&\\
+1068&5^{5}\cdot 73&1097&2\cdot 5\cdot 13\\
+1069&2&1098&5\cdot 41\\
+1070&&1099&2\\
+1071&2\cdot 13\cdot 157\cdot 281&1100&13\\
+1072&5&1101&2\cdot 17\cdot 101\cdot 353\\
+\end{fac}
+
+\need{338pt}\noindent\page[49]{147}\note{From here on the print gives only the last two figures, or the last one, of most of the roots $a$; they are kept so.}\par\nobreak
+\begin{fac}
+&\text{Divisors of }a^2+1&&\text{Divisors of }a^2+1\\
+1102&5\cdot 89&1131&2\cdot 173\\
+3&2\cdot 5&32&5^{2}\\
+4&37&33&2\cdot 5\cdot 137\cdot 937\\
+5&2\cdot 181&34&541\\
+6&&35&2\cdot 17\\
+7&2\cdot 5^{2}&36&13\cdot 53\\
+8&5&37&2\cdot 5\\
+9&2\cdot 17\cdot 61\cdot 593&38&5\\
+1110&13&39&2\cdot 13\cdot 41\\
+11&2&1140&\\
+12&5&41&2\cdot 37\cdot 73\cdot 241\\
+13&2\cdot 5\cdot 13^{2}\cdot 733&42&5\cdot 97\\
+14&29&43&2\cdot 5^{2}\cdot 17\cdot 29\cdot 53\\
+15&2\cdot 113&44&\\
+16&37\cdot 41\cdot 821&45&2\cdot 113\\
+17&2\cdot 5&46&\\
+18&5^{2}\cdot 17^{2}\cdot 173&47&2\cdot 5\\
+19&2\cdot 29&48&5\cdot 29\cdot 61\cdot 149\\
+1120&433&49&2\cdot 13\\
+21&2\cdot 101&1150&\\
+22&5\cdot 73&51&2\\
+23&2\cdot 5\cdot 13\cdot 89\cdot 109&52&5\cdot 13\cdot 17\\
+24&&53&2\cdot 5\cdot 37\\
+25&2&54&317\\
+26&13\cdot 17&55&2\\
+27&2\cdot 5\cdot 157\cdot 809&56&\\
+28&5\cdot 397\cdot 641&57&2\cdot 5^{2}\cdot 41\cdot 653\\
+29&2&58&5\cdot 269\cdot 997\\
+1130&577&59&2\cdot 337\\
+\end{fac}
+
+\need{338pt}\noindent\page[50]{148}\par\nobreak
+\begin{fac}
+&\text{Divisors of }a^2+1&&\text{Divisors of }a^2+1\\
+1160&17&89&2\cdot 53\\
+61&2&1190&37\\
+62&5\cdot 13&91&2\cdot 13\cdot 89\cdot 613\\
+63&2\cdot 5&92&5\\
+64&1061&93&2\cdot 5^{3}\\
+65&2\cdot 13&94&17^{2}\\
+66&109&95&2\cdot 73\\
+67&2\cdot 5&96&53\cdot 137\cdot 197\\
+68&5^{2}\cdot 197\cdot 277&97&2\cdot 5\\
+69&2\cdot 17&98&5\cdot 41\\
+1170&61&99&2\\
+71&2&1200&337\\
+72&5\cdot 29&1&2\cdot 13\cdot 29\\
+73&2\cdot 5&2&5\cdot 101\\
+74&&3&2\cdot 5\cdot 17\\
+75&2\cdot 13&4&13\\
+76&&5&2\\
+77&2\cdot 5\cdot 17\cdot 29\cdot 281&6&29\\
+78&5\cdot 13\cdot 37\cdot 577&7&2\cdot 5^{2}\\
+79&2&8&5\\
+1180&41&9&2\cdot 61\\
+81&2&1210&\\
+82&5^{3}&11&2\cdot 17\\
+83&2\cdot 5\cdot 349\cdot 401&12&5\cdot 89\\
+84&&13&2\cdot 5\\
+85&2&14&13\cdot 73\\
+86&17\cdot 97\cdot 853&15&2\cdot 37\\
+87&2\cdot 5&16&661\\
+88&5\cdot 13&17&2\cdot 5\cdot 13\\
+\end{fac}
+
+\need{338pt}\noindent\page[51]{149}\note{Under $1234$ the divisor $421$ is wanting: $1234^2+1=421\cdot 3617$.}\par\nobreak
+\begin{fac}
+a&\text{Divisors of }a^2+1&a&\text{Divisors of }a^2+1\\
+18&5^{2}&47&2\cdot 5\\
+19&2&48&5\cdot 181\\
+1220&17&49&2\cdot 53\\
+21&2\cdot 41&1250&1201\\
+22&5\cdot 101&51&2\\
+23&2\cdot 5\cdot 373\cdot 401&52&5\cdot 37^{2}\cdot 229\\
+24&569&53&2\cdot 5\cdot 13^{2}\cdot 929\\
+25&2&54&17\cdot 233\cdot 397\\
+26&509&55&2\\
+27&2\cdot 5\cdot 13\cdot 37\cdot 313&56&13\\
+28&5\cdot 17\cdot 113\cdot 157&57&2\cdot 5^{2}\\
+29&2\cdot 773\cdot 977&58&5\cdot 113\\
+1230&13\cdot 29&59&2\cdot 29\\
+31&2\cdot 61&1260&349\\
+32&5^{2}\cdot 109\cdot 557&61&2\cdot 613\\
+33&2\cdot 5&62&5\cdot 17\cdot 41\cdot 457\\
+34&&63&2\cdot 5\cdot 269\cdot 593\\
+35&2\cdot 29&64&29\cdot 37\\
+36&149&65&2\\
+37&2\cdot 5\cdot 17&66&13\\
+38&5&67&2\cdot 5\cdot 229\cdot 701\\
+39&2\cdot 41\cdot 97\cdot 193&68&5^{2}\cdot 73\cdot 881\\
+1240&13&69&2\cdot 13\cdot 241\cdot 257\\
+41&2&1270&61\cdot 137\cdot 193\\
+42&5\cdot 53&71&2\cdot 17\\
+43&2\cdot 5^{2}\cdot 13&72&5\\
+44&&73&2\cdot 5\\
+45&2\cdot 17&74&\\
+46&&75&2\cdot 109\\
+\end{fac}
+
+\need{338pt}\noindent\page[52]{150}\note{Under $1288$ the number $1033$ is out of place: $1288^2+1=5\cdot 17\cdot 29\cdot 673$. It belongs under $1388$: $1388^2+1=5\cdot 373\cdot 1033$. Under $1292$ the divisor $421$ is wanting ($1292^2+1=5\cdot 13\cdot 61\cdot 421$), under $1318$ the divisor $1069$ ($1318^2+1=5^3\cdot 13\cdot 1069$).}\par\nobreak
+\begin{fac}
+&\text{Divisors of }a^2+1&&\text{Divisors of }a^2+1\\
+1276&&5&2\cdot 13\cdot 17\\
+77&2\cdot 5\cdot 313\cdot 521&6&\\
+78&5&7&2\cdot 5^{3}\\
+79&2\cdot 13\cdot 17&8&5\cdot 13\\
+1280&41\cdot 89\cdot 449&9&2\cdot 233\\
+81&2&1310&293\\
+82&5^{2}\cdot 13^{2}\cdot 389&11&2\\
+83&2\cdot 5\cdot 97&12&5\\
+84&157&13&2\cdot 5\cdot 17\\
+85&2&14&\\
+86&181&15&2\\
+87&2\cdot 5\cdot 73&16&\\
+88&5\cdot 17\cdot 29\cdot 673\cdot 1033&17&2\cdot 5\cdot 29\\
+89&2\cdot 37&18&5^{3}\cdot 13\\
+1290&&19&2\cdot 509\\
+91&2\cdot 173&1320&\\
+92&5\cdot 13\cdot 61&21&2\cdot 13\cdot 41\\
+93&2\cdot 5^{2}\cdot 29\cdot 1153&22&5\cdot 17\cdot 29\cdot 709\\
+94&&23&2\cdot 5\cdot 101\\
+95&2\cdot 13\cdot 53\cdot 1217&24&\\
+96&17&25&2\cdot 277\\
+97&2\cdot 5\cdot 149\cdot 1129&26&37\\
+98&5&27&2\cdot 5\cdot 293\cdot 601\\
+99&2&28&5\cdot 521\cdot 677\\
+1300&809&29&2\\
+1&2\cdot 37\cdot 89\cdot 257&1330&17\\
+2&5\cdot 53&31&2\cdot 13\cdot 61\cdot 1117\\
+3&2\cdot 5\cdot 41^{2}\cdot 101&32&5^{2}\\
+4&173&33&2\cdot 5\cdot 137\cdot 1297\\
+\end{fac}
+
+\need{338pt}\noindent\page[53]{151}\note{In the first column the print has $92$ for $62$. Under $1388$ the divisor $1033$ is wanting, see p.~150.}\par\nobreak
+\begin{fac}
+&\text{Divisors of }a^2+1&&\text{Divisors of }a^2+1\\
+34&13&63&2\cdot 5\cdot 37\\
+35&2\cdot 461&64&17\\
+36&97&65&2\cdot 197\\
+37&2\cdot 5&66&\\
+38&5\cdot 37&67&2\cdot 5\\
+39&2\cdot 17&68&5^{2}\\
+1340&&69&2\cdot 89\\
+41&2\cdot 73\cdot 109\cdot 113&1370&13\cdot 353\cdot 409\\
+42&5&71&2\cdot 113\\
+43&2\cdot 5^{2}&72&5\\
+44&13\cdot 41&73&2\cdot 5\cdot 13\cdot 17\cdot 853\\
+45&2&74&\\
+46&29&75&2\cdot 29\cdot 37\cdot 881\\
+47&2\cdot 5\cdot 13\cdot 17\cdot 821&76&\\
+48&5\cdot 53&77&2\cdot 5\\
+49&2&78&5\\
+1350&&79&2\cdot 797\cdot 1193\\
+51&2\cdot 29&1380&29\cdot 97\cdot 677\\
+52&5\cdot 281\cdot 1301&81&2\cdot 17\\
+53&2\cdot 5\cdot 61&82&5^{2}\cdot 241\cdot 317\\
+54&&83&2\cdot 5\cdot 13\\
+55&2\cdot 53&84&109\\
+56&17&85&2\cdot 41\cdot 149\cdot 157\\
+57&2\cdot 5^{2}\cdot 13&86&13\\
+58&5&87&2\cdot 5\\
+59&2&88&5\cdot 373\\
+1360&13\cdot 73&89&2\\
+61&2&1390&17\cdot 89\cdot 1277\\
+62&5\cdot 41&91&2\\
+\end{fac}
+
+\need{338pt}\noindent\page[54]{152}\note{In the second column the print has $29$ for $39$ after $38$. Under $1395$ the divisor $1021$ is wanting: $1395^2+1=2\cdot 953\cdot 1021$. Under $1443$ the exponent $3$ is blotted in the print; $1443^2+1=2\cdot 5^3\cdot 8329$.}\par\nobreak
+\begin{fac}
+&\text{Divisors of }a^2+1&&\text{Divisors of }a^2+1\\
+1392&5\cdot 61&1421&2\\
+93&2\cdot 5^{2}\cdot 197^{2}&22&5\cdot 13^{2}\\
+94&&23&2\cdot 5\\
+95&2\cdot 953&24&17\cdot 101\cdot 1181\\
+96&13&25&2\cdot 13\\
+97&2\cdot 5&26&41\\
+98&5\cdot 17&27&2\cdot 5\cdot 269\cdot 757\\
+99&2\cdot 13&28&5\cdot 617\cdot 661\\
+1400&37&29&2\cdot 181\\
+1&2\cdot 53&1430&\\
+2&5&31&2\cdot 461\\
+3&2\cdot 5\cdot 41&32&5^{4}\cdot 17\cdot 193\\
+4&29\cdot 101\cdot 673&33&2\cdot 5\cdot 29\cdot 73\cdot 97\\
+5&2&34&\\
+6&&35&2\cdot 13\\
+7&2\cdot 5^{2}\cdot 17^{2}\cdot 137&36&641\\
+8&5\cdot 53&37&2\cdot 5\cdot 37\\
+9&2\cdot 13\cdot 29&38&5\cdot 13\cdot 29\cdot 1097\\
+1410&&39&2\\
+11&2&1440&\\
+12&5\cdot 13\cdot 37\cdot 829&41&2\cdot 17\cdot 157\cdot 389\\
+13&2\cdot 5&42&5\\
+14&61\cdot 73\cdot 449&43&2\cdot 5^{3}\\
+15&2\cdot 17&44&41\\
+16&&45&2\cdot 277\\
+17&2\cdot 5&46&149\\
+18&5^{2}&47&2\cdot 5\\
+19&2&48&5\cdot 13\\
+1420&&49&2\cdot 17\cdot 37\\
+\end{fac}
+
+\need{338pt}\noindent\page[55]{153}\note{The print has $1560$ for $1460$. Under $1490$ the number $313$ is wrong: $1490^2+1=13\cdot 170777$, and $170777$ is prime.}\par\nobreak
+\begin{fac}
+&\text{Divisors of }a^2+1&&\text{Divisors of }a^2+1\\
+1450&109&6&769\\
+1&2\cdot 13^{2}&7&2\cdot 5\cdot 13\cdot 97\cdot 173\\
+2&5&8&5\cdot 433\cdot 1009\\
+3&2\cdot 5\cdot 61&9&2\cdot 89\\
+4&53\cdot 113\cdot 353&1480&457\\
+1455&2\cdot 653&1&2\cdot 229\\
+6&&2&5^{2}\\
+7&2\cdot 5^{2}&3&2\cdot 5\cdot 17^{2}\cdot 761\\
+8&5\cdot 17\cdot 89\cdot 281&4&113\\
+9&2&1485&2\cdot 41\\
+1460&&6&37^{2}\\
+1&2\cdot 13\cdot 53&7&2\cdot 5\cdot 13\cdot 73\cdot 233\\
+2&5\cdot 29&8&5\\
+3&2\cdot 5\cdot 193\cdot 1109&9&2\\
+4&13\cdot 173\cdot 953&1490&13\cdot 313\\
+1465&2&1&2\cdot 29\\
+6&17&2&5\cdot 17\\
+7&2\cdot 5\cdot 29\cdot 41\cdot 181&3&2\cdot 5^{2}\cdot 109\cdot 409\\
+8&5^{2}&4&\\
+9&2&1495&2\\
+1470&137&6&29\cdot 229\cdot 337\\
+1&2\cdot 317&7&2\cdot 5\\
+2&5&8&5\\
+3&2\cdot 5&9&2\\
+4&13\cdot 37&1500&13\cdot 17\\
+1475&2\cdot 17\cdot 61\cdot 1049&&\\
+\end{fac}
+
+\end{document}
