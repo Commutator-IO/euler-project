@@ -20,14 +20,14 @@ export default function Built() {
         <div>
           <h2 className="titre text-[24px] leading-snug">Euler Archives Proofs</h2>
           <p className="mt-3 text-[15.5px] leading-relaxed text-ink-800">Statements from {works} works of Euler, proved in Lean 4 against Mathlib. Each file says what the page states, what is proved and where the two differ. No proof is left unfinished.</p>
-          <p className="mt-3 text-[13px] leading-relaxed text-ink-500">About {num(Math.round(city.lines / 1000) * 1000)} lines of Lean in {city.files} files, with {num(city.decls)} declarations, drawing on {city.uses} modules of Lean Pool, which has taken {city.given} others from these proofs{city.review > 0 && ` and is reviewing ${city.review} more`}.</p>
+          <p className="mt-3 text-[13px] leading-relaxed text-ink-500">About {num(Math.round(city.lines / 1000) * 1000)} lines of Lean in {city.files} files, with {num(city.decls)} declarations, drawing on {city.uses} modules of Lean Pool, which has taken {city.given} others from these proofs.</p>
           <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-[13.5px]"><a className="lien" href={`${MAP}?layout=city&links=1`}>See it in the city →</a><a className="lien" href={MAP}>Browse the treemap →</a><a className="lien" href={PROOFS}>Lean code ↗</a></p>
         </div>
       </section>
       <Group title="Articles on one work" l={articles.articles} />
       <Group title="Surveys of the corpus" l={articles.surveys} />
       <section><h2 className="titre mb-1 text-[24px]">Given to Lean Pool</h2><p className="mb-3 max-w-3xl text-[14.5px] text-ink-600">General results first proved for a page of Euler, then moved to <a className="lien" href="https://github.com/LeanPool/lean-pool">Lean Pool</a>, a shared library, where others can use them.</p>
-        <ul className="card divide-y divide-ink-100">{articles.pool.map((p) => <li key={p.n} className="grid gap-x-4 gap-y-1 px-4 py-3 text-sm sm:grid-cols-[1fr_auto_auto]"><span>{p.title}</span><span className="text-ink-500">from <a className="lien" href={read(p.e)}>{short(p.e)}</a></span><a className="lien" href={`https://github.com/LeanPool/lean-pool/pull/${p.n}`}>{p.state === 'merged' ? 'merged' : 'under review'} ↗</a></li>)}</ul>
+        <ul className="card divide-y divide-ink-100">{articles.pool.map((p) => <li key={p.n} className="grid gap-x-4 gap-y-1 px-4 py-3 text-sm sm:grid-cols-[1fr_auto_auto]"><span>{p.title}</span><span className="text-ink-500">from <a className="lien" href={read(p.e)}>{short(p.e)}</a></span><a className="lien" href={`https://github.com/LeanPool/lean-pool/pull/${p.n}`}>merged ↗</a></li>)}</ul>
       </section>
     </>
   );
