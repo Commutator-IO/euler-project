@@ -16,11 +16,11 @@ export default function Built() {
     <>
       <header className="max-w-[46em]"><h1 className="titre text-[34px] leading-tight sm:text-[40px]">Built with Lean</h1><p className="mt-3 text-[17px] leading-relaxed text-ink-700">Lean proofs of statements from Euler’s pages, built on Mathlib and Lean Pool.</p></header>
       <section className="mb-14 mt-8 grid items-start gap-6 border-t border-ink-200 pt-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-        <a href={`${MAP}?layout=city&links=1`} aria-label="See the code as a city"><img src="/built/city.webp" width={1048} height={545} className="h-auto w-full rounded-lg border border-ink-200" alt="The declarations of Euler Archives Proofs as a city, with the modules of Lean Pool they use or gave in separate districts and a line for each link" /></a>
+        <a href={`${MAP}?layout=city&links=1`} aria-label="See the code as a city"><img src="/built/city.webp" width={1048} height={545} className="h-auto w-full rounded-lg border border-ink-200" alt="The declarations of Euler Archives Proofs as a city, between the modules of Mathlib they use and those of Lean Pool they use or gave" /></a>
         <div>
           <h2 className="titre text-[24px] leading-snug">Euler Archives Proofs</h2>
           <p className="mt-3 text-[15.5px] leading-relaxed text-ink-800">Statements from {works} works of Euler, proved in Lean 4 against Mathlib. Each file says what the page states, what is proved and where the two differ. No proof is left unfinished.</p>
-          <p className="mt-3 text-[13px] leading-relaxed text-ink-500">About {num(Math.round(city.lines / 1000) * 1000)} lines of Lean in {city.files} files, with {num(city.decls)} declarations, drawing on {city.uses} modules of Lean Pool, which has taken {city.given} others from these proofs.</p>
+          <p className="mt-3 text-[13px] leading-relaxed text-ink-500">About {num(Math.round(city.lines / 1000) * 1000)} lines of Lean in {city.files} files, with {num(city.decls)} declarations, drawing on {city.mathlib} modules of Mathlib and {city.uses} of Lean Pool, which has taken {city.given} others from these proofs.</p>
           <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-[13.5px]"><a className="lien" href={`${MAP}?layout=city&links=1`}>See it in the city →</a><a className="lien" href={MAP}>Browse the treemap →</a><a className="lien" href={PROOFS}>Lean code ↗</a></p>
         </div>
       </section>

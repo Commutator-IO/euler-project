@@ -4,27 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The proofs as a map — Euler Archives</title>
-<meta name="description" content="Every Lean file and declaration of EulerArchivesProofs, as a treemap or a city, with the modules of Lean Pool they use or gave.">
+<meta name="description" content="Every Lean file and declaration of EulerArchivesProofs, as a treemap or a city, with the modules of Mathlib and Lean Pool they use.">
 <style>
 :root{
   color-scheme:light;
   --surface:#fcfcfb; --panel:#f3f2ef; --line:#dcdad4; --grid:#e8e6e0;
   --ink:#0b0b0b; --ink2:#52514e; --ink3:#7a7872;
-  --k-theorem:#2a78d6; --k-def:#eb6834; --k-type:#1baf7a; --k-inst:#6250d6; --k-other:#9a988f; --given:#a8417c;
+  --k-theorem:#2a78d6; --k-def:#eb6834; --k-type:#1baf7a; --k-inst:#6250d6; --k-other:#9a988f; --given:#a8417c; --ml0:#cfe3dc; --ml1:#0f6b52;
   --folder:#ecebe6; --folder-edge:#d3d1c9;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   color-scheme:dark;
   --surface:#1a1a19; --panel:#242423; --line:#3a3a38; --grid:#2c2c2a;
   --ink:#f0efec; --ink2:#c3c2b7; --ink3:#8d8c85;
-  --k-theorem:#3987e5; --k-def:#d95926; --k-type:#199e70; --k-inst:#9085e9; --k-other:#77766f; --given:#c0628f;
+  --k-theorem:#3987e5; --k-def:#d95926; --k-type:#199e70; --k-inst:#9085e9; --k-other:#77766f; --given:#c0628f; --ml0:#2b4a41; --ml1:#5fd1ad;
   --folder:#222221; --folder-edge:#343432;
 }}
 :root[data-theme="dark"]{
   color-scheme:dark;
   --surface:#1a1a19; --panel:#242423; --line:#3a3a38; --grid:#2c2c2a;
   --ink:#f0efec; --ink2:#c3c2b7; --ink3:#8d8c85;
-  --k-theorem:#3987e5; --k-def:#d95926; --k-type:#199e70; --k-inst:#9085e9; --k-other:#77766f; --given:#c0628f;
+  --k-theorem:#3987e5; --k-def:#d95926; --k-type:#199e70; --k-inst:#9085e9; --k-other:#77766f; --given:#c0628f; --ml0:#2b4a41; --ml1:#5fd1ad;
   --folder:#222221; --folder-edge:#343432;
 }
 *{box-sizing:border-box}
@@ -87,7 +87,7 @@ th{color:var(--ink2);font-weight:600}
     <option value="lines">Size: lines</option>
   </select>
   <select id="only" aria-label="Files by library imported"><option value="">Lean Pool: any file</option></select>
-  <label style="display:inline-flex;gap:6px;align-items:center;color:var(--ink2);cursor:pointer" title="City only"><input type="checkbox" id="links">Links to Lean Pool (city)</label>
+  <label style="display:inline-flex;gap:6px;align-items:center;color:var(--ink2);cursor:pointer" title="City only"><input type="checkbox" id="links">Libraries (city)</label>
   <input id="q" type="search" placeholder="Search a declaration" aria-label="Search a declaration">
   <button class="seg" id="theme" style="all:unset;cursor:pointer;padding:6px 10px;border:1px solid var(--line);border-radius:6px;color:var(--ink2)" aria-label="Toggle theme">◐</button>
 </div>
@@ -95,7 +95,7 @@ th{color:var(--ink2);font-weight:600}
 <div class="crumbs" id="crumbs"></div>
 <div id="stage"><canvas id="cv"></canvas><div id="gl"></div></div>
 <div class="note" id="note"></div>
-<header style="padding-top:6px"><p class="sub">Every Lean file of <a href="https://github.com/Commutator-IO/EulerArchivesProofs" style="color:inherit">Commutator-IO/EulerArchivesProofs</a> and each declaration in it, laid out as a treemap or a city. Beside the city stand the modules of <a href="https://github.com/LeanPool/lean-pool" style="color:inherit">Lean Pool</a>, a shared library, that these proofs import, and those that were first proved here for a page of Euler and then given to it.</p><div class="hero" id="hero"></div></header>
+<header style="padding-top:6px"><p class="sub">Every Lean file of <a href="https://github.com/Commutator-IO/EulerArchivesProofs" style="color:inherit">Commutator-IO/EulerArchivesProofs</a> and each declaration in it, laid out as a treemap or a city. Beside the city stand the modules of <a href="https://github.com/leanprover-community/mathlib4" style="color:inherit">Mathlib</a> that these proofs use, and those of <a href="https://github.com/LeanPool/lean-pool" style="color:inherit">Lean Pool</a>, a shared library, that these proofs import, and those that were first proved here for a page of Euler and then given to it.</p><div class="hero" id="hero"></div></header>
 
 <details><summary>Table view</summary><table id="tbl"></table></details>
 <div id="tip"></div>
@@ -219,7 +219,14 @@ function tipS(e,s){
   tipEl.innerHTML=`<b>${s.mod.replace(/^(LeanPool|TauCeti)\./,'')}</b><br>${s.lib} · ${fmt(s.bytes)} bytes<br>${s.given?'given from':'imported by'}:<br><code>${l}${s.imp.length>6?'<br>…':''}</code><br>Click to open it on GitHub`;
   tipEl.style.display='block';tipEl.style.left=Math.min(e.clientX+14,innerWidth-380)+'px';tipEl.style.top=(e.clientY+14)+'px';
 }
-function hideTip(){tipEl.style.display='none'}
+function hideTip(){tipEl.style.display='none';if(three)showUses(null)}
+// Mathlib: too many links to draw them all, so those of the block pointed at
+const ML=DATA.mathlib,mlNames=Object.keys(ML.mods),mlUses=mlNames.map(()=>[]);
+for(const f in ML.files)for(const i of ML.files[f])mlUses[i].push(f);
+function tipM(e,s){
+  tipEl.innerHTML=`<b>${s.mod.replace(/^Mathlib\./,'')}</b><br>Mathlib · ${fmt(s.bytes)} bytes<br>used by ${fmt(s.imp.length)} file${s.imp.length>1?'s':''}:<br><code>${s.imp.slice(0,6).map(f=>f.replace(/\.lean$/,'')).join('<br>')}${s.imp.length>6?'<br>…':''}</code><br>Click to open it on GitHub`;
+  tipEl.style.display='block';tipEl.style.left=Math.min(e.clientX+14,innerWidth-380)+'px';tipEl.style.top=(e.clientY+14)+'px';
+}
 
 // ---- city (three.js)
 let three=null;
@@ -240,11 +247,26 @@ function initThree(){
     return h&&h.instanceId!=null?{d:three.items[h.instanceId]}:null;
   };
   let down=null;
-  renderer.domElement.addEventListener('mousemove',e=>{const p=pick(e);renderer.domElement.style.cursor=p?'pointer':'default';if(!p)hideTip();else if(p.s)tipS(e,p.s);else tip(e,p.d)});
+  renderer.domElement.addEventListener('mousemove',e=>{const p=pick(e);renderer.domElement.style.cursor=p?'pointer':'default';if(!p)hideTip();else{showUses(p.s&&p.s.ml?{s:p.s}:p.d?{d:p.d}:null);if(p.s&&p.s.ml)tipM(e,p.s);else if(p.s)tipS(e,p.s);else tip(e,p.d)}});
   renderer.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]});
   // a click, not the end of a drag
-  renderer.domElement.addEventListener('click',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>4)return;const p=pick(e);if(p&&p.s)open(DATA.url[p.s.mod],'_blank','noopener');else if(p)openDecl(p.d)});
+  renderer.domElement.addEventListener('click',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>4)return;const p=pick(e);if(p&&p.s)open(p.s.ml?`https://github.com/leanprover-community/mathlib4/blob/${ML.rev}/${p.s.mod.replaceAll('.','/')}.lean`:DATA.url[p.s.mod],'_blank','noopener');else if(p)openDecl(p.d)});
   renderer.domElement.addEventListener('mouseleave',hideTip);
+}
+function arc(P,ax,ah,az,q){
+  const N=18,mid={x:(ax+q.x)/2,y:Math.max(ah,q.h)+90+Math.hypot(q.x-ax,q.z-az)*.18,z:(az+q.z)/2};
+  let px=ax,py=ah,pz=az;
+  for(let k=1;k<=N;k++){const u=k/N,v=1-u;const nx=v*v*ax+2*u*v*mid.x+u*u*q.x,ny=v*v*ah+2*u*v*mid.y+u*u*q.h,nz=v*v*az+2*u*v*mid.z+u*u*q.z;P.push(px,py,pz,nx,ny,nz);px=nx;py=ny;pz=nz}}
+// the links between a block of Mathlib and the files that use it, or between a file and the blocks it uses
+function showUses(p){
+  const key=!p?null:p.s?p.s.mod:p.d.file;if(three.useKey===key)return;three.useKey=key;
+  if(three.uses){three.scene.remove(three.uses);three.uses.geometry.dispose();three.uses.material.dispose();three.uses=null}
+  if(!p||!three.mlPos)return;
+  const P=[],from=f=>{const c=three.byFile.get(f);return c&&{x:c.x/c.n,z:c.z/c.n,h:c.h}};
+  if(p.s){const q=three.mlPos.get(p.s.mod);for(const f of p.s.imp){const c=from(f);if(c)arc(P,c.x,c.h,c.z,q)}}
+  else{const c=from(p.d.file);for(const i of ML.files[p.d.file]||[])arc(P,c.x,c.h,c.z,three.mlPos.get(mlNames[i]))}
+  const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(P,3));
+  three.uses=new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:new THREE.Color(css('--ml1')),transparent:true,opacity:.6}));three.scene.add(three.uses);
 }
 // the name of a district, above it and facing the reader
 function label(text,x,y,z){
@@ -281,6 +303,7 @@ function drawCity(){
   gm.rotation.x=-Math.PI/2;three.scene.add(gm);three.ground=gm;
   three.scene.background=new THREE.Color(css('--panel'));
   if(three.sgroup){three.scene.remove(three.sgroup);three.sgroup.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){if(o.material.map)o.material.map.dispose();o.material.dispose()}});three.sgroup=null;three.smesh=null}
+  showUses(null);three.mlPos=null;let nMl=0,mlK=1;
   let nEdges=0,nGiven=0,nVia=0;const nMods=DATA.libs.map(()=>0);
   if(state.links){
     const byFile=new Map();leaves.forEach((n,i)=>{const d=n.data.d;let c=byFile.get(d.file);if(!c){c={x:0,z:0,n:0,h:0};byFile.set(d.file,c)}
@@ -313,12 +336,29 @@ function drawCity(){
       const gp=new THREE.Mesh(new THREE.PlaneGeometry(D+16,D+16),new THREE.MeshBasicMaterial({color:new THREE.Color(css('--folder-edge'))}));gp.rotation.x=-Math.PI/2;gp.position.set(ax+D/2,-.2,z0+D/2);g.add(gp);
       g.add(label(lib.name,ax+D+24,20,z0+D/2));
     });
+    { // Mathlib, on the left: the modules used by the files drawn, on as much ground as the whole city, so at a scale of its own
+      const mods=mlNames.map((m,i)=>({mod:m,value:ML.mods[m],imp:mlUses[i].filter(f=>byFile.has(f))})).filter(m=>m.imp.length);nMl=mods.length;
+      if(mods.length){
+        const all=d3.sum(mlNames,m=>ML.mods[m]),D=Math.max(60,S*Math.sqrt(d3.sum(mods,m=>m.value)/all));mlK=DATA.bytes/all;
+        const tree={name:'Mathlib',children:[]};
+        for(const m of mods){let node=tree;const parts=m.mod.split('.').slice(1),last=parts.pop();
+          for(const p of parts){let c=node.children.find(x=>x.name===p&&x.children);if(!c){c={name:p,children:[]};node.children.push(c)}node=c}
+          node.children.push({name:last,...m})}
+        const sh=d3.hierarchy(tree).sum(d=>d.value||0).sort((a,b)=>b.value-a.value),ax=-S/2-90-D,z0=-S/2;
+        d3.treemap().size([D,D]).paddingInner(1).paddingOuter(n=>n.depth===1?3:1).tile(d3.treemapSquarify)(sh);
+        const sl=sh.leaves(),sm=new THREE.InstancedMesh(geo,new THREE.MeshLambertMaterial({color:0xffffff}),sl.length);sm.userData.items=[];three.mlPos=new Map();three.byFile=byFile;
+        const c0=new THREE.Color(css('--ml0')),c1=new THREE.Color(css('--ml1')),top=Math.log(1+d3.max(mods,m=>m.imp.length));
+        sl.forEach((n,i)=>{const w=Math.max(.5,n.x1-n.x0),dp=Math.max(.5,n.y1-n.y0),ht=Math.max(.8,Math.sqrt(n.data.value/49)*2.4*Math.sqrt(mlK));
+          const x=ax+n.x0+w/2,z=z0+n.y0+dp/2;dum.position.set(x,ht/2,z);dum.scale.set(w,ht,dp);dum.updateMatrix();sm.setMatrixAt(i,dum.matrix);
+          sm.setColorAt(i,col.copy(c0).lerp(c1,Math.log(1+n.data.imp.length)/top));three.mlPos.set(n.data.mod,{x,z,h:ht});sm.userData.items.push({ml:true,mod:n.data.mod,bytes:n.data.value,imp:n.data.imp})});
+        sm.instanceMatrix.needsUpdate=true;if(sm.instanceColor)sm.instanceColor.needsUpdate=true;g.add(sm);meshes.push(sm);
+        const gp=new THREE.Mesh(new THREE.PlaneGeometry(D+20,D+20),new THREE.MeshBasicMaterial({color:new THREE.Color(css('--folder'))}));gp.rotation.x=-Math.PI/2;gp.position.set(ax+D/2,0,z0+D/2);g.add(gp);
+        const t=label('Mathlib',ax,60,z0-30);t.scale.multiplyScalar(1.6);g.add(t);
+        for(const n of sh.children)if((n.x1-n.x0)*(n.y1-n.y0)>D*D*.03){const u=label(n.data.name,ax+n.x0+6,45,z0+(n.data.name==='RingTheory'?n.y0+(n.y1-n.y0)*.8:(n.y0+n.y1)/2));u.scale.multiplyScalar(.8);g.add(u)}
+      }
+    }
     if(meshes.length){
-      const P=[],G=[];const N=18;
-      const arc=(P,ax,ah,az,q)=>{
-        const mid={x:(ax+q.x)/2,y:Math.max(ah,q.h)+90+Math.hypot(q.x-ax,q.z-az)*.18,z:(az+q.z)/2};
-        let px=ax,py=ah,pz=az;
-        for(let k=1;k<=N;k++){const u=k/N,v=1-u;const nx=v*v*ax+2*u*v*mid.x+u*u*q.x,ny=v*v*ah+2*u*v*mid.y+u*u*q.h,nz=v*v*az+2*u*v*mid.z+u*u*q.z;P.push(px,py,pz,nx,ny,nz);px=nx;py=ny;pz=nz}};
+      const P=[],G=[];
       for(const f of files){const c=byFile.get(f.path);if(!c)continue;
         for(const m of f.st){const q=pos.get(m);if(!q)continue;nEdges++;arc(P,c.x/c.n,c.h,c.z/c.n,q)}
         for(const m of f.gv){const q=pos.get(m);if(!q)continue;nGiven++;arc(G,c.x/c.n,c.h,c.z/c.n,q)}}
@@ -329,9 +369,9 @@ function drawCity(){
     }
   }
   // far enough for the whole width to be seen in a narrow window
-  const far=Math.max(1,1.45/three.cam.aspect),tx=state.links?S*.3:0,k=state.links?1.12*far:far;
-  three.cam.position.set(tx-S*(state.links?.35:.5)*k,S*.8*k,S*1.0*k);three.ctl.target.set(tx,0,state.links?S*.02:0);three.ctl.update();
-  $('note').textContent=(state.links?`On the right, the modules of Lean Pool. In grey, those the proofs import (${fmt(nEdges)} links): some were first proved here, others are the work of others${nVia?`, with the ${nVia} modules of Tau Ceti, another library, that these rest on`:''}. In pink, those given to Lean Pool and not imported back (${fmt(nGiven)} modules). The modules are drawn at the scale of the city. A line leaves the middle of a file's block. `:'')+`${fmt(leaves.length)} declarations; footprint = size share, height = √(lines of the declaration). Drag to orbit, scroll to zoom, hover for details, click to open the code.`;
+  const far=Math.max(1,1.45/three.cam.aspect),tx=state.links?-S*.36:0,k=state.links?1.6*far:far;
+  three.cam.position.set(tx-S*(state.links?.05:.5)*k,S*.8*k,S*1.0*k);three.ctl.target.set(tx,0,state.links?S*.02:0);three.ctl.update();
+  $('note').textContent=(state.links?`On the left, Mathlib: the ${fmt(nMl)} of its ${fmt(ML.all)} modules that these proofs use, the darker the more files use them. For the same length of code they take ${(1/mlK).toFixed(1)} times less ground than the modules on the right; point at a block to see its links. On the right, the modules of Lean Pool and Tau Ceti, at the scale of the city. In grey, those the proofs import (${fmt(nEdges)} links): some were first proved here, others are the work of others${nVia?`, with ${nVia} links from Lean Pool to Tau Ceti`:''}. In pink, those given to Lean Pool and not imported back (${fmt(nGiven)} modules). A line leaves the middle of a file's block. `:'')+`${fmt(leaves.length)} declarations; footprint = size share, height = √(lines of the declaration). Drag to orbit, scroll to zoom, hover for details, click to open the code.`;
 }
 
 // ---- table

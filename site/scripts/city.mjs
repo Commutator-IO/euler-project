@@ -2,6 +2,7 @@
  * The Lean files as a treemap or a city, beside the modules of Lean Pool they use or gave:
  *   node scripts/city.mjs ../../EulerArchivesProofs [ref]   → public/built/map/index.html (template: scripts/city.html)
  * After the map of the Grothendieck Archives. Needs the network, for the sizes of the modules of Lean Pool.
+ * The district of Mathlib comes from data/mathlib.json, made first by scripts/mathlib.mjs.
  * The picture of the page Built is then made with scripts/city-shot.mjs.
  */
 import { execFileSync } from 'node:child_process';
@@ -47,20 +48,24 @@ for (const path of git('ls-tree', '-r', '--name-only', ref).split('\n').filter((
 for (const g of GIVEN) if (!files.some((f) => f.gv === g.mods)) throw new Error(`no file for ${g.e}`);
 
 const pin = /name = "lean-pool"[\s\S]*?rev = "([0-9a-f]+)"/.exec(git('show', `${ref}:lakefile.toml`))[1];
-const tau = JSON.parse(git('show', `${ref}:lake-manifest.json`)).packages.find((p) => p.name === 'TauCeti').rev;
+const { rev: tau, url: tauUrl } = JSON.parse(git('show', `${ref}:lake-manifest.json`)).packages.find((p) => p.name === 'TauCeti'), TAU = tauUrl.replace('https://github.com/', '');
 const main = run('git', ['ls-remote', `https://github.com/${POOL}`, 'refs/heads/main']).split('\t')[0];
 const pool = {}, tc = {}, via = [], url = {};
+const tau1 = (d) => { tc[d] ??= bytes(raw(TAU, d, tau)); url[d] = `https://github.com/${TAU}/blob/${tau}/${d.replaceAll('.', '/')}.lean`; };
 for (const m of new Set(files.flatMap((f) => f.st))) {
+  if (m.startsWith('TauCeti.')) { tau1(m); continue; }
   const s = raw(POOL, m, pin); pool[m] = bytes(s); url[m] = `https://github.com/${POOL}/blob/${pin}/${m.replaceAll('.', '/')}.lean`;
-  for (const d of imports(s)) if (d.startsWith('TauCeti.')) { tc[d] ??= bytes(raw('TauCetiProject/TauCeti', d, tau)); url[d] = `https://github.com/TauCetiProject/TauCeti/blob/${tau}/${d.replaceAll('.', '/')}.lean`; via.push([m, d]); }
+  for (const d of imports(s)) if (d.startsWith('TauCeti.')) { tau1(d); via.push([m, d]); }
 }
 for (const m of GIVEN.flatMap((g) => g.mods)) { pool[m] = bytes(raw(POOL, m, main)); url[m] = `https://github.com/${POOL}/blob/${main}/${m.replaceAll('.', '/')}.lean`; }
-const data = { commit: commit.slice(0, 7), full: commit, bytes: total, url, via, files, libs: [{ name: 'Lean Pool', rev: main.slice(0, 7), mods: pool }, { name: 'Tau Ceti', rev: tau.slice(0, 7), mods: tc }] };
+const mathlib = JSON.parse(readFileSync(new URL('../data/mathlib.json', import.meta.url), 'utf8'));
+if (mathlib.commit !== commit) throw new Error('data/mathlib.json is for another commit: run scripts/mathlib.mjs');
+const data = { mathlib, commit: commit.slice(0, 7), full: commit, bytes: total, url, via, files, libs: [{ name: 'Lean Pool', rev: main.slice(0, 7), mods: pool }, { name: 'Tau Ceti', rev: tau.slice(0, 7), mods: tc }] };
 const here = (f) => new URL(f, import.meta.url), tpl = readFileSync(here('city.html'), 'utf8');
 if (tpl.split('/*DATA*/null').length !== 2) throw new Error('the template has no single place for the data');
 mkdirSync(here('../public/built/map/'), { recursive: true });
 writeFileSync(here('../public/built/map/index.html'), tpl.replace('/*DATA*/null', () => JSON.stringify(data).replaceAll('</', '<\\/')));
 // The figures the page Built gives beside the picture.
-const used = new Set(files.flatMap((f) => f.st));
-writeFileSync(here('../data/city.json'), `${JSON.stringify({ commit: data.commit, files: files.length, lines: files.reduce((n, f) => n + f.lines, 0), decls: files.reduce((n, f) => n + f.decls.length, 0), uses: used.size, given: GIVEN.flatMap((g) => g.mods).length })}\n`);
+const used = new Set(files.flatMap((f) => f.st).filter((m) => m.startsWith('LeanPool.')));
+writeFileSync(here('../data/city.json'), `${JSON.stringify({ commit: data.commit, files: files.length, lines: files.reduce((n, f) => n + f.lines, 0), decls: files.reduce((n, f) => n + f.decls.length, 0), uses: used.size, mathlib: Object.keys(mathlib.mods).length, given: GIVEN.flatMap((g) => g.mods).length })}\n`);
 console.log(commit.slice(0, 7), files.length, 'files', files.reduce((n, f) => n + f.decls.length, 0), 'declarations;', data.libs.map((l) => `${Object.keys(l.mods).length} ${l.name}`).join(', '));
