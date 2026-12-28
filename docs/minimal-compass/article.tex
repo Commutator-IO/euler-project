@@ -168,7 +168,7 @@ Suppose that four circles are enough. The vertices found at the fourth step lie 
 
 \section{The proofs in Lean}\label{lean}
 
-The four parts of Theorem~\ref{main} are proved in Lean~4 with mathlib \cite{mathlib}, in a project proposed to the shared library Lean Pool \cite{pool}. The rules are the definition \lean{Count}{Drawn}: a list of circles, each with a known centre and with the distance of two known points for radius. The statements are \lean{Minimal}{isLeast\_double}, \lean{Minimal}{isLeast\_midpoint}, \lean{Minimal}{isLeast\_center} and \lean{Minimal}{isLeast\_square}. Each says that the number is enough and that no smaller one is. The theorem of Mohr and Mascheroni itself had already been proved in Lean by Wang, by inversion, in real Euclidean planes \cite{wang}; the project proves it again over $\mathbb C$ by fields, and adds the counts.
+The four parts of Theorem~\ref{main} are proved in Lean~4 with mathlib \cite{mathlib}, in a project proposed to the shared library Lean Pool \cite{pool}. The rules are the definition \lean{Count}{Drawn}: a list of circles, each with a known centre and with the distance of two known points for radius. The statements are \lean{Minimal}{isLeast\_double}, \lean{Minimal}{isLeast\_midpoint}, \lean{Minimal}{isLeast\_center} and \lean{Minimal}{isLeast\_square}. Each says that the number is enough and that no smaller one is. The theorem of Mohr and Mascheroni itself had already been proved in Lean by Wang, by inversion, in real Euclidean planes \cite{wang}; the project proves it again over $\mathbb C$ by fields (Appendix~\ref{app}), and adds the counts.
 
 The lower bounds follow the same plan in the last three cases.
 \begin{enumerate}
@@ -223,6 +223,41 @@ inscribed square & 6 (Mohr; Mascheroni) & Cheney, 1953 & 5\\
 The counts for Mohr, Mascheroni and Adler are ours, made on their text (Table~\ref{t:old}). \q{Reached by} names the oldest source that we have read, which need not be the first. The centre was thus found in the least number of circles long before it could be said to be the least, while the double and the square each gave up one circle to Cheney. Neither Mohr nor Mascheroni was looking for the smallest number of circles, and their constructions should not be judged by it.
 
 Cheney's table leaves other cases, which are open as far as we know: nine circles, with the closing compass, to bisect an arc whose centre is known, four for the intersection of a line with a circle, nine for that of two lines, seven for the sides of the regular pentagon and decagon. The method applies to them in principle. The number of cases grows quickly, as Table~\ref{t:points} shows, and nine circles are out of reach of a plain enumeration.
+
+\appendix
+\section{The theorem of Mohr and Mascheroni}\label{app}
+
+This appendix follows the proof in Lean of the project \cite{pool}, file \lean{Theorem}{Theorem.lean} and the files it uses. Points are complex numbers. A point is \emph{constructible with the compass} from a set $S$ if it is in $S$, or is a point common to two circles with different centres, each drawn about a constructible point through another constructible point: the compass closes when it is lifted. A point is \emph{constructible with ruler and compass} if it is in $S$, or is common to two different lines through constructible points, to such a line and a circle, or to two circles; here a circle has a constructible centre and, for radius, the distance of two constructible points.
+
+\begin{theorem}[Mohr, Mascheroni]\label{mm}
+From any set of points, the points constructible with the compass alone are those constructible with ruler and compass.
+\end{theorem}
+
+One inclusion is clear. For the other, if $S$ has at most one point nothing else can be constructed, so let $a\ne b$ be in~$S$. The proof has four steps.
+
+\emph{1. The compass that closes carries a distance} (\lean{Basic}{CompassConstructible.rigid}). Given constructible points $c,d,e$, the circles about $e$ through $c$ and about $c$ through $e$ meet in the two apexes $p,p'$ of the equilateral triangles on $ce$. The circles about $p$ and $p'$ through $d$ meet again in the reflection $f$ of $d$ in the perpendicular bisector of $ce$, and $cf=ed$. This is Euclid's proposition I.2 without the ruler. So the circle about $c$ with radius $de$ may be drawn: it is the circle about $c$ through~$f$.
+
+\emph{2. A frame.} Let $K$ be the set of the complex numbers $w$ for which $a+(b-a)w$ is constructible with the compass. The map $w\mapsto a+(b-a)w$ multiplies distances by $|b-a|$, so by step~1 the set $K$ contains $0$ and $1$ and every point common to two circles with centres in $K$ and radii distances of points of~$K$ (\lean{Theorem}{compassClosed\_frame}).
+
+\emph{3. $K$ is a field, closed under conjugation and under the square roots of its nonnegative real numbers} (\lean{Field}{Field.lean}). Each operation is a few circles:
+\begin{itemize}
+\item $\bar z$: the circles about $0$ and $1$ through $z$;
+\item $\omega z$ with $\omega=e^{\pm i\pi/3}$: the circles about $0$ through $z$ and about $z$ through $0$;
+\item $z+w$ for $z\ne w$: the circle about $z$ of radius $|w|$ and the circle about $w$ of radius $|z|$ (a parallelogram); then $2z=\omega z+(\bar\omega z+z)$, since $\omega+\bar\omega=1$, and $-z$ from the circles about $0$ of radius $|z|$ and about $z$ of radius $|2z|$;
+\item $1/z$: if $|z|>\frac12$, the circle about $z$ through $0$ cuts the unit circle in two points, and the circles about them through $0$ meet again in $1/\bar z$, the inverse of $z$ in the unit circle; in general $1/z=n\cdot\overline{1/\overline{nz}}$ with $n$ a whole number such that $|nz|>\frac12$;
+\item products, from inverses: $\frac z2=1/(2\cdot\frac1z)$, $z^2=\bigl(\frac1z-\frac1{z+1}\bigr)^{-1}-z$ and $zw=\frac12\bigl((z+w)^2-z^2-w^2\bigr)$;
+\item $\sqrt x$ for $x\ge0$ real in $K$: the circles about $0$ and about $x-1$ of radius $\frac{x+1}2$ meet in $\frac{x-1}2+i\sqrt x$, so $i\sqrt x\in K$ (for $x=1$, take $x=4$ and halve); then $i\in K$ and $\sqrt x=-i\cdot i\sqrt x$.
+\end{itemize}
+
+\emph{4. Such a field contains the intersections of its lines and circles} (\lean{EuclideanField}{EuclideanField.lean}). The real and imaginary parts of its elements are in it, as $\frac{z+\bar z}2$ and $\frac{z-\bar z}{2i}$. The point common to two lines solves two linear equations with coefficients in the field. A point common to a line and a circle, or to two circles, solves a quadratic equation whose discriminant is a nonnegative real number of the field, and its square root is in the field.
+
+By induction on a construction with ruler and compass, every point of it has its coordinate in~$K$, with step~1 for the circles and step~4 for the lines (\lean{Theorem}{compassConstructible\_iff}). \qed
+
+With $S=\{0,1\}$ the proof gives more: the points constructible with the compass are the numbers that lie in every subfield of $\mathbb C$ containing $i$, the conjugates of its elements and the square roots of its nonnegative real elements (\lean{Theorem}{compassConstructible\_zero\_one\_iff}).
+
+\begin{remark}
+Adler \cite{adler} and Wang \cite{wang} deal with the lines by inversion, which turns them into circles through the centre of inversion. Here only points are inverted, once, in the unit circle, to obtain $1/z$; the lines are never drawn nor inverted, and are dealt with by the algebra of step~4.
+\end{remark}
 
 \begin{thebibliography}{99}
 \bibitem{adler} A. Adler, \emph{Theorie der geometrischen Konstruktionen}, G. J. G\"oschen, Leipzig, 1906, \url{https://archive.org/details/theoriedergeome01adlegoog}.
