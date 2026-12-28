@@ -37,7 +37,7 @@
 \setlength{\emergencystretch}{2em}
 \begin{document}
 \begin{abstract}
-With the compass alone, how few circles are enough? Three are needed to double a segment, six to find the midpoint of two points, six to find the centre of a circle from two of its points when their position is not a special one known in advance, and five for the square inscribed in a circle whose centre is known. The constructions that reach these numbers are not ours, and each is drawn here one circle at a time. What we add is a proof that fewer circles do not suffice, even with a compass that keeps its opening. For the first two problems we give a proof by hand, which places the first points on a triangular lattice. For all four the bounds are proved in Lean~4.
+With the compass alone, how few circles are enough? Three are needed to double a segment, six to find the midpoint of two points, six to find the centre of a circle from two of its points when their position is not a special one known in advance, and five for the square inscribed in a circle whose centre is known. The constructions that reach these numbers are not ours, and each is drawn here one circle at a time. What we add is a proof that fewer circles do not suffice, even with a compass that keeps its opening. For the first two problems we give a proof by hand, which places the first points on a triangular lattice; it shows as well that six circles are needed for the point at $\frac1n$ of a segment, for every $n\ge2$. For all four the bounds are proved in Lean~4.
 \end{abstract}
 \maketitle
 
@@ -54,13 +54,13 @@ With the compass alone, the least number of circles is
 \begin{enumerate}
 \item three to double a segment $AB$, that is, to find the point $E$ of the line $AB$ with $AE=2AB$ beyond~$B$;
 \item six to find the midpoint of two points;
-\item six to find the centre of a drawn circle from two of its points $A$, $B$, for a construction that has to succeed whenever $\tfrac12 r<AB<2r$, where $r$ is the radius;
+\item six to find the centre of a drawn circle of radius $r$ from two of its points $A$, $B$, for a construction that has to succeed whenever $A$ and $B$ are not opposite and $AB>\tfrac12 r$, that is, whenever the arc $AB$ exceeds about $29^\circ$;
 \item five to find the four vertices of a square inscribed in a drawn circle, from its centre and one of its points. The drawn circle is not counted.
 \end{enumerate}
-These numbers are the same for a compass that closes when it is lifted and for one that keeps its opening.
+These numbers are the same for a compass that closes when it is lifted and for one that keeps its opening. At least six circles are needed, too, for the point at $\frac1n$ of a segment, for every $n\ge2$.
 \end{theorem}
 
-We have found no published proof that any of these numbers is the least, in the works cited here or in those searched without full access, such as Quemper de Lanascol's \emph{G\'eom\'etrie du compas} \cite{lanascol}; Becker's article of 1964, which follows Cheney's in the same journal, proves the theorem of Mohr and Mascheroni by reflections in lines and counts no circles \cite{becker}. We do not claim that there is none. One publication comes close: the \emph{On-Line Encyclopedia of Integer Sequences} has, since 2025, the number of points that can be reached from two points with $n$ circles or fewer, found by enumeration up to $n=6$ \cite{oeis}. A companion sequence, of the distances, shows that the distance $2AB$ first appears with three circles, which settles the first item for the compass that closes \cite{oeisd}. A list of those points would settle the second as well. An undated series of essays on the web, without an author's name, reports an exhaustive search in floating-point arithmetic, with the compass that closes: three circles for the doubling, six for the midpoint, and six for the centre of a circle when the arc between the two points is a generic one \cite{matpic}. The essays themselves note that rounding to seven decimals and leaving aside the points more than twenty radii away make it short of a proof. Our numbers agree with theirs.
+We have found no published proof that any of these numbers is the least, in the works cited here or in those searched without full access, such as Quemper de Lanascol's \emph{G\'eom\'etrie du compas} \cite{lanascol}; Becker's article of 1964, which follows Cheney's in the same journal, proves the theorem of Mohr and Mascheroni by reflections in lines and counts no circles \cite{becker}. We do not claim that there is none. One publication comes close: the \emph{On-Line Encyclopedia of Integer Sequences} has, since 2025, the number of points that can be reached from two points with $n$ circles or fewer, found by enumeration up to $n=6$ \cite{oeis}. A companion sequence, of the distances, shows that the distance $2AB$ first appears with three circles, which settles the first item for the compass that closes \cite{oeisd}. A list of those points would settle the second as well. An undated series of essays on the web, without an author's name, reports an exhaustive search in floating-point arithmetic, with the compass that closes: three circles for the doubling, six for the midpoint, and six for the centre of a circle when the arc between the two points is a generic one \cite{matpic}. The essays themselves note that rounding to seven decimals and leaving aside the points more than twenty radii away make it short of a proof. Our numbers agree with theirs. An appendix recalls the proof of the theorem of Mohr and Mascheroni, as it is done in Lean, since the counts rest on the same definitions.
 
 \section{The rules}
 
@@ -135,17 +135,17 @@ The same argument applies to the point $N$ at $\frac1n$ of the segment for every
 
 This is often called Napoleon's problem, a name also given to the inscribed square. The construction of Figure~\ref{f:centre} is the second method of Adler, who obtains it by inversion \cite[no.~159, p.~119]{adler}. He draws the first circle about a point of the given one with a radius chosen at will; taking it through the second given point removes every choice. Kostovskii gives the same six circles, with the condition that the auxiliary radius exceeds half the radius of the given circle \cite[Problem~19]{kostovskii}. Mascheroni's construction takes nine circles, starts from a point and a radius chosen at will, and carries two openings \cite[no.~142]{mascheroni}. The line $AC$ is an axis of the figure and contains the centre~$O$. The points $B$ and $B'$ are common to the given circle and to the first circle, of radius $AB$. The point $C$ is the reflection of $A$ in the line $BB'$, and $AC=AB^2/r$. The last three circles carry out the same step from~$C$: they give the point $O$ of the axis with $AO=AB^2/AC=r$.
 
-The circles meet as required when $AB$ is between $\frac12r$ and $2r$. If $AB=2r$, so that $A$ and $B$ are opposite, the first circle touches the given one at a single point. For $AB\le\frac12r$ the fourth does not cut the first in two points.
+As a chord, $AB$ is at most $2r$. The circles meet as required when $AB>\frac12r$ and $A$ and $B$ are not opposite. If they are opposite, $AB=2r$ and the first circle touches the given one at a single point. For $AB\le\frac12r$ the fourth does not cut the first in two points.
 
 \subsection*{Five are not enough, for some positions}
 As before, $O$ has to lie on two circles drawn in the construction, since it is the centre of the given one and not a point of it. It is therefore enough to find a position of $A$ and $B$ for which none of the first four circles can go through~$O$. One such position is, with $r=625$ and $O$ at the origin,
 \[
 A=(625,0),\qquad B=(-375,500),
 \]
-where $AB\approx1.79\,r$. One position is enough: a construction with five circles that worked whenever $\frac12r<AB<2r$ would work for this one. There is no lattice here, and the verification is a computation. After two circles there are nine cases to consider. For each one, all the third circles and all the points they give are listed, and it is checked that no distance between two of these points is equal to the distance of one of them to~$O$. This is done in Lean (Section~\ref{lean}).
+where $AB\approx1.79\,r$. One position is enough: a construction with five circles that worked whenever $AB>\frac12r$, $A$ and $B$ not opposite, would work for this one. There is no lattice here, and the verification is a computation. After two circles there are nine cases to consider. For each one, all the third circles and all the points they give are listed, and it is checked that no distance between two of these points is equal to the distance of one of them to~$O$. This is done in Lean (Section~\ref{lean}).
 
 \subsection*{The number depends on the position}
-The six of Theorem~\ref{main} is the least number for a construction that works for all positions. For particular ones, fewer circles may do.
+The six of Theorem~\ref{main} is the least number for a construction that works for all the positions it allows. For particular ones, fewer circles may do.
 \begin{itemize}
 \item If $AB=r$, two are enough: the circle about $A$ through $B$ and the circle about $B$ through~$A$ both go through~$O$.
 \item If the arc $AB$ is $100^\circ$, so that $AB\approx1.53\,r$, four are enough with a compass that keeps its opening. The circles about $A$ and $B$ with radius $AB$ cut the given one again at $-100^\circ$ and $200^\circ$ from~$A$. These two points are $60^\circ$ apart, and their distance is~$r$. The circles about $A$ and $B$ with this opening meet in~$O$.
@@ -220,7 +220,7 @@ inscribed square & 6 (Mohr; Mascheroni) & Cheney, 1953 & 5\\
 \caption{Circles in the constructions we have read, by the rules of Section~2.}\label{t:old}
 \end{table}
 
-The counts for Mohr, Mascheroni and Adler are ours, made on their text (Table~\ref{t:old}). \q{Reached by} names the oldest source that we have read, which need not be the first. The centre was thus found in the least number of circles long before it could be said to be the least, while the double and the square each gave up one circle to Cheney. Neither Mohr nor Mascheroni was looking for the smallest number of circles, and their constructions should not be judged by it.
+The counts for Mohr, Mascheroni and Adler are ours, made on their text (Table~\ref{t:old}). \q{Reached by} names the oldest source that we have read, which need not be the first. The centre was thus found in the least number of circles long before it could be said to be the least, while the double gave up one circle in 1910 and the square one to Cheney. Neither Mohr nor Mascheroni was looking for the smallest number of circles, and their constructions should not be judged by it.
 
 Cheney's table leaves other cases, which are open as far as we know: nine circles, with the closing compass, to bisect an arc whose centre is known, four for the intersection of a line with a circle, nine for that of two lines, seven for the sides of the regular pentagon and decagon. The method applies to them in principle. The number of cases grows quickly, as Table~\ref{t:points} shows, and nine circles are out of reach of a plain enumeration.
 
