@@ -20,7 +20,6 @@
 \newcommand{\leancommit}{0aa43b175c}
 \newcommand{\lean}[2]{\href{https://github.com/mycaule/lean-pool/blob/\leancommit/LeanPool/MohrMascheroni/#1.lean}{\texttt{#2}}}
 % DRAFT MARK: a point of literature still to be checked, numbered as in to-check.md. Remove all before submission.
-\newcommand{\chk}[1]{\textcolor{red}{\textsuperscript{[check #1]}}}
 
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -38,7 +37,7 @@
 \setlength{\emergencystretch}{2em}
 \begin{document}
 \begin{abstract}
-With the compass alone, how few circles are enough? Three are needed to double a segment, six to find the midpoint of two points, six to find the centre of a circle from two of its points when their position is not a special one known in advance, and five for the square inscribed in a circle whose centre is known. The constructions that reach these numbers are not ours, and each is drawn here one circle at a time. What we add is a proof that fewer circles do not suffice, even with a compass that keeps its opening. For the first two problems we give a proof by hand, which places the first points on a triangular lattice. For all four the bounds are proved in Lean~4.
+With the compass alone, how few circles are enough? Three are needed to double a segment, six to find the midpoint of two points, six to find the centre of a circle from two of its points when their position is not a special one known in advance, and five for the square inscribed in a circle whose centre is known. The constructions that reach these numbers are not ours, and each is drawn here one circle at a time. What we add is a proof that fewer circles do not suffice, even with a compass that keeps its opening. For the first two problems we give a proof by hand, which places the first points on a triangular lattice; it shows as well that six circles are needed for the point at $\frac1n$ of a segment, for every $n\ge2$. For all four the bounds are proved in Lean~4.
 \end{abstract}
 \maketitle
 
@@ -55,13 +54,13 @@ With the compass alone, the least number of circles is
 \begin{enumerate}
 \item three to double a segment $AB$, that is, to find the point $E$ of the line $AB$ with $AE=2AB$ beyond~$B$;
 \item six to find the midpoint of two points;
-\item six to find the centre of a drawn circle from two of its points $A$, $B$, for a construction that has to succeed whenever $\tfrac12 r<AB<2r$, where $r$ is the radius;
+\item six to find the centre of a drawn circle of radius $r$ from two of its points $A$, $B$, for a construction that has to succeed whenever $A$ and $B$ are not opposite and $AB>\tfrac12 r$, that is, whenever the arc $AB$ exceeds about $29^\circ$;
 \item five to find the four vertices of a square inscribed in a drawn circle, from its centre and one of its points. The drawn circle is not counted.
 \end{enumerate}
-These numbers are the same for a compass that closes when it is lifted and for one that keeps its opening.
+These numbers are the same for a compass that closes when it is lifted and for one that keeps its opening. At least six circles are needed, too, for the point at $\frac1n$ of a segment, for every $n\ge2$.
 \end{theorem}
 
-A short search has found no published proof that any of these numbers is the least\chk{1}. We do not claim that there is none. One publication comes close: the \emph{On-Line Encyclopedia of Integer Sequences} has, since 2025, the number of points that can be reached from two points with $n$ circles or fewer, found by enumeration up to $n=6$ \cite{oeis}. A companion sequence, of the distances, shows that the distance $2AB$ first appears with three circles, which settles the first item for the compass that closes \cite{oeisd}. A list of those points would settle the second as well. An undated series of essays on the web, without an author's name, reports an exhaustive search in floating-point arithmetic, with the compass that closes: three circles for the doubling, six for the midpoint, and six for the centre of a circle when the arc between the two points is a generic one \cite{matpic}. The essays themselves note that rounding to seven decimals and leaving aside the points more than twenty radii away make it short of a proof. Our numbers agree with theirs.
+We have found no published proof that any of these numbers is the least, in the works cited here or in those searched without full access, such as Quemper de Lanascol's \emph{G\'eom\'etrie du compas} \cite{lanascol}; Becker's article of 1964, which follows Cheney's in the same journal, proves the theorem of Mohr and Mascheroni by reflections in lines and counts no circles \cite{becker}. We do not claim that there is none. One publication comes close: the \emph{On-Line Encyclopedia of Integer Sequences} has, since 2025, the number of points that can be reached from two points with $n$ circles or fewer, found by enumeration up to $n=6$ \cite{oeis}. A companion sequence, of the distances, shows that the distance $2AB$ first appears with three circles, which settles the first item for the compass that closes \cite{oeisd}. A list of those points would settle the second as well. An undated series of essays on the web, without an author's name, reports an exhaustive search in floating-point arithmetic, with the compass that closes: three circles for the doubling, six for the midpoint, and six for the centre of a circle when the arc between the two points is a generic one \cite{matpic}. The essays themselves note that rounding to seven decimals and leaving aside the points more than twenty radii away make it short of a proof. Our numbers agree with theirs. An appendix recalls the proof of the theorem of Mohr and Mascheroni, as it is done in Lean, since the counts rest on the same definitions.
 
 \section{The rules}
 
@@ -136,17 +135,17 @@ The same argument applies to the point $N$ at $\frac1n$ of the segment for every
 
 This is often called Napoleon's problem, a name also given to the inscribed square. The construction of Figure~\ref{f:centre} is the second method of Adler, who obtains it by inversion \cite[no.~159, p.~119]{adler}. He draws the first circle about a point of the given one with a radius chosen at will; taking it through the second given point removes every choice. Kostovskii gives the same six circles, with the condition that the auxiliary radius exceeds half the radius of the given circle \cite[Problem~19]{kostovskii}. Mascheroni's construction takes nine circles, starts from a point and a radius chosen at will, and carries two openings \cite[no.~142]{mascheroni}. The line $AC$ is an axis of the figure and contains the centre~$O$. The points $B$ and $B'$ are common to the given circle and to the first circle, of radius $AB$. The point $C$ is the reflection of $A$ in the line $BB'$, and $AC=AB^2/r$. The last three circles carry out the same step from~$C$: they give the point $O$ of the axis with $AO=AB^2/AC=r$.
 
-The circles meet as required when $AB$ is between $\frac12r$ and $2r$. If $AB=2r$, so that $A$ and $B$ are opposite, the first circle touches the given one at a single point. For $AB\le\frac12r$ the fourth does not cut the first in two points.
+As a chord, $AB$ is at most $2r$. The circles meet as required when $AB>\frac12r$ and $A$ and $B$ are not opposite. If they are opposite, $AB=2r$ and the first circle touches the given one at a single point. For $AB\le\frac12r$ the fourth does not cut the first in two points.
 
 \subsection*{Five are not enough, for some positions}
 As before, $O$ has to lie on two circles drawn in the construction, since it is the centre of the given one and not a point of it. It is therefore enough to find a position of $A$ and $B$ for which none of the first four circles can go through~$O$. One such position is, with $r=625$ and $O$ at the origin,
 \[
 A=(625,0),\qquad B=(-375,500),
 \]
-where $AB\approx1.79\,r$. One position is enough: a construction with five circles that worked whenever $\frac12r<AB<2r$ would work for this one. There is no lattice here, and the verification is a computation. After two circles there are nine cases to consider. For each one, all the third circles and all the points they give are listed, and it is checked that no distance between two of these points is equal to the distance of one of them to~$O$. This is done in Lean (Section~\ref{lean}).
+where $AB\approx1.79\,r$. One position is enough: a construction with five circles that worked whenever $AB>\frac12r$, $A$ and $B$ not opposite, would work for this one. There is no lattice here, and the verification is a computation. After two circles there are nine cases to consider. For each one, all the third circles and all the points they give are listed, and it is checked that no distance between two of these points is equal to the distance of one of them to~$O$. This is done in Lean (Section~\ref{lean}).
 
 \subsection*{The number depends on the position}
-The six of Theorem~\ref{main} is the least number for a construction that works for all positions. For particular ones, fewer circles may do.
+The six of Theorem~\ref{main} is the least number for a construction that works for all the positions it allows. For particular ones, fewer circles may do.
 \begin{itemize}
 \item If $AB=r$, two are enough: the circle about $A$ through $B$ and the circle about $B$ through~$A$ both go through~$O$.
 \item If the arc $AB$ is $100^\circ$, so that $AB\approx1.53\,r$, four are enough with a compass that keeps its opening. The circles about $A$ and $B$ with radius $AB$ cut the given one again at $-100^\circ$ and $200^\circ$ from~$A$. These two points are $60^\circ$ apart, and their distance is~$r$. The circles about $A$ and $B$ with this opening meet in~$O$.
@@ -169,7 +168,7 @@ Suppose that four circles are enough. The vertices found at the fourth step lie 
 
 \section{The proofs in Lean}\label{lean}
 
-The four parts of Theorem~\ref{main} are proved in Lean~4 with mathlib \cite{mathlib}, in a project proposed to the shared library Lean Pool \cite{pool}. The rules are the definition \lean{Count}{Drawn}: a list of circles, each with a known centre and with the distance of two known points for radius. The statements are \lean{Minimal}{isLeast\_double}, \lean{Minimal}{isLeast\_midpoint}, \lean{Minimal}{isLeast\_center} and \lean{Minimal}{isLeast\_square}. Each says that the number is enough and that no smaller one is. The theorem of Mohr and Mascheroni itself had already been proved in Lean by Wang, by inversion, in real Euclidean planes \cite{wang}; the project proves it again over $\mathbb C$ by fields, and adds the counts.
+The four parts of Theorem~\ref{main} are proved in Lean~4 with mathlib \cite{mathlib}, in a project proposed to the shared library Lean Pool \cite{pool}. The rules are the definition \lean{Count}{Drawn}: a list of circles, each with a known centre and with the distance of two known points for radius. The statements are \lean{Minimal}{isLeast\_double}, \lean{Minimal}{isLeast\_midpoint}, \lean{Minimal}{isLeast\_center} and \lean{Minimal}{isLeast\_square}. Each says that the number is enough and that no smaller one is. The theorem of Mohr and Mascheroni itself had already been proved in Lean by Wang, by inversion, in real Euclidean planes \cite{wang}; the project proves it again over $\mathbb C$ by fields (Appendix~\ref{app}), and adds the counts.
 
 The lower bounds follow the same plan in the last three cases.
 \begin{enumerate}
@@ -221,9 +220,51 @@ inscribed square & 6 (Mohr; Mascheroni) & Cheney, 1953 & 5\\
 \caption{Circles in the constructions we have read, by the rules of Section~2.}\label{t:old}
 \end{table}
 
-The counts for Mohr, Mascheroni and Adler are ours, made on their text (Table~\ref{t:old}). \q{Reached by} names the oldest source that we have read, which need not be the first\chk{2}. The centre was thus found in the least number of circles long before it could be said to be the least, while the double and the square each gave up one circle to Cheney. Neither Mohr nor Mascheroni was looking for the smallest number of circles, and their constructions should not be judged by it.
+The counts for Mohr, Mascheroni and Adler are ours, made on their text (Table~\ref{t:old}). \q{Reached by} names the oldest source that we have read, which need not be the first. The centre was thus found in the least number of circles long before it could be said to be the least, while the double gave up one circle in 1910 and the square one to Cheney. Neither Mohr nor Mascheroni was looking for the smallest number of circles, and their constructions should not be judged by it.
 
-Cheney's table leaves other cases, which are open as far as we know\chk{1}: nine circles, with the closing compass, to bisect an arc whose centre is known, four for the intersection of a line with a circle, nine for that of two lines, seven for the sides of the regular pentagon and decagon. The method applies to them in principle. The number of cases grows quickly, as Table~\ref{t:points} shows, and nine circles are out of reach of a plain enumeration.
+Cheney's table leaves other cases, which are open as far as we know: nine circles, with the closing compass, to bisect an arc whose centre is known, four for the intersection of a line with a circle, nine for that of two lines, seven for the sides of the regular pentagon and decagon. The method applies to them in principle. The number of cases grows quickly, as Table~\ref{t:points} shows, and nine circles are out of reach of a plain enumeration.
+
+\paragraph{Acknowledgements.} The author thanks C. Vuong, who in conversation recalled the beauty of the construction that solves Napoleon's problem.
+
+\appendix
+\section{The theorem of Mohr and Mascheroni}\label{app}
+
+This appendix follows the proof in Lean of the project \cite{pool}, file \lean{Theorem}{Theorem.lean} and the files it uses. Points are complex numbers. A point is \emph{constructible with the compass} from a set $S$ if it is in $S$, or is a point common to two circles with different centres, each drawn about a constructible point through another constructible point: the compass closes when it is lifted. A point is \emph{constructible with ruler and compass} if it is in $S$, or is common to two different lines through constructible points, to such a line and a circle, or to two circles; here a circle has a constructible centre and, for radius, the distance of two constructible points.
+
+\begin{theorem}[Mohr, Mascheroni]\label{mm}
+From any set of points, the points constructible with the compass alone are those constructible with ruler and compass.
+\end{theorem}
+
+One inclusion is clear. For the other, if $S$ has at most one point nothing else can be constructed, so let $a\ne b$ be in~$S$. The proof has four steps.
+
+\begin{figure}[H]
+\figmm
+\caption{The constructions of the proof of Theorem~\ref{mm}. In (a), the two circles in blue meet again in~$f$; in (b)--(f), the point in red is found by the two circles in blue. In (e) the unit circle is in black.}\label{f:mm}
+\end{figure}
+
+\emph{1. The compass that closes carries a distance} (\lean{Basic}{CompassConstructible.rigid}; Figure~\ref{f:mm}\,(a)). Given constructible points $c,d,e$, the circles about $e$ through $c$ and about $c$ through $e$ meet in the two apexes $p,p'$ of the equilateral triangles on $ce$. The circles about $p$ and $p'$ through $d$ meet again in the reflection $f$ of $d$ in the perpendicular bisector of $ce$, and $cf=ed$. This is Euclid's proposition I.2 without the ruler. So the circle about $c$ with radius $de$ may be drawn: it is the circle about $c$ through~$f$.
+
+\emph{2. A frame.} Let $K$ be the set of the complex numbers $w$ for which $a+(b-a)w$ is constructible with the compass. The map $w\mapsto a+(b-a)w$ multiplies distances by $|b-a|$, so by step~1 the set $K$ contains $0$ and $1$ and every point common to two circles with centres in $K$ and radii distances of points of~$K$ (\lean{Theorem}{compassClosed\_frame}).
+
+\emph{3. $K$ is a field, closed under conjugation and under the square roots of its nonnegative real numbers} (\lean{Field}{Field.lean}). Each operation is a few circles (Figure~\ref{f:mm}\,(b)--(f)):
+\begin{itemize}
+\item $\bar z$: the circles about $0$ and $1$ through $z$;
+\item $\omega z$ with $\omega=e^{\pm i\pi/3}$: the circles about $0$ through $z$ and about $z$ through $0$;
+\item $z+w$ for $z\ne w$: the circle about $z$ of radius $|w|$ and the circle about $w$ of radius $|z|$ (a parallelogram); then $2z=\omega z+(\bar\omega z+z)$, since $\omega+\bar\omega=1$, and $-z$ from the circles about $0$ of radius $|z|$ and about $z$ of radius $|2z|$;
+\item $1/z$: if $|z|>\frac12$, the circle about $z$ through $0$ cuts the unit circle in two points, and the circles about them through $0$ meet again in $1/\bar z$, the inverse of $z$ in the unit circle; in general $1/z=n\cdot\overline{1/\overline{nz}}$ with $n$ a whole number such that $|nz|>\frac12$;
+\item products, from inverses: $\frac z2=1/(2\cdot\frac1z)$, $z^2=\bigl(\frac1z-\frac1{z+1}\bigr)^{-1}-z$ and $zw=\frac12\bigl((z+w)^2-z^2-w^2\bigr)$;
+\item $\sqrt x$ for $x\ge0$ real in $K$: the circles about $0$ and about $x-1$ of radius $\frac{x+1}2$ meet in $\frac{x-1}2+i\sqrt x$, so $i\sqrt x\in K$ (for $x=1$, take $x=4$ and halve); then $i\in K$ and $\sqrt x=-i\cdot i\sqrt x$.
+\end{itemize}
+
+\emph{4. Such a field contains the intersections of its lines and circles} (\lean{EuclideanField}{EuclideanField.lean}). The real and imaginary parts of its elements are in it, as $\frac{z+\bar z}2$ and $\frac{z-\bar z}{2i}$. The point common to two lines solves two linear equations with coefficients in the field. A point common to a line and a circle, or to two circles, solves a quadratic equation whose discriminant is a nonnegative real number of the field, and its square root is in the field.
+
+By induction on a construction with ruler and compass, every point of it has its coordinate in~$K$, with step~1 for the circles and step~4 for the lines (\lean{Theorem}{compassConstructible\_iff}). \qed
+
+With $S=\{0,1\}$ the proof gives more: the points constructible with the compass are the numbers that lie in every subfield of $\mathbb C$ containing $i$, the conjugates of its elements and the square roots of its nonnegative real elements (\lean{Theorem}{compassConstructible\_zero\_one\_iff}).
+
+\begin{remark}
+Adler \cite{adler} and Wang \cite{wang} deal with the lines by inversion, which turns them into circles through the centre of inversion; Becker \cite{becker} by reflections in them. Here only points are inverted, once, in the unit circle, to obtain $1/z$; the lines are never drawn nor inverted, and are dealt with by the algebra of step~4.
+\end{remark}
 
 \begin{thebibliography}{99}
 \bibitem{adler} A. Adler, \emph{Theorie der geometrischen Konstruktionen}, G. J. G\"oschen, Leipzig, 1906, \url{https://archive.org/details/theoriedergeome01adlegoog}.
@@ -231,7 +272,9 @@ Cheney's table leaves other cases, which are open as far as we know\chk{1}: nine
 \bibitem{hudson} H. P. Hudson, \emph{Ruler and Compasses}, Longmans, Green and Co., London, 1916, \url{https://archive.org/details/in.ernet.dli.2015.84497}.
 \bibitem{oeis} P. Kagey, The number of points in the Euclidean plane that can be determined via a straightedge-and-compass construction using no lines and $n$ or fewer circles, sequence \href{https://oeis.org/A383085}{A383085}, in \emph{The On-Line Encyclopedia of Integer Sequences}, 2025.
 \bibitem{zmnu} Problem 280, proposed by Sohnius, solutions by Baumgarten, Blau, Degel, Hagge, Neuweiler and Sohnius, \emph{Zeitschrift f\"ur mathematischen und naturwissenschaftlichen Unterricht} 41 (1910), p.~563, \url{https://books.google.com/books?id=AuPuAAAAMAAJ&pg=PA563}.
+\bibitem{becker} J. P. Becker, On solutions of geometrical constructions utilizing the compasses alone, \emph{The Mathematics Teacher} 57 (1964), 398--403, \href{https://doi.org/10.5951/MT.57.6.0398}{doi:10.5951/MT.57.6.0398}.
 \bibitem{kostovskii} A. N. Kostovskii, \emph{Geometrical Constructions Using Compasses Only}, Mir, Moscow, 1986 (Little Mathematics Library).
+\bibitem{lanascol} A. Quemper de Lanascol, \emph{G\'eom\'etrie du compas}, preface by R. Bricard, Librairie scientifique A. Blanchard, Paris, 1925. Searched in snippet view only.
 \bibitem{lemoine} \'E. Lemoine, \emph{La G\'eom\'etrographie ou l'art des constructions g\'eom\'etriques}, Gauthier-Villars, Paris, 1893, \url{https://archive.org/details/lagomtrographie00lemogoog}.
 \bibitem{mascheroni} L. Mascheroni, \emph{La geometria del compasso}, Pavia, 1797, \url{https://archive.org/details/LaGeometriaDelCompasso}; French translation by A.-M. Carette, \emph{G\'eom\'etrie du compas}, Paris, an VI (1798), \url{https://archive.org/details/bub_gb_jSoHAAAAcAAJ}. The numbers are those of the problems of the 1797 edition.
 \bibitem{matpic} Matpic, \emph{Compass only}, series of essays, parts 7--9, \url{https://www.matpic.com/ladders/compass-only/}, undated, read on 28 December 2026.
