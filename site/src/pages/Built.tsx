@@ -6,7 +6,7 @@ import { open } from '../components/Facsimile.tsx';
 import { BASE, PROOFS, num, read, short } from '../lib/data.ts';
 
 type File = { path: string; e: string | null };
-type Article = { e: string[]; title: string; what: string; hexagon?: string; draft?: string; next?: string; stars?: number };
+type Article = { e: string[]; title: string; what: string; hexagon?: string; draft?: string; next?: string; lean?: string; stars?: number };
 const FILES = (lean.files as unknown as File[]).filter((f) => f.path !== 'Euler/Attr.lean');
 const MAP = '/built/map/index.html';
 
@@ -26,6 +26,7 @@ export default function Built() {
       </section>
       <Group title="Articles on one work" l={articles.articles} />
       <Group title="Surveys of the corpus" l={articles.surveys} />
+      <Group title="Beyond Euler’s works" l={articles.geometry} />
       <section><h2 className="titre mb-1 text-[24px]">Given to Lean Pool</h2><p className="mb-3 max-w-3xl text-[14.5px] text-ink-600">General results first proved for a page of Euler, then moved to <a className="lien" href="https://github.com/LeanPool/lean-pool">Lean Pool</a>, a shared library, where others can use them.</p>
         <ul className="card divide-y divide-ink-100">{articles.pool.map((p) => <li key={p.n} className="grid gap-x-4 gap-y-1 px-4 py-3 text-sm sm:grid-cols-[1fr_auto_auto]"><span>{p.title}</span><span className="text-ink-500">from <a className="lien" href={read(p.e)}>{short(p.e)}</a></span><a className="lien" href={`https://github.com/LeanPool/lean-pool/pull/${p.n}`}>merged ↗</a></li>)}</ul>
       </section>
@@ -44,6 +45,7 @@ function Group({ title, l }: { title: string; l: Article[] }) {
               : <a className="rounded-full border border-dashed border-ink-300 px-3 py-0.5 font-medium text-ink-700 hover:border-brand-400" href={`https://github.com/Commutator-IO/euler-project/blob/main/${a.draft}`}>Draft, not submitted ↗</a>}
             {a.draft && <a className="rounded-full border border-ink-200 px-3 py-0.5 font-medium text-ink-700 hover:border-brand-400" href={paper(a.draft)} target="_blank" rel="noreferrer">PDF ↗</a>}
             {a.next && <a className="rounded-full border border-dashed border-ink-300 px-3 py-0.5 font-medium text-ink-700 hover:border-brand-400" href={paper(a.next)} target="_blank" rel="noreferrer" title="Not yet submitted to Hexagon">Next version, PDF ↗</a>}
+            {a.lean && <a className="rounded-full border border-relu-200 bg-relu-50 px-3 py-0.5 font-medium text-relu-700" href={a.lean}>Lean, under review ↗</a>}
             {a.e.map((e) => <a key={e} className="rounded-full border border-ink-200 px-3 py-0.5 font-medium text-ink-700 hover:border-brand-400" href={read(e)}>Read {short(e)}</a>)}
             {a.e.map((e) => FILES.find((f) => f.e === e)).filter((f) => !!f).map((f) => <a key={f.path} className="rounded-full border border-relu-200 bg-relu-50 px-3 py-0.5 font-medium text-relu-700" href={`${PROOFS}/blob/main/${f.path}`}>Lean ↗</a>)}</p>
         </li>))}</ul>

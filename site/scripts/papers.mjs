@@ -5,10 +5,10 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 
 const ROOT = resolve(import.meta.dirname, '..'), OUT = resolve(ROOT, 'public/papers');
-const { articles, surveys } = JSON.parse(readFileSync(resolve(ROOT, 'data/articles.json'), 'utf8'));
+const { articles, surveys, geometry } = JSON.parse(readFileSync(resolve(ROOT, 'data/articles.json'), 'utf8'));
 mkdirSync(OUT, { recursive: true });
 let made = 0;
-for (const src of [...articles, ...surveys].flatMap((x) => [x.draft, x.next]).filter(Boolean)) {
+for (const src of [...articles, ...surveys, ...geometry].flatMap((x) => [x.draft, x.next]).filter(Boolean)) {
   const tex = resolve(ROOT, '..', src), dir = dirname(tex), name = dir.split('/').pop();
   try {
     execFileSync('tectonic', ['-X', 'compile', 'article.tex'], { cwd: dir, stdio: 'ignore' });
