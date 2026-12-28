@@ -36,7 +36,7 @@
 \setlength{\emergencystretch}{2em}
 \begin{document}
 \begin{abstract}
-With the compass alone, how few circles are enough? Three are needed to double a segment, six to find the midpoint of two points, six to find the centre of a circle from two of its points when their position is not a special one known in advance, and five for the square inscribed in a circle whose centre is known. The constructions that reach these numbers are not ours, and each is drawn here one circle at a time. What we add is a proof that fewer circles do not suffice, even with a compass that keeps its opening. For the first two problems we give a proof by hand, which places the first points on a triangular lattice; it shows as well that six circles are needed for the point at $\frac1n$ of a segment, for every $n\ge2$. For all four the bounds are proved in Lean~4.
+With the compass alone, how few circles are enough? Three are needed to double a segment, six to find the midpoint of two points, and five for the square inscribed in a circle whose centre is known. For the centre of a circle from two of its points, six are enough whenever the arc between them exceeds about $29^\circ$, and no construction with five works at all these positions; at some particular positions fewer circles do. The constructions that reach these numbers are not ours, and each is drawn here one circle at a time. What we add is the proof that fewer circles do not suffice, even with a compass that keeps its opening. For the doubling and the midpoint the proof is by hand: the first points lie on a triangular lattice, and the same argument gives six circles for the point at $\frac1n$ of a segment, for every $n\ge2$. For the centre and the square it rests on an exact computation. All the lower bounds are proved in Lean~4, and a floating-point enumeration agrees with them.
 \end{abstract}
 \maketitle
 
@@ -53,7 +53,7 @@ With the compass alone, the least number of circles is
 \begin{enumerate}
 \item three to double a segment $AB$, that is, to find the point $E$ of the line $AB$ with $AE=2AB$ beyond~$B$;
 \item six to find the midpoint of two points;
-\item six to find the centre of a drawn circle of radius $r$ from two of its points $A$, $B$, for a construction that has to succeed whenever $A$ and $B$ are not opposite and $AB>\tfrac12 r$, that is, whenever the arc $AB$ exceeds about $29^\circ$;
+\item six to find the centre of a drawn circle of radius $r$ from two of its points $A$, $B$, for a construction that has to succeed whenever $A$ and $B$ are not opposite and $AB>\tfrac12 r$, that is, whenever the arc $AB$ exceeds about $29^\circ$; five are not enough at one position of this kind (Section~\ref{centre}), though fewer may be at some others;
 \item five to find the four vertices of a square inscribed in a drawn circle, from its centre and one of its points. The drawn circle is not counted.
 \end{enumerate}
 These numbers are the same for a compass that closes when it is lifted and for one that keeps its opening. At least six circles are needed, too, for the point at $\frac1n$ of a segment, for every $n\ge2$.
@@ -129,7 +129,7 @@ Now consider the first four circles of any construction. Each is drawn from poin
 The same argument applies to the point $N$ at $\frac1n$ of the segment for every $n\ge2$. The square of its distance to a point of the lattice is $\frac{k}{n^2}$, where $k=(na-1)^2+(na-1)(nb)+(nb)^2$ leaves the remainder $1$ when divided by~$n$. So no part $\frac1n$ of a segment can be found with fewer than six circles. This is proved in Lean too (Section~\ref{lean}). For $n=3,4,5,6$, six are not enough either, by the computation of Section~\ref{comp}; for $n=3$ seven are needed and enough, by Styer's search \cite{styer}.
 \end{remark}
 
-\section{The centre of a circle: six circles}
+\section{The centre of a circle: six circles}\label{centre}
 
 \begin{figure}[H]
 \figcentre
@@ -167,7 +167,13 @@ Mohr takes six circles \cite[I, Prop.~11]{mohr}: three to go from a point of the
 With $r=1$, $O=(0,0)$ and $A=(1,0)$, we have $B,C=(\frac12,\pm\frac{\sqrt3}2)$ and $D=(\frac32,-\frac{\sqrt3}2)$. The third and fourth circles have radius $\sqrt3$. The middle of their centres $B$ and $D$ is $A$, and $BD=2$. Hence $AE^2=3-1=2$. The fifth circle, of radius $\sqrt2$ about $A$, cuts the given circle in $(0,\pm1)$. The point $G=(-1,0)$ is on the third circle, since $BG^2=\frac94+\frac34=3$. There is another construction in five circles, in which the last one is drawn with an opening carried from elsewhere \cite{wiki}. It is the one verified in Lean. With the compass that closes, the five circles are those of Cheney.
 
 \subsection*{Four are not enough}
-Suppose that four circles are enough. The vertices found at the fourth step lie on the fourth circle, which meets the given one in two points at most. So after three circles, $A$ and at least one other vertex are already known. The computation shows that this vertex cannot be a neighbour of~$A$: no two of the known points are neighbouring vertices of an inscribed square. It is therefore the opposite vertex. The other two are not known yet, so the fourth circle would have to go through both of them, and the computation shows that no circle that can be drawn does.
+Suppose that four circles are enough. The vertices found at the fourth step lie on the fourth circle, which meets the given one in two points at most. So after three circles, $A$ and at least one other vertex are already known.
+
+Take $r=1$, $O=0$ and $A=1$, in complex numbers. The only distance known at the start is $1$, so the first circle is the one about $A$ through $O$, which gives $\frac12(1\pm i\sqrt3)$. The distances are then $1$ and $\sqrt3$, and there are six ways to draw a second circle: about $O$ or $A$ with radius $\sqrt3$, or about one of the two new points with radius $1$ or $\sqrt3$. Going through all the third circles, one finds that the points of the given circle known after three circles are $\pm1$ and $\frac12(\pm1\pm i\sqrt3)$, together with the points cut by the circles of radius $\sqrt3$ about $\frac12(3\pm i\sqrt3)$ and by the circle of radius $2$ about~$2$. Their abscissas are
+\[
+\pm1,\quad \pm\tfrac12,\quad \tfrac14,\quad \tfrac1{12}\bigl(3\pm\sqrt{33}\bigr),
+\]
+all in $\mathbb Q(\sqrt{33})$, and the absolute values of their ordinates are $0$, $\frac{\sqrt3}2$, $\frac{\sqrt{15}}4$ and $\frac1{12}(3\sqrt{11}\pm\sqrt3)$, of which only $0$ is in $\mathbb Q(\sqrt{33})$. If $z$ and $iz$ were both known, the abscissa of $iz$ would be $-\operatorname{Im}z$: this is impossible if $\operatorname{Im}z\ne0$, and if $\operatorname{Im}z=0$ the abscissa of $iz$ is $0$, which is not in the list. So no two known points are neighbouring vertices of an inscribed square, and the other vertex is $-1$. The fourth circle would then have to go through $i$ and $-i$. Its centre would be a known point of the real axis, that is $-1$, $0$, $1$ or $2$, and its radius $1$, $\sqrt2$ or $\sqrt5$. With radius $1$ it is the given circle; and no two points known after three circles are at distance $\sqrt2$ or $\sqrt5$. The lists of this paragraph come from going through the third circles, which is the part not done by hand: Lean checks the same facts, exactly for two circles and with intervals for the third (Section~\ref{lean}), and the program of Section~\ref{comp} finds the same lists. With them, the rest is checked on the page.
 
 \section{The proofs in Lean}\label{lean}
 
@@ -183,7 +189,7 @@ These verifications are run by the kernel of Lean itself, and no external progra
 
 \section{Counting all the constructions}\label{comp}
 
-As a check, we enumerated the constructions with an ordinary program, in floating-point arithmetic and independently of Lean. What follows is a numerical result and not a proof. The program, \texttt{count.py}, is attached to this article, with \texttt{figures.py}, which computes every point of the drawings and stops if a construction misses its target. Both are in Python~3 and use its standard library only.
+As a check, we enumerated the constructions with an ordinary program, in floating-point arithmetic and independently of Lean. What follows is a numerical result and not a proof. The program, \texttt{count.py}, is attached to this article, with \texttt{figures.py}, which computes every point of the drawings and stops if a construction misses its target. Both are in Python~3 and use its standard library only. The program starts from the given points (and the given circle), and adds one circle at a time in every possible way: a known centre, and for radius a known distance, or, for the compass that closes, the distance to a known point. After each circle it adds the points where the new circle meets those drawn before. Two points, or two circles, are taken to be the same when their coordinates agree to seven decimals, and two sets of circles that are the same set are counted once. The target is then looked for among the points of each set.
 
 \begin{table}[H]
 \centering\small
