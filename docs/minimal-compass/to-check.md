@@ -29,3 +29,8 @@ The Google Books reader was behind a bot check; these come from search snippets 
 - Lanascol 1925: doubling only by the classical method (Problème II); p. 51 mentions "trois cercles" in a context too short to judge.
 - Brandes (Halle dissertation 1908) and an unidentified paper at ICM Rome 1908: géométrographie is empirical, exact minima are future work.
 - Not found: Adler 1890; text of Becker 1964 and Hallerberg 1959.
+
+## Google Books in the browser (28 December 2026, snippet view)
+
+- Quemper de Lanascol, Géométrie du compas (Librairie scientifique A. Blanchard, 1925, 406 pp., preface by Raoul Bricard; id 6jpLAAAAMAAJ). Searched "minimum", "impossible", "trois arcs", "Napoléon". Preface p. xvii: the author says he constantly tried to reduce the number of auxiliary circles to its minimum — an aim, not a proof. p. 35: "un minimum de dix arcs" is a count of one construction. "Impossible" (pp. xiv, 146, 267) is never about a number of circles. p. 65, footnote: Lemoine, Géométrographie, p. 32 (Collection Scientia, Paris, Gauthier-Villars, 1902) — the reference for Lemoine 1902. No minimality proof seen; full text not available.
+- Gardner, Mathematical Circus (MAA reprint, id 9E0FEAAAQBAJ). Searched "Mascheroni", "fewest", "six-arc", "Cheney". The chapter shows Fitch Cheney's simpler solution of Napoleon's problem (figure captions pp. 228, 230) and a six-arc solution; "fewest" occurs only outside the chapter (pp. 56, 136). No minimality claim seen.
