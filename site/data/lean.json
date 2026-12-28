@@ -1,5 +1,5 @@
 {
- "commit": "0c0a211226a2709a10590fef54aa8ecc2da99939",
+ "commit": "fd5748a1a803cd9d9ddd9b45a41ec708779b7863",
  "files": [
   {
    "path": "Euler/Analysis/ContFrac.lean",
@@ -8740,6 +8740,88 @@
    ]
   },
   {
+   "path": "Euler/Analysis/E583.lean",
+   "dir": "Analysis",
+   "e": "E583",
+   "title": "Euler, E583: the constant `C` and the number `N = e^C` (§§ 1–2, pp. 45–47)",
+   "lines": 232,
+   "proves": "Two-sided bounds from the first terms of the Euler–Maclaurin series, `1/(2n)`, `1/(12n²)` and `1/(120n⁴)`: from `n = 4` on, `Hₙ − log n − 1/(2n) + 1/(12n²)` decreases and the same less `1/(120n⁴)` increases, both to `C` (`le_upper`, `lower_le`). At `n = 64`, with the bound of `log 2` that Mathlib gives, `0,5772156643 < C < 0,5772156661` (`bounds`). So Euler's value agrees with `C` to within `2·10⁻⁹` (`section_1`), and the first eight decimals of `C`, `0,57721566`, are certain; the interval does not fix the ninth, `4` or `5` or `6`. Also `1,78107 < N < 1,78108`: the last figure of his `N` is wrong (`section_2`).",
+   "wrong": null,
+   "states": "The sum `1 + 1/2 + ⋯ + 1/x` is `C + l x` plus terms that vanish with `1/x`, and from `x = 10` Euler finds `C = 0,5772156649015325` (§ 1, p. 46). Since he cannot reduce `C` to any known measure, he computes the number `N` whose logarithm is `C`, in case someone recognises it, and finds `N = 1,78106` (§ 2, p. 47).",
+   "known": "J. C. Lagarias, « Euler's constant: Euler's work and modern developments », Bull. Amer. Math. Soc. 50 (2013), § 2.2, marks the last figure of Euler's `N` as wrong. The two-sided bounds, for every `n ≥ 1`, follow from Tau Ceti's `TauCeti.exists_mem_Icc_sum_Ico_inv_eq` (DLMF 2.10.8) at `m = 2`, in a later version of Tau Ceti than the one this repository uses.",
+   "marks": 2,
+   "decls": [
+    [
+     "def",
+     "upper"
+    ],
+    [
+     "def",
+     "lower"
+    ],
+    [
+     "def",
+     "series"
+    ],
+    [
+     "theorem",
+     "abs_log_sub_series"
+    ],
+    [
+     "theorem",
+     "harmonic_succ_real"
+    ],
+    [
+     "theorem",
+     "log_succ"
+    ],
+    [
+     "theorem",
+     "upper_succ_le"
+    ],
+    [
+     "theorem",
+     "lower_le_succ"
+    ],
+    [
+     "theorem",
+     "tendsto_upper"
+    ],
+    [
+     "theorem",
+     "tendsto_lower"
+    ],
+    [
+     "theorem",
+     "le_upper"
+    ],
+    [
+     "theorem",
+     "lower_le"
+    ],
+    [
+     "theorem",
+     "harmonic_64"
+    ],
+    [
+     "theorem",
+     "log_64"
+    ],
+    [
+     "theorem",
+     "bounds"
+    ],
+    [
+     "theorem",
+     "section_1"
+    ],
+    [
+     "theorem",
+     "section_2"
+    ]
+   ]
+  },
+  {
    "path": "Euler/Analysis/E585.lean",
    "dir": "Analysis",
    "e": "E585",
@@ -11596,7 +11678,7 @@
    "dir": "Combinatorics",
    "e": "E530",
    "title": "Euler, E530: the thirty-six officers (§§ 10, 16, 19, 20, 144)",
-   "lines": 215,
+   "lines": 200,
    "proves": "* `exists_directrice`: a Latin square which can be completed has a directrice through each cell; * `simple_marche`, `simple_marche_not_complete`: § 20 is right, for every even `n`; * `square_one`, `square_two`, `square_four`: § 19 is not right. Of the four squares only the first can be completed; the second and the fourth have no directrice either; * `order_ten`: § 144 is not right for `n = 10`: a complete square of 100 cells; * `thirty_six_officers`: Euler is right for `n = 6`: there is no complete square of 36 cells; * `oddly_even`: he is wrong for every greater `n = 4k + 2`; * `exists_complete_iff`: complete squares exist for all orders but `2` and `6`.",
    "wrong": null,
    "states": "Can one arrange `n²` officers, of `n` ranks and of `n` regiments, in a square, so that each row and each column has one of each rank and one of each regiment? Such a « quarré complet » is made of two « quarrés latins ». To complete a given Latin square one looks for its « formules directrices »: `n` cells, one in each row and in each column, whose numbers are all different. * § 20 (pp. 103–104): when `n` is even, the Latin square « à simple marche », whose rows are the numbers `1, 2, …, n` moved by one place each time, has no directrice, and so gives no solution. * § 19 (p. 103): of the four squares of the order `4` on p. 99 only the one « à simple marche » refuses to be completed. * § 144 (p. 226): Euler, having found no complete square of the order `6`, concludes that there is none, nor for `n = 10`, `n = 14`, « et en général à tous les nombres impairement pairs ».",
@@ -11666,10 +11748,6 @@
     [
      "theorem",
      "order_ten"
-    ],
-    [
-     "theorem",
-     "exists_complete_iff_orthogonal"
     ],
     [
      "theorem",
@@ -15668,6 +15746,100 @@
     [
      "theorem",
      "least_value"
+    ]
+   ]
+  },
+  {
+   "path": "Euler/NumberTheory/E466.lean",
+   "dir": "NumberTheory",
+   "e": "E466",
+   "title": "Euler, E466: two numbers whose product, plus or minus either, is a square (§§ 15–26)",
+   "lines": 215,
+   "proves": "All of these, with the slips of the page. The six values of § 15 (`section_15`), the two numbers of § 16 (`section_16`), the rule of §§ 18–19 (`section_19`), the pairs of § 20 (`section_20`). In § 21 the printed `33` does not solve the problem and `73`, from `r = 8`, `s = 3`, does (`section_21`, `section_21_printed`). The family of § 22 (`section_22`). In the table of § 25, six rows hold and row VI with the opposite sign; rows IV and V as printed do not, and hold with `q = 3α` in IV and `r = 2β − 4α` in V (`section_25`, `row_IV_printed`, `row_V_printed`). In § 26 six lines hold; III and IV as printed do not, and `q = 5` in III and `p = 27`, `q = 17` in IV do (`section_26`, `section_26_printed`).",
+   "wrong": null,
+   "states": "The problem is to find two numbers `A`, `B` such that `AB ± A` and `AB ± B` are all four squares. In § 15 the number `z = (pp + qq)² / (4pq(pp − qq))` makes `zz ± z` squares, with six values. In § 16 `A = 841/840`, `B = 1369/840` solve the problem. §§ 18–19 take `A = (pp + qq)²/(4pq(pp − qq))`, `B = (rr + ss)²/(4rs(rr − ss))`, which solve it when `pq(pp − qq) · rs(rr − ss)` is a square, and § 20 adds `C = 113²/3360`, § 21 `61²/1320` and `33²/5280`. § 22 gives a family with `pq(pp − qq) = rs(rr − ss)`. § 25 gives eight rows of `p, q, r, s` with `pq(pp − qq) : rs(rr − ss) = α : β`, and § 26 the eight values for `α = 9`, `β = 4`.",
+   "known": null,
+   "marks": 13,
+   "decls": [
+    [
+     "def",
+     "Solves"
+    ],
+    [
+     "def",
+     "area"
+    ],
+    [
+     "def",
+     "num"
+    ],
+    [
+     "theorem",
+     "num_add_one"
+    ],
+    [
+     "theorem",
+     "num_sub_one"
+    ],
+    [
+     "theorem",
+     "num_sq"
+    ],
+    [
+     "theorem",
+     "section_15"
+    ],
+    [
+     "theorem",
+     "section_19"
+    ],
+    [
+     "theorem",
+     "solves_of"
+    ],
+    [
+     "theorem",
+     "section_16"
+    ],
+    [
+     "theorem",
+     "section_20"
+    ],
+    [
+     "theorem",
+     "section_21"
+    ],
+    [
+     "theorem",
+     "section_21_printed"
+    ],
+    [
+     "theorem",
+     "section_22"
+    ],
+    [
+     "def",
+     "Ratio"
+    ],
+    [
+     "theorem",
+     "section_25"
+    ],
+    [
+     "theorem",
+     "row_IV_printed"
+    ],
+    [
+     "theorem",
+     "row_V_printed"
+    ],
+    [
+     "theorem",
+     "section_26"
+    ],
+    [
+     "theorem",
+     "section_26_printed"
     ]
    ]
   },
