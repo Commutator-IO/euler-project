@@ -9,7 +9,7 @@ Also: read Mohr's Propositions 4, 11 and 15 with his figures, since our counts w
 
 ## How the numbers were obtained
 
-The four least numbers are proved in Lean, at the commit of lean-pool given by `\leancommit`. When the project is merged, make the links point to LeanPool/lean-pool.
+The four least numbers are proved in Lean, at the commit of lean-pool given by `\leancommit`. That commit is on the branch `mycaule/mohr-mascheroni-lattice` of the fork, which adds `Lattice.lean` to the files of pull request 1721. When all is merged, make the links point to LeanPool/lean-pool and correct the sentence of Section 7 on the pull request.
 
 The hand proof for the midpoint, Cheney's square and the two special positions for the centre can be checked on the page. `figures.py` computes every point of the drawings and stops if a construction misses its target.
 
