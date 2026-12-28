@@ -9,7 +9,7 @@ Mohr's Propositions 4, 11 and 15 were read with their figures on 28 December 202
 
 ## How the numbers were obtained
 
-The four least numbers are proved in Lean, at the commit of lean-pool given by `\leancommit`. That commit is on the branch of pull request 1721. When it is merged, make the links point to LeanPool/lean-pool.
+The four least numbers are proved in Lean, at the commit of lean-pool given by `\leancommit`. That commit is the merge of pull request 1721 into LeanPool/lean-pool (28 December 2026).
 
 The hand proof for the midpoint, Cheney's square and the two special positions for the centre can be checked on the page. `figures.py` computes every point of the drawings and stops if a construction misses its target.
 
@@ -48,3 +48,7 @@ J. P. Becker, "On solutions of geometrical constructions utilizing the compasses
 - Alekhnovich, Kanel-Belov, Suleikin, Matematicheskoe Prosveshchenie ser. 3, 33 (2024) 155–181 (read): asymptotic bounds c1 ln n ≤ C(n) ≤ c2 ln n for multiplying a segment by n; no small exact values. Ben-Or (STOC 1983): asymptotic. Demaine–Luo, J. Inf. Process. 33 (2025): shortest constructions are APX-hard (abstract). EuclidNet (2023) calls a 9-step inscribed square "optimal" without proof; Baragar–Kontorovich (Math. Mag. 2020): "believe". Labelle (McGill): table of best-known counts.
 - Matpic essay "The fewest moves to draw it" also claims trisection 7 and the far corners of a square on AB 7, by search.
 - Not found: Mathesis 1957 Q. 3442; Lemoine 1902 (archive.org has only 1893); Hallerberg 1959 and Mills 1953 abstracts; Matematika v shkole 1996 no. 1. New lead not read: Hlavaty, Math. Teacher 50 (1957) 482–487.
+
+## Citation pass before Hexagon (28 December 2026)
+
+Corrected from the agent's reading: Hudson's "as short as any" runs over pp. 131–132; Lemoine's "no criterion" is on p. 41 of the 1893 scan (the 1902 Scientia no. 18 is a different, 87-page edition); Mascheroni's centre is no. 142 in 1797 but no. 143 in Carette; Crux solution pp. 550–552; Kostovskii's 1986 title is "with Compasses Only" (tr. J. Suslovich, from the 1984 Russian); Styer's page is in MAA Loci; Cheney MT 46 no. 3, doi:10.5951/MT.46.3.0152; Becker no. 6, October 1964. Not read: Cheney's table (image), the Zeitschrift p. 563 again, Lanascol, original MT scans.
