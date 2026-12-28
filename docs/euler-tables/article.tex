@@ -1,0 +1,123 @@
+% How Euler's tables were made, read from their faults. Draft.
+% pdfLaTeX. Compile: tectonic -X compile article.tex.
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amssymb,mathtools,booktabs,tabularx,array}
+\usepackage[margin=2.7cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\q}[1]{\guillemotleft\,#1\,\guillemotright}
+\newcommand{\la}[1]{\emph{#1}}
+\newcommand{\leancommit}{6de5702}
+\newcommand{\lean}[2]{\href{https://github.com/Commutator-IO/EulerArchivesProofs/blob/\leancommit/Euler/#1.lean}{#2}}
+\newcommand{\E}[1]{\href{https://scholarlycommons.pacific.edu/euler-works/#1/}{E#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\title[How Euler's tables were made]{Computed right, printed wrong: what the faults of Euler's tables say about how they were made}
+\author{Michel Hua}
+\address{Independent researcher, Paris, France}
+\thanks{ORCID 0009-0002-8304-0683. This text, the transcriptions it reads and the Lean proofs it cites were written by Claude (Anthropic) under the author's direction. Draft of 28 December 2026.}
+\date{28 December 2026}
+\subjclass[2020]{01A50; 05A17, 11-03}
+\keywords{Euler, mathematical tables, partitions, misprints, history of computation}
+
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{abstract}
+When a table is computed by a rule that uses the numbers already found, an error of computation passes into the numbers computed after it, while an error of the compositor stays where it is. We read Euler's tables of partitions in this way. The table at the end of \la{De partitione numerorum} (1753) has $1260$ numbers and $12$ wrong ones. Not one of them has passed into another number, and each of the eight on which another number depends is printed a second time on the same table, correctly, as the addend of the number it served to compute. The table of the \la{Introductio} (1748) has $759$ numbers and one wrong one, which has not passed on either. The two tables share $649$ numbers, and no fault is common to both. Both tables were therefore computed without error and damaged only in the setting. A Pell table of 1767 shows the other case: a wrong index, and after it every number computed from it.
+\end{abstract}
+\maketitle
+
+\section{The question}
+
+A printed table is the end of two kinds of work: someone computed the numbers, and someone set them in type. Both can go wrong, and the reader of a wrong number usually cannot tell which did. For tables computed by a rule that uses earlier entries there is a test. If the computer wrote a wrong number, the numbers computed from it are wrong too, and the error spreads along the rule. If the compositor misread a right number, the error stays in one place, because nobody computes from the printed page.
+
+The test needs the whole table, read in the original printing and recomputed, and the rule by which it was made. Euler gives the rule for his tables of partitions himself. We apply the test to them, and to a table of the opposite kind.
+
+The transcriptions are machine transcriptions of the original printings, made from the scans of the Euler Archive \cite{archive} and of an archive.org copy of the 1967 reprint of the \la{Introductio} \cite{project}. No human reader has checked them in full. Every number quoted below as wrong was read again on the page image. The table of 1753 is checked in Lean~4 with mathlib \cite{mathlib}: the file \lean{Combinatorics/E191}{\texttt{E191}} proves that the numbers printed are the numbers of partitions except at the listed cells (\texttt{printed\_ne}, \texttt{table}, \texttt{table\_infinity}), and proves Euler's rule on the partitions themselves (\texttt{section\_33}). The other comparisons were made in Python with exact integers.
+
+\section{The rule}
+
+Euler writes $n^{(m)}$ for the number of ways in which $n$ is a sum of the numbers $1,2,\dots,m$, repetitions allowed: the number of partitions of $n$ into parts at most $m$. From the series $1/((1-x)(1-x^2)\cdots(1-x^m))$ he finds \cite[§§~30--33]{e191}
+\[ n^{(m)}=n^{(m-1)}+(n-m)^{(m)}, \]
+and he says that his table \q{per solam continuam additionem est constructa} \cite[§~34]{e191}. Each number is the sum of the number above it and of a number of its own row, $m$ places back. A wrong number therefore passes into two others: the one below it, $n^{(m+1)}$, and the one $m$ places along its row, $(n+m)^{(m)}$.
+
+\section{The table of 1753}
+
+The table of \E{191}, pp.~165--169, gives $n^{(m)}$ for $n=0,\dots,59$ and $m=1,\dots,20$, and a last row $m=\infty$, the number of all partitions of $n$. Each compartment has two numbers: below, $n^{(m)}$; above, in smaller type, the addend $(n-m)^{(m)}$ by which it exceeds the number above it. The table thus shows the addition that made it.
+
+Of the $1260$ numbers in the lower places, ten are wrong (Table~\ref{t:e191}); of the $728$ addends, two (for $n=30$, $m=12$, $336$ for $366$; for $n=35$, $m=5$, $678$ for $674$).
+
+\begin{table}[ht]
+\small
+\begin{tabularx}{\textwidth}{@{}rrrrYc@{}}
+\toprule
+$n$ & $m$ & printed & right & the fault & right again at\\
+\midrule
+47 & 7 & 13434 & 13534 & a figure changed & $(54,7)$\\
+50 & 7 & 18134 & 18138 & last figure & $(57,7)$\\
+41 & 8 & 1108 & 11018 & a figure lost & $(49,8)$\\
+45 & 8 & 17670 & 17674 & last figure & $(53,8)$\\
+51 & 8 & 33640 & 33940 & 9 printed as 6 & $(59,8)$\\
+42 & 17 & 45464 & 45864 & a figure changed & $(59,17)$\\
+38 & 19 & 24412 & 24418 & last figure & $(57,19)$\\
+39 & 19 & 29092 & 29098 & last figure & $(58,19)$\\
+51 & 20 & 211528 & 211428 & a figure changed & --\\
+53 & $\infty$ & 320931 & 329931 & a figure changed & --\\
+\bottomrule
+\end{tabularx}
+\medskip\caption{The wrong numbers of the table of 1753. The last column gives the compartment where the same number is printed again, correctly, as an addend.}\label{t:e191}
+\end{table}
+
+None of the twelve faults has passed on. For each of the ten wrong numbers in the lower places, the number below it and the number $m$ places along are right; for the two wrong addends, the sum under them is right. The test can be made stronger. Each of the first eight wrong numbers is the addend of a later compartment, and there it is printed again, and printed right. On the same sheet the same number stands once wrong and once right, and the sum computed from it agrees with the right one. The last two have no later compartment in the table.
+
+The faults are those of setting: one figure changed in a number of five or six, the last figure most often; one figure lost; a $9$ that is a $6$ turned round. The two neighbours in the row $m=19$, $n=38$ and $39$, both end in $2$ for $8$.
+
+\section{The same table in the \la{Introductio}}
+
+Five years earlier, the \la{Introductio in analysin infinitorum} ends its chapter on partitions with a folded table \q{ad paginam 275} \cite{e101}. It gives the same numbers $n^{(m)}$, without the addends, for $n=1,\dots,69$ and $m=1,\dots,11$: $759$ numbers. One is wrong: for $n=32$, $m=11$ it has $5788$ for $5708$. The number computed from it, $43^{(11)}=43^{(10)}+32^{(11)}=25608+5708=31316$, is printed right.
+
+The two tables have $649$ numbers in common ($n\le59$, $m\le11$). They agree at $643$ of them. At the other six, one of the two is wrong and the other right: the fault of 1748 is right in 1753, at its own place and as the addend of $(43,11)$; the five faults of 1753 with $m\le11$ (the first five rows of Table~\ref{t:e191}) are right in 1748. No fault is common to the two printings.
+
+So the table of 1753 was not set from the printed page of 1748, or not without looking: its compositor would otherwise have met $5788$. And neither table took its faults from a common manuscript, since a fault of a manuscript would stand in both. The simplest reading is that one correct table, or two correct computations of it, lay behind both printings, and that each printing added its own faults.
+
+\section{When an error does pass on}
+
+The test also recognises the other case. In \la{De usu novi algorithmi in problemate Pelliano solvendo} (\E{323}, written 1759, printed 1767), Euler solves $p^2-lq^2=1$ by the continued fraction of $\sqrt l$, a computation in which each step uses the one before. For $l=367$ the index $d$ is $3$; Euler has $9$, computes the fractions with $9$, and the $p$ and $q$ he prints do not satisfy the equation (the least solution is $p=19019995568$, $q=992835687$). Here the error is in the computation, and everything after it carries it. In the same table, for $l=53$, $p=33125$ is $x^2+1$ with $x=182$ where $2x^2+1=66249$ is wanted: a step of the rule taken in the wrong branch. Two other entries, for $l=85$ and $l=89$, differ from the right ones in one figure each, and nothing depends on them; they may be the printer's.
+
+The tables of primes and divisors of \E{283} and \E{467}, discussed in \cite{calc}, are of the same kind: there the faults of the lists come from faults of an auxiliary table of divisors, and so from the computation.
+
+\section{What the faults say}
+
+For the tables of partitions, all thirteen faults of two printings are faults of the setting, and none is a fault of the computation. Euler's claim that the table was made by addition alone is borne out by the page itself, which prints the addends; and the addition was made without error over $1260$ numbers, some of six figures. This agrees with what was found for his long decimals \cite{calc}: the long, regular computations are the safe ones.
+
+The difference between the two printings is in the setting. The folded table of 1748 has one wrong number in $759$, the table of 1753 twelve in nearly $2000$. The memoir of 1753 has misprints in its text as well \cite{e191}.
+
+A reader of either table who recomputes a wrong entry by Euler's rule from its neighbours finds the right number. A reader who uses the table of 1753 to look up $n^{(m)}$ directly, as Euler intends (\S~35), takes the wrong one. In the table of 1753 the correction stands on the same page, in the small type.
+
+\subsection*{Limits}
+
+The transcriptions are by machine and have not been read in full by a human; every wrong number was read again on the image. The Opera Omnia edition of E191 (I.2, ed.\ F.~Rudio, 1915, pp.~254--294) was not consulted: it may have corrected the table, with or without a note. Neither were the manuscripts, nor the Opera Omnia volumes for E101 and E323. The corpus is small: two tables of partitions and one Pell table, with two lists discussed elsewhere. Other tables of Euler built by a rule (the sums of divisors of \E{175}, which are all right, the tables of \E{29} and \E{256}) remain to be read in this way.
+
+\subsection*{Earlier work}
+
+We found no study that recomputes a whole table of Euler in order to tell faults of computation from faults of setting. Dickson's history of partitions gives Euler's rule and table and notes no misprint in it \cite[ch.~III]{dickson}. The English translation of E191 by the Euler-Kreis Mainz leaves the table out \cite{mainz}. The translator of \la{De numeris amicabilibus} lists the faults of its table one by one and checks its sums by computer, without asking how they arose \cite{e152en}. The method of reading the construction of a table from its errors has been applied to other tables: Bellhouse classifies errors of four tables by their residuals \cite{bellhouse} (only the abstract was read), and Waldvogel checks every entry of Bürgi's table of 1620 \cite{waldvogel} (only the abstract was read). The collective history of tables \cite{hmt} and Bullynck's study of factor tables \cite{bullynck} do not treat Euler's tables.
+
+\begin{thebibliography}{99}
+\bibitem{archive} The Euler Archive, \url{https://scholarlycommons.pacific.edu/euler/}.
+\bibitem{project} Euler project, transcriptions of the original printings, \url{https://github.com/Commutator-IO/euler-project}.
+\bibitem{mathlib} The mathlib Community, The Lean mathematical library, in \la{Proceedings of CPP 2020}, ACM, 2020, 367--381.
+\bibitem{e191} L. Euler, De partitione numerorum, \la{Novi Commentarii academiae scientiarum Petropolitanae} 3 (1750/51, printed 1753), 125--169 (E191).
+\bibitem{e101} L. Euler, \la{Introductio in analysin infinitorum}, tomus primus, Lausanne, Bousquet, 1748, chapter XVI and the table \q{ad paginam 275} (E101).
+\bibitem{calc} M. Hua, How accurate were Euler's calculations?, draft, 2026, \url{https://github.com/Commutator-IO/euler-project/tree/main/docs/euler-calculator}.
+\bibitem{dickson} L. E. Dickson, \la{History of the Theory of Numbers}, vol.~II, Carnegie Institution, Washington, 1920.
+\bibitem{mainz} Euler-Kreis Mainz, English translation of E191, \url{https://download.uni-mainz.de/mathematik/Algebraische%20Geometrie/Euler-Kreis%20Mainz/E191RevisedVersion1.pdf}.
+\bibitem{e152en} L. Euler, On amicable numbers, English translation of E152, arXiv:2409.08783, 2024.
+\bibitem{bellhouse} D. R. Bellhouse, An analysis of errors in mathematical tables, \la{Historia Mathematica}, 2015 (not consulted beyond the abstract).
+\bibitem{waldvogel} J. Waldvogel, Jost Bürgi and the discovery of the logarithms, \la{Elemente der Mathematik}, 2014 (not consulted beyond the abstract).
+\bibitem{hmt} M. Campbell-Kelly, M. Croarken, R. Flood, E. Robson (eds.), \la{The History of Mathematical Tables}, Oxford University Press, 2003 (table of contents only).
+\bibitem{bullynck} M. Bullynck, Factor tables 1657--1817, with notes on the birth of number theory, \la{Revue d'histoire des mathématiques} 16 (2010), 133--216.
+\end{thebibliography}
+\end{document}

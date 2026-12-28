@@ -32,7 +32,7 @@ auxiliaire) seront repris sous cet angle, avec un renvoi.
 | E798 | 577 sommes de diviseurs | — | 13 | à classer (Lean : `E798`) |
 | E474 (1776) | 10 et 20 solutions diophantiennes | règle de la solution II | aucune dans les tables ; fautes dans le texte (§ 6, § 11, pp. 55–56) | table juste, texte fautif : autre atelier ? (Lean : `E474`) |
 | E029 | 60 lignes de la table | récurrences des §§ 6–7 | à relever dans l'en-tête | à classer |
-| E101 (*Introductio*), ch. XVI, pp. 150–158 | tables de partitions | même règle que E191 | à relever | comparer avec E191 : la même table refaite cinq ans plus tôt ? |
+| E101 (*Introductio*), ch. XVI, table « ad paginam 275 » | n^(m), n ≤ 69, m ≤ 11 : 759 nombres | même règle que E191 | 1 (XI, 32 : 5788 pour 5708), isolée | fait : 649 cases communes avec E191, aucune faute commune (article, § 4) |
 | E256 | deux tables, pp. 227–228 | soustractions soulignées | à relever | à classer |
 
 À compléter : relever pour E029, E101, E256, E798 la liste exacte des fautes et leur place dans
